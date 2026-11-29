@@ -1,0 +1,29 @@
+bringing up nodes...
+bringing up nodes...
+
+uuu.u...........uu..........uuu.u..uuuuu..................uuuuuu.....uuu [  7%]
+.uu..u.u.uuuuu.u..u..uuuu...u...u.u.uu.u..u...u.............u...u....... [ 14%]
+.....uuuuuu......uu.uu.uu...uuu....uuuuuuuuuuuuuuuu.u.uuu..u.u.uu.uu.u.u [ 19%]
+u.u....u.......u.u......................................uuuu...........u [ 29%]
+uu.uuuuuuuuuuuu.u.uuu.uu..uuuuuuuuuuu................................... [ 35%]
+.......................uu.uu.........uuu.uuuu..uuuuuu.................uu [ 44%]
+uu.uuu.uu.......uuuu......uu.u...u.u..uu...........uuuu.uu.uu......uu.uu [ 50%]
+uuuu.uuuuuuuu.uuuuuuuuu..uuuuuuuuuuu..u.uu..u.........uuuu.u.uuu.uuuuuuu [ 54%]
+uuuuuuu.uu.uu................uu.u.u.u.uuuuuuuu..u..u...u....u.uu.uuuuuuu [ 59%]
+uuuu............u..u.u.........................u........................ [ 69%]
+........................................................................ [ 80%]
+........................................................................ [ 91%]
+.......u.uu....................................uuuu..uuuuuuuuu.uuuuuu... [ 99%]
+.                                                                        [100%]
+=============================== warnings summary ===============================
+project/tests.py::BreadcrumbAdoptionTest::test_every_feature_landing_page_shows_breadcrumb
+project/tests.py::DocRefsPanelTest::test_every_feature_page_lists_its_doc_refs
+project/tests.py::NavGroupsTest::test_feature_page_marks_its_group_active
+project/tests.py::HomePageTest::test_every_feature_landing_page_renders
+workflow/tests.py::CampaignWorkflowTest::test_list_renders_with_snippets
+project/tests.py::ExampleAboutTest::test_every_feature_page_shows_about
+  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/views/generic/list.py:91: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'workflow.models.Campaign'> QuerySet.
+    return self.paginator_class(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+637 passed, 6 warnings, 300 subtests passed in 58.24s

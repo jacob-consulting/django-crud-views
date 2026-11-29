@@ -1,0 +1,41 @@
+{
+  "reused_receipt": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/review-fix/green-affected.json",
+  "reused_receipt_sha256": "41b1ab3d5a5253321e08899ed718a06ef7332f7b1267d6cd8c764e6ffc81f8af",
+  "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian.py tests/test1/test_guardian_card.py tests/test1/test_guardian_checker.py tests/test1/test_guardian_checker_costs.py tests/test1/test_guardian_child_link_visibility.py tests/test1/test_guardian_composition.py tests/test1/test_guardian_content_type_docs.py tests/test1/test_guardian_content_types.py tests/test1/test_guardian_delete.py tests/test1/test_guardian_inactive.py tests/test1/test_guardian_parent_none.py tests/test1/test_guardian_policy.py tests/test1/test_guardian_vocabulary.py tests/test1/test_ancestor_guardian.py tests/test1/test_manage_guardian.py tests/test1/test_access_trace_guardian.py tests/test1/test_link_access.py tests/test1/test_public_link_access.py tests/test1/test_link_access_matrix.py tests/test1/test_link_access_docs.py tests/test1/test_link_consumers.py tests/test1/test_link_consumer_costs.py tests/test1/test_breadcrumb.py tests/test1/test_breadcrumb_access.py tests/test1/test_breadcrumb_costs.py tests/test1/test_viewset_verbose_name_render.py -n 6 -q --junitxml=.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/review-fix/green-affected.xml",
+  "cwd": "/home/alex/projects/alex/django-crud-views",
+  "environment": {
+    "PYTHONPATH": "src:.",
+    "CV_ACCESS_RECORD_REQUESTS": "0"
+  },
+  "source_head": "6e8048ca40064e7e96600a11210124111ef764c1",
+  "exit_code": 0,
+  "junit": {
+    "tests": 3803,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "console_summary": "3803 passed in 59.16s",
+  "junit_seconds": 59.109,
+  "source_manifest_sha256": "2e5b6457a758f51de0fd94a948808f2001241d40e5d56382a4f7aad948e9d433",
+  "source_unchanged": true,
+  "source_equivalence": "All manifest paths have no diff from the committed affected-run source head",
+  "report": "/tmp/cv-0654-review-fix-green-affected.xml",
+  "report_sha256": "657f79bf8fc2c2e6d0baa2d1616fdc05ec78cd8d1556357d7c6537f8829016af",
+  "log": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/review-fix/green-affected.log",
+  "log_sha256": "f3aa6a18ee8a26d6a8ee8fe78c9eae0023715ff9689388617ed59ef8c7e8d6c5",
+  "original_affected_modules_covered": [
+    "tests/test1/test_guardian.py",
+    "tests/test1/test_guardian_child_link_visibility.py",
+    "tests/test1/test_guardian_content_types.py",
+    "tests/test1/test_guardian_parent_none.py",
+    "tests/test1/test_link_access.py",
+    "tests/test1/test_link_access_docs.py",
+    "tests/test1/test_link_consumers.py",
+    "tests/test1/test_public_link_access.py"
+  ],
+  "original_affected_modules_missing": [
+    "tests/test1/test_cancel_docs.py"
+  ],
+  "remaining_module_gate": "cancel-docs.json"
+}

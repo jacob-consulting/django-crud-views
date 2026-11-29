@@ -1,0 +1,44 @@
+{
+  "command": [
+    ".nox/tests-3-12-django-6-0/bin/python",
+    "-m",
+    "pytest",
+    "tests/test1/test_breadcrumb.py",
+    "tests/test1/test_breadcrumb_access.py",
+    "tests/test1/test_breadcrumb_costs.py",
+    "tests/test1/test_viewset_verbose_name_render.py",
+    "tests/test1/test_link_access_docs.py",
+    "-n",
+    "6",
+    "-q",
+    "-o",
+    "junit_family=legacy",
+    "--junitxml=/home/alex/projects/alex/django-crud-views/.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/post-review/focused.xml"
+  ],
+  "shell_command": ".nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_breadcrumb.py tests/test1/test_breadcrumb_access.py tests/test1/test_breadcrumb_costs.py tests/test1/test_viewset_verbose_name_render.py tests/test1/test_link_access_docs.py -n 6 -q -o junit_family=legacy --junitxml=/home/alex/projects/alex/django-crud-views/.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/post-review/focused.xml",
+  "cwd": "/home/alex/projects/alex/django-crud-views",
+  "environment": {
+    "PYTHONPATH": "src:.",
+    "CV_ACCESS_RECORD_REQUESTS": "0"
+  },
+  "started_at": "2026-11-29T21:37:10.979258+00:00",
+  "elapsed_seconds": 4.618,
+  "exit_code": 0,
+  "head": "21eb9309b55174a0e0f48bd4ad249d348f4a5364",
+  "source_manifest_sha256": "2e5b6457a758f51de0fd94a948808f2001241d40e5d56382a4f7aad948e9d433",
+  "source_unchanged": true,
+  "log": "focused.log",
+  "log_sha256": "5b8ae1679fdbab00ba13621eda3d205548dc6f2f301e56a641a4b4b09d651fc7",
+  "console_summary": [
+    "197 passed in 3.71s"
+  ],
+  "junit": {
+    "tests": 197,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "junit_seconds": 3.698,
+  "report": "focused.xml",
+  "report_sha256": "277448b726065f4745d122714f3955de583fa4c690c344b379fd9517b5048046"
+}

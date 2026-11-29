@@ -210,10 +210,13 @@ fills this checker**: list filtering and delete-preview related-label filtering 
 queryset policy. Arbitrary backend `user.has_perm(permission, obj)` calls are independent too, including the
 bulk item-hook recipe below. Application overrides that construct their own checkers keep their own lifetime.
 
-Protected request and ancestor gates deny anonymous actors before constructing a checker. A direct object
-`cv_has_access(AnonymousUser(), obj)` call can use Guardian's anonymous backing user only when that identity is
-configured. The `ANONYMOUS_USER_NAME = None` setup above does not provide that backing user or promise the
-direct lookup succeeds. This change does not alter anonymous-user configuration.
+Protected request and ancestor gates deny anonymous actors before constructing a checker. The default object
+`cv_has_access(AnonymousUser(), obj)` hook first checks the optional global-permission fallback. If that does
+not grant access and `ANONYMOUS_USER_NAME = None`, it returns `False` without constructing a checker. Generated
+breadcrumbs can therefore retain a denied Guardian destination's label on an otherwise public page without
+failing that page. A configured anonymous backing user still supplies object grants; a configured but missing
+identity or an exception from a project hook still propagates. Top-level list hooks and protected request
+responses keep their existing anonymous behavior.
 
 ### Measured list-row grant reuse
 

@@ -1,12 +1,15 @@
 """Generated breadcrumbs decide each registered destination before URL resolution."""
 
+import json
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
 from django.contrib.auth.models import Permission, User
 from django.core.exceptions import ImproperlyConfigured
+from django.db import connection
 from django.test import Client
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from lxml import html
 
@@ -23,47 +26,64 @@ from crud_views.lib.views import (
     ListViewPermissionRequired,
     UpdateViewPermissionRequired,
 )
-from crud_views.lib.viewset import ParentViewSet, ViewSet
+from crud_views.lib.viewset import AncestorPermissions, AncestorPolicy, ParentViewSet, ViewSet
+from crud_views_guardian.lib.permissions import _get_guardian_checker
+from crud_views_guardian.lib.views import (
+    GuardianDetailViewPermissionRequired,
+    GuardianListViewPermissionRequired,
+    GuardianUpdateViewPermissionRequired,
+)
+from crud_views_guardian.lib.viewset import GuardianViewSet
 from tests.test1.app.models import Book, BookNote, Publisher
 from tests.test1.app.views import cv_publisher
 from tests.test1.test_ancestor_authorization import isolated_routes
 from tests.test1.test_breadcrumb import make_view, render_breadcrumb_tag
 
 
-def nested_breadcrumb_routes(suffix):
+def nested_breadcrumb_routes(suffix, composition="core"):
     """Small permission-required chain, shared by request and builder regressions."""
-    pub = ViewSet(model=Publisher, name=f"bcaccesspub{suffix}")
-    book = ViewSet(model=Book, name=f"bcaccessbook{suffix}", parent=ParentViewSet(name=pub.name, attribute="publisher"))
-    note = ViewSet(model=BookNote, name=f"bcaccessnote{suffix}", parent=ParentViewSet(name=book.name, attribute="book"))
+    viewset_class = GuardianViewSet if composition == "guardian" else ViewSet
+    list_base, detail_base, update_base = (
+        (GuardianListViewPermissionRequired, GuardianDetailViewPermissionRequired, GuardianUpdateViewPermissionRequired)
+        if composition == "guardian"
+        else (ListViewPermissionRequired, DetailViewPermissionRequired, UpdateViewPermissionRequired)
+    )
+    pub = viewset_class(model=Publisher, name=f"bcaccesspub{suffix}")
+    book = viewset_class(
+        model=Book, name=f"bcaccessbook{suffix}", parent=ParentViewSet(name=pub.name, attribute="publisher")
+    )
+    note = viewset_class(
+        model=BookNote, name=f"bcaccessnote{suffix}", parent=ParentViewSet(name=book.name, attribute="book")
+    )
 
-    class PublisherList(CrudViewBreadcrumbMixin, ListViewPermissionRequired):
+    class PublisherList(CrudViewBreadcrumbMixin, list_base):
         cv_viewset = pub
         cv_list_actions = []
         cv_context_actions = []
 
-    class PublisherDetail(CrudViewBreadcrumbMixin, DetailViewPermissionRequired):
+    class PublisherDetail(CrudViewBreadcrumbMixin, detail_base):
         cv_viewset = pub
         cv_context_actions = []
 
-    class BookList(CrudViewBreadcrumbMixin, ListViewPermissionRequired):
+    class BookList(CrudViewBreadcrumbMixin, list_base):
         cv_viewset = book
         cv_list_actions = []
         cv_context_actions = []
 
-    class BookDetail(CrudViewBreadcrumbMixin, DetailViewPermissionRequired):
+    class BookDetail(CrudViewBreadcrumbMixin, detail_base):
         cv_viewset = book
         cv_context_actions = []
 
-    class NoteList(CrudViewBreadcrumbMixin, ListViewPermissionRequired):
+    class NoteList(CrudViewBreadcrumbMixin, list_base):
         cv_viewset = note
         cv_list_actions = []
         cv_context_actions = []
 
-    class NoteDetail(CrudViewBreadcrumbMixin, DetailViewPermissionRequired):
+    class NoteDetail(CrudViewBreadcrumbMixin, detail_base):
         cv_viewset = note
         cv_context_actions = []
 
-    class NoteUpdate(CrudViewBreadcrumbMixin, UpdateViewPermissionRequired):
+    class NoteUpdate(CrudViewBreadcrumbMixin, update_base):
         cv_viewset = note
         cv_context_actions = []
         cv_breadcrumb_label_template_code = "Edit"
@@ -204,6 +224,222 @@ def test_library_state_denial_page(breadcrumb_world, monkeypatch):
 @pytest.mark.django_db
 def test_library_permission_denial_page(breadcrumb_world, monkeypatch):
     _library_denial_page(breadcrumb_world, monkeypatch, permission_denied=True)
+
+
+def _guardian_breadcrumb_grants(ns, world, *, update=False):
+    for viewset, obj in ((ns.pub, world.pub), (ns.book, world.book), (ns.note, world.note)):
+        viewset.assign_perm("view", world.actor, obj)
+    if update:
+        ns.book.assign_perm("change", world.actor, world.book)
+        ns.note.assign_perm("change", world.actor, world.note)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("composition", ["core", "guardian"])
+def test_nested_target_inputs(breadcrumb_world, monkeypatch, composition):
+    world = breadcrumb_world
+    with isolated_routes(lambda suffix: nested_breadcrumb_routes(suffix, composition)) as ns:
+        if composition == "guardian":
+            _guardian_breadcrumb_grants(ns, world, update=True)
+        else:
+            world.actor.user_permissions.add(
+                *Permission.objects.filter(codename__in=("change_book", "change_booknote"))
+            )
+        check = Mock(wraps=_link_access)
+        monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+        labels, builds = [], []
+        original_label = ns.NoteUpdate.cv_breadcrumb_object_label
+        original_build = ns.NoteUpdate.cv_breadcrumb_get
+
+        def label(view, obj):
+            labels.append(obj)
+            return original_label(view, obj)
+
+        def build(view):
+            assert not hasattr(view, "_cv_breadcrumb_cache")
+            check.reset_mock()
+            labels.clear()
+            trail = original_build(view)
+            builds.append((list(check.call_args_list), list(labels)))
+            return trail
+
+        monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_object_label", label)
+        monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_get", build)
+        client = Client()
+        client.force_login(world.actor)
+        response = client.get(reverse(ns.note.get_router_name("update"), kwargs=note_kwargs(ns, world)))
+        assert response.status_code == 200
+        view = response.context["view"]
+        book, pub = _resolved_ancestor(view, ns.book.name), _resolved_ancestor(view, ns.pub.name)
+        assert len(builds) == 1
+        calls, label_objects = builds[0]
+        expected = [
+            (ns.NoteDetail, view.object, (book, pub), view),
+            (ns.NoteList, None, (book, pub), view),
+            (ns.BookDetail, book, (pub,), None),
+            (ns.BookList, None, (pub,), None),
+            (ns.PublisherDetail, pub, (), None),
+            (ns.PublisherList, None, (), None),
+        ]
+        assert len(calls) == len(expected)
+        for call, (target, own, known, rendering_view) in zip(calls, expected, strict=True):
+            assert call.args[0] is target
+            assert target.cv_viewset.get_view_class(target.cv_key) is target
+            assert call.args[1] is view.request.user
+            assert call.args[2] is own
+            assert len(call.args[3]) == len(known)
+            assert all(actual is wanted for actual, wanted in zip(call.args[3], known, strict=True))
+            assert call.kwargs["rendering_view"] is rendering_view
+        assert len(label_objects) == 3
+        assert all(actual is wanted for actual, wanted in zip(label_objects, (view.object, book, pub), strict=True))
+        assert all(call.args[0] is not ns.NoteUpdate for call in calls)
+        assert all(item.url_name for item in response.context["cv_breadcrumb"].items)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("target_key,host_key,index", [("list", "detail", 4), ("detail", "update", 5)])
+def test_guardian_higher_ancestor_denial(breadcrumb_world, monkeypatch, target_key, host_key, index):
+    world = breadcrumb_world
+    with isolated_routes(lambda suffix: nested_breadcrumb_routes(suffix, "guardian")) as ns:
+        _guardian_breadcrumb_grants(ns, world, update=host_key == "update")
+        target = ns.note.get_view_class(target_key)
+        target.cv_viewset.ancestor_policy = AncestorPolicy(
+            cascade=True, actions={target_key: AncestorPermissions(nearest="view", higher="change")}
+        )
+        assert target.cv_viewset is ns.note
+        assert ns.pub.permissions["change"] == "app.change_publisher"
+        assert not _get_guardian_checker(world.actor).has_perm("change_publisher", world.pub)
+        assert _get_guardian_checker(world.actor).has_perm("view_book", world.book)
+        events, checks = [], []
+        original_gate = GuardianViewSet._ancestor_has_permission
+        own, state = Mock(wraps=target.cv_has_access), Mock(wraps=target.cv_action_enabled)
+        monkeypatch.setattr(target, "cv_has_access", own)
+        monkeypatch.setattr(target, "cv_action_enabled", state)
+
+        def gate(vs, user, permission, obj, *, view):
+            events.append((vs, obj, permission))
+            return original_gate(vs, user, permission, obj, view=view)
+
+        def check(destination, *args, **kwargs):
+            if destination is not target:
+                return _link_access(destination, *args, **kwargs)
+            start, own_count, state_count = len(events), own.call_count, state.call_count
+            result = _link_access(destination, *args, **kwargs)
+            checks.append((events[start:], own.call_count - own_count, state.call_count - state_count))
+            return result
+
+        monkeypatch.setattr(GuardianViewSet, "_ancestor_has_permission", gate)
+        monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+        client = Client()
+        client.force_login(world.actor)
+        host = reverse(ns.note.get_router_name(host_key), kwargs=note_kwargs(ns, world))
+        kwargs = note_kwargs(ns, world)
+        if target_key == "list":
+            kwargs.pop("pk")
+        destination = reverse(ns.note.get_router_name(target_key), kwargs=kwargs)
+        response = client.get(host)
+        assert response.status_code == 200
+        view = response.context["view"]
+        far = _resolved_ancestor(view, ns.pub.name)
+        assert len(checks) == 1
+        provider_events, own_count, state_count = checks[0]
+        assert len(provider_events) == 1
+        assert provider_events[0][0] is ns.pub
+        assert provider_events[0][1] is far
+        assert provider_events[0][2] == ns.pub.permissions["change"]
+        assert own_count == state_count == 0
+        trail = response.context["cv_breadcrumb"]
+        title = "Book notes" if target_key == "list" else world.note.note
+        assert trail.items[index].title == title
+        assert trail.items[index].url_name is None
+        assert trail.items[index].args == () and trail.items[index].kwargs == {}
+        assert trail.resolve_items()[index] == {"title": title, "url": None}
+        nav = html.fromstring(response.content).xpath('//nav[@aria-label="breadcrumb"]')[0]
+        assert nav.xpath(".//li")[index].text_content().strip() == title
+        assert not nav.xpath(".//li")[index].xpath(".//a")
+        state.reset_mock()
+        assert client.get(destination).status_code == 403
+        state.assert_not_called()
+
+        ns.pub.assign_perm("change", world.actor, world.pub)
+        fresh = User.objects.get(pk=world.actor.pk)
+        assert fresh is not world.actor
+        client.force_login(fresh)
+        response = client.get(host)
+        assert response.status_code == 200
+        assert response.context["cv_breadcrumb"].resolve_items()[index] == {"title": title, "url": destination}
+        nav = html.fromstring(response.content).xpath('//nav[@aria-label="breadcrumb"]')[0]
+        assert nav.xpath(".//li")[index].xpath(".//a/@href") == [destination]
+        assert client.get(destination).status_code == 200
+
+
+@pytest.mark.django_db
+def test_guardian_grants_reused_but_decisions_independent(breadcrumb_world, monkeypatch, record_property):
+    world = breadcrumb_world
+    with isolated_routes(lambda suffix: nested_breadcrumb_routes(suffix, "guardian")) as ns:
+        _guardian_breadcrumb_grants(ns, world, update=True)
+        client = Client()
+        client.force_login(world.actor)
+        with CaptureQueriesContext(connection) as request_queries:
+            response = client.get(reverse(ns.note.get_router_name("update"), kwargs=note_kwargs(ns, world)))
+        assert response.status_code == 200
+        view = response.context["view"]
+        actor = view.request.user
+        checker = _get_guardian_checker(actor)
+        own_spies, state_spies = [], []
+        targets = [ns.NoteDetail, ns.NoteList, ns.BookDetail, ns.BookList, ns.PublisherDetail, ns.PublisherList]
+        for target in targets:
+            own, state = Mock(wraps=target.cv_has_access), Mock(wraps=target.cv_action_enabled)
+            monkeypatch.setattr(target, "cv_has_access", own)
+            monkeypatch.setattr(target, "cv_action_enabled", state)
+            own_spies.append(own)
+            state_spies.append(state)
+        with CaptureQueriesContext(connection) as first_queries:
+            first = view.cv_breadcrumb_get()
+        assert first.items[3].url_name == ns.book.get_router_name("detail")
+        assert all(spy.call_count == 1 for spy in [*own_spies, *state_spies])
+        state_spies[2].return_value = False
+        with CaptureQueriesContext(connection) as second_queries:
+            second = view.cv_breadcrumb_get()
+        assert second is not first
+        assert second.items[3].url_name is None
+        assert second.resolve_items()[3]["url"] is None
+        assert _get_guardian_checker(actor) is checker
+        assert all(spy.call_count == 2 for spy in [*own_spies, *state_spies])
+        # These fresh builds use the exact guard instances whose grants the real request loaded.
+        for obj in (view.object, _resolved_ancestor(view, ns.book.name), _resolved_ancestor(view, ns.pub.name)):
+            assert checker.get_local_cache_key(obj) in checker._obj_perms_cache
+        grant_counts = []
+        for queries in (request_queries, first_queries, second_queries):
+            grant_selects = [
+                query["sql"]
+                for query in queries
+                if query["sql"].lstrip().upper().startswith("SELECT")
+                and any(table in query["sql"].lower() for table in ("auth_permission", "guardian_"))
+            ]
+            grant_counts.append(len(grant_selects))
+        assert grant_counts[0] > 0  # The request, including its first build, actually loaded grants.
+        assert grant_counts[1:] == [0, 0]
+        cached = response.context["cv_breadcrumb"]
+        with CaptureQueriesContext(connection) as repeat_queries:
+            assert view.cv_breadcrumb() is cached
+        assert len(repeat_queries) == 0
+        assert all(spy.call_count == 2 for spy in [*own_spies, *state_spies])
+        record_property(
+            "grant_reuse",
+            json.dumps(
+                {
+                    "request_permission_selects": grant_counts[0],
+                    "fresh_build_permission_selects": grant_counts[1:],
+                    "fresh_build_own_calls": [spy.call_count for spy in own_spies],
+                    "fresh_build_state_calls": [spy.call_count for spy in state_spies],
+                    "book_detail_urls": [first.items[3].url_name is not None, second.items[3].url_name is not None],
+                    "memoized_repeat_queries": len(repeat_queries),
+                    "checker_identity_reused": _get_guardian_checker(actor) is checker,
+                },
+                sort_keys=True,
+            ),
+        )
 
 
 @pytest.mark.django_db

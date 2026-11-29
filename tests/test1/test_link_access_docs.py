@@ -439,6 +439,75 @@ def test_documentation_public_checker_claims():
     assert "they remain permission-only and never ask state" in _flat(filter_section)
 
 
+def test_generated_breadcrumb_migration_contract():
+    breaking = _section(_section(CHANGELOG_MD.read_text(), "## Unreleased"), "### Breaking")
+    entry = _flat(breaking.split("- **Link access hooks**", 1)[1].split("\n- **", 1)[0])
+    for phrase in (
+        "#419 stage 4",
+        "Generated non-active breadcrumb container and object destinations",
+        "permission and state hooks",
+        "url_name=None",
+        "url=None",
+        "exact ancestor instances",
+        "scoped label-loaded ancestors",
+        "Missing guard state denies ordinary stage-3 nested links",
+        "Cancel's existing parent-hook path",
+        "Project prefixes",
+        "active-item URL data/self URLs",
+        "request authorization are unchanged",
+        "Replacing cv_breadcrumb_get() without super()",
+        "super().cv_breadcrumb_get() supplies already-decided library items",
+        "fragment omits breadcrumb markup",
+        "per-view memoization",
+    ):
+        assert phrase in entry, phrase
+    assert "docs/migrating-1.0.md#generated-breadcrumbs-in-stage-4" in entry
+    migration = MIGRATING_MD.read_text()
+    stage4 = _section(_section(migration, "## Link access hooks"), "### Generated breadcrumbs in stage 4")
+    for phrase in (
+        "exact registered target's permission and state hooks",
+        "current ViewSet and every ancestor",
+        "permission denial skips state",
+        "url_name=None and resolved url=None",
+        "Breadcrumb.resolve_items() receive no denied URL",
+        "Projects own prefixes",
+        "same denied destination",
+        "active item retains its URL data and self URL",
+        'aria-current="page"',
+        "Request authorization and membership checks remain authoritative",
+        "parent-only Guardian limitation",
+        "Guarded builds reuse the exact ancestor instances",
+        "zero additional ancestor-row reads",
+        "one parent-scoped read per required label ancestor",
+        "mismatched Book/Publisher chain still raises 404",
+        "ordinary stage-3 consumers' guard ancestry",
+        "Cancel's retained parent-hook path",
+        "cv_breadcrumb_object_label(obj)",
+        "parent ViewSet's get_queryset()",
+        "Replacing cv_breadcrumb_get() without delegating to super() bypasses library generation and checks",
+        "project owns checks for its replacement trail",
+        "super().cv_breadcrumb_get() returns already-decided library items",
+        "Project-added or rewritten items remain project-owned",
+        "custom renderer",
+        "get_context_data() eagerly obtains cv_breadcrumb",
+        "modal/content fragment omits breadcrumb markup",
+        "per-view memoization",
+        "explicit cv_breadcrumb_get() calls rebuild",
+        "LinkChildColumn",
+        "DataPanel/DataView, site menus",
+        "remain opt-in",
+    ):
+        assert phrase in _flat(stage4), phrase
+    assert "reference/breadcrumb.md#generated-link-access" in stage4
+    stage3 = _flat(_section(migration, "### Eight consumer changes in stage 3a"))
+    for phrase in (
+        "For these stage-3 controls, higher objects come only from the ancestor guard",
+        "For these stage-3 controls, a nested target without a resolved parent is unavailable",
+        "Stage-4 direct breadcrumb builders retain their scoped label-loaded ancestors",
+    ):
+        assert phrase in stage3, phrase
+
+
 def test_generated_breadcrumb_reference_contract():
     page = (DOCS / "reference/breadcrumb.md").read_text()
     access = _flat(_section(page, "## Generated link access"))

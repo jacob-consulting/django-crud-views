@@ -1,0 +1,39 @@
+{
+  "command": [
+    "../../.nox/examples-3-12-django-6-0/bin/python",
+    "-m",
+    "pytest",
+    "-n",
+    "6",
+    "-q",
+    "-o",
+    "junit_family=legacy",
+    "--junitxml=/home/alex/projects/alex/django-crud-views/.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/03/examples.xml"
+  ],
+  "shell_command": "../../.nox/examples-3-12-django-6-0/bin/python -m pytest -n 6 -q -o junit_family=legacy --junitxml=/home/alex/projects/alex/django-crud-views/.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/03/examples.xml",
+  "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+  "environment": {
+    "PYTHONPATH": "../../src:../..",
+    "CV_ACCESS_RECORD_REQUESTS": "0"
+  },
+  "started_at": "2026-11-29T20:51:51.805669+00:00",
+  "elapsed_seconds": 65.366,
+  "exit_code": 0,
+  "head": "13062aa336652360371b19ac94511e14be6ef530",
+  "source_manifest_sha256": "f842d3b08c0ebdded57cbe24bf206cd8ab195bc081fbf8b4db355f058bd409c7",
+  "source_unchanged": true,
+  "log": "examples.log",
+  "log_sha256": "c4df07c0b7f73eb34ed7825f4d4cf9a63f0361d783521753d6268f673be369a6",
+  "console_summary": [
+    "637 passed, 6 warnings, 300 subtests passed in 64.46s (0:01:04)"
+  ],
+  "junit": {
+    "tests": 937,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "junit_seconds": 64.461,
+  "report": "examples.xml",
+  "report_sha256": "e16a813f2cee07429cbf032357725d349c9d8d57950cd8d648ad78dd06d044b5"
+}

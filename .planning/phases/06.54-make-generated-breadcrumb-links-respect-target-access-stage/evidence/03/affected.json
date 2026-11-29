@@ -1,0 +1,48 @@
+{
+  "command": [
+    ".nox/tests-3-12-django-6-0/bin/python",
+    "-m",
+    "pytest",
+    "tests/test1/test_public_link_access.py",
+    "tests/test1/test_guardian.py",
+    "tests/test1/test_guardian_parent_none.py",
+    "tests/test1/test_guardian_child_link_visibility.py",
+    "tests/test1/test_guardian_content_types.py",
+    "tests/test1/test_link_access.py",
+    "tests/test1/test_link_consumers.py",
+    "tests/test1/test_link_access_docs.py",
+    "tests/test1/test_cancel_docs.py",
+    "-n",
+    "6",
+    "-q",
+    "-o",
+    "junit_family=legacy",
+    "--junitxml=/home/alex/projects/alex/django-crud-views/.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/03/affected.xml"
+  ],
+  "shell_command": ".nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_public_link_access.py tests/test1/test_guardian.py tests/test1/test_guardian_parent_none.py tests/test1/test_guardian_child_link_visibility.py tests/test1/test_guardian_content_types.py tests/test1/test_link_access.py tests/test1/test_link_consumers.py tests/test1/test_link_access_docs.py tests/test1/test_cancel_docs.py -n 6 -q -o junit_family=legacy --junitxml=/home/alex/projects/alex/django-crud-views/.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/03/affected.xml",
+  "cwd": "/home/alex/projects/alex/django-crud-views",
+  "environment": {
+    "PYTHONPATH": "src:.",
+    "CV_ACCESS_RECORD_REQUESTS": "0"
+  },
+  "started_at": "2026-11-29T20:44:05.071030+00:00",
+  "elapsed_seconds": 28.964,
+  "exit_code": 0,
+  "head": "13062aa336652360371b19ac94511e14be6ef530",
+  "source_manifest_sha256": "f842d3b08c0ebdded57cbe24bf206cd8ab195bc081fbf8b4db355f058bd409c7",
+  "source_unchanged": true,
+  "log": "affected.log",
+  "log_sha256": "8d00dd47541ad3c5b69308a812df11741fdaae9e94136376eaffd16284867388",
+  "console_summary": [
+    "1397 passed in 27.33s"
+  ],
+  "junit": {
+    "tests": 1397,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "junit_seconds": 27.312,
+  "report": "affected.xml",
+  "report_sha256": "1aab6670091b03c386d766200ba58b7e6797220b40f4f85eb3e925fc843b0884"
+}

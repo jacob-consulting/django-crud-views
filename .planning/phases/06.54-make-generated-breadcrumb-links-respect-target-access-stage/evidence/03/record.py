@@ -53,7 +53,7 @@ if name.startswith("manifest-"):
 cwd = ROOT
 environment = {"PYTHONPATH": "src:.", "CV_ACCESS_RECORD_REQUESTS": "1" if name == "recorder" else "0"}
 is_pytest = True
-if name in ("task1-docs", "task1-postcommit-docs", "task2-docs"):
+if name in ("task1-docs", "task1-postcommit-docs", "task2-docs", "task2-docs-green"):
     selection = DOCS
 elif name == "focused":
     selection = [*BREADCRUMBS, "tests/test1/test_viewset_verbose_name_render.py", *DOCS]

@@ -11,7 +11,8 @@ Issue #407 narrows the object passed to the two public hooks before 1.0 freezes 
 (stage 3a) moves the remaining package consumers to the same private check; #413 (stage 3b) removes the
 Guardian create, queryset-only and higher-ancestor Cancel exceptions described below. Issue #414 (stage 3c)
 publishes [check_link_access](reference/link_access.md) for a complete direct link decision with validated
-caller inputs. There is no public accessor for resolved ancestors; callers supply the objects they have.
+caller inputs. Issue #419 (stage 4) checks generated breadcrumb destinations as described below.
+There is no public accessor for resolved ancestors; callers supply the objects they have.
 `cv_has_access(user, obj)` receives only the target view's own object, or `None` for a list or create.
 `cv_action_enabled(user, obj)` receives the object the destination request uses: its own object for an object
 view, its immediate parent for a nested list or create, and `None` for a top-level list or create.
@@ -30,6 +31,50 @@ The Guardian create hook, parent-only limitation and case without a resolved par
 | Non-child card action | Row → own or `None` | Row (parent for nested create) → request object | After permission |
 | `cv_context_has_permission` filter | Page → own or `None` | Not called → not called | Permission only |
 
+### Generated breadcrumbs in stage 4
+
+Generated non-active container and object destinations now invoke the exact registered target's permission
+and state hooks through the private full check. This covers the current ViewSet and every ancestor.
+Parent gates precede own permission, and permission denial skips state. Either denial keeps the label in
+place with `url_name=None` and resolved `url=None`, so stock and custom renderers consuming
+`Breadcrumb.resolve_items()` receive no denied URL. For example, an editor can open the Book list and edit
+page while Book detail denies: **Home / Books / A Wizard of Earthsea / Edit** keeps the title as text and
+Home/Books as links. Existing list/card routing, custom object keys and missing-target behavior are retained.
+
+Projects own prefixes from `CRUD_VIEWS_BREADCRUMB_PREFIX` and `cv_breadcrumb_prefix()`, even a prefix pointing
+to the same denied destination. The active item retains its URL data and self URL where present without
+invoking its target's access hooks. Only the final item has `aria-current="page"` in stock markup.
+Request authorization and membership checks remain authoritative; no request policy changes. The
+[parent-only Guardian limitation](#parent-only-guardian-limitation) also applies to these ordinary links.
+
+Guarded builds reuse the exact ancestor instances for labels and checks, with zero additional ancestor-row
+reads. Direct builder calls without guard state retain one parent-scoped read per required label ancestor
+and supply those same objects to the check; a mismatched Book/Publisher chain still raises 404. This is
+separate from ordinary stage-3 consumers' guard ancestry and Cancel's retained parent-hook path; Cancel's
+higher ancestors still come only from guard state. No ancestor is loaded solely to check a link.
+Permission SQL and project hooks/labels have separate costs; cached Guardian grants are reused while
+each destination's decision remains independent.
+
+For labels, use `cv_breadcrumb_object_label(obj)` or the existing container/current-page label settings.
+Put shared ancestor annotations, eager loading or scope in the parent ViewSet's `get_queryset()`, which
+supplies both guard and direct scoped label lookups. A parent view's queryset or a Cancel-specific
+`cv_get_parent_object()` override does not customize the guard-reused breadcrumb objects.
+
+Replacing `cv_breadcrumb_get()` without delegating to `super()` bypasses library generation and checks;
+the project owns checks for its replacement trail. `super().cv_breadcrumb_get()` returns already-decided
+library items. Project-added or rewritten items remain project-owned. A custom renderer that consumes
+those decided `resolve_items()` results retains the denied-URL guarantee without another checking pass.
+
+`get_context_data()` eagerly obtains `cv_breadcrumb`, so constructing context can invoke destination hooks
+even when a modal/content fragment omits breadcrumb markup. Account for these hook costs and reached
+configuration/hook exceptions, which propagate. Normal `cv_breadcrumb()` calls retain per-view memoization;
+explicit `cv_breadcrumb_get()` calls rebuild. There is no fragment-dependent suppression or new decision cache.
+
+See [Generated link access](reference/breadcrumb.md#generated-link-access) for target-aligned inputs,
+rendering-view ownership and the read budgets. Independent table columns (`LinkChildColumn` included),
+DataPanel/DataView, site menus and general direct `cv_has_access` callers remain opt-in. Public checker
+arguments are unchanged, and there is still no public accessor for resolved ancestors.
+
 ### Eight consumer changes in stage 3a
 
 1. **Permission denial skips state.** Context/parent/sibling buttons, actions by view key (including table rows)
@@ -41,12 +86,13 @@ The Guardian create hook, parent-only limitation and case without a resolved par
    control and Guardian Cancel, preserving only the parent-only Cancel own-hook omission described below.
    With default policies, parent `view` without `change` removes child update/delete/create links and the bulk
    toolbar; the corresponding destination requests already return 403. Child controls start with their URL's
-   object/row parent. Higher objects come only from the ancestor guard, aligned to the actual target; an unknown
+   object/row parent. For these stage-3 controls, higher objects come only from the ancestor guard, aligned to the actual target; an unknown
    level stays `None`, unchecked, and never shifts another object into its place. No ancestor or membership lookup
-   is added to decide an ordinary link.
-3. **Missing guard state denies nested links.** A nested target without a resolved parent is unavailable,
+   is added to decide an ordinary link. Stage-4 breadcrumbs additionally use their existing scoped label-loaded ancestors.
+3. **Missing guard state denies nested links.** For these stage-3 controls, a nested target without a resolved parent is unavailable,
    including on unguarded create/form pages, Resource leaves, non-CRUD views and direct calls. Nested list/object
-   requests without guard state already raise before rendering. Cancel alone retains its hook-based parent lookup.
+   requests without guard state already raise before rendering. Among these controls, Cancel alone retains its
+   hook-based parent lookup. Stage-4 direct breadcrumb builders retain their scoped label-loaded ancestors.
 4. **Bulk toolbar eligibility uses the check directly.** It checks the same-ViewSet destination using guard state;
    it no longer calls the Cancel helper or a project parent hook to admit an action.
 5. **Bulk returns follow Cancel eligibility.** GET, warning-POST and the all-blocked page's Cancel can choose a

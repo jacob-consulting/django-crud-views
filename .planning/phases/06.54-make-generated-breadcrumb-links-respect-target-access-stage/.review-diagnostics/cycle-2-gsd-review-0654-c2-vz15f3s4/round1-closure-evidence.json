@@ -1,0 +1,122 @@
+[
+  {
+    "id": "R1",
+    "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+    "lines": [
+      147,
+      157
+    ],
+    "disposition": "FULLY RESOLVED at plan-review level; independent revised-plan/source corroboration plus cycle2 reviewer sign-off",
+    "evidence": "Uses fresh isolated permission-required registered chain; retains host200/target403 and exact Book guard identity.",
+    "reviewers_signing_off": [
+      "fable-review",
+      "grok-review",
+      "gemini-review"
+    ]
+  },
+  {
+    "id": "R2",
+    "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+    "lines": [
+      131,
+      218
+    ],
+    "disposition": "FULLY RESOLVED at plan-review level; independent revised-plan/source corroboration plus cycle2 reviewer sign-off",
+    "evidence": "Requires eight immutable integration/start SHAs plus linked records; automated main-content, commit/ancestry and start-equality gate rejects current unintegrated main with exit128.",
+    "reviewers_signing_off": [
+      "fable-review",
+      "grok-review",
+      "gemini-review"
+    ]
+  },
+  {
+    "id": "R3",
+    "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-03-PLAN.md",
+    "lines": [
+      221,
+      235
+    ],
+    "disposition": "FULLY RESOLVED at plan-review level; independent revised-plan/source corroboration plus cycle2 reviewer sign-off",
+    "evidence": "Required cached examples interpreter, source PYTHONPATH and six-worker final gate at354\u2013356; current receipts required.",
+    "reviewers_signing_off": [
+      "fable-review",
+      "grok-review",
+      "gemini-review"
+    ]
+  },
+  {
+    "id": "R4",
+    "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-03-PLAN.md",
+    "lines": [
+      132,
+      139
+    ],
+    "disposition": "FULLY RESOLVED at plan-review level; independent revised-plan/source corroboration plus cycle2 reviewer sign-off",
+    "evidence": "Explicit full-override/super delegation responsibility in reference, migration and section-scoped documentation tests.",
+    "reviewers_signing_off": [
+      "fable-review",
+      "grok-review",
+      "gemini-review"
+    ]
+  },
+  {
+    "id": "R5",
+    "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+    "lines": [
+      194,
+      207
+    ],
+    "disposition": "FULLY RESOLVED at plan-review level; independent revised-plan/source corroboration plus cycle2 reviewer sign-off",
+    "evidence": "Stricter actions policy belongs to Note target.cv_viewset; retains higher permission mapping/host grants and real 200/403 cases.",
+    "reviewers_signing_off": [
+      "fable-review",
+      "grok-review",
+      "gemini-review"
+    ]
+  },
+  {
+    "id": "R6",
+    "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-03-PLAN.md",
+    "lines": [
+      146,
+      149
+    ],
+    "disposition": "FULLY RESOLVED at plan-review level; independent revised-plan/source corroboration plus cycle2 reviewer sign-off",
+    "evidence": "Eager context/fragment hook behavior and per-view memoization are documented and checked; migration repeats it.",
+    "reviewers_signing_off": [
+      "fable-review",
+      "grok-review",
+      "gemini-review"
+    ]
+  },
+  {
+    "id": "R7",
+    "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+    "lines": [
+      137,
+      147
+    ],
+    "disposition": "FULLY RESOLVED at plan-review level; independent revised-plan/source corroboration plus cycle2 reviewer sign-off",
+    "evidence": "Detail-only existing delete key uses stock request and link permission paths; actor lacks delete but retains view/change; separate zero-state observations.",
+    "reviewers_signing_off": [
+      "fable-review",
+      "grok-review",
+      "gemini-review"
+    ]
+  },
+  {
+    "id": "R8",
+    "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-03-PLAN.md",
+    "lines": [
+      221,
+      225
+    ],
+    "disposition": "FULLY RESOLVED at plan-review level; independent revised-plan/source corroboration plus cycle2 reviewer sign-off",
+    "evidence": "Required focused recorder-enabled real AccessRecorder run, exact final command348; existing identity/cost assertions retained.",
+    "reviewers_signing_off": [
+      "fable-review",
+      "grok-review",
+      "gemini-review"
+    ]
+  }
+]

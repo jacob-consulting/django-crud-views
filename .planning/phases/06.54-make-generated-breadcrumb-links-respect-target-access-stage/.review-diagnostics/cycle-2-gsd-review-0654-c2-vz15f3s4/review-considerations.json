@@ -1,0 +1,107 @@
+[
+  {
+    "reviewer": "fable-review",
+    "severity": "LOW",
+    "topic": "Strict execution-start equality",
+    "actionable": false,
+    "assessment": "The suggested relaxation would change the locked start-on-verified-main rule. Current plan01:138\u2013143 explicitly defines and records that start before product edits, then accepts later descendants. No demonstrated execution-orchestrator contradiction was established; reviewer explicitly did not verify one."
+  },
+  {
+    "reviewer": "fable-review",
+    "severity": "LOW",
+    "topic": "Local main versus authoritative integration",
+    "actionable": false,
+    "assessment": "Already covered by plan01:131\u2013145: independently identify actual merged integration records on authoritative main; missing evidence stops source edits and ancestry alone is insufficient. Gate checks are one component of this explicit prerequisite, not an assertion that arbitrary local branch movement proves a merge."
+  },
+  {
+    "reviewer": "fable-review",
+    "severity": "LOW",
+    "topic": "No additional #418 content string probe",
+    "actionable": false,
+    "assessment": "Already covered by plan01:131\u2013145,195\u2013210: both #418 fixes must have linked records, full commit identities and ancestry in the recorded main. A single merge covers both only when its linked record proves coverage. A string probe is an optional extra mechanism, not a missing invariant."
+  },
+  {
+    "reviewer": "fable-review",
+    "severity": "LOW",
+    "topic": "Gate variables on later rechecks",
+    "actionable": false,
+    "assessment": "Already covered by plan01:139\u2013143 and its acceptance/output: retain immutable values and evidence in SUMMARY for subsequent tasks and rechecks; missing values fail closed. Re-supplying required recorded inputs is stated behavior."
+  },
+  {
+    "reviewer": "fable-review",
+    "severity": "LOW",
+    "topic": "Cold permission SQL and direct builds",
+    "actionable": false,
+    "assessment": "Already covered by plan01:181\u2013183 and plan02:249\u2013274: attribute permission/content-type SQL separately, retain exact domain-row budgets and identity captures. Rebuilding explicitly bypasses cv_breadcrumb memoization in plan02:207\u2013213. No new acceptance behavior is missing."
+  },
+  {
+    "reviewer": "fable-review",
+    "severity": "LOW",
+    "topic": "Home-prefix fixture mechanism",
+    "actionable": false,
+    "assessment": "Existing fixture patterns/read-first contract and isolated routes govern setup; plan02:122\u2013125 already requires a project Home prefix. Choosing the existing crud_views_settings monkeypatch rather than override_settings is executor-local fixture detail, not a new requirement."
+  },
+  {
+    "reviewer": "fable-review",
+    "severity": "LOW",
+    "topic": "Examples gate first runs after documentation",
+    "actionable": false,
+    "assessment": "Already covered by required completed-source examples gate and explicit new-failure investigation at plan03:221\u2013241,354\u2013356. Final integration tests can validly follow documentation; an extra earlier run changes feedback timing, not goal coverage. No actual example change is shown to be necessary."
+  },
+  {
+    "reviewer": "fable-review",
+    "severity": "LOW",
+    "topic": "Breaking-entry and migration forbidden phrases",
+    "actionable": false,
+    "assessment": "Already covered by plan03:209\u2013219,237\u2013241: preserve prior public-checker/#418 guidance, earlier migration contracts and all existing documentation tests; run their focused check. The proposed warning predicts a possible incorrect implementation, not a contradiction in the plan's required wording."
+  },
+  {
+    "reviewer": "fable-review",
+    "severity": "LOW",
+    "topic": "Recorder variable inert in examples root",
+    "actionable": false,
+    "assessment": "Observation only; the examples environment setting is harmless and the actual recorder-enabled gate is separately explicit at plan03:348\u2013349. No plan change needed."
+  },
+  {
+    "reviewer": "grok-review",
+    "severity": "LOW",
+    "topic": "Guardian object grants",
+    "actionable": false,
+    "assessment": "Explicitly characterized by reviewer as fixture diligence, not a gap. Plan02:178\u2013186,194\u2013207 requires real Guardian composition, locally granted object/ancestor access, host200/target403 and no authorization special case, with existing Guardian analogs in read_first."
+  },
+  {
+    "reviewer": "grok-review",
+    "severity": "LOW",
+    "topic": "Retained Breaking-entry and snippet constraints",
+    "actionable": false,
+    "assessment": "Already covered by plan03:130,155\u2013165,209\u2013219: retain label/snippet docs, previous public-checker/migration contracts and existing docs assertions. Suggested wording discipline adds no missing acceptance property."
+  },
+  {
+    "reviewer": "gemini-review",
+    "severity": "LOW",
+    "topic": "Recorded SHA inputs in later shells",
+    "actionable": false,
+    "assessment": "Already covered by plan01:134\u2013145: export and retain the eight immutable values with linked evidence in SUMMARY for subsequent tasks and rechecks. Main/start constraints are explicit. A copy-pasteable export block is a convenient presentation choice, not a missing gate input requirement."
+  },
+  {
+    "reviewer": "gemini-review",
+    "severity": "LOW",
+    "topic": "Temporary FormMixin registration isolation",
+    "actionable": false,
+    "assessment": "Already covered by the planned local fixture ownership: plan01:100\u2013103,147\u2013158 creates local registered classes inside nested_breadcrumb_routes behind isolated_routes; plan02:121\u2013128,181\u2013186 extends that bounded fixture family and restores registry/URL state. Plan01 context loads PATTERNS.md:172, which explicitly requires this restoration helper for breadcrumb fixtures. No task calls for module-import registrations; the cited cancel inventory constrains implementation diligence and is preserved by the full-suite gate."
+  },
+  {
+    "reviewer": "gemini-review",
+    "severity": "LOW",
+    "topic": "Guardian provider spy scope",
+    "actionable": false,
+    "assessment": "Already exact in plan02:185\u2013186,201\u2013202: bind observations to the first breadcrumb construction, and count only events within that destination\u2019s check. The proposed observing_target flag is one valid test implementation of the invariant the plan already states."
+  },
+  {
+    "reviewer": "gemini-review",
+    "severity": "LOW",
+    "topic": "Existing documentation substring guards",
+    "actionable": false,
+    "assessment": "Already covered by plan03:209\u2013219 and its read_first/verify: preserve the eight stage-3a changes, public-checker/#418 guidance, prior migration contracts and existing tests. Additional wording reminders do not reveal a contradictory required phrase. The focused docs gate verifies these exact existing guards."
+  }
+]

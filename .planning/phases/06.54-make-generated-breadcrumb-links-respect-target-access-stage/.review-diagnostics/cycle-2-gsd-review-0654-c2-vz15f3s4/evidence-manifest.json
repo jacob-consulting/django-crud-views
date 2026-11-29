@@ -1,0 +1,104 @@
+{
+  "phase": "06.54",
+  "cycle": 2,
+  "reviewed_head": "fb882a1e5652f567dbebab53143ffc74685d7b4f",
+  "prior_review_commit": "bc004a14",
+  "prompt_sha256": "8fd579bc6d6eae6386ba72fcf46ad1c242ae77aad1c674207dcd78d51cdfefbf",
+  "prompt_bytes": 254843,
+  "full_plan_count": 3,
+  "parallel_lanes": false,
+  "configured_opencode_timeout_seconds": 1200,
+  "reviewers": {
+    "fable-review": {
+      "completed": true,
+      "model": {
+        "value": "claude-fable-5-2 (reasoning=high)",
+        "source": "pinned"
+      },
+      "coverage": {
+        "complete": true,
+        "missing_ids": [],
+        "total": 3,
+        "id_sections": [
+          "06.54-01",
+          "06.54-02",
+          "06.54-03"
+        ],
+        "leading_discount_marker": false
+      }
+    },
+    "grok-review": {
+      "completed": true,
+      "model": {
+        "value": "openrouter/x-ai/grok-4.7 (reasoning=high)",
+        "source": "pinned"
+      },
+      "coverage": {
+        "complete": true,
+        "missing_ids": [],
+        "total": 3,
+        "id_sections": [
+          "06.54-01",
+          "06.54-02",
+          "06.54-03"
+        ],
+        "leading_discount_marker": false
+      }
+    },
+    "gemini-review": {
+      "completed": true,
+      "model": {
+        "value": "openrouter/google/gemini-4-carbon (reasoning=high)",
+        "source": "pinned"
+      },
+      "coverage": {
+        "complete": true,
+        "missing_ids": [],
+        "total": 3,
+        "id_sections": [
+          "06.54-01",
+          "06.54-02",
+          "06.54-03"
+        ],
+        "leading_discount_marker": false
+      }
+    }
+  },
+  "files": {
+    "plan-coverage-fable-review.json": "15159d3db2080283f1fdd355e237c31e4b810028ce8f7796480e6a1b5ad3b20e",
+    "review-considerations.json": "d0235f5e73714b3bbefa5d67b3332876714fecca8f299bc47dc069fb4998b4db",
+    "gsd-review-lane-result-fable-review.json": "5560cff0ff80bb447ec879d5d98067ca244ecfa65a0787a25c8127f442e3fadf",
+    "gsd-review-gemini-review.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plan-coverage-grok-review.json": "15159d3db2080283f1fdd355e237c31e4b810028ce8f7796480e6a1b5ad3b20e",
+    "gsd-review-lane-result-grok-review.json": "123f6ae28f229df0ca53e2dd09549e7a983901b28fbd7dc2917e7abe073bf995",
+    "round1-closure-evidence.json": "d0af3ace46537a0a46f742f786130ed934ea46b10af81a5ae894271621d2f936",
+    "drift-authority.txt": "96eebba49dbbf422d245f02290f9d4ed0eb02da9daa6bbceefb162800ff42481",
+    "main-precondition-readonly-probe.json": "20b4932e8bc057a3fcb45a4b0bcf061130a4e61f5799006d5e88b207e268464c",
+    "drift-severity-verified.json": "b42432828298e79bf5ce86b9f4cf40fad73d5a2cdc4fec68867c2fd6d99e6ab8",
+    "plan-coverage-gemini-review.json": "15159d3db2080283f1fdd355e237c31e4b810028ce8f7796480e6a1b5ad3b20e",
+    "reviewed-head.txt": "a45cdedae950aea79cc5068f0f4403a04adbb9b2ca0e59b2e5d0dc9fea875f9b",
+    "reviewer-timeline.json": "2f74598cd931e40803240d274ce2febc0024d6cce88b88c935afca337ad96319",
+    "setup-diagnostics.json": "cc896337d6b67c7d87304907014a957443d4eda3695c50cf44fd1b3b845626f8",
+    "consolidated-findings.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "gsd-review-grok-review.md": "c081ecd3f72492ae4274f2394e2ef55cbc6d7a6d3065fc89c7d0ac2ad81c6f42",
+    "gsd-review-grok-review.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fact-drift.md": "4e4594be41bae1d6cfebd633a0223024a4acb496937e9b0bd9db862b45e99dd1",
+    "review-settings.json": "00e30cb116917aa057b753cef5acc3487b3a5a3a120e70481591bb5b463056c1",
+    "gsd-review-lanes.json": "07be18a83482816dd841e79afb4878c225f0554c7767243ab917d9e2055e0783",
+    "source-grounding-inventory.json": "0c2c380046998a70ca24f094c2d023466477613c8bdccfa201c9993d431c21c7",
+    "gsd-review-lane-result-gemini-review.json": "ad18e28d44d9dc3da74d8962e9998bfec7bc3346bdfece217b8b5361b93c4ded",
+    "drift-phase-status.json": "c67ca2a583643b1824825374bb95d95df13f68b0246c6c85463480b3bf89abc5",
+    "prompt-plan-coverage.json": "2f890d486b74dbe638b164c1beb3dc90a048eba700827a7749b932ff5e56e80b",
+    "source-provenance.json": "8be2e6800477236db91fa1c311456a0eb866c27cf30fb6e4ecd6d49c43e977ae",
+    "gsd-review-fable-review.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gsd-review-fable-review.md": "81648e09d4d278370610b05dff042fcf27196c2585e253145e8cee747368bb44",
+    "gsd-review-gemini-review.md": "17e9951f211b6b0c7330d3c5fc61e6526dba8a589899bf0184c607f53a1ce6d5",
+    "changed-cli-help-evidence.json": "3f4574992950049364590975b0dcf2050ba047c121f2ee4c046c4a1c43bb87b0",
+    "drift-severity-uncheckable.json": "b56cf0f466842bdfc5d634407741c238400895754f586939bdb5056785a10a50",
+    "new-artifact-declarations.json": "65005d4a2e0033176dad82fd412b3421098836fa1f8275836ebeebbec3038a2a",
+    "source-grounding.md": "43a19cb38901ef6ce06466cc67bdc11fbd3d37fca21a795ede6a294c9a1d0a5c",
+    "gsd-review-lane-results.jsonl": "bd9385ae7bc6fb740d383ab6bc257064c269542c960e0bc01055d9724f78386b",
+    "reviewed-plan-hashes.json": "68269be45d7aa59650789ad80440b0f66fe1b93a2432f00f316f1f052fce36b7",
+    "commit-tool-diagnostic.json": "946afa4b96e1fa2f4eb7748827793b0d8cc22602e56d2896a71f8d9fe0e64699"
+  }
+}

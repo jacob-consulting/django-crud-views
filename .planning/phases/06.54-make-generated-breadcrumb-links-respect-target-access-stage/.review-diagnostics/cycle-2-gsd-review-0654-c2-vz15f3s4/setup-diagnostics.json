@@ -1,0 +1,31 @@
+{
+  "note": "Setup failures are diagnostics, not failed/successful review attempts. No duplicate reviewers were started.",
+  "events": [
+    {
+      "stage": "initial helper bootstrap",
+      "command": "python (resolver preparation)",
+      "outcome": "python: command not found; resolver file not created",
+      "effect": "No reviewer invoked. Subsequent PATH gsd_run helper commands reported unknown init.review/availability. Recovered with python3 and sourced resolver."
+    },
+    {
+      "stage": "lane plan resolution",
+      "command": "gsd_run query review-lane plan ... --json",
+      "outcome": "unknown flag --json",
+      "effect": "No reviewer invoked; removed unsupported formatting flag, output is JSON by default."
+    },
+    {
+      "stage": "instance lane-plan resolution",
+      "command": "review-lane plan --selected fable-review,grok-review,gemini-review",
+      "outcome": "malformed_lane/no such declared lane for all three identities",
+      "effect": "No reviewer invoked; correctly resolved base claude/opencode lanes then used --as instance name and configured --model."
+    },
+    {
+      "stage": "actual launch",
+      "command": "gsd_run query review-lane invoke --slug claude --model claude-fable-5-2 --as fable-review",
+      "started_utc": "2026-11-29T16:29:00Z",
+      "runner_pid": 3958762,
+      "reviewer_pid": 3958835,
+      "state_at_2026_11_29T16_33_51Z": "running; sole reviewer process; Grok/Gemini not launched"
+    }
+  ]
+}

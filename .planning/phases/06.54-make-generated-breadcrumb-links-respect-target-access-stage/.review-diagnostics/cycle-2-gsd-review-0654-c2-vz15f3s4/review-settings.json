@@ -1,0 +1,31 @@
+{
+  "selected_via": "review.default_reviewers; no reviewer flags",
+  "default_reviewers": [
+    "fable-review",
+    "grok-review",
+    "gemini-review"
+  ],
+  "reviewer_instances": {
+    "fable-review": {
+      "cli": "claude",
+      "model": "claude-fable-5-2"
+    },
+    "grok-review": {
+      "cli": "opencode",
+      "model": "openrouter/x-ai/grok-4.7"
+    },
+    "gemini-review": {
+      "cli": "opencode",
+      "model": "openrouter/google/gemini-4-carbon"
+    }
+  },
+  "effort": {
+    "claude": "high",
+    "codex": "high",
+    "opencode": "high"
+  },
+  "timeouts": {
+    "opencode": 1200
+  },
+  "parallel_lanes": false
+}

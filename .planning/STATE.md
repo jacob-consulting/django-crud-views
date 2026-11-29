@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.53"
 current_phase_name: "Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)"
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: Completed 06.53-01-PLAN.md
-last_updated: "2026-11-29T13:40:23.138Z"
+stopped_at: Completed 06.53-02-PLAN.md
+last_updated: "2026-11-29T13:49:04.720Z"
 last_activity: 2026-11-29
-last_activity_desc: Phase 06.53 plan 01 completed; ready for plan 02
-state_head: f32cad4e88efcf12724a606edf7123dd4a3dc9e4
+last_activity_desc: Phase 06.53 plan 02 completed; ready for plan 03
+state_head: b4de35d031f0fe3458a2ba741954674efac20708
 progress:
   total_phases: 60
   completed_phases: 58
   total_plans: 321
-  completed_plans: 319
+  completed_plans: 320
 milestone_name: milestone
 ---
 
@@ -33,12 +33,19 @@ See: .planning/PROJECT.md (updated 2026-11-26)
 ## Current Position
 
 Phase: 06.53 (Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)) — EXECUTING
-Current Plan: 2
+Current Plan: 3
 Total Plans in Phase: 3
-Status: Ready to execute plan 02
-Last activity: 2026-11-29 — Phase 06.53 plan 01 completed; ready for plan 02
+Status: Ready to execute plan 03
+Last activity: 2026-11-29 — Phase 06.53 plan 02 completed; ready for plan 03
 
-Next: $gsd-execute-phase 06.53 — execute three plans in two waves; PR target feature/link-access-check-design. Land both fixes before merging the feature branch to main and before Phase 7.
+Next: $gsd-execute-phase 06.53 — execute plan 03 documentation and final validation; PR target feature/link-access-check-design. Land both fixes before merging the feature branch to main and before Phase 7.
+
+### Phase 06.53 plan 02 — 2026-11-29
+
+- The public checker requires exact class identity among its own ViewSet registry values, immediately after class/ViewSet checks and before input containers, objects or delegation. Only the public wrapper/docstring changed; all 29 other existing source/test definitions and plan 01's Guardian files remain unchanged.
+- All 18 new cases pass: registered-base control; 15 actor/error-order combinations; real explicit/custom-key routing/evaluation; and the registered card alias. Public suite **285 in 9.19s** and unchanged private/consumer suite **568 in 9.32s** pass with six workers. Scoped Ruff/format/diff and preservation checks pass. Full phase gates remain with plan 03/orchestrator.
+- Task commits `8dc1d465`, `6bc9ebb1`, `8eb89880`; immediate SUMMARY `b4de35d0` precedes tracking. Actual RED has nine intended failures/seven controls passing, with machine and semantic approval; GREEN and post-commit tracer each pass 16 cases. Task 2 honestly records already-passing test-only expansion, with no fabricated failure or extra source change.
+- ROADMAP accepted 2/3; its dotted row and Wave 2 readiness are reconciled. STATE advanced once from plan 2 to 3, recorded one metric and two decisions; totals remain 58/60 phases and now 320/321 plans, with the unscoped percentage left unset. Only the SDK-owned state.json timestamp delta is restored after comparison to the pretracking snapshot. Original user dirt and unrelated files remain intact. No install, phase completion, push, PR, merge or issue closure occurred.
 
 ### Phase 06.53 plan 01 — 2026-11-29
 
@@ -2193,6 +2200,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.52 P02 | 6 min | 2 tasks | 1 files |
 | Phase 06.52 P03 | 23 min | 3 tasks | 10 files |
 | Phase 06.53 P01 | 6min | 3 tasks | 2 files |
+| Phase 06.53 P02 | 4min | 2 tasks | 2 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2615,6 +2623,8 @@ Recent decisions affecting current work:
 - [Phase 06.52]: Use the 20397-case final source receipt and its 884 input hashes for subsequent phase gates; keep failed-run and correction evidence separate.
 - [Phase 06.53]: Normalize only the declared parent model; preserve the supplied instance and declared-child predicate.
 - [Phase 06.53]: Configured proxy-specific content types retain their representation-dependent grant lookup.
+- [Phase 06.53]: Require identity among the target's own ViewSet registry values, independently of cv_key.
+- [Phase 06.53]: Task 2 is passing test-only expansion; preserve real routing/evaluation without inventing a RED or production change.
 
 ### Pending Todos
 
@@ -2724,6 +2734,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-29T13:40:13.466Z
-Stopped at: Completed 06.53-01-PLAN.md
+Last session: 2026-11-29T13:48:54.891Z
+Stopped at: Completed 06.53-02-PLAN.md
 Resume file: None

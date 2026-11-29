@@ -100,9 +100,13 @@ class TestBreadcrumbPrefixSetting:
 @pytest.fixture
 def breadcrumb_actor(db):
     """Explicit reader; warm model grants outside the ancestor-row query assertions."""
+    from tests.test1.app.views import cv_book_bc, cv_publisher_bc
+
     user = User.objects.create_user(username="breadcrumb-builder")
     user.user_permissions.add(*Permission.objects.filter(codename__in=("view_publisher", "view_book", "view_booknote")))
     user.get_all_permissions()
+    # Permission vocabulary reads are separate from the two scoped label reads.
+    assert cv_publisher_bc.permissions["view"] and cv_book_bc.permissions["view"]
     return user
 
 

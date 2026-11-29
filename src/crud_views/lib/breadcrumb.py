@@ -16,8 +16,10 @@ from django.urls import reverse
 from django.utils.safestring import SafeData
 from pydantic import BaseModel, field_validator, model_validator
 
+from crud_views.lib.ancestors import _resolved_ancestor
 from crud_views.lib.check import Check, CheckTemplate
 from crud_views.lib.exceptions import CrudViewError, cv_raise
+from crud_views.lib.link_access import _LINK_ALLOWED, _link_access
 from crud_views.lib.settings import crud_views_settings
 
 
@@ -148,6 +150,22 @@ class CrudViewBreadcrumbMixin:
 
     # -- trail building ---------------------------------------------------
 
+    def _cv_breadcrumb_item(self, item, viewset, key, obj, ancestors) -> BreadcrumbItem:
+        """Keep a generated URL only when its exact registered destination allows it."""
+        target = viewset.get_view_class(key)
+        if (
+            _link_access(
+                target,
+                self.request.user,
+                obj,
+                ancestors,
+                rendering_view=self if target.cv_viewset is self.cv_viewset else None,
+            )
+            == _LINK_ALLOWED
+        ):
+            return item
+        return BreadcrumbItem(title=item.title)
+
     def cv_breadcrumb(self) -> Breadcrumb:
         """Cached accessor; the trail is built at most once per view instance/request."""
         if not hasattr(self, "_cv_breadcrumb_cache"):
@@ -158,6 +176,7 @@ class CrudViewBreadcrumbMixin:
         obj = getattr(self, "object", None)
         context = self.cv_get_view_context(object=obj)
         viewset = self.cv_viewset
+        ancestor_objects = self._cv_breadcrumb_ancestor_objects()
         items: list[BreadcrumbItem] = []
 
         # 1. own-view segment, innermost first (reversed at the end)
@@ -197,20 +216,16 @@ class CrudViewBreadcrumbMixin:
                 )
             )
 
-        # 2. ancestor segments (Task 4)
-        items.extend(self._cv_breadcrumb_ancestors(context))
+        # 2. ancestor segments
+        items.extend(self._cv_breadcrumb_ancestors(context, ancestor_objects))
 
         items.reverse()
         return Breadcrumb(items=tuple(self.cv_breadcrumb_prefix()) + tuple(items))
 
-    def _cv_breadcrumb_ancestors(self, context) -> list[BreadcrumbItem]:
-        """
-        Items for the ancestor chain, innermost ancestor first (caller reverses).
-        Costs one scoped query per ancestor level; results are part of the per-request
-        breadcrumb cache (cv_breadcrumb).
-        """
+    def _cv_breadcrumb_ancestor_objects(self):
+        """Gather label objects nearest first, reusing the guard or the scoped label lookup."""
         viewset = self.cv_viewset
-        items: list[BreadcrumbItem] = []
+        objects = []
 
         parents = []
         parent = viewset.parent
@@ -218,7 +233,7 @@ class CrudViewBreadcrumbMixin:
             parents.append(parent)
             parent = parent.viewset.parent
         if not parents:
-            return items
+            return objects
 
         # URL kwarg names of the ancestor chain, outermost first
         arg_names = viewset.get_parent_url_args()
@@ -240,24 +255,40 @@ class CrudViewBreadcrumbMixin:
             # scoped fetch: parent.viewset.get_queryset(view) filters by the ancestor's
             # own parent pks from this view's url kwargs, so a tampered pk combination
             # 404s instead of leaking a foreign object's label
-            try:
-                ancestor = parent.viewset.get_queryset(view=self).get(pk=ancestor_pk)
-            except ObjectDoesNotExist as err:
-                raise Http404(f"breadcrumb ancestor {parent.viewset.name}={ancestor_pk!r} not found") from err
+            ancestor = _resolved_ancestor(self, parent.viewset.name)
+            if ancestor is None:
+                try:
+                    ancestor = parent.viewset.get_queryset(view=self).get(pk=ancestor_pk)
+                except ObjectDoesNotExist as err:
+                    raise Http404(f"breadcrumb ancestor {parent.viewset.name}={ancestor_pk!r} not found") from err
 
             # chain_values is derived element-wise from chain_names (see arg_values above),
             # so both slices are equal-length by construction; strict=True asserts that.
             grand_kwargs = dict(zip(chain_names[:-1], chain_values[:-1], strict=True))
+            objects.append((parent, ancestor, grand_kwargs))
+        return objects
+
+    def _cv_breadcrumb_ancestors(self, context, ancestor_objects) -> list[BreadcrumbItem]:
+        """Items for the gathered ancestor chain, innermost first (caller reverses)."""
+        items: list[BreadcrumbItem] = []
+        for index, (parent, ancestor, grand_kwargs) in enumerate(ancestor_objects):
+            known = tuple(obj for _, obj, _ in ancestor_objects[index + 1 :])
 
             # ancestor object item, linked to its detail view when registered
             if parent.viewset.is_view_registered(self.cv_breadcrumb_key_object):
                 item_kwargs = dict(grand_kwargs)
-                item_kwargs[parent.viewset.pk_name] = ancestor_pk
+                item_kwargs[parent.viewset.pk_name] = self.kwargs[parent.get_pk_name()]
                 items.append(
-                    BreadcrumbItem(
-                        title=self.cv_breadcrumb_object_label(ancestor),
-                        url_name=parent.viewset.get_router_name(self.cv_breadcrumb_key_object),
-                        kwargs=item_kwargs,
+                    self._cv_breadcrumb_item(
+                        BreadcrumbItem(
+                            title=self.cv_breadcrumb_object_label(ancestor),
+                            url_name=parent.viewset.get_router_name(self.cv_breadcrumb_key_object),
+                            kwargs=item_kwargs,
+                        ),
+                        parent.viewset,
+                        self.cv_breadcrumb_key_object,
+                        ancestor,
+                        known,
                     )
                 )
             else:

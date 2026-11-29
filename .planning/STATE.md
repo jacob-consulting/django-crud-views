@@ -1,24 +1,24 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 7
-current_phase_name: Theme-surface stability policy
+current_phase: "06.53"
+current_phase_name: Fix Guardian create parent resolution for proxies and reject unregistered link targets
 current_plan: Not started
 status: planning
-stopped_at: Phase 06.52 complete, ready to plan Phase 7
-last_updated: "2026-11-26T15:34:14.038Z"
-last_activity: 2026-11-26
-last_activity_desc: "Phase 06.52 shipped as PR #416"
-state_head: 8cacc8ac66ce7631c5da24812fe305eb2a65b166
+stopped_at: Phase 06.53 context gathered; ready to plan
+last_updated: "2026-11-29T11:19:09.916Z"
+last_activity: 2026-11-29
+last_activity_desc: "Captured approved issue #418 handover in Phase 06.53 context"
+state_head: ea0ee92c307d31d2f327d2a61120d2cc355bb4a0
 progress:
-  total_phases: 59
+  total_phases: 60
   completed_phases: 58
   total_plans: 318
   completed_plans: 318
 milestone_name: milestone
 ---
 
-Total Phases: 59
+Total Phases: 60
 Completed Phases: 58
 
 # Project State
@@ -28,17 +28,17 @@ Completed Phases: 58
 See: .planning/PROJECT.md (updated 2026-11-26)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 7 — Theme-surface stability policy; stage 3c verified complete
+**Current focus:** Phase 06.53 — Guardian parent resolution and registered link targets (#418); context gathered, ready to plan
 
 ## Current Position
 
-Phase: 7 — Theme-surface stability policy
+Phase: 06.53 — Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)
 Current Plan: Not started
 Total Plans in Phase: TBD
 Status: Ready to plan
-Last activity: 2026-11-26 -- Phase 06.52 shipped as PR #416
+Last activity: 2026-11-29 -- Captured approved issue #418 handover in Phase 06.53 context
 
-Next: $gsd-discuss-phase 7 — review the settled public/theme contracts before the 1.0 freeze. Phase 06.52 is complete; its implementation branch targets feature/link-access-check-design. Issues close only when that feature branch merges to main.
+Next: $gsd-plan-phase 06.53 — read 06.53-CONTEXT.md and 06.53-ISSUE-418.md; PR target feature/link-access-check-design. Land both fixes before merging the feature branch to main and before Phase 7.
 
 ### Phase 06.52 completion — 2026-11-26
 
@@ -2696,6 +2696,7 @@ None yet.
 - Phase 06.50 inserted after Phase 06.49: Move remaining link consumers to the shared link check - stage 3a (#412); approved D-39–D-44 and D-52, baseline e444bbfc and PR target feature/link-access-check-design. Before stage 3b (#413), stage 3c (#414) and the 1.0.0 freeze. (URGENT)
 - Phase 06.51 inserted after Phase 06.50: Remove retained Guardian link exceptions - stage 3b (#413); approved D-45–D-52 with D-40–D-42 and D-55 preserved, concept at 55dce6f6. Before stage 3c (#414) and the 1.0 freeze; PR target feature/link-access-check-design. (URGENT)
 - Phase 06.52 inserted after Phase 06.51: Publish check_link_access as the documented way to decide a link - stage 3c (#414); approved D-53/D-54, baseline 1d538046 after merged PR #415. Before Phase 7 and the 1.0 freeze; PR target feature/link-access-check-design. (URGENT)
+- Phase 06.53 inserted after Phase 06.52: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418); settled issue handover, reviewed baseline 8abd1e8b, PR target feature/link-access-check-design. Land before the feature branch merges to main and before Phase 7. (URGENT)
 
 ## Deferred Items
 
@@ -2705,6 +2706,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-26T14:46:28.058269+00:00
-Stopped at: Phase 06.52 complete, ready to plan Phase 7
-Resume file: None
+Last session: 2026-11-29T11:18:52.895Z
+Stopped at: Phase 06.53 context gathered; ready to plan
+Resume file: .planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-CONTEXT.md

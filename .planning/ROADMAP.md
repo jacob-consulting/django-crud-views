@@ -2559,10 +2559,12 @@ Plans:
 **Documentation:** Update the Guardian and public link-access references, put the overlap example and `folder.parent` migration advice beside the existing pre-1.0 link-hook guidance, and record both corrections in the unreleased changelog. Any new Breaking entry must also update `docs/migrating-1.0.md`.
 **Acceptance:** Carry all six issue criteria into planning: real stock Guardian concrete/proxy parent parity with provider `none` through both public function and default hook; uncached self-referential parent identity and zero Folder SELECTs, including an override delegating to `super()`; single-FK fallback and existing parent/denial cases; registered base/subclass/custom-key acceptance, unregistered inherited subclass rejection before permission/state hooks, and preserved list-to-card alias; reference/migration/changelog updates; affected public-link, Guardian parent/create and consumer tests followed by the full suite with multiple pytest workers, preserving request-authorization and query-count regressions.
 **Out of scope:** The separate receipt line-ending test and stage 4 breadcrumbs. Product and compatibility decisions are settled in the issue.
-**Plans:** 0 plans
+**Plans:** 3 plans
 
 Plans:
-- [ ] TBD (run $gsd-plan-phase 06.53 to break down)
+- [ ] 06.53-01-PLAN.md — Guardian supplied-parent normalization, cold self-FK identity and preserved fallback/denials (wave 1)
+- [ ] 06.53-02-PLAN.md — Exact registered public target identity, accepted subclasses/custom keys and card alias (wave 1)
+- [ ] 06.53-03-PLAN.md — Reference/migration/changelog corrections and final affected, authorization/cost and full multicore gates (wave 2)
 
 ### Phase 7: Theme-surface stability policy
 

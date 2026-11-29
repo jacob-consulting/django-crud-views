@@ -1,0 +1,16 @@
+{
+  "tests/test1/test_breadcrumb.py": {
+    "original_tests": 56,
+    "preserved_assertions": 79
+  },
+  "tests/test1/test_viewset_verbose_name_render.py": {
+    "original_tests": 8,
+    "preserved_assertions": 34
+  },
+  "explicit_user_callers": 25,
+  "production_files": [
+    "src/crud_views/lib/breadcrumb.py"
+  ],
+  "goldens": "unchanged",
+  "status": "passed"
+}

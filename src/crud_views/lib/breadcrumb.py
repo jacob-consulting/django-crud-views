@@ -177,6 +177,7 @@ class CrudViewBreadcrumbMixin:
         context = self.cv_get_view_context(object=obj)
         viewset = self.cv_viewset
         ancestor_objects = self._cv_breadcrumb_ancestor_objects()
+        known = tuple(ancestor for _, ancestor, _ in ancestor_objects)
         items: list[BreadcrumbItem] = []
 
         # 1. own-view segment, innermost first (reversed at the end)
@@ -189,7 +190,15 @@ class CrudViewBreadcrumbMixin:
                     BreadcrumbItem(title=self.cv_get_breadcrumb_label(context=context), url_name=name, kwargs=kwargs)
                 )
                 name, _, kwargs = self.cv_get_router_and_args(self.cv_breadcrumb_key_object, obj=obj)
-                items.append(BreadcrumbItem(title=self.cv_breadcrumb_object_label(obj), url_name=name, kwargs=kwargs))
+                items.append(
+                    self._cv_breadcrumb_item(
+                        BreadcrumbItem(title=self.cv_breadcrumb_object_label(obj), url_name=name, kwargs=kwargs),
+                        viewset,
+                        self.cv_breadcrumb_key_object,
+                        obj,
+                        known,
+                    )
+                )
             elif has_detail:
                 # this IS the detail view: object item only
                 name, _, kwargs = self.cv_get_router_and_args(self.cv_breadcrumb_key_object, obj=obj)
@@ -210,11 +219,11 @@ class CrudViewBreadcrumbMixin:
         container_key = self.cv_breadcrumb_container_key(viewset)
         if container_key is not None:
             name, _, kwargs = self.cv_get_router_and_args(container_key, obj=obj)
-            items.append(
-                BreadcrumbItem(
-                    title=self._cv_breadcrumb_container_label(viewset, context), url_name=name, kwargs=kwargs
-                )
+            item = BreadcrumbItem(
+                title=self._cv_breadcrumb_container_label(viewset, context), url_name=name, kwargs=kwargs
             )
+            # The first generated item is the current page. Keep its URL without checking it.
+            items.append(self._cv_breadcrumb_item(item, viewset, container_key, None, known) if items else item)
 
         # 2. ancestor segments
         items.extend(self._cv_breadcrumb_ancestors(context, ancestor_objects))
@@ -298,10 +307,16 @@ class CrudViewBreadcrumbMixin:
             container_key = self.cv_breadcrumb_container_key(parent.viewset)
             if container_key is not None:
                 items.append(
-                    BreadcrumbItem(
-                        title=self._cv_breadcrumb_container_label(parent.viewset, context),
-                        url_name=parent.viewset.get_router_name(container_key),
-                        kwargs=grand_kwargs,
+                    self._cv_breadcrumb_item(
+                        BreadcrumbItem(
+                            title=self._cv_breadcrumb_container_label(parent.viewset, context),
+                            url_name=parent.viewset.get_router_name(container_key),
+                            kwargs=grand_kwargs,
+                        ),
+                        parent.viewset,
+                        container_key,
+                        None,
+                        known,
                     )
                 )
         return items

@@ -1,0 +1,12 @@
+{
+  "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_breadcrumb_access.py::test_guarded_ancestor_destination_tracer -q --junitxml=.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/01/task1-postcommit-tracer.xml",
+  "exitCode": 0,
+  "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"0\" skipped=\"0\" tests=\"1\" time=\"0.461\" timestamp=\"2026-11-29T20:16:24.621018+00:00\" hostname=\"weaver-dev\"><testcase classname=\"tests.test1.test_breadcrumb_access\" name=\"test_guarded_ancestor_destination_tracer\" time=\"0.359\" /></testsuite></testsuites>",
+  "targetTest": "test_guarded_ancestor_destination_tracer",
+  "targetFile": "tests/test1/test_breadcrumb_access.py",
+  "expected": "Post-commit tracer gate",
+  "actual": "1 passed in 0.47s",
+  "reportPath": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/01/task1-postcommit-tracer.xml",
+  "runStartedAt": "2026-11-29T20:16:24.056101+00:00",
+  "reportModifiedAt": "2026-11-29T20:16:25.080567+00:00"
+}

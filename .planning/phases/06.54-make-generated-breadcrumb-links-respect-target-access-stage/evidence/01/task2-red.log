@@ -1,0 +1,1025 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFF.FFF...FF.....FFFFF                                               [100%]
+=================================== FAILURES ===================================
+_________________ test_prefixes_are_project_owned[args-method] _________________
+[gw5] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x724f09dff500>
+source = 'method', arguments = 'args'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("source", ["setting", "method"])
+    @pytest.mark.parametrize("arguments", ["args", "kwargs"])
+    def test_prefixes_are_project_owned(breadcrumb_world, monkeypatch, source, arguments):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            state = Mock(return_value=False)
+            monkeypatch.setattr(ns.NoteDetail, "cv_action_enabled", state)
+            route_kwargs = note_kwargs(ns, world)
+            prefix = BreadcrumbItem(
+                title="Project detail",
+                url_name=ns.note.get_router_name("detail"),
+                **{
+                    arguments: (world.pub.pk, world.book.pk, world.note.pk) if arguments == "args" else route_kwargs,
+                },
+            )
+            original = prefix.model_dump()
+            if source == "setting":
+                monkeypatch.setattr(crud_views_settings, "breadcrumb_prefix", [original])
+            else:
+                monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_prefix", lambda self: [prefix])
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **route_kwargs)
+            trail = view.cv_breadcrumb()
+            assert trail.items[0].model_dump() == original
+            assert prefix.model_dump() == original
+            assert trail.items[6].title == "First note"
+>           assert trail.items[6].url_name is None
+E           AssertionError: assert 'bcaccessnotee0c90e67-detail' is None
+E            +  where 'bcaccessnotee0c90e67-detail' = BreadcrumbItem(title='First note', url_name='bcaccessnotee0c90e67-detail', args=(), kwargs={'pk': 1, 'bcaccessbooke0c90e67_pk': 1, 'bcaccesspube0c90e67_pk': 1}).url_name
+
+tests/test1/test_breadcrumb_access.py:280: AssertionError
+_______ test_generated_denials_strip_url[permission-container-ancestor] ________
+[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c56c4147590>
+location = 'ancestor', shape = 'container', denial = 'permission'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("location", ["current", "ancestor"])
+    @pytest.mark.parametrize("shape", ["object", "container"])
+    @pytest.mark.parametrize("denial", ["permission", "state"])
+    def test_generated_denials_strip_url(breadcrumb_world, monkeypatch, location, shape, denial):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            target_vs = ns.note if location == "current" else ns.book
+            target_key = "detail" if shape == "object" else "list"
+            target = target_vs.get_view_class(target_key)
+            if denial == "permission":
+                # Real inherited permission hook; this actor has only view grants.
+                monkeypatch.setattr(target, "cv_permission", "delete")
+            else:
+                monkeypatch.setattr(target, "cv_action_enabled", lambda user, obj: False)
+            destinations = [ns.NoteDetail, ns.NoteList, ns.BookDetail, ns.BookList, ns.PublisherDetail, ns.PublisherList]
+            own_spies, state_spies = {}, {}
+            for destination in destinations:
+                own_spies[destination] = Mock(wraps=destination.cv_has_access)
+                state_spies[destination] = Mock(wraps=destination.cv_action_enabled)
+                monkeypatch.setattr(destination, "cv_has_access", own_spies[destination])
+                monkeypatch.setattr(destination, "cv_action_enabled", state_spies[destination])
+            labels = []
+    
+            def label(view, obj):
+                labels.append(obj)
+                return str(obj)
+    
+            monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_object_label", label)
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            reverse_spy = Mock(wraps=breadcrumb_module.reverse)
+            monkeypatch.setattr(breadcrumb_module, "reverse", reverse_spy)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+            trail = view.cv_breadcrumb()
+            reverse_spy.assert_not_called()  # Allowed URLs continue to reverse late.
+            assert [item.title for item in trail.items] == [
+                "Publishers",
+                "Penguin",
+                "Books",
+                world.book.title,
+                "Book notes",
+                "First note",
+                "Edit",
+            ]
+            index = {
+                ("current", "object"): 5,
+                ("current", "container"): 4,
+                ("ancestor", "object"): 3,
+                ("ancestor", "container"): 2,
+            }[location, shape]
+            item = trail.items[index]
+>           assert item.url_name is None
+E           AssertionError: assert 'bcaccessbook7fcf0dc8-list' is None
+E            +  where 'bcaccessbook7fcf0dc8-list' = BreadcrumbItem(title='Books', url_name='bcaccessbook7fcf0dc8-list', args=(), kwargs={'bcaccesspub7fcf0dc8_pk': 1}).url_name
+
+tests/test1/test_breadcrumb_access.py:215: AssertionError
+__________ test_generated_denials_strip_url[state-container-ancestor] __________
+[gw4] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75a28539c950>
+location = 'ancestor', shape = 'container', denial = 'state'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("location", ["current", "ancestor"])
+    @pytest.mark.parametrize("shape", ["object", "container"])
+    @pytest.mark.parametrize("denial", ["permission", "state"])
+    def test_generated_denials_strip_url(breadcrumb_world, monkeypatch, location, shape, denial):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            target_vs = ns.note if location == "current" else ns.book
+            target_key = "detail" if shape == "object" else "list"
+            target = target_vs.get_view_class(target_key)
+            if denial == "permission":
+                # Real inherited permission hook; this actor has only view grants.
+                monkeypatch.setattr(target, "cv_permission", "delete")
+            else:
+                monkeypatch.setattr(target, "cv_action_enabled", lambda user, obj: False)
+            destinations = [ns.NoteDetail, ns.NoteList, ns.BookDetail, ns.BookList, ns.PublisherDetail, ns.PublisherList]
+            own_spies, state_spies = {}, {}
+            for destination in destinations:
+                own_spies[destination] = Mock(wraps=destination.cv_has_access)
+                state_spies[destination] = Mock(wraps=destination.cv_action_enabled)
+                monkeypatch.setattr(destination, "cv_has_access", own_spies[destination])
+                monkeypatch.setattr(destination, "cv_action_enabled", state_spies[destination])
+            labels = []
+    
+            def label(view, obj):
+                labels.append(obj)
+                return str(obj)
+    
+            monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_object_label", label)
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            reverse_spy = Mock(wraps=breadcrumb_module.reverse)
+            monkeypatch.setattr(breadcrumb_module, "reverse", reverse_spy)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+            trail = view.cv_breadcrumb()
+            reverse_spy.assert_not_called()  # Allowed URLs continue to reverse late.
+            assert [item.title for item in trail.items] == [
+                "Publishers",
+                "Penguin",
+                "Books",
+                world.book.title,
+                "Book notes",
+                "First note",
+                "Edit",
+            ]
+            index = {
+                ("current", "object"): 5,
+                ("current", "container"): 4,
+                ("ancestor", "object"): 3,
+                ("ancestor", "container"): 2,
+            }[location, shape]
+            item = trail.items[index]
+>           assert item.url_name is None
+E           AssertionError: assert 'bcaccessbook680981bd-list' is None
+E            +  where 'bcaccessbook680981bd-list' = BreadcrumbItem(title='Books', url_name='bcaccessbook680981bd-list', args=(), kwargs={'bcaccesspub680981bd_pk': 1}).url_name
+
+tests/test1/test_breadcrumb_access.py:215: AssertionError
+_______________ test_prefixes_are_project_owned[kwargs-setting] ________________
+[gw5] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x724f09c6f710>
+source = 'setting', arguments = 'kwargs'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("source", ["setting", "method"])
+    @pytest.mark.parametrize("arguments", ["args", "kwargs"])
+    def test_prefixes_are_project_owned(breadcrumb_world, monkeypatch, source, arguments):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            state = Mock(return_value=False)
+            monkeypatch.setattr(ns.NoteDetail, "cv_action_enabled", state)
+            route_kwargs = note_kwargs(ns, world)
+            prefix = BreadcrumbItem(
+                title="Project detail",
+                url_name=ns.note.get_router_name("detail"),
+                **{
+                    arguments: (world.pub.pk, world.book.pk, world.note.pk) if arguments == "args" else route_kwargs,
+                },
+            )
+            original = prefix.model_dump()
+            if source == "setting":
+                monkeypatch.setattr(crud_views_settings, "breadcrumb_prefix", [original])
+            else:
+                monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_prefix", lambda self: [prefix])
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **route_kwargs)
+            trail = view.cv_breadcrumb()
+            assert trail.items[0].model_dump() == original
+            assert prefix.model_dump() == original
+            assert trail.items[6].title == "First note"
+>           assert trail.items[6].url_name is None
+E           AssertionError: assert 'bcaccessnoteb0f3603c-detail' is None
+E            +  where 'bcaccessnoteb0f3603c-detail' = BreadcrumbItem(title='First note', url_name='bcaccessnoteb0f3603c-detail', args=(), kwargs={'pk': 1, 'bcaccessbookb0f3603c_pk': 1, 'bcaccesspubb0f3603c_pk': 1}).url_name
+
+tests/test1/test_breadcrumb_access.py:280: AssertionError
+____________ test_generated_denials_strip_url[state-object-current] ____________
+[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c56c41af290>
+location = 'current', shape = 'object', denial = 'state'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("location", ["current", "ancestor"])
+    @pytest.mark.parametrize("shape", ["object", "container"])
+    @pytest.mark.parametrize("denial", ["permission", "state"])
+    def test_generated_denials_strip_url(breadcrumb_world, monkeypatch, location, shape, denial):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            target_vs = ns.note if location == "current" else ns.book
+            target_key = "detail" if shape == "object" else "list"
+            target = target_vs.get_view_class(target_key)
+            if denial == "permission":
+                # Real inherited permission hook; this actor has only view grants.
+                monkeypatch.setattr(target, "cv_permission", "delete")
+            else:
+                monkeypatch.setattr(target, "cv_action_enabled", lambda user, obj: False)
+            destinations = [ns.NoteDetail, ns.NoteList, ns.BookDetail, ns.BookList, ns.PublisherDetail, ns.PublisherList]
+            own_spies, state_spies = {}, {}
+            for destination in destinations:
+                own_spies[destination] = Mock(wraps=destination.cv_has_access)
+                state_spies[destination] = Mock(wraps=destination.cv_action_enabled)
+                monkeypatch.setattr(destination, "cv_has_access", own_spies[destination])
+                monkeypatch.setattr(destination, "cv_action_enabled", state_spies[destination])
+            labels = []
+    
+            def label(view, obj):
+                labels.append(obj)
+                return str(obj)
+    
+            monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_object_label", label)
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            reverse_spy = Mock(wraps=breadcrumb_module.reverse)
+            monkeypatch.setattr(breadcrumb_module, "reverse", reverse_spy)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+            trail = view.cv_breadcrumb()
+            reverse_spy.assert_not_called()  # Allowed URLs continue to reverse late.
+            assert [item.title for item in trail.items] == [
+                "Publishers",
+                "Penguin",
+                "Books",
+                world.book.title,
+                "Book notes",
+                "First note",
+                "Edit",
+            ]
+            index = {
+                ("current", "object"): 5,
+                ("current", "container"): 4,
+                ("ancestor", "object"): 3,
+                ("ancestor", "container"): 2,
+            }[location, shape]
+            item = trail.items[index]
+>           assert item.url_name is None
+E           AssertionError: assert 'bcaccessnotec80639a8-detail' is None
+E            +  where 'bcaccessnotec80639a8-detail' = BreadcrumbItem(title='First note', url_name='bcaccessnotec80639a8-detail', args=(), kwargs={'pk': 1, 'bcaccessbookc80639a8_pk': 1, 'bcaccesspubc80639a8_pk': 1}).url_name
+
+tests/test1/test_breadcrumb_access.py:215: AssertionError
+________________ test_prefixes_are_project_owned[args-setting] _________________
+[gw4] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75a285167c20>
+source = 'setting', arguments = 'args'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("source", ["setting", "method"])
+    @pytest.mark.parametrize("arguments", ["args", "kwargs"])
+    def test_prefixes_are_project_owned(breadcrumb_world, monkeypatch, source, arguments):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            state = Mock(return_value=False)
+            monkeypatch.setattr(ns.NoteDetail, "cv_action_enabled", state)
+            route_kwargs = note_kwargs(ns, world)
+            prefix = BreadcrumbItem(
+                title="Project detail",
+                url_name=ns.note.get_router_name("detail"),
+                **{
+                    arguments: (world.pub.pk, world.book.pk, world.note.pk) if arguments == "args" else route_kwargs,
+                },
+            )
+            original = prefix.model_dump()
+            if source == "setting":
+                monkeypatch.setattr(crud_views_settings, "breadcrumb_prefix", [original])
+            else:
+                monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_prefix", lambda self: [prefix])
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **route_kwargs)
+            trail = view.cv_breadcrumb()
+            assert trail.items[0].model_dump() == original
+            assert prefix.model_dump() == original
+            assert trail.items[6].title == "First note"
+>           assert trail.items[6].url_name is None
+E           AssertionError: assert 'bcaccessnote6a15706c-detail' is None
+E            +  where 'bcaccessnote6a15706c-detail' = BreadcrumbItem(title='First note', url_name='bcaccessnote6a15706c-detail', args=(), kwargs={'pk': 1, 'bcaccessbook6a15706c_pk': 1, 'bcaccesspub6a15706c_pk': 1}).url_name
+
+tests/test1/test_breadcrumb_access.py:280: AssertionError
+________________ test_prefixes_are_project_owned[kwargs-method] ________________
+[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c56c41c43e0>
+source = 'method', arguments = 'kwargs'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("source", ["setting", "method"])
+    @pytest.mark.parametrize("arguments", ["args", "kwargs"])
+    def test_prefixes_are_project_owned(breadcrumb_world, monkeypatch, source, arguments):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            state = Mock(return_value=False)
+            monkeypatch.setattr(ns.NoteDetail, "cv_action_enabled", state)
+            route_kwargs = note_kwargs(ns, world)
+            prefix = BreadcrumbItem(
+                title="Project detail",
+                url_name=ns.note.get_router_name("detail"),
+                **{
+                    arguments: (world.pub.pk, world.book.pk, world.note.pk) if arguments == "args" else route_kwargs,
+                },
+            )
+            original = prefix.model_dump()
+            if source == "setting":
+                monkeypatch.setattr(crud_views_settings, "breadcrumb_prefix", [original])
+            else:
+                monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_prefix", lambda self: [prefix])
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **route_kwargs)
+            trail = view.cv_breadcrumb()
+            assert trail.items[0].model_dump() == original
+            assert prefix.model_dump() == original
+            assert trail.items[6].title == "First note"
+>           assert trail.items[6].url_name is None
+E           AssertionError: assert 'bcaccessnoteca837a79-detail' is None
+E            +  where 'bcaccessnoteca837a79-detail' = BreadcrumbItem(title='First note', url_name='bcaccessnoteca837a79-detail', args=(), kwargs={'pk': 1, 'bcaccessbookca837a79_pk': 1, 'bcaccesspubca837a79_pk': 1}).url_name
+
+tests/test1/test_breadcrumb_access.py:280: AssertionError
+_________ test_generated_denials_strip_url[permission-object-ancestor] _________
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73285c227c50>
+location = 'ancestor', shape = 'object', denial = 'permission'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("location", ["current", "ancestor"])
+    @pytest.mark.parametrize("shape", ["object", "container"])
+    @pytest.mark.parametrize("denial", ["permission", "state"])
+    def test_generated_denials_strip_url(breadcrumb_world, monkeypatch, location, shape, denial):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            target_vs = ns.note if location == "current" else ns.book
+            target_key = "detail" if shape == "object" else "list"
+            target = target_vs.get_view_class(target_key)
+            if denial == "permission":
+                # Real inherited permission hook; this actor has only view grants.
+                monkeypatch.setattr(target, "cv_permission", "delete")
+            else:
+                monkeypatch.setattr(target, "cv_action_enabled", lambda user, obj: False)
+            destinations = [ns.NoteDetail, ns.NoteList, ns.BookDetail, ns.BookList, ns.PublisherDetail, ns.PublisherList]
+            own_spies, state_spies = {}, {}
+            for destination in destinations:
+                own_spies[destination] = Mock(wraps=destination.cv_has_access)
+                state_spies[destination] = Mock(wraps=destination.cv_action_enabled)
+                monkeypatch.setattr(destination, "cv_has_access", own_spies[destination])
+                monkeypatch.setattr(destination, "cv_action_enabled", state_spies[destination])
+            labels = []
+    
+            def label(view, obj):
+                labels.append(obj)
+                return str(obj)
+    
+            monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_object_label", label)
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            reverse_spy = Mock(wraps=breadcrumb_module.reverse)
+            monkeypatch.setattr(breadcrumb_module, "reverse", reverse_spy)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+            trail = view.cv_breadcrumb()
+            reverse_spy.assert_not_called()  # Allowed URLs continue to reverse late.
+            assert [item.title for item in trail.items] == [
+                "Publishers",
+                "Penguin",
+                "Books",
+                world.book.title,
+                "Book notes",
+                "First note",
+                "Edit",
+            ]
+            index = {
+                ("current", "object"): 5,
+                ("current", "container"): 4,
+                ("ancestor", "object"): 3,
+                ("ancestor", "container"): 2,
+            }[location, shape]
+            item = trail.items[index]
+            assert item.url_name is None
+            assert item.args == () and item.kwargs == {}
+            resolved = trail.resolve_items()
+            assert resolved[index] == {"title": item.title, "url": None}
+            assert all(row["url"] for i, row in enumerate(resolved) if i != index)
+            assert all(other.url_name for i, other in enumerate(trail.items) if i != index)
+            own_spies[target].assert_called_once()
+            if denial == "permission":
+                state_spies[target].assert_not_called()
+            else:
+                state_spies[target].assert_called_once()
+            book = next(obj for obj in labels if isinstance(obj, Book))
+            pub = next(obj for obj in labels if isinstance(obj, Publisher))
+>           assert len(check.call_args_list) == 6
+E           AssertionError: assert 2 == 6
+E            +  where 2 = len([call(<class 'tests.test1.test_breadcrumb_access.nested_breadcrumb_routes.<locals>.BookDetail'>, <User: breadcrumb-rea...readcrumb_routes.<locals>.PublisherDetail'>, <User: breadcrumb-reader>, <Publisher: Penguin>, (), rendering_view=None)])
+E            +    where [call(<class 'tests.test1.test_breadcrumb_access.nested_breadcrumb_routes.<locals>.BookDetail'>, <User: breadcrumb-rea...readcrumb_routes.<locals>.PublisherDetail'>, <User: breadcrumb-reader>, <Publisher: Penguin>, (), rendering_view=None)] = <Mock id='126617184356928'>.call_args_list
+
+tests/test1/test_breadcrumb_access.py:228: AssertionError
+___________ test_generated_denials_strip_url[state-object-ancestor] ____________
+[gw3] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70acc86373e0>
+location = 'ancestor', shape = 'object', denial = 'state'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("location", ["current", "ancestor"])
+    @pytest.mark.parametrize("shape", ["object", "container"])
+    @pytest.mark.parametrize("denial", ["permission", "state"])
+    def test_generated_denials_strip_url(breadcrumb_world, monkeypatch, location, shape, denial):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            target_vs = ns.note if location == "current" else ns.book
+            target_key = "detail" if shape == "object" else "list"
+            target = target_vs.get_view_class(target_key)
+            if denial == "permission":
+                # Real inherited permission hook; this actor has only view grants.
+                monkeypatch.setattr(target, "cv_permission", "delete")
+            else:
+                monkeypatch.setattr(target, "cv_action_enabled", lambda user, obj: False)
+            destinations = [ns.NoteDetail, ns.NoteList, ns.BookDetail, ns.BookList, ns.PublisherDetail, ns.PublisherList]
+            own_spies, state_spies = {}, {}
+            for destination in destinations:
+                own_spies[destination] = Mock(wraps=destination.cv_has_access)
+                state_spies[destination] = Mock(wraps=destination.cv_action_enabled)
+                monkeypatch.setattr(destination, "cv_has_access", own_spies[destination])
+                monkeypatch.setattr(destination, "cv_action_enabled", state_spies[destination])
+            labels = []
+    
+            def label(view, obj):
+                labels.append(obj)
+                return str(obj)
+    
+            monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_object_label", label)
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            reverse_spy = Mock(wraps=breadcrumb_module.reverse)
+            monkeypatch.setattr(breadcrumb_module, "reverse", reverse_spy)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+            trail = view.cv_breadcrumb()
+            reverse_spy.assert_not_called()  # Allowed URLs continue to reverse late.
+            assert [item.title for item in trail.items] == [
+                "Publishers",
+                "Penguin",
+                "Books",
+                world.book.title,
+                "Book notes",
+                "First note",
+                "Edit",
+            ]
+            index = {
+                ("current", "object"): 5,
+                ("current", "container"): 4,
+                ("ancestor", "object"): 3,
+                ("ancestor", "container"): 2,
+            }[location, shape]
+            item = trail.items[index]
+            assert item.url_name is None
+            assert item.args == () and item.kwargs == {}
+            resolved = trail.resolve_items()
+            assert resolved[index] == {"title": item.title, "url": None}
+            assert all(row["url"] for i, row in enumerate(resolved) if i != index)
+            assert all(other.url_name for i, other in enumerate(trail.items) if i != index)
+            own_spies[target].assert_called_once()
+            if denial == "permission":
+                state_spies[target].assert_not_called()
+            else:
+                state_spies[target].assert_called_once()
+            book = next(obj for obj in labels if isinstance(obj, Book))
+            pub = next(obj for obj in labels if isinstance(obj, Publisher))
+>           assert len(check.call_args_list) == 6
+E           AssertionError: assert 2 == 6
+E            +  where 2 = len([call(<class 'tests.test1.test_breadcrumb_access.nested_breadcrumb_routes.<locals>.BookDetail'>, <User: breadcrumb-rea...readcrumb_routes.<locals>.PublisherDetail'>, <User: breadcrumb-reader>, <Publisher: Penguin>, (), rendering_view=None)])
+E            +    where [call(<class 'tests.test1.test_breadcrumb_access.nested_breadcrumb_routes.<locals>.BookDetail'>, <User: breadcrumb-rea...readcrumb_routes.<locals>.PublisherDetail'>, <User: breadcrumb-reader>, <Publisher: Penguin>, (), rendering_view=None)] = <Mock id='123887412537744'>.call_args_list
+
+tests/test1/test_breadcrumb_access.py:228: AssertionError
+________ test_generated_denials_strip_url[permission-container-current] ________
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73285c227dd0>
+location = 'current', shape = 'container', denial = 'permission'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("location", ["current", "ancestor"])
+    @pytest.mark.parametrize("shape", ["object", "container"])
+    @pytest.mark.parametrize("denial", ["permission", "state"])
+    def test_generated_denials_strip_url(breadcrumb_world, monkeypatch, location, shape, denial):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            target_vs = ns.note if location == "current" else ns.book
+            target_key = "detail" if shape == "object" else "list"
+            target = target_vs.get_view_class(target_key)
+            if denial == "permission":
+                # Real inherited permission hook; this actor has only view grants.
+                monkeypatch.setattr(target, "cv_permission", "delete")
+            else:
+                monkeypatch.setattr(target, "cv_action_enabled", lambda user, obj: False)
+            destinations = [ns.NoteDetail, ns.NoteList, ns.BookDetail, ns.BookList, ns.PublisherDetail, ns.PublisherList]
+            own_spies, state_spies = {}, {}
+            for destination in destinations:
+                own_spies[destination] = Mock(wraps=destination.cv_has_access)
+                state_spies[destination] = Mock(wraps=destination.cv_action_enabled)
+                monkeypatch.setattr(destination, "cv_has_access", own_spies[destination])
+                monkeypatch.setattr(destination, "cv_action_enabled", state_spies[destination])
+            labels = []
+    
+            def label(view, obj):
+                labels.append(obj)
+                return str(obj)
+    
+            monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_object_label", label)
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            reverse_spy = Mock(wraps=breadcrumb_module.reverse)
+            monkeypatch.setattr(breadcrumb_module, "reverse", reverse_spy)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+            trail = view.cv_breadcrumb()
+            reverse_spy.assert_not_called()  # Allowed URLs continue to reverse late.
+            assert [item.title for item in trail.items] == [
+                "Publishers",
+                "Penguin",
+                "Books",
+                world.book.title,
+                "Book notes",
+                "First note",
+                "Edit",
+            ]
+            index = {
+                ("current", "object"): 5,
+                ("current", "container"): 4,
+                ("ancestor", "object"): 3,
+                ("ancestor", "container"): 2,
+            }[location, shape]
+            item = trail.items[index]
+>           assert item.url_name is None
+E           AssertionError: assert 'bcaccessnote88cd4a37-list' is None
+E            +  where 'bcaccessnote88cd4a37-list' = BreadcrumbItem(title='Book notes', url_name='bcaccessnote88cd4a37-list', args=(), kwargs={'bcaccessbook88cd4a37_pk': 1, 'bcaccesspub88cd4a37_pk': 1}).url_name
+
+tests/test1/test_breadcrumb_access.py:215: AssertionError
+__________ test_generated_denials_strip_url[state-container-current] ___________
+[gw3] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70acc88b8470>
+location = 'current', shape = 'container', denial = 'state'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("location", ["current", "ancestor"])
+    @pytest.mark.parametrize("shape", ["object", "container"])
+    @pytest.mark.parametrize("denial", ["permission", "state"])
+    def test_generated_denials_strip_url(breadcrumb_world, monkeypatch, location, shape, denial):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            target_vs = ns.note if location == "current" else ns.book
+            target_key = "detail" if shape == "object" else "list"
+            target = target_vs.get_view_class(target_key)
+            if denial == "permission":
+                # Real inherited permission hook; this actor has only view grants.
+                monkeypatch.setattr(target, "cv_permission", "delete")
+            else:
+                monkeypatch.setattr(target, "cv_action_enabled", lambda user, obj: False)
+            destinations = [ns.NoteDetail, ns.NoteList, ns.BookDetail, ns.BookList, ns.PublisherDetail, ns.PublisherList]
+            own_spies, state_spies = {}, {}
+            for destination in destinations:
+                own_spies[destination] = Mock(wraps=destination.cv_has_access)
+                state_spies[destination] = Mock(wraps=destination.cv_action_enabled)
+                monkeypatch.setattr(destination, "cv_has_access", own_spies[destination])
+                monkeypatch.setattr(destination, "cv_action_enabled", state_spies[destination])
+            labels = []
+    
+            def label(view, obj):
+                labels.append(obj)
+                return str(obj)
+    
+            monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_object_label", label)
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            reverse_spy = Mock(wraps=breadcrumb_module.reverse)
+            monkeypatch.setattr(breadcrumb_module, "reverse", reverse_spy)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+            trail = view.cv_breadcrumb()
+            reverse_spy.assert_not_called()  # Allowed URLs continue to reverse late.
+            assert [item.title for item in trail.items] == [
+                "Publishers",
+                "Penguin",
+                "Books",
+                world.book.title,
+                "Book notes",
+                "First note",
+                "Edit",
+            ]
+            index = {
+                ("current", "object"): 5,
+                ("current", "container"): 4,
+                ("ancestor", "object"): 3,
+                ("ancestor", "container"): 2,
+            }[location, shape]
+            item = trail.items[index]
+>           assert item.url_name is None
+E           AssertionError: assert 'bcaccessnote6f0845bd-list' is None
+E            +  where 'bcaccessnote6f0845bd-list' = BreadcrumbItem(title='Book notes', url_name='bcaccessnote6f0845bd-list', args=(), kwargs={'bcaccessbook6f0845bd_pk': 1, 'bcaccesspub6f0845bd_pk': 1}).url_name
+
+tests/test1/test_breadcrumb_access.py:215: AssertionError
+_________________ test_registered_routing_variants[custom-key] _________________
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73285c3d1760>
+variant = 'custom-key'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize(
+        "variant", ["inherited-host", "custom-key", "missing-current", "missing-ancestor", "card-only"]
+    )
+    def test_registered_routing_variants(breadcrumb_world, monkeypatch, variant):
+        world = breadcrumb_world
+    
+        def routes(suffix):
+            ns, routed = nested_breadcrumb_routes(suffix)
+            if variant == "custom-key":
+    
+                class NoteInspect(ns.NoteDetail):
+                    cv_viewset = ns.note
+                    cv_key = "inspect"
+                    cv_path = "inspect"
+    
+                ns.NoteUpdate.cv_breadcrumb_key_object = "inspect"
+            elif variant == "missing-current":
+                del ns.note._views["detail"]
+            elif variant == "missing-ancestor":
+                del ns.book._views["detail"]
+            elif variant == "card-only":
+                del ns.note._views["list"]
+    
+                class NoteCard(CrudViewBreadcrumbMixin, CardListViewPermissionRequired):
+                    cv_viewset = ns.note
+    
+            return ns, routed
+    
+        with isolated_routes(routes) as ns:
+    
+            class Host(ns.NoteUpdate):
+                @classmethod
+                def cv_has_access(cls, user, obj=None):
+                    raise AssertionError("inherited rendering class is not a registered destination")
+    
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            view = make_view(Host, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+            trail = view.cv_breadcrumb()
+            resolved = trail.resolve_items()
+            assert [item.title for item in trail.items] == [
+                "Publishers",
+                "Penguin",
+                "Books",
+                world.book.title,
+                "Book notes",
+                "First note",
+                "Edit",
+            ]
+            assert all(call.args[0] is not Host for call in check.call_args_list)
+            assert all(
+                any(call.args[0] is cls for cls in call.args[0].cv_viewset.get_all_views().values())
+                for call in check.call_args_list
+            )
+            if variant.startswith("missing"):
+                index = 5 if variant == "missing-current" else 3
+                assert trail.items[index].url_name is None
+                assert trail.items[index].args == () and trail.items[index].kwargs == {}
+                assert resolved[index]["url"] is None
+                assert all(
+                    call.args[0] is not (ns.NoteDetail if variant == "missing-current" else ns.BookDetail)
+                    for call in check.call_args_list
+                )
+            else:
+                key = "inspect" if variant == "custom-key" else "card" if variant == "card-only" else "detail"
+                target = ns.note.get_view_class(key)
+                index = 4 if variant == "card-only" else 5
+                kwargs = note_kwargs(ns, world)
+                if variant == "card-only":
+                    kwargs.pop("pk")
+                assert trail.items[index].url_name == ns.note.get_router_name(key)
+                assert trail.items[index].kwargs == kwargs
+                assert resolved[index]["url"] == reverse(ns.note.get_router_name(key), kwargs=kwargs)
+                calls = [call for call in check.call_args_list if call.args[0] is target]
+>               assert len(calls) == 1
+E               assert 0 == 1
+E                +  where 0 = len([])
+
+tests/test1/test_breadcrumb_access.py:423: AssertionError
+_________ test_generated_denials_strip_url[permission-object-current] __________
+[gw0] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7acdc699ddc0>
+location = 'current', shape = 'object', denial = 'permission'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("location", ["current", "ancestor"])
+    @pytest.mark.parametrize("shape", ["object", "container"])
+    @pytest.mark.parametrize("denial", ["permission", "state"])
+    def test_generated_denials_strip_url(breadcrumb_world, monkeypatch, location, shape, denial):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            target_vs = ns.note if location == "current" else ns.book
+            target_key = "detail" if shape == "object" else "list"
+            target = target_vs.get_view_class(target_key)
+            if denial == "permission":
+                # Real inherited permission hook; this actor has only view grants.
+                monkeypatch.setattr(target, "cv_permission", "delete")
+            else:
+                monkeypatch.setattr(target, "cv_action_enabled", lambda user, obj: False)
+            destinations = [ns.NoteDetail, ns.NoteList, ns.BookDetail, ns.BookList, ns.PublisherDetail, ns.PublisherList]
+            own_spies, state_spies = {}, {}
+            for destination in destinations:
+                own_spies[destination] = Mock(wraps=destination.cv_has_access)
+                state_spies[destination] = Mock(wraps=destination.cv_action_enabled)
+                monkeypatch.setattr(destination, "cv_has_access", own_spies[destination])
+                monkeypatch.setattr(destination, "cv_action_enabled", state_spies[destination])
+            labels = []
+    
+            def label(view, obj):
+                labels.append(obj)
+                return str(obj)
+    
+            monkeypatch.setattr(ns.NoteUpdate, "cv_breadcrumb_object_label", label)
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            reverse_spy = Mock(wraps=breadcrumb_module.reverse)
+            monkeypatch.setattr(breadcrumb_module, "reverse", reverse_spy)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+            trail = view.cv_breadcrumb()
+            reverse_spy.assert_not_called()  # Allowed URLs continue to reverse late.
+            assert [item.title for item in trail.items] == [
+                "Publishers",
+                "Penguin",
+                "Books",
+                world.book.title,
+                "Book notes",
+                "First note",
+                "Edit",
+            ]
+            index = {
+                ("current", "object"): 5,
+                ("current", "container"): 4,
+                ("ancestor", "object"): 3,
+                ("ancestor", "container"): 2,
+            }[location, shape]
+            item = trail.items[index]
+>           assert item.url_name is None
+E           AssertionError: assert 'bcaccessnoted801570b-detail' is None
+E            +  where 'bcaccessnoted801570b-detail' = BreadcrumbItem(title='First note', url_name='bcaccessnoted801570b-detail', args=(), kwargs={'pk': 1, 'bcaccessbookd801570b_pk': 1, 'bcaccesspubd801570b_pk': 1}).url_name
+
+tests/test1/test_breadcrumb_access.py:215: AssertionError
+_________________ test_registered_routing_variants[card-only] __________________
+[gw4] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75a2851c1c70>
+variant = 'card-only'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize(
+        "variant", ["inherited-host", "custom-key", "missing-current", "missing-ancestor", "card-only"]
+    )
+    def test_registered_routing_variants(breadcrumb_world, monkeypatch, variant):
+        world = breadcrumb_world
+    
+        def routes(suffix):
+            ns, routed = nested_breadcrumb_routes(suffix)
+            if variant == "custom-key":
+    
+                class NoteInspect(ns.NoteDetail):
+                    cv_viewset = ns.note
+                    cv_key = "inspect"
+                    cv_path = "inspect"
+    
+                ns.NoteUpdate.cv_breadcrumb_key_object = "inspect"
+            elif variant == "missing-current":
+                del ns.note._views["detail"]
+            elif variant == "missing-ancestor":
+                del ns.book._views["detail"]
+            elif variant == "card-only":
+                del ns.note._views["list"]
+    
+                class NoteCard(CrudViewBreadcrumbMixin, CardListViewPermissionRequired):
+                    cv_viewset = ns.note
+    
+            return ns, routed
+    
+        with isolated_routes(routes) as ns:
+    
+            class Host(ns.NoteUpdate):
+                @classmethod
+                def cv_has_access(cls, user, obj=None):
+                    raise AssertionError("inherited rendering class is not a registered destination")
+    
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            view = make_view(Host, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+            trail = view.cv_breadcrumb()
+            resolved = trail.resolve_items()
+            assert [item.title for item in trail.items] == [
+                "Publishers",
+                "Penguin",
+                "Books",
+                world.book.title,
+                "Book notes",
+                "First note",
+                "Edit",
+            ]
+            assert all(call.args[0] is not Host for call in check.call_args_list)
+            assert all(
+                any(call.args[0] is cls for cls in call.args[0].cv_viewset.get_all_views().values())
+                for call in check.call_args_list
+            )
+            if variant.startswith("missing"):
+                index = 5 if variant == "missing-current" else 3
+                assert trail.items[index].url_name is None
+                assert trail.items[index].args == () and trail.items[index].kwargs == {}
+                assert resolved[index]["url"] is None
+                assert all(
+                    call.args[0] is not (ns.NoteDetail if variant == "missing-current" else ns.BookDetail)
+                    for call in check.call_args_list
+                )
+            else:
+                key = "inspect" if variant == "custom-key" else "card" if variant == "card-only" else "detail"
+                target = ns.note.get_view_class(key)
+                index = 4 if variant == "card-only" else 5
+                kwargs = note_kwargs(ns, world)
+                if variant == "card-only":
+                    kwargs.pop("pk")
+                assert trail.items[index].url_name == ns.note.get_router_name(key)
+                assert trail.items[index].kwargs == kwargs
+                assert resolved[index]["url"] == reverse(ns.note.get_router_name(key), kwargs=kwargs)
+                calls = [call for call in check.call_args_list if call.args[0] is target]
+>               assert len(calls) == 1
+E               assert 0 == 1
+E                +  where 0 = len([])
+
+tests/test1/test_breadcrumb_access.py:423: AssertionError
+_____________ test_reached_access_error_propagates[cv_has_access] ______________
+[gw5] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x724f09d6a270>
+hook = 'cv_has_access'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("hook", ["cv_has_access", "cv_action_enabled"])
+    def test_reached_access_error_propagates(breadcrumb_world, monkeypatch, hook):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            error = ImproperlyConfigured("project breadcrumb destination rule failed")
+            reached = Mock(side_effect=error)
+            monkeypatch.setattr(ns.NoteDetail, hook, reached)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+>           with pytest.raises(ImproperlyConfigured) as caught:
+E           Failed: DID NOT RAISE ImproperlyConfigured
+
+tests/test1/test_breadcrumb_access.py:437: Failed
+___________ test_reached_access_error_propagates[cv_action_enabled] ____________
+[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c56c42fdb20>
+hook = 'cv_action_enabled'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("hook", ["cv_has_access", "cv_action_enabled"])
+    def test_reached_access_error_propagates(breadcrumb_world, monkeypatch, hook):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            error = ImproperlyConfigured("project breadcrumb destination rule failed")
+            reached = Mock(side_effect=error)
+            monkeypatch.setattr(ns.NoteDetail, hook, reached)
+            view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+>           with pytest.raises(ImproperlyConfigured) as caught:
+E           Failed: DID NOT RAISE ImproperlyConfigured
+
+tests/test1/test_breadcrumb_access.py:437: Failed
+_______________ test_registered_routing_variants[inherited-host] _______________
+[gw0] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7acdc70641a0>
+variant = 'inherited-host'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize(
+        "variant", ["inherited-host", "custom-key", "missing-current", "missing-ancestor", "card-only"]
+    )
+    def test_registered_routing_variants(breadcrumb_world, monkeypatch, variant):
+        world = breadcrumb_world
+    
+        def routes(suffix):
+            ns, routed = nested_breadcrumb_routes(suffix)
+            if variant == "custom-key":
+    
+                class NoteInspect(ns.NoteDetail):
+                    cv_viewset = ns.note
+                    cv_key = "inspect"
+                    cv_path = "inspect"
+    
+                ns.NoteUpdate.cv_breadcrumb_key_object = "inspect"
+            elif variant == "missing-current":
+                del ns.note._views["detail"]
+            elif variant == "missing-ancestor":
+                del ns.book._views["detail"]
+            elif variant == "card-only":
+                del ns.note._views["list"]
+    
+                class NoteCard(CrudViewBreadcrumbMixin, CardListViewPermissionRequired):
+                    cv_viewset = ns.note
+    
+            return ns, routed
+    
+        with isolated_routes(routes) as ns:
+    
+            class Host(ns.NoteUpdate):
+                @classmethod
+                def cv_has_access(cls, user, obj=None):
+                    raise AssertionError("inherited rendering class is not a registered destination")
+    
+            check = Mock(wraps=_link_access)
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check)
+            view = make_view(Host, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+            trail = view.cv_breadcrumb()
+            resolved = trail.resolve_items()
+            assert [item.title for item in trail.items] == [
+                "Publishers",
+                "Penguin",
+                "Books",
+                world.book.title,
+                "Book notes",
+                "First note",
+                "Edit",
+            ]
+            assert all(call.args[0] is not Host for call in check.call_args_list)
+            assert all(
+                any(call.args[0] is cls for cls in call.args[0].cv_viewset.get_all_views().values())
+                for call in check.call_args_list
+            )
+            if variant.startswith("missing"):
+                index = 5 if variant == "missing-current" else 3
+                assert trail.items[index].url_name is None
+                assert trail.items[index].args == () and trail.items[index].kwargs == {}
+                assert resolved[index]["url"] is None
+                assert all(
+                    call.args[0] is not (ns.NoteDetail if variant == "missing-current" else ns.BookDetail)
+                    for call in check.call_args_list
+                )
+            else:
+                key = "inspect" if variant == "custom-key" else "card" if variant == "card-only" else "detail"
+                target = ns.note.get_view_class(key)
+                index = 4 if variant == "card-only" else 5
+                kwargs = note_kwargs(ns, world)
+                if variant == "card-only":
+                    kwargs.pop("pk")
+                assert trail.items[index].url_name == ns.note.get_router_name(key)
+                assert trail.items[index].kwargs == kwargs
+                assert resolved[index]["url"] == reverse(ns.note.get_router_name(key), kwargs=kwargs)
+                calls = [call for call in check.call_args_list if call.args[0] is target]
+>               assert len(calls) == 1
+E               assert 0 == 1
+E                +  where 0 = len([])
+
+tests/test1/test_breadcrumb_access.py:423: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test1/test_breadcrumb_access.py::test_prefixes_are_project_owned[args-method]
+FAILED tests/test1/test_breadcrumb_access.py::test_generated_denials_strip_url[permission-container-ancestor]
+FAILED tests/test1/test_breadcrumb_access.py::test_generated_denials_strip_url[state-container-ancestor]
+FAILED tests/test1/test_breadcrumb_access.py::test_prefixes_are_project_owned[kwargs-setting]
+FAILED tests/test1/test_breadcrumb_access.py::test_generated_denials_strip_url[state-object-current]
+FAILED tests/test1/test_breadcrumb_access.py::test_prefixes_are_project_owned[args-setting]
+FAILED tests/test1/test_breadcrumb_access.py::test_prefixes_are_project_owned[kwargs-method]
+FAILED tests/test1/test_breadcrumb_access.py::test_generated_denials_strip_url[permission-object-ancestor]
+FAILED tests/test1/test_breadcrumb_access.py::test_generated_denials_strip_url[state-object-ancestor]
+FAILED tests/test1/test_breadcrumb_access.py::test_generated_denials_strip_url[permission-container-current]
+FAILED tests/test1/test_breadcrumb_access.py::test_generated_denials_strip_url[state-container-current]
+FAILED tests/test1/test_breadcrumb_access.py::test_registered_routing_variants[custom-key]
+FAILED tests/test1/test_breadcrumb_access.py::test_generated_denials_strip_url[permission-object-current]
+FAILED tests/test1/test_breadcrumb_access.py::test_registered_routing_variants[card-only]
+FAILED tests/test1/test_breadcrumb_access.py::test_reached_access_error_propagates[cv_has_access]
+FAILED tests/test1/test_breadcrumb_access.py::test_reached_access_error_propagates[cv_action_enabled]
+FAILED tests/test1/test_breadcrumb_access.py::test_registered_routing_variants[inherited-host]
+17 failed, 9 passed in 2.07s

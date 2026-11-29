@@ -1,0 +1,62 @@
+F.F.                                                                     [100%]
+=================================== FAILURES ===================================
+__________ test_guardian_proxy_create_parent_parity[public-concrete] ___________
+
+cv_proxy_create = namespace(parent=ViewSet(proxyparentd7f2f69d), child=ViewSet(proxybookd7f2f69d), Create=<class 'tests.test1.test_guardian.cv_proxy_create.<locals>.build.<locals>.ProxyBookCreate'>)
+publisher_a = <Publisher: Pan Books>, representation = 'concrete'
+entry_point = 'public'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("representation", ["concrete", "proxy"])
+    @pytest.mark.parametrize("entry_point", ["public", "default_hook"])
+    def test_guardian_proxy_create_parent_parity(cv_proxy_create, publisher_a, representation, entry_point):
+        """Both representations of one saved row pass the real public and default create paths."""
+        from crud_views.lib.link_access import LinkAccess, check_link_access
+        from tests.test1.app.models import Publisher, PublisherProxy
+        from tests.test1.test_ancestor_authorization import _user
+    
+        actor = _user("proxy_create_parity")
+        model = Publisher if representation == "concrete" else PublisherProxy
+        supplied = model.objects.get(pk=publisher_a.pk)
+        target = cv_proxy_create.Create
+        if entry_point == "public":
+            assert cv_proxy_create.child.get_all_views()["create"] is target
+>           assert check_link_access(target, actor, known_ancestors=(supplied,)) is LinkAccess.ALLOWED
+E           AssertionError: assert <LinkAccess.DENIED_PERMISSION: 'permission'> is <LinkAccess.ALLOWED: 'allowed'>
+E            +  where <LinkAccess.DENIED_PERMISSION: 'permission'> = <function check_link_access at 0x753e8e47d760>(<class 'tests.test1.test_guardian.cv_proxy_create.<locals>.build.<locals>.ProxyBookCreate'>, <User: proxy_create_parity>, known_ancestors=(<Publisher: Pan Books>,))
+E            +  and   <LinkAccess.ALLOWED: 'allowed'> = <enum 'LinkAccess'>.ALLOWED
+
+tests/test1/test_guardian.py:166: AssertionError
+_______ test_guardian_proxy_create_parent_parity[default_hook-concrete] ________
+
+cv_proxy_create = namespace(parent=ViewSet(proxyparentba3fb907), child=ViewSet(proxybookba3fb907), Create=<class 'tests.test1.test_guardian.cv_proxy_create.<locals>.build.<locals>.ProxyBookCreate'>)
+publisher_a = <Publisher: Pan Books>, representation = 'concrete'
+entry_point = 'default_hook'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("representation", ["concrete", "proxy"])
+    @pytest.mark.parametrize("entry_point", ["public", "default_hook"])
+    def test_guardian_proxy_create_parent_parity(cv_proxy_create, publisher_a, representation, entry_point):
+        """Both representations of one saved row pass the real public and default create paths."""
+        from crud_views.lib.link_access import LinkAccess, check_link_access
+        from tests.test1.app.models import Publisher, PublisherProxy
+        from tests.test1.test_ancestor_authorization import _user
+    
+        actor = _user("proxy_create_parity")
+        model = Publisher if representation == "concrete" else PublisherProxy
+        supplied = model.objects.get(pk=publisher_a.pk)
+        target = cv_proxy_create.Create
+        if entry_point == "public":
+            assert cv_proxy_create.child.get_all_views()["create"] is target
+            assert check_link_access(target, actor, known_ancestors=(supplied,)) is LinkAccess.ALLOWED
+        else:
+>           assert target.cv_create_has_access(actor, None, supplied) is True
+E           AssertionError: assert False is True
+E            +  where False = cv_create_has_access(<User: proxy_create_parity>, None, <Publisher: Pan Books>)
+E            +    where cv_create_has_access = <class 'tests.test1.test_guardian.cv_proxy_create.<locals>.build.<locals>.ProxyBookCreate'>.cv_create_has_access
+
+tests/test1/test_guardian.py:168: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test1/test_guardian.py::test_guardian_proxy_create_parent_parity[public-concrete]
+FAILED tests/test1/test_guardian.py::test_guardian_proxy_create_parent_parity[default_hook-concrete]
+2 failed, 2 passed in 1.64s

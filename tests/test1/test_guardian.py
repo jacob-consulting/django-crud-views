@@ -107,6 +107,67 @@ def test_list_respects_group_permissions(
 # ── Create views ─────────────────────────────────────────────────────────────
 
 
+@pytest.fixture
+def cv_proxy_create(request, monkeypatch):
+    """Register a real create under a proxy parent with fixture-local Guardian policy."""
+    from types import SimpleNamespace
+
+    from django.contrib.contenttypes.models import ContentType
+    from guardian.conf import settings as guardian_settings
+
+    from crud_views.lib.viewset import AncestorPolicy, ParentViewSet
+    from crud_views_guardian.lib.views import GuardianCreateViewPermissionRequired
+    from crud_views_guardian.lib.viewset import GuardianViewSet
+    from tests.test1.app.models import Book, PublisherProxy
+    from tests.test1.test_ancestor_authorization import isolated_routes
+
+    provider, content_type = getattr(request, "param", ("none", "guardian.ctypes.get_default_content_type"))
+    with monkeypatch.context() as patch:
+        patch.setattr(guardian_settings, "GET_CONTENT_TYPE", content_type)
+        ContentType.objects.clear_cache()
+
+        def build(sfx):
+            parent = GuardianViewSet(
+                model=PublisherProxy, name=f"proxyparent{sfx}", ancestor_policy=AncestorPolicy(provider=provider)
+            )
+            child = GuardianViewSet(
+                model=Book, name=f"proxybook{sfx}", parent=ParentViewSet(name=parent.name, attribute="publisher")
+            )
+
+            class ProxyBookCreate(GuardianCreateViewPermissionRequired):
+                cv_viewset = child
+                cv_key = "create"
+                cv_path = "create"
+
+            return SimpleNamespace(parent=parent, child=child, Create=ProxyBookCreate), [parent, child]
+
+        try:
+            with isolated_routes(build) as routes:
+                yield routes
+        finally:
+            ContentType.objects.clear_cache()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("representation", ["concrete", "proxy"])
+@pytest.mark.parametrize("entry_point", ["public", "default_hook"])
+def test_guardian_proxy_create_parent_parity(cv_proxy_create, publisher_a, representation, entry_point):
+    """Both representations of one saved row pass the real public and default create paths."""
+    from crud_views.lib.link_access import LinkAccess, check_link_access
+    from tests.test1.app.models import Publisher, PublisherProxy
+    from tests.test1.test_ancestor_authorization import _user
+
+    actor = _user("proxy_create_parity")
+    model = Publisher if representation == "concrete" else PublisherProxy
+    supplied = model.objects.get(pk=publisher_a.pk)
+    target = cv_proxy_create.Create
+    if entry_point == "public":
+        assert cv_proxy_create.child.get_all_views()["create"] is target
+        assert check_link_access(target, actor, known_ancestors=(supplied,)) is LinkAccess.ALLOWED
+    else:
+        assert target.cv_create_has_access(actor, None, supplied) is True
+
+
 @pytest.mark.django_db
 def test_top_level_create_requires_model_level_add_perm(client_guardian, user_guardian, cv_guardian_author):
     """Top-level create uses model-level add permission (no object exists yet)."""

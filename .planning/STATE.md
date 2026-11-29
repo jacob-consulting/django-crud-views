@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.54"
 current_phase_name: Make generated breadcrumb links respect target access - stage 4
-current_plan: Not started
+current_plan: 2
 status: executing
-stopped_at: "Phase 06.54 plans converged in two cycles; execute only after verified main integration of stages 1–3 and #418"
-last_updated: "2026-11-29T17:07:44.357Z"
+stopped_at: Completed 06.54-01-PLAN.md
+last_updated: "2026-11-29T20:24:26.703Z"
 last_activity: 2026-11-29
-last_activity_desc: "Phase 06.54 plan convergence complete: 3 plans, 7 tasks, 3 waves; no unresolved review findings"
-state_head: e15d808d3fedf5e090e40e27f126b88ec3d2b92d
+last_activity_desc: Phase 06.54 plan 01 complete; plan 02 ready
+state_head: 757960bc22b95d76b5e1de7ede74dcea042762df
 progress:
   total_phases: 61
   completed_phases: 59
   total_plans: 324
-  completed_plans: 321
+  completed_plans: 322
 milestone_name: milestone
 ---
 
@@ -28,17 +28,26 @@ Completed Phases: 59
 See: .planning/PROJECT.md (updated 2026-11-29)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.54 (#419): generated breadcrumb link access; implementation starts on main after stages 1–3 and #418 land
+**Current focus:** Phase 06.54 — Make generated breadcrumb links respect target access - stage 4
 
 ## Current Position
 
-Phase: 06.54 (Make generated breadcrumb links respect target access - stage 4) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 06.54 (Make generated breadcrumb links respect target access - stage 4) — EXECUTING
+Current Plan: 2
 Total Plans in Phase: 3
 Status: Ready to execute
-Last activity: 2026-11-29 -- Phase 06.54 plans converged in two cycles; implementation remains pending
+Last activity: 2026-11-29 — Phase 06.54 plan 01 complete; plan 02 ready
 
-Next: $gsd-execute-phase 06.54 after verifying the main-integration prerequisite. Implementation starts on main only after stages 1–3 and #418 land; integrate PR #420 into feature/link-access-check-design and land the feature branch on main first. Phase 7 follows 06.54.
+Next: Execute 06.54-02 for Library, Guardian, identity and query-cost acceptance. Main integration of stages 1–3 and both #418 fixes is verified at `e95459fb` (PR #421); this execution starts from that main commit. Plan 03 follows with documentation and final gates; Phase 7 follows 06.54.
+
+### Phase 06.54 plan 01 — 2026-11-29
+
+- Every generated non-active current/ancestor object/container destination uses its exact registered target and the unchanged full private checker. Both denials yield title-only data before resolution. Guard instances supply labels/checks, direct builders retain scoped label reads, and project prefixes/active URLs preserve their data and exemptions.
+- Real nested tracer proves host200/target403 and exact guard identities. All **136** breadcrumb/access/imported-label cases and **568** unchanged checker/consumer regressions pass with six workers. The 26 new cases cover eight denial combinations, prefix arguments, six active-page shapes, routing and reached errors. Original 89 breadcrumb assertions, 34 label/message assertions and golden bytes remain intact. Full phase gates remain with plans 02/03.
+- Task commits `111565de`, `042a3c1e`, `109ca604`, `fd3a3622`; immediate SUMMARY `757960bc` precedes tracking. Both RED receipts pass machine and semantic validation, and post-commit tracer/preservation checks pass. Permission vocabulary is warmed outside the unchanged two-label-read/zero-repeat assertion. Production changes are confined to breadcrumb.py; no new cache, dependency or request rule.
+- All eight immutable integration SHAs and linked PR #420/#421 evidence are committed. The exact prerequisite gate passed before product edits and on recheck. NoteUpdate was added to the shared isolated fixture for plan 01 boundaries and is available for plan 02's Guardian extension.
+- ROADMAP accepted 1/3; its stale dotted row and Wave 2 readiness are reconciled. STATE advanced once to plan 2 and recorded one metric/two decisions; the unscoped progress percentage remains unset. Totals remain **59/61 phases**, now **322/324 authored plans**.
+- Only the SDK-owned state.json timestamp delta is restored after comparison with the pretracking snapshot; original user config/state.json and unrelated dirt remain intact. No phase.complete, install, ship, push, PR, merge or issue closure occurred.
 
 ### Phase 06.54 plan convergence — 2026-11-29
 
@@ -2227,6 +2236,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.53 P01 | 6min | 3 tasks | 2 files |
 | Phase 06.53 P02 | 4min | 2 tasks | 2 files |
 | Phase 06.53 P03 | 14min | 2 tasks | 6 files |
+| Phase 06.54 P01 | 12min | 2 tasks | 4 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2653,6 +2663,8 @@ Recent decisions affecting current work:
 - [Phase 06.53]: Task 2 is passing test-only expansion; preserve real routing/evaluation without inventing a RED or production change.
 - [Phase 06.53]: Document supplied-parent compatibility separately from representation-specific Guardian grant lookup; callers intending the containing Folder pass folder.parent.
 - [Phase 06.53]: Bind the final full-suite evidence to unchanged product input hashes so later planning-only commits do not require a duplicate full run.
+- [Phase 06.54]: Reuse the existing full private checker with target-owned objects and the declared ancestor suffix; preserve request authorization and late URL reversal.
+- [Phase 06.54]: Gather guard-resolved or scoped label objects before destination checks, without synthetic guard state, check-only lookups or decision caching.
 
 ### Pending Todos
 
@@ -2763,6 +2775,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-29T14:53:30.628Z
-Stopped at: Phase 06.54 context gathered; implementation starts on main after stages 1–3 and #418 land
-Resume file: .planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-CONTEXT.md
+Last session: 2026-11-29T20:24:19.149Z
+Stopped at: Completed 06.54-01-PLAN.md
+Resume file: None

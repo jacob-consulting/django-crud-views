@@ -90,17 +90,75 @@ by default) or on the viewset's container view (list, or card without a list), w
 | `cv_get_breadcrumb_label(context)` | short label | Classmethod rendering the current-page label. |
 | `cv_breadcrumb_prefix()` | reads setting | Returns the leading `BreadcrumbItem` list. |
 | `cv_breadcrumb_object_label(obj)` | `str(obj)` | Label for object items. |
-| `cv_breadcrumb_get()` | — | Builds the `Breadcrumb`; override for full control. |
+| `cv_breadcrumb_get()` | — | Builds the `Breadcrumb`. Replacing it without `super()` makes access checks project-owned; `super().cv_breadcrumb_get()` returns already-decided library items. |
 
 `BreadcrumbItem(title, url_name=None, args=(), kwargs={})` resolves its URL lazily via
 `reverse()`; `title` accepts `gettext_lazy` strings. Pass `args` or `kwargs`, not both.
 
-## Behavior notes
+## Generated link access
 
-- Viewsets without a detail view render object items without a link; card-only viewsets use
-  the card view as container.
-- Each ancestor level costs one database query, scoped to the URL's parent chain — a
-  tampered parent pk in the URL yields 404. The trail is built once per request.
+The library builder checks each generated non-active container and object destination for the current
+ViewSet and every ancestor. It obtains the exact registered target from that destination's ViewSet and
+key, using the same private full check (`_link_access`) as the navbar: **parent gates → own permission →
+state**. Permission denial skips the state hook. Reached configuration errors and project hook exceptions
+propagate; they are not converted to an unavailable link.
+
+Both permission denial and state denial keep the label in place as a title-only `BreadcrumbItem` with
+`url_name=None`; its resolved `url` is `None`. This applies to the stock tag and custom renderers consuming
+`Breadcrumb.resolve_items()`: neither receives a denied URL. Allowed items keep late URL reversal and
+existing routing. Containers prefer list, falling back to card; `cv_breadcrumb_key_object` selects the
+object target, including a registered custom key. A missing object target leaves an unlinked object label.
+
+### Prefixes, active items and overrides
+
+Projects own items from `CRUD_VIEWS_BREADCRUMB_PREFIX` and `cv_breadcrumb_prefix()`. They pass through
+unchanged, even when a prefix points to the same denied destination as a generated item. The active item
+is also exempt: its existing URL data, including a self URL where present, is retained without invoking
+its target's access hooks. The stock template still renders only the final item as text with
+`aria-current="page"`; other denied labels are plain text without becoming active.
+
+Replacing `cv_breadcrumb_get()` without delegating to `super()` replaces the library builder and bypasses
+its generated-item checks. The project owns checks for the replacement trail. An override consuming
+`super().cv_breadcrumb_get()` receives already-decided library items; project-added or rewritten items
+remain project-owned. Customizing only the renderer and consuming those decided `resolve_items()` results
+retains the denied-URL guarantee. No second checking pass is needed.
+
+### Objects and ancestry
+
+Checks receive the request user and the target's own object for an object destination, or `None` for a
+collection. Ancestors are nearest first and aligned to the destination, not the rendering page. On a
+Publisher → Book → BookNote page:
+
+| Destination | Own object | Nearest-first ancestors |
+| --- | --- | --- |
+| BookNote detail | BookNote | Book, Publisher |
+| BookNote list | `None` | Book, Publisher |
+| Book detail | Book | Publisher |
+| Book list | `None` | Publisher |
+| Publisher detail | Publisher | None |
+| Publisher list | `None` | None |
+
+The real rendering view is supplied only when `rendering_view.cv_viewset is target.cv_viewset`; otherwise
+it is `None`. Each destination decides independently. Reusing Guardian grants does not cache the
+permission/state answer; see [Object grant lifetime](guardian.md#object-grant-lifetime).
+
+Guarded construction reuses the exact ancestor instances for labels and checks, with zero additional
+ancestor-row reads. A direct builder without guard state retains one parent-scoped read per required
+label ancestor and supplies those same objects to the checker. A mismatched Book/Publisher chain still
+raises 404 before labels are rendered. No ancestor lookup is added solely for an access check. Permission
+SQL and project hooks or labels have separate costs; zero ancestor reads is not a zero-query promise.
+
+This is presentation only. Request authorization and membership checks remain authoritative. The
+[parent-only non-create Guardian limitation](guardian.md#parent-only-non-create-limitation) still applies:
+an ordinary link can be denied even when the request would allow it. No public ancestor accessor is added.
+
+### Context construction and memoization
+
+`get_context_data()` eagerly obtains `cv_breadcrumb`, so context construction can invoke destination
+checks even when a modal/content fragment omits breadcrumb markup. Normal `cv_breadcrumb()` calls retain
+per-view memoization: the trail is built once per view instance, and a repeated call returns it without
+additional reads or checks. Explicit `cv_breadcrumb_get()` calls rebuild the trail. Rendering a different
+fragment does not suppress checks or change this lifecycle.
 
 ## Styling
 

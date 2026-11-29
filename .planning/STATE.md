@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.54"
 current_phase_name: Make generated breadcrumb links respect target access - stage 4
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: Completed 06.54-01-PLAN.md
-last_updated: "2026-11-29T20:24:26.703Z"
+stopped_at: Completed 06.54-02-PLAN.md
+last_updated: "2026-11-29T20:36:17.768Z"
 last_activity: 2026-11-29
-last_activity_desc: Phase 06.54 plan 01 complete; plan 02 ready
-state_head: 757960bc22b95d76b5e1de7ede74dcea042762df
+last_activity_desc: Phase 06.54 plan 02 complete; plan 03 ready
+state_head: b5453c7c32d5af90529861caa2327af19e0f658a
 progress:
   total_phases: 61
   completed_phases: 59
   total_plans: 324
-  completed_plans: 322
+  completed_plans: 323
 milestone_name: milestone
 ---
 
@@ -33,12 +33,20 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.54 (Make generated breadcrumb links respect target access - stage 4) — EXECUTING
-Current Plan: 2
+Current Plan: 3
 Total Plans in Phase: 3
 Status: Ready to execute
-Last activity: 2026-11-29 — Phase 06.54 plan 01 complete; plan 02 ready
+Last activity: 2026-11-29 — Phase 06.54 plan 02 complete; plan 03 ready
 
-Next: Execute 06.54-02 for Library, Guardian, identity and query-cost acceptance. Main integration of stages 1–3 and both #418 fixes is verified at `e95459fb` (PR #421); this execution starts from that main commit. Plan 03 follows with documentation and final gates; Phase 7 follows 06.54.
+Next: Execute 06.54-03 for documentation and final affected/full-source gates. Plans 01–02 prove generated breadcrumb access and Library/Guardian/identity/query-cost acceptance. Main integration of stages 1–3 and both #418 fixes is verified at `e95459fb` (PR #421); this execution starts from that main commit. Phase 7 follows 06.54.
+
+### Phase 06.54 plan 02 — 2026-11-29
+
+- Real Library state and detail-only permission denials prove list/edit/detail **200/200/403**, the exact Home / Books / A Wizard of Earthsea / Edit trail, URL-free denied data and zero detail state calls after permission denial. All six target/object/ancestor/rendering-view identity rows pass for core and Guardian requests.
+- Both Guardian destination-owned higher gates deny before nearer/own/state checks while the host remains accessible; a fresh actor after Publisher change grant restores the link and target200. Two fresh builds reuse the same checker and loaded grants with zero permission SELECTs, rerun every destination decision and observe a changed state outcome; the memoized accessor remains separate.
+- First guarded build is observed once without a prior cache and reads **zero** Book/Publisher/Note rows. Direct fallback reads exactly one scoped Book and one Publisher, forwards identical objects to labels/checks and rejects a foreign chain before any label. Both memoized repeats return the same Breadcrumb with zero SQL/checks. Permission/content-type costs are attributed separately; original scoped-query and mismatch404 assertions are unchanged.
+- New acceptance passed immediately against plan 01; no artificial RED or production edit. Combined breadcrumb gate **148 in 3.47s**, unchanged Guardian selection **509 in 11.43s**, and cost/ancestor/imported-label gate **19 in 2.33s** pass with six workers. Scoped Ruff/diff checks pass. Task commits `ec4cc0cf`, `6f1d9be5`, `9b30cfd8`; immediate SUMMARY `b5453c7c` precedes tracking.
+- ROADMAP accepted 2/3; stale dotted-row/Wave 3 readiness are reconciled. STATE advanced once to plan 3 and recorded one metric/two decisions; unscoped percentage remains unset. Totals remain **59/61 phases**, now **323/324 authored plans**. Only the SDK-owned state.json timestamp delta is restored from the pretracking snapshot; original user dirt and unrelated artifacts remain intact. No phase.complete, install, ship, push, PR, merge or issue closure occurred.
 
 ### Phase 06.54 plan 01 — 2026-11-29
 
@@ -2237,6 +2245,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.53 P02 | 4min | 2 tasks | 2 files |
 | Phase 06.53 P03 | 14min | 2 tasks | 6 files |
 | Phase 06.54 P01 | 12min | 2 tasks | 4 files |
+| Phase 06.54 P02 | 8min | 3 tasks | 2 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2665,6 +2674,8 @@ Recent decisions affecting current work:
 - [Phase 06.53]: Bind the final full-suite evidence to unchanged product input hashes so later planning-only commits do not require a duplicate full run.
 - [Phase 06.54]: Reuse the existing full private checker with target-owned objects and the declared ancestor suffix; preserve request authorization and late URL reversal.
 - [Phase 06.54]: Gather guard-resolved or scoped label objects before destination checks, without synthetic guard state, check-only lookups or decision caching.
+- [Phase 06.54]: Keep acceptance entirely in isolated tests; all new cases already pass against plan 01 and require no production change.
+- [Phase 06.54]: Attribute first-build domain reads separately from permission/content-type work; keep fresh decision builds separate from the existing memoized accessor.
 
 ### Pending Todos
 
@@ -2775,6 +2786,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-29T20:24:19.149Z
-Stopped at: Completed 06.54-01-PLAN.md
+Last session: 2026-11-29T20:36:09.802Z
+Stopped at: Completed 06.54-02-PLAN.md
 Resume file: None

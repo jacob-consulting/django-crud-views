@@ -80,7 +80,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.51: Remove retained Guardian link exceptions - stage 3b (#413) (INSERTED)** (completed 2026-11-25)
 - [x] **Phase 06.52: Publish check_link_access as the documented way to decide a link - stage 3c (#414) (INSERTED)** (completed 2026-11-26)
 - [x] **Phase 06.53: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) (INSERTED)** (completed 2026-11-29)
-- [ ] **Phase 06.54: Make generated breadcrumb links respect target access - stage 4 (#419) (INSERTED)** - verified main integration; builder plan 01 complete, acceptance and documentation plans remain.
+- [ ] **Phase 06.54: Make generated breadcrumb links respect target access - stage 4 (#419) (INSERTED)** - verified main integration; builder and acceptance plans complete, documentation and final gates remain.
 - [ ] **Phase 7: Theme-surface stability policy** - plan 4: `stability.md` freezes the theme surface; a guard test checks it in both directions
 
 ## Backlog decisions
@@ -2582,16 +2582,16 @@ Plans:
 **Documentation:** Update the breadcrumb, link-access and Guardian references, the documentation test that excludes breadcrumbs, and the unreleased changelog. Any new Breaking entry must also update `docs/migrating-1.0.md`.
 **Acceptance:** Carry all five issue criteria into planning: a real Library edit request with allowed Home/Books neighbors, denied Book detail rendered as text and only Edit active, plus permission denial before the state hook; absent denied URLs in both built and resolved items, preserved prefixes/active self URLs/missing targets/custom object keys/card-only containers; nested object and collection target inputs with higher-ancestor Guardian denial; zero extra ancestor-row reads on a guarded Publisher → Book → BookNote detail request, separately measured from permission/hook costs, with direct-builder scoped reads, mismatched-chain 404 and memoized repeat preserved; updated references/changelog and focused regressions followed by the full suite with multiple pytest workers.
 **Out of scope:** Stage 5 site menus, request authorization, new public APIs and cross-request caching. Private helper layout and fixture setup remain planning decisions; direct-builder tests supply the intended request user explicitly.
-**Plans:** 1/3 plans executed in 3 sequential waves; converged after 2 external review cycles, with no unresolved HIGH or actionable non-HIGH findings. Main integration is verified at `e95459fb` (PR #421); plan 01 implements the builder and plan 02 is ready.
+**Plans:** 2/3 plans executed in 3 sequential waves; converged after 2 external review cycles, with no unresolved HIGH or actionable non-HIGH findings. Main integration is verified at `e95459fb` (PR #421); builder and acceptance are complete, and plan 03 is ready for documentation/final gates.
 
 Plans:
 **Wave 1**
 - [x] 06.54-01-PLAN.md — Generated destination checks and ancestor reuse in the breadcrumb builder
 
-**Wave 2** *(ready after plan 01)*
-- [ ] 06.54-02-PLAN.md — Library, Guardian, identity and query-cost acceptance regressions
+**Wave 2** *(complete)*
+- [x] 06.54-02-PLAN.md — Library, Guardian, identity and query-cost acceptance regressions
 
-**Wave 3** *(blocked on Wave 2 completion)*
+**Wave 3** *(ready after plan 02)*
 - [ ] 06.54-03-PLAN.md — Breadcrumb/link-access references, migration and complete-source validation
 
 ### Phase 7: Theme-surface stability policy
@@ -2744,5 +2744,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.51. Remove retained Guardian link exceptions - stage 3b (#413) | 7/7 | Complete | 2026-11-25 |
 | 06.52. Publish check_link_access as the documented way to decide a link - stage 3c (#414) | 3/3 | Complete | 2026-11-26 |
 | 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 3/3 | Complete | 2026-11-29 |
-| 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 1/3 | In Progress | - |
+| 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 2/3 | In Progress | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

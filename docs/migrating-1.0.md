@@ -115,7 +115,9 @@ state hook, not that Book. A rule about that Book's publication state belongs on
 
 `cv_has_access` on a nested Guardian create denies every argument, including a parent instance, an own child
 and `None`. Its replacement for parent-based permission is `cv_create_has_access(user, rendering_view, parent_obj)`,
-which still accepts a parent instance or a single-foreign-key own child. An override of `cv_has_access` on a nested
+which gives a concrete-compatible supplied parent priority, including a proxy-declared parent. Only an
+instance of the create view's declared model fitting solely as a child uses the single-foreign-key fallback.
+An override of `cv_has_access` on a nested
 Guardian create no longer affects package links: their own-permission step asks `cv_create_has_access` only.
 
 After actor admission and declared parent gates pass, the hook decides these controls:
@@ -153,9 +155,27 @@ The default hook deliberately repeats its bounded immediate-parent check; there 
 
 A direct call to the default hook also checks the actor, but checks only the immediate parent's provider,
 fallback and nearest Write key. It does not discover or check higher ancestors and never evaluates state.
-An own child of a single-FK nesting remains accepted and resolves its parent; an ambiguous M2M own child
+The concrete-compatible supplied parent takes priority. An own child of a single-FK nesting remains accepted
+only when it fits the create view's declared model solely as a child; its resolved parent must fit the same
+concrete model. An ambiguous M2M own child
 denies. An explicit route-known M2M parent is accepted. These direct inputs do not authorize inferring a
 package link's ancestry from the child.
+
+In a self-referential Folder hierarchy with a different containing row, supplying `folder` checks that
+Folder's own PK. Pass `folder.parent` explicitly to check the containing row. The resolver preserves the
+supplied parent instance, including concrete/proxy representations, instead of following its parent FK.
+This costs zero ancestor-row lookups for an already supplied parent, not zero permission queries. Guardian's
+configured content-type resolver still determines which representation's grants apply; supply the declared
+parent representation when it uses proxy-specific grants. See the
+[input rules below](#nested-guardian-create-access) and the
+[content-type limit](reference/guardian.md#what-the-create-access-helpers-accept).
+
+The public `check_link_access` target must be the exact registered class by identity in its own ViewSet.
+An inherited `cv_viewset` and `cv_key` alone do not register a subclass. Explicitly registered subclasses and
+custom-key registrations qualify independently of `cv_key`; the list-to-card alias still resolves to the
+registered card class. Unregistered targets raise `ImproperlyConfigured` with the `check_link_access` prefix
+after class and missing-ViewSet checks, before permission or state hooks. An allowed link still does not
+authorize a request or establish child-parent membership.
 
 Review your overrides:
 
@@ -2079,9 +2099,11 @@ was unchanged is superseded by Phase 06.31's [developer-only diagnostics](#devel
 a parent instance and an own child. The replacement for a parent-based permission check is
 `cv_create_has_access(user, rendering_view, parent_obj)`:
 
-- **A parent instance** is checked against the parent's permission policy.
-- **An own child with a `ForeignKey` parent** is accepted by `cv_create_has_access`, which resolves its parent
-  through `ParentViewSet.get_attribute()`. Package create controls on child pages instead use the URL parent
+- **A concrete-compatible supplied parent takes priority**, including a proxy-declared parent. The supplied
+  instance is preserved and checked against the parent's permission policy.
+- **An own child with a `ForeignKey` parent** uses the fallback only when it fits the create view's declared
+  model solely as a child. `cv_create_has_access` resolves its parent through `ParentViewSet.get_attribute()`
+  and checks the result against the same concrete model. Package create controls on child pages use the URL parent
   the request resolved, not the page object's foreign key or `cv_get_parent_object()`.
 - **An unrelated object, an own child without its parent, or `None`** denies, superusers included. Pass the parent
   instance to `cv_create_has_access` for an explicit parent permission check.
@@ -2089,6 +2111,11 @@ a parent instance and an own child. The replacement for a parent-based permissio
   do not select the first or only related parent. An explicit parent instance is accepted. Package controls
   and `cv_context_has_permission:"create"` on child object/list/create pages use their known URL parent,
   including M2M nesting, and check all known declared ancestor gates before the hook.
+
+For a self-referential Folder whose containing folder is a different row, supplying `folder` checks that
+Folder's own PK. Pass `folder.parent` explicitly to check the containing row; matching both roles never
+selects the FK fallback. See the adjacent [link-hook migration guidance](#nested-guardian-create-controls)
+for zero ancestor-row lookups, configured content types and exact registered public targets.
 
 The create helper checks permission only. A rendered create control also needs its action state: on a child page
 `cv_action_enabled` receives the request-resolved parent (the Publisher), while its label template still sees the
@@ -2110,8 +2137,10 @@ its reference explains unknown higher levels and the absent rendering view.
 Skipping the parent check changed with it. The old `cv_guardian_parent_permission = None` (or the create key) is
 removed; see [Removed Guardian parent fields](#removed-guardian-parent-fields). Its replacement,
 `AncestorPolicy(provider="none")` on the parent ViewSet, skips only the permission check. A missing URL parent is a
-404, a create under a parent whose `cv_action_enabled` is `False` is a 403, and `cv_create_has_access` accepts the
-parent and a `ForeignKey` own child for an active actor without any grant. `cv_has_access` still denies every
+404, a create under a parent whose `cv_action_enabled` is `False` is a 403, and `cv_create_has_access` gives a
+concrete-compatible supplied parent priority for an active actor without any grant. Its `ForeignKey` fallback
+accepts only an instance of the create view's declared model fitting solely as a child, with a resolved parent
+compatible with the same concrete model. `cv_has_access` still denies every
 argument on a nested create. Top-level create still needs the model-level `add_<model>`
 permission. See
 [What the create access helpers accept](reference/guardian.md#what-the-create-access-helpers-accept).
@@ -2439,7 +2468,8 @@ about these.
   Guardian create or queryset-only Guardian composition, and `cv_get_parent_object()` overrides on a nested
   Guardian child list view ([Link access hooks](#link-access-hooks)).
 - [ ] On a nested Guardian create, `cv_has_access` denies every argument; use `cv_create_has_access` for an
-  explicit parent or foreign-key own child. Package controls use the request-resolved URL parent, and the
+  explicit concrete-compatible parent first, or a declared-model foreign-key own child fitting solely as a child.
+  Pass `folder.parent` explicitly for a Folder's containing row. Package controls use the request-resolved URL parent, and the
   documented filter and object-only denials remain ([Nested Guardian create access](#nested-guardian-create-access)).
 - [ ] A custom `cv_filter_related_objects` that returns `related.protected` unfiltered shows labels the user may not
   view ([Delete previews and protected objects](#delete-previews-and-protected-objects)).

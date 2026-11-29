@@ -1,0 +1,19 @@
+{
+  "lane": "preservation",
+  "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_authorization_matrix.py tests/test1/test_guardian_inactive.py tests/test1/test_ancestor_*.py tests/test1/test_access_trace*.py tests/test1/test_link_access_matrix.py tests/test1/test_link_consumer_costs.py tests/test1/test_guardian_checker_costs.py tests/test1/test_navbar_costs.py -n 6 -q",
+  "actual_command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_authorization_matrix.py tests/test1/test_guardian_inactive.py tests/test1/test_ancestor_*.py tests/test1/test_access_trace*.py tests/test1/test_link_access_matrix.py tests/test1/test_link_consumer_costs.py tests/test1/test_guardian_checker_costs.py tests/test1/test_navbar_costs.py -n 6 -q --junitxml=.planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/03/preservation.xml",
+  "cwd": "/home/alex/projects/alex/django-crud-views",
+  "revision": "2140ef3d9772304132e6cd4984aaab43ec16e837",
+  "started_at": "2026-11-29T13:55:17.776732+00:00",
+  "ended_at": "2026-11-29T13:57:21.622625+00:00",
+  "elapsed_seconds": 123.846,
+  "exit_code": 0,
+  "log_sha256": "d1f98ad192f0c0391864905142d687b645b4cb941fbc098055a674a3df036172",
+  "junit": {
+    "tests": 4467,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "junit_sha256": "f5e7aa18b0668cf66361b580c5558baf45cdb3251934da472d2cb0063e294bba"
+}

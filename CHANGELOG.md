@@ -29,7 +29,9 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   Queryset-only compositions now gate the immediate parent. Each button follows its actual target: the
   key-based correction of parent/sibling buttons and custom `ContextButton.get_context` output, including
   `key_target="create"`, is removed. Migrate custom create permission logic to `cv_create_has_access`; direct
-  default-hook calls check actor and immediate parent only, accept a single-FK own child, reject an ambiguous
+  default-hook calls check actor and immediate parent only, give a concrete-compatible supplied parent priority,
+  and accept a single-FK own child only when it fits the create view's declared model solely as a child, with
+  a resolved parent compatible with the same concrete model. They reject an ambiguous
   M2M child and do not check state. Nested Guardian Cancel gains known higher gates. Parent-only non-create
   `PermissionRequired` links can still hide when the request allows because they ask child model permission;
   a plain base follows its own hook. Cancel omits that own hook, including overrides, while checking actor,
@@ -440,10 +442,12 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   See [Migrating to 1.0.0](docs/migrating-1.0.md#the-guardian-manage-page).
 - **Nested Guardian create access helpers.** `cv_has_access(user, obj)` and
   `cv_create_has_access(user, view, parent_obj)` on a nested `GuardianCreateViewPermissionRequired` used to return
-  `True` for any object that was not a parent instance. They now accept only:
-    - a parent instance;
-    - for `ForeignKey` nesting, an own-child instance, whose actual parent is read through
-      `ParentViewSet.get_attribute()`. A Book now honors its Publisher's create permission instead of always passing.
+  `True` for any object that was not a parent instance. The nested create's `cv_has_access` now denies every
+  argument; `cv_create_has_access` accepts only:
+    - a concrete-compatible supplied parent, which takes priority, including under a proxy-declared parent;
+    - for `ForeignKey` nesting, an instance of the create view's declared model fitting solely as a child,
+      whose actual parent is read through `ParentViewSet.get_attribute()` and checked against the same concrete
+      model. A Book now honors its Publisher's create permission instead of always passing.
 
   Unrelated objects, own children with a missing parent, and `None` deny, superusers included. An own child of
   `ManyToMany` nesting also denies: its object cannot name the URL parent, so an object-only control or
@@ -518,6 +522,18 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   `collapse.toggle` returns `false` while the panel is animating and the filter toggle then leaves its state alone.
 
 ### Fixed
+
+- **Guardian create supplied parents** (#418): concrete-compatible supplied parents now keep their row identity,
+  including under proxy declarations. A Folder that also fits the child model checks its own PK; pass
+  `folder.parent` explicitly for the containing row. Single-FK resolution is limited to declared-model
+  child-only inputs. Already supplied parents add no ancestor-row lookups; configured permission/grant queries
+  remain. See the [migration advice](docs/migrating-1.0.md#nested-guardian-create-controls).
+
+- **Registered public link targets** (#418): `check_link_access` now requires exact class identity in the
+  target's own ViewSet registry before permission or state hooks. Inheriting `cv_viewset` and `cv_key` alone
+  raises the prefixed `ImproperlyConfigured` error. Explicitly registered subclasses, custom keys independent
+  of `cv_key`, and the registered list-to-card alias remain valid. Request authorization is unchanged; see
+  [caller validation](docs/reference/link_access.md#caller-inputs-and-validation).
 
 - **Modal events on prefixed libraries** (#403): the stock modal adapter observes `hide.{prefix}.modal` /
   `hidden.{prefix}.modal` with the registered data prefix, so closing a CoreUI modal is seen (session release,

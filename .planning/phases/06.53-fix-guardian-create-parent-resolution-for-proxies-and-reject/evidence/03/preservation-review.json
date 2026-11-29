@@ -1,0 +1,21 @@
+{
+  "base": "829f43a15e6fabb9f49b3f2073e3132480b87afb",
+  "existing_test_definitions_unchanged": 18,
+  "public_python_fences_unchanged": true,
+  "preserved_sha256": {
+    ".gitignore": "f954d7c69493f9b4f2fd1a7b448cebd0f114f4231ee654159dfc62144d44bfc0",
+    ".planning/config.default.json": "4b6d14d1738608d6e70f83e3fccd180836dc255f8dc19b46e9f500bd7a643fc4",
+    ".planning/state.json": "0e3b628c52dab1d68b5b8a84b3be3c29831f201d14ec2923fcfdf50941573859",
+    "src/crud_views/lib/link_access.py": "2bde8ad03397cf20d916f3887453e504a45d8b5d8cb0bc596333d64bf08a567d",
+    "src/crud_views_guardian/lib/views.py": "e3d52994c7c531370df2e4c312ad296d23337bcd2ae7222fe60d82328bb73c84",
+    "tests/test1/test_guardian.py": "efe4b003d16d747296a87b0bc819a209d0e056e81cf62c576b05750a093b34b3",
+    "tests/test1/test_public_link_access.py": "8f5680193710b58681f8a6d27e244a5693f9a9025737b20ea97610ad6242634d"
+  },
+  "changed_product_files": [
+    "CHANGELOG.md",
+    "docs/migrating-1.0.md",
+    "docs/reference/guardian.md",
+    "docs/reference/link_access.md",
+    "tests/test1/test_link_access_docs.py"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "source": "affected.xml",
+  "acceptance": {
+    "AC1": {
+      "test_guardian_proxy_create_parent_parity": 4
+    },
+    "AC2": {
+      "test_guardian_supplied_folder_identity": 8
+    },
+    "AC3": {
+      "test_guardian_proxy_create_child_fallback": 1,
+      "test_guardian_proxy_create_override_denial": 1,
+      "test_guardian_proxy_create_parent_grants": 10
+    },
+    "AC4": {
+      "test_public_unregistered_target_before_hooks": 15,
+      "test_public_registered_base_target": 1,
+      "test_public_registered_subclass_and_custom_key": 1,
+      "test_public_registered_card_alias": 1
+    },
+    "AC5": {
+      "test_issue418_reference_contract": 1,
+      "test_issue418_migration_and_release": 1
+    }
+  },
+  "new_test_cases": 44,
+  "all_passed": true
+}

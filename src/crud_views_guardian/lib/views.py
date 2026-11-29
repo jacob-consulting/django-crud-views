@@ -272,8 +272,9 @@ class GuardianCreateViewPermissionRequired(GuardianParentPermissionMixin, Create
 
     The permission helper for a nested create is cv_create_has_access. It uses the bounded immediate-parent
     rule (crud_views.lib.ancestors._immediate_parent_access): the immediate parent's provider with this
-    create's nearest Write key, never a farther ancestor. It accepts the configured parent model instance,
-    or an own-child instance of a single-FK nesting whose parent is resolved through ParentViewSet.attribute.
+    create's nearest Write key, never a farther ancestor. An instance compatible with the configured parent's
+    concrete model represents the supplied row, even when it also fits the child model. Only a child-only
+    instance of this create view's declared model resolves its single-FK parent through ParentViewSet.attribute.
     Anything else denies. cv_has_access always returns False for a nested create: a create has no own object,
     and the parent rule does not belong in that hook's object argument.
     """
@@ -282,16 +283,18 @@ class GuardianCreateViewPermissionRequired(GuardianParentPermissionMixin, Create
     def _cv_guardian_create_parent(cls, obj):
         """The configured parent instance an access/state input stands for, or None.
 
-        - an instance of the parent model is the parent itself (also for M2M nesting, when supplied explicitly);
-        - an instance of this view's own model resolves its FK parent via ``ParentViewSet.get_attribute()``,
-          only for single-FK nesting: an M2M child may belong to several parents and names none of them;
+        - an instance compatible with the parent's concrete model is the supplied parent itself, even if it
+          also fits the child model (also for M2M nesting, when supplied explicitly);
+        - only a child-only instance of this view's declared model resolves its FK parent via
+          ``ParentViewSet.get_attribute()``, checked against the same concrete parent model; an M2M child
+          may belong to several parents and names none of them;
         - a missing/None relation (Django ``ObjectDoesNotExist``), a non-parent result and every other
           input yield None. No attribute name or related manager is guessed.
         """
         if obj is None:
             return None
         parent = cls.cv_viewset.parent
-        parent_model = parent.viewset.model
+        parent_model = parent.viewset.model._meta.concrete_model
         if isinstance(obj, parent_model):
             return obj
         if not isinstance(obj, cls.cv_viewset.model) or parent.many_to_many_through_attribute:
@@ -327,9 +330,11 @@ class GuardianCreateViewPermissionRequired(GuardianParentPermissionMixin, Create
                 Cancel uses the shared known-ancestor check and supplies its existing request-bound view of
                 the same ViewSet. A child link from another ViewSet receives None. Overrides must not assume
                 it is set or is a list view.
-            parent_obj: the resolved parent instance. An own child of a single-foreign-key nesting is also
-                accepted and resolved to its parent; M2M own children remain ambiguous and deny.
-                None, missing relations and every other input deny.
+            parent_obj: a parent instance compatible with the declared parent's concrete model. It represents
+                the supplied row even if it also fits the child model; pass its parent explicitly to check
+                that containing row. An own child of a single-foreign-key nesting is also accepted and resolved
+                to its parent, but only when it fits this create view's declared model and not the parent model.
+                M2M own children remain ambiguous and deny. None, missing relations and every other input deny.
         """
         if cls.cv_viewset.parent is None:
             return cls.cv_has_access(user, None)

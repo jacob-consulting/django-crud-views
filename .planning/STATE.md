@@ -5,11 +5,11 @@ current_phase: 7
 current_phase_name: Theme-surface stability policy
 current_plan: Not started
 status: planning
-stopped_at: Phase 06.53 complete; ready to ship to feature/link-access-check-design before Phase 7
-last_updated: "2026-11-29T14:29:22.214Z"
+stopped_at: Phase 06.53 shipped as PR #420; awaiting feature-branch integration before Phase 7
+last_updated: "2026-11-29T14:35:39.871Z"
 last_activity: 2026-11-29
-last_activity_desc: Phase 06.53 complete, transitioned to Phase 7
-state_head: 304759fce006442674d556325d1c3fbf221dada9
+last_activity_desc: "Phase 06.53 shipped as PR #420"
+state_head: 4f5f93a492af55a98b6c1f6a3c5b83120dc76843
 progress:
   total_phases: 60
   completed_phases: 59
@@ -36,9 +36,9 @@ Phase: 7 — Theme-surface stability policy
 Current Plan: Not started
 Total Plans in Phase: 0 (not planned)
 Status: Ready to plan
-Last activity: 2026-11-29 — Phase 06.53 complete, transitioned to Phase 7
+Last activity: 2026-11-29 -- Phase 06.53 shipped as PR #420
 
-Next: $gsd-ship 06.53 — target feature/link-access-check-design, then run $gsd-map-codebase as required by CLAUDE.md. Phase 7 is the next roadmap phase; integrate both fixes before the feature branch merges to main. Stage-4 breadcrumbs remain separate.
+Next: Review and merge PR #420 into feature/link-access-check-design after CI passes; post-ship codebase refresh is in progress. Phase 7 is the next roadmap phase; integrate both fixes before the feature branch merges to main. Stage-4 breadcrumbs remain separate.
 
 ### Phase 06.53 completion — 2026-11-29
 

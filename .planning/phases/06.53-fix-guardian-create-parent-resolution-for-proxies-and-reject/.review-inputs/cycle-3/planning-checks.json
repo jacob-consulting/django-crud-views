@@ -1,0 +1,106 @@
+{
+  "06.53-01-PLAN.md": {
+    "exit": 0,
+    "output": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"warnings\": [],\n  \"task_count\": 3,\n  \"tasks\": [\n    {\n      \"name\": \"Task 1: Allow one saved proxy-declared parent through the real public and default paths\",\n      \"type\": \"tracer\",\n      \"hasFiles\": true,\n      \"hasAction\": true,\n      \"hasVerify\": true,\n      \"hasDone\": true\n    },\n    {\n      \"name\": \"Task 2: Prove cold self-FK precedence and zero parent-row loading\",\n      \"type\": \"auto\",\n      \"hasFiles\": true,\n      \"hasAction\": true,\n      \"hasVerify\": true,\n      \"hasDone\": true\n    },\n    {\n      \"name\": \"Task 3: Preserve child fallback, independent denial and provider semantics\",\n      \"type\": \"auto\",\n      \"hasFiles\": true,\n      \"hasAction\": true,\n      \"hasVerify\": true,\n      \"hasDone\": true\n    }\n  ],\n  \"frontmatter_fields\": [\n    \"phase\",\n    \"plan\",\n    \"type\",\n    \"wave\",\n    \"depends_on\",\n    \"files_modified\",\n    \"autonomous\",\n    \"requirements\",\n    \"issue_acceptance\",\n    \"estimate\",\n    \"must_haves\"\n  ],\n  \"baseline_notation_count\": 0,\n  \"baseline_findings\": [],\n  \"baseline_statuses\": []\n}",
+    "stderr": ""
+  },
+  "06.53-02-PLAN.md": {
+    "exit": 0,
+    "output": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"warnings\": [\n    \"Task rated <reversibility rating=\\\"one-way\\\"> has no preceding checkpoint:decision \u2014 a one-way door must be confirmed before the agent walks through it (unless the decision is already settled in CONTEXT.md, an ingested ADR, or an answered checkpoint)\"\n  ],\n  \"task_count\": 2,\n  \"tasks\": [\n    {\n      \"name\": \"Task 1: Reject the inherited unregistered destination before the link engine\",\n      \"type\": \"tracer\",\n      \"hasFiles\": true,\n      \"hasAction\": true,\n      \"hasVerify\": true,\n      \"hasDone\": true\n    },\n    {\n      \"name\": \"Task 2: Preserve explicit subclasses, custom registry keys and the card alias\",\n      \"type\": \"auto\",\n      \"hasFiles\": true,\n      \"hasAction\": true,\n      \"hasVerify\": true,\n      \"hasDone\": true\n    }\n  ],\n  \"frontmatter_fields\": [\n    \"phase\",\n    \"plan\",\n    \"type\",\n    \"wave\",\n    \"depends_on\",\n    \"files_modified\",\n    \"autonomous\",\n    \"requirements\",\n    \"issue_acceptance\",\n    \"estimate\",\n    \"must_haves\"\n  ],\n  \"baseline_notation_count\": 0,\n  \"baseline_findings\": [],\n  \"baseline_statuses\": []\n}",
+    "stderr": ""
+  },
+  "06.53-03-PLAN.md": {
+    "exit": 0,
+    "output": "{\n  \"valid\": true,\n  \"errors\": [],\n  \"warnings\": [],\n  \"task_count\": 2,\n  \"tasks\": [\n    {\n      \"name\": \"Task 1: Publish the corrected public and Guardian reference contracts with executable checks\",\n      \"type\": \"tracer\",\n      \"hasFiles\": true,\n      \"hasAction\": true,\n      \"hasVerify\": true,\n      \"hasDone\": true\n    },\n    {\n      \"name\": \"Task 2: Publish migration and release advice, then verify the complete corrected source\",\n      \"type\": \"auto\",\n      \"hasFiles\": true,\n      \"hasAction\": true,\n      \"hasVerify\": true,\n      \"hasDone\": true\n    }\n  ],\n  \"frontmatter_fields\": [\n    \"phase\",\n    \"plan\",\n    \"type\",\n    \"wave\",\n    \"depends_on\",\n    \"files_modified\",\n    \"autonomous\",\n    \"requirements\",\n    \"issue_acceptance\",\n    \"estimate\",\n    \"must_haves\"\n  ],\n  \"baseline_notation_count\": 0,\n  \"baseline_findings\": [],\n  \"baseline_statuses\": []\n}",
+    "stderr": ""
+  },
+  "automated_checks": [
+    {
+      "plan": "06.53-01-PLAN.md",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian.py::test_guardian_proxy_create_parent_parity -q",
+      "fails_when": "Nonzero exit, missing collection, a denied concrete representation, or any of the four combinations missing. Serial execution is intentional for this tiny four-case tracer."
+    },
+    {
+      "plan": "06.53-01-PLAN.md",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_cancel_docs.py::test_guardian_create_hook_documents_same_viewset_or_none -q",
+      "fails_when": "Nonzero exit, no test collected, or any retained hook-docstring phrase missing. This one prose assertion test runs serially."
+    },
+    {
+      "plan": "06.53-01-PLAN.md",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian.py::test_guardian_supplied_folder_identity -n 6 -q",
+      "fails_when": "Nonzero exit, no collected cases, containing-folder PK observed for supplied input, an unexpected helper call count, a warmed parent cache, or any Folder SELECT/JOIN."
+    },
+    {
+      "plan": "06.53-01-PLAN.md",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian.py tests/test1/test_guardian_parent_none.py tests/test1/test_guardian_child_link_visibility.py tests/test1/test_guardian_content_types.py tests/test1/test_ancestor_helpers.py -n 6 -q",
+      "fails_when": "Nonzero exit, no tests collected, any missing new regression, changed denial/authorization expectation, or relaxed query assertion."
+    },
+    {
+      "plan": "06.53-02-PLAN.md",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_public_link_access.py::test_public_unregistered_target_before_hooks tests/test1/test_public_link_access.py::test_public_registered_base_target -q",
+      "fails_when": "Nonzero exit, no collection, missing actor/error-order cases, an unregistered allowed/denied result instead of an error, or any watched delegation/hook call. This tiny metadata-only selection runs serially to avoid worker startup overhead."
+    },
+    {
+      "plan": "06.53-02-PLAN.md",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_public_link_access.py -n 6 -q",
+      "fails_when": "Nonzero exit, no tests collected, missing new named regressions, rejected registered/custom-key targets, or any pre-existing public-contract failure."
+    },
+    {
+      "plan": "06.53-02-PLAN.md",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_link_access.py tests/test1/test_link_consumers.py -n 6 -q",
+      "fails_when": "Nonzero exit, no tests collected, or changed private/consumer expectations."
+    },
+    {
+      "plan": "06.53-03-PLAN.md",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_link_access_docs.py -n 6 -q",
+      "fails_when": "Nonzero exit, no tests collected, missing issue418 reference assertions, or an existing documented-example/retained-contract failure."
+    },
+    {
+      "plan": "06.53-03-PLAN.md",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_link_access_docs.py -n 6 -q",
+      "fails_when": "Nonzero exit, no collected tests, missing migration/release assertions, or disagreement between retained reference and release guidance."
+    },
+    {
+      "plan": "06.53-03-PLAN.md",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_public_link_access.py tests/test1/test_guardian.py tests/test1/test_guardian_parent_none.py tests/test1/test_guardian_child_link_visibility.py tests/test1/test_guardian_content_types.py tests/test1/test_link_access.py tests/test1/test_link_consumers.py tests/test1/test_link_access_docs.py tests/test1/test_cancel_docs.py -n 6 -q",
+      "fails_when": "Nonzero exit, no collected tests, missing any new acceptance node, or changed existing public/Guardian/consumer expectations."
+    },
+    {
+      "plan": "06.53-03-PLAN.md",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_authorization_matrix.py tests/test1/test_guardian_inactive.py tests/test1/test_ancestor_*.py tests/test1/test_access_trace*.py tests/test1/test_link_access_matrix.py tests/test1/test_link_consumer_costs.py tests/test1/test_guardian_checker_costs.py tests/test1/test_navbar_costs.py -n 6 -q",
+      "fails_when": "Nonzero exit, no tests collected, any request/trace/matrix regression, or a changed query-cost expectation or historical receipt."
+    },
+    {
+      "plan": "06.53-03-PLAN.md",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests -n 6 -q",
+      "fails_when": "Nonzero exit, collection error, any failure, or verification against installed rather than checkout source. This required full-suite gate may exceed 60 seconds; retain progress updates while it runs."
+    },
+    {
+      "plan": "06.53-03-PLAN.md",
+      "command": ".venv/bin/mkdocs build --strict",
+      "fails_when": "Nonzero exit or strict-build warning/error, including broken reference or migration links."
+    }
+  ],
+  "unique_behavior_threats": [
+    "T-06.53-01",
+    "T-06.53-02",
+    "T-06.53-03",
+    "T-06.53-04",
+    "T-06.53-05",
+    "T-06.53-06",
+    "T-06.53-07"
+  ],
+  "shared_supply_chain_threat": "T-06.53-SC",
+  "phase_status": {
+    "verdict": "uncheckable",
+    "reason": "phase_not_in_roadmap",
+    "phase": "06.53",
+    "stateStatus": "Ready to plan",
+    "roadmapStatus": null,
+    "stateRank": 0,
+    "roadmapRank": null,
+    "authority": "STATE.md"
+  },
+  "baseline_ancestor_exit": 0,
+  "source_diff_since_cycle1": ""
+}

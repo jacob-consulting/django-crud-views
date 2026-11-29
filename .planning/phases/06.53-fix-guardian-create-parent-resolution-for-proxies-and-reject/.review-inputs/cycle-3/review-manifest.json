@@ -1,0 +1,115 @@
+{
+  "cycle": 3,
+  "phase": "06.53",
+  "plans_commit": "b09cff7eefaa92fc4a485425a32e433063d5f5ea",
+  "plans": {
+    ".planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-01-PLAN.md": "3494bab05011b8b7fdafc94691a6690c113a1148a3a61371459989db7d9dab86",
+    ".planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-02-PLAN.md": "74cd4cc14c4b8654ad4fd6acb65e69a80e9008196d7ee5cdf33d218dfc28d0b7",
+    ".planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-03-PLAN.md": "11a6a8f7051ec6fd8e91344150690d329e39f2fcbcdf1d293c40cafd9cdc9b5d"
+  },
+  "prompt_sha256": "ea34573ea27f29ec22d3b0a5b4a2db9f9ba07c86df1a879bc0b6121534a06bed",
+  "selected_reviewers": [
+    "fable-review",
+    "grok-review",
+    "gemini-review"
+  ],
+  "parallel_lanes": false,
+  "source_grounding": true,
+  "prior_review_commits": [
+    "27df2752",
+    "3d76b983"
+  ],
+  "conflict_slot_sha256": "fe691e5e46229c6b5db6e0588e3f191d7e9402c1a37c30a71d69be90c75a74a6",
+  "timeout_seconds": {
+    "fable-review": 1200,
+    "grok-review": 1200,
+    "gemini-review": 2400
+  },
+  "gemini_timeout_note": "User-authorized per-run config overlay; actual CLI cwd remains repository, project/Grok settings unchanged.",
+  "lane_plan_probe_note": "The first plan-only probe passed instance names to a base-lane command and returned malformed_lane. It ran no reviewer. The corrected claude/opencode plan probes succeeded; all actual invocations use the configured base slug, pinned model and --as instance name.",
+  "results": {
+    "fable-review": {
+      "slug": "claude",
+      "ok": true,
+      "stubbed": false,
+      "model": {
+        "value": "claude-fable-5-2 (reasoning=high)",
+        "source": "pinned"
+      }
+    },
+    "grok-review": {
+      "slug": "opencode",
+      "ok": true,
+      "stubbed": false,
+      "model": {
+        "value": "openrouter/x-ai/grok-4.7 (reasoning=high)",
+        "source": "pinned"
+      }
+    },
+    "gemini-review": {
+      "slug": "opencode",
+      "ok": true,
+      "stubbed": false,
+      "model": {
+        "value": "openrouter/google/gemini-4-carbon (reasoning=high)",
+        "source": "pinned"
+      }
+    }
+  },
+  "plan_coverage": {
+    "fable-review": {
+      "complete": true,
+      "missing_ids": [],
+      "total": 3
+    },
+    "grok-review": {
+      "complete": true,
+      "missing_ids": [],
+      "total": 3
+    },
+    "gemini-review": {
+      "complete": true,
+      "missing_ids": [],
+      "total": 3
+    }
+  },
+  "raw_review_sha256": {
+    "fable-review": "b79744d1851b7bf4557ba477adebe36d8e21cee497a3638751f4b89fc631c1a8",
+    "grok-review": "3cb486b2c1103060ebb024bcec009e27646ec878ade5970ad88b6fbb50c08b73",
+    "gemini-review": "d261e07c7075faa0f289c340b997cc0783e34d68285ac4124986e14bd4ab9e24"
+  },
+  "current_high": 0,
+  "current_actionable": 0,
+  "reviewed_at": "2026-11-29T13:23:57.063802+00:00",
+  "report_sha256": "3f46c9b959bfd8742a3e0f7e832ce58fecb0c1dd3278db14837fb133472ce049",
+  "evidence_files": {
+    "plan-coverage-fable-review.json": "75675e8ddbd3b0df431035290c5fe5150323ed68eda595ab874aa08af6ee21d6",
+    "fable-review.md": "b79744d1851b7bf4557ba477adebe36d8e21cee497a3638751f4b89fc631c1a8",
+    "gsd-review-lane-result-fable-review.json": "5560cff0ff80bb447ec879d5d98067ca244ecfa65a0787a25c8127f442e3fadf",
+    "gsd-review-gemini-review.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plan-coverage-grok-review.json": "75675e8ddbd3b0df431035290c5fe5150323ed68eda595ab874aa08af6ee21d6",
+    "reviewed-revision.diff": "1c6f0e592f6291aaa9819b0a929c19e3d8f189f249d0acf91cfbdd6212420867",
+    "gsd-review-lane-result-grok-review.json": "123f6ae28f229df0ca53e2dd09549e7a983901b28fbd7dc2917e7abe073bf995",
+    "source-grounding.json": "80ae66e2c6f20344743e021217147f483ebc85f5e48e8d97f1b2095126457275",
+    "gemini-native-process.json": "98654b0a706eebf32fdb262067fafe84d1b5aed82636aa72be4ea92cdfa7c5ab",
+    "plan-coverage-manifest.md": "06ed24b8f4760df60279b2e8907e6a23d358cb9e32f775df9dfa88f26468992a",
+    "initial-status.txt": "f8f4bb393d7fc64a4b1901778e0e9e33d37d9c10f2cb85c8a7038ad2a55e9ff0",
+    "planning-checks.json": "41bf3feca836d83c92c858cce6e1734201956d819f7f0356131f1e1711b3a577",
+    "plan-coverage-gemini-review.json": "75675e8ddbd3b0df431035290c5fe5150323ed68eda595ab874aa08af6ee21d6",
+    "invocation-context.json": "292e351570580b31c1bb5f5f8bd259cf4a01cec34a7af8295d1793b69d609513",
+    "gsd-review-grok-review.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fact-drift.md": "1cff948ed54b101a9a403665068cb2cc9fe27e158a07a99448348a1fd83291e8",
+    "gsd-review-lanes.json": "d58f61f588897a26916981e74602b71d57e12fe549e8b27d28105f945bd1f6b2",
+    "gsd-review-lane-result-gemini-review.json": "ad18e28d44d9dc3da74d8962e9998bfec7bc3346bdfece217b8b5361b93c4ded",
+    "grok-review.md": "3cb486b2c1103060ebb024bcec009e27646ec878ade5970ad88b6fbb50c08b73",
+    "gsd-review-fable-review.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gemini-review.md": "d261e07c7075faa0f289c340b997cc0783e34d68285ac4124986e14bd4ab9e24",
+    "gsd-review-lanes-instance-probe.json": "1dd518950b346a55386fc87ad704b0fdd6fdf12c18205655d5b70629df90bdb1",
+    "source-grounding.md": "df17e6506038d410950ca41ce679dd36cbe5e48bc7816f48b7bcc96e2b77bab5",
+    "gsd-review-gemini-overlay-lane.json": "71cdae9ec900c58028aa08b7d501a36937b04b1d575c721c245e31fff7eee0fa",
+    "gsd-review-lane-results.jsonl": "56d00f6f27b284be5b11cc63b70e7525fe4ed88bba36b065dd9af505a0aca50e",
+    "gsd-review-prompt.md": "ea34573ea27f29ec22d3b0a5b4a2db9f9ba07c86df1a879bc0b6121534a06bed",
+    "protected-hashes.json": "5e3c876db7f92ad237ee82cdd0c579c78a43167a514563db620ea41daf8299d0",
+    "previous-cycle-review.md": "2b07b7a98ad1fb4de541ee2bafe352248503752078653087eee46dbfe12ee7db"
+  }
+}

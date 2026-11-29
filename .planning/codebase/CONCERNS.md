@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 7d9b74dc51306d98ce007cd001f416463982c456
-last_mapped_at: 2026-11-26
+last_mapped_commit: ee110780a61d7a350928d680affcbe43fae1dc20
+last_mapped_at: 2026-11-29
 ---
-<!-- refreshed: 2026-11-26 -->
+<!-- refreshed: 2026-11-29 -->
 # Codebase Concerns
 
-**Analysis Date:** 2026-11-26
+**Analysis Date:** 2026-11-29
 
 ## Tech Debt
 
@@ -63,11 +63,6 @@ last_mapped_at: 2026-11-26
 - Current mitigation: `ResourceViewMixin` explicitly assigns parent filtering to the application and defaults `cv_atomic` to false.
 - Recommendations: scope source reads and authorization in Resource implementations; design compensation for external writes when needed. This is an extension contract, not a confirmed package leak.
 
-**Scoped security/review evidence is clean:**
-- Files: `.planning/phases/06.52-publish-check-link-access-as-the-documented-way-to-decide-a/06.52-SECURITY.md`, `.planning/phases/06.52-publish-check-link-access-as-the-documented-way-to-decide-a/06.52-REVIEW.md`, `.planning/phases/06.52-publish-check-link-access-as-the-documented-way-to-decide-a/06.52-VERIFICATION.md`.
-- Current mitigation: independent verification passes 17/17 must-haves; all nine authored threats are closed; review reports zero findings, including the three-file documentation/test delta at `9ec58fa4`.
-- Recommendations: treat this as scoped evidence rather than universal certification. Documented public API limits are approved scope, not waived security findings. The shared-gate implementation does not retain stage-1 Guardian link exceptions; do not list those as open concerns.
-
 ## Performance Bottlenecks
 
 **Delete preview limit bounds display after inspection:**
@@ -96,6 +91,12 @@ last_mapped_at: 2026-11-26
 - Safe modification: preserve names, signature, three results, boolean behavior, validation cases and gate ordering. Keep database-gate placement, denial-versus-configuration-error ordering and message wording beyond the input prefix distinguished as current behavior that can change in a minor release. Reached hook exceptions must propagate.
 - Test coverage: public tests exercise compatible subtypes, unsaved objects, malformed containers, missing parents, ancestor holes, no domain lookups, absent membership validation, error propagation and ordinary/Guardian composition; docs tests execute extracted examples. No universal downstream hook or zero-auth-query guarantee is established.
 
+**Exact ViewSet registration and Guardian supplied-parent resolution are bounded contracts:**
+- Files: `src/crud_views/lib/viewset/__init__.py`, `src/crud_views_guardian/lib/mixins.py`, `tests/test1/test_guardian_child_link_visibility.py`, `tests/test1/test_guardian_vocabulary.py`, `docs/reference/guardian.md`.
+- Why fragile: registration and nested create authorization depend on exact declared classes, concrete-compatible parent instances, and the distinction between an explicit parent and an own child object. Proxy models, concrete representations, self-referential foreign keys, and many-to-many nesting each have deliberately different resolution rules.
+- Safe modification: preserve exact-class registration; when a parent is supplied, check that concrete-compatible instance directly before bounded own-child FK resolution. Keep M2M own-child inputs denied when no URL parent identifies which related object supplies authority. These are documented compatibility boundaries, not bugs or invitations to broaden inference.
+- Test coverage: concrete/proxy, supplied-parent, self-FK, and M2M behavior is covered by the Guardian tests and the examples in `docs/reference/guardian.md`; retain those cases together when changing registration or ancestor resolution.
+
 **Nested formsets and conditional activation:**
 - Files: `src/crud_views/lib/formsets/formsets.py`, `src/crud_views/lib/formsets/render_tree.py`, `src/crud_views/lib/formsets/compact.py`, `src/crud_views/lib/conditional/group.py`, `src/crud_views/lib/conditional/queryset.py`, `src/crud_views/static/crud_views/js/formset.js`, `src/crud_views/static/crud_views/js/toggle.js`.
 - Why fragile: management indexes, save order, server activation, browser cloning and hidden validation feedback must agree.
@@ -109,7 +110,7 @@ last_mapped_at: 2026-11-26
 - Test coverage: `tests/test1/test_bulk_*.py`, `tests/js/bulk.test.js`, `examples/bootstrap5/bulk_selection/tests.py`. Default-database/single-field-PK support is a deliberate boundary.
 
 **Theme configuration and copied templates:**
-- Files: `src/crud_views/lib/data_prefix.py`, `src/crud_views/lib/js_config.py`, `src/crud_views/static/crud_views/js/adapters.js`, `src/crud_views/templates/crud_views/const/js.html`, `docs/reference/theme.md`.
+- Files: `src/crud_views/lib/data_prefix.py`, `src/crud_views/lib/js_config.py`, `src/crud_views/static/crud_views/js/adapters.js`, `src/crud_views/templates/crud_views/shared/js.html`, `docs/reference/theme.md`.
 - Why fragile: startup registrations, copied config, class keys and provider lifecycle events must align.
 - Safe modification: retain `cv_config`/`cv_const_js`, absence-only prefix/namespace fallback and explicit trigger placement precedence. Providers with different lifecycle event names must supply their own adapter.
 - Test coverage: `tests/test1/test_data_prefix.py`, `tests/test1/test_js_config.py`, `tests/js/adapters.test.js`, `tests/js/object-detail-tabs.test.js`; stub/jsdom evidence does not establish native third-party browser behavior.
@@ -160,12 +161,12 @@ None independently confirmed. Partial ancestry and absent membership/rendering-v
 - Risk: source/template/jsdom checks have bounded scope; downstream runtime certification is not established. No defect or failed phase criterion is inferred.
 - Priority: Low; consumer-specific validation lane.
 
-**Latest source acceptance is not every runtime lane:**
-- What's not tested: a fresh full dependency matrix, rebuilt installed distribution, recorder-enabled execution and universal browser run are not established by source-scoped receipts.
-- Files: `.planning/phases/06.52-publish-check-link-access-as-the-documented-way-to-decide-a/06.52-VERIFICATION.md`, `.planning/phases/06.52-publish-check-link-access-as-the-documented-way-to-decide-a/06.52-REGRESSION.md`, `.planning/phases/06.52-publish-check-link-access-as-the-documented-way-to-decide-a/06.52-ship-evidence/receipt.json`, `noxfile.py`.
-- Risk: conflating revisions and lanes overstates release coverage. Historical runtime acceptance is 20,397 core passes and 637 example passes plus 300 subtests. The `9ec58fa4` delta changes two Markdown files and one docs test; production and examples remain unchanged. Fresh checks cover 77 documentation cases, two independent verifier cases, strict docs and scoped Ruff. The full suites are retained evidence for unchanged runtime inputs, not reruns at that documentation commit. The recorded environment is Python 3.12.3 / Django 6.0.10 / Guardian 3.5.2 with request recording disabled.
-- Priority: Low; preserve revision/environment-bound receipts. No tests were rerun for this mapping.
+**Current mapping is source inspection, not a fresh runtime matrix:**
+- What's not tested: this audit does not establish a new nox matrix, rebuilt wheel, recorder-enabled run, or universal browser/assistive-technology run.
+- Files: `noxfile.py`, `.github/workflows/tests.yml`, `.github/workflows/js.yml`, `tests/browser/`.
+- Risk: source evidence and historical CI receipts should not be represented as a fresh release certification for every supported Python/Django/browser combination.
+- Priority: Low; keep verification claims tied to the exact revision, environment, and lane that produced them.
 
 ---
 
-*Concerns audit: 2026-11-26*
+*Concerns audit: 2026-11-29*

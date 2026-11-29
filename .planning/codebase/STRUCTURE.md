@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 7d9b74dc51306d98ce007cd001f416463982c456
-last_mapped_at: 2026-11-26
+last_mapped_commit: ee110780a61d7a350928d680affcbe43fae1dc20
+last_mapped_at: 2026-11-29
 ---
 # Codebase Structure
 
-**Analysis Date:** 2026-11-26
+**Analysis Date:** 2026-11-29
 
 Scope: the reusable apps under `src/`, test harnesses under `tests/`, theme contracts under `docs/reference/`, and feature consumers under `examples/bootstrap5/`. Apply the developer-maintainability rule in `AGENTS.md` when choosing locations: use focused opt-in modules and keep shared request paths easy to trace.
 
@@ -97,6 +97,7 @@ lib/
 - Purpose: public caller-input validation and permission-then-state evaluation for custom Python callers, plus private evaluation for a bounded set of package controls. This module does not load objects or ancestors or authorize requests.
 - Public import: `from crud_views.lib.link_access import LinkAccess, check_link_access`. Neither symbol is re-exported by `src/crud_views/lib/__init__.py`. The signature is `check_link_access(target, user, *, obj=None, known_ancestors=()) -> LinkAccess`; no request or rendering view is accepted.
 - Public validation checks the class/ViewSet, own-object presence/type, list-or-tuple ancestry container, and every supplied slot's count/type before gates. ORM compatibility uses concrete models; Resources use their declared class. Compatible unsaved objects and subclasses are accepted. No queryset or parent-membership validation occurs (`src/crud_views/lib/link_access.py`).
+- The public `check_link_access()` boundary requires exact own-registry identity (`registered is target`) in addition to `target.cv_viewset`; explicitly registered subclasses and custom keys qualify, while inheriting the ViewSet/key alone does not. This validation happens before permission/state evaluation (`src/crud_views/lib/link_access.py:33`).
 - The wrapper delegates to `_link_access(..., rendering_view=None)` and returns a regular enum: `ALLOWED` is truthy; `DENIED_PERMISSION` and `DENIED_STATE` are false. Gate/hook errors propagate; raw enum values are not a serialization contract. Existing package producers keep using their private entry points and rendering-view context (`src/crud_views/lib/link_access.py`, `docs/reference/link_access.md`).
 - The evaluator receives the target's own object or `None` and known ancestors supplied by callers. `_cv_link_permission()` keeps the own-object argument separate from the immediate parent (`src/crud_views/lib/view/base.py`).
 - `_known_link_ancestors()` aligns already-resolved objects to destination ancestry; explicit unknown immediate parents deny and unknown higher levels are skipped. No relation discovery or query occurs (`src/crud_views/lib/link_access.py`).
@@ -291,6 +292,8 @@ lib/
 - Shared permission/state evaluation and ancestry alignment: `src/crud_views/lib/link_access.py`. Consumers call it directly in `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/views/card.py`, `src/crud_views/lib/navbar.py` and `src/crud_views/lib/bulk/__init__.py`. Permission-only filters are in `src/crud_views/templatetags/crud_views.py`.
 - Link context uses the actual registered destination. Keep own-object permission input separate from action state: own object for object views, parent for nested non-object views, `None` for top-level non-object views (`src/crud_views/lib/link_access.py`).
 - Guardian nested-create access: `src/crud_views_guardian/lib/views.py` owns `cv_create_has_access()` and its gate-before-override private seam. The hook gets the real same-ViewSet rendering view or `None` across ViewSets. Actor and parent gates run before custom overrides; the default repeats the bounded immediate-parent check.
+- Guardian nested-create parent inputs: `src/crud_views_guardian/lib/views.py:_cv_guardian_create_parent()` first accepts the supplied instance when it matches the declared parent's concrete model, preserving that exact row even when it also matches the child model or a self-FK. Only a child-only single-FK instance resolves through `ParentViewSet.get_attribute()`; M2M child inputs and missing/unrelated rows deny. Keep direct `cv_create_has_access()` and the shared `_cv_link_permission()` path on this same resolver rule; the shared path adds higher/immediate gates before invoking the hook.
+- Keep `src/crud_views/lib/link_access.py:check_link_access()` separate from renderer internals and request authorization: package renderers use private `_link_access(..., rendering_view=...)`, while dispatch/ancestor guards and permission mixins enforce actual requests. The public helper validates supplied objects and registry identity but does not load, authorize, or establish parent membership.
 - Cancel route selection, request-bound owner copy, availability checks and bounded immediate-parent lookup: `src/crud_views/lib/view/base.py`. Signed query transport and strict size/identity validation: `src/crud_views/lib/view/cancel.py`.
 - Guardian Cancel specialization: `src/crud_views_guardian/lib/mixins.py`. Preserve parent-only non-create Cancel's deliberate omission of `cv_has_access()`; higher/immediate gates and parent state still apply. Object/list/create Cancel uses the shared full link path.
 - Focused tests: `tests/test1/test_link_access.py`, `tests/test1/test_link_access_matrix.py`, `tests/test1/test_link_consumers.py`, `tests/test1/test_link_consumer_costs.py`, `tests/test1/test_link_bulk.py`, `tests/test1/test_link_cancel.py`, and `tests/test1/test_cancel_permissions.py`.
@@ -332,4 +335,4 @@ lib/
 
 ---
 
-*Structure analysis: 2026-11-26*
+*Structure analysis: 2026-11-29*

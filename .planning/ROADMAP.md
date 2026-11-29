@@ -2582,7 +2582,7 @@ Plans:
 **Documentation:** Update the breadcrumb, link-access and Guardian references, the documentation test that excludes breadcrumbs, and the unreleased changelog. Any new Breaking entry must also update `docs/migrating-1.0.md`.
 **Acceptance:** Carry all five issue criteria into planning: a real Library edit request with allowed Home/Books neighbors, denied Book detail rendered as text and only Edit active, plus permission denial before the state hook; absent denied URLs in both built and resolved items, preserved prefixes/active self URLs/missing targets/custom object keys/card-only containers; nested object and collection target inputs with higher-ancestor Guardian denial; zero extra ancestor-row reads on a guarded Publisher → Book → BookNote detail request, separately measured from permission/hook costs, with direct-builder scoped reads, mismatched-chain 404 and memoized repeat preserved; updated references/changelog and focused regressions followed by the full suite with multiple pytest workers.
 **Out of scope:** Stage 5 site menus, request authorization, new public APIs and cross-request caching. Private helper layout and fixture setup remain planning decisions; direct-builder tests supply the intended request user explicitly.
-**Plans:** 3 plans in 3 sequential waves; planning complete, external review pending
+**Plans:** 3 plans in 3 sequential waves; converged after 2 external review cycles, with no unresolved HIGH or actionable non-HIGH findings. Implementation awaits verified main integration.
 
 Plans:
 **Wave 1**

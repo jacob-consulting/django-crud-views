@@ -18,6 +18,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Guardian create preserves concrete-compatible supplied-parent identity, and the public link checker requires exact own-ViewSet target registration — Phase 06.53 (#418). Three plans/seven tasks complete; 12/12 must-haves and AC1–AC6 verified, clean deep review, seven mitigations closed. Final core 20,441 and examples 637 plus 300 subtests pass. Integration targets `feature/link-access-check-design` before its merge to main and Phase 7.
+
 - ✓ Stable opt-in `check_link_access` and `LinkAccess`, complete metadata-only caller validation, inherited core/Guardian decisions and three executable documented examples — Phase 06.52 (#414), stage 3c. All three plans/seven tasks and nine local acceptance criteria complete; 17/17 verified, clean deep review, nine threats closed, 20,397 core tests and 637 examples plus 300 subtests pass. Private consumers/request behavior and protected baselines remain unchanged; feature-branch integration remains separate.
 
 - ✓ Nested Guardian links and Cancel honor declared parent and known higher-ancestor gates; create actor/parent admission precedes overrides, obsolete adapters are removed, and request authorization plus the documented parent-only limitation are preserved — Phase 06.51 (#413), stage 3b. All seven plans and eight acceptance criteria complete; 28/28 verified, clean deep review, 19 authored threats closed, 20,119 core tests and 637 examples plus 300 subtests pass. Stage 3c is complete in Phase 06.52; feature-branch integration remains separate.
@@ -191,6 +193,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Normalize the declared Guardian parent model, preserve the supplied instance, and use child FK fallback only for child-only inputs | Keep row identity and zero ancestor lookups while respecting configured content-type grants | Validated Phase 06.53; concrete/proxy and cold self-FK regressions pass |
+| Require exact own-ViewSet registry value identity at the public checker boundary | Inherited attributes alone do not identify a served destination; explicit subclasses, custom keys and card aliases remain supported | Validated Phase 06.53; errors precede all authorization hooks |
 | Publish one bounded opt-in public checker with regular enum results; retain the private engine and consumers | Validate caller types and positions before authorization, preserve false denials and known-ancestor limits, and keep the developer-owned implementation small | Validated Phase 06.52; 17/17 must-haves, nine local acceptance criteria, three executed examples; stable at 1.0 |
 | Remove retained Guardian rendering exceptions through the existing shared check; gate actors and parents before create overrides | Keep destination-specific ancestry explicit, preserve request authorization and the bounded parent-only/Cancel limitation, and remove obsolete adapters without new public API | Validated Phase 06.51; 28/28 must-haves, eight acceptance criteria, 45 governed matrix changes with no request outcome change |
 | Migrate approved link consumers to the private shared check with explicit target ancestry and permission before state | Reuse existing guards and retain bounded Guardian/Cancel behavior, public hook ownership and independent request gates | Validated Phase 06.50; eight approved behaviors, one frozen matrix delta, 34/34 must-haves; measured cost changes retained |
@@ -294,4 +298,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-11-26 after Phase 06.52 completion*
+*Last updated: 2026-11-29 after Phase 06.53 completion*

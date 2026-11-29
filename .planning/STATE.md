@@ -1,44 +1,52 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.53"
-current_phase_name: "Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)"
-current_plan: 3
-status: ready_for_verification
-stopped_at: Completed 06.53-03-PLAN.md
-last_updated: "2026-11-29T14:08:08.296Z"
+current_phase: 7
+current_phase_name: Theme-surface stability policy
+current_plan: Not started
+status: planning
+stopped_at: Phase 06.53 complete; ready to ship to feature/link-access-check-design before Phase 7
+last_updated: "2026-11-29T14:29:22.214Z"
 last_activity: 2026-11-29
-last_activity_desc: Phase 06.53 plans complete; local regression gates pass; ready for independent verification
-state_head: 73bbab4be803d2be7aa07080c9a004cee0c29b9b
+last_activity_desc: Phase 06.53 complete, transitioned to Phase 7
+state_head: 304759fce006442674d556325d1c3fbf221dada9
 progress:
   total_phases: 60
-  completed_phases: 58
+  completed_phases: 59
   total_plans: 321
   completed_plans: 321
 milestone_name: milestone
 ---
 
 Total Phases: 60
-Completed Phases: 58
+Completed Phases: 59
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-11-26)
+See: .planning/PROJECT.md (updated 2026-11-29)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.53 — Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)
+**Current focus:** Phase 06.53 verified complete; integrate into feature/link-access-check-design before Phase 7 stability review
 
 ## Current Position
 
-Phase: 06.53 (Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)) — READY FOR VERIFICATION
-Current Plan: 3
-Total Plans in Phase: 3
-Status: All 3 plans executed; ready for independent phase verification
-Last activity: 2026-11-29 — Phase 06.53 plan 03 completed; all required local source/documentation gates passed
+Phase: 7 — Theme-surface stability policy
+Current Plan: Not started
+Total Plans in Phase: 0 (not planned)
+Status: Ready to plan
+Last activity: 2026-11-29 — Phase 06.53 complete, transitioned to Phase 7
 
-Next: $gsd-execute-phase 06.53 — complete independent phase audits and verification using the saved source-bound full-suite evidence; PR target feature/link-access-check-design. Land both fixes before merging the feature branch to main and before Phase 7.
+Next: $gsd-ship 06.53 — target feature/link-access-check-design, then run $gsd-map-codebase as required by CLAUDE.md. Phase 7 is the next roadmap phase; integrate both fixes before the feature branch merges to main. Stage-4 breadcrumbs remain separate.
+
+### Phase 06.53 completion — 2026-11-29
+
+- All three plans/seven tasks complete. Independent verification passes **12/12 must-haves** and **AC1–AC6**, with no gaps or human-verification items. The installed CLI fingerprint covers 89 files; status is `passed`. The verifier independently ran 45 focused checks and confirmed the broad receipts and all source hashes.
+- Final six-worker core suite passes **20,441 in 377.37s**; affected 1,395, preservation 4,467 and documentation 31 also pass. Four-worker examples pass **637 plus 300 subtests in 82.17s**, with six existing Campaign pagination warnings. Strict MkDocs and scoped Ruff pass. All 346 existing prior-phase modules map to current passing receipts. Other runtime, installed-distribution, recorder-enabled, browser and downstream lanes remain unclaimed.
+- Deep code review is clean across nine product files. Validation covers all seven tasks; security closes seven authored mitigations and the shared accepted no-install item. UI copy is 4/4 with visual pillars unassessed. Both bounded production fixes preserve existing requests, private consumers and protected expectations. Codebase drift remains advisory; refresh maps after shipping.
+- `phase.complete` ran once. Its two missing-file advisories are phase-relative-path parser false positives: all nine cited XML receipts exist under this phase and their hashes are verified. The stale dotted ROADMAP row, completed-phase count and next-phase plan count are reconciled: **59/60 phases**, **321/321 authored plans**, no unscoped percentage.
+- Transition retains the feature-branch integration prerequisite. No matching pending todos or phase handoffs; global learnings is disabled and no graduation artifacts exist. Original user configuration, state.json and unrelated dirt are preserved. No install, push, PR, merge or issue closure occurred.
 
 ### Phase 06.53 plan 03 — 2026-11-29
 
@@ -1912,7 +1920,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 307
+- Total plans completed: 310
 
 - Total plans completed: 186
 - Average duration: -
@@ -1976,6 +1984,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.50 | 9 | - | - |
 | 06.51 | 7 | - | - |
 | 06.52 | 3 | - | - |
+| 06.53 | 3 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -2642,7 +2651,7 @@ None yet.
 
 ### Blockers/Concerns
 
-- Phase 7 prerequisite satisfied: stage 3c (#414, Phase 06.52) is verified complete after stage 3b. Carry the final public checker/enum and retained Guardian/Cancel limits into stability review. Phase 06.52 targets `feature/link-access-check-design`; stage issues close only when that branch merges to `main`.
+- Phase 7 implementation prerequisites are verified: stage 3c (#414, Phase 06.52) and both #418 corrections (Phase 06.53). Integrate Phase 06.53 into `feature/link-access-check-design` before its merge to `main`; carry supplied-parent priority, exact registered targets and retained Guardian/Cancel limits into stability review. Stage issues close only on the feature branch merge.
 
 - Phase 06.37 review (open, maintainer triage): WR-01 text output for `user == {}` prints `None (pk None, inactive)` (fix changes text bytes); WR-02 `TraceUser` accepts partial/null actors, looser than manage.md:478; WR-03 `isolated_routes` (tests/test1/test_ancestor_authorization.py) restores an emptied ViewSet registry — root cause of the xdist flake `test_published_command_examples` (pre-existing at 7daae93f; one-import fix proposed). `manage_report_floor` is not run in CI (IN-05).
 
@@ -2744,6 +2753,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-29T14:07:58.400Z
-Stopped at: Completed 06.53-03-PLAN.md
+Last session: 2026-11-29T14:30:40.176537Z
+Stopped at: Phase 06.53 complete; ready to ship to feature/link-access-check-design before Phase 7
 Resume file: None

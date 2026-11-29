@@ -1,0 +1,109 @@
+[
+  {
+    "id": "R1",
+    "severity": "HIGH",
+    "classification": "judgment",
+    "reviewers": [
+      "fable-review",
+      "grok-review",
+      "gemini-review"
+    ],
+    "plan": "06.54-01",
+    "task": 1,
+    "required_property": "The tracer must exercise a registered target whose real request path enforces the state denial needed for its 403 assertion.",
+    "description": "Plan 01:117-119,132-134,163 requires a real Book-detail 403 using existing BookBcDetailView. tests/test1/app/views.py:1056 uses plain DetailView; src/crud_views/lib/views/detail.py:7 lacks CrudViewPermissionRequiredMixin, whose has_permission at base.py:1307-1343 owns state-to-403 enforcement. A breadcrumb state denial cannot make this plain target request return 403.",
+    "fix_hint": "Use an isolated, registered permission-required chain within the owned test module while retaining the real host/target responses, exact-target identity and guard reuse assertions."
+  },
+  {
+    "id": "R2",
+    "severity": "HIGH",
+    "classification": "judgment",
+    "reviewers": [
+      "fable-review"
+    ],
+    "plan": "06.54-01",
+    "task": 1,
+    "required_property": "The executable prerequisite verification must reject a checkout whose main does not contain the recorded stage and #418 integrations.",
+    "description": "Plan 01:126-130 correctly requires integration evidence, but its automated command at line169 checks only main ancestry. The read-only probe returns exit0 for that command while git cat-file -e main:src/crud_views/lib/link_access.py returns128. The extra fails_when prose is not executed by that command. This finding concerns the automated gate, not a demand to merge now.",
+    "fix_hint": "Make the gate consume the independently identified stage/#418 integration SHAs, check their ancestry in the recorded authoritative main SHA, and check that exact main SHA against the execution start; fail if evidence is absent."
+  },
+  {
+    "id": "R3",
+    "severity": "MEDIUM",
+    "classification": "validation",
+    "reviewers": [
+      "fable-review",
+      "gemini-review"
+    ],
+    "plan": "06.54-03",
+    "task": 2,
+    "required_property": "Validation must account explicitly for existing example applications that adopt the changed breadcrumb builder.",
+    "description": "Plan 03 final gates at lines289-308 run the repository tests directory only. examples/bootstrap5/project/views.py:7-8 adopts the mixin for every example view, while noxfile.py:209-220 runs examples as a separate suite. The plan neither gates those consumers nor explicitly disposes of their verification risk.",
+    "fix_hint": "Add a source-appropriate examples-suite command with multiple workers and actual receipts, or record an explicit bounded deferral and rationale in the plan."
+  },
+  {
+    "id": "R4",
+    "severity": "MEDIUM",
+    "classification": "documentation",
+    "reviewers": [
+      "fable-review"
+    ],
+    "plan": "06.54-03",
+    "task": 1,
+    "required_property": "Documentation must distinguish the library builder guarantee from a project override that replaces the builder.",
+    "description": "docs/reference/breadcrumb.md:93 advertises cv_breadcrumb_get() as override for full control. Plan 03 documents prefixes/custom renderers but never explains that replacing cv_breadcrumb_get without super bypasses the new generated-item checks.",
+    "fix_hint": "Add reference and migration wording distinguishing full project-built trails from overrides that consume super().cv_breadcrumb_get()."
+  },
+  {
+    "id": "R5",
+    "severity": "MEDIUM",
+    "classification": "fixture clarity",
+    "reviewers": [
+      "grok-review"
+    ],
+    "plan": "06.54-02",
+    "task": 2,
+    "required_property": "The stricter Guardian test policy must be assigned explicitly to the ViewSet that owns the tested Note destination.",
+    "description": "Plan 02:185-188 says to configure the tested target key with AncestorPolicy but does not name its owner. src/crud_views/lib/ancestors.py:352-356 reads actions from view_class.cv_viewset; assigning it to the Publisher would not select the intended higher change gate.",
+    "fix_hint": "Name the Note ViewSet as the ancestor_policy owner, using actions[list] for the detail host and actions[detail] for the update host; preserve the Publisher change mapping while withholding only the user grant."
+  },
+  {
+    "id": "R6",
+    "severity": "LOW",
+    "classification": "documentation",
+    "reviewers": [
+      "fable-review"
+    ],
+    "plan": "06.54-03",
+    "task": 1,
+    "required_property": "The documented new hook cost must describe when the breadcrumb builder runs, including contexts where its markup is omitted.",
+    "description": "src/crud_views/lib/breadcrumb.py:280-282 builds during get_context_data; base.py:326-329 can select modal content. Plan 03 explains hook costs but does not tell projects that constructing the context can invoke the new checks even when the chosen fragment does not display the breadcrumb.",
+    "fix_hint": "Add a bounded lifecycle note to the breadcrumb reference or migration guidance, retaining per-view memoization and avoiding new render-suppression behavior."
+  },
+  {
+    "id": "R7",
+    "severity": "MEDIUM",
+    "classification": "fixture correctness",
+    "reviewers": [
+      "gemini-review"
+    ],
+    "plan": "06.54-02",
+    "task": 1,
+    "required_property": "The Library permission-denial fixture must deny through both the real request authorization path and the private link-check path while preserving list/update access.",
+    "description": "Plan 02:135-137 calls for a detail-specific real permission hook and target403 without naming a shared mechanism. src/crud_views/lib/view/base.py:1307-1313 checks request permission_required (defined at1235-1244), whereas the link path invokes cv_has_access at1346-1353. Overriding cv_has_access alone leaves the GET allowed with the shared Book view grant.",
+    "fix_hint": "Specify a target-only permission mapping shared by both stock paths, such as an ungranted existing cv_permission key on the isolated detail fixture, and retain real 200/200/403 plus skipped-state assertions."
+  },
+  {
+    "id": "R8",
+    "severity": "MEDIUM",
+    "classification": "validation",
+    "reviewers": [
+      "gemini-review"
+    ],
+    "plan": "06.54-03",
+    "task": 2,
+    "required_property": "The plan must explicitly address recorder-enabled execution of the newly added breadcrumb checks.",
+    "description": "Plan 03:288-292 disables recording for every source gate, while noxfile.py:47-57 reruns the project tests with CV_ACCESS_RECORD_REQUESTS=1 and tests/conftest.py:8-21 installs AccessRecorder for that mode. The requested access-trace preservation at plan03:295 is not an explicit disposition of this changed path under recording.",
+    "fix_hint": "Add a focused recorder-enabled breadcrumb validation gate, or record a reasoned deferral of that specific coverage in executable PLAN.md content."
+  }
+]

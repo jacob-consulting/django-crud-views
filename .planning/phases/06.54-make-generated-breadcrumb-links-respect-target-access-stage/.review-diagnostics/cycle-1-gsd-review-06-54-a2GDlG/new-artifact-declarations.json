@@ -1,0 +1,129 @@
+{
+  "note": "Raw inline declarations from the produced-artifacts sections include NEW, CHANGED and EXISTING entries; only explicit NEW outputs are excluded. Existing make_view and retained pytest nodes remain in source-grounding inventory.",
+  "declarations": {
+    "src/crud_views/lib/breadcrumb.py": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md"
+    ],
+    "_cv_breadcrumb_ancestor_objects": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md"
+    ],
+    "_cv_breadcrumb_item": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md"
+    ],
+    "make_view": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md"
+    ],
+    "user": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md"
+    ],
+    "tests/test1/test_breadcrumb_access.py": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "test_guarded_ancestor_destination_tracer": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md"
+    ],
+    "test_generated_denials_strip_url": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md"
+    ],
+    "test_prefixes_are_project_owned": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md"
+    ],
+    "test_active_items_keep_self_url_without_checks": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md"
+    ],
+    "test_registered_routing_variants": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md"
+    ],
+    "test_reached_access_error_propagates": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md"
+    ],
+    "library_routes": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "nested_breadcrumb_routes": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "LibraryListView": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "LibraryDetailView": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "LibraryUpdateView": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "PublisherList": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "PublisherDetail": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "BookList": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "BookDetail": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "NoteList": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "NoteDetail": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "NoteUpdate": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "test_library_state_denial_page": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "test_library_permission_denial_page": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "test_nested_target_inputs": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "test_guardian_higher_ancestor_denial": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "test_guardian_grants_reused_but_decisions_independent": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "tests/test1/test_breadcrumb_costs.py": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "test_first_guarded_build_has_no_ancestor_reads": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "test_direct_builder_reuses_scoped_label_objects": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "test_breadcrumb_repeat_is_memoized": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "TestBreadcrumbAncestors::test_ancestor_query_count": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "TestBreadcrumbAncestors::test_tampered_parent_pk_raises_404": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "tests/test1/test_breadcrumb.py": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md"
+    ],
+    "tests/test1/test_link_access_docs.py::test_generated_breadcrumb_reference_contract": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-03-PLAN.md"
+    ],
+    "tests/test1/test_link_access_docs.py::test_generated_breadcrumb_migration_contract": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-03-PLAN.md"
+    ],
+    "## Generated link access": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-03-PLAN.md"
+    ],
+    "docs/reference/breadcrumb.md": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-03-PLAN.md"
+    ],
+    "### Generated breadcrumbs in stage 4": [
+      ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-03-PLAN.md"
+    ]
+  }
+}

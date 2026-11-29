@@ -1,0 +1,66 @@
+[
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "bad2038123fc0b557e29cb81ce24850b12b861c8\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "main"
+    ],
+    "exit": 0,
+    "stdout": "dbf1e6c4ec9b6b86504cb8f1d29ab8dc55552795\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "origin/main"
+    ],
+    "exit": 0,
+    "stdout": "ae04cbb996866739c28759136f84287dd3e204fc\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "main",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "cat-file",
+      "-e",
+      "main:src/crud_views/lib/link_access.py"
+    ],
+    "exit": 128,
+    "stdout": "",
+    "stderr": "fatal: path 'src/crud_views/lib/link_access.py' exists on disk, but not in 'main'\n"
+  },
+  {
+    "argv": [
+      "git",
+      "cat-file",
+      "-e",
+      "origin/main:src/crud_views/lib/link_access.py"
+    ],
+    "exit": 128,
+    "stdout": "",
+    "stderr": "fatal: path 'src/crud_views/lib/link_access.py' exists on disk, but not in 'origin/main'\n"
+  }
+]

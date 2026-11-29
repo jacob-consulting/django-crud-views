@@ -168,6 +168,140 @@ def test_guardian_proxy_create_parent_parity(cv_proxy_create, publisher_a, repre
         assert target.cv_create_has_access(actor, None, supplied) is True
 
 
+@pytest.fixture
+def cv_folder_create(transactional_db):
+    """Keep self-referential models, their one table and both create registrations local."""
+    from types import SimpleNamespace
+
+    from django.db import connection, models
+    from django.test.utils import isolate_apps
+
+    from crud_views.lib.viewset import AncestorPolicy, ParentViewSet
+    from crud_views_guardian.lib.views import GuardianCreateViewPermissionRequired
+    from crud_views_guardian.lib.viewset import GuardianViewSet
+    from tests.test1.test_ancestor_authorization import isolated_routes
+
+    with isolate_apps("tests.test1.app"):
+
+        class Folder(models.Model):
+            parent = models.ForeignKey("self", null=True, on_delete=models.CASCADE)
+
+            class Meta:
+                app_label = "app"
+
+        class FolderProxy(Folder):
+            class Meta:
+                app_label = "app"
+                proxy = True
+
+        with connection.schema_editor() as editor:
+            editor.create_model(Folder)
+        try:
+
+            def build(sfx):
+                parent = GuardianViewSet(
+                    model=FolderProxy, name=f"folderparent{sfx}", ancestor_policy=AncestorPolicy(provider="none")
+                )
+                child = GuardianViewSet(
+                    model=Folder, name=f"folderchild{sfx}", parent=ParentViewSet(name=parent.name, attribute="parent")
+                )
+                delegated = []
+
+                class FolderCreate(GuardianCreateViewPermissionRequired):
+                    cv_viewset = child
+                    cv_key = "create"
+                    cv_path = "create"
+
+                class DelegatingFolderCreate(GuardianCreateViewPermissionRequired):
+                    cv_viewset = child
+                    cv_key = "delegating_create"
+                    cv_path = "delegating_create"
+
+                    @classmethod
+                    def cv_create_has_access(cls, user, rendering_view, parent_obj):
+                        delegated.append((user, rendering_view, parent_obj))
+                        return super().cv_create_has_access(user, rendering_view, parent_obj)
+
+                return SimpleNamespace(
+                    child=child,
+                    Folder=Folder,
+                    FolderProxy=FolderProxy,
+                    Create=FolderCreate,
+                    DelegatingCreate=DelegatingFolderCreate,
+                    delegated=delegated,
+                ), [parent, child]
+
+            with isolated_routes(build) as routes:
+                yield routes
+        finally:
+            with connection.schema_editor() as editor:
+                editor.delete_model(Folder)
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.parametrize("representation", ["concrete", "proxy"])
+@pytest.mark.parametrize("delegating", [False, True], ids=["stock", "delegating"])
+@pytest.mark.parametrize("entry_point", ["public", "default_hook"])
+def test_guardian_supplied_folder_identity(cv_folder_create, monkeypatch, representation, delegating, entry_point):
+    """Overlapping parent/child models preserve the exact supplied row without following its cold FK."""
+    from django.db import connection
+    from django.test.utils import CaptureQueriesContext
+
+    from crud_views.lib.link_access import LinkAccess, check_link_access
+    from crud_views_guardian.lib import views as guardian_views
+    from tests.test1.test_ancestor_authorization import _user
+
+    routes = cv_folder_create
+    actor = _user("supplied_folder_identity")
+    containing = routes.Folder.objects.create()
+    folder = routes.Folder.objects.create(parent=containing)
+    assert folder.pk != containing.pk
+    model = routes.Folder if representation == "concrete" else routes.FolderProxy
+    target = routes.DelegatingCreate if delegating else routes.Create
+    assert routes.Create.cv_key != routes.DelegatingCreate.cv_key
+    assert routes.Create.cv_path != routes.DelegatingCreate.cv_path
+    observed = []
+    original = guardian_views._immediate_parent_access
+
+    def parent_access(view_class, user, parent_obj, *, rendering_view=None):
+        observed.append(
+            (view_class, user, parent_obj, parent_obj.pk if parent_obj is not None else None, rendering_view)
+        )
+        return original(view_class, user, parent_obj, rendering_view=rendering_view)
+
+    monkeypatch.setattr(guardian_views, "_immediate_parent_access", parent_access)
+    # Explicitly supplying the containing row is a separate, freshly loaded control.
+    for supplied_pk in (folder.pk, containing.pk):
+        supplied = model.objects.get(pk=supplied_pk)
+        assert supplied._state.fields_cache == {}
+        observed.clear()
+        routes.delegated.clear()
+        if entry_point == "public":
+            assert routes.child.get_all_views()[target.cv_key] is target
+        with CaptureQueriesContext(connection) as captured:
+            if entry_point == "public":
+                result = check_link_access(target, actor, known_ancestors=(supplied,))
+            else:
+                result = target.cv_create_has_access(actor, None, supplied)
+        assert result is (LinkAccess.ALLOWED if entry_point == "public" else True)
+        assert len(observed) == (2 if entry_point == "public" else 1)
+        for view_class, user, parent_obj, parent_pk, rendering_view in observed:
+            assert view_class is target
+            assert user is actor
+            assert parent_obj is supplied
+            assert parent_pk == supplied_pk
+            assert rendering_view is None
+        assert len(routes.delegated) == int(delegating)
+        for user, rendering_view, parent_obj in routes.delegated:
+            assert user is actor
+            assert rendering_view is None
+            assert parent_obj is supplied
+        for query in captured.captured_queries:
+            for clause in ("from", "join"):
+                assert f'{clause} "{routes.Folder._meta.db_table}"' not in query["sql"].lower()
+        assert supplied._state.fields_cache == {}
+
+
 @pytest.mark.django_db
 def test_top_level_create_requires_model_level_add_perm(client_guardian, user_guardian, cv_guardian_author):
     """Top-level create uses model-level add permission (no object exists yet)."""

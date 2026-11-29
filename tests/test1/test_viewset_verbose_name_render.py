@@ -89,7 +89,7 @@ def test_view_header_template_code_beats_override(client_user_book_view, publish
 
 
 @pytest.mark.django_db
-def test_success_message_follows_override(publisher_penguin, monkeypatch):
+def test_success_message_follows_override(publisher_penguin, monkeypatch, user_book_add):
     """Assert the producer string MessageMixin.cv_form_valid_hook would post.
 
     BookCreateView has no MessageMixin: message delivery is not exercised for Book views
@@ -101,13 +101,16 @@ def test_success_message_follows_override(publisher_penguin, monkeypatch):
         BookCreateView,
         f"/publisher/{publisher_penguin.pk}/book/create/",
         obj=book,
+        user=user_book_add,
         publisher_pk=publisher_penguin.pk,
     )
     assert view.cv_get_message() == "Created Volume <strong>1984</strong>"
 
 
 @pytest.mark.django_db
-def test_breadcrumb_container_item_follows_override(client_user_publisher_view, publisher_penguin, monkeypatch):
+def test_breadcrumb_container_item_follows_override(
+    client_user_publisher_view, publisher_penguin, monkeypatch, user_publisher_view
+):
     """Assert breadcrumb producer titles and request HTML on the existing cv_book_bc.
 
     Only the *Bc* views carry CrudViewBreadcrumbMixin; they use the same Book model.
@@ -120,6 +123,7 @@ def test_breadcrumb_container_item_follows_override(client_user_publisher_view, 
         BookBcListView,
         f"/publisher_bc/{publisher_penguin.pk}/book_bc/",
         publisher_bc_pk=publisher_penguin.pk,
+        user=user_publisher_view,
     )
     assert titles(view.cv_breadcrumb()) == ["Publishers", "Penguin", "Volumes"]
     url = reverse(cv_book_bc.get_router_name("list"), kwargs={"publisher_bc_pk": publisher_penguin.pk})
@@ -133,6 +137,7 @@ def test_breadcrumb_container_item_follows_override(client_user_publisher_view, 
         BookBcListView,
         f"/publisher_bc/{publisher_penguin.pk}/book_bc/",
         publisher_bc_pk=publisher_penguin.pk,
+        user=user_publisher_view,
     )
     assert titles(view.cv_breadcrumb()) == ["Publishers", "Penguin", "Custom container"]
     response = client_user_publisher_view.get(url)

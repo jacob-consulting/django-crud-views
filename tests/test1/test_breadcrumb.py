@@ -1,6 +1,7 @@
 """Breadcrumb models, mixin and template tag tests."""
 
 import pytest
+from django.contrib.auth.models import Permission, User
 from django.http import Http404
 from django.template import Context, Template
 from django.test import RequestFactory, override_settings
@@ -96,10 +97,20 @@ class TestBreadcrumbPrefixSetting:
         assert [m for m in crud_views_settings.check_messages if m.id == "crud_views.E102"]
 
 
-def make_view(view_class, url, obj=None, **url_kwargs):
+@pytest.fixture
+def breadcrumb_actor(db):
+    """Explicit reader; warm model grants outside the ancestor-row query assertions."""
+    user = User.objects.create_user(username="breadcrumb-builder")
+    user.user_permissions.add(*Permission.objects.filter(codename__in=("view_publisher", "view_book", "view_booknote")))
+    user.get_all_permissions()
+    return user
+
+
+def make_view(view_class, url, obj=None, *, user, **url_kwargs):
     """Instantiate a CrudView the way Django does for a GET request."""
     view = view_class()
     request = RequestFactory().get(url)
+    request.user = user
     view.setup(request, **url_kwargs)
     if obj is not None:
         view.object = obj
@@ -116,15 +127,15 @@ def urls(breadcrumb):
 
 @pytest.mark.django_db
 class TestBreadcrumbTopLevel:
-    def test_list_view_trail(self, publisher_penguin):
+    def test_list_view_trail(self, publisher_penguin, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcListView
 
-        view = make_view(PublisherBcListView, "/publisher_bc/")
+        view = make_view(PublisherBcListView, "/publisher_bc/", user=breadcrumb_actor)
         bc = view.cv_breadcrumb()
         assert titles(bc) == ["Publishers"]
         assert urls(bc) == ["/publisher_bc/"]
 
-    def test_detail_view_trail(self, publisher_penguin):
+    def test_detail_view_trail(self, publisher_penguin, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcDetailView
 
         view = make_view(
@@ -132,11 +143,12 @@ class TestBreadcrumbTopLevel:
             f"/publisher_bc/{publisher_penguin.pk}/detail",
             publisher_penguin,
             pk=publisher_penguin.pk,
+            user=breadcrumb_actor,
         )
         bc = view.cv_breadcrumb()
         assert titles(bc) == ["Publishers", str(publisher_penguin)]
 
-    def test_update_view_trail_links_object_to_detail(self, publisher_penguin):
+    def test_update_view_trail_links_object_to_detail(self, publisher_penguin, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcUpdateView
 
         view = make_view(
@@ -144,6 +156,7 @@ class TestBreadcrumbTopLevel:
             f"/publisher_bc/{publisher_penguin.pk}/update",
             publisher_penguin,
             pk=publisher_penguin.pk,
+            user=breadcrumb_actor,
         )
         bc = view.cv_breadcrumb()
         # container, object (links to detail), action label (current page)
@@ -152,16 +165,16 @@ class TestBreadcrumbTopLevel:
         assert titles(bc)[1] == str(publisher_penguin)
         assert f"/publisher_bc/{publisher_penguin.pk}/detail" in urls(bc)[1]
 
-    def test_create_view_trail(self):
+    def test_create_view_trail(self, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcCreateView
 
-        view = make_view(PublisherBcCreateView, "/publisher_bc/create")
+        view = make_view(PublisherBcCreateView, "/publisher_bc/create", user=breadcrumb_actor)
         bc = view.cv_breadcrumb()
         assert titles(bc)[0] == "Publishers"
         assert len(bc.items) == 2  # container + action label
         assert bc.items[1].url_name is None  # action label (current page) is unlinked
 
-    def test_no_detail_view_renders_object_unlinked(self, publisher_penguin):
+    def test_no_detail_view_renders_object_unlinked(self, publisher_penguin, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcNodetailUpdateView
 
         view = make_view(
@@ -169,13 +182,14 @@ class TestBreadcrumbTopLevel:
             f"/publisher_bc_nodetail/{publisher_penguin.pk}/update",
             publisher_penguin,
             pk=publisher_penguin.pk,
+            user=breadcrumb_actor,
         )
         bc = view.cv_breadcrumb()
         object_item = bc.items[1]
         assert object_item.title == str(publisher_penguin)
         assert object_item.url_name is None
 
-    def test_card_container_fallback(self, publisher_penguin):
+    def test_card_container_fallback(self, publisher_penguin, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcCardDetailView
 
         view = make_view(
@@ -183,14 +197,15 @@ class TestBreadcrumbTopLevel:
             f"/publisher_bc_card/{publisher_penguin.pk}/detail",
             publisher_penguin,
             pk=publisher_penguin.pk,
+            user=breadcrumb_actor,
         )
         bc = view.cv_breadcrumb()
         assert bc.items[0].url_name == "publisher_bc_card-card"
 
-    def test_memoization_returns_same_object(self, publisher_penguin):
+    def test_memoization_returns_same_object(self, publisher_penguin, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcListView
 
-        view = make_view(PublisherBcListView, "/publisher_bc/")
+        view = make_view(PublisherBcListView, "/publisher_bc/", user=breadcrumb_actor)
         assert view.cv_breadcrumb() is view.cv_breadcrumb()
 
     def test_context_data_contains_breadcrumb(self, client, publisher_penguin):
@@ -201,16 +216,16 @@ class TestBreadcrumbTopLevel:
 
 @pytest.mark.django_db
 class TestBreadcrumbPrefix:
-    def test_prefix_from_setting(self, monkeypatch, publisher_penguin):
+    def test_prefix_from_setting(self, monkeypatch, publisher_penguin, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcListView
 
         monkeypatch.setattr(
             crud_views_settings, "breadcrumb_prefix", [{"title": "Home", "url_name": "publisher_bc-list"}]
         )
-        view = make_view(PublisherBcListView, "/publisher_bc/")
+        view = make_view(PublisherBcListView, "/publisher_bc/", user=breadcrumb_actor)
         assert titles(view.cv_breadcrumb())[0] == "Home"
 
-    def test_prefix_method_override(self, publisher_penguin):
+    def test_prefix_method_override(self, publisher_penguin, breadcrumb_actor):
         from crud_views.lib.breadcrumb import BreadcrumbItem
         from tests.test1.app.views import PublisherBcListView
 
@@ -218,10 +233,10 @@ class TestBreadcrumbPrefix:
             def cv_breadcrumb_prefix(self):
                 return [BreadcrumbItem(title="Host"), BreadcrumbItem(title="Section")]
 
-        view = make_view(MyView, "/publisher_bc/")
+        view = make_view(MyView, "/publisher_bc/", user=breadcrumb_actor)
         assert titles(view.cv_breadcrumb())[:2] == ["Host", "Section"]
 
-    def test_container_label_override(self, monkeypatch, publisher_penguin):
+    def test_container_label_override(self, monkeypatch, publisher_penguin, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcDetailView, PublisherBcListView
 
         # the override lives on the viewset's registered container view class; patch it there
@@ -231,6 +246,7 @@ class TestBreadcrumbPrefix:
             f"/publisher_bc/{publisher_penguin.pk}/detail",
             publisher_penguin,
             pk=publisher_penguin.pk,
+            user=breadcrumb_actor,
         )
         assert titles(view.cv_breadcrumb())[0] == "All publishers"
 
@@ -245,22 +261,17 @@ def bc_chain(db):
 
 @pytest.mark.django_db
 class TestBreadcrumbAncestors:
-    def _note_detail_view(self, publisher, book, note):
+    def _note_detail_view(self, publisher, book, note, *, user):
         from tests.test1.app.views import BookNoteBcDetailView
 
         url = f"/publisher_bc/{publisher.pk}/book_bc/{book.pk}/booknote_bc/{note.pk}/detail"
         return make_view(
-            BookNoteBcDetailView,
-            url,
-            note,
-            publisher_bc_pk=publisher.pk,
-            book_bc_pk=book.pk,
-            pk=note.pk,
+            BookNoteBcDetailView, url, note, publisher_bc_pk=publisher.pk, book_bc_pk=book.pk, pk=note.pk, user=user
         )
 
-    def test_deep_chain_titles(self, bc_chain):
+    def test_deep_chain_titles(self, bc_chain, breadcrumb_actor):
         publisher, book, note = bc_chain
-        bc = self._note_detail_view(publisher, book, note).cv_breadcrumb()
+        bc = self._note_detail_view(publisher, book, note, user=breadcrumb_actor).cv_breadcrumb()
         assert titles(bc) == [
             "Publishers",
             str(publisher),
@@ -270,9 +281,9 @@ class TestBreadcrumbAncestors:
             str(note),
         ]
 
-    def test_deep_chain_urls_resolve(self, bc_chain):
+    def test_deep_chain_urls_resolve(self, bc_chain, breadcrumb_actor):
         publisher, book, note = bc_chain
-        bc = self._note_detail_view(publisher, book, note).cv_breadcrumb()
+        bc = self._note_detail_view(publisher, book, note, user=breadcrumb_actor).cv_breadcrumb()
         resolved = bc.resolve_items()
         # ancestor object items link to their detail views with full chain kwargs
         assert resolved[1]["url"] == f"/publisher_bc/{publisher.pk}/detail/"
@@ -281,30 +292,35 @@ class TestBreadcrumbAncestors:
         assert resolved[2]["url"] == f"/publisher_bc/{publisher.pk}/book_bc/"
         assert resolved[4]["url"] == f"/publisher_bc/{publisher.pk}/book_bc/{book.pk}/booknote_bc/"
 
-    def test_child_list_view_trail(self, bc_chain):
+    def test_child_list_view_trail(self, bc_chain, breadcrumb_actor):
         from tests.test1.app.views import BookBcListView
 
         publisher, _book, _note = bc_chain
-        view = make_view(BookBcListView, f"/publisher_bc/{publisher.pk}/book_bc/", publisher_bc_pk=publisher.pk)
+        view = make_view(
+            BookBcListView,
+            f"/publisher_bc/{publisher.pk}/book_bc/",
+            publisher_bc_pk=publisher.pk,
+            user=breadcrumb_actor,
+        )
         assert titles(view.cv_breadcrumb()) == ["Publishers", str(publisher), "Books"]
 
-    def test_tampered_parent_pk_raises_404(self, bc_chain):
+    def test_tampered_parent_pk_raises_404(self, bc_chain, breadcrumb_actor):
         _publisher, book, note = bc_chain
         other = Publisher.objects.create(name="Other House")
         # note's real book under a foreign publisher pk: ancestor lookup must 404, not leak
-        view = self._note_detail_view(other, book, note)
+        view = self._note_detail_view(other, book, note, user=breadcrumb_actor)
         with pytest.raises(Http404):
             view.cv_breadcrumb()
 
-    def test_ancestor_query_count(self, bc_chain, django_assert_num_queries):
+    def test_ancestor_query_count(self, bc_chain, django_assert_num_queries, breadcrumb_actor):
         publisher, book, note = bc_chain
-        view = self._note_detail_view(publisher, book, note)
+        view = self._note_detail_view(publisher, book, note, user=breadcrumb_actor)
         with django_assert_num_queries(2):  # one per ancestor level: book, publisher
             view.cv_breadcrumb()
         with django_assert_num_queries(0):  # memoized
             view.cv_breadcrumb()
 
-    def test_ancestor_without_detail_view_is_unlinked(self, monkeypatch, bc_chain):
+    def test_ancestor_without_detail_view_is_unlinked(self, monkeypatch, bc_chain, breadcrumb_actor):
         from tests.test1.app.views import BookBcDetailView, cv_publisher_bc
 
         publisher, book, _note = bc_chain
@@ -316,6 +332,7 @@ class TestBreadcrumbAncestors:
             book,
             publisher_bc_pk=publisher.pk,
             pk=book.pk,
+            user=breadcrumb_actor,
         )
         bc = view.cv_breadcrumb()
         publisher_item = next(item for item in bc.items if item.title == str(publisher))
@@ -398,56 +415,56 @@ class TestBreadcrumbCheck:
 class TestBreadcrumbLabel:
     """cv_breadcrumb_label_template[_code] labels the current-page item only (#271)."""
 
-    def test_create_uses_breadcrumb_label(self):
+    def test_create_uses_breadcrumb_label(self, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcCreateView
 
         class View(PublisherBcCreateView):
             cv_breadcrumb_label_template_code = "New"  # default create short label is "Create"
 
-        bc = make_view(View, "/publisher_bc/create").cv_breadcrumb()
+        bc = make_view(View, "/publisher_bc/create", user=breadcrumb_actor).cv_breadcrumb()
         assert titles(bc) == ["Publishers", "New"]
 
-    def test_update_with_detail_uses_breadcrumb_label(self, publisher_penguin):
+    def test_update_with_detail_uses_breadcrumb_label(self, publisher_penguin, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcUpdateView
 
         class View(PublisherBcUpdateView):
             cv_breadcrumb_label_template_code = "Edit"
 
         url = f"/publisher_bc/{publisher_penguin.pk}/update"
-        bc = make_view(View, url, publisher_penguin, pk=publisher_penguin.pk).cv_breadcrumb()
+        bc = make_view(View, url, publisher_penguin, pk=publisher_penguin.pk, user=breadcrumb_actor).cv_breadcrumb()
         assert titles(bc) == ["Publishers", str(publisher_penguin), "Edit"]
 
-    def test_update_without_detail_uses_breadcrumb_label(self, publisher_penguin):
+    def test_update_without_detail_uses_breadcrumb_label(self, publisher_penguin, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcNodetailUpdateView
 
         class View(PublisherBcNodetailUpdateView):
             cv_breadcrumb_label_template_code = "Edit"
 
         url = f"/publisher_bc_nodetail/{publisher_penguin.pk}/update"
-        bc = make_view(View, url, publisher_penguin, pk=publisher_penguin.pk).cv_breadcrumb()
+        bc = make_view(View, url, publisher_penguin, pk=publisher_penguin.pk, user=breadcrumb_actor).cv_breadcrumb()
         assert titles(bc)[-1] == "Edit"
         assert bc.items[1].url_name is None
 
-    def test_breadcrumb_label_template(self):
+    def test_breadcrumb_label_template(self, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcCreateView
 
         class View(PublisherBcCreateView):
             cv_breadcrumb_label_template = "app/breadcrumb_label.html"
 
-        bc = make_view(View, "/publisher_bc/create").cv_breadcrumb()
+        bc = make_view(View, "/publisher_bc/create", user=breadcrumb_actor).cv_breadcrumb()
         assert titles(bc)[-1] == "Edit Publisher"
 
-    def test_code_wins_over_template(self):
+    def test_code_wins_over_template(self, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcCreateView
 
         class View(PublisherBcCreateView):
             cv_breadcrumb_label_template = "app/breadcrumb_label.html"
             cv_breadcrumb_label_template_code = "New"
 
-        bc = make_view(View, "/publisher_bc/create").cv_breadcrumb()
+        bc = make_view(View, "/publisher_bc/create", user=breadcrumb_actor).cv_breadcrumb()
         assert titles(bc)[-1] == "New"
 
-    def test_object_in_template_code_escaped_once(self):
+    def test_object_in_template_code_escaped_once(self, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcUpdateView
 
         class View(PublisherBcUpdateView):
@@ -455,37 +472,37 @@ class TestBreadcrumbLabel:
 
         publisher = Publisher.objects.create(name="A & B")
         url = f"/publisher_bc/{publisher.pk}/update"
-        title = titles(make_view(View, url, publisher, pk=publisher.pk).cv_breadcrumb())[-1]
+        title = titles(make_view(View, url, publisher, pk=publisher.pk, user=breadcrumb_actor).cv_breadcrumb())[-1]
         assert title == "Edit A &amp; B"
         assert isinstance(title, SafeString)
 
-    def test_short_label_unchanged(self):
+    def test_short_label_unchanged(self, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcCreateView
 
         class View(PublisherBcCreateView):
             cv_breadcrumb_label_template_code = "New"
 
-        context = make_view(View, "/publisher_bc/create").cv_get_view_context()
+        context = make_view(View, "/publisher_bc/create", user=breadcrumb_actor).cv_get_view_context()
         assert View.cv_get_action_short_label(context=context) == "Create"
         assert View.cv_get_breadcrumb_label(context=context) == "New"
 
-    def test_detail_view_unaffected(self, publisher_penguin):
+    def test_detail_view_unaffected(self, publisher_penguin, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcDetailView
 
         class View(PublisherBcDetailView):
             cv_breadcrumb_label_template_code = "XXX"
 
         url = f"/publisher_bc/{publisher_penguin.pk}/detail"
-        bc = make_view(View, url, publisher_penguin, pk=publisher_penguin.pk).cv_breadcrumb()
+        bc = make_view(View, url, publisher_penguin, pk=publisher_penguin.pk, user=breadcrumb_actor).cv_breadcrumb()
         assert titles(bc) == ["Publishers", str(publisher_penguin)]
 
-    def test_list_view_unaffected(self):
+    def test_list_view_unaffected(self, breadcrumb_actor):
         from tests.test1.app.views import PublisherBcListView
 
         class View(PublisherBcListView):
             cv_breadcrumb_label_template_code = "XXX"
 
-        bc = make_view(View, "/publisher_bc/").cv_breadcrumb()
+        bc = make_view(View, "/publisher_bc/", user=breadcrumb_actor).cv_breadcrumb()
         assert titles(bc) == ["Publishers"]
 
 

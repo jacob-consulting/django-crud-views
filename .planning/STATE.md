@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "06.54"
 current_phase_name: Make generated breadcrumb links respect target access - stage 4
 current_plan: 3
-status: executing
-stopped_at: Completed 06.54-02-PLAN.md
-last_updated: "2026-11-29T20:36:17.768Z"
+status: verifying
+stopped_at: Completed 06.54-03-PLAN.md
+last_updated: "2026-11-29T20:57:17.482Z"
 last_activity: 2026-11-29
-last_activity_desc: Phase 06.54 plan 02 complete; plan 03 ready
-state_head: b5453c7c32d5af90529861caa2327af19e0f658a
+last_activity_desc: Phase 06.54 plans complete; independent verification pending
+state_head: f8b6da81a6628a38ba239b5ee6848fff0c8580c7
 progress:
   total_phases: 61
   completed_phases: 59
   total_plans: 324
-  completed_plans: 323
+  completed_plans: 324
 milestone_name: milestone
 ---
 
@@ -32,13 +32,21 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 
 ## Current Position
 
-Phase: 06.54 (Make generated breadcrumb links respect target access - stage 4) — EXECUTING
+Phase: 06.54 (Make generated breadcrumb links respect target access - stage 4) — AWAITING VERIFICATION
 Current Plan: 3
 Total Plans in Phase: 3
-Status: Ready to execute
-Last activity: 2026-11-29 — Phase 06.54 plan 02 complete; plan 03 ready
+Status: Plans complete — independent phase verification pending
+Last activity: 2026-11-29 — Phase 06.54 plans complete; independent verification pending
 
-Next: Execute 06.54-03 for documentation and final affected/full-source gates. Plans 01–02 prove generated breadcrumb access and Library/Guardian/identity/query-cost acceptance. Main integration of stages 1–3 and both #418 fixes is verified at `e95459fb` (PR #421); this execution starts from that main commit. Phase 7 follows 06.54.
+Next: Run independent Phase 06.54 audits and verification using the completed plan summaries and final source receipts. All three plans are executed; phase completion remains pending. Main integration of stages 1–3 and both #418 fixes is verified at `e95459fb` (PR #421); this execution starts from that main commit. Phase 7 follows 06.54.
+
+### Phase 06.54 plan 03 — 2026-11-29
+
+- Three references and the paired #419 Breaking/migration guidance document all six decisions, including replacement versus `super()` responsibility, eager context checks despite omitted fragment markup, guarded ancestor identity and direct scoped label fallback. D-51, public checker/#418 advice, prior consumer contracts and independent exclusions remain intact.
+- Final six-worker source suite passes **20,483 in 431.55s**; separate cached examples pass **637 plus 300 subtests in 64.46s**, with six existing Campaign pagination warnings. Documentation **33**, phase-focused **181**, recorder-enabled breadcrumbs **140**, and affected shared regressions **1,397** pass. Strict MkDocs and scoped Ruff pass; no new source correction was needed.
+- Before/after SHA256 manifests match all **1,165** inputs. The audit verifies all **315 existing core modules plus 31 example modules**, all 17 new breadcrumb/docs function names, report hashes and the source-only imports. The only phase production diff remains breadcrumb.py. All 20 existing docs function definitions are preserved except the approved breadcrumb-exclusion removal. Full JUnit is stored separately from JSON receipts.
+- Task commits `13062aa3`, `39f12011`; immediate SUMMARY `f8b6da81` precedes tracking. Initial migration wording tripped an existing obsolete-public-checker regex; prose was clarified, the protected test retained and the passing rerun recorded. No required gate remains unrun. Other runtime, installed-distribution, full recorder, browser, standalone JavaScript and downstream lanes remain unclaimed.
+- ROADMAP accepted 3/3 with In Progress; stale dotted-row/Wave 3 prose is reconciled. STATE's single advance call reported last-plan/ready-for-verification; one metric and two decisions were recorded. Totals remain **59/61 phases**, now **324/324 authored plans**, without an unscoped percentage. Only this executor's state.json next.label/next.reason/updated_at deltas are restored from its pretracking snapshot; the orchestrator's earlier metadata and temporary configuration remain intact. Independent phase audits/verification are next; no phase.complete, install, ship, push, PR, merge or issue closure occurred.
 
 ### Phase 06.54 plan 02 — 2026-11-29
 
@@ -2246,6 +2254,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.53 P03 | 14min | 2 tasks | 6 files |
 | Phase 06.54 P01 | 12min | 2 tasks | 4 files |
 | Phase 06.54 P02 | 8min | 3 tasks | 2 files |
+| Phase 06.54 P03 | 15min | 2 tasks | 6 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2676,6 +2685,8 @@ Recent decisions affecting current work:
 - [Phase 06.54]: Gather guard-resolved or scoped label objects before destination checks, without synthetic guard state, check-only lookups or decision caching.
 - [Phase 06.54]: Keep acceptance entirely in isolated tests; all new cases already pass against plan 01 and require no production change.
 - [Phase 06.54]: Attribute first-build domain reads separately from permission/content-type work; keep fresh decision builds separate from the existing memoized accessor.
+- [Phase 06.54]: Document the existing builder replacement versus super boundary and eager context lifecycle without adding another check or customization API.
+- [Phase 06.54]: Bind all final source gates to one unchanged input manifest and retain separate JUnit files; reuse passing receipts for later planning-only work.
 
 ### Pending Todos
 
@@ -2786,6 +2797,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-29T20:36:09.802Z
-Stopped at: Completed 06.54-02-PLAN.md
+Last session: 2026-11-29T20:57:09.607Z
+Stopped at: Completed 06.54-03-PLAN.md
 Resume file: None

@@ -1,7 +1,10 @@
 # Conditionally Disabling an Action
 
-`cv_action_enabled` is a secondary gate that runs **after** `cv_has_access` (permission) has
-already passed. The two hooks answer different questions:
+`cv_action_enabled` is a state gate beside permission. Package link consumers check permission first and skip
+state after denial, as listed under [Enforcement Points](#enforcement-points). Calling this hook directly does
+not grant permission. A direct state call is independent of package permission admission: it can return `True`
+even when a link is denied by actor or permission gates.
+The two hooks answer different questions:
 
 | Hook | Question |
 |------|----------|
@@ -52,11 +55,24 @@ When `cv_action_enabled` returns `False`:
 | View type | `obj` value |
 |-----------|-------------|
 | Object views (detail, update, delete, action, custom form) | The model instance being acted on |
-| Child create view | The **parent** instance (since no child instance exists yet) |
-| Top-level create with no parent | `None` |
+| Nested view without an own object (list or create) | The **immediate parent** instance |
+| Top-level view without an own object (list or create) | `None` |
 
-The helper `cv_get_action_object()` resolves this: it returns `self.get_object()` for object
-views and `self.cv_get_parent_object()` for child-create views.
+The request's `cv_get_action_object()` returns `self.get_object()` for object views and the immediate parent
+for nested views without an own object; otherwise it returns `None`. A permitted link passes the same action
+object, separately from the own object supplied to `cv_has_access`. For non-object targets own permission
+receives `None`, while state receives the URL parent (for example, the Book of a nested list of notes).
+Child links use the row their URL is built from;
+own-ViewSet links use the resolved guard state. The immediate and known higher ancestors are aligned to the
+target's declared ancestry; unknown levels stay unknown and are not fetched. A missing immediate parent denies
+a nested link without calling state, even on a custom or non-CRUD view without guard state.
+
+Cancel (core and Guardian) alone retains the `cv_get_parent_object` hook for its immediate parent, including nested object
+targets. Guarded requests reuse the resolved parent without a query; unguarded views retain the existing
+lookup. A missing built-in parent row means unavailable; custom-hook exceptions propagate. Higher ancestors
+still come only from guard state. Move parent annotations needed by ordinary create controls to the parent
+ViewSet's queryset. The create permission hook receives the real rendering view only on its own ViewSet,
+including row, card, object and navbar consumers; otherwise it receives `None`.
 
 ## Example: Locked Group Disables Member Add/Remove
 
@@ -89,6 +105,20 @@ class PersonCreateView(CrispyViewMixin, MessageMixin, CreateViewParentMixin, Cre
 `card_action.html`) guard their output with `{% if cv_action_enabled is not False %}`.
 The `cv_action_enabled` flag is injected into the template context by the rendering
 infrastructure.
+Context, parent, sibling and child buttons, view-key context/table actions, own/child card actions, navbar
+items, core/Guardian Cancel and the bulk toolbar use the shared permission-first check. Known ancestor gates precede
+own access and state. A permission denial skips the state hook and leaves the context flag
+`cv_action_enabled=True`, meaning not evaluated; the permission result still hides or disables the control.
+The `cv_context_has_permission` filter checks ancestors and own permission but never evaluates state; it can
+return true for an action that state would disable. All known-parent Guardian create controls and Guardian
+Cancel check declared immediate and known higher gates; queryset-only Guardian links and Cancel now check
+the declared immediate policy too. Nested Guardian actor admission and parent gates run before any create
+override. The default create hook deliberately repeats its bounded immediate-parent check and never evaluates
+state itself. Parent-only non-create Guardian Cancel omits `cv_has_access`, including overrides, but keeps
+actor, ancestor and state checks; ordinary links keep their own hook and its
+[documented limitation](guardian.md#parent-only-non-create-limitation). No state adapter resolves a parent from
+a page object: ordinary consumers use supplied ancestry, while Cancel retains the parent hook above.
+See [Link consumer migration](../migrating-1.0.md#link-access-hooks).
 
 **Request enforcement (plain views)** — `CrudViewPermissionRequiredMixin.has_permission()`
 calls `cv_get_action_object()` then `cv_action_enabled()`. Returning `False` causes
@@ -99,7 +129,8 @@ calls `cv_get_action_object()` then `cv_action_enabled()`. Returning `False` cau
 - `GuardianObjectPermissionMixin.get_object()` — for object actions (detail, update, delete,
   action views). After the per-object guardian check, it calls `cv_action_enabled()` and raises
   `PermissionDenied` if it returns `False`.
-- `GuardianParentPermissionMixin.dispatch()` — for child-create views. After checking the parent
+- `GuardianParentPermissionMixin.dispatch()` — for every nested view without an own object, including list
+  and create. After checking the parent
   permission, it calls `cv_action_enabled()` with the resolved parent and raises `PermissionDenied`
   if it returns `False`.
 

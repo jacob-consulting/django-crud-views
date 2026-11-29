@@ -1,0 +1,708 @@
+{
+  "sections": [
+    {
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "line": 89,
+      "text": "## Artifacts this phase produces\n\n- NEW private methods in `src/crud_views/lib/breadcrumb.py`: `_cv_breadcrumb_ancestor_objects` and\n  `_cv_breadcrumb_item`. Use plain local collections and existing models, with no new public type.\n- CHANGED existing `make_view`: a required keyword-only `user` parameter assigned to the RequestFactory\n  request before setup; it is not a URL kwarg. All callers in both existing test modules migrate together.\n- NEW file `tests/test1/test_breadcrumb_access.py`, with these NEW pytest node functions:\n  `test_guarded_ancestor_destination_tracer`, `test_generated_denials_strip_url`,\n  `test_prefixes_are_project_owned`, `test_active_items_keep_self_url_without_checks`,\n  `test_registered_routing_variants`, `test_reached_access_error_propagates`.\n  Parameterization expands those functions; no command assumes they exist before their owning task creates them.\n- NEW fixture builder `nested_breadcrumb_routes` in that file: task 01-01 creates the isolated core\n  Publisher/Book/BookNote list/detail chain with registered permission-required classes; task 02-02 extends\n  this same builder with Guardian composition and the Note update host. Its local `PublisherList`,\n  `PublisherDetail`, `BookList`, `BookDetail`, `NoteList` and `NoteDetail` classes are NEW test artifacts.\n- No new dependency, model, migration, public API, setting, template, cache or authorization rule.\n\n"
+    },
+    {
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "line": 85,
+      "text": "## Artifacts this phase produces\n\n- In existing-from-plan-01 `tests/test1/test_breadcrumb_access.py`, NEW fixture builder `library_routes` and\n  expansion of plan 01's `nested_breadcrumb_routes`. The latter retains its core Publisher/Book/BookNote\n  chain and gains Guardian composition plus a Note update host; it is not a consumer-matrix framework.\n  NEW local classes `LibraryListView`, `LibraryDetailView`, `LibraryUpdateView` and `NoteUpdate` join\n  the isolated classes declared by plan 01; each fresh composition registers its own classes.\n- NEW node functions in that module: `test_library_state_denial_page`, `test_library_permission_denial_page`,\n  `test_nested_target_inputs`, `test_guardian_higher_ancestor_denial`,\n  `test_guardian_grants_reused_but_decisions_independent`.\n- NEW file `tests/test1/test_breadcrumb_costs.py`, with NEW node functions\n  `test_first_guarded_build_has_no_ancestor_reads`, `test_direct_builder_reuses_scoped_label_objects`,\n  `test_breadcrumb_repeat_is_memoized`. Any local capture helper remains private to this test file.\n- EXISTING nodes retained: `TestBreadcrumbAncestors::test_ancestor_query_count` and\n  `TestBreadcrumbAncestors::test_tampered_parent_pk_raises_404` in `tests/test1/test_breadcrumb.py`.\n\n"
+    },
+    {
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-03-PLAN.md",
+      "line": 99,
+      "text": "## Artifacts this phase produces\n\n- NEW pytest node `tests/test1/test_link_access_docs.py::test_generated_breadcrumb_reference_contract`.\n- NEW pytest node `tests/test1/test_link_access_docs.py::test_generated_breadcrumb_migration_contract`.\n- NEW documented subsection `## Generated link access` in `docs/reference/breadcrumb.md` and\n  `### Generated breadcrumbs in stage 4` within the existing Link access hooks migration section.\n- Existing reference, release and migration files are extended in place; no new public symbol, API, URL\n  resolver, ancestor accessor, option, template or dependency is introduced.\n\n"
+    }
+  ],
+  "new_symbols": [
+    {
+      "symbol": "_cv_breadcrumb_ancestor_objects",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 91,
+          "quote": "- NEW private methods in `src/crud_views/lib/breadcrumb.py`: `_cv_breadcrumb_ancestor_objects` and"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 160,
+          "quote": "Move the existing ancestor label resolution into `_cv_breadcrumb_ancestor_objects`: gather the complete"
+        }
+      ]
+    },
+    {
+      "symbol": "_cv_breadcrumb_item",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 92,
+          "quote": "`_cv_breadcrumb_item`. Use plain local collections and existing models, with no new public type."
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 169,
+          "quote": "Add a small `_cv_breadcrumb_item` adapter around the existing BreadcrumbItem plus destination"
+        }
+      ]
+    },
+    {
+      "symbol": "test_guarded_ancestor_destination_tracer",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 96,
+          "quote": "`test_guarded_ancestor_destination_tracer`, `test_generated_denials_strip_url`,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 123,
+          "quote": "- NEW test_guarded_ancestor_destination_tracer: an authenticated Publisher \u2192 Book \u2192 BookNote detail GET"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 212,
+          "quote": "<automated>PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_breadcrumb_access.py::test_guarded_ancestor_destination_tracer -q</automated>"
+        }
+      ]
+    },
+    {
+      "symbol": "test_generated_denials_strip_url",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 96,
+          "quote": "`test_guarded_ancestor_destination_tracer`, `test_generated_denials_strip_url`,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 230,
+          "quote": "- NEW test_generated_denials_strip_url covers current/ancestor \u00d7 object/container \u00d7 permission/state denial;"
+        }
+      ]
+    },
+    {
+      "symbol": "test_prefixes_are_project_owned",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 97,
+          "quote": "`test_prefixes_are_project_owned`, `test_active_items_keep_self_url_without_checks`,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 232,
+          "quote": "- NEW test_prefixes_are_project_owned covers both prefix sources referencing a denied registered destination;"
+        }
+      ]
+    },
+    {
+      "symbol": "test_active_items_keep_self_url_without_checks",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 97,
+          "quote": "`test_prefixes_are_project_owned`, `test_active_items_keep_self_url_without_checks`,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 234,
+          "quote": "- NEW test_active_items_keep_self_url_without_checks covers detail, update and list/card active items with"
+        }
+      ]
+    },
+    {
+      "symbol": "test_registered_routing_variants",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 98,
+          "quote": "`test_registered_routing_variants`, `test_reached_access_error_propagates`."
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 236,
+          "quote": "- NEW test_registered_routing_variants covers exact registered class versus inherited rendering subclass,"
+        }
+      ]
+    },
+    {
+      "symbol": "test_reached_access_error_propagates",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 98,
+          "quote": "`test_registered_routing_variants`, `test_reached_access_error_propagates`."
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 238,
+          "quote": "- NEW test_reached_access_error_propagates exercises an actual reached project-hook/configuration exception."
+        }
+      ]
+    },
+    {
+      "symbol": "nested_breadcrumb_routes",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 100,
+          "quote": "- NEW fixture builder `nested_breadcrumb_routes` in that file: task 01-01 creates the isolated core"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 148,
+          "quote": "nested_breadcrumb_routes inside the NEW test module, behind the existing isolated_routes context manager."
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 88,
+          "quote": "expansion of plan 01's `nested_breadcrumb_routes`. The latter retains its core Publisher/Book/BookNote"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 181,
+          "quote": "Per AC3, D-05/D-06 (issue decision5/6), extend plan 01's nested_breadcrumb_routes behind isolated_routes"
+        }
+      ]
+    },
+    {
+      "symbol": "PublisherList",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 102,
+          "quote": "this same builder with Guardian composition and the Note update host. Its local `PublisherList`,"
+        }
+      ]
+    },
+    {
+      "symbol": "PublisherDetail",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 103,
+          "quote": "`PublisherDetail`, `BookList`, `BookDetail`, `NoteList` and `NoteDetail` classes are NEW test artifacts."
+        }
+      ]
+    },
+    {
+      "symbol": "BookList",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 103,
+          "quote": "`PublisherDetail`, `BookList`, `BookDetail`, `NoteList` and `NoteDetail` classes are NEW test artifacts."
+        }
+      ]
+    },
+    {
+      "symbol": "BookDetail",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 103,
+          "quote": "`PublisherDetail`, `BookList`, `BookDetail`, `NoteList` and `NoteDetail` classes are NEW test artifacts."
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 152,
+          "quote": "isolated registered BookDetail.cv_action_enabled deny. The Note detail host must return 200 through its"
+        }
+      ]
+    },
+    {
+      "symbol": "NoteList",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 103,
+          "quote": "`PublisherDetail`, `BookList`, `BookDetail`, `NoteList` and `NoteDetail` classes are NEW test artifacts."
+        }
+      ]
+    },
+    {
+      "symbol": "NoteDetail",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 103,
+          "quote": "`PublisherDetail`, `BookList`, `BookDetail`, `NoteList` and `NoteDetail` classes are NEW test artifacts."
+        }
+      ]
+    },
+    {
+      "symbol": "library_routes",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 87,
+          "quote": "- In existing-from-plan-01 `tests/test1/test_breadcrumb_access.py`, NEW fixture builder `library_routes` and"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 121,
+          "quote": "Per AC1 and decision1\u2013decision5, create library_routes using isolated_routes and the existing Book model"
+        }
+      ]
+    },
+    {
+      "symbol": "nested_breadcrumb_routes",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 100,
+          "quote": "- NEW fixture builder `nested_breadcrumb_routes` in that file: task 01-01 creates the isolated core"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 148,
+          "quote": "nested_breadcrumb_routes inside the NEW test module, behind the existing isolated_routes context manager."
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 88,
+          "quote": "expansion of plan 01's `nested_breadcrumb_routes`. The latter retains its core Publisher/Book/BookNote"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 181,
+          "quote": "Per AC3, D-05/D-06 (issue decision5/6), extend plan 01's nested_breadcrumb_routes behind isolated_routes"
+        }
+      ]
+    },
+    {
+      "symbol": "LibraryListView",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 90,
+          "quote": "NEW local classes `LibraryListView`, `LibraryDetailView`, `LibraryUpdateView` and `NoteUpdate` join"
+        }
+      ]
+    },
+    {
+      "symbol": "LibraryDetailView",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 90,
+          "quote": "NEW local classes `LibraryListView`, `LibraryDetailView`, `LibraryUpdateView` and `NoteUpdate` join"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 138,
+          "quote": "case's registered LibraryDetailView.cv_permission=\"delete\", keep the ViewSet's real delete permission"
+        }
+      ]
+    },
+    {
+      "symbol": "LibraryUpdateView",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 90,
+          "quote": "NEW local classes `LibraryListView`, `LibraryDetailView`, `LibraryUpdateView` and `NoteUpdate` join"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 128,
+          "quote": "LibraryUpdateView declares fields=[\"title\"] so the stock update form renders normally."
+        }
+      ]
+    },
+    {
+      "symbol": "NoteUpdate",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 90,
+          "quote": "NEW local classes `LibraryListView`, `LibraryDetailView`, `LibraryUpdateView` and `NoteUpdate` join"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 184,
+          "quote": "The NEW NoteUpdate declares fields=[\"note\"] so its stock form can render normally."
+        }
+      ]
+    },
+    {
+      "symbol": "test_library_state_denial_page",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 92,
+          "quote": "- NEW node functions in that module: `test_library_state_denial_page`, `test_library_permission_denial_page`,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 115,
+          "quote": "- NEW test_library_state_denial_page: authenticated editor, Book list 200, Book update 200, Book detail"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 156,
+          "quote": "<automated>PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_breadcrumb_access.py::test_library_state_denial_page tests/test1/test_breadcrumb_access.py::test_library_permission_denial_page -q</automated>"
+        }
+      ]
+    },
+    {
+      "symbol": "test_library_permission_denial_page",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 92,
+          "quote": "- NEW node functions in that module: `test_library_state_denial_page`, `test_library_permission_denial_page`,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 117,
+          "quote": "- NEW test_library_permission_denial_page: an independently denied detail permission on the accessible"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 156,
+          "quote": "<automated>PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_breadcrumb_access.py::test_library_state_denial_page tests/test1/test_breadcrumb_access.py::test_library_permission_denial_page -q</automated>"
+        }
+      ]
+    },
+    {
+      "symbol": "test_nested_target_inputs",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 93,
+          "quote": "`test_nested_target_inputs`, `test_guardian_higher_ancestor_denial`,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 174,
+          "quote": "- NEW test_nested_target_inputs uses a Note update page so the Note object destination is non-active;"
+        }
+      ]
+    },
+    {
+      "symbol": "test_guardian_higher_ancestor_denial",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 93,
+          "quote": "`test_nested_target_inputs`, `test_guardian_higher_ancestor_denial`,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 176,
+          "quote": "- NEW test_guardian_higher_ancestor_denial covers Note list from an accessible Note detail page and Note"
+        }
+      ]
+    },
+    {
+      "symbol": "test_guardian_grants_reused_but_decisions_independent",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 94,
+          "quote": "`test_guardian_grants_reused_but_decisions_independent`."
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 178,
+          "quote": "- NEW test_guardian_grants_reused_but_decisions_independent proves shared grants do not memoize full decisions."
+        }
+      ]
+    },
+    {
+      "symbol": "test_first_guarded_build_has_no_ancestor_reads",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 96,
+          "quote": "`test_first_guarded_build_has_no_ancestor_reads`, `test_direct_builder_reuses_scoped_label_objects`,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 241,
+          "quote": "- NEW test_first_guarded_build_has_no_ancestor_reads measures exactly zero SELECTs from app_book and"
+        }
+      ]
+    },
+    {
+      "symbol": "test_direct_builder_reuses_scoped_label_objects",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 96,
+          "quote": "`test_first_guarded_build_has_no_ancestor_reads`, `test_direct_builder_reuses_scoped_label_objects`,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 243,
+          "quote": "- NEW test_direct_builder_reuses_scoped_label_objects: without guard state, exactly one scoped Book read"
+        }
+      ]
+    },
+    {
+      "symbol": "test_breadcrumb_repeat_is_memoized",
+      "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+      "reason": "Explicit NEW artifact declaration",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 97,
+          "quote": "`test_breadcrumb_repeat_is_memoized`. Any local capture helper remains private to this test file."
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md",
+          "line": 246,
+          "quote": "- NEW test_breadcrumb_repeat_is_memoized: same Breadcrumb instance, zero further reads or access calls."
+        }
+      ]
+    },
+    {
+      "symbol": "CV_BREADCRUMB_FIX418_SHA",
+      "reason": "Execution-populated evidence variable explicitly introduced by task01-01; no existing source declaration claimed.",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 136,
+          "quote": "CV_BREADCRUMB_STAGE3C_SHA and CV_BREADCRUMB_FIX418_SHA from those records, not from guesses or a default"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 196,
+          "quote": "for name in CV_BREADCRUMB_MAIN_SHA CV_BREADCRUMB_START_SHA CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 205,
+          "quote": "for name in CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        }
+      ]
+    },
+    {
+      "symbol": "CV_BREADCRUMB_MAIN_SHA",
+      "reason": "Execution-populated evidence variable explicitly introduced by task01-01; no existing source declaration claimed.",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 138,
+          "quote": "Record/export CV_BREADCRUMB_MAIN_SHA as the verified main commit and CV_BREADCRUMB_START_SHA as HEAD at"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 196,
+          "quote": "for name in CV_BREADCRUMB_MAIN_SHA CV_BREADCRUMB_START_SHA CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 201,
+          "quote": "git merge-base --is-ancestor \"$CV_BREADCRUMB_MAIN_SHA\" main"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 203,
+          "quote": "git cat-file -e \"$CV_BREADCRUMB_MAIN_SHA:$path\""
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 206,
+          "quote": "git merge-base --is-ancestor \"${!name}\" \"$CV_BREADCRUMB_MAIN_SHA\""
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 208,
+          "quote": "test \"$CV_BREADCRUMB_START_SHA\" = \"$CV_BREADCRUMB_MAIN_SHA\""
+        }
+      ]
+    },
+    {
+      "symbol": "CV_BREADCRUMB_STAGE1_SHA",
+      "reason": "Execution-populated evidence variable explicitly introduced by task01-01; no existing source declaration claimed.",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 134,
+          "quote": "URL/commit mapping plus full commit hashes in SUMMARY. Export CV_BREADCRUMB_STAGE1_SHA,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 196,
+          "quote": "for name in CV_BREADCRUMB_MAIN_SHA CV_BREADCRUMB_START_SHA CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 205,
+          "quote": "for name in CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        }
+      ]
+    },
+    {
+      "symbol": "CV_BREADCRUMB_STAGE2_SHA",
+      "reason": "Execution-populated evidence variable explicitly introduced by task01-01; no existing source declaration claimed.",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 135,
+          "quote": "CV_BREADCRUMB_STAGE2_SHA, CV_BREADCRUMB_STAGE3A_SHA, CV_BREADCRUMB_STAGE3B_SHA,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 196,
+          "quote": "for name in CV_BREADCRUMB_MAIN_SHA CV_BREADCRUMB_START_SHA CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 205,
+          "quote": "for name in CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        }
+      ]
+    },
+    {
+      "symbol": "CV_BREADCRUMB_STAGE3A_SHA",
+      "reason": "Execution-populated evidence variable explicitly introduced by task01-01; no existing source declaration claimed.",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 135,
+          "quote": "CV_BREADCRUMB_STAGE2_SHA, CV_BREADCRUMB_STAGE3A_SHA, CV_BREADCRUMB_STAGE3B_SHA,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 196,
+          "quote": "for name in CV_BREADCRUMB_MAIN_SHA CV_BREADCRUMB_START_SHA CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 205,
+          "quote": "for name in CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        }
+      ]
+    },
+    {
+      "symbol": "CV_BREADCRUMB_STAGE3B_SHA",
+      "reason": "Execution-populated evidence variable explicitly introduced by task01-01; no existing source declaration claimed.",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 135,
+          "quote": "CV_BREADCRUMB_STAGE2_SHA, CV_BREADCRUMB_STAGE3A_SHA, CV_BREADCRUMB_STAGE3B_SHA,"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 196,
+          "quote": "for name in CV_BREADCRUMB_MAIN_SHA CV_BREADCRUMB_START_SHA CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 205,
+          "quote": "for name in CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        }
+      ]
+    },
+    {
+      "symbol": "CV_BREADCRUMB_STAGE3C_SHA",
+      "reason": "Execution-populated evidence variable explicitly introduced by task01-01; no existing source declaration claimed.",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 136,
+          "quote": "CV_BREADCRUMB_STAGE3C_SHA and CV_BREADCRUMB_FIX418_SHA from those records, not from guesses or a default"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 196,
+          "quote": "for name in CV_BREADCRUMB_MAIN_SHA CV_BREADCRUMB_START_SHA CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 205,
+          "quote": "for name in CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        }
+      ]
+    },
+    {
+      "symbol": "CV_BREADCRUMB_START_SHA",
+      "reason": "Execution-populated evidence variable explicitly introduced by task01-01; no existing source declaration claimed.",
+      "references": [
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 138,
+          "quote": "Record/export CV_BREADCRUMB_MAIN_SHA as the verified main commit and CV_BREADCRUMB_START_SHA as HEAD at"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 196,
+          "quote": "for name in CV_BREADCRUMB_MAIN_SHA CV_BREADCRUMB_START_SHA CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do"
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 208,
+          "quote": "test \"$CV_BREADCRUMB_START_SHA\" = \"$CV_BREADCRUMB_MAIN_SHA\""
+        },
+        {
+          "plan": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md",
+          "line": 209,
+          "quote": "git merge-base --is-ancestor \"$CV_BREADCRUMB_START_SHA\" HEAD"
+        }
+      ]
+    }
+  ],
+  "note": "make_view and retained tests remain existing references. NEW output files and plan summaries retain EXCLUDED_NEW entries. New execution variables are inputs to the gate, not claimed source symbols."
+}

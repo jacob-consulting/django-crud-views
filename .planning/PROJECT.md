@@ -18,6 +18,16 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Guardian create preserves concrete-compatible supplied-parent identity, and the public link checker requires exact own-ViewSet target registration — Phase 06.53 (#418). Three plans/seven tasks complete; 12/12 must-haves and AC1–AC6 verified, clean deep review, seven mitigations closed. Final core 20,441 and examples 637 plus 300 subtests pass. Integration targets `feature/link-access-check-design` before its merge to main and Phase 7.
+
+- ✓ Stable opt-in `check_link_access` and `LinkAccess`, complete metadata-only caller validation, inherited core/Guardian decisions and three executable documented examples — Phase 06.52 (#414), stage 3c. All three plans/seven tasks and nine local acceptance criteria complete; 17/17 verified, clean deep review, nine threats closed, 20,397 core tests and 637 examples plus 300 subtests pass. Private consumers/request behavior and protected baselines remain unchanged; feature-branch integration remains separate.
+
+- ✓ Nested Guardian links and Cancel honor declared parent and known higher-ancestor gates; create actor/parent admission precedes overrides, obsolete adapters are removed, and request authorization plus the documented parent-only limitation are preserved — Phase 06.51 (#413), stage 3b. All seven plans and eight acceptance criteria complete; 28/28 verified, clean deep review, 19 authored threats closed, 20,119 core tests and 637 examples plus 300 subtests pass. Stage 3c is complete in Phase 06.52; feature-branch integration remains separate.
+
+- ✓ User-owned Guardian grant reuse with independent destination permission/state checks, explicit retained-user lifetime, measured list/navbar savings and preserved request/trace rules — Phase 06.49. Five plans/11 tasks complete; 21/21 truths and 9/9 decisions verified, deep review clean, 15 authored threats closed, full core 18,934 passed. Recorder-enabled CI, installed distribution and full version matrix remain uncertified.
+
+- ✓ Private link permission/state check, narrowed own-object hook arguments, fail-closed nested Guardian create own access, and paired Breaking/migration guidance — Phase 06.48. Nine plans/21 tasks complete; verification 24/24 across 99 declarations, frozen 1,178 outcomes preserved, 18,915 full-suite tests passed, deep review clean, 31 authored threats closed. Approved stage-1 limitations remain documented; no browser/downstream/full-matrix certification claimed.
+
 - ✓ Bulk toolbar destination entry gates shared by table/card controls, request-local effective actions, bounded rendering costs and unchanged submission authorization — Phase 06.46; verified 7/7, all six decisions honored, eight threats closed. Full suite17,281 and examples637+300 subtests passed; the N6-01 LOW presentation exception residual was fixed in the follow-up (buttons evaluated before template rendering).
 
 - ✓ Destination-driven bulk semantic variants, four theme keys and dedicated nine-field leaf with byte-identical stock controls — Phase 06.47; 16/16 verified, six tasks covered, security9/9 and clean independent review after icon-contract documentation fix. Full Python suite17,264, JavaScript512 and integration2 passed; downstream/browser/full-matrix claims excluded.
@@ -132,6 +142,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 - ✓ Developer-only core/Guardian diagnostics, explicit group setup, bounded read-only demo developer and write-gated example actions; transactional seed conflict rollback and paired migration guidance — Phase 06.31; 21/21 verified, UAT 1/1 passed, clean independent re-review.
 - ✓ **6.32** Button-only workflow transition variants and icons through existing registries, with visible labels, exact fallbacks and preserved workflow behavior — Phase 06.32; canonical 7/7, decisions 9/9, clean deep review and security 6/6.
 
+- ✓ Remaining approved button, action, card, navbar, filter, core Cancel and bulk link consumers share private target-aligned checks, with retained Guardian seams, independent request authorization and paired migration guidance — Phase 06.50 (#412), stage 3a; 34/34 verified, nine acceptance criteria met. Stage 3b is completed by Phase 06.51; stage 3c is complete in Phase 06.52 and feature-branch merge remains separate.
+
 ### Active
 
 - [ ] **4** Theme surface in `docs/development/stability.md` (icons, buttons, alerts, JS, theme hooks) + guard test
@@ -181,6 +193,13 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Normalize the declared Guardian parent model, preserve the supplied instance, and use child FK fallback only for child-only inputs | Keep row identity and zero ancestor lookups while respecting configured content-type grants | Validated Phase 06.53; concrete/proxy and cold self-FK regressions pass |
+| Require exact own-ViewSet registry value identity at the public checker boundary | Inherited attributes alone do not identify a served destination; explicit subclasses, custom keys and card aliases remain supported | Validated Phase 06.53; errors precede all authorization hooks |
+| Publish one bounded opt-in public checker with regular enum results; retain the private engine and consumers | Validate caller types and positions before authorization, preserve false denials and known-ancestor limits, and keep the developer-owned implementation small | Validated Phase 06.52; 17/17 must-haves, nine local acceptance criteria, three executed examples; stable at 1.0 |
+| Remove retained Guardian rendering exceptions through the existing shared check; gate actors and parents before create overrides | Keep destination-specific ancestry explicit, preserve request authorization and the bounded parent-only/Cancel limitation, and remove obsolete adapters without new public API | Validated Phase 06.51; 28/28 must-haves, eight acceptance criteria, 45 governed matrix changes with no request outcome change |
+| Migrate approved link consumers to the private shared check with explicit target ancestry and permission before state | Reuse existing guards and retain bounded Guardian/Cancel behavior, public hook ownership and independent request gates | Validated Phase 06.50; eight approved behaviors, one frozen matrix delta, 34/34 must-haves; measured cost changes retained |
+| Keep one private Guardian checker on the supplied Python user; share grants, never destination decisions | Remove repeated grant reads while preserving existing gates; retained users explicitly retain loaded grants and fresh requests observe revocation | Validated Phase 06.49; list 7/14/26 → 7/10/14 queries, Guardian navbar saves 2 owner/4 deep queries |
+| Keep stage-1 link authorization private, pass parents separately, and narrow public hook objects before the 1.0 freeze | Preserve request gates and proven core paths while migrating only approved consumers; no new cache or public surface | Validated Phase 06.48; frozen rendering and cost comparisons pass, with approved parent-first own-denial cost and documented L1/L2 limits |
 | Reuse the existing non-object destination gate and cache effective bulk actions per request | Keep access/state policy aligned with Cancel without scanning selected rows or changing POST enforcement | Validated Phase 06.46; N6-01 fixed in follow-up: buttons are evaluated before template rendering |
 | Normalize bulk controls through the existing form path, then add the destination variant for a dedicated leaf | Preserve native submission/escaping and stock bytes while keeping generic action/form dispatch bounded | Validated (Phase 06.47; 16/16) |
 | Register the JS namespace and tooltip placements at theme startup; resolve config at call time | Reuse the existing adapter factory and preserve explicit trigger/factory ownership and Bootstrap defaults without an extra theme script | Validated (Phase 06.45; 9/9); supersedes placement-only wrapper guidance from 06.28 |
@@ -279,4 +298,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-11-22 after integrating Phase 06.46 with Phase 06.47*
+*Last updated: 2026-11-29 after Phase 06.53 completion*

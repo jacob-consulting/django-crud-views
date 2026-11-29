@@ -1,0 +1,7 @@
+{
+  "command": "bash -eu -o pipefail -c '\ngit cat-file -e main:src/crud_views/lib/link_access.py\nfor name in CV_BREADCRUMB_MAIN_SHA CV_BREADCRUMB_START_SHA CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do\n  sha=${!name:?Missing recorded integration or execution-start SHA}\n  [[ \"$sha\" =~ ^[0-9a-f]{40}$ ]]\n  test \"$(git rev-parse --verify \"$sha^{commit}\")\" = \"$sha\"\ndone\ngit merge-base --is-ancestor \"$CV_BREADCRUMB_MAIN_SHA\" main\nfor path in src/crud_views/lib/link_access.py src/crud_views_guardian/lib/permissions.py tests/test1/test_public_link_access.py; do\n  git cat-file -e \"$CV_BREADCRUMB_MAIN_SHA:$path\"\ndone\nfor name in CV_BREADCRUMB_STAGE1_SHA CV_BREADCRUMB_STAGE2_SHA CV_BREADCRUMB_STAGE3A_SHA CV_BREADCRUMB_STAGE3B_SHA CV_BREADCRUMB_STAGE3C_SHA CV_BREADCRUMB_FIX418_SHA; do\n  git merge-base --is-ancestor \"${!name}\" \"$CV_BREADCRUMB_MAIN_SHA\"\ndone\ntest \"$CV_BREADCRUMB_START_SHA\" = \"$CV_BREADCRUMB_MAIN_SHA\"\ngit merge-base --is-ancestor \"$CV_BREADCRUMB_START_SHA\" HEAD\n'",
+  "exit_code": 128,
+  "stdout": "",
+  "stderr": "fatal: path 'src/crud_views/lib/link_access.py' exists on disk, but not in 'main'\n",
+  "interpretation": "Expected rejection of current unintegrated main, not implementation failure; no stage variables invented and no integration performed."
+}

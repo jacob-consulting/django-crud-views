@@ -1,0 +1,322 @@
+{
+  "src/crud_views/lib/breadcrumb.py": {
+    "sha256": "675d281efae8d7b900766fe300b9ddde5a904c041737ea6575b6f18d3206b74c",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_breadcrumb.py": {
+    "sha256": "1c0985a8f03294b21d9bda12deca01f864d82d52a151fd5eca196ad8f4238185",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_viewset_verbose_name_render.py": {
+    "sha256": "2a45fe2801c2509960760a382f10f318319c33b2d51274cbfa6a07bb703bae53",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "src/crud_views/lib/link_access.py": {
+    "sha256": "2bde8ad03397cf20d916f3887453e504a45d8b5d8cb0bc596333d64bf08a567d",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "src/crud_views/lib/ancestors.py": {
+    "sha256": "c7c568ec0a632697efc9f0e9928d32326aebd8fca642f5daa3e2e82437cc2eb8",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "src/crud_views/templates/crud_views/tags/breadcrumb.html": {
+    "sha256": "65ac6007b6435ee63fb8f81e81f4274f1b7de7bdedc3af006588a0e2dff4a219",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "/home/alex/.codex/gsd-core/workflows/execute-plan.md": {
+    "sha256": "4933f54c75057d846de09c3be286d09b3a8f309262a3e2ef056dcd8f6f76aa1a",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  },
+  "/home/alex/.codex/gsd-core/templates/summary.md": {
+    "sha256": "4aeac499ff18e4c1285934854cb649e0762aa579a3934f4e666a1cccd60b8171",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  },
+  "CLAUDE.md": {
+    "sha256": "59d2319a8e8aa20e878d6e6e6300976cc2dbb2a3cb24054b36483671810a4a70",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".planning/PROJECT.md": {
+    "sha256": "bf8aeb3b5ef6d7f8d238d475704a739f4914e7b2286d58ff98fe9dc0c80d03e7",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".planning/ROADMAP.md": {
+    "sha256": "8868f6a556268f2b39b4f13e199464ab01236c47ec2d602b9a780c7d383b9b16",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".planning/STATE.md": {
+    "sha256": "b80439c4c6ee8e22eed319979281cf7a0d17c42c8ffc6a33d69eafc081e596bf",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": false
+  },
+  ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-CONTEXT.md": {
+    "sha256": "05e7617526d39c885402416a88faf07d589db1a4809f2385d743b9ec2268a832",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-ISSUE-419.md": {
+    "sha256": "0d6a60baba0873558eb0d7149d6533382963e762892f6db972897896f60ab544",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-RESEARCH.md": {
+    "sha256": "285f1b87d1ae218cc8bbf6e5ba9afc9f00a57539c73a3672360f934a72fd9095",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-PATTERNS.md": {
+    "sha256": "c2fb71e559fb33f6f01b7d219773cf3074863c4119d28290479bbbfe0c26e593",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-CONTEXT.md": {
+    "sha256": "3daec6b3410cbc5c0cf501e5ba98d498ae12b079272761860dd3f81d61d5575e",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "superpowers/specs/2026-11-23-link-access-check-design.md": {
+    "sha256": "0eff26d321416e6ca005df2a57e1b17c08e02710ef32df976daf34b4b29c2834",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "src/crud_views/lib/navbar.py": {
+    "sha256": "002a7e115711ae203bb42ec986a7f692726df87d3ae17b0ead9218f9faca3959",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/app/models.py": {
+    "sha256": "dd4609ff6af78e3e97f971328e4ade0a37836056d398a08a1a05d0667aa17886",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/app/views.py": {
+    "sha256": "8c8aa01e996423209dc0a677d60145527f1b31bff6a9d342c7944e8641ba3019",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_ancestor_authorization.py": {
+    "sha256": "0b8a301f44bb5d58b645bff015a16ca5f05b5844bd3a98866fff36ab5fd224d8",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_link_consumers.py": {
+    "sha256": "d4d3ef60f1332eb6ae9f963567521f994babe83720c6921e3be6a799867b97af",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".nox/tests-3-12-django-6-0/bin/python": {
+    "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  },
+  "src/crud_views/lib/viewset/__init__.py": {
+    "sha256": "c9533d9a00a0d05014a16875cbd252e2aeeab67b507a9fb44d697aefe468ec07",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_link_access.py": {
+    "sha256": "678e9b3e6686fe7cd3e4a6a9e29eb2f975c25459d6e0bd2373189dc3b845c550",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "src/crud_views_guardian/lib/permissions.py": {
+    "sha256": "876e6c93954d686b9429a5d47f795d5eea91a6f76e93fee849afff7848b22fdb",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".planning/phases/06.51-remove-retained-guardian-link-exceptions-stage-3b-413/06.51-CONTEXT.md": {
+    "sha256": "28f76d6d9e778b4b0164979d01bebd1b83dcaef77aec661c8b0e48aaae279f21",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "src/crud_views/lib/views/list.py": {
+    "sha256": "339cc419a04105580fba50e0795debc4dd5f2eb526c7754dd7827f8b45426aa3",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "src/crud_views/lib/views/detail.py": {
+    "sha256": "039cc0aedc07fbe7739393e4765bdb8d2270db1fdd08d8077e584abed86f38ed",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "src/crud_views/lib/views/update.py": {
+    "sha256": "bd9b274bc616f25c40f1d7ac964f48666f4d860a6d1f039c6f0798f7090a1dc7",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "src/crud_views_guardian/lib/mixins.py": {
+    "sha256": "37b47b0c087e12554ed12d048103a4e806c148e80dede7d08425b06d81e9dcef",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "src/crud_views_guardian/lib/viewset.py": {
+    "sha256": "ac08108f61a7586d99824cf7f28e29c5c29fb4f023d9d964ee6c058c095829a6",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_guardian.py": {
+    "sha256": "efe4b003d16d747296a87b0bc819a209d0e056e81cf62c576b05750a093b34b3",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_guardian_parent_none.py": {
+    "sha256": "6b625d174ccb397342102d27f6d929a7347ee074331589e01d68f502fb16f952",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_guardian_child_link_visibility.py": {
+    "sha256": "d9d537b699aeee0f3f3b9234cd9c0db7a3c34e10b3319d009b68c92419466e9e",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_guardian_content_types.py": {
+    "sha256": "5787343514a0763e6282e055cf7c6218f65b6079129bcc79971675e027870a9e",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_ancestor_helpers.py": {
+    "sha256": "63e9071401ac3452fe447654d838a1e7ed27d4883d7d543c846336d53e7afb7c",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_navbar_costs.py": {
+    "sha256": "42583035c528fb26cc82848036ef00887fa167b36db27da9ed3957068318cd55",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "docs/reference/breadcrumb.md": {
+    "sha256": "2beb5d628059f606aa46b4ee32ce90421374fad3140d277cad95a5904959a874",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "docs/reference/link_access.md": {
+    "sha256": "efbd09dc703e9c755ff86e53343fcd54a9a5297c4206fddf74b50855e86277db",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "docs/reference/guardian.md": {
+    "sha256": "ddfb9f6ee68545338358ecd014ac27e04cf39bd7166e41f9150b10d0adcd31ef",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_link_access_docs.py": {
+    "sha256": "9b4b7ec83402ed805e0517864acd68a873f625fbbe4f7f3fac73abac7292a1f6",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "CHANGELOG.md": {
+    "sha256": "01a5b96a40ba008dc2eebcb2fcdd42a64016a4fe9d68fb12caec9b451414bacf",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "docs/migrating-1.0.md": {
+    "sha256": "e333d40ec0962929a4267cc4d55ea6c240c84b8ceebbf1a0f082475ae48a52eb",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".planning/REQUIREMENTS.md": {
+    "sha256": "4a0c18999e6a03c0450569ca2839fe6821e175e0215aa5509a13442ff1c183b4",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_label_mode_docs.py": {
+    "sha256": "ee44c866f6f09ed87e59e8f40ba2d18d09841a7ce423eada4b0fdf68d9a49cba",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".venv/bin/mkdocs": {
+    "sha256": "9cd0971a7454c0d04f77c0c11ca0cee5152878e2d26cfdd594b79d341f5ca73d",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  },
+  ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-VALIDATION.md": {
+    "sha256": "0fc83c85a813a13bb391e768528526a447390aec1825055fd1c733aeadf92b00",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": false
+  },
+  "tests/test1/test_public_link_access.py": {
+    "sha256": "8f5680193710b58681f8a6d27e244a5693f9a9025737b20ea97610ad6242634d",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/test1/test_cancel_docs.py": {
+    "sha256": "1db8e8f30e8abb212466a3d6c6307303fea3a2325b1f5dd8e548c0765cea786e",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".venv/bin/ruff": {
+    "sha256": "6761c67c2b307be3905473b165eb5af0fb2f083836b04f9e4a8cdd0caee37833",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  },
+  "src/crud_views/lib/view/base.py": {
+    "sha256": "68905b552d6495f3bfc7f056fc8a60d4576f91a574260c2e91697fcdde20ee8c",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "src/crud_views/lib/ancestor_policy.py": {
+    "sha256": "122938364ef0a762e34b9fe7bc85d9d5442a3f96d17e5e3a8685d49c3bab8d42",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "src/crud_views/lib/table/columns.py": {
+    "sha256": "c7170fe7ac6df56e1dd55ed0e2e0dc8c7ab75fe6f4a630eaa00a63e685adae4c",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  "tests/conftest.py": {
+    "sha256": "179de89eacc2a92d568fffb3c22bb0f7486f1ec78b977aae497ca7b53a7720b6",
+    "historical_git_blob_available": true,
+    "unchanged_from_prior_reviewed_tree": true
+  },
+  ".nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/test/client.py": {
+    "sha256": "dd0eb08101baaa523dbcb4432f153966e857c881e0159930a4a8cf5a339d7ac3",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  },
+  ".nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/test/utils.py": {
+    "sha256": "6fb12fda60327c08f7cdacf8e5025010c2555a01c785bbc359f69ec343df512e",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  },
+  ".nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/core/exceptions.py": {
+    "sha256": "0cbc377815fd018ccafd7b8784e208e7b29dc6ec81875e370990bbfe95180ec4",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  },
+  ".nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/http/response.py": {
+    "sha256": "66363ef520f59a8037a8acf942b1696890861bba578b6f36bbe44983d64008ec",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  },
+  ".nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/urls/base.py": {
+    "sha256": "671d154a8564abe6f0882ee2ccb1187f8df267ab83f5fb3813a5262441eecaf4",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  },
+  ".nox/tests-3-12-django-6-0/lib/python3.12/site-packages/xdist/plugin.py": {
+    "sha256": "62df71dfe342969ab667cb3a4f2280a93be9c11bc9a4c2d9ead271c979d2afd8",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  },
+  ".nox/tests-3-12-django-6-0/lib/python3.12/site-packages/_pytest/terminal.py": {
+    "sha256": "d4d43aea21d2f0340b25ed1f6fdae4b3a76ef6ffc40b4306e05aaae2fcc4864e",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  },
+  ".venv/lib/python3.12/site-packages/mkdocs/__main__.py": {
+    "sha256": "196ebf71cd7be90ee752410705cd65b0dd1a30602e19750ff1ccdbc205f93799",
+    "historical_git_blob_available": false,
+    "unchanged_from_prior_reviewed_tree": null
+  }
+}

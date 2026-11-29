@@ -1,0 +1,17 @@
+ M .gitignore
+ M .planning/config.default.json
+ M .planning/state.json
+?? .planning/phases/06.26-issue-351/.gitkeep
+?? .planning/phases/06.33-structured-manage-page-366/.gitkeep
+?? .planning/phases/06.34-access-trace-cv-access-command-and-manage-page-form-370/.gitkeep
+?? .planning/phases/06.35-resource-manage-pages-with-cv-access-parity-372/.gitkeep
+?? .planning/phases/06.35-resource-manage-pages-with-cv-access-parity-372/.review-inputs/
+?? .planning/phases/06.37-cv-access-pydantic-json-contract-validation-and-schema-375/.gitkeep
+?? .planning/phases/06.41-current-page-bulk-selection-and-action-forms-for-table-and-c/.gitkeep
+?? .planning/phases/06.42-theme-registered-data-attribute-prefix-for-templates-and-obj/.gitkeep
+?? .planning/phases/06.45-theme-registered-js-namespace-and-tooltip-placements-398/.gitkeep
+?? .planning/phases/06.49-reuse-guardian-object-grants-across-navigation-checks-385/.review-inputs/
+?? .planning/phases/06.52-publish-check-link-access-as-the-documented-way-to-decide-a/.gitkeep
+?? .planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/.review-inputs/cycle-3/
+?? cv-manage-view-examples.md
+?? gsd-cli.config.BACKUP.json

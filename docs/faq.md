@@ -139,24 +139,30 @@ when the user may access a key:
 {% endif %}
 ```
 
-The filter checks access for `view`'s current object (or `None` for list-type views) and
-returns `False` for unknown keys.
+The filter checks the immediate parent and known higher ancestors, then passes the target view's own object
+to own permission for an object target and `None` for a target without one, including create. It returns
+`False` for unknown keys. Missing immediate-parent state denies nested targets; unknown higher levels are
+unchecked and are not loaded just to decide a link.
 
-It is a permission check only. A key can be permitted while its action is disabled by state, in which case
-`cv_context_button` renders nothing (or a disabled button), so the wrapper can end up empty. To wrap only buttons that
-actually render, use the loop below.
+It is a permission check only and never calls the state hook. A key can be permitted while its action is
+disabled by state, in which case `cv_context_button` renders nothing (or a disabled button), so the wrapper
+can end up empty. To wrap only buttons that actually render, use the loop below.
 
-On a child page of a nested Guardian ViewSet with a `ForeignKey` parent, keep passing the page's own object: for the
-`create` key the filter checks the permission on that object's actual parent (a Book page asks about its Publisher).
-Two cases return `False`:
+For the `create` key of a nested Guardian ViewSet, the filter on a child object, list or create page
+asks `cv_create_has_access(user, view, parent)` with the real same-ViewSet rendering view. This is the parent the
+request resolved from the URL, not the page object's foreign key. The filter checks actor admission and declared
+immediate and known higher parent gates before the create hook, including for a `ManyToMany` child page.
+A true override cannot bypass those gates; a false override still denies. On a view that did not run the ancestor guard,
+the control is denied without a resolved parent. At consumers targeting another ViewSet the create hook receives
+`None` for the rendering view. See [known ancestry and Cancel](reference/guardian.md#known-ancestry-and-cancel).
 
-- A child **list** page has no current object, so the filter gets `None`. The list's own create control resolves the
-  parent from the URL: place it with `{% cv_context_button "create" %}` or the loop below instead of gating on the
-  filter.
-- The page of a **`ManyToMany`** child: the child can belong to several parents, so its object cannot say which
-  parent a create would use. The filter and the page's create control both stay closed. Link to the child list under
-  the parent the user came from, or call the helpers with an explicit parent instance. Never pick "the first" related
-  parent yourself.
+Child-list and M2M filters can now return `True` for a permitted known route parent, independently of state.
+Never pick "the first" related parent yourself: a direct `cv_create_has_access(user, None, child)` call with an
+ambiguous M2M child still denies. A direct default-hook call with an explicit parent checks actor and immediate
+parent permission only, not higher ancestors or state.
+
+`cv_has_access` on a nested Guardian create denies every argument; `cv_create_has_access` is the helper that
+accepts an explicit parent instance.
 
 See [What the create access helpers accept](reference/guardian.md#what-the-create-access-helpers-accept).
 

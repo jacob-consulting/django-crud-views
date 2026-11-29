@@ -46,7 +46,7 @@ def session_calls(monkeypatch, *, python="3.12", django="5.2", posargs=()):
 def assert_suite_contract(calls, *, python, django, posargs):
     assert [kind for kind, _, _ in calls] == ["install", "install", "run", "run", "run"]
     assert calls[0][1:] == ((f"django~={django}.0",), {})
-    assert calls[1][1:] == ((".[polymorphic,workflow,ordered,test]",), {})
+    assert calls[1][1:] == (("--only-binary=lxml", ".[polymorphic,workflow,ordered,test]"), {})
     _, probe, probe_options = calls[2]
     _, normal, normal_options = calls[3]
     _, recorded, recorded_options = calls[4]

@@ -1,0 +1,9 @@
+{
+  "head": "bad2038123fc0b557e29cb81ce24850b12b861c8",
+  "plans": {
+    ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md": "7a2eb8bc3b837853f2efdaa1569c1a89d3ea39e52d061644736b7d0d4598bd6a",
+    ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md": "a2d62a8005d6d822e753c242440afef69e1234885f8b0fcbbf325057c46a661a",
+    ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-03-PLAN.md": "6b6710378258bbb5983a1ed650b5709b2146589b7381c10371cbe37345b085fb"
+  },
+  "prompt_sha256": "64c4eadbcb7c0d90064a0fbfea9116413b1b9dd26092358788aca78c452148dd"
+}

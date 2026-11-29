@@ -42,6 +42,7 @@ from crud_views.lib.check import (
     CheckUnknownAttributes,
 )
 from crud_views.lib.exceptions import CrudViewError, ParentViewSetError, ViewSetKeyFoundError, cv_raise
+from crud_views.lib.link_access import _LINK_ALLOWED, _known_link_ancestors, _link_access, _link_ctx
 
 from ..settings import crud_views_settings
 from .action_menu import (
@@ -74,18 +75,22 @@ def cv_is_modal_request(request) -> bool:
 
 
 def _cancel_target_available(target, user, obj, rendering_view):
-    """Evaluate the concrete destination's access and state hooks, including overrides."""
-    target_obj = obj if target.cv_object else None
-    if not target.cv_has_access(user, target_obj):
-        return False
-    if target.cv_object:
-        return target._cv_action_enabled_for_rendering(user, target_obj, rendering_view)
-    action_obj = None
+    """Check the destination using Cancel's parent hook and already-known higher ancestors."""
+    known = ()
     if target.cv_viewset.has_parent:
-        action_obj = rendering_view._cv_cancel_parent_object()
-        if action_obj is None:
-            return False
-    return target._cv_action_enabled_for_rendering(user, action_obj, rendering_view)
+        known = _known_link_ancestors(
+            target, rendering_view, immediate_parent=rendering_view._cv_cancel_parent_object()
+        )
+    return (
+        _link_access(
+            target,
+            user,
+            obj if target.cv_object else None,
+            known,
+            rendering_view=rendering_view if rendering_view.cv_viewset is target.cv_viewset else None,
+        )
+        == _LINK_ALLOWED
+    )
 
 
 class CrudView(metaclass=CrudViewMetaClass):
@@ -522,48 +527,51 @@ class CrudView(metaclass=CrudViewMetaClass):
 
     @classmethod
     def cv_has_access(cls, user: User, obj: Model | None = None) -> bool:
+        """Permission for this view's own object, or None for a view without one (list, create).
+
+        Package callers never pass a parent or a page object of another kind as obj.
+        """
         return True
 
     @classmethod
-    def _cv_child_link_has_access(cls, user, parent_obj) -> bool:
-        """Access for a child link whose URL uses the supplied immediate parent."""
-        access = cls.cv_has_access(user, parent_obj)
-        if not access or not cls.cv_viewset.has_parent:
-            return access
-        from crud_views.lib.ancestors import _effective_provider, _immediate_parent_access
+    def _cv_link_permission(cls, user, obj, parent_obj, *, rendering_view=None) -> bool:
+        """Private seam, not an extension point: parent gate followed by own permission.
 
-        if not _immediate_parent_access(cls, user, parent_obj):
-            return False
-        # A backend grant cannot waive protected ancestry's actor rule. Keep the helper's
-        # configuration errors and provider-none bypass, without consulting farther ancestors.
-        return (user.is_authenticated and user.is_active) or _effective_provider(
-            cls.cv_viewset.parent.viewset
-        ) == "none"
+        obj is only this view's own object or None; the immediate parent arrives separately.
+        rendering_view keeps the implementations' signature uniform and is unused here.
+        """
+        if cls.cv_viewset.has_parent:
+            from crud_views.lib.ancestors import _effective_provider, _immediate_parent_access
+
+            if not _immediate_parent_access(cls, user, parent_obj):
+                return False
+            if not (
+                (user.is_authenticated and user.is_active)
+                or _effective_provider(cls.cv_viewset.parent.viewset) == "none"
+            ):
+                return False
+        return cls.cv_has_access(user, obj)
 
     @classmethod
     def cv_action_enabled(cls, user: User, obj: Model | None = None) -> bool:
-        """Secondary action gate, evaluated only AFTER cv_has_access has passed.
+        """Whether the action is applicable to its current object, independently of permission.
 
         cv_has_access answers "may you do this in principle?" (permission).
         cv_action_enabled answers "is this action currently applicable to THIS
         object?" (state) — e.g. an open/locked parent disables child create/delete.
         Both must be true for the action button to render and the request to be
         allowed. Default: always enabled.
+
+        The request's cv_get_action_object defines obj: the view's own object, the immediate parent for a
+        nested view without an own object (list or create), otherwise None. Package links pass that same
+        object. A nested target with no known immediate parent is denied without calling state.
+
+        Requests and migrated link consumers call this only after permission passes. This includes context,
+        parent, sibling and child buttons, actions by view key in context and table rows, and card actions.
+        Direct calls to this public hook do not check permission, so overrides must not assume that every
+        caller has authorized the action.
         """
         return True
-
-    @classmethod
-    def _cv_action_enabled_for_context(cls, user: User, obj: Model | None = None) -> bool:
-        """Internal adapter: the action state of this (target) view for a rendered control whose page
-        object is ``obj``. Default: cls.cv_action_enabled(user, obj) unchanged. A view whose state object
-        differs from the page object (Guardian nested create: the parent) overrides this, so custom
-        cv_action_enabled hooks keep receiving their real action object. Not a public extension point."""
-        return cls.cv_action_enabled(user, obj)
-
-    @classmethod
-    def _cv_action_enabled_for_rendering(cls, user, obj, rendering_view) -> bool:
-        """Supply rendering context without changing the target's existing state adapter contract."""
-        return cls._cv_action_enabled_for_context(user, obj)
 
     def cv_get_action_object(self) -> Model | None:
         """The object an action concerns: the instance for object-views, the
@@ -906,14 +914,18 @@ class CrudView(metaclass=CrudViewMetaClass):
         # set up the view context
         context = self.cv_get_view_context(object=obj)
 
-        # button visibility — independent of access/permission
-        dict_kwargs["cv_action_enabled"] = cls._cv_action_enabled_for_rendering(user, obj, self)
-
-        # check access
-        if cls.cv_has_access(user, obj):
-            dict_kwargs.update(
-                cv_access=True,
+        known = _known_link_ancestors(cls, self)
+        dict_kwargs.update(
+            _link_ctx(
+                _link_access(
+                    cls,
+                    user,
+                    obj if cls.cv_object else None,
+                    known,
+                    rendering_view=self if self.cv_viewset is cls.cv_viewset else None,
+                )
             )
+        )
 
         # prepare dict
         data = cls.cv_get_dict(context=context, **dict_kwargs)

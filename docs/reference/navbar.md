@@ -121,19 +121,37 @@ labels retain literal entity sequences: an explicit `"A &amp; B"` displays those
 Markup, including values marked safe, displays as text. Keep template autoescaping enabled; do not apply `safe`.
 Private normalization helpers are not public API.
 
-For each owner item, destination access is checked with the owner object. For each child item, the existing
-child-link admission helper is called once with that same owner. Only after admission does the destination's
-existing state check run, again with the navbar owner (not a child row). Denied or state-disabled items are
+For each owner item, the link check uses the owner object and that target's aligned known ancestors.
+Each child item uses the navbar owner as its immediate parent plus aligned known higher ancestors, in the order
+parent gate, own access, state hook (all applicable ancestor gates precede own access). Child own access receives
+`None` in `cv_has_access`; a nested Guardian create is asked through `cv_create_has_access`. That hook receives
+the real rendering view only when `rendering_view.cv_viewset is target.cv_viewset`, and `None` across ViewSets.
+Only after permission passes does the state hook receive the navbar owner.
+Denied or state-disabled items are
 hidden, even if ordinary action buttons would be disabled. Accessible empty collections remain visible: there
 are no row counts, badges, existence probes or row-count-based hiding.
 
+A navbar child item already used the full known ancestor chain on every page, even on the create target's own
+ViewSet page (D-55). Page create controls now apply the same known higher gates; stage 3b does not migrate the
+navbar again. For example, on a BookNote list page with Book `change` but without Publisher `change`, a create
+destination requiring `change` at both levels has both its navbar item and context create button hidden.
+The create request returns 403; granting Publisher `change` enables both controls and the request.
+This is pinned by `test_navbar_child_create_own_viewset_higher_denial` in `tests/test1/test_navbar_permissions.py`.
+Nested Guardian actor admission and declared parent gates run before any create override; a true override
+cannot bypass them. The default hook deliberately repeats its bounded immediate-parent check. Parent sourcing
+and same-ViewSet rendering identity remain unchanged.
+
 !!! warning "Visibility is not destination authorization"
-    Child admission checks the destination and its immediate-parent policy. The navbar adds no farther-ancestor
-    gate. A visible link can still return 403 under the destination's full ancestor policy, or 404 under a project
-    queryset restriction. Requests remain authoritative for permissions, tenants and writes. The live example
-    enables ancestor cascading and uses strict Guardian Tenant object grants, plus model permissions below Tenant.
+    Admission checks known ancestors; unknown levels stay `None` and are not fetched or filled with another
+    level's object. Missing immediate-parent state denies a nested target. No ancestor/membership lookup is added.
+    A visible link can still return 403 for unknown levels, or 404 under a project
+    queryset restriction. Requests remain authoritative for permissions, tenants and writes; their authorization
+    responses and login redirects are unchanged. The live example enables ancestor cascading and uses strict
+    Guardian Tenant object grants, plus model permissions below Tenant.
 
 Reached configuration errors propagate; invalid policy or URL configuration is not silently treated as denial.
+The child item's parent policy is evaluated before the destination's own access, so malformed parent policy
+raises also for an actor whose own access is denied. Such an actor now pays for the parent gate as well.
 If no items survive, the entire bar, including identity and spacing, is absent. Modals omit the bar. Context
 creation is lazy: omitting all three tags **and** both partials performs zero navbar construction or admission work.
 Repeated template/context access on the same view/request shares one result; declarations do not cache users.
@@ -316,10 +334,65 @@ Builders, resolvers and check carriers remain internal.
 
 ## Measured costs
 
-Measured on Python 3.12.3 / Django 5.2.19 / django-guardian 3.5.2 with SQLite in-memory databases. These are
+Remeasured for stage 3a on 2026-11-25 using Python 3.12.3 / Django 6.0.10 / django-guardian 3.5.2 with SQLite
+in-memory databases. These are
 **navbar-only SQL counts after request/object/ancestor loading**, with two visible items (one owner and one child),
-at owner and grandchild depth and for tag, split and repeated placements. They are fixture measurements, not a
-whole-page budget or a universal zero-query promise. The regression is `tests/test1/test_navbar_costs.py`.
+at owner and grandchild depth, across five tag/include/component placements. They are fixture measurements, not a
+whole-page budget or a universal zero-query promise. These are historical stage-3a observations, not fresh
+stage-3b measurements. The regression is `tests/test1/test_navbar_costs.py`.
+
+Each cell below is **total SQL / permission SELECTs**; ContentType SELECTs are listed separately and are included
+in the total. Plain means core owner/child; guardian means Guardian owner/child; mixed means Guardian owner with
+core child. The owner host has not loaded its Guardian object grants before rendering; the deep request has
+already loaded that owner's grants through ancestry.
+
+| Composition | Vocabulary | Django model cache | Owner page | Deep page | ContentType SELECTs (either page) |
+|---|---|---|---:|---:|---:|
+| plain | cold | cold | 6 / 4 | 6 / 4 | 2 |
+| plain | cold | warm | 4 / 2 | 4 / 2 | 2 |
+| plain | warm | cold | 2 / 2 | 2 / 2 | 0 |
+| plain | warm | warm | 0 / 0 | 0 / 0 | 0 |
+| guardian | cold | cold | 6 / 4 | 4 / 2 | 2 |
+| guardian | cold | warm | 6 / 4 | 4 / 2 | 2 |
+| guardian | warm | cold | 2 / 2 | 0 / 0 | 0 |
+| guardian | warm | warm | 2 / 2 | 0 / 0 | 0 |
+| mixed | cold | cold | 8 / 6 | 6 / 4 | 2 |
+| mixed | cold | warm | 6 / 4 | 4 / 2 | 2 |
+| mixed | warm | cold | 4 / 4 | 2 / 2 | 0 |
+| mixed | warm | warm | 2 / 2 | 0 / 0 | 0 |
+
+Cold vocabulary resets ViewSet permission caches, the shared check vocabulary, Django ContentTypes **and**
+Guardian's separate content-type cache. Warm vocabulary resolves those outside measurement, without admission
+or state calls. Cold actor clears Django's model-permission caches on the actual user; warm actor calls
+`get_all_permissions()` before measurement. Neither condition clears the user's loaded Guardian grants.
+
+The package's own and ancestor permission paths share one checker on the **Python user object**. On the owner
+page the first item loads one user/group grant pair (two SELECTs), shared with the other item. On the deep page
+the existing owner grants need no further grant SELECTs. Each destination still evaluates its own permission
+and state; Django model-cache warmth is independent of this grant reuse. A normal next request gets a distinct
+user/checker. Tests, shells or background work that retain a user also retain its loaded grants; see
+[Guardian grant lifetime](guardian.md#object-grant-lifetime) for refetch guidance and independent filtering paths.
+
+All 120 combinations built once, called owner access once and child admission once, ran one immediate-parent
+gate with the exact owner object, and ran one state check per admitted item. They read no Publisher/Book/BookNote
+rows and performed no collection probes or actor/session reads. Repeated access added no hooks or SQL.
+Every total/category/build/own-state count has **zero delta against the stage-3a before receipt**; the
+[stage-3a cost record](https://github.com/jacob-consulting/django-crud-views/blob/feature/link-access-check-design/.planning/phases/06.50-move-remaining-link-consumers-to-the-shared-link-check-stage/06.50-COST-BASELINE.md#after-measurements)
+contains all 120 observations. This fixture has a top-level owner, so it does not measure the new higher gates
+of a nested owner. The separate consumer harness warms all consumer grants by repeating the consumer; its warm
+user is different from this table's warm Django model cache. Its nested targets can add gates and grant loads.
+
+The historical stage-2 Django 6 before/after receipts showed two fewer grant SELECTs in each Guardian/mixed owner
+cell and four fewer in each deep cell; all plain controls were unchanged. That is the earlier shared-grant
+change, not a further stage-3a saving. Custom permission backends or state hooks may cost more. See also
+[child-link costs](context_buttons.md#permission-cost-and-configuration-failures) and
+[ancestor authorization](nested.md#ancestor-authorization); [breadcrumbs](breadcrumb.md) have their own work.
+
+### Historical measurements before shared grants
+
+The earlier Python 3.12.3 / Django 5.2.19 / django-guardian 3.5.2 receipt used the same two-item fixture and
+vocabulary/model-cache axes, with fresh Guardian checkers for item admission. Its owner and deep totals were
+identical. These historical figures are retained here, separately from the stage-3a costs above.
 
 | Composition | Vocabulary | Actor model cache | Total SQL | Permission SELECTs | ContentType SELECTs |
 |---|---|---|---:|---:|---:|
@@ -336,19 +409,9 @@ whole-page budget or a universal zero-query promise. The regression is `tests/te
 | mixed | warm | cold | 6 | 6 | 0 |
 | mixed | warm | warm | 4 | 4 | 0 |
 
-Cold vocabulary resets ViewSet permission caches, the shared check vocabulary, Django ContentTypes **and**
-Guardian's separate content-type cache. Warm vocabulary resolves those outside measurement, without admission
-or state calls. Cold actor clears Django's model-permission caches on the actual user; warm actor calls
-`get_all_permissions()` before measurement. Guardian admission creates fresh checkers: warm actor does **not**
-mean warm Guardian object permissions. Plain means core owner/child; guardian means Guardian owner/child;
-mixed means Guardian owner with core child. Custom permission backends or state hooks may cost more.
-
-All 72 measured combinations built once, called owner access once and child admission once, and ran one state
-check per admitted item. They read no Publisher/Book/BookNote rows and performed no collection probes or
-actor/session reads. Repeated access added no hooks or SQL. See also [child-link costs](context_buttons.md)
-and [ancestor authorization](nested.md#ancestor-authorization); [breadcrumbs](breadcrumb.md) have their own work.
-
-The component-tag follow-up separately exercises 48 additional combinations: component pairs and reversed,
+The original 72-combination receipt covered tag, split and repeated placements. The component-tag follow-up
+separately exercised 48 additional combinations: component pairs and reversed,
 mixed/repeated component, wrapper and direct-include consumers across the same depth/cache/composition axes.
-These checks retain the SQL totals above, one build and once-only per-item hooks. The historical 72-combination
-receipt describes the original placements; it is not relabeled as component-tag evidence.
+Both historical groups retained one build and once-only per-item hooks. The stage-3a 120-case measurement covers
+both groups. These SQL observations establish no response-time improvement or customer-site savings; earlier
+customer estimates of 20 or 18 total queries were projections, not measurements of this change.

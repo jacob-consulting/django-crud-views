@@ -2,6 +2,11 @@
 
 Date: 2026-11-23. Status: concept approved by the maintainer on 2026-11-23; **no implementation is authorized by this
 document**. It is not an implementation plan. Each stage in section 9 needs its own issue, plan and approval.
+Amended on 2026-11-23 for stage 1: section 12.6 (D-25 to D-36), decided by the maintainer while #407 was planned.
+Amended on 2026-11-24 for stage 2: section 12.7, findings F-01 to F-08 from a probe after stage 1 shipped, and
+D-37 and D-38, decided by the maintainer. The "to verify" items of 12.3 are answered there.
+Amended on 2026-11-24 for stage 3: section 12.8 (D-39 to D-55), decided by the maintainer after a review of #411;
+D-55 was added while #412 was planned.
 
 Related: #385 (reuse Guardian grants), #314 (opt-in URL helper), #312/#318 (link visibility versus request gate),
 `superpowers/notes/2026-11-02-navigation-concept-exploration.md` (site menu, caching options C0–C6),
@@ -423,6 +428,9 @@ Constraints the plan must satisfy:
 Out of scope for stage 1: the shared Guardian checker (stage 2), the remaining consumers (stage 3), the breadcrumb,
 the site menu, and everything in section 8.
 
+Section 12.6 amends this scope: D-25 settles which test expectations may be rewritten, D-26 limits which ancestors
+the stage-1 call sites hand over, and D-29 adds three callers from the stage-3 list as argument narrowing.
+
 ### 12.3 Scope of stage 2 (shared Guardian checker, #385)
 
 Stage 2 is independent of stage 1 and may be planned before or after it. #385 is its issue; that issue's handover
@@ -458,6 +466,10 @@ To verify during planning:
 - Whether loading the grants for all rows of a list or card page in one step (`prefetch_perms`) belongs in this
   stage. The saving is expected, not measured; the planner includes it only with a pinned before-and-after count.
 
+Section 12.7 adds what a probe found after stage 1 shipped: one stage-1 test that contradicts D-09, the tests and
+passages the plan must list, D-37, which states one exception to the first constraint above, and D-38, which
+answers the `prefetch_perms` item. The first "to verify" item is answered there by reading and by the probe.
+
 ### 12.4 Stages 3 to 5 are deliberately unscoped
 
 Stages 1 and 2 have scope blocks because the decisions above determine them fully. The later stages do not, and the
@@ -470,6 +482,9 @@ missing blocks are intentional. A planner does not fill them in; each is scoped 
 - **Stage 5 (site menu)** waits for its own design, built on
   `superpowers/notes/2026-11-02-navigation-concept-exploration.md` and its decisions of 2026-11-02.
 
+Section 12.8 scopes stage 3, now that stages 1 and 2 have shipped, and replaces the stage-3 bullet above. Stages 4
+and 5 stay unscoped.
+
 ### 12.5 Open for the planner
 
 These are the planner's to decide, within the decisions above:
@@ -479,6 +494,307 @@ These are the planner's to decide, within the decisions above:
 - Which of the three private adapters can be removed in stage 1 and which must wait for stage 3.
 - The exact wording and extent of the Breaking entry.
 - The remaining items of section 11.
+
+### 12.6 Stage 1 amendments (2026-11-23)
+
+Planning research for #407 (phase 06.48) found that existing tests and reference pages pin behaviour that sections 5
+and 12.1 change, and that two statements of this document cannot both hold in stage 1: D-04 with sections 5.1 and
+5.3 (a link also checks the higher ancestors the request resolved) against "the rendered result is the same as
+before for every actor" and the pinned gate counts. Checking higher ancestors "costs no query" only once stage 2's
+shared checker exists.
+
+The maintainer decided the following on 2026-11-23. The decisions apply to stage 1 only. Where they differ from
+sections 5 and 12.2, they apply. Like the decisions in 12.1, they are settled input and are not under review
+(section 13, point 1).
+
+| # | Decision | Amends |
+|---|---|---|
+| D-25 | Request-gate expectations in the ancestor suites stay untouched. Assertions on link helpers in those suites (direct `cv_has_access` calls with a parent or an own child on a nested Guardian create, and the private adapters called by name) are rewritten to the narrowed contract, and the plan lists each rewritten line. `cv_has_access` on a nested Guardian create fails closed for a parent argument; `cv_create_has_access` is the replacement. | 12.2 constraints, 5.6 |
+| D-26 | Stage-1 call sites hand the check the immediate parent only, as today. The function gates every level it is handed, proven by a unit test with a two-level list. Filling the list from the request's resolved higher ancestors (5.1, 5.3, second half of D-04) waits for stage 2 or 3. | D-04, 5.1, 5.3 |
+| D-27 | On a sibling page the check takes the parent from the parent the request resolved from the URL, not from the page object's foreign key. An explicit condition keeps the two documented `False` answers: the `ManyToMany` child page, and the `cv_context_has_permission` filter on a child list page. | 5.3, 5.6 |
+| D-28 | A project's `cv_create_has_access` override governs every package control that links to a nested Guardian create and is shown today; D-33 lists the two that stay hidden. That includes child context buttons, card child actions and object navbar child items, which bypass the hook today, and the create controls reached from sibling pages (D-31). The Breaking entry and the migration note list the sites. | 5.6 |
+| D-29 | `ParentContextButton`, the state argument of `SiblingContextButton` and the non-child card action are narrowed in stage 1 as well: argument narrowing only, with no parent-gate step for them. | 9, 12.2 |
+| D-30 | The documented Guardian queryset-only exception is kept: the link shows while the request answers 403. | 5.4 |
+| D-31 | At the sibling-page sites (context buttons, row actions, the parent button, the sibling button, the non-child card action and the `cv_context_has_permission` filter), only a nested Guardian create target goes through the check. Every other target keeps today's code path with narrowed arguments (D-13, D-15, D-29). Moving those consumers to the check stays in stage 3. For a target that goes through the check, D-16 holds without exception. | 9, 12.2 |
+| D-32 | For package links to a nested Guardian create, step 2 asks `cv_create_has_access` only; `cv_has_access` is not called for them. A project override of `cv_has_access` on that view no longer affects package links, and the Breaking entry says so. `cv_has_access` stays step 2 for every other view. | 5.2, 5.6, 12.5 |
+| D-33 | A `SiblingContextButton` to a nested Guardian create, and the create control on the nested Guardian create page itself, stay hidden as today. The check is handed no parent for them, so D-16 denies and `cv_create_has_access` is not asked. This adds two kept `False` answers to the two D-27 names and limits D-28 to the controls that are shown today. It can be relaxed after 1.0. | D-27, D-28 |
+| D-34 | Known limit L1 is kept in stage 1. `GuardianQuerysetMixin.cv_get_context` matches the resolved key of any context button on a Guardian list or card list page, so a `ParentContextButton(key_target="create")` on a grandchild Guardian list page shows the page's own create result and runs two parent gates; a sibling button registered under the action key `create` there is shown the same way. This is an approved exception to D-28 and D-33 for those controls. It exists before stage 1, removing it would change a rendered result, and section 3 assigns this rewrite to stage 3. The migration note, the Breaking entry and `docs/reference/guardian.md` state it. | 3, D-28, D-33 |
+| D-35 | Known limit L2 is kept in stage 1. Today's path for a nested Guardian create under a model-permission parent denies an inactive actor and returns the provider's answer for an anonymous one; the signed-in-and-active rule of the core adapter was never on this path. "Kept" in 5.2 and D-18 means the rules today's parent check applies. | 5.2, D-18 |
+| D-36 | On a view that did not run the ancestor guard, a nested list's state hook receives `None`. This narrows D-13; no core control disappears on such a view. | 5.2, D-13 |
+
+Consequences the plan must carry. They follow from the decisions and are not decisions themselves:
+
+- **D-25:** the own-child argument is the planner's to settle within D-11; research recommends that the hook
+  answers `False` for every argument. Either way, the passages that say a parent instance "works as before"
+  (`docs/migrating-1.0.md`, "Nested Guardian create access") and the input table in `docs/reference/guardian.md`
+  ("What the create access helpers accept") are rewritten, not appended to. The change is from allowed to denied.
+- **D-26, D-30, D-34 and D-35:** the known limits of D-34 and D-35 are accepted behaviour for a stage-1 review
+  in the same way, and not a finding under section 13.
+- **D-26 and D-30:** a child link can stay visible where a farther ancestor, or a queryset-only composition, denies
+  the request. The click is refused with 403, as documented today. For a stage-1 review this is accepted behaviour
+  and not a finding under section 13.
+- **D-27:** `docs/reference/context_buttons.md` gives "the filter has no URL parent to work with" as the reason for
+  the two `False` answers. That reason no longer holds and is reworded: the two answers are kept on purpose. A view
+  without a resolved parent (a custom or non-CRUD view) is denied under D-16, where the foreign-key walk answered
+  before; the migration note names this.
+- **D-28:** the hook exists only on the Guardian create view, and its `rendering_view` is documented as the list
+  view instance. At the three new sites it is a different view, or nothing. The Breaking entry states what an
+  override receives there. The rendered result is unchanged only for the default hook, which stays one parent gate.
+- **D-29 with D-25:** a narrowed site that reaches a nested Guardian create with `None` would get `False`. Such a
+  site goes through the check for that target, and only for that target (D-31); narrowing alone would hide a
+  button that shows today.
+- **From "the rendered result is the same as before":** sibling-page links to core targets carry no parent gate
+  today and get none in stage 1. Gating them is stage 3.
+
+### 12.7 Stage 2 amendments (2026-11-24)
+
+After stage 1 shipped (#409), stage 2 was probed against it. A throwaway helper kept one `ObjectPermissionChecker`
+on the user object under the attribute `_cv_guardian_checker`, and the four construction sites used it. The probe
+ran in a scratch worktree at `63e8e07d` and was discarded. `pytest tests/test1 -n auto`: 101 failed, 18,661 passed.
+
+Nothing in the stage-1 code blocks stage 2. The link check reaches Guardian only through
+`_ancestor_has_permission` and `cv_has_access`, which is where the helper goes. The findings below are input for
+the stage-2 plan. They are findings, not maintainer decisions. F-02 raised a question, which the maintainer
+decided as D-37 below. No decision is open.
+
+| # | Finding | Kind | Amends |
+|---|---|---|---|
+| F-01 | `test_no_decision_is_stored` (`tests/test1/test_link_access.py:469, 476`, added in stage 1) asserts that a link check leaves no new attribute with `cv` in its name on the user object. A checker kept on the user (D-09) fails it when the attribute is named in the `cv` style. D-20 forbids stored decisions only; grants are shared. Stage 2 rewrites the assertion to exempt the checker attribute by name and keeps the rest of the test. | contradiction with stage 1 | D-09, D-20 |
+| F-02 | `test_guardian_workflow_late_refusal_retains_scoped_authorization[permission-*]` (`tests/test1/test_workflow_review.py:259`) revokes a grant inside the request and expects `PermissionDenied`. The second check is not a guard inside the write. When a business rule refuses the transition, the transaction unwinds and `WorkflowView.post` reloads the object to render the form with the error (`src/crud_views_workflow/lib/views.py:101`); on a Guardian view that reload runs `_check_object_perm` again through `get_object`. No write follows it. With the shared checker the reload reads the grants loaded earlier in the same request and the form is shown. Settled by D-37. | decided | 12.3 constraints, D-02 |
+| F-03 | Count pins outside the two files 12.3 names: five tests in `tests/test1/test_guardian_child_link_visibility.py` (`test_query_cold_and_warm_discovery[context, card]`, `test_query_create_uses_only_its_existing_parent_check[context, card]`, `test_query_unaffected_core_and_ordinary_actions`) pin `permissions: 2` or `permissions > 0` and see none. The plan lists them with the new figures. | expected, scope addition | 12.3 scope |
+| F-04 | `test_navbar_isolated_costs` (`tests/test1/test_navbar_costs.py:165`): all 80 cases drop from 4 queries to 2 or 0. `tests/test1/test_ancestor_costs.py` did not fail; its counts may not change, because the ancestor gate already reuses one checker per view. | expected | 12.3 scope |
+| F-05 | Tests that grant a permission and then reuse the same Python user object see the old grants: `test_parity_child_collection` (8 cases, `test_guardian_child_link_visibility.py:615`) and `test_guardian_child_object_state_once_after_parent_and_object_policy` (`tests/test1/test_cancel_permissions.py:637`). This is the lifetime cost of section 7. The tests re-fetch the user after the grant; the expected results stay. | expected, test shape | 7 |
+| F-06 | `test_resolved_objects_and_checker_belong_to_one_request` (4 cases, `tests/test1/test_ancestor_boundaries.py:550, 554`) reads `_cv_guardian_ancestor_checker`, which 12.3 replaces. Its intent, that nothing about access is shared between two requests, is restated on the user object: two requests have two users and two checkers. | expected | 12.3 scope |
+| F-07 | Three passages describe fresh or view-local checkers and are rewritten: `docs/reference/navbar.md:346` ("Guardian admission creates fresh checkers"), `docs/reference/context_buttons.md:245` ("no rendering-view argument to reuse a request-local Guardian checker"), and the module docstring of `src/crud_views_guardian/lib/ancestors.py`. | documentation | 12.3 scope |
+| F-08 | Line drift: stage 1 removed two lines from `crud_views_guardian/lib/mixins.py`, so the checker sites 12.3 gives as `mixins.py:156, 213` are at 153 and 210. `ancestors.py:67, 70` are unchanged. | drift | 12.3 scope |
+
+Decided by the maintainer on 2026-11-24. Like the decisions in 12.1 and 12.6, they are settled input and are not
+under review (section 13, point 1).
+
+| # | Decision | Amends |
+|---|---|---|
+| D-37 | A second check of the same object in one request uses the grants that request already loaded. A grant changed during a request is seen from the next request on. The workflow reload after a refused transition therefore shows the form with the error once more; the next request answers 403. No fresh checker, flag or bypass is added for it. This is the one stated exception to "every access decision is unchanged" in 12.3. | 12.3 constraints, D-02 |
+| D-38 | `prefetch_perms` is not part of stage 2. Stage 2 adds a pinned query count for a Guardian list page with row actions, before and after the shared checker. Whether the grants of all rows of a list or card page are loaded in one step is decided afterwards on that measured figure, as its own change. | 7, 12.3 to verify |
+
+Consequences the plan must carry:
+
+- **Test:** only the `permission` case of the F-02 test is rewritten, to expect the rendered form with the error.
+  The `scope` and `action` cases and the assertions on the scoped reload stay as they are.
+- **Reasons, for the documentation of the lifetime (12.3):** nothing is protected by the second check, because the
+  actor passed the gate in this request and the write was refused. The model-permission path already behaves this
+  way: with `cv_guardian_accept_global_perms`, `user.has_perm` answers from Django's permission set on the user
+  object. D-37 makes object grants consistent with it.
+- **Limit of the evidence:** the probe found no other place that checks the same object twice in one request. That
+  is as good as the test coverage; delete and bulk were not audited by reading. If the plan finds another such
+  place, D-37 applies to it as well, and the plan names it.
+
+- **D-38, why:** `get_objects_for_user` neither reads nor fills a checker (see below), so the row grants are not
+  loaded when the row actions are checked. Each row action calls `cv_has_access(user, row)`. From reading the code,
+  not measured: grant queries are paid per row and per action today, per row with the shared checker, and about two
+  per page with `prefetch_perms`. No existing cost test pins a Guardian list page with row actions; the probe
+  changed none.
+- **D-38, why not now:** stage 2 replaces construction sites only. Prefetching needs a new call in the list and
+  card rendering path where the page's rows are known, which changes a proven path. Guardian's `prefetch_perms`
+  derives one model and content type from the objects it is given, so a polymorphic list with mixed models needs
+  its own look.
+
+Verified by the probe:
+
+- The stage-1 decision matrix (`tests/test1/test_link_access_matrix.py` with `link_access_matrix_baseline.json`) and
+  the access-trace suites pass unchanged. Apart from F-02 (D-37), no access decision changed.
+- An attribute set on `request.user` survives Django's lazy user wrapper: every client-driven test outside the
+  findings above passes.
+
+Verified by reading the package and the installed django-guardian 3.5.2, not by a test:
+
+- **Anonymous user.** The ancestor gate and the request gate deny an anonymous user before any checker is built.
+  Only a direct `cv_has_access(user, obj)` call reaches the checker with an `AnonymousUser`. Guardian accepts it
+  and maps it to its anonymous database user in the constructor, with one query per construction, which the shared
+  checker also saves. Django creates a new `AnonymousUser` per request, so the attribute does not pass from one
+  request to the next. The plan adds one test for this case.
+- **`get_objects_for_user` list filtering** (section 11). Guardian's shortcut runs its own query and neither reads
+  nor fills an `ObjectPermissionChecker`. List filtering stays a fresh query per request and is unchanged by
+  stage 2.
+
+Nothing in section 12.3 or 12.7 is left open or to verify.
+
+### 12.8 Stage 3 amendments (2026-11-24)
+
+Stage 3 was first written up as one issue, #411, with nine decisions S3-01 to S3-09 accepted by the maintainer.
+A review of #411 against the code at `e444bbfc` found three points that were undecided or contradicted each other
+(S3-08, the source of Cancel's parent, and a side effect of removing the Guardian list-page rewrite), and that the
+issue carried nine behaviour changes, a public function, nine consumer migrations and five helper removals at once.
+Two rounds of independent review of the replacement drafts raised further points. Each decision below that
+does not come unchanged from #411 is marked "review".
+
+The maintainer decided the following on 2026-11-24. The decisions replace #411 as planning input. #411 is closed
+as superseded and its body is left as it was; the "From" column says where each decision comes from. Like the
+decisions in 12.1, 12.6 and 12.7, they are settled input and are not under review (section 13, point 1).
+
+Line references in this section are `feature/link-access-check-design` @ `e444bbfc`, with package paths
+relative to `src/`. "Today" in this section means that code.
+
+Terms used below:
+
+- **Guard state:** the ancestors the request's ancestor guard resolved, kept on the view as `_cv_ancestor_state`.
+- **Class step:** `_cv_link_permission`, the per-class part of the check's permission step.
+- **The seam:** `_cv_page_link_ancestors`, by which a target class supplies its own ancestor list.
+- **The rewrite:** the key-based overwrite in `GuardianQuerysetMixin.cv_get_context` (L1, D-34).
+- **The state adapters:** `_cv_action_enabled_for_context` and `_cv_action_enabled_for_rendering`. With the removed
+  `_cv_child_link_has_access` they are the "three private adapters" of 12.4 and 12.5.
+- **Actor rule:** the requirement that the user is signed in and active.
+
+**Delivery**
+
+| # | Decision | From |
+|---|---|---|
+| D-39 | Stage 3 is delivered as three issues, in this order: 3a moves the consumers to the check, 3b removes the Guardian exceptions, 3c publishes the function. All three are in milestone 1.0.0. Their pull requests target `feature/link-access-check-design`, as #409 and #410 did; the stage issues close when that branch is merged to `main`. | review |
+
+**Stage 3a: consumers moved to the check**
+
+| # | Decision | From | Amends |
+|---|---|---|---|
+| D-40 | Every package call site moves to the check for every target, Guardian targets included: the four context button classes, actions by view key, card actions, navbar items, the `cv_context_has_permission` filter, core Cancel and the bulk toolbar. Each site hands its rendering view to the private function when that view belongs to the target's own ViewSet, and `None` otherwise, so `cv_create_has_access` only ever receives a view of its own ViewSet. This departs from S3-06, which handed the view over everywhere. A Guardian object or list target therefore gains the parent and higher-ancestor gates the request already runs. Guardian's own exceptions (D-30, D-33 with D-27, D-34, D-35 and the nested Guardian Cancel path) stay until 3b, except as the consequences below state. | review | D-28, D-29, D-31 |
+| D-41 | D-04 is completed. A consumer hands the check the immediate parent and every higher ancestor the request has already resolved, nearest first and aligned with the target's declared ancestry. A level that is not known is `None` and is not gated; it never shifts a farther object into its place. Nothing is loaded to decide a link. For a target on the page's own ViewSet the immediate parent comes from the guard state, not from `cv_get_parent_object`; for a child link it is the object or row its URL is built from. Cancel alone uses the hook (D-42). A nested target whose immediate parent is not known is denied at every consumer, also on a view that did not run the ancestor guard. | #411, review | D-13, D-26, D-36 |
+| D-42 | Cancel takes its immediate parent from `cv_get_parent_object`, as today, through the existing `_cv_cancel_parent_object`, which treats a 404 of the built-in lookup as "unavailable". On a guarded request that is the resolved parent, without a query. A project override of the hook keeps working. On a view that did not run the guard the hook's existing lookup still finds the parent, so Cancel is the one consumer that does not deny there. Higher ancestors for Cancel come from the guard state only. | review | D-41 |
+| D-43 | The bulk toolbar is a link to a view of the same ViewSet and calls the check directly, like a context button. It no longer goes through the cancel helper. | review | 9 |
+| D-44 | `cv_context_has_permission` stays permission-only. It runs the parent gates and the own permission and never the state hook, so it can answer true for an action that is disabled by state. | #411 (S3-02) | 9 |
+| D-55 | The immediate-parent-only handling of a nested Guardian create that 3a keeps is bound to the two mechanisms that produce it, the seam and the rewrite, not to the page. A navbar child item uses neither and always receives the aligned list, also when the navbar renders on a page of the create's own ViewSet. Decided while #412 was planned, after a probe showed both outcomes. | planning of #412 | D-40 |
+| D-52 | Bulk return redirects (GET, the warning POST and the Cancel button of the all-blocked page) follow Cancel's eligibility as changed by 3a and 3b. The order origin, fallback, success URL stays. The chosen `Location` may change; authorization responses and login redirects do not. This applies in 3a and again in 3b. | #411 (S3-09) | none |
+
+**Stage 3b: Guardian exceptions removed**
+
+| # | Decision | From | Amends |
+|---|---|---|---|
+| D-45 | The kept denials for a nested Guardian create end wherever the route's parent is known: the sibling button, the create control on the create page, the permission filter on a child list page and the `ManyToMany` child page. A parent is never guessed from a relation. | #411 (S3-01) | D-27, D-33 |
+| D-46 | A link to any nested Guardian view requires a signed-in, active user, under protected and unprotected ancestry alike. That is the request's rule and the rule a nested Guardian list link already has; it is extended to the nested create and to nested object views. The rule runs before `cv_create_has_access`, so an override cannot admit an anonymous user. L2 ends: an anonymous backend grant under a model-permission parent no longer shows the create link, and neither does a parent with provider `none`. A direct call to the default `cv_create_has_access` of a nested create answers the same. Top-level Guardian links keep their rules. This goes beyond S3-03, which kept the unprotected case. | #411 (S3-03), review | D-18, D-35, 5.4 |
+| D-47 | A queryset-only Guardian composition also checks its declared parent policy, for links and for Cancel to that list. Own permission and the filtering of list rows are unchanged. | #411 (S3-04) | D-30 |
+| D-48 | Nested Guardian Cancel moves onto the check for object, list and create targets, with the higher ancestors. Guardian Cancel targets keep their actor rule and the composition validation around the check. The actor rule is not loosened to the rule of an ordinary top-level Guardian list link. | #411 (S3-05), review | none |
+| D-49 | For a nested Guardian create the declared parent gates run first, at every consumer. `cv_create_has_access` is asked only when they pass; an override that answers true cannot restore a link the gates denied, and an override that answers false still denies. Cancel already works this way. No bypass flag is added to spare the default hook its second look at the parent. | #411 (S3-07) | D-28, D-32 |
+| D-50 | L1 ends. `GuardianQuerysetMixin.cv_get_context` no longer rewrites a button's result by key; each button is decided once for its actual target. | #411 | D-34 |
+| D-51 | S3-08 is not adopted. It would have made an ordinary link to a parent-only Guardian view stop asking the child model permission while still honouring an "explicit" custom denial. A nested Guardian view that is parent-only and not a create keeps today's two behaviours: an ordinary link asks its inherited `cv_has_access`, which requires the child model permission the request does not require, and Cancel does not ask `cv_has_access` at all. The first is a documented known limit: a link can be hidden that the request would allow. No detection of "explicit" against "inherited" overrides is built. It is decided again when a project reports the case. Cancel keeps its own branch for this shape, because the check would ask the child model permission. In 3b that branch gains the higher-ancestor gates; not asking `cv_has_access` is then its one difference from the check. | review | 5.6 |
+
+**Stage 3c: the public function**
+
+| # | Decision | From | Amends |
+|---|---|---|---|
+| D-53 | `check_link_access` is published in 1.0 as a standalone function, stable, after 3a and 3b. Its inputs are the target view class, the user, the target's own object and the known ancestors. It answers allowed, denied by permission or denied by state. It takes no rendering view and passes `None` to `cv_create_has_access`; package consumers hand the real view to the private function (D-40). The permission-only function stays private. No accessor for the ancestors a request resolved is published; a project caller supplies what it has, and a level it does not supply is unchecked. No provisional status is introduced. | #411 (S3-06), review | D-17, 9 |
+| D-54 | The public function validates its inputs before it decides anything and raises `ImproperlyConfigured` when they do not fit the target: an ancestor that is not of the model of its level in the target's declared ancestry; an own object that is not of the target's model; no own object for an object target; an own object for a target without one; more ancestors than the target has levels; any ancestor for a top-level target. An object fits a level when it is an instance of that level's concrete model, so a proxy, a multi-table child and a polymorphic subclass pass; for a Resource target the own object is an instance of the Resource class. Every element counts towards the length, `None` included. A list shorter than the ancestry and `None` for a higher level stay allowed and mean "not known". The private function and its package callers are not changed by this. | review | 5.1 |
+
+Consequences the plans must carry. They follow from the decisions and from reading the code; they are not decisions.
+
+- **D-40, direction of change:** the check is built from the request gate's pieces, so a Guardian link that 3a
+  newly hides is one whose click the request refuses. This follows from reading the code. The stage-1 matrix has
+  not been run against it; 3a records every changed cell with its reason.
+- **D-40, the create seam:** `_cv_page_link_ancestors` survives 3a with one override, on the Guardian create view
+  (`crud_views_guardian/lib/views.py:282-293`). It is what keeps D-27 and D-33 until 3b removes it. Its core
+  default changes meaning from "use the page's own code path" to "use the aligned list of D-41".
+- **D-40, the state adapters:** after 3a the only production caller of `_cv_action_enabled_for_rendering` is the
+  nested Guardian Cancel path (`crud_views_guardian/lib/mixins.py:435`), which 3a does not touch. The adapters, the
+  core create view's overrides of them (`crud_views/lib/views/create.py:36-75`) included, are removed in 3b. Tests
+  call or override them by name: `tests/test1/test_ancestor_resolution.py:749, 771`,
+  `test_ancestor_helpers.py:289`, `test_guardian_parent_none.py:452, 629, 936`,
+  `test_core_nested_create_state.py:128, 180, 232` and `test_cancel_permissions.py:306, 474, 497-499`;
+  `test_link_access.py:535-562` calls the seam by name. This list is a starting point, not complete; 3b rewrites
+  and lists every such line, as D-25 did for stage 1. 3a already has to rewrite the tests that observe a migrated
+  consumer through the rendering adapter (`test_navbar_checks.py`, `test_navbar_templates.py`,
+  `test_navbar_costs.py`, `test_cancel_state.py`, `test_cancel_permissions.py`, `test_bulk_source.py`) and the two
+  lines of `test_link_access.py` that name `_page_action_object`.
+- **D-40, where a Guardian target does not yet gain a gate:** a nested Guardian create is handed the immediate
+  parent only, and gets no higher-ancestor gate until 3b, where a site consults the seam (context buttons, actions
+  by view key, card own actions and the permission filter, on the pages of the create's own ViewSet, and a parent
+  button on a page one level below, `crud_views/lib/view/buttons.py:183`) or where the rewrite applies. With the
+  parent button a higher ancestor exists only from four levels on. A child button, a card child action and a navbar
+  child item hand over the aligned list, so there it gains the higher-ancestor gates in 3a. A navbar child item
+  does so on every page that renders the navbar, the pages of the create's own ViewSet included (D-55); on such a
+  page the navbar item and the context create button can differ until 3b. A queryset-only composition keeps
+  skipping the immediate parent (D-30), but the higher-ancestor gates run before that class step
+  (`crud_views/lib/link_access.py:74`), so on three or more levels D-30 is partly ended in 3a. Cancel to a
+  queryset-only nested list defers to the core check (`mixins.py:252-256`) and gains the higher-ancestor gates in
+  3a as well.
+- **D-40, the rendering view:** today the hook receives a view from the create button of the nested list or card
+  page, through the rewrite (`mixins.py:330`), and from Cancel (`mixins.py:442`), both of its own ViewSet. It
+  receives `None` everywhere else, the own ViewSet's object pages and its row and card actions included. Under D-40
+  those sites hand their view over too; pages of other ViewSets keep handing `None`. The list page still hands over
+  the list view after 3b removes the rewrite. An override that calls `rendering_view.cv_get_parent_object()`
+  therefore always gets its own parent.
+- **D-41, the hook and the buttons:** today a core nested create button takes its state object, and the parent
+  button its object, from `cv_get_parent_object` (`crud_views/lib/views/create.py:63-64`,
+  `crud_views/lib/view/buttons.py:177-181`). From 3a on they use the guard state. A project override of the hook no
+  longer reaches them; a project that annotates the parent does it in the parent ViewSet's queryset, which the
+  guard uses.
+- **D-40 with D-48:** nested Guardian Cancel keeps its own path through 3a (`mixins.py:414-435`), which gates the
+  immediate parent only. It gains the higher ancestors in 3b. Between the two, a nested Guardian button and the
+  Cancel link to the same view can differ on a higher ancestor.
+- **D-41 with D-35:** the higher-ancestor gates deny an anonymous or inactive actor as soon as one higher level is
+  gated (`crud_views/lib/link_access.py:53-54`). A child link to a nested Guardian create below a gated higher
+  ancestor is therefore denied for an anonymous actor from 3a on. L2 remains where no higher level is gated, until
+  D-46.
+- **D-41, views without guard state:** a nested list or object view that has a request but no guard state raises
+  before it renders (`crud_views/lib/ancestors.py:598-605`). The shapes that reach a link decision without guard
+  state are create and form pages, Resource leaves, non-CRUD views and direct calls.
+- **D-42:** the hook and its lookup exist today (`crud_views/lib/view/base.py:1005-1017, 1198-1217`). One call is
+  new: Cancel to a nested object target did not ask for the parent (`base.py:82-83`) and now does. On a guarded
+  request that costs no query. On a view without guard state it is one lookup, and an exception raised by a project
+  override of the hook now reaches this path. No test pins a project override here; 3a adds one.
+- **D-43:** the documented Guardian bulk view subclasses the core bulk view and carries no Guardian mixin
+  (`docs/reference/bulk_actions.md`, "With Guardian"), so the Guardian Cancel overrides never applied to it.
+- **D-40 with D-19:** permission before state is D-19. It changes the three button classes, actions by view key and
+  the card own action; Cancel, the bulk toolbar and navbar owner items already follow it. With the second branch
+  gone from each call site, `_page_action_object` has no caller and is removed in 3a.
+- **D-40, configuration errors:** a missing ancestor permission key, a view without operation requirements and
+  authorization records on another database are raised when the link is decided. A missing own permission key
+  denies, as today.
+- **D-45, the own child:** `cv_create_has_access` keeps accepting an own child of a single-foreign-key nesting and
+  resolving its parent (`crud_views_guardian/lib/views.py:311-317`). That is the hook's documented input, not a
+  parent guessed to decide a link.
+- **D-46, who can see a difference:** probed at `e444bbfc` under a provider-`none` parent, with Guardian's
+  anonymous user holding `view` on one child: the link check answers allowed for the nested detail and for the
+  nested create, denied for the nested list, and the detail request answers with the login redirect. Pages built
+  from the shipped Guardian view classes refuse an anonymous user themselves, so no such page changes. A ViewSet
+  that mixes in a plain view without a permission mixin under fully unprotected ancestry admits everybody, and no
+  system check forbids that mix; on such a page the link disappears. That last part is from reading.
+- **D-45 with D-50:** the rewrite is also what gives the plain create button on a nested Guardian list or card page
+  its parent, because the seam answers `()` for a page without an object
+  (`crud_views_guardian/lib/views.py:287-291`). The two decisions land in one change; the rewrite is not removed
+  first. With them the create control gains the higher-ancestor gates on every page of its own ViewSet.
+- **Order inside 3b:** D-49 lands with or before the move of Cancel onto the check (D-48); otherwise an override
+  that answers true restores a Cancel link, because the create's class step is the hook alone (`views.py:387`).
+  D-46 lands with or before D-45, so that no newly shown create link is shown to an anonymous user. The adapters go
+  after the Cancel move. 3b is one pull request; these are constraints on its commits.
+- **D-50:** the rewrite applies to a button of any class on a nested page (`mixins.py:313-330`). A project
+  `ContextButton` subclass with its own `get_context` that links to a nested Guardian create is corrected by it
+  today and is hidden once it is gone. The migration note names this and points to `cv_create_has_access`; 3c
+  changes the pointer to `check_link_access`.
+- **D-51:** the child model permission is asked only by a view built on a `...PermissionRequired` base; on a plain
+  `CrudView` base `cv_has_access` answers true. The ordinary link to this shape gains the parent and
+  higher-ancestor gates in 3a like any other target. What remains of `_cv_cancel_parent_target_access`
+  (`mixins.py:438-443`) after 3b is listed as a retained helper with this reason. The only view of this shape found
+  in the repository is a test fixture (`tests/test1/test_cancel_permissions.py:462`).
+- **D-53:** a project override of `cv_create_has_access` that reads the rendering view can answer differently for a
+  project call than for a package button on the same page. The reference says so. Without the view the default hook
+  only loses the swap of an equal parent for the request's own instance (`crud_views/lib/ancestors.py:676-679`);
+  its answer is the same. A rendering-view argument can be added later without a breaking change. What is frozen is
+  the representation of the three outcomes.
+- **D-53, what a project caller cannot match:** on a CRUD page a project has `cv_get_parent_object` and nothing
+  public for the levels above. A custom button therefore differs from a package button where the target asks a
+  stricter higher-level permission than the page; with the default policies it does not. The function also does not
+  check membership: it accepts a child with another parent than its own, where the request answers 404.
+- **D-54, same exception type:** the gates raise `ImproperlyConfigured` for configuration errors as well, so a
+  caller cannot tell the two apart by type. The validation messages start with the function's name. Counting levels
+  walks the declared ancestry, so a broken ancestry is reported during validation, with its own message. No new
+  exception class is added.
+- **D-54:** a model-permission parent ignores the object (`crud_views/lib/viewset/__init__.py:507-509`), so without
+  the check any object would count as a known parent, and the project's state hook would receive it. A parent
+  ViewSet is never a Resource (system check `viewset.E261`), so every ancestor level has a model.
+
+Carried over from #411 without change, as constraints on all three issues: the request gate, its responses, its
+trace and the published `cv_access` / `cv_manage_view` formats are unchanged; configuration errors are raised, not
+turned into hidden links; only grants are shared and no decision is stored; no ancestor is loaded to decide a
+link; breadcrumb and site menu are not built; `prefetch_perms`, `force_full_hierarchy_check` and a cross-request
+cache stay out.
+
+No decision in section 12.8 is open. What each issue leaves to its planner is listed in the issue.
 
 ## 13. Reviewer brief
 

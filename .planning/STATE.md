@@ -1,45 +1,352 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 7
-current_phase_name: Theme-surface stability policy
+current_phase: "06.54"
+current_phase_name: Make generated breadcrumb links respect target access - stage 4
 current_plan: Not started
-status: planning
-stopped_at: Phases 06.46 and 06.47 complete, ready to plan Phase 7
-last_updated: "2026-11-22T17:30:49.000Z"
-last_activity: 2026-11-22
-last_activity_desc: "Phase 06.46 merged with main after Phases 06.45 and 06.47"
-state_head: 3964c4404daa976a211d62fdc40666040a45840e
+status: executing
+stopped_at: "Phase 06.54 plans converged in two cycles; execute only after verified main integration of stages 1–3 and #418"
+last_updated: "2026-11-29T17:07:44.357Z"
+last_activity: 2026-11-29
+last_activity_desc: "Phase 06.54 plan convergence complete: 3 plans, 7 tasks, 3 waves; no unresolved review findings"
+state_head: e15d808d3fedf5e090e40e27f126b88ec3d2b92d
 progress:
-  total_phases: 54
-  completed_phases: 53
-  total_plans: 285
-  completed_plans: 285
-  percent: 98
+  total_phases: 61
+  completed_phases: 59
+  total_plans: 324
+  completed_plans: 321
 milestone_name: milestone
 ---
 
-Total Phases: 54
-Completed Phases: 53
+Total Phases: 61
+Completed Phases: 59
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-11-22)
+See: .planning/PROJECT.md (updated 2026-11-29)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 7 — Theme surface freeze
+**Current focus:** Phase 06.54 (#419): generated breadcrumb link access; implementation starts on main after stages 1–3 and #418 land
 
 ## Current Position
 
-Phase: 7 — Theme-surface stability policy
+Phase: 06.54 (Make generated breadcrumb links respect target access - stage 4) — READY TO EXECUTE
 Current Plan: Not started
-Total Plans in Phase: 0 (not planned)
-Status: Ready to plan
-Last activity: 2026-11-22 — Phase 06.46 merged with main after Phases 06.45 and 06.47
+Total Plans in Phase: 3
+Status: Ready to execute
+Last activity: 2026-11-29 -- Phase 06.54 plans converged in two cycles; implementation remains pending
 
-Next: $gsd-plan-phase 7
+Next: $gsd-execute-phase 06.54 after verifying the main-integration prerequisite. Implementation starts on main only after stages 1–3 and #418 land; integrate PR #420 into feature/link-access-check-design and land the feature branch on main first. Phase 7 follows 06.54.
+
+### Phase 06.54 plan convergence — 2026-11-29
+
+- Three plans/seven tasks in three sequential waves cover all five issue #419 acceptance criteria and all six locked decisions (D-01–D-06). Production changes are planned only in the breadcrumb builder; integration/cost regressions and documentation complete the phase scope.
+- Fable, Grok and Gemini completed both review cycles with all three plans and source citations. Cycle 1 found two HIGH and six actionable non-HIGH concerns; cycle 2 explicitly closes R1–R8 with zero current HIGH, zero actionable non-HIGH and zero open plan-revision conflicts. New LOW execution notes are mapped to existing plan instructions.
+- Revised plans are committed at `fb882a1e`; final review and durable raw/source evidence at `e15d808d`. All three structures, six-decision coverage and 21 verification/failure-condition pairs pass. The stricter execution prerequisite rejects current unintegrated main; no implementation or merge was performed.
+- The intel adapter cannot verify Python/CLI signatures; the review records these limitations separately from direct source corroboration. The dotted phase-status helper is uncheckable. All configured reviewers completed with their configured models and timeouts; setup-command corrections are preserved in review diagnostics.
+- Research baseline evidence is 133 focused tests, one imported-helper regression and a strict docs build. Planned acceptance, examples, recorder-enabled and full-suite validation remain unexecuted. Main must contain stages 1–3 and #418, with the execution base verified, before source work starts.
+- Totals: 59/61 phases complete and 321/324 authored plans complete. Original user configuration, state.json and unrelated dirt are preserved. No source edits, install, push, PR, merge or phase completion occurred.
+
+### Phase 06.53 completion — 2026-11-29
+
+- All three plans/seven tasks complete. Independent verification passes **12/12 must-haves** and **AC1–AC6**, with no gaps or human-verification items. The installed CLI fingerprint covers 89 files; status is `passed`. The verifier independently ran 45 focused checks and confirmed the broad receipts and all source hashes.
+- Final six-worker core suite passes **20,441 in 377.37s**; affected 1,395, preservation 4,467 and documentation 31 also pass. Four-worker examples pass **637 plus 300 subtests in 82.17s**, with six existing Campaign pagination warnings. Strict MkDocs and scoped Ruff pass. All 346 existing prior-phase modules map to current passing receipts. Other runtime, installed-distribution, recorder-enabled, browser and downstream lanes remain unclaimed.
+- Deep code review is clean across nine product files. Validation covers all seven tasks; security closes seven authored mitigations and the shared accepted no-install item. UI copy is 4/4 with visual pillars unassessed. Both bounded production fixes preserve existing requests, private consumers and protected expectations. Codebase drift remains advisory; refresh maps after shipping.
+- `phase.complete` ran once. Its two missing-file advisories are phase-relative-path parser false positives: all nine cited XML receipts exist under this phase and their hashes are verified. The stale dotted ROADMAP row, completed-phase count and next-phase plan count are reconciled: **59/60 phases**, **321/321 authored plans**, no unscoped percentage.
+- Transition retains the feature-branch integration prerequisite. No matching pending todos or phase handoffs; global learnings is disabled and no graduation artifacts exist. Original user configuration, state.json and unrelated dirt are preserved. No install, push, PR, merge or issue closure occurred.
+
+### Phase 06.53 plan 03 — 2026-11-29
+
+- Guardian/public references, both migration sections, provider-none guidance and both older helper passages now agree on compatible supplied-parent priority, child-only FK fallback, explicit `folder.parent` and exact registered public targets. Both #418 notes are under Fixed. All 18 existing documentation test definitions, example fences, Added note, #414 citation and preserved phrase/paragraph assertions remain intact.
+- Fresh six-worker gates pass: documentation **31 in 2.07s**, affected **1,395 in 25.20s**, preservation **4,467 in 122.80s**, and full **20,441 in 377.37s**, with zero failures/errors/skips. Strict MkDocs passes in **1.37s**. All 44 new AC1–AC5 cases collect and pass. Scoped Ruff/format/diff checks pass; no production/request/golden/matrix/query baseline changed in this plan.
+- Task commits `2140ef3d`, `ad0c9c0a`; immediate SUMMARY `73bbab4b` precedes tracking. Full evidence lives in phase `evidence/03/full.{json,xml,log}` with a 1,203-input SHA256 manifest; inputs match before/after the run, strict build and task commit. Later planning-only commits can reuse that evidence. Other runtime, installed-distribution, recorder-enabled, downstream, browser and separate example-project lanes remain unclaimed.
+- ROADMAP accepted 3/3; its dotted row and Wave 2 status are reconciled while the phase stays open. STATE's single advance call reported last-plan/ready-for-verification; one metric and two decisions recorded. Totals remain 58/60 phases and now 321/321 authored plans, without a global percentage. The pretracking state.json snapshot remained byte-identical after all helper calls, so no restoration was needed. Original user dirt and unrelated/orchestrator files remain preserved. Independent audits/phase verification remain with the orchestrator; no install, phase.complete, ship, push, PR, merge or issue closure occurred.
+
+### Phase 06.53 plan 02 — 2026-11-29
+
+- The public checker requires exact class identity among its own ViewSet registry values, immediately after class/ViewSet checks and before input containers, objects or delegation. Only the public wrapper/docstring changed; all 29 other existing source/test definitions and plan 01's Guardian files remain unchanged.
+- All 18 new cases pass: registered-base control; 15 actor/error-order combinations; real explicit/custom-key routing/evaluation; and the registered card alias. Public suite **285 in 9.19s** and unchanged private/consumer suite **568 in 9.32s** pass with six workers. Scoped Ruff/format/diff and preservation checks pass. Full phase gates remain with plan 03/orchestrator.
+- Task commits `8dc1d465`, `6bc9ebb1`, `8eb89880`; immediate SUMMARY `b4de35d0` precedes tracking. Actual RED has nine intended failures/seven controls passing, with machine and semantic approval; GREEN and post-commit tracer each pass 16 cases. Task 2 honestly records already-passing test-only expansion, with no fabricated failure or extra source change.
+- ROADMAP accepted 2/3; its dotted row and Wave 2 readiness are reconciled. STATE advanced once from plan 2 to 3, recorded one metric and two decisions; totals remain 58/60 phases and now 320/321 plans, with the unscoped percentage left unset. Only the SDK-owned state.json timestamp delta is restored after comparison to the pretracking snapshot. Original user dirt and unrelated files remain intact. No install, phase completion, push, PR, merge or issue closure occurred.
+
+### Phase 06.53 plan 01 — 2026-11-29
+
+- Guardian supplied-parent compatibility is corrected by one resolver assignment; supplied instances and declared-child fallback remain intact. Three adjacent docstrings agree. All 83 pre-existing Guardian test definitions and every other production body are unchanged by AST comparison.
+- All 24 new cases pass, including eight cold self-FK cases with zero Folder reads and explicit containing-row controls, child fallback, project denial before state and configured Guardian grants. The five-module affected selection passes **509 in 11.84s** with six workers; parity/docstring tracer and its post-commit rerun pass. Full combined phase gates remain with plan 03/orchestrator.
+- Task commits `0f7e3791`, `458b6351`, `f70a6ab1`, `70dfc654`; immediate SUMMARY `f32cad4e` precedes tracking. Actual RED failed both concrete-parent result assertions and passed machine/semantic validation before GREEN. Tasks 2–3 are honest test-only expansions of the corrected/preserved behavior; no fabricated RED. Scoped Ruff/format/diff and preservation checks pass.
+- ROADMAP accepted 1/3; its stale dotted progress row is reconciled. STATE advanced once from plan 1 to 2, recorded one metric and two decisions; unscoped global percentage stays unset. Only the SDK-owned state.json timestamp delta is restored to the exact pretracking snapshot. Original user dirt is preserved. No install, phase completion, push, PR, merge or issue closure occurred.
+
+### Phase 06.53 plan convergence — 2026-11-29
+
+- Three plans/seven tasks in two waves cover all six approved issue #418 acceptance criteria. Wave 1 separates Guardian parent resolution and public target registration; wave 2 covers documentation and final verification.
+- Fable, Grok and Gemini completed all three review cycles with full three-plan coverage. Cycle counts: 2 HIGH + 3 actionable MEDIUM, then 0 HIGH + 2 actionable LOW, then 0 HIGH + 0 actionable findings. All seven findings have explicit reviewer closure; no open plan-revision conflicts remain.
+- Final plans: `b09cff7e`; final review and raw evidence: `9230e4ab`. All three plan structures and 13 verification/failure-condition pairs pass. Source/tests/docs remain unchanged; implementation and full-suite acceptance are pending. Research reproduced both defects and recorded six passing baseline cases plus a strict documentation build.
+- The intel adapter cannot verify Python symbols, so the review records its limitations alongside direct source evidence. The dotted phase-status helper is also explicitly uncheckable. Gemini's final run used an authorized temporary 2400-second timeout; project settings were preserved.
+- Existing unrelated working-tree changes are preserved, including the original dirty state.json. No implementation, push, merge or phase completion was performed.
+
+### Phase 06.52 completion — 2026-11-26
+
+- All three plans/seven tasks are complete. Independent verification passes 17/17 must-haves and all nine local acceptance criteria; the CLI fingerprint covers 1,199 files. Deep review is clean across 12 product files, validation covers all seven tasks, and all nine authored security threats are closed. Scoped documentation/UI review passes; visual dimensions remain unassessed.
+- Final source evidence: 20,397 core tests, 637 examples plus 300 subtests, strict MkDocs and scoped Ruff pass. Regression coverage includes all 321 existing prior-phase modules. The verifier adds 77 passing focused checks. Six existing Campaign pagination warnings remain in examples. The first full run's one documentation wording failure was fixed in the owned documentation file and the full rerun passes; protected tests remain unchanged.
+- Public check_link_access/LinkAccess and the three executed examples are stable, opt-in additions. Private function bodies, consumers, request behavior, protected tests, golden data and query expectations are preserved. Evidence covers the recorded source runtime; installed distribution, other runtime versions, recorder-enabled, browser and downstream lanes remain unclaimed.
+- phase.complete ran once and returned no verification warnings. Its preserved phase count and stale dotted progress row were reconciled to 58/59 phases and 318/318 authored plans, without a misleading unscoped percentage. Phase 7 is ready for discussion/planning. No matching pending todos or phase handoffs; no global learnings extraction (disabled) or graduation candidates. Existing config/state.json dirt is preserved. No install, push, PR, merge or issue closure occurred.
+
+### Phase 06.52 plan 03 — 2026-11-26
+
+- Published the complete stable checker/enum reference, real navigation links and inventory, three executable Markdown examples, four custom-button migration pointers and the Added release note. Original object fence, eleven retained prose-test functions, historical Breaking section, private functions/constants, consumers and protected tests/goldens/matrix/query pins remain byte-identical. No production edit.
+- Final source suite passes **20,397 in 410.53s** with six workers; 29 publication tests, 77 combined link/navbar docs, strict MkDocs (1.42s) and scoped Ruff pass. The 1,665-case matrix/cost result is reused from plan 02 on unchanged relevant source. A first full run caught one rephrased protected sentence; restoring its exact request/redirect wording fixed it without editing the test, and the final full rerun passes. Durable receipts retain both runs and SHA256 for all 884 final source inputs.
+- Task commits fe255a4a, f26c5454, 7625a252, accc4c1f, 6ab892ae and 814c2790; immediate SUMMARY 35fe1edd precedes tracking. Five deliverables classify as automated. ROADMAP accepted 3/3; the dotted progress row and wave prose are reconciled. STATE advance ran exactly once and retained plan 3 ready for verification; one metric and two decisions recorded. Totals remain **57/59 phases**, now **318/318 plans**, without an unscoped global percentage. AC labels remain local. Only helper-owned state.json timestamp/next-label/next-reason deltas are restored to the pretracking snapshot; original dirt remains intact. No phase.complete, install, push, PR, merge or issue closure ran.
+
+### Phase 06.52 plan 02 — 2026-11-26
+
+- Added 130 public-call cases: all core/Guardian outcomes, parent/own/state order, absent create rendering view, actor/parent admission, repeated decisions, aligned three-level partial ancestry, cold ORM SQL/loader checks, no membership proof and reached error/database boundaries. Existing fixtures supply model/generic/direct Guardian gates and nested core/Guardian own gates; only database cases use transaction/default+shard marks. No production change was necessary.
+- Complete public module passes 267 in 12.28s; unchanged matrix/cost gate passes 1,665 in 14.37s, both with four workers. Scoped Ruff/format/diff and preservation checks pass. All 13 pre-existing public test/helper functions and all five original private functions remain byte-identical; all production, documentation, matrix/golden/pin/receipt inputs are preserved. Two setup mistakes were corrected in one pass; no behavioral RED or source edit was fabricated.
+- Task commits e28436c5 and d2249304; immediate SUMMARY b8591c34 precedes tracking. Five deliverables classify as automated. ROADMAP accepted 2/3 and its stale dotted row was reconciled. STATE advanced exactly once to plan 3, with one metric and three decisions. Totals remain 57/59 phases and now 317/318 plans, without an unscoped global percentage. AC labels remain local. Only the helper-owned state.json timestamp delta was restored; original dirt and unrelated files remain intact. Full-source/strict-doc/final publication gates remain with plan 03. No phase completion, install, push, PR, merge or issue closure ran.
+
+### Phase 06.52 plan 01 — 2026-11-26
+
+- Published the regular LinkAccess enum and bounded check_link_access wrapper with complete validation before authorization. Exact object-target documentation fence runs against real core gates. Proxy/concrete, ordinary MTI, polymorphic, Resource and unsaved integer/UUID cases preserve identity and hook exceptions. Private functions/constants and all consumers remain unchanged.
+- Public tests pass 137; unchanged private/consumer selection passes 568; final combined run passes 705 in 11.68s with four workers. Scoped Ruff/format/diff and private-source preservation pass. RED evidence is machine/semantically validated. Task 2 is passing coverage of the complete wrapper already required by task 1; its fixture-method typo was corrected without a source change, and no RED was fabricated.
+- Task commits 89b5917b, f2a7fd6c and c6bf555a; immediate SUMMARY 969074df precedes tracking. Four deliverables classify as automated. ROADMAP accepted 1/3 and its stale dotted progress row was reconciled. STATE advanced once to plan 2, with one metric and three decisions; totals remain 316/318 plans and 57/59 phases, without an unscoped global percentage. AC labels remain local, not global requirements. Only this executor's state.json timestamp delta was restored; dispatch-time configuration/state dirt and unrelated files remain preserved. No phase completion, install, push, PR, merge or issue closure ran.
+
+### Phase 06.51 completion — 2026-11-25
+
+- All seven plans are complete. Independent verification passes 28/28 must-haves and all eight acceptance criteria; its CLI fingerprint covers 236 inputs. Deep review is clean (41 files, zero findings), validation passes all 15 rows, and the security audit closes 19/19 authored threats. UI copy and experience checks pass in the documented source scope; visual dimensions remain unassessed.
+- Final source-bound evidence: 20,119 core tests, 637 examples plus 300 subtests, strict MkDocs and scoped Ruff pass. The regression gate matches all 314 prior-phase modules to those passing receipts on the unchanged product tree; the verifier adds four passing targeted checks. Browser, downstream, installed-distribution, recorder-enabled and other runtime lanes remain unclaimed.
+- `phase.complete` ran once. Its missing-file advisory combines two existing pytest paths into one string: `tests/test1/test_link_access_matrix.py` and `tests/test1/test_link_consumer_costs.py` both exist and pass; this is a parser false positive, not verification debt. The dotted ROADMAP row and stale completion prose are reconciled. Preserved milestone totals now show 57/58 phases and 315/315 authored plans, without a misleading plan-based global percentage.
+- Transition retains the stage-3c-before-Phase-7 prerequisite. No matching pending todos or stale phase handoffs exist; global learnings is disabled and the graduation scan has no learning artifacts. Original configuration and state.json dirt remains intact. No push, PR, merge or issue closure occurred.
+
+### Phase 06.51 plan 07 — 2026-11-25
+
+- Completed the named migration/helper inventory and AC-1–AC-8/15-decision acceptance evidence. Baseline `350adaae` and phase-start `6a875dad` have identical product trees; their planning histories remain distinct. All 39 protected modules retain request contracts, with only six approved link-observation functions changed in three files. Historical matrix/cost identities and 143 current cost-source hashes remain intact.
+- Required gates pass **2,088** protected tests in **86.45s**, **88** collision-module tests in **5.08s**, and the complete **20,119** core tests in **431.15s**. Examples pass **637 plus 300 subtests in 59.14s**, with six existing unordered Campaign pagination warnings. Strict MkDocs passes in **1.44s** and exact 31-file Ruff passes. Full core ran once at `a47a0f2a`; later changes are planning prose only.
+- Task commits `94966020`, `a47a0f2a`, `fb643ec2`; immediate SUMMARY `cf7e53a8` precedes tracking. The authorized seven-line test deviation adds independent destination GETs to two D-50 collision tests without removing assertions or changing production behavior. Four deliverables classify as automated. Optional WINDOWS append was rejected by its pre-existing header/separator mismatch; the unchanged ledger and separate deferred-tooling note do not hide any product failure.
+- ROADMAP accepted 7/7 and its stale dotted row was reconciled. STATE's single last-plan call set ready-for-verification without advancing to stage 3c; one metric and three decisions were recorded. Global unscoped percentage remains unset, completed phase count remains 56/58, and the phase checkbox remains open. SDK-only state.json changes are restored after snapshot/hash checks; original config/state dirt and unrelated files remain preserved. Independent phase gates remain with the orchestrator. No recorder/version matrix, installed-package/browser certification, install, phase.complete, push, PR, merge or issue closure ran.
+
+### Phase 06.51 plan 06 — 2026-11-25
+
+- Completed AC-8 across the single Breaking entry, both migration sections, Guardian/FAQ and every inventoried reference. Create actor/parent admission precedes overrides; direct hooks remain bounded; custom button results follow actual targets; the parent-only ordinary-link/Cancel distinction is explicit. Navbar's existing alignment is preserved. No stage-3c API or runtime edit.
+- Required selections pass **18** primary migration checks, **48** navbar/reference checks and **157** combined documentation/recipe checks. Scoped Ruff/format/diff and all-reference prose/anchor audit pass. All original documentation tables, production/concept/matrix/cost bytes, unrelated Cancel/bulk recipes and plan 03's hook-docstring test remain unchanged. SUMMARY inventories all eleven changed prose tests and each historical cost statement.
+- Task commits `c1ea6ed6`, `eeb9e8ec`, `94388e88`; immediate SUMMARY `a285200f` precedes tracking. Four deliverables classify as automated. Initial broad negative prose assertion was narrowed to the exact ended behavior; final checks pass. Existing development Ruff used without installation.
+- ROADMAP accepted 6/7 and its stale dotted row was reconciled. STATE advanced once from plan 6 to 7 with one metric and three decisions; global unscoped percentage remains unset. SDK-only state.json changes are restored after snapshot/hash checks; original config/state dirt and unrelated files remain preserved. Strict MkDocs, complete source run and independent phase checks remain with plan 07/orchestrator. No full suite, recorder/version matrix, install, push, PR, merge, phase completion or issue closure ran.
+
+### Phase 06.51 plan 05 — 2026-11-25
+
+- Completed AC-7 in `0653a907`/`453159be`: 45 measured rendering deltas with decision-backed before/after values, all 1,178 keys and request/page outcomes preserved, both historical reconstruction hashes verified. The entire stage3a cost receipt and its 276 historical keys remain immutable and independent of live pins.
+- Required selections pass **1,197** matrix tests, **444** cost measurements and **468** complete cost tests. The 444 scenarios retain 276 old coordinates plus 168 create/Cancel controls; only six comparable guarded Guardian Cancel cost rows change. Raw XML SHA256 `647f3dcf…ae565` and working-source/runtime identities are recorded. Source layout without `.planning`/`.git` passes **445 with 23 expected receipt-audit skips**; all runtime scenarios run. No production edit, full suite, recorder/version matrix, install or browser certification.
+- Task commits `7fc9a5d7`, `0653a907`, `ac711985`, `453159be`; immediate SUMMARY `00f3ddd3` precedes tracking. Both RED targets failed the intended assertions and passed machine/semantic validation. Current corruption tests reject damaged rows, XML SQL/events/identities and provenance, and a changed current pin cannot reinterpret history. Scoped Ruff/format/diff and preservation checks pass.
+- ROADMAP accepted 5/7 and its stale dotted progress row was reconciled. STATE advanced once from plan 5 to 6, with one metric and three decisions recorded; global unscoped percentage stays unset. Only SDK state.json next.reason/updated_at changes are restored after exact snapshot/hash checks. Four deliverables classify as automated. No phase.complete, push, PR, merge or issue closure ran.
+
+### Phase 06.51 plan 04 — 2026-11-25
+
+- Completed D-40/D-41/D-42/D-45/D-48 in `193487c1`: five obsolete state-adapter definitions removed after Cancel's caller migration. Shared inputs use explicit parents, ordinary unknown-parent links deny without lookup/state, and actual Cancel alone retains its bounded immediate-parent lookup. Public create-hook FK normalization, nested own-access denial and request-side action objects remain unchanged.
+- Required selections pass **128** migrated observations before deletion, **111** link/create, **193** Cancel and **128** migrated observations after deletion. Scoped Ruff/format/diff, production preservation and byte-identical request/mutation assertions pass. Historical matrix/cost bytes and original user-file hashes remain intact. No full suite, recorder/version matrix or install ran.
+- Task commits `af78abeb`, `ebef3808`, `193487c1`; immediate SUMMARY `8c1aab05` precedes tracking. Structural RED failed on exactly five definitions and four internal accesses; fresh JUnit evidence passed machine and semantic validation before GREEN. SUMMARY reconciles all twelve original direct-helper tests and lists removed/retained helper reasons; no additional caller module or deviation was found.
+- ROADMAP accepted 4/7 and its stale dotted progress row was reconciled. STATE advanced once from plan 4 to 5, with one metric and three decisions recorded; global unscoped percentage stays unset. Only SDK state.json next.reason/updated_at changes are restored after snapshot comparison. Four coverage deliverables classify as automated. No phase.complete, PR, push, merge or issue closure ran.
+
+### Phase 06.51 plan 03 — 2026-11-25
+
+- Completed D-48/D-51 in `e7b48964`: Guardian object/list/create Cancel delegates through the shared known-ancestor check; parent-only retains only its own-hook omission with higher/immediate gates before public state. Composition/actor wrappers, core binding/lookup/origin/fallback and request methods remain intact. Public create-hook docstring and its source assertion describe the final contract. Last production rendering-adapter caller is gone; definitions remain for plan 04.
+- Required selections pass **193** Cancel, **567** consumer/link, **16** ancestor helpers, **1** docstring and **85** bulk tests. New bulk cases cover all three return surfaces and origin/fallback/success across higher, queryset-nearest and create-hook denial, with unchanged source/login/query/no-mutation outcomes. D-43 toolbar remains direct. Scoped Ruff/format/diff and production AST boundaries pass. No full suite, recorder/version matrix or install ran; historical matrix/cost evidence is unchanged.
+- Four task commits `bce3f84b`, `19e4c54e`, `e7b48964`, `c56324f1`; immediate SUMMARY `dd570bde` precedes tracking. Initial RED's strict-policy fixture omission was corrected and rerun against original source; corrected JUnit evidence is machine-validated and semantically valid. Task 2 is an explicit test-only expansion of existing behavior. SUMMARY inventories every migrated test, parent-only helper rationale and decision-paired bulk outcomes for plan 05.
+- ROADMAP accepted 3/7; stale dotted progress row reconciled. STATE advanced once to plan 4, with one metric and three decisions recorded. Global unscoped percentage stays unset. Only SDK state.json next.reason/updated_at changes are restored after snapshot comparison; original configuration/state.json hashes and unrelated dirt remain preserved. No phase.complete, push, PR, merge or issue closure ran.
+
+### Phase 06.51 plan 02 — 2026-11-25
+
+- Completed D-45/D-50 together in `5abd1d82`: all six consumers use target-aligned known ancestry, both page-seam definitions and Guardian's key rewrite are removed. Ordinary list create keeps its real rendering view; parent/sibling/custom buttons retain their actual output. D-40/D-41/D-44/D-46/D-49/D-55 and request methods remain intact.
+- Task 1 required checks pass **552** link tests, **9** ancestor-cost tests and **116** Guardian/label/ancestor-helper tests. Task 2's combined selection passes **640 in 9.98s**, covering four formerly hidden page shapes, strict far denial on real list/detail/card pages, fresh grants, child/filter overrides, four-level ancestry and holes without lookups. Scoped Ruff/format/diff checks pass. Historical matrix/cost bytes are unchanged; no full-suite, version-matrix, recorder-enabled or dependency-installation run.
+- Task commits `5e2b1199`, `5abd1d82`, `b8f600e8`; immediate SUMMARY `6db9b96b` precedes tracking and lists every renamed/replaced test plus C3-L2/C2-L1/L1 prose locations. Task 1 has validated assertion-level RED/GREEN; task 2 is a passing test-only expansion of behavior already shipped by task 1, explicitly documented without manufacturing RED or another product change.
+- ROADMAP accepted 2/7; its stale dotted progress row was reconciled. STATE advanced once to plan 3, with one metric and three decisions recorded. Global unscoped percentage remains unset. Only the SDK's `state.json` next.reason/updated_at delta was restored after comparison with the snapshot; original config/config.default/state.json hashes and unrelated dirt are preserved. Cancel, adapter, matrix/cost and final documentation/reviews remain with plans 03–07. No phase.complete, push, PR, merge or issue closure ran.
+
+### Phase 06.51 plan 01 — 2026-11-25
+
+- Completed D-46/D-49 nested Guardian actor and create-parent admission, then D-47 queryset-only parent policy. Real parent-page true/false overrides, anonymous object grants on a plain host, direct default hooks and five MRO compositions are covered. Request methods, own access, row filtering and checker lifetime remain unchanged.
+- Before production edits the matrix/cost selection passed **1,462**; raw matrix hash `4c29f3f4…2b14`, canonical reconstruction `317e5e7c…7d8e`, full original metadata and historical receipt identities/keys are frozen in MIGRATION-EVIDENCE. Original matrix and receipt bytes are unchanged. Default create measures two helper calls but still 2 cold-direct permission queries and 0 warmed-render queries.
+- Task 1 selections pass 549/82/247/9; post-commit tracer gate passes **887**. Task 2 passes **739**; final combined six-module run passes **915 in 13.58s**. Ruff and format pass. No full suite, recorder/version matrix, browser or dependency installation ran. Later seam/rewrite, Guardian Cancel, adapter, matrix/cost and documentation migrations remain assigned to plans 02–07.
+- TDD RED/GREEN commits: `9730a9f6`, `1ba80f18`, `d4fa0651`, `8221004a`; both RED reports machine-validated and semantically checked. SUMMARY committed immediately as `d4df9670` before tracking. ROADMAP accepted 1/7; its stale dotted progress row and obsolete TBD placeholder were reconciled. STATE's initial “Not started” plan marker was made numeric before one successful SDK advancement to plan 2; one metric and three decisions were recorded without duplication. Unscoped global percent remains unset; configuration/state.json snapshots remain preserved. Formal requirements are empty; phase completion, reviews, PR/merge and D-39 issue closure remain with the orchestrator.
+
+### Phase 06.50 completion — 2026-11-25
+
+- Completed all nine plans and 18 tasks on the approved `feature/link-access-check-design` branch. Independent verification passes **34/34 must-haves, 9/9 acceptance criteria, eight decisions and 15 key links**, including 506 fresh tests. The final product full core run passes **19,786**; examples pass **637 plus 300 subtests**. Strict docs and scoped Ruff checks pass. No global requirement IDs were assigned to this issue-scoped phase.
+- Deep review WR-01 is fixed: missing repository-only cost receipts skip only six receipt audits in a source-distribution layout; all 276 runtime cost scenarios still run. Rechecks pass 282 in the checkout and 276 with six expected skips in the extracted source layout. Independent re-review confirms zero open findings; all 84 raw evidence blobs are now tracked, reachable and digest-verified. The extracted layout check is not installed-distribution certification.
+- Security closes all 23 authored threats; validation covers every task and acceptance criterion. UI review has zero source/HTML findings; visual dimensions remain unassessed without a representative running Django app. Browser/downstream certification, the full version matrix and recorder-enabled CI were not executed. Prior-phase regression coverage is recorded in the final core/examples receipts.
+- `phase.complete` accepted canonical passed verification and advanced to roadmap Phase 7. Its four nonblocking missing-file warnings are parser false positives: summaries 01/04/05/07 contain shell commands or flags that the advisory treats as paths. Referenced source modules exist; actual receipts are retained. The stale dotted ROADMAP row and preserved progress counters were reconciled to **56/57 phases and 308/308 currently planned plans**; Phase 7 has no plans yet.
+- Global learnings are disabled; there are no LEARNINGS files to graduate, matching pending todos or phase handoffs. Optional WINDOWS append remains unavailable due to its pre-existing header/JSON mismatch. Original configuration/state.json bytes and unrelated working-tree files are preserved. Phase completion does not close #412: D-39 ties issue closure to the feature branch merging into main. Stage 3b (#413) and 3c (#414) still precede the freeze.
+
+### Phase 06.50 plan 08 — 2026-11-25
+
+- Finished bulk/card/state/theme and Cancel reference contracts, the permitted Guardian create-hook argument docstring, and exact retained-call/test/source inventories. VALIDATION now maps all 18 tasks, nine acceptance criteria, eight decisions, eight behaviors and 23 threats to actual execution evidence. Plan 09's sibling migration is explicitly classified under D-41.
+- Final product `3747ca6418999ef342851a0fc80a2bc408746a2b`: full core **19,786 passed in 417.80s**. Protected ancestor/trace **1,976**, retained Guardian/Cancel/return **182**, docs **204**, examples **637 plus 300 subtests**, strict docs and Ruff pass. Earlier focused/examples/docs receipts name the source-identical `36d8cc27` revision. The initial full run's ten stale renderer expectations were reproduced and corrected in three functions with every direct 403/no-mutation assertion retained; both affected modules pass 97. Raw failed/passing outputs are preserved in VALIDATION's 15 artifact receipts.
+- Exactly one authorized matrix cell changes; 1,177 others, all 34 original goldens and five original artifacts remain unchanged. The H1/L1/C2-L2 source comparison passes; Guardian implementation/request/ancestor/trace boundaries remain intact. Recorder-enabled CI, full version matrix, installed distribution, browser and downstream certification remain unexecuted. No dependencies installed or runtime implementation changed in this plan.
+- Task commits `7533380b`, `36d8cc27`, `3747ca64`, `1ca9034c`; immediate SUMMARY `88bb5708` precedes tracking. Five deliverables classify as automated coverage. ROADMAP accepted 9/9 and In Progress; its stale dotted table row is corrected. STATE advanced once to plan 9, with unscoped global percentage left unset. Original state.json/configuration hashes are preserved. Optional WINDOWS append again declined on its existing header/JSON mismatch. Requirements remain intentionally empty. No phase.complete, push, PR or merge ran; the orchestrator still owns independent review and phase verification.
+
+### Phase 06.50 plan 07 — 2026-11-25
+
+- Published one paired Breaking/migration account for all eight stage-3a changes, explicit direct-call actors, exact same-ViewSet create-hook inputs and parent ViewSet queryset migration. Reconciled context-button, Guardian, nested, navbar and FAQ contracts; documented D-55 and retained seam/rewrite/Cancel mechanisms with the two higher-gate narrowings. Cost prose separates measured stage-3a counts from historical stage-2 savings and cache preparation.
+- Required task checks pass: 17 focused documentation checks and 108 combined documentation/recipe checks. Ruff/format/diff checks pass. All older docs assertions and recipes remain; new checks cover eight changes, actor/view identity, exceptions and cost attribution. No runtime source or golden changed; no dependency installed.
+- Task commits 4528c038 and 464ae409; immediate SUMMARY 454728e8 precedes tracking. Four deliverables classify as automated coverage. ROADMAP accepted 8/9; stale dotted table row corrected. STATE advanced to plan 08; unscoped global percentage remains unset. A repeated asynchronous SDK chain duplicated only this plan's metric/decision rows; exact duplicates were removed after both chains finished. Original state.json/configuration bytes preserved. Requirements remain intentionally empty; plan 08 owns remaining references and final phase checks. No phase-completion action ran.
+
+### Phase 06.50 plan 09 — 2026-11-25
+
+- All 276 before consumer cells have exact measured after SQL/category/ancestor/own/state pins and explicit deltas. Total SQL: 58 up, 10 down, 208 unchanged; permission SQL: 46 up, 10 down, 220 unchanged; 75 cells retain all counts/categories. Warm grants remove permission SQL while gates remain; only unguarded/missing-parent Cancel performs its authorized one-row lookup. All 120 isolated navbar cells and 21 retained Guardian scenarios remain numerically unchanged.
+- Required task-01 586 and task-02 839 pass; standalone consumer 276, navbar 120, five fresh-process Guardian cases, preservation controls 12 and final receipt-only 6 pass. Ruff/format/diff checks pass. All 32,282 before bytes, five original artifacts, 34 goldens and protected source hashes remain intact apart from prior approved matrix/H1 differences. One stale unguarded sibling allowance is explicitly migrated under D-41 with a guarded identity positive; no production source changed.
+- Task commits a73f9c9e and 37c21bea; immediate SUMMARY 729626d5 precedes tracking. Five deliverables classify as automated coverage. ROADMAP accepted 7/9; stale dotted table row corrected. Numeric plan advance declined because 07/08 remain outstanding; STATE is reconciled to dependency-next 07 then 08, with unscoped global percentage left unset. Original state.json/configuration hashes preserved. Optional WINDOWS append declined on its existing header/JSON mismatch. Requirements remain intentionally empty; no phase-completion action ran.
+
+### Phase 06.50 plan 06 — 2026-11-25
+
+- Added 272 real consumer-grid cases across 20 supported route shapes, including exact Guardian exceptions, fresh actors, repeated public decisions, configuration failures and own-key denial. Only one frozen matrix cell changes: Guardian M2M detail-to-update filter True to False for missing parent change permission (D-41/D-44 behavior 2); the other 1,177 cells and all request outcomes remain unchanged.
+- Task checks pass 619 consumer and 1,180 matrix tests; final combined run passes 1,799 in 14.60s. Ruff/format/diff checks pass. All 34 original goldens and five before artifacts remain identical. CHANGE-LEDGER records exact test rewrites, all retained calls, H1 renderer observations and L1 documentation boundaries. Original completeness assertions are AST-identical; reconstructed fixture bytes match the frozen SHA256. No production source changed.
+- Task commits bc2d9e94 and 7c6c5262; immediate SUMMARY a7c5c331 and coverage metadata 0749d97f. Five deliverables classify as automated coverage. ROADMAP accepted 6/9 and its stale dotted table row was reconciled. STATE's numeric advance was reconciled to dependency-next plan 09, then 07 and 08; unscoped global progress refresh remains unset. Original state.json bytes and configuration hashes preserved. Requirements are intentionally empty. No phase-completion action ran.
+
+### Phase 06.50 plan 05 — 2026-11-25
+
+- Bulk toolbar admission now checks aligned guard state directly, with None own object and its real same-ViewSet rendering view. Missing guard state denies without the Cancel resolver; native metadata, request-local effective actions and selection/execution behavior remain. D-52 has exact GET/warning/all-blocked return URLs, origin/fallback/success priority, query handling and independent request authorization. No return-order, Guardian or request implementation changed.
+- Task 1 RED received RED_EVIDENCE_OK before GREEN; task 2 is test-only coverage of plan 04's existing Cancel behavior. Required selections passed 17 link-bulk, 158 source and 52 return/link tests. Combined verification caught and fixed a task-owned settings/temporary-URLConf teardown leak; the final same selection passes 210. Ruff/format/diff checks pass; immutable before receipts and protected source hashes match apart from plan 02's approved renderer change. Final costs/matrix remain later-plan work.
+- Task commits 2197c730, c8f025d3, 0883ecd6 and c71fe9cc; immediate SUMMARY f0dec08d precedes tracking. ROADMAP accepted 5/9 and its stale dotted table row was reconciled. STATE advanced to plan 6; unscoped progress refresh left global percentage unset. Original state.json bytes and configuration hashes match. Optional WINDOWS append declined on its pre-existing header/JSON mismatch; the ledger remains untouched. No phase-completion action ran.
+
+### Phase 06.50 plan 04 — 2026-11-25
+
+- The permission filter uses the shared permission-only path and same-ViewSet rendering view. Core Cancel uses its existing parent hook for object and collection targets, known higher guard objects, and the existing request-bound owner copy. Guardian ParentPermission Cancel remains immediate-only; queryset-only Cancel retains its immediate skip and gains higher gates. Guardian/request source is unchanged.
+- Both TDD tasks have machine-validated RED evidence and GREEN commits. Required selections passed 229 filter and 162 Cancel tests; the final combined run passed 391. Exact parent/own-object identities, no-state filter, missing-parent/errors, guarded zero/unguarded one parent fetch and real request denial are covered. Ruff/format/diff checks pass; before artifacts and protected source hashes match apart from plan 02's approved renderer-cost change.
+- Task commits 427188f8, 2939c77a, 1e88e287 and f742ef33; immediate SUMMARY a8bedba2 precedes tracking. ROADMAP accepted 4/9 and its stale dotted table row was reconciled. STATE advanced to plan 5; unscoped progress refresh left global percentage unset. Original state.json bytes and configuration hashes match; unrelated files remain untouched. No phase-completion action ran.
+
+### Phase 06.50 plan 03 — 2026-11-25
+
+- Navbar owner and child items use aligned known ancestry and the shared check. D-55's same-page Guardian child-create navbar denial and retained context allowance are pinned with exact hook/gate counts, positive control and independent request 403. Cross-ViewSet Guardian identities, holes and same-ViewSet-or-None create-hook arguments are covered; no Guardian/request implementation changed.
+- Task 1 RED received RED_EVIDENCE_OK before GREEN. Task 2 is a test-only public-state observation migration with recorded pre-migration failures. Required checks passed 116 permission/startup, 275 rendering and 5 no-work tests; final five-module run passed 567. All 120 isolated numeric pins remain unchanged. Ruff/format/diff checks pass, all before artifacts match, and the sole protected-source difference remains plan 02's authorized ancestor-cost renderer file.
+- Task commits 22727e9f, 6c4ba800 and 61b099ad; immediate SUMMARY commit 9dbffb83 precedes tracking. ROADMAP accepted 3/9 and its stale dotted table row was reconciled. STATE advanced to plan 4; unscoped progress-refresh decline left global percentage unset. Duplicate own metrics/decisions from repeated SDK close-out were reconciled; original state.json bytes and both config hashes match. Unrelated user files remain untouched. No phase-completion action ran.
+
+### Phase 06.50 plan 02 — 2026-11-25
+
+- View-key context/table actions and own/child card actions now use the shared check with target-aligned guard objects, permission before state, and same-ViewSet rendering-view identity. Child cards use their URL row. Removed only `_page_action_object`; Guardian seams/rewrite/Cancel and core create adapters remain.
+- Both TDD tasks have machine-validated RED evidence and GREEN commits. Final five-module run: 325 passed; all task gates plus Ruff/format/diff checks pass. Direct None actors retain delegated protected-gate failure; default/far denial, real request 403, rendering, metadata and object identities are covered.
+- Core create renderer observations: depth 1 has 1 gate; depth 3 has 3 full/1 nearest. Guardian retains 1 immediate gate at both depths/modes. Only approved renderer prose/expectations changed; request/guard assertions remain verbatim. All before artifacts and 90 protected source hashes remain identical; the authorized ancestor-cost renderer file is the sole changed protected hash.
+- Task commits 29a014d9, bdc420cc, dc2383df and 3380c059; immediate SUMMARY commit f0cb55ae precedes tracking. ROADMAP accepted 2/9 and its stale dotted table row was reconciled. STATE advanced to plan 3; unscoped progress-refresh decline left global percentage unset. Original state.json bytes restored and verified; configuration dirt and unrelated user files preserved. No phase-completion action ran.
+
+### Phase 06.50 plan 01 — 2026-11-25
+
+- All four buttons use target-aligned known ancestors and the shared permission/state check. Guard-resolved parent objects replace button lookups; explicit Guardian seam tuples, list rewrite, top-level None-object hooks and retained actor exceptions stay intact. No Guardian/request source changed.
+- Fresh pre-mutation receipts: 276 consumer cost scenarios, 1,179 frozen matrix tests and 120 navbar costs passed. COST-BASELINE holds measured cells, source/tree identity and raw artifact blobs/digests. All 91 protected source/golden hashes remain unchanged.
+- Task verification: 87 consumer/core-create, 8 selected shared-check, 40 full shared-check and 82 Guardian tests passed; tracer feedback rerun 4 passed. Ruff/format/diff checks pass. Both RED records received RED_EVIDENCE_OK. Later plans own view-key/cards, matrix deltas, after costs and phase-wide certification.
+- Task commits 98087cbc, 53522aea, 690ccc23 and 25be8bb4; immediate SUMMARY commit 35970b57 precedes tracking. ROADMAP accepted 1/9; stale dotted progress table corrected. STATE advanced to plan 2; unscoped progress-refresh decline left global percentage unset. Original state.json bytes restored and SHA256 verified; configuration dirt and unrelated user files preserved. No phase-completion action ran.
+
+### Phase 06.49 completion — 2026-11-24
+
+- Five plans/11 tasks complete. Independent verifier passed 21/21 truths and 9/9 decisions with 43 focused checks; CLI fingerprint/status accepted. Deep 18-file review clean; validation covers every task; authored ASVS L1 security register 15/15 closed. UI source review found no phase defect; browser visuals unassessed.
+- Final product `0f7b17546ccc5353fb3d536cc21ac6e53e26c000`: full core 18,934, Django 4.2/5.2 targeted 1,833 each, ancestor/trace 1,976, frozen matrix 1,179, preservation 313, examples 637 plus 300 subtests; strict docs, Ruff and compilation passed. Final core/examples receipts cover 315 prior-phase Python test files. Only planning records changed afterward.
+- Real list costs 7/14/26 → 7/10/14; Guardian/mixed navbar saves 2 owner/4 deep queries, plain unchanged. All 18 receipt hashes and before data preserved. Corrected three final planning prose labels to total/guard/rest for the separately attributed ContentType observation; no numeric evidence changed.
+- User-object grant lifetime is deliberate; each target still evaluates its own rules and fresh requests observe revocation. Recorder-enabled CI, installed distribution, full version matrix and customer/browser performance remain unexecuted/uncertified.
+- phase.complete advanced to Phase 7 without verification-debt warnings. Reconciled SDK stale dotted progress row/count/focus. No parent UAT gaps, matching pending todos, handoffs or learning artifacts. Original dirty configuration/state.json preserved; externally edited gsd-cli config left untouched. Sequential execution used a new phase branch from current HEAD because origin/HEAD lacked reviewed plans/prerequisites. No ship/push/PR/merge; map refresh follows gsd-ship per project instructions.
+
+### Phase 06.49 plan 05 — 2026-11-24
+
+- Canonical and duplicated cost guidance now uses measured runtime/cache conditions, preserves historical figures, and explains Python-user grant lifetime and D-37's scoped error render followed by fresh-request denial. The existing migration paragraph and non-Breaking #385 release note are aligned; no source/test changes in this plan.
+- Final product source 0f7b17546ccc5353fb3d536cc21ac6e53e26c000 passed full core 18,934, ancestor/trace 1,976, Django 4.2/5.2 preservation plus all affected costs 1,833 each, frozen matrix 1,179, Guardian/delete/bulk 313, and examples 637 plus 300 subtests. Documentation selections 97/48, strict MkDocs, repository Ruff and source compileall passed. No product changes followed the final gates.
+- VALIDATION maps all eleven tasks and fifteen authored threats to actual evidence. Original before/after baseline bytes and all eighteen artifact digests remain intact; all published navbar and child numeric cells match receipts. Existing workflow/example warnings are recorded. Recorder-enabled CI (CV_ACCESS_RECORD_REQUESTS=1), installed-distribution and full Python/version matrix certification remain explicitly unexecuted and uncertified.
+- Task commits 0f5e3bb0, 0f7b1754 and e32cafef and immediate SUMMARY commit 41d4a528 precede tracking. ROADMAP is 5/5 In Progress; current plan 5, completed plans 299. SDK progress/metrics/decisions/session handlers ran; the known unscoped progress-refresh decline and stale dotted row were reconciled. Current dirty state.json bytes were restored and verified; unrelated configuration/index edits remain untouched. No phase completion handler ran; independent orchestrator review/verification is pending.
+
+### Phase 06.49 plan 04 — 2026-11-24
+
+- List totals are 7/10/14 versus 7/14/26 before for 0/1/3 rows: one user/group grant pair per row, with the same allowed Details, denied Edit/Delete and excluded row. All 80 Guardian/mixed navbar cells save exactly 2 owner-page or 4 deep-page queries; 40 plain controls are unchanged. Exact hooks, object identities and no-row-work assertions remain.
+- Five child cases pin actual first/subsequent costs (discovery 6/0, create 2/0, mixed 2/0, ordinary 0/0). H-01 prepares the existing view grant before the first load and is labeled as a setup adjustment, not an identical-setup performance comparison. All 16 current child-link documentation cells and both layers are retained.
+- Required results: 3 list, 120 navbar, 5 child, 9 ancestor and 385 combined tests passed; the 385-test SQL supplement and five fresh child processes passed. Ruff passes all three changed Python files. Original before bytes/digests remain intact. The ancestor module is byte-identical and all 68 standalone observations match; one combined cold slice omits a separately documented Guardian ContentType lookup without changing permission/gate work.
+- Task commits 296d4e5a and 86d871e0 and SUMMARY 5fe3b5cc precede tracking. ROADMAP is 4/5 In Progress; current plan 5, completed plans 298. SDK progress/metrics/decisions/session ran; the known unscoped progress-refresh decline remains and the stale dotted table row was corrected. Current dirty state.json bytes were restored and verified; unrelated configuration/index changes are preserved. No phase completion handler ran. Plan 05 owns documentation and broad regression closure; no full-suite or recorder-enabled certification is claimed here.
+
+### Phase 06.49 plan 03 — 2026-11-24
+
+- Direct/group grant additions and revocations preserve loaded answers on retained users; normal Client requests get distinct actual users/checkers and enforce next-request revocation. Both workflow permission-refusal variants render the error once (200/modal 422) and then deny a fresh authenticated request to the same class with 403. Scope/action/initial-denial, scoped reload, default alias and no-write assertions remain unchanged.
+- Two narrow F-05 refetches preserve all visibility/state outcomes, with the Cancel request rebound to the fresh actor. Four F-06 cases positively assert actual user/checker separation while retaining distinct views and resolved ancestors; classes/ViewSets forbid both checker names. Only five test files changed; production, trace/matrix data, query pins and COST-BASELINE are untouched.
+- Final required checks: 8 lifetime, 10 workflow and 13 fixture/isolation tests passed; all five files pass Ruff. Existing F-02 RED was exactly two failures/eight passes and received RED_EVIDENCE_OK; this test-only plan adds no artificial production RED/GREEN cycle. Three task commits through bba9db2b and SUMMARY aee1598b precede tracking.
+- ROADMAP is 3/5 In Progress; current plan 4, completed plans 297. SDK progress/metrics/decision/session handlers ran; the known unscoped progress-refresh decline and stale dotted row were reconciled. Current dirty state.json bytes were restored and checked, with unrelated configuration preserved. No phase completion handler ran. Plan 04 owns measured cost changes/H-01 setup; plan 05 owns broad regression closure. Full-suite and recorder-enabled certification remain unclaimed here.
+
+### Phase 06.49 plan 02 — 2026-11-24
+
+- One private user-owned checker now serves both own-permission paths and the retained thin ancestor delegate. Caller policy and trace recording remain unchanged; the ancestor lifetime paragraph explains fresh normal-request users and retained-user grants.
+- RED evidence validated for shared construction (four versus one real checker) and F-01's exact stored-grant exemption. Final focused checks: 3 construction/isolation, 196 trace/inactive, 6 checker/F-01 and 1,179 frozen matrix tests passed; all five changed Python files pass Ruff. Real direct/group, colliding-model/PK, target-state and configured AnonymousUser cases are covered.
+- Five task/refactor commits through 918828a5 and SUMMARY f9547f14 precede tracking. ROADMAP is 2/5 In Progress; current plan 3, completed plans 296. SDK handlers recorded progress, metrics, decisions and session; its stale dotted progress row was corrected. Original dirty state.json bytes were restored and checked; unrelated staged/unstaged configuration remains untouched. No phase completion handler ran.
+- Later lifetime/workflow adaptations and measured cost pins retain their plan 03/04 ownership; broad regression closure remains in plan 05. No full-suite or recorder-enabled certification is claimed here.
+
+### Phase 06.49 plan 01 — 2026-11-24
+
+- Real Guardian Publisher list responses are pinned at 7/14/26 total queries for 0/1/3 rows, with direct view grants, excluded ungranted rows, Details allowed and Edit/Delete denied inside each action cell. Explicit reset/warm vocabulary keeps fresh request users unprimed.
+- Isolated list 3, navbar 120, ancestor 9 and affected child 5 passed; combined four-module run 385 passed. All list pins, 120 navbar properties and five affected child cases agree across their receipts. Nine ancestor slices and raw SQL supplements are preserved with SHA-256 digests in COST-BASELINE. Production is unchanged from 37d98d0d.
+- Two task commits and SUMMARY 55fb5d2c precede tracking. ROADMAP is 1/5 In Progress; current plan 2, completed plans 295. Generic progress refresh retains its known unscoped-requirements decline; plan-count progress is recorded. Original state.json bytes and unrelated staged configuration changes are preserved. No phase completion handler ran.
+
+### Phase 06.49 plan convergence — 2026-11-24
+
+- Five sequential plans / eleven tasks are committed. All three configured external reviewers covered all five plans in each of five review cycles; final report has zero HIGH, zero actionable non-HIGH, and zero open revision conflicts.
+- Decision coverage is 9/9; all five plan structures and frontmatter pass; all 26 automated commands parse as shell. Execution, measured before/after results, and product verification remain pending.
+- Recorder-enabled CI (`CV_ACCESS_RECORD_REQUESTS=1`) is explicitly unexecuted and uncertified; plan 05 and VALIDATION require this limit in final reporting. No product source changed during planning or convergence.
+- Review history is in `06.49-REVIEWS.md`; resume with `$gsd-execute-phase 06.49`. Original dirty configuration/state.json bytes are preserved.
+
+
+### Phase 06.48 completion — 2026-11-23
+
+- All nine plans/21 tasks complete. Independent verification passed 24/24 consolidated truths covering 99 plan declarations; CLI fingerprint accepted, decision coverage 27/27, no required human checks. Private helper and narrowed hook arguments delivered with Breaking/migration guidance; request authority and 1,178 frozen outcomes preserved.
+- Final full suite 18,915 passed; examples 637 plus 300 subtests; ancestor/trace 1,976; strict docs and repository-wide Ruff passed. Validation independently passed 1,598 tests and covered 21/21 tasks (23 acceptance rows); reviewer 46 tests and verifier 11 cases passed. Only planning records changed after the final product gate.
+- Deep review of 33 files is clean. Authored security register 31/31 closed, including seven existing accepted dispositions; UI source audit found no new issue, visual dimensions unassessed. Browser/downstream/full dependency matrix certification remains unclaimed.
+- Cost report preserves original receipts and the warm-six/fresh-seven ContentType observation; only approved own-denied parent-first costs changed. Existing example warnings and optional WINDOWS ledger format issue are recorded. Pre-existing GSD-only configuration dirt and state.json bytes preserved.
+- phase.complete advanced to Phase 7 without verification-debt warnings. Reconciled stale dotted progress row/count/focus against 55 roadmap phases (54 complete), cleared stale next-step text. No parent UAT gaps, matching todos, handoffs or learning artifacts; codebase-map refresh follows gsd-ship per AGENTS.md. No ship, push, PR or merge performed.
+
+### Phase 06.48 plan 09 — 2026-11-23
+
+- Navbar/FAQ guidance and the sixth documentation test complete the narrowed-hook references. The gate at `f242c65b64fa898b0f64b9d8a23155bb329dc48c` passed 18,915 full-suite tests, 1,976 ancestor/access-trace tests, strict MkDocs, repository-wide Ruff and 637 example tests plus 300 subtests.
+- Nine ancestor-cost receipts and 120 navbar properties match the baseline. The 38 existing child properties match under equivalent cache conditions: the report preserves one warm six-query observation beside its exact fresh-process seven-query baseline reproduction. Own-denied child context/card controls each add the approved one gate/two permission queries; navbar has the same gate change without a measured SQL count. No baseline expectation was edited.
+- Private-surface counts and the adapter record match the approved stage-1 inventory. Frozen matrix, golden files, request gates and commands remain unchanged. The kept L1/L2/D-36 limits, authorized GSD-only dirty-config exception and existing example/optional-ledger warnings are recorded.
+- Two task commits and SUMMARY `880ff3b8` precede tracking. ROADMAP records 9/9 executed with phase In Progress; STATE has 294 completed plans and review/verification pending. The generic progress refresh retains its unscoped-requirements decline. Original dirty state.json/config bytes are preserved, and no phase-completion handler ran.
+
+### Phase 06.48 plan 08 — 2026-11-23
+
+- Paired Breaking entry and migration section describe both narrowed hooks, the create-hook sites, override migrations, kept denials and unchanged list-page exception. Five reference pages now state parent-first order and the separate consumers that evaluate state independently.
+- Five new documentation tests passed after the expected four-test RED. Required selections passed 63 and 208 tests; strict MkDocs passed. Existing tests, executable examples, reference anchors, stability inventory and published cost figures are preserved. No runtime source changed.
+- Three task commits and SUMMARY committed before tracking. ROADMAP is 8/9, current plan 9, completed plans 293; metrics/session updated. The generic progress refresh retains its known unscoped-requirements limitation, and unrelated state.json bytes are preserved. Next is plan 09; the phase remains executing.
+
+### Phase 06.48 plan 07 — 2026-11-23
+
+- Nested Guardian create `cv_has_access` now returns False for every argument without SQL or a provider call; `cv_create_has_access` retains the parent rule. Approved D-25/C7 tests preserve parent-policy coverage, including four denial companions proven on the unchanged hook first. Public hook docstrings state the approved object and evaluation-order limits.
+- The new recording test observes 23 separately built controls per core/Guardian composition and wraps all registered child, parent and sibling view classes. All 14 runtime source calls were reviewed. Full suite 18,908 passed; standalone ancestor suites 1,336 passed and access-trace suites 640 passed. Frozen matrix data, golden files, protected gate methods and cost expectations are unchanged.
+- Three task commits and SUMMARY committed before tracking. ROADMAP is 7/9, current plan 8, completed plans 292; metrics/session updated. The generic progress refresh retains its known unscoped-requirements limitation, and unrelated state.json bytes are preserved. No unresolved issue; next is plan 08. The phase remains executing.
+
+### Phase 06.48 plan 06 — 2026-11-23
+
+- Parent/sibling buttons, non-child card actions and the permission filter now use the existing page seam for nested Guardian creates and narrow hook objects for every other target. The permission filter stays permission-only; all four kept denials and the approved L1 list-page override remain intact.
+- Seven new test functions (15 cases) include six real-request comparisons of enforcement and rendering action objects. Full suite 18,904 passed; standalone ancestor suites 1,336 passed and access-trace suites 640 passed. All 1,178 frozen outcomes and nine isolated ancestor-cost receipts are unchanged; no golden, request-gate or trace expectation changed.
+- Five task commits and SUMMARY committed before tracking. ROADMAP is 6/9, current plan 7, completed plans 291; metrics/session updated. The generic progress refresh retains its known unscoped-requirements limitation, and unrelated state.json bytes are preserved. No unresolved issues; next is plan 07.
+
+### Phase 06.48 plan 05 — 2026-11-23
+
+- Context buttons and view-key actions now narrow both hook arguments. Only nested Guardian creates use the private page seam and link check, with the request-resolved parent, exactly one parent gate and permission before state. Core paths and unguarded core controls remain intact.
+- Six new tests cover exact hook arguments/order, cached FK B versus URL parent A, zero ancestor queries and deliberate denials. Required selection 1,242 passed; focused reconciliation 1,985 passed; final full suite 18,889 passed in 402.26s on Python 3.12.3/Django 6.0.10 with six workers and recorder off.
+- The initial full suite's 30 failures were all the three named C3 state-hook assertions; no other existing test changed, and no pinned C9 count was lowered. All 1,178 frozen outcomes, gate/golden expectations and nine isolated ancestor-cost receipts remain unchanged.
+- Three task commits and SUMMARY committed before tracking. ROADMAP is 5/9, current plan 6, completed plans 290; metrics/session updated. The generic progress refresh retains its known unscoped-requirements limitation, and unrelated state.json bytes are preserved. No unresolved issues; next is plan 06.
+
+### Phase 06.48 plan 04 — 2026-11-23
+
+- Child context buttons and card child actions now use the private link check; all three `_cv_child_link_has_access` definitions are removed. Every planned test edit is classified in the summary, alongside the adapter record and planned stage-1 private surface.
+- Two RED/GREEN pairs verified; affected selection 1,519 passed, adapter/helper/cost selection 413 passed, full suite 18,883 passed in 396.38s on Python 3.12.3/Django 6.0.10 with six workers and recorder off. Frozen 1,178 matrix outcomes, golden files, request-gate/trace expectations, 120 navbar measurements and nine ancestor-cost receipts remain unchanged; exactly four approved ancestor-helper lines changed.
+- C2 now applies to all three parent-in-hand controls: own denial pays for the parent gate. Newly measured context/card cases each make one gate call and two permission queries; every existing child-link query-only measurement stays identical. L1/L2 and D-30 remain unchanged.
+- Four task commits and SUMMARY committed before tracking. ROADMAP is 4/9, current plan 5, completed plans 289; metrics/session updated, with the known unscoped-requirements limitation on the generic progress-field refresh. Unrelated state.json bytes preserved. No unresolved issues; next is plan 05.
+
+### Phase 06.48 plan 03 — 2026-11-23
+
+- Fourteen direct tests pin the private link check's signature, ancestor order, actor rules, action objects, nested Guardian create hook, rendering-view identity and fresh decisions. Navbar startup checks now guard the direct state hook as well.
+- Unit module: 14 passed with four workers; matrix, both cost suites, navbar permissions/checks and Guardian: 1,489 passed with six workers. Production code, the 1,178-cell baseline, request gates, golden files and ancestor costs are unchanged. No additional full-suite run was required by this test-only plan.
+- Two task commits and SUMMARY committed. ROADMAP is 3/9, current plan 4, completed plans 288. The SDK again declined the generic progress-field refresh for unscoped requirements; metrics and session updates succeeded. No unresolved issues; next is plan 04's child-link call sites.
+
+### Phase 06.48 plan 02 — 2026-11-23
+
+- Private link check and per-target seams now decide navbar child items and nested Guardian list-page creates. All 1,178 frozen outcomes, request gate/trace expectations, golden files and pinned query totals remain unchanged; L1/L2 retained.
+- Navbar child admission now runs the parent gate before own access (C2), including own-denied actors. The six malformed-policy cases pin the approved change; plans 04/09 carry its cost consequence forward.
+- Tracer and feedback rerun: 1,204 passed each; navbar plus matrix: 1,723; Guardian/cost selection: 260; full suite: 18,867 passed in 397.35s, Python 3.12.3/Django 6.0.10, six workers, recorder off. The extra test is the existing source-file scanner covering link_access.py.
+- Three task commits and SUMMARY committed. ROADMAP is 2/9, current plan 3; the SDK again declined the generic progress-field refresh for unscoped requirements. No unresolved issues; next is plan 03's direct contract tests.
+
+### Phase 06.48 plan 01 — 2026-11-23
+
+- Characterization baseline complete: 544 parent-in-hand cells extended to 1,178 total; all prior values retained. D-26/D-30 visible-link exceptions, L1/L2 and D-27/D-33 denials frozen as planned.
+- Final matrix 1,179 passed; full suite 18,866 passed on Python 3.12.3/Django 6.0.10 with six workers and recorder off. Nine ancestor files, 120 navbar properties and 38 child-link properties recorded in 06.48-COST-BASELINE.md.
+- Production, docs, changelog and golden files remain identical to dbf1e6c4. Three task commits plus committed SUMMARY; next is plan 02. ROADMAP is 1/9, current plan 2; the SDK declined only the generic progress-field refresh for unscoped phase requirements.
 
 ### Phase 06.46 integration with Phase 06.47 — 2026-11-22
 
@@ -1622,7 +1929,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 270
+- Total plans completed: 310
 
 - Total plans completed: 186
 - Average duration: -
@@ -1681,6 +1988,12 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.47 | 3 | - | - |
 | 06.45 | 2 | - | - |
 | 06.46 | 2 | - | - |
+| 06.48 | 9 | - | - |
+| 06.49 | 5 | - | - |
+| 06.50 | 9 | - | - |
+| 06.51 | 7 | - | - |
+| 06.52 | 3 | - | - |
+| 06.53 | 3 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -1878,6 +2191,42 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.47 P01 | 5min | 2 tasks | 14 files |
 | Phase 06.47 P02 | 8min | 2 tasks | 10 files |
 | Phase 06.47 P03 | 16min | 2 tasks | 11 files |
+| Phase 06.48 P01 | 19min | 3 tasks | 3 files |
+| Phase 06.48 P02 | 12min | 3 tasks | 10 files |
+| Phase 06.48 P03 | 6min | 2 tasks | 2 files |
+| Phase 06.48 P04 | 12min | 2 tasks | 9 files |
+| Phase 06.48 P05 | 20min | 2 tasks | 8 files |
+| Phase 06.48 P06 | 16min | 3 tasks | 7 files |
+| Phase 06.48 P07 | 15min | 2 tasks | 8 files |
+| Phase 06.48 P08 | 10min | 2 tasks | 8 files |
+| Phase 06.48 P09 | 12min | 2 tasks | 5 files |
+| Phase 06.49 P01 | 9 min | 2 tasks | 2 files |
+| Phase 06.49 P02 | 7 min | 2 tasks | 5 files |
+| Phase 06.49 P03 | 5 min | 2 tasks | 5 files |
+| Phase 06.49 P04 | 9 min | 2 tasks | 4 files |
+| Phase 06.49 P05 | 20 min | 3 tasks | 9 files |
+| Phase 06.50 P01 | 12min | 2 tasks | 8 files |
+| Phase 06.50 P02 | 10min | 2 tasks | 7 files |
+| Phase 06.50 P03 | 9min | 2 tasks | 5 files |
+| Phase 06.50 P04 | 9 min | 2 tasks | 7 files |
+| Phase 06.50 P05 | 8 min | 2 tasks | 4 files |
+| Phase 06.50 P06 | 14 min | 2 tasks | 4 files |
+| Phase 06.50 P09 | 14min | 2 tasks | 5 files |
+| Phase 06.50 P07 | 8min | 2 tasks | 9 files |
+| Phase 06.50 P08 | 22min | 2 tasks | 11 files |
+| Phase 06.51 P01 | 11min | 2 tasks | 9 files |
+| Phase 06.51 P02 | 11min | 2 tasks | 14 files |
+| Phase 06.51 P03 | 7min | 2 tasks | 9 files |
+| Phase 06.51 P04 | 6min | 2 tasks | 8 files |
+| Phase 06.51 P05 | 15min | 2 tasks | 6 files |
+| Phase 06.51 P06 | 9min | 3 tasks | 14 files |
+| Phase 06.51 P07 | 21min | 2 tasks | 4 files |
+| Phase 06.52 P01 | 7 min | 2 tasks | 3 files |
+| Phase 06.52 P02 | 6 min | 2 tasks | 1 files |
+| Phase 06.52 P03 | 23 min | 3 tasks | 10 files |
+| Phase 06.53 P01 | 6min | 3 tasks | 2 files |
+| Phase 06.53 P02 | 4min | 2 tasks | 2 files |
+| Phase 06.53 P03 | 14min | 2 tasks | 6 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -1889,6 +2238,12 @@ The following dated checkpoints and accumulated decisions preserve execution his
 ## Accumulated Context
 
 ### Decisions
+
+- [Phase 06.51] Shared target-aligned link checks now enforce declared parent and known higher gates; nested Guardian create admits the actor and immediate parent before overrides. Preserve request authorization, bounded actual-Cancel parent lookup and the documented parent-only ordinary-link/Cancel distinction. Retire obsolete adapters only after their last caller moves; keep historical evidence immutable and current measurements source-bound.
+
+- [Phase 06.50] Remaining approved link consumers share target-aligned permission-before-state checks; retain explicit Guardian/Cancel seams and independent request enforcement. The single approved frozen matrix delta and measured query changes are documented. Keep raw acceptance receipts as tracked artifacts; source-distribution runs skip only absent repository-evidence checks.
+
+- [Phase 06.49] Share Guardian grants only through a private user-owned checker; each destination independently evaluates permission/state. Retained users retain loaded grants; normal fresh requests observe revocation. Preserve actual before measurements and distinguish ContentType warm-up from grant savings.
 
 - [Phase 06.39 plan 01] Keep the existing renderer calls and ancestor engine; the destination hook owns one own-first immediate-parent gate. Guardian create retains its existing access contract and standalone queryset-only keeps its explicit exception. Report helper invocations separately from cache-sensitive SQL.
 
@@ -2234,12 +2589,78 @@ Recent decisions affecting current work:
 - [Phase 06.46]: Keep the existing template guard internal and defer promote/replace/retain decision to stability work.
 - [Phase 06.46]: Follow-up evaluates bulk buttons in Python before template rendering and guards the toolbar snippet itself; supersedes the N6-01 deferral.
 - [Phase 06.47]: Followed approved local adapter and dedicated bulk leaf; generic action/form dispatch remains bounded.
+- [Phase 06.49]: Preserve unchanged production and exact isolated/combined list pins before checker replacement.
+- [Phase 06.49]: Attribute outer list-filter SELECTs separately from Guardian user/group checker loads.
+- [Phase 06.49]: Keep _request_checker(view, user) as a thin private compatibility delegate without view-owned state.
+- [Phase 06.49]: Exempt exactly _cv_guardian_checker from both user-attribute checks while retaining all decision-freshness assertions.
+- [Phase 06.49]: Follow D-37 for retained users and refused workflow rendering; fresh authenticated requests enforce revocation.
+- [Phase 06.49]: Keep original user/cache lifetimes and attribute savings only to measured grant SELECTs.
+- [Phase 06.49]: Prepare the ordinary control view grant before its first load; label this setup change separately.
+- [Phase 06.49]: Preserve standalone ancestor counts and label the combined Guardian ContentType-cache observation without changing pins.
+- [Phase 06.49]: Publish first-load child costs under the measured Django 6 runtime and distinguish Django model-permission warmth from retained Guardian grants.
+- [Phase 06.49]: Preserve historical before/after receipts and label the combined ContentType observation and H-01 setup adaptation separately.
+- [Phase 06.49]: Certify only executed checkout gates; recorder-enabled CI, installed-distribution and full-version matrix certification remain excluded.
+- [Phase 06.50]: Apply D-40/D-41 to all four buttons using target-aligned guard state; explicit Guardian seam tuples stay authoritative.
+- [Phase 06.50]: Retain top-level object target None-object hook semantics; nested targets without the nearest known parent deny before own/state.
+- [Phase 06.50]: View-key and card consumers use D-40/D-41 target-aligned gates; retain explicit Guardian create seam tuples and list rewrite.
+- [Phase 06.50]: Direct None-actor failures remain delegated to protected gates; do not substitute request.user.
+- [Phase 06.50]: Navbar child items use the full known chain on every page under D-55; Guardian context-create seam and rewrite remain unchanged.
+- [Phase 06.50]: All 120 isolated navbar numeric pins remain unchanged; plan 09 retains final cross-consumer after-cost reconciliation.
+- [Phase 06.50]: Follow D-44 with _link_permission only; preserve the target-lookup exception boundary and retained Guardian create seam.
+- [Phase 06.50]: Follow D-42 for both Cancel target shapes; keep hook parent distinct from target-own object and preserve Guardian-owned overrides.
+- [Phase 06.50]: Bulk toolbar uses aligned guard state directly; existing Cancel-derived bulk return wiring preserves origin/fallback/success priority.
+- [Phase 06.50]: One Guardian M2M update filter cell changes True to False under D-41/D-44; all other 1177 frozen cells and all 34 original goldens remain unchanged.
+- [Phase 06.50]: Reconstruct the complete original matrix from explicit before values and a fixed digest without historical Git or planning-file dependencies; final source comparison remains owned by plan 08.
+- [Phase 06.50]: Preserve all 32282 original receipt bytes; append measured after records and all 276 explicit deltas.
+- [Phase 06.50]: Treat 24 bulk full-response cells as supplemental same-production controls, not a fabricated pre-migration baseline.
+- [Phase 06.50]: Retain historical Guardian cost attribution and disclose the approved D-41 sibling-test migration separately.
+- [Phase 06.50]: Describe Guardian exceptions by their actual seam/rewrite/Cancel mechanisms, never as a page-wide exemption.
+- [Phase 06.50]: Keep historical stage-2 savings separate from stage-3a zero-delta navbar and changed consumer costs.
+- [Phase 06.50]: Preserve direct request denial and mutation assertions when migrating renderer expectations under approved behaviors 1/2/4.
+- [Phase 06.50]: All nine plans executed; keep phase In Progress pending independent review and verification, with recorder-enabled and full-matrix certification unexecuted.
+- [Phase 06.51]: D-46 and D-49 land before create-seam removal: nested actors and the immediate parent gate precede every create override.
+- [Phase 06.51]: D-47 delegates queryset-only links through the existing class-step chain; own access and row filtering remain untouched.
+- [Phase 06.51]: Count the default create hook parent-helper invocations separately from permission SQL: two helpers, cold direct=2 queries, warmed render=0.
+- [Phase 06.51]: D-45/D-50 landed together in 5abd1d82: direct target-aligned ancestry and actual/custom button results without Guardian key correction.
+- [Phase 06.51]: Known higher gates precede create hooks; full Guardian render events are outermost-first plus the deliberate default-hook immediate duplicate, with guard accounting unchanged.
+- [Phase 06.51]: D-40/D-41 retain real same-ViewSet rendering views or None, explicit URL parents, unknown ancestor positions and no link-only lookup.
+- [Phase 06.51]: D-48 follows D-49: Guardian object/list/create Cancel delegates through the cooperative chain with known higher gates, actor admission and composition validation intact.
+- [Phase 06.51]: D-51 retains _cv_cancel_parent_target_access solely for the immediate parent-only gate; Cancel omits inherited and custom own hooks while ordinary links keep them.
+- [Phase 06.51]: D-52 preserves origin/fallback/success priority; existing all-blocked success fallback may evaluate Cancel twice and adds no decision cache.
+- [Phase 06.51]: D-40/D-41: replace state normalization observations with explicit aligned parents and unknown-parent denial; ordinary links perform no parent lookup.
+- [Phase 06.51]: D-42: preserve the unguarded single-parent lookup through actual Cancel, with request-resolved object identity retained for guarded links.
+- [Phase 06.51]: D-45/D-48: remove five state adapters only after Cancel migration; retain public create-hook FK normalization and all request-side action-object handling.
+- [Phase 06.51]: AC-7: retain all 1178 coordinates, original metadata and request outcomes; record 45 actual rendering deltas with applicable D-45/D-46/D-47/D-50 decisions.
+- [Phase 06.51]: AC-7: preserve full historical receipt bytes and validate its frozen payload/276 keys independently of current scenarios and pins.
+- [Phase 06.51]: D-48/D-49: measure higher Cancel gates and default create duplicate immediate invocation independently of SQL; retain grant reuse and bounded parent lookup.
+- [Phase 06.51]: D-46/D-49/D-50: document actor and declared parent gates before create overrides and migrate custom get_context correction dependencies to cv_create_has_access with explicit direct-call bounds.
+- [Phase 06.51]: D-51: ordinary parent-only PermissionRequired links retain child model permission; plain bases keep their own hook; Cancel omits every own-hook override while checking actor, ancestors and state.
+- [Phase 06.51]: D-55/AC-8: navbar already used aligned ancestry; page create controls now agree, and all retained numeric cost tables remain historical evidence.
+- [Phase 06.51]: AC-1/D-50: close both real-page collision tests with seven additive destination GET lines; every original assertion and all production code remain unchanged.
+- [Phase 06.51]: AC-7: audit historical product baseline 350adaae separately from phase-start 6a875dad; immutable histories and 143 current cost-source hashes match the final tested source.
+- [Phase 06.51]: D-39/T-18: final source acceptance is 20119 core plus 637 examples and 300 subtests; independent phase gates, delivery and unexecuted certification lanes remain explicit.
+- [Phase 06.52]: Preserve private functions/constants; validate inline in the public wrapper and delegate once with rendering_view=None.
+- [Phase 06.52]: Use declared concrete-model/Resource isinstance checks and inspect every supplied list/tuple slot without loads, coercion or persistence checks.
+- [Phase 06.52]: Plan 01 task 2 is passing coverage of the complete wrapper required by task 1; no fabricated RED or redundant source change.
+- [Phase 06.52]: Plan 02 extends passing coverage of existing private behavior through the complete plan-01 wrapper; no production correction or artificial RED is warranted.
+- [Phase 06.52]: Reload supplied ORM rows before SQL capture and assert empty relation caches; permit existing authorization-table queries.
+- [Phase 06.52]: Keep database refusal assertions at reached nested gates and preserve core own-object, top-level and skipped-gate exceptions.
+- [Phase 06.52]: Preserve the original object fence and prior behavioral prose tests while publishing the exact full checker and gate-specific database limits.
+- [Phase 06.52]: Use the 20397-case final source receipt and its 884 input hashes for subsequent phase gates; keep failed-run and correction evidence separate.
+- [Phase 06.53]: Normalize only the declared parent model; preserve the supplied instance and declared-child predicate.
+- [Phase 06.53]: Configured proxy-specific content types retain their representation-dependent grant lookup.
+- [Phase 06.53]: Require identity among the target's own ViewSet registry values, independently of cv_key.
+- [Phase 06.53]: Task 2 is passing test-only expansion; preserve real routing/evaluation without inventing a RED or production change.
+- [Phase 06.53]: Document supplied-parent compatibility separately from representation-specific Guardian grant lookup; callers intending the containing Folder pass folder.parent.
+- [Phase 06.53]: Bind the final full-suite evidence to unchanged product input hashes so later planning-only commits do not require a duplicate full run.
 
 ### Pending Todos
 
 None yet.
 
 ### Blockers/Concerns
+
+- Phase 7 implementation prerequisites are verified: stage 3c (#414, Phase 06.52) and both #418 corrections (Phase 06.53). Integrate Phase 06.53 into `feature/link-access-check-design` before its merge to `main`; carry supplied-parent priority, exact registered targets and retained Guardian/Cancel limits into stability review. Stage issues close only on the feature branch merge.
 
 - Phase 06.37 review (open, maintainer triage): WR-01 text output for `user == {}` prints `None (pk None, inactive)` (fix changes text bytes); WR-02 `TraceUser` accepts partial/null actors, looser than manage.md:478; WR-03 `isolated_routes` (tests/test1/test_ancestor_authorization.py) restores an emptied ViewSet registry — root cause of the xdist flake `test_published_command_examples` (pre-existing at 7daae93f; one-import fix proposed). `manage_report_floor` is not run in CI (IN-05).
 
@@ -2326,6 +2747,13 @@ None yet.
 - Phase 06.45 inserted after Phase 06.44: Theme-registered JS namespace and tooltip placements (#398); approved D-01–D-05, depends on 06.42, before Phase 7 freeze (URGENT)
 - Phase 06.46 inserted after Phase 06.44: Issue #399: bulk toolbar destination entry gates; approved D-01–D-06 handover amends #387. Requested 06.46 retained; 06.45 remains unallocated in this checkout. (URGENT)
 - Phase 06.47 inserted after Phase 06.45: Semantic variants for bulk toolbar buttons (#400); explicitly assigned 06.47 by the maintainer, approved D-01–D-05, depends on 06.41, before Phase 7 freeze (URGENT)
+- Phase 06.48 inserted after Phase 6: Issue #407: link access check as a private function; narrow obj in cv_has_access and cv_action_enabled. Stage 1 of the approved link access concept (settled D-01–D-24, spec at dbf1e6c4); explicitly assigned 06.48 by the maintainer, before the 1.0 hook freeze (URGENT)
+- Phase 06.49 inserted after Phase 06.48: Reuse Guardian object grants across navigation checks (#385); approved stage 2, concept sections 12.1, 12.3 and 12.7 at 4b65990f, including D-37 and D-38 (URGENT)
+- Phase 06.50 inserted after Phase 06.49: Move remaining link consumers to the shared link check - stage 3a (#412); approved D-39–D-44 and D-52, baseline e444bbfc and PR target feature/link-access-check-design. Before stage 3b (#413), stage 3c (#414) and the 1.0.0 freeze. (URGENT)
+- Phase 06.51 inserted after Phase 06.50: Remove retained Guardian link exceptions - stage 3b (#413); approved D-45–D-52 with D-40–D-42 and D-55 preserved, concept at 55dce6f6. Before stage 3c (#414) and the 1.0 freeze; PR target feature/link-access-check-design. (URGENT)
+- Phase 06.52 inserted after Phase 06.51: Publish check_link_access as the documented way to decide a link - stage 3c (#414); approved D-53/D-54, baseline 1d538046 after merged PR #415. Before Phase 7 and the 1.0 freeze; PR target feature/link-access-check-design. (URGENT)
+- Phase 06.53 inserted after Phase 06.52: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418); settled issue handover, reviewed baseline 8abd1e8b, PR target feature/link-access-check-design. Land before the feature branch merges to main and before Phase 7. (URGENT)
+- Phase 06.54 inserted after Phase 06.53: Make generated breadcrumb links respect target access - stage 4 (#419); settled issue handover, denied title-only items and guard ancestor reuse. Start implementation on main after stages 1–3 and #418 land; complete before Phase 7. (URGENT)
 
 ## Deferred Items
 
@@ -2335,6 +2763,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-22T07:55:34.002638+00:00
-Stopped at: Phases 06.46 and 06.47 complete, ready to plan Phase 7
-Resume file: None
+Last session: 2026-11-29T14:53:30.628Z
+Stopped at: Phase 06.54 context gathered; implementation starts on main after stages 1–3 and #418 land
+Resume file: .planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-CONTEXT.md

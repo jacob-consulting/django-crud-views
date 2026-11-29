@@ -6,12 +6,44 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Breaking
 
+- **Link access hooks** (#407, #412 stage 3a, #413 stage 3b): package link consumers use the shared private check,
+  with the bounded parent-only Guardian Cancel exception described below.
+  `cv_has_access(user, obj)` receives only the target's own object or `None`; `cv_action_enabled(user, obj)`
+  receives the own object, immediate parent for a nested list/create, or `None` for a top-level collection.
+  Permission denial now skips state for context/parent/sibling buttons, view-key actions and card own actions
+  too; `cv_action_enabled=True` in a denied context means not evaluated. Core and Guardian targets check their
+  immediate parent and known higher ancestors: default parent `view` without `change` removes child write
+  links and bulk actions whose requests already return 403. Missing guard state denies nested links, except
+  Cancel's existing parent-hook path. Bulk toolbar eligibility now uses the check directly; Cancel-derived
+  bulk GET, warning-POST and all-blocked returns may choose another URL, with origin/fallback/success priority
+  and authorization responses unchanged. `cv_create_has_access` receives the real rendering view at every
+  consumer on its own ViewSet, including object/row/card pages, and `None` across ViewSets. Nested-object Cancel
+  now asks `cv_get_parent_object()` too: no query with guard state, one existing lookup without it; built-in
+  missing rows mean unavailable and custom-hook exceptions propagate. Core create state and
+  `ParentContextButton` objects now use guard state; move parent annotations/scope to the parent ViewSet's
+  queryset. `cv_context_has_permission` checks ancestors and own permission only. Known-parent Guardian create
+  controls now check known higher ancestors on every page, including sibling, create-page, child-list filter
+  and M2M controls. Navbar child items already used this aligned ancestry. Nested Guardian actor admission
+  (signed-in and active) and declared parent gates run before `cv_create_has_access` overrides; a true override
+  cannot bypass denial, and the default hook deliberately repeats its bounded immediate-parent check.
+  Queryset-only compositions now gate the immediate parent. Each button follows its actual target: the
+  key-based correction of parent/sibling buttons and custom `ContextButton.get_context` output, including
+  `key_target="create"`, is removed. Migrate custom create permission logic to `cv_create_has_access`; direct
+  default-hook calls check actor and immediate parent only, give a concrete-compatible supplied parent priority,
+  and accept a single-FK own child only when it fits the create view's declared model solely as a child, with
+  a resolved parent compatible with the same concrete model. They reject an ambiguous
+  M2M child and do not check state. Nested Guardian Cancel gains known higher gates. Parent-only non-create
+  `PermissionRequired` links can still hide when the request allows because they ask child model permission;
+  a plain base follows its own hook. Cancel omits that own hook, including overrides, while checking actor,
+  ancestors and state. A nested Guardian create's `cv_has_access` still denies every argument. Review the
+  override and custom-button changes in the [migration note](docs/migrating-1.0.md#link-access-hooks).
+
 - **Child-link parent permissions** (#380): plain nested destinations now check their immediate-parent policy
   when rendering `ChildContextButton` and child `CardAction` controls. Existing controls can hide or disable,
   and malformed parent policy can raise `ImproperlyConfigured` on the hosting page. Review intended grants and
   operation/provider declarations using the [migration recipe](docs/migrating-1.0.md#child-link-parent-permissions).
-  Each eligible link adds one parent-policy invocation with cache-dependent SQL; full destination requests
-  remain authoritative for farther ancestors. Shipped Guardian collection/create paths keep one parent check.
+  Each eligible link adds one immediate-parent policy invocation with cache-dependent SQL; #412 also checks
+  known higher ancestors. Full destination requests remain authoritative for unknown levels and membership.
 
 - **Resource manage registration** (#372): automatic registration now owns `cv_key="manage"` on Resource
   ViewSets. A later manual registration with that key raises the existing duplicate-key error. Select an
@@ -89,7 +121,8 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
     [executed router example](docs/reference/request_lifecycle.md#nested-viewsets-instance-hinted-write-routing).
   - Unchanged boundaries: ancestors load through their ViewSet `get_queryset()` and the default database only. A
     Resource leaf's loaders still scope their rows. URL-path authorization does not cover shared rows, parent
-    moves or other mutated objects. Links check at most the immediate parent.
+    moves or other mutated objects. Links check the immediate parent and known higher ancestors; unknown levels
+    remain unchecked while rendering.
   Follow the executable [migration](docs/migrating-1.0.md#ancestor-authorization-for-nested-viewsets) and the
   [published contract](docs/reference/nested.md#ancestor-authorization).
 
@@ -409,10 +442,12 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   See [Migrating to 1.0.0](docs/migrating-1.0.md#the-guardian-manage-page).
 - **Nested Guardian create access helpers.** `cv_has_access(user, obj)` and
   `cv_create_has_access(user, view, parent_obj)` on a nested `GuardianCreateViewPermissionRequired` used to return
-  `True` for any object that was not a parent instance. They now accept only:
-    - a parent instance;
-    - for `ForeignKey` nesting, an own-child instance, whose actual parent is read through
-      `ParentViewSet.get_attribute()`. A Book now honors its Publisher's create permission instead of always passing.
+  `True` for any object that was not a parent instance. The nested create's `cv_has_access` now denies every
+  argument; `cv_create_has_access` accepts only:
+    - a concrete-compatible supplied parent, which takes priority, including under a proxy-declared parent;
+    - for `ForeignKey` nesting, an instance of the create view's declared model fitting solely as a child,
+      whose actual parent is read through `ParentViewSet.get_attribute()` and checked against the same concrete
+      model. A Book now honors its Publisher's create permission instead of always passing.
 
   Unrelated objects, own children with a missing parent, and `None` deny, superusers included. An own child of
   `ManyToMany` nesting also denies: its object cannot name the URL parent, so an object-only control or
@@ -432,6 +467,14 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   `CRISPY_TEMPLATE_PACK` — a new test keeps any `bootstrap5/` template path out of the shipped templates.
 
 ### Changed
+
+- **Shared Guardian object grants** (#385): package own-object and ancestor checks reuse loaded grants on the
+  Python user while each destination keeps independent permission/state checks. Normal requests get fresh
+  users; tests, shells or background work retaining a user should re-fetch it after permission changes to
+  start a new grant lifetime. After a refused workflow transition, the scoped reload can render the form's
+  error using grants already loaded in that request, with no subsequent write; after revocation the next
+  normal authenticated request returns 403. Scope and action-state checks remain active. See
+  [Guardian grant lifetime and measured costs](docs/reference/guardian.md#object-grant-lifetime).
 
 - **Compact formset gutters** (#394): heading and field rows now use Bootstrap's `gx-3` utility,
   retaining their existing component hooks and standard-spacing-scale alignment. Copied/custom headings
@@ -479,6 +522,18 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   `collapse.toggle` returns `false` while the panel is animating and the filter toggle then leaves its state alone.
 
 ### Fixed
+
+- **Guardian create supplied parents** (#418): concrete-compatible supplied parents now keep their row identity,
+  including under proxy declarations. A Folder that also fits the child model checks its own PK; pass
+  `folder.parent` explicitly for the containing row. Single-FK resolution is limited to declared-model
+  child-only inputs. Already supplied parents add no ancestor-row lookups; configured permission/grant queries
+  remain. See the [migration advice](docs/migrating-1.0.md#nested-guardian-create-controls).
+
+- **Registered public link targets** (#418): `check_link_access` now requires exact class identity in the
+  target's own ViewSet registry before permission or state hooks. Inheriting `cv_viewset` and `cv_key` alone
+  raises the prefixed `ImproperlyConfigured` error. Explicitly registered subclasses, custom keys independent
+  of `cv_key`, and the registered list-to-card alias remain valid. Request authorization is unchanged; see
+  [caller validation](docs/reference/link_access.md#caller-inputs-and-validation).
 
 - **Modal events on prefixed libraries** (#403): the stock modal adapter observes `hide.{prefix}.modal` /
   `hidden.{prefix}.modal` with the registered data prefix, so closing a CoreUI modal is seen (session release,
@@ -662,6 +717,12 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   does (#231).
 
 ### Added
+
+- **Public link access** ([#414](https://github.com/jacob-consulting/django-crud-views/issues/414)):
+  stable `check_link_access` and `LinkAccess` decide a link's permission and state from a target class,
+  user and supplied objects. The public call validates inputs and returns three enum outcomes; only
+  `ALLOWED` is truthy. Existing package rendering and request authorization stay unchanged. See the
+  [link access reference](docs/reference/link_access.md) for examples and limits.
 
 - **Theme JavaScript namespace and tooltip placements** (#398): startup calls to `register_js_namespace()` and
   `register_tooltip_placements()` replace namespace/placement adapter scripts for compatible libraries. Namespace

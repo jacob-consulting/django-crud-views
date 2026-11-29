@@ -164,3 +164,64 @@ def test_public_surface_and_synchronized_example(cv_author, monkeypatch):
     for path in (REFERENCE, ROOT / "docs/faq.md"):
         (block,) = re.findall(r"<!-- cv-sync: library/views.py -->\n```python\n(.*?)\n```", path.read_text(), re.S)
         assert block in source
+
+
+def test_core_cancel_parent_and_bulk_return_guidance():
+    bulk = " ".join((ROOT / "docs/reference/bulk_actions.md").read_text().split())
+    state = " ".join((ROOT / "docs/reference/action_enabled.md").read_text().split())
+    for phrase in (
+        "plain GET, warning POST and the Cancel button of the all-blocked page",
+        "origin, fallback, success URL order",
+        "authorization responses and login redirects remain unchanged",
+        "nested object and collection targets",
+        "guarded request reuses its resolved parent without a query",
+        "without guard state the existing lookup can fetch it once",
+        "missing row in the built-in lookup means unavailable",
+        "exceptions from project overrides propagate",
+        "Own permission still receives the target's own object, or `None` for a collection",
+        "state receives that own object or the URL parent respectively",
+        "Higher ancestors come only from guard state",
+        "Guardian object/list/create Cancel check known ancestors",
+        "queryset-only Guardian Cancel now checks the declared immediate-parent policy "
+        "as well as known higher ancestors",
+        "parent-only non-create branch of `GuardianParentPermissionMixin` omits `cv_has_access`, "
+        "including custom overrides",
+        "but checks actor, known higher ancestors, immediate parent and state",
+    ):
+        assert phrase in bulk
+    assert "Cancel (core and Guardian) alone retains the `cv_get_parent_object` hook" in state
+    assert "custom-hook exceptions propagate" in state
+
+
+def test_guardian_create_hook_documents_same_viewset_or_none():
+    from crud_views_guardian.lib.views import GuardianCreateViewPermissionRequired
+
+    doc = " ".join(inspect.getdoc(GuardianCreateViewPermissionRequired.cv_create_has_access).split())
+    argument = doc.split("rendering_view:", 1)[1].split("parent_obj:", 1)[0]
+    for phrase in (
+        "real rendering view",
+        "own ViewSet",
+        "list, object, row/card action, navbar and permission-filter consumers",
+        "otherwise None",
+        "Cancel uses the shared known-ancestor check",
+        "request-bound view of the same ViewSet",
+        "another ViewSet receives None",
+        "must not assume it is set or is a list view",
+    ):
+        assert phrase in argument
+    for phrase in (
+        "signed-in, active actor",
+        "passing declared parent gates before this hook",
+        "a denied gate skips even a custom override",
+        "deliberately repeats the bounded immediate-parent check",
+        "Direct calls to this default hook also enforce actor admission",
+        "do not discover or check higher ancestors",
+        "known route parent makes sibling and create-page controls",
+        "child-list permission filters and M2M page controls eligible",
+        "Each button follows its actual target",
+        "custom get_context output is not repaired by a page-key rewrite",
+        "own child of a single-foreign-key nesting",
+        "M2M own children remain ambiguous and deny",
+        "Action state is evaluated separately",
+    ):
+        assert phrase in doc

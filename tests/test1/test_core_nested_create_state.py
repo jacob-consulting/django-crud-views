@@ -84,14 +84,41 @@ def test_renamed_create_button_uses_url_parent(client, monkeypatch, book_hitchhi
     )
     page_class = BookListView if page == "list" else BookDetailView
     monkeypatch.setattr(page_class, "cv_context_buttons", [ContextButton(key="new_book", key_target="create")])
-    view = _view(page_class, {cv_book.parent.get_pk_name(): parent.pk})
+    view = _guarded_button_view(page_class, parent, book_hitchhiker if page == "detail" else None)
     obj = None if page == "list" else book_hitchhiker
     data = view.cv_get_context("new_book", obj=obj, user=view.request.user)
+    assert data["cv_access"] is True
     assert data["cv_action_enabled"] is enabled
     assert data["cv_url"].split("?", 1)[0] == reverse(
         cv_book.get_router_name("create"), kwargs={cv_book.parent.get_pk_name(): parent.pk}
     )
     assert calls == [parent]
+    assert calls[0] is view._cv_ancestor_state.parent
+
+
+def _guarded_button_view(cls, parent, obj=None):
+    """Real authorized guard state for button positives; direct adapter fixtures stay independent."""
+    from types import SimpleNamespace
+
+    from tests.test1.app.models import Book, Publisher
+    from tests.test1.test_ancestor_authorization import _user
+    from tests.test1.test_ancestor_helpers import _bound
+
+    actor = _user(
+        "core_button_state",
+        (Publisher, "view"),
+        (Publisher, "change"),
+        (Publisher, "add"),
+        (Book, "view"),
+        (Book, "add"),
+    )
+    kwargs = {cls.cv_viewset.parent.get_pk_name(): parent.pk}
+    if obj is not None:
+        kwargs["pk"] = obj.pk
+    view = _bound(cls, actor, **kwargs)
+    view.request.resolver_match = SimpleNamespace(url_name=cls.cv_viewset.get_router_name(cls.cv_key))
+    assert view._cv_ancestor_guard() is None
+    return view
 
 
 def _view(cls, kwargs=None):
@@ -111,21 +138,28 @@ def _view(cls, kwargs=None):
 @pytest.mark.django_db
 @pytest.mark.parametrize("entry", ["card", "child-card", "child-button", "sibling-button"])
 @pytest.mark.parametrize("enabled", [True, False])
-def test_create_rendering_entry_points_keep_parent_and_adapter(monkeypatch, book_hitchhiker, entry, enabled):
+def test_create_rendering_entry_points_keep_parent_and_adapter(
+    monkeypatch, book_hitchhiker, django_user_model, entry, enabled
+):
+    from django.contrib.auth.models import Permission
+
     from crud_views.lib.view import CardAction, ChildContextButton, SiblingContextButton
     from crud_views.lib.views.card import CardListView
-    from tests.test1.app.views import BookCreateView, BookListView, PublisherCardListView, cv_book
+    from tests.test1.app.views import BookCreateView, BookListView, PublisherCardListView
 
     parent = book_hitchhiker.publisher
     calls = []
-    # An existing subclass adapter override must still receive the normalized state object.
+    # Observation rewrite: all migrated consumers use the public state hook.
     monkeypatch.setattr(
         BookCreateView,
-        "_cv_action_enabled_for_context",
+        "cv_action_enabled",
         classmethod(lambda cls, user, obj=None: calls.append(obj) or enabled),
     )
     if entry in {"child-card", "child-button"}:
         view = _view(PublisherCardListView)
+        actor = django_user_model.objects.create_user(username="child_create_state")
+        actor.user_permissions.add(*Permission.objects.filter(codename__in=["change_publisher", "add_book"]))
+        view.request.user = actor
         if entry == "child-card":
             data = view.cv_get_card_action_data(
                 CardAction(child_name="book", child_key="create"), parent, view.request.user
@@ -135,7 +169,8 @@ def test_create_rendering_entry_points_keep_parent_and_adapter(monkeypatch, book
                 view.cv_get_view_context(object=parent)
             )
     else:
-        view = _view(BookListView, {cv_book.parent.get_pk_name(): parent.pk})
+        # Behaviors 2/8: positive own-card and sibling controls have an authorized URL parent.
+        view = _guarded_button_view(BookListView, parent)
         if entry == "card":
             data = CardListView.cv_get_card_action_data(
                 view, CardAction(key="create", label_mode="both"), book_hitchhiker, view.request.user
@@ -146,12 +181,23 @@ def test_create_rendering_entry_points_keep_parent_and_adapter(monkeypatch, book
             )
     assert data["cv_action_enabled"] is enabled
     assert calls == [parent]
+    assert data["cv_access"] is True
+    if entry in {"card", "sibling-button"}:
+        assert calls[0] is view._cv_ancestor_state.parent
+    else:
+        assert calls[0] is parent
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("kind", ["parent", "child", "none", "unrelated", "missing-fk", "m2m-child"])
-def test_core_create_adapter_normalizes_only_unambiguous_parent(monkeypatch, book_hitchhiker, kind):
-    from tests.test1.app.models import Author, Book
+@pytest.mark.parametrize("known_parent", [True, False], ids=["explicit-parent", "unknown-parent"])
+@pytest.mark.parametrize("many_to_many", [False, True], ids=["fk", "m2m"])
+def test_core_create_shared_inputs_require_explicit_parent(
+    monkeypatch, book_hitchhiker, django_user_model, known_parent, many_to_many
+):
+    from django.db import connection
+    from django.test.utils import CaptureQueriesContext
+
+    from crud_views.lib.link_access import _LINK_ALLOWED, _LINK_PERMISSION, _link_access
     from tests.test1.app.views import BookCreateView, cv_book
 
     parent = book_hitchhiker.publisher
@@ -159,19 +205,16 @@ def test_core_create_adapter_normalizes_only_unambiguous_parent(monkeypatch, boo
     monkeypatch.setattr(
         BookCreateView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: calls.append(obj) or True)
     )
-    obj = {
-        "parent": parent,
-        "child": book_hitchhiker,
-        "none": None,
-        "unrelated": Author(),
-        "missing-fk": Book(),
-        "m2m-child": book_hitchhiker,
-    }[kind]
-    if kind == "m2m-child":
+    if many_to_many:
         monkeypatch.setattr(cv_book.parent, "many_to_many_through_attribute", "books")
-    expected = kind in {"parent", "child"}
-    assert BookCreateView._cv_action_enabled_for_context(None, obj) is expected
-    assert calls == ([parent] if expected else [])
+    actor = django_user_model.objects.create_superuser(username="explicit_create_parent", password="pw")
+    known = (parent,) if known_parent else (None,)
+    with CaptureQueriesContext(connection) as captured:
+        assert _link_access(BookCreateView, actor, None, known) == (_LINK_ALLOWED if known_parent else _LINK_PERMISSION)
+    assert captured.captured_queries == []
+    assert calls == ([parent] if known_parent else [])
+    if known_parent:
+        assert calls[0] is parent
 
 
 @pytest.mark.django_db
@@ -182,38 +225,48 @@ def test_url_parent_wins_over_page_child_and_missing_parent_fails_closed(monkeyp
     monkeypatch.setattr(
         BookCreateView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: calls.append(obj) or True)
     )
-    view = _view(BookListView, {cv_book.parent.get_pk_name(): publisher_b.pk})
-    assert view.cv_get_context("create", obj=book_hitchhiker, user=view.request.user)["cv_action_enabled"] is True
+    # Behaviors 2/8: a real authorized guard parent wins over the page child's FK.
+    view = _guarded_button_view(BookListView, publisher_b)
+    data = view.cv_get_context("create", obj=book_hitchhiker, user=view.request.user)
+    assert data["cv_access"] is True
+    assert data["cv_action_enabled"] is True
     assert calls == [publisher_b]
+    assert calls[0] is view._cv_ancestor_state.parent
     calls.clear()
-    view.kwargs[cv_book.parent.get_pk_name()] = 999999
-    assert view.cv_get_context("create", obj=book_hitchhiker, user=view.request.user)["cv_action_enabled"] is False
+    # Behavior 3: fresh missing guard state, not mutated kwargs on an already guarded page.
+    missing = _view(BookListView, {cv_book.parent.get_pk_name(): 999999})
+    missing.request.user = view.request.user
+    data = missing.cv_get_context("create", obj=book_hitchhiker, user=view.request.user)
+    assert data["cv_access"] is False
+    assert data["cv_action_enabled"] is True
     assert calls == []
 
 
 @pytest.mark.django_db
-def test_parent_button_top_level_create_keeps_existing_state_object(monkeypatch, book_hitchhiker):
+def test_parent_button_top_level_create_receives_no_state_object(monkeypatch, book_hitchhiker):
     from crud_views.lib.view import ParentContextButton
-    from tests.test1.app.views import BookListView, PublisherCreateView, cv_book, cv_publisher
+    from tests.test1.app.views import BookListView, PublisherCreateView, cv_publisher
 
     parent = book_hitchhiker.publisher
     calls = []
     monkeypatch.setattr(
         PublisherCreateView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: calls.append(obj) or True)
     )
-    view = _view(BookListView, {cv_book.parent.get_pk_name(): parent.pk})
+    view = _guarded_button_view(BookListView, parent)
     data = ParentContextButton(key="new_publisher", key_target="create").get_context(
         view.cv_get_view_context(object=book_hitchhiker)
     )
     assert data["cv_url"] == reverse(cv_publisher.get_router_name("create"))
+    assert data["cv_access"] is True
     assert data["cv_action_enabled"] is True
-    assert calls == [parent]
+    assert calls == [None]
 
 
 @pytest.mark.django_db
 def test_m2m_create_uses_explicit_url_parent_without_inferring_from_child(monkeypatch, publisher_a, publisher_b):
+    from crud_views.lib.link_access import _LINK_PERMISSION, _link_access
     from tests.test1.app.models import Genre
-    from tests.test1.app.views import GenreCreateView, GenreListView, cv_genre
+    from tests.test1.app.views import GenreCreateView, GenreListView
 
     genre = Genre.objects.create(name="Two parents")
     publisher_a.genres.add(genre)
@@ -222,9 +275,15 @@ def test_m2m_create_uses_explicit_url_parent_without_inferring_from_child(monkey
     monkeypatch.setattr(
         GenreCreateView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: calls.append(obj) or True)
     )
-    assert GenreCreateView._cv_action_enabled_for_context(None, genre) is False
+    assert _link_access(GenreCreateView, None, None, (None,)) == _LINK_PERMISSION
     assert calls == []
-    view = _view(GenreListView, {cv_genre.parent.get_pk_name(): publisher_b.pk})
+    from django.contrib.auth.models import Permission, User
+
+    view = _guarded_button_view(GenreListView, publisher_b)
+    view.request.user.user_permissions.add(*Permission.objects.filter(codename__in=["view_genre", "add_genre"]))
+    view.request.user = User.objects.get(pk=view.request.user.pk)
     data = view.cv_get_context("create", obj=genre, user=view.request.user)
+    assert data["cv_access"] is True
     assert data["cv_action_enabled"] is True
     assert calls == [publisher_b]
+    assert calls[0] is view._cv_ancestor_state.parent

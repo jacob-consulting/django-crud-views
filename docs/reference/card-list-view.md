@@ -293,9 +293,11 @@ class PublisherCardListView(CardListViewPermissionRequired):
     ]
 ```
 
-Child actions and `ChildContextButton` use the destination's child-link hook once, passing the card's object as
-the URL parent. Plain nested targets honor their own `cv_has_access` first, then check that immediate parent
-using the destination operation's nearest key. Independent `cv_action_enabled` still receives the card object.
+Child actions and `ChildContextButton` use the package's link check once, passing the card's object as the URL
+parent, followed by known higher ancestors aligned to the target's declared ancestry. Nested targets check
+the applicable ancestor gates using the destination operation's requirements, then
+call `cv_has_access(user, None)`. Only after permission passes does `cv_action_enabled` receive the card object,
+which is the destination's parent.
 For example, a user may see Publisher A's card through `view` permission, but its Books action requires `change`
 when that is the child ViewSet's nearest Read key. Without it the action is hidden or disabled and the
 destination returns 403; granting
@@ -303,31 +305,53 @@ it restores a usable action and a 200 response, even for an empty authorized Boo
 
 The parent's provider and `AncestorPolicy(accept_global_perms=True)` own parent fallback; the target's
 `cv_guardian_accept_global_perms` does not. Core parents use model permission, Guardian parents object/group
-grants with model fallback only when the parent allows it. `provider="none"` skips only the parent gate.
+grants with model fallback only when the parent allows it. `provider="none"` skips only that level's gate.
 Nested Guardian collection links deny anonymous/inactive actors; this adds no actor rule to plain custom views.
-Own denial stops parent work. Independent state still applies, and child create actions retain
-their existing policy. Shipped Guardian collection and create paths perform the parent check once.
-Custom access overrides receive the original card object. Queryset-only Guardian
-compositions without the parent helper retain delegated access after the actor check and gain no parent
-authorization. `LinkChildColumn` in tables still renders without this permission check.
+The parent gate runs even for an actor whose own access is denied; state runs only after permission passes.
+A child create action to a nested Guardian create is decided by `cv_create_has_access`. The real rendering
+view is supplied only when it belongs to the target's own ViewSet; otherwise `rendering_view` is `None`.
+This same rule covers own card actions, object pages, row actions and navbar items.
+Guardian create runs declared parent gates before the hook; the default hook deliberately repeats its bounded
+immediate-parent check. Every nested Guardian link requires a signed-in, active actor before any create override.
+Custom collection `cv_has_access` overrides receive `None`. Queryset-only Guardian compositions without the
+parent helper now check their declared immediate-parent policy and known higher ancestors; their delegated
+own access and row filtering remain unchanged.
+`LinkChildColumn` in tables still renders without this permission check.
 
 Ordinary denial follows [Hide or disable inaccessible actions](inaccessible_actions.md): disabled actions have
 no usable URL. Read the [Guardian collection-link limits and configuration failures](guardian.md#parent-to-child-collection-links)
-for the remaining direct/sibling/object/filter/navigation/M2M boundaries and missing parent declarations that
+for direct-hook and parent-only limitations, unknown ancestry and missing parent declarations that
 can fail the host page during rendering.
 
-Eligible plain child links add one parent-policy invocation after own access, with cache-dependent SQL. Both
-renderers measured 6/4/2/0 total queries with a plain parent and 8/6/4/2 with a strict Guardian parent for
-fresh-cold/warm-cold/fresh-warm/warm-warm actor/vocabulary states. They reuse the supplied parent without a
-parent-row fetch. See [measurement conditions](context_buttons.md#permission-cost-and-configuration-failures)
-and the separate Guardian guidance above; repeated Guardian links can still query permissions.
+Eligible child links invoke the selected known ancestor gates before own access, with cache-dependent SQL;
+an actor whose own access is denied may pay for those gates as well. The historical stage-2 Python 3.12.3 / Django 6.0.10 /
+django-guardian 3.5.2 measurement gives 6/4/2/0 total queries with a plain parent and 8/6/4/2 with a strict
+Guardian parent for fresh-cold/warm-cold/fresh-warm/warm-warm Django model-cache/vocabulary states, for both
+renderers. These first-load figures match the earlier historical Django 5.2/Guardian 3.5 totals: each measured
+layer fetches a fresh user, including the warm-model-cache cases. They reuse the supplied parent without a
+parent-row fetch. Subsequent links on the same Python user reuse that parent's loaded grants; distinct parents
+need separate loads, and each destination still applies its permission/state rules. See the canonical
+[measurement conditions](context_buttons.md#permission-cost-and-configuration-failures) and
+[Guardian grant lifetime](guardian.md#object-grant-lifetime) for normal fresh requests and retained-user guidance.
 
 A missing required parent permission key, a nested operation without requirements, or reached authorization
 records routed away from `default` raises `ImproperlyConfigured` while rendering, rather than producing a
-hidden/disabled action. Own denial skips parent work; `provider="none"` preserves the helper's early bypass.
-Only the supplied immediate parent is checked: a farther ancestor can still deny GET, even with an immediate
-`provider="none"`. Sibling links and ordinary row actions are unchanged. URL construction is not an access
-proof; [full request authorization](nested.md#visible-links-and-buttons) remains authoritative.
+hidden/disabled action. Malformed parent policy raises also for an actor whose own access is denied;
+`provider="none"` preserves the helper's early bypass.
+Own card actions, sibling links and ordinary row actions also check target-aligned known ancestors before
+own permission and state. An earlier denial skips later hooks. Object targets receive their own object for
+permission and state; non-object targets receive `None` for own permission and the URL parent for state.
+Unknown higher levels stay unknown without shifting objects or fetching rows. A missing immediate parent
+denies a nested link, including on a view without guard state. Own card create actions use the resolved URL
+parent; child card actions use the row their URL is built from. Both check all known declared higher gates
+before the create hook, including M2M pages with an explicit route parent, without following child relations.
+Navbar child items already used this aligned ancestry. Each action follows its actual target without key-based
+correction. Guardian Cancel also checks known higher gates; its parent-only non-create branch omits only
+`cv_has_access`, retaining actor, ancestor and state checks. See
+[the parent-only limitation](guardian.md#parent-only-non-create-limitation),
+[Link consumer migration](../migrating-1.0.md#link-access-hooks) and
+[the narrowed hook meaning](../migrating-1.0.md#link-access-hooks). URL construction is not an access proof;
+[full request authorization](nested.md#visible-links-and-buttons) remains authoritative.
 
 | Field | Required | Description |
 |---|---|---|

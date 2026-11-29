@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "block": false,
+  "verdict": "RED_EVIDENCE_OK",
+  "reason": "target_test_failed",
+  "evidence": {
+    "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian.py::test_guardian_proxy_create_parent_parity -q --junitxml=.planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/01/task1-red.xml",
+    "exit_code": 1,
+    "target_test": "test_guardian_proxy_create_parent_parity[public-concrete]",
+    "tests": 4,
+    "pass": 2,
+    "fail": 2,
+    "failing_tests": [
+      "tests.test1.test_guardian#test_guardian_proxy_create_parent_parity[public-concrete]",
+      "tests.test1.test_guardian#test_guardian_proxy_create_parent_parity[default_hook-concrete]"
+    ],
+    "matched_test": "tests.test1.test_guardian#test_guardian_proxy_create_parent_parity[public-concrete]",
+    "format": "junit",
+    "report_errors": []
+  },
+  "record": {
+    "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian.py::test_guardian_proxy_create_parent_parity -q --junitxml=.planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/01/task1-red.xml",
+    "exit_code": 1,
+    "failing_test": "tests.test1.test_guardian#test_guardian_proxy_create_parent_parity[public-concrete]",
+    "target_test": "test_guardian_proxy_create_parent_parity[public-concrete]",
+    "expected": "LinkAccess.ALLOWED for the saved concrete Publisher row",
+    "actual": "LinkAccess.DENIED_PERMISSION; direct default-hook concrete case also False; two proxy cases pass",
+    "verdict": "RED_EVIDENCE_OK",
+    "reason": "target_test_failed"
+  },
+  "message": "RED evidence verified: target test \"test_guardian_proxy_create_parent_parity[public-concrete]\" failed as expected (exit 1). GREEN authorized."
+}

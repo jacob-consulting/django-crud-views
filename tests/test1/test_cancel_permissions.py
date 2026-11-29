@@ -287,7 +287,7 @@ def test_core_state_errors_propagate(cv_publisher, user_publisher_view, monkeypa
 
 @pytest.mark.django_db
 @pytest.mark.parametrize("enabled", [False, True])
-def test_core_custom_create_and_rendering_adapter(cv_publisher, user_publisher_add, client, monkeypatch, enabled):
+def test_core_custom_create_public_state(cv_publisher, user_publisher_add, client, monkeypatch, enabled):
     target = cv_publisher.get_view_class("create")
     events = []
 
@@ -296,31 +296,24 @@ def test_core_custom_create_and_rendering_adapter(cv_publisher, user_publisher_a
         events.append(("state", obj))
         return enabled
 
-    @classmethod
-    def adapter(cls, user, obj, rendering_view):
-        events.append(("adapter", obj))
-        assert rendering_view.request.user == user
-        return cls.cv_action_enabled(user, obj)
-
     monkeypatch.setattr(target, "cv_action_enabled", state)
-    monkeypatch.setattr(target, "_cv_action_enabled_for_rendering", adapter)
     owner = bound(cv_publisher.get_view_class("update"), user_publisher_add)
     owner.cv_cancel_keys = ["create"]
     owner.cv_cancel_key = "create"
     owner.request.GET = RequestFactory().get("/", {"cv_from": "create"}).GET
     assert owner.cv_get_cancel_url() == (url(cv_publisher, "create") if enabled else None)
     # A denied origin which is also the fallback is evaluated only once.
-    assert events == [("adapter", None), ("state", None)]
+    assert events == [("state", None)]
     events.clear()
     context = owner.cv_get_context(key="create", obj=None, user=user_publisher_add, request=owner.request)
     assert context["cv_access"] is True
     assert context["cv_action_enabled"] is enabled
-    assert events == [("adapter", None), ("state", None)]
+    assert events == [("state", None)]
     events.clear()
     client.force_login(user_publisher_add)
     assert client.get(url(cv_publisher, "create")).status_code == (200 if enabled else 403)
     # Authorized GET additionally renders the page's own action metadata.
-    assert events == [("state", None)] + ([("adapter", None), ("state", None)] if enabled else [])
+    assert events == [("state", None)] + ([("state", None)] if enabled else [])
 
 
 @pytest.mark.django_db
@@ -470,11 +463,6 @@ def guardian_targets(pn, monkeypatch):
             events.append(("parent-state", obj))
             return state["enabled"]
 
-        @classmethod
-        def _cv_action_enabled_for_rendering(cls, user, obj, rendering_view):
-            events.append(("parent-adapter", obj))
-            return cls.cv_action_enabled(user, obj)
-
         def get(self, request, *args, **kwargs):
             return HttpResponse("Parent-only destination")
 
@@ -492,11 +480,6 @@ def guardian_targets(pn, monkeypatch):
         def cv_action_enabled(cls, user, obj=None):
             events.append(("create-state", obj))
             return state["enabled"]
-
-        @classmethod
-        def _cv_action_enabled_for_rendering(cls, user, obj, rendering_view):
-            events.append(("create-adapter", obj))
-            return super()._cv_action_enabled_for_rendering(user, obj, rendering_view)
 
         def get(self, request, *args, **kwargs):
             return HttpResponse("Nested create destination")
@@ -544,7 +527,6 @@ def test_guardian_parent_only_and_create_targets(
     destination = cancel_url(response)
     assert destination == _url(pn.book_vs, key, publisher_a.pk)
     expected = ([("create-access", publisher_a)] if prefix == "create" else []) + [
-        (f"{prefix}-adapter", publisher_a),
         (f"{prefix}-state", publisher_a),
     ]
     assert guardian_targets.events == expected
@@ -615,7 +597,9 @@ def test_guardian_parent_global_policy(pn, publisher_a, client, monkeypatch, glo
 
 
 @pytest.mark.django_db
-def test_guardian_child_object_state_once_after_parent_and_object_policy(pn, publisher_a, publisher_b, monkeypatch):
+def test_guardian_child_object_state_once_after_parent_and_object_policy(
+    pn, publisher_a, publisher_b, monkeypatch, django_user_model
+):
     from guardian.shortcuts import assign_perm
 
     from tests.test1.app.models import Book
@@ -633,6 +617,8 @@ def test_guardian_child_object_state_once_after_parent_and_object_policy(pn, pub
     assert view.cv_get_cancel_url() is None  # parent granted, child denied
     assert events == []
     assign_perm("view_book", user, book)
+    user = django_user_model.objects.get(pk=user.pk)
+    view.request.user = user  # Model a fresh request after the grant, including the bound Cancel view.
     assert view.cv_get_cancel_url() is None  # child granted, state denied
     assert events == [book]
     events.clear()
@@ -642,20 +628,33 @@ def test_guardian_child_object_state_once_after_parent_and_object_policy(pn, pub
 
 
 @pytest.mark.django_db
-def test_guardian_invalid_child_composition_rejected(pn, publisher_a, monkeypatch):
-    from crud_views.lib.views import DetailViewPermissionRequired
-    from crud_views_guardian.lib.mixins import GuardianParentPermissionMixin
+@pytest.mark.parametrize("shape", ["object", "list"])
+@pytest.mark.parametrize("problem", ["missing", "wrong-order"])
+def test_guardian_invalid_child_composition_rejected(pn, publisher_a, monkeypatch, shape, problem):
+    from django.contrib.auth.models import AnonymousUser
 
-    class InvalidChild(GuardianParentPermissionMixin, DetailViewPermissionRequired):
-        pass
+    from crud_views.lib.views import DetailViewPermissionRequired, ListViewPermissionRequired
+    from crud_views_guardian.lib.mixins import (
+        GuardianObjectPermissionMixin,
+        GuardianParentPermissionMixin,
+        GuardianQuerysetMixin,
+    )
+
+    base, mixin = (
+        (DetailViewPermissionRequired, GuardianObjectPermissionMixin)
+        if shape == "object"
+        else (ListViewPermissionRequired, GuardianQuerysetMixin)
+    )
+    bases = (GuardianParentPermissionMixin, base) + ((mixin,) if problem == "wrong-order" else ())
+    InvalidChild = type("InvalidChild", bases, {})
 
     InvalidChild.cv_viewset = pn.book_vs
-    monkeypatch.setitem(pn.book_vs._views, "detail", InvalidChild)
-    view = bound(
-        pn.BookUpdate, _user("invalid_composition"), publisher_a, **{pn.book_vs.parent.get_pk_name(): publisher_a.pk}
-    )
-    view.cv_cancel_key = "detail"
-    with pytest.raises(ImproperlyConfigured, match="require GuardianObjectPermissionMixin"):
+    key = "detail" if shape == "object" else "list"
+    monkeypatch.setitem(pn.book_vs._views, key, InvalidChild)
+    view = bound(pn.BookUpdate, AnonymousUser(), publisher_a, **{pn.book_vs.parent.get_pk_name(): publisher_a.pk})
+    view.cv_cancel_key = key
+    message = f"require {mixin.__name__}" if problem == "missing" else f"Place {mixin.__name__} before"
+    with pytest.raises(ImproperlyConfigured, match=message):
         view.cv_get_cancel_url()
 
 

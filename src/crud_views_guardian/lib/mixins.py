@@ -1,5 +1,3 @@
-import logging
-
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied
 from django.http import Http404
 from django.utils.translation import gettext as _
@@ -9,9 +7,9 @@ from django.views.generic.list import MultipleObjectMixin
 from crud_views.lib.access_trace import _object_identity, get_recorder
 from crud_views.lib.ancestor_db import _check_nested_auth
 from crud_views.lib.ancestors import _immediate_parent_access, _resolved_parent
+from crud_views.lib.link_access import _higher_ancestor_gates, _known_link_ancestors
 from crud_views.lib.view import CrudView
-
-logger = logging.getLogger(__name__)
+from crud_views_guardian.lib.permissions import _get_guardian_checker
 
 
 def _record_guardian_actor(view, result, source, message=None):
@@ -103,6 +101,13 @@ class GuardianObjectPermissionMixin:
     cv_guardian_anonymous_behavior: str = "redirect"
 
     @classmethod
+    def _cv_link_permission(cls, user, obj, parent_obj, *, rendering_view=None):
+        """Nested links require an active signed-in actor before parent and own permission."""
+        if cls.cv_viewset.has_parent and not (user.is_authenticated and user.is_active):
+            return False
+        return super()._cv_link_permission(user, obj, parent_obj, rendering_view=rendering_view)
+
+    @classmethod
     def cv_get_requirement(cls) -> dict:
         """Describe the object's permission gate, without evaluating access."""
         custom = cls._cv_requirement_is_custom()
@@ -151,9 +156,7 @@ class GuardianObjectPermissionMixin:
             allowed = True
             how = _guardian_grant_how(user, "model fallback")
         else:
-            from guardian.core import ObjectPermissionChecker
-
-            checker = ObjectPermissionChecker(user)
+            checker = _get_guardian_checker(user)
             allowed = checker.has_perm(perm.split(".")[1], obj)
             if allowed:
                 how = _guardian_grant_how(user, "object grant")
@@ -208,9 +211,7 @@ class GuardianObjectPermissionMixin:
             # obj and returns empty set when obj is passed).
             if cls.cv_guardian_accept_global_perms and user.has_perm(perm):
                 return True
-            from guardian.core import ObjectPermissionChecker
-
-            checker = ObjectPermissionChecker(user)
+            checker = _get_guardian_checker(user)
             return checker.has_perm(perm.split(".")[1], obj)
         return False
 
@@ -294,68 +295,13 @@ class GuardianQuerysetMixin:
         return bool(cls.cv_viewset.permissions.get(cls.cv_permission))
 
     @classmethod
-    def _cv_child_link_has_access(cls, user, parent_obj):
+    def _cv_link_permission(cls, user, obj, parent_obj, *, rendering_view=None):
+        """Admit the nested actor, then apply the declared parent policy and own list access."""
         if not cls.cv_viewset.has_parent:
-            return super()._cv_child_link_has_access(user, parent_obj)
+            return super()._cv_link_permission(user, obj, parent_obj, rendering_view=rendering_view)
         if not user.is_authenticated or _guardian_inactive_actor(user):
             return False
-        # Standalone queryset compositions never checked the parent for their links (bounded migration).
-        if not issubclass(cls, GuardianParentPermissionMixin):
-            return cls.cv_has_access(user, parent_obj)
-        return super()._cv_child_link_has_access(user, parent_obj)
-
-    def cv_get_context(self, key=None, obj=None, user=None, request=None, *, location=None):
-        """
-        Override to fix create button visibility for child viewsets under guardian.
-
-        cv_has_access() is a classmethod with no access to the request or URL
-        kwargs. When a create context action is rendered from a list page, obj=None
-        and the parent object cannot be determined inside cv_has_access() alone.
-
-        This override detects that situation (obj=None, target is a child create
-        view, viewset has a parent), resolves the parent object from self.kwargs
-        using the existing cv_get_parent_object() helper, and delegates to
-        target_cls.cv_create_has_access() with the resolved parent. The result
-        replaces cv_access in the already-built context dict. cv_action_enabled is
-        re-derived separately from the same parent through the target's state
-        adapter; when the parent cannot be resolved both fields are False and no
-        custom state hook is called with None. No other context fields are affected.
-        """
-        assert not isinstance(user, str)
-
-        ctx = super().cv_get_context(key=key, obj=obj, user=user, request=request, location=location)
-
-        if obj is None and key is not None and self.cv_viewset.has_parent:
-            # A custom ContextButton may target the create view via key_target while
-            # using a different key (e.g. a second, differently-styled create button).
-            # Resolve key_target so the create-access re-derivation finds the view.
-            context_button = self.cv_get_context_button(key)
-            target_key = context_button.key_target if context_button and context_button.key_target else key
-            if self.cv_viewset.is_view_registered(target_key):
-                target_cls = self.cv_viewset.get_view_class(target_key)
-            else:
-                target_cls = None
-            if (
-                target_cls
-                and getattr(target_cls, "cv_permission", None) == "add"
-                and hasattr(target_cls, "cv_create_has_access")
-            ):
-                try:
-                    parent_obj = self.cv_get_parent_object()
-                except (Http404, KeyError):
-                    logger.warning(
-                        "could not resolve parent object for create button visibility at %s",
-                        self,
-                        exc_info=True,
-                    )
-                    parent_obj = None
-                ctx["cv_access"] = target_cls.cv_create_has_access(user, self, parent_obj)
-                # state is independent of permission; an unresolved parent never reaches a custom state hook
-                ctx["cv_action_enabled"] = parent_obj is not None and target_cls._cv_action_enabled_for_context(
-                    user, parent_obj
-                )
-
-        return ctx
+        return super()._cv_link_permission(user, obj, parent_obj, rendering_view=rendering_view)
 
     def get_queryset(self):
         from guardian.shortcuts import get_objects_for_user
@@ -418,6 +364,13 @@ class GuardianParentPermissionMixin:
     cv_guardian_anonymous_behavior: str
 
     @classmethod
+    def _cv_link_permission(cls, user, obj, parent_obj, *, rendering_view=None):
+        """Keep nested actor admission across parent-only and cooperating object/list shapes."""
+        if cls.cv_viewset.has_parent and not (user.is_authenticated and user.is_active):
+            return False
+        return super()._cv_link_permission(user, obj, parent_obj, rendering_view=rendering_view)
+
+    @classmethod
     def cv_get_requirement(cls) -> dict:
         """Nested parent-only views bypass model permissions; object/list gates remain."""
         if cls._cv_requirement_is_custom():
@@ -443,30 +396,28 @@ class GuardianParentPermissionMixin:
             raise ImproperlyConfigured(error)
         if not user.is_authenticated or _guardian_inactive_actor(user):
             return False
-        if cls.cv_viewset.parent is None:
+        if (
+            cls.cv_viewset.parent is None
+            or cls.cv_object
+            or issubclass(cls, GuardianQuerysetMixin)
+            or hasattr(cls, "cv_create_has_access")
+        ):
             return super()._cv_cancel_target_available(user, obj, rendering_view)
 
+        # Parent-only non-create Cancel deliberately omits cv_has_access (D-51).
+        # Its remaining gates and state object match the shared full link check.
         parent_obj = rendering_view._cv_cancel_parent_object()
-        if not _immediate_parent_access(cls, user, parent_obj, rendering_view=rendering_view):
+        known = _known_link_ancestors(cls, rendering_view, immediate_parent=parent_obj)
+        if parent_obj is None or not _higher_ancestor_gates(cls, user, known):
             return False
-        if cls.cv_object:
-            if not cls.cv_has_access(user, obj):
-                return False
-            action_obj = obj
-        else:
-            if not cls._cv_cancel_parent_target_access(user, rendering_view, parent_obj):
-                return False
-            # Parent-only views bypass child/model permission exactly as dispatch does.
-            action_obj = parent_obj
-        return cls._cv_action_enabled_for_rendering(user, action_obj, rendering_view)
+        if not cls._cv_cancel_parent_target_access(user, rendering_view, parent_obj):
+            return False
+        return cls.cv_action_enabled(user, parent_obj)
 
     @classmethod
     def _cv_cancel_parent_target_access(cls, user, rendering_view, parent_obj):
-        if issubclass(cls, GuardianQuerysetMixin):
-            return cls.cv_has_access(user, None)
-        if hasattr(cls, "cv_create_has_access"):
-            return cls.cv_create_has_access(user, rendering_view, parent_obj)
-        return True
+        """The immediate gate for parent-only Cancel, without its ordinary link's own-access hook."""
+        return _immediate_parent_access(cls, user, parent_obj, rendering_view=rendering_view)
 
     @classmethod
     def _guardian_child_composition_error(cls):

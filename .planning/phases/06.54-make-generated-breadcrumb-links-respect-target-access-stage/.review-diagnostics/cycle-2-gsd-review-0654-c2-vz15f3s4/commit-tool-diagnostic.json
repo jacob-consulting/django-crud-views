@@ -1,0 +1,7 @@
+{
+  "tool": "gsd query commit",
+  "committed": false,
+  "reason": "staging_failed",
+  "detail": "The helper builds a separate index and does not force ignored .review-diagnostics files. User/task explicitly requires durable raw evidence; fallback uses a scoped git commit for the already force-staged owned paths. No ignore/config edits.",
+  "failure_count": 35
+}

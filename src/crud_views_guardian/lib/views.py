@@ -270,27 +270,31 @@ class GuardianCreateViewPermissionRequired(GuardianParentPermissionMixin, Create
     permissions for a core parent). No model-level add_<child> check is made. The parent is resolved and
     cv_action_enabled still runs with it, also when the parent is unprotected (provider "none").
 
-    The access helpers (cv_has_access, cv_create_has_access) are permission-only and use the bounded
-    immediate-parent rule (crud_views.lib.ancestors._immediate_parent_access): the immediate parent's provider
-    with this create's nearest Write key, never a farther ancestor. They accept the configured parent model
-    instance, or an own-child instance of a single-FK nesting whose parent is resolved through
-    ParentViewSet.attribute. Anything else denies.
+    The permission helper for a nested create is cv_create_has_access. It uses the bounded immediate-parent
+    rule (crud_views.lib.ancestors._immediate_parent_access): the immediate parent's provider with this
+    create's nearest Write key, never a farther ancestor. An instance compatible with the configured parent's
+    concrete model represents the supplied row, even when it also fits the child model. Only a child-only
+    instance of this create view's declared model resolves its single-FK parent through ParentViewSet.attribute.
+    Anything else denies. cv_has_access always returns False for a nested create: a create has no own object,
+    and the parent rule does not belong in that hook's object argument.
     """
 
     @classmethod
     def _cv_guardian_create_parent(cls, obj):
         """The configured parent instance an access/state input stands for, or None.
 
-        - an instance of the parent model is the parent itself (also for M2M nesting, when supplied explicitly);
-        - an instance of this view's own model resolves its FK parent via ``ParentViewSet.get_attribute()``,
-          only for single-FK nesting: an M2M child may belong to several parents and names none of them;
+        - an instance compatible with the parent's concrete model is the supplied parent itself, even if it
+          also fits the child model (also for M2M nesting, when supplied explicitly);
+        - only a child-only instance of this view's declared model resolves its FK parent via
+          ``ParentViewSet.get_attribute()``, checked against the same concrete parent model; an M2M child
+          may belong to several parents and names none of them;
         - a missing/None relation (Django ``ObjectDoesNotExist``), a non-parent result and every other
           input yield None. No attribute name or related manager is guessed.
         """
         if obj is None:
             return None
         parent = cls.cv_viewset.parent
-        parent_model = parent.viewset.model
+        parent_model = parent.viewset.model._meta.concrete_model
         if isinstance(obj, parent_model):
             return obj
         if not isinstance(obj, cls.cv_viewset.model) or parent.many_to_many_through_attribute:
@@ -302,43 +306,39 @@ class GuardianCreateViewPermissionRequired(GuardianParentPermissionMixin, Create
         return candidate if isinstance(candidate, parent_model) else None
 
     @classmethod
-    def _cv_action_enabled_for_context(cls, user, obj=None) -> bool:
-        """Nested create: the action object is the parent. Resolve it from ``obj`` (parent or FK own child);
-        unresolved → False without calling a custom cv_action_enabled hook. Top-level: unchanged."""
-        if cls.cv_viewset.parent is None:
-            return super()._cv_action_enabled_for_context(user, obj)
-        parent_obj = cls._cv_guardian_create_parent(obj)
-        if parent_obj is None:
-            return False
-        return cls.cv_action_enabled(user, parent_obj)
-
-    @classmethod
     def cv_create_has_access(cls, user, rendering_view, parent_obj):
         """
-        Determine whether the create button should be visible for this child viewset.
+        Permission-only hook for links to this create, using its immediate parent's rule.
 
-        Called by GuardianQuerysetMixin.cv_get_context() when rendering the create
-        context action from a list view where obj=None. The list view resolves the
-        parent object from its URL kwargs and passes it here.
+        This is the only own-permission step for package controls linking to a nested Guardian create.
+        A known route parent makes sibling and create-page controls, child-list permission filters and
+        M2M page controls eligible after the declared higher/immediate gates and this hook pass. Normal
+        consumers use resolved route ancestry without guessing a relation. Each button follows its actual
+        target; custom get_context output is not repaired by a page-key rewrite.
 
-        Default implementation applies the immediate-parent rule on the parent object — the immediate parent's
-        provider and fallback with this create's nearest Write key; a parent with provider "none" skips only
-        that permission. During a request the rendering view's resolved parent identity is reused. Permission
-        only: the action state is resolved separately. Override in subclasses for custom logic.
+        Nested links require a signed-in, active actor and passing declared parent gates before this hook;
+        a denied gate skips even a custom override. An override may deny after the gates pass. The default
+        deliberately repeats the bounded immediate-parent check using this create's nearest Write key,
+        provider and fallback; provider "none" skips only that permission. Direct calls to this default
+        hook also enforce actor admission, but do not discover or check higher ancestors. The request-resolved
+        parent identity is reused when available. Action state is evaluated separately.
 
         Args:
             user: the requesting user
-            rendering_view: the view instance that is rendering the button
-                (e.g. NetzwerkMemberListView) — provides access to
-                rendering_view.request, rendering_view.kwargs, etc.
-                Not used by the default implementation; available for subclass overrides.
-            parent_obj: the resolved parent model instance (an own-child instance of a
-                single-FK nesting is resolved to its parent), or None if resolution
-                failed (returns False in that case, as does any other object)
+            rendering_view: the real rendering view when it belongs to this create's own ViewSet, including
+                list, object, row/card action, navbar and permission-filter consumers; otherwise None.
+                Cancel uses the shared known-ancestor check and supplies its existing request-bound view of
+                the same ViewSet. A child link from another ViewSet receives None. Overrides must not assume
+                it is set or is a list view.
+            parent_obj: a parent instance compatible with the declared parent's concrete model. It represents
+                the supplied row even if it also fits the child model; pass its parent explicitly to check
+                that containing row. An own child of a single-foreign-key nesting is also accepted and resolved
+                to its parent, but only when it fits this create view's declared model and not the parent model.
+                M2M own children remain ambiguous and deny. None, missing relations and every other input deny.
         """
         if cls.cv_viewset.parent is None:
             return cls.cv_has_access(user, None)
-        if _guardian_inactive_actor(user):
+        if not (user.is_authenticated and user.is_active):
             return False
         resolved = cls._cv_guardian_create_parent(parent_obj)
         return _immediate_parent_access(cls, user, resolved, rendering_view=rendering_view)
@@ -346,48 +346,33 @@ class GuardianCreateViewPermissionRequired(GuardianParentPermissionMixin, Create
     @classmethod
     def cv_has_access(cls, user, obj=None):
         """
-        Permission check for create button visibility.
+        Top-level create: check the model-level add permission through the base class.
 
-        Case 1 — Top-level create (cv_viewset.parent is None):
-            Falls through to the base class, which checks the model-level
-            add_<model> permission. Top-level creates intentionally require a
-            model-level grant; there is no parent object to check against.
-
-        Case 2 — Child create, no object (obj=None, e.g. book list page):
-            Returns False. GuardianQuerysetMixin.cv_get_context() handles the
-            real check by resolving the parent from URL kwargs and calling
-            cv_create_has_access(). This is a safe fallback for any call path
-            that bypasses the list view override.
-
-        Case 3 — Child create, parent object available (e.g. publisher detail page):
-            When obj is an instance of the parent model, applies the immediate-parent rule (the
-            parent's provider/fallback with this create's nearest Write key) on that specific
-            parent object. "add book" only appears for parent objects the user is actually
-            allowed to create children under (farther ancestors are checked by the request).
-
-        Case 4 — Child create, own-child object (e.g. a book detail page):
-            For single-FK nesting the book's configured parent attribute is
-            resolved and Case 3 applies to that parent. M2M nesting cannot name a
-            single parent from a child and denies.
-
-        Any other object (an unrelated model, a child without its parent
-        relation) denies — it cannot establish which parent the create would
-        bind to. This supersedes the former permissive fallback to True.
+        Nested create: return False for every argument. A create has no own object; use
+        cv_create_has_access for its parent-based permission rule. Package links to a nested Guardian
+        create do not call cv_has_access, so overriding it does not affect those links.
         """
         assert not isinstance(user, str)
 
         if cls.cv_viewset.parent is None:
             return super().cv_has_access(user, obj)
 
-        if obj is None or _guardian_inactive_actor(user):
-            return False  # safe fallback — GuardianQuerysetMixin.cv_get_context handles the real check
-
-        return _immediate_parent_access(cls, user, cls._cv_guardian_create_parent(obj))
+        return False
 
     @classmethod
-    def _cv_child_link_has_access(cls, user, parent_obj):
-        # Create's own access contract already applies its immediate-parent permission policy.
-        return cls.cv_has_access(user, parent_obj)
+    def _cv_link_permission(cls, user, obj, parent_obj, *, rendering_view=None):
+        """Admit an active signed-in actor and the immediate parent before the create override.
+
+        The shared check gates known higher ancestors first. Denial here skips the hook; the default hook
+        deliberately performs its second bounded immediate check. Create has no own-access step.
+        """
+        if cls.cv_viewset.parent is None:
+            return super()._cv_link_permission(user, obj, parent_obj, rendering_view=rendering_view)
+        if not (user.is_authenticated and user.is_active):
+            return False
+        if not _immediate_parent_access(cls, user, parent_obj, rendering_view=rendering_view):
+            return False
+        return cls.cv_create_has_access(user, rendering_view, parent_obj)
 
 
 class GuardianManageView(ManageView):

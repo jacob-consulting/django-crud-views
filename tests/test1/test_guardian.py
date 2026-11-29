@@ -107,6 +107,342 @@ def test_list_respects_group_permissions(
 # ── Create views ─────────────────────────────────────────────────────────────
 
 
+@pytest.fixture
+def cv_proxy_create(request, monkeypatch):
+    """Register a real create under a proxy parent with fixture-local Guardian policy."""
+    from types import SimpleNamespace
+
+    from django.contrib.contenttypes.models import ContentType
+    from guardian.conf import settings as guardian_settings
+
+    from crud_views.lib.viewset import AncestorPolicy, ParentViewSet
+    from crud_views_guardian.lib.views import GuardianCreateViewPermissionRequired
+    from crud_views_guardian.lib.viewset import GuardianViewSet
+    from tests.test1.app.models import Book, PublisherProxy
+    from tests.test1.test_ancestor_authorization import isolated_routes
+
+    provider, content_type = getattr(request, "param", ("none", "guardian.ctypes.get_default_content_type"))
+    with monkeypatch.context() as patch:
+        patch.setattr(guardian_settings, "GET_CONTENT_TYPE", content_type)
+        ContentType.objects.clear_cache()
+
+        def build(sfx):
+            parent = GuardianViewSet(
+                model=PublisherProxy, name=f"proxyparent{sfx}", ancestor_policy=AncestorPolicy(provider=provider)
+            )
+            child = GuardianViewSet(
+                model=Book, name=f"proxybook{sfx}", parent=ParentViewSet(name=parent.name, attribute="publisher")
+            )
+            events = []
+
+            class ProxyBookCreate(GuardianCreateViewPermissionRequired):
+                cv_viewset = child
+                cv_key = "create"
+                cv_path = "create"
+
+            class DenyCreate(GuardianCreateViewPermissionRequired):
+                cv_viewset = child
+                cv_key = "deny_create"
+                cv_path = "deny_create"
+
+                @classmethod
+                def cv_create_has_access(cls, user, rendering_view, parent_obj):
+                    events.append(("override", user, rendering_view, parent_obj))
+                    return False
+
+            return SimpleNamespace(
+                parent=parent,
+                child=child,
+                Create=ProxyBookCreate,
+                DenyCreate=DenyCreate,
+                content_type=content_type,
+                events=events,
+            ), [parent, child]
+
+        try:
+            with isolated_routes(build) as routes:
+                yield routes
+        finally:
+            ContentType.objects.clear_cache()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("representation", ["concrete", "proxy"])
+@pytest.mark.parametrize("entry_point", ["public", "default_hook"])
+def test_guardian_proxy_create_parent_parity(cv_proxy_create, publisher_a, representation, entry_point):
+    """Both representations of one saved row pass the real public and default create paths."""
+    from crud_views.lib.link_access import LinkAccess, check_link_access
+    from tests.test1.app.models import Publisher, PublisherProxy
+    from tests.test1.test_ancestor_authorization import _user
+
+    actor = _user("proxy_create_parity")
+    model = Publisher if representation == "concrete" else PublisherProxy
+    supplied = model.objects.get(pk=publisher_a.pk)
+    target = cv_proxy_create.Create
+    if entry_point == "public":
+        assert cv_proxy_create.child.get_all_views()["create"] is target
+        assert check_link_access(target, actor, known_ancestors=(supplied,)) is LinkAccess.ALLOWED
+    else:
+        assert target.cv_create_has_access(actor, None, supplied) is True
+
+
+@pytest.mark.django_db
+def test_guardian_proxy_create_child_fallback(cv_proxy_create, book_under_publisher_a, monkeypatch):
+    """A child-only saved Book still resolves its cold FK to a compatible concrete parent."""
+    from crud_views_guardian.lib import views as guardian_views
+    from tests.test1.app.models import Book, Publisher
+    from tests.test1.test_ancestor_authorization import _user
+
+    actor = _user("proxy_create_child")
+    book = Book.objects.get(pk=book_under_publisher_a.pk)
+    supplied_parent = Publisher.objects.get(pk=book.publisher_id)
+    assert book._state.fields_cache == {}
+    observed = []
+    original = guardian_views._immediate_parent_access
+
+    def parent_access(view_class, user, parent_obj, *, rendering_view=None):
+        observed.append((parent_obj, rendering_view))
+        return original(view_class, user, parent_obj, rendering_view=rendering_view)
+
+    monkeypatch.setattr(guardian_views, "_immediate_parent_access", parent_access)
+    assert cv_proxy_create.Create.cv_create_has_access(actor, None, book) is True
+    assert len(observed) == 1
+    resolved, rendering_view = observed[0]
+    assert type(resolved) is Publisher
+    assert resolved.pk == supplied_parent.pk
+    assert resolved is book._state.fields_cache["publisher"]
+    assert rendering_view is None
+    assert cv_proxy_create.Create.cv_create_has_access(actor, None, supplied_parent) is True
+    assert len(observed) == 2
+    assert observed[1][0] is supplied_parent
+    assert observed[1][1] is None
+
+
+@pytest.mark.django_db
+def test_guardian_proxy_create_override_denial(cv_proxy_create, publisher_a, monkeypatch):
+    """A real permitted parent gate precedes a project denial, which prevents state evaluation."""
+    from unittest.mock import Mock
+
+    from crud_views.lib.link_access import LinkAccess, check_link_access
+    from crud_views_guardian.lib import views as guardian_views
+    from tests.test1.test_ancestor_authorization import _user
+
+    actor = _user("proxy_create_denial")
+    target = cv_proxy_create.DenyCreate
+    events = cv_proxy_create.events
+    original = guardian_views._immediate_parent_access
+
+    def parent_access(view_class, user, parent_obj, *, rendering_view=None):
+        result = original(view_class, user, parent_obj, rendering_view=rendering_view)
+        assert result is True
+        events.append(("parent", user, rendering_view, parent_obj))
+        return result
+
+    monkeypatch.setattr(guardian_views, "_immediate_parent_access", parent_access)
+    state = Mock(return_value=True)
+    monkeypatch.setattr(target, "cv_action_enabled", state)
+    assert cv_proxy_create.child.get_all_views()["deny_create"] is target
+    assert check_link_access(target, actor, known_ancestors=(publisher_a,)) is LinkAccess.DENIED_PERMISSION
+    assert [event[0] for event in events] == ["parent", "override"]
+    for _, user, rendering_view, parent_obj in events:
+        assert user is actor
+        assert rendering_view is None
+        assert parent_obj is publisher_a
+    state.assert_not_called()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "cv_proxy_create",
+    [
+        ("guardian", "guardian.ctypes.get_default_content_type"),
+        ("guardian", "tests.test1.test_ancestor_guardian.proxy_content_type"),
+    ],
+    indirect=True,
+    ids=["default_ct", "proxy_ct"],
+)
+@pytest.mark.parametrize(
+    ("representation", "entry_point"),
+    [
+        ("concrete", "public"),
+        ("proxy", "public"),
+        ("concrete", "default_hook"),
+        ("proxy", "default_hook"),
+        ("child", "default_hook"),
+    ],
+)
+def test_guardian_proxy_create_parent_grants(
+    cv_proxy_create, publisher_a, publisher_b, book_under_publisher_a, representation, entry_point
+):
+    """Parent compatibility preserves wrong-row denial and configured content-type grant semantics."""
+    from django.contrib.auth.models import User
+    from guardian.shortcuts import assign_perm
+
+    from crud_views.lib.link_access import LinkAccess, check_link_access
+    from tests.test1.app.models import Book, Publisher, PublisherProxy
+    from tests.test1.test_ancestor_authorization import _user
+    from tests.test1.test_ancestor_guardian import PROXY_CT
+
+    actor = _user("proxy_create_grants")
+    proxy_specific = cv_proxy_create.content_type == PROXY_CT
+    grant_model = PublisherProxy if proxy_specific else Publisher
+    permission = cv_proxy_create.parent.permissions["change"]
+    assert permission == ("app.change_publisherproxy" if proxy_specific else "app.change_publisher")
+    target = cv_proxy_create.Create
+    # Each mutation and independent decision uses a fresh User, not a retained grant checker.
+    for granted_parent, intended_row in ((publisher_b, False), (publisher_a, True)):
+        grant_parent = grant_model.objects.get(pk=granted_parent.pk)
+        assign_perm(permission, actor, grant_parent)
+        actor = User.objects.get(pk=actor.pk)
+        if representation == "child":
+            supplied = Book.objects.get(pk=book_under_publisher_a.pk)
+            assert supplied._state.fields_cache == {}
+        else:
+            model = Publisher if representation == "concrete" else PublisherProxy
+            supplied = model.objects.get(pk=publisher_a.pk)
+        allowed = intended_row and (not proxy_specific or representation == "proxy")
+        if entry_point == "public":
+            assert cv_proxy_create.child.get_all_views()["create"] is target
+            expected = LinkAccess.ALLOWED if allowed else LinkAccess.DENIED_PERMISSION
+            assert check_link_access(target, actor, known_ancestors=(supplied,)) is expected
+        else:
+            assert target.cv_create_has_access(actor, None, supplied) is allowed
+
+
+@pytest.fixture
+def cv_folder_create(transactional_db):
+    """Keep self-referential models, their one table and both create registrations local."""
+    from types import SimpleNamespace
+
+    from django.db import connection, models
+    from django.test.utils import isolate_apps
+
+    from crud_views.lib.viewset import AncestorPolicy, ParentViewSet
+    from crud_views_guardian.lib.views import GuardianCreateViewPermissionRequired
+    from crud_views_guardian.lib.viewset import GuardianViewSet
+    from tests.test1.test_ancestor_authorization import isolated_routes
+
+    with isolate_apps("tests.test1.app"):
+
+        class Folder(models.Model):
+            parent = models.ForeignKey("self", null=True, on_delete=models.CASCADE)
+
+            class Meta:
+                app_label = "app"
+
+        class FolderProxy(Folder):
+            class Meta:
+                app_label = "app"
+                proxy = True
+
+        with connection.schema_editor() as editor:
+            editor.create_model(Folder)
+        try:
+
+            def build(sfx):
+                parent = GuardianViewSet(
+                    model=FolderProxy, name=f"folderparent{sfx}", ancestor_policy=AncestorPolicy(provider="none")
+                )
+                child = GuardianViewSet(
+                    model=Folder, name=f"folderchild{sfx}", parent=ParentViewSet(name=parent.name, attribute="parent")
+                )
+                delegated = []
+
+                class FolderCreate(GuardianCreateViewPermissionRequired):
+                    cv_viewset = child
+                    cv_key = "create"
+                    cv_path = "create"
+
+                class DelegatingFolderCreate(GuardianCreateViewPermissionRequired):
+                    cv_viewset = child
+                    cv_key = "delegating_create"
+                    cv_path = "delegating_create"
+
+                    @classmethod
+                    def cv_create_has_access(cls, user, rendering_view, parent_obj):
+                        delegated.append((user, rendering_view, parent_obj))
+                        return super().cv_create_has_access(user, rendering_view, parent_obj)
+
+                return SimpleNamespace(
+                    child=child,
+                    Folder=Folder,
+                    FolderProxy=FolderProxy,
+                    Create=FolderCreate,
+                    DelegatingCreate=DelegatingFolderCreate,
+                    delegated=delegated,
+                ), [parent, child]
+
+            with isolated_routes(build) as routes:
+                yield routes
+        finally:
+            with connection.schema_editor() as editor:
+                editor.delete_model(Folder)
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.parametrize("representation", ["concrete", "proxy"])
+@pytest.mark.parametrize("delegating", [False, True], ids=["stock", "delegating"])
+@pytest.mark.parametrize("entry_point", ["public", "default_hook"])
+def test_guardian_supplied_folder_identity(cv_folder_create, monkeypatch, representation, delegating, entry_point):
+    """Overlapping parent/child models preserve the exact supplied row without following its cold FK."""
+    from django.db import connection
+    from django.test.utils import CaptureQueriesContext
+
+    from crud_views.lib.link_access import LinkAccess, check_link_access
+    from crud_views_guardian.lib import views as guardian_views
+    from tests.test1.test_ancestor_authorization import _user
+
+    routes = cv_folder_create
+    actor = _user("supplied_folder_identity")
+    containing = routes.Folder.objects.create()
+    folder = routes.Folder.objects.create(parent=containing)
+    assert folder.pk != containing.pk
+    model = routes.Folder if representation == "concrete" else routes.FolderProxy
+    target = routes.DelegatingCreate if delegating else routes.Create
+    assert routes.Create.cv_key != routes.DelegatingCreate.cv_key
+    assert routes.Create.cv_path != routes.DelegatingCreate.cv_path
+    observed = []
+    original = guardian_views._immediate_parent_access
+
+    def parent_access(view_class, user, parent_obj, *, rendering_view=None):
+        observed.append(
+            (view_class, user, parent_obj, parent_obj.pk if parent_obj is not None else None, rendering_view)
+        )
+        return original(view_class, user, parent_obj, rendering_view=rendering_view)
+
+    monkeypatch.setattr(guardian_views, "_immediate_parent_access", parent_access)
+    # Explicitly supplying the containing row is a separate, freshly loaded control.
+    for supplied_pk in (folder.pk, containing.pk):
+        supplied = model.objects.get(pk=supplied_pk)
+        assert supplied._state.fields_cache == {}
+        observed.clear()
+        routes.delegated.clear()
+        if entry_point == "public":
+            assert routes.child.get_all_views()[target.cv_key] is target
+        with CaptureQueriesContext(connection) as captured:
+            if entry_point == "public":
+                result = check_link_access(target, actor, known_ancestors=(supplied,))
+            else:
+                result = target.cv_create_has_access(actor, None, supplied)
+        assert result is (LinkAccess.ALLOWED if entry_point == "public" else True)
+        assert len(observed) == (2 if entry_point == "public" else 1)
+        for view_class, user, parent_obj, parent_pk, rendering_view in observed:
+            assert view_class is target
+            assert user is actor
+            assert parent_obj is supplied
+            assert parent_pk == supplied_pk
+            assert rendering_view is None
+        assert len(routes.delegated) == int(delegating)
+        for user, rendering_view, parent_obj in routes.delegated:
+            assert user is actor
+            assert rendering_view is None
+            assert parent_obj is supplied
+        for query in captured.captured_queries:
+            for clause in ("from", "join"):
+                assert f'{clause} "{routes.Folder._meta.db_table}"' not in query["sql"].lower()
+        assert supplied._state.fields_cache == {}
+
+
 @pytest.mark.django_db
 def test_top_level_create_requires_model_level_add_perm(client_guardian, user_guardian, cv_guardian_author):
     """Top-level create uses model-level add permission (no object exists yet)."""
@@ -302,7 +638,7 @@ def test_create_cv_has_access_child_no_object_with_parent_perm(user_guardian, cv
 
     user_guardian_object_perm(user_guardian, cv_guardian_publisher, "change", publisher_a)
     # Permission state does not matter here: this branch returns False unconditionally.
-    # The rendering list view (GuardianQuerysetMixin.cv_get_context) handles the real check.
+    # Shared link admission checks the known route parent before cv_create_has_access.
     assert GuardianBookCreateView.cv_has_access(user_guardian, None) is False
 
 
@@ -316,19 +652,21 @@ def test_create_cv_has_access_child_no_object_without_parent_perm(user_guardian)
 
 @pytest.mark.django_db
 def test_create_cv_has_access_child_with_parent_obj_and_perm(user_guardian, cv_guardian_publisher, publisher_a):
-    """Child create, obj=parent instance: True when user has change perm on that parent."""
+    """The parent helper allows a change grant; own-access denies even with that grant."""
     from tests.test1.app.views import GuardianBookCreateView
 
     user_guardian_object_perm(user_guardian, cv_guardian_publisher, "change", publisher_a)
-    assert GuardianBookCreateView.cv_has_access(user_guardian, publisher_a) is True
+    assert GuardianBookCreateView.cv_create_has_access(user_guardian, None, publisher_a) is True
+    assert GuardianBookCreateView.cv_has_access(user_guardian, publisher_a) is False
 
 
 @pytest.mark.django_db
 def test_create_cv_has_access_child_with_parent_obj_without_perm(user_guardian, publisher_a):
-    """Child create, obj=parent instance: False when user has no change perm on that parent."""
+    """The parent helper denies a missing change grant, as does the narrowed own-access hook."""
     from tests.test1.app.views import GuardianBookCreateView
 
     assert GuardianBookCreateView.cv_has_access(user_guardian, publisher_a) is False
+    assert GuardianBookCreateView.cv_create_has_access(user_guardian, None, publisher_a) is False
 
 
 @pytest.mark.django_db
@@ -355,9 +693,9 @@ def test_create_cv_has_access_child_own_child_obj_uses_fk_parent(
     # the correct parent's create grant authorizes — the same answer as passing that parent directly
     user_guardian_object_perm(user_guardian, cv_guardian_publisher, "change", publisher_a)
     user = User.objects.get(pk=user_guardian.pk)
-    assert GuardianBookCreateView.cv_has_access(user, book) is True
+    assert GuardianBookCreateView.cv_has_access(user, book) is False
     assert GuardianBookCreateView.cv_create_has_access(user, None, book) is True
-    assert GuardianBookCreateView.cv_has_access(user, publisher_a) is True
+    assert GuardianBookCreateView.cv_create_has_access(user, None, publisher_a) is True
 
 
 @pytest.mark.django_db
@@ -397,17 +735,19 @@ def test_create_cv_has_access_parent_none_policy_resolves_without_permission(
 
     # control: the strict (default) Guardian Publisher denies the same actor without a grant
     assert GuardianBookCreateView.cv_has_access(user_guardian, publisher_a) is False
+    assert GuardianBookCreateView.cv_create_has_access(user_guardian, None, publisher_a) is False
     assert GuardianBookCreateView.cv_create_has_access(user_guardian, None, book_under_publisher_a) is False
 
     monkeypatch.setattr(cv_guardian_publisher, "ancestor_policy", AncestorPolicy(provider="none"))
 
-    assert GuardianBookCreateView.cv_has_access(user_guardian, publisher_a) is True
+    assert GuardianBookCreateView.cv_has_access(user_guardian, publisher_a) is False
     assert GuardianBookCreateView.cv_create_has_access(user_guardian, None, publisher_a) is True
-    assert GuardianBookCreateView.cv_has_access(user_guardian, book_under_publisher_a) is True
+    assert GuardianBookCreateView.cv_has_access(user_guardian, book_under_publisher_a) is False
     assert GuardianBookCreateView.cv_create_has_access(user_guardian, None, book_under_publisher_a) is True
     assert GuardianBookCreateView.cv_has_access(user_guardian, None) is False
     assert GuardianBookCreateView.cv_create_has_access(user_guardian, None, None) is False
     assert GuardianBookCreateView.cv_has_access(user_guardian, author_douglas_adams) is False
+    assert GuardianBookCreateView.cv_create_has_access(user_guardian, None, author_douglas_adams) is False
 
 
 # ── cv_create_has_access ──────────────────────────────────────────────────────
@@ -438,10 +778,10 @@ def test_cv_create_has_access_returns_false_without_parent_perm(user_guardian, p
     assert GuardianBookCreateView.cv_create_has_access(user_guardian, None, publisher_a) is False
 
 
-# ── GuardianQuerysetMixin.cv_get_context create button ────────────────────────
+# ── Guardian list context uses actual-target shared admission ────────────────
 
 
-def _make_book_list_view(user_guardian, publisher_a):
+def _make_book_list_view(user_guardian, publisher_a, *, guarded=False):
     """Instantiate GuardianBookListView with request and URL kwargs for publisher_a."""
     from unittest.mock import MagicMock
 
@@ -458,6 +798,10 @@ def _make_book_list_view(user_guardian, publisher_a):
     request.resolver_match = resolver_match
 
     view = GuardianBookListView()
+    if guarded:
+        view.setup(request, guardian_publisher_pk=str(publisher_a.pk))
+        assert view._cv_ancestor_guard() is None
+        return view
     view.request = request
     view.args = []
     view.kwargs = {"guardian_publisher_pk": str(publisher_a.pk)}
@@ -466,64 +810,93 @@ def _make_book_list_view(user_guardian, publisher_a):
 
 @pytest.mark.django_db
 def test_cv_get_context_create_with_parent_perm_shows_button(user_guardian, cv_guardian_publisher, publisher_a):
-    """cv_get_context resolves parent and grants access when user has change perm on parent."""
+    """cv_get_context uses the guarded parent and grants access with change permission."""
     user_guardian_object_perm(user_guardian, cv_guardian_publisher, "change", publisher_a)
-    view = _make_book_list_view(user_guardian, publisher_a)
+    user_guardian_object_perm(user_guardian, cv_guardian_publisher, "view", publisher_a)
+    view = _make_book_list_view(user_guardian, publisher_a, guarded=True)
     ctx = view.cv_get_context(key="create", obj=None, user=user_guardian)
     assert ctx["cv_access"] is True
 
 
 @pytest.mark.django_db
-def test_cv_get_context_create_without_parent_perm_hides_button(user_guardian, publisher_a):
-    """cv_get_context resolves parent and denies access when user lacks change perm on parent."""
-    view = _make_book_list_view(user_guardian, publisher_a)
+def test_cv_get_context_create_without_parent_perm_hides_button(user_guardian, cv_guardian_publisher, publisher_a):
+    """The list's parent view grant does not grant the create control's change permission."""
+    user_guardian_object_perm(user_guardian, cv_guardian_publisher, "view", publisher_a)
+    view = _make_book_list_view(user_guardian, publisher_a, guarded=True)
     ctx = view.cv_get_context(key="create", obj=None, user=user_guardian)
     assert ctx["cv_access"] is False
 
 
 @pytest.mark.django_db
-def test_cv_get_context_non_create_key_not_affected(user_guardian, cv_guardian_publisher, publisher_a):
-    """cv_get_context override does not interfere with non-create keys (obj=None case)."""
+def test_cv_get_context_list_uses_own_access_with_none_object(
+    user_guardian, cv_guardian_publisher, publisher_a, monkeypatch
+):
+    """The shared check gates the list's parent before asking own access with no object."""
     user_guardian_object_perm(user_guardian, cv_guardian_publisher, "view", publisher_a)
-    view = _make_book_list_view(user_guardian, publisher_a)
-    # "list" is a context action with obj=None — override must not fire for non-create keys
+    from unittest.mock import Mock
+
+    from tests.test1.app.views import GuardianBookListView
+
+    view = _make_book_list_view(user_guardian, publisher_a, guarded=True)
+    own = Mock(wraps=GuardianBookListView.cv_has_access)
+    monkeypatch.setattr(GuardianBookListView, "cv_has_access", own)
+    # A list target has no own object.
     ctx = view.cv_get_context(key="list", obj=None, user=user_guardian)
-    # cv_access is determined by normal cv_has_access, not our override
-    # GuardianListView has list access for this user so result should be True
+    # Guard state supplies the authorized parent; the list keeps its own permission step.
     assert ctx["cv_access"] is True
+    own.assert_called_once_with(user_guardian, None)
 
 
 @pytest.mark.django_db
-def test_cv_get_context_respects_cv_create_has_access_override(user_guardian, publisher_a):
-    """An override of cv_create_has_access on the create view class is called by cv_get_context."""
+def test_cv_get_context_respects_cv_create_has_access_override(
+    user_guardian, cv_guardian_publisher, publisher_a, monkeypatch
+):
+    """An override can deny after the parent gate, but cannot replace that gate."""
+    from unittest.mock import Mock
+
+    from django.contrib.auth.models import User
+
     from tests.test1.app.views import GuardianBookCreateView
 
-    original = GuardianBookCreateView.cv_create_has_access
+    access = Mock(return_value=True)
+    monkeypatch.setattr(GuardianBookCreateView, "cv_create_has_access", access)
+    user_guardian_object_perm(user_guardian, cv_guardian_publisher, "view", publisher_a)
+    view = _make_book_list_view(user_guardian, publisher_a, guarded=True)
+    assert view.cv_get_context(key="create", obj=None, user=user_guardian)["cv_access"] is False
+    access.assert_not_called()
 
-    @classmethod
-    def always_true(cls, user, rendering_view, parent_obj):
-        return True
-
-    GuardianBookCreateView.cv_create_has_access = always_true
-    try:
-        view = _make_book_list_view(user_guardian, publisher_a)
-        # user has no perm on publisher_a, but override returns True
-        ctx = view.cv_get_context(key="create", obj=None, user=user_guardian)
-        assert ctx["cv_access"] is True
-    finally:
-        GuardianBookCreateView.cv_create_has_access = original
+    user_guardian_object_perm(user_guardian, cv_guardian_publisher, "change", publisher_a)
+    fresh = User.objects.get(pk=user_guardian.pk)
+    view = _make_book_list_view(fresh, publisher_a, guarded=True)
+    parent = view.cv_get_parent_object()
+    for allowed in (True, False):
+        access.reset_mock()
+        access.return_value = allowed
+        assert view.cv_get_context(key="create", obj=None, user=fresh)["cv_access"] is allowed
+        access.assert_called_once_with(fresh, view, parent)
+        assert access.call_args.args[1] is view and access.call_args.args[2] is parent
 
 
 # ── ParentContextButton targeting an object-gated parent view ─────────────────
 
 
 @pytest.mark.django_db
-def test_parent_detail_button_visible_with_parent_view_perm(user_guardian, cv_guardian_publisher, publisher_a):
+def test_parent_detail_button_visible_with_parent_view_perm(
+    user_guardian, cv_guardian_publisher, publisher_a, monkeypatch
+):
     """A ParentContextButton → parent detail is visible when the user can view the parent object."""
     user_guardian_object_perm(user_guardian, cv_guardian_publisher, "view", publisher_a)
-    view = _make_book_list_view(user_guardian, publisher_a)
+    from unittest.mock import Mock
+
+    from tests.test1.app.views import GuardianPublisherDetailView
+
+    view = _make_book_list_view(user_guardian, publisher_a, guarded=True)
+    own = Mock(wraps=GuardianPublisherDetailView.cv_has_access)
+    monkeypatch.setattr(GuardianPublisherDetailView, "cv_has_access", own)
     ctx = view.cv_get_context(key="publisher_detail", obj=None, user=user_guardian)
     assert ctx["cv_access"] is True
+    own.assert_called_once_with(user_guardian, view._cv_ancestor_state.parent)
+    assert own.call_args.args[1] is view._cv_ancestor_state.parent
 
 
 @pytest.mark.django_db
@@ -609,7 +982,8 @@ def test_sibling_classes_render_custom_label_like_parent(user_guardian, publishe
 def test_create_button_matches_create_with_parent_perm(user_guardian, cv_guardian_publisher, publisher_a):
     """create_button (key != key_target) matches built-in create when parent perm is granted."""
     user_guardian_object_perm(user_guardian, cv_guardian_publisher, "change", publisher_a)
-    view = _make_book_list_view(user_guardian, publisher_a)
+    user_guardian_object_perm(user_guardian, cv_guardian_publisher, "view", publisher_a)
+    view = _make_book_list_view(user_guardian, publisher_a, guarded=True)
     create = view.cv_get_context(key="create", obj=None, user=user_guardian)
     button = view.cv_get_context(key="create_button", obj=None, user=user_guardian)
     assert create["cv_access"] is True
@@ -618,9 +992,10 @@ def test_create_button_matches_create_with_parent_perm(user_guardian, cv_guardia
 
 
 @pytest.mark.django_db
-def test_create_button_matches_create_without_parent_perm(user_guardian, publisher_a):
+def test_create_button_matches_create_without_parent_perm(user_guardian, cv_guardian_publisher, publisher_a):
     """create_button is hidden, exactly like built-in create, without parent perm."""
-    view = _make_book_list_view(user_guardian, publisher_a)
+    user_guardian_object_perm(user_guardian, cv_guardian_publisher, "view", publisher_a)
+    view = _make_book_list_view(user_guardian, publisher_a, guarded=True)
     create = view.cv_get_context(key="create", obj=None, user=user_guardian)
     button = view.cv_get_context(key="create_button", obj=None, user=user_guardian)
     assert create["cv_access"] is False
@@ -654,8 +1029,8 @@ def test_create_button_unresolvable_parent_denied(user_guardian):
 
 
 @pytest.mark.django_db
-def test_top_level_create_unchanged_by_key_target_fix(user_guardian, cv_guardian_author):
-    """Top-level (no-parent) create access is unaffected — the override's has_parent guard skips it."""
+def test_top_level_create_uses_model_add_permission(user_guardian, cv_guardian_author):
+    """Top-level create uses its model add permission through inherited context rendering."""
     from unittest.mock import MagicMock
 
     from django.contrib.auth.models import User

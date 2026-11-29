@@ -74,6 +74,13 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.45: Theme-registered JS namespace and tooltip placements (#398) (INSERTED)** (completed 2026-11-21)
 - [x] **Phase 06.46: Bulk toolbar: show only actions the viewer can enter (#399) (INSERTED)** - approved D-01–D-06 handover; destination entry gates govern toolbar visibility before the freeze. (completed 2026-11-22)
 - [x] **Phase 06.47: Semantic variants for bulk toolbar buttons (#400) (INSERTED)** (completed 2026-11-21)
+- [x] **Phase 06.48: Link access check as a private function; narrow obj in cv_has_access and cv_action_enabled (#407)** (completed 2026-11-23)
+- [x] **Phase 06.49: Reuse Guardian object grants across navigation checks (#385) (INSERTED)** (completed 2026-11-24)
+- [x] **Phase 06.50: Move remaining link consumers to the shared link check - stage 3a (#412) (INSERTED)** (completed 2026-11-25)
+- [x] **Phase 06.51: Remove retained Guardian link exceptions - stage 3b (#413) (INSERTED)** (completed 2026-11-25)
+- [x] **Phase 06.52: Publish check_link_access as the documented way to decide a link - stage 3c (#414) (INSERTED)** (completed 2026-11-26)
+- [x] **Phase 06.53: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) (INSERTED)** (completed 2026-11-29)
+- [ ] **Phase 06.54: Make generated breadcrumb links respect target access - stage 4 (#419) (INSERTED)** - approved issue handover; implementation starts on main after stages 1–3 and #418 land; not planned yet.
 - [ ] **Phase 7: Theme-surface stability policy** - plan 4: `stability.md` freezes the theme surface; a guard test checks it in both directions
 
 ## Backlog decisions
@@ -2379,6 +2386,214 @@ Plans:
 **Wave 3** *(blocked on Wave 2 completion)*
 - [x] 06.47-03-PLAN.md
 
+### Phase 06.48: Link access check as a private function; narrow obj in cv_has_access and cv_action_enabled (#407) (INSERTED)
+
+**Goal:** Decide link and button visibility through one private link check (parent gates, own permission, state) and fix the meaning of `obj` in `cv_has_access` and `cv_action_enabled` before both hooks are frozen for 1.0.
+**Source:** [Issue #407](https://github.com/jacob-consulting/django-crud-views/issues/407), stage 1 of the approved concept `superpowers/specs/2026-11-23-link-access-check-design.md` at commit `dbf1e6c4`: settled decisions in section 12.1 (D-01–D-24), stage scope in 12.2, open planner questions in 12.5, reviewer brief in 13, amended for stage 1 by section 12.6 (D-25–D-36, decided 2026-11-23 on branch `gsd/phase-06.48`). The concept document applies where it differs from the issue.
+**Requirements**: None assigned; use the issue acceptance criteria.
+**Depends on:** Phase 6
+**Ordering:** Explicitly assigned 06.48 by the maintainer; before the 1.0 freeze of both hooks. Stage 2 (#385, shared Guardian checker) and stages 3 to 5 are out of scope.
+**Plans:** 9/9 plans complete
+
+Plans:
+**Wave 1**
+- [x] 06.48-01-PLAN.md — Baseline on the unchanged tree: characterization matrix of every affected control, cost record
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 06.48-02-PLAN.md — Tracer: the private link check, the per-target seam, navbar child item and nested Guardian list-page create
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [x] 06.48-03-PLAN.md — Unit tests of the check: signature, ancestor list, order, actor rule, action object, nested Guardian create
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [x] 06.48-04-PLAN.md — Child context button and card child action through the check; child-link adapter removed; private surface recorded
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [x] 06.48-05-PLAN.md — Context buttons and actions by view key: narrowed arguments; only a nested Guardian create takes the check (D-31)
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [x] 06.48-06-PLAN.md — Parent button, sibling button, non-child card action, permission filter: same rule; same state object for link and request
+
+**Wave 7** *(blocked on Wave 6 completion)*
+- [x] 06.48-07-PLAN.md — `cv_has_access` on a nested Guardian create fails closed; D-25 test rewrites; no call site passes a parent
+
+**Wave 8** *(blocked on Wave 7 completion)*
+- [x] 06.48-08-PLAN.md — Breaking entry, migration note, five reference pages, doc pins
+
+**Wave 9** *(blocked on Wave 8 completion)*
+- [x] 06.48-09-PLAN.md — Navbar and FAQ passages, reference pins, before-and-after costs, private surface, phase gate
+
+**Cross-cutting constraints:** <!-- gsd:generated -->
+- Every cell of the characterization matrix, every gate event of tests/test1/test_ancestor_costs.py and every query total of tests/test1/test_navbar_costs.py is unchanged; the golden files are byte-identical.
+
+### Phase 06.49: Reuse Guardian object grants across navigation checks (#385) (INSERTED)
+
+**Goal:** Reuse loaded Guardian object grants across checks for the same user and object, while each destination still evaluates its own permission and action-state rules.
+**Source:** [Issue #385](https://github.com/jacob-consulting/django-crud-views/issues/385), stage 2 of the approved concept `superpowers/specs/2026-11-23-link-access-check-design.md` at commit `4b65990f`: settled decisions in section 12.1, stage scope in 12.3, and post-stage-1 amendments in 12.7 (F-01–F-08, D-37 and D-38). Issue snapshot: `06.49-ISSUE-385.md`. The concept applies where it differs from the issue; settled decisions are not reopened.
+**Requirements**: None assigned; use the approved issue handover and concept acceptance constraints.
+**Depends on:** Phase 06.48
+**Ordering:** Assigned 06.49 after shipped stage 1 (#407, PR #409), before Phase 7. Stage 2 is conceptually independent of stage 1; this dependency records execution order. The maintainer's 2026-11-24 decision supersedes the earlier post-1.0 deferral.
+**Scope:** One small helper in `crud_views_guardian` keeps an `ObjectPermissionChecker` on the user object and replaces the four construction sites and view-local ancestor checker. Share grants only, never access decisions. D-37 permits repeated checks in one request to reuse its loaded grants; grant changes take effect on the next request, including the documented workflow-refusal reload exception. Document the lifetime of a user object retained beyond a request.
+**Acceptance:** Preserve actor-specific access decisions except D-37, destination-specific permission/state checks, request isolation, and access-trace output. Carry F-01–F-08 into planning, including the anonymous-user test, checker-lifetime tests, affected query pins and documentation. D-38 requires a pinned before/after cost for a Guardian list page with row actions. No Breaking entry is expected; report any discovered need before proceeding.
+**Out of scope:** Django or cross-request caches, cached decisions, `prefetch_perms`, link-check redesign, and stages 3–5/top-level navigation.
+**Plans:** 5/5 plans complete
+
+Plans:
+**Wave 1**
+- [x] 06.49-01-PLAN.md
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 06.49-02-PLAN.md
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [x] 06.49-03-PLAN.md
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [x] 06.49-04-PLAN.md
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [x] 06.49-05-PLAN.md
+
+### Phase 06.50: Move remaining link consumers to the shared link check - stage 3a (#412) (INSERTED)
+
+**Goal:** Route every in-scope link consumer through the shared private check, with permission before state and known ancestors aligned to the actual target, while preserving the Guardian exceptions reserved for stage 3b.
+**Source:** [Issue #412](https://github.com/jacob-consulting/django-crud-views/issues/412), stage 3a of `superpowers/specs/2026-11-23-link-access-check-design.md`: section 12.8 at commit `ba1465c8d9361ca08d6d97c9a4ddb47fa83082c9`, settled decisions D-39–D-44, D-52 and D-55. Full issue snapshot: `06.50-ISSUE-412.md`.
+**Requirements**: None assigned; use the approved issue acceptance criteria and stage-3a concept decisions.
+**Depends on:** Phase 06.49
+**Ordering:** Assigned 06.50 after stage 2 (#385), before Phase 7 and the 1.0.0 freeze. Stage 3a (#412), stage 3b (#413) and stage 3c (#414) run in that order and together supersede #411. Code baseline: `feature/link-access-check-design` at `e444bbfc`; the implementation PR targets that branch. D-39 closes the stage issues when that branch merges to `main`.
+**Scope:** Context, parent, sibling and child buttons; actions by view key; card own/child actions; navbar owner/child items; the permission-only `cv_context_has_permission` filter; core Cancel; and the bulk toolbar. Add one private ancestor-alignment helper, remove `_page_action_object` and the migrated second branches, and retain the ancestor seam and state adapters needed by stage 3b. Pass a rendering view only when it belongs to the target's own ViewSet. Cancel alone resolves its immediate parent through the existing hook; other consumers use known guard state and the child link's own row/object without fetching ancestors.
+**Acceptance:** Carry all nine issue criteria into planning: permission-before-state at each migrated site, permission-only filter behavior, two- and three-level parent gates, correctly aligned cross-ViewSet ancestors, missing-guard-state and Cancel-hook behavior, same-ViewSet rendering arguments, the enumerated eight behavior changes and retained Guardian exceptions, and unchanged request-gate/ancestor/access-trace expectations. Pin before/after gate calls and permission queries separately, explain every changed stage-1 matrix/golden cell, and list remaining production `cv_has_access`/`cv_action_enabled` calls with reasons. Publish one `### Breaking` entry, matching `docs/migrating-1.0.md` guidance and affected reference updates.
+**Out of scope:** Stage-3b Guardian exception removal, stage-3c public API/documentation, request-gate responses/trace, breadcrumb/site menu, prefetch or cache changes, table link columns, DataPanel/DataView and other off-page components. New exceptions, skipped gates, ancestor fetches or request-response changes require a maintainer decision.
+**Plans:** 9/9 plans complete; independent review resolved and verification passed (34/34 must-haves, nine acceptance criteria)
+
+Plans:
+**Wave 1**
+- [x] 06.50-01-PLAN.md
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 06.50-02-PLAN.md
+- [x] 06.50-03-PLAN.md
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [x] 06.50-04-PLAN.md
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [x] 06.50-05-PLAN.md
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [x] 06.50-06-PLAN.md
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [x] 06.50-09-PLAN.md
+
+**Wave 7** *(blocked on Wave 6 completion)*
+- [x] 06.50-07-PLAN.md
+
+**Wave 8** *(blocked on Wave 7 completion)*
+- [x] 06.50-08-PLAN.md
+
+### Phase 06.51: Remove retained Guardian link exceptions - stage 3b (#413) (INSERTED)
+
+**Goal:** Remove the retained Guardian link exceptions so nested links and Cancel honor the declared parent and known higher-ancestor gates, while preserving request authorization and the documented parent-only limitation.
+**Source:** [Issue #413](https://github.com/jacob-consulting/django-crud-views/issues/413), stage 3b of `superpowers/specs/2026-11-23-link-access-check-design.md`: section 12.8 at commit `55dce6f6`, settled decisions D-45–D-52, with D-39–D-44 and D-55 carried forward from stage 3a. Full issue snapshot: `06.51-ISSUE-413.md`. The concept applies where it differs from the issue; settled decisions are not reopened.
+**Requirements**: None assigned; use the approved issue acceptance criteria and concept constraints.
+**Depends on:** Phase 06.50
+**Ordering:** Assigned 06.51 after completed stage 3a (#412), before stage 3c (#414), Phase 7 and the 1.0.0 freeze. Code baseline: `feature/link-access-check-design` at `350adaae`; the implementation PR targets that branch. Stage 3a landed there as direct commits. D-39 closes the stage issues when that branch merges to `main`.
+**Scope:** Show nested Guardian create links wherever the route's parent is known and all gates pass; require a signed-in, active actor for every nested Guardian link before the create hook; enforce declared parent gates for queryset-only compositions; remove the key-based button rewrite; and move nested Guardian Cancel to the shared check with known higher ancestors. Preserve the parent-only non-create Cancel branch without `cv_has_access`, add its higher-ancestor gates, and document the ordinary-link child-permission limitation. Bulk return redirects follow the changed Cancel eligibility without changing origin/fallback/success priority.
+**Commit constraints:** D-45 and D-50 land together; D-46 lands with or before D-45; D-49 lands with or before the D-48 Cancel move; state adapters are removed only after Cancel's last caller moves. Keep D-40 rendering-view identity, D-41 ancestor alignment and D-42 Cancel parent-hook behavior.
+**Acceptance:** Carry all eight issue criteria into planning, including real-page and unchanged-request pairs, actor and override cases, colliding button keys, three-level nesting, Cancel actor/argument/configuration behavior, and direct nested-create `cv_has_access` denial. Explain every changed matrix cell by decision, preserve the original stage-3a cost receipt, list rewritten tests and removed/kept helpers with reasons, and update query-count pins. Extend the existing `Link access hooks` Breaking entry together with `docs/migrating-1.0.md` and `docs/reference/guardian.md`; remove descriptions of exceptions this stage ends.
+**Out of scope:** Request gates, authorization responses and traces; Guardian list filtering; top-level Guardian link rules; the stage-3c public function; and stage 3a's other exclusions. No new exception or request-response change without a maintainer decision. Planner discretion is limited to commit order within the constraints, placement of actor/composition checks, test selection and query-count pins.
+**Plans:** 7/7 plans complete; independent verification passed (28/28 must-haves, all eight acceptance criteria)
+
+Plans:
+**Wave 1**
+- [x] 06.51-01-PLAN.md
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 06.51-02-PLAN.md
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [x] 06.51-03-PLAN.md
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [x] 06.51-04-PLAN.md
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [x] 06.51-05-PLAN.md
+- [x] 06.51-06-PLAN.md
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [x] 06.51-07-PLAN.md
+
+### Phase 06.52: Publish check_link_access as the documented way to decide a link - stage 3c (#414) (INSERTED)
+
+**Goal:** Publish a stable, documented `check_link_access` function that validates direct caller inputs and delegates to the existing private link check, without changing package rendering or request behavior.
+**Source:** [Issue #414](https://github.com/jacob-consulting/django-crud-views/issues/414), stage 3c of `superpowers/specs/2026-11-23-link-access-check-design.md`: section 12.8 at commit `55dce6f6`, settled decisions D-53 and D-54, with D-01–D-52 and D-55 carried forward subject to the concept's amendments. Full issue snapshot: `06.52-ISSUE-414.md`. The concept applies where it differs from the issue; settled decisions are not reopened.
+**Requirements**: None assigned; use the approved issue acceptance criteria and concept constraints.
+**Depends on:** Phase 06.51
+**Ordering:** Assigned 06.52 after completed stage 3b (#413), before Phase 7 and the 1.0.0 freeze. Code baseline: `feature/link-access-check-design` at `1d538046`, including stage 3a's direct commits and merged stage 3b PR #415. The implementation PR targets that branch. Stages 3a, 3b and 3c together supersede #411; D-39 closes the stage issues when the feature branch merges to `main`.
+**Scope:** Expose a standalone function taking the target view class, user, own object and known ancestors, nearest first and aligned with the target's declared ancestry. Return allowed, denied by permission or denied by state. Pass no rendering view (`None` to `cv_create_has_access`); retain the private permission-only function and existing package consumers. Validate all inputs before any decision and raise `ImproperlyConfigured` with a function-name prefix for all six D-54 mismatch cases. Count every ancestor slot, including `None`; allow short lists and unknown higher levels without shifting them. Accept concrete-model-compatible proxy, multi-table and polymorphic instances, and Resource instances for Resource targets.
+**Documentation:** Document the import path, three results, gate order, state-hook inputs, exceptions and three executable examples. Explain missing-immediate-parent denial, unchecked unknown higher ancestors, no object loading or membership/request authorization, the absence of a public ancestor accessor, Guardian actor rules, rendering-view differences and the D-51 parent-only limitation. Add the stable API inventory entry, update stage 3b migration pointers and their tests, and remove stale claims that no public checker exists. Record the change under `### Added` in the changelog.
+**Acceptance:** Carry all nine issue criteria into planning: direct-input results for core and Guardian targets; all six validation failures including holes and trailing `None`; accepted proxy/multi-table/polymorphic/Resource instances; no target or ancestor model-table queries for the specified cases; nested Guardian create actor/parent admission before the hook, with `None` rendering view; corrected documentation and stability inventory; three runnable examples; strict MkDocs; and unchanged golden files, matrix cells and pinned query counts from stage 3b.
+**Out of scope:** Changes to rendered links, request authorization or the private function; a rendering-view argument, resolved-ancestor accessor, full-hierarchy flag, permission-only public function or new exception class; automatic adoption by table columns, DataPanel/DataView or other off-page components; breadcrumbs and site menus. CONTEXT.md P52-01–P52-08 settle the selected module, argument convention, regular enum and false-denial boolean behavior, missing-ViewSet error and unsaved-own-object acceptance. Remaining discretion is bounded to enum values, annotations, validation organization, precise prefixed wording, tests and reference placement.
+**Plans:** 3/3 plans complete
+
+Plans:
+**Wave 1** *(complete)*
+- [x] 06.52-01-PLAN.md — Public enum/wrapper tracer and complete caller validation (wave 1)
+
+**Wave 2** *(complete)*
+- [x] 06.52-02-PLAN.md — Direct core/Guardian outcomes, aligned ancestry and no-domain-loading guarantees (wave 2)
+
+**Wave 3** *(complete)*
+- [x] 06.52-03-PLAN.md — Stable reference, executable examples, migration pointers, additive release note and final combined gates (wave 3)
+
+### Phase 06.53: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) (INSERTED)
+
+**Goal:** Make Guardian create links check the supplied parent row consistently across compatible concrete/proxy representations, and make the public link checker reject classes that are not registered destinations.
+**Source:** [Issue #418](https://github.com/jacob-consulting/django-crud-views/issues/418), with settled maintainer decisions and all six acceptance criteria preserved in `06.53-ISSUE-418.md`.
+**Requirements**: None assigned; use the approved issue acceptance criteria.
+**Depends on:** Phase 06.52
+**Ordering:** Follows stage 3b (#413, Phase 06.51) and stage 3c (#414, Phase 06.52). Target the fix PR at `feature/link-access-check-design`, reviewed at `8abd1e8b`, and land both fixes before that branch merges into `main`. Complete before Phase 7 freezes the public surface. The next story on `main` is stage 4, permission-aware breadcrumbs.
+**Scope:** In the default Guardian `cv_create_has_access` parent resolver, give a supplied concrete-model-compatible parent priority, including concrete and compatible proxy instances. Retain the single-FK child fallback only when the input fits solely as a child, and apply the same compatibility check to the resolved parent. When a Folder fits both roles, check that Folder; callers who mean its containing folder pass `folder.parent`. Keep explicit many-to-many parents valid and retain denial for ambiguous many-to-many children, missing parents and unrelated objects. At the public entry point, require exact class identity in `viewset.get_all_views().values()` after class/missing-ViewSet validation and before delegation; inherited attributes or `_registered_key` fallback do not establish membership.
+**Preservation:** Keep actor, ancestor, permission and state order, rendering-view arguments, provider/content-type behavior and same-row substitution with the request-resolved instance. Already supplied parents require zero ancestor-row lookups. Keep package renderers' private path, URL routing and request authorization unchanged; project hooks may still deny after the declared gates pass.
+**Documentation:** Update the Guardian and public link-access references, put the overlap example and `folder.parent` migration advice beside the existing pre-1.0 link-hook guidance, and record both corrections in the unreleased changelog. Any new Breaking entry must also update `docs/migrating-1.0.md`.
+**Acceptance:** Carry all six issue criteria into planning: real stock Guardian concrete/proxy parent parity with provider `none` through both public function and default hook; uncached self-referential parent identity and zero Folder SELECTs, including an override delegating to `super()`; single-FK fallback and existing parent/denial cases; registered base/subclass/custom-key acceptance, unregistered inherited subclass rejection before permission/state hooks, and preserved list-to-card alias; reference/migration/changelog updates; affected public-link, Guardian parent/create and consumer tests followed by the full suite with multiple pytest workers, preserving request-authorization and query-count regressions.
+**Out of scope:** The separate receipt line-ending test and stage 4 breadcrumbs. Product and compatibility decisions are settled in the issue.
+**Plans:** 3/3 plans complete
+
+Plans:
+**Wave 1**
+- [x] 06.53-01-PLAN.md — Guardian supplied-parent normalization, cold self-FK identity and preserved fallback/denials (wave 1)
+- [x] 06.53-02-PLAN.md — Exact registered public target identity, accepted subclasses/custom keys and card alias (wave 1)
+
+**Wave 2** *(execution and independent verification complete)*
+- [x] 06.53-03-PLAN.md — Reference/migration/changelog corrections and final affected, authorization/cost and full multicore gates (wave 2)
+
+### Phase 06.54: Make generated breadcrumb links respect target access - stage 4 (#419) (INSERTED)
+
+**Goal:** Make generated breadcrumb destinations respect their target's permission and state checks, retaining denied labels as plain text and reusing request-resolved ancestors without extra ancestor-row reads.
+**Source:** [Issue #419](https://github.com/jacob-consulting/django-crud-views/issues/419), stage 4 of `superpowers/specs/2026-11-23-link-access-check-design.md`; the six fixed decisions and all five acceptance criteria are preserved in `06.54-ISSUE-419.md`.
+**Requirements**: None assigned; use the approved issue acceptance criteria.
+**Depends on:** Phase 06.53
+**Ordering:** Start implementation on `main` after stages 1–3 and the #418 fixes have landed there. Completion of Phase 06.53 on the feature branch alone does not satisfy this prerequisite. Complete before Phase 7 freezes the theme surface.
+**Scope:** Check generated container and object destinations independently in the breadcrumb builder at the current ViewSet and each ancestor, resolving the exact registered target while preserving list/card routing and `cv_breadcrumb_key_object`. Permission or state denial produces a title-only `BreadcrumbItem` with `url_name=None` and resolved `url=None`; allowed items retain late URL resolution. Pass project prefixes through unchanged. Skip the active item's check and preserve its existing URL data; the stock template still renders only that final item with `aria-current="page"`.
+**Checks and ancestor reuse:** Use the navbar's private full check with the request user, the target's own object or `None` for a collection, and that target's ancestors nearest first. Pass the real rendering view only for a target on its own ViewSet. Preserve gate order, Guardian grant reuse and error propagation. Reuse guard-resolved ancestors for both labels and checks. Without guard state, retain one parent-scoped lookup per required ancestor label and feed those same instances to the checker; preserve mismatched-chain 404s and per-view breadcrumb memoization. Add no ancestor lookup solely for checking and no decision cache.
+**Documentation:** Update the breadcrumb, link-access and Guardian references, the documentation test that excludes breadcrumbs, and the unreleased changelog. Any new Breaking entry must also update `docs/migrating-1.0.md`.
+**Acceptance:** Carry all five issue criteria into planning: a real Library edit request with allowed Home/Books neighbors, denied Book detail rendered as text and only Edit active, plus permission denial before the state hook; absent denied URLs in both built and resolved items, preserved prefixes/active self URLs/missing targets/custom object keys/card-only containers; nested object and collection target inputs with higher-ancestor Guardian denial; zero extra ancestor-row reads on a guarded Publisher → Book → BookNote detail request, separately measured from permission/hook costs, with direct-builder scoped reads, mismatched-chain 404 and memoized repeat preserved; updated references/changelog and focused regressions followed by the full suite with multiple pytest workers.
+**Out of scope:** Stage 5 site menus, request authorization, new public APIs and cross-request caching. Private helper layout and fixture setup remain planning decisions; direct-builder tests supply the intended request user explicitly.
+**Plans:** 3 plans in 3 sequential waves; converged after 2 external review cycles, with no unresolved HIGH or actionable non-HIGH findings. Implementation awaits verified main integration.
+
+Plans:
+**Wave 1**
+- [ ] 06.54-01-PLAN.md — Generated destination checks and ancestor reuse in the breadcrumb builder
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 06.54-02-PLAN.md — Library, Guardian, identity and query-cost acceptance regressions
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 06.54-03-PLAN.md — Breadcrumb/link-access references, migration and complete-source validation
+
 ### Phase 7: Theme-surface stability policy
 
 **Goal**: Theme authors can see exactly which names they may rely on at 1.0.0, and a test stops any public theme name
@@ -2389,6 +2604,9 @@ Phase 06.42 must also settle before this freeze; include the theme data-prefix r
 Phase 06.44 must also settle before this freeze; include the six CSS tokens with Bootstrap fallback behavior from #394.
 Phase 06.45 must also settle before this freeze; include the namespace and tooltip-placement registrations and browser configuration contract from #398.
 Phase 06.47 must also settle before this freeze; inventory the four bulk variant keys, bulk mode-key support and dedicated bulk button leaf from #400.
+Stage 3b (Phase 06.51, #413) and stage 3c (Phase 06.52, #414) must settle in that order before this freeze; carry their final Guardian link, Cancel and public link-check contracts into the stability review.
+Phase 06.53 (#418) must also settle before this freeze; include the corrected Guardian supplied-parent precedence and exact registered-target requirement in the public link-check contract.
+Phase 06.54 (#419) must also settle before this freeze; include generated breadcrumb target-access checks, denied title-only items and preserved project-prefix/active-item behavior.
 **Depends on**: Phase 6.10, Phase 4 and Phase 5 (and so, transitively, Phases 6.9, 6.8, 6.7, 6.6, 6.5, 6.4, 6.3, 6.2, 6.1, 6, 1 and 2). It merges last, before the 1.0.0
 bump. If Phases 4/5 are dropped, it depends on Phase 6.10 only and documents the surface as it is. Include the cancel
 tag key, `Button(tag=...)` and form-leaf `cv_tag` contract introduced by #275, plus the settled request,
@@ -2520,4 +2738,11 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.45. Theme-registered JS namespace and tooltip placements (#398) | 2/2 | Complete | 2026-11-21 |
 | 06.46. Bulk toolbar destination entry gates (#399) | 2/2 | Complete | 2026-11-22 |
 | 06.47. Semantic variants for bulk toolbar buttons (#400) | 3/3 | Complete | 2026-11-21 |
+| 06.48. Private link access and narrowed hook objects (#407) | 9/9 | Complete | 2026-11-23 |
+| 06.49. Reuse Guardian object grants across navigation checks (#385) | 5/5 | Complete | 2026-11-24 |
+| 06.50. Move remaining link consumers to the shared link check - stage 3a (#412) | 9/9 | Complete | 2026-11-25 |
+| 06.51. Remove retained Guardian link exceptions - stage 3b (#413) | 7/7 | Complete | 2026-11-25 |
+| 06.52. Publish check_link_access as the documented way to decide a link - stage 3c (#414) | 3/3 | Complete | 2026-11-26 |
+| 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 3/3 | Complete | 2026-11-29 |
+| 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 0/3 | Planned | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

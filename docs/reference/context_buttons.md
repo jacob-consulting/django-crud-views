@@ -1,7 +1,7 @@
 # Context Buttons
 
 [ViewSet Navigation](navbar.md) provides opt-in section navigation alongside these buttons. Context buttons remain
-supported and unchanged; applications may keep both or omit redundant actions explicitly.
+supported; applications may keep both or omit redundant actions explicitly.
 
 Context buttons are the action buttons rendered in the header area of a view — controlled by
 the `cv_context_actions` attribute on each view class. They provide navigation between views
@@ -56,7 +56,24 @@ ContextButton(
 | `variant`             | `str \| None` | `None`   | Semantic variant; `None` uses the target view's `cv_action_variant`, see [Buttons](buttons.md#variants) |
 | `label_mode`          | `str \| None` | `None`   | `"label"`, `"icon"` or `"both"` in the context toolbar; `None` follows the maps, the target view and the project floor, see [Context label-mode resolution](action_menus.md#context-label-mode-resolution) |
 
-Access is checked via the target view's `cv_has_access(user, obj)`.
+The shared private link check runs the target's parent gates, own permission, then state. It uses the immediate
+parent and known higher ancestors aligned to the target's declared ancestry; unknown levels stay `None` and
+are not fetched. `cv_has_access(user, obj)` receives the target's own object for an object target and `None`
+otherwise. `cv_action_enabled` receives that own object, the immediate parent for a nested list/create, or
+`None` for a top-level list/create. Permission denial skips state: the denied context's
+`cv_action_enabled=True` means **not evaluated**. Missing guard state makes a nested target unavailable.
+
+A nested Guardian create uses `cv_create_has_access` with the URL parent. Its `rendering_view` is the real
+rendering view only when `rendering_view.cv_viewset is target.cv_viewset`, and `None` otherwise. At every consumer,
+nested Guardian actor admission and declared immediate and known higher parent gates run before the create
+hook; a true override cannot bypass denial. The default hook deliberately repeats its bounded immediate-parent
+check. Every button follows its actual target, including parent/sibling buttons with a colliding `create` key.
+Custom `ContextButton.get_context` output is no longer corrected by key, including `key_target="create"`;
+move custom create permission logic to the target's `cv_create_has_access`. Use
+[check_link_access](link_access.md) for a complete direct link decision with supplied ancestors, or standard
+buttons for the page's known ancestor/state checks. A direct create-hook call remains a bounded permission
+check of the actor and immediate parent; it does not discover higher ancestors or evaluate state.
+See the [hook and custom-button migration](../migrating-1.0.md#link-access-hooks).
 
 `label_mode` is the button's mode in the context toolbar of every view of the ViewSet, so a text-only button type
 does not need its key in a map on every ViewSet. A view's own `cv_context_actions_label_mode` (the plural per-key dict
@@ -156,6 +173,16 @@ from crud_views.lib.view import ParentContextButton
 ParentContextButton(key="parent", key_target="list")
 ```
 
+The target's `cv_has_access` receives its own object for an object target and `None` otherwise.
+`cv_action_enabled` receives the request's action object: the target's own object, its immediate parent for
+a nested list/create, or `None` for a top-level list/create. Parent objects come from guard state, not
+`cv_get_parent_object()`. Move parent annotations or scope to the parent ViewSet's `get_queryset()` so the
+ancestor guard resolves the intended object. Known target ancestors are checked before own permission;
+state runs only after permission passes. A nested Guardian create uses its parent-aware create hook after
+actor admission and declared parent gates. Its rendering view is `None` across ViewSets. A button whose key
+is `create` follows its actual parent target; the page's own create no longer rewrites its result.
+See [Guardian create controls](guardian.md#create-button-visibility-for-child-viewsets).
+
 ## ChildContextButton
 
 Links down to a child viewset — for example, a "Books" button on an author detail page that
@@ -183,10 +210,11 @@ ChildContextButton(
 The button requires `context.object` to build the child URL (the current object becomes the
 parent PK in the child's URL). It returns an empty context when there is no object.
 
-Both `ChildContextButton` and child `CardAction` use the destination's child-link hook once. For plain nested
-targets it first calls `cv_has_access(user, parent_obj)`, including custom overrides, with the supplied URL
-parent. Own-access denial stops there. Otherwise it checks that exact immediate parent with the destination
-operation's **nearest** permission key, using the existing [ancestor policy](nested.md#ancestor-authorization).
+Both `ChildContextButton` and child `CardAction` use the package's link check once. For plain nested targets,
+it first checks the supplied URL parent with the destination operation's **nearest** permission key, using
+the existing [ancestor policy](nested.md#ancestor-authorization). It then calls `cv_has_access(user, None)`,
+including custom overrides, and finally `cv_action_enabled` with that parent, only if permission passed.
+Known higher ancestors from guard state are also checked according to the destination's policy.
 
 For example, a user with Book `view` and Publisher `change`, but no Publisher `view`, can open a Publisher's
 update page. Its default Books list requires Publisher `view`: the Books GET returns 403, and the child button
@@ -197,23 +225,54 @@ collection GET return 200, even when it contains no Books. The target's
 The parent's provider owns this check: a core parent uses model permission; a Guardian parent uses object/group
 grants, admitting model grants only with that parent's `AncestorPolicy(accept_global_perms=True)`.
 The target's `cv_guardian_accept_global_perms` does not change parent fallback. `provider="none"` skips only
-the immediate-parent gate. Custom own denials and independent `cv_action_enabled` state remain effective.
-Shipped Guardian collection and create paths check the parent once; create keeps its existing create policy.
-Nested Guardian collections deny anonymous/inactive actors, while a queryset-only Guardian composition without
-the parent helper keeps delegated access after that actor check. These Guardian actor rules do not impose a new
-actor rule on plain custom views. See [Guardian collection-link scope](guardian.md#parent-to-child-collection-links).
+the immediate-parent gate. Custom own denials and the `cv_action_enabled` state rule remain effective.
+Guardian collections, including a queryset-only composition without `GuardianParentPermissionMixin`, check
+their declared immediate-parent policy. Own permission and row filtering remain unchanged. A nested Guardian
+create runs its declared gates before `cv_create_has_access(user, None, parent_obj)` at this cross-ViewSet child
+button; the default hook deliberately repeats the bounded immediate-parent check, then state runs if allowed.
+All nested Guardian links require a signed-in, active actor, even under `provider="none"`, before any create
+override. These Guardian rules add no new actor rule on plain custom views.
+See [Guardian collection-link scope](guardian.md#parent-to-child-collection-links).
 
-Rendering reuses only the supplied parent. Farther ancestors can still deny the destination GET, including with
-an immediate `provider="none"`. Sibling links and ordinary row actions keep their existing behavior; building a
-URL does not prove access. See [visible links and buttons](nested.md#visible-links-and-buttons).
+Rendering reuses the supplied parent and aligned known higher ancestors without loading missing levels or
+checking queryset membership. An immediate `provider="none"` does not skip higher gates. Sibling links and
+ordinary row actions use the same permission-first pipeline. Queryset-only Guardian links and Cancel to their
+list check known higher ancestors as well as the immediate gate. Unknown levels can still allow a link whose
+request returns 403. The [parent-only non-create limitation](guardian.md#parent-only-non-create-limitation)
+can instead hide an ordinary link whose request allows. See [visible links and buttons](nested.md#visible-links-and-buttons).
 
 ### Permission cost and configuration failures
 
 For existing pages, follow the [child-link migration guide](../migrating-1.0.md#child-link-parent-permissions).
 
-An eligible plain child link adds one immediate-parent policy invocation after own access. This is not a fixed
-SQL count. In measured Django 5.2/Guardian 3.5 runs, both context and card renderers had the following totals for
-a real core list destination; actor setup and permission grants were outside the measurement:
+Historical stage-3a measurements on Python 3.12.3 / Django 6.0.10 / django-guardian 3.5.2 / SQLite distinguish
+gate invocations from permission SQL. These examples are from the 276-cell consumer harness in
+`tests/test1/test_link_consumer_costs.py`, with warm ContentTypes/permission vocabulary, fresh cold users,
+and source-page guard resolution outside capture. Counts are **SQL / permission SQL / ancestor / own / state**:
+
+| Scenario | Before stage 3a | After stage 3a |
+|---|---|---|
+| Core allowed child/card-child, one slot | 2 / 2 / 1 / 1 / 1 | 2 / 2 / 2 / 1 / 1 |
+| Guardian allowed child/card-child, one slot | 2 / 2 / 1 / 1 / 1 | 4 / 4 / 2 / 1 / 1 |
+| Guardian denied row/card-own, three rows | 6 / 6 / 0 / 3 / 3 | 4 / 4 / 6 / 0 / 0 |
+| Guardian allowed nested bulk toolbar, any rows | 2 / 2 / 0 / 1 / 1 | 6 / 6 / 2 / 1 / 1 |
+| Core allowed unguarded object Cancel | 2 / 2 / 0 / 1 / 1 | 3 / 2 / 1 / 1 / 1 |
+
+Warm consumer measurements repeat the same consumer on the same Python user: permission SQL becomes zero,
+but ancestor/own/state calls still run. Only unguarded/missing-parent Cancel adds its one domain-row lookup;
+ordinary links do not fetch ancestors. Empty row/card collections do no work, while bulk eligibility is
+independent of row count. These are isolated counts, not full-response or latency promises. The full before/after
+record and all 276 deltas are in the
+[stage-3a cost receipt](https://github.com/jacob-consulting/django-crud-views/blob/feature/link-access-check-design/.planning/phases/06.50-move-remaining-link-consumers-to-the-shared-link-check-stage/06.50-COST-BASELINE.md#after-measurements).
+
+An eligible plain child link invokes its immediate-parent policy before own access, plus any reached higher
+gates. This is not a fixed SQL count. The following historical stage-2 child measurements were remeasured in
+stage 3a on Python 3.12.3 / Django 6.0.10 / django-guardian 3.5.2 with SQLite in-memory databases. Both context
+and card renderers had these totals for a permitted core list destination. Actor setup and permission
+grants were outside measurement. Each own-access and rendered observation fetched a **separate fresh user**:
+these are first-load costs, even in the warm Django model-permission rows. The own-access column measures own
+access alone; the other columns give the total permitted-link cost. The regression is
+`test_query_plain_child_link_cost` in `tests/test1/test_guardian_child_link_visibility.py` (16 cases, both layers).
 
 | Actor / permission vocabulary | Own-access SQL | With plain model parent | With strict Guardian parent |
 |---|---|---|---|
@@ -222,19 +281,44 @@ a real core list destination; actor setup and permission grants were outside the
 | fresh / warm | 2 | 2 | 4 |
 | warm / warm | 0 | 0 | 2 |
 
-Warm actors had already populated Django's model-permission cache; warm vocabulary had both ViewSets' permission
-maps and content types cached. The plain case used Book/Publisher `view`; the Guardian case used the configured
+Here fresh/warm describes Django's model-permission cache only. Warm actors had already populated it; warm
+vocabulary had both ViewSets' permission maps and content types cached. Cold discovery explicitly cleared
+Django and Guardian ContentType caches. Cold own access included one ContentType SELECT and cold rendering
+included two; every other query in those cells was a permission SELECT. Warm vocabulary produced no ContentType
+SELECTs, so all SQL in those rows was permission work. These totals also match the earlier historical
+Django 5.2/Guardian 3.5 table; the stage-3a runtime and first-load conditions above were measured separately.
+
+The plain case used Book/Publisher `view`; the Guardian case used the configured
 nearest `change` with a real parent object grant. Each integrated render called the parent helper once and
 fetched no parent, child or relation rows. These are scoped measurements, not universal query budgets: backend,
-provider and cache state matter. The hook has no rendering-view argument to reuse a request-local Guardian
-checker, so repeated Guardian links can still query permissions. See the separate
-[Guardian query-cost guidance](guardian.md#parent-to-child-collection-links); no new cache is introduced.
+provider and cache state matter.
+
+The package's own and ancestor permission paths share one checker on the Python user. Repeated links for the
+same parent reuse loaded grants even without a rendering-view argument; each destination still evaluates its
+own permission and state. A different parent object needs its own grant load. Historical stage-2 same-user
+measurements in that test module distinguish first use from subsequent rendering (identical context and card results):
+
+| Guardian parent check | First total (permission / ContentType SELECTs) | Subsequent render total (permission / ContentType SELECTs) |
+|---|---:|---:|
+| Collection discovery, cold then warm vocabulary | 6 (4 / 2) | 0 (0 / 0) |
+| Create, vocabulary already warm | 2 (2 / 0) | 0 (0 / 0) |
+
+Those historical renders invoked the parent helper once. In stage 3b the declared parent gates precede the
+create hook, and the default hook deliberately repeats its immediate-parent check; zero SQL does not mean a
+skipped gate. The tables above are historical, not fresh stage-3b measurements. The
+[stage-3b cost record](https://github.com/jacob-consulting/django-crud-views/blob/feature/link-access-check-design/.planning/phases/06.51-remove-retained-guardian-link-exceptions-stage-3b-413/06.51-COST-BASELINE.md)
+measures create-hook calls, Guardian Cancel higher gates and SQL separately. Normal requests have distinct
+users/checkers. Retaining a user in tests, shells or background work retains loaded grants; refetch
+the user to start a new lifetime. See [Guardian grant lifetime](guardian.md#object-grant-lifetime), including
+the independent queryset/backend paths and the refused-workflow error response. No response-time saving is claimed.
 
 The parent helper raises `ImproperlyConfigured` while the host renders a control if a required parent permission
 key is missing from its map, a nested operation lacks requirements, or reached authorization records route away
-from `default`. These configuration failures propagate instead of becoming hidden/disabled output. Own-access
-denial avoids parent work; `provider="none"` retains its early bypass before operation and authorization-record
-validation in this helper. Full request validation remains authoritative.
+from `default`. These configuration failures propagate instead of becoming hidden/disabled output. An actor
+whose own access is denied now pays for the parent gate too, at a child context button, card child action or
+object navbar child item; malformed parent policy raises for that actor as well. `provider="none"` retains
+its early bypass before operation and authorization-record validation in this helper. Full request validation
+remains authoritative.
 
 ### Example
 
@@ -296,8 +380,15 @@ SiblingContextButton(
 
 Renders nothing when the current view has **no parent**. The URL is built from the current
 view's kwargs (the sibling shares the same parent chain), so no current object is required.
-Access is checked via the sibling view's `cv_has_access(user, None)` — model-level on the
-sibling collection; object-level/Guardian permissions keyed on the parent are not consulted.
+Own access is checked via the sibling view's `cv_has_access(user, None)`; the parent is a separate input
+to the ancestor gates, not an own object supplied to that hook.
+The destination's immediate-parent and known higher gates are checked before that own permission call, using
+each ancestor's provider and policy. The state hook receives the parent both ViewSets share only after permission
+passes. Without a resolved immediate parent the target is unavailable. A nested Guardian create is eligible
+with that route-known shared parent: actor admission and declared parent gates precede `cv_create_has_access`,
+then state. The create hook receives `None` for the cross-ViewSet rendering view. The button follows its actual
+sibling target even when its key collides with the page's create key; see
+[Guardian create controls](guardian.md#create-button-visibility-for-child-viewsets).
 
 ### Example
 
@@ -593,29 +684,32 @@ To render wrappers, headings, or separators only when the user may access a key,
 {% endif %}
 ```
 
-The filter answers the **permission** question only: it calls the target view's `cv_has_access(user, obj)` with the
-view's current object (`None` on list pages). It does not look at the action state, so it can be `True` while
+The filter answers the **permission** question only: it checks the immediate parent and known higher ancestors,
+then calls the target view's `cv_has_access(user, obj)` with the target's own object for an object target and
+`None` otherwise. Missing immediate-parent state denies. It never calls the state hook, so it can
+be `True` while
 `cv_action_enabled` is `False` and `cv_context_button` renders nothing for the same key (or a disabled button under
 [disable mode](inaccessible_actions.md)). Gate the wrapper on the filter only when an empty wrapper is acceptable, or
 use the [resolved button loop](../faq.md#render-a-custom-loop-of-buttons), which yields only buttons that render.
 
-For the `create` key of a nested Guardian ViewSet with a `ForeignKey` parent, a child page passes its own object,
-and the filter resolves that object's actual parent through the configured attribute. On a Book detail page,
-`view|cv_context_has_permission:"create"` is therefore `True` exactly when the user may create under that Book's
-Publisher. Pass the child object as it is; do not swap in its parent yourself. The resolved create control works
-the same way: a custom `cv_action_enabled` hook on the create view receives the Publisher, while the button's label
-template still sees the page's own object (the Book).
+For a complete direct permission-and-state decision in custom Python code, use
+[check_link_access](link_access.md) with the target and objects you already have. Its input and ancestry limits
+apply; the template filter remains permission-only.
 
-Two cases stay `False`, because the filter has no URL parent to work with:
+For the `create` key of a nested Guardian ViewSet, the filter on a child object, list or create page
+asks `cv_create_has_access(user, view, parent_obj)` with the real same-ViewSet rendering view and the URL parent
+the request resolved. Actor admission and declared immediate and known higher gates precede this hook, including
+on M2M child pages. It does not derive the parent from the page object's foreign key or `cv_get_parent_object()`.
+On a Book detail page the permission
+is therefore checked on the URL's Publisher. The resolved create control also uses that parent: its state
+hook receives the Publisher, while its label template still sees the page's own object (the Book).
 
-- **A child list page.** The page has no current object, so the filter gets `None` and returns `False` for a child
-  `create`. The toolbar's create control does resolve the parent from the URL, so place it with
-  `{% cv_context_button "create" %}` or the resolved button loop instead of gating on the filter.
-- **A `ManyToMany` child page** (`many_to_many_through_attribute`). The child can belong to several parents, so its
-  object cannot say which URL parent a create would use, and object-only helpers, filters and controls deny. Creating
-  under an authorized URL parent still works through the child list's create control and the create URL itself, and
-  `cv_has_access` with an explicit parent instance keeps working. See
-  [What the create access helpers accept](guardian.md#what-the-create-access-helpers-accept).
+Child-list and M2M filters can return `True` when the known route parent and other permission gates pass;
+they remain permission-only and never ask state. Missing immediate-parent state still denies. A direct
+`cv_create_has_access` call with an ambiguous M2M own child denies, while an explicit parent is accepted;
+never choose a related parent to fill missing route state. The default direct hook checks actor and immediate
+parent only, not higher ancestors or state. See
+[What the create access helpers accept](guardian.md#what-the-create-access-helpers-accept).
 
 ### Rendering a custom loop of buttons
 

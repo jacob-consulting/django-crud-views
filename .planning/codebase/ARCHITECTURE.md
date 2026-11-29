@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: ce3903c37a05b334ded3d3c655a4534836fc6132
-last_mapped_at: 2026-11-23
+last_mapped_commit: ee110780a61d7a350928d680affcbe43fae1dc20
+last_mapped_at: 2026-11-29
 ---
-<!-- refreshed: 2026-11-23 -->
+<!-- refreshed: 2026-11-29 -->
 # Architecture
 
-**Analysis Date:** 2026-11-23
+**Analysis Date:** 2026-11-29
 
 Scope: reusable apps under `src/`, consumer examples under `examples/bootstrap5/`, diagnostic contracts, theme registration and bulk rendering. Follow the developer-maintainability constraint in `AGENTS.md`: prefer bounded opt-in additions, keep behavior traceable, and avoid hidden state or added queries on existing request paths.
 
@@ -54,6 +54,7 @@ Scope: reusable apps under `src/`, consumer examples under `examples/bootstrap5/
 | `CrudViewMetaClass` | On class creation with `cv_viewset` in attrs: requires `cv_key`, calls `register_view_class`, copies `model` | `src/crud_views/lib/view/meta.py` |
 | `CrudView` | `cv_*` contract: `dispatch` (ancestor guard), URL/context/action helpers, cancel/origin handling, `cv_get_requirement`, `checks()` | `src/crud_views/lib/view/base.py` |
 | `CrudViewPermissionRequiredMixin` | Local permission gate (`has_permission`), recorder hooks, `cv_has_access` | `src/crud_views/lib/view/base.py` |
+| Public link-access wrapper and private evaluator | `check_link_access()` validates caller inputs and delegates to `_link_access()`; `LinkAccess` represents permission/state outcomes. Neither loads objects nor authorizes requests | `src/crud_views/lib/link_access.py` |
 | Concrete views | `ListView`, `DetailView`, `CreateView`, `UpdateView`, `DeleteView`, `ActionView`, `OrderedUp/DownView`, `CardListView`, `CustomFormView`, `CustomFormNoObjectView`, `RedirectChildView`, each with `*PermissionRequired` | `src/crud_views/lib/views/` |
 | View mixins | `CrudViewProcessFormMixin`, `MessageMixin`, `CardOrderMixin`, `ListViewTableMixin`, `ListViewTableFilterMixin` | `src/crud_views/lib/views/mixins.py` |
 | Action/button projection | Buttons, button data, action menus, label modes, visibility, cancel target | `src/crud_views/lib/view/buttons.py`, `button_data.py`, `action_menu.py`, `label_mode.py`, `visibility.py`, `cancel.py` |
@@ -114,6 +115,21 @@ Scope: reusable apps under `src/`, consumer examples under `examples/bootstrap5/
 - Purpose: run CBV lifecycle with local and ancestor gates.
 - Location: `src/crud_views/lib/views/`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/ancestors.py`.
 - Depends on: Django auth/ORM; django-guardian only in `src/crud_views_guardian/`.
+- Request authorization remains `dispatch()` -> `_cv_ancestor_guard()` -> Django permission mixin / local `has_permission()` and state check. `src/crud_views/lib/link_access.py` is a separate presentation-time evaluator; it does not replace or weaken this request path.
+
+**Link access and action projection:**
+- Purpose: decide destination visibility and state using caller-supplied own objects and known ancestry.
+- Location: `src/crud_views/lib/link_access.py`; consumers are `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/views/card.py`, `src/crud_views/lib/navbar.py`, `src/crud_views/lib/bulk/__init__.py`, and `src/crud_views/templatetags/crud_views.py`.
+- Custom Python callers import `LinkAccess` and `check_link_access` from `crud_views.lib.link_access`; `src/crud_views/lib/__init__.py` does not re-export either name. The public signature is `check_link_access(target, user, *, obj=None, known_ancestors=()) -> LinkAccess`, with no request or rendering-view argument.
+- Validate the class/ViewSet, list-or-tuple ancestry container, own-object presence/type, and ancestor slot count/types before any authorization. Model compatibility uses the declared concrete model; Resource compatibility uses the declared Resource class. Compatible unsaved objects, proxies and subclasses are accepted. Validation uses `_validate_ancestor_structure(..., relations=False)` and does not load objects or validate child membership (`src/crud_views/lib/link_access.py`).
+- The public checker requires exact registry identity, not merely a matching `cv_viewset`: the supplied `target` must be the same class object held in one of that ViewSet's registered values (`registered is target`). An explicitly registered subclass or custom registry key qualifies; an inherited ViewSet/key alone fails before permission or state hooks run (`src/crud_views/lib/link_access.py:33`).
+- The wrapper delegates to `_link_access(..., rendering_view=None)` and converts its result to `LinkAccess.ALLOWED`, `DENIED_PERMISSION`, or `DENIED_STATE`; only `ALLOWED` is truthy. Existing package rendering consumers retain their private entry points and rendering-view context. No decision cache or automatic migration of independent table columns, breadcrumbs, DataPanel/DataView or site menus is introduced (`src/crud_views/lib/link_access.py`, `docs/reference/link_access.md`).
+- `_known_link_ancestors()` aligns objects to the target's declared chain using request-resolved state. Child links explicitly supply their URL parent. Explicit `None` remains unknown; no relation access or query fills an unknown level. Missing immediate parents deny every nested target; unknown higher ancestors are skipped (`src/crud_views/lib/link_access.py`).
+- `_link_permission()` checks supplied higher ancestors outermost first, then the target's private `_cv_link_permission()` seam checks the immediate parent and own permission. `_link_access()` runs state only after permission passes. State receives own object for object views, immediate parent for nested non-object views, otherwise `None`. `_link_ctx()` preserves the existing permission/state visibility fields.
+- Guardian nested-create links require an active authenticated actor and passing declared higher/immediate gates before `cv_create_has_access(user, rendering_view, parent_obj)`. A custom override cannot bypass those gates. The default hook repeats its bounded immediate-parent check. Nested-create `cv_has_access()` returns false and is not called by that link path (`src/crud_views_guardian/lib/views.py`).
+- Guardian nested-create parent resolution is concrete-model-first and preserves the supplied row: `_cv_guardian_create_parent()` accepts an instance compatible with the declared parent's `model._meta.concrete_model` even when the same object also matches the child model (including self-FK overlap). Only a child-only single-FK instance falls back through the declared `ParentViewSet.attribute`; M2M children, missing relations, and unrelated instances deny. The direct helper and `_cv_link_permission()` share this rule; the latter gates higher/immediate parents first, while direct calls intentionally do not discover higher ancestors (`src/crud_views_guardian/lib/views.py:273`).
+- The public checker remains a no-request presentation decision. Renderer consumers continue using private `_link_access()` with `rendering_view` and known request ancestry, while Django request authorization remains in `CrudView.dispatch`, ancestor guards, and view permission mixins. `check_link_access()` never authorizes a request or substitutes for object lookup/membership validation (`src/crud_views/lib/link_access.py`, `src/crud_views/lib/view/base.py`).
+- Actual link destinations drive checks. Public `cv_has_access()` receives only a destination's own object or `None`; page objects and parents are separate inputs. Shared link checks neither authorize requests nor cache final decisions (`src/crud_views/lib/view/base.py`, `src/crud_views/lib/link_access.py`).
 
 **Resource data:**
 - Purpose: non-ORM rows through existing list/detail/action handlers.
@@ -127,7 +143,7 @@ Scope: reusable apps under `src/`, consumer examples under `examples/bootstrap5/
 - Presentation: `src/crud_views/templates/crud_views/snippets/bulk_toolbar.html`, `columns/bulk_select.html`, `view_bulk_form.content.html`, and `snippets/bulk/`; progressive enhancement is in `src/crud_views/static/crud_views/js/bulk.js`.
 - Consumer example: `examples/bootstrap5/bulk_selection/views.py` shows table and card selection plus bulk delete/archive/owner assignment actions.
 - Toolbar styling: `BulkSelectionMixin.cv_bulk_buttons` normalizes with `cv_button_data(raw, "form")`, applies `destination.cv_action_variant` (an unset `None`/`""` value renders as `bulk:secondary`), and renders `src/crud_views/templates/crud_views/tags/button/bulk.html`. `bulk` is a class-registry and label-mode location, not a generic action-normalization location. Both `cv_button_data(..., "bulk")` and `{% cv_button location="bulk" %}` raise `ValueError` (`src/crud_views/lib/view/button_data.py`, `src/crud_views/templatetags/crud_views.py`).
-- Offering: `BulkSelectionMixin` offers an action only when its destination view passes `cv_has_access` and `cv_action_enabled` for the viewer (request-local cached `_cv_effective_bulk_actions`/`cv_bulk_buttons`). With nothing offered, no toolbar and no selection checkboxes render; `snippets/bulk_toolbar.html` guards itself. `cv_bulk_buttons` is evaluated in `get_context_data` so presentation errors surface instead of being swallowed by templates. Submission enforcement at the destination is unchanged.
+- Offering: `BulkSelectionMixin` offers an action only when the shared private `_link_access()` evaluator allows the destination with aligned known ancestry (request-local cached `_cv_effective_bulk_actions`/`cv_bulk_buttons`). With nothing offered, no toolbar and no selection checkboxes render; `snippets/bulk_toolbar.html` guards itself. `cv_bulk_buttons` is evaluated in `get_context_data` so presentation errors surface instead of being swallowed by templates. Submission enforcement lives at the destination (`src/crud_views/lib/bulk/__init__.py`).
 - Theme classes: `bulk:primary`, `bulk:secondary`, `bulk:tertiary`, and `bulk:danger` all default to `btn btn-primary`; mode-specific keys take precedence, including empty/None overrides. The leaf retains form tooltip, hidden-label and host-icon semantics; review Confirm still uses `form:submit` (`src/crud_views/lib/button_classes.py`, `src/crud_views/templates/crud_views/tags/button/bulk.html`).
 
 **Diagnostics (manage + trace + CLI contracts):**
@@ -172,8 +188,8 @@ Scope: reusable apps under `src/`, consumer examples under `examples/bootstrap5/
 
 1. Consumer URLconf includes `viewset.urlpatterns` (`src/crud_views/lib/viewset/__init__.py:435`).
 2. Django resolves to `view_class.as_view()`; class was registered by `CrudViewMetaClass`.
-3. `CrudView.dispatch` consumes cancel-restore state, calls `_cv_ancestor_guard()` (no-op for top-level ViewSets; `_authorize_ancestors` otherwise), then Django `dispatch`; modal requests add `Vary: X-CV-Modal` (`src/crud_views/lib/view/base.py:326`).
-4. `CrudViewPermissionRequiredMixin.dispatch`/`has_permission` evaluates the local permission derived from `ViewSet.permissions` and view key (`src/crud_views/lib/view/base.py:1223-1284`).
+3. Permission-required compositions enter `CrudViewPermissionRequiredMixin.dispatch` first: the ancestor guard precedes Django's local permission and state checks. Plain `CrudView.dispatch` also guards the handler; successful request-local ancestor state prevents repeated authorization (`src/crud_views/lib/view/base.py:1246`, `src/crud_views/lib/view/base.py:1307`).
+4. `CrudView.dispatch` consumes cancel-restore state and delegates to the Django handler after its guard; modal-capable responses add `Vary: X-CV-Modal`. Guardian object/queryset/parent mixins supply enforcing gates through the MRO (`src/crud_views/lib/view/base.py:331`, `src/crud_views_guardian/lib/mixins.py`).
 5. Handler builds context (`cv_get_context`, button/action data) and renders a theme template (`crud_views/view_*.html`), or the modal content template when `cv_modal` and `X-CV-Modal` are present.
 
 ### ViewSet Registration
@@ -188,12 +204,34 @@ Scope: reusable apps under `src/`, consumer examples under `examples/bootstrap5/
 3. `_authorize_ancestors` selects gates (`_selected_gates`), resolves each ancestor (`_resolve_ancestor`), applies provider-specific checks (model: `user.has_perm`; guardian: `_guardian_ancestor_has_permission`) and stores `_AncestorState`.
 4. Child querysets are scoped (`_scope_child_queryset`) and objects verified (`_validate_child_parent`); `CreateViewParentMixin` sets the parent FK.
 
+### Link Access Path
+
+1. Resolve the actual registered destination; pass its own object or `None`, separately from ancestry (`src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/views/card.py`).
+2. Build the known chain with `_known_link_ancestors()`. Child controls supply their actual parent; sibling controls reuse resolved route ancestry. Same-ViewSet consumers supply the real rendering view to the permission hook; cross-ViewSet consumers supply `None` (`src/crud_views/lib/link_access.py`).
+3. `_link_access()` performs known higher gates, immediate gate, own permission, then state. Permission filters call `_link_permission()` and deliberately omit state. Bulk source actions and navbar items require the full allowed result (`src/crud_views/templatetags/crud_views.py`, `src/crud_views/lib/bulk/__init__.py`, `src/crud_views/lib/navbar.py`).
+4. Producers retain their own visibility, URL and template handling. Clicking enters the target's independent request guard, own permission and state path (`src/crud_views/lib/view/base.py`).
+
+### Public Link Access Path
+
+1. Custom code supplies a registered target class, user, optional own object and nearest-first list/tuple of known ancestors to `check_link_access()` (`src/crud_views/lib/link_access.py`).
+2. Complete caller-input validation runs before gates, including all supplied slots behind `None`. Invalid caller inputs raise `ImproperlyConfigured` with a `check_link_access` prefix; ancestry-structure failures and reached-hook exceptions retain their own errors (`src/crud_views/lib/link_access.py`, `docs/reference/link_access.md`).
+3. `_link_access(..., rendering_view=None)` checks selected known higher ancestors outermost first, immediate parent, own permission and state. Missing immediate parents deny; unknown higher slots remain unchecked. Guardian nested-create overrides receive `None` for the rendering view after actor and parent gates pass (`src/crud_views/lib/link_access.py`, `src/crud_views_guardian/lib/views.py`).
+4. Return the corresponding `LinkAccess` enum. Supply real loaded route objects when membership matters: the wrapper never checks ViewSet querysets, child-parent membership, project dispatch, middleware or request authorization. Authorization providers and hooks may still query or raise (`docs/reference/link_access.md`, `tests/test1/test_public_link_access.py`).
+
+### Cancel Navigation Path
+
+1. `cv_get_cancel_url()` binds any request override to a shallow view copy, reads the signed origin/query state and tests an eligible sibling origin before the configured fallback. Availability is memoized per destination only within that call (`src/crud_views/lib/view/base.py`).
+2. Tokens are bounded, versioned, signed navigation transport bound to ViewSet identity and parent coordinates. They confer no permission; only eligible list destinations restore captured query state (`src/crud_views/lib/view/cancel.py`).
+3. For nested targets, `_cancel_target_available()` obtains the immediate parent through `_cv_cancel_parent_object()`, then supplies it and already-known higher ancestors to the shared link check. The built-in missing-row `Http404` makes a target unavailable; application-hook exceptions, missing kwargs and database errors propagate (`src/crud_views/lib/view/base.py`).
+4. Guardian object/list/create targets delegate through shared checks after actor admission. Parent-only non-create Cancel deliberately omits `cv_has_access()`: it checks composition, actor, known higher gates, immediate-parent access and state with the parent. Ordinary links retain their own-permission step (`src/crud_views_guardian/lib/mixins.py`).
+5. An unavailable origin falls back; an unusable configured fallback raises `ImproperlyConfigured`; a valid fallback denied by access/state returns `None` (`src/crud_views/lib/view/base.py`).
+
 ### Object Navbar Path
 
 1. A consumer declares `NavBar(viewset=..., items=[NavItem(...)])` and mixes `CrudViewNavBarMixin` into only the views that should render it (`src/crud_views/lib/navbar.py`). The owner attachment must require an object; descendant attachments may be collection or object views.
 2. `get_context_data()` places a request-view-owned `SimpleLazyObject` in `cv_navbar`; modal requests and views without a declaration get `None`. The navbar does no work until a rendering tag evaluates that value.
 3. `_build()` resolves the owner from `view.object` on an owner page or `_resolved_ancestor(view, owner_name)` after the normal nested request guard has populated `_cv_ancestor_state` (`src/crud_views/lib/ancestors.py`). The same owner object supplies identity, access checks, state checks, and URL coordinates.
-4. Each owner item targets a registered GET object view. Each child item targets a registered direct child collection view. Existing `cv_has_access` or `_cv_child_link_has_access` admission runs before `_cv_action_enabled_for_rendering`; denied or disabled items are omitted. Child-link admission only applies the existing destination/immediate-parent visibility policy; the destination request still runs the full ancestor guard and queryset scoping. URLs are reversed from ViewSet router names with current ancestor kwargs.
+4. Owner items target registered GET object views; child items target registered direct-child GET collection views. Both call the shared full link evaluator with aligned known ancestry. Owner items pass the owner as the own object; child items pass it as the immediate parent. Denied/disabled items are omitted. URLs use registered routes and current ancestor kwargs (`src/crud_views/lib/navbar.py`).
 5. `{% cv_navbar %}` renders the configured wrapper or the active theme wrapper; `{% cv_navbar_identity %}` and `{% cv_navbar_items %}` render the shared lazy data through separate theme leaves. Modal requests and empty item lists emit no navbar markup. The default leaf templates provide plain identity and accessible section links (`aria-label`, `aria-current`).
 
 The default theme contract is split into wrapper/identity/items leaves under `src/crud_views/templates/crud_views/tags/`. Theme selection comes from `CrudViewsSettings.theme_path` (`src/crud_views/lib/settings.py`); a custom wrapper can compose the two public leaf tags. A consumer template opts in by loading `crud_views` and placing `{% cv_navbar %}` in its chosen block (the independent demo uses `examples/bootstrap5/navbar_demo/templates/navbar_demo/crud_base.html`).
@@ -297,6 +335,7 @@ The prefix affects framework-owned data attributes and the owned-tabs selector o
 
 ## Architectural Constraints
 
+- **Public link boundary:** `check_link_access()` has no request, rendering-view context, loader, final-decision cache, membership validation or persistence requirement. Own and ancestor objects remain distinct inputs; an allowed result only admits presentation. Use enum members or truthiness rather than private raw strings (`src/crud_views/lib/link_access.py`, `docs/reference/link_access.md`).
 - **Theme class state:** `register_button_classes()` merges into process-wide `_THEME_BUTTON_CLASSES` and resets resolved-class caches; project setting changes invalidate the cache too (`src/crud_views/lib/button_classes.py`). Use this registry for breadcrumb styling.
 - **Header attribute ownership:** the stock header owns `aria-sort`. Caller-supplied same-name attrs are unsupported: remove them or override `table.thead`; no collision deduplication is promised (`src/crud_views/templates/crud_views/table/bootstrap5.html`, `docs/reference/list_view.md`).
 
@@ -313,6 +352,11 @@ The prefix affects framework-owned data attributes and the owned-tabs selector o
 - **Package layout:** distribution ships five apps from `src/`; optional apps must not be imported by core modules.
 
 ## Anti-Patterns
+
+### Treating a link result as request or membership authorization
+**What happens:** custom code trusts an allowed `check_link_access()` result to establish a child's parent or bypass a destination request gate.
+**Why it's wrong:** input checks accept type-compatible objects without querying membership; selected unknown higher levels stay unchecked. Project request behavior may differ from the presentation result.
+**Do this instead:** supply already-known objects to the public helper for presentation, and retain normal request guards and queryset scoping in `src/crud_views/lib/view/base.py` and `src/crud_views/lib/ancestors.py`. Follow the bounded contract in `docs/reference/link_access.md`.
 
 ### Sending bulk toolbar payloads through the action normalizer
 **What happens:** a consumer passes `location="bulk"` to `cv_button_data()` or `cv_button`, or changes global `form:submit` classes to style toolbar destinations.
@@ -371,6 +415,16 @@ The prefix affects framework-owned data attributes and the owned-tabs selector o
 **Runtime CLI contracts:** `cv_manage_view` and `cv_access` are independent management-command interfaces. Their versioned Pydantic output boundaries live in `src/crud_views/lib/manage_report.py` and `src/crud_views/lib/access_trace_export.py`; command parsing/rendering/exit codes stay in `src/crud_views/management/commands/`.
 **i18n:** gettext in package code, locale `de` under each `locale/` directory (`src/crud_views/locale/de/LC_MESSAGES/django.po`).
 
+## Guardian Grant Reuse Path
+
+1. Own-object request checks and callable destination checks in `src/crud_views_guardian/lib/mixins.py` preserve actor, permission and fallback gates before calling `_get_guardian_checker(user)`.
+2. `src/crud_views_guardian/lib/permissions.py` acquires one `ObjectPermissionChecker` through the private `_cv_guardian_checker` attribute on that Python user; the import remains optional and lazy.
+3. `src/crud_views_guardian/lib/ancestors.py::_request_checker(view, user)` delegates to the same helper. The view argument is a test seam; the user object owns the checker.
+4. Guardian reuses loaded grants for matching model/object identities. Destination permission membership and action-state evaluation remain independent; no final access answer is stored by the helper.
+5. Normal middleware requests provide fresh user/checker ownership. A user retained beyond its request retains loaded grants, including stale additions/revocations. The workflow permission-refusal reload can therefore render its error once with retained grants; the next normal request observes revocation (`src/crud_views_workflow/lib/views.py`, `tests/test1/test_workflow_review.py`).
+
+This is a bounded change to existing Guardian acquisition sites. It adds no global registry, prefetch operation, cross-request cache service or public refresh API. Backend/queryset permission paths remain independent.
+
 ---
 
-*Architecture analysis: 2026-11-23*
+*Architecture analysis: 2026-11-29*

@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: ce3903c37a05b334ded3d3c655a4534836fc6132
-last_mapped_at: 2026-11-23
+last_mapped_commit: ee110780a61d7a350928d680affcbe43fae1dc20
+last_mapped_at: 2026-11-29
 ---
 # Codebase Structure
 
-**Analysis Date:** 2026-11-23
+**Analysis Date:** 2026-11-29
 
 Scope: the reusable apps under `src/`, test harnesses under `tests/`, theme contracts under `docs/reference/`, and feature consumers under `examples/bootstrap5/`. Apply the developer-maintainability rule in `AGENTS.md` when choosing locations: use focused opt-in modules and keep shared request paths easy to trace.
 
@@ -22,7 +22,7 @@ django-crud-views/
 │   │   ├── static/crud_views/{css,js}/ # core CSS/JS, including the UI adapter boundary
 │   │   ├── locale/de/                  # translations
 │   │   └── migrations/                 # empty package (no models)
-│   ├── crud_views_guardian/            # django-guardian: lib/{viewset,mixins,views,ancestors}.py, checks.py
+│   ├── crud_views_guardian/            # django-guardian: lib/{viewset,mixins,views,ancestors,permissions}.py, checks.py
 │   ├── crud_views_object_detail/       # lib/{views,mixins,config,resolvers,presentation,conf}.py, templatetags/, layout-pack templates, js
 │   ├── crud_views_polymorphic/         # lib/{create,create_select,detail,update,delete,utils}.py
 │   └── crud_views_workflow/            # lib/{views,mixins,execution,forms,widgets,enums}.py, models.py, migrations/, checks.py
@@ -45,7 +45,7 @@ django-crud-views/
 └── CHANGELOG.md, README.md, CLAUDE.md, AGENTS.md, CONTRIBUTING.md, SECURITY.md, AUDIT.md
 ```
 
-Root also holds untracked/ignored build and report artifacts (`site/`, `dist/`, `node_modules/`, `coverage-*.xml`, `__pycache__/`); do not edit them.
+Build and report outputs such as `site/`, `dist/`, `node_modules/`, `coverage-*.xml` and `__pycache__/` are generated artifacts; keep implementation in the source directories.
 
 Theme data-prefix registration is in `src/crud_views/lib/data_prefix.py`; four default component templates consume it across the actions menu, language selector, vertical tabs and accordion. `cv_config` supplies the same current value to the object-detail tab selector in `src/crud_views_object_detail/static/crud_views_object_detail/js/tabs.js`.
 
@@ -63,6 +63,7 @@ lib/
 │                       form, manage, mixins (+ __init__ re-exports)
 ├── bulk/               __init__.py (BulkSelectionMixin, BulkFormViewPermissionRequired, BulkConfirmForm)
 ├── ancestors.py        request-time ancestor authorization and child scoping
+├── link_access.py      public check_link_access/LinkAccess plus private link evaluation; separate from request auth
 ├── ancestor_policy.py  AncestorPolicy / AncestorPermissions (config values only)
 ├── ancestor_db.py      database-alias handling for ancestor reads
 ├── resource.py         Resource, ResourceMeta/ResourceOptions, ResourceViewMixin (leaf module)
@@ -91,6 +92,16 @@ lib/
 **`src/crud_views/lib/view/`:**
 - Purpose: behavior shared by every view (metaclass, base contract, action/button projection, label modes, cancel).
 - Key files: `src/crud_views/lib/view/base.py`, `src/crud_views/lib/view/meta.py`.
+
+**`src/crud_views/lib/link_access.py` and link producers:**
+- Purpose: public caller-input validation and permission-then-state evaluation for custom Python callers, plus private evaluation for a bounded set of package controls. This module does not load objects or ancestors or authorize requests.
+- Public import: `from crud_views.lib.link_access import LinkAccess, check_link_access`. Neither symbol is re-exported by `src/crud_views/lib/__init__.py`. The signature is `check_link_access(target, user, *, obj=None, known_ancestors=()) -> LinkAccess`; no request or rendering view is accepted.
+- Public validation checks the class/ViewSet, own-object presence/type, list-or-tuple ancestry container, and every supplied slot's count/type before gates. ORM compatibility uses concrete models; Resources use their declared class. Compatible unsaved objects and subclasses are accepted. No queryset or parent-membership validation occurs (`src/crud_views/lib/link_access.py`).
+- The public `check_link_access()` boundary requires exact own-registry identity (`registered is target`) in addition to `target.cv_viewset`; explicitly registered subclasses and custom keys qualify, while inheriting the ViewSet/key alone does not. This validation happens before permission/state evaluation (`src/crud_views/lib/link_access.py:33`).
+- The wrapper delegates to `_link_access(..., rendering_view=None)` and returns a regular enum: `ALLOWED` is truthy; `DENIED_PERMISSION` and `DENIED_STATE` are false. Gate/hook errors propagate; raw enum values are not a serialization contract. Existing package producers keep using their private entry points and rendering-view context (`src/crud_views/lib/link_access.py`, `docs/reference/link_access.md`).
+- The evaluator receives the target's own object or `None` and known ancestors supplied by callers. `_cv_link_permission()` keeps the own-object argument separate from the immediate parent (`src/crud_views/lib/view/base.py`).
+- `_known_link_ancestors()` aligns already-resolved objects to destination ancestry; explicit unknown immediate parents deny and unknown higher levels are skipped. No relation discovery or query occurs (`src/crud_views/lib/link_access.py`).
+- Link producers in `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/views/card.py`, `src/crud_views/lib/navbar.py`, `src/crud_views/lib/bulk/__init__.py`, and `src/crud_views/templatetags/crud_views.py` use shared permission-before-state checks. Permission-only filters omit state; the destination request independently runs its guard.
 
 **`src/crud_views/lib/bulk/` and bulk theme leaves:**
 - Core implementation: `src/crud_views/lib/bulk/__init__.py` contains `BulkSelectionMixin`, `BulkConfirmForm`, `BulkFormViewPermissionRequired`, bounded ID normalization and request-local review data.
@@ -184,6 +195,7 @@ lib/
 **Entry Points:**
 - `src/crud_views/apps.py`: AppConfig; `ready()` imports `crud_views.checks`.
 - `src/crud_views/lib/viewset/__init__.py`: `ViewSet`, `.register`, `.urlpatterns`.
+- `src/crud_views/lib/link_access.py`: canonical public import location for `check_link_access` and `LinkAccess`; opt-in custom Python link decisions.
 - `src/crud_views/management/commands/cv_access.py`, `src/crud_views/management/commands/cv_manage_view.py`: diagnostics CLIs.
 - `examples/bootstrap5/project/urls.py`, `examples/bootstrap5/manage.py`: demo wiring.
 
@@ -193,7 +205,7 @@ lib/
 - CSS token values belong to the consumer theme and its theme-root selectors; there is no package setting or global token declaration. See `docs/reference/theme.md` and the stock consumers in `src/crud_views/static/crud_views/css/manage.css` and `formset.css`.
 
 **Core Logic:**
-- `src/crud_views/lib/view/meta.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/resource.py`, `src/crud_views/lib/access_trace_runner.py`, `src/crud_views/lib/manage_report.py`.
+- `src/crud_views/lib/view/meta.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/link_access.py` (rendered link decisions only), `src/crud_views/lib/resource.py`, `src/crud_views/lib/access_trace_runner.py`, `src/crud_views/lib/manage_report.py`.
 
 **Contracts (machine-readable output):**
 - `src/crud_views/lib/manage_report.py` (`report_schema`), `docs/reference/cv_manage_view.schema.json`, `src/crud_views/lib/access_trace_export.py` (`export_schema`), `tests/check_manage_schema.py`, `tests/test1/test_access_trace_contract.py`.
@@ -229,6 +241,7 @@ lib/
 **New view type or shared view behavior:**
 - Operation handler: new module in `src/crud_views/lib/views/` plus `*PermissionRequired` variant and export in `__init__.py`.
 - Shared behavior: `src/crud_views/lib/view/base.py` or a focused module in `src/crud_views/lib/view/`.
+- Keep request authorization in `src/crud_views/lib/view/base.py` and `src/crud_views/lib/ancestors.py`. Shared rendered-link checks belong in `src/crud_views/lib/link_access.py`: keep own-object and parent inputs separate, align already-known ancestors with `_known_link_ancestors()`, deny missing immediate parents, and skip unknown higher levels. Explicit `None` must not trigger a relation lookup or fallback.
 - Templates/snippets: `src/crud_views/templates/crud_views/`.
 - Validation: add `Check` objects in the view's `checks()` (`src/crud_views/lib/check.py`) or a Django check in `src/crud_views/checks.py`.
 - Tests: `tests/test1/test_<feature>.py`.
@@ -273,6 +286,19 @@ lib/
 - Theme mappings and nested theme-root behavior: `docs/reference/theme.md`. Add mappings in a consumer theme's stylesheet, not package settings or upstream `:root` declarations.
 - Compact headings and field gutters: `src/crud_views/templates/crud_views/formsets/compact_headings.html` and `src/crud_views/lib/formsets/compact.py`; keep `gx-3` on each row plus the existing `cv-formset-*` classes.
 
+**Rendered link access and Cancel changes:**
+- Public custom-caller validation and enum: `src/crud_views/lib/link_access.py`. Keep the public wrapper separate from package rendering producers, accept only list/tuple known ancestry, validate complete inputs before gates, and delegate with `rendering_view=None`. Preserve the own-object/ancestor distinction and the absence of object loading, membership checks and decision caching.
+- Public API contract: `docs/reference/link_access.md`, `docs/development/stability.md`; navigation entry: `mkdocs.yml`. Behavioral coverage and public function/enum shape: `tests/test1/test_public_link_access.py`; documentation contract: `tests/test1/test_link_access_docs.py`.
+- Shared permission/state evaluation and ancestry alignment: `src/crud_views/lib/link_access.py`. Consumers call it directly in `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/views/card.py`, `src/crud_views/lib/navbar.py` and `src/crud_views/lib/bulk/__init__.py`. Permission-only filters are in `src/crud_views/templatetags/crud_views.py`.
+- Link context uses the actual registered destination. Keep own-object permission input separate from action state: own object for object views, parent for nested non-object views, `None` for top-level non-object views (`src/crud_views/lib/link_access.py`).
+- Guardian nested-create access: `src/crud_views_guardian/lib/views.py` owns `cv_create_has_access()` and its gate-before-override private seam. The hook gets the real same-ViewSet rendering view or `None` across ViewSets. Actor and parent gates run before custom overrides; the default repeats the bounded immediate-parent check.
+- Guardian nested-create parent inputs: `src/crud_views_guardian/lib/views.py:_cv_guardian_create_parent()` first accepts the supplied instance when it matches the declared parent's concrete model, preserving that exact row even when it also matches the child model or a self-FK. Only a child-only single-FK instance resolves through `ParentViewSet.get_attribute()`; M2M child inputs and missing/unrelated rows deny. Keep direct `cv_create_has_access()` and the shared `_cv_link_permission()` path on this same resolver rule; the shared path adds higher/immediate gates before invoking the hook.
+- Keep `src/crud_views/lib/link_access.py:check_link_access()` separate from renderer internals and request authorization: package renderers use private `_link_access(..., rendering_view=...)`, while dispatch/ancestor guards and permission mixins enforce actual requests. The public helper validates supplied objects and registry identity but does not load, authorize, or establish parent membership.
+- Cancel route selection, request-bound owner copy, availability checks and bounded immediate-parent lookup: `src/crud_views/lib/view/base.py`. Signed query transport and strict size/identity validation: `src/crud_views/lib/view/cancel.py`.
+- Guardian Cancel specialization: `src/crud_views_guardian/lib/mixins.py`. Preserve parent-only non-create Cancel's deliberate omission of `cv_has_access()`; higher/immediate gates and parent state still apply. Object/list/create Cancel uses the shared full link path.
+- Focused tests: `tests/test1/test_link_access.py`, `tests/test1/test_link_access_matrix.py`, `tests/test1/test_link_consumers.py`, `tests/test1/test_link_consumer_costs.py`, `tests/test1/test_link_bulk.py`, `tests/test1/test_link_cancel.py`, and `tests/test1/test_cancel_permissions.py`.
+- Existing browser transport harness: `tests/browser/cancel-navigation.test.cjs`, `tests/browser/cancel_navigation_server.py`. Contract references: `docs/reference/context_buttons.md`, `docs/reference/guardian.md`, `docs/reference/navbar.md`.
+
 **New authorization gate or trace fact:**
 - Record beside the enforcing gate via `get_recorder()` (`src/crud_views/lib/view/base.py`, `src/crud_views/lib/ancestors.py`, `src/crud_views_guardian/lib/mixins.py`, `src/crud_views/lib/views/manage.py`); add any new `kind`/`result`/`provider` literal to `src/crud_views/lib/access_trace_export.py`; tests in `tests/test1/test_access_trace_*.py`.
 
@@ -297,6 +323,16 @@ lib/
 **`site/`, `dist/`, `node_modules/`, `.venv/`, `.nox/`:** generated and git-ignored (confirmed for `site`, `dist`, `node_modules`).
 **`src/*/locale/`:** `.po/.mo` translation catalogues (`de`); `src/crud_views_workflow/locale/` exists *(contents not read)*.
 
+## Guardian Grant Reuse Locations
+
+- `src/crud_views_guardian/lib/permissions.py`: private `_get_guardian_checker(user)` accessor and user-owned `_cv_guardian_checker` storage.
+- `src/crud_views_guardian/lib/mixins.py`: request and callable own-object permission consumers.
+- `src/crud_views_guardian/lib/ancestors.py`: ancestor acquisition through the same helper, retaining `_request_checker(view, user)`.
+- `tests/test1/test_guardian_checker.py`: real direct/group grants, destination state, anonymous caller and user/object/request isolation.
+- `tests/test1/test_guardian_checker_costs.py`: rendered list row actions and exact SQL category counts at zero/one/three rows.
+- `docs/reference/guardian.md`, `navbar.md`, `context_buttons.md`, `card-list-view.md`, `nested.md`: grant lifetime and measured cost guidance.
+- `.planning/phases/06.49-reuse-guardian-object-grants-across-navigation-checks-385/`: five plans/summaries, immutable baseline receipts and validation/review/security/verification reports.
+
 ---
 
-*Structure analysis: 2026-11-23*
+*Structure analysis: 2026-11-29*

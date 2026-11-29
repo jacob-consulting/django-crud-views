@@ -1,0 +1,90 @@
+{
+  "phase": "06.54",
+  "cycle": 1,
+  "reviewed_head": "bad2038123fc0b557e29cb81ce24850b12b861c8",
+  "prompt_sha256": "64c4eadbcb7c0d90064a0fbfea9116413b1b9dd26092358788aca78c452148dd",
+  "full_plan_count": 3,
+  "parallel_lanes": false,
+  "configured_opencode_timeout_seconds": 1200,
+  "reviewers": {
+    "fable-review": {
+      "completed": true,
+      "model": {
+        "value": "claude-fable-5-2 (reasoning=high)",
+        "source": "pinned"
+      },
+      "coverage": {
+        "complete": true,
+        "missing_ids": [],
+        "total": 3,
+        "id_sections": [
+          "06.54-01",
+          "06.54-02",
+          "06.54-03"
+        ],
+        "leading_discount_marker": false
+      }
+    },
+    "grok-review": {
+      "completed": true,
+      "model": {
+        "value": "openrouter/x-ai/grok-4.7 (reasoning=high)",
+        "source": "pinned"
+      },
+      "coverage": {
+        "complete": true,
+        "missing_ids": [],
+        "total": 3,
+        "id_sections": [
+          "06.54-01",
+          "06.54-02",
+          "06.54-03"
+        ],
+        "leading_discount_marker": false
+      }
+    },
+    "gemini-review": {
+      "completed": true,
+      "model": {
+        "value": "openrouter/google/gemini-4-carbon (reasoning=high)",
+        "source": "pinned"
+      },
+      "coverage": {
+        "complete": true,
+        "missing_ids": [],
+        "total": 3,
+        "id_sections": [
+          "06.54-01",
+          "06.54-02",
+          "06.54-03"
+        ],
+        "leading_discount_marker": false
+      }
+    }
+  },
+  "files": {
+    "reviewed-plan-hashes.json": "b894840ff2ee230d7e05f3f68b396f7c778c066f5567028f0f9a412b68e41ee3",
+    "gsd-review-lanes.json": "5f827c79ea147b72966c9d513937dc7827836b853cc13d43ab168c2040553ca8",
+    "gsd-review-lane-results.jsonl": "56d00f6f27b284be5b11cc63b70e7525fe4ed88bba36b065dd9af505a0aca50e",
+    "source-grounding-inventory.json": "8f2dbf02080f137dec6a5ab7ff8d6fb69f1289feaf2b6994fad91bda95fa6666",
+    "source-grounding.md": "5b1ae379b9847c5044c1e735e7f2f4e6fcff14bd64f4fb079362c9aee04b5785",
+    "new-artifact-declarations.json": "11e797b25bc63ddd761895d386ae18f970bbeae8b0dff31cdc5a0b88a84a9600",
+    "fact-drift.md": "5b41be44897b0026f6922edcf1db189b554d8a84d6fbad1b5cece4fe73be8462",
+    "drift-authority.txt": "96eebba49dbbf422d245f02290f9d4ed0eb02da9daa6bbceefb162800ff42481",
+    "drift-phase-status.json": "c67ca2a583643b1824825374bb95d95df13f68b0246c6c85463480b3bf89abc5",
+    "drift-severity-uncheckable.json": "b56cf0f466842bdfc5d634407741c238400895754f586939bdb5056785a10a50",
+    "drift-severity-verified.json": "b42432828298e79bf5ce86b9f4cf40fad73d5a2cdc4fec68867c2fd6d99e6ab8",
+    "main-precondition-readonly-probe.json": "8874e3ab3016d374b334d3cb4dad3759c1e783a65231f77610d26c2875b8e298",
+    "consolidated-findings.json": "1e1a2d8361a022162c340490d3f34ed2d996b1eceaecf4fe2296a61392f9e838",
+    "gsd-review-fable-review.md": "603d6616c30c6982863eaed3d462f81bdd19ffc6c996be858a10d6ed8b48e02d",
+    "gsd-review-lane-result-fable-review.json": "5560cff0ff80bb447ec879d5d98067ca244ecfa65a0787a25c8127f442e3fadf",
+    "plan-coverage-fable-review.json": "15159d3db2080283f1fdd355e237c31e4b810028ce8f7796480e6a1b5ad3b20e",
+    "gsd-review-grok-review.md": "9936b0effc62a3411412c58c77392ab2bcd264c449e8c8270b0b4404129085b7",
+    "gsd-review-lane-result-grok-review.json": "123f6ae28f229df0ca53e2dd09549e7a983901b28fbd7dc2917e7abe073bf995",
+    "plan-coverage-grok-review.json": "15159d3db2080283f1fdd355e237c31e4b810028ce8f7796480e6a1b5ad3b20e",
+    "gsd-review-gemini-review.md": "df030a9c9fb9ba02d95c902f23b45a77d080c93ce6139e918a3057dcac84f1e1",
+    "gsd-review-lane-result-gemini-review.json": "ad18e28d44d9dc3da74d8962e9998bfec7bc3346bdfece217b8b5361b93c4ded",
+    "plan-coverage-gemini-review.json": "15159d3db2080283f1fdd355e237c31e4b810028ce8f7796480e6a1b5ad3b20e",
+    "cli-help-evidence.json": "d01e65d9d064064d7af3c3551b2bbc7b0929793487ce0b10c2d6c69761b2d829"
+  }
+}

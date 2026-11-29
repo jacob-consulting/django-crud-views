@@ -1,0 +1,23 @@
+{
+  "lane": "full",
+  "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests -n 6 -q",
+  "actual_command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests -n 6 -q --junitxml=.planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/03/full.xml",
+  "cwd": "/home/alex/projects/alex/django-crud-views",
+  "revision": "2140ef3d9772304132e6cd4984aaab43ec16e837",
+  "started_at": "2026-11-29T13:57:28.748595+00:00",
+  "ended_at": "2026-11-29T14:03:49.269812+00:00",
+  "elapsed_seconds": 380.521,
+  "exit_code": 0,
+  "log_sha256": "849cafdc31b388460ac312dee835b02e9908a0a56ecf495e71cca99f813db5b0",
+  "junit": {
+    "tests": 20441,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "junit_sha256": "ef589016b4dec34ad46e2225cba8cef44c5531cbb4e74bcf9f8a6049b59125a2",
+  "input_manifest": ".planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/03/full-inputs.sha256",
+  "input_count": 1203,
+  "inputs_unchanged_during_run": true,
+  "input_manifest_sha256": "32bd19aa16d4c39c9b5d95602aa316985b341e44344dbaca0b40657d3b588336"
+}

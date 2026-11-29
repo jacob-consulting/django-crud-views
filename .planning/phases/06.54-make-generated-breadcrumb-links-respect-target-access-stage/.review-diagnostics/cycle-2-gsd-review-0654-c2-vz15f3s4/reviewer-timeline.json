@@ -1,0 +1,37 @@
+{
+  "parallel_lanes": false,
+  "actual_review_invocations": 3,
+  "duplicate_reviewer_processes": 0,
+  "lanes": {
+    "fable-review": {
+      "started_utc": "2026-11-29T16:29:00Z",
+      "completed_output_utc": "2026-11-29T16:35:17.569972+00:00",
+      "ok": true,
+      "stubbed": false,
+      "model": {
+        "value": "claude-fable-5-2 (reasoning=high)",
+        "source": "pinned"
+      }
+    },
+    "grok-review": {
+      "started_utc": "2026-11-29T16:35:28Z",
+      "completed_output_utc": "2026-11-29T16:44:16.092064+00:00",
+      "ok": true,
+      "stubbed": false,
+      "model": {
+        "value": "openrouter/x-ai/grok-4.7 (reasoning=high)",
+        "source": "pinned"
+      }
+    },
+    "gemini-review": {
+      "started_utc": "2026-11-29T16:44:24Z",
+      "completed_output_utc": "2026-11-29T17:03:22.909947+00:00",
+      "ok": true,
+      "stubbed": false,
+      "model": {
+        "value": "openrouter/google/gemini-4-carbon (reasoning=high)",
+        "source": "pinned"
+      }
+    }
+  }
+}

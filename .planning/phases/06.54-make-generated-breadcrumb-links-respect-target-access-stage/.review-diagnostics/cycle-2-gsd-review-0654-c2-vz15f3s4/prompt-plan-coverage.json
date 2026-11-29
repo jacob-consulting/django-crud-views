@@ -1,0 +1,10 @@
+{
+  "changed_since_review_launch": [],
+  "full_plan_occurrences_in_shared_prompt": {
+    ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-01-PLAN.md": 1,
+    ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-02-PLAN.md": 1,
+    ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-03-PLAN.md": 1
+  },
+  "prompt_bytes": 254843,
+  "prompt_sha256": "8fd579bc6d6eae6386ba72fcf46ad1c242ae77aad1c674207dcd78d51cdfefbf"
+}

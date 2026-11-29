@@ -24,7 +24,7 @@ from crud_views.lib.viewset import ParentViewSet, ViewSet
 from crud_views_guardian.lib.viewset import GuardianViewSet
 from tests.lib.helper.guardian import user_guardian_object_perm
 from tests.test1.app.models import Book, BookNote, Publisher
-from tests.test1.test_guardian_child_link_visibility import sql_categories
+from tests.test1.test_guardian_child_link_visibility import parent_spy, sql_categories
 from tests.test1.test_navbar import get_owner, navbar_routes, navbar_templates, owner_routes
 from tests.test1.test_navbar_permissions import TAG, grant, permission_routes
 from tests.test1.test_navbar_templates import COMPONENTS, IDENTITY, ITEMS, SPLIT
@@ -41,8 +41,8 @@ def cache_conditions(viewsets, actor, *, vocabulary, actor_cache):
             # whereas mutating the proxy's __dict__ leaves its real caches warm.
             if hasattr(actor, name):
                 delattr(actor, name)
-        # These class-level admissions create fresh Guardian checkers; no persistent
-        # rendering-view checker is involved. Warm actor means Django model perms only.
+        # Warm actor means Django model permissions only. Keep Guardian grants
+        # already loaded on this request's user when measuring incremental rendering.
         if actor_cache == "warm":
             actor.get_all_permissions()
         check_module._VOCAB_CACHE.clear()
@@ -122,12 +122,13 @@ def test_navbar_isolated_costs(
         view = response.context["view"]
         resolved_owner = view.object if page == "owner" else _resolved_ancestor(view, ns.owner.name)
         current_actor = view.request.user
+        parent_gate = parent_spy(monkeypatch, ns.target)
         spies = []
         for target, hook in [
             (ns.detail, "cv_has_access"),
-            (ns.target, "_cv_child_link_has_access"),
-            (ns.detail, "_cv_action_enabled_for_rendering"),
-            (ns.target, "_cv_action_enabled_for_rendering"),
+            (ns.target, "_cv_link_permission"),
+            (ns.detail, "cv_action_enabled"),
+            (ns.target, "cv_action_enabled"),
         ]:
             spy = Mock(wraps=getattr(target, hook))
             monkeypatch.setattr(target, hook, spy)
@@ -147,16 +148,21 @@ def test_navbar_isolated_costs(
                     Template(ITEMS + IDENTITY + TAG).render(Context(view.get_context_data(object=view.object)))
             assert rendered
             build.assert_called_once_with(view)
-            for index, spy in enumerate(spies):
-                spy.assert_called_once_with(current_actor, resolved_owner, *([view] if index >= 2 else []))
-                assert spy.call_args.args[1] is resolved_owner
+            spies[0].assert_called_once_with(current_actor, resolved_owner)
+            assert spies[0].call_args.args[1] is resolved_owner
+            spies[1].assert_called_once_with(current_actor, None, resolved_owner, rendering_view=None)
+            assert spies[1].call_args.args[1] is None
+            assert spies[1].call_args.args[2] is resolved_owner
+            spies[2].assert_called_once_with(current_actor, resolved_owner)
+            assert spies[2].call_args.args[1] is resolved_owner
+            spies[3].assert_called_once_with(current_actor, resolved_owner)
+            assert spies[3].call_args.args[1] is resolved_owner
+            parent_gate.assert_called_once_with(current_actor, resolved_owner)
+            assert parent_gate.call_args.args[1] is resolved_owner
             categories = sql_categories(capture.captured_queries)
             assert categories.get("parent_rows", 0) == categories.get("child_or_relation_rows", 0) == 0
             assert not any('from "app_booknote"' in q["sql"].lower() for q in capture.captured_queries)
             assert set(categories) <= {"permissions", "content_type"}
-            expected = (0 if composition == "plain" else 4) + (4 if vocabulary == "cold" else 0)
-            expected += 2 if actor_cache == "cold" and composition != "guardian" else 0
-            assert len(capture) == expected
             record_property(
                 "measurement",
                 json.dumps(
@@ -167,13 +173,25 @@ def test_navbar_isolated_costs(
                         "vocabulary": vocabulary,
                         "actor_cache": actor_cache,
                         "queries": len(capture),
+                        "permission_queries": categories.get("permissions", 0),
                         "categories": categories,
+                        "ancestor_calls": parent_gate.call_count,
                         "builds": build.call_count,
                         "hooks": [spy.call_count for spy in spies],
+                        "sql": [query["sql"] for query in capture.captured_queries],
                     },
                     sort_keys=True,
                 ),
             )
+            # The deep request already loaded the owner's Guardian grants. The
+            # owner host did not: its two items share one user/group grant load.
+            expected = 2 if composition != "plain" and page == "owner" else 0
+            expected += 4 if vocabulary == "cold" else 0
+            expected += 2 if actor_cache == "cold" and composition != "guardian" else 0
+            assert len(capture) == expected, capture.captured_queries
+            content_types = 2 if vocabulary == "cold" else 0
+            assert categories.get("content_type", 0) == content_types
+            assert categories.get("permissions", 0) == expected - content_types
 
 
 @pytest.mark.django_db
@@ -186,7 +204,7 @@ def test_nonparticipant_complete_response_bytes_and_queries(options, monkeypatch
         monkeypatch.setattr(navbar, "_build", build)
         forbidden = Mock(side_effect=AssertionError("nonparticipant admission"))
         monkeypatch.setattr(ns.view, "cv_has_access", forbidden)
-        monkeypatch.setattr(ns.view, "_cv_action_enabled_for_rendering", forbidden)
+        monkeypatch.setattr(ns.view, "cv_action_enabled", forbidden)
         results = []
         for base in ("navbar/without.html", "navbar/base.html"):
             ns.view.cv_extends_template = base
@@ -209,7 +227,7 @@ def test_unconsumed_or_modal_has_zero_incremental_cost(mode, monkeypatch):
         forbidden = Mock(side_effect=AssertionError("unexpected navbar work"))
         monkeypatch.setattr(navbar, "_build", forbidden)
         monkeypatch.setattr(ns.view, "cv_has_access", forbidden)
-        monkeypatch.setattr(ns.view, "_cv_action_enabled_for_rendering", forbidden)
+        monkeypatch.setattr(ns.view, "cv_action_enabled", forbidden)
         ns.view.cv_extends_template = "navbar/without.html"
         ns.view.cv_modal = mode == "modal"
         with navbar_templates({"crud_views/modal/content.html": SPLIT}):

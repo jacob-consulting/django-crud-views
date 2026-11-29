@@ -33,9 +33,10 @@ class LinkAccess(Enum):
 def check_link_access(target, user, *, obj=None, known_ancestors=()) -> LinkAccess:
     """Validate direct caller inputs, then decide a link without a request or rendering view.
 
-    Supply a view class, its own object (only for an object target), and a list or tuple of known
-    ancestors nearest first. Unknown slots stay None; missing immediate parents deny access.
-    Type/presence validation neither loads objects nor establishes membership or request authorization.
+    Supply the exact view class registered with its own ViewSet, its own object (only for an object
+    target), and a list or tuple of known ancestors nearest first. Unknown slots stay None; missing
+    immediate parents deny access. Validation neither loads objects nor establishes object-parent
+    membership or request authorization.
     Compatible unsaved objects are accepted; reached permission/state hooks retain their authority.
     """
     if not isinstance(target, type):
@@ -43,6 +44,8 @@ def check_link_access(target, user, *, obj=None, known_ancestors=()) -> LinkAcce
     viewset = getattr(target, "cv_viewset", None)
     if viewset is None:
         raise ImproperlyConfigured("check_link_access requires a target with a ViewSet.")
+    if not any(registered is target for registered in viewset.get_all_views().values()):
+        raise ImproperlyConfigured("check_link_access requires a target registered with its own ViewSet.")
     if not isinstance(known_ancestors, (list, tuple)):
         raise ImproperlyConfigured("check_link_access requires known_ancestors to be a list or tuple.")
 

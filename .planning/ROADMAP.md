@@ -79,6 +79,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.50: Move remaining link consumers to the shared link check - stage 3a (#412) (INSERTED)** (completed 2026-11-25)
 - [x] **Phase 06.51: Remove retained Guardian link exceptions - stage 3b (#413) (INSERTED)** (completed 2026-11-25)
 - [x] **Phase 06.52: Publish check_link_access as the documented way to decide a link - stage 3c (#414) (INSERTED)** (completed 2026-11-26)
+- [x] **Phase 06.53: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) (INSERTED)** (completed 2026-11-29)
 - [ ] **Phase 7: Theme-surface stability policy** - plan 4: `stability.md` freezes the theme surface; a guard test checks it in both directions
 
 ## Backlog decisions
@@ -2546,6 +2547,28 @@ Plans:
 **Wave 3** *(complete)*
 - [x] 06.52-03-PLAN.md — Stable reference, executable examples, migration pointers, additive release note and final combined gates (wave 3)
 
+### Phase 06.53: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) (INSERTED)
+
+**Goal:** Make Guardian create links check the supplied parent row consistently across compatible concrete/proxy representations, and make the public link checker reject classes that are not registered destinations.
+**Source:** [Issue #418](https://github.com/jacob-consulting/django-crud-views/issues/418), with settled maintainer decisions and all six acceptance criteria preserved in `06.53-ISSUE-418.md`.
+**Requirements**: None assigned; use the approved issue acceptance criteria.
+**Depends on:** Phase 06.52
+**Ordering:** Follows stage 3b (#413, Phase 06.51) and stage 3c (#414, Phase 06.52). Target the fix PR at `feature/link-access-check-design`, reviewed at `8abd1e8b`, and land both fixes before that branch merges into `main`. Complete before Phase 7 freezes the public surface. The next story on `main` is stage 4, permission-aware breadcrumbs.
+**Scope:** In the default Guardian `cv_create_has_access` parent resolver, give a supplied concrete-model-compatible parent priority, including concrete and compatible proxy instances. Retain the single-FK child fallback only when the input fits solely as a child, and apply the same compatibility check to the resolved parent. When a Folder fits both roles, check that Folder; callers who mean its containing folder pass `folder.parent`. Keep explicit many-to-many parents valid and retain denial for ambiguous many-to-many children, missing parents and unrelated objects. At the public entry point, require exact class identity in `viewset.get_all_views().values()` after class/missing-ViewSet validation and before delegation; inherited attributes or `_registered_key` fallback do not establish membership.
+**Preservation:** Keep actor, ancestor, permission and state order, rendering-view arguments, provider/content-type behavior and same-row substitution with the request-resolved instance. Already supplied parents require zero ancestor-row lookups. Keep package renderers' private path, URL routing and request authorization unchanged; project hooks may still deny after the declared gates pass.
+**Documentation:** Update the Guardian and public link-access references, put the overlap example and `folder.parent` migration advice beside the existing pre-1.0 link-hook guidance, and record both corrections in the unreleased changelog. Any new Breaking entry must also update `docs/migrating-1.0.md`.
+**Acceptance:** Carry all six issue criteria into planning: real stock Guardian concrete/proxy parent parity with provider `none` through both public function and default hook; uncached self-referential parent identity and zero Folder SELECTs, including an override delegating to `super()`; single-FK fallback and existing parent/denial cases; registered base/subclass/custom-key acceptance, unregistered inherited subclass rejection before permission/state hooks, and preserved list-to-card alias; reference/migration/changelog updates; affected public-link, Guardian parent/create and consumer tests followed by the full suite with multiple pytest workers, preserving request-authorization and query-count regressions.
+**Out of scope:** The separate receipt line-ending test and stage 4 breadcrumbs. Product and compatibility decisions are settled in the issue.
+**Plans:** 3/3 plans complete
+
+Plans:
+**Wave 1**
+- [x] 06.53-01-PLAN.md — Guardian supplied-parent normalization, cold self-FK identity and preserved fallback/denials (wave 1)
+- [x] 06.53-02-PLAN.md — Exact registered public target identity, accepted subclasses/custom keys and card alias (wave 1)
+
+**Wave 2** *(execution and independent verification complete)*
+- [x] 06.53-03-PLAN.md — Reference/migration/changelog corrections and final affected, authorization/cost and full multicore gates (wave 2)
+
 ### Phase 7: Theme-surface stability policy
 
 **Goal**: Theme authors can see exactly which names they may rely on at 1.0.0, and a test stops any public theme name
@@ -2557,6 +2580,7 @@ Phase 06.44 must also settle before this freeze; include the six CSS tokens with
 Phase 06.45 must also settle before this freeze; include the namespace and tooltip-placement registrations and browser configuration contract from #398.
 Phase 06.47 must also settle before this freeze; inventory the four bulk variant keys, bulk mode-key support and dedicated bulk button leaf from #400.
 Stage 3b (Phase 06.51, #413) and stage 3c (Phase 06.52, #414) must settle in that order before this freeze; carry their final Guardian link, Cancel and public link-check contracts into the stability review.
+Phase 06.53 (#418) must also settle before this freeze; include the corrected Guardian supplied-parent precedence and exact registered-target requirement in the public link-check contract.
 **Depends on**: Phase 6.10, Phase 4 and Phase 5 (and so, transitively, Phases 6.9, 6.8, 6.7, 6.6, 6.5, 6.4, 6.3, 6.2, 6.1, 6, 1 and 2). It merges last, before the 1.0.0
 bump. If Phases 4/5 are dropped, it depends on Phase 6.10 only and documents the surface as it is. Include the cancel
 tag key, `Button(tag=...)` and form-leaf `cv_tag` contract introduced by #275, plus the settled request,
@@ -2693,4 +2717,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.50. Move remaining link consumers to the shared link check - stage 3a (#412) | 9/9 | Complete | 2026-11-25 |
 | 06.51. Remove retained Guardian link exceptions - stage 3b (#413) | 7/7 | Complete | 2026-11-25 |
 | 06.52. Publish check_link_access as the documented way to decide a link - stage 3c (#414) | 3/3 | Complete | 2026-11-26 |
+| 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 3/3 | Complete | 2026-11-29 |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

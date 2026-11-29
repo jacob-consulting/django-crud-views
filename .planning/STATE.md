@@ -5,40 +5,77 @@ current_phase: 7
 current_phase_name: Theme-surface stability policy
 current_plan: Not started
 status: planning
-stopped_at: Phase 06.52 complete, ready to plan Phase 7
-last_updated: "2026-11-26T15:34:14.038Z"
-last_activity: 2026-11-26
-last_activity_desc: "Phase 06.52 shipped as PR #416"
-state_head: 8cacc8ac66ce7631c5da24812fe305eb2a65b166
+stopped_at: Phase 06.53 shipped as PR #420; awaiting feature-branch integration before Phase 7
+last_updated: "2026-11-29T14:35:39.871Z"
+last_activity: 2026-11-29
+last_activity_desc: "Phase 06.53 shipped as PR #420"
+state_head: 4f5f93a492af55a98b6c1f6a3c5b83120dc76843
 progress:
-  total_phases: 59
-  completed_phases: 58
-  total_plans: 318
-  completed_plans: 318
+  total_phases: 60
+  completed_phases: 59
+  total_plans: 321
+  completed_plans: 321
 milestone_name: milestone
 ---
 
-Total Phases: 59
-Completed Phases: 58
+Total Phases: 60
+Completed Phases: 59
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-11-26)
+See: .planning/PROJECT.md (updated 2026-11-29)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 7 — Theme-surface stability policy; stage 3c verified complete
+**Current focus:** Phase 06.53 verified complete; integrate into feature/link-access-check-design before Phase 7 stability review
 
 ## Current Position
 
 Phase: 7 — Theme-surface stability policy
 Current Plan: Not started
-Total Plans in Phase: TBD
+Total Plans in Phase: 0 (not planned)
 Status: Ready to plan
-Last activity: 2026-11-26 -- Phase 06.52 shipped as PR #416
+Last activity: 2026-11-29 -- Phase 06.53 shipped as PR #420
 
-Next: $gsd-discuss-phase 7 — review the settled public/theme contracts before the 1.0 freeze. Phase 06.52 is complete; its implementation branch targets feature/link-access-check-design. Issues close only when that feature branch merges to main.
+Next: Review and merge PR #420 into feature/link-access-check-design after CI passes; post-ship codebase refresh is complete (all seven maps). Phase 7 is the next roadmap phase; integrate both fixes before the feature branch merges to main. Stage-4 breadcrumbs remain separate.
+
+### Phase 06.53 completion — 2026-11-29
+
+- All three plans/seven tasks complete. Independent verification passes **12/12 must-haves** and **AC1–AC6**, with no gaps or human-verification items. The installed CLI fingerprint covers 89 files; status is `passed`. The verifier independently ran 45 focused checks and confirmed the broad receipts and all source hashes.
+- Final six-worker core suite passes **20,441 in 377.37s**; affected 1,395, preservation 4,467 and documentation 31 also pass. Four-worker examples pass **637 plus 300 subtests in 82.17s**, with six existing Campaign pagination warnings. Strict MkDocs and scoped Ruff pass. All 346 existing prior-phase modules map to current passing receipts. Other runtime, installed-distribution, recorder-enabled, browser and downstream lanes remain unclaimed.
+- Deep code review is clean across nine product files. Validation covers all seven tasks; security closes seven authored mitigations and the shared accepted no-install item. UI copy is 4/4 with visual pillars unassessed. Both bounded production fixes preserve existing requests, private consumers and protected expectations. Codebase drift remains advisory; refresh maps after shipping.
+- `phase.complete` ran once. Its two missing-file advisories are phase-relative-path parser false positives: all nine cited XML receipts exist under this phase and their hashes are verified. The stale dotted ROADMAP row, completed-phase count and next-phase plan count are reconciled: **59/60 phases**, **321/321 authored plans**, no unscoped percentage.
+- Transition retains the feature-branch integration prerequisite. No matching pending todos or phase handoffs; global learnings is disabled and no graduation artifacts exist. Original user configuration, state.json and unrelated dirt are preserved. No install, push, PR, merge or issue closure occurred.
+
+### Phase 06.53 plan 03 — 2026-11-29
+
+- Guardian/public references, both migration sections, provider-none guidance and both older helper passages now agree on compatible supplied-parent priority, child-only FK fallback, explicit `folder.parent` and exact registered public targets. Both #418 notes are under Fixed. All 18 existing documentation test definitions, example fences, Added note, #414 citation and preserved phrase/paragraph assertions remain intact.
+- Fresh six-worker gates pass: documentation **31 in 2.07s**, affected **1,395 in 25.20s**, preservation **4,467 in 122.80s**, and full **20,441 in 377.37s**, with zero failures/errors/skips. Strict MkDocs passes in **1.37s**. All 44 new AC1–AC5 cases collect and pass. Scoped Ruff/format/diff checks pass; no production/request/golden/matrix/query baseline changed in this plan.
+- Task commits `2140ef3d`, `ad0c9c0a`; immediate SUMMARY `73bbab4b` precedes tracking. Full evidence lives in phase `evidence/03/full.{json,xml,log}` with a 1,203-input SHA256 manifest; inputs match before/after the run, strict build and task commit. Later planning-only commits can reuse that evidence. Other runtime, installed-distribution, recorder-enabled, downstream, browser and separate example-project lanes remain unclaimed.
+- ROADMAP accepted 3/3; its dotted row and Wave 2 status are reconciled while the phase stays open. STATE's single advance call reported last-plan/ready-for-verification; one metric and two decisions recorded. Totals remain 58/60 phases and now 321/321 authored plans, without a global percentage. The pretracking state.json snapshot remained byte-identical after all helper calls, so no restoration was needed. Original user dirt and unrelated/orchestrator files remain preserved. Independent audits/phase verification remain with the orchestrator; no install, phase.complete, ship, push, PR, merge or issue closure occurred.
+
+### Phase 06.53 plan 02 — 2026-11-29
+
+- The public checker requires exact class identity among its own ViewSet registry values, immediately after class/ViewSet checks and before input containers, objects or delegation. Only the public wrapper/docstring changed; all 29 other existing source/test definitions and plan 01's Guardian files remain unchanged.
+- All 18 new cases pass: registered-base control; 15 actor/error-order combinations; real explicit/custom-key routing/evaluation; and the registered card alias. Public suite **285 in 9.19s** and unchanged private/consumer suite **568 in 9.32s** pass with six workers. Scoped Ruff/format/diff and preservation checks pass. Full phase gates remain with plan 03/orchestrator.
+- Task commits `8dc1d465`, `6bc9ebb1`, `8eb89880`; immediate SUMMARY `b4de35d0` precedes tracking. Actual RED has nine intended failures/seven controls passing, with machine and semantic approval; GREEN and post-commit tracer each pass 16 cases. Task 2 honestly records already-passing test-only expansion, with no fabricated failure or extra source change.
+- ROADMAP accepted 2/3; its dotted row and Wave 2 readiness are reconciled. STATE advanced once from plan 2 to 3, recorded one metric and two decisions; totals remain 58/60 phases and now 320/321 plans, with the unscoped percentage left unset. Only the SDK-owned state.json timestamp delta is restored after comparison to the pretracking snapshot. Original user dirt and unrelated files remain intact. No install, phase completion, push, PR, merge or issue closure occurred.
+
+### Phase 06.53 plan 01 — 2026-11-29
+
+- Guardian supplied-parent compatibility is corrected by one resolver assignment; supplied instances and declared-child fallback remain intact. Three adjacent docstrings agree. All 83 pre-existing Guardian test definitions and every other production body are unchanged by AST comparison.
+- All 24 new cases pass, including eight cold self-FK cases with zero Folder reads and explicit containing-row controls, child fallback, project denial before state and configured Guardian grants. The five-module affected selection passes **509 in 11.84s** with six workers; parity/docstring tracer and its post-commit rerun pass. Full combined phase gates remain with plan 03/orchestrator.
+- Task commits `0f7e3791`, `458b6351`, `f70a6ab1`, `70dfc654`; immediate SUMMARY `f32cad4e` precedes tracking. Actual RED failed both concrete-parent result assertions and passed machine/semantic validation before GREEN. Tasks 2–3 are honest test-only expansions of the corrected/preserved behavior; no fabricated RED. Scoped Ruff/format/diff and preservation checks pass.
+- ROADMAP accepted 1/3; its stale dotted progress row is reconciled. STATE advanced once from plan 1 to 2, recorded one metric and two decisions; unscoped global percentage stays unset. Only the SDK-owned state.json timestamp delta is restored to the exact pretracking snapshot. Original user dirt is preserved. No install, phase completion, push, PR, merge or issue closure occurred.
+
+### Phase 06.53 plan convergence — 2026-11-29
+
+- Three plans/seven tasks in two waves cover all six approved issue #418 acceptance criteria. Wave 1 separates Guardian parent resolution and public target registration; wave 2 covers documentation and final verification.
+- Fable, Grok and Gemini completed all three review cycles with full three-plan coverage. Cycle counts: 2 HIGH + 3 actionable MEDIUM, then 0 HIGH + 2 actionable LOW, then 0 HIGH + 0 actionable findings. All seven findings have explicit reviewer closure; no open plan-revision conflicts remain.
+- Final plans: `b09cff7e`; final review and raw evidence: `9230e4ab`. All three plan structures and 13 verification/failure-condition pairs pass. Source/tests/docs remain unchanged; implementation and full-suite acceptance are pending. Research reproduced both defects and recorded six passing baseline cases plus a strict documentation build.
+- The intel adapter cannot verify Python symbols, so the review records its limitations alongside direct source evidence. The dotted phase-status helper is also explicitly uncheckable. Gemini's final run used an authorized temporary 2400-second timeout; project settings were preserved.
+- Existing unrelated working-tree changes are preserved, including the original dirty state.json. No implementation, push, merge or phase completion was performed.
 
 ### Phase 06.52 completion — 2026-11-26
 
@@ -1883,7 +1920,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 307
+- Total plans completed: 310
 
 - Total plans completed: 186
 - Average duration: -
@@ -1947,6 +1984,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.50 | 9 | - | - |
 | 06.51 | 7 | - | - |
 | 06.52 | 3 | - | - |
+| 06.53 | 3 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -2177,6 +2215,9 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.52 P01 | 7 min | 2 tasks | 3 files |
 | Phase 06.52 P02 | 6 min | 2 tasks | 1 files |
 | Phase 06.52 P03 | 23 min | 3 tasks | 10 files |
+| Phase 06.53 P01 | 6min | 3 tasks | 2 files |
+| Phase 06.53 P02 | 4min | 2 tasks | 2 files |
+| Phase 06.53 P03 | 14min | 2 tasks | 6 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2597,6 +2638,12 @@ Recent decisions affecting current work:
 - [Phase 06.52]: Keep database refusal assertions at reached nested gates and preserve core own-object, top-level and skipped-gate exceptions.
 - [Phase 06.52]: Preserve the original object fence and prior behavioral prose tests while publishing the exact full checker and gate-specific database limits.
 - [Phase 06.52]: Use the 20397-case final source receipt and its 884 input hashes for subsequent phase gates; keep failed-run and correction evidence separate.
+- [Phase 06.53]: Normalize only the declared parent model; preserve the supplied instance and declared-child predicate.
+- [Phase 06.53]: Configured proxy-specific content types retain their representation-dependent grant lookup.
+- [Phase 06.53]: Require identity among the target's own ViewSet registry values, independently of cv_key.
+- [Phase 06.53]: Task 2 is passing test-only expansion; preserve real routing/evaluation without inventing a RED or production change.
+- [Phase 06.53]: Document supplied-parent compatibility separately from representation-specific Guardian grant lookup; callers intending the containing Folder pass folder.parent.
+- [Phase 06.53]: Bind the final full-suite evidence to unchanged product input hashes so later planning-only commits do not require a duplicate full run.
 
 ### Pending Todos
 
@@ -2604,7 +2651,7 @@ None yet.
 
 ### Blockers/Concerns
 
-- Phase 7 prerequisite satisfied: stage 3c (#414, Phase 06.52) is verified complete after stage 3b. Carry the final public checker/enum and retained Guardian/Cancel limits into stability review. Phase 06.52 targets `feature/link-access-check-design`; stage issues close only when that branch merges to `main`.
+- Phase 7 implementation prerequisites are verified: stage 3c (#414, Phase 06.52) and both #418 corrections (Phase 06.53). Integrate Phase 06.53 into `feature/link-access-check-design` before its merge to `main`; carry supplied-parent priority, exact registered targets and retained Guardian/Cancel limits into stability review. Stage issues close only on the feature branch merge.
 
 - Phase 06.37 review (open, maintainer triage): WR-01 text output for `user == {}` prints `None (pk None, inactive)` (fix changes text bytes); WR-02 `TraceUser` accepts partial/null actors, looser than manage.md:478; WR-03 `isolated_routes` (tests/test1/test_ancestor_authorization.py) restores an emptied ViewSet registry — root cause of the xdist flake `test_published_command_examples` (pre-existing at 7daae93f; one-import fix proposed). `manage_report_floor` is not run in CI (IN-05).
 
@@ -2696,6 +2743,7 @@ None yet.
 - Phase 06.50 inserted after Phase 06.49: Move remaining link consumers to the shared link check - stage 3a (#412); approved D-39–D-44 and D-52, baseline e444bbfc and PR target feature/link-access-check-design. Before stage 3b (#413), stage 3c (#414) and the 1.0.0 freeze. (URGENT)
 - Phase 06.51 inserted after Phase 06.50: Remove retained Guardian link exceptions - stage 3b (#413); approved D-45–D-52 with D-40–D-42 and D-55 preserved, concept at 55dce6f6. Before stage 3c (#414) and the 1.0 freeze; PR target feature/link-access-check-design. (URGENT)
 - Phase 06.52 inserted after Phase 06.51: Publish check_link_access as the documented way to decide a link - stage 3c (#414); approved D-53/D-54, baseline 1d538046 after merged PR #415. Before Phase 7 and the 1.0 freeze; PR target feature/link-access-check-design. (URGENT)
+- Phase 06.53 inserted after Phase 06.52: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418); settled issue handover, reviewed baseline 8abd1e8b, PR target feature/link-access-check-design. Land before the feature branch merges to main and before Phase 7. (URGENT)
 
 ## Deferred Items
 
@@ -2705,6 +2753,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-26T14:46:28.058269+00:00
-Stopped at: Phase 06.52 complete, ready to plan Phase 7
+Last session: 2026-11-29T14:30:40.176537Z
+Stopped at: Phase 06.53 complete; ready to ship to feature/link-access-check-design before Phase 7
 Resume file: None

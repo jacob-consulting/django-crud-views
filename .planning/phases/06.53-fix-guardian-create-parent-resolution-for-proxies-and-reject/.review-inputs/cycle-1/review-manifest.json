@@ -1,0 +1,64 @@
+{
+  "cycle": 1,
+  "phase": "06.53",
+  "plans_commit": "19277bb3994a988622824d3609b943ceeb6aee5f",
+  "plans": {
+    ".planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-01-PLAN.md": "664c6729ec78ac2959853acd43f51a0ab8c24e006cceaa70de88350025e3c539",
+    ".planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-02-PLAN.md": "727bb36b0d493ee28821f71923c584a91b4bb23343edaea4ab0e1bf928512988",
+    ".planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-03-PLAN.md": "1a6f6cd819c9088e842f240cb759e35b011a7efe1b60b88cca6252984ef667ae"
+  },
+  "prompt_sha256": "a74a342234e7e969c77ff34c098ce5fc28dc657736f97c2a586ef5e908ef33e7",
+  "selected_reviewers": [
+    "fable-review",
+    "grok-review",
+    "gemini-review"
+  ],
+  "parallel_lanes": false,
+  "source_grounding": true,
+  "results": {
+    "fable-review": {
+      "slug": "claude",
+      "ok": true,
+      "stubbed": false,
+      "model": {
+        "value": "claude-fable-5-2 (reasoning=high)",
+        "source": "pinned"
+      }
+    },
+    "grok-review": {
+      "slug": "opencode",
+      "ok": true,
+      "stubbed": false,
+      "model": {
+        "value": "openrouter/x-ai/grok-4.7 (reasoning=high)",
+        "source": "pinned"
+      }
+    },
+    "gemini-review": {
+      "slug": "opencode",
+      "ok": true,
+      "stubbed": false,
+      "model": {
+        "value": "openrouter/google/gemini-4-carbon (reasoning=high)",
+        "source": "pinned"
+      }
+    }
+  },
+  "plan_coverage": {
+    "fable-review": {
+      "complete": true,
+      "missing_ids": [],
+      "total": 3
+    },
+    "grok-review": {
+      "complete": true,
+      "missing_ids": [],
+      "total": 3
+    },
+    "gemini-review": {
+      "complete": true,
+      "missing_ids": [],
+      "total": 3
+    }
+  }
+}

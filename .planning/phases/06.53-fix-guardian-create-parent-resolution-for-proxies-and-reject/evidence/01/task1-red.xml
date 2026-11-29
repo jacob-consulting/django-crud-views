@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="4" time="1.633" timestamp="2026-11-29T13:33:04.499704+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_guardian" name="test_guardian_proxy_create_parent_parity[public-concrete]" time="0.620"><failure message="AssertionError: assert &lt;LinkAccess.DENIED_PERMISSION: 'permission'&gt; is &lt;LinkAccess.ALLOWED: 'allowed'&gt;&#10; +  where &lt;LinkAccess.DENIED_PERMISSION: 'permission'&gt; = &lt;function check_link_access at 0x753e8e47d760&gt;(&lt;class 'tests.test1.test_guardian.cv_proxy_create.&lt;locals&gt;.build.&lt;locals&gt;.ProxyBookCreate'&gt;, &lt;User: proxy_create_parity&gt;, known_ancestors=(&lt;Publisher: Pan Books&gt;,))&#10; +  and   &lt;LinkAccess.ALLOWED: 'allowed'&gt; = &lt;enum 'LinkAccess'&gt;.ALLOWED">cv_proxy_create = namespace(parent=ViewSet(proxyparentd7f2f69d), child=ViewSet(proxybookd7f2f69d), Create=&lt;class 'tests.test1.test_guardian.cv_proxy_create.&lt;locals&gt;.build.&lt;locals&gt;.ProxyBookCreate'&gt;)
+publisher_a = &lt;Publisher: Pan Books&gt;, representation = 'concrete'
+entry_point = 'public'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("representation", ["concrete", "proxy"])
+    @pytest.mark.parametrize("entry_point", ["public", "default_hook"])
+    def test_guardian_proxy_create_parent_parity(cv_proxy_create, publisher_a, representation, entry_point):
+        """Both representations of one saved row pass the real public and default create paths."""
+        from crud_views.lib.link_access import LinkAccess, check_link_access
+        from tests.test1.app.models import Publisher, PublisherProxy
+        from tests.test1.test_ancestor_authorization import _user
+    
+        actor = _user("proxy_create_parity")
+        model = Publisher if representation == "concrete" else PublisherProxy
+        supplied = model.objects.get(pk=publisher_a.pk)
+        target = cv_proxy_create.Create
+        if entry_point == "public":
+            assert cv_proxy_create.child.get_all_views()["create"] is target
+&gt;           assert check_link_access(target, actor, known_ancestors=(supplied,)) is LinkAccess.ALLOWED
+E           AssertionError: assert &lt;LinkAccess.DENIED_PERMISSION: 'permission'&gt; is &lt;LinkAccess.ALLOWED: 'allowed'&gt;
+E            +  where &lt;LinkAccess.DENIED_PERMISSION: 'permission'&gt; = &lt;function check_link_access at 0x753e8e47d760&gt;(&lt;class 'tests.test1.test_guardian.cv_proxy_create.&lt;locals&gt;.build.&lt;locals&gt;.ProxyBookCreate'&gt;, &lt;User: proxy_create_parity&gt;, known_ancestors=(&lt;Publisher: Pan Books&gt;,))
+E            +  and   &lt;LinkAccess.ALLOWED: 'allowed'&gt; = &lt;enum 'LinkAccess'&gt;.ALLOWED
+
+tests/test1/test_guardian.py:166: AssertionError</failure></testcase><testcase classname="tests.test1.test_guardian" name="test_guardian_proxy_create_parent_parity[public-proxy]" time="0.294" /><testcase classname="tests.test1.test_guardian" name="test_guardian_proxy_create_parent_parity[default_hook-concrete]" time="0.251"><failure message="AssertionError: assert False is True&#10; +  where False = cv_create_has_access(&lt;User: proxy_create_parity&gt;, None, &lt;Publisher: Pan Books&gt;)&#10; +    where cv_create_has_access = &lt;class 'tests.test1.test_guardian.cv_proxy_create.&lt;locals&gt;.build.&lt;locals&gt;.ProxyBookCreate'&gt;.cv_create_has_access">cv_proxy_create = namespace(parent=ViewSet(proxyparentba3fb907), child=ViewSet(proxybookba3fb907), Create=&lt;class 'tests.test1.test_guardian.cv_proxy_create.&lt;locals&gt;.build.&lt;locals&gt;.ProxyBookCreate'&gt;)
+publisher_a = &lt;Publisher: Pan Books&gt;, representation = 'concrete'
+entry_point = 'default_hook'
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("representation", ["concrete", "proxy"])
+    @pytest.mark.parametrize("entry_point", ["public", "default_hook"])
+    def test_guardian_proxy_create_parent_parity(cv_proxy_create, publisher_a, representation, entry_point):
+        """Both representations of one saved row pass the real public and default create paths."""
+        from crud_views.lib.link_access import LinkAccess, check_link_access
+        from tests.test1.app.models import Publisher, PublisherProxy
+        from tests.test1.test_ancestor_authorization import _user
+    
+        actor = _user("proxy_create_parity")
+        model = Publisher if representation == "concrete" else PublisherProxy
+        supplied = model.objects.get(pk=publisher_a.pk)
+        target = cv_proxy_create.Create
+        if entry_point == "public":
+            assert cv_proxy_create.child.get_all_views()["create"] is target
+            assert check_link_access(target, actor, known_ancestors=(supplied,)) is LinkAccess.ALLOWED
+        else:
+&gt;           assert target.cv_create_has_access(actor, None, supplied) is True
+E           AssertionError: assert False is True
+E            +  where False = cv_create_has_access(&lt;User: proxy_create_parity&gt;, None, &lt;Publisher: Pan Books&gt;)
+E            +    where cv_create_has_access = &lt;class 'tests.test1.test_guardian.cv_proxy_create.&lt;locals&gt;.build.&lt;locals&gt;.ProxyBookCreate'&gt;.cv_create_has_access
+
+tests/test1/test_guardian.py:168: AssertionError</failure></testcase><testcase classname="tests.test1.test_guardian" name="test_guardian_proxy_create_parent_parity[default_hook-proxy]" time="0.254" /></testsuite></testsuites>

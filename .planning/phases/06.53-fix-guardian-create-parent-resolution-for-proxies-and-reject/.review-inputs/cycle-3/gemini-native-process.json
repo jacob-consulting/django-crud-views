@@ -1,0 +1,17 @@
+[
+  {
+    "pid": "3592252",
+    "cwd": "/home/alex/projects/alex/django-crud-views",
+    "argv": [
+      "opencode",
+      "run",
+      "--model",
+      "openrouter/google/gemini-4-carbon",
+      "--variant",
+      "high",
+      "--format",
+      "json",
+      "-"
+    ]
+  }
+]

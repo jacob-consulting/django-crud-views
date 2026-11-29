@@ -1,0 +1,23 @@
+{
+  "actual_process_cwd": "/home/alex/projects/alex/django-crud-views",
+  "branch": "feature/link-access-check-design",
+  "project_config_sha256": "b65c56730118e4a6937ac052643d4e95fcec17482098b94a5aa94df09e59d408",
+  "overlay_config_sha256": "f5375b0b86d47a9ce54307aa51abb09dc698ae37227f03eab1396c3f64950133",
+  "project_opencode_timeout_seconds": 1200,
+  "gemini_overlay_timeout_seconds": 2400,
+  "parallel_lanes": false,
+  "reviewer_instances": {
+    "fable-review": {
+      "cli": "claude",
+      "model": "claude-fable-5-2"
+    },
+    "grok-review": {
+      "cli": "opencode",
+      "model": "openrouter/x-ai/grok-4.7"
+    },
+    "gemini-review": {
+      "cli": "opencode",
+      "model": "openrouter/google/gemini-4-carbon"
+    }
+  }
+}

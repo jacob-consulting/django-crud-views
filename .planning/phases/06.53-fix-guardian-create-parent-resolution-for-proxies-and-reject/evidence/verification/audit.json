@@ -1,0 +1,425 @@
+{
+  "phase": "06.53",
+  "verified_at": "2026-11-29T14:25:22Z",
+  "source_head": "304759fce006442674d556325d1c3fbf221dada9",
+  "baseline": "c8a715d958626c1befa70c8dde7bc252e486a950",
+  "mode": "initial",
+  "focused_tests": [
+    {
+      "name": "folder",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian.py::test_guardian_supplied_folder_identity -n 2 -q --junitxml=.planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/verification/folder.xml -p no:cacheprovider",
+      "chunk_id": "c6b96d",
+      "wall_time_seconds": 3.05529613,
+      "exit_code": 0,
+      "original_token_count": 36,
+      "output": "bringing up nodes...\nbringing up nodes...\n\n........                                                                 [100%]\n8 passed in 2.48s\n"
+    },
+    {
+      "name": "guardian",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian.py::test_guardian_proxy_create_parent_parity tests/test1/test_guardian.py::test_guardian_proxy_create_child_fallback tests/test1/test_guardian.py::test_guardian_proxy_create_override_denial tests/test1/test_guardian.py::test_guardian_proxy_create_parent_grants -n 2 -q --junitxml=.planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/verification/guardian.xml -p no:cacheprovider",
+      "chunk_id": "9ea9a4",
+      "wall_time_seconds": 5.24211867,
+      "exit_code": 0,
+      "original_token_count": 36,
+      "output": "bringing up nodes...\nbringing up nodes...\n\n................                                                         [100%]\n16 passed in 4.66s\n"
+    },
+    {
+      "name": "registry",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_public_link_access.py::test_public_unregistered_target_before_hooks tests/test1/test_public_link_access.py::test_public_registered_base_target tests/test1/test_public_link_access.py::test_public_registered_subclass_and_custom_key tests/test1/test_public_link_access.py::test_public_registered_card_alias -n 2 -q --junitxml=.planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/verification/registry.xml -p no:cacheprovider",
+      "chunk_id": "672993",
+      "wall_time_seconds": 3.322337749,
+      "exit_code": 0,
+      "original_token_count": 36,
+      "output": "bringing up nodes...\nbringing up nodes...\n\n..................                                                       [100%]\n18 passed in 2.78s\n"
+    },
+    {
+      "name": "docs_identity",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_link_access_docs.py::test_issue418_reference_contract tests/test1/test_link_access_docs.py::test_issue418_migration_and_release tests/test1/test_ancestor_helpers.py::test_rendering_view_reuses_the_request_resolved_parent -q --junitxml=.planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/verification/docs_identity.xml -p no:cacheprovider",
+      "chunk_id": "68730e",
+      "wall_time_seconds": 1.341554283,
+      "exit_code": 0,
+      "original_token_count": 25,
+      "output": "...                                                                      [100%]\n3 passed in 0.71s\n"
+    }
+  ],
+  "stored_receipt_audit": {
+    "manifest": {
+      "entries": 1203,
+      "sha256": "32bd19aa16d4c39c9b5d95602aa316985b341e44344dbaca0b40657d3b588336",
+      "mismatches": []
+    },
+    "receipts": [
+      {
+        "receipt": "evidence/03/full.json",
+        "keys": [
+          "lane",
+          "command",
+          "actual_command",
+          "cwd",
+          "revision",
+          "started_at",
+          "ended_at",
+          "elapsed_seconds",
+          "exit_code",
+          "log_sha256",
+          "junit",
+          "junit_sha256",
+          "input_manifest",
+          "input_count",
+          "inputs_unchanged_during_run",
+          "input_manifest_sha256"
+        ],
+        "exit_code": 0,
+        "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests -n 6 -q --junitxml=.planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/03/full.xml",
+        "log_hash_matches": true,
+        "last_lines": [
+          "........................................................................ [ 99%]",
+          ".................................................................        [100%]",
+          "20441 passed in 377.37s (0:06:17)"
+        ],
+        "junit": {
+          "tests": 20441,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_hash_matches": true
+      },
+      {
+        "receipt": "evidence/03/affected.json",
+        "keys": [
+          "lane",
+          "command",
+          "actual_command",
+          "cwd",
+          "revision",
+          "started_at",
+          "ended_at",
+          "elapsed_seconds",
+          "exit_code",
+          "log_sha256",
+          "junit",
+          "junit_sha256"
+        ],
+        "exit_code": 0,
+        "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_public_link_access.py tests/test1/test_guardian.py tests/test1/test_guardian_parent_none.py tests/test1/test_guardian_child_link_visibility.py tests/test1/test_guardian_content_types.py tests/test1/test_link_access.py tests/test1/test_link_consumers.py tests/test1/test_link_access_docs.py tests/test1/test_cancel_docs.py -n 6 -q --junitxml=.planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/03/affected.xml",
+        "log_hash_matches": true,
+        "last_lines": [
+          "........................................................................ [ 98%]",
+          "...........................                                              [100%]",
+          "1395 passed in 25.20s"
+        ],
+        "junit": {
+          "tests": 1395,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_hash_matches": true
+      },
+      {
+        "receipt": "evidence/03/preservation.json",
+        "keys": [
+          "lane",
+          "command",
+          "actual_command",
+          "cwd",
+          "revision",
+          "started_at",
+          "ended_at",
+          "elapsed_seconds",
+          "exit_code",
+          "log_sha256",
+          "junit",
+          "junit_sha256"
+        ],
+        "exit_code": 0,
+        "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_authorization_matrix.py tests/test1/test_guardian_inactive.py tests/test1/test_ancestor_*.py tests/test1/test_access_trace*.py tests/test1/test_link_access_matrix.py tests/test1/test_link_consumer_costs.py tests/test1/test_guardian_checker_costs.py tests/test1/test_navbar_costs.py -n 6 -q --junitxml=.planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/03/preservation.xml",
+        "log_hash_matches": true,
+        "last_lines": [
+          "........................................................................ [ 99%]",
+          "...                                                                      [100%]",
+          "4467 passed in 122.80s (0:02:02)"
+        ],
+        "junit": {
+          "tests": 4467,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_hash_matches": true
+      },
+      {
+        "receipt": "evidence/03/mkdocs.json",
+        "keys": [
+          "lane",
+          "command",
+          "actual_command",
+          "cwd",
+          "revision",
+          "started_at",
+          "ended_at",
+          "elapsed_seconds",
+          "exit_code",
+          "log_sha256"
+        ],
+        "exit_code": 0,
+        "command": ".venv/bin/mkdocs build --strict",
+        "log_hash_matches": true,
+        "last_lines": [
+          "INFO    -  Cleaning site directory",
+          "INFO    -  Building documentation to directory: /home/alex/projects/alex/django-crud-views/site",
+          "INFO    -  Documentation built in 1.37 seconds"
+        ]
+      },
+      {
+        "receipt": "evidence/regression/examples-receipt.json",
+        "keys": [
+          "head",
+          "command",
+          "cwd",
+          "environment",
+          "exit_code",
+          "elapsed_seconds",
+          "input_sha256",
+          "log_sha256",
+          "junit_sha256"
+        ],
+        "exit_code": 0,
+        "command": [
+          "/home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python",
+          "-m",
+          "pytest",
+          "-n",
+          "4",
+          "-q",
+          "--junitxml=/home/alex/projects/alex/django-crud-views/.planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/evidence/regression/examples.xml"
+        ],
+        "log_hash_matches": true,
+        "last_lines": [
+          "",
+          "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+          "637 passed, 6 warnings, 300 subtests passed in 82.17s (0:01:22)"
+        ],
+        "junit": {
+          "tests": 937,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_hash_matches": true
+      }
+    ],
+    "coverage_keys": {
+      "status": "str",
+      "module_count": "int",
+      "covered_module_count": "int",
+      "missing_from_receipts": "list",
+      "coverage": "dict",
+      "historical_path_reconciliation": "dict",
+      "preexisting_absent_references": "dict",
+      "input_changes": "list",
+      "core_tests": "dict",
+      "example_tests": "dict",
+      "core_receipt": "str",
+      "examples_receipt": "str"
+    }
+  },
+  "preservation_audit": {
+    "example_inputs": {
+      "count": 608,
+      "mismatches": []
+    },
+    "coverage_record": {
+      "status": "passed",
+      "module_count": 346,
+      "covered_module_count": 346,
+      "missing_from_receipts": [],
+      "historical_path_reconciliation": {
+        "tests/test_badge_semantics.py": "tests/test1/od/test_badge_semantics.py",
+        "tests/test_choice_display.py": "tests/test1/od/test_choice_display.py",
+        "tests/test_help_text_policy.py": "tests/test1/od/test_help_text_policy.py",
+        "tests/test_object_detail_view.py": "tests/test1/od/test_object_detail_view.py",
+        "tests/test_templatetags.py": "tests/test1/od/test_templatetags.py"
+      },
+      "preexisting_absent_references": {
+        "tests/test1/test_table_sequence_actions.py": true,
+        "tests/test_orders.py": true,
+        "tests/test_queryset_conditionals.py": true
+      },
+      "input_changes": [],
+      "core_tests": {
+        "tests": 20441,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "example_tests": {
+        "passed": 637,
+        "subtests_passed": 300,
+        "warnings": 6
+      },
+      "core_receipt": "evidence/03/full.json",
+      "examples_receipt": "evidence/regression/examples-receipt.json"
+    },
+    "coverage_sample": [
+      [
+        "examples/bootstrap5/action_menus/tests.py",
+        "examples"
+      ],
+      [
+        "examples/bootstrap5/breadcrumbs/tests.py",
+        "examples"
+      ],
+      [
+        "examples/bootstrap5/bulk_selection/tests.py",
+        "examples"
+      ]
+    ],
+    "test_preservation": [
+      {
+        "file": "tests/test1/test_guardian.py",
+        "baseline_functions": 79,
+        "unchanged": 79,
+        "new_functions": 5,
+        "changed_or_missing": []
+      },
+      {
+        "file": "tests/test1/test_public_link_access.py",
+        "baseline_functions": 20,
+        "unchanged": 20,
+        "new_functions": 4,
+        "changed_or_missing": []
+      },
+      {
+        "file": "tests/test1/test_link_access_docs.py",
+        "baseline_functions": 17,
+        "unchanged": 17,
+        "new_functions": 2,
+        "changed_or_missing": []
+      }
+    ],
+    "source_changes": [
+      "src/crud_views/lib/link_access.py",
+      "src/crud_views_guardian/lib/views.py"
+    ]
+  },
+  "coverage_audit": {
+    "mapped": 346,
+    "independently_missing": [],
+    "example_class_sample": [
+      "action_menus.tests.ChoreCardTest",
+      "action_menus.tests.ChoreDetailTest",
+      "action_menus.tests.ChoreListTest"
+    ]
+  },
+  "cli_checks": [
+    {
+      "query": "verify.artifacts .planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-01-PLAN.md",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "66bec3",
+          "wall_time_seconds": 0.314688106,
+          "exit_code": 0,
+          "original_token_count": 82,
+          "output": "{\n  \"all_passed\": true,\n  \"passed\": 2,\n  \"total\": 2,\n  \"artifacts\": [\n    {\n      \"path\": \"src/crud_views_guardian/lib/views.py\",\n      \"exists\": true,\n      \"issues\": [],\n      \"passed\": true\n    },\n    {\n      \"path\": \"tests/test1/test_guardian.py\",\n      \"exists\": true,\n      \"issues\": [],\n      \"passed\": true\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "query": "verify.artifacts .planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-02-PLAN.md",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "f3a268",
+          "wall_time_seconds": 0.268436069,
+          "exit_code": 0,
+          "original_token_count": 84,
+          "output": "{\n  \"all_passed\": true,\n  \"passed\": 2,\n  \"total\": 2,\n  \"artifacts\": [\n    {\n      \"path\": \"src/crud_views/lib/link_access.py\",\n      \"exists\": true,\n      \"issues\": [],\n      \"passed\": true\n    },\n    {\n      \"path\": \"tests/test1/test_public_link_access.py\",\n      \"exists\": true,\n      \"issues\": [],\n      \"passed\": true\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "query": "verify.artifacts .planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-03-PLAN.md",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "2f515f",
+          "wall_time_seconds": 0.313095236,
+          "exit_code": 0,
+          "original_token_count": 167,
+          "output": "{\n  \"all_passed\": true,\n  \"passed\": 5,\n  \"total\": 5,\n  \"artifacts\": [\n    {\n      \"path\": \"docs/reference/guardian.md\",\n      \"exists\": true,\n      \"issues\": [],\n      \"passed\": true\n    },\n    {\n      \"path\": \"docs/reference/link_access.md\",\n      \"exists\": true,\n      \"issues\": [],\n      \"passed\": true\n    },\n    {\n      \"path\": \"docs/migrating-1.0.md\",\n      \"exists\": true,\n      \"issues\": [],\n      \"passed\": true\n    },\n    {\n      \"path\": \"CHANGELOG.md\",\n      \"exists\": true,\n      \"issues\": [],\n      \"passed\": true\n    },\n    {\n      \"path\": \"tests/test1/test_link_access_docs.py\",\n      \"exists\": true,\n      \"issues\": [],\n      \"passed\": true\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "query": "verify.key-links .planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-01-PLAN.md",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "6bc958",
+          "wall_time_seconds": 0.238411232,
+          "exit_code": 1,
+          "original_token_count": 167,
+          "output": "{\n  \"all_verified\": false,\n  \"verified\": 0,\n  \"pending\": 0,\n  \"total\": 2,\n  \"links\": [\n    {\n      \"from\": \"src/crud_views_guardian/lib/views.py\",\n      \"to\": \"src/crud_views/lib/ancestors.py\",\n      \"via\": \"cv_create_has_access passes the resolver result to the unchanged _immediate_parent_access\",\n      \"verified\": false,\n      \"detail\": \"Target not referenced in source\"\n    },\n    {\n      \"from\": \"tests/test1/test_guardian.py\",\n      \"to\": \"src/crud_views/lib/link_access.py\",\n      \"via\": \"check_link_access calls a registered stock Guardian create with known_ancestors\",\n      \"verified\": false,\n      \"detail\": \"Target not referenced in source\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "query": "verify.key-links .planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-02-PLAN.md",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "b86611",
+          "wall_time_seconds": 0.247942731,
+          "exit_code": 1,
+          "original_token_count": 168,
+          "output": "{\n  \"all_verified\": false,\n  \"verified\": 0,\n  \"pending\": 0,\n  \"total\": 2,\n  \"links\": [\n    {\n      \"from\": \"src/crud_views/lib/link_access.py\",\n      \"to\": \"src/crud_views/lib/viewset/__init__.py\",\n      \"via\": \"check_link_access inspects get_all_views().values() by class identity\",\n      \"verified\": false,\n      \"detail\": \"Target not referenced in source\"\n    },\n    {\n      \"from\": \"tests/test1/test_public_link_access.py\",\n      \"to\": \"src/crud_views/lib/view/meta.py\",\n      \"via\": \"Unregistered inherited attributes differ from metaclass registration with declared cv_viewset\",\n      \"verified\": false,\n      \"detail\": \"Target not referenced in source\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "query": "verify.key-links .planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-03-PLAN.md",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "fa295d",
+          "wall_time_seconds": 0.235695906,
+          "exit_code": 1,
+          "original_token_count": 215,
+          "output": "{\n  \"all_verified\": false,\n  \"verified\": 0,\n  \"pending\": 0,\n  \"total\": 3,\n  \"links\": [\n    {\n      \"from\": \"docs/reference/guardian.md\",\n      \"to\": \"docs/migrating-1.0.md\",\n      \"via\": \"Existing nested Guardian create/link-access migration anchors\",\n      \"verified\": false,\n      \"detail\": \"Target not referenced in source\"\n    },\n    {\n      \"from\": \"docs/reference/link_access.md\",\n      \"to\": \"src/crud_views/lib/link_access.py\",\n      \"via\": \"Caller inputs describe exact membership before hooks\",\n      \"verified\": false,\n      \"detail\": \"Target not referenced in source\"\n    },\n    {\n      \"from\": \"tests/test1/test_link_access_docs.py\",\n      \"to\": \"docs/reference/guardian.md\",\n      \"via\": \"Existing section/flat helpers assert the published input contract\",\n      \"verified\": false,\n      \"detail\": \"Target not referenced in source\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "query": "config-get workflow.context_coverage_gate",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "e3e772",
+          "wall_time_seconds": 0.251923116,
+          "exit_code": 1,
+          "original_token_count": 14,
+          "output": "Error: Key not found: workflow.context_coverage_gate\n"
+        }
+      }
+    },
+    {
+      "query": "check.decision-coverage-verify .planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject .planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-CONTEXT.md",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "6766de",
+          "wall_time_seconds": 0.243059975,
+          "exit_code": 0,
+          "original_token_count": 47,
+          "output": "{\n  \"skipped\": true,\n  \"blocking\": false,\n  \"reason\": \"no trackable decisions\",\n  \"total\": 0,\n  \"honored\": 0,\n  \"not_honored\": [],\n  \"message\": \"No trackable decisions in CONTEXT.md.\"\n}"
+        }
+      }
+    }
+  ],
+  "key_link_disposition": "The seven literal-path misses are manually resolved by dotted Python imports, class-method calls, metaclass registration, relative Markdown links, and executable focused assertions; see VERIFICATION.md.",
+  "human_verification": [],
+  "behavior_unverified": 0
+}

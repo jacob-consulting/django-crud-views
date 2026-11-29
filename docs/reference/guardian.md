@@ -366,13 +366,28 @@ for the parent-based permission check instead. It checks **permission only**; ac
 
 | Input | Result |
 |---|---|
-| An instance of the parent model | The permission is checked on that parent. |
-| An instance of the create view's own model, with a `ForeignKey` to its parent | The parent is read through the configured attribute (`ParentViewSet.get_attribute()`, the `attribute` you declared or the parent ViewSet's name), and the permission is checked on it. For a Book, `cv_create_has_access` answers exactly as it would for that Book's Publisher. |
+| An instance compatible with the declared parent's concrete model | The supplied parent takes priority, including under a proxy-declared parent. The resolver preserves the supplied instance and checks that row without following its parent relation. |
+| An instance of the create view's declared model fitting solely as a child, with a `ForeignKey` to its parent | Only this child-only input uses the configured attribute (`ParentViewSet.get_attribute()`, the `attribute` you declared or the parent ViewSet's name). The resolved parent must fit the same concrete model. For a Book, `cv_create_has_access` answers exactly as it would for that Book's Publisher. |
 | An own-model instance of a `ManyToMany` nesting (`many_to_many_through_attribute`) | Denied. The object exposes a related manager, not one parent, so it cannot tell which URL parent a create would use. |
 | `None`, an instance of an unrelated model, or an own-model instance whose parent relation is empty or missing | Denied, superusers included. |
 
-Before 1.0 the helpers accepted unrelated objects without checking a parent. `cv_create_has_access` now resolves
-an own child's parent and checks its permission; an unrelated object denies. `cv_has_access` no longer accepts
+For a self-referential Folder whose containing folder is a different row, supplying `folder` checks that
+Folder's own PK, even when it also fits the child model. Pass `folder.parent` explicitly to check the
+containing row. This rule applies to the default hook, overrides delegating to `super()`, package links
+and the public checker. An already supplied parent costs zero ancestor-row lookups; permission and grant
+queries still follow the configured provider. It is not a promise of zero permission queries. The existing
+same-row substitution with the request-resolved parent still applies when a rendering view supplies it.
+
+Concrete-model compatibility does not normalize permission content types or cast the supplied object.
+With default Guardian content types, concrete and proxy representations share the parent grant namespace.
+A configured resolver that distinguishes proxy and concrete types instead looks up grants using the
+supplied representation. For a proxy-declared Publisher parent with only a proxy-specific grant, proxy
+input allows, while concrete input and Book's concrete FK result deny. Supply the declared parent
+representation for that configuration; compatibility does not broaden the provider's grants.
+
+Before 1.0 the helpers accepted unrelated objects without checking a parent. `cv_create_has_access` now gives
+a concrete-compatible supplied parent priority, otherwise resolves only an own child fitting solely as a child
+and checks its parent's permission; an unrelated object denies. `cv_has_access` no longer accepts
 a parent or own child on a nested create. See [Migrating to 1.0.0](../migrating-1.0.md#nested-guardian-create-access).
 
 The direct `ManyToMany` own-child input fails closed on purpose: it has no selected parent. Picking the first or

@@ -1,0 +1,81 @@
+{
+  "cycle": 2,
+  "phase": "06.53",
+  "plans_commit": "774cef782db12deda0d326763b846e2f11307ee8",
+  "plans": {
+    ".planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-01-PLAN.md": "83b2117b631f0d36a9c08c122be52ce3b8d021187f354602ae235738da0247d6",
+    ".planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-02-PLAN.md": "7a68655056710b6ae33d45ad8e7b36194dd7829d475ff90e16acd0a88a0fbc82",
+    ".planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-03-PLAN.md": "11a6a8f7051ec6fd8e91344150690d329e39f2fcbcdf1d293c40cafd9cdc9b5d"
+  },
+  "prompt_sha256": "a1e42d6444b590dee89cbbb2af84835957dad8114dbf4f440902ddfca4e733bc",
+  "selected_reviewers": [
+    "fable-review",
+    "grok-review",
+    "gemini-review"
+  ],
+  "parallel_lanes": false,
+  "source_grounding": true,
+  "prior_review_commit": "27df2752",
+  "conflict_slot_sha256": "fe691e5e46229c6b5db6e0588e3f191d7e9402c1a37c30a71d69be90c75a74a6",
+  "results": {
+    "fable-review": {
+      "slug": "claude",
+      "ok": true,
+      "stubbed": false,
+      "model": {
+        "value": "claude-fable-5-2 (reasoning=high)",
+        "source": "pinned"
+      }
+    },
+    "grok-review": {
+      "slug": "opencode",
+      "ok": true,
+      "stubbed": false,
+      "model": {
+        "value": "openrouter/x-ai/grok-4.7 (reasoning=high)",
+        "source": "pinned"
+      }
+    },
+    "gemini-review": {
+      "slug": "opencode",
+      "ok": true,
+      "stubbed": false,
+      "model": {
+        "value": "openrouter/google/gemini-4-carbon (reasoning=high)",
+        "source": "pinned"
+      }
+    }
+  },
+  "plan_coverage": {
+    "fable-review": {
+      "complete": true,
+      "missing_ids": [],
+      "total": 3
+    },
+    "grok-review": {
+      "complete": true,
+      "missing_ids": [],
+      "total": 3
+    },
+    "gemini-review": {
+      "complete": true,
+      "missing_ids": [],
+      "total": 3
+    }
+  },
+  "reviewed_at": "2026-11-29T13:05:45.675748+00:00",
+  "current_high": 0,
+  "current_actionable": 2,
+  "report_sha256": "2b07b7a98ad1fb4de541ee2bafe352248503752078653087eee46dbfe12ee7db",
+  "raw_review_sha256": {
+    "fable-review": "91399af33c47888a130d37eb124415ee41a1d847f6309a09ecadd89db61f5e14",
+    "grok-review": "f7cdb7ec8472e44098c61aa4e88b3a08e14d75e18a2f1d6db26147a096c80e04",
+    "gemini-review": "d0283a942f2cf64e0fdff1320a7a18913c8c2f9ddcf962d0a10c79c139c33bcb"
+  },
+  "timeout_seconds": {
+    "fable-review": 1200,
+    "grok-review": 1200,
+    "gemini-review": 1200
+  },
+  "gemini_timeout_note": "Completed successfully before original timeout; no retry. User authorized 2400 seconds if needed; verified temporary --cwd config overlay for future Gemini calls, without project/Grok timeout changes."
+}

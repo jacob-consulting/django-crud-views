@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 7d9b74dc51306d98ce007cd001f416463982c456
-last_mapped_at: 2026-11-26
+last_mapped_commit: ee110780a61d7a350928d680affcbe43fae1dc20
+last_mapped_at: 2026-11-29
 ---
-<!-- refreshed: 2026-11-26 -->
+<!-- refreshed: 2026-11-29 -->
 # Architecture
 
-**Analysis Date:** 2026-11-26
+**Analysis Date:** 2026-11-29
 
 Scope: reusable apps under `src/`, consumer examples under `examples/bootstrap5/`, diagnostic contracts, theme registration and bulk rendering. Follow the developer-maintainability constraint in `AGENTS.md`: prefer bounded opt-in additions, keep behavior traceable, and avoid hidden state or added queries on existing request paths.
 
@@ -122,10 +122,13 @@ Scope: reusable apps under `src/`, consumer examples under `examples/bootstrap5/
 - Location: `src/crud_views/lib/link_access.py`; consumers are `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/views/card.py`, `src/crud_views/lib/navbar.py`, `src/crud_views/lib/bulk/__init__.py`, and `src/crud_views/templatetags/crud_views.py`.
 - Custom Python callers import `LinkAccess` and `check_link_access` from `crud_views.lib.link_access`; `src/crud_views/lib/__init__.py` does not re-export either name. The public signature is `check_link_access(target, user, *, obj=None, known_ancestors=()) -> LinkAccess`, with no request or rendering-view argument.
 - Validate the class/ViewSet, list-or-tuple ancestry container, own-object presence/type, and ancestor slot count/types before any authorization. Model compatibility uses the declared concrete model; Resource compatibility uses the declared Resource class. Compatible unsaved objects, proxies and subclasses are accepted. Validation uses `_validate_ancestor_structure(..., relations=False)` and does not load objects or validate child membership (`src/crud_views/lib/link_access.py`).
+- The public checker requires exact registry identity, not merely a matching `cv_viewset`: the supplied `target` must be the same class object held in one of that ViewSet's registered values (`registered is target`). An explicitly registered subclass or custom registry key qualifies; an inherited ViewSet/key alone fails before permission or state hooks run (`src/crud_views/lib/link_access.py:33`).
 - The wrapper delegates to `_link_access(..., rendering_view=None)` and converts its result to `LinkAccess.ALLOWED`, `DENIED_PERMISSION`, or `DENIED_STATE`; only `ALLOWED` is truthy. Existing package rendering consumers retain their private entry points and rendering-view context. No decision cache or automatic migration of independent table columns, breadcrumbs, DataPanel/DataView or site menus is introduced (`src/crud_views/lib/link_access.py`, `docs/reference/link_access.md`).
 - `_known_link_ancestors()` aligns objects to the target's declared chain using request-resolved state. Child links explicitly supply their URL parent. Explicit `None` remains unknown; no relation access or query fills an unknown level. Missing immediate parents deny every nested target; unknown higher ancestors are skipped (`src/crud_views/lib/link_access.py`).
 - `_link_permission()` checks supplied higher ancestors outermost first, then the target's private `_cv_link_permission()` seam checks the immediate parent and own permission. `_link_access()` runs state only after permission passes. State receives own object for object views, immediate parent for nested non-object views, otherwise `None`. `_link_ctx()` preserves the existing permission/state visibility fields.
 - Guardian nested-create links require an active authenticated actor and passing declared higher/immediate gates before `cv_create_has_access(user, rendering_view, parent_obj)`. A custom override cannot bypass those gates. The default hook repeats its bounded immediate-parent check. Nested-create `cv_has_access()` returns false and is not called by that link path (`src/crud_views_guardian/lib/views.py`).
+- Guardian nested-create parent resolution is concrete-model-first and preserves the supplied row: `_cv_guardian_create_parent()` accepts an instance compatible with the declared parent's `model._meta.concrete_model` even when the same object also matches the child model (including self-FK overlap). Only a child-only single-FK instance falls back through the declared `ParentViewSet.attribute`; M2M children, missing relations, and unrelated instances deny. The direct helper and `_cv_link_permission()` share this rule; the latter gates higher/immediate parents first, while direct calls intentionally do not discover higher ancestors (`src/crud_views_guardian/lib/views.py:273`).
+- The public checker remains a no-request presentation decision. Renderer consumers continue using private `_link_access()` with `rendering_view` and known request ancestry, while Django request authorization remains in `CrudView.dispatch`, ancestor guards, and view permission mixins. `check_link_access()` never authorizes a request or substitutes for object lookup/membership validation (`src/crud_views/lib/link_access.py`, `src/crud_views/lib/view/base.py`).
 - Actual link destinations drive checks. Public `cv_has_access()` receives only a destination's own object or `None`; page objects and parents are separate inputs. Shared link checks neither authorize requests nor cache final decisions (`src/crud_views/lib/view/base.py`, `src/crud_views/lib/link_access.py`).
 
 **Resource data:**
@@ -424,4 +427,4 @@ This is a bounded change to existing Guardian acquisition sites. It adds no glob
 
 ---
 
-*Architecture analysis: 2026-11-26*
+*Architecture analysis: 2026-11-29*

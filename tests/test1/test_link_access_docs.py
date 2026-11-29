@@ -176,6 +176,104 @@ def test_link_access_breaking_entry_names_both_hooks_and_links_the_migration_anc
     assert "link-access-hooks" in _anchors(MIGRATING_MD)
 
 
+def test_issue418_reference_contract():
+    caller = _flat(_section(LINK_ACCESS_MD.read_text(), "## Caller inputs and validation"))
+    for phrase in (
+        "exact class by identity",
+        "own ViewSet's get_all_views().values()",
+        "Inheriting cv_viewset and cv_key alone does not register a subclass",
+        "explicitly registered subclass",
+        "custom key",
+        "registry key need not equal cv_key",
+        "list-to-card alias",
+        "resolves to the registered card class",
+        "check_link_access prefix after the class and missing-ViewSet checks",
+        "before any permission or state hook or delegation",
+        "class, ViewSet, registration and container requirements",
+    ):
+        assert phrase in caller, phrase
+    guardian = _flat(
+        _section((DOCS / "reference/guardian.md").read_text(), "### What the create access helpers accept")
+    )
+    for phrase in (
+        "declared parent's concrete model",
+        "supplied parent takes priority",
+        "proxy-declared parent",
+        "preserves the supplied instance",
+        "create view's declared model fitting solely as a child",
+        "resolved parent must fit the same concrete model",
+        "containing folder is a different row",
+        "supplying folder checks that Folder's own PK",
+        "Pass folder.parent explicitly",
+        "overrides delegating to super()",
+        "zero ancestor-row lookups",
+        "not a promise of zero permission queries",
+        "same-row substitution with the request-resolved parent",
+        "does not normalize permission content types or cast the supplied object",
+        "share the parent grant namespace",
+        "supplied representation",
+        "proxy input allows, while concrete input and Book's concrete FK result deny",
+        "Supply the declared parent representation",
+    ):
+        assert phrase in guardian, phrase
+
+
+def test_issue418_migration_and_release():
+    migration = MIGRATING_MD.read_text()
+    for heading in ("### Nested Guardian create controls", "### Nested Guardian create access"):
+        section = _flat(_section(migration, heading))
+        for phrase in (
+            "concrete-compatible supplied parent",
+            "priority",
+            "proxy-declared parent",
+            "create view's declared model",
+            "solely as a child",
+            "same concrete model",
+            "supplying folder checks that Folder's own PK",
+            "Pass folder.parent explicitly to check the containing row",
+        ):
+            assert phrase in section, (heading, phrase)
+    controls = _flat(_section(migration, "### Nested Guardian create controls"))
+    for phrase in (
+        "exact registered class by identity in its own ViewSet",
+        "custom-key registrations qualify independently of cv_key",
+        "before permission or state hooks",
+        "does not authorize a request or establish child-parent membership",
+    ):
+        assert phrase in controls, phrase
+    access = _flat(_section(migration, "### Nested Guardian create access"))
+    provider_none = access.split('AncestorPolicy(provider="none")', 1)[1]
+    for phrase in ("supplied parent priority", "declared model fitting solely as a child", "same concrete model"):
+        assert phrase in provider_none, phrase
+    unreleased = _section(CHANGELOG_MD.read_text(), "## Unreleased")
+    fixed = _section(unreleased, "### Fixed")
+    for heading, phrases in (
+        (
+            "- **Guardian create supplied parents**",
+            ("#418", "concrete-compatible", "row identity", "folder.parent", "child-only", "ancestor-row lookups"),
+        ),
+        (
+            "- **Registered public link targets**",
+            ("#418", "exact class identity", "before permission or state hooks", "custom keys", "list-to-card"),
+        ),
+    ):
+        assert fixed.count(heading) == 1
+        entry = _flat(fixed.split(heading, 1)[1].split("\n\n", 1)[0])
+        for phrase in phrases:
+            assert phrase in entry, (heading, phrase)
+    breaking = _section(unreleased, "### Breaking")
+    for heading in ("- **Link access hooks**", "- **Nested Guardian create access helpers.**"):
+        entry = _flat(breaking.split(heading, 1)[1].split("\n- **", 1)[0])
+        for phrase in (
+            "concrete-compatible supplied parent",
+            "priority",
+            "create view's declared model",
+            "solely as a child",
+            "same concrete model",
+        ):
+            assert phrase in entry, (heading, phrase)
+
+
 def test_public_checker_added_entry():
     unreleased = _section(CHANGELOG_MD.read_text(), "## Unreleased")
     added = _section(unreleased, "### Added")

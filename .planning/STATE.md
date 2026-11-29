@@ -1,24 +1,24 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 7
-current_phase_name: Theme-surface stability policy
+current_phase: "06.54"
+current_phase_name: Make generated breadcrumb links respect target access - stage 4
 current_plan: Not started
 status: planning
-stopped_at: Phase 06.53 shipped as PR #420; awaiting feature-branch integration before Phase 7
-last_updated: "2026-11-29T14:35:39.871Z"
+stopped_at: "Phase 06.54 context gathered; implementation starts on main after stages 1–3 and #418 land"
+last_updated: "2026-11-29T14:53:49.702Z"
 last_activity: 2026-11-29
-last_activity_desc: "Phase 06.53 shipped as PR #420"
-state_head: 4f5f93a492af55a98b6c1f6a3c5b83120dc76843
+last_activity_desc: "Phase 06.54 context gathered from the approved issue #419 handover; ready for planning"
+state_head: ce2b8a3f897323fdd5628f169f620c0aabb77dae
 progress:
-  total_phases: 60
+  total_phases: 61
   completed_phases: 59
   total_plans: 321
   completed_plans: 321
 milestone_name: milestone
 ---
 
-Total Phases: 60
+Total Phases: 61
 Completed Phases: 59
 
 # Project State
@@ -28,17 +28,17 @@ Completed Phases: 59
 See: .planning/PROJECT.md (updated 2026-11-29)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.53 verified complete; integrate into feature/link-access-check-design before Phase 7 stability review
+**Current focus:** Phase 06.54 (#419): generated breadcrumb link access; implementation starts on main after stages 1–3 and #418 land
 
 ## Current Position
 
-Phase: 7 — Theme-surface stability policy
+Phase: 06.54 — Make generated breadcrumb links respect target access - stage 4 (#419)
 Current Plan: Not started
 Total Plans in Phase: 0 (not planned)
 Status: Ready to plan
-Last activity: 2026-11-29 -- Phase 06.53 shipped as PR #420
+Last activity: 2026-11-29 -- Phase 06.54 context gathered from the approved issue #419 handover; ready for planning
 
-Next: Review and merge PR #420 into feature/link-access-check-design after CI passes; post-ship codebase refresh is complete (all seven maps). Phase 7 is the next roadmap phase; integrate both fixes before the feature branch merges to main. Stage-4 breadcrumbs remain separate.
+Next: $gsd-plan-phase 06.54 using 06.54-CONTEXT.md and the settled issue #419 handover. Implementation starts on main only after stages 1–3 and #418 land; integrate PR #420 into feature/link-access-check-design and land the feature branch on main first. Phase 7 follows 06.54.
 
 ### Phase 06.53 completion — 2026-11-29
 
@@ -2744,6 +2744,7 @@ None yet.
 - Phase 06.51 inserted after Phase 06.50: Remove retained Guardian link exceptions - stage 3b (#413); approved D-45–D-52 with D-40–D-42 and D-55 preserved, concept at 55dce6f6. Before stage 3c (#414) and the 1.0 freeze; PR target feature/link-access-check-design. (URGENT)
 - Phase 06.52 inserted after Phase 06.51: Publish check_link_access as the documented way to decide a link - stage 3c (#414); approved D-53/D-54, baseline 1d538046 after merged PR #415. Before Phase 7 and the 1.0 freeze; PR target feature/link-access-check-design. (URGENT)
 - Phase 06.53 inserted after Phase 06.52: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418); settled issue handover, reviewed baseline 8abd1e8b, PR target feature/link-access-check-design. Land before the feature branch merges to main and before Phase 7. (URGENT)
+- Phase 06.54 inserted after Phase 06.53: Make generated breadcrumb links respect target access - stage 4 (#419); settled issue handover, denied title-only items and guard ancestor reuse. Start implementation on main after stages 1–3 and #418 land; complete before Phase 7. (URGENT)
 
 ## Deferred Items
 
@@ -2753,6 +2754,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-29T14:30:40.176537Z
-Stopped at: Phase 06.53 complete; ready to ship to feature/link-access-check-design before Phase 7
-Resume file: None
+Last session: 2026-11-29T14:53:30.628Z
+Stopped at: Phase 06.54 context gathered; implementation starts on main after stages 1–3 and #418 land
+Resume file: .planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-CONTEXT.md

@@ -25,7 +25,8 @@ def tests(session, django):
         session.skip(f"Django 4.2 does not support Python {session.python}")
 
     session.install(f"django~={django}.0")
-    session.install(".[polymorphic,workflow,ordered,test]")
+    # CI has no libxml2/libxslt headers when a new lxml release lacks a wheel.
+    session.install("--only-binary=lxml", ".[polymorphic,workflow,ordered,test]")
 
     import_env = {"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": "0"}
     session.run("python", "-c", _INSTALLED_PROJECT_ORIGIN, env=import_env)
@@ -214,7 +215,7 @@ def examples(session, django):
         session.skip(f"Django 4.2 does not support Python {session.python}")
 
     session.install(f"django~={django}.0")
-    session.install(".[all,test,examples]", "-r", "requirements/demo.txt")
+    session.install("--only-binary=lxml", ".[all,test,examples]", "-r", "requirements/demo.txt")
 
     with session.chdir("./examples/bootstrap5"):
         session.run("pytest", *session.posargs)

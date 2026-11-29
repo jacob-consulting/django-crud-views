@@ -3,6 +3,7 @@
 from enum import Enum
 from inspect import Parameter, signature
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
@@ -87,6 +88,65 @@ def _watch_authorization(monkeypatch, target):
             monkeypatch.setattr(target, name, hook)
             calls.append(hook)
     return calls
+
+
+@pytest.fixture
+def registered_public_targets():
+    def build(suffix):
+        vs = ViewSet(model=Publisher, name=f"publicregistered{suffix}")
+
+        class RegisteredList(ListView):
+            cv_viewset = vs
+            cv_key = "list"
+            cv_path = ""
+
+        class UnregisteredList(RegisteredList):
+            @classmethod
+            def cv_action_enabled(cls, user, obj):
+                return False
+
+        return SimpleNamespace(vs=vs, RegisteredList=RegisteredList, UnregisteredList=UnregisteredList), [vs]
+
+    with isolated_routes(build) as targets:
+        yield targets
+
+
+@pytest.mark.django_db
+def test_public_registered_base_target(registered_public_targets):
+    targets = registered_public_targets
+    assert targets.vs.get_all_views()["list"] is targets.RegisteredList
+    actor = _user("public_registered_base")
+    assert actor.pk is not None and actor.is_active
+    assert link_access.check_link_access(targets.RegisteredList, actor) is link_access.LinkAccess.ALLOWED
+
+
+@pytest.mark.parametrize(
+    "case", ["unregistered", "malformed-ancestors", "unexpected-object", "instance", "missing-viewset"]
+)
+def test_public_unregistered_target_before_hooks(registered_public_targets, public_actor, monkeypatch, case):
+    targets = registered_public_targets
+    target = targets.UnregisteredList
+    assert target.cv_viewset is targets.vs
+    assert target.cv_key == targets.RegisteredList.cv_key == "list"
+    assert "cv_viewset" not in vars(target)
+    assert targets.vs.get_all_views()["list"] is targets.RegisteredList
+    assert not any(registered is target for registered in targets.vs.get_all_views().values())
+
+    message = "check_link_access requires a target registered with its own ViewSet."
+    if case == "instance":
+        target = target()
+        message = "check_link_access requires a target view class."
+    elif case == "missing-viewset":
+        target = type("UnconfiguredTarget", (), {})
+        message = "check_link_access requires a target with a ViewSet."
+    known = None if case in {"malformed-ancestors", "instance", "missing-viewset"} else ()
+    obj = Publisher() if case == "unexpected-object" else None
+    calls = _watch_authorization(monkeypatch, target)
+    with pytest.raises(ImproperlyConfigured) as error:
+        link_access.check_link_access(target, public_actor, obj=obj, known_ancestors=known)
+    assert str(error.value) == message
+    for call in calls:
+        call.assert_not_called()
 
 
 @pytest.mark.parametrize(

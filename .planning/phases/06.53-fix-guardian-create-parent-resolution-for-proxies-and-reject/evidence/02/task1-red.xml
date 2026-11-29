@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="16" time="0.978" timestamp="2026-11-29T13:43:58.446642+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_public_link_access" name="test_public_registered_base_target" time="0.571" /><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[ordinary-unregistered]" time="0.002"><failure message="Failed: DID NOT RAISE ImproperlyConfigured">registered_public_targets = namespace(vs=ViewSet(publicregistered26b0d415), RegisteredList=&lt;class 'tests.test1.test_public_link_access.registered_...dList=&lt;class 'tests.test1.test_public_link_access.registered_public_targets.&lt;locals&gt;.build.&lt;locals&gt;.UnregisteredList'&gt;)
+public_actor = &lt;User: public_actor&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7bc768f736e0&gt;
+case = 'unregistered'
+
+    @pytest.mark.parametrize(
+        "case", ["unregistered", "malformed-ancestors", "unexpected-object", "instance", "missing-viewset"]
+    )
+    def test_public_unregistered_target_before_hooks(registered_public_targets, public_actor, monkeypatch, case):
+        targets = registered_public_targets
+        target = targets.UnregisteredList
+        assert target.cv_viewset is targets.vs
+        assert target.cv_key == targets.RegisteredList.cv_key == "list"
+        assert "cv_viewset" not in vars(target)
+        assert targets.vs.get_all_views()["list"] is targets.RegisteredList
+        assert not any(registered is target for registered in targets.vs.get_all_views().values())
+    
+        message = "check_link_access requires a target registered with its own ViewSet."
+        if case == "instance":
+            target = target()
+            message = "check_link_access requires a target view class."
+        elif case == "missing-viewset":
+            target = type("UnconfiguredTarget", (), {})
+            message = "check_link_access requires a target with a ViewSet."
+        known = None if case in {"malformed-ancestors", "instance", "missing-viewset"} else ()
+        obj = Publisher() if case == "unexpected-object" else None
+        calls = _watch_authorization(monkeypatch, target)
+&gt;       with pytest.raises(ImproperlyConfigured) as error:
+E       Failed: DID NOT RAISE ImproperlyConfigured
+
+tests/test1/test_public_link_access.py:145: Failed</failure></testcase><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[ordinary-malformed-ancestors]" time="0.002"><failure message="AssertionError: assert 'check_link_a...ist or tuple.' == 'check_link_a... own ViewSet.'&#10;  &#10;  - check_link_access requires a target registered with its own ViewSet.&#10;  + check_link_access requires known_ancestors to be a list or tuple.">registered_public_targets = namespace(vs=ViewSet(publicregisteredd70c1476), RegisteredList=&lt;class 'tests.test1.test_public_link_access.registered_...dList=&lt;class 'tests.test1.test_public_link_access.registered_public_targets.&lt;locals&gt;.build.&lt;locals&gt;.UnregisteredList'&gt;)
+public_actor = &lt;User: public_actor&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7bc768f73140&gt;
+case = 'malformed-ancestors'
+
+    @pytest.mark.parametrize(
+        "case", ["unregistered", "malformed-ancestors", "unexpected-object", "instance", "missing-viewset"]
+    )
+    def test_public_unregistered_target_before_hooks(registered_public_targets, public_actor, monkeypatch, case):
+        targets = registered_public_targets
+        target = targets.UnregisteredList
+        assert target.cv_viewset is targets.vs
+        assert target.cv_key == targets.RegisteredList.cv_key == "list"
+        assert "cv_viewset" not in vars(target)
+        assert targets.vs.get_all_views()["list"] is targets.RegisteredList
+        assert not any(registered is target for registered in targets.vs.get_all_views().values())
+    
+        message = "check_link_access requires a target registered with its own ViewSet."
+        if case == "instance":
+            target = target()
+            message = "check_link_access requires a target view class."
+        elif case == "missing-viewset":
+            target = type("UnconfiguredTarget", (), {})
+            message = "check_link_access requires a target with a ViewSet."
+        known = None if case in {"malformed-ancestors", "instance", "missing-viewset"} else ()
+        obj = Publisher() if case == "unexpected-object" else None
+        calls = _watch_authorization(monkeypatch, target)
+        with pytest.raises(ImproperlyConfigured) as error:
+            link_access.check_link_access(target, public_actor, obj=obj, known_ancestors=known)
+&gt;       assert str(error.value) == message
+E       AssertionError: assert 'check_link_a...ist or tuple.' == 'check_link_a... own ViewSet.'
+E         
+E         - check_link_access requires a target registered with its own ViewSet.
+E         + check_link_access requires known_ancestors to be a list or tuple.
+
+tests/test1/test_public_link_access.py:147: AssertionError</failure></testcase><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[ordinary-unexpected-object]" time="0.002"><failure message="AssertionError: assert 'check_link_a... this target.' == 'check_link_a... own ViewSet.'&#10;  &#10;  - check_link_access requires a target registered with its own ViewSet.&#10;  + check_link_access does not accept an own object for this target.">registered_public_targets = namespace(vs=ViewSet(publicregistered5d24c32c), RegisteredList=&lt;class 'tests.test1.test_public_link_access.registered_...dList=&lt;class 'tests.test1.test_public_link_access.registered_public_targets.&lt;locals&gt;.build.&lt;locals&gt;.UnregisteredList'&gt;)
+public_actor = &lt;User: public_actor&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7bc769d36600&gt;
+case = 'unexpected-object'
+
+    @pytest.mark.parametrize(
+        "case", ["unregistered", "malformed-ancestors", "unexpected-object", "instance", "missing-viewset"]
+    )
+    def test_public_unregistered_target_before_hooks(registered_public_targets, public_actor, monkeypatch, case):
+        targets = registered_public_targets
+        target = targets.UnregisteredList
+        assert target.cv_viewset is targets.vs
+        assert target.cv_key == targets.RegisteredList.cv_key == "list"
+        assert "cv_viewset" not in vars(target)
+        assert targets.vs.get_all_views()["list"] is targets.RegisteredList
+        assert not any(registered is target for registered in targets.vs.get_all_views().values())
+    
+        message = "check_link_access requires a target registered with its own ViewSet."
+        if case == "instance":
+            target = target()
+            message = "check_link_access requires a target view class."
+        elif case == "missing-viewset":
+            target = type("UnconfiguredTarget", (), {})
+            message = "check_link_access requires a target with a ViewSet."
+        known = None if case in {"malformed-ancestors", "instance", "missing-viewset"} else ()
+        obj = Publisher() if case == "unexpected-object" else None
+        calls = _watch_authorization(monkeypatch, target)
+        with pytest.raises(ImproperlyConfigured) as error:
+            link_access.check_link_access(target, public_actor, obj=obj, known_ancestors=known)
+&gt;       assert str(error.value) == message
+E       AssertionError: assert 'check_link_a... this target.' == 'check_link_a... own ViewSet.'
+E         
+E         - check_link_access requires a target registered with its own ViewSet.
+E         + check_link_access does not accept an own object for this target.
+
+tests/test1/test_public_link_access.py:147: AssertionError</failure></testcase><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[ordinary-instance]" time="0.001" /><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[ordinary-missing-viewset]" time="0.001" /><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[anonymous-unregistered]" time="0.001"><failure message="Failed: DID NOT RAISE ImproperlyConfigured">registered_public_targets = namespace(vs=ViewSet(publicregistered2759c006), RegisteredList=&lt;class 'tests.test1.test_public_link_access.registered_...dList=&lt;class 'tests.test1.test_public_link_access.registered_public_targets.&lt;locals&gt;.build.&lt;locals&gt;.UnregisteredList'&gt;)
+public_actor = &lt;django.contrib.auth.models.AnonymousUser object at 0x7bc769d34980&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7bc7690fdcd0&gt;
+case = 'unregistered'
+
+    @pytest.mark.parametrize(
+        "case", ["unregistered", "malformed-ancestors", "unexpected-object", "instance", "missing-viewset"]
+    )
+    def test_public_unregistered_target_before_hooks(registered_public_targets, public_actor, monkeypatch, case):
+        targets = registered_public_targets
+        target = targets.UnregisteredList
+        assert target.cv_viewset is targets.vs
+        assert target.cv_key == targets.RegisteredList.cv_key == "list"
+        assert "cv_viewset" not in vars(target)
+        assert targets.vs.get_all_views()["list"] is targets.RegisteredList
+        assert not any(registered is target for registered in targets.vs.get_all_views().values())
+    
+        message = "check_link_access requires a target registered with its own ViewSet."
+        if case == "instance":
+            target = target()
+            message = "check_link_access requires a target view class."
+        elif case == "missing-viewset":
+            target = type("UnconfiguredTarget", (), {})
+            message = "check_link_access requires a target with a ViewSet."
+        known = None if case in {"malformed-ancestors", "instance", "missing-viewset"} else ()
+        obj = Publisher() if case == "unexpected-object" else None
+        calls = _watch_authorization(monkeypatch, target)
+&gt;       with pytest.raises(ImproperlyConfigured) as error:
+E       Failed: DID NOT RAISE ImproperlyConfigured
+
+tests/test1/test_public_link_access.py:145: Failed</failure></testcase><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[anonymous-malformed-ancestors]" time="0.002"><failure message="AssertionError: assert 'check_link_a...ist or tuple.' == 'check_link_a... own ViewSet.'&#10;  &#10;  - check_link_access requires a target registered with its own ViewSet.&#10;  + check_link_access requires known_ancestors to be a list or tuple.">registered_public_targets = namespace(vs=ViewSet(publicregistered6e85209f), RegisteredList=&lt;class 'tests.test1.test_public_link_access.registered_...dList=&lt;class 'tests.test1.test_public_link_access.registered_public_targets.&lt;locals&gt;.build.&lt;locals&gt;.UnregisteredList'&gt;)
+public_actor = &lt;django.contrib.auth.models.AnonymousUser object at 0x7bc768f70c80&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7bc769092a80&gt;
+case = 'malformed-ancestors'
+
+    @pytest.mark.parametrize(
+        "case", ["unregistered", "malformed-ancestors", "unexpected-object", "instance", "missing-viewset"]
+    )
+    def test_public_unregistered_target_before_hooks(registered_public_targets, public_actor, monkeypatch, case):
+        targets = registered_public_targets
+        target = targets.UnregisteredList
+        assert target.cv_viewset is targets.vs
+        assert target.cv_key == targets.RegisteredList.cv_key == "list"
+        assert "cv_viewset" not in vars(target)
+        assert targets.vs.get_all_views()["list"] is targets.RegisteredList
+        assert not any(registered is target for registered in targets.vs.get_all_views().values())
+    
+        message = "check_link_access requires a target registered with its own ViewSet."
+        if case == "instance":
+            target = target()
+            message = "check_link_access requires a target view class."
+        elif case == "missing-viewset":
+            target = type("UnconfiguredTarget", (), {})
+            message = "check_link_access requires a target with a ViewSet."
+        known = None if case in {"malformed-ancestors", "instance", "missing-viewset"} else ()
+        obj = Publisher() if case == "unexpected-object" else None
+        calls = _watch_authorization(monkeypatch, target)
+        with pytest.raises(ImproperlyConfigured) as error:
+            link_access.check_link_access(target, public_actor, obj=obj, known_ancestors=known)
+&gt;       assert str(error.value) == message
+E       AssertionError: assert 'check_link_a...ist or tuple.' == 'check_link_a... own ViewSet.'
+E         
+E         - check_link_access requires a target registered with its own ViewSet.
+E         + check_link_access requires known_ancestors to be a list or tuple.
+
+tests/test1/test_public_link_access.py:147: AssertionError</failure></testcase><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[anonymous-unexpected-object]" time="0.002"><failure message="AssertionError: assert 'check_link_a... this target.' == 'check_link_a... own ViewSet.'&#10;  &#10;  - check_link_access requires a target registered with its own ViewSet.&#10;  + check_link_access does not accept an own object for this target.">registered_public_targets = namespace(vs=ViewSet(publicregisterede6018313), RegisteredList=&lt;class 'tests.test1.test_public_link_access.registered_...dList=&lt;class 'tests.test1.test_public_link_access.registered_public_targets.&lt;locals&gt;.build.&lt;locals&gt;.UnregisteredList'&gt;)
+public_actor = &lt;django.contrib.auth.models.AnonymousUser object at 0x7bc7690feff0&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7bc769091e50&gt;
+case = 'unexpected-object'
+
+    @pytest.mark.parametrize(
+        "case", ["unregistered", "malformed-ancestors", "unexpected-object", "instance", "missing-viewset"]
+    )
+    def test_public_unregistered_target_before_hooks(registered_public_targets, public_actor, monkeypatch, case):
+        targets = registered_public_targets
+        target = targets.UnregisteredList
+        assert target.cv_viewset is targets.vs
+        assert target.cv_key == targets.RegisteredList.cv_key == "list"
+        assert "cv_viewset" not in vars(target)
+        assert targets.vs.get_all_views()["list"] is targets.RegisteredList
+        assert not any(registered is target for registered in targets.vs.get_all_views().values())
+    
+        message = "check_link_access requires a target registered with its own ViewSet."
+        if case == "instance":
+            target = target()
+            message = "check_link_access requires a target view class."
+        elif case == "missing-viewset":
+            target = type("UnconfiguredTarget", (), {})
+            message = "check_link_access requires a target with a ViewSet."
+        known = None if case in {"malformed-ancestors", "instance", "missing-viewset"} else ()
+        obj = Publisher() if case == "unexpected-object" else None
+        calls = _watch_authorization(monkeypatch, target)
+        with pytest.raises(ImproperlyConfigured) as error:
+            link_access.check_link_access(target, public_actor, obj=obj, known_ancestors=known)
+&gt;       assert str(error.value) == message
+E       AssertionError: assert 'check_link_a... this target.' == 'check_link_a... own ViewSet.'
+E         
+E         - check_link_access requires a target registered with its own ViewSet.
+E         + check_link_access does not accept an own object for this target.
+
+tests/test1/test_public_link_access.py:147: AssertionError</failure></testcase><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[anonymous-instance]" time="0.001" /><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[anonymous-missing-viewset]" time="0.001" /><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[superuser-unregistered]" time="0.001"><failure message="Failed: DID NOT RAISE ImproperlyConfigured">registered_public_targets = namespace(vs=ViewSet(publicregistered8d0c36ee), RegisteredList=&lt;class 'tests.test1.test_public_link_access.registered_...dList=&lt;class 'tests.test1.test_public_link_access.registered_public_targets.&lt;locals&gt;.build.&lt;locals&gt;.UnregisteredList'&gt;)
+public_actor = &lt;User: public_actor&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7bc768f46210&gt;
+case = 'unregistered'
+
+    @pytest.mark.parametrize(
+        "case", ["unregistered", "malformed-ancestors", "unexpected-object", "instance", "missing-viewset"]
+    )
+    def test_public_unregistered_target_before_hooks(registered_public_targets, public_actor, monkeypatch, case):
+        targets = registered_public_targets
+        target = targets.UnregisteredList
+        assert target.cv_viewset is targets.vs
+        assert target.cv_key == targets.RegisteredList.cv_key == "list"
+        assert "cv_viewset" not in vars(target)
+        assert targets.vs.get_all_views()["list"] is targets.RegisteredList
+        assert not any(registered is target for registered in targets.vs.get_all_views().values())
+    
+        message = "check_link_access requires a target registered with its own ViewSet."
+        if case == "instance":
+            target = target()
+            message = "check_link_access requires a target view class."
+        elif case == "missing-viewset":
+            target = type("UnconfiguredTarget", (), {})
+            message = "check_link_access requires a target with a ViewSet."
+        known = None if case in {"malformed-ancestors", "instance", "missing-viewset"} else ()
+        obj = Publisher() if case == "unexpected-object" else None
+        calls = _watch_authorization(monkeypatch, target)
+&gt;       with pytest.raises(ImproperlyConfigured) as error:
+E       Failed: DID NOT RAISE ImproperlyConfigured
+
+tests/test1/test_public_link_access.py:145: Failed</failure></testcase><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[superuser-malformed-ancestors]" time="0.002"><failure message="AssertionError: assert 'check_link_a...ist or tuple.' == 'check_link_a... own ViewSet.'&#10;  &#10;  - check_link_access requires a target registered with its own ViewSet.&#10;  + check_link_access requires known_ancestors to be a list or tuple.">registered_public_targets = namespace(vs=ViewSet(publicregistered5f9160c5), RegisteredList=&lt;class 'tests.test1.test_public_link_access.registered_...dList=&lt;class 'tests.test1.test_public_link_access.registered_public_targets.&lt;locals&gt;.build.&lt;locals&gt;.UnregisteredList'&gt;)
+public_actor = &lt;User: public_actor&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7bc76911a120&gt;
+case = 'malformed-ancestors'
+
+    @pytest.mark.parametrize(
+        "case", ["unregistered", "malformed-ancestors", "unexpected-object", "instance", "missing-viewset"]
+    )
+    def test_public_unregistered_target_before_hooks(registered_public_targets, public_actor, monkeypatch, case):
+        targets = registered_public_targets
+        target = targets.UnregisteredList
+        assert target.cv_viewset is targets.vs
+        assert target.cv_key == targets.RegisteredList.cv_key == "list"
+        assert "cv_viewset" not in vars(target)
+        assert targets.vs.get_all_views()["list"] is targets.RegisteredList
+        assert not any(registered is target for registered in targets.vs.get_all_views().values())
+    
+        message = "check_link_access requires a target registered with its own ViewSet."
+        if case == "instance":
+            target = target()
+            message = "check_link_access requires a target view class."
+        elif case == "missing-viewset":
+            target = type("UnconfiguredTarget", (), {})
+            message = "check_link_access requires a target with a ViewSet."
+        known = None if case in {"malformed-ancestors", "instance", "missing-viewset"} else ()
+        obj = Publisher() if case == "unexpected-object" else None
+        calls = _watch_authorization(monkeypatch, target)
+        with pytest.raises(ImproperlyConfigured) as error:
+            link_access.check_link_access(target, public_actor, obj=obj, known_ancestors=known)
+&gt;       assert str(error.value) == message
+E       AssertionError: assert 'check_link_a...ist or tuple.' == 'check_link_a... own ViewSet.'
+E         
+E         - check_link_access requires a target registered with its own ViewSet.
+E         + check_link_access requires known_ancestors to be a list or tuple.
+
+tests/test1/test_public_link_access.py:147: AssertionError</failure></testcase><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[superuser-unexpected-object]" time="0.002"><failure message="AssertionError: assert 'check_link_a... this target.' == 'check_link_a... own ViewSet.'&#10;  &#10;  - check_link_access requires a target registered with its own ViewSet.&#10;  + check_link_access does not accept an own object for this target.">registered_public_targets = namespace(vs=ViewSet(publicregisterede4f630cd), RegisteredList=&lt;class 'tests.test1.test_public_link_access.registered_...dList=&lt;class 'tests.test1.test_public_link_access.registered_public_targets.&lt;locals&gt;.build.&lt;locals&gt;.UnregisteredList'&gt;)
+public_actor = &lt;User: public_actor&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7bc76904ba70&gt;
+case = 'unexpected-object'
+
+    @pytest.mark.parametrize(
+        "case", ["unregistered", "malformed-ancestors", "unexpected-object", "instance", "missing-viewset"]
+    )
+    def test_public_unregistered_target_before_hooks(registered_public_targets, public_actor, monkeypatch, case):
+        targets = registered_public_targets
+        target = targets.UnregisteredList
+        assert target.cv_viewset is targets.vs
+        assert target.cv_key == targets.RegisteredList.cv_key == "list"
+        assert "cv_viewset" not in vars(target)
+        assert targets.vs.get_all_views()["list"] is targets.RegisteredList
+        assert not any(registered is target for registered in targets.vs.get_all_views().values())
+    
+        message = "check_link_access requires a target registered with its own ViewSet."
+        if case == "instance":
+            target = target()
+            message = "check_link_access requires a target view class."
+        elif case == "missing-viewset":
+            target = type("UnconfiguredTarget", (), {})
+            message = "check_link_access requires a target with a ViewSet."
+        known = None if case in {"malformed-ancestors", "instance", "missing-viewset"} else ()
+        obj = Publisher() if case == "unexpected-object" else None
+        calls = _watch_authorization(monkeypatch, target)
+        with pytest.raises(ImproperlyConfigured) as error:
+            link_access.check_link_access(target, public_actor, obj=obj, known_ancestors=known)
+&gt;       assert str(error.value) == message
+E       AssertionError: assert 'check_link_a... this target.' == 'check_link_a... own ViewSet.'
+E         
+E         - check_link_access requires a target registered with its own ViewSet.
+E         + check_link_access does not accept an own object for this target.
+
+tests/test1/test_public_link_access.py:147: AssertionError</failure></testcase><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[superuser-instance]" time="0.001" /><testcase classname="tests.test1.test_public_link_access" name="test_public_unregistered_target_before_hooks[superuser-missing-viewset]" time="0.001" /></testsuite></testsuites>

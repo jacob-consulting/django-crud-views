@@ -1,25 +1,25 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.54"
-current_phase_name: Make generated breadcrumb links respect target access - stage 4
-current_plan: 3
-status: verifying
-stopped_at: Completed 06.54-03-PLAN.md
-last_updated: "2026-11-29T20:57:17.482Z"
+current_phase: 7
+current_phase_name: Theme-surface stability policy
+current_plan: Not started
+status: planning
+stopped_at: Phase 06.54 complete, ready to plan Phase 7
+last_updated: "2026-11-29T21:49:53.209Z"
 last_activity: 2026-11-29
-last_activity_desc: Phase 06.54 plans complete; independent verification pending
-state_head: f8b6da81a6628a38ba239b5ee6848fff0c8580c7
+last_activity_desc: Phase 06.54 complete, transitioned to Phase 7
+state_head: 51a173ec230e1b4043550512f7602dc86ff9bb22
 progress:
   total_phases: 61
-  completed_phases: 59
+  completed_phases: 60
   total_plans: 324
   completed_plans: 324
 milestone_name: milestone
 ---
 
 Total Phases: 61
-Completed Phases: 59
+Completed Phases: 60
 
 # Project State
 
@@ -28,19 +28,27 @@ Completed Phases: 59
 See: .planning/PROJECT.md (updated 2026-11-29)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.54 — Make generated breadcrumb links respect target access - stage 4
+**Current focus:** Phase 7 — Theme-surface stability policy (after Phase 06.54 shipping)
 
 ## Current Position
 
-Phase: 06.54 (Make generated breadcrumb links respect target access - stage 4) — AWAITING VERIFICATION
-Current Plan: 3
-Total Plans in Phase: 3
-Status: Plans complete — independent phase verification pending
-Last activity: 2026-11-29 — Phase 06.54 plans complete; independent verification pending
+Phase: 7 — Theme-surface stability policy
+Current Plan: Not started
+Total Plans in Phase: 0 (not planned)
+Status: Ready to plan
+Last activity: 2026-11-29 — Phase 06.54 complete, transitioned to Phase 7
 
-Next: Run independent Phase 06.54 audits and verification using the completed plan summaries and final source receipts. All three plans are executed; phase completion remains pending. Main integration of stages 1–3 and both #418 fixes is verified at `e95459fb` (PR #421); this execution starts from that main commit. Phase 7 follows 06.54.
+Next: Ship completed Phase 06.54 as authorized, refresh codebase maps, then plan Phase 7. Phase 06.54 is verified 20/20 with a clean deep review; no new phase is started automatically.
 
-### Phase 06.54 plan 03 — 2026-11-29
+### Phase 06.54 completion — 2026-11-29
+
+- All three plans/seven tasks complete; independent verification **20/20**, AC1–AC5 and all six decisions honored. Review clean across 12 product files; security 12/12 closed, validation 7/7 covered. No required human-only acceptance remains.
+- Current acceptance after CR-01: **20,499 core**, **637 examples plus 300 subtests**, **197 focused**, **156 recorder-enabled**, **33 docs**, **18 cancel-docs**; affected **3,803** receipt revalidated. Strict MkDocs and scoped Ruff/format pass. All 1,165 source hashes match; six independent behavioral spot-checks pass.
+- CR-01 reproduced a public anonymous page500 when Guardian's anonymous identity is disabled. The bounded default object-hook denial after global fallback fixes it; configured grants and real errors remain intact. Production scope is breadcrumb.py plus this Guardian hook. Prior plan-03 source/count claims below are historical.
+- Phase totals: **60/61 complete**; authored plans: **324/324 complete**. Phase 7 has no authored plan yet. The user authorized gsd-ship while AFK and preserving unrelated dirty files; post-ship codebase refresh is required.
+- phase.complete emitted relative-path warnings for six references; all referenced files exist under their declared phase/example working directories. No missing evidence remains. No global-learnings copy (disabled), matching pending todos, or recent LEARNINGS graduation candidates.
+
+### Phase 06.54 plan 03 — 2026-11-29 (historical pre-review receipts)
 
 - Three references and the paired #419 Breaking/migration guidance document all six decisions, including replacement versus `super()` responsibility, eager context checks despite omitted fragment markup, guarded ancestor identity and direct scoped label fallback. D-51, public checker/#418 advice, prior consumer contracts and independent exclusions remain intact.
 - Final six-worker source suite passes **20,483 in 431.55s**; separate cached examples pass **637 plus 300 subtests in 64.46s**, with six existing Campaign pagination warnings. Documentation **33**, phase-focused **181**, recorder-enabled breadcrumbs **140**, and affected shared regressions **1,397** pass. Strict MkDocs and scoped Ruff pass; no new source correction was needed.
@@ -1954,7 +1962,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 310
+- Total plans completed: 313
 
 - Total plans completed: 186
 - Average duration: -
@@ -2019,6 +2027,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.51 | 7 | - | - |
 | 06.52 | 3 | - | - |
 | 06.53 | 3 | - | - |
+| 06.54 | 3 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -2797,6 +2806,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-29T20:57:09.607Z
-Stopped at: Completed 06.54-03-PLAN.md
+Last session: 2026-11-29T21:50:51Z
+Stopped at: Phase 06.54 complete; shipping authorized, then Phase 7 ready to plan
 Resume file: None

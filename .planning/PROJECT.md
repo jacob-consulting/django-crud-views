@@ -18,6 +18,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Generated non-active breadcrumb destinations respect target permission/state checks, retain denied titles without URLs and reuse guarded ancestor instances — Phase 06.54 (#419), stage 4. Three plans/seven tasks complete; 20/20 verified, AC1–AC5 and six decisions honored. Review found and closed a disabled-anonymous Guardian regression with a bounded default-hook correction. Current core20,499 and examples637+300 subtests pass; shipping to main follows separately.
+
 - ✓ Guardian create preserves concrete-compatible supplied-parent identity, and the public link checker requires exact own-ViewSet target registration — Phase 06.53 (#418). Three plans/seven tasks complete; 12/12 must-haves and AC1–AC6 verified, clean deep review, seven mitigations closed. Final core 20,441 and examples 637 plus 300 subtests pass. Integration targets `feature/link-access-check-design` before its merge to main and Phase 7.
 
 - ✓ Stable opt-in `check_link_access` and `LinkAccess`, complete metadata-only caller validation, inherited core/Guardian decisions and three executable documented examples — Phase 06.52 (#414), stage 3c. All three plans/seven tasks and nine local acceptance criteria complete; 17/17 verified, clean deep review, nine threats closed, 20,397 core tests and 637 examples plus 300 subtests pass. Private consumers/request behavior and protected baselines remain unchanged; feature-branch integration remains separate.
@@ -193,6 +195,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Check exact registered breadcrumb destinations with target-owned objects and guard-first ancestor reuse | Keep generated navigation consistent with permission/state policy without extra guarded ancestor reads; preserve prefixes, active data and request authority | Validated Phase 06.54; 20/20, identity/SQL/request regressions pass |
+| Deny explicitly disabled Guardian anonymous identities in the default object hook after global fallback | Prevent newly reached breadcrumb checks from crashing public hosts while preserving configured grants and genuine errors | CR-01 fixed and independently reviewed; 16 boundary cases pass |
 | Normalize the declared Guardian parent model, preserve the supplied instance, and use child FK fallback only for child-only inputs | Keep row identity and zero ancestor lookups while respecting configured content-type grants | Validated Phase 06.53; concrete/proxy and cold self-FK regressions pass |
 | Require exact own-ViewSet registry value identity at the public checker boundary | Inherited attributes alone do not identify a served destination; explicit subclasses, custom keys and card aliases remain supported | Validated Phase 06.53; errors precede all authorization hooks |
 | Publish one bounded opt-in public checker with regular enum results; retain the private engine and consumers | Validate caller types and positions before authorization, preserve false denials and known-ancestor limits, and keep the developer-owned implementation small | Validated Phase 06.52; 17/17 must-haves, nine local acceptance criteria, three executed examples; stable at 1.0 |
@@ -298,4 +302,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-11-29 after Phase 06.53 completion*
+*Last updated: 2026-11-29 after Phase 06.54 completion*

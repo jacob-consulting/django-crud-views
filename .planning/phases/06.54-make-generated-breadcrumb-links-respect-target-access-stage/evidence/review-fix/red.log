@@ -1,0 +1,117 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list] _
+
+breadcrumb_world = namespace(pub=<Publisher: Penguin>, book=<Book: A Wizard of Earthsea>, note=<BookNote: First note>, actor=<User: breadcrumb-reader>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f85f35e3080>
+page = 'list', behavior = 'redirect', status = 302
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("page", ["list", "detail"])
+    @pytest.mark.parametrize("behavior,status", [("redirect", 302), ("403", 403), ("404", 404)])
+    def test_anonymous_public_host_denies_disabled_guardian_identity(breadcrumb_world, monkeypatch, page, behavior, status):
+        world = breadcrumb_world
+        monkeypatch.setattr(guardian_settings, "ANONYMOUS_USER_NAME", None)
+        with isolated_routes(public_child_guardian_breadcrumb_routes) as ns:
+            monkeypatch.setattr(ns.PublisherDetail, "cv_guardian_anonymous_behavior", behavior)
+            state = Mock(return_value=True)
+            checker = Mock(wraps=_get_guardian_checker)
+            monkeypatch.setattr(ns.PublisherDetail, "cv_action_enabled", state)
+            monkeypatch.setattr(guardian_mixins, "_get_guardian_checker", checker)
+            client = Client(raise_request_exception=False)
+            target_url = reverse(ns.pub.get_router_name("detail"), kwargs={"pk": world.pub.pk})
+            assert client.get(target_url).status_code == status
+            kwargs = {ns.book.parent.get_pk_name(): world.pub.pk}
+            if page == "detail":
+                kwargs["pk"] = world.book.pk
+            response = client.get(reverse(ns.book.get_router_name(page), kwargs=kwargs))
+>           assert response.status_code == 200
+E           assert 500 == 200
+E            +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+tests/test1/test_breadcrumb_access.py:841: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:249 Internal Server Error: /bcanonymouspubedf87408/1/bcanonymousbookedf87408/
+Traceback (most recent call last):
+  File "/home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/views/generic/base.py", line 106, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views/lib/view/base.py", line 335, in dispatch
+    response = super().dispatch(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/views/generic/base.py", line 145, in dispatch
+    return handler(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/views/generic/list.py", line 178, in get
+    context = self.get_context_data()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views/lib/breadcrumb.py", line 328, in get_context_data
+    context["cv_breadcrumb"] = self.cv_breadcrumb()
+                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views/lib/breadcrumb.py", line 172, in cv_breadcrumb
+    self._cv_breadcrumb_cache = self.cv_breadcrumb_get()
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views/lib/breadcrumb.py", line 229, in cv_breadcrumb_get
+    items.extend(self._cv_breadcrumb_ancestors(context, ancestor_objects))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views/lib/breadcrumb.py", line 291, in _cv_breadcrumb_ancestors
+    self._cv_breadcrumb_item(
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views/lib/breadcrumb.py", line 157, in _cv_breadcrumb_item
+    _link_access(
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views/lib/link_access.py", line 141, in _link_access
+    if not _link_permission(target, user, obj, known_ancestors, rendering_view=rendering_view):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views/lib/link_access.py", line 136, in _link_permission
+    return bool(target._cv_link_permission(user, own, parent, rendering_view=rendering_view))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views_guardian/lib/mixins.py", line 371, in _cv_link_permission
+    return super()._cv_link_permission(user, obj, parent_obj, rendering_view=rendering_view)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views_guardian/lib/mixins.py", line 108, in _cv_link_permission
+    return super()._cv_link_permission(user, obj, parent_obj, rendering_view=rendering_view)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views/lib/view/base.py", line 553, in _cv_link_permission
+    return cls.cv_has_access(user, obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views_guardian/lib/mixins.py", line 214, in cv_has_access
+    checker = _get_guardian_checker(user)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1211, in _execute_mock_call
+    return self._mock_wraps(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/src/crud_views_guardian/lib/permissions.py", line 9, in _get_guardian_checker
+    checker = ObjectPermissionChecker(user)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/guardian/core.py", line 62, in __init__
+    self.user, self.group = get_identity(user_or_group)  # type: ignore[arg-type] # None is not allowed
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/guardian/utils.py", line 130, in get_identity
+    identity = get_anonymous_user()
+               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/guardian/utils.py", line 89, in get_anonymous_user
+    return _get_anonymous_user_uncached()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/guardian/utils.py", line 63, in _get_anonymous_user_uncached
+    return user_model.objects.get(**lookup)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/db/models/query.py", line 639, in get
+    raise self.model.DoesNotExist(
+django.contrib.auth.models.User.DoesNotExist: User matching query does not exist.
+=========================== short test summary info ============================
+FAILED tests/test1/test_breadcrumb_access.py::test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]
+1 failed in 0.64s

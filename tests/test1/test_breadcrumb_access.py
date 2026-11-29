@@ -5,12 +5,14 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
-from django.contrib.auth.models import Permission, User
+from django.contrib.auth.models import AnonymousUser, Permission, User
 from django.core.exceptions import ImproperlyConfigured
 from django.db import connection
 from django.test import Client
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
+from guardian.conf import settings as guardian_settings
+from guardian.shortcuts import assign_perm
 from lxml import html
 
 from crud_views.lib import breadcrumb as breadcrumb_module
@@ -22,11 +24,14 @@ from crud_views.lib.views import (
     ActionViewPermissionRequired,
     CardListViewPermissionRequired,
     CreateViewPermissionRequired,
+    DetailView,
     DetailViewPermissionRequired,
+    ListView,
     ListViewPermissionRequired,
     UpdateViewPermissionRequired,
 )
 from crud_views.lib.viewset import AncestorPermissions, AncestorPolicy, ParentViewSet, ViewSet
+from crud_views_guardian.lib import mixins as guardian_mixins
 from crud_views_guardian.lib.permissions import _get_guardian_checker
 from crud_views_guardian.lib.views import (
     GuardianDetailViewPermissionRequired,
@@ -779,3 +784,160 @@ def test_reached_access_error_propagates(breadcrumb_world, monkeypatch, hook):
         assert caught.value is error
         reached.assert_called_once_with(world.actor, world.note)
         assert not hasattr(view, "_cv_breadcrumb_cache")
+
+
+def public_child_guardian_breadcrumb_routes(suffix):
+    """Public child pages under an explicitly unprotected Guardian ancestor."""
+    pub = GuardianViewSet(
+        model=Publisher, name=f"bcanonymouspub{suffix}", ancestor_policy=AncestorPolicy(provider="none")
+    )
+    book = ViewSet(
+        model=Book, name=f"bcanonymousbook{suffix}", parent=ParentViewSet(name=pub.name, attribute="publisher")
+    )
+
+    class PublisherList(CrudViewBreadcrumbMixin, GuardianListViewPermissionRequired):
+        cv_viewset = pub
+        cv_list_actions = []
+        cv_context_actions = []
+
+    class PublisherDetail(CrudViewBreadcrumbMixin, GuardianDetailViewPermissionRequired):
+        cv_viewset = pub
+        cv_context_actions = []
+
+    class BookList(CrudViewBreadcrumbMixin, ListView):
+        cv_viewset = book
+        cv_list_actions = []
+        cv_context_actions = []
+
+    class BookDetail(CrudViewBreadcrumbMixin, DetailView):
+        cv_viewset = book
+        cv_context_actions = []
+
+    return SimpleNamespace(pub=pub, book=book, PublisherList=PublisherList, PublisherDetail=PublisherDetail), [
+        pub,
+        book,
+    ]
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("page", ["list", "detail"])
+@pytest.mark.parametrize("behavior,status", [("redirect", 302), ("403", 403), ("404", 404)])
+def test_anonymous_public_host_denies_disabled_guardian_identity(breadcrumb_world, monkeypatch, page, behavior, status):
+    world = breadcrumb_world
+    monkeypatch.setattr(guardian_settings, "ANONYMOUS_USER_NAME", None)
+    with isolated_routes(public_child_guardian_breadcrumb_routes) as ns:
+        monkeypatch.setattr(ns.PublisherDetail, "cv_guardian_anonymous_behavior", behavior)
+        state = Mock(return_value=True)
+        checker = Mock(wraps=_get_guardian_checker)
+        monkeypatch.setattr(ns.PublisherDetail, "cv_action_enabled", state)
+        monkeypatch.setattr(guardian_mixins, "_get_guardian_checker", checker)
+        client = Client(raise_request_exception=False)
+        target_url = reverse(ns.pub.get_router_name("detail"), kwargs={"pk": world.pub.pk})
+        assert client.get(target_url).status_code == status
+        kwargs = {ns.book.parent.get_pk_name(): world.pub.pk}
+        if page == "detail":
+            kwargs["pk"] = world.book.pk
+        response = client.get(reverse(ns.book.get_router_name(page), kwargs=kwargs))
+        assert response.status_code == 200
+        trail = response.context["cv_breadcrumb"]
+        denied = trail.items[1]
+        assert denied.title == "Penguin"
+        assert denied.url_name is None
+        assert denied.args == () and denied.kwargs == {}
+        assert trail.resolve_items()[1]["url"] is None
+        list_url = reverse(ns.pub.get_router_name("list"))
+        assert trail.resolve_items()[0]["url"] == list_url
+        nav = html.fromstring(response.content).xpath('//nav[@aria-label="breadcrumb"]')[0]
+        assert nav.xpath(".//li")[1].text_content().strip() == "Penguin"
+        assert not nav.xpath(".//li")[1].xpath(".//a")
+        assert target_url not in nav.xpath(".//a/@href")
+        assert list_url in nav.xpath(".//a/@href")
+        assert ns.PublisherDetail.cv_has_access(AnonymousUser(), world.pub) is False
+        assert ns.PublisherList.cv_has_access(AnonymousUser()) is True
+        checker.assert_not_called()
+        state.assert_not_called()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("granted", [False, True])
+def test_anonymous_public_host_uses_configured_guardian_identity(breadcrumb_world, monkeypatch, granted):
+    world = breadcrumb_world
+    backing_user = User.objects.create_user(username="breadcrumb-anonymous")
+    monkeypatch.setattr(guardian_settings, "ANONYMOUS_USER_NAME", backing_user.username)
+    if granted:
+        assign_perm("view_publisher", backing_user, world.pub)
+    with isolated_routes(public_child_guardian_breadcrumb_routes) as ns:
+        client = Client()
+        target_url = reverse(ns.pub.get_router_name("detail"), kwargs={"pk": world.pub.pk})
+        assert client.get(target_url).status_code == 302
+        response = client.get(
+            reverse(ns.book.get_router_name("list"), kwargs={ns.book.parent.get_pk_name(): world.pub.pk})
+        )
+        assert response.status_code == 200
+        assert response.context["cv_breadcrumb"].resolve_items()[1]["url"] == (target_url if granted else None)
+        assert ns.PublisherDetail.cv_has_access(AnonymousUser(), world.pub) is granted
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("fallback,granted", [(False, True), (True, False), (True, True)])
+def test_anonymous_guardian_global_fallback_precedes_disabled_identity(
+    breadcrumb_world, monkeypatch, fallback, granted
+):
+    world = breadcrumb_world
+    monkeypatch.setattr(guardian_settings, "ANONYMOUS_USER_NAME", None)
+    with isolated_routes(public_child_guardian_breadcrumb_routes) as ns:
+        monkeypatch.setattr(ns.PublisherDetail, "cv_guardian_accept_global_perms", fallback)
+        actor = AnonymousUser()
+        model_permission = Mock(return_value=granted)
+        monkeypatch.setattr(actor, "has_perm", model_permission)
+        checker = Mock(wraps=_get_guardian_checker)
+        monkeypatch.setattr(guardian_mixins, "_get_guardian_checker", checker)
+        assert ns.PublisherDetail.cv_has_access(actor, world.pub) is (fallback and granted)
+        if fallback:
+            model_permission.assert_called_once_with("app.view_publisher")
+        else:
+            model_permission.assert_not_called()
+        checker.assert_not_called()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("granted", [False, True])
+def test_authenticated_guardian_object_check_ignores_disabled_anonymous_identity(
+    breadcrumb_world, monkeypatch, granted
+):
+    world = breadcrumb_world
+    monkeypatch.setattr(guardian_settings, "ANONYMOUS_USER_NAME", None)
+    if granted:
+        assign_perm("view_publisher", world.actor, world.pub)
+    with isolated_routes(public_child_guardian_breadcrumb_routes) as ns:
+        assert ns.PublisherDetail.cv_has_access(world.actor, world.pub) is granted
+
+
+@pytest.mark.django_db
+def test_anonymous_public_host_propagates_missing_configured_guardian_identity(breadcrumb_world, monkeypatch):
+    world = breadcrumb_world
+    monkeypatch.setattr(guardian_settings, "ANONYMOUS_USER_NAME", "missing-breadcrumb-anonymous")
+    with isolated_routes(public_child_guardian_breadcrumb_routes) as ns:
+        url = reverse(ns.book.get_router_name("list"), kwargs={ns.book.parent.get_pk_name(): world.pub.pk})
+        with pytest.raises(User.DoesNotExist):
+            Client().get(url)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("hook", ["cv_has_access", "cv_action_enabled"])
+def test_anonymous_public_host_propagates_project_hook_errors(breadcrumb_world, monkeypatch, hook):
+    world = breadcrumb_world
+    monkeypatch.setattr(guardian_settings, "ANONYMOUS_USER_NAME", None)
+    with isolated_routes(public_child_guardian_breadcrumb_routes) as ns:
+        error = ImproperlyConfigured("anonymous breadcrumb destination rule failed")
+        if hook == "cv_action_enabled":
+            monkeypatch.setattr(ns.PublisherDetail, "cv_has_access", Mock(return_value=True))
+        reached = Mock(side_effect=error)
+        monkeypatch.setattr(ns.PublisherDetail, hook, reached)
+        url = reverse(ns.book.get_router_name("list"), kwargs={ns.book.parent.get_pk_name(): world.pub.pk})
+        with pytest.raises(ImproperlyConfigured) as caught:
+            Client().get(url)
+        assert caught.value is error
+        reached.assert_called_once()
+        actor, obj = reached.call_args.args
+        assert actor.is_anonymous and obj == world.pub

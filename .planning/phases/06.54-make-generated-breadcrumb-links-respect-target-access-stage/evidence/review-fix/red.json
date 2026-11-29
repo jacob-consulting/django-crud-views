@@ -1,0 +1,26 @@
+{
+  "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest 'tests/test1/test_breadcrumb_access.py::test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]' -q --junitxml=.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/review-fix/red.xml",
+  "exitCode": 1,
+  "targetTest": "test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]",
+  "targetFile": "tests/test1/test_breadcrumb_access.py",
+  "expected": "public child response.status_code == 200",
+  "actual": "1 failed in 0.64s",
+  "reportPath": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/review-fix/red.xml",
+  "logPath": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/review-fix/red.log",
+  "runStartedAt": "2026-11-29T21:20:14.320311+00:00",
+  "sourceHead": "78482d0a7596263fc83b347ef077feb35bd6b9aa",
+  "reportModifiedAt": "2026-11-29T21:20:15.501599+00:00",
+  "reportSha256": "926a4e7ebf3178e86dc7802d16ccada6dd145fbfa7485c89a72a3abc21adec5d",
+  "counts": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "1",
+    "skipped": "0",
+    "tests": "1",
+    "time": "0.629",
+    "timestamp": "2026-11-29T21:20:14.873998+00:00",
+    "hostname": "weaver-dev"
+  },
+  "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\" time=\"0.629\" timestamp=\"2026-11-29T21:20:14.873998+00:00\" hostname=\"weaver-dev\"><testcase classname=\"tests.test1.test_breadcrumb_access\" name=\"test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]\" time=\"0.364\"><failure message=\"assert 500 == 200&#10; +  where 500 = &lt;HttpResponseServerError status_code=500, &quot;text/html; charset=utf-8&quot;&gt;.status_code\">breadcrumb_world = namespace(pub=&lt;Publisher: Penguin&gt;, book=&lt;Book: A Wizard of Earthsea&gt;, note=&lt;BookNote: First note&gt;, actor=&lt;User: breadcrumb-reader&gt;)\nmonkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f85f35e3080&gt;\npage = 'list', behavior = 'redirect', status = 302\n\n    @pytest.mark.django_db\n    @pytest.mark.parametrize(\"page\", [\"list\", \"detail\"])\n    @pytest.mark.parametrize(\"behavior,status\", [(\"redirect\", 302), (\"403\", 403), (\"404\", 404)])\n    def test_anonymous_public_host_denies_disabled_guardian_identity(breadcrumb_world, monkeypatch, page, behavior, status):\n        world = breadcrumb_world\n        monkeypatch.setattr(guardian_settings, \"ANONYMOUS_USER_NAME\", None)\n        with isolated_routes(public_child_guardian_breadcrumb_routes) as ns:\n            monkeypatch.setattr(ns.PublisherDetail, \"cv_guardian_anonymous_behavior\", behavior)\n            state = Mock(return_value=True)\n            checker = Mock(wraps=_get_guardian_checker)\n            monkeypatch.setattr(ns.PublisherDetail, \"cv_action_enabled\", state)\n            monkeypatch.setattr(guardian_mixins, \"_get_guardian_checker\", checker)\n            client = Client(raise_request_exception=False)\n            target_url = reverse(ns.pub.get_router_name(\"detail\"), kwargs={\"pk\": world.pub.pk})\n            assert client.get(target_url).status_code == status\n            kwargs = {ns.book.parent.get_pk_name(): world.pub.pk}\n            if page == \"detail\":\n                kwargs[\"pk\"] = world.book.pk\n            response = client.get(reverse(ns.book.get_router_name(page), kwargs=kwargs))\n&gt;           assert response.status_code == 200\nE           assert 500 == 200\nE            +  where 500 = &lt;HttpResponseServerError status_code=500, \"text/html; charset=utf-8\"&gt;.status_code\n\ntests/test1/test_breadcrumb_access.py:841: AssertionError</failure></testcase></testsuite></testsuites>",
+  "semanticInspection": "The target request passes its existing 302 assertion; the public child returns 500 instead of the expected 200. Its captured traceback reaches the default Guardian object hook and resolves the disabled anonymous backing identity. No setup, import, or collection failure occurred."
+}

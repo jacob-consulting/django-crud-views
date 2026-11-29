@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.53"
 current_phase_name: "Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)"
-current_plan: Not started
+current_plan: 2
 status: executing
-stopped_at: Phase 06.53 plans converged in three review cycles; ready to execute
-last_updated: "2026-11-29T13:25:43.427Z"
+stopped_at: Completed 06.53-01-PLAN.md
+last_updated: "2026-11-29T13:40:23.138Z"
 last_activity: 2026-11-29
-last_activity_desc: "Phase 06.53 plans converged after three external review cycles; all findings closed"
-state_head: 9230e4ab6c2f76a41697b40f64c29f4060d3f0d6
+last_activity_desc: Phase 06.53 plan 01 completed; ready for plan 02
+state_head: f32cad4e88efcf12724a606edf7123dd4a3dc9e4
 progress:
   total_phases: 60
   completed_phases: 58
   total_plans: 321
-  completed_plans: 318
+  completed_plans: 319
 milestone_name: milestone
 ---
 
@@ -28,17 +28,24 @@ Completed Phases: 58
 See: .planning/PROJECT.md (updated 2026-11-26)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.53 — Guardian parent resolution and registered link targets (#418); three plans converged, ready to execute
+**Current focus:** Phase 06.53 — Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)
 
 ## Current Position
 
-Phase: 06.53 (Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 06.53 (Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)) — EXECUTING
+Current Plan: 2
 Total Plans in Phase: 3
-Status: Ready to execute
-Last activity: 2026-11-29 -- Phase 06.53 plans converged after three external review cycles; all findings closed
+Status: Ready to execute plan 02
+Last activity: 2026-11-29 — Phase 06.53 plan 01 completed; ready for plan 02
 
 Next: $gsd-execute-phase 06.53 — execute three plans in two waves; PR target feature/link-access-check-design. Land both fixes before merging the feature branch to main and before Phase 7.
+
+### Phase 06.53 plan 01 — 2026-11-29
+
+- Guardian supplied-parent compatibility is corrected by one resolver assignment; supplied instances and declared-child fallback remain intact. Three adjacent docstrings agree. All 83 pre-existing Guardian test definitions and every other production body are unchanged by AST comparison.
+- All 24 new cases pass, including eight cold self-FK cases with zero Folder reads and explicit containing-row controls, child fallback, project denial before state and configured Guardian grants. The five-module affected selection passes **509 in 11.84s** with six workers; parity/docstring tracer and its post-commit rerun pass. Full combined phase gates remain with plan 03/orchestrator.
+- Task commits `0f7e3791`, `458b6351`, `f70a6ab1`, `70dfc654`; immediate SUMMARY `f32cad4e` precedes tracking. Actual RED failed both concrete-parent result assertions and passed machine/semantic validation before GREEN. Tasks 2–3 are honest test-only expansions of the corrected/preserved behavior; no fabricated RED. Scoped Ruff/format/diff and preservation checks pass.
+- ROADMAP accepted 1/3; its stale dotted progress row is reconciled. STATE advanced once from plan 1 to 2, recorded one metric and two decisions; unscoped global percentage stays unset. Only the SDK-owned state.json timestamp delta is restored to the exact pretracking snapshot. Original user dirt is preserved. No install, phase completion, push, PR, merge or issue closure occurred.
 
 ### Phase 06.53 plan convergence — 2026-11-29
 
@@ -2185,6 +2192,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.52 P01 | 7 min | 2 tasks | 3 files |
 | Phase 06.52 P02 | 6 min | 2 tasks | 1 files |
 | Phase 06.52 P03 | 23 min | 3 tasks | 10 files |
+| Phase 06.53 P01 | 6min | 3 tasks | 2 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2605,6 +2613,8 @@ Recent decisions affecting current work:
 - [Phase 06.52]: Keep database refusal assertions at reached nested gates and preserve core own-object, top-level and skipped-gate exceptions.
 - [Phase 06.52]: Preserve the original object fence and prior behavioral prose tests while publishing the exact full checker and gate-specific database limits.
 - [Phase 06.52]: Use the 20397-case final source receipt and its 884 input hashes for subsequent phase gates; keep failed-run and correction evidence separate.
+- [Phase 06.53]: Normalize only the declared parent model; preserve the supplied instance and declared-child predicate.
+- [Phase 06.53]: Configured proxy-specific content types retain their representation-dependent grant lookup.
 
 ### Pending Todos
 
@@ -2714,6 +2724,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-29T13:25:43.427Z
-Stopped at: Phase 06.53 plans converged in three review cycles; ready to execute
-Resume file: .planning/phases/06.53-fix-guardian-create-parent-resolution-for-proxies-and-reject/06.53-REVIEWS.md
+Last session: 2026-11-29T13:40:13.466Z
+Stopped at: Completed 06.53-01-PLAN.md
+Resume file: None

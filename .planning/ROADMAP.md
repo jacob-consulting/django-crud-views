@@ -2559,11 +2559,11 @@ Plans:
 **Documentation:** Update the Guardian and public link-access references, put the overlap example and `folder.parent` migration advice beside the existing pre-1.0 link-hook guidance, and record both corrections in the unreleased changelog. Any new Breaking entry must also update `docs/migrating-1.0.md`.
 **Acceptance:** Carry all six issue criteria into planning: real stock Guardian concrete/proxy parent parity with provider `none` through both public function and default hook; uncached self-referential parent identity and zero Folder SELECTs, including an override delegating to `super()`; single-FK fallback and existing parent/denial cases; registered base/subclass/custom-key acceptance, unregistered inherited subclass rejection before permission/state hooks, and preserved list-to-card alias; reference/migration/changelog updates; affected public-link, Guardian parent/create and consumer tests followed by the full suite with multiple pytest workers, preserving request-authorization and query-count regressions.
 **Out of scope:** The separate receipt line-ending test and stage 4 breadcrumbs. Product and compatibility decisions are settled in the issue.
-**Plans:** 3 plans
+**Plans:** 1/3 plans executed
 
 Plans:
 **Wave 1**
-- [ ] 06.53-01-PLAN.md — Guardian supplied-parent normalization, cold self-FK identity and preserved fallback/denials (wave 1)
+- [x] 06.53-01-PLAN.md — Guardian supplied-parent normalization, cold self-FK identity and preserved fallback/denials (wave 1)
 - [ ] 06.53-02-PLAN.md — Exact registered public target identity, accepted subclasses/custom keys and card alias (wave 1)
 
 **Wave 2** *(blocked on Wave 1 completion)*
@@ -2717,5 +2717,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.50. Move remaining link consumers to the shared link check - stage 3a (#412) | 9/9 | Complete | 2026-11-25 |
 | 06.51. Remove retained Guardian link exceptions - stage 3b (#413) | 7/7 | Complete | 2026-11-25 |
 | 06.52. Publish check_link_access as the documented way to decide a link - stage 3c (#414) | 3/3 | Complete | 2026-11-26 |
-| 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 0/TBD | Not started | - |
+| 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 1/3 | In Progress | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

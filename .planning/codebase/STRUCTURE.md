@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: ee110780a61d7a350928d680affcbe43fae1dc20
+last_mapped_commit: df9816987f645e30ac3448563fa03105c10e046c
 last_mapped_at: 2026-11-29
 ---
 # Codebase Structure
@@ -101,7 +101,7 @@ lib/
 - The wrapper delegates to `_link_access(..., rendering_view=None)` and returns a regular enum: `ALLOWED` is truthy; `DENIED_PERMISSION` and `DENIED_STATE` are false. Gate/hook errors propagate; raw enum values are not a serialization contract. Existing package producers keep using their private entry points and rendering-view context (`src/crud_views/lib/link_access.py`, `docs/reference/link_access.md`).
 - The evaluator receives the target's own object or `None` and known ancestors supplied by callers. `_cv_link_permission()` keeps the own-object argument separate from the immediate parent (`src/crud_views/lib/view/base.py`).
 - `_known_link_ancestors()` aligns already-resolved objects to destination ancestry; explicit unknown immediate parents deny and unknown higher levels are skipped. No relation discovery or query occurs (`src/crud_views/lib/link_access.py`).
-- Link producers in `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/views/card.py`, `src/crud_views/lib/navbar.py`, `src/crud_views/lib/bulk/__init__.py`, and `src/crud_views/templatetags/crud_views.py` use shared permission-before-state checks. Permission-only filters omit state; the destination request independently runs its guard.
+- Link producers in `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/views/card.py`, `src/crud_views/lib/navbar.py`, `src/crud_views/lib/breadcrumb.py`, `src/crud_views/lib/bulk/__init__.py`, and `src/crud_views/templatetags/crud_views.py` use shared permission-before-state checks. Permission-only filters omit state; the destination request independently runs its guard.
 
 **`src/crud_views/lib/bulk/` and bulk theme leaves:**
 - Core implementation: `src/crud_views/lib/bulk/__init__.py` contains `BulkSelectionMixin`, `BulkConfirmForm`, `BulkFormViewPermissionRequired`, bounded ID normalization and request-local review data.
@@ -119,6 +119,8 @@ lib/
 
 **Breadcrumb and table presentation files:**
 - Hierarchy/context: `src/crud_views/lib/breadcrumb.py`; tag: `src/crud_views/templatetags/crud_views.py`; stock leaf: `src/crud_views/templates/crud_views/tags/breadcrumb.html`.
+- Generated-link access stays in the builder: `_cv_breadcrumb_item()` checks the exact registered destination using `src/crud_views/lib/link_access.py`, replacing denied URLs with title-only items before any renderer sees them. `_cv_breadcrumb_ancestor_objects()` supplies the same guard-resolved or scoped-read instances to labels and checks; `_cv_breadcrumb_ancestors()` aligns ancestry to each destination. Preserve active-item and project-prefix exemptions, same-ViewSet rendering context and per-view `cv_breadcrumb()` memoization.
+- Behavioral tests: `tests/test1/test_breadcrumb_access.py`; first-build ancestor reads, SQL attribution and repeated-call behavior: `tests/test1/test_breadcrumb_costs.py`; presentation and existing trail behavior: `tests/test1/test_breadcrumb.py`. Public contract: `docs/reference/breadcrumb.md`.
 - Breadcrumb class defaults and theme registration: `src/crud_views/lib/button_classes.py`. Ordinary keys are `breadcrumb:list`, `breadcrumb:item`, and `breadcrumb:item-active`; use the registry for class-only changes.
 - Table wrappers/columns: `src/crud_views/lib/table/`; view integration: `src/crud_views/lib/views/mixins.py`; stock table and `table.thead` override: `src/crud_views/templates/crud_views/table/bootstrap5.html`.
 - The header projects `column.is_ordered` and `column.order_by_alias.is_descending` to icons and `aria-sort`, gated by `column.orderable`. Keep effective state in django-tables2 and preserve prefixed links with `cv_querystring`.
@@ -234,6 +236,7 @@ lib/
 
 **Breadcrumb styling and table-header changes:**
 - Class defaults/registration: `src/crud_views/lib/button_classes.py`; markup: `src/crud_views/templates/crud_views/tags/breadcrumb.html`. Keep trail construction in `src/crud_views/lib/breadcrumb.py` separate from styling. The final item's `aria-current="page"` remains when class contributions are empty.
+- Generated destination behavior belongs in `src/crud_views/lib/breadcrumb.py`, not the template tag or leaf. Use the private full evaluator in `src/crud_views/lib/link_access.py` and keep denied URLs absent from `Breadcrumb.resolve_items()`. Preserve target-aligned ancestry, current-page and prefix exemptions, scoped label lookups and propagated reached-hook errors. Add behavior cases to `tests/test1/test_breadcrumb_access.py` and read/call budgets to `tests/test1/test_breadcrumb_costs.py`.
 - Header presentation: `src/crud_views/templates/crud_views/table/bootstrap5.html`. Use bound-column effective ordering for default/constructor/request/prefixed sorts; the stock header owns `aria-sort`, so remove caller-supplied collisions or override `table.thead`.
 - Tests: `tests/test1/test_breadcrumb.py` (default bytes, class precedence, empty/non-string overrides and semantics), `tests/test1/test_button_classes.py` (defaults), and `tests/test1/test_table_template.py` (effective state, links and escaping).
 - References: `docs/reference/buttons.md`, `docs/reference/breadcrumb.md`, `docs/reference/theme.md`, and `docs/reference/list_view.md`; feature announcement: `CHANGELOG.md`.
@@ -289,7 +292,7 @@ lib/
 **Rendered link access and Cancel changes:**
 - Public custom-caller validation and enum: `src/crud_views/lib/link_access.py`. Keep the public wrapper separate from package rendering producers, accept only list/tuple known ancestry, validate complete inputs before gates, and delegate with `rendering_view=None`. Preserve the own-object/ancestor distinction and the absence of object loading, membership checks and decision caching.
 - Public API contract: `docs/reference/link_access.md`, `docs/development/stability.md`; navigation entry: `mkdocs.yml`. Behavioral coverage and public function/enum shape: `tests/test1/test_public_link_access.py`; documentation contract: `tests/test1/test_link_access_docs.py`.
-- Shared permission/state evaluation and ancestry alignment: `src/crud_views/lib/link_access.py`. Consumers call it directly in `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/views/card.py`, `src/crud_views/lib/navbar.py` and `src/crud_views/lib/bulk/__init__.py`. Permission-only filters are in `src/crud_views/templatetags/crud_views.py`.
+- Shared permission/state evaluation and ancestry alignment: `src/crud_views/lib/link_access.py`. Consumers call it directly in `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/views/card.py`, `src/crud_views/lib/navbar.py`, `src/crud_views/lib/breadcrumb.py` and `src/crud_views/lib/bulk/__init__.py`. Permission-only filters are in `src/crud_views/templatetags/crud_views.py`.
 - Link context uses the actual registered destination. Keep own-object permission input separate from action state: own object for object views, parent for nested non-object views, `None` for top-level non-object views (`src/crud_views/lib/link_access.py`).
 - Guardian nested-create access: `src/crud_views_guardian/lib/views.py` owns `cv_create_has_access()` and its gate-before-override private seam. The hook gets the real same-ViewSet rendering view or `None` across ViewSets. Actor and parent gates run before custom overrides; the default repeats the bounded immediate-parent check.
 - Guardian nested-create parent inputs: `src/crud_views_guardian/lib/views.py:_cv_guardian_create_parent()` first accepts the supplied instance when it matches the declared parent's concrete model, preserving that exact row even when it also matches the child model or a self-FK. Only a child-only single-FK instance resolves through `ParentViewSet.get_attribute()`; M2M child inputs and missing/unrelated rows deny. Keep direct `cv_create_has_access()` and the shared `_cv_link_permission()` path on this same resolver rule; the shared path adds higher/immediate gates before invoking the hook.
@@ -327,6 +330,7 @@ lib/
 
 - `src/crud_views_guardian/lib/permissions.py`: private `_get_guardian_checker(user)` accessor and user-owned `_cv_guardian_checker` storage.
 - `src/crud_views_guardian/lib/mixins.py`: request and callable own-object permission consumers.
+- `src/crud_views_guardian/lib/mixins.py:GuardianObjectPermissionMixin.cv_has_access()`: bounded false result for an anonymous callable own-object check when Guardian explicitly disables its anonymous identity (`ANONYMOUS_USER_NAME=None`), before checker acquisition and after existing permission/global-fallback gates. Keep request, queryset, configured-anonymous and custom-hook semantics independent; focused cases are in `tests/test1/test_breadcrumb_access.py`.
 - `src/crud_views_guardian/lib/ancestors.py`: ancestor acquisition through the same helper, retaining `_request_checker(view, user)`.
 - `tests/test1/test_guardian_checker.py`: real direct/group grants, destination state, anonymous caller and user/object/request isolation.
 - `tests/test1/test_guardian_checker_costs.py`: rendered list row actions and exact SQL category counts at zero/one/three rows.

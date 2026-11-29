@@ -25,6 +25,7 @@ from crud_views.lib.views import (
 )
 from crud_views.lib.viewset import ParentViewSet, ViewSet
 from tests.test1.app.models import Book, BookNote, Publisher
+from tests.test1.app.views import cv_publisher
 from tests.test1.test_ancestor_authorization import isolated_routes
 from tests.test1.test_breadcrumb import make_view, render_breadcrumb_tag
 
@@ -100,6 +101,109 @@ def note_kwargs(ns, world):
         ns.note.parent.get_pk_name(): world.book.pk,
         "pk": world.note.pk,
     }
+
+
+def library_routes(suffix):
+    """The approved Library trail has a top-level Book destination family."""
+    books = ViewSet(model=Book, name=f"bclibrary{suffix}")
+
+    class LibraryListView(CrudViewBreadcrumbMixin, ListViewPermissionRequired):
+        cv_viewset = books
+        cv_list_actions = []
+        cv_context_actions = []
+
+    class LibraryDetailView(CrudViewBreadcrumbMixin, DetailViewPermissionRequired):
+        cv_viewset = books
+        cv_context_actions = []
+
+    class LibraryUpdateView(CrudViewBreadcrumbMixin, UpdateViewPermissionRequired):
+        cv_viewset = books
+        cv_context_actions = []
+        cv_breadcrumb_label_template_code = "Edit"
+        fields = ["title"]
+
+    return SimpleNamespace(
+        books=books,
+        LibraryListView=LibraryListView,
+        LibraryDetailView=LibraryDetailView,
+        LibraryUpdateView=LibraryUpdateView,
+    ), [books]
+
+
+def _assert_library_trail(response, ns, book):
+    trail = response.context["cv_breadcrumb"]
+    expected_titles = ["Home", "Books", "A Wizard of Earthsea", "Edit"]
+    assert [item.title for item in trail.items] == expected_titles
+    home_url = reverse(cv_publisher.get_router_name("list"))
+    list_url = reverse(ns.books.get_router_name("list"))
+    edit_url = reverse(ns.books.get_router_name("update"), kwargs={"pk": book.pk})
+    denied = trail.items[2]
+    assert denied.url_name is None
+    assert denied.args == () and denied.kwargs == {}
+    assert [item["url"] for item in trail.resolve_items()] == [home_url, list_url, None, edit_url]
+    assert trail.items[3].url_name == ns.books.get_router_name("update")
+    assert trail.items[3].kwargs == {"pk": book.pk}
+    nav = html.fromstring(response.content).xpath('//nav[@aria-label="breadcrumb"]')[0]
+    items = nav.xpath(".//li")
+    assert [item.text_content().strip() for item in items] == expected_titles
+    assert nav.xpath(".//a/@href") == [home_url, list_url]
+    assert not items[2].xpath(".//a | .//*[@aria-current]")
+    assert items[2].get("aria-current") is None
+    assert nav.xpath('.//*[@aria-current="page"]') == [items[3]]
+    assert not items[3].xpath(".//a")
+    assert not nav.xpath('.//*[@aria-disabled] | .//*[contains(concat(" ", @class, " "), " disabled ")]')
+
+
+def _library_denial_page(world, monkeypatch, *, permission_denied):
+    world.actor.user_permissions.add(Permission.objects.get(codename="change_book"))
+    assert not world.actor.is_superuser
+    assert not world.actor.has_perm("app.delete_book")
+    with isolated_routes(library_routes) as ns:
+        monkeypatch.setattr(
+            crud_views_settings,
+            "breadcrumb_prefix",
+            [{"title": "Home", "url_name": cv_publisher.get_router_name("list")}],
+        )
+        target = ns.LibraryDetailView
+        if permission_denied:
+            monkeypatch.setattr(target, "cv_permission", "delete")
+        state = Mock(return_value=permission_denied)
+        monkeypatch.setattr(target, "cv_action_enabled", state)
+        build_calls = []
+        original = ns.LibraryUpdateView.cv_breadcrumb_get
+
+        def build(view):
+            assert not hasattr(view, "_cv_breadcrumb_cache")
+            state.reset_mock()
+            trail = original(view)
+            build_calls.append(list(state.call_args_list))
+            return trail
+
+        monkeypatch.setattr(ns.LibraryUpdateView, "cv_breadcrumb_get", build)
+        client = Client()
+        client.force_login(world.actor)
+        assert client.get(reverse(ns.books.get_router_name("list"))).status_code == 200
+        response = client.get(reverse(ns.books.get_router_name("update"), kwargs={"pk": world.book.pk}))
+        assert response.status_code == 200
+        _assert_library_trail(response, ns, world.book)
+        assert len(build_calls) == 1
+        assert len(build_calls[0]) == (0 if permission_denied else 1)
+        if not permission_denied:
+            assert build_calls[0][0].args[0] is response.context["view"].request.user
+            assert build_calls[0][0].args[1] is response.context["view"].object
+        state.reset_mock()
+        assert client.get(reverse(ns.books.get_router_name("detail"), kwargs={"pk": world.book.pk})).status_code == 403
+        assert state.call_count == (0 if permission_denied else 1)
+
+
+@pytest.mark.django_db
+def test_library_state_denial_page(breadcrumb_world, monkeypatch):
+    _library_denial_page(breadcrumb_world, monkeypatch, permission_denied=False)
+
+
+@pytest.mark.django_db
+def test_library_permission_denial_page(breadcrumb_world, monkeypatch):
+    _library_denial_page(breadcrumb_world, monkeypatch, permission_denied=True)
 
 
 @pytest.mark.django_db

@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "06.53"
 current_phase_name: "Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)"
 current_plan: 3
-status: executing
-stopped_at: Completed 06.53-02-PLAN.md
-last_updated: "2026-11-29T13:49:04.720Z"
+status: ready_for_verification
+stopped_at: Completed 06.53-03-PLAN.md
+last_updated: "2026-11-29T14:08:08.296Z"
 last_activity: 2026-11-29
-last_activity_desc: Phase 06.53 plan 02 completed; ready for plan 03
-state_head: b4de35d031f0fe3458a2ba741954674efac20708
+last_activity_desc: Phase 06.53 plans complete; local regression gates pass; ready for independent verification
+state_head: 73bbab4be803d2be7aa07080c9a004cee0c29b9b
 progress:
   total_phases: 60
   completed_phases: 58
   total_plans: 321
-  completed_plans: 320
+  completed_plans: 321
 milestone_name: milestone
 ---
 
@@ -32,13 +32,20 @@ See: .planning/PROJECT.md (updated 2026-11-26)
 
 ## Current Position
 
-Phase: 06.53 (Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)) — EXECUTING
+Phase: 06.53 (Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)) — READY FOR VERIFICATION
 Current Plan: 3
 Total Plans in Phase: 3
-Status: Ready to execute plan 03
-Last activity: 2026-11-29 — Phase 06.53 plan 02 completed; ready for plan 03
+Status: All 3 plans executed; ready for independent phase verification
+Last activity: 2026-11-29 — Phase 06.53 plan 03 completed; all required local source/documentation gates passed
 
-Next: $gsd-execute-phase 06.53 — execute plan 03 documentation and final validation; PR target feature/link-access-check-design. Land both fixes before merging the feature branch to main and before Phase 7.
+Next: $gsd-execute-phase 06.53 — complete independent phase audits and verification using the saved source-bound full-suite evidence; PR target feature/link-access-check-design. Land both fixes before merging the feature branch to main and before Phase 7.
+
+### Phase 06.53 plan 03 — 2026-11-29
+
+- Guardian/public references, both migration sections, provider-none guidance and both older helper passages now agree on compatible supplied-parent priority, child-only FK fallback, explicit `folder.parent` and exact registered public targets. Both #418 notes are under Fixed. All 18 existing documentation test definitions, example fences, Added note, #414 citation and preserved phrase/paragraph assertions remain intact.
+- Fresh six-worker gates pass: documentation **31 in 2.07s**, affected **1,395 in 25.20s**, preservation **4,467 in 122.80s**, and full **20,441 in 377.37s**, with zero failures/errors/skips. Strict MkDocs passes in **1.37s**. All 44 new AC1–AC5 cases collect and pass. Scoped Ruff/format/diff checks pass; no production/request/golden/matrix/query baseline changed in this plan.
+- Task commits `2140ef3d`, `ad0c9c0a`; immediate SUMMARY `73bbab4b` precedes tracking. Full evidence lives in phase `evidence/03/full.{json,xml,log}` with a 1,203-input SHA256 manifest; inputs match before/after the run, strict build and task commit. Later planning-only commits can reuse that evidence. Other runtime, installed-distribution, recorder-enabled, downstream, browser and separate example-project lanes remain unclaimed.
+- ROADMAP accepted 3/3; its dotted row and Wave 2 status are reconciled while the phase stays open. STATE's single advance call reported last-plan/ready-for-verification; one metric and two decisions recorded. Totals remain 58/60 phases and now 321/321 authored plans, without a global percentage. The pretracking state.json snapshot remained byte-identical after all helper calls, so no restoration was needed. Original user dirt and unrelated/orchestrator files remain preserved. Independent audits/phase verification remain with the orchestrator; no install, phase.complete, ship, push, PR, merge or issue closure occurred.
 
 ### Phase 06.53 plan 02 — 2026-11-29
 
@@ -2201,6 +2208,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.52 P03 | 23 min | 3 tasks | 10 files |
 | Phase 06.53 P01 | 6min | 3 tasks | 2 files |
 | Phase 06.53 P02 | 4min | 2 tasks | 2 files |
+| Phase 06.53 P03 | 14min | 2 tasks | 6 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2625,6 +2633,8 @@ Recent decisions affecting current work:
 - [Phase 06.53]: Configured proxy-specific content types retain their representation-dependent grant lookup.
 - [Phase 06.53]: Require identity among the target's own ViewSet registry values, independently of cv_key.
 - [Phase 06.53]: Task 2 is passing test-only expansion; preserve real routing/evaluation without inventing a RED or production change.
+- [Phase 06.53]: Document supplied-parent compatibility separately from representation-specific Guardian grant lookup; callers intending the containing Folder pass folder.parent.
+- [Phase 06.53]: Bind the final full-suite evidence to unchanged product input hashes so later planning-only commits do not require a duplicate full run.
 
 ### Pending Todos
 
@@ -2734,6 +2744,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-29T13:48:54.891Z
-Stopped at: Completed 06.53-02-PLAN.md
+Last session: 2026-11-29T14:07:58.400Z
+Stopped at: Completed 06.53-03-PLAN.md
 Resume file: None

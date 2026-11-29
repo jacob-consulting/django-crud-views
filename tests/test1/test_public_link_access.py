@@ -12,10 +12,11 @@ from django.core.exceptions import ImproperlyConfigured
 from django.db import connection
 from django.test import override_settings
 from django.test.utils import CaptureQueriesContext, isolate_apps
+from django.urls import resolve, reverse
 
 from crud_views.lib import link_access
 from crud_views.lib.resource import ResourceViewMixin
-from crud_views.lib.views import DetailView, ListView
+from crud_views.lib.views import CardListView, DetailView, ListView
 from crud_views.lib.viewset import AncestorPermissions, AncestorPolicy, ParentViewSet, ViewSet
 from tests.test1 import test_ancestor_actors as actor_tests
 from tests.test1 import test_ancestor_auth_databases as auth_database_tests
@@ -105,7 +106,35 @@ def registered_public_targets():
             def cv_action_enabled(cls, user, obj):
                 return False
 
-        return SimpleNamespace(vs=vs, RegisteredList=RegisteredList, UnregisteredList=UnregisteredList), [vs]
+        class ExplicitList(RegisteredList):
+            cv_viewset = vs
+            cv_key = "explicit_list"
+            cv_path = "explicit"
+
+        class CustomList(RegisteredList):
+            cv_path = "custom"
+
+        assert "cv_viewset" not in vars(CustomList) and "cv_key" not in vars(CustomList)
+        assert not any(registered is CustomList for registered in vs.get_all_views().values())
+        vs.register_view_class("custom_list", CustomList)
+        assert vs.get_all_views()["custom_list"] is CustomList
+        assert CustomList.cv_key == "list"
+        assert vs.get_all_views()["list"] is RegisteredList
+
+        card_vs = ViewSet(model=Publisher, name=f"publicregisteredcard{suffix}")
+
+        class RegisteredCard(CardListView):
+            cv_viewset = card_vs
+
+        return SimpleNamespace(
+            vs=vs,
+            card_vs=card_vs,
+            RegisteredList=RegisteredList,
+            UnregisteredList=UnregisteredList,
+            ExplicitList=ExplicitList,
+            CustomList=CustomList,
+            RegisteredCard=RegisteredCard,
+        ), [vs, card_vs]
 
     with isolated_routes(build) as targets:
         yield targets
@@ -147,6 +176,47 @@ def test_public_unregistered_target_before_hooks(registered_public_targets, publ
     assert str(error.value) == message
     for call in calls:
         call.assert_not_called()
+
+
+@pytest.mark.django_db
+def test_public_registered_subclass_and_custom_key(registered_public_targets):
+    targets = registered_public_targets
+    actor = _user("public_registered_subclasses")
+    assert actor.pk is not None and actor.is_active
+    assert vars(targets.ExplicitList)["cv_viewset"] is targets.vs
+    assert vars(targets.ExplicitList)["cv_key"] == "explicit_list"
+    assert targets.CustomList.cv_viewset is targets.vs
+    assert targets.CustomList.cv_key == "list"
+    paths = []
+    for key, target, path in (
+        ("list", targets.RegisteredList, ""),
+        ("explicit_list", targets.ExplicitList, "explicit"),
+        ("custom_list", targets.CustomList, "custom"),
+    ):
+        assert targets.vs.get_all_views()[key] is target
+        assert any(registered is target for registered in targets.vs.get_all_views().values())
+        assert target.cv_path == path
+        url = reverse(targets.vs.get_router_name(key))
+        assert resolve(url).func.view_class is target
+        paths.append(url)
+        assert link_access.check_link_access(target, actor) is link_access.LinkAccess.ALLOWED
+    assert len(set(paths)) == 3
+
+
+@pytest.mark.django_db
+def test_public_registered_card_alias(registered_public_targets):
+    targets = registered_public_targets
+    assert "list" not in targets.card_vs.get_all_views()
+    target = targets.card_vs.get_view_class("list")
+    assert target is targets.RegisteredCard
+    assert targets.card_vs.get_all_views()["card"] is target
+    assert any(registered is target for registered in targets.card_vs.get_all_views().values())
+    url = reverse(targets.card_vs.get_router_name("list"))
+    assert url == reverse(targets.card_vs.get_router_name("card"))
+    assert resolve(url).func.view_class is target
+    actor = _user("public_registered_card")
+    assert actor.pk is not None and actor.is_active
+    assert link_access.check_link_access(target, actor) is link_access.LinkAccess.ALLOWED
 
 
 @pytest.mark.parametrize(

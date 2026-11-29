@@ -80,6 +80,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.51: Remove retained Guardian link exceptions - stage 3b (#413) (INSERTED)** (completed 2026-11-25)
 - [x] **Phase 06.52: Publish check_link_access as the documented way to decide a link - stage 3c (#414) (INSERTED)** (completed 2026-11-26)
 - [x] **Phase 06.53: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) (INSERTED)** (completed 2026-11-29)
+- [ ] **Phase 06.54: Make generated breadcrumb links respect target access - stage 4 (#419) (INSERTED)** - approved issue handover; implementation starts on main after stages 1–3 and #418 land; not planned yet.
 - [ ] **Phase 7: Theme-surface stability policy** - plan 4: `stability.md` freezes the theme surface; a guard test checks it in both directions
 
 ## Backlog decisions
@@ -2569,6 +2570,30 @@ Plans:
 **Wave 2** *(execution and independent verification complete)*
 - [x] 06.53-03-PLAN.md — Reference/migration/changelog corrections and final affected, authorization/cost and full multicore gates (wave 2)
 
+### Phase 06.54: Make generated breadcrumb links respect target access - stage 4 (#419) (INSERTED)
+
+**Goal:** Make generated breadcrumb destinations respect their target's permission and state checks, retaining denied labels as plain text and reusing request-resolved ancestors without extra ancestor-row reads.
+**Source:** [Issue #419](https://github.com/jacob-consulting/django-crud-views/issues/419), stage 4 of `superpowers/specs/2026-11-23-link-access-check-design.md`; the six fixed decisions and all five acceptance criteria are preserved in `06.54-ISSUE-419.md`.
+**Requirements**: None assigned; use the approved issue acceptance criteria.
+**Depends on:** Phase 06.53
+**Ordering:** Start implementation on `main` after stages 1–3 and the #418 fixes have landed there. Completion of Phase 06.53 on the feature branch alone does not satisfy this prerequisite. Complete before Phase 7 freezes the theme surface.
+**Scope:** Check generated container and object destinations independently in the breadcrumb builder at the current ViewSet and each ancestor, resolving the exact registered target while preserving list/card routing and `cv_breadcrumb_key_object`. Permission or state denial produces a title-only `BreadcrumbItem` with `url_name=None` and resolved `url=None`; allowed items retain late URL resolution. Pass project prefixes through unchanged. Skip the active item's check and preserve its existing URL data; the stock template still renders only that final item with `aria-current="page"`.
+**Checks and ancestor reuse:** Use the navbar's private full check with the request user, the target's own object or `None` for a collection, and that target's ancestors nearest first. Pass the real rendering view only for a target on its own ViewSet. Preserve gate order, Guardian grant reuse and error propagation. Reuse guard-resolved ancestors for both labels and checks. Without guard state, retain one parent-scoped lookup per required ancestor label and feed those same instances to the checker; preserve mismatched-chain 404s and per-view breadcrumb memoization. Add no ancestor lookup solely for checking and no decision cache.
+**Documentation:** Update the breadcrumb, link-access and Guardian references, the documentation test that excludes breadcrumbs, and the unreleased changelog. Any new Breaking entry must also update `docs/migrating-1.0.md`.
+**Acceptance:** Carry all five issue criteria into planning: a real Library edit request with allowed Home/Books neighbors, denied Book detail rendered as text and only Edit active, plus permission denial before the state hook; absent denied URLs in both built and resolved items, preserved prefixes/active self URLs/missing targets/custom object keys/card-only containers; nested object and collection target inputs with higher-ancestor Guardian denial; zero extra ancestor-row reads on a guarded Publisher → Book → BookNote detail request, separately measured from permission/hook costs, with direct-builder scoped reads, mismatched-chain 404 and memoized repeat preserved; updated references/changelog and focused regressions followed by the full suite with multiple pytest workers.
+**Out of scope:** Stage 5 site menus, request authorization, new public APIs and cross-request caching. Private helper layout and fixture setup remain planning decisions; direct-builder tests supply the intended request user explicitly.
+**Plans:** 3 plans in 3 sequential waves; planning complete, external review pending
+
+Plans:
+**Wave 1**
+- [ ] 06.54-01-PLAN.md — Generated destination checks and ancestor reuse in the breadcrumb builder
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 06.54-02-PLAN.md — Library, Guardian, identity and query-cost acceptance regressions
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 06.54-03-PLAN.md — Breadcrumb/link-access references, migration and complete-source validation
+
 ### Phase 7: Theme-surface stability policy
 
 **Goal**: Theme authors can see exactly which names they may rely on at 1.0.0, and a test stops any public theme name
@@ -2581,6 +2606,7 @@ Phase 06.45 must also settle before this freeze; include the namespace and toolt
 Phase 06.47 must also settle before this freeze; inventory the four bulk variant keys, bulk mode-key support and dedicated bulk button leaf from #400.
 Stage 3b (Phase 06.51, #413) and stage 3c (Phase 06.52, #414) must settle in that order before this freeze; carry their final Guardian link, Cancel and public link-check contracts into the stability review.
 Phase 06.53 (#418) must also settle before this freeze; include the corrected Guardian supplied-parent precedence and exact registered-target requirement in the public link-check contract.
+Phase 06.54 (#419) must also settle before this freeze; include generated breadcrumb target-access checks, denied title-only items and preserved project-prefix/active-item behavior.
 **Depends on**: Phase 6.10, Phase 4 and Phase 5 (and so, transitively, Phases 6.9, 6.8, 6.7, 6.6, 6.5, 6.4, 6.3, 6.2, 6.1, 6, 1 and 2). It merges last, before the 1.0.0
 bump. If Phases 4/5 are dropped, it depends on Phase 6.10 only and documents the surface as it is. Include the cancel
 tag key, `Button(tag=...)` and form-leaf `cv_tag` contract introduced by #275, plus the settled request,
@@ -2718,4 +2744,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.51. Remove retained Guardian link exceptions - stage 3b (#413) | 7/7 | Complete | 2026-11-25 |
 | 06.52. Publish check_link_access as the documented way to decide a link - stage 3c (#414) | 3/3 | Complete | 2026-11-26 |
 | 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 3/3 | Complete | 2026-11-29 |
+| 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 0/3 | Planned | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

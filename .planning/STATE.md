@@ -4,16 +4,16 @@ milestone: v1.0
 current_phase: "06.54"
 current_phase_name: Make generated breadcrumb links respect target access - stage 4
 current_plan: Not started
-status: planning
+status: executing
 stopped_at: "Phase 06.54 context gathered; implementation starts on main after stages 1–3 and #418 land"
-last_updated: "2026-11-29T14:53:49.702Z"
+last_updated: "2026-11-29T15:32:56.816Z"
 last_activity: 2026-11-29
 last_activity_desc: "Phase 06.54 context gathered from the approved issue #419 handover; ready for planning"
-state_head: ce2b8a3f897323fdd5628f169f620c0aabb77dae
+state_head: 1b101aa675ed1f89c64c8decf7d3718db1a3473c
 progress:
   total_phases: 61
   completed_phases: 59
-  total_plans: 321
+  total_plans: 324
   completed_plans: 321
 milestone_name: milestone
 ---
@@ -32,13 +32,13 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 
 ## Current Position
 
-Phase: 06.54 — Make generated breadcrumb links respect target access - stage 4 (#419)
+Phase: 06.54 (Make generated breadcrumb links respect target access - stage 4) — READY TO EXECUTE
 Current Plan: Not started
-Total Plans in Phase: 0 (not planned)
-Status: Ready to plan
+Total Plans in Phase: 3
+Status: Ready to execute
 Last activity: 2026-11-29 -- Phase 06.54 context gathered from the approved issue #419 handover; ready for planning
 
-Next: $gsd-plan-phase 06.54 using 06.54-CONTEXT.md and the settled issue #419 handover. Implementation starts on main only after stages 1–3 and #418 land; integrate PR #420 into feature/link-access-check-design and land the feature branch on main first. Phase 7 follows 06.54.
+Next: Complete external plan-review convergence for Phase 06.54, then $gsd-execute-phase 06.54. Implementation starts on main only after stages 1–3 and #418 land; integrate PR #420 into feature/link-access-check-design and land the feature branch on main first. Phase 7 follows 06.54.
 
 ### Phase 06.53 completion — 2026-11-29
 

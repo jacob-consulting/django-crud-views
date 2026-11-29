@@ -38,11 +38,18 @@ from private strings are not a supported serialization contract.
 
 The `target` must be a view class registered with a ViewSet, not a constructed view. A target without a
 ViewSet, view instances and other non-class inputs raise `django.core.exceptions.ImproperlyConfigured`.
+Registration requires the exact class by identity among its own ViewSet's `get_all_views().values()`.
+Inheriting `cv_viewset` and `cv_key` alone does not register a subclass. An explicitly registered subclass
+or a class registered under a custom key qualifies; the registry key need not equal `cv_key`. The
+list-to-card alias remains valid because it resolves to the registered card class.
+An unregistered target raises `ImproperlyConfigured` with the `check_link_access` prefix after the class
+and missing-ViewSet checks, before any permission or state hook or delegation.
+
 Pass `known_ancestors` as a finite ordered list or tuple; unsupported containers, including `None`,
 iterators and QuerySets, raise before inspection or evaluation. Omitting it uses the empty tuple.
 
 The function performs complete validation before authorization, independently of the actor or grants.
-Caller-input error messages start with `check_link_access`. In addition to the class, ViewSet and container
+Caller-input error messages start with `check_link_access`. In addition to the class, ViewSet, registration and container
 requirements above, these six mismatches raise `ImproperlyConfigured`:
 
 1. An ancestor does not fit its declared level, even behind a nearer `None` slot.

@@ -176,6 +176,48 @@ def test_link_access_breaking_entry_names_both_hooks_and_links_the_migration_anc
     assert "link-access-hooks" in _anchors(MIGRATING_MD)
 
 
+def test_issue418_reference_contract():
+    caller = _flat(_section(LINK_ACCESS_MD.read_text(), "## Caller inputs and validation"))
+    for phrase in (
+        "exact class by identity",
+        "own ViewSet's get_all_views().values()",
+        "Inheriting cv_viewset and cv_key alone does not register a subclass",
+        "explicitly registered subclass",
+        "custom key",
+        "registry key need not equal cv_key",
+        "list-to-card alias",
+        "resolves to the registered card class",
+        "check_link_access prefix after the class and missing-ViewSet checks",
+        "before any permission or state hook or delegation",
+        "class, ViewSet, registration and container requirements",
+    ):
+        assert phrase in caller, phrase
+    guardian = _flat(
+        _section((DOCS / "reference/guardian.md").read_text(), "### What the create access helpers accept")
+    )
+    for phrase in (
+        "declared parent's concrete model",
+        "supplied parent takes priority",
+        "proxy-declared parent",
+        "preserves the supplied instance",
+        "create view's declared model fitting solely as a child",
+        "resolved parent must fit the same concrete model",
+        "containing folder is a different row",
+        "supplying folder checks that Folder's own PK",
+        "Pass folder.parent explicitly",
+        "overrides delegating to super()",
+        "zero ancestor-row lookups",
+        "not a promise of zero permission queries",
+        "same-row substitution with the request-resolved parent",
+        "does not normalize permission content types or cast the supplied object",
+        "share the parent grant namespace",
+        "supplied representation",
+        "proxy input allows, while concrete input and Book's concrete FK result deny",
+        "Supply the declared parent representation",
+    ):
+        assert phrase in guardian, phrase
+
+
 def test_public_checker_added_entry():
     unreleased = _section(CHANGELOG_MD.read_text(), "## Unreleased")
     added = _section(unreleased, "### Added")

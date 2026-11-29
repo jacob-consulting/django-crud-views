@@ -1,0 +1,64 @@
+{
+  "wave": 2,
+  "integration": "one sequential test-only plan; passing planned suites reused",
+  "receipts": [
+    "../02/task3-combined.json",
+    "../02/task2-guardian-regressions.json"
+  ],
+  "build": "Python compilation passed for breadcrumb builder and new cost tests",
+  "gates": {
+    "schema_drift": "passed",
+    "ui_safety": "passed; degraded no-task-commit-rows",
+    "codebase_drift": {
+      "block": true,
+      "skipped": false,
+      "reason": null,
+      "action_required": true,
+      "directive": "warn",
+      "spawn_mapper": false,
+      "affected_paths": [
+        "noxfile.py",
+        "src",
+        "tests"
+      ],
+      "withheld_paths": [],
+      "withheld_count": 0,
+      "documents_read": [
+        "STACK.md",
+        "ARCHITECTURE.md",
+        "STRUCTURE.md",
+        "CONVENTIONS.md",
+        "TESTING.md",
+        "INTEGRATIONS.md",
+        "CONCERNS.md"
+      ],
+      "documents_unreadable": [],
+      "elements": [
+        {
+          "category": "modified",
+          "path": "noxfile.py"
+        },
+        {
+          "category": "modified",
+          "path": "src/crud_views/lib/breadcrumb.py"
+        },
+        {
+          "category": "modified",
+          "path": "tests/test1/test_access_trace_ci.py"
+        },
+        {
+          "category": "modified",
+          "path": "tests/test1/test_breadcrumb.py"
+        },
+        {
+          "category": "modified",
+          "path": "tests/test1/test_viewset_verbose_name_render.py"
+        }
+      ],
+      "threshold": 3,
+      "action": "warn",
+      "last_mapped_commit": "ee110780a61d7a350928d680affcbe43fae1dc20",
+      "message": "Codebase drift detected: 5 structural element(s) since last mapping.\n\nModified files in mapped directories:\n  - noxfile.py\n  - src/crud_views/lib/breadcrumb.py\n  - tests/test1/test_access_trace_ci.py\n  - tests/test1/test_breadcrumb.py\n  - tests/test1/test_viewset_verbose_name_render.py\n\nRun $gsd-map-codebase --paths noxfile.py,src,tests to refresh planning context."
+    }
+  }
+}

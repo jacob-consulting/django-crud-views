@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: Not started
+current_plan: 2
 status: executing
-stopped_at: Phase 06.55 plan convergence complete after 8 cycles; ready to execute
-last_updated: "2026-11-30T16:59:43.047Z"
+stopped_at: Completed 06.55-01-PLAN.md
+last_updated: "2026-11-30T17:23:40.746Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plans converged with no unresolved review concerns or conflicts
-state_head: 903f0ea91c1045ae3c1b6801d13c45cef365842b
+last_activity_desc: Phase 06.55 plan 01 complete; explicit navigation destinations verified
+state_head: 6e43e5e35a39c4a1be1063162a62b627cf873ac5
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 324
+  completed_plans: 325
 milestone_name: milestone
 ---
 
@@ -28,17 +28,24 @@ Completed Phases: 60
 See: .planning/PROJECT.md (updated 2026-11-29)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.55 — Experimental navigation (#423), before Phase 7 stability classification
+**Current focus:** Phase 06.55 — Add experimental navigation with dynamic menus and entity trees - stage 5
 
 ## Current Position
 
-Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
+Current Plan: 2
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 -- Phase 06.55: 15 plans / 35 tasks / 10 waves; converged after 8 external cycles with zero unresolved concerns or conflicts.
+Last activity: 2026-11-30 — Phase 06.55 plan 01 complete; explicit navigation destinations verified
 
-Next: $gsd-execute-phase 06.55 — execute the 15 plans; implementation has not started.
+Next: $gsd-execute-phase 06.55 — continue with plan 02; plan 01 is complete and 14 plans remain.
+
+### Phase 06.55 plan 01 — 2026-11-30
+
+- Settings-safe declarations, a shared resolver, exact CRUD/ordinary routing, the render tag/tree tracer and copied data export are implemented. Each selected CRUD node delegates once to the unchanged public checker. Custom keys/card fallback, explicit coordinates, three ancestors/Resource leaves/proxy parents, denial before reversal and safe ordinary URLs are covered; request gates stay authoritative.
+- Final new-module checks pass **62 in 2.56s** and the existing public/private checker, link matrix, navbar and navbar-cost selection passes **1,746 in 22.71s**, both with six workers. Fresh-process import before settings, scoped Ruff and diff checks pass. Full core, browser, examples, recorder-enabled, other runtimes and installed-distribution lanes remain unclaimed for this plan.
+- Task commits `55180f24`, `55ec47c9`, `1e5ef63f`, `0a622c46`; immediate SUMMARY commit `6e43e5e3` precedes tracking. Both meaningful RED reports passed machine/semantic validation before GREEN. Raw evidence lives in phase `evidence/01/`. Planned metadata/entity identity, registry, full stock renderers and diagnostics remain assigned to later plans.
+- ROADMAP accepted **1/15 In Progress**; the stale dotted row and Wave 2 readiness are reconciled. STATE advanced once to plan2, recorded one metric and two decisions; totals are **60/62 phases**, **325/339 authored plans**, with the unscoped percentage left unset. Only the SDK-derived state.json timestamp change is restored against the immediate pretracking snapshot. User configuration and unrelated dirt remain intact. No install, phase completion, ship, push, PR, merge or issue closure occurred.
 
 ### Phase 06.55 plan convergence — 2026-11-30
 
@@ -2272,6 +2279,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.54 P01 | 12min | 2 tasks | 4 files |
 | Phase 06.54 P02 | 8min | 3 tasks | 2 files |
 | Phase 06.54 P03 | 15min | 2 tasks | 6 files |
+| Phase 06.55 P01 | 12min | 2 tasks | 8 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2704,6 +2712,8 @@ Recent decisions affecting current work:
 - [Phase 06.54]: Attribute first-build domain reads separately from permission/content-type work; keep fresh decision builds separate from the existing memoized accessor.
 - [Phase 06.54]: Document the existing builder replacement versus super boundary and eager context lifecycle without adding another check or customization API.
 - [Phase 06.54]: Bind all final source gates to one unchanged input manifest and retain separate JUnit files; reuse passing receipts for later planning-only work.
+- [Phase 06.55]: Keep navigation declaration imports and construction settings-safe; operational helpers load only on explicit use.
+- [Phase 06.55]: Resolve each CRUD destination once through the public checker, then reverse using only explicit nonconflicting coordinates; ordinary URLs match exact routes or local paths.
 
 ### Pending Todos
 
@@ -2815,6 +2825,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T09:26:32.946Z
-Stopped at: Phase 06.55 context gathered; ready for planning
-Resume file: .planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-CONTEXT.md
+Last session: 2026-11-30T17:23:31.812Z
+Stopped at: Completed 06.55-01-PLAN.md
+Resume file: None

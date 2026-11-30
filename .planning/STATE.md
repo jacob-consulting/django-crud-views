@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 4
+current_plan: 5
 status: executing
-stopped_at: Completed 06.55-03-PLAN.md
-last_updated: "2026-11-30T17:57:51.632Z"
+stopped_at: Completed 06.55-04-PLAN.md
+last_updated: "2026-11-30T18:15:52.268Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 03 complete; lazy registry, owner attachment and static checks verified
-state_head: 043306d7deca74891ddaa9a9382b03b40d0118f3
+last_activity_desc: Phase 06.55 plan 04 complete; stock top/tree rendering and finite class overrides verified
+state_head: 7d49552d8a292158cb0e4e7c87196175c61c54ec
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 327
+  completed_plans: 328
 milestone_name: milestone
 ---
 
@@ -33,12 +33,21 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
-Current Plan: 4
+Current Plan: 5
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 03 complete; lazy registry, owner attachment and static checks verified
+Last activity: 2026-11-30 — Phase 06.55 plan 04 complete; stock top/tree rendering and finite class overrides verified
 
-Next: $gsd-execute-phase 06.55 — continue with Wave 4 (plans 04 and 07); plans 01–03 are complete and 12 plans remain.
+Next: $gsd-execute-phase 06.55 — complete Wave 4 with plan 07, then Wave 5; plans 01–04 are complete and 11 plans remain.
+
+### Phase 06.55 plan 04 — 2026-11-30
+
+- Shared render_result produces escaped top-menu projections and complete nested trees without repeating resolution. Deep dropdown display preserves every retained own/descendant link and emits the exact warning without changing export. Unique render/panel IDs, caller/request context, current-page/entity/section semantics, denied groups/pruning and empty output are covered.
+- All 17 experimental slots live in installed-app defaults with observed default/theme/project precedence; stable core keys, typo checks and navbar output retain their contracts. Plan05 handoff: tree controls start hidden, panels visible, aria-expanded=true, initial-open markers supply enhancement state, and data-cv-experimental-toggle contains escaped JSON with translated expand/collapse names.
+- Final renderer module: **212 passed in 2.08s**. Affected navigation, class checks, navbar/costs and breadcrumb access: **1,537 passed in 6.07s**, six workers. Scoped Ruff/format and diff checks pass. Stable checker/ancestor/navbar/class-registry source is unchanged. Browser/CSS/JS, broader guards, translations and full acceptance remain assigned to later plans.
+- Task RED/GREEN commits `455e8f7c`, `fc4ea09e`, `a6f6616a`, `1dd74b6e`, `bd9eb5b5`, `d7026f88`; preservation evidence `79de7193`; immediate SUMMARY `7d49552d`. All three RED reports pass machine and semantic validation. The parent approved the minimal plan01 tracer adjustment to assert escaped label and required Current item suffix separately.
+- ROADMAP accepted **4/15 In Progress** before STATE advanced once to plan5; the actual next wave task remains plan07. One metric and three decisions recorded; totals **60/62 phases**, **328/339 authored plans**. The unscoped percentage remains unset. The SDK changed only state.json's timestamp; comparison and restoration preserve the pretracking user file byte-for-byte.
+- Optional WINDOWS append encountered an existing header/separator mismatch against its fenced JSON. The ledger is untouched; the phase deferred-items file records the tooling issue. No package install, phase completion or shipping action occurred.
 
 ### Phase 06.55 plan 03 — 2026-11-30
 
@@ -2297,6 +2306,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.55 P01 | 12min | 2 tasks | 8 files |
 | Phase 06.55 P02 | 12min | 2 tasks | 5 files |
 | Phase 06.55 P03 | 18min | 3 tasks | 7 files |
+| Phase 06.55 P04 | 13min | 3 tasks | 10 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2737,6 +2747,9 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Read raw CRUD_VIEWS_NAVS per lookup/check; import only the requested dotted value and never cache selected declarations.
 - [Phase 06.55]: Keep view attachment inert and resolve owner/higher objects from the real view guard, with explicit result reuse.
 - [Phase 06.55]: Inspect only static list/tuple trees and callable signatures; dynamic iterables and dotted settings remain runtime responsibilities.
+- [Phase 06.55]: Keep rendering as a safe presentation copy; flatten only the stock top template and never mutate resolved/exported hierarchy.
+- [Phase 06.55]: Encode render-instance and node IDs injectively; keep all tree panels visible and disclosure buttons hidden before enhancement.
+- [Phase 06.55]: Use exactly 17 installed-app class keys and the existing registry precedence; do not widen stable key or typo grammar.
 
 ### Pending Todos
 
@@ -2848,6 +2861,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T17:57:42.817Z
-Stopped at: Completed 06.55-03-PLAN.md
+Last session: 2026-11-30T18:15:43.821Z
+Stopped at: Completed 06.55-04-PLAN.md
 Resume file: None

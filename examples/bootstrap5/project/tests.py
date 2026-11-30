@@ -818,6 +818,65 @@ class NavigationCatalogueTest(TestCase):
                 self.assertEqual(node.current_page, selected in {"theming-index", "navbar-demo-home"})
 
 
+@override_settings(CRUD_VIEWS_NAVIGATION_DIAGNOSTICS="off")
+class NavigationShellTest(TestCase):
+    def test_navigation_shell_resolves_main_once_and_preserves_controls(self):
+        from dataclasses import replace
+        from unittest.mock import Mock
+
+        from lxml import html
+
+        from project.navigation import main_navigation
+
+        provider = Mock(wraps=main_navigation.items)
+        with override_settings(CRUD_VIEWS_NAVS={"main": replace(main_navigation, items=provider)}):
+            response = self.client.get(reverse("home"))
+        self.assertEqual(response.status_code, 200)
+        document = html.fromstring(response.content)
+        mains = document.xpath('//nav[@data-cv-experimental-navigation="top"]')
+        self.assertEqual(len(mains), 1, "The actual application shell must render named main")
+        self.assertEqual(provider.call_count, 1)
+        self.assertEqual(mains[0].get("aria-label"), "Main navigation")
+        self.assertEqual(mains[0].xpath("./ul/ul|./ul/nav"), [])
+        shell = document.xpath('//nav[contains(@class,"navbar-expand-xl")]')[0]
+        self.assertEqual(shell.xpath('.//a[@class="navbar-brand"]/@href'), [reverse("home")])
+        self.assertTrue(shell.xpath('.//button[@data-bs-target="#navbarCollapse"][@aria-controls="navbarCollapse"]'))
+        self.assertTrue(shell.xpath('.//div[@id="navbarCollapse"]'))
+        self.assertEqual(shell.xpath('.//a[normalize-space(.)="Log In"]/@href'), [reverse("login")])
+        self.assertTrue(shell.xpath('.//form[@action=$url][@method="post"]', url=reverse("set_language")))
+        self.assertFalse(shell.xpath(".//form[@action=$url]", url=reverse("logout")))
+        self.assertEqual(
+            document.xpath('//link[@href="/static/crud_views/experimental/navigation/navigation.css"]/@href'),
+            ["/static/crud_views/experimental/navigation/navigation.css"],
+        )
+        self.assertFalse(document.xpath('//script[contains(@src,"experimental/navigation/tree.js")]'))
+        self.assertTrue(document.xpath('//script[contains(@src,"bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js")]'))
+
+    def test_navigation_authenticated_shell_keeps_real_csrf_logout(self):
+        from django.test import Client
+        from lxml import html
+
+        actor = get_user_model().objects.create_user(username="shell-reader")
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(actor)
+        page = client.get(reverse("home"))
+        shell = html.fromstring(page.content).xpath('//nav[contains(@class,"navbar-expand-xl")]')[0]
+        self.assertTrue(shell.xpath('.//span[normalize-space(.)="shell-reader"]'))
+        forms = shell.xpath('.//form[@action=$url][@method="post"]', url=reverse("logout"))
+        self.assertEqual(len(forms), 1)
+        token = forms[0].xpath('.//input[@name="csrfmiddlewaretoken"]/@value')
+        self.assertEqual(len(token), 1)
+        self.assertEqual(client.post(reverse("logout")).status_code, 403)
+        self.assertEqual(client.get(reverse("logout")).status_code, 405)
+        self.assertEqual(client.post(reverse("logout"), {"csrfmiddlewaretoken": token[0]}).status_code, 302)
+        self.assertNotIn("_auth_user_id", client.session)
+
+    def test_navigation_config_uses_lazy_named_main_declaration(self):
+        from django.conf import settings
+
+        self.assertEqual(settings.CRUD_VIEWS_NAVS["main"], "project.navigation.main_navigation")
+
+
 class FeatureGroupsTest(SimpleTestCase):
     def test_every_feature_has_a_known_group_and_no_group_is_empty(self):
         from project.features import GROUPS, feature_groups

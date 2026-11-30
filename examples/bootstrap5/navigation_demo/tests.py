@@ -581,6 +581,132 @@ def test_export_source_selection_is_explicit_and_app_relative():
         assert (Path(__file__).parent / path).is_file()
 
 
+def test_navigation_main_and_questionnaire_resolve_independently_on_real_descendant(client, monkeypatch):
+    from project.navigation import main_navigation
+
+    from crud_views.experimental.navigation import Navigation, resolve_navigation
+
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    actor = actor_for(models)
+    client.force_login(actor)
+    main_provider = Mock(wraps=main_navigation.items)
+    tree_provider = Mock(wraps=navigation.build_questionnaire_tree)
+    unused = Mock(side_effect=AssertionError("Unused attached/global navigation must not build"))
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {
+            "questionnaire": replace(navigation.questionnaire_navigation, items=tree_provider),
+            "unused": Navigation(items=unused),
+        },
+    )
+    _, _, kwargs = page_target(views, data, "question")
+    with override_settings(
+        CRUD_VIEWS_NAVS={
+            "main": replace(main_navigation, items=main_provider),
+            "unused": Navigation(items=unused),
+        }
+    ):
+        response = client.get(reverse("question_answer-update", kwargs=kwargs))
+        assert response.status_code == 200
+        document, _, payload = exported_page(response)
+        main = document.xpath('//nav[@data-cv-experimental-navigation="top"]')
+        assert len(main) == 1, "The scoped questionnaire page must also render named main"
+        tree = tree_element(response)
+        assert main[0].get("aria-label") == "Main navigation"
+        assert tree.get("aria-label") == f"Navigation for {data.root.title}"
+        assert main[0].get("id") != tree.get("id")
+        ids = document.xpath("//*[@id]/@id")
+        assert len(ids) == len(set(ids))
+        assert main[0].xpath('.//li[@data-cv-experimental-node="questionnaire_answer-list"]/a/@href') == [
+            reverse("questionnaire_answer-list")
+        ]
+        assert tree.xpath('.//a[@aria-current="page"]/@href') == [reverse("question_answer-update", kwargs=kwargs)]
+        assert main_provider.call_count == tree_provider.call_count == 1
+        unused.assert_not_called()
+        assert payload[0]["id"] == f"questionnaire-answer:{data.root.pk}"
+        assert document.xpath('//link[@href="/static/crud_views/experimental/navigation/navigation.css"]/@href') == [
+            "/static/crud_views/experimental/navigation/navigation.css"
+        ]
+        assert len(document.xpath('//script[@src="/static/crud_views/experimental/navigation/tree.js"]')) == 1
+        assert len(document.xpath('//script[@src="/static/navigation_demo/export.js"]')) == 1
+        view = response.context["view"]
+        resolve_navigation("main", NavigationContext(request=view.request, view=view))
+        assert main_provider.call_count == 2 and tree_provider.call_count == 1
+        view.cv_resolve_navigation("questionnaire")
+        assert main_provider.call_count == tree_provider.call_count == 2
+        unused.assert_not_called()
+
+
+@pytest.mark.parametrize("route", ["questionnaire_answer-list", "question_answer-update"])
+def test_navigation_source_panels_render_actual_selected_files(client, route):
+    from project.features import FEATURES
+
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    kwargs = page_target(views, data, "question")[2] if route == "question_answer-update" else {}
+    response = client.get(reverse(route, kwargs=kwargs))
+    assert response.status_code == 200
+    document = html.fromstring(response.content)
+    feature = next(feature for feature in FEATURES if feature.app == "navigation_demo")
+    assert document.xpath('//*[@id="example-about"]')
+    panels = document.xpath('//*[@id="snippet-panels"]')
+    assert len(panels) == 1, "Catalogue enrollment must expose the actual selected source panels"
+    shown = panels[0].xpath('.//div[contains(concat(" ",normalize-space(@class)," ")," accordion-collapse ")]')
+    assert [panel.get("id") for panel in shown] == [
+        "snippet-navigation_demo-" + name.replace(".", "-").replace("/", "-") for name in views.EXAMPLE_SOURCE_FILES
+    ]
+    for panel, name in zip(shown, views.EXAMPLE_SOURCE_FILES, strict=True):
+        assert panel.xpath(".//pre")[0].text_content().strip() == (Path(__file__).parent / name).read_text().strip()
+    assert panels[0].xpath(".//a[@href=$url]", url=feature.docs[0].url)
+
+
+def test_navigation_full_catalogue_seed_twice_preserves_existing_scenarios():
+    from io import StringIO
+
+    from django.apps import apps
+    from django.core.management import call_command
+    from formsets.models import Questionnaire
+    from project.features import FEATURES
+
+    models, _ = demo_modules()
+    first = StringIO()
+    call_command("seed", stdout=first)
+    assert first.getvalue().count("seeded navigation_demo\n") == 1
+    assert models.QuestionnaireAnswer.objects.count() == 3
+    assert Questionnaire.objects.exists()
+    root = models.QuestionnaireAnswer.objects.first()
+    root.title = "User edited answer title"
+    root.save(update_fields=["title"])
+    answer = models.QuestionAnswer.objects.first()
+    answer.answer = "User edited response"
+    answer.save(update_fields=["answer"])
+    feature_apps = {feature.app for feature in FEATURES}
+    seeded_models = [model for model in apps.get_models() if model._meta.app_label in feature_apps]
+
+    def snapshot():
+        return {model._meta.label: list(model.objects.order_by("pk").values()) for model in seeded_models}
+
+    before = snapshot()
+    second = StringIO()
+    call_command("seed", stdout=second)
+    assert second.getvalue().splitlines() == first.getvalue().splitlines()
+    assert snapshot() == before
+    developer = get_user_model().objects.get(username="developer")
+    assert all(
+        developer.has_perm(f"navigation_demo.view_{model._meta.model_name}") for model in all_demo_models(models)
+    )
+    assert not any(
+        developer.has_perm(f"navigation_demo.{action}_{model._meta.model_name}")
+        for model in all_demo_models(models)
+        for action in ("add", "change", "delete")
+    )
+
+
 def demo_modules():
     """Keep the initial missing app an explicit feature assertion, not a collection error."""
     try:

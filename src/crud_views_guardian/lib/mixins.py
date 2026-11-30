@@ -211,6 +211,11 @@ class GuardianObjectPermissionMixin:
             # obj and returns empty set when obj is passed).
             if cls.cv_guardian_accept_global_perms and user.has_perm(perm):
                 return True
+            from guardian.conf import settings as guardian_settings
+
+            # No object grants can belong to an explicitly disabled anonymous identity.
+            if getattr(user, "is_anonymous", False) and guardian_settings.ANONYMOUS_USER_NAME is None:
+                return False
             checker = _get_guardian_checker(user)
             return checker.has_perm(perm.split(".")[1], obj)
         return False

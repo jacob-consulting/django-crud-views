@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: ee110780a61d7a350928d680affcbe43fae1dc20
+last_mapped_commit: df9816987f645e30ac3448563fa03105c10e046c
 last_mapped_at: 2026-11-29
 ---
 <!-- refreshed: 2026-11-29 -->
@@ -46,10 +46,16 @@ last_mapped_at: 2026-11-29
 **Link eligibility differs from destination authorization:**
 - Risk: applications can mistake a visible/hidden link for proof of endpoint authorization.
 - Files: `src/crud_views/lib/link_access.py`, `src/crud_views/lib/view/base.py`, `src/crud_views_guardian/lib/mixins.py`, `docs/reference/link_access.md`, `docs/reference/guardian.md`.
-- Current mitigation: public `check_link_access` validates target, own-object presence/type and finite list/tuple ancestry before delegation. Shared checks apply known higher gates, immediate-parent/provider checks, own permission and then state. Ordinary checks neither discover unknown ancestors nor cache permission/state decisions. Destination requests enforce independent permission/queryset restrictions.
+- Current mitigation: public `check_link_access` validates target, own-object presence/type and finite list/tuple ancestry before delegation. Shared checks apply known higher gates, immediate-parent/provider checks, own permission and then state. Ordinary checks neither discover unknown ancestors nor cache permission/state decisions. Generated non-active breadcrumb container/object items use this shared check against their exact registered destination and strip denied URL data. Destination requests enforce independent permission/queryset restrictions.
 - Public API boundary: compatible unsaved objects and partial higher ancestry are accepted. Validation establishes type/presence, not membership, queryset access or request authorization; unknown higher levels stay unchecked, and a missing immediate parent denies. The public checker supplies no rendering view, so rendering-view-dependent hooks can differ from package buttons. These limits are intentional and documented in `docs/reference/link_access.md`.
 - Accepted boundary: ordinary nested parent-only non-create links still call `cv_has_access`; a `PermissionRequired` base can hide a link whose parent-only request is allowed. Cancel deliberately omits that hook, including custom overrides, and retains higher/immediate gates and state. Actual Cancel retains bounded parent lookup; ordinary links do not acquire that lookup. These are documented decisions, not defects.
 - Recommendations: use the public full checker for custom Python links, retaining independent endpoint authorization. Test rendered eligibility and direct destination responses together. Preserve object/parent argument separation and gate-before-hook/state ordering in `tests/test1/test_public_link_access.py`, `tests/test1/test_link_access.py`, `tests/test1/test_link_consumers.py`, `tests/test1/test_link_cancel.py`, and `tests/test1/test_guardian_composition.py`.
+
+**Project-owned breadcrumb items and Guardian identity configuration:**
+- Risk: prefix items and replacement builders are application-owned; access checks on generated items do not establish authorization for project-added URLs. A configured Guardian anonymous identity must exist when object checking reaches it.
+- Files: `src/crud_views/lib/breadcrumb.py`, `src/crud_views_guardian/lib/mixins.py`, `docs/reference/breadcrumb.md`, `docs/reference/guardian.md`, `tests/test1/test_breadcrumb_access.py`.
+- Current mitigation: generated non-active items lose their URLs on permission or state denial. Disabled anonymous identity (`ANONYMOUS_USER_NAME = None`) denies object access without constructing a checker after any enabled global-permission fallback. Missing configured identities and reached hook errors propagate deliberately. Active self items retain their URL data while the stock template renders them as text.
+- Recommendations: check project-owned prefixes and items added by overrides explicitly. Preserve the distinction between disabled anonymous identity, missing configured identity, authenticated actors and custom hook errors; these are covered contracts, not confirmed unresolved defects.
 
 **Guardian grant lifetime follows the supplied user object:**
 - Risk: a retained user can retain positive or negative grants after direct/group permission changes; `refresh_from_db()` does not reset permission caches.
@@ -73,9 +79,9 @@ last_mapped_at: 2026-11-29
 
 **Navigation still executes destination hooks:**
 - Problem: grant reuse reduces SQL but does not remove independent permission/state calls or certify customer latency.
-- Files: `src/crud_views_guardian/lib/permissions.py`, `src/crud_views/lib/link_access.py`, `src/crud_views/lib/navbar.py`, `tests/test1/test_guardian_checker_costs.py`, `tests/test1/test_navbar_costs.py`.
-- Cause: custom destination hooks/backends can add work outside the published fixture budgets.
-- Improvement path: preserve exact fixture/category budgets and profile actual pages before broader prefetching. Do not turn grant reuse into permission/state decision caching.
+- Files: `src/crud_views_guardian/lib/permissions.py`, `src/crud_views/lib/link_access.py`, `src/crud_views/lib/navbar.py`, `src/crud_views/lib/breadcrumb.py`, `tests/test1/test_guardian_checker_costs.py`, `tests/test1/test_navbar_costs.py`, `tests/test1/test_breadcrumb_costs.py`.
+- Cause: custom destination hooks/backends and object labels can add work outside the published fixture budgets. Breadcrumb context construction runs checks even for fragments that omit its markup; an explicit `cv_breadcrumb_get()` rebuild also repeats decisions.
+- Improvement path: preserve exact fixture/category budgets and profile actual pages before broader prefetching. Use the memoized `cv_breadcrumb()` accessor for repeated consumption; guarded breadcrumb construction reuses ancestor instances without additional ancestor-row reads, while a direct builder retains its scoped label lookups. Do not turn grant reuse into permission/state decision caching or equate zero ancestor reads with zero permission SQL.
 
 ## Fragile Areas
 
@@ -90,6 +96,12 @@ last_mapped_at: 2026-11-29
 - Why fragile: enum truthiness, argument validation and parent/own/state ordering are public promises. Input errors and reached-gate errors share `ImproperlyConfigured`; only public caller-input diagnostics have the `check_link_access` prefix. Private outcome strings are not a serialization API.
 - Safe modification: preserve names, signature, three results, boolean behavior, validation cases and gate ordering. Keep database-gate placement, denial-versus-configuration-error ordering and message wording beyond the input prefix distinguished as current behavior that can change in a minor release. Reached hook exceptions must propagate.
 - Test coverage: public tests exercise compatible subtypes, unsaved objects, malformed containers, missing parents, ancestor holes, no domain lookups, absent membership validation, error propagation and ordinary/Guardian composition; docs tests execute extracted examples. No universal downstream hook or zero-auth-query guarantee is established.
+
+**Generated breadcrumb target context and memoization:**
+- Files: `src/crud_views/lib/breadcrumb.py`, `src/crud_views/lib/link_access.py`, `docs/reference/breadcrumb.md`, `tests/test1/test_breadcrumb_access.py`, `tests/test1/test_breadcrumb_costs.py`.
+- Why fragile: each generated destination has its own object and nearest-first ancestry, which differ from the rendering page's context. Labels and access checks must use the same resolved ancestor instances. The active item and project-owned prefixes have deliberately different checking rules.
+- Safe modification: preserve exact target registration, `None` own objects for collections, destination-aligned ancestry and same-ViewSet-only rendering context. Keep denied items title-only before late URL resolution, eager context construction and per-view accessor memoization. Propagate reached configuration/hook exceptions rather than turning them into denials.
+- Test coverage: ordinary and Guardian permission/state denial, higher gates, routing variants, active/prefix exemptions, disabled/configured anonymous identities, direct-builder scoping, no additional guarded ancestor reads and repeated-accessor costs have focused tests. Arbitrary replacement builders and expensive application hooks remain project-owned.
 
 **Exact ViewSet registration and Guardian supplied-parent resolution are bounded contracts:**
 - Files: `src/crud_views/lib/viewset/__init__.py`, `src/crud_views_guardian/lib/mixins.py`, `tests/test1/test_guardian_child_link_visibility.py`, `tests/test1/test_guardian_vocabulary.py`, `docs/reference/guardian.md`.
@@ -157,7 +169,7 @@ None independently confirmed. Partial ancestry and absent membership/rendering-v
 
 **Downstream browser and assistive-technology certification:**
 - What's not tested: universal native CoreUI/Tabler behavior, arbitrary copied themes, all engines and assistive-technology combinations.
-- Files: `tests/browser/`, `tests/js/adapters.test.js`, `docs/reference/theme.md`, `.planning/phases/06.52-publish-check-link-access-as-the-documented-way-to-decide-a/06.52-UI-REVIEW.md`.
+- Files: `tests/browser/`, `tests/js/adapters.test.js`, `docs/reference/theme.md`.
 - Risk: source/template/jsdom checks have bounded scope; downstream runtime certification is not established. No defect or failed phase criterion is inferred.
 - Priority: Low; consumer-specific validation lane.
 

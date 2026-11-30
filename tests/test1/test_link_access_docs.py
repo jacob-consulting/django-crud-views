@@ -428,7 +428,7 @@ def test_documentation_public_checker_claims():
     for path in (MIGRATING_MD, DOCS / "reference/guardian.md", DOCS / "reference/nested.md"):
         assert "no public accessor for resolved ancestors" in _flat(path.read_text()), path
     guardian = _flat(_section((DOCS / "reference/guardian.md").read_text(), "#### Limits and configuration failures"))
-    for phrase in ("independent table columns", "LinkChildColumn", "DataPanel/DataView", "breadcrumbs", "site menus"):
+    for phrase in ("independent table columns", "LinkChildColumn", "DataPanel/DataView", "site menus"):
         assert phrase in guardian, phrase
     assert "opt-in" in guardian
     filter_section = _section(
@@ -437,6 +437,163 @@ def test_documentation_public_checker_claims():
     )
     assert "[check_link_access](link_access.md)" in filter_section
     assert "they remain permission-only and never ask state" in _flat(filter_section)
+
+
+def test_generated_breadcrumb_migration_contract():
+    breaking = _section(_section(CHANGELOG_MD.read_text(), "## Unreleased"), "### Breaking")
+    entry = _flat(breaking.split("- **Link access hooks**", 1)[1].split("\n- **", 1)[0])
+    for phrase in (
+        "#419 stage 4",
+        "Generated non-active breadcrumb container and object destinations",
+        "permission and state hooks",
+        "url_name=None",
+        "url=None",
+        "exact ancestor instances",
+        "scoped label-loaded ancestors",
+        "Missing guard state denies ordinary stage-3 nested links",
+        "Cancel's existing parent-hook path",
+        "Project prefixes",
+        "active-item URL data/self URLs",
+        "request authorization are unchanged",
+        "Replacing cv_breadcrumb_get() without super()",
+        "super().cv_breadcrumb_get() supplies already-decided library items",
+        "fragment omits breadcrumb markup",
+        "per-view memoization",
+    ):
+        assert phrase in entry, phrase
+    assert "docs/migrating-1.0.md#generated-breadcrumbs-in-stage-4" in entry
+    migration = MIGRATING_MD.read_text()
+    stage4 = _section(_section(migration, "## Link access hooks"), "### Generated breadcrumbs in stage 4")
+    for phrase in (
+        "exact registered target's permission and state hooks",
+        "current ViewSet and every ancestor",
+        "permission denial skips state",
+        "url_name=None and resolved url=None",
+        "Breadcrumb.resolve_items() receive no denied URL",
+        "Projects own prefixes",
+        "same denied destination",
+        "active item retains its URL data and self URL",
+        'aria-current="page"',
+        "Request authorization and membership checks remain authoritative",
+        "parent-only Guardian limitation",
+        "Guarded builds reuse the exact ancestor instances",
+        "zero additional ancestor-row reads",
+        "one parent-scoped read per required label ancestor",
+        "mismatched Book/Publisher chain still raises 404",
+        "ordinary stage-3 consumers' guard ancestry",
+        "Cancel's retained parent-hook path",
+        "cv_breadcrumb_object_label(obj)",
+        "parent ViewSet's get_queryset()",
+        "Replacing cv_breadcrumb_get() without delegating to super() bypasses library generation and checks",
+        "project owns checks for its replacement trail",
+        "super().cv_breadcrumb_get() returns already-decided library items",
+        "Project-added or rewritten items remain project-owned",
+        "custom renderer",
+        "get_context_data() eagerly obtains cv_breadcrumb",
+        "modal/content fragment omits breadcrumb markup",
+        "per-view memoization",
+        "explicit cv_breadcrumb_get() calls rebuild",
+        "LinkChildColumn",
+        "DataPanel/DataView, site menus",
+        "remain opt-in",
+    ):
+        assert phrase in _flat(stage4), phrase
+    assert "reference/breadcrumb.md#generated-link-access" in stage4
+    stage3 = _flat(_section(migration, "### Eight consumer changes in stage 3a"))
+    for phrase in (
+        "For these stage-3 controls, higher objects come only from the ancestor guard",
+        "For these stage-3 controls, a nested target without a resolved parent is unavailable",
+        "Stage-4 direct breadcrumb builders retain their scoped label-loaded ancestors",
+    ):
+        assert phrase in stage3, phrase
+
+
+def test_generated_breadcrumb_reference_contract():
+    page = (DOCS / "reference/breadcrumb.md").read_text()
+    access = _flat(_section(page, "## Generated link access"))
+    for phrase in (
+        "generated non-active container and object destination",
+        "current ViewSet and every ancestor",
+        "exact registered target",
+        "private full check (_link_access)",
+        "parent gates → own permission → state",
+        "Permission denial skips the state hook",
+        "configuration errors and project hook exceptions propagate",
+        "Both permission denial and state denial keep the label in place",
+        "url_name=None",
+        "resolved url is None",
+        "Breadcrumb.resolve_items()",
+        "late URL reversal",
+        "Containers prefer list, falling back to card",
+        "registered custom key",
+        "missing object target leaves an unlinked object label",
+    ):
+        assert phrase in access, phrase
+    ownership = _flat(_section(page, "### Prefixes, active items and overrides"))
+    for phrase in (
+        "CRUD_VIEWS_BREADCRUMB_PREFIX and cv_breadcrumb_prefix()",
+        "same denied destination",
+        "self URL where present",
+        "without invoking its target's access hooks",
+        'aria-current="page"',
+        "Replacing cv_breadcrumb_get() without delegating to super()",
+        "bypasses its generated-item checks",
+        "project owns checks for the replacement trail",
+        "super().cv_breadcrumb_get() receives already-decided library items",
+        "project-added or rewritten items remain project-owned",
+        "Customizing only the renderer",
+        "retains the denied-URL guarantee",
+    ):
+        assert phrase in ownership, phrase
+    assert "Replacing it without super() makes access checks project-owned" in _flat(_section(page, "## Reference"))
+    ancestry = _flat(_section(page, "### Objects and ancestry"))
+    for phrase in (
+        "request user",
+        "Book detail | Book | Publisher",
+        "Book list | None | Publisher",
+        "rendering_view.cv_viewset is target.cv_viewset",
+        "Each destination decides independently",
+        "zero additional ancestor-row reads",
+        "one parent-scoped read per required label ancestor",
+        "supplies those same objects to the checker",
+        "mismatched Book/Publisher chain still raises 404",
+        "Permission SQL and project hooks or labels have separate costs",
+        "Request authorization and membership checks remain authoritative",
+        "parent-only non-create Guardian limitation",
+    ):
+        assert phrase in ancestry, phrase
+    lifecycle = _flat(_section(page, "### Context construction and memoization"))
+    for phrase in (
+        "get_context_data() eagerly obtains cv_breadcrumb",
+        "modal/content fragment omits breadcrumb markup",
+        "per-view memoization",
+        "without additional reads or checks",
+        "Explicit cv_breadcrumb_get() calls rebuild",
+    ):
+        assert phrase in lifecycle, phrase
+    link_page = LINK_ACCESS_MD.read_text()
+    guardian = _section((DOCS / "reference/guardian.md").read_text(), "#### Limits and configuration failures")
+    for adoption in (_section(link_page, "### Generated breadcrumbs"), guardian.split("\n\nGeneral direct", 1)[0]):
+        assert "breadcrumb.md#generated-link-access" in adoption
+        assert "private full check (_link_access)" in _flat(adoption)
+        assert "non-active container and object destinations" in _flat(adoption)
+        assert "Project prefixes and the active item are exempt" in _flat(adoption)
+    for exclusions in (
+        _section(link_page, "## Limits and custom callers").split("### Generated breadcrumbs", 1)[0],
+        guardian.split("\n\nGeneral direct", 1)[1].split("\n\nOrdinary generated", 1)[0],
+    ):
+        assert "breadcrumbs" not in exclusions.lower()
+        for phrase in ("table columns", "LinkChildColumn", "DataPanel/DataView", "site menus", "opt-in"):
+            assert phrase in _flat(exclusions), phrase
+    for phrase in (
+        "Ordinary generated consumers still need known guard ancestry",
+        "Cancel retains its hook-based parent path",
+        "higher ancestors only from guard state",
+        "Breadcrumbs additionally supply their existing scoped label-loaded ancestors",
+        "one scoped read per required label ancestor and mismatch404",
+        "read budgets exclude permission SQL",
+    ):
+        assert phrase in _flat(guardian), phrase
 
 
 @pytest.mark.parametrize(

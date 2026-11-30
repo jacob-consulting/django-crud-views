@@ -1,0 +1,27 @@
+{
+  "command": [
+    ".venv/bin/ruff",
+    "format",
+    "--check",
+    "src/crud_views/lib/breadcrumb.py",
+    "tests/test1/test_breadcrumb.py",
+    "tests/test1/test_breadcrumb_access.py",
+    "tests/test1/test_breadcrumb_costs.py",
+    "tests/test1/test_viewset_verbose_name_render.py",
+    "tests/test1/test_link_access_docs.py"
+  ],
+  "shell_command": ".venv/bin/ruff format --check src/crud_views/lib/breadcrumb.py tests/test1/test_breadcrumb.py tests/test1/test_breadcrumb_access.py tests/test1/test_breadcrumb_costs.py tests/test1/test_viewset_verbose_name_render.py tests/test1/test_link_access_docs.py",
+  "cwd": "/home/alex/projects/alex/django-crud-views",
+  "environment": {},
+  "started_at": "2026-11-29T20:43:55.445982+00:00",
+  "elapsed_seconds": 0.013,
+  "exit_code": 0,
+  "head": "13062aa336652360371b19ac94511e14be6ef530",
+  "source_manifest_sha256": "f842d3b08c0ebdded57cbe24bf206cd8ab195bc081fbf8b4db355f058bd409c7",
+  "source_unchanged": true,
+  "log": "format.log",
+  "log_sha256": "ef7d13d02214e98ca902b05257cdbe6a8e84f3b4714508efdc19766460b54209",
+  "console_summary": [
+    "6 files already formatted"
+  ]
+}

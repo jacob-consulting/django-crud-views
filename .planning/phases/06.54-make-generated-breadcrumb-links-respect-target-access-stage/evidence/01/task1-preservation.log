@@ -1,0 +1,79 @@
+bringing up nodes...
+bringing up nodes...
+
+....F................................................................... [ 65%]
+......................................                                   [100%]
+=================================== FAILURES ===================================
+______________ TestBreadcrumbAncestors.test_ancestor_query_count _______________
+[gw4] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+self = <tests.test1.test_breadcrumb.TestBreadcrumbAncestors object at 0x73d383377230>
+bc_chain = (<Publisher: Penguin BC>, <Book: Hitchhiker BC>, <BookNote: First note>)
+django_assert_num_queries = functools.partial(<function _assert_num_queries at 0x73d38a1ddbc0>, <_pytest.config.Config object at 0x73d38a9599d0>)
+breadcrumb_actor = <User: breadcrumb-builder>
+
+    def test_ancestor_query_count(self, bc_chain, django_assert_num_queries, breadcrumb_actor):
+        publisher, book, note = bc_chain
+        view = self._note_detail_view(publisher, book, note, user=breadcrumb_actor)
+>       with django_assert_num_queries(2):  # one per ancestor level: book, publisher
+
+tests/test1/test_breadcrumb.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <_pytest.config.Config object at 0x73d38a9599d0>, num = 2, exact = True
+connection = None, info = None, using = None
+
+    @contextmanager
+    def _assert_num_queries(
+        config: pytest.Config,
+        num: int,
+        exact: bool = True,
+        connection: Any | None = None,
+        info: str | None = None,
+        *,
+        using: str | None = None,
+    ) -> Generator[django.test.utils.CaptureQueriesContext]:
+        from django.db import connection as default_conn, connections
+        from django.test.utils import CaptureQueriesContext
+    
+        if connection and using:
+            raise ValueError('The "connection" and "using" parameter cannot be used together')
+    
+        if connection is not None:
+            conn = connection
+        elif using is not None:
+            conn = connections[using]
+        else:
+            conn = default_conn
+    
+        verbose = config.getoption("verbose") > 0
+        with CaptureQueriesContext(conn) as context:
+            yield context
+            num_performed = len(context)
+            if exact:
+                failed = num != num_performed
+            else:
+                failed = num_performed > num
+            if failed:
+                msg = f"Expected to perform {num} queries "
+                if not exact:
+                    msg += "or less "
+                verb = "was" if num_performed == 1 else "were"
+                msg += f"but {num_performed} {verb} done"
+                if info:
+                    msg += f"\n{info}"
+                if verbose:
+                    sqls = (q["sql"] for q in context.captured_queries)
+                    msg += "\n\nQueries:\n========\n\n" + "\n\n".join(sqls)
+                else:
+                    msg += " (add -v option to show queries)"
+>               pytest.fail(msg)
+E               Failed: Expected to perform 2 queries but 4 were done (add -v option to show queries)
+
+.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/pytest_django/fixtures.py:727: Failed
+=========================== short test summary info ============================
+FAILED tests/test1/test_breadcrumb.py::TestBreadcrumbAncestors::test_ancestor_query_count
+1 failed, 109 passed in 4.11s

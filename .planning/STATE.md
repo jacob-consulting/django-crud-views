@@ -1,25 +1,25 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.54"
-current_phase_name: Make generated breadcrumb links respect target access - stage 4
+current_phase: 7
+current_phase_name: Theme-surface stability policy
 current_plan: Not started
-status: executing
-stopped_at: "Phase 06.54 plans converged in two cycles; execute only after verified main integration of stages 1–3 and #418"
-last_updated: "2026-11-29T17:07:44.357Z"
+status: planning
+stopped_at: Phase 06.54 complete, ready to plan Phase 7
+last_updated: "2026-11-29T21:52:29.941Z"
 last_activity: 2026-11-29
-last_activity_desc: "Phase 06.54 plan convergence complete: 3 plans, 7 tasks, 3 waves; no unresolved review findings"
-state_head: e15d808d3fedf5e090e40e27f126b88ec3d2b92d
+last_activity_desc: "Phase 06.54 shipped as PR #422"
+state_head: 879f87e6e70dc7eb715e247033e35f5f9df258de
 progress:
   total_phases: 61
-  completed_phases: 59
+  completed_phases: 60
   total_plans: 324
-  completed_plans: 321
+  completed_plans: 324
 milestone_name: milestone
 ---
 
 Total Phases: 61
-Completed Phases: 59
+Completed Phases: 60
 
 # Project State
 
@@ -28,17 +28,50 @@ Completed Phases: 59
 See: .planning/PROJECT.md (updated 2026-11-29)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.54 (#419): generated breadcrumb link access; implementation starts on main after stages 1–3 and #418 land
+**Current focus:** Phase 7 — Theme-surface stability policy (after Phase 06.54 shipping)
 
 ## Current Position
 
-Phase: 06.54 (Make generated breadcrumb links respect target access - stage 4) — READY TO EXECUTE
+Phase: 7 — Theme-surface stability policy
 Current Plan: Not started
-Total Plans in Phase: 3
-Status: Ready to execute
-Last activity: 2026-11-29 -- Phase 06.54 plans converged in two cycles; implementation remains pending
+Total Plans in Phase: 0 (not planned)
+Status: Ready to plan
+Last activity: 2026-11-29 -- Phase 06.54 shipped as PR #422
 
-Next: $gsd-execute-phase 06.54 after verifying the main-integration prerequisite. Implementation starts on main only after stages 1–3 and #418 land; integrate PR #420 into feature/link-access-check-design and land the feature branch on main first. Phase 7 follows 06.54.
+Next: Ship completed Phase 06.54 as authorized, refresh codebase maps, then plan Phase 7. Phase 06.54 is verified 20/20 with a clean deep review; no new phase is started automatically.
+
+### Phase 06.54 completion — 2026-11-29
+
+- All three plans/seven tasks complete; independent verification **20/20**, AC1–AC5 and all six decisions honored. Review clean across 12 product files; security 12/12 closed, validation 7/7 covered. No required human-only acceptance remains.
+- Current acceptance after CR-01: **20,499 core**, **637 examples plus 300 subtests**, **197 focused**, **156 recorder-enabled**, **33 docs**, **18 cancel-docs**; affected **3,803** receipt revalidated. Strict MkDocs and scoped Ruff/format pass. All 1,165 source hashes match; six independent behavioral spot-checks pass.
+- CR-01 reproduced a public anonymous page500 when Guardian's anonymous identity is disabled. The bounded default object-hook denial after global fallback fixes it; configured grants and real errors remain intact. Production scope is breadcrumb.py plus this Guardian hook. Prior plan-03 source/count claims below are historical.
+- Phase totals: **60/61 complete**; authored plans: **324/324 complete**. Phase 7 has no authored plan yet. The user authorized gsd-ship while AFK and preserving unrelated dirty files; post-ship codebase refresh is required.
+- phase.complete emitted relative-path warnings for six references; all referenced files exist under their declared phase/example working directories. No missing evidence remains. No global-learnings copy (disabled), matching pending todos, or recent LEARNINGS graduation candidates.
+
+### Phase 06.54 plan 03 — 2026-11-29 (historical pre-review receipts)
+
+- Three references and the paired #419 Breaking/migration guidance document all six decisions, including replacement versus `super()` responsibility, eager context checks despite omitted fragment markup, guarded ancestor identity and direct scoped label fallback. D-51, public checker/#418 advice, prior consumer contracts and independent exclusions remain intact.
+- Final six-worker source suite passes **20,483 in 431.55s**; separate cached examples pass **637 plus 300 subtests in 64.46s**, with six existing Campaign pagination warnings. Documentation **33**, phase-focused **181**, recorder-enabled breadcrumbs **140**, and affected shared regressions **1,397** pass. Strict MkDocs and scoped Ruff pass; no new source correction was needed.
+- Before/after SHA256 manifests match all **1,165** inputs. The audit verifies all **315 existing core modules plus 31 example modules**, all 17 new breadcrumb/docs function names, report hashes and the source-only imports. The only phase production diff remains breadcrumb.py. All 20 existing docs function definitions are preserved except the approved breadcrumb-exclusion removal. Full JUnit is stored separately from JSON receipts.
+- Task commits `13062aa3`, `39f12011`; immediate SUMMARY `f8b6da81` precedes tracking. Initial migration wording tripped an existing obsolete-public-checker regex; prose was clarified, the protected test retained and the passing rerun recorded. No required gate remains unrun. Other runtime, installed-distribution, full recorder, browser, standalone JavaScript and downstream lanes remain unclaimed.
+- ROADMAP accepted 3/3 with In Progress; stale dotted-row/Wave 3 prose is reconciled. STATE's single advance call reported last-plan/ready-for-verification; one metric and two decisions were recorded. Totals remain **59/61 phases**, now **324/324 authored plans**, without an unscoped percentage. Only this executor's state.json next.label/next.reason/updated_at deltas are restored from its pretracking snapshot; the orchestrator's earlier metadata and temporary configuration remain intact. Independent phase audits/verification are next; no phase.complete, install, ship, push, PR, merge or issue closure occurred.
+
+### Phase 06.54 plan 02 — 2026-11-29
+
+- Real Library state and detail-only permission denials prove list/edit/detail **200/200/403**, the exact Home / Books / A Wizard of Earthsea / Edit trail, URL-free denied data and zero detail state calls after permission denial. All six target/object/ancestor/rendering-view identity rows pass for core and Guardian requests.
+- Both Guardian destination-owned higher gates deny before nearer/own/state checks while the host remains accessible; a fresh actor after Publisher change grant restores the link and target200. Two fresh builds reuse the same checker and loaded grants with zero permission SELECTs, rerun every destination decision and observe a changed state outcome; the memoized accessor remains separate.
+- First guarded build is observed once without a prior cache and reads **zero** Book/Publisher/Note rows. Direct fallback reads exactly one scoped Book and one Publisher, forwards identical objects to labels/checks and rejects a foreign chain before any label. Both memoized repeats return the same Breadcrumb with zero SQL/checks. Permission/content-type costs are attributed separately; original scoped-query and mismatch404 assertions are unchanged.
+- New acceptance passed immediately against plan 01; no artificial RED or production edit. Combined breadcrumb gate **148 in 3.47s**, unchanged Guardian selection **509 in 11.43s**, and cost/ancestor/imported-label gate **19 in 2.33s** pass with six workers. Scoped Ruff/diff checks pass. Task commits `ec4cc0cf`, `6f1d9be5`, `9b30cfd8`; immediate SUMMARY `b5453c7c` precedes tracking.
+- ROADMAP accepted 2/3; stale dotted-row/Wave 3 readiness are reconciled. STATE advanced once to plan 3 and recorded one metric/two decisions; unscoped percentage remains unset. Totals remain **59/61 phases**, now **323/324 authored plans**. Only the SDK-owned state.json timestamp delta is restored from the pretracking snapshot; original user dirt and unrelated artifacts remain intact. No phase.complete, install, ship, push, PR, merge or issue closure occurred.
+
+### Phase 06.54 plan 01 — 2026-11-29
+
+- Every generated non-active current/ancestor object/container destination uses its exact registered target and the unchanged full private checker. Both denials yield title-only data before resolution. Guard instances supply labels/checks, direct builders retain scoped label reads, and project prefixes/active URLs preserve their data and exemptions.
+- Real nested tracer proves host200/target403 and exact guard identities. All **136** breadcrumb/access/imported-label cases and **568** unchanged checker/consumer regressions pass with six workers. The 26 new cases cover eight denial combinations, prefix arguments, six active-page shapes, routing and reached errors. Original 89 breadcrumb assertions, 34 label/message assertions and golden bytes remain intact. Full phase gates remain with plans 02/03.
+- Task commits `111565de`, `042a3c1e`, `109ca604`, `fd3a3622`; immediate SUMMARY `757960bc` precedes tracking. Both RED receipts pass machine and semantic validation, and post-commit tracer/preservation checks pass. Permission vocabulary is warmed outside the unchanged two-label-read/zero-repeat assertion. Production changes are confined to breadcrumb.py; no new cache, dependency or request rule.
+- All eight immutable integration SHAs and linked PR #420/#421 evidence are committed. The exact prerequisite gate passed before product edits and on recheck. NoteUpdate was added to the shared isolated fixture for plan 01 boundaries and is available for plan 02's Guardian extension.
+- ROADMAP accepted 1/3; its stale dotted row and Wave 2 readiness are reconciled. STATE advanced once to plan 2 and recorded one metric/two decisions; the unscoped progress percentage remains unset. Totals remain **59/61 phases**, now **322/324 authored plans**.
+- Only the SDK-owned state.json timestamp delta is restored after comparison with the pretracking snapshot; original user config/state.json and unrelated dirt remain intact. No phase.complete, install, ship, push, PR, merge or issue closure occurred.
 
 ### Phase 06.54 plan convergence — 2026-11-29
 
@@ -1929,7 +1962,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 310
+- Total plans completed: 313
 
 - Total plans completed: 186
 - Average duration: -
@@ -1994,6 +2027,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.51 | 7 | - | - |
 | 06.52 | 3 | - | - |
 | 06.53 | 3 | - | - |
+| 06.54 | 3 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -2227,6 +2261,9 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.53 P01 | 6min | 3 tasks | 2 files |
 | Phase 06.53 P02 | 4min | 2 tasks | 2 files |
 | Phase 06.53 P03 | 14min | 2 tasks | 6 files |
+| Phase 06.54 P01 | 12min | 2 tasks | 4 files |
+| Phase 06.54 P02 | 8min | 3 tasks | 2 files |
+| Phase 06.54 P03 | 15min | 2 tasks | 6 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2653,6 +2690,12 @@ Recent decisions affecting current work:
 - [Phase 06.53]: Task 2 is passing test-only expansion; preserve real routing/evaluation without inventing a RED or production change.
 - [Phase 06.53]: Document supplied-parent compatibility separately from representation-specific Guardian grant lookup; callers intending the containing Folder pass folder.parent.
 - [Phase 06.53]: Bind the final full-suite evidence to unchanged product input hashes so later planning-only commits do not require a duplicate full run.
+- [Phase 06.54]: Reuse the existing full private checker with target-owned objects and the declared ancestor suffix; preserve request authorization and late URL reversal.
+- [Phase 06.54]: Gather guard-resolved or scoped label objects before destination checks, without synthetic guard state, check-only lookups or decision caching.
+- [Phase 06.54]: Keep acceptance entirely in isolated tests; all new cases already pass against plan 01 and require no production change.
+- [Phase 06.54]: Attribute first-build domain reads separately from permission/content-type work; keep fresh decision builds separate from the existing memoized accessor.
+- [Phase 06.54]: Document the existing builder replacement versus super boundary and eager context lifecycle without adding another check or customization API.
+- [Phase 06.54]: Bind all final source gates to one unchanged input manifest and retain separate JUnit files; reuse passing receipts for later planning-only work.
 
 ### Pending Todos
 
@@ -2763,6 +2806,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-29T14:53:30.628Z
-Stopped at: Phase 06.54 context gathered; implementation starts on main after stages 1–3 and #418 land
-Resume file: .planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-CONTEXT.md
+Last session: 2026-11-29T21:50:51Z
+Stopped at: Phase 06.54 complete; shipping authorized, then Phase 7 ready to plan
+Resume file: None

@@ -146,7 +146,15 @@ The permission-only function stays private. Templates can use
 [`cv_context_has_permission`](context_buttons.md#cv_context_has_permission-gate-surrounding-markup)
 for permission-only decisions; it never evaluates state. Use this public full checker when custom Python
 code needs both permission and state. Independent table columns (`LinkChildColumn` included), DataPanel/DataView,
-breadcrumbs and site menus do not automatically adopt it; project use is opt-in.
+site menus and general direct `cv_has_access` callers do not automatically adopt it; project use is opt-in.
+
+### Generated breadcrumbs
+
+[Generated breadcrumbs](breadcrumb.md#generated-link-access) use the private full check (`_link_access`)
+for non-active container and object destinations. Both denial outcomes retain the label without a URL in
+built and resolved data. Project prefixes and the active item are exempt. The builder supplies guard-resolved
+ancestors or its existing scoped label-loaded ancestors; the public checker still loads no objects and has
+no rendering-view argument. Independent consumers listed above remain opt-in.
 
 ## Object target
 

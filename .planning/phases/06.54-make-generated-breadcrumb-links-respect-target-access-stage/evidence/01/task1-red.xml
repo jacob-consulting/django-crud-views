@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.597" timestamp="2026-11-29T20:13:21.338406+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_breadcrumb_access" name="test_guarded_ancestor_destination_tracer" time="0.416"><failure message="AssertionError: assert 'bcaccessbook1d0ec220-detail' is None&#10; +  where 'bcaccessbook1d0ec220-detail' = BreadcrumbItem(title='A Wizard of Earthsea', url_name='bcaccessbook1d0ec220-detail', args=(), kwargs={'bcaccesspub1d0ec220_pk': '1', 'pk': '1'}).url_name">breadcrumb_world = namespace(pub=&lt;Publisher: Penguin&gt;, book=&lt;Book: A Wizard of Earthsea&gt;, note=&lt;BookNote: First note&gt;, actor=&lt;User: breadcrumb-reader&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x757ca3abfda0&gt;
+
+    @pytest.mark.django_db
+    def test_guarded_ancestor_destination_tracer(breadcrumb_world, monkeypatch):
+        world = breadcrumb_world
+        with isolated_routes(nested_breadcrumb_routes) as ns:
+            state = Mock(return_value=False)
+            monkeypatch.setattr(ns.BookDetail, "cv_action_enabled", state)
+            check = Mock(wraps=_link_access)
+            # Before the builder adopts the checker this spy is deliberately unused.
+            monkeypatch.setattr(breadcrumb_module, "_link_access", check, raising=False)
+            labels = []
+            original_label = CrudViewBreadcrumbMixin.cv_breadcrumb_object_label
+    
+            def label(view, obj):
+                labels.append(obj)
+                return original_label(view, obj)
+    
+            monkeypatch.setattr(ns.NoteDetail, "cv_breadcrumb_object_label", label)
+            client = Client()
+            client.force_login(world.actor)
+            response = client.get(reverse(ns.note.get_router_name("detail"), kwargs=note_kwargs(ns, world)))
+            assert response.status_code == 200
+            view = response.context["view"]
+            trail = response.context["cv_breadcrumb"]
+            destination = reverse(
+                ns.book.get_router_name("detail"),
+                kwargs={ns.book.parent.get_pk_name(): world.pub.pk, "pk": world.book.pk},
+            )
+            assert client.get(destination).status_code == 403
+            item = trail.items[3]
+            assert item.title == world.book.title
+&gt;           assert item.url_name is None
+E           AssertionError: assert 'bcaccessbook1d0ec220-detail' is None
+E            +  where 'bcaccessbook1d0ec220-detail' = BreadcrumbItem(title='A Wizard of Earthsea', url_name='bcaccessbook1d0ec220-detail', args=(), kwargs={'bcaccesspub1d0ec220_pk': '1', 'pk': '1'}).url_name
+
+tests/test1/test_breadcrumb_access.py:106: AssertionError</failure></testcase></testsuite></testsuites>

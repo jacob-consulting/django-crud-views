@@ -6,15 +6,16 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Breaking
 
-- **Link access hooks** (#407, #412 stage 3a, #413 stage 3b): package link consumers use the shared private check,
+- **Link access hooks** (#407, #412 stage 3a, #413 stage 3b, #419 stage 4): package link consumers use the shared private check,
   with the bounded parent-only Guardian Cancel exception described below.
   `cv_has_access(user, obj)` receives only the target's own object or `None`; `cv_action_enabled(user, obj)`
   receives the own object, immediate parent for a nested list/create, or `None` for a top-level collection.
   Permission denial now skips state for context/parent/sibling buttons, view-key actions and card own actions
   too; `cv_action_enabled=True` in a denied context means not evaluated. Core and Guardian targets check their
   immediate parent and known higher ancestors: default parent `view` without `change` removes child write
-  links and bulk actions whose requests already return 403. Missing guard state denies nested links, except
-  Cancel's existing parent-hook path. Bulk toolbar eligibility now uses the check directly; Cancel-derived
+  links and bulk actions whose requests already return 403. Missing guard state denies ordinary stage-3 nested
+  links, except Cancel's existing parent-hook path; stage-4 breadcrumbs also use their scoped label-loaded
+  ancestors on direct builder calls. Bulk toolbar eligibility now uses the check directly; Cancel-derived
   bulk GET, warning-POST and all-blocked returns may choose another URL, with origin/fallback/success priority
   and authorization responses unchanged. `cv_create_has_access` receives the real rendering view at every
   consumer on its own ViewSet, including object/row/card pages, and `None` across ViewSets. Nested-object Cancel
@@ -37,6 +38,15 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   a plain base follows its own hook. Cancel omits that own hook, including overrides, while checking actor,
   ancestors and state. A nested Guardian create's `cv_has_access` still denies every argument. Review the
   override and custom-button changes in the [migration note](docs/migrating-1.0.md#link-access-hooks).
+  Generated non-active breadcrumb container and object destinations now invoke their exact registered
+  target's permission and state hooks. Either denial keeps the label as text with `url_name=None` and resolved
+  `url=None`, for both stock and custom renderers. Guarded builds reuse exact ancestor instances for labels
+  and checks with zero additional ancestor-row reads; direct builds retain one scoped label read per required
+  ancestor and mismatched-chain 404. Permission SQL and project hooks/labels have separate costs. Project prefixes,
+  active-item URL data/self URLs, routing and request authorization are unchanged. Replacing `cv_breadcrumb_get()`
+  without `super()` makes replacement checks project-owned; `super().cv_breadcrumb_get()` supplies already-decided
+  library items. Context construction can invoke destination hooks even when a fragment omits breadcrumb markup;
+  normal `cv_breadcrumb()` calls retain per-view memoization. See [Generated breadcrumbs in stage 4](docs/migrating-1.0.md#generated-breadcrumbs-in-stage-4).
 
 - **Child-link parent permissions** (#380): plain nested destinations now check their immediate-parent policy
   when rendering `ChildContextButton` and child `CardAction` controls. Existing controls can hide or disable,

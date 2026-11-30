@@ -1,0 +1,23 @@
+{
+  "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_breadcrumb_access.py -n 6 -q --junitxml=.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/02/task2-initial.xml",
+  "cwd": "/home/alex/projects/alex/django-crud-views",
+  "environment": {
+    "PYTHONPATH": "src:.",
+    "CV_ACCESS_RECORD_REQUESTS": "0"
+  },
+  "started_at": "2026-11-29T20:30:11.156806+00:00",
+  "duration_seconds": 2.675,
+  "exit_code": 0,
+  "counts": {
+    "tests": 33,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pytest_duration_seconds": 1.899,
+  "report": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/02/task2-initial.xml",
+  "log": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/02/task2-initial.log",
+  "report_sha256": "1bbb58749cee8f0bb5522f8fe91a9f94bb584773d748da86ab1bbb48cfbdd308",
+  "source_manifest": "task2-initial-sources.json",
+  "inputs_unchanged": true
+}

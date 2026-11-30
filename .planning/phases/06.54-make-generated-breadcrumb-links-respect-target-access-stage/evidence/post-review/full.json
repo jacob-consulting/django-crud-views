@@ -1,0 +1,40 @@
+{
+  "command": [
+    ".nox/tests-3-12-django-6-0/bin/python",
+    "-m",
+    "pytest",
+    "tests",
+    "-n",
+    "6",
+    "-q",
+    "-o",
+    "junit_family=legacy",
+    "--junitxml=/home/alex/projects/alex/django-crud-views/.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/post-review/full.xml"
+  ],
+  "shell_command": ".nox/tests-3-12-django-6-0/bin/python -m pytest tests -n 6 -q -o junit_family=legacy --junitxml=/home/alex/projects/alex/django-crud-views/.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/post-review/full.xml",
+  "cwd": "/home/alex/projects/alex/django-crud-views",
+  "environment": {
+    "PYTHONPATH": "src:.",
+    "CV_ACCESS_RECORD_REQUESTS": "0"
+  },
+  "started_at": "2026-11-29T21:29:00.464445+00:00",
+  "elapsed_seconds": 421.276,
+  "exit_code": 0,
+  "head": "21eb9309b55174a0e0f48bd4ad249d348f4a5364",
+  "source_manifest_sha256": "2e5b6457a758f51de0fd94a948808f2001241d40e5d56382a4f7aad948e9d433",
+  "source_unchanged": true,
+  "log": "full.log",
+  "log_sha256": "2725dde79fcf4c5b84df51be6e383514454ca3115bfa62fa93ede5c91f76b559",
+  "console_summary": [
+    "20499 passed in 417.97s (0:06:57)"
+  ],
+  "junit": {
+    "tests": 20499,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "junit_seconds": 416.87,
+  "report": "full.xml",
+  "report_sha256": "800162b61785b11920938bcffdd3c9030aed26ce1c9f166073eba267e7f10a9f"
+}

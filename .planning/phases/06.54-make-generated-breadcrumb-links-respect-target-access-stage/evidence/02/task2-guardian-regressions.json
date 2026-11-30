@@ -1,0 +1,23 @@
+{
+  "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian.py tests/test1/test_guardian_parent_none.py tests/test1/test_guardian_child_link_visibility.py tests/test1/test_guardian_content_types.py tests/test1/test_ancestor_helpers.py -n 6 -q --junitxml=.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/02/task2-guardian-regressions.xml",
+  "cwd": "/home/alex/projects/alex/django-crud-views",
+  "environment": {
+    "PYTHONPATH": "src:.",
+    "CV_ACCESS_RECORD_REQUESTS": "0"
+  },
+  "started_at": "2026-11-29T20:30:26.843554+00:00",
+  "duration_seconds": 12.329,
+  "exit_code": 0,
+  "counts": {
+    "tests": 509,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pytest_duration_seconds": 11.416,
+  "report": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/02/task2-guardian-regressions.xml",
+  "log": ".planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/02/task2-guardian-regressions.log",
+  "report_sha256": "9a42db16a8d0320cf541b530f156cb8b1e88eb2155cc555548c9ea1024adaabd",
+  "source_manifest": "task2-guardian-regressions-sources.json",
+  "inputs_unchanged": true
+}

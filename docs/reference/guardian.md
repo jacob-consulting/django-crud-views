@@ -210,10 +210,13 @@ fills this checker**: list filtering and delete-preview related-label filtering 
 queryset policy. Arbitrary backend `user.has_perm(permission, obj)` calls are independent too, including the
 bulk item-hook recipe below. Application overrides that construct their own checkers keep their own lifetime.
 
-Protected request and ancestor gates deny anonymous actors before constructing a checker. A direct object
-`cv_has_access(AnonymousUser(), obj)` call can use Guardian's anonymous backing user only when that identity is
-configured. The `ANONYMOUS_USER_NAME = None` setup above does not provide that backing user or promise the
-direct lookup succeeds. This change does not alter anonymous-user configuration.
+Protected request and ancestor gates deny anonymous actors before constructing a checker. The default object
+`cv_has_access(AnonymousUser(), obj)` hook first checks the optional global-permission fallback. If that does
+not grant access and `ANONYMOUS_USER_NAME = None`, it returns `False` without constructing a checker. Generated
+breadcrumbs can therefore retain a denied Guardian destination's label on an otherwise public page without
+failing that page. A configured anonymous backing user still supplies object grants; a configured but missing
+identity or an exception from a project hook still propagates. Top-level list hooks and protected request
+responses keep their existing anonymous behavior.
 
 ### Measured list-row grant reuse
 
@@ -583,15 +586,28 @@ remains authoritative.
 Stage 3a also routes context/parent/sibling buttons, view-key and row/card actions, navbar items, the permission-only
 filter, core Cancel and bulk toolbar through the shared private check; stage 3b includes Guardian Cancel and
 every known-parent create consumer. Parent gates precede own permission and
-state; the filter never evaluates state. General direct `cv_has_access(user, child)` calls, independent table
-columns, breadcrumbs, site menus, DataPanel/DataView and other off-page callers do not gain this check.
+state; the filter never evaluates state.
+
+Stage 4 [generated breadcrumbs](breadcrumb.md#generated-link-access) use the private full check (`_link_access`)
+for non-active container and object destinations, including their known higher gates. Both denial outcomes
+keep the label with no built or resolved URL. Project prefixes and the active item are exempt. Each
+destination decides independently over reused Guardian grants; the [user-object grant lifetime](#object-grant-lifetime)
+is unchanged. Reached configuration errors and project hook exceptions propagate during construction.
+
+General direct `cv_has_access(user, child)` calls, independent table
+columns, site menus, DataPanel/DataView and other off-page callers do not gain this check.
 In particular, `LinkChildColumn` remains outside it. Supplying an explicit parent works for M2M rendering
 without inferring ancestry or proving child membership; matching model types likewise does not establish a
 parent relationship. Projects can opt-in to [check_link_access](link_access.md) for complete direct link
 decisions; these independent consumers do not adopt it automatically. There is no public accessor for resolved ancestors.
 
-Missing guard state denies nested targets, except Cancel's retained hook-based parent path. With default
-policies, parent `view` without `change` now hides child write links whose requests already deny. Unknown
+Ordinary generated consumers still need known guard ancestry for nested targets; missing guard state denies
+their links. Cancel retains its hook-based parent path, with higher ancestors only from guard state.
+Breadcrumbs additionally supply their existing scoped label-loaded ancestors on direct builder calls;
+guarded construction reuses the exact guard instances with zero additional ancestor-row reads. Direct
+construction keeps one scoped read per required label ancestor and mismatch404, without access-only lookups.
+These read budgets exclude permission SQL and project hook/label work.
+With default policies, parent `view` without `change` now hides child write links whose requests already deny. Unknown
 higher levels can still leave visible links whose requests deny. The
 [parent-only non-create limitation](#parent-only-non-create-limitation) can instead hide an ordinary link whose
 request allows; Cancel omits its own hook while retaining actor, ancestor and state checks. Request authorization

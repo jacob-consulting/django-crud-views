@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "block": false,
+  "verdict": "RED_EVIDENCE_OK",
+  "reason": "target_test_failed",
+  "evidence": {
+    "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest 'tests/test1/test_breadcrumb_access.py::test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]' -q --junitxml=.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/review-fix/red.xml",
+    "exit_code": 1,
+    "target_test": "test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]",
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "failing_tests": [
+      "tests.test1.test_breadcrumb_access#test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]"
+    ],
+    "matched_test": "tests.test1.test_breadcrumb_access#test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]",
+    "format": "junit",
+    "report_errors": []
+  },
+  "record": {
+    "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest 'tests/test1/test_breadcrumb_access.py::test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]' -q --junitxml=.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/review-fix/red.xml",
+    "exit_code": 1,
+    "failing_test": "tests.test1.test_breadcrumb_access#test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]",
+    "target_test": "test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]",
+    "expected": "public child response.status_code == 200",
+    "actual": "1 failed in 0.64s",
+    "verdict": "RED_EVIDENCE_OK",
+    "reason": "target_test_failed"
+  },
+  "message": "RED evidence verified: target test \"test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]\" failed as expected (exit 1). GREEN authorized."
+}

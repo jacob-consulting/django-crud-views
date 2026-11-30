@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: ee110780a61d7a350928d680affcbe43fae1dc20
+last_mapped_commit: df9816987f645e30ac3448563fa03105c10e046c
 last_mapped_at: 2026-11-29
 ---
 # Technology Stack
@@ -12,18 +12,18 @@ last_mapped_at: 2026-11-29
 - Python >=3.12 - reusable Django applications and test/demo projects in `src/`, `tests/`, and `examples/`.
 
 **Secondary:**
-- JavaScript (Node.js >=20) - browser-side assets in `src/crud_views/static/` and dev-only Vitest/jsdom tests in `tests/js/` and `tests/js-integration/`.
+- JavaScript - browser-side assets in `src/crud_views/static/`; Node.js >=20 runs the dev-only Vitest/jsdom tests in `tests/js/` and `tests/js-integration/` (`package.json`).
 - HTML/CSS - Django templates and Bootstrap 5 presentation assets under `src/` and `examples/`.
 
 ## Runtime
 
 **Environment:**
-- Python >=3.12; supported matrix is Python 3.12–3.15 with Django 4.2, 5.2, and 6.0 (`pyproject.toml`, `noxfile.py`).
-- Node.js >=20 for the private JavaScript test harness (`package.json`).
+- Python >=3.12; the configured matrix covers Python 3.12–3.15 with Django 4.2, 5.2, and 6.0. Django 4.2 sessions skip Python 3.14 and 3.15 (`pyproject.toml`, `noxfile.py`).
+- Node.js >=20 declared for the private JavaScript test harness; CI uses Node.js 22 (`package.json`, `.github/workflows/js.yml`).
 
 **Package Manager:**
 - `uv` for Python environments and installs (`taskfile.yaml`); `npm` for JavaScript dev dependencies (`package.json`).
-- Lockfile: `package-lock.json` present; Python dependencies use declared ranges and hashed CI requirement files (`.github/requirements/ci.txt`, `docs/requirements.txt`).
+- Lockfiles: `uv.lock` and `package-lock.json` present. Published Python dependency ranges live in `pyproject.toml`; CI and documentation tooling use hashed requirement files (`.github/requirements/ci.txt`, `docs/requirements.txt`).
 
 ## Frameworks
 
@@ -34,7 +34,7 @@ last_mapped_at: 2026-11-29
 
 **Testing:**
 - pytest with pytest-django, pytest-cov, pytest-mock, pytest-random-order, and pytest-xdist (`pyproject.toml`, `noxfile.py`).
-- Vitest 5 with jsdom 31 and jQuery 3.7 for JavaScript tests (`package.json`, `vitest.config.js`).
+- Vitest ^5.1.0 with jsdom ^31.0.0 and jQuery ~3.7.1 for JavaScript tests (`package.json`, `vitest.config.js`, `vitest.integration.config.js`).
 
 **Build/Dev:**
 - Hatchling - wheel/sdist build backend and explicit package allowlist (`pyproject.toml`).
@@ -42,29 +42,34 @@ last_mapped_at: 2026-11-29
 - Ruff >=0.17,<0.18 - formatting and linting (`pyproject.toml`, `.github/workflows/lint.yml`).
 - MkDocs with Awesome Pages, Get Deps, and PyMdown Extensions - documentation site (`mkdocs.yml`, `docs/requirements.txt`).
 - Task - developer command wrapper (`taskfile.yaml`).
+- pre-commit - Ruff check and format hooks pinned to v0.17.1 (`.pre-commit-config.yaml`).
+- bump-my-version - synchronizes package version 0.30.0 across manifest, package, README, and docs (`pyproject.toml`, `src/crud_views/__init__.py`).
 
 ## Key Dependencies
 
 **Critical:**
-- `django` - host framework and ORM integration.
-- `pydantic` and `typing-extensions` - typed configuration and model abstractions.
-- `django-crispy-forms` and `crispy-bootstrap5` - form rendering contract.
-- `django-tables2` and `django-filter` - table/list rendering and filtering (`src/crud_views/lib/views/mixins.py`).
-- `python-box` - boxed settings access (`src/crud_views/lib/settings.py`).
+- `django >=4.2.0` - host framework and ORM integration (`pyproject.toml`, `src/crud_views/lib/views/`).
+- `pydantic >=2.2.1` and `typing-extensions >=4.7.1` - typed configuration and model abstractions (`pyproject.toml`, `src/crud_views/lib/viewset/`).
+- `django-crispy-forms >=2.0` and `crispy-bootstrap5 >=2023.10` - form rendering contract (`pyproject.toml`, `src/crud_views/lib/crispy/`).
+- `django-tables2 >=2.5.3` and `django-filter >=21.1` - required table/list rendering and filtering dependencies (`pyproject.toml`, `src/crud_views/lib/views/mixins.py`).
+- `python-box >=6.0.2` - boxed settings access (`pyproject.toml`, `src/crud_views/lib/settings.py`).
 
 **Infrastructure:**
-- `django-fsm-2` and `django-fsm-2-admin` (optional `workflow`) - workflow transitions (`src/crud_views_workflow/`).
-- `django-polymorphic` (optional `polymorphic`) - polymorphic model/form selection (`src/crud_views_polymorphic/`).
-- `django-ordered-model` (optional `ordered`) - ordered action views (`src/crud_views/lib/ordered.py`).
-- `django-guardian` (optional `guardian`) - object-level permissions (`src/crud_views_guardian/`).
+- `django-fsm-2 >=4.0.0` and `django-fsm-2-admin >=2.0.1` (optional `workflow`) - workflow transitions and admin support (`pyproject.toml`, `src/crud_views_workflow/`).
+- `django-polymorphic >=3.1.0` (optional `polymorphic`) - polymorphic model/form selection (`pyproject.toml`, `src/crud_views_polymorphic/`).
+- `django-ordered-model >=3.4.3` (optional `ordered`) - lazily imported ordered action support (`pyproject.toml`, `src/crud_views/lib/ordered.py`).
+- `django-guardian >=2.4` (optional `guardian`) - object-level permissions (`pyproject.toml`, `src/crud_views_guardian/`).
+- Bootstrap 5.3.3, Font Awesome 6.7.2, and jQuery 3.7.1 - example host browser assets loaded from CDNs (`examples/bootstrap5/project/templates/project/base.html`).
+- `django-pipeline` - test dependency for opt-in asset bundling; integration helpers do not import it (`pyproject.toml`, `src/crud_views/lib/pipeline.py`).
 - `gunicorn`, `whitenoise`, and `django-ratelimit` - demo-only deployment dependencies (`requirements/demo.txt`, `render.yaml`).
 
 ## Configuration
 
 **Environment:**
 - Django settings configure package behavior through `CRUD_VIEWS_*` settings, parsed by `crud_views.lib.settings.CrudViewsSettings` (`src/crud_views/lib/settings.py`).
-- CI/demo environment variables include `DJANGO_SETTINGS_MODULE`, `SECRET_KEY`, `PYTHON_VERSION`, `PORT`, and deployment credentials in GitHub/Render configuration (`render.yaml`, `.github/workflows/demo.yml`).
-- `.env` files may exist for local Cloudflare demo configuration; their contents are not part of this map.
+- Configure Django settings before importing package configuration; `CRUD_VIEWS_EXTENDS` selects the host base template and crispy template-pack settings select Bootstrap 5 (`src/crud_views/lib/settings.py`, `tests/test1/conftest.py`).
+- Demo environment variables include `DJANGO_SETTINGS_MODULE`, `SECRET_KEY`, `RENDER_EXTERNAL_HOSTNAME`, `PYTHON_VERSION`, and `PORT` (`render.yaml`, `examples/bootstrap5/project/settings_demo.py`).
+- `dev/.env` and `dev/.env.example` exist for the opt-in local Cloudflare tunnel task; contents are excluded (`taskfile.yaml`).
 
 **Build:**
 - `pyproject.toml` defines dependencies, Hatchling package/sdist allowlists, Ruff, pytest, coverage, and bump-my-version.
@@ -77,7 +82,8 @@ last_mapped_at: 2026-11-29
 - Python 3.12+ and `uv`; Node.js 20+ and npm for JavaScript tests; Task is used for documented workflows (`CLAUDE.md`, `taskfile.yaml`).
 
 **Production:**
-- The package targets any Django deployment. The public demo runs as a single-worker Gunicorn service on Render with SQLite on ephemeral storage (`render.yaml`, `examples/bootstrap5/`).
+- The package ships five Django apps in one distribution; the host supplies Django settings, database, templates, and static storage (`pyproject.toml`, `src/crud_views/lib/settings.py`).
+- The public demo runs Python 3.13 as a single-worker Gunicorn service on Render, with SQLite on ephemeral storage and WhiteNoise static serving (`render.yaml`, `examples/bootstrap5/project/settings_demo.py`).
 
 ---
 

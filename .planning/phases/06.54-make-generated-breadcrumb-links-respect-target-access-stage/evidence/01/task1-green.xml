@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.521" timestamp="2026-11-29T20:15:06.938529+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_breadcrumb_access" name="test_guarded_ancestor_destination_tracer" time="0.406" /></testsuite></testsuites>

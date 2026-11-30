@@ -1,0 +1,21 @@
+{
+  "command": [
+    ".venv/bin/mkdocs",
+    "build",
+    "--strict"
+  ],
+  "shell_command": ".venv/bin/mkdocs build --strict",
+  "cwd": "/home/alex/projects/alex/django-crud-views",
+  "environment": {},
+  "started_at": "2026-11-29T21:29:11.754072+00:00",
+  "elapsed_seconds": 1.76,
+  "exit_code": 0,
+  "head": "21eb9309b55174a0e0f48bd4ad249d348f4a5364",
+  "source_manifest_sha256": "2e5b6457a758f51de0fd94a948808f2001241d40e5d56382a4f7aad948e9d433",
+  "source_unchanged": true,
+  "log": "mkdocs.log",
+  "log_sha256": "e1346e247aacede1ca6507e2f0cd778c49fc67f7a27b94d6627c746fe9898061",
+  "console_summary": [
+    "INFO    -  Documentation built in 1.51 seconds"
+  ]
+}

@@ -1,0 +1,28 @@
+bringing up nodes...
+bringing up nodes...
+
+...........................F.....                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_documentation_public_checker_claims ___________________
+[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/tests-3-12-django-6-0/bin/python
+
+    def test_documentation_public_checker_claims():
+        obsolete = re.compile(
+            r"\bno public (?:link )?checker\b"
+            r"|\bpublic (?:link )?checker\b[^.]*\b(?:not available|not published|later work|future work|pending)\b"
+            r"|\bno\b[^.]*\bpublic checker\b[^.]*\bintroduced\b"
+            r"|\bpublication(?: and validation)? of a standalone function remains? later work\b",
+            re.IGNORECASE,
+        )
+        offending = []
+        for path in sorted(DOCS.rglob("*.md")):
+            prose = _flat(re.sub(r"```.*?```", "", path.read_text(), flags=re.DOTALL))
+            offending.extend((str(path.relative_to(DOCS)), match.group()) for match in obsolete.finditer(prose))
+>       assert not offending, offending
+E       AssertionError: [('migrating-1.0.md', 'no public checker')]
+E       assert not [('migrating-1.0.md', 'no public checker')]
+
+tests/test1/test_link_access_docs.py:427: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test1/test_link_access_docs.py::test_documentation_public_checker_claims
+1 failed, 32 passed in 2.34s

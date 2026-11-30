@@ -1,0 +1,27 @@
+{
+  "command": [
+    ".venv/bin/ruff",
+    "check",
+    "src/crud_views/lib/breadcrumb.py",
+    "src/crud_views_guardian/lib/mixins.py",
+    "tests/test1/test_breadcrumb.py",
+    "tests/test1/test_breadcrumb_access.py",
+    "tests/test1/test_breadcrumb_costs.py",
+    "tests/test1/test_viewset_verbose_name_render.py",
+    "tests/test1/test_link_access_docs.py"
+  ],
+  "shell_command": ".venv/bin/ruff check src/crud_views/lib/breadcrumb.py src/crud_views_guardian/lib/mixins.py tests/test1/test_breadcrumb.py tests/test1/test_breadcrumb_access.py tests/test1/test_breadcrumb_costs.py tests/test1/test_viewset_verbose_name_render.py tests/test1/test_link_access_docs.py",
+  "cwd": "/home/alex/projects/alex/django-crud-views",
+  "environment": {},
+  "started_at": "2026-11-29T21:29:13.636007+00:00",
+  "elapsed_seconds": 0.015,
+  "exit_code": 0,
+  "head": "21eb9309b55174a0e0f48bd4ad249d348f4a5364",
+  "source_manifest_sha256": "2e5b6457a758f51de0fd94a948808f2001241d40e5d56382a4f7aad948e9d433",
+  "source_unchanged": true,
+  "log": "ruff.log",
+  "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+  "console_summary": [
+    "All checks passed!"
+  ]
+}

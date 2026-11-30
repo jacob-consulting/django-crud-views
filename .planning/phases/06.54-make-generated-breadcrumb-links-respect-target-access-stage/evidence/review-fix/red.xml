@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.629" timestamp="2026-11-29T21:20:14.873998+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_breadcrumb_access" name="test_anonymous_public_host_denies_disabled_guardian_identity[redirect-302-list]" time="0.364"><failure message="assert 500 == 200&#10; +  where 500 = &lt;HttpResponseServerError status_code=500, &quot;text/html; charset=utf-8&quot;&gt;.status_code">breadcrumb_world = namespace(pub=&lt;Publisher: Penguin&gt;, book=&lt;Book: A Wizard of Earthsea&gt;, note=&lt;BookNote: First note&gt;, actor=&lt;User: breadcrumb-reader&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f85f35e3080&gt;
+page = 'list', behavior = 'redirect', status = 302
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("page", ["list", "detail"])
+    @pytest.mark.parametrize("behavior,status", [("redirect", 302), ("403", 403), ("404", 404)])
+    def test_anonymous_public_host_denies_disabled_guardian_identity(breadcrumb_world, monkeypatch, page, behavior, status):
+        world = breadcrumb_world
+        monkeypatch.setattr(guardian_settings, "ANONYMOUS_USER_NAME", None)
+        with isolated_routes(public_child_guardian_breadcrumb_routes) as ns:
+            monkeypatch.setattr(ns.PublisherDetail, "cv_guardian_anonymous_behavior", behavior)
+            state = Mock(return_value=True)
+            checker = Mock(wraps=_get_guardian_checker)
+            monkeypatch.setattr(ns.PublisherDetail, "cv_action_enabled", state)
+            monkeypatch.setattr(guardian_mixins, "_get_guardian_checker", checker)
+            client = Client(raise_request_exception=False)
+            target_url = reverse(ns.pub.get_router_name("detail"), kwargs={"pk": world.pub.pk})
+            assert client.get(target_url).status_code == status
+            kwargs = {ns.book.parent.get_pk_name(): world.pub.pk}
+            if page == "detail":
+                kwargs["pk"] = world.book.pk
+            response = client.get(reverse(ns.book.get_router_name(page), kwargs=kwargs))
+&gt;           assert response.status_code == 200
+E           assert 500 == 200
+E            +  where 500 = &lt;HttpResponseServerError status_code=500, "text/html; charset=utf-8"&gt;.status_code
+
+tests/test1/test_breadcrumb_access.py:841: AssertionError</failure></testcase></testsuite></testsuites>

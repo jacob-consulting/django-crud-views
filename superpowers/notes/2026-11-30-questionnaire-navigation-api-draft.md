@@ -1,16 +1,17 @@
 # Questionnaire navigation: usage draft for the stage 5 discussion
 
-Status: **reviewed usage sketch, not implemented API or an approved implementation plan**.
+Status: **usage sketch synchronized with the implemented experimental API (phase 06.55, plan 11)**.
 The maintainer requested this example while discussing the stage 5 navigation issue. Keep it with the eventual
 issue and GSD handover. After reading it, the maintainer approved supplying the target object and its ancestors
-explicitly on each node. Exact new names and integration signatures are delegated to the GSD planner, within the
-approved behavior; the example does not freeze their spelling.
+explicitly on each node. The planner settled the names below within that approved behavior. This update records
+the implementation without changing the historical decisions or making these experimental names stable.
+The maintained public contract is [Experimental navigation](../../docs/reference/experimental_navigation.md).
 
 Included in [issue #423 and its GSD handover](https://github.com/jacob-consulting/django-crud-views/issues/423).
 
-The runnable example belongs in `examples/bootstrap5`. The maintainer additionally approved migrating the example
-project's grouped top-menu links to a named `main` navigation using the same feature, fed by the existing feature
-catalogue. Questionnaire pages will show `main` and the scoped questionnaire tree together; the navbar shell,
+The runnable example is in `examples/bootstrap5/navigation_demo`. The maintainer additionally approved migrating the
+example project's grouped top-menu links to a named `main` navigation using the same feature, fed by the existing
+feature catalogue; this is now implemented. Questionnaire pages show `main` and the scoped questionnaire tree together; the navbar shell,
 language selector and login/logout controls remain ordinary application templates.
 
 Related: [navigation exploration](2026-11-02-navigation-concept-exploration.md),
@@ -51,12 +52,12 @@ checks do not replace that data selection or the destination's request authoriza
 
 ## Build the complete tree
 
-Proposed node fields distinguish the destination (`viewset`, `key`), its object and known ancestors from arbitrary
+Implemented node fields distinguish the destination (`viewset`, `key`), its object and known ancestors from arbitrary
 metadata keywords. `id` is a stable identifier within this navigation; it does not change when the destination
 changes from update to detail. `known_ancestors` follows the existing link-access convention, nearest first.
 
 ```python
-# questionnaires/navigation.py -- illustrative future API
+# navigation_demo/navigation.py -- application code after Django setup
 from django.db.models import Prefetch
 
 from crud_views.experimental.navigation import Navigation, NavNode
@@ -135,6 +136,7 @@ def build_questionnaire_tree(context):
             key="detail",
             obj=root,
             children=page_nodes,
+            page_count=len(page_nodes),
             answered=total_answered,
             total=total_questions,
             completed=total_questions > 0 and total_answered == total_questions,
@@ -147,11 +149,11 @@ questionnaire_navigation = Navigation(
     items=build_questionnaire_tree,
     hide_denied_branches=False,
     template="crud_views/experimental/navigation/tree.html",
-    node_content_template="questionnaires/navigation/node_content.html",
+    node_content_template="navigation_demo/node_content.html",
 )
 ```
 
-`answered`, `total` and `completed` are ordinary `**node_attrs`, collected into `metadata`. They have no
+`answered`, `total`, `completed` and root `page_count` are ordinary `**node_attrs`, collected into `metadata`. They have no
 navigation-specific business meaning. The optional hook's mapping overrides matching supplied attributes.
 The shared resolver still checks every selected CRUD destination; choosing `key="update"` does not grant access.
 
@@ -164,18 +166,19 @@ Two application choices in this draft are illustrative, not package rules:
 The completion counts describe the builder's selected source objects. They are not recalculated after destination
 visibility filtering. If the project wants a different aggregate, it computes that aggregate in its own code.
 
-For a nonempty page queryset this builder normally needs two SELECTs: pages joined to their definitions, then all
-question answers joined to their definitions. An empty page queryset needs only the page SELECT. The root is already
-loaded. These are expected provider costs, not measured receipts or a promise about total navigation/request cost:
+The implemented provider tests measure two SELECTs for a nonempty page queryset: pages joined to their definitions,
+then all question answers joined to their definitions, through 12 pages and 144 questions. An empty page queryset
+needs only the page SELECT. The root is already loaded; its prior lookup is one separate SELECT.
+These are provider receipts, not a promise about total navigation/request cost:
 permission checks, other hooks, custom templates and prior request work have their own costs. No per-page relation
 lookup, `.count()` or `.exists()` is needed inside this loop.
 
 ## Use the same scope on descendant views
 
-The proposed attachment follows the existing `NavBar` owner rule, while allowing multiple named navigations:
+The implemented attachment follows the existing `NavBar` owner rule, while allowing multiple named navigations:
 
 ```python
-# questionnaires/views.py -- illustrative future integration
+# navigation_demo/views.py -- representative integration
 from crud_views.experimental.navigation import CrudViewNavigationMixin
 from crud_views.lib.views import DetailViewPermissionRequired, UpdateViewPermissionRequired
 
@@ -198,21 +201,35 @@ class QuestionAnswerUpdate(QuestionnaireNavigationMixin, UpdateViewPermissionReq
 ```
 
 Attach the same mixin to the application's other participating detail, update and custom views as well; the two
-classes above are representative, not a complete application's view registration. `cv_navigations` is a proposed
+classes above are representative, not a complete application's view registration. `cv_navigations` is the implemented
 per-view declaration mapping. It is separate from the stable `cv_navbar` API.
 
 On a QuestionnaireAnswer object page, `context.root` is the page object. On a PageAnswer or QuestionAnswer page it is
 the already-resolved QuestionnaireAnswer ancestor. A navigation provider receives the real request and, when present,
-the real rendering view; neither is fabricated. How the mixin exposes the resolved result to templates remains a
-planner-owned integration detail. The maintainer approved that attachment only declares availability: a provider,
+the real rendering view; neither is fabricated. `cv_get_navigation_context(name)` supplies that context and
+`cv_resolve_navigation(name)` explicitly builds the selected name. The template's
+`{% resolve_navigation "questionnaire" as tree %}` uses the local attachment when present, otherwise global lookup.
+The maintainer approved that attachment only declares availability: a provider,
 its access checks and its metadata hooks run only when a template or Python consumer explicitly requests that
 navigation. Unused attached navigations incur none of that work. Each resolution builds the full tree, with no
 automatic memoization.
 
-Each node's active identity is its ViewSet, object identity and route ancestry, independent of its selected action
+Each node's active ORM identity uses its declared ViewSet's concrete model, compatible saved object's supplied PK,
+database alias and complete declared ancestry, independent of its selected action
 key. If an answered question links to detail, that same question remains active when the user visits its update or
 custom view. Its ancestors are marked as containing the active node. Stable node IDs are useful for JavaScript, but
 do not replace the entity identity used for active matching.
+
+A saved Vehicle base row and its Car representation match under a Vehicle ViewSet, including declared ancestor
+slots; a narrowed Car ViewSet excludes base Vehicle and sibling Truck objects. Resource nodes instead use concrete
+Resource type/PK. Non-object pages and unsaved ORM objects never select object nodes. Aliases (including replicas)
+remain distinct; no inheritance-PK translation, polymorphic discovery, ContentType/relationship query or missing
+scope inference occurs. See the executable saved-row recipe in the public reference.
+
+Collection nodes mark their section across descendant pages within the supplied scope. Named ordinary URLs use
+exact route/arguments; local literals use exact path, never prefixes. Missing/None `request.resolver_match` leaves
+named active/current_page false even at the same path. Literal and explicit CRUD matching remain independent;
+navigation does not resolve the current path to invent missing metadata.
 
 The destination page retains its normal context buttons, state hooks and request gates. There is no per-node
 collection of CRUD action buttons in this API.
@@ -234,12 +251,12 @@ template_context["questionnaire_tree_data"] = tree.to_data()
 usage fragment, not an executable module. `view=None` is supported for a non-CRUD page with an explicitly supplied
 root. The package mixin can supply the same inputs on CRUD pages without exposing private ancestor APIs to projects.
 
-The proposed Python result can be passed to the HTML renderer and converted to JSON-compatible data without running
+The Python result can be passed to the HTML renderer and converted to JSON-compatible data without running
 the provider or metadata hooks again. This is explicit reuse of one result, not an automatic tree cache. Calling the
 resolver again performs a new build. No source model instances, QuerySets, callables or view objects go into the
 exported payload.
 
-Illustrative consumption, with tag/library names still to settle:
+Implemented template consumption:
 
 ```django
 {% load crud_views_experimental_navigation %}
@@ -250,15 +267,17 @@ Illustrative consumption, with tag/library names still to settle:
 A project-owned JavaScript tree can read the JSON script element. There is no bundled JavaScript tree library or
 branch-loading protocol proposed by this example. Every child is supplied in the initial result.
 
-For a retained question node, the exported data could look like this (field spelling is provisional):
+For a retained question node, the exported data has this shape:
 
 ```json
 {
   "id": "question-answer:83",
   "label": "How many people are in your team?",
+  "icon": null,
   "url": "/questionnaire_answer/12/page_answer/7/question_answer/83/update/",
   "active": true,
   "active_ancestor": false,
+  "current_page": false,
   "metadata": {"completed": false},
   "children": []
 }
@@ -278,7 +297,7 @@ The project can override only the node-content template. The structural renderer
 children; the content template is not responsible for nesting or access checks:
 
 ```django
-{# questionnaires/templates/questionnaires/navigation/node_content.html #}
+{# navigation_demo/templates/navigation_demo/node_content.html -- simplified content override #}
 <span>{{ node.label }}</span>
 {% if node.metadata.completed %}
   <span class="badge text-bg-success">Completed</span>
@@ -294,12 +313,14 @@ The maintainer also approved experimental template paths for both stock renderer
 class registry (NAV-D24). Stock paths live under `crud_views/experimental/navigation/`; themes override those paths
 normally. Class keys visibly identify the experiment and renderer, for example `experimental-navigation-tree:link`
 and `experimental-navigation-top:link`. Registered defaults, theme registrations and project overrides retain their
-usual precedence. The precise slot inventory is still a planner choice, and each actual key/template must be
-classified as experimental in the stability inventory. Custom completion badges remain application-owned markup.
+usual precedence. The finite implemented inventory and context are documented in the
+[theme reference](../../docs/reference/theme.md#experimental-navigation-overrides).
+Custom completion badges remain application-owned markup. Root `page_count` distinguishes no source pages from
+denied/empty visible branches without a new query; aggregates remain source-owned.
 
 ## Dynamic children use the same provider shape
 
-The candidate API also accepts a provider at a node's `children` position:
+The implemented API also accepts a provider at a node's `children` position:
 
 ```python
 mixed_navigation = Navigation(
@@ -326,9 +347,15 @@ resolver; explicit target access checks; arbitrary metadata plus overriding hook
 HTML and data consumers; configurable denied-branch behavior; no automatic navigation caching; no built-in `groups`
 or `non_empty` option; query-cost diagnostics; and experimental release status.
 
-Planning details illustrated by this example: exact class/field/method/tag names, stable
-node IDs, callback signatures, owner-based mixin attachment, result exposure in template context, and the precise
-export schema. Settle these in the phase plan and synchronize the example; they are not additional maintainer-locked
-requirements. Revisit the maintainer only if the agreed behavior or scope must change. The existing
-`crud_views.lib.link_access.check_link_access` and stable `NavBar` APIs already exist; the experimental imports above
-do not.
+The exact class/field/method/tag names, callback signatures, attachment and export schema were delegated planning
+details; this synchronized text reflects their implementation and does not change the settled decisions above.
+The experimental imports now exist. Minor experimental API changes require changelog and migration guidance;
+patch releases preserve compatibility; stable promotion requires a separate explicit decision.
+
+Public navigation imports/construction are safe before settings configuration. Direct settings declarations use
+string ViewSet names and import-safe callables; model imports happen inside a demanded provider or a lazily requested
+dotted declaration after `django.setup()`. The app-module queryset example above remains an after-setup example.
+Lookup/resolve/render/export during settings evaluation is unsupported, and CRUD resolution follows URL registration.
+`CRUD_VIEWS_NAVS` is read at lookup time and replaces whole names; live override restoration recovers app/theme defaults.
+Direct view declarations are unaffected by same-name global overrides. The public reference tests actual direct/dotted
+settings startup in fresh interpreters. Application eager model/ViewSet imports do not become safe automatically.

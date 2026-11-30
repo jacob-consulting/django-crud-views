@@ -209,6 +209,26 @@ def test_request_gate_read_only_update_does_not_write(client):
     assert answer.answer == "" and answer.is_answered is False
 
 
+@pytest.mark.parametrize("missing_ancestor", ["owner", "page"])
+@pytest.mark.parametrize("key", ["detail", "update", "review"])
+def test_request_gate_requires_each_ancestor_permission(client, missing_ancestor, key):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    actor = get_user_model().objects.create_user(username="child-only")
+    grant_model_perms(actor, models.QuestionAnswer, actions=("view", "change"))
+    permitted_ancestor = models.PageAnswer if missing_ancestor == "owner" else models.QuestionnaireAnswer
+    grant_model_perms(actor, permitted_ancestor, actions=("view", "change"))
+    client.force_login(actor)
+    viewset, answer, kwargs = page_target(views, data, "question")
+    url = reverse(viewset.get_router_name(key), kwargs=kwargs)
+    assert client.get(url).status_code == 403
+    if key == "update":
+        assert client.post(url, {"answer": "Forbidden", "is_answered": "on"}).status_code == 403
+        answer.refresh_from_db()
+        assert answer.answer == "" and answer.is_answered is False
+
+
 def tree_element(response):
     trees = html.fromstring(response.content).xpath('//nav[@data-cv-experimental-navigation="tree"]')
     assert len(trees) == 1, "Object pages must render one complete scoped answer tree"

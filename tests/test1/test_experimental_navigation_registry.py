@@ -10,6 +10,8 @@ from unittest.mock import Mock
 
 import pytest
 from django.core.exceptions import ImproperlyConfigured
+from django.http import HttpResponse
+from django.template import Context, Template
 from django.test import override_settings
 
 from crud_views.experimental import navigation as api
@@ -278,3 +280,247 @@ def test_registry_fresh_process_settings_startup(tmp_path):
         "SETTINGS-STARTUP-OK",
         {**env, "DJANGO_SETTINGS_MODULE": "nav_settings"},
     )
+
+
+def test_attachment_context_is_cooperative_and_performs_no_navigation_work(registry):
+    forbidden = Mock(side_effect=AssertionError("eager navigation"))
+
+    class Parent:
+        def get_context_data(self, **kwargs):
+            return {**kwargs, "cooperative": True}
+
+    class View(api.CrudViewNavigationMixin, Parent):
+        cv_navigations = {"unused": api.Navigation(viewset="not-yet-registered", items=forbidden)}
+
+    view = View()
+    context = view.get_context_data(supplied=42)
+    assert context == {"supplied": 42, "cooperative": True, "cv_navigations": view.cv_navigations}
+    forbidden.assert_not_called()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("page", ["owner-detail", "detail", "update", "review"])
+def test_owner_attachment_real_descendants_reuse_loaded_identity(registry, client, monkeypatch, page):
+    from django import forms
+    from django.db import connection
+    from django.test.utils import CaptureQueriesContext
+    from django.urls import reverse
+
+    from crud_views.lib import link_access
+    from crud_views.lib.ancestors import _resolved_ancestor
+    from crud_views.lib.views import DetailView, UpdateView
+    from crud_views.lib.viewset import AncestorPolicy, ParentViewSet, ViewSet
+    from tests.test1.app.models import Book, BookNote, Publisher
+    from tests.test1.test_ancestor_authorization import isolated_routes
+
+    providers = []
+    hooks = []
+    responses = []
+    forbidden = Mock(side_effect=AssertionError("unused sibling"))
+
+    def build(suffix):
+        tenant = ViewSet(name=f"navtenant{suffix}", model=Publisher, ancestor_policy=AncestorPolicy(provider="none"))
+        owner = ViewSet(
+            name=f"navowner{suffix}",
+            model=Book,
+            parent=ParentViewSet(name=tenant.name, attribute="publisher"),
+            ancestor_policy=AncestorPolicy(provider="none"),
+        )
+        leaf = ViewSet(
+            name=f"navleaf{suffix}",
+            model=BookNote,
+            parent=ParentViewSet(name=owner.name, attribute="book"),
+            ancestor_policy=AncestorPolicy(provider="none"),
+        )
+
+        def metadata(context, node):
+            hooks.append((context.root, node.obj))
+            return {"seen": len(hooks)}
+
+        def provider(context):
+            providers.append(context)
+            return [
+                api.NavNode(
+                    id="owner",
+                    label="Owner",
+                    viewset=owner,
+                    key="detail",
+                    obj=context.root,
+                    known_ancestors=context.known_ancestors,
+                    metadata_hook=metadata,
+                )
+            ]
+
+        direct = api.Navigation(
+            viewset=owner.name, items=provider, template="crud_views/experimental/navigation/tree.html"
+        )
+        api.register_navigation("shared-owner", direct)
+        api.register_navigation(
+            "main",
+            api.Navigation(
+                items=[api.NavNode(id="help", label="Help", url="/help/")],
+                template="crud_views/experimental/navigation/tree.html",
+            ),
+        )
+
+        class Attached(api.CrudViewNavigationMixin):
+            cv_navigations = {
+                "questionnaire": "shared-owner",
+                "direct": direct,
+                "unused": api.Navigation(viewset="outside", items=forbidden),
+            }
+
+            def render_to_response(self, context, **kwargs):
+                # Capture the existing guard's objects independently of navigation.
+                expected_root = self.object if self.cv_viewset is owner else _resolved_ancestor(self, owner.name)
+                expected_tenant = _resolved_ancestor(self, tenant.name)
+                with CaptureQueriesContext(connection) as queries:
+                    result = self.cv_resolve_navigation("questionnaire")
+                    before_reuse = len(providers), len(hooks)
+                    result.to_data()
+                    result.render()
+                    result.to_data()
+                    assert (len(providers), len(hooks)) == before_reuse
+                    direct_result = self.cv_resolve_navigation("direct")
+                    html = Template(
+                        "{% load crud_views_experimental_navigation %}"
+                        '{% resolve_navigation "questionnaire" as tree %}{% render_navigation tree %}'
+                        '{% resolve_navigation "main" as main %}{% render_navigation main %}'
+                    ).render(Context(context))
+                responses.append((self, expected_root, expected_tenant, result, direct_result, len(queries)))
+                return HttpResponse(html)
+
+        class OwnerDetail(Attached, DetailView):
+            cv_viewset = owner
+            cv_context_actions = []
+
+        class LeafDetail(Attached, DetailView):
+            cv_viewset = leaf
+            cv_context_actions = []
+
+        class NoteForm(forms.ModelForm):
+            class Meta:
+                model = BookNote
+                fields = ["note"]
+
+        class LeafUpdate(Attached, UpdateView):
+            cv_viewset = leaf
+            cv_context_actions = []
+            form_class = NoteForm
+
+        class LeafReview(LeafDetail):
+            cv_viewset = leaf
+            cv_key = "review"
+            cv_path = "review"
+
+        return SimpleNamespace(tenant=tenant, owner=owner, leaf=leaf, target=OwnerDetail), [tenant, owner, leaf]
+
+    with isolated_routes(build) as routes:
+        publisher = Publisher.objects.create(name="Tenant")
+        book = Book.objects.create(title="Owner", publisher=publisher)
+        note = BookNote.objects.create(note="Leaf", book=book)
+        checker = Mock(wraps=link_access.check_link_access)
+        monkeypatch.setattr(link_access, "check_link_access", checker)
+        target_vs, key = (routes.owner, "detail") if page == "owner-detail" else (routes.leaf, page)
+        kwargs = {routes.owner.parent.get_pk_name(): publisher.pk, "pk": book.pk if page == "owner-detail" else note.pk}
+        if page != "owner-detail":
+            kwargs[routes.leaf.parent.get_pk_name()] = book.pk
+        response = client.get(reverse(target_vs.get_router_name(key), kwargs=kwargs))
+        assert response.status_code == 200
+        assert b"/help/" in response.content
+        view, root, higher, result, direct_result, query_count = responses[-1]
+        assert len(providers) == len(hooks) == checker.call_count == 3
+        assert query_count == 0
+        assert result is not direct_result
+        assert result.nodes[0].metadata == {"seen": 1}
+        assert direct_result.nodes[0].metadata == {"seen": 2}
+        assert root.pk == book.pk and higher.pk == publisher.pk
+        assert all(
+            ctx.root is root
+            and ctx.known_ancestors == (higher,)
+            and ctx.known_ancestors[0] is higher
+            and ctx.view is view
+            and ctx.request is view.request
+            for ctx in providers
+        )
+        for call in checker.call_args_list:
+            assert call.args == (routes.target, view.request.user)
+            assert call.kwargs["obj"] is root
+            assert call.kwargs["known_ancestors"][0] is higher
+            assert "rendering_view" not in call.kwargs
+        forbidden.assert_not_called()
+
+
+@pytest.mark.django_db
+def test_owner_missing_outside_and_explicit_off_page_context(registry, django_assert_num_queries):
+    from django.test import RequestFactory
+
+    from crud_views.lib.views import DetailView, ListView
+    from crud_views.lib.viewset import ViewSet
+    from tests.test1.app.models import Publisher
+    from tests.test1.test_ancestor_authorization import isolated_routes
+
+    def build(suffix):
+        owner = ViewSet(name=f"requiredroot{suffix}", model=Publisher)
+        outside = ViewSet(name=f"outside{suffix}", model=Publisher)
+        return SimpleNamespace(owner=owner, outside=outside), [owner, outside]
+
+    with isolated_routes(build) as routes:
+        calls = []
+
+        def provider(context):
+            calls.append(context)
+            return [api.NavNode(id="root", label=context.root.name, url="/owner/")]
+
+        declaration = api.Navigation(viewset=routes.owner, items=provider)
+        api.register_navigation("owner", declaration)
+        request = RequestFactory().get("/")
+        request.user = Mock()
+        for current_vs, base, obj, message in (
+            (routes.owner, DetailView, None, "not resolved"),
+            (routes.outside, DetailView, Publisher(name="Other"), "outside"),
+            (routes.owner, ListView, Publisher(name="Invalid list root"), "object"),
+        ):
+            view_cls = type(
+                "Attached",
+                (api.CrudViewNavigationMixin, base),
+                {"cv_viewset": current_vs, "cv_navigations": {"owner": declaration}},
+            )
+            view = view_cls()
+            view.setup(request)
+            view.object = obj
+            with django_assert_num_queries(0), pytest.raises(ImproperlyConfigured, match=message):
+                view.cv_resolve_navigation("owner")
+        assert calls == []
+        root = Publisher(name="Explicit root")
+        context = api.NavigationContext(request=request, root=root)
+        with django_assert_num_queries(0):
+            result = api.resolve_navigation("owner", context)
+        assert result.nodes[0].label == "Explicit root"
+        assert calls[0].root is root and calls[0].view is None
+        with pytest.raises(ImproperlyConfigured, match="not resolved"):
+            api.resolve_navigation("owner", api.NavigationContext(request=request))
+
+
+def test_template_explicit_root_global_lookup_and_saved_result_reuse(registry):
+    provider_calls = []
+
+    def provider(context):
+        provider_calls.append(context)
+        return [api.NavNode(id="root", label=context.root, url="/root/")]
+
+    api.register_navigation(
+        "off-page", api.Navigation(items=provider, template="crud_views/experimental/navigation/tree.html")
+    )
+    request = SimpleNamespace(user=Mock(), path_info="/")
+    context = Context({"request": request, "root": "Explicit caption", "off_page": None})
+    html = Template(
+        "{% load crud_views_experimental_navigation %}"
+        '{% resolve_navigation "off-page" root=root view=off_page as tree %}'
+        "{% render_navigation tree %}{% render_navigation tree %}"
+    ).render(context)
+    assert html.count('href="/root/"') == 2
+    assert len(provider_calls) == 1
+    assert provider_calls[0].root == "Explicit caption" and provider_calls[0].view is None
+    assert context["tree"].to_data()[0]["id"] == "root"
+    assert len(provider_calls) == 1

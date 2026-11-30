@@ -1,4 +1,6 @@
 import gettext as gettext_mod
+import json
+import re
 from pathlib import Path
 
 import pytest
@@ -146,6 +148,94 @@ def test_guardian_manage_renders_translated():
 # supplied it, and an equality-only assertion would pass through gettext's identical-string fallback.
 
 CORE_DE = REPO / "src" / "crud_views" / "locale" / "de" / "LC_MESSAGES"
+
+NAVIGATION_MESSAGES = {
+    "Navigation for %(object)s": ("Navigation für %(object)s", ["experimental/navigation/_resolver.py"]),
+    "Expand %(label)s": (
+        "%(label)s aufklappen",
+        ["experimental/navigation/_render.py", "templates/crud_views/experimental/navigation/navbar.html"],
+    ),
+    "Collapse %(label)s": ("%(label)s zuklappen", ["experimental/navigation/_render.py"]),
+    "Current item": (
+        "Aktueller Eintrag",
+        [
+            "templates/crud_views/experimental/navigation/children.html",
+            "templates/crud_views/experimental/navigation/navbar.html",
+        ],
+    ),
+    "Current section": (
+        "Aktueller Bereich",
+        [
+            "templates/crud_views/experimental/navigation/children.html",
+            "templates/crud_views/experimental/navigation/navbar.html",
+        ],
+    ),
+}
+
+
+def test_navigation_catalog_entries():
+    import polib
+
+    catalog = polib.pofile(str(CORE_DE / "django.po"))
+    with (CORE_DE / "django.mo").open("rb") as stream:
+        compiled = gettext_mod.GNUTranslations(stream)
+    for msgid, (german, paths) in NAVIGATION_MESSAGES.items():
+        entry = catalog.find(msgid)
+        assert entry is not None, f"missing German navigation entry: {msgid}"
+        assert not entry.obsolete and entry.translated() and "fuzzy" not in entry.flags
+        assert entry.msgstr == german
+        assert sorted(re.findall(r"%\([^)]+\)s", entry.msgstr)) == sorted(re.findall(r"%\([^)]+\)s", msgid))
+        assert compiled._catalog[msgid] == german
+        for path in paths:
+            occurrences = [line for source, line in entry.occurrences if source == path]
+            assert occurrences, (msgid, path)
+            source_lines = (REPO / "src" / "crud_views" / path).read_text().splitlines()
+            # Django blocktranslate extracts the same msgid from its template variable.
+            source_text = msgid.replace("%(label)s", "{{ label }}") if path.endswith(".html") else msgid
+            assert all(source_text in source_lines[int(line) - 1] for line in occurrences)
+
+
+@pytest.mark.parametrize("template", ["tree.html", "navbar.html"])
+def test_navigation_german_render(template):
+    from django.contrib.auth.models import AnonymousUser
+    from django.test import RequestFactory
+    from django.utils.safestring import mark_safe
+    from lxml import html
+
+    from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode, ResolvedNode
+
+    label = mark_safe('<em title="unsafe">Fragen & Antworten</em>')
+    request = RequestFactory().get("/elsewhere/")
+    request.user = AnonymousUser()
+    with translation.override("de"):
+        result = Navigation(
+            items=[NavNode(id="owner", label=label, url="/owner/")],
+            template=f"crud_views/experimental/navigation/{template}",
+        ).resolve(NavigationContext(request=request, root=label))
+        # Render the public resolved state contract; identity decisions have their own tests.
+        result.nodes[0].active_ancestor = True
+        result.nodes[0].children = [
+            ResolvedNode(id="item", label="Antwort", url="/item/", active=True),
+            ResolvedNode(id="page", label="Seite", url="/page/", active=True, current_page=True),
+        ]
+        rendered = result.render()
+    document = html.fromstring(rendered)
+    assert document.get("aria-label") == f"Navigation für {label}"
+    assert not document.xpath(".//em | .//*[@title='unsafe']")
+    assert document.xpath(".//a[@href='/owner/']/span[last()]/text()") == [" Aktueller Bereich"]
+    assert document.xpath(".//a[@href='/item/']/span[last()]/text()") == [" Aktueller Eintrag"]
+    assert document.xpath(".//a[@href='/item/']/@aria-current") == ["true"]
+    assert document.xpath(".//a[@href='/page/']/@aria-current") == ["page"]
+    assert document.xpath(".//a[@href='/page/']")[0].text_content().strip() == "Seite"
+    (button,) = document.xpath(".//button")
+    if template == "tree.html":
+        assert button.get("aria-label") == f"{label} zuklappen"
+        assert json.loads(button.get("data-cv-experimental-toggle")) == {
+            "expand": f"{label} aufklappen",
+            "collapse": f"{label} zuklappen",
+        }
+    else:
+        assert button.text_content() == f"{label} aufklappen"
 
 
 def test_filter_catalog_entry():

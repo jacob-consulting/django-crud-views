@@ -26,10 +26,8 @@ ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = ROOT / "docs/reference/experimental_navigation.md"
 
 
-def recipe(name, language="python"):
-    match = re.search(
-        rf"<!-- recipe: {re.escape(name)} -->\n```{language}\n(.*?)\n```", REFERENCE.read_text(), re.DOTALL
-    )
+def recipe(name, language="python", path=REFERENCE):
+    match = re.search(rf"<!-- recipe: {re.escape(name)} -->\n```{language}\n(.*?)\n```", path.read_text(), re.DOTALL)
     assert match, f"Missing published recipe: {name}"
     return match[1]
 
@@ -244,3 +242,138 @@ def test_documented_logging_matches_example_configuration():
         and any(isinstance(target, ast.Name) and target.id == "LOGGING" for target in node.targets)
     )
     assert config == ast.literal_eval(example)
+
+
+@pytest.mark.parametrize("renderer", ["navbar", "tree"])
+def test_documented_renderer_content_and_class_overrides(renderer, request_with_user, monkeypatch):
+    from django.http import HttpResponse
+    from django.urls import path
+
+    from crud_views.lib import button_classes
+    from tests.test1.test_experimental_navigation_rendering import templates
+
+    monkeypatch.setattr(button_classes, "_THEME_BUTTON_CLASSES", {})
+    routes = ModuleType("documented_render_routes")
+    routes.urlpatterns = [path("help/", lambda request: HttpResponse(), name="docs-help")]
+    stock_path = f"crud_views/experimental/navigation/{renderer}.html"
+    key = f"experimental-navigation-{'top' if renderer == 'navbar' else 'tree'}:link"
+    theme_doc = ROOT / "docs/reference/theme.md"
+    with override_settings(ROOT_URLCONF=routes, CRUD_VIEWS_BUTTON_CLASSES={}):
+        tree = api.Navigation(
+            items=[api.NavNode(id="help", label="<Help>", url_name="docs-help", completed=True)],
+            template=stock_path,
+        ).resolve(api.NavigationContext(request=request_with_user))
+        original = tree.to_data()
+        default = html.fromstring(tree.render())
+        assert default.xpath('//a[@href="/help/"]')
+        assert resolve(default.xpath("//a/@href")[0]).url_name == "docs-help"
+        # Execute the actual theme recipe, then exercise the same documented mechanism for top.
+        exec(compile(recipe("navigation-classes", path=theme_doc), str(theme_doc), "exec"), {})
+        if renderer == "navbar":
+            button_classes.register_button_classes({key: "theme-tree-link"})
+        assert html.fromstring(tree.render()).xpath('//a[@class="theme-tree-link"]')
+        with override_settings(CRUD_VIEWS_BUTTON_CLASSES={key: "project-tree-link"}):
+            assert html.fromstring(tree.render()).xpath('//a[@class="project-tree-link"]')
+        assert html.fromstring(tree.render()).xpath('//a[@class="theme-tree-link"]')
+        tree.node_content_template = "myapp/navigation_content.html"
+        with templates({tree.node_content_template: recipe("navigation-content", "django", theme_doc)}):
+            rendered = html.fromstring(tree.render())
+            assert rendered.xpath('//a[@href="/help/"]/span')[0].text == "<Help>"
+            assert rendered.xpath('//a/span[text()="Completed"]')
+            assert not rendered.xpath("//help")
+        # Same-name normal loader override for each stock path, retaining caller/render context.
+        custom = (
+            '<section data-doc-custom="{{ render_id }}">{{ marker }} {{ navigation.label }}'
+            '{% for node in nodes %}<a href="{{ node.url }}">{{ node.label }}</a>{% endfor %}</section>'
+        )
+        with templates({stock_path: custom}):
+            rendered = html.fromstring(tree.render(context={"marker": "Caller"}))
+            assert rendered.get("data-doc-custom").startswith("cv-navigation-")
+            assert "Caller" in rendered.text_content()
+            assert rendered.xpath('//a[@href="/help/"]')[0].text == "<Help>"
+        with templates({"myapp/custom_navigation.html": custom}):
+            rendered = tree.render(template="myapp/custom_navigation.html", context={"marker": "Custom path"})
+            assert "Custom path" in rendered
+        assert tree.to_data() == original
+
+
+def test_documented_template_class_and_dom_inventories():
+    from crud_views.apps import CrudViewsConfig
+
+    theme = (ROOT / "docs/reference/theme.md").read_text().split("## Experimental navigation overrides", 1)[1]
+    theme = theme.split("## INSTALLED_APPS ordering", 1)[0]
+    buttons = (ROOT / "docs/reference/buttons.md").read_text().split("### Experimental navigation defaults", 1)[1]
+    buttons = buttons.split("### Optional workflow defaults", 1)[0]
+    expected = CrudViewsConfig.crud_views_button_class_defaults
+    pattern = r"\| `(experimental-navigation-[^`]+)` \| `([^`]+)` \|"
+    assert dict(re.findall(pattern, theme)) == expected
+    assert dict(re.findall(pattern, buttons)) == expected
+    paths = re.findall(r"`(crud_views/experimental/navigation/[a-z_]+\.html)`", theme)
+    assert set(paths) == {
+        f"crud_views/experimental/navigation/{name}.html" for name in ("navbar", "tree", "children", "node_content")
+    }
+    for path in paths:
+        assert (ROOT / "src/crud_views/templates" / path).is_file()
+    javascript = (ROOT / "docs/reference/javascript.md").read_text().split("## Experimental navigation", 1)[1]
+    javascript = javascript.split("## Manage defaults", 1)[0]
+    documented = set(re.findall(r"\| `(data-cv-experimental-[a-z-]+)` \|", javascript))
+    templates_source = "\n".join((ROOT / "src/crud_views/templates" / path).read_text() for path in paths)
+    assert documented == set(re.findall(r"data-cv-experimental-[a-z-]+", templates_source))
+    assets = recipe("navigation-assets", "django", ROOT / "docs/reference/javascript.md")
+    for path in re.findall(r"static '(crud_views/experimental/navigation/[^']+)'", assets):
+        assert (ROOT / "src/crud_views/static" / path).is_file()
+    source = (ROOT / "src/crud_views/static/crud_views/experimental/navigation/tree.js").read_text()
+    assert "cv.experimentalNavigation =" in source and "init(root = document)" in source
+    for document in (javascript, theme):
+        for requirement in (
+            "data-js-namespace",
+            "Collapse",
+            "bootstrap",
+            "cv.adapters.collapse.toggle",
+            "controls hidden",
+            "tree-template and script override",
+            "unchanged",
+        ):
+            assert requirement in document
+    assert "globalThis[namespace]?.Collapse" in source
+
+
+def test_documented_experimental_reference_links_and_settings():
+    documents = ["index.md", "settings.md", "buttons.md", "theme.md", "javascript.md"]
+    for name in documents:
+        text = (ROOT / "docs/reference" / name).read_text()
+        assert re.search(r"\]\(experimental_navigation\.md(?:#[^)]+)?\)", text)
+    assert "Experimental navigation: experimental_navigation.md" in (ROOT / "docs/reference/.pages").read_text()
+    assert "docs/reference/.pages" in (ROOT / "mkdocs.yml").read_text()
+    settings_doc = (ROOT / "docs/reference/settings.md").read_text().split("## Experimental navigation settings")[1]
+    settings_doc = settings_doc.split("## Manage diagnostics")[0]
+    assert "call-time" in settings_doc and "whole-name" in settings_doc
+    for setting in ("CRUD_VIEWS_NAVS", "CRUD_VIEWS_NAVIGATION_DIAGNOSTICS"):
+        assert setting in settings_doc and setting in REFERENCE.read_text()
+
+    # Resolve links introduced by these sections, including exact heading anchors.
+    for file, text in (
+        (REFERENCE, REFERENCE.read_text()),
+        (
+            ROOT / "docs/reference/theme.md",
+            (ROOT / "docs/reference/theme.md")
+            .read_text()
+            .split("## Experimental navigation overrides")[1]
+            .split("## INSTALLED_APPS ordering")[0],
+        ),
+        (
+            ROOT / "docs/reference/javascript.md",
+            (ROOT / "docs/reference/javascript.md")
+            .read_text()
+            .split("## Experimental navigation")[1]
+            .split("## Manage defaults")[0],
+        ),
+    ):
+        for link in re.findall(r"\]\(([^)]+\.md(?:#[^)]+)?)\)", text):
+            path, _, anchor = link.partition("#")
+            target = (file.parent / path).resolve()
+            assert target.is_file(), link
+            if anchor:
+                headings = re.findall(r"^#{1,6}\s+(.+)$", target.read_text(), re.MULTILINE)
+                slugs = {re.sub(r"[^\w\s-]", "", heading).strip().lower().replace(" ", "-") for heading in headings}
+                assert anchor in slugs, link

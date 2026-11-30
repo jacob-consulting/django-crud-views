@@ -227,6 +227,122 @@ After release, CoreUI and Tabler themes can remove their namespace/placement ada
 Tabler can register `tabler` with `{"context": "bottom"}` while keeping its own independent prefix choice.
 Retain overrides for other behavior. This is downstream adoption guidance; no downstream theme source is changed here.
 
+## Experimental navigation overrides
+
+[Experimental navigation](experimental_navigation.md) has its own opt-in template, context, class and asset
+contract. These names are experimental even though they use the ordinary Django loader and existing class
+registry. Minor releases may change them with changelog/migration guidance; patches preserve compatibility;
+stable promotion needs a separate explicit decision. Stable ViewSet Navigation remains independent.
+
+### Templates and render context
+
+| Template path | Responsibility |
+| --- | --- |
+| `crud_views/experimental/navigation/navbar.html` | Stock Bootstrap top menu, one dropdown level |
+| `crud_views/experimental/navigation/tree.html` | Complete recursive tree landmark and root list |
+| `crud_views/experimental/navigation/children.html` | One tree node, optional disclosure and recursive children |
+| `crud_views/experimental/navigation/node_content.html` | Escaped icon/label content inside the structural link or group |
+
+Override **either stock template** by placing the same path in a theme app before `crud_views` in
+`INSTALLED_APPS`, or in a project template directory searched first. Normal Django loader precedence applies;
+a custom loader configuration owns its own order. A declaration's `template` or render-time `template=` can
+select another path. A declaration's `node_content_template` changes only the content inside each link/group.
+
+| Context | Meaning |
+| --- | --- |
+| `navigation` | Saved `ResolvedNavigation`, including landmark `label` |
+| `nodes` | Presentation dictionaries for the selected renderer; stock top-menu projection can flatten them |
+| `render_id` | Unique per-render DOM identifier, independent of application node IDs |
+| `node_content_template` | Selected content-template path |
+| `node` | Current presentation dictionary in child/content templates |
+| `depth`, `panel_id`, `initial_open` | Tree child include context, also available on its `node` |
+| Caller context / `request` | Preserved, except the reserved render keys above are supplied by the renderer |
+
+Each display `node` carries `id`, `label`, `icon`, `url`, `active`, `active_ancestor`, `current_page`, `metadata`,
+`children`, plus `depth`, `panel_id`, `initial_open`, translated `expand_label`/`collapse_label` and escaped
+JSON `toggle_labels`. Top projection can add `heading=True` for a flattened group. Presentation fields do not
+enter `to_data()`. Templates consume retained nodes, never rerun access checks, providers or business rules.
+
+For application metadata, create `myapp/navigation_content.html` and select that path with
+`node_content_template="myapp/navigation_content.html"`:
+
+<!-- recipe: navigation-content -->
+```django
+<span>{{ node.label }}</span>
+{% if node.metadata.completed %}<span class="badge text-bg-success">Completed</span>{% endif %}
+```
+
+The structural template owns `<a>`, unlinked groups, children and disclosure buttons. Keep content overrides
+free of nested links or duplicate access checks; escape metadata and translate application captions. There is
+no package badge schema. The reference example's richer content and progress labels belong to its application.
+
+### Finite class slots
+
+These are complete class strings. Installed `CrudViewsConfig` defaults → theme `register_button_classes()` →
+project `CRUD_VIEWS_BUTTON_CLASSES` applies per key. `None` or `""` clears classes. The registered defaults do
+not opt a page into rendering, and an arbitrary experimental prefix or mode suffix does not bypass unknown-key
+enforcement (`crud_views.W362`). See the canonical [button inventory](buttons.md#experimental-navigation-defaults).
+
+| Key | Default |
+| --- | --- |
+| `experimental-navigation-top:wrapper` | `cv-experimental-navigation-top` |
+| `experimental-navigation-top:list` | `navbar-nav` |
+| `experimental-navigation-top:item` | `nav-item dropdown` |
+| `experimental-navigation-top:link` | `nav-link dropdown-item` |
+| `experimental-navigation-top:link-active` | `active` |
+| `experimental-navigation-top:link-section` | `fw-medium text-decoration-underline` |
+| `experimental-navigation-top:toggle` | `nav-link dropdown-toggle` |
+| `experimental-navigation-top:group` | `dropdown-header` |
+| `experimental-navigation-top:dropdown` | `dropdown-menu` |
+| `experimental-navigation-tree:wrapper` | `cv-experimental-navigation-tree mb-3` |
+| `experimental-navigation-tree:list` | `list-unstyled` |
+| `experimental-navigation-tree:item` | `position-relative` |
+| `experimental-navigation-tree:link` | `text-decoration-none` |
+| `experimental-navigation-tree:link-active` | `bg-primary text-white` |
+| `experimental-navigation-tree:link-section` | `fw-medium text-decoration-underline` |
+| `experimental-navigation-tree:toggle` | `btn btn-outline-secondary` |
+| `experimental-navigation-tree:group` | `fw-medium` |
+
+In a theme's `AppConfig.ready()`:
+
+<!-- recipe: navigation-classes -->
+```python
+from crud_views.lib.button_classes import register_button_classes
+
+register_button_classes({"experimental-navigation-tree:link": "theme-tree-link"})
+```
+
+Projects can then set `CRUD_VIEWS_BUTTON_CLASSES = {"experimental-navigation-tree:link": "project-tree-link"}`.
+This changes presentation only. The stock templates also reuse stable `context:hidden-label` for accessible
+current-item/section text; that existing key keeps its stable contract.
+
+### Stock renderer and browser boundaries
+
+The top menu depends on Bootstrap-compatible dropdown CSS/JavaScript and the application's navbar shell.
+Its dropdown toggle uses the registered native data prefix (`bs` by default), independently of JS namespace.
+A deeper hierarchy is flattened only for this stock top display: group headings and every retained own/descendant
+link remain, with a `RuntimeWarning` saying the display was flattened and recommending the tree renderer.
+The saved result and export keep their original hierarchy. Use the tree for visibly nested levels.
+
+The tree is a complete readable nested list before enhancement. Include the opt-in
+`crud_views/experimental/navigation/navigation.css` and `crud_views/experimental/navigation/tree.js` paths.
+Stock enhancement needs callable `cv.adapters.collapse.toggle` **and** a Bootstrap-compatible `Collapse` on
+the namespace configured by `#cv-config` `data-js-namespace` (default `bootstrap`). Its initial `collapse`/`show`
+classes belong to this bounded stock renderer. A custom collapse adapter alone, without that compatible
+`Collapse`, leaves all branches readable and controls hidden. To enhance another structure/library, use the
+experimental tree-template and script override route: provide your own tree markup and opted-in script, retaining
+the saved result's access filtering. Replacing only the shared adapter does not make the stock enhancer compatible.
+The shared `cv.adapters` contract is unchanged. See [assets, initializer and DOM markers](javascript.md#experimental-navigation).
+
+The root and current path open initially; unrelated branches collapse locally with no network/provider work.
+Current page links use `aria-current="page"`; another action of the same entity uses `aria-current="true"` and
+hidden “Current item” text. Section/ancestor highlighting adds “Current section” and never claims the exact page.
+Landmarks are labelled; links and buttons are separate native controls with normal Tab/Enter/Space behavior.
+Disclosure has descriptive translated names, unique `aria-controls`, synchronized `aria-expanded` and focus return
+before an accepted collapse hides a focused descendant. Missing scripts/dependencies or enhancement failure leave
+readable links. Scoped CSS wraps long text, retains visible focus and natural tree height, gives toggles 40px targets,
+and limits dropdowns to the viewport. Translatable source does not itself certify a translated catalogue.
+
 ## INSTALLED_APPS ordering (the one rule that matters)
 
 Your theme app **must be listed before `crud_views`** so its templates are found first:

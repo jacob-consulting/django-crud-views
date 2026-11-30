@@ -1,8 +1,7 @@
 site_name: Django CRUD Views
 theme: readthedocs
-#nav:
-#  - Home: index.md
-#  - Development: development.md
+# Navigation is owned by docs/.pages and docs/reference/.pages (awesome-pages).
+# The experimental navigation reference is enrolled there under Actions & navigation.
 plugins:
     - search
     - awesome-pages

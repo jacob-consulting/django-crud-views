@@ -29,6 +29,66 @@ Call-time resolution permits late config or bundles on a subsequent existing cal
 recreate existing instances. The selected library must also be present for its own data-API components. jQuery is
 needed only on pages with formsets and by jQuery-based extensions, see [jQuery](#jquery).
 
+## Experimental navigation
+
+The [experimental navigation API](experimental_navigation.md) adds two **opt-in** static assets outside the
+stable core script list. Neither is automatically included by `cv_js`/`cv_css`; a participating application
+includes them explicitly (or deliberately registers its own bundle):
+
+<!-- recipe: navigation-assets -->
+```django
+{% load static crud_views %}
+{% cv_css %}
+<link rel="stylesheet" href="{% static 'crud_views/experimental/navigation/navigation.css' %}">
+{% cv_js %}
+<script src="{% static 'crud_views/experimental/navigation/tree.js' %}"></script>
+```
+
+Keep CSS in the head and scripts in the base template's normal script area. Render `cv_config` and load the
+selected UI library and adapters before tree initialization, including immediate initialization when the
+document is already ready. A project-owned script can call `cv.experimentalNavigation.init(root=document)`
+again after inserting markup. Initialization is idempotent and automatic at DOMContentLoaded/ready; the
+initializer also accepts a tree root itself. It does not listen for modal insertion automatically.
+
+Stock tree enhancement requires **both** callable `cv.adapters.collapse.toggle` and a Bootstrap-compatible
+`Collapse` on the namespace configured by `#cv-config` `data-js-namespace` (default `bootstrap`). Checking for
+that component is only a presence check; interactive library calls go through the existing adapter. The
+stock enhancer sets initial `collapse`/`show` classes synchronously without a toggle or animation. These CSS
+classes belong to the bounded Bootstrap-compatible stock renderer. A theme with only a custom collapse adapter
+and no compatible `Collapse` leaves all branches readable and controls hidden. For another library, use the
+experimental tree-template and script override route described in [theme overrides](theme.md#experimental-navigation-overrides).
+Replacing the adapter alone does not establish compatibility. The shared `cv.adapters` contract stays unchanged.
+
+The root and current-entity path start open; unrelated branches start collapsed. The **complete retained tree**
+is already in the DOM: disclosure makes no fetch/XHR/request and does not resolve or authorize again.
+Only `true` from `cv.adapters.collapse.toggle(panel)` changes accepted open state, ARIA and translated names;
+`false` preserves state/focus during a refused transition. An accepted close returns focus to the control before
+hiding its focused descendant. Throws restore readable lists and hide controls in that tree, log the real error
+and leave other trees independent. Missing script/adapter/component likewise leaves readable links.
+
+| Experimental DOM marker | Contract |
+| --- | --- |
+| `data-cv-experimental-navigation` | Wrapper value `tree` or `top`; tree behavior is scoped to its own wrapper |
+| `data-cv-experimental-node` | Application node ID, separate from render-local DOM IDs |
+| `data-cv-experimental-toggle` | Escaped JSON object containing translated `expand` and `collapse` accessible names |
+| `data-cv-experimental-panel` | Complete child list; connected by the control's `aria-controls` |
+| `data-cv-experimental-initial-open` | `true`/`false` on panels for initial root/current-path visibility |
+
+Do not also put native `data-{prefix}-toggle`/target attributes on tree controls: the enhancer owns disclosure.
+The **top menu** uses the registered native data prefix for its Bootstrap dropdowns; its shell and library bundle
+remain application-owned. It supports one dropdown level. Deeper input produces group headings and retained
+links in a flattened display with a developer warning; saved/exported hierarchy is unchanged.
+
+`navigation.css` scopes wrapping, focus, indentation and viewport/scroll limits to experimental wrappers; it
+introduces no fixed-height tree. Labelled landmarks, native links/buttons, current-page versus current-entity
+ARIA and section text are described in the [template contract](theme.md#stock-renderer-and-browser-boundaries).
+Application export consumers use `json_script`, `JSON.parse` and `textContent`; no bundled tree library or
+server branch endpoint is provided.
+
+Both asset paths, `cv.experimentalNavigation.init` and the five navigation-specific DOM markers are experimental.
+Minor changes require changelog and migration guidance, patches preserve compatibility, and stable promotion
+requires an explicit decision. This exception does not reclassify shared adapters or other existing scripts.
+
 ## Manage defaults
 
 The external `crud_views/js/manage.js` script enhances the shared core/Guardian diagnostic page. It binds a

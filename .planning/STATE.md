@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 8
+current_plan: 9
 status: executing
-stopped_at: Completed 06.55-06-PLAN.md
-last_updated: "2026-11-30T18:59:35.442Z"
+stopped_at: Completed 06.55-13-PLAN.md
+last_updated: "2026-11-30T19:11:19.033Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 06 complete; build/render/export diagnostics and fresh Guardian decisions verified
-state_head: a41ba13c46f3163052728e7eab0256575bd304f4
+last_activity_desc: Phase 06.55 plan 13 complete; finite experimental theme guards and canonical references verified
+state_head: 676f2cf5f2d0c131d09e2e064df0e92876cf8e85
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 331
+  completed_plans: 332
 milestone_name: milestone
 ---
 
@@ -33,12 +33,19 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
-Current Plan: 8
+Current Plan: 9
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 06 complete; build/render/export diagnostics and fresh Guardian decisions verified
+Last activity: 2026-11-30 — Phase 06.55 plan 13 complete; finite experimental theme guards and canonical references verified
 
-Next: $gsd-execute-phase 06.55 — Wave 5 plan 13; plans 01–07 are complete and 8 plans remain. Current Plan 8 is the execution counter; the approved dependency order runs plan13 before plan08.
+Next: $gsd-execute-phase 06.55 — Wave 6 plans 08/14, in that order; plans 01–07 and 13 are complete and 7 plans remain. Current Plan 9 is the execution counter, not the next plan filename.
+
+### Phase 06.55 plan 13 — 2026-11-30
+
+- Stable core142/workflow18 inventories remain explicit and separate from the exact 17 installed experimental keys. Lifecycle, fresh import and both workflow configurations verify 159/177 effective defaults, theme/project precedence and negative cases. Literal masks cover only approved AppConfig value spans; unknown slots, stray literals and default collisions remain rejected.
+- Only the exact experimental navbar path joins the native data-attribute allowlist. Literal bs and theme-prefix mutations still reject unrelated templates and native tree toggles. Canonical buttons/settings references explicitly classify experimental keys and raw call-time settings, with minor/patch/promotion policy and links for plan11 completion.
+- Final exact commands pass **413 in 3.98s** and **91 in 2.10s**, six workers. Scoped Ruff/format and diff checks pass. Production source is unchanged. Both RED reports passed machine and semantic validation; no plan verification was skipped.
+- Task commits `19d0dfda`, `d2dfab23`, `9b34d0fa`, `d2c079d7`; immediate SUMMARY `676f2cf5` precedes tracking. ROADMAP accepted **8/15 In Progress** before STATE advanced once to execution counter9. One metric and three decisions retained; totals **60/62 phases**, **332/339 authored plans**. Only the SDK state.json updated_at delta was restored after comparison, preserving user dirt byte-for-byte. Full phase/browser/example/installed-distribution and strict documentation acceptance remain later plans; no phase completion or shipping action occurred.
 
 ### Phase 06.55 plan 06 — 2026-11-30
 
@@ -2334,6 +2341,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.55 P07 | 7min | 3 tasks | 8 files |
 | Phase 06.55 P05 | 11min | 2 tasks | 6 files |
 | Phase 06.55 P06 | 11min | 2 tasks | 8 files |
+| Phase 06.55 P13 | 7min | 2 tasks | 6 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2786,6 +2794,9 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Keep latest build/render/export records in a bounded result.diagnostics mapping, outside to_data().
 - [Phase 06.55]: Read raw diagnostic settings per operation; absent/None follows DEBUG and off never constructs a collector.
 - [Phase 06.55]: Log count-only JSON at INFO; render comments label original_build_queries separately, with null for an unmeasured build.
+- [Phase 06.55]: Keep stable 142 core and 18 workflow inventories separate from the 17 installed experimental keys; effective totals are 159 without workflow and 177 with workflow.
+- [Phase 06.55]: Allow only the experimental navbar exact template path and exact AppConfig default-value spans; keep unrelated literals, slots and native tree toggles rejected.
+- [Phase 06.55]: Document raw call-time navigation settings in a separately classified experimental section; plan11 supplies the full reference and final stability policy.
 
 ### Pending Todos
 
@@ -2897,6 +2908,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T18:59:25.714Z
-Stopped at: Completed 06.55-06-PLAN.md
+Last session: 2026-11-30T19:11:09.828Z
+Stopped at: Completed 06.55-13-PLAN.md
 Resume file: None

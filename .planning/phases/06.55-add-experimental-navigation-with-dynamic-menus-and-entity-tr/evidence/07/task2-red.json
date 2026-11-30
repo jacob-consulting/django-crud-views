@@ -1,0 +1,13 @@
+{
+  "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py::test_seed_idempotent_relationships_and_scalar_edits -q --junitxml=../../.planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/07/task2-red.xml",
+  "exitCode": 1,
+  "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\" time=\"0.789\" timestamp=\"2026-11-30T18:22:02.320467+00:00\" hostname=\"weaver-dev\"><testcase classname=\"navigation_demo.tests\" name=\"test_seed_idempotent_relationships_and_scalar_edits\" time=\"0.677\"><failure message=\"AssertionError: The reproducible prepared-answer seed must exist&#10;assert None is not None\">def test_seed_idempotent_relationships_and_scalar_edits():\n&gt;       seed = seed_function()\n               ^^^^^^^^^^^^^^^\n\nnavigation_demo/tests.py:231: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def seed_function():\n        try:\n            module = importlib.import_module(\"navigation_demo.seed\")\n        except ModuleNotFoundError as exc:\n            if exc.name != \"navigation_demo.seed\":\n                raise\n            module = None\n&gt;       assert module is not None, \"The reproducible prepared-answer seed must exist\"\nE       AssertionError: The reproducible prepared-answer seed must exist\nE       assert None is not None\n\nnavigation_demo/tests.py:218: AssertionError</failure></testcase></testsuite></testsuites>",
+  "targetTest": "test_seed_idempotent_relationships_and_scalar_edits",
+  "targetFile": "examples/bootstrap5/navigation_demo/tests.py",
+  "expected": "Repeatable sample identities, mixed completion and preserved user edits.",
+  "actual": "AssertionError: The reproducible prepared-answer seed must exist",
+  "reportPath": ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/07/task2-red.xml",
+  "runStartedAt": 1796062921.7867424,
+  "reportModifiedAt": 1796062923.1082366,
+  "semanticAssessment": "The selected test executed and failed at the explicit missing-seed feature assertion; no collection/import/fixture error."
+}

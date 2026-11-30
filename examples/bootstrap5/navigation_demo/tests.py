@@ -206,3 +206,99 @@ def test_provider_denied_question_does_not_recalculate_source_totals(rf):
     assert root.children[0].metadata == {"answered": 2, "total": 3, "completed": False}
     assert [node.label for node in root.children[0].children] == ["Answered first", "Answered tie"]
     assert all(node.id != f"question-answer:{data.questions[0].pk}" for node in root.children[0].children)
+
+
+def seed_function():
+    try:
+        module = importlib.import_module("navigation_demo.seed")
+    except ModuleNotFoundError as exc:
+        if exc.name != "navigation_demo.seed":
+            raise
+        module = None
+    assert module is not None, "The reproducible prepared-answer seed must exist"
+    return module.seed
+
+
+def answer_models(models):
+    return (models.QuestionnaireAnswer, models.PageAnswer, models.QuestionAnswer)
+
+
+def all_demo_models(models):
+    return (models.PageDefinition, models.QuestionDefinition, *answer_models(models))
+
+
+def test_seed_idempotent_relationships_and_scalar_edits():
+    seed = seed_function()
+    models, _ = demo_modules()
+    seed()
+    roots = models.QuestionnaireAnswer.objects.order_by("pk")
+    assert roots.count() == 3
+    prepared, other, empty = roots
+    assert prepared.page_answers.count() == 2
+    assert other.page_answers.count() == 1
+    assert empty.page_answers.count() == 0
+    answers = models.QuestionAnswer.objects.filter(page_answer__questionnaire_answer=prepared)
+    assert answers.count() == 4
+    assert set(answers.values_list("is_answered", flat=True)) == {False, True}
+    assert all(answer.question.page_id == answer.page_answer.page_id for answer in models.QuestionAnswer.objects.all())
+    # Re-seeding is safe after an ordinary user edits a title or response.
+    prepared.title = "Edited title"
+    prepared.save(update_fields=["title"])
+    answer = answers.filter(is_answered=False).first()
+    answer.answer = "My own response"
+    answer.is_answered = True
+    answer.save(update_fields=["answer", "is_answered"])
+    before = {model._meta.label: list(model.objects.order_by("pk").values()) for model in all_demo_models(models)}
+    seed()
+    after = {model._meta.label: list(model.objects.order_by("pk").values()) for model in all_demo_models(models)}
+    assert after == before
+
+
+def test_seed_grants_only_explicit_answer_permissions():
+    models, _ = demo_modules()
+    seed_function()()
+    for username, actions in (("alice", ("view", "change")), ("bob", ("view",)), ("charlie", ()), ("developer", ())):
+        user = get_user_model().objects.get(username=username)
+        expected = {
+            f"navigation_demo.{action}_{model._meta.model_name}"
+            for action in actions
+            for model in answer_models(models)
+        }
+        assert {
+            permission for permission in user.get_all_permissions() if permission.startswith("navigation_demo.")
+        } == expected
+        assert not user.is_staff and not user.is_superuser
+    seed_function()()
+    bob = get_user_model().objects.get(username="bob")
+    assert not bob.has_perm("navigation_demo.change_questionanswer")
+
+
+def test_migration_is_applied_and_matches_all_model_tables():
+    from django.db.migrations.loader import MigrationLoader
+    from django.db.migrations.recorder import MigrationRecorder
+
+    models, _ = demo_modules()
+    key = ("navigation_demo", "0001_initial")
+    assert key in MigrationLoader(connection).disk_migrations
+    assert key in MigrationRecorder(connection).applied_migrations()
+    tables = connection.introspection.table_names()
+    for model in all_demo_models(models):
+        assert model._meta.db_table in tables
+    data = prepared_answers(models)
+    assert models.QuestionAnswer.objects.filter(page_answer__questionnaire_answer=data.root).count() == 4
+
+
+def test_migration_answer_uniqueness_and_cascade():
+    from django.db import IntegrityError, transaction
+
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    with pytest.raises(IntegrityError), transaction.atomic():
+        models.PageAnswer.objects.create(questionnaire_answer=data.root, page=data.first.page)
+    with pytest.raises(IntegrityError), transaction.atomic():
+        models.QuestionAnswer.objects.create(page_answer=data.first, question=data.questions[0].question)
+    data.root.delete()
+    assert models.PageAnswer.objects.count() == 1
+    assert models.QuestionAnswer.objects.count() == 1
+    assert models.PageDefinition.objects.count() == 3
+    assert models.QuestionDefinition.objects.count() == 4

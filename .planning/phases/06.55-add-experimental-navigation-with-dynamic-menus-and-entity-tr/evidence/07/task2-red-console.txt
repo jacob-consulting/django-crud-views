@@ -1,0 +1,26 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_seed_idempotent_relationships_and_scalar_edits ______________
+
+    def test_seed_idempotent_relationships_and_scalar_edits():
+>       seed = seed_function()
+               ^^^^^^^^^^^^^^^
+
+navigation_demo/tests.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def seed_function():
+        try:
+            module = importlib.import_module("navigation_demo.seed")
+        except ModuleNotFoundError as exc:
+            if exc.name != "navigation_demo.seed":
+                raise
+            module = None
+>       assert module is not None, "The reproducible prepared-answer seed must exist"
+E       AssertionError: The reproducible prepared-answer seed must exist
+E       assert None is not None
+
+navigation_demo/tests.py:218: AssertionError
+=========================== short test summary info ============================
+FAILED navigation_demo/tests.py::test_seed_idempotent_relationships_and_scalar_edits
+1 failed in 0.78s

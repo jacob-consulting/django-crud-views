@@ -377,3 +377,67 @@ def test_documented_experimental_reference_links_and_settings():
                 headings = re.findall(r"^#{1,6}\s+(.+)$", target.read_text(), re.MULTILINE)
                 slugs = {re.sub(r"[^\w\s-]", "", heading).strip().lower().replace(" ", "-") for heading in headings}
                 assert anchor in slugs, link
+
+
+def test_documented_compatibility_covers_each_public_surface():
+    reference = REFERENCE.read_text().split("## Experimental compatibility")[1]
+    for symbol in api.__all__:
+        assert f"`{symbol}`" in reference
+    for kind in (
+        "Settings",
+        "Template tags",
+        "Templates and contexts",
+        "Class slots",
+        "Static assets",
+        "JavaScript API and DOM markers",
+        "System-check IDs",
+    ):
+        assert f"| {kind} |" in reference
+    texts = (
+        reference,
+        (ROOT / "CHANGELOG.md").read_text().split("- **Experimental navigation** (#423):")[1].split("\n- ")[0],
+        (ROOT / "docs/migrating-1.0.md")
+        .read_text()
+        .split("## Experimental navigation adoption")[1]
+        .split("## Link access hooks")[0],
+    )
+    for text in texts:
+        normalized = " ".join(text.lower().split())
+        for phrase in (
+            "minor releases",
+            "changelog and migration guidance",
+            "patch releases preserve compatibility",
+            "separate explicit maintainer decision",
+            "1.0.0",
+            "opt-in",
+        ):
+            assert phrase in normalized
+        for surface in ("python", "settings", "tags", "templates", "contexts", "class", "javascript", "system-check"):
+            assert surface in normalized
+        assert "stability" in normalized and "navbar" in normalized and "check_link_access" in normalized
+
+
+def test_documented_opt_in_keeps_unused_declarations_and_assets_inert(request_with_user, asset_registry):
+    calls = []
+
+    def unused(context):
+        calls.append("unused")
+        raise AssertionError("An unused attached name must not build")
+
+    class Parent:
+        def get_context_data(self, **kwargs):
+            return kwargs
+
+    class Attached(api.CrudViewNavigationMixin, Parent):
+        cv_navigations = {"unused": api.Navigation(items=unused)}
+
+    view = Attached()
+    view.request = request_with_user
+    context = view.get_context_data(request=request_with_user)
+    assert context["cv_navigations"] is view.cv_navigations and calls == []
+    assets = Template("{% load crud_views %}{% cv_css %}{% cv_js %}")
+    before = assets.render(Context(context))
+    assert "experimental/navigation" not in before
+    result = execute("static-menu", request=request_with_user)["result"]
+    assert result.render() and assets.render(Context(context)) == before
+    assert calls == []

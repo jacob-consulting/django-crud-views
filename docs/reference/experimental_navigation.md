@@ -451,3 +451,30 @@ polymorphic discovery, inheritance-PK translation, independent identical URL-mou
 automatic tree/decision caches and deferred child loading are unsupported. There is no bundled JS tree library,
 standard badge/completion engine or per-node CRUD action collection. Templates and application providers remain
 the extension points. The existing stable NavBar is available independently.
+
+## Experimental compatibility
+
+This opt-in experiment ships in 1.0.0 outside the stable compatibility contract. **Minor releases may make
+experimental breaking API changes with changelog and migration guidance; patch releases preserve compatibility.**
+Promotion to stable requires a separate explicit maintainer decision. Neither documentation, registration in
+the shared class table nor inclusion in a 1.0.0 distribution automatically graduates it. A Python namespace
+alone cannot classify settings, tags or theme surfaces; the exception explicitly includes all of these:
+
+| Surface | Experimental contract |
+| --- | --- |
+| Python declarations and results | `Navigation`, `NavNode`, `NavigationContext`, `ResolvedNavigation`, `ResolvedNode`; their fields and resolve/render/export behavior |
+| Python integration | `register_navigation`, `get_navigation`, `resolve_navigation`, `CrudViewNavigationMixin`, `cv_navigations`, `cv_get_navigation_context`, `cv_resolve_navigation` |
+| Settings | Raw call-time `CRUD_VIEWS_NAVS` and `CRUD_VIEWS_NAVIGATION_DIAGNOSTICS` |
+| Template tags | `resolve_navigation` and `render_navigation` in `crud_views_experimental_navigation` |
+| Templates and contexts | Four `crud_views/experimental/navigation/*.html` paths and the documented [render context](theme.md#templates-and-render-context) |
+| Class slots | Exactly 17 `experimental-navigation-top:*` / `experimental-navigation-tree:*` keys in the [finite table](theme.md#finite-class-slots) |
+| Static assets | `crud_views/experimental/navigation/tree.js` and `crud_views/experimental/navigation/navigation.css` |
+| JavaScript API and DOM markers | `cv.experimentalNavigation.init` and the [five experimental markers](javascript.md#experimental-navigation) |
+| System-check IDs | `experimental_navigation.E001` through `experimental_navigation.E005` |
+
+The [stability inventory](../development/stability.md) governs classification alongside this explicit exception;
+the [settings](settings.md#experimental-navigation-settings), [buttons](buttons.md#experimental-navigation-defaults),
+[theme](theme.md#experimental-navigation-overrides) and [JavaScript](javascript.md#experimental-navigation)
+references identify their experimental entries separately. Stable `NavBar`, `check_link_access`, shared adapters
+and request gates retain their own promises. See [adoption and migration](../migrating-1.0.md#experimental-navigation-adoption).
+This reference describes the implemented contract; it does not certify every runtime/theme combination.

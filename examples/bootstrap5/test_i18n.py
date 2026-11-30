@@ -11,6 +11,16 @@ LOCALE_DIR = Path(__file__).resolve().parent / "locale"
 LOCALES = ["de"]
 
 
+@pytest.fixture(autouse=True)
+def restore_active_language():
+    # LocaleMiddleware activates the client language but does not restore it after a request.
+    # Keep real client/session behavior inside each test without leaking it to later modules.
+    from django.utils import translation
+
+    with translation.override(translation.get_language()):
+        yield
+
+
 @pytest.mark.django_db
 def test_browser_language_default_de():
     client = Client()

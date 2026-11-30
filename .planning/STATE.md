@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 11
+current_plan: 12
 status: executing
-stopped_at: Completed 06.55-14-PLAN.md
-last_updated: "2026-11-30T19:39:37.140Z"
+stopped_at: Completed 06.55-09-PLAN.md
+last_updated: "2026-11-30T19:53:50.522Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 14 complete; exact developer reads and observable count-only example logging verified
-state_head: 50b6ff1871adc00cdf28c4b1e65b7b16400e054e
+last_activity_desc: Phase 06.55 plan 09 complete; catalogue-driven main, shell controls and seed/source coexistence verified
+state_head: 0f39a10ffc31d62f3967cafe516154363e8919d8
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 334
+  completed_plans: 335
 milestone_name: milestone
 ---
 
@@ -33,12 +33,20 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
-Current Plan: 11
+Current Plan: 12
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 14 complete; exact developer reads and observable count-only example logging verified
+Last activity: 2026-11-30 — Phase 06.55 plan 09 complete; catalogue-driven main, shell controls and seed/source coexistence verified
 
-Next: $gsd-execute-phase 06.55 — Wave 7 plan 09; plans 01–08, 13 and 14 are complete and 5 plans remain. Current Plan 11 is the execution counter, not the next plan filename.
+Next: $gsd-execute-phase 06.55 — Wave 8 plans 11 and 15; plans 01–09, 13 and 14 are complete and 4 plans remain. Current Plan 12 is the execution counter, not the next plan filename.
+
+### Phase 06.55 plan 09 — 2026-11-30
+
+- One feature catalogue owns the explicit CRUD targets and menu variants. Named main retains all 27 previous destinations/captions/icons in order subject to shared access, plus the experimental questionnaire entry with its final docs reference. The compatibility tag delegates to the same projection; ordinary routes and collection sections preserve distinct active rules.
+- The actual shell explicitly resolves/renders main, preserving brand, xl collapse, language and CSRF-protected authentication controls. One global stylesheet coexists with scoped tree/export scripts. Actual descendant pages independently build main and questionnaire, retain unique IDs/current states, and render every selected source file. Full seed twice preserves all managed feature-model snapshots and edited answers, with formsets and developer permissions intact.
+- Exact commands pass **10 in 3.14s** and **81 in 13.23s**. Full project/demo pass **134 plus 81 subtests in 12.60s**; affected project/developer/logging/navigation/queryset/formsets/navbar pass **268 plus 209 subtests in 39.04s**, six workers. Django and scoped Ruff/format/diff checks pass; stable src is unchanged. Five existing Campaign warnings remain documented.
+- Task commits `63ddb102`, `6fa5491d`, `8b234d53`, `ea7e812b`; immediate SUMMARY `0f39a10f` precedes tracking. Both RED reports passed machine and semantic validation. Parent-approved integration deviations remove the duplicate scoped CSS link and update three dependent queryset test-helper references. Plan11.1 owns the staged docs heading/backlink and unchanged reciprocal guard; browser/final acceptance remain later plans.
+- ROADMAP accepted **11/15 In Progress** before STATE advanced once to execution counter12. Wave7 is complete; plans11/15 are next. One metric and three decisions retained; totals **60/62 phases**, **335/339 authored plans**. Unscoped percentage is unchanged; only the SDK state.json updated_at delta is restored after comparison, preserving user dirt byte-for-byte. No phase completion or shipping action occurred.
 
 ### Phase 06.55 plan 14 — 2026-11-30
 
@@ -2360,6 +2368,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.55 P13 | 7min | 2 tasks | 6 files |
 | Phase 06.55 P08 | 12min | 3 tasks | 10 files |
 | Phase 06.55 P14 | 5min | 2 tasks | 4 files |
+| Phase 06.55 P09 | 10min | 2 tasks | 10 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2821,6 +2830,9 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Keep all five navigation model reads in the shared explicit developer allowlist; feature seeds never grant developer permissions.
 - [Phase 06.55]: Configure one application-owned navigation_console StreamHandler at INFO with propagation disabled and existing loggers retained.
 - [Phase 06.55]: Observe named application handlers directly and restore their streams in finally; exclude pytest capture handlers.
+- [Phase 06.55]: Keep explicit CRUD target pairs and variant records in the feature catalogue; navigation_groups projects menu entries without changing home/source metadata.
+- [Phase 06.55]: Resolve named main explicitly in the existing shell, using its one application-owned example-main render instance; load navigation CSS once globally and keep tree/export scripts scoped.
+- [Phase 06.55]: Preserve shared access and section semantics in real menu tests; keep the exact new documentation reference for dependent plan11.1 to complete.
 
 ### Pending Todos
 
@@ -2932,6 +2944,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T19:39:27.716Z
-Stopped at: Completed 06.55-14-PLAN.md
+Last session: 2026-11-30T19:53:40.655Z
+Stopped at: Completed 06.55-09-PLAN.md
 Resume file: None

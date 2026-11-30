@@ -16,6 +16,7 @@ from django.db import connection
 from django.test import override_settings
 from django.test.utils import CaptureQueriesContext
 from django.urls import clear_url_caches, resolve, reverse
+from django.utils.safestring import mark_safe
 from lxml import html
 from project.seeding import grant_model_perms
 
@@ -204,6 +205,165 @@ def test_request_gate_read_only_update_does_not_write(client):
     assert client.post(update, {"answer": "Forbidden", "is_answered": "on"}).status_code == 403
     answer.refresh_from_db()
     assert answer.answer == "" and answer.is_answered is False
+
+
+def tree_element(response):
+    trees = html.fromstring(response.content).xpath('//nav[@data-cv-experimental-navigation="tree"]')
+    assert len(trees) == 1, "Object pages must render one complete scoped answer tree"
+    return trees[0]
+
+
+def test_render_tree_placement_controls_and_bare_update_link(client):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    assert response.status_code == 200
+    tree = tree_element(response)
+    document = html.fromstring(response.content)
+    assert tree.attrib["aria-label"] == f"Navigation for {data.root.title}"
+    assert len(tree.xpath(".//li[@data-cv-experimental-node]")) == 8
+    assert len(tree.xpath('.//button[@hidden][@aria-expanded="true"]')) == 3
+    assert not tree.xpath(".//ul[@hidden]")
+    assert len(document.xpath("//h1")) == 1
+    ordered = list(document.iter())
+    scoped = document.xpath('//nav[@data-cv-experimental-navigation="tree"]')[0]
+    breadcrumb = document.xpath('//nav[@aria-label="breadcrumb"]')[0]
+    card = document.xpath('//main/div[contains(concat(" ",normalize-space(@class)," ")," card ")]')[0]
+    assert ordered.index(breadcrumb) < ordered.index(scoped) < ordered.index(card)
+    assert card.xpath('.//a[contains(@href,"/update/")]')
+    assert "3 of 4 answered" in tree.text_content()
+    assert "Completed" in tree.text_content() and "In progress" in tree.text_content()
+    styles = document.xpath('//link[@rel="stylesheet"]/@href')
+    assert "/static/crud_views/experimental/navigation/navigation.css" in styles
+    scripts = document.xpath("//script[@src]/@src")
+    assert scripts.index("/static/crud_views/js/viewset.js") < scripts.index(
+        "/static/crud_views/experimental/navigation/tree.js"
+    )
+    assert document.xpath('//script[@src="/static/crud_views/experimental/navigation/tree.js"][@defer]')
+    _, question, kwargs = page_target(views, data, "question")
+    link = tree.xpath(f'.//li[@data-cv-experimental-node="question-answer:{question.pk}"]/a/@href')
+    assert link == [reverse("question_answer-update", kwargs=kwargs)]
+    assert "?" not in link[0]
+    form = client.get(link[0])
+    assert form.status_code == 200
+    assert form.context["object"] == question
+    assert_owner_context(form, data)
+    assert cancel_href(form) == reverse("question_answer-detail", kwargs=kwargs)
+    assert tree_element(form).xpath('.//a[@aria-current="page"]/@href') == link
+
+
+@pytest.mark.parametrize("count", [0, 1, 3])
+def test_render_empty_one_many_answer_entry(client, count):
+    page_views()
+    models, _ = demo_modules()
+    client.force_login(actor_for(models))
+    roots = [models.QuestionnaireAnswer.objects.create(title=f"Prepared {i}") for i in range(count)]
+    response = client.get(reverse("questionnaire_answer-list"))
+    assert response.status_code == 200
+    document = html.fromstring(response.content)
+    assert not document.xpath('//*[@data-cv-experimental-navigation="tree"]')
+    assert "cv_navigations" not in response.context
+    if not count:
+        assert "No questionnaire answers are available. Return to the examples home page." in document.text_content()
+        assert document.xpath('//a[normalize-space(.)="Examples home"]/@href') == [reverse("home")]
+    else:
+        links = document.xpath('//a[normalize-space(.)="Explore experimental navigation"]/@href')
+        assert links == [reverse("questionnaire_answer-detail", kwargs={"pk": root.pk}) for root in roots]
+
+
+def test_render_no_pages_owner_leaf_and_explanation(client):
+    page_views()
+    models, _ = demo_modules()
+    root = models.QuestionnaireAnswer.objects.create(title="Empty questionnaire")
+    client.force_login(actor_for(models))
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": root.pk}))
+    tree = tree_element(response)
+    assert len(tree.xpath(".//li")) == 1
+    assert not tree.xpath(".//button")
+    assert "This questionnaire has no pages yet." in response.content.decode()
+    assert "Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility." in (
+        html.fromstring(response.content).text_content()
+    )
+
+
+@pytest.mark.parametrize("prune", [False, True])
+def test_render_denied_parent_group_or_prune(client, monkeypatch, prune):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    monkeypatch.setattr(views.PageAnswerDetailView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: False))
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {"questionnaire": replace(navigation.questionnaire_navigation, hide_denied_branches=prune)},
+    )
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    tree = tree_element(response)
+    assert not tree.xpath('.//a[contains(@href,"/page_answer/") and not(contains(@href,"/question_answer/"))]')
+    first = tree.xpath(f'.//li[@data-cv-experimental-node="page-answer:{data.first.pk}"]')
+    if prune:
+        assert not first
+        assert len(tree.xpath(".//li")) == 1
+    else:
+        assert len(first) == 1 and not first[0].xpath("./a")
+        assert len(first[0].xpath(".//a")) == 3
+        assert not tree.xpath(f'.//li[@data-cv-experimental-node="page-answer:{data.empty.pk}"]')
+
+
+def test_render_empty_result_and_no_matching_entity(client, monkeypatch):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    url = reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk})
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {"questionnaire": replace(navigation.questionnaire_navigation, items=[])},
+    )
+    response = client.get(url)
+    assert response.status_code == 200
+    assert not html.fromstring(response.content).xpath('//*[@data-cv-experimental-navigation="tree"]')
+    from crud_views.experimental.navigation import NavNode
+
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {
+            "questionnaire": replace(
+                navigation.questionnaire_navigation, items=[NavNode(id="home", label="Home", url="/")]
+            )
+        },
+    )
+    tree = tree_element(client.get(url))
+    assert not tree.xpath(".//*[@aria-current]")
+
+
+def test_render_metadata_and_labels_escape_upstream_safe_strings(client, monkeypatch):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    attack = '<img src=x onerror="alert(1)">'
+
+    def supplied(context):
+        nodes = navigation.build_questionnaire_tree(context)
+        nodes[0].label = mark_safe(attack)
+        nodes[0].node_attrs["answered"] = mark_safe(attack)
+        return nodes
+
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {"questionnaire": replace(navigation.questionnaire_navigation, items=supplied)},
+    )
+    tree = tree_element(client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk})))
+    assert not tree.xpath(".//img")
+    assert tree.text_content().count(attack) == 2
+    assert f"{attack} of 4 answered" in tree.text_content()
 
 
 def demo_modules():

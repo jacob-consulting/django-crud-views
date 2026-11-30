@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.414" timestamp="2026-11-30T18:49:20.230227+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_experimental_navigation_costs" name="test_diagnostics_build_logs_count_only_at_info" time="0.244"><failure message="AssertionError: assert [] == [{'name': 'ma...default': 1}}]&#10;  &#10;  Right contains one more item: {'name': 'main', 'operation': 'build', 'queries': 1, 'databases': {'default': 1}}&#10;  Use -v to get more diff">caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7b48343de900&gt;
+
+    @pytest.mark.django_db
+    def test_diagnostics_build_logs_count_only_at_info(caplog):
+        caplog.set_level(logging.INFO, logger=LOGGER)
+        with override_settings(DEBUG=False, CRUD_VIEWS_NAVIGATION_DIAGNOSTICS="log"):
+            result = declaration().resolve(context(), name="main")
+&gt;       assert records(caplog) == [{"name": "main", "operation": "build", "queries": 1, "databases": {"default": 1}}]
+E       AssertionError: assert [] == [{'name': 'ma...default': 1}}]
+E         
+E         Right contains one more item: {'name': 'main', 'operation': 'build', 'queries': 1, 'databases': {'default': 1}}
+E         Use -v to get more diff
+
+tests/test1/test_experimental_navigation_costs.py:42: AssertionError</failure></testcase></testsuite></testsuites>

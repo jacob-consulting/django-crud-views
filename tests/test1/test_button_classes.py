@@ -12,6 +12,7 @@ from django.core.exceptions import ImproperlyConfigured
 from django.template import Context, Template
 from django.test import override_settings
 
+from crud_views.apps import CrudViewsConfig
 from crud_views.lib import button_classes as bc
 from crud_views.lib.button_classes import (
     DEFAULT_BUTTON_CLASSES,
@@ -140,6 +141,51 @@ EXPECTED_KEYS = {
     "heading-page:icon-inline",
     "heading-modal:icon-inline",
 }
+
+EXPERIMENTAL_KEYS = {
+    "experimental-navigation-top:wrapper",
+    "experimental-navigation-top:list",
+    "experimental-navigation-top:item",
+    "experimental-navigation-top:link",
+    "experimental-navigation-top:link-active",
+    "experimental-navigation-top:link-section",
+    "experimental-navigation-top:toggle",
+    "experimental-navigation-top:group",
+    "experimental-navigation-top:dropdown",
+    "experimental-navigation-tree:wrapper",
+    "experimental-navigation-tree:list",
+    "experimental-navigation-tree:item",
+    "experimental-navigation-tree:link",
+    "experimental-navigation-tree:link-active",
+    "experimental-navigation-tree:link-section",
+    "experimental-navigation-tree:toggle",
+    "experimental-navigation-tree:group",
+}
+
+
+def test_experimental_defaults_are_a_separate_finite_inventory():
+    assert len(EXPERIMENTAL_KEYS) == 17
+    assert set(CrudViewsConfig.crud_views_button_class_defaults) == EXPERIMENTAL_KEYS
+    assert EXPECTED_KEYS.isdisjoint(EXPERIMENTAL_KEYS)
+    assert set(DEFAULT_BUTTON_CLASSES) == EXPECTED_KEYS
+
+
+@pytest.mark.parametrize("source", ["theme", "settings"])
+@pytest.mark.parametrize(
+    "key,valid",
+    [
+        *((key, True) for key in sorted(EXPERIMENTAL_KEYS)),
+        ("experimental-navigation-top:unknown", False),
+        ("experimental-navigation-tree:toggle:icon", False),
+        ("experimental-navigation-other:link", False),
+    ],
+)
+def test_experimental_class_keys_do_not_allow_arbitrary_prefixes(source, key, valid):
+    values = {key: "custom"}
+    with override_settings(CRUD_VIEWS_BUTTON_CLASSES=values if source == "settings" else {}):
+        if source == "theme":
+            register_button_classes(values)
+        assert [message.id for message in button_class_check_messages()] == ([] if valid else ["crud_views.W362"])
 
 
 @pytest.fixture(autouse=True)

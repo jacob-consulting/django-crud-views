@@ -117,6 +117,55 @@ def test_workflow_literal_allowance_is_bounded(rel, body, extra, offending):
     assert TOKEN.findall(_mask_workflow_defaults(source.replace(": dict =", "="), rel))
 
 
+@pytest.mark.parametrize(
+    "rel,cls,body,extra,offending",
+    [
+        (
+            "crud_views/apps.py",
+            "CrudViewsConfig",
+            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
+            "",
+            False,
+        ),
+        (
+            "crud_views/apps.py",
+            "CrudViewsConfig",
+            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
+            'other = "btn"',
+            True,
+        ),
+        ("crud_views/apps.py", "CrudViewsConfig", '"experimental-navigation-tree:toggle": "btn btn-danger"', "", True),
+        (
+            "crud_views/apps.py",
+            "CrudViewsConfig",
+            '"experimental-navigation-tree:unknown": "btn btn-outline-secondary"',
+            "",
+            True,
+        ),
+        (
+            "other/apps.py",
+            "CrudViewsConfig",
+            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
+            "",
+            True,
+        ),
+        (
+            "crud_views/apps.py",
+            "OtherConfig",
+            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
+            "",
+            True,
+        ),
+    ],
+)
+def test_experimental_literal_allowance_is_bounded(rel, cls, body, extra, offending):
+    source = f"class {cls}:\n    crud_views_button_class_defaults: dict = {{{body}}}\n{extra}\n"
+    masked = _mask_workflow_defaults(source, rel)
+    assert bool(TOKEN.findall(masked)) is offending
+    assert masked.count("\n") == source.count("\n")
+    assert TOKEN.findall(_mask_workflow_defaults(source.replace(": dict =", "="), rel))
+
+
 def _shipped_files():
     for pattern in ("*/templates/**/*.html", "*/static/**/*.js", "**/*.py"):
         for path in SRC.glob(pattern):

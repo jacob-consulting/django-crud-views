@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.262" timestamp="2026-11-30T19:03:36.923619+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_theme_adoption_docs" name="test_experimental_class_reference_is_explicit_and_complete" time="0.003"><failure message="AssertionError: assert '### Experimental navigation defaults\n' in '# Buttons\n\ndjango-crud-views gives every action button a **semantic variant** (`primary`, `secondary`, `tertiary`, ...ackage forms and filter helper the view selects without a request (see [Form checks](action_menus.md#form-checks)) |\n'">def test_experimental_class_reference_is_explicit_and_complete():
+        text = BUTTONS.read_text()
+        heading = "### Experimental navigation defaults\n"
+&gt;       assert heading in text
+E       AssertionError: assert '### Experimental navigation defaults\n' in '# Buttons\n\ndjango-crud-views gives every action button a **semantic variant** (`primary`, `secondary`, `tertiary`, ...ackage forms and filter helper the view selects without a request (see [Form checks](action_menus.md#form-checks)) |\n'
+
+tests/test1/test_theme_adoption_docs.py:36: AssertionError</failure></testcase></testsuite></testsuites>

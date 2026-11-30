@@ -11,6 +11,7 @@ from django.template import Context, Template
 from django.test import RequestFactory, override_settings
 from lxml import html
 
+from crud_views.apps import CrudViewsConfig
 from crud_views.lib import button_classes as bc
 from crud_views.lib.crispy import Column2, Column4, Column6, Column12
 from crud_views.lib.view.label_mode import default_label_mode, register_label_mode_defaults
@@ -27,6 +28,27 @@ THEME = ROOT / "docs/reference/theme.md"
 MIGRATION = ROOT / "docs/migrating-1.0.md"
 WORKFLOW = ROOT / "docs/reference/workflow_view.md"
 BUTTONS = ROOT / "docs/reference/buttons.md"
+
+
+def test_experimental_class_reference_is_explicit_and_complete():
+    text = BUTTONS.read_text()
+    heading = "### Experimental navigation defaults\n"
+    assert heading in text
+    section = text.split(heading, 1)[1].split("\n### ", 1)[0]
+    documented = dict(re.findall(r"^\| `(experimental-navigation-[^`]+)` \| `([^`]+)` \|$", section, re.M))
+    assert documented == CrudViewsConfig.crud_views_button_class_defaults
+    assert len(documented) == 17
+    for phrase in (
+        "159 effective default keys without workflow",
+        "177 effective default keys with workflow",
+        "feature use remains opt-in",
+        "installed by `CrudViewsConfig`",
+        "experimental_navigation.md",
+        "minor releases",
+        "patch releases preserve compatibility",
+        "promotion requires a separate maintainer decision",
+    ):
+        assert phrase in section
 
 
 @pytest.fixture(autouse=True)

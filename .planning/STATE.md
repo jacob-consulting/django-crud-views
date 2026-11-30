@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 9
+current_plan: 10
 status: executing
-stopped_at: Completed 06.55-13-PLAN.md
-last_updated: "2026-11-30T19:11:19.033Z"
+stopped_at: Completed 06.55-08-PLAN.md
+last_updated: "2026-11-30T19:28:55.644Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 13 complete; finite experimental theme guards and canonical references verified
-state_head: 676f2cf5f2d0c131d09e2e064df0e92876cf8e85
+last_activity_desc: Phase 06.55 plan 08 complete; guarded prepared-answer pages and saved HTML/JSON reuse verified
+state_head: 3cc433eb7e2580c3637cca6ed3b1ae5d6fd06ade
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 332
+  completed_plans: 333
 milestone_name: milestone
 ---
 
@@ -33,12 +33,20 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
-Current Plan: 9
+Current Plan: 10
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 13 complete; finite experimental theme guards and canonical references verified
+Last activity: 2026-11-30 — Phase 06.55 plan 08 complete; guarded prepared-answer pages and saved HTML/JSON reuse verified
 
-Next: $gsd-execute-phase 06.55 — Wave 6 plans 08/14, in that order; plans 01–07 and 13 are complete and 7 plans remain. Current Plan 9 is the execution counter, not the next plan filename.
+Next: $gsd-execute-phase 06.55 — Wave 6 plan 14, then Wave 7 plan 09; plans 01–08 and 13 are complete and 6 plans remain. Current Plan 10 is the execution counter, not the next plan filename.
+
+### Phase 06.55 plan 08 — 2026-11-30
+
+- Real owner/page/question detail, update and explicitly registered review routes preserve the same guard-resolved owner and cross-action identity. Child bare update GETs render exact scoped detail Cancel links; POSTs redirect to detail, persist question scalars and preserve relationships. Per-ancestor permissions, denied writes, mismatched coordinates and missing rows retain ordinary request responses.
+- The complete tree appears after breadcrumbs and before the existing card. Application metadata, entry/recovery and opt-in assets preserve ordinary headings/actions. Parent-approved source page_count uses already-loaded rows and prevents denied empty pages from producing false no-pages copy, without extra SQL. One saved result supplies HTML and json_script; real Node/jsdom consumption uses textContent, with no fetch or innerHTML.
+- Final exact commands pass **29 in 2.52s**, **14 in 2.69s**, **8 in 2.57s**. All **64 example tests pass in 4.70s**. Affected examples pass **195 plus 122 subtests in 20.58s**, before six additional ancestor cases that now pass in the final receipts. Django checks, scoped Ruff/format, Node syntax and diff checks pass. Existing Campaign warnings and WINDOWS header mismatch remain documented; stable source/schema are unchanged.
+- Task commits `a929016a`, `6b0d3c75`, `dadf695e`, `963761ad`, `25f7c95d`, `c05cb29d`; acceptance evidence `283d3a9e`; immediate SUMMARY `3cc433eb` precedes tracking. All three RED reports pass machine/semantic validation. Source-panel rendering/catalogue integration, main co-display, translations and browser acceptance remain assigned to later plans.
+- ROADMAP accepted **9/15 In Progress** before STATE advanced once to execution counter10. One metric and three decisions retained after removing duplicate SDK additions from yielded tracking commands. Totals **60/62 phases**, **333/339 authored plans**; unscoped percentage unchanged. Only the SDK state.json updated_at delta is restored after comparison, preserving user dirt byte-for-byte. No phase completion or shipping action occurred.
 
 ### Phase 06.55 plan 13 — 2026-11-30
 
@@ -2342,6 +2350,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.55 P05 | 11min | 2 tasks | 6 files |
 | Phase 06.55 P06 | 11min | 2 tasks | 8 files |
 | Phase 06.55 P13 | 7min | 2 tasks | 6 files |
+| Phase 06.55 P08 | 12min | 3 tasks | 10 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2797,6 +2806,9 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Keep stable 142 core and 18 workflow inventories separate from the 17 installed experimental keys; effective totals are 159 without workflow and 177 with workflow.
 - [Phase 06.55]: Allow only the experimental navbar exact template path and exact AppConfig default-value spans; keep unrelated literals, slots and native tree toggles rejected.
 - [Phase 06.55]: Document raw call-time navigation settings in a separately classified experimental section; plan11 supplies the full reference and final stability policy.
+- [Phase 06.55]: Keep page relationships immutable: PageAnswer has no scalar edit fields, so its explicit form fields are empty; child Cancel and save destinations are detail.
+- [Phase 06.55]: Supply source page_count from already-loaded provider rows so denied empty pages cannot trigger false no-pages copy, without additional SQL.
+- [Phase 06.55]: Resolve once in the existing cv_navbar insertion block; reuse that result for HTML and json_script, with app-relative source files and external textContent consumption.
 
 ### Pending Todos
 
@@ -2908,6 +2920,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T19:11:09.828Z
-Stopped at: Completed 06.55-13-PLAN.md
+Last session: 2026-11-30T19:28:31.939Z
+Stopped at: Completed 06.55-08-PLAN.md
 Resume file: None

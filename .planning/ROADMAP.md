@@ -2608,7 +2608,7 @@ Plans:
 **Diagnostics and compatibility:** Measure attributable provider, resolution and render/export queries per navigation, excluding prior work. Diagnostics default to log under DEBUG and off otherwise, with explicit off/log/comment/both modes and counts rather than SQL. Inventory every experimental Python/settings/tag/template/context/class-key surface, including guard-test classification. Minor releases may change experimental APIs with changelog/migration guidance; patches preserve compatibility. Existing stable APIs and non-opt-in golden output remain intact.
 **Acceptance:** Preserve all 12 issue criteria, especially cross-action entity identity without equal-PK scope collisions, unused-declaration zero work, actual main-menu adoption alongside the scoped tree, measured provider versus permission/hook costs, Guardian/state ordering, both denied-branch modes, metadata precedence and explicit result reuse, namespaced/nested URLs and missing-coordinate errors, accessible renderers and override precedence, all diagnostics modes and disabled-path cost, experimental stability classification, and focused/full multicore/frontend/docs/lint verification.
 **Out of scope:** Lazy child loading, AJAX endpoints or bundled JS tree, automatic tree/decision/cross-request caches, relation traversal or model-to-ViewSet inference, questionnaire business engine, badge schema, per-node action collections, built-in groups/non_empty options, request-gate changes and migration of stable package renderers. Exact API spellings and plan decomposition remain delegated planning details; keep the usage draft synchronized.
-**Plans:** 5/15 plans executed / 35 tasks in 10 waves; converged after 8 external review cycles with zero unresolved HIGH or actionable non-HIGH concerns and zero open plan-revision conflicts. Internal plan verification passed; Wave 4 plans 04/07 are complete. Wave 5 plans 05/06/13 are next.
+**Plans:** 6/15 plans executed / 35 tasks in 10 waves; converged after 8 external review cycles with zero unresolved HIGH or actionable non-HIGH concerns and zero open plan-revision conflicts. Internal plan verification passed; Wave 4 plans 04/07 and Wave 5 plan 05 are complete. Wave 5 plans 06 then 13 are next.
 
 Plans:
 **Wave 1**
@@ -2624,8 +2624,8 @@ Plans:
 - [x] 06.55-04-PLAN.md — Deliver both experimental stock renderers with shared content, deep-menu projection and finite theme slots
 - [x] 06.55-07-PLAN.md — Provide prepared answer instances and the complete application-owned questionnaire builder
 
-**Wave 5** *(ready)*
-- [ ] 06.55-05-PLAN.md — Enhance the complete tree with local disclosure and scoped responsive navigation styles
+**Wave 5** *(in progress)*
+- [x] 06.55-05-PLAN.md — Enhance the complete tree with local disclosure and scoped responsive navigation styles
 - [ ] 06.55-06-PLAN.md — Measure named navigation work by build, render and export without SQL logging or hidden rebuilds
 - [ ] 06.55-13-PLAN.md — Integrate experimental renderers with the existing theme guards and canonical references
 
@@ -2799,5 +2799,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.52. Publish check_link_access as the documented way to decide a link - stage 3c (#414) | 3/3 | Complete | 2026-11-26 |
 | 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 3/3 | Complete | 2026-11-29 |
 | 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 3/3 | Complete | 2026-11-29 |
-| 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 5/15 | In Progress | - |
+| 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 6/15 | In Progress | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

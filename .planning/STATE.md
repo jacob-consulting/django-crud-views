@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 6
+current_plan: 7
 status: executing
-stopped_at: Completed 06.55-07-PLAN.md
-last_updated: "2026-11-30T18:28:58.673Z"
+stopped_at: Completed 06.55-05-PLAN.md
+last_updated: "2026-11-30T18:44:04.343Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 07 complete; prepared answers, migrations, seed and bounded provider costs verified
-state_head: d29797943949d921b1afefd5f0e8248cc08e0bff
+last_activity_desc: Phase 06.55 plan 05 complete; opt-in tree disclosure, failure recovery and responsive styles verified
+state_head: 574772d7a66241fa9dd6c3773ef0e7f1d61259a5
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 329
+  completed_plans: 330
 milestone_name: milestone
 ---
 
@@ -33,12 +33,20 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
-Current Plan: 6
+Current Plan: 7
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 07 complete; prepared answers, migrations, seed and bounded provider costs verified
+Last activity: 2026-11-30 — Phase 06.55 plan 05 complete; opt-in tree disclosure, failure recovery and responsive styles verified
 
-Next: $gsd-execute-phase 06.55 — Wave 5 plans 05, 06 and 13; plans 01–04 and 07 are complete and 10 plans remain. Current Plan 6 is the execution counter, not a directive to skip plan05.
+Next: $gsd-execute-phase 06.55 — Wave 5 plans 06 then 13; plans 01–05 and 07 are complete and 9 plans remain. Current Plan 7 is the execution counter, not a directive to repeat plan07.
+
+### Phase 06.55 plan 05 — 2026-11-30
+
+- Opt-in `cv.experimentalNavigation.init(root=document)` initializes complete trees synchronously, then uses only the unchanged collapse adapter for accepted interactive changes. Missing dependencies leave readable lists; wrapper-scoped targets and exactly the five plan04 markers remain. Localized JSON names, refused transitions, focus return and isolated failure recovery are covered; queued library callbacks cannot hide recovered links.
+- Scoped CSS supplies wrapping, logical narrow-screen indentation, natural tree height, 40px controls, visible focus and viewport-bounded dropdowns. The existing children template already supplies the required escaped translated ARIA contract. No global asset registration or stable adapter/source change occurred.
+- Final JS plus isolated Node harness: **23 passed in 11.36s**. Exact renderer selection: **108 passed in 2.29s**. All navigation/asset regressions: **454 passed in 3.39s**, six workers. Scoped Ruff/format, Node syntax and diff checks pass. Browser layout, native activation and real Bootstrap transitions remain plan10 acceptance.
+- Task commits `7f8219bd`, `e08f2047`, `33d9e954`, `35ddb484`, `60718443`; immediate SUMMARY `574772d7` precedes tracking. Both intended RED assertions passed machine/semantic validation; a supported JUnit rerun replaced an incompatible multiline TAP evidence record before implementation. No production tests remain skipped or unrun.
+- ROADMAP accepted **6/15 In Progress** before STATE advanced once to execution counter7. Wave5 plans06/13 are next; totals **60/62 phases**, **330/339 authored plans**. One metric and three decisions retained. Unscoped percentage remains unchanged; only SDK state.json timestamp deltas were restored, preserving user edits byte-for-byte. No phase completion or shipping action occurred.
 
 ### Phase 06.55 plan 07 — 2026-11-30
 
@@ -2316,6 +2324,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.55 P03 | 18min | 3 tasks | 7 files |
 | Phase 06.55 P04 | 13min | 3 tasks | 10 files |
 | Phase 06.55 P07 | 7min | 3 tasks | 8 files |
+| Phase 06.55 P05 | 11min | 2 tasks | 6 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2762,6 +2771,9 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Keep all relation loading in the example provider: ordered page joins and one question Prefetch; supplied owner/ancestor objects drive checks and reversal.
 - [Phase 06.55]: Use deterministic definition/owner seed IDs and unique answer relationships; defaults preserve edited titles, answers and completion on repeat seeds.
 - [Phase 06.55]: Grant only Alice view/change and Bob view on answer models; developer reads remain the shared allowlist responsibility in plan14.
+- [Phase 06.55]: Keep initialization synchronous and animation-free; only interactive changes call the unchanged collapse adapter.
+- [Phase 06.55]: After failure, hide controls and hold panels visibly open despite any already-queued library transition completion.
+- [Phase 06.55]: Keep assets explicitly opt-in and retain exactly the five plan04 experimental DOM hooks.
 
 ### Pending Todos
 
@@ -2873,6 +2885,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T18:28:49.577Z
-Stopped at: Completed 06.55-07-PLAN.md
+Last session: 2026-11-30T18:43:54.945Z
+Stopped at: Completed 06.55-05-PLAN.md
 Resume file: None

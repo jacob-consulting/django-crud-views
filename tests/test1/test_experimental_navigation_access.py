@@ -1,5 +1,7 @@
 """Explicit navigation coordinates, destination-owned checks and ordinary URLs."""
 
+import json
+from collections import Counter
 from types import ModuleType, SimpleNamespace
 from unittest.mock import Mock
 from uuid import uuid4
@@ -19,11 +21,13 @@ from crud_views.lib import link_access
 from crud_views.lib.resource import ResourceViewMixin
 from crud_views.lib.views import CardListView, DetailView, DetailViewPermissionRequired, ListView
 from crud_views.lib.viewset import ParentViewSet, ViewSet
-from crud_views_guardian.lib.views import GuardianListViewPermissionRequired
+from crud_views_guardian.lib.views import GuardianDetailViewPermissionRequired, GuardianListViewPermissionRequired
 from crud_views_guardian.lib.viewset import GuardianViewSet
 from tests.test1.app.models import Author, Book, BookNote, Publisher, PublisherProxy
 from tests.test1.test_ancestor_authorization import _user, isolated_routes
 from tests.test1.test_ancestor_resources import TopFile
+from tests.test1.test_guardian_checker_costs import list_sql_category
+from tests.test1.test_navbar_costs import cache_conditions
 
 
 def context(*, user=None, url="/elsewhere/", view=None):
@@ -471,3 +475,150 @@ def test_unsafe_literal_urls_rejected(url):
 def test_contradictory_declarations_rejected(kwargs):
     with pytest.raises(ImproperlyConfigured, match=r"access.*entry"):
         resolved(NavNode(id="entry", label="Entry", **kwargs))
+
+
+def guardian_diagnostic_routes(suffix):
+    vs = GuardianViewSet(model=Publisher, name=f"navdiagnostic{suffix}")
+
+    class Detail(GuardianDetailViewPermissionRequired):
+        cv_viewset = vs
+        cv_context_actions = []
+
+    class Preview(GuardianDetailViewPermissionRequired):
+        cv_viewset = vs
+        cv_key = "preview"
+        cv_path = "preview"
+        cv_permission = "view"
+        cv_context_actions = []
+
+    return SimpleNamespace(vs=vs, detail=Detail, preview=Preview), [vs]
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("vocabulary", ["cold", "warm"])
+@pytest.mark.parametrize("actor_cache", ["cold", "warm"])
+def test_diagnostics_guardian_reuses_grants_but_rechecks_destinations(
+    vocabulary, actor_cache, settings, monkeypatch, record_property
+):
+    settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = "comment"
+    with isolated_routes(guardian_diagnostic_routes) as ns:
+        publisher = Publisher.objects.create(name="Measured publisher")
+        actor = _user("navigation-grants")
+        ns.vs.assign_perm("view", actor, publisher)
+        ctx = context(user=actor)
+        calls = []
+        enabled = {"value": True}
+
+        def state(user, obj):
+            assert user is actor and obj is publisher
+            calls.append("state")
+            return enabled["value"]
+
+        def hook(context, node):
+            calls.append("metadata")
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT %s", ["private-hook-value"])
+            return {"kept": True}
+
+        def provider(context):
+            calls.append("provider")
+            for key in ("detail", "preview"):
+                yield NavNode(id=key, viewset=ns.vs, key=key, obj=publisher, metadata_hook=hook)
+
+        monkeypatch.setattr(ns.detail, "cv_action_enabled", state)
+        monkeypatch.setattr(ns.preview, "cv_action_enabled", state)
+        checks = Mock(wraps=link_access.check_link_access)
+        monkeypatch.setattr(link_access, "check_link_access", checks)
+        navigation = Navigation(items=provider)
+        with cache_conditions([ns.vs], actor, vocabulary=vocabulary, actor_cache=actor_cache):
+            assert not hasattr(actor, "_cv_guardian_checker")
+            with CaptureQueriesContext(connection) as first_queries:
+                first = navigation.resolve(ctx, name="guardian")
+            checker = actor._cv_guardian_checker
+            first_categories = dict(Counter(list_sql_category(row["sql"]) for row in first_queries))
+            assert first_categories.get("checker_user_grants", 0) == 1
+            assert first_categories.get("checker_group_grants", 0) == 1
+            assert first_categories.get("content_type", 0) == (1 if vocabulary == "cold" else 0)
+            assert first_categories.get("other", 0) == 2  # Two deliberately querying metadata hooks.
+            assert first_categories.get("list_filter", 0) == 0  # No Publisher fetch just to reverse.
+            assert first.diagnostics["build"]["queries"] == len(first_queries)
+            assert calls == ["provider", "state", "metadata", "state", "metadata"]
+            assert checks.call_count == 2
+            assert all(call.args[1] is actor and call.kwargs["obj"] is publisher for call in checks.call_args_list)
+            calls.clear()
+            checks.reset_mock()
+            with CaptureQueriesContext(connection) as consumption:
+                first.render()
+                first.to_data()
+                first.render()
+            assert len(consumption) == 0
+            assert calls == [] and checks.call_count == 0
+            with CaptureQueriesContext(connection) as second_queries:
+                second = navigation.resolve(ctx, name="guardian-again")
+            assert second.to_data() == first.to_data()
+            assert actor._cv_guardian_checker is checker
+            assert len(second_queries) == 2
+            assert calls == ["provider", "state", "metadata", "state", "metadata"]
+            assert checks.call_count == 2
+            calls.clear()
+            enabled["value"] = False
+            with CaptureQueriesContext(connection) as state_denial:
+                assert navigation.resolve(ctx).to_data() == []
+            assert len(state_denial) == 0 and calls == ["provider", "state", "state"]
+            calls.clear()
+            actor.is_active = False
+            with CaptureQueriesContext(connection) as inactive_denial:
+                assert navigation.resolve(ctx).to_data() == []
+            assert len(inactive_denial) == 0 and calls == ["provider"]
+            assert checks.call_count == 6 and actor._cv_guardian_checker is checker
+            record_property(
+                "navigation_costs",
+                json.dumps(
+                    {
+                        "vocabulary": vocabulary,
+                        "actor_cache": actor_cache,
+                        "first_queries": len(first_queries),
+                        "first_categories": first_categories,
+                        "second_queries": len(second_queries),
+                        "second_hook_queries": 2,
+                        "consumption_queries": 0,
+                        "reversal_domain_queries": 0,
+                        "state_denial_queries": 0,
+                        "inactive_denial_queries": 0,
+                    },
+                    sort_keys=True,
+                ),
+            )
+
+
+@pytest.mark.django_db
+def test_diagnostics_guardian_permission_denial_precedes_state_and_real_get(client, monkeypatch, settings):
+    settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = "both"
+    with isolated_routes(guardian_diagnostic_routes) as ns:
+        publisher = Publisher.objects.create(name="Denied publisher")
+        actor = _user("navigation-no-grants")
+        state = Mock(side_effect=AssertionError("denied state evaluated"))
+        monkeypatch.setattr(ns.detail, "cv_action_enabled", state)
+        result = Navigation(items=[NavNode(id="denied", viewset=ns.vs, key="detail", obj=publisher)]).resolve(
+            context(user=actor)
+        )
+        assert result.to_data() == [] and result.render() == ""
+        state.assert_not_called()
+        client.force_login(actor)
+        assert client.get(reverse(ns.vs.get_router_name("detail"), kwargs={"pk": publisher.pk})).status_code == 403
+        state.assert_not_called()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("anonymous_name", [None, "AnonymousUser"])
+def test_diagnostics_guardian_anonymous_link_does_not_bypass_request_gate(routes, client, settings, anonymous_name):
+    settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = "comment"
+    settings.ANONYMOUS_USER_NAME = anonymous_name
+    result = Navigation(items=[NavNode(id="list", viewset=routes.guardian, key="list")]).resolve(
+        context(user=AnonymousUser())
+    )
+    data = result.to_data()
+    assert len(data) == 1
+    assert data[0]["url"] == reverse(routes.guardian.get_router_name("list"))
+    response = client.get(data[0]["url"])
+    assert response.status_code == 302 and "next=" in response.url

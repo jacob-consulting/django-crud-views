@@ -2,14 +2,17 @@
 
 import json
 import logging
+from itertools import permutations
 
 import pytest
 from django.core.exceptions import ImproperlyConfigured
 from django.db import connections
 from django.test import override_settings
+from lxml import html
 
 from crud_views.experimental.navigation import Navigation, NavNode
 from tests.test1.test_experimental_navigation_access import context
+from tests.test1.test_experimental_navigation_rendering import render_tag, templates
 
 LOGGER = "crud_views.experimental.navigation"
 
@@ -226,3 +229,163 @@ def test_nested_build_diagnostics_attribute_each_scope(settings, caplog):
         {"name": "outer", "operation": "build", "queries": 2, "databases": {"default": 2}},
     ]
     assert result.diagnostics["build"]["queries"] == 2
+
+
+def comment_record(markup):
+    comments = html.fragment_fromstring(markup, create_parent="div").xpath(".//comment()")
+    assert len(comments) == 1
+    assert comments[0].text.startswith(" navigation ")
+    return json.loads(comments[0].text.removeprefix(" navigation "))
+
+
+@pytest.mark.django_db
+def test_render_diagnostics_count_custom_template_separately(settings):
+    settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = "comment"
+    result = declaration().resolve(context(), name="custom")
+    with templates({"query.html": "<p>{{ fetch }}</p>"}):
+        markup = result.render(template="query.html", context={"fetch": lambda: query(value="Custom output")})
+    summary = comment_record(markup)
+    assert summary == {
+        "name": "custom",
+        "operation": "render",
+        "queries": 1,
+        "databases": {"default": 1},
+        "original_build_queries": 1,
+    }
+    assert result.diagnostics["render"] == {
+        "name": "custom",
+        "operation": "render",
+        "queries": 1,
+        "databases": {"default": 1},
+    }
+    assert "<p>Custom output</p>" in markup
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("mode", ["off", "log", "comment", "both"])
+@pytest.mark.parametrize("order", list(permutations(("render", "render_tag", "to_data"))))
+def test_diagnostics_result_consumption_orders_never_rebuild(mode, order, settings, caplog):
+    settings.DEBUG = False
+    settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = mode
+    caplog.set_level(logging.INFO, logger=LOGGER)
+    calls = []
+
+    def hook(ctx, node):
+        calls.append("hook")
+        query()
+        return {"progress": {"done": 1}}
+
+    def provider(ctx):
+        calls.append("provider")
+        query()
+        yield NavNode(id="help", label="Help", url="/help/", metadata_hook=hook)
+
+    result = Navigation(items=provider).resolve(context(), name="reused")
+    for operation in (*order, *order):
+        value = render_tag(result) if operation == "render_tag" else getattr(result, operation)()
+        if operation == "to_data":
+            assert value[0]["metadata"] == {"progress": {"done": 1}}
+            assert "diagnostics" not in json.dumps(value) and "<!--" not in json.dumps(value)
+        else:
+            assert html.fragment_fromstring(value, create_parent="div").xpath(".//a/@href") == ["/help/"]
+            if mode in ("comment", "both"):
+                assert comment_record(value)["queries"] == 0
+                assert comment_record(value)["original_build_queries"] == 2
+            else:
+                assert "<!-- navigation" not in value
+    assert calls == ["provider", "hook"]
+    if mode == "off":
+        assert result.diagnostics == {}
+    else:
+        assert set(result.diagnostics) == {"build", "render", "export"}
+        assert result.diagnostics["build"]["queries"] == 2
+        assert result.diagnostics["render"]["queries"] == result.diagnostics["export"]["queries"] == 0
+    logs = records(caplog)
+    assert len(logs) == (7 if mode in ("log", "both") else 0)
+    if logs:
+        assert logs[0]["operation"] == "build" and logs[0]["queries"] == 2
+        assert all(record["queries"] == 0 for record in logs[1:])
+        assert [record["operation"] for record in logs[1:]] == [
+            "export" if op == "to_data" else "render" for op in (*order, *order)
+        ]
+
+
+@pytest.mark.parametrize("mode", ["off", "log", "comment", "both"])
+def test_diagnostics_empty_result_is_exactly_empty_with_requested_logs(mode, settings, caplog):
+    settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = mode
+    caplog.set_level(logging.INFO, logger=LOGGER)
+    result = Navigation(items=[NavNode(id="empty", label="Pruned group")]).resolve(context(), name="empty")
+    for _ in range(2):
+        assert result.render() == ""
+        assert render_tag(result) == ""
+        assert result.to_data() == []
+    assert len(records(caplog)) == (7 if mode in ("log", "both") else 0)
+    if mode != "off":
+        assert result.diagnostics["render"]["queries"] == 0
+
+
+@pytest.mark.django_db
+def test_diagnostics_names_and_labels_cannot_inject_comments_or_log_lines(settings, caplog):
+    settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = "both"
+    caplog.set_level(logging.INFO, logger=LOGGER)
+    name = "main--><script>leak()</script>\r\nforged\x00\u2028"
+    label = "<!-- --><script>caption()</script>"
+    result = Navigation(items=[NavNode(id="safe", label=label, url="/safe/")], label="Safe navigation").resolve(
+        context(), name=name
+    )
+    markup = render_tag(result)
+    assert comment_record(markup)["name"] == name
+    document = html.fragment_fromstring(markup, create_parent="div")
+    assert not document.xpath(".//script")
+    assert document.xpath(".//a/text()")[0].strip() == label
+    assert "--" not in document.xpath(".//comment()")[0].text
+    assert ">" not in document.xpath(".//comment()")[0].text
+    assert "\n" not in document.xpath(".//comment()")[0].text
+    for captured in caplog.records:
+        if captured.name == LOGGER:
+            assert "\n" not in captured.getMessage() and "\r" not in captured.getMessage()
+            assert "\x00" not in captured.getMessage() and "\u2028" not in captured.getMessage()
+    assert [record["name"] for record in records(caplog)] == [name, name]
+
+
+@pytest.mark.django_db
+def test_diagnostics_multiple_names_and_unmeasured_original_build(settings, caplog):
+    settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = "off"
+    unmeasured = declaration().resolve(context(), name="earlier")
+    settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = "both"
+    caplog.set_level(logging.INFO, logger=LOGGER)
+    current = declaration().resolve(context(), name="current")
+    assert comment_record(unmeasured.render())["original_build_queries"] is None
+    assert comment_record(current.render())["original_build_queries"] == 1
+    assert [(record["name"], record["operation"], record["queries"]) for record in records(caplog)] == [
+        ("current", "build", 1),
+        ("earlier", "render", 0),
+        ("current", "render", 0),
+    ]
+
+
+@pytest.mark.parametrize("mode", [True, False, 0, "", "LOG", " log ", [], {}])
+def test_diagnostics_mode_check_is_metadata_only(mode, settings, monkeypatch):
+    from crud_views.experimental.navigation import _integration
+
+    def forbidden(ctx):
+        pytest.fail("system check ran a provider")
+
+    monkeypatch.setattr(_integration, "_REGISTRY", {})
+    settings.CRUD_VIEWS_NAVS = {"safe": Navigation(items=forbidden), "unused": "absent.module.declaration"}
+    settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = mode
+    messages = _integration.check_navigations()
+    assert [message.id for message in messages] == ["experimental_navigation.E005"]
+    assert "CRUD_VIEWS_NAVIGATION_DIAGNOSTICS" in str(messages[0])
+    settings.CRUD_VIEWS_NAVS = {}
+    assert [message.id for message in _integration.check_navigations()] == ["experimental_navigation.E005"]
+
+
+@pytest.mark.parametrize("mode", [None, "off", "log", "comment", "both"])
+def test_diagnostics_mode_check_accepts_supported_settings(mode, settings, monkeypatch):
+    from crud_views.experimental.navigation import _integration
+
+    monkeypatch.setattr(_integration, "_REGISTRY", {})
+    settings.CRUD_VIEWS_NAVS = {}
+    settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = mode
+    assert _integration.check_navigations() == []

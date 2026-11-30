@@ -5,8 +5,12 @@ Source inspection keeps the guard usable without importing the demo or archives.
 """
 
 import ast
+import importlib.util
+import io
 import re
 import shutil
+import tarfile
+import zipfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -227,3 +231,66 @@ def test_inventory_boundary_is_finite_and_retains_known_contracts():
         "data-cv-experimental-panel",
         "data-cv-experimental-initial-open",
     }
+
+
+def test_package_session_requires_both_archive_guards():
+    tree = ast.parse((ROOT / "noxfile.py").read_text())
+    package = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "package")
+    calls = [
+        [ast.literal_eval(arg) if isinstance(arg, ast.Constant) else ast.unparse(arg) for arg in node.args]
+        for node in ast.walk(package)
+        if isinstance(node, ast.Call) and getattr(node.func, "attr", None) == "run"
+    ]
+    assert calls[0][:3] == ["python", "-m", "build"]
+    assert [call[:2] for call in calls[1:]] == [
+        ["python", "scripts/check_dist.py"],
+        ["python", "scripts/check_navigation_dist.py"],
+    ], "package must run the required-member check after its existing allowlist check"
+    assert calls[0][4] == calls[1][2] == calls[2][2]
+
+
+def _archive_checker():
+    path = ROOT / "scripts/check_navigation_dist.py"
+    assert path.is_file(), "required-member archive checker is missing"
+    spec = importlib.util.spec_from_file_location("check_navigation_dist", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_archive_manifest_matches_actual_package_files():
+    found = discover()
+    expected = {
+        path.removeprefix("src/") for kind in ("module", "template", "asset", "tag-library") for path in found[kind]
+    }
+    assert expected == _archive_checker().REQUIRED_MEMBERS
+
+
+@pytest.mark.parametrize("archive", ["wheel", "sdist"])
+def test_archive_guard_rejects_each_missing_member(tmp_path, archive):
+    checker = _archive_checker()
+    path = tmp_path / ("demo.whl" if archive == "wheel" else "demo.tar.gz")
+    check = checker.wheel_missing if archive == "wheel" else checker.sdist_missing
+    for omitted in (None, *sorted(checker.REQUIRED_MEMBERS)):
+        members = checker.REQUIRED_MEMBERS - {omitted}
+        if archive == "wheel":
+            with zipfile.ZipFile(path, "w") as output:
+                for member in members:
+                    output.writestr(member, "present")
+        else:
+            with tarfile.open(path, "w:gz") as output:
+                for member in members:
+                    info = tarfile.TarInfo(f"demo-1.0/src/{member}")
+                    info.size = 7
+                    output.addfile(info, io.BytesIO(b"present"))
+        assert check(path) == ([] if omitted is None else [omitted])
+
+
+def test_archive_guard_never_skips_missing_or_corrupt_evidence(tmp_path, capsys):
+    checker = _archive_checker()
+    assert checker.main(["check_navigation_dist.py"]) == 2
+    assert checker.main(["check_navigation_dist.py", str(tmp_path)]) == 1
+    (tmp_path / "broken.whl").write_bytes(b"not a zip")
+    (tmp_path / "broken.tar.gz").write_bytes(b"not a tar")
+    assert checker.main(["check_navigation_dist.py", str(tmp_path)]) == 1
+    assert "FAIL" in capsys.readouterr().out

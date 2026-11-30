@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 3
+current_plan: 4
 status: executing
-stopped_at: Completed 06.55-02-PLAN.md
-last_updated: "2026-11-30T17:37:58.628Z"
+stopped_at: Completed 06.55-03-PLAN.md
+last_updated: "2026-11-30T17:57:51.632Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 02 complete; retained trees and scoped identity verified
-state_head: c563c92b2c457f996a6ba13934c60dc67167b468
+last_activity_desc: Phase 06.55 plan 03 complete; lazy registry, owner attachment and static checks verified
+state_head: 043306d7deca74891ddaa9a9382b03b40d0118f3
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 326
+  completed_plans: 327
 milestone_name: milestone
 ---
 
@@ -33,12 +33,20 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
-Current Plan: 3
+Current Plan: 4
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 02 complete; retained trees and scoped identity verified
+Last activity: 2026-11-30 — Phase 06.55 plan 03 complete; lazy registry, owner attachment and static checks verified
 
-Next: $gsd-execute-phase 06.55 — continue with plan 03; plans 01–02 are complete and 13 plans remain.
+Next: $gsd-execute-phase 06.55 — continue with Wave 4 (plans 04 and 07); plans 01–03 are complete and 12 plans remain.
+
+### Phase 06.55 plan 03 — 2026-11-30
+
+- Named registration reads raw project overrides per lookup and imports only requested dotted declarations. Fresh-interpreter public imports and actual settings-module startup preserve the final stable-setting sentinel. Direct declarations, forward targets, live override restoration and tenant/manager top-five selection pass.
+- Explicit view/template resolution reuses exact owner and higher ancestor objects on owner detail and descendant detail/update/custom pages, with zero navigation SQL. Multiple local/global names coexist; repeated resolution is fresh and saved result render/export adds no provider/hook work. Metadata-only E001–E004 checks retain cooperative super checks and defer targets until URL readiness without evaluating providers, lazy labels, QuerySets or unused dotted declarations.
+- Final navigation/import selection passes **261 in 4.91s**; exact attachment selection **8 in 3.15s**, checks **53 in 2.99s**, and existing public/private checker, link matrix and navbar/cost selection **1,746 in 21.01s**, all broad runs with six workers. Scoped Ruff/format and diff checks pass; stable checker/ancestor/navbar/request paths remain unchanged.
+- Task commits `c8709de3`, `e412cc60`, `7354efdd`, `d7f98b21`, `5a1d7a63`, `a009160e`; immediate SUMMARY commit `043306d7` precedes tracking. All three actual RED reports pass machine/semantic validation. Evidence is under phase `evidence/03/`. Full stock templates, diagnostics, example and final full phase acceptance remain with later plans.
+- ROADMAP accepted **3/15 In Progress** before STATE advanced once to plan4. One metric and three decisions recorded; totals are **60/62 phases**, **327/339 authored plans**. The unscoped percentage remains unset. Only the SDK-derived state.json timestamp delta is restored against the immediate pretracking snapshot; existing user changes remain intact. No install, phase completion or shipping action occurred.
 
 ### Phase 06.55 plan 02 — 2026-11-30
 
@@ -2288,6 +2296,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.54 P03 | 15min | 2 tasks | 6 files |
 | Phase 06.55 P01 | 12min | 2 tasks | 8 files |
 | Phase 06.55 P02 | 12min | 2 tasks | 5 files |
+| Phase 06.55 P03 | 18min | 3 tasks | 7 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2725,6 +2734,9 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Snapshot retained metadata after shallow hook overrides; reject non-JSON data without evaluating application objects.
 - [Phase 06.55]: Match saved ORM identities by declared concrete model, PK, alias and complete scope; Resource identity uses concrete Python type and PK, without queries.
 - [Phase 06.55]: Read current ancestors only from the real view guard; provider-root context and URLs never fill missing current scope.
+- [Phase 06.55]: Read raw CRUD_VIEWS_NAVS per lookup/check; import only the requested dotted value and never cache selected declarations.
+- [Phase 06.55]: Keep view attachment inert and resolve owner/higher objects from the real view guard, with explicit result reuse.
+- [Phase 06.55]: Inspect only static list/tuple trees and callable signatures; dynamic iterables and dotted settings remain runtime responsibilities.
 
 ### Pending Todos
 
@@ -2836,6 +2848,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T17:37:50.835Z
-Stopped at: Completed 06.55-02-PLAN.md
+Last session: 2026-11-30T17:57:42.817Z
+Stopped at: Completed 06.55-03-PLAN.md
 Resume file: None

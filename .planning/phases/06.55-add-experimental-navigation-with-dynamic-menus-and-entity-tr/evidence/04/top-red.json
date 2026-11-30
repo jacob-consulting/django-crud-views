@@ -7,7 +7,7 @@
   "expected": "node_content_template is the selected content template",
   "actual": "node_content_template is absent and renders as an empty string",
   "reportPath": ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/04/top-red.xml",
-  "runStartedAt": "2026-11-30T18:02:36.672768+00:00",
+  "runStartedAt": "2026-11-30T18:02:38.507164+00:00",
   "reportModifiedAt": "2026-11-30T18:02:38.672768+00:00",
   "semanticAssessment": "The target executes and fails at the intended context equality; no setup, collection or import error."
 }

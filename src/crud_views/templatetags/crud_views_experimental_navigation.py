@@ -24,4 +24,6 @@ def resolve_navigation(context, name, root=None, view=_UNSET):
 
 @register.simple_tag(takes_context=True)
 def render_navigation(context, result, template=None, instance_id=None):
-    return result.render(context=context, template=template, instance_id=instance_id)
+    from crud_views.experimental.navigation._render import render_result
+
+    return render_result(result, context=context, template=template, instance_id=instance_id)

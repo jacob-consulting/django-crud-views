@@ -22,6 +22,7 @@ CONTENT = BASE + "node_content.html"
 def resolve(items, **kwargs):
     request = RequestFactory().get("/elsewhere/")
     request.user = SimpleNamespace(has_perm=Mock(return_value=False))
+    kwargs.setdefault("label", "Main navigation")
     return Navigation(items=items, **kwargs).resolve(NavigationContext(request=request), name="main")
 
 

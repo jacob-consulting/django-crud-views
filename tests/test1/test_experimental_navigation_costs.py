@@ -8,9 +8,11 @@ import pytest
 from django.core.exceptions import ImproperlyConfigured
 from django.db import connections
 from django.test import override_settings
+from django.test.utils import CaptureQueriesContext
 from lxml import html
 
 from crud_views.experimental.navigation import Navigation, NavNode
+from tests.test1.app.models import Publisher
 from tests.test1.test_experimental_navigation_access import context
 from tests.test1.test_experimental_navigation_rendering import render_tag, templates
 
@@ -75,14 +77,17 @@ def test_diagnostics_defaults_and_explicit_modes(debug, mode, settings, caplog):
 
 @pytest.mark.django_db
 def test_disabled_diagnostics_never_installs_or_constructs_collector(monkeypatch, settings):
-    from crud_views.experimental.navigation import _diagnostics
+    # Import the lazy consumers before patching, so neither captures a temporary
+    # collector spy in its module globals and leaks it to subsequent tests.
+    from crud_views.experimental.navigation import _diagnostics, _render, _resolver
 
     def forbidden(*args, **kwargs):
         pytest.fail("disabled diagnostics constructed a collector")
 
     settings.DEBUG = True
     settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = "off"
-    monkeypatch.setattr(_diagnostics, "collect", forbidden)
+    for module in (_diagnostics, _render, _resolver):
+        monkeypatch.setattr(module, "collect", forbidden)
     for connection in connections.all():
         monkeypatch.setattr(connection, "execute_wrapper", forbidden)
     result = declaration().resolve(context())
@@ -174,6 +179,36 @@ def test_export_scope_counts_conversion_but_not_earlier_build(settings):
         "databases": {"default": 1},
     }
     assert result.diagnostics["build"]["queries"] == 1
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("count", [1, 4])
+def test_build_domain_provider_cost_is_separate_from_per_node_hooks(count, settings, record_property):
+    settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = "comment"
+    for index in range(count):
+        Publisher.objects.create(name=f"Provided {index}")
+    queryset = Publisher.objects.order_by("pk")
+    assert queryset._result_cache is None
+
+    def metadata(ctx, node):
+        query(value="hook-only")
+        return {"kept": True}
+
+    def provider(ctx):
+        for publisher in queryset:
+            yield NavNode(id=str(publisher.pk), label=publisher.name, url="/publishers/", metadata_hook=metadata)
+
+    with CaptureQueriesContext(connections["default"]) as capture:
+        result = Navigation(items=provider).resolve(context(), name="provider-and-hooks")
+    domain = sum('FROM "app_publisher"' in row["sql"] for row in capture)
+    hooks = sum("hook-only" in row["sql"] for row in capture)
+    assert domain == 1 and hooks == count and len(capture) == 1 + count
+    assert result.diagnostics["build"]["queries"] == 1 + count
+    assert len(result.to_data()) == count
+    record_property(
+        "provider_costs",
+        json.dumps({"nodes": count, "domain": domain, "hooks": hooks, "build": 1 + count, "export": 0}),
+    )
 
 
 @pytest.mark.django_db

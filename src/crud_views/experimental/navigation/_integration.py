@@ -267,8 +267,14 @@ def check_navigations(app_configs=None, **kwargs):
     """AppConfig registers this function; only a later explicit check inspects settings."""
     from crud_views.checks import _url_configuration_loaded
 
+    from ._diagnostics import get_mode
+
     overrides = _raw_navigations()
     messages = list(_setting_messages(overrides))
+    try:
+        get_mode()
+    except ImproperlyConfigured as exc:
+        messages.append(_error("E005", "Navigation diagnostics", str(exc)))
     declarations = {**_REGISTRY, **(overrides if isinstance(overrides, Mapping) else {})}
     if not declarations:
         return messages

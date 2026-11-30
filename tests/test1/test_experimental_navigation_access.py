@@ -539,8 +539,10 @@ def test_diagnostics_guardian_reuses_grants_but_rechecks_destinations(
             assert first_categories.get("checker_user_grants", 0) == 1
             assert first_categories.get("checker_group_grants", 0) == 1
             assert first_categories.get("content_type", 0) == (1 if vocabulary == "cold" else 0)
+            assert first_categories.get("model_or_vocabulary_permissions", 0) == (1 if vocabulary == "cold" else 0)
             assert first_categories.get("other", 0) == 2  # Two deliberately querying metadata hooks.
             assert first_categories.get("list_filter", 0) == 0  # No Publisher fetch just to reverse.
+            assert len(first_queries) == (6 if vocabulary == "cold" else 4)
             assert first.diagnostics["build"]["queries"] == len(first_queries)
             assert calls == ["provider", "state", "metadata", "state", "metadata"]
             assert checks.call_count == 2

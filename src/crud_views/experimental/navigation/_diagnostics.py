@@ -46,3 +46,12 @@ def collect(name, operation, mode):
     # so a caller cannot inject another log line. The library installs no handler.
     if mode in ("log", "both"):
         _LOGGER.info("%s", json.dumps(record, ensure_ascii=True, sort_keys=True))
+
+
+def render_comment(record, build_record):
+    """Historical build cost is labelled separately and never added to render cost."""
+    summary = {**record, "original_build_queries": build_record["queries"] if build_record is not None else None}
+    encoded = json.dumps(summary, ensure_ascii=True, sort_keys=True)
+    # JSON handles control characters; escape HTML comment delimiters too.
+    encoded = encoded.replace("-", "\\u002d").replace("<", "\\u003c").replace(">", "\\u003e")
+    return f"<!-- navigation {encoded} -->"

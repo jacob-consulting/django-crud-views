@@ -6,8 +6,10 @@ from uuid import uuid4
 
 from django.core.exceptions import ImproperlyConfigured
 from django.template.loader import render_to_string
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext
 
+from ._diagnostics import collect, get_mode, render_comment
 from ._resolver import _json_snapshot, _plain
 
 _TOP_TEMPLATE = "crud_views/experimental/navigation/navbar.html"
@@ -71,6 +73,19 @@ def _top_projection(nodes, name):
 
 def render_result(result, *, context=None, template=None, instance_id=None):
     """Render retained content; never resolve destinations or execute application hooks."""
+    mode = get_mode()
+    if mode == "off":
+        return _render_result(result, context=context, template=template, instance_id=instance_id)
+    with collect(result.name, "render", mode) as record:
+        rendered = _render_result(result, context=context, template=template, instance_id=instance_id)
+    result.diagnostics["render"] = record
+    if result.nodes and mode in ("comment", "both"):
+        # Django rendered the body; render_comment encodes every comment delimiter.
+        return mark_safe(rendered + render_comment(record, result.diagnostics.get("build")))
+    return rendered
+
+
+def _render_result(result, *, context=None, template=None, instance_id=None):
     if instance_id is not None and (not isinstance(instance_id, str) or not instance_id.strip()):
         raise ImproperlyConfigured("Navigation instance_id must be a nonempty string.")
     if not result.nodes:

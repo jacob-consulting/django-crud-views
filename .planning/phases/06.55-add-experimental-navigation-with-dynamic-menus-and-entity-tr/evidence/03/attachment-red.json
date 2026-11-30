@@ -8,6 +8,6 @@
   "actual": "Context lacks cv_navigations",
   "semanticAssessment": "Actual context equality executed and failed because the mixin has no attachment integration; no provider/setup errors occurred.",
   "reportPath": ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/03/attachment-red.xml",
-  "runStartedAt": "2026-11-30T17:41:22Z",
+  "runStartedAt": "2026-11-30T17:46:28.779921+00:00",
   "reportModifiedAt": "2026-11-30T17:46:28.921373+00:00"
 }

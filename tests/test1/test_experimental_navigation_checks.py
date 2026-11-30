@@ -7,7 +7,7 @@ from unittest.mock import Mock
 import pytest
 from django.core.checks import run_checks
 from django.test import override_settings
-from django.urls import clear_url_caches, get_resolver
+from django.urls import clear_url_caches
 from django.utils.functional import lazy
 
 from crud_views.experimental import navigation as api
@@ -233,6 +233,8 @@ def test_registered_target_form_without_access_or_coordinate_queries(case, djang
     ],
 )
 def test_cooperative_attachment_checks(case, django_assert_num_queries):
+    from crud_views.checks import _url_configuration_loaded
+
     def build(suffix):
         owner = ViewSet(model=Publisher, name=f"checkowner{suffix}")
         current = ViewSet(model=Publisher, name=f"checkoutside{suffix}") if case == "outside" else owner
@@ -256,7 +258,7 @@ def test_cooperative_attachment_checks(case, django_assert_num_queries):
         return view, [owner] if current is owner else [owner, current]
 
     with isolated_routes(build) as cls, override_settings(CRUD_VIEWS_NAVS={"dotted": "must_not_import.declaration"}):
-        get_resolver().url_patterns
+        assert _url_configuration_loaded()
         with django_assert_num_queries(0):
             errors = attached_checks(cls)
             all_messages = [message for check in cls.checks() for message in check.messages()]

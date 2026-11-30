@@ -4,12 +4,14 @@ This module is imported by settings modules. Keep operational dependencies insid
 the functions that need them; registration never reads Django settings.
 """
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from inspect import isasyncgenfunction, iscoroutinefunction, signature
 from typing import ClassVar
 
 from django.core.exceptions import ImproperlyConfigured
 
-from . import Navigation, NavigationContext
+from . import Navigation, NavigationContext, NavNode
 
 _REGISTRY = {}
 
@@ -130,6 +132,11 @@ class CrudViewNavigationMixin:
 
     cv_navigations: ClassVar[Mapping] = {}
 
+    @classmethod
+    def checks(cls):
+        yield from super().checks()
+        yield _AttachedNavigationCheck(cls)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["cv_navigations"] = self.cv_navigations
@@ -141,3 +148,170 @@ class CrudViewNavigationMixin:
     def cv_resolve_navigation(self, name):
         declaration = _view_navigation(self, name)
         return declaration.resolve(self.cv_get_navigation_context(name), name=name)
+
+
+def _error(code, where, message):
+    from django.core.checks import Error
+
+    return Error(f"{where}: {message}", id=f"experimental_navigation.{code}")
+
+
+def _callable_messages(value, count, where):
+    if not callable(value) or iscoroutinefunction(value) or isasyncgenfunction(value):
+        yield _error("E001", where, "must be a synchronous callable")
+        return
+    try:
+        parameters = signature(value)
+    except (TypeError, ValueError):
+        return  # Some extension callables have no signature; runtime remains authoritative.
+    try:
+        parameters.bind(*([None] * count))
+    except TypeError:
+        yield _error("E001", where, f"must accept {count} positional argument(s)")
+
+
+def _declaration_messages(declaration, where, *, completed, view=None):
+    """Inspect explicit list/tuple branches only; never consume application iterables."""
+    from django.template import TemplateDoesNotExist
+    from django.template.loader import get_template
+
+    from ._routes import crud_destination, destination_kind, literal_url
+
+    if not isinstance(declaration, Navigation):
+        yield _error("E001", where, "must be a Navigation declaration")
+        return
+    if type(declaration.hide_denied_branches) is not bool:
+        yield _error("E001", where, "hide_denied_branches must be a boolean")
+    for field in ("template", "node_content_template"):
+        value = getattr(declaration, field)
+        if not isinstance(value, str) or not value.strip():
+            yield _error("E004", where, f"{field} must be a nonempty template name")
+            continue
+        try:
+            get_template(value)
+        except TemplateDoesNotExist:
+            yield _error("E004", where, f"{field} {value!r} does not exist")
+    if declaration.viewset is not None and completed:
+        try:
+            owner = _owner_viewset(declaration)
+            if view is not None:
+                _validate_attachment(owner, view)
+        except ImproperlyConfigured as exc:
+            yield _error("E003", where, str(exc))
+
+    seen, stack = set(), set()
+
+    def inspect_items(items, location):
+        if callable(items):
+            yield from _callable_messages(items, 1, location)
+            return
+        if isinstance(items, (str, bytes, Mapping)) or not isinstance(items, Iterable):
+            yield _error("E001", location, "must be a finite node iterable or callable(context)")
+            return
+        if not isinstance(items, (list, tuple)):
+            return  # Generator/QuerySet/custom iterable: evaluation belongs to resolution.
+        for index, node in enumerate(items):
+            node_where = f"{location}[{index}]"
+            if not isinstance(node, NavNode) or not isinstance(node.id, str) or not node.id.strip():
+                yield _error("E001", node_where, "expected a NavNode with a nonempty string id")
+                continue
+            node_where += f" ({node.id!r})"
+            if id(node) in stack:
+                yield _error("E001", node_where, "cyclic children")
+                continue
+            if node.id in seen:
+                yield _error("E001", node_where, "duplicate node id")
+            seen.add(node.id)
+            if node.metadata_hook is not None:
+                yield from _callable_messages(node.metadata_hook, 2, f"{node_where} metadata_hook")
+            try:
+                # Reject containers before destination_kind can truth-test them.
+                if not isinstance(node.known_ancestors, (list, tuple)):
+                    raise ImproperlyConfigured("known_ancestors must be a list or tuple")
+                if node.permission is not None and (
+                    not isinstance(node.permission, str) or not node.permission.strip()
+                ):
+                    raise ImproperlyConfigured("permission must be a nonempty Django permission name")
+                kind = destination_kind(node)
+                if kind == "literal":
+                    literal_url(node.url)
+                elif kind == "crud" and completed:
+                    _, target = crud_destination(node)
+                    if bool(target.cv_object) != (node.obj is not None):
+                        raise ImproperlyConfigured("object presence must match the selected target's cv_object")
+            except ImproperlyConfigured as exc:
+                yield _error("E002", node_where, str(exc))
+            stack.add(id(node))
+            yield from inspect_items(node.children, f"{node_where} children")
+            stack.remove(id(node))
+
+    yield from inspect_items(declaration.items, f"{where} items")
+
+
+def _setting_messages(overrides):
+    if not isinstance(overrides, Mapping):
+        yield _error("E001", "CRUD_VIEWS_NAVS", "must be a mapping of names to Navigation values or dotted paths")
+        return
+    for name, value in overrides.items():
+        if not isinstance(name, str) or not name.strip():
+            yield _error("E001", "CRUD_VIEWS_NAVS", "names must be nonempty strings")
+        elif not isinstance(value, (Navigation, str)):
+            yield _error("E001", f"CRUD_VIEWS_NAVS[{name!r}]", "must be a Navigation value or dotted path")
+        elif isinstance(value, str):
+            module, separator, attribute = value.rpartition(".")
+            if not separator or not module or not attribute:
+                yield _error("E001", f"CRUD_VIEWS_NAVS[{name!r}]", "must be a nonempty dotted declaration path")
+
+
+def check_navigations(app_configs=None, **kwargs):
+    """AppConfig registers this function; only a later explicit check inspects settings."""
+    from crud_views.checks import _url_configuration_loaded
+
+    overrides = _raw_navigations()
+    messages = list(_setting_messages(overrides))
+    declarations = {**_REGISTRY, **(overrides if isinstance(overrides, Mapping) else {})}
+    if not declarations:
+        return messages
+    completed = _url_configuration_loaded()
+    for name, declaration in declarations.items():
+        # Dotted values are deliberately not imported by checks, even if selected.
+        if isinstance(declaration, Navigation) and isinstance(name, str) and name.strip():
+            messages.extend(_declaration_messages(declaration, f"Navigation {name!r}", completed=completed))
+    return messages
+
+
+@dataclass
+class _AttachedNavigationCheck:
+    """The cooperative CrudView check protocol needs only messages()."""
+
+    context: type
+
+    def messages(self):
+        from crud_views.checks import _url_configuration_loaded
+
+        cls = self.context
+        mapping = cls.cv_navigations
+        if not isinstance(mapping, Mapping):
+            yield _error("E001", cls.__name__, "cv_navigations must be a mapping")
+            return
+        completed = _url_configuration_loaded(load=False)
+        overrides = _raw_navigations()
+        for name, declaration in mapping.items():
+            where = f"{cls.__name__} navigation"
+            if not isinstance(name, str) or not name.strip():
+                yield _error("E001", where, "local names must be nonempty strings")
+                continue
+            where += f" {name!r}"
+            if isinstance(declaration, str):
+                reference = declaration
+                declaration = (
+                    overrides.get(reference)
+                    if isinstance(overrides, Mapping) and reference in overrides
+                    else _REGISTRY.get(reference)
+                )
+                if declaration is None:
+                    yield _error("E001", where, f"registry name {reference!r} is unknown")
+                    continue
+                if isinstance(declaration, str):
+                    continue  # Never import a dotted setting just to inspect an unused attachment.
+            yield from _declaration_messages(declaration, where, completed=completed, view=cls)

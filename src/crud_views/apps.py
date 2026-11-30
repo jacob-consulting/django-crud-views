@@ -7,3 +7,9 @@ class CrudViewsConfig(AppConfig):
 
     def ready(self):
         import crud_views.checks  # noqa
+
+        from django.core.checks import register
+
+        from crud_views.experimental.navigation._integration import check_navigations
+
+        register("crud_views", "experimental_navigation")(check_navigations)

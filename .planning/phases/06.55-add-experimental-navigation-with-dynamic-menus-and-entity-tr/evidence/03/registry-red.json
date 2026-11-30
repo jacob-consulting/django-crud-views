@@ -8,6 +8,6 @@
   "actual": "Public registration callable missing; planned entry assertion failed",
   "semanticAssessment": "The test executed its explicit public registration availability assertion. No import, setup, collection or fixture failure occurred.",
   "reportPath": ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/03/registry-red.xml",
-  "runStartedAt": "2026-11-30T17:41:22Z",
+  "runStartedAt": "2026-11-30T17:42:49.103481+00:00",
   "reportModifiedAt": "2026-11-30T17:42:49.214529+00:00"
 }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.549" timestamp="2026-11-30T17:31:54.644422+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_experimental_navigation_identity" name="test_saved_reloaded_entity_active_across_actions[update]" time="0.360"><failure message="assert (False, False, False) == (True, False, False)&#10;  &#10;  At index 0 diff: False != True&#10;  Use -v to get more diff">world = namespace(owner=ViewSet(identityowner2f3fc607), other_owner=ViewSet(identityotherowner2f3fc607), book=ViewSet(identity...k_obj=&lt;Book: Book&gt;, note_obj=&lt;BookNote: Note&gt;, car_obj=&lt;Car: Car&gt;, base_obj=&lt;Vehicle: Car&gt;, other_car=&lt;Car: Other car&gt;)
+key = 'update'
+
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_saved_reloaded_entity_active_across_actions(world, key):
+        current = Book.objects.get(pk=world.book_obj.pk)
+        owner = Publisher.objects.get(pk=world.publisher.pk)
+        ctx = view_context(world.book, current, (owner,), key=key)
+        node = node_for(world.book, world.book_obj, (world.publisher,))
+        with CaptureQueriesContext(connection) as queries:
+            tree = resolved([NavNode(id="root", label="Root", children=[node])], ctx)
+&gt;       assert flags(tree[0].children[0]) == (True, False, key == "detail")
+E       assert (False, False, False) == (True, False, False)
+E         
+E         At index 0 diff: False != True
+E         Use -v to get more diff
+
+tests/test1/test_experimental_navigation_identity.py:116: AssertionError</failure></testcase></testsuite></testsuites>

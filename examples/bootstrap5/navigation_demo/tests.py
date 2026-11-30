@@ -72,7 +72,7 @@ def assert_owner_context(response, data):
 
 
 def cancel_href(response):
-    links = html.fromstring(response.content).xpath('//form//a[@name="reset"]/@href')
+    links = html.fromstring(response.content).xpath('//form//a[normalize-space(.)="Cancel"]/@href')
     assert len(links) == 1, "The actual crispy form must render one native Cancel link"
     return links[0]
 
@@ -90,7 +90,7 @@ def test_actions_exact_routes_and_owner_context(client, kind, key):
     assert urls["review"].endswith("/review/")
     match = resolve(urls[key])
     assert match.func.view_class is viewset.get_view_class(key)
-    assert match.kwargs == kwargs
+    assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
     response = client.get(urls[key])
     assert response.status_code == 200
     view = assert_owner_context(response, data)

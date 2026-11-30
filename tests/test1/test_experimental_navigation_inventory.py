@@ -53,7 +53,7 @@ def discover(root=ROOT):
         node.value for node in public.body if isinstance(node, ast.Assign) and node.targets[0].id == "__all__"
     )
     found["export"] = set(ast.literal_eval(exports))
-    for tree in trees.values():
+    for path, tree in trees.items():
         for node in tree.body:
             if isinstance(node, ast.ClassDef) and node.name in found["export"]:
                 for member in node.body:
@@ -72,7 +72,11 @@ def discover(root=ROOT):
                                 for arg in member.args.args + member.args.kwonlyargs
                                 if arg.arg not in {"self", "cls"}
                             )
-            if isinstance(node, ast.FunctionDef) and node.name in found["export"]:
+            if (
+                isinstance(node, ast.FunctionDef)
+                and node.name in found["export"]
+                and path in {f"{PACKAGE}/navigation/__init__.py", f"{PACKAGE}/navigation/_integration.py"}
+            ):
                 found["parameter"].update(f"{node.name}.{arg.arg}" for arg in node.args.args + node.args.kwonlyargs)
         found["setting"].update(value for value in _strings(tree) if re.fullmatch(r"CRUD_VIEWS_[A-Z_]+", value))
         found["check"].update(
@@ -168,7 +172,7 @@ def test_inventory_rejects_missing_or_stale_rows(kind):
     text = (ROOT / DOCUMENT).read_text()
     actual = discover()
     name = sorted(actual[kind])[0]
-    assert documented(text.replace(f"`{name}`", "", 1)) != actual
+    assert documented(text.replace(f"| {kind} | `{name}` | Experimental |\n", "", 1)) != actual
     assert documented(text.replace(END, f"| {kind} | `not-a-real-surface` | Experimental |\n{END}")) != actual
 
 

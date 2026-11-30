@@ -14,6 +14,14 @@ test('rejects a passing report with no executed smoke case', () => {
     assert.throws(() => runner.validateEvidence({status: 'passed', cases: []}, 'smoke'), /Missing case: smoke/);
 });
 
+test('all selection requires responsive and failure scenarios for every UI consideration', () => {
+    assert(runner.requiredCases('all').includes('layout-320'), 'Full acceptance must include actual 320px layout');
+    assert.equal(Object.keys(runner.uiMappings()).length, 25);
+    for (const cases of Object.values(runner.uiMappings())) {
+        assert(cases.length && cases.every(id => runner.requiredCases('all').includes(id)));
+    }
+});
+
 test('rejects invalid selection and missing option values', () => {
     for (const args of [['--case', 'nothing'], ['--case'], ['--output', '--case'], ['--unknown', 'x']]) {
         assert.throws(() => runner.options(args));

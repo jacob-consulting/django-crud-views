@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.259" timestamp="2026-11-30T19:07:28.183509+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_theme_adoption_docs" name="test_experimental_settings_reference_uses_live_lookup_and_explicit_classification" time="0.002"><failure message="AssertionError: assert '## Experimental navigation settings\n' in '# Settings\n\n## Basic settings\n\nAll keys below are flat, module-level Django settings (set them in `settings.py`),...estarts.\n- The first access requires migrations to have run (the `Permission` and `ContentType` tables must exist).\n'">def test_experimental_settings_reference_uses_live_lookup_and_explicit_classification():
+        text = (ROOT / "docs/reference/settings.md").read_text()
+        heading = "## Experimental navigation settings\n"
+&gt;       assert heading in text
+E       AssertionError: assert '## Experimental navigation settings\n' in '# Settings\n\n## Basic settings\n\nAll keys below are flat, module-level Django settings (set them in `settings.py`),...estarts.\n- The first access requires migrations to have run (the `Permission` and `ContentType` tables must exist).\n'
+
+tests/test1/test_theme_adoption_docs.py:57: AssertionError</failure></testcase></testsuite></testsuites>

@@ -405,3 +405,26 @@ def test_core_bootstrap_data_attribute_guard_rejects_forbidden_path(tmp_path, pr
     (tmp_path / "crud_views" / "tags" / "alert.html").write_text(f'<button data-{prefix}-dismiss="alert"></button>')
     with pytest.raises(AssertionError, match=re.escape("crud_views/tags/alert.html")):
         _assert_core_bootstrap_data_attributes(tmp_path)
+
+
+@pytest.mark.parametrize("prefix", ["bs", "{% cv_data_prefix %}"])
+@pytest.mark.parametrize(
+    "forbidden",
+    [
+        "crud_views/experimental/navigation/tree.html",
+        "crud_views/experimental/navigation/children.html",
+        "crud_views/experimental/navigation/other.html",
+        "other/experimental/navigation/navbar.html",
+    ],
+)
+def test_experimental_dropdown_allowance_is_an_exact_path(tmp_path, prefix, forbidden):
+    navbar = tmp_path / "crud_views/experimental/navigation/navbar.html"
+    navbar.parent.mkdir(parents=True)
+    navbar.write_text(f'<button data-{prefix}-toggle="dropdown"></button>')
+    _assert_core_bootstrap_data_attributes(tmp_path)
+
+    other = tmp_path / forbidden
+    other.parent.mkdir(parents=True, exist_ok=True)
+    other.write_text(f'<button data-{prefix}-toggle="collapse"></button>')
+    with pytest.raises(AssertionError, match=re.escape(forbidden)):
+        _assert_core_bootstrap_data_attributes(tmp_path)

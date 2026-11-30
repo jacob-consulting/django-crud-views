@@ -51,6 +51,35 @@ def test_experimental_class_reference_is_explicit_and_complete():
         assert phrase in section
 
 
+def test_experimental_settings_reference_uses_live_lookup_and_explicit_classification():
+    text = (ROOT / "docs/reference/settings.md").read_text()
+    heading = "## Experimental navigation settings\n"
+    assert heading in text
+    section = text.split(heading, 1)[1].split("\n## ", 1)[0]
+    basic = text.split("## Basic settings\n", 1)[1].split("\n## ", 1)[0]
+    for name in ("CRUD_VIEWS_NAVS", "CRUD_VIEWS_NAVIGATION_DIAGNOSTICS"):
+        assert name not in basic
+        setting = section.split(f"### {name} (experimental)\n", 1)[1].split("\n### ", 1)[0]
+        assert "**Experimental.**" in setting
+        assert "call-time" in setting
+        assert "experimental_navigation.md" in setting
+    for phrase in (
+        "raw Django settings",
+        "not captured at startup",
+        "whole-name replacement",
+        "`Navigation`",
+        "dotted import path",
+        '`"off"`',
+        '`"log"`',
+        '`"comment"`',
+        '`"both"`',
+        "absent or `None`",
+        "`DEBUG=True`",
+        "`DEBUG=False`",
+    ):
+        assert phrase in section
+
+
 @pytest.fixture(autouse=True)
 def isolate_class_registry():
     snapshot = dict(bc._THEME_BUTTON_CLASSES)

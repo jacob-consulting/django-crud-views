@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.977" timestamp="2026-11-30T18:20:02.863074+00:00" hostname="weaver-dev"><testcase classname="navigation_demo.tests" name="test_provider_prepared_answers_resolve_real_destinations" time="0.848"><failure message="AssertionError: The prepared-answer navigation provider must exist&#10;assert (None is not None)">rf = &lt;django.test.client.RequestFactory object at 0x795ded16efc0&gt;
+
+    def test_provider_prepared_answers_resolve_real_destinations(rf):
+&gt;       models, navigation = demo_modules()
+                             ^^^^^^^^^^^^^^
+
+navigation_demo/tests.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def demo_modules():
+        """Keep the initial missing app an explicit feature assertion, not a collection error."""
+        try:
+            models = importlib.import_module("navigation_demo.models")
+            navigation = importlib.import_module("navigation_demo.navigation")
+        except ModuleNotFoundError as exc:
+            if exc.name not in {"navigation_demo.models", "navigation_demo.navigation"}:
+                raise
+            models = navigation = None
+&gt;       assert models is not None and navigation is not None, "The prepared-answer navigation provider must exist"
+E       AssertionError: The prepared-answer navigation provider must exist
+E       assert (None is not None)
+
+navigation_demo/tests.py:33: AssertionError</failure></testcase></testsuite></testsuites>

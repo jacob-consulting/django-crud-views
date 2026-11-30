@@ -1,0 +1,13 @@
+{
+  "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py::test_provider_prepared_answers_resolve_real_destinations -q --junitxml=../../.planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/07/task1-red.xml",
+  "exitCode": 1,
+  "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\" time=\"0.977\" timestamp=\"2026-11-30T18:20:02.863074+00:00\" hostname=\"weaver-dev\"><testcase classname=\"navigation_demo.tests\" name=\"test_provider_prepared_answers_resolve_real_destinations\" time=\"0.848\"><failure message=\"AssertionError: The prepared-answer navigation provider must exist&#10;assert (None is not None)\">rf = &lt;django.test.client.RequestFactory object at 0x795ded16efc0&gt;\n\n    def test_provider_prepared_answers_resolve_real_destinations(rf):\n&gt;       models, navigation = demo_modules()\n                             ^^^^^^^^^^^^^^\n\nnavigation_demo/tests.py:122: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def demo_modules():\n        \"\"\"Keep the initial missing app an explicit feature assertion, not a collection error.\"\"\"\n        try:\n            models = importlib.import_module(\"navigation_demo.models\")\n            navigation = importlib.import_module(\"navigation_demo.navigation\")\n        except ModuleNotFoundError as exc:\n            if exc.name not in {\"navigation_demo.models\", \"navigation_demo.navigation\"}:\n                raise\n            models = navigation = None\n&gt;       assert models is not None and navigation is not None, \"The prepared-answer navigation provider must exist\"\nE       AssertionError: The prepared-answer navigation provider must exist\nE       assert (None is not None)\n\nnavigation_demo/tests.py:33: AssertionError</failure></testcase></testsuite></testsuites>",
+  "targetTest": "test_provider_prepared_answers_resolve_real_destinations",
+  "targetFile": "examples/bootstrap5/navigation_demo/tests.py",
+  "expected": "Prepared answers resolve ordered, permission-checked nested destinations with source metadata.",
+  "actual": "AssertionError: The prepared-answer navigation provider must exist",
+  "reportPath": ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/07/task1-red.xml",
+  "runStartedAt": 1796062801.986061,
+  "reportModifiedAt": 1796062803.8384037,
+  "semanticAssessment": "The selected test executed and failed at the explicit missing-provider feature assertion; no collection/import/fixture error."
+}

@@ -1,0 +1,208 @@
+"""Application-owned answer selection, real destination checks and measured data costs."""
+
+import importlib
+from contextlib import contextmanager
+from types import SimpleNamespace
+
+import pytest
+from django.contrib.auth import get_user_model
+from django.contrib.contenttypes.models import ContentType
+from django.db import connection
+from django.test import override_settings
+from django.test.utils import CaptureQueriesContext
+from django.urls import clear_url_caches, reverse
+from project.seeding import grant_model_perms
+
+from crud_views.experimental.navigation import NavigationContext
+from crud_views.lib import check as check_module
+from crud_views.lib.views import DetailViewPermissionRequired, UpdateViewPermissionRequired
+from crud_views.lib.viewset import _REGISTRY, _REGISTRY_LOCK, ParentViewSet, ViewSet
+
+pytestmark = pytest.mark.django_db
+
+
+def demo_modules():
+    """Keep the initial missing app an explicit feature assertion, not a collection error."""
+    try:
+        models = importlib.import_module("navigation_demo.models")
+        navigation = importlib.import_module("navigation_demo.navigation")
+    except ModuleNotFoundError as exc:
+        if exc.name not in {"navigation_demo.models", "navigation_demo.navigation"}:
+            raise
+        models = navigation = None
+    assert models is not None and navigation is not None, "The prepared-answer navigation provider must exist"
+    return models, navigation
+
+
+def prepared_answers(models):
+    root = models.QuestionnaireAnswer.objects.create(title="Prepared answers")
+    later_definition = models.PageDefinition.objects.create(title="Later page", position=20)
+    first_definition = models.PageDefinition.objects.create(title="First page", position=10)
+    empty_definition = models.PageDefinition.objects.create(title="Empty page", position=30)
+    later = models.PageAnswer.objects.create(questionnaire_answer=root, page=later_definition)
+    first = models.PageAnswer.objects.create(questionnaire_answer=root, page=first_definition)
+    empty = models.PageAnswer.objects.create(questionnaire_answer=root, page=empty_definition)
+    questions = []
+    for page, label, position, answered in (
+        (first, "Unanswered", 20, False),
+        (first, "Answered first", 10, True),
+        (first, "Answered tie", 10, True),
+        (later, "Later answer", 10, True),
+    ):
+        definition = models.QuestionDefinition.objects.create(page=page.page, label=label, position=position)
+        questions.append(
+            models.QuestionAnswer.objects.create(
+                page_answer=page, question=definition, is_answered=answered, answer="Yes" if answered else ""
+            )
+        )
+    other = models.QuestionnaireAnswer.objects.create(title="Other owner's answers")
+    other_page = models.PageAnswer.objects.create(questionnaire_answer=other, page=first_definition)
+    models.QuestionAnswer.objects.create(page_answer=other_page, question=questions[0].question)
+    return SimpleNamespace(root=root, first=first, later=later, empty=empty, questions=questions, other=other)
+
+
+@contextmanager
+def registered_targets(models):
+    """Use the production checker and routing with isolated example registrations."""
+    import project.urls  # noqa: F401 -- establish normal registrations before the snapshot
+
+    with _REGISTRY_LOCK:
+        snapshot = dict(_REGISTRY)
+        for name in ("questionnaire_answer", "page_answer", "question_answer"):
+            _REGISTRY.pop(name, None)
+    vocabulary = dict(check_module._VOCAB_CACHE)
+    try:
+        owner = ViewSet(model=models.QuestionnaireAnswer, name="questionnaire_answer")
+        page = ViewSet(
+            model=models.PageAnswer,
+            name="page_answer",
+            parent=ParentViewSet(name=owner.name, attribute="questionnaire_answer"),
+        )
+        question = ViewSet(
+            model=models.QuestionAnswer,
+            name="question_answer",
+            parent=ParentViewSet(name=page.name, attribute="page_answer"),
+        )
+        for viewset in (owner, page, question):
+            type(f"{viewset.name}Detail", (DetailViewPermissionRequired,), {"cv_viewset": viewset})
+            type(f"{viewset.name}Update", (UpdateViewPermissionRequired,), {"cv_viewset": viewset})
+        urls = SimpleNamespace(urlpatterns=[pattern for vs in (owner, page, question) for pattern in vs.urlpatterns])
+        # Django's resolver cache requires a hashable URLconf.
+        from types import ModuleType
+
+        module = ModuleType("navigation_demo_test_urls")
+        module.urlpatterns = urls.urlpatterns
+        with override_settings(ROOT_URLCONF=module):
+            clear_url_caches()
+            yield SimpleNamespace(owner=owner, page=page, question=question)
+    finally:
+        with _REGISTRY_LOCK:
+            _REGISTRY.clear()
+            _REGISTRY.update(snapshot)
+        check_module._VOCAB_CACHE.clear()
+        check_module._VOCAB_CACHE.update(vocabulary)
+        ContentType.objects.clear_cache()
+        clear_url_caches()
+
+
+def actor_for(models, actions=("view", "change")):
+    actor = get_user_model().objects.create_user(username="navigation-actor")
+    for model in (models.QuestionnaireAnswer, models.PageAnswer, models.QuestionAnswer):
+        grant_model_perms(actor, model, actions=actions)
+    return actor
+
+
+def navigation_context(rf, actor, root):
+    request = rf.get("/elsewhere/")
+    request.user = actor
+    return NavigationContext(request=request, root=root)
+
+
+def test_provider_prepared_answers_resolve_real_destinations(rf):
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    context = navigation_context(rf, actor_for(models), data.root)
+    with registered_targets(models) as targets:
+        result = navigation.questionnaire_navigation.resolve(context, name="questionnaire")
+        root = result.nodes[0]
+        assert root.id == f"questionnaire-answer:{data.root.pk}"
+        assert root.label == data.root.title
+        assert root.url == reverse(targets.owner.get_router_name("detail"), kwargs={"pk": data.root.pk})
+        assert root.metadata == {"answered": 3, "total": 4, "completed": False}
+        assert [page.label for page in root.children] == ["First page", "Later page", "Empty page"]
+        assert [page.metadata for page in root.children] == [
+            {"answered": 2, "total": 3, "completed": False},
+            {"answered": 1, "total": 1, "completed": True},
+            {"answered": 0, "total": 0, "completed": False},
+        ]
+        for node, page in zip(root.children, (data.first, data.later, data.empty), strict=True):
+            assert node.url == reverse(
+                targets.page.get_router_name("detail"), kwargs={"questionnaire_answer_pk": data.root.pk, "pk": page.pk}
+            )
+        first_questions = root.children[0].children
+        assert [node.label for node in first_questions] == ["Answered first", "Answered tie", "Unanswered"]
+        for node, answer in zip(
+            first_questions, (data.questions[1], data.questions[2], data.questions[0]), strict=True
+        ):
+            assert node.id == f"question-answer:{answer.pk}"
+            assert node.metadata == {"completed": answer.is_answered}
+            assert node.url == reverse(
+                targets.question.get_router_name("detail" if answer.is_answered else "update"),
+                kwargs={"questionnaire_answer_pk": data.root.pk, "page_answer_pk": data.first.pk, "pk": answer.pk},
+            )
+        assert result.template == "crud_views/experimental/navigation/tree.html"
+        assert result.node_content_template == "navigation_demo/node_content.html"
+        assert navigation.questionnaire_navigation.viewset == "questionnaire_answer"
+
+
+@pytest.mark.parametrize("page_count", [0, 1, 7])
+def test_provider_batches_data_and_reuses_loaded_root(rf, page_count):
+    models, navigation = demo_modules()
+    root = models.QuestionnaireAnswer.objects.create(title="Batch root")
+    for number in range(page_count):
+        definition = models.PageDefinition.objects.create(title=f"Page {number}", position=number)
+        page = models.PageAnswer.objects.create(questionnaire_answer=root, page=definition)
+        for position in range(4):
+            question = models.QuestionDefinition.objects.create(
+                page=definition, label=f"Q {position}", position=position
+            )
+            models.QuestionAnswer.objects.create(page_answer=page, question=question)
+    context = navigation_context(rf, None, root)
+    with CaptureQueriesContext(connection) as queries:
+        nodes = navigation.build_questionnaire_tree(context)
+    assert len(queries) == (2 if page_count else 1)
+    assert all(query["sql"].lstrip().upper().startswith("SELECT") for query in queries)
+    assert nodes[0].obj is root
+    assert len(nodes[0].children) == page_count
+    assert nodes[0].node_attrs == {"answered": 0, "total": page_count * 4, "completed": False}
+    for page in nodes[0].children:
+        assert page.known_ancestors == (root,)
+        for question in page.children:
+            assert question.known_ancestors[0] is page.obj
+            assert question.known_ancestors[1] is root
+
+
+def test_metadata_hook_overrides_default_without_queries(rf):
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    context = navigation_context(rf, None, data.root)
+    nodes = navigation.build_questionnaire_tree(context)
+    completed = nodes[0].children[0].children[0]
+    assert completed.node_attrs == {"completed": False}
+    with CaptureQueriesContext(connection) as queries:
+        metadata = navigation.question_metadata(context, completed)
+    assert metadata == {"completed": True}
+    assert len(queries) == 0
+
+
+def test_provider_denied_question_does_not_recalculate_source_totals(rf):
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    context = navigation_context(rf, actor_for(models, actions=("view",)), data.root)
+    with registered_targets(models):
+        result = navigation.questionnaire_navigation.resolve(context)
+    root = result.nodes[0]
+    assert root.metadata == {"answered": 3, "total": 4, "completed": False}
+    assert root.children[0].metadata == {"answered": 2, "total": 3, "completed": False}
+    assert [node.label for node in root.children[0].children] == ["Answered first", "Answered tie"]
+    assert all(node.id != f"question-answer:{data.questions[0].pk}" for node in root.children[0].children)

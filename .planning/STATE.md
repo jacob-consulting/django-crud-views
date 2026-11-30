@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 5
+current_plan: 6
 status: executing
-stopped_at: Completed 06.55-04-PLAN.md
-last_updated: "2026-11-30T18:15:52.268Z"
+stopped_at: Completed 06.55-07-PLAN.md
+last_updated: "2026-11-30T18:28:58.673Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 04 complete; stock top/tree rendering and finite class overrides verified
-state_head: 7d49552d8a292158cb0e4e7c87196175c61c54ec
+last_activity_desc: Phase 06.55 plan 07 complete; prepared answers, migrations, seed and bounded provider costs verified
+state_head: d29797943949d921b1afefd5f0e8248cc08e0bff
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 328
+  completed_plans: 329
 milestone_name: milestone
 ---
 
@@ -33,12 +33,20 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
-Current Plan: 5
+Current Plan: 6
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 04 complete; stock top/tree rendering and finite class overrides verified
+Last activity: 2026-11-30 — Phase 06.55 plan 07 complete; prepared answers, migrations, seed and bounded provider costs verified
 
-Next: $gsd-execute-phase 06.55 — complete Wave 4 with plan 07, then Wave 5; plans 01–04 are complete and 11 plans remain.
+Next: $gsd-execute-phase 06.55 — Wave 5 plans 05, 06 and 13; plans 01–04 and 07 are complete and 10 plans remain. Current Plan 6 is the execution counter, not a directive to skip plan05.
+
+### Phase 06.55 plan 07 — 2026-11-30
+
+- Independent PageDefinition/QuestionDefinition and QuestionnaireAnswer → PageAnswer → QuestionAnswer models, actual initial migration, atomic repeatable seed and the complete application-owned builder are implemented. Ordered joins/prefetch keep source selection at the supplied owner; explicit object/ancestor coordinates feed the unchanged public checker. Hook values override defaults, source totals survive permission filtering, and fresh completion changes destinations without changing IDs.
+- Seed repetition preserves edited titles/answers and relationships. Alice receives view/change and Bob view on answer models; developer grants remain with plan14's shared allowlist. Plan08 owns actual pages and the declared content template; plan09 owns catalogue enrollment; plan15 owns i18n guard/catalogue completion.
+- All **21 new tests** pass within **158 affected examples plus 122 subtests in 19.43s**, six workers. Migration check reports no changes; scoped Ruff/format and diff checks pass. Ten cold/warm cost cases through 12 pages/144 questions measure provider **two SELECTs**, **one with no pages**, zero hook/export/reversal-only data queries and one separately measured prior owner lookup. Five existing Campaign pagination warnings are recorded in deferred-items.
+- Task commits `c093cdd7`, `3c6514b4`, `c9a5c0de`, `5ba5a7bf`, `53aae516`; affected evidence `48b3f251`; immediate SUMMARY `d2979794` precedes tracking. Both RED reports pass machine/semantic validation. Task3 adds acceptance tests that passed against task1 without further production changes. No stable source, dependency or developer database mutation occurred.
+- ROADMAP accepted **5/15 In Progress** before STATE advanced once to execution counter6; Wave4 is complete and Wave5 plans05/06/13 are next. One metric and three decisions retained; totals **60/62 phases**, **329/339 authored plans**. The unscoped percentage remains unset. Only SDK-derived state.json timestamp changes are restored against the pretracking snapshot; unrelated user dirt remains intact. No phase completion or shipping action occurred.
 
 ### Phase 06.55 plan 04 — 2026-11-30
 
@@ -2307,6 +2315,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.55 P02 | 12min | 2 tasks | 5 files |
 | Phase 06.55 P03 | 18min | 3 tasks | 7 files |
 | Phase 06.55 P04 | 13min | 3 tasks | 10 files |
+| Phase 06.55 P07 | 7min | 3 tasks | 8 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2750,6 +2759,9 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Keep rendering as a safe presentation copy; flatten only the stock top template and never mutate resolved/exported hierarchy.
 - [Phase 06.55]: Encode render-instance and node IDs injectively; keep all tree panels visible and disclosure buttons hidden before enhancement.
 - [Phase 06.55]: Use exactly 17 installed-app class keys and the existing registry precedence; do not widen stable key or typo grammar.
+- [Phase 06.55]: Keep all relation loading in the example provider: ordered page joins and one question Prefetch; supplied owner/ancestor objects drive checks and reversal.
+- [Phase 06.55]: Use deterministic definition/owner seed IDs and unique answer relationships; defaults preserve edited titles, answers and completion on repeat seeds.
+- [Phase 06.55]: Grant only Alice view/change and Bob view on answer models; developer reads remain the shared allowlist responsibility in plan14.
 
 ### Pending Todos
 
@@ -2861,6 +2873,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T18:15:43.821Z
-Stopped at: Completed 06.55-04-PLAN.md
+Last session: 2026-11-30T18:28:49.577Z
+Stopped at: Completed 06.55-07-PLAN.md
 Resume file: None

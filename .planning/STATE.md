@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 7
+current_plan: 8
 status: executing
-stopped_at: Completed 06.55-05-PLAN.md
-last_updated: "2026-11-30T18:44:04.343Z"
+stopped_at: Completed 06.55-06-PLAN.md
+last_updated: "2026-11-30T18:59:35.442Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 05 complete; opt-in tree disclosure, failure recovery and responsive styles verified
-state_head: 574772d7a66241fa9dd6c3773ef0e7f1d61259a5
+last_activity_desc: Phase 06.55 plan 06 complete; build/render/export diagnostics and fresh Guardian decisions verified
+state_head: a41ba13c46f3163052728e7eab0256575bd304f4
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 330
+  completed_plans: 331
 milestone_name: milestone
 ---
 
@@ -33,12 +33,20 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
-Current Plan: 7
+Current Plan: 8
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 05 complete; opt-in tree disclosure, failure recovery and responsive styles verified
+Last activity: 2026-11-30 — Phase 06.55 plan 06 complete; build/render/export diagnostics and fresh Guardian decisions verified
 
-Next: $gsd-execute-phase 06.55 — Wave 5 plans 06 then 13; plans 01–05 and 07 are complete and 9 plans remain. Current Plan 7 is the execution counter, not a directive to repeat plan07.
+Next: $gsd-execute-phase 06.55 — Wave 5 plan 13; plans 01–07 are complete and 8 plans remain. Current Plan 8 is the execution counter; the approved dependency order runs plan13 before plan08.
+
+### Phase 06.55 plan 06 — 2026-11-30
+
+- Raw call-time diagnostics support DEBUG-dependent absent/None and explicit off/log/comment/both. Off constructs no collector; synchronous scopes count configured connections without retaining SQL/parameters. Latest build/render/export records stay outside node export; safe render comments label original build costs separately, and empty output stays exactly empty in every mode. E005 is metadata-only and public imports remain settings-safe.
+- Final exact commands pass **73 in 2.24s** and **140 in 3.51s**. All navigation, public/private link access and matrix, navbar/costs, breadcrumb access/costs and Guardian checker/cost/content-type regressions pass **2,403 in 28.79s**, six workers. Scoped Ruff/format and diff checks pass; stable access/ancestor/navbar/Guardian source is unchanged.
+- Guardian first builds measure **6 cold / 4 warm** queries, including two deliberate metadata hooks; a fresh resolution repeats decisions/hooks with only those **2 hook queries**. Saved render/export and reversal-only domain work measure zero. A queryset provider uses one SELECT while hook cost grows per node; no constant total-query promise. Actual anonymous login redirects and object403 gates remain authoritative.
+- Task commits `01d343dc`, `98e16c73`, `fee20d22`, `77b6c572`; regression evidence `40508c70`; immediate SUMMARY `a41ba13c` precedes tracking. Both intended RED reports pass machine/semantic validation. One test-isolation spy leak was corrected without a production workaround. No skipped/unrun plan tests or new dependencies remain.
+- ROADMAP accepted **7/15 In Progress** before STATE advanced once to execution counter8. Plan13 is next. One metric and three decisions retained; totals **60/62 phases**, **331/339 authored plans**. Unscoped percentage remains unchanged; only the SDK state.json timestamp delta is restored after comparison, preserving user dirt byte-for-byte. Full phase/browser/example/installed-distribution acceptance remains later plans; no phase completion or shipping action occurred.
 
 ### Phase 06.55 plan 05 — 2026-11-30
 
@@ -2325,6 +2333,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.55 P04 | 13min | 3 tasks | 10 files |
 | Phase 06.55 P07 | 7min | 3 tasks | 8 files |
 | Phase 06.55 P05 | 11min | 2 tasks | 6 files |
+| Phase 06.55 P06 | 11min | 2 tasks | 8 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2774,6 +2783,9 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Keep initialization synchronous and animation-free; only interactive changes call the unchanged collapse adapter.
 - [Phase 06.55]: After failure, hide controls and hold panels visibly open despite any already-queued library transition completion.
 - [Phase 06.55]: Keep assets explicitly opt-in and retain exactly the five plan04 experimental DOM hooks.
+- [Phase 06.55]: Keep latest build/render/export records in a bounded result.diagnostics mapping, outside to_data().
+- [Phase 06.55]: Read raw diagnostic settings per operation; absent/None follows DEBUG and off never constructs a collector.
+- [Phase 06.55]: Log count-only JSON at INFO; render comments label original_build_queries separately, with null for an unmeasured build.
 
 ### Pending Todos
 
@@ -2885,6 +2897,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T18:43:54.945Z
-Stopped at: Completed 06.55-05-PLAN.md
+Last session: 2026-11-30T18:59:25.714Z
+Stopped at: Completed 06.55-06-PLAN.md
 Resume file: None

@@ -112,8 +112,8 @@ These decisions are planning inputs, not questions to reopen without a new maint
 ## API shape to plan against
 
 The questionnaire example is the usage reference. Its explicit destination/object/ancestor style is approved;
-its exact new names and integration signatures remain proposed spellings until design approval. Preserve the
-capabilities and clear separation below when settling those names.
+its exact new names and integration signatures are planning choices, not frozen by the example. Preserve the
+capabilities and clear separation below when settling those names in the phase plan.
 
 ### Declarations and providers
 
@@ -385,3 +385,38 @@ A fresh builder review identified the build-trigger question. The maintainer app
 named navigation, recorded as NAV-D22. This is distinct from deferred loading of children, which remains outside v1.
 The review also prompted the explicit bound on custom route scopes in the active-state section; that unsupported-case
 boundary is an assistant planning proposal. No product implementation was performed during this discussion.
+
+## Fresh-planner entry notes
+
+These are implementation pointers and scope clarifications, not new product decisions.
+
+- Read #423's fixed decisions first, then this design and the questionnaire example. Use the November 2 exploration
+  as historical research only where it does not conflict with that handover. The issue links immutable document
+  revisions published on `docs/stage-5-navigation-423`; a fresh checkout of the remote default branch may not yet
+  contain those files. No experimental navigation implementation or new GSD phase number has been created.
+- Settle exact signatures, names, reserved node fields, export fields, template contexts and the finite class-key
+  list in the phase plan, keeping the usage example synchronized. These are explicitly delegated planning details;
+  they do not require reopening the settled product behavior. A change to a fixed decision or materially broader
+  scope does require a maintainer decision.
+- For scope attachment, inspect `src/crud_views/lib/navbar.py` and
+  `src/crud_views/lib/ancestors.py:_resolved_ancestor`. There is currently no public accessor for resolved higher
+  ancestors. An internal experimental integration may reuse these objects and expose its own context; do not make
+  application providers import private helpers or widen the stable public checker to accept a rendering view.
+- `navbar.py:_destination` validates GET-capable destinations using both `http_method_names` and a callable `get`.
+  Use that as the existing validation precedent when planning ordinary navigation links to registered custom views;
+  POST-only actions belong to the existing page controls, not an invented navigation execution mechanism.
+- The class registry already merges active AppConfig `crud_views_button_class_defaults` into its recognized
+  defaults in `src/crud_views/lib/button_classes.py`. `register_button_classes` is the theme override layer.
+  Inspect these existing mechanisms before proposing new registration infrastructure. Its existing class-map cache
+  is not the navigation tree/decision cache excluded by NAV-D15.
+- The example app already has `examples/bootstrap5/formsets/models.py:Questionnaire`, `Question` and `Choice` for
+  editing questionnaire definitions. That is not the prepared answer-instance hierarchy requested here. Keep the
+  scenarios distinct and preserve the existing formsets demo; model reuse must not silently expand or change it.
+- Integrate the runnable example with the existing feature catalogue, URL/app registration, source panels and
+  idempotent `examples/bootstrap5/project/management/commands/seed.py`. That command iterates `FEATURES` and calls
+  each app's `seed()` function. Supply prepared sample responses and appropriate demo-user grants through that flow;
+  a questionnaire-authoring application is not required to demonstrate navigation.
+- Useful regression precedents are `tests/test1/test_link_access.py`, `test_link_access_matrix.py`,
+  `test_guardian_checker_costs.py`, `test_navbar_costs.py`, `test_breadcrumb_costs.py`, and
+  `test_button_classes_checks.py`. Reuse their measurement/permission scenarios, but do not copy the stable NavBar's
+  automatic memoization expectation into this experiment. A new resolution is fresh; reusing a result is explicit.

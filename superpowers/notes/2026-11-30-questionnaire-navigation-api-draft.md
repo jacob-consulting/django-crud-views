@@ -3,7 +3,8 @@
 Status: **reviewed usage sketch, not implemented API or an approved implementation plan**.
 The maintainer requested this example while discussing the stage 5 navigation issue. Keep it with the eventual
 issue and GSD handover. After reading it, the maintainer approved supplying the target object and its ancestors
-explicitly on each node. The exact new names and integration signatures remain proposals for design review.
+explicitly on each node. Exact new names and integration signatures are delegated to the GSD planner, within the
+approved behavior; the example does not freeze their spelling.
 
 Included in [issue #423 and its GSD handover](https://github.com/jacob-consulting/django-crud-views/issues/423).
 
@@ -325,8 +326,9 @@ resolver; explicit target access checks; arbitrary metadata plus overriding hook
 HTML and data consumers; configurable denied-branch behavior; no automatic navigation caching; no built-in `groups`
 or `non_empty` option; query-cost diagnostics; and experimental release status.
 
-Still proposed by this example: exact class/field/method/tag names, stable
+Planning details illustrated by this example: exact class/field/method/tag names, stable
 node IDs, callback signatures, owner-based mixin attachment, result exposure in template context, and the precise
-export schema. These should be discussed before being treated as locked GSD requirements. The existing
+export schema. Settle these in the phase plan and synchronize the example; they are not additional maintainer-locked
+requirements. Revisit the maintainer only if the agreed behavior or scope must change. The existing
 `crud_views.lib.link_access.check_link_access` and stable `NavBar` APIs already exist; the experimental imports above
 do not.

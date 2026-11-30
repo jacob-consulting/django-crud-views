@@ -228,3 +228,4 @@ def package(session):
     tmp = session.create_tmp()
     session.run("python", "-m", "build", "--outdir", f"{tmp}/dist", ".")
     session.run("python", "scripts/check_dist.py", f"{tmp}/dist")
+    session.run("python", "scripts/check_navigation_dist.py", f"{tmp}/dist")

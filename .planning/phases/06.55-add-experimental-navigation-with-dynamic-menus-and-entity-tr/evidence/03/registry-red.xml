@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.112" timestamp="2026-11-30T17:42:49.103481+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_experimental_navigation_registry" name="test_registry_named_override_and_restore" time="0.002"><failure message="AssertionError: Named declarations need a registration API&#10;assert False&#10; +  where False = callable(None)&#10; +    where None = getattr(api, 'register_navigation', None)">def test_registry_named_override_and_restore():
+&gt;       assert callable(getattr(api, "register_navigation", None)), "Named declarations need a registration API"
+E       AssertionError: Named declarations need a registration API
+E       assert False
+E        +  where False = callable(None)
+E        +    where None = getattr(api, 'register_navigation', None)
+
+tests/test1/test_experimental_navigation_registry.py:19: AssertionError</failure></testcase></testsuite></testsuites>

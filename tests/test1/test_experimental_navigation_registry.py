@@ -1,0 +1,240 @@
+"""Explicit name lookup, inert attachment and loaded owner context."""
+
+import os
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+from types import ModuleType, SimpleNamespace
+from unittest.mock import Mock
+
+import pytest
+from django.core.exceptions import ImproperlyConfigured
+from django.test import override_settings
+
+from crud_views.experimental import navigation as api
+
+
+def test_registry_named_override_and_restore():
+    assert callable(getattr(api, "register_navigation", None)), "Named declarations need a registration API"
+    first = api.Navigation(items=())
+    second = api.Navigation(items=())
+    from crud_views.experimental.navigation import _integration
+
+    snapshot = dict(_integration._REGISTRY)
+    try:
+        api.register_navigation("registry-test", first)
+        api.register_navigation("registry-test", first)
+        assert api.get_navigation("registry-test") is first
+        with pytest.raises(ImproperlyConfigured, match="already registered"):
+            api.register_navigation("registry-test", second)
+        with override_settings(CRUD_VIEWS_NAVS={"registry-test": second}):
+            assert api.get_navigation("registry-test") is second
+        assert api.get_navigation("registry-test") is first
+    finally:
+        _integration._REGISTRY.clear()
+        _integration._REGISTRY.update(snapshot)
+
+
+@pytest.fixture
+def registry(monkeypatch):
+    from crud_views.experimental.navigation import _integration
+
+    monkeypatch.setattr(_integration, "_REGISTRY", {})
+    with override_settings(CRUD_VIEWS_NAVS={}):
+        yield
+
+
+@pytest.mark.parametrize("name", ["", "  ", None, 3])
+def test_registry_rejects_invalid_names(registry, name):
+    with pytest.raises(ImproperlyConfigured, match="name"):
+        api.register_navigation(name, api.Navigation(items=()))
+    with pytest.raises(ImproperlyConfigured, match="name"):
+        api.get_navigation(name)
+
+
+def test_registry_rejects_invalid_declarations_and_unknown_names(registry):
+    with pytest.raises(ImproperlyConfigured, match="Navigation"):
+        api.register_navigation("bad", [])
+    with pytest.raises(ImproperlyConfigured, match="unknown"):
+        api.get_navigation("unknown")
+    for mapping in (None, [], {"bad": 3}):
+        with override_settings(CRUD_VIEWS_NAVS=mapping), pytest.raises(ImproperlyConfigured):
+            api.get_navigation("bad")
+
+
+def test_registry_dotted_overrides_are_fresh_and_unused_names_are_inert(registry, monkeypatch):
+    from crud_views.lib import link_access
+
+    forbidden = Mock(side_effect=AssertionError("unused navigation work"))
+    monkeypatch.setattr(link_access, "check_link_access", forbidden)
+    original = api.Navigation(items=forbidden)
+    module = ModuleType("navigation_test_declarations")
+    module.first = api.Navigation(items=())
+    module.second = api.Navigation(items=())
+    monkeypatch.setitem(sys.modules, module.__name__, module)
+    api.register_navigation("main", original)
+    for selected in ("first", "second"):
+        with override_settings(
+            CRUD_VIEWS_NAVS={
+                "main": f"{module.__name__}.{selected}",
+                "unused": "must_not_import.declaration",
+            }
+        ):
+            assert api.get_navigation("main") is getattr(module, selected)
+            assert "must_not_import" not in sys.modules
+        assert api.get_navigation("main") is original
+    module.bad = 42
+    with override_settings(CRUD_VIEWS_NAVS={"bad": f"{module.__name__}.bad"}):
+        with pytest.raises(ImproperlyConfigured, match="Navigation"):
+            api.get_navigation("bad")
+    forbidden.assert_not_called()
+
+
+@pytest.mark.django_db
+def test_registry_provider_top_five_scopes_and_orders_before_building(registry, django_assert_num_queries):
+    from tests.test1.app.models import Book, Publisher
+
+    tenant = Publisher.objects.create(name="Tenant")
+    other = Publisher.objects.create(name="Other tenant")
+    for number in range(8):
+        Book.objects.create(publisher=tenant, title=f"Manager A {number}")
+        Book.objects.create(publisher=other, title=f"Manager A {number}")
+    Book.objects.create(publisher=tenant, title="Manager B 9")
+    forbidden = Mock(side_effect=AssertionError("unused provider/hook"))
+    api.register_navigation("unused", api.Navigation(items=forbidden))
+
+    def provider(context):
+        rows = Book.objects.filter(publisher_id=context.request.tenant_id, title__startswith=context.request.manager)
+        return [
+            api.NavNode(id=str(row.pk), label=row.title, url=f"/books/{row.pk}/") for row in rows.order_by("-title")[:5]
+        ]
+
+    api.register_navigation("selected", api.Navigation(items=provider))
+    request = SimpleNamespace(user=Mock(), path_info="/", tenant_id=tenant.pk, manager="Manager A")
+    with django_assert_num_queries(0):
+        assert api.get_navigation("selected").items is provider
+    with django_assert_num_queries(1):
+        result = api.resolve_navigation("selected", api.NavigationContext(request=request))
+    assert [node.label for node in result.nodes] == [f"Manager A {number}" for number in (7, 6, 5, 4, 3)]
+    forbidden.assert_not_called()
+
+
+def test_registry_fresh_process_settings_startup(tmp_path):
+    """Direct settings declarations must not freeze the partially executed settings module."""
+    source = Path(__file__).resolve().parents[2] / "src"
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join((str(source), str(tmp_path)))}
+    env.pop("DJANGO_SETTINGS_MODULE", None)
+
+    def child(code, marker, child_env):
+        result = subprocess.run(
+            [sys.executable, "-c", textwrap.dedent(code)],
+            env=child_env,
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert marker in result.stdout
+
+    child(
+        f"""
+        import sys
+        import crud_views
+        from pathlib import Path
+        assert Path(crud_views.__file__).resolve() == Path({str(source / "crud_views/__init__.py")!r})
+        from django.conf import settings
+        from django.utils.functional import lazy
+        from crud_views.experimental.navigation import (
+            NavNode, Navigation, NavigationContext, ResolvedNavigation, ResolvedNode,
+            register_navigation, get_navigation, resolve_navigation, CrudViewNavigationMixin,
+        )
+        def forbidden(*args):
+            raise AssertionError('eager application execution')
+        node = NavNode(id='forward', label=lazy(forbidden, str)(), viewset='later', key='detail',
+                       children=forbidden, metadata_hook=forbidden)
+        nav = Navigation(items=[node], label=lazy(forbidden, str)())
+        register_navigation('early', nav)
+        assert not settings.configured
+        for name in ('_resolver', '_routes', '_identity', '_render', '_diagnostics'):
+            assert 'crud_views.experimental.navigation.' + name not in sys.modules
+        for name in ('settings', 'ancestors', 'viewset'):
+            assert 'crud_views.lib.' + name not in sys.modules
+        print('IMPORT-STAGE-OK')
+        """,
+        "IMPORT-STAGE-OK",
+        env,
+    )
+    (tmp_path / "nav_settings.py").write_text(
+        textwrap.dedent("""
+        from crud_views.experimental.navigation import Navigation, NavNode
+        calls = []
+        def hook(context, node):
+            calls.append('hook')
+            return {'kept': True}
+        def provider(context):
+            calls.append('provider')
+            return [NavNode(id='direct', label='Direct', url='/direct/', metadata_hook=hook)]
+        CRUD_VIEWS_NAVS = {
+            'direct': Navigation(items=provider),
+            'requested': 'nav_requested.declaration',
+            'unused': 'nav_unused.declaration',
+        }
+        SECRET_KEY = 'isolated-navigation-startup'
+        INSTALLED_APPS = ['django.contrib.contenttypes', 'django.contrib.auth', 'crud_views']
+        ROOT_URLCONF = 'nav_urls'
+        TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'APP_DIRS': True}]
+        CRUD_VIEWS_MANAGE_GROUP = 'NAV-FINAL-SETTING-SENTINEL'
+    """)
+    )
+    (tmp_path / "nav_urls.py").write_text("urlpatterns = []\n")
+    (tmp_path / "nav_requested.py").write_text(
+        textwrap.dedent("""
+        from django.contrib.auth.models import User
+        from crud_views.experimental.navigation import Navigation, NavNode
+        from nav_settings import calls
+        def provider(context):
+            calls.append('requested-provider')
+            return [NavNode(id='requested', label='Requested', url='/requested/')]
+        declaration = Navigation(items=provider)
+    """)
+    )
+    (tmp_path / "nav_unused.py").write_text("raise AssertionError('unused dotted import')\n")
+    child(
+        f"""
+        import sys
+        import django
+        import crud_views
+        from pathlib import Path
+        assert Path(crud_views.__file__).resolve() == Path({str(source / "crud_views/__init__.py")!r})
+        django.setup()
+        import nav_settings
+        from crud_views.lib.settings import crud_views_settings
+        assert crud_views_settings.manage_group == 'NAV-FINAL-SETTING-SENTINEL'
+        assert nav_settings.calls == []
+        assert 'nav_requested' not in sys.modules and 'nav_unused' not in sys.modules
+        from django.urls import get_resolver
+        get_resolver().url_patterns
+        from django.test import RequestFactory
+        from django.contrib.auth.models import AnonymousUser
+        from crud_views.lib import link_access
+        def forbidden(*args, **kwargs):
+            raise AssertionError('ordinary navigation called CRUD checker')
+        link_access.check_link_access = forbidden
+        from crud_views.experimental.navigation import NavigationContext, get_navigation, resolve_navigation
+        request = RequestFactory().get('/')
+        request.user = AnonymousUser()
+        context = NavigationContext(request=request)
+        assert get_navigation('direct') is nav_settings.CRUD_VIEWS_NAVS['direct']
+        assert nav_settings.calls == []
+        direct = resolve_navigation('direct', context).to_data()
+        requested = resolve_navigation('requested', context).to_data()
+        assert (direct[0]['id'], direct[0]['url']) == ('direct', '/direct/')
+        assert (requested[0]['id'], requested[0]['url']) == ('requested', '/requested/')
+        assert nav_settings.calls == ['provider', 'hook', 'requested-provider']
+        assert 'nav_unused' not in sys.modules
+        print('SETTINGS-STARTUP-OK')
+        """,
+        "SETTINGS-STARTUP-OK",
+        {**env, "DJANGO_SETTINGS_MODULE": "nav_settings"},
+    )

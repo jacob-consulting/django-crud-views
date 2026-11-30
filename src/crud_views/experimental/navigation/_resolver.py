@@ -11,6 +11,7 @@ from django.utils.translation import gettext
 from crud_views.lib import link_access
 
 from . import NavNode, ResolvedNavigation, ResolvedNode
+from ._diagnostics import collect, get_mode
 from ._identity import crud_activity, current_location
 from ._routes import crud_destination, crud_url, destination_kind, named_route_matches, ordinary_url
 
@@ -69,6 +70,16 @@ def _metadata(node, context, where):
 
 
 def resolve_navigation(navigation, context, *, name):
+    mode = get_mode()
+    if mode == "off":
+        return _resolve_navigation(navigation, context, name=name)
+    with collect(name, "build", mode) as record:
+        result = _resolve_navigation(navigation, context, name=name)
+    result.diagnostics["build"] = record
+    return result
+
+
+def _resolve_navigation(navigation, context, *, name):
     seen = set()
     stack = set()
     location = current_location(context)
@@ -170,4 +181,10 @@ def resolve_navigation(navigation, context, *, name):
 
 
 def navigation_data(result):
-    return [asdict(node) for node in result.nodes]
+    mode = get_mode()
+    if mode == "off":
+        return [asdict(node) for node in result.nodes]
+    with collect(result.name, "export", mode) as record:
+        data = [asdict(node) for node in result.nodes]
+    result.diagnostics["export"] = record
+    return data

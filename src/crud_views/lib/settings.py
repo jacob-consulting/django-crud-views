@@ -26,6 +26,9 @@ def from_settings(name, default=None) -> Any:
 # like the call-time label-mode floor below. Direct Navigation values may be built
 # inside a settings module; public navigation imports must not import this module
 # and capture settings before that module has finished executing.
+# CRUD_VIEWS_NAVIGATION_DIAGNOSTICS follows the same call-time convention in
+# navigation._diagnostics: absent/None selects log under DEBUG, otherwise off;
+# explicit off/log/comment/both is independent of DEBUG. No singleton field.
 
 
 class CrudViewsSettings(BaseModel):

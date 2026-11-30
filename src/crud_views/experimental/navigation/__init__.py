@@ -92,6 +92,9 @@ class ResolvedNavigation:
     nodes: list
     template: str
     node_content_template: str
+    # Latest measurement per operation: bounded bookkeeping, never node data.
+    # An absent build record means it was unmeasured, not that it cost zero.
+    diagnostics: dict = field(default_factory=dict)
 
     def to_data(self):
         """Return independent recursive copies without rerunning providers or hooks."""

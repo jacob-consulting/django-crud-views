@@ -1,6 +1,8 @@
 """Build the explicitly requested tree and export its retained result."""
 
+from collections.abc import Mapping
 from dataclasses import asdict
+from math import isfinite
 
 from django.core.exceptions import ImproperlyConfigured
 from django.utils.text import capfirst
@@ -25,8 +27,49 @@ def _provided(items, context, where):
         raise
 
 
+def _json_snapshot(value, stack=None):
+    """Copy strict JSON values without evaluating or stringifying application objects."""
+    if value is None or isinstance(value, (bool, int)):
+        return value
+    if isinstance(value, str):
+        return _plain(value)
+    if isinstance(value, float) and isfinite(value):
+        return value
+    if not isinstance(value, (list, dict)):
+        raise ImproperlyConfigured("Navigation metadata must contain only finite JSON values.")
+    stack = set() if stack is None else stack
+    if id(value) in stack:
+        raise ImproperlyConfigured("Cyclic navigation metadata is unsupported.")
+    stack.add(id(value))
+    try:
+        if isinstance(value, list):
+            return [_json_snapshot(item, stack) for item in value]
+        if any(not isinstance(key, str) for key in value):
+            raise ImproperlyConfigured("Navigation metadata mappings require string keys.")
+        return {_plain(key): _json_snapshot(item, stack) for key, item in value.items()}
+    finally:
+        stack.remove(id(value))
+
+
+def _metadata(node, context, where):
+    try:
+        values = dict(node.node_attrs)
+        if node.metadata_hook is not None:
+            overrides = node.metadata_hook(context, node)
+            if not isinstance(overrides, Mapping):
+                raise ImproperlyConfigured("metadata_hook must return a mapping.")
+            values.update(overrides)
+        return _json_snapshot(values)
+    except ImproperlyConfigured as exc:
+        raise ImproperlyConfigured(f"{where}: {exc}") from exc
+    except Exception as exc:
+        exc.add_note(where)
+        raise
+
+
 def resolve_navigation(navigation, context, *, name):
     seen = set()
+    stack = set()
 
     def build(items, parent="items"):
         result = []
@@ -34,8 +77,10 @@ def resolve_navigation(navigation, context, *, name):
             where = f"Navigation {name!r}, node {getattr(node, 'id', None)!r}"
             if not isinstance(node, NavNode) or not isinstance(node.id, str) or not node.id.strip():
                 raise ImproperlyConfigured(f"{where}: expected a NavNode with a nonempty string id.")
+            if id(node) in stack:
+                raise ImproperlyConfigured(f"{where}: cyclic children.")
             if node.id in seen:
-                raise ImproperlyConfigured(f"{where}: duplicate node id or cyclic children.")
+                raise ImproperlyConfigured(f"{where}: duplicate node id.")
             seen.add(node.id)
             try:
                 kind = destination_kind(node)
@@ -62,8 +107,12 @@ def resolve_navigation(navigation, context, *, name):
                 raise
             if not allowed and navigation.hide_denied_branches:
                 continue
-            children = build(node.children, f"node {node.id!r} children")
-            if not allowed and not children:
+            stack.add(id(node))
+            try:
+                children = build(node.children, f"node {node.id!r} children")
+            finally:
+                stack.remove(id(node))
+            if (not allowed or kind == "group") and not children:
                 continue
             label = node.label
             if label is None:
@@ -89,6 +138,7 @@ def resolve_navigation(navigation, context, *, name):
                     url=url,
                     active=active,
                     current_page=active,
+                    metadata=_metadata(node, context, where),
                     children=children,
                 )
             )

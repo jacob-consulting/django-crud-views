@@ -72,6 +72,8 @@ class Navigation:
 
 @dataclass(kw_only=True)
 class ResolvedNode:
+    """One retained node: plain display strings and a detached JSON metadata snapshot."""
+
     id: str
     label: str
     icon: str | None = None
@@ -92,6 +94,7 @@ class ResolvedNavigation:
     node_content_template: str
 
     def to_data(self):
+        """Return independent recursive copies without rerunning providers or hooks."""
         from ._resolver import navigation_data
 
         return navigation_data(self)

@@ -1,0 +1,13 @@
+{
+  "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_rendering.py::test_content_wrapper_receives_common_render_context -q --junitxml=.planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/04/top-red.xml",
+  "exitCode": 1,
+  "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\" time=\"0.166\" timestamp=\"2026-11-30T18:02:38.507164+00:00\" hostname=\"weaver-dev\"><testcase classname=\"tests.test1.test_experimental_navigation_rendering\" name=\"test_content_wrapper_receives_common_render_context\" time=\"0.029\"><failure message=\"AssertionError: assert '' == 'crud_views/e..._content.html'&#10;  &#10;  - crud_views/experimental/navigation/node_content.html\">def test_content_wrapper_receives_common_render_context():\n        result = resolve([NavNode(id=\"one\", label=\"One\", url=\"/one/\")], template=\"custom.html\")\n        with templates({\"custom.html\": \"{{ node_content_template }}|{{ render_id }}|{{ sentinel }}|{{ request.path }}\"}):\n            rendered = render_tag(result, sentinel=\"kept\", request=RequestFactory().get(\"/caller/\"))\n        parts = rendered.split(\"|\")\n&gt;       assert parts[0] == CONTENT\nE       AssertionError: assert '' == 'crud_views/e..._content.html'\nE         \nE         - crud_views/experimental/navigation/node_content.html\n\ntests/test1/test_experimental_navigation_rendering.py:64: AssertionError</failure></testcase></testsuite></testsuites>",
+  "targetTest": "test_content_wrapper_receives_common_render_context",
+  "targetFile": "tests/test1/test_experimental_navigation_rendering.py",
+  "expected": "node_content_template is the selected content template",
+  "actual": "node_content_template is absent and renders as an empty string",
+  "reportPath": ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/04/top-red.xml",
+  "runStartedAt": "2026-11-30T18:02:36.672768+00:00",
+  "reportModifiedAt": "2026-11-30T18:02:38.672768+00:00",
+  "semanticAssessment": "The target executes and fails at the intended context equality; no setup, collection or import error."
+}

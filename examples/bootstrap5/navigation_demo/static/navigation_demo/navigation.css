@@ -14,3 +14,17 @@
     max-inline-size: 100%;
     overflow-wrap: anywhere;
 }
+
+/* A child cannot cancel its ancestor's underline. Put the section decoration
+   on the caption in this application's content template instead of the row. */
+.navigation-demo [data-cv-experimental-navigation="tree"] li > :is(a, span) {
+    text-decoration: none !important;
+}
+
+.navigation-demo .navigation-demo-metadata {
+    color: var(--bs-secondary-color);
+}
+
+.navigation-demo [aria-current] > .navigation-demo-metadata {
+    color: inherit;
+}

@@ -160,6 +160,28 @@ async function treeAlignment(page) {
     }
     return rows;
 }
+async function metadataPresentation(page) {
+    const rows = await page.locator(TREE).evaluate(tree => [...tree.querySelectorAll('.small')]
+        .filter(meta => meta.getClientRects().length).map(meta => {
+            const row = meta.parentElement, decorations = [];
+            for (let element = meta; element !== tree; element = element.parentElement) {
+                decorations.push(getComputedStyle(element).textDecorationLine);
+            }
+            return {text: meta.textContent, current: row.hasAttribute('aria-current'),
+                section: row.classList.contains('text-decoration-underline'),
+                color: getComputedStyle(meta).color, decorations,
+                captionDecoration: row.querySelector('.navigation-demo-caption')
+                    ? getComputedStyle(row.querySelector('.navigation-demo-caption')).textDecorationLine : null};
+        }));
+    assert(rows.length, 'Metadata fixture must include visible supplied progress');
+    for (const row of rows) {
+        assert.equal(row.color, row.current ? 'rgb(255, 255, 255)' : 'rgba(33, 37, 41, 0.75)',
+            `Metadata must be neutral unless current: ${JSON.stringify(row)}`);
+        assert(row.decorations.every(value => value === 'none'), `Metadata inherits underline: ${JSON.stringify(row)}`);
+        if (row.section) assert.equal(row.captionDecoration, 'underline', 'Ancestor caption must keep its underline');
+    }
+    return rows;
+}
 async function smoke(env) {
     const {page, base, ready, report, capture, requests} = env;
     await login(page, base);
@@ -188,8 +210,9 @@ async function smoke(env) {
     assert.equal(requests.length - before, 0, 'Disclosure initiated a request');
     await capture('smoke');
     const alignment = await treeAlignment(page);
+    const metadata = await metadataPresentation(page);
     return {login: true, sameOwner: true, currentEntity: true, hiddenDescendants, disclosureRequests: requests.length - before,
-        owner: data[0].id, questionURL: page.url(), exportedNodes: json.length, alignment};
+        owner: data[0].id, questionURL: page.url(), exportedNodes: json.length, alignment, metadata};
 }
 async function runCases(env, selection) {
     const {page, ctx, ready, report, capture, requests, base} = env;
@@ -239,7 +262,7 @@ async function runCases(env, selection) {
             assert(await page.locator('h1').count());
             const state = await initialState();
             actions.push({entity, action, current: exact ? 'page' : 'true', open: state.panels.filter(item => item.actual).length,
-                contrast: await contrast(page)});
+                contrast: await contrast(page), metadata: await metadataPresentation(page)});
         }
     }
     add('actions', {actions, sameOwner: true, sectionDistinct: true});
@@ -380,6 +403,7 @@ async function runCases(env, selection) {
         }, {TREE, TOP, TOGGLE, PANEL});
         (report.layoutObservations ??= {})[id] = facts;
         facts.alignment = await treeAlignment(page);
+        facts.metadataPresentation = await metadataPresentation(page);
         assert(facts.pageWidth <= facts.viewport + 1, `${id}: page overflow ${facts.pageWidth}/${facts.viewport}`);
         assert(facts.menu.left >= -1 && facts.menu.right <= facts.viewport + 1 && facts.menu.overflow === 'auto');
         assert(facts.menu.scroll > facts.menu.client, 'Many dropdown entries must actually scroll');
@@ -465,6 +489,7 @@ async function runCases(env, selection) {
         assert.equal(facts.visibleLinks, 7); assert.equal(facts.links, 7);
         assert(facts.hiddenControls && facts.visiblePanels);
         facts.alignment = await treeAlignment(page);
+        facts.metadata = await metadataPresentation(page);
         if (scenario === 'no-js') await cdp.send('Emulation.setScriptExecutionDisabled', {value: false});
         await capture(scenario);
         add(scenario, facts);

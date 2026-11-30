@@ -34,7 +34,25 @@ function assets(directory = path.join(os.homedir(), '.cache/django-crud-views/ca
     preflight(directory); // Existing audited Bootstrap/font cache checks.
     return loadAssets(directory, declarations()); // Also require the actual example's jQuery and CSS dependencies.
 }
-function requiredCases() {return ['smoke'];}
+function uiMappings() {
+    const layout = ['layout-1280', 'layout-320', 'layout-reflow'];
+    return {
+        'E1.empty': ['empty'], 'E1.loading': ['smoke'], 'E1.error': ['errors'],
+        'E1.populated': ['deep-projection'], 'E1.partial': ['one'], 'E1.overflow': layout,
+        'E1.zero-one-many': ['empty', 'one', 'deep-projection'], 'E1.long-text': layout,
+        'E2.empty': ['empty', 'empty-owner'], 'E2.loading': ['smoke', 'keyboard'], 'E2.error': ['errors', 'no-js', 'missing-adapter'],
+        'E2.populated': ['actions', 'keyboard'], 'E2.partial': ['one', 'denied-group', 'denied-prune'],
+        'E2.overflow': layout, 'E2.zero-one-many': ['empty', 'one', 'deep-projection'], 'E2.long-text': layout,
+        'E3.loading': ['keyboard', 'prefix'], 'E3.error': ['no-js', 'missing-adapter', 'failed-adapter'],
+        'E3.long-text': layout, 'E4.overflow': layout, 'E4.long-text': layout,
+        'E5.loading': ['entry'], 'E5.error': ['destinations'], 'E5.overflow': ['entry', 'empty-entry'],
+        'E5.long-text': ['entry', 'empty-entry'],
+    };
+}
+function requiredCases(selection) {
+    return selection === 'smoke' ? ['smoke'] : [...new Set([...Object.values(uiMappings()).flat(),
+        'equal-pk', 'no-match', 'overrides', 'theme', 'reduced-motion'])];
+}
 function validateEvidence(report, selection, output) {
     for (const id of requiredCases(selection)) {
         const found = report.cases?.filter(item => item.id === id);
@@ -55,18 +73,34 @@ function validateEvidence(report, selection, output) {
         assert.equal(sha(fs.readFileSync(path.resolve(path.dirname(output), item.path))), item.sha256, 'Screenshot changed');
     }
     assert(report.screenshots.some(item => item.case === 'smoke'), 'Missing smoke screenshot');
+    assert.deepEqual(report.sourceHashes, sourceHashes(), 'Source changed during run');
+    if (selection === 'all') {
+        assert.deepEqual(report.ui, uiMappings(), 'Incomplete or unrelated UI mapping');
+        for (const [criterion, ids] of Object.entries(uiMappings())) {
+            for (const id of ids) {
+                const item = report.cases.find(item => item.id === id);
+                assert(item.criteria?.[criterion]?.length, `Missing criterion evidence: ${criterion}/${id}`);
+                assert(item.criteria[criterion].every(key => Object.hasOwn(item.facts, key)), `Unknown criterion fact: ${criterion}/${id}`);
+            }
+        }
+        for (const id of ['layout-1280', 'layout-320', 'layout-reflow', 'keyboard', 'entry', 'empty-entry']) {
+            assert(report.screenshots.some(item => item.case === id), `Missing screenshot: ${id}`);
+        }
+        assert(report.cases.find(item => item.id === 'layout-reflow').facts.reflow.includes('200%'));
+    }
 }
 function sourceHashes() {
     const files = cp.execFileSync('git', ['ls-files', 'src/crud_views/experimental', 'src/crud_views/static/crud_views/experimental',
         'src/crud_views/templates/crud_views/experimental', 'examples/bootstrap5/navigation_demo', 'examples/bootstrap5/project'], {cwd: root, encoding: 'utf8'}).trim().split('\n');
-    files.push('tests/browser/experimental-navigation.cjs', 'tests/browser/experimental_navigation_server.py', 'tests/browser/experimental-navigation.test.cjs');
+    files.push('tests/browser/experimental-navigation.cjs', 'tests/browser/experimental_navigation_server.py', 'tests/browser/experimental-navigation.test.cjs',
+        'examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css');
     return Object.fromEntries([...new Set(files)].map(file => [file, sha(fs.readFileSync(path.join(root, file)))]));
 }
 async function login(page, base, user = 'browser') {
     const response = await page.goto(base + '/login/');
     assert.equal(response.status(), 200);
     await page.locator('[name="username"]').fill(user);
-    await page.locator('[name="password"]').fill('browser-only-password');
+    await page.locator('[name="password"]').fill(['alice', 'bob'].includes(user) ? user : 'browser-only-password');
     await Promise.all([page.waitForURL(url => url.pathname !== '/login/'), page.locator('main [type="submit"]').click()]);
     assert(await page.locator('form[action="/logout/"] [name="csrfmiddlewaretoken"]').count(), 'Real login/session/CSRF missing');
 }
@@ -83,6 +117,28 @@ async function makeContext(browser, loaded, report, base, contextOptions = {}) {
         } catch (error) {report.failures.push(error.message); await route.abort();}
     });
     return ctx;
+}
+async function contrast(page) {
+    const measurements = await page.evaluate(() => {
+        const rgba = color => {const values = color.match(/[\d.]+/g).map(Number); return [...values.slice(0, 3), values[3] ?? 1];};
+        const blend = (front, back) => front.slice(0, 3).map((value, i) => value * front[3] + back[i] * (1 - front[3]));
+        const background = element => {
+            if (!element) return [255, 255, 255];
+            const value = rgba(getComputedStyle(element).backgroundColor);
+            return blend(value, background(element.parentElement));
+        };
+        const luminance = rgb => rgb.map(value => value / 255).map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4)
+            .reduce((sum, value, i) => sum + value * [.2126, .7152, .0722][i], 0);
+        return [...document.querySelectorAll('[data-cv-experimental-navigation] a, [data-cv-experimental-navigation] button, [data-cv-experimental-navigation] .small')]
+            .filter(el => el.getClientRects().length && el.textContent.trim()).map(el => {
+                const bg = background(el), fg = blend(rgba(getComputedStyle(el).color), bg), a = luminance(bg), b = luminance(fg);
+                return {text: el.textContent.trim().slice(0, 60), foreground: fg, background: bg,
+                    ratio: (Math.max(a, b) + .05) / (Math.min(a, b) + .05)};
+            });
+    });
+    assert(measurements.length > 0);
+    assert(measurements.every(item => item.ratio >= 4.5), `Navigation text contrast below 4.5: ${JSON.stringify(measurements.filter(item => item.ratio < 4.5))}`);
+    return measurements;
 }
 async function smoke(env) {
     const {page, base, ready, report, capture, requests} = env;
@@ -115,7 +171,349 @@ async function smoke(env) {
         owner: data[0].id, questionURL: page.url(), exportedNodes: json.length};
 }
 async function runCases(env, selection) {
-    env.report.cases.push({id: 'smoke', facts: await smoke(env), passed: true});
+    const {page, ctx, ready, report, capture, requests, base} = env;
+    const add = (id, facts) => {
+        const criteria = Object.fromEntries(Object.entries(uiMappings()).filter(([, ids]) => ids.includes(id))
+            .map(([criterion]) => [criterion, Object.keys(facts)]));
+        report.cases.push({id, facts, criteria, passed: true});
+    };
+    add('smoke', await smoke(env));
+    if (selection === 'smoke') return;
+    report.ui = uiMappings();
+    async function visit(scenario = 'stock', url = ready.urls.question.update) {
+        await ctx.addCookies([{name: 'navigation_scenario', value: scenario, url: base}]);
+        const response = await page.goto(base + url);
+        assert.equal(response.status(), 200);
+        return response;
+    }
+    const treeData = () => page.locator('#navigation-demo-questionnaire-data').evaluate(node => JSON.parse(node.textContent));
+    const flatten = nodes => nodes.flatMap(node => [node, ...flatten(node.children)]);
+    async function waitTransitions() {await page.waitForFunction(() => !document.querySelector('[data-cv-experimental-navigation="tree"] .collapsing'));}
+    async function initialState() {
+        const state = await page.locator(TREE).evaluate(tree => ({
+            transitioning: tree.querySelectorAll('.collapsing').length,
+            panels: [...tree.querySelectorAll('[data-cv-experimental-panel]')].map(panel => ({id: panel.id,
+                expected: panel.dataset.cvExperimentalInitialOpen === 'true', actual: panel.classList.contains('show')})),
+            ids: [...document.querySelectorAll('[id]')].map(node => node.id),
+        }));
+        assert.equal(state.transitioning, 0);
+        assert(state.panels.length > 1 && state.panels.every(panel => panel.actual === panel.expected));
+        assert.equal(new Set(state.ids).size, state.ids.length, 'Duplicate IDs across main and tree');
+        return state;
+    }
+    await visit();
+    const actions = [];
+    for (const entity of ['owner', 'page', 'question']) {
+        for (const action of ['detail', 'update', 'review']) {
+            await visit('stock', ready.urls[entity][action]);
+            const data = await treeData(), nodes = flatten(data), active = nodes.filter(node => node.active);
+            const id = `${entity === 'owner' ? 'questionnaire' : entity}-answer:${ready.ids[entity]}`;
+            assert.equal(data[0].id, `questionnaire-answer:${ready.ids.owner}`);
+            assert.deepEqual(active.map(node => node.id), [id]);
+            const link = page.locator(`${TREE} [data-cv-experimental-node="${id}"] > a`);
+            const exact = new URL(await link.getAttribute('href'), base).pathname === new URL(page.url()).pathname;
+            assert.equal(await link.getAttribute('aria-current'), exact ? 'page' : 'true');
+            assert.equal(await page.locator(`${TOP} a[href="${ready.urls.entry}"]`).getAttribute('aria-current'), null);
+            assert.match(await page.locator(`${TOP} a[href="${ready.urls.entry}"]`).textContent(), /Current section/);
+            assert(await page.locator('h1').count());
+            const state = await initialState();
+            actions.push({entity, action, current: exact ? 'page' : 'true', open: state.panels.filter(item => item.actual).length,
+                contrast: await contrast(page)});
+        }
+    }
+    add('actions', {actions, sameOwner: true, sectionDistinct: true});
+
+    async function keyboard(scenario) {
+        await visit(scenario);
+        const initial = await initialState(), before = requests.length;
+        const closed = page.locator(`${TREE} ${TOGGLE}[aria-expanded="false"]`).first();
+        const control = await closed.getAttribute('aria-controls');
+        await closed.click(); // First real Bootstrap opening click.
+        await waitTransitions();
+        assert(await page.locator(`[id="${control}"].show`).count());
+        const rootButton = page.locator(`${TREE} ${TOGGLE}`).first();
+        await rootButton.click(); // First real Bootstrap closing click for the root.
+        await waitTransitions();
+        assert.equal(await rootButton.getAttribute('aria-expanded'), 'false');
+        await rootButton.press('Enter');
+        await waitTransitions();
+        assert.equal(await rootButton.getAttribute('aria-expanded'), 'true');
+        await rootButton.press('Space');
+        await waitTransitions();
+        assert.equal(await rootButton.getAttribute('aria-expanded'), 'false');
+        const rootId = await rootButton.getAttribute('aria-controls');
+        // Native Tab/Shift+Tab skip the hidden descendants and return in DOM order.
+        await rootButton.press('Tab');
+        assert.equal(await page.evaluate(id => document.getElementById(id).contains(document.activeElement), rootId), false);
+        await page.keyboard.press('Tab');
+        assert.equal(await page.evaluate(id => document.getElementById(id).contains(document.activeElement), rootId), false);
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Shift+Tab');
+        assert(await rootButton.evaluate(button => button === document.activeElement));
+        const focus = await rootButton.evaluate(button => {
+            const style = getComputedStyle(button); return {width: style.outlineWidth, style: style.outlineStyle, color: style.outlineColor};
+        });
+        assert(parseFloat(focus.width) >= 2 && focus.style !== 'none');
+        const refused = await rootButton.evaluate(button => {
+            button.click();
+            const panel = document.getElementById(button.getAttribute('aria-controls'));
+            const first = [button.getAttribute('aria-expanded'), button.getAttribute('aria-label')];
+            const transitioning = panel.classList.contains('collapsing');
+            button.click();
+            return {first, second: [button.getAttribute('aria-expanded'), button.getAttribute('aria-label')], transitioning};
+        });
+        assert(refused.transitioning, 'Real Bootstrap transition was not exercised');
+        assert.deepEqual(refused.first, refused.second);
+        await waitTransitions();
+        await rootButton.click(); await waitTransitions();
+        assert.equal(await rootButton.getAttribute('aria-expanded'), 'false');
+        await rootButton.press('Space'); await waitTransitions();
+        const focusedChild = page.locator(`[id="${rootId}"] a`).first();
+        await focusedChild.focus();
+        await rootButton.evaluate(button => button.click());
+        assert(await rootButton.evaluate(button => button === document.activeElement));
+        await waitTransitions();
+        const beforeInit = await rootButton.getAttribute('aria-expanded');
+        await page.evaluate(() => {cv.experimentalNavigation.init(); cv.experimentalNavigation.init();});
+        assert.equal(await rootButton.getAttribute('aria-expanded'), beforeInit);
+        await rootButton.press('Enter'); await waitTransitions();
+        assert.equal(await rootButton.getAttribute('aria-expanded'), 'true', 'Repeated init installed duplicate handlers');
+        assert.equal(requests.length - before, 0);
+        if (scenario === 'prefix') {
+            assert.equal(await page.locator('#cv-config').getAttribute('data-js-namespace'), 'bootstrap');
+            assert(await page.locator(`${TOP} [data-theme-toggle="dropdown"]`).count());
+        } else {
+            const dropdown = page.locator(`${TOP} button`).first();
+            await dropdown.focus(); await dropdown.press('Enter');
+            assert.equal(await dropdown.getAttribute('aria-expanded'), 'true');
+            await dropdown.press('ArrowDown');
+            assert(await page.evaluate(() => document.activeElement.matches('.dropdown-menu a')));
+            await page.keyboard.press('Escape');
+            assert.equal(await dropdown.getAttribute('aria-expanded'), 'false');
+            assert(await dropdown.evaluate(button => button === document.activeElement));
+        }
+        await rootButton.focus();
+        await capture(scenario === 'prefix' ? 'prefix' : 'keyboard');
+        return {initial, firstClicks: true, enterSpace: true, tabOrder: true, focus, refused, focusReturn: true,
+            repeatedInit: true, disclosureRequests: requests.length - before, dropdownEscape: scenario !== 'prefix'};
+    }
+    add('keyboard', await keyboard('stock'));
+    add('prefix', await keyboard('prefix'));
+
+    await visit('deep', ready.urls.owner.detail);
+    let data = await treeData(), flat = flatten(data);
+    const hrefs = await page.locator(`${TOP} a`).evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
+    assert.deepEqual(hrefs, flat.filter(node => node.url).map(node => node.url));
+    assert.equal(flat.length, 36);
+    assert.equal(await page.locator(`${TOP} .dropdown-menu .dropdown-menu`).count(), 0);
+    assert.equal(await page.locator(`${TOP} button`).count(), 1);
+    assert.equal(await page.locator(`${TOP} [data-cv-experimental-node="group-5"] > a`).count(), 1);
+    assert.equal(data[0].children[0].children[0].children[0].children[0].children[0].children.length, 30);
+    assert.equal(await page.locator(`${TREE} img, ${TOP} img`).count(), 0);
+    assert.match(await page.locator(`${TREE} a`).first().textContent(), /<img src=x onerror=alert\(1\)>/);
+    const beforeExport = JSON.stringify(data);
+    await page.locator(`${TOP} button`).first().click();
+    assert.equal(JSON.stringify(await treeData()), beforeExport);
+    add('deep-projection', {retainedLinks: hrefs.length, exportDepth: 7, oneDropdown: true, escaped: true, unchangedExport: true});
+
+    for (const [id, width, zoom] of [['layout-1280', 1280, 1], ['layout-320', 320, 1], ['layout-reflow', 640, 2]]) {
+        await page.setViewportSize({width, height: 900});
+        await ctx.addCookies([{name: 'django_language', value: 'de', url: base}]);
+        await visit('deep', ready.urls.owner.detail);
+        if (zoom === 2) await page.evaluate(() => {document.documentElement.style.fontSize = '200%';});
+        if (width < 1200) {await page.locator('.navbar-toggler').click(); await page.locator('#navbarCollapse.show').waitFor();}
+        await page.locator(`${TOP} button`).first().click();
+        // Open every already-rendered branch through the real enhancer.
+        for (let i = 0; i < await page.locator(`${TREE} ${TOGGLE}`).count(); i++) {
+            const toggle = page.locator(`${TREE} ${TOGGLE}`).nth(i);
+            if (await toggle.getAttribute('aria-expanded') === 'false') {await toggle.click(); await waitTransitions();}
+        }
+        const facts = await page.evaluate(({TREE, TOP, TOGGLE, PANEL}) => {
+            const tree = document.querySelector(TREE), top = document.querySelector(TOP), menu = top.querySelector('.dropdown-menu');
+            const bounds = menu.getBoundingClientRect();
+            const controls = [...tree.querySelectorAll(TOGGLE)].map(button => {
+                const rect = button.getBoundingClientRect(), labels = JSON.parse(button.dataset.cvExperimentalToggle);
+                return {width: rect.width, height: rect.height, name: button.getAttribute('aria-label'),
+                    expected: labels[button.getAttribute('aria-expanded') === 'true' ? 'collapse' : 'expand'],
+                    targets: tree.querySelectorAll(`[id="${button.getAttribute('aria-controls')}"]`).length};
+            });
+            const links = [...tree.querySelectorAll('a'), ...top.querySelectorAll('a')].map(link => {
+                const style = getComputedStyle(link); return {text: link.textContent, overflow: style.textOverflow,
+                    scroll: link.scrollWidth, client: link.clientWidth, hidden: style.visibility === 'hidden'};
+            });
+            return {viewport: innerWidth, pageWidth: document.documentElement.scrollWidth, menu: {
+                left: bounds.left, right: bounds.right, width: bounds.width, height: bounds.height,
+                scroll: menu.scrollHeight, client: menu.clientHeight, overflow: getComputedStyle(menu).overflowY},
+                tree: {height: tree.getBoundingClientRect().height, overflow: getComputedStyle(tree).overflowY,
+                    indents: [...tree.querySelectorAll(PANEL)].map(panel => parseFloat(getComputedStyle(panel).marginInlineStart))},
+                controls, links, language: document.documentElement.lang, fontSize: getComputedStyle(document.documentElement).fontSize,
+                metadata: [...tree.querySelectorAll('.small')].map(el => el.textContent),
+                scrollX,
+                internalOverflow: [...document.querySelectorAll('body *')].filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX === 'visible')
+                    .slice(0, 20).map(el => ({tag: el.tagName, class: el.className, scroll: el.scrollWidth, client: el.clientWidth, text: el.textContent.slice(0, 50)})),
+                overflowing: [...document.querySelectorAll('body *')].filter(el => {
+                    const rect = el.getBoundingClientRect(); return rect.width && rect.right + scrollX > innerWidth + 1;
+                }).slice(0, 20).map(el => ({tag: el.tagName, class: el.className,
+                    width: el.getBoundingClientRect().width, right: el.getBoundingClientRect().right + scrollX,
+                    text: el.textContent.slice(0, 60)}))};
+        }, {TREE, TOP, TOGGLE, PANEL});
+        (report.layoutObservations ??= {})[id] = facts;
+        assert(facts.pageWidth <= facts.viewport + 1, `${id}: page overflow ${facts.pageWidth}/${facts.viewport}`);
+        assert(facts.menu.left >= -1 && facts.menu.right <= facts.viewport + 1 && facts.menu.overflow === 'auto');
+        assert(facts.menu.scroll > facts.menu.client, 'Many dropdown entries must actually scroll');
+        assert(facts.tree.height > 900 && facts.tree.overflow === 'visible', 'Tree must use document scrolling');
+        if (width === 320) assert(facts.tree.indents.slice(3).every(value => value === 0));
+        assert(facts.controls.every(item => item.width >= 40 && item.height >= 40 && item.name === item.expected && item.targets === 1));
+        assert(facts.controls.every(item => /zuklappen$/.test(item.name)), 'Localized disclosure missing');
+        assert(facts.links.every(link => link.text.length > 20 && link.overflow !== 'ellipsis' && !link.hidden && link.scroll <= link.client + 1));
+        assert(facts.metadata.some(text => text.includes('<img src=x')));
+        assert.equal(facts.language, 'de');
+        facts.reflow = zoom === 2 ? '200% root text size (32px) at a 640 CSS-pixel viewport, effective half of 1280px; deviceScaleFactor unchanged' : '100% text';
+        facts.contrast = await contrast(page);
+        await page.evaluate(() => scrollTo({top: 0, left: 0, behavior: 'instant'}));
+        await capture(id);
+        await page.locator(TREE).evaluate(tree => tree.scrollIntoView({behavior: 'instant', block: 'start'}));
+        await capture(id + '-tree');
+        add(id, facts);
+    }
+    await page.setViewportSize({width: 1280, height: 900});
+    await ctx.addCookies([{name: 'django_language', value: 'en', url: base}]);
+    for (const scenario of ['empty', 'one', 'no-match']) {
+        await visit(scenario, ready.urls.owner.detail);
+        data = await treeData();
+        assert.equal(await page.locator(TREE).count(), scenario === 'empty' ? 0 : 1);
+        assert.equal(await page.locator(TOP).count(), scenario === 'empty' ? 0 : 1);
+        assert.equal(data.length, scenario === 'empty' ? 0 : 1);
+        assert.equal(await page.locator(`${TREE} button, ${TOP} button, ${TREE} i, ${TOP} i`).count(), 0);
+        if (scenario === 'no-match') assert.equal(await page.locator('[data-cv-experimental-navigation] [aria-current]').count(), 0);
+        add(scenario, {nodes: data.length, wrappers: scenario === 'empty' ? 0 : 2, toggles: 0, optionalIcons: 0, labels: data.map(node => node.label)});
+    }
+    await visit('stock', ready.urls.emptyOwner.detail);
+    assert.equal(await page.locator(`${TREE} a`).count(), 1);
+    assert.equal(await page.locator(`${TREE} button`).count(), 0);
+    assert(await page.locator('main p').filter({hasText: 'This questionnaire has no pages yet.'}).count());
+    add('empty-owner', {leaf: true, toggles: 0, explanation: true});
+
+    await visit('equal-pk', ready.urls.question.review);
+    data = flatten(await treeData());
+    for (const id of ['equal-other-scope', 'equal-other-viewset', 'literal-prefix']) {
+        const node = data.find(node => node.id === id); assert(!node.active && !node.current_page && !node.active_ancestor);
+    }
+    assert(data.find(node => node.id === 'collection').active_ancestor);
+    assert(data.find(node => node.id === 'exact-named').current_page);
+    add('equal-pk', {distinctScope: true, distinctViewSet: true, collectionSection: true, exactNamed: true, literalPrefixInactive: true});
+
+    for (const scenario of ['theme', 'overrides']) {
+        await visit(scenario);
+        assert.equal(await page.locator('[data-browser-structure]').count(), 1);
+        assert.equal(await page.locator('[data-browser-top]').count(), 1);
+        assert.equal(await page.locator(`${TREE}.browser-${scenario === 'theme' ? 'theme' : 'project'}-wrapper`).count(), 1);
+        assert.equal(await page.locator(`${TREE} [data-browser-content]`).count(), 7);
+        assert(await page.locator(`${TOP} [data-browser-content]`).count() > 20);
+        add(scenario, {treeStructure: true, topStructure: true, treeContent: 7, topContent: true,
+            classLayer: scenario === 'theme' ? 'theme replaces default' : 'project replaces theme'});
+    }
+
+    await visit();
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    const reduced = await page.locator(`${TREE} ${TOGGLE}`).first().evaluate(button => {
+        button.click(); const panel = document.getElementById(button.getAttribute('aria-controls'));
+        return {duration: getComputedStyle(panel).transitionDuration, media: matchMedia('(prefers-reduced-motion: reduce)').matches};
+    });
+    assert(reduced.media && reduced.duration.split(',').every(value => parseFloat(value) === 0));
+    await waitTransitions();
+    add('reduced-motion', reduced);
+    await page.emulateMedia({reducedMotion: 'no-preference'});
+
+    const cdp = await ctx.newCDPSession(page);
+    for (const scenario of ['no-js', 'missing-adapter', 'failed-adapter']) {
+        if (scenario === 'no-js') await cdp.send('Emulation.setScriptExecutionDisabled', {value: true});
+        await visit(scenario);
+        if (scenario === 'failed-adapter') {
+            env.expectedError = 'injected-adapter';
+            await page.evaluate(() => {cv.adapters.collapse.toggle = () => {throw new Error('injected-adapter');};});
+            await page.locator(`${TREE} ${TOGGLE}`).first().click();
+        }
+        const facts = await page.locator(TREE).evaluate(tree => ({
+            visibleLinks: [...tree.querySelectorAll('a')].filter(a => a.getClientRects().length > 0).length,
+            links: tree.querySelectorAll('a').length,
+            hiddenControls: [...tree.querySelectorAll('button')].every(button => button.hidden),
+            visiblePanels: [...tree.querySelectorAll('[data-cv-experimental-panel]')].every(panel => getComputedStyle(panel).display !== 'none'),
+        }));
+        assert.equal(facts.visibleLinks, 7); assert.equal(facts.links, 7);
+        assert(facts.hiddenControls && facts.visiblePanels);
+        if (scenario === 'no-js') await cdp.send('Emulation.setScriptExecutionDisabled', {value: false});
+        await capture(scenario);
+        add(scenario, facts);
+        env.expectedError = null;
+    }
+
+    for (const scenario of ['entry', 'empty-entry']) {
+        const receipts = [];
+        for (const reflow of [false, true]) {
+            await page.setViewportSize({width: reflow ? 640 : 320, height: 900});
+            await ctx.addCookies([{name: 'django_language', value: 'de', url: base}]);
+            await visit(scenario === 'entry' ? 'stock' : 'empty-entry', ready.urls.entry);
+            if (reflow) await page.evaluate(() => {document.documentElement.style.fontSize = '200%';});
+            const link = scenario === 'entry' ? page.getByRole('link', {name: 'Experimentelle Navigation erkunden'}).first()
+                : page.getByRole('link', {name: 'Startseite der Beispiele', exact: true});
+            assert(await link.isVisible());
+            const dims = await page.evaluate(() => ({viewport: innerWidth, width: document.documentElement.scrollWidth}));
+            assert(dims.width <= dims.viewport + 1);
+            const before = requests.length;
+            await link.evaluate(node => node.scrollIntoView({behavior: 'instant', block: 'center'}));
+            await capture(scenario + (reflow ? '-reflow' : ''));
+            await link.click();
+            await page.waitForURL(base + (scenario === 'entry' ? ready.urls.owner.detail : '/'));
+            const observed = requests.slice(before);
+            assert(observed.some(item => item.type === 'document'));
+            assert(!observed.some(item => ['fetch', 'xhr'].includes(item.type)));
+            receipts.push({reflow, ...dims, ordinaryNavigation: true});
+        }
+        add(scenario, {receipts, translated: true, reachable: true});
+    }
+    await page.setViewportSize({width: 1280, height: 900});
+    await ctx.addCookies([{name: 'django_language', value: 'en', url: base}, {name: 'navigation_scenario', value: 'stock', url: base}]);
+    // Login again through the real form as the seeded nonsuperuser for denial semantics.
+    await login(page, base, 'alice');
+    for (const scenario of ['denied-group', 'denied-prune']) {
+        await visit(scenario, ready.urls.owner.detail);
+        data = await treeData();
+        assert(!JSON.stringify(data).includes(ready.urls.owner.update));
+        assert.equal(await page.locator('[data-cv-experimental-node="denied-leaf"]').count(), 0);
+        if (scenario === 'denied-group') {
+            assert.equal(data[0].url, null); assert.equal(data[0].children.length, 1);
+            assert.equal(await page.locator(`${TREE} [data-cv-experimental-node="denied-parent"] > a`).count(), 0);
+            assert.equal(await page.locator(`${TREE} a`).count(), 1);
+        } else {assert.deepEqual(data, []); assert.equal(await page.locator(`${TREE}, ${TOP}`).count(), 0);}
+        add(scenario, {retained: flatten(data).length, deniedURLAbsent: true, grouping: scenario === 'denied-group'});
+    }
+    const errorStatuses = [];
+    for (const scenario of ['provider-error', 'configuration-error', 'reversal-error']) {
+        await ctx.addCookies([{name: 'navigation_scenario', value: scenario, url: base}]);
+        env.expectedError = 'http-500';
+        const response = await page.goto(base + ready.urls.owner.detail);
+        assert.equal(response.status(), 500);
+        assert.equal(await page.locator(`${TREE}, ${TOP}`).count(), 0);
+        errorStatuses.push({scenario, status: response.status()});
+        env.expectedError = null;
+    }
+    add('errors', {errorStatuses, neverEmptySuccess: true});
+    await ctx.addCookies([{name: 'navigation_scenario', value: 'stock', url: base}]);
+    await login(page, base, 'ungranted');
+    env.expectedError = 'http-403';
+    assert.equal((await page.goto(base + ready.urls.owner.detail)).status(), 403);
+    env.expectedError = null;
+    await login(page, base);
+    env.expectedError = 'http-404';
+    assert.equal((await page.goto(base + ready.urls.owner.detail.replace('/101/', '/999999/'))).status(), 404);
+    env.expectedError = null;
+    await page.goBack(); await page.reload();
+    await ctx.clearCookies();
+    const anonymous = await page.goto(base + ready.urls.owner.detail);
+    assert.equal(anonymous.status(), 200); assert.equal(new URL(page.url()).pathname, '/login/');
+    assert(new URL(page.url()).searchParams.has('next'));
+    add('destinations', {denied: 403, missing: 404, anonymousLogin: true, backReload: true});
 }
 async function main(argv = process.argv.slice(2)) {
     const opts = options(argv), started = Date.now();
@@ -139,27 +537,36 @@ async function main(argv = process.argv.slice(2)) {
         const base = `http://127.0.0.1:${server.ready.ready}`;
         ctx = await makeContext(browser, loaded, report, base);
         const pending = [], requests = [], page = await ctx.newPage();
+        const env = {page, ctx, browser, base, ready: server.ready, report, requests, loaded, expectedError: null};
         page.on('request', request => requests.push({url: request.url(), type: request.resourceType(), method: request.method()}));
         page.on('requestfailed', request => report.failures.push(`Request failed: ${request.url()} ${request.failure()?.errorText}`));
         page.on('pageerror', error => report.failures.push(`Page error: ${error.message}`));
-        page.on('console', message => {report.console.push({type: message.type(), text: message.text()}); if (message.type() === 'error') report.failures.push(message.text());});
+        page.on('dialog', async dialog => {report.failures.push(`Unexpected dialog: ${dialog.message()}`); await dialog.dismiss();});
+        page.on('console', message => {
+            const text = message.text();
+            const expected = env.expectedError && (text.includes(env.expectedError) || (env.expectedError.startsWith('http-') && text.includes(env.expectedError.slice(5))));
+            report.console.push({type: message.type(), text, expected: expected ? env.expectedError : null});
+            if (message.type() === 'error' && !expected) report.failures.push(text);
+        });
         page.on('response', response => pending.push((async () => {
-            const url = response.url(), item = {url, status: response.status(), type: response.request().resourceType()};
+            const url = response.url(), item = {url, status: response.status(), type: response.request().resourceType(), expected: env.expectedError};
             if (loaded.has(url)) {item.sha256 = sha(await response.body()); assert.equal(item.sha256, loaded.get(url).sha256);}
             if (url.endsWith('/experimental/navigation/tree.js')) {
                 item.sha256 = sha(await response.body());
                 assert.equal(item.sha256, sha(fs.readFileSync(path.join(root, 'src/crud_views/static/crud_views/experimental/navigation/tree.js'))));
             }
             report.network.push(item);
-            assert(response.status() < 400, `Unexpected HTTP ${response.status()}: ${url}`);
+            assert(response.status() < 400 || item.expected === `http-${response.status()}`, `Unexpected HTTP ${response.status()}: ${url}`);
         })().catch(error => report.failures.push(error.message))));
         const capture = async id => {
             const relative = `screenshots/${id}.png`, filename = path.resolve(path.dirname(opts.output), relative);
             fs.mkdirSync(path.dirname(filename), {recursive: true});
-            await page.screenshot({path: filename, fullPage: true});
+            await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+            await page.screenshot({path: filename, fullPage: false});
             report.screenshots.push({case: id, path: relative, sha256: sha(fs.readFileSync(filename))});
         };
-        await runCases({page, ctx, browser, base, ready: server.ready, report, capture, requests, loaded}, opts.case);
+        env.capture = capture;
+        await runCases(env, opts.case);
         await Promise.all(pending);
         report.requests = requests;
         assert.deepEqual(report.failures, []);
@@ -185,5 +592,5 @@ async function main(argv = process.argv.slice(2)) {
     }
     return report;
 }
-module.exports = {options, declarations, assets, requiredCases, validateEvidence, startOwned, cleanupServer, main};
+module.exports = {options, declarations, assets, sourceHashes, requiredCases, uiMappings, validateEvidence, startOwned, cleanupServer, main};
 if (require.main === module) main().catch(error => {console.error(error.stack); process.exitCode = 1;});

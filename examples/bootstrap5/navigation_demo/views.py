@@ -20,9 +20,11 @@ EXAMPLE_SOURCE_FILES = (
     "forms.py",
     "navigation.py",
     "templates/navigation_demo/node_content.html",
+    "templates/navigation_demo/base.html",
     "templates/navigation_demo/crud_base.html",
     "templates/navigation_demo/answer_list.html",
     "static/navigation_demo/export.js",
+    "static/navigation_demo/navigation.css",
 )
 
 cv_questionnaire_answer = ViewSet(model=QuestionnaireAnswer, name="questionnaire_answer")
@@ -48,6 +50,7 @@ class QuestionnaireNavigationMixin(CrudViewNavigationMixin):
 
 class QuestionnaireAnswerListView(BreadcrumbMixin, ListViewPermissionRequired):
     cv_viewset = cv_questionnaire_answer
+    cv_extends_template = "navigation_demo/base.html"
     cv_content_template = "navigation_demo/answer_list.html"
     example_source_files = EXAMPLE_SOURCE_FILES
 

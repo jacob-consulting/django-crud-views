@@ -1784,21 +1784,21 @@ msgstr "Fragenantwort"
 msgid "question answers"
 msgstr "Fragenantworten"
 
-#: navigation_demo/views.py:71
+#: navigation_demo/views.py:74
 msgid "Questionnaire answer"
 msgstr "Fragebogenantwort"
 
-#: navigation_demo/views.py:91
+#: navigation_demo/views.py:94
 msgid "Page answer"
 msgstr "Seitenantwort"
 
-#: navigation_demo/views.py:114
+#: navigation_demo/views.py:117
 msgid "Question answer"
 msgstr "Fragenantwort"
 
-#: navigation_demo/views.py:85 navigation_demo/views.py:86
-#: navigation_demo/views.py:107 navigation_demo/views.py:108
-#: navigation_demo/views.py:131 navigation_demo/views.py:132
+#: navigation_demo/views.py:88 navigation_demo/views.py:89
+#: navigation_demo/views.py:110 navigation_demo/views.py:111
+#: navigation_demo/views.py:134 navigation_demo/views.py:135
 msgid "Review"
 msgstr "Prüfen"
 

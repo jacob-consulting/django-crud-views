@@ -5,6 +5,7 @@ const path = require('node:path');
 const test = require('node:test');
 const cp = require('node:child_process');
 const os = require('node:os');
+const crypto = require('node:crypto');
 // Before the runner exists there is no evidence gate. Exercise that missing
 // behavior as an assertion, rather than treating an import error as RED.
 const runnerPath = path.join(__dirname, 'experimental-navigation.cjs');
@@ -57,6 +58,59 @@ test('missing runtime and missing assets produce nonpassing evidence without spa
             assert.equal(report.cases.length, 0);
             assert.equal(report.cleanup, undefined);
             assert(report.error.includes('missing'));
+        }
+    } finally {fs.rmSync(directory, {recursive: true, force: true});}
+});
+
+test('evidence rejects missing or contradictory smoke, source, asset, screenshot and cleanup receipts', () => {
+    // Synthetic records only exercise the validator; the CLI always captures a real browser.
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-navigation-evidence-'));
+    const output = path.join(directory, 'report.json'), image = path.join(directory, 'unit-fixture.png');
+    fs.writeFileSync(image, 'validator fixture bytes');
+    const root = path.resolve(__dirname, '../..');
+    const baseline = {
+        status: 'passed', cases: [{id: 'smoke', passed: true, facts: {login: true, sameOwner: true,
+            currentEntity: true, hiddenDescendants: 2, disclosureRequests: 0}}], failures: [],
+        cleanup: {stopped: true, databaseRemoved: true}, runtime: {settingsPath: path.join(root, 'examples/bootstrap5/project/settings.py'),
+            packagePath: path.join(root, 'src/crud_views/__init__.py'), python: 'test', django: 'test', playwright: 'test', chromium: 'test', node: 'test'},
+        network: [...runner.declarations().map(spec => ({url: spec.url, status: 200, sha256: '1'.repeat(64)})),
+            {url: '/experimental/navigation/tree.js', sha256: '1'.repeat(64)}],
+        screenshots: [{case: 'smoke', path: 'unit-fixture.png', sha256: crypto.createHash('sha256').update(fs.readFileSync(image)).digest('hex')}],
+        sourceHashes: runner.sourceHashes(),
+    };
+    try {
+        runner.validateEvidence(baseline, 'smoke', output);
+        for (const change of [
+            r => {r.cases = [];}, r => {r.cases[0].passed = false;}, r => {r.cases.push(r.cases[0]);},
+            r => {r.cases[0].facts.disclosureRequests = 1;}, r => {r.cases[0].facts.hiddenDescendants = 0;},
+            r => {r.cases[0].facts.login = false;}, r => {r.cases[0].facts.sameOwner = false;},
+            r => {r.failures.push('unexpected error');}, r => {r.cleanup.stopped = false;},
+            r => {r.cleanup.databaseRemoved = false;}, r => {r.runtime.settingsPath = '/installed/project/settings.py';},
+            r => {r.network.shift();}, r => {r.network.pop();}, r => {r.screenshots = [];},
+            r => {r.screenshots[0].sha256 = '0'.repeat(64);}, r => {r.sourceHashes = {};},
+        ]) {
+            const mutated = structuredClone(baseline); change(mutated);
+            assert.throws(() => runner.validateEvidence(mutated, 'smoke', output));
+        }
+        assert.throws(() => runner.validateEvidence(baseline, 'all', output), /Missing case/);
+        const all = structuredClone(baseline);
+        all.ui = runner.uiMappings();
+        all.cases = runner.requiredCases('all').map(id => ({id, passed: true,
+            facts: id === 'smoke' ? baseline.cases[0].facts : {witness: true, reflow: '200% unit fixture'},
+            criteria: Object.fromEntries(Object.entries(all.ui).filter(([, ids]) => ids.includes(id))
+                .map(([criterion]) => [criterion, [id === 'smoke' ? 'login' : 'witness']]))}));
+        all.screenshots = ['smoke', 'layout-1280', 'layout-320', 'layout-reflow', 'keyboard', 'entry', 'empty-entry']
+            .map(id => ({...baseline.screenshots[0], case: id}));
+        runner.validateEvidence(all, 'all', output);
+        for (const change of [
+            r => {delete r.ui['E3.error'];},
+            r => {r.ui['E3.error'] = ['smoke'];},
+            r => {delete r.cases.find(item => item.id === 'layout-320').criteria['E4.long-text'];},
+            r => {r.cases.find(item => item.id === 'layout-320').criteria['E4.long-text'] = ['unobserved'];},
+            r => {r.screenshots = r.screenshots.filter(item => item.case !== 'keyboard');},
+        ]) {
+            const mutated = structuredClone(all); change(mutated);
+            assert.throws(() => runner.validateEvidence(mutated, 'all', output));
         }
     } finally {fs.rmSync(directory, {recursive: true, force: true});}
 });

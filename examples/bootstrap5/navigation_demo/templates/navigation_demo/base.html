@@ -1,0 +1,7 @@
+{% extends "project/crud_views.html" %}
+{% load static %}
+
+{% block content %}
+    <link rel="stylesheet" href="{% static 'navigation_demo/navigation.css' %}">
+    <div class="navigation-demo">{{ block.super }}</div>
+{% endblock content %}

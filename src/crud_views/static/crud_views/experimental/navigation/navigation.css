@@ -35,6 +35,9 @@
 
 [data-cv-experimental-navigation="top"] {
     position: relative;
+    /* A percentage alone cannot cap the intrinsic width of a collapsed navbar's
+       flex child when a group has its own long link. Keep a definite viewport cap. */
+    max-inline-size: calc(100vw - 1.5rem);
 }
 
 /* Expanded dropdowns anchor to the menu wrapper, keeping the rightmost group
@@ -108,7 +111,7 @@
 
 /* Three nested 16px indents at most; deeper lists keep their semantic nesting. */
 @media (max-width: 575.98px) {
-    [data-cv-experimental-navigation="tree"] ul ul ul ul ul {
+    [data-cv-experimental-navigation="tree"] ul ul ul ul ul[data-cv-experimental-panel] {
         margin-inline-start: 0;
     }
 }

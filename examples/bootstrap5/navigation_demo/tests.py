@@ -252,13 +252,15 @@ def test_render_tree_placement_controls_and_bare_update_link(client):
     ordered = list(document.iter())
     scoped = document.xpath('//nav[@data-cv-experimental-navigation="tree"]')[0]
     breadcrumb = document.xpath('//nav[@aria-label="breadcrumb"]')[0]
-    card = document.xpath('//main/div[contains(concat(" ",normalize-space(@class)," ")," card ")]')[0]
+    shell = document.xpath('//main/div[@class="navigation-demo"]')[0]
+    card = shell.xpath('./div[contains(concat(" ",normalize-space(@class)," ")," card ")]')[0]
     assert ordered.index(breadcrumb) < ordered.index(scoped) < ordered.index(card)
     assert card.xpath('.//a[contains(@href,"/update/")]')
     assert "3 of 4 answered" in tree.text_content()
     assert "Completed" in tree.text_content() and "In progress" in tree.text_content()
     styles = document.xpath('//link[@rel="stylesheet"]/@href')
     assert "/static/crud_views/experimental/navigation/navigation.css" in styles
+    assert "/static/navigation_demo/navigation.css" in styles
     scripts = document.xpath("//script[@src]/@src")
     assert scripts.index("/static/crud_views/js/viewset.js") < scripts.index(
         "/static/crud_views/experimental/navigation/tree.js"
@@ -566,9 +568,11 @@ def test_export_source_selection_is_explicit_and_app_relative():
         "forms.py",
         "navigation.py",
         "templates/navigation_demo/node_content.html",
+        "templates/navigation_demo/base.html",
         "templates/navigation_demo/crud_base.html",
         "templates/navigation_demo/answer_list.html",
         "static/navigation_demo/export.js",
+        "static/navigation_demo/navigation.css",
     )
     for viewset in (views.cv_questionnaire_answer, views.cv_page_answer, views.cv_question_answer):
         keys = (

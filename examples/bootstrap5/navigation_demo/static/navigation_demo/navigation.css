@@ -1,0 +1,16 @@
+/* Only the opted-in questionnaire shell: translated headings and ordinary
+   context actions must reflow together on narrow screens and enlarged text. */
+.navigation-demo {
+    overflow-wrap: anywhere;
+}
+
+.navigation-demo .card > .card-header > .d-flex {
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.navigation-demo .card-header h1 {
+    min-width: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+}

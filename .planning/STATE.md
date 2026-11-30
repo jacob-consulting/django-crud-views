@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
 current_plan: 15
-status: executing
-stopped_at: Completed 06.55-10-PLAN.md
-last_updated: "2026-11-30T20:57:27.998Z"
+status: verifying
+stopped_at: Completed 06.55-12-PLAN.md; ready for phase review and verification
+last_updated: "2026-11-30T21:22:39.688Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 10 complete; real browser matrix and responsive navigation acceptance verified
-state_head: 57d2e0beebb53f9205870758377f4df538d8ee6c
+last_activity_desc: Phase 06.55 plan 12 complete; all 15 plans executed and terminal acceptance passed; ready for phase review and verification
+state_head: c7aab28940cd6d0ee1cfac16ad6bd3fe231e6e62
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 338
+  completed_plans: 339
 milestone_name: milestone
 ---
 
@@ -32,13 +32,21 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 
 ## Current Position
 
-Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
+Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — READY FOR REVIEW AND VERIFICATION
 Current Plan: 15
 Total Plans in Phase: 15
-Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 10 complete; real browser matrix and responsive navigation acceptance verified
+Status: All plans executed — ready for phase review and verification
+Last activity: 2026-11-30 — Phase 06.55 plan 12 complete; full acceptance passed and all 15 plans executed
 
-Next: $gsd-execute-phase 06.55 — Wave 10 final inventory/acceptance plan 12; plans 01–11 and 13–15 are complete and 1 plan remains. Current Plan 15 is the execution counter, not the next plan filename.
+Next: Finish the execute-phase review and verification gates for 06.55. All 15 plans and 35 tasks are executed; phase completion, shipping and issue closure remain pending. Current Plan 15 is the completed execution counter.
+
+### Phase 06.55 plan 12 — 2026-11-30
+
+- The stability document explicitly classifies 171 entries across 19 categories, including the settings-safe/direct/dotted import lifecycle and example-only page_count/wrapping/source assets. The bounded AST/file/template/browser guard rejects missing/stale rows and real unclassified additions. Stable pages retain complete response bytes and SQL with no mixin, inert attributes and unused attachments; providers/checks/hooks/collectors remain idle.
+- The standalone stdlib manifest requires all 15 package Python/template/static members in every wheel and sdist. Synthetic omissions, absent/corrupt archives and recurring nox wiring pass. Fresh offline archives pass the existing allowlist and new membership guard; all required members match source bytes. An isolated installation of our own wheel proves actual package/template/render/export origins without dependency upgrades.
+- Final gates pass **21,141 core in 494.53s**, **745 examples +350 subtests in 137.37s**, **1,081 each on cached Django4.2/5.2**, **138 recorder-enabled**, **158 local preservation/inventory/cost**, **584 JS +3 integration**, and **25 browser cases +25 UI mappings**. Broad Python runs use six workers. Strict docs, scoped Ruff/66-file format, source preservation and task/product/worktree whitespace pass. Actual commands/runtime/source/artifact hashes are in 06.55-ACCEPTANCE.md and evidence/12/final-checks.json.
+- Task commits `2470f660`, `83bb45f2`, `c9073118`, `56014bc0`; acceptance `b7ab0a7c`; immediate SUMMARY `c7aab289` precedes tracking. Both RED reports pass machine/semantic validation. No authored gate is skipped, no new runtime source/dependency change occurs, and no new product stub remains. Existing Campaign/Vite/jsdom messages, optional WINDOWS mismatch and verbatim prior raw-report whitespace remain explicit limits. Full CI Python/installed-wheel matrices, other browsers and maintainer/screen-reader judgments are not claimed.
+- ROADMAP accepted **15/15 In Progress** before STATE reached ready-for-verification with counter15. One metric and three decisions retained; totals **60/62 phases**, **339/339 authored plans**. Unscoped percentage is unchanged. The SDK's state.json updated_at and next deltas are restored only after comparison, preserving pretracking user bytes. The phase remains pending review/verification; no phase.complete, ship, push, PR, merge or issue closure occurred.
 
 ### Phase 06.55 plan 10 — 2026-11-30
 
@@ -2396,6 +2404,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.55 P11 | 12min | 3 tasks | 10 files |
 | Phase 06.55 P15 | 9min | 2 tasks | 6 files |
 | Phase 06.55 P10 | 27min | 2 tasks | 10 files |
+| Phase 06.55 P12 | 19min | 2 tasks | 9 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2869,6 +2878,9 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Bind the actual example settings and source package before setup; use real CSRF-protected login and a migrated runner-owned loopback database.
 - [Phase 06.55]: Keep evidence fail-closed: exact scenarios and UI mappings, runtime/source identities, cached asset hashes, expected-error labels, screenshots and cleanup are mandatory.
 - [Phase 06.55]: Fix measured intrinsic-width and indentation defects inside experimental CSS; keep translated card/source-path wrapping local to the questionnaire example.
+- [Phase 06.55]: Keep the experimental inventory finite and explicit; discover additions and require deliberate classification rather than exempting an arbitrary prefix.
+- [Phase 06.55]: Inspect archives with a Django-independent explicit manifest and run it after the existing nox allowlist check against the same fresh build.
+- [Phase 06.55]: Separate source-suite, archive, installed-wheel-smoke and browser evidence; leave phase completion and human judgments to the orchestrator.
 
 ### Pending Todos
 
@@ -2980,6 +2992,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T20:57:17.999Z
-Stopped at: Completed 06.55-10-PLAN.md
+Last session: 2026-11-30T21:22:29.252Z
+Stopped at: Completed 06.55-12-PLAN.md; ready for phase review and verification
 Resume file: None

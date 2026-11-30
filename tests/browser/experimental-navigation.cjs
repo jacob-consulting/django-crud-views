@@ -140,6 +140,26 @@ async function contrast(page) {
     assert(measurements.every(item => item.ratio >= 4.5), `Navigation text contrast below 4.5: ${JSON.stringify(measurements.filter(item => item.ratio < 4.5))}`);
     return measurements;
 }
+async function treeAlignment(page) {
+    const rows = await page.locator(TREE).evaluate(tree => {
+        const labelX = row => {
+            const label = row.querySelector(':scope > a, :scope > span');
+            return label.getBoundingClientRect().left + parseFloat(getComputedStyle(label).paddingInlineStart);
+        };
+        return [...tree.querySelectorAll('li')].filter(row => row.getClientRects().length).map(row => {
+            const panel = row.parentElement, parent = panel.parentElement.closest('li');
+            return {id: row.dataset.cvExperimentalNode, leaf: !row.querySelector(':scope > button'),
+                x: labelX(row), parentX: parent ? labelX(parent) : null,
+                indent: parent ? parseFloat(getComputedStyle(panel).marginInlineStart) : null};
+        });
+    });
+    assert(rows.length > 1 && rows.some(row => row.leaf), 'Alignment fixture needs parent and leaf rows');
+    for (const row of rows.filter(row => row.parentX !== null)) {
+        assert(Math.abs(row.x - row.parentX - row.indent) < 1,
+            `Child label must retain the disclosure gutter: ${JSON.stringify(row)}`);
+    }
+    return rows;
+}
 async function smoke(env) {
     const {page, base, ready, report, capture, requests} = env;
     await login(page, base);
@@ -167,8 +187,9 @@ async function smoke(env) {
     await page.waitForFunction(() => !document.querySelector('[data-cv-experimental-navigation="tree"] .collapsing'));
     assert.equal(requests.length - before, 0, 'Disclosure initiated a request');
     await capture('smoke');
+    const alignment = await treeAlignment(page);
     return {login: true, sameOwner: true, currentEntity: true, hiddenDescendants, disclosureRequests: requests.length - before,
-        owner: data[0].id, questionURL: page.url(), exportedNodes: json.length};
+        owner: data[0].id, questionURL: page.url(), exportedNodes: json.length, alignment};
 }
 async function runCases(env, selection) {
     const {page, ctx, ready, report, capture, requests, base} = env;
@@ -358,6 +379,7 @@ async function runCases(env, selection) {
                     text: el.textContent.slice(0, 60)}))};
         }, {TREE, TOP, TOGGLE, PANEL});
         (report.layoutObservations ??= {})[id] = facts;
+        facts.alignment = await treeAlignment(page);
         assert(facts.pageWidth <= facts.viewport + 1, `${id}: page overflow ${facts.pageWidth}/${facts.viewport}`);
         assert(facts.menu.left >= -1 && facts.menu.right <= facts.viewport + 1 && facts.menu.overflow === 'auto');
         assert(facts.menu.scroll > facts.menu.client, 'Many dropdown entries must actually scroll');
@@ -442,6 +464,7 @@ async function runCases(env, selection) {
         }));
         assert.equal(facts.visibleLinks, 7); assert.equal(facts.links, 7);
         assert(facts.hiddenControls && facts.visiblePanels);
+        facts.alignment = await treeAlignment(page);
         if (scenario === 'no-js') await cdp.send('Emulation.setScriptExecutionDisabled', {value: false});
         await capture(scenario);
         add(scenario, facts);

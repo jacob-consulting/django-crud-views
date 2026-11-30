@@ -71,7 +71,8 @@
 
 [data-cv-experimental-navigation="tree"] li {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    /* Leaves and readable fallback rows retain the same disclosure gutter. */
+    grid-template-columns: 2.5rem minmax(0, 1fr);
     column-gap: .5rem;
     align-items: start;
 }

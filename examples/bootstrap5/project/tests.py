@@ -712,6 +712,7 @@ class NavigationCatalogueTest(TestCase):
 
     def test_navigation_catalogue_preserves_all_27_destinations_and_explicit_targets(self):
         from django.urls import resolve
+
         from project.features import navigation_groups
         from project.templatetags.example_tags import get_feature_groups
 
@@ -742,9 +743,9 @@ class NavigationCatalogueTest(TestCase):
 
     def test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target(self):
         from unittest.mock import patch
-        from project.navigation import main_navigation
 
         from crud_views.lib import link_access
+        from project.navigation import main_navigation
 
         admin = get_user_model().objects.create_superuser(username="navigation-allowed", password="pw")
         context = self.context(admin)
@@ -773,6 +774,7 @@ class NavigationCatalogueTest(TestCase):
         from django.contrib.auth.models import AnonymousUser
         from flash_messages.models import Notice
         from library.models import Author
+
         from project.navigation import main_navigation
         from project.seeding import grant_model_perms
 
@@ -781,13 +783,15 @@ class NavigationCatalogueTest(TestCase):
             return {node.id: node for group in result.nodes for node in group.children}
 
         # Shared Guardian policy deliberately permits its anonymous top-level collection link.
-        self.assertEqual(set(links(AnonymousUser())), {"document-list", "theming-index", "navbar-demo-home"})
+        self.assertEqual(
+            set(links(AnonymousUser())), {"project-list", "document-list", "theming-index", "navbar-demo-home"}
+        )
         reader = get_user_model().objects.create_user(username="navigation-reader")
         grant_model_perms(reader, Author, actions=("view",))
         grant_model_perms(reader, Notice, actions=("view",))
         self.assertEqual(
             set(links(reader)),
-            {"author-list", "author_card-card", "document-list", "theming-index", "navbar-demo-home"},
+            {"author-list", "author_card-card", "project-list", "document-list", "theming-index", "navbar-demo-home"},
         )
         self.assertNotIn("notice-compose", links(reader))
         grant_model_perms(reader, Notice, actions=("add",))

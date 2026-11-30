@@ -1,6 +1,6 @@
 """Registry of example feature apps. Each app task appends exactly one entry."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from django.utils.translation import pgettext_lazy
 
@@ -48,6 +48,16 @@ GROUPS: list[FeatureGroup] = [
 
 
 @dataclass(frozen=True)
+class NavigationVariant:
+    """An explicit menu destination sharing its feature's description, sources and icon."""
+
+    title: str
+    url_name: str
+    viewset: str
+    key: str
+
+
+@dataclass(frozen=True)
 class Feature:
     app: str  # python package name of the example app, e.g. "library"
     group: str  # FeatureGroup.key this app is listed under in the navbar and on the home page
@@ -58,6 +68,9 @@ class Feature:
     url_name: str  # URL name of the app's landing page, e.g. "author-list"
     icon: str  # font-awesome classes
     docs: tuple[DocRef, ...] = ()  # documentation sections listed under "References to documentation"
+    navigation_viewset: str | None = None  # absent for ordinary Django destinations
+    navigation_key: str | None = None
+    navigation_variants: tuple[NavigationVariant, ...] = ()  # replaces the primary menu entry when supplied
 
 
 FEATURES: list[Feature] = [
@@ -88,6 +101,8 @@ FEATURES: list[Feature] = [
             "cv_show_related_objects, cv_link_related_objects and cv_modal."
         ),
         url_name="author-list",
+        navigation_viewset="author",
+        navigation_key="list",
         icon="fa-solid fa-book",
         docs=(
             DocRef(page="getting_started/index.md", label="Getting started — the tutorial builds this app"),
@@ -125,6 +140,8 @@ FEATURES: list[Feature] = [
             "paginate_by and cv_card_actions; cv_author_card is a second ViewSet on library.models.Author."
         ),
         url_name="author_card-card",
+        navigation_viewset="author_card",
+        navigation_key="card",
         icon="fa-solid fa-table-cells-large",
         docs=(
             DocRef(page="reference/card-list-view.md", label="CardListView"),
@@ -156,6 +173,8 @@ FEATURES: list[Feature] = [
             "'Ancestor policy' table on /nested/company/<pk>/department/manage/."
         ),
         url_name="company-list",
+        navigation_viewset="company",
+        navigation_key="list",
         icon="fa-solid fa-sitemap",
         docs=(
             DocRef(page="reference/nested.md", label="Nested ViewSets (parent/child)"),
@@ -189,6 +208,12 @@ FEATURES: list[Feature] = [
             "CompactColumn spans 7/2 and controls_span=3; Checklist and ChecklistItem in models.py store the values."
         ),
         url_name="questionnaire-list",
+        navigation_viewset="questionnaire",
+        navigation_key="list",
+        navigation_variants=(
+            NavigationVariant("Formsets", "questionnaire-list", "questionnaire", "list"),
+            NavigationVariant("Formsets Compact Checklist", "checklist-list", "checklist", "list"),
+        ),
         icon="fa-solid fa-list-check",
         docs=(
             DocRef(page="reference/formsets.md", label="Formsets"),
@@ -211,6 +236,15 @@ FEATURES: list[Feature] = [
             "The editor module shown below applies it to the page's form and layout."
         ),
         url_name="service_request-list",
+        navigation_viewset="service_request",
+        navigation_key="list",
+        navigation_variants=(
+            NavigationVariant("Queryset conditional standalone", "service_request-list", "service_request", "list"),
+            NavigationVariant("Queryset conditional ordinary rows", "service_batch-list", "service_batch", "list"),
+            NavigationVariant(
+                "Queryset conditional compact rows", "service_batch_compact-list", "service_batch_compact", "list"
+            ),
+        ),
         icon="fa-solid fa-toolbox",
         docs=(
             DocRef(
@@ -256,6 +290,8 @@ FEATURES: list[Feature] = [
             "views.py."
         ),
         url_name="campaign-list",
+        navigation_viewset="campaign",
+        navigation_key="list",
         icon="fa-solid fa-bullhorn",
         docs=(
             DocRef(page="reference/workflow_view.md", label="WorkflowView"),
@@ -282,6 +318,8 @@ FEATURES: list[Feature] = [
             "Motorcycle: MotorcycleForm}) in views.py."
         ),
         url_name="vehicle-list",
+        navigation_viewset="vehicle",
+        navigation_key="list",
         icon="fa-solid fa-car",
         docs=(
             DocRef(
@@ -326,6 +364,8 @@ FEATURES: list[Feature] = [
             "The seeded developer has these reads; DEBUG alone grants no access."
         ),
         url_name="document-list",
+        navigation_viewset="document",
+        navigation_key="list",
         icon="fa-solid fa-user-lock",
         docs=(
             DocRef(page="reference/guardian.md", label="Per-object permissions (django-guardian)"),
@@ -357,6 +397,8 @@ FEATURES: list[Feature] = [
             "ResourceViewMixin on the views; and the delete and touch actions."
         ),
         url_name="s3file-list",
+        navigation_viewset="s3file",
+        navigation_key="list",
         icon="fa-solid fa-cloud",
         docs=(DocRef(page="reference/resources.md", label="Resources — non-ORM data in ViewSets"),),
     ),
@@ -377,6 +419,8 @@ FEATURES: list[Feature] = [
             "views.py; the ThemeLinksColumn on ProductTable links to all 7 detail pages from the list."
         ),
         url_name="product-list",
+        navigation_viewset="product",
+        navigation_key="list",
         icon="fa-solid fa-box",
         docs=(
             DocRef(page="reference/object_detail_view.md", label="ObjectDetailView"),
@@ -403,6 +447,8 @@ FEATURES: list[Feature] = [
             "{% cv_breadcrumb %} block in project/crud_views.html."
         ),
         url_name="workspace-list",
+        navigation_viewset="workspace",
+        navigation_key="list",
         icon="fa-solid fa-ellipsis",
         docs=(
             DocRef(page="reference/breadcrumb.md", label="Breadcrumb"),
@@ -435,6 +481,12 @@ FEATURES: list[Feature] = [
             "ConditionalGroup declarations and ToggleGroup layout; CustomerRadioForm changes only the widget."
         ),
         url_name="registration-list",
+        navigation_viewset="registration",
+        navigation_key="list",
+        navigation_variants=(
+            NavigationVariant("Conditional simple", "registration-list", "registration", "list"),
+            NavigationVariant("Conditional complex", "customer-list", "customer", "list"),
+        ),
         icon="fa-solid fa-toggle-on",
         docs=(
             DocRef(
@@ -473,6 +525,8 @@ FEATURES: list[Feature] = [
             "the ConditionalFormSet on sessions and the speakers FormSet under its children, which has none."
         ),
         url_name="conference-list",
+        navigation_viewset="conference",
+        navigation_key="list",
         icon="fa-solid fa-people-group",
         docs=(
             DocRef(page="reference/formsets.md", label="Formsets"),
@@ -509,6 +563,8 @@ FEATURES: list[Feature] = [
             "cv_form_valid does the work, and cv_list_actions vs cv_context_actions on ContactListView."
         ),
         url_name="contact-list",
+        navigation_viewset="contact",
+        navigation_key="list",
         icon="fa-regular fa-address-book",
         docs=(
             DocRef(page="reference/custom_form_view.md", label="CustomFormView", anchor="basic-usage"),
@@ -535,6 +591,8 @@ FEATURES: list[Feature] = [
             "cv_form_valid; AssignOwnerView also scopes the owner form choices."
         ),
         url_name="bulk_document-list",
+        navigation_viewset="bulk_document",
+        navigation_key="list",
         icon="fa-solid fa-list-check",
         docs=(
             DocRef(page="reference/bulk_actions.md", label="Bulk actions", anchor="basic-usage"),
@@ -558,6 +616,8 @@ FEATURES: list[Feature] = [
             "and the four numbered sections of context_buttons/ticket_detail.html."
         ),
         url_name="ticket-list",
+        navigation_viewset="ticket",
+        navigation_key="list",
         icon="fa-solid fa-hand-pointer",
         docs=(
             DocRef(
@@ -588,6 +648,8 @@ FEATURES: list[Feature] = [
             "ChoreArchiveView.cv_inaccessible_actions; ChoreDoneView is the custom ActionView (a POST toggle)."
         ),
         url_name="chore-list",
+        navigation_viewset="chore",
+        navigation_key="list",
         icon="fa-solid fa-ellipsis",
         docs=(
             DocRef(page="reference/action_view.md", label="ActionView — custom actions"),
@@ -617,6 +679,8 @@ FEATURES: list[Feature] = [
             "in views.py; the icons are the package defaults (list, detail, update, delete), see the Icons reference."
         ),
         url_name="gadget-list",
+        navigation_viewset="gadget",
+        navigation_key="list",
         icon="fa-solid fa-tags",
         docs=(
             DocRef(page="reference/buttons.md", label="Buttons — variants", anchor="variants"),
@@ -648,6 +712,8 @@ FEATURES: list[Feature] = [
             "templates/flash_messages/compose.html; {% cv_messages %} sits in project/base.html."
         ),
         url_name="notice-compose",
+        navigation_viewset="notice",
+        navigation_key="compose",
         icon="fa-regular fa-comment-dots",
         docs=(
             DocRef(page="reference/messages.md", label="Flash messages — levels", anchor="levels"),
@@ -676,6 +742,8 @@ FEATURES: list[Feature] = [
             'TicketUpdateView.cv_inaccessible_actions = "disable" next to the delete view\'s default "hide".'
         ),
         url_name="lockable_ticket-list",
+        navigation_viewset="lockable_ticket",
+        navigation_key="list",
         icon="fa-solid fa-lock",
         docs=(
             DocRef(
@@ -708,6 +776,8 @@ FEATURES: list[Feature] = [
             "on_delete=CASCADE (Milestone) vs PROTECT (Task) in models.py; the Guardian grants in seed.py."
         ),
         url_name="project-list",
+        navigation_viewset="project",
+        navigation_key="list",
         icon="fa-solid fa-trash-can",
         docs=(
             DocRef(
@@ -786,6 +856,36 @@ FEATURES: list[Feature] = [
             ),
         ),
     ),
+    Feature(
+        app="navigation_demo",
+        group="ui",
+        title="Experimental Navigation",
+        description="A global menu and a prepared questionnaire answer tree share destinations and access checks.",
+        about=(
+            "Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility. "
+            "A prepared QuestionnaireAnswer owns pages and question answers. Its complete tree stays with you on "
+            "detail, update and review pages; unanswered questions link to update and completed questions to detail. "
+            "Alice can edit answers, while Bob has read access. The global Main navigation uses the same resolver "
+            "with catalogue-owned targets. Link visibility does not guarantee destination request access. "
+            "Tree disclosure needs no network request; the existing top menu and shell still depend on Bootstrap."
+        ),
+        look_at=(
+            "navigation.py for the batched application-owned provider, explicit objects and ancestors, and metadata; "
+            "forms.py and views.py for real destinations; templates/navigation_demo/crud_base.html and "
+            "static/navigation_demo/export.js reuse one result for HTML and passive JSON export."
+        ),
+        url_name="questionnaire_answer-list",
+        navigation_viewset="questionnaire_answer",
+        navigation_key="list",
+        icon="fa-solid fa-sitemap",
+        docs=(
+            DocRef(
+                page="reference/experimental_navigation.md",
+                label="Experimental navigation: questionnaire answer example",
+                anchor="questionnaire-answer-example",
+            ),
+        ),
+    ),
 ]
 
 
@@ -800,6 +900,30 @@ def feature_groups() -> list[tuple[FeatureGroup, list[Feature]]]:
             raise ValueError(f"Feature {feature.app!r} names unknown group {feature.group!r}")
         buckets[feature.group].append(feature)
     return [(group, buckets[group.key]) for group in GROUPS]
+
+
+def navigation_groups() -> list[tuple[FeatureGroup, list[Feature]]]:
+    """Project catalogue-owned variants without changing home/source descriptions or group order."""
+    groups = []
+    for group, features in feature_groups():
+        entries = []
+        for feature in features:
+            if feature.navigation_variants:
+                entries.extend(
+                    replace(
+                        feature,
+                        title=variant.title,
+                        url_name=variant.url_name,
+                        navigation_viewset=variant.viewset,
+                        navigation_key=variant.key,
+                        navigation_variants=(),
+                    )
+                    for variant in feature.navigation_variants
+                )
+            else:
+                entries.append(feature)
+        groups.append((group, entries))
+    return groups
 
 
 # validate the group keys at import time: project.views imports this module via the URLconf, so a typo

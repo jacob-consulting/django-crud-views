@@ -1,4 +1,3 @@
-from dataclasses import replace
 from pathlib import Path
 
 from django import template
@@ -14,37 +13,23 @@ register = template.Library()
 @register.simple_tag(takes_context=True)
 def get_feature_groups(context):
     """Navbar data: the feature groups, plus the group key and app of the current page's feature (or None)."""
-    from project.features import feature_groups
+    from project.features import navigation_groups
 
     view = context.get("view")
     feature = _feature_for(view) if view is not None else None
-    groups = feature_groups()
-    # Checklist shares Formsets' catalog/source panels but deserves a direct navigation link.
-    for _, features in groups:
-        for index, item in enumerate(features):
-            if item.app == "formsets":
-                features.insert(index + 1, replace(item, title="Formsets Compact Checklist", url_name="checklist-list"))
-                break
-        for index, item in enumerate(features):
-            if item.app == "conditional":
-                features[index] = replace(item, title="Conditional simple")
-                features.insert(index + 1, replace(item, title="Conditional complex", url_name="customer-list"))
-                break
-        for index, item in enumerate(features):
-            if item.app == "queryset_conditional":
-                features[index : index + 1] = [
-                    replace(item, title="Queryset conditional standalone"),
-                    replace(item, title="Queryset conditional ordinary rows", url_name="service_batch-list"),
-                    replace(item, title="Queryset conditional compact rows", url_name="service_batch_compact-list"),
-                ]
-                break
+    groups = navigation_groups()
     active_url_name = feature.url_name if feature else None
-    if feature and feature.app == "formsets" and view.cv_viewset.name == "checklist":
-        active_url_name = "checklist-list"
-    if feature and feature.app == "conditional" and view.cv_viewset.name == "customer":
-        active_url_name = "customer-list"
-    if feature and feature.app == "queryset_conditional":
-        active_url_name = f"{view.cv_viewset.name}-list"
+    if feature:
+        viewset_name = getattr(getattr(view, "cv_viewset", None), "name", None)
+        active_url_name = next(
+            (
+                item.url_name
+                for _, items in groups
+                for item in items
+                if item.app == feature.app and item.navigation_viewset == viewset_name
+            ),
+            active_url_name,
+        )
     return {
         "groups": groups,
         "active_group": feature.group if feature else None,

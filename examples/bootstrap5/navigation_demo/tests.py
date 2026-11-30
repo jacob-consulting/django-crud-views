@@ -402,7 +402,7 @@ def test_render_denied_empty_pages_do_not_claim_no_source_pages(client, monkeypa
     assert len(tree.xpath(".//li")) == 1
     # The source panel legitimately displays this conditional's literal copy.
     assert not html.fromstring(response.content).xpath(
-        '//main/p[normalize-space(.)="This questionnaire has no pages yet."]'
+        '//main//p[normalize-space(.)="This questionnaire has no pages yet."]'
     )
     assert "0 of 0 answered" in tree.text_content()
 

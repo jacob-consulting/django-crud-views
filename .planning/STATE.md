@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: Completed 06.55-01-PLAN.md
-last_updated: "2026-11-30T17:23:40.746Z"
+stopped_at: Completed 06.55-02-PLAN.md
+last_updated: "2026-11-30T17:37:58.628Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 01 complete; explicit navigation destinations verified
-state_head: 6e43e5e35a39c4a1be1063162a62b627cf873ac5
+last_activity_desc: Phase 06.55 plan 02 complete; retained trees and scoped identity verified
+state_head: c563c92b2c457f996a6ba13934c60dc67167b468
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 325
+  completed_plans: 326
 milestone_name: milestone
 ---
 
@@ -33,12 +33,19 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
-Current Plan: 2
+Current Plan: 3
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 01 complete; explicit navigation destinations verified
+Last activity: 2026-11-30 — Phase 06.55 plan 02 complete; retained trees and scoped identity verified
 
-Next: $gsd-execute-phase 06.55 — continue with plan 02; plan 01 is complete and 14 plans remain.
+Next: $gsd-execute-phase 06.55 — continue with plan 03; plans 01–02 are complete and 13 plans remain.
+
+### Phase 06.55 plan 02 — 2026-11-30
+
+- Complete provider/child traversal, denied-parent grouping/pruning, empty-group removal, retained-only metadata hooks and strict detached JSON snapshots are implemented. Current entities and collection sections use declared ViewSet/model/PK/alias plus complete ordered ancestry; Resource type/PK matching stays query-free. Saved Vehicle/Car representation equivalence, unsaved/UUID exclusions and missing/None resolver metadata are covered.
+- Final navigation selection passes **127 in 2.80s**, exact identity command **44 in 3.36s**, and existing public/private checker, link matrix, navbar/costs and ancestor Resource selection **1,785 in 23.34s**, all broad runs with six workers. Scoped Ruff/format and diff checks pass; stable checker/ancestor/navbar/request paths remain unchanged.
+- Task commits `6f2aaa7d`, `584bfbf1`, `64b0952f`, `c326cab5`; immediate SUMMARY commit `c563c92b` precedes tracking. Both RED reports passed machine/semantic validation before GREEN. Evidence is under phase `evidence/02/`. Later plans retain integration, renderers, diagnostics, example and full phase acceptance responsibilities.
+- ROADMAP accepted **2/15 In Progress** before STATE advanced once to plan3. One metric and three decisions recorded; totals are **60/62 phases**, **326/339 authored plans**. The unscoped percentage remains unset. Only the SDK-derived state.json timestamp delta was restored after key comparison; existing user changes remain intact. No install, phase completion or shipping action occurred.
 
 ### Phase 06.55 plan 01 — 2026-11-30
 
@@ -2280,6 +2287,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.54 P02 | 8min | 3 tasks | 2 files |
 | Phase 06.54 P03 | 15min | 2 tasks | 6 files |
 | Phase 06.55 P01 | 12min | 2 tasks | 8 files |
+| Phase 06.55 P02 | 12min | 2 tasks | 5 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2714,6 +2722,9 @@ Recent decisions affecting current work:
 - [Phase 06.54]: Bind all final source gates to one unchanged input manifest and retain separate JUnit files; reuse passing receipts for later planning-only work.
 - [Phase 06.55]: Keep navigation declaration imports and construction settings-safe; operational helpers load only on explicit use.
 - [Phase 06.55]: Resolve each CRUD destination once through the public checker, then reverse using only explicit nonconflicting coordinates; ordinary URLs match exact routes or local paths.
+- [Phase 06.55]: Snapshot retained metadata after shallow hook overrides; reject non-JSON data without evaluating application objects.
+- [Phase 06.55]: Match saved ORM identities by declared concrete model, PK, alias and complete scope; Resource identity uses concrete Python type and PK, without queries.
+- [Phase 06.55]: Read current ancestors only from the real view guard; provider-root context and URLs never fill missing current scope.
 
 ### Pending Todos
 
@@ -2825,6 +2836,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T17:23:31.812Z
-Stopped at: Completed 06.55-01-PLAN.md
+Last session: 2026-11-30T17:37:50.835Z
+Stopped at: Completed 06.55-02-PLAN.md
 Resume file: None

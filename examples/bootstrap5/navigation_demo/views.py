@@ -14,6 +14,17 @@ from navigation_demo.forms import PageAnswerForm, QuestionAnswerForm, Questionna
 from navigation_demo.models import PageAnswer, QuestionAnswer, QuestionnaireAnswer
 from navigation_demo.navigation import questionnaire_navigation
 
+EXAMPLE_SOURCE_FILES = (
+    "models.py",
+    "views.py",
+    "forms.py",
+    "navigation.py",
+    "templates/navigation_demo/node_content.html",
+    "templates/navigation_demo/crud_base.html",
+    "templates/navigation_demo/answer_list.html",
+    "static/navigation_demo/export.js",
+)
+
 cv_questionnaire_answer = ViewSet(model=QuestionnaireAnswer, name="questionnaire_answer")
 cv_page_answer = ViewSet(
     model=PageAnswer,
@@ -32,11 +43,13 @@ cv_question_answer = ViewSet(
 class QuestionnaireNavigationMixin(CrudViewNavigationMixin):
     cv_navigations = {"questionnaire": questionnaire_navigation}
     cv_extends_template = "navigation_demo/crud_base.html"
+    example_source_files = EXAMPLE_SOURCE_FILES
 
 
 class QuestionnaireAnswerListView(BreadcrumbMixin, ListViewPermissionRequired):
     cv_viewset = cv_questionnaire_answer
     cv_content_template = "navigation_demo/answer_list.html"
+    example_source_files = EXAMPLE_SOURCE_FILES
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

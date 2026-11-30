@@ -5,9 +5,14 @@
     <link rel="stylesheet" href="{% static 'crud_views/experimental/navigation/navigation.css' %}">
     {% resolve_navigation 'questionnaire' as tree %}
     {% render_navigation tree %}
+    {{ tree.to_data|json_script:"navigation-demo-questionnaire-data" }}
+    <p class="small text-break" data-navigation-demo-export="navigation-demo-questionnaire-data" hidden>
+        {% translate "Exported navigation nodes:" %} <span data-navigation-demo-count></span>
+    </p>
     {% if tree.nodes.0.metadata.page_count == 0 %}
         <p>{% translate "This questionnaire has no pages yet." %}</p>
     {% endif %}
     <p class="small text-break">{% translate "Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility." %}</p>
     <script defer src="{% static 'crud_views/experimental/navigation/tree.js' %}"></script>
+    <script defer src="{% static 'navigation_demo/export.js' %}"></script>
 {% endblock cv_navbar %}

@@ -1,0 +1,41 @@
+{
+  "timeouts": {
+    "opencode": 1800
+  },
+  "max_prompt_tokens_per_reviewer": {
+    "codex": 200000
+  },
+  "reviewer_instances": {
+    "fable-review": {
+      "cli": "claude",
+      "model": "claude-fable-5-2"
+    },
+    "astra-review": {
+      "cli": "codex",
+      "model": "gpt-6-astra"
+    },
+    "grok-review": {
+      "cli": "opencode",
+      "model": "openrouter/x-ai/grok-4.7"
+    },
+    "gemini-review": {
+      "cli": "opencode",
+      "model": "openrouter/google/gemini-4-carbon"
+    },
+    "deepseek-review": {
+      "cli": "opencode",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017"
+    }
+  },
+  "effort": {
+    "claude": "high",
+    "codex": "high",
+    "opencode": "high"
+  },
+  "default_reviewers": [
+    "fable-review",
+    "grok-review",
+    "gemini-review"
+  ],
+  "parallel_lanes": true
+}

@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "card_view",
     "nested",
     "navbar_demo",
+    "navigation_demo",
     "formsets",
     "workflow",
     "polymorphic_demo",

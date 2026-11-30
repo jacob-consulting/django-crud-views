@@ -43,10 +43,70 @@ class DeveloperSeedTest(TestCase):
             bulk_selection.view_document
             label_modes.view_gadget flash_messages.view_notice disabled_actions.view_ticket
             delete_demo.view_project delete_demo.view_task delete_demo.view_milestone resources.view_s3file
+            navigation_demo.view_pagedefinition navigation_demo.view_questiondefinition
+            navigation_demo.view_questionnaireanswer navigation_demo.view_pageanswer navigation_demo.view_questionanswer
         """
         self.assertEqual(perms, set(expected.split()))
         self.assertTrue(all(perm.split(".")[1].startswith("view_") for perm in perms))
         self.assertIn("resources.view_s3file", perms)
+
+    def test_navigation_reads_survive_repeated_shared_setup_and_feature_seed(self):
+        from navigation_demo.seed import seed
+
+        seed()
+        developer = get_user_model().objects.get(username="developer")
+        self.assertFalse(developer.user_permissions.exists())
+        expected = {
+            "navigation_demo.view_pagedefinition",
+            "navigation_demo.view_questiondefinition",
+            "navigation_demo.view_questionnaireanswer",
+            "navigation_demo.view_pageanswer",
+            "navigation_demo.view_questionanswer",
+        }
+        for repeat in range(2):
+            with self.subTest(repeat=repeat):
+                developer = seeding.ensure_demo_users()["developer"]
+                seeding.ensure_developer_read_access(developer)
+                before = set(get_user_model().objects.get(pk=developer.pk).get_all_permissions())
+                self.assertEqual({perm for perm in before if perm.startswith("navigation_demo.")}, expected)
+                seed()
+                developer = get_user_model().objects.get(pk=developer.pk)
+                self.assertEqual(developer.get_all_permissions(), before)
+                self.assertTrue(all(perm.split(".")[1].startswith("view_") for perm in before))
+
+    def test_navigation_write_conflicts_are_preserved_without_new_grants(self):
+        for source in ("direct", "existing-group", "configured-group"):
+            for model in (
+                "pagedefinition",
+                "questiondefinition",
+                "questionnaireanswer",
+                "pageanswer",
+                "questionanswer",
+            ):
+                for action in ("add", "change", "delete"):
+                    with self.subTest(source=source, model=model, action=action):
+                        user = get_user_model().objects.create_user(username="developer")
+                        permission = Permission.objects.get(
+                            content_type__app_label="navigation_demo", codename=f"{action}_{model}"
+                        )
+                        if source == "direct":
+                            relation = user.user_permissions
+                        else:
+                            name = crud_views_settings.manage_group if source == "configured-group" else "writers"
+                            group, _ = Group.objects.get_or_create(name=name)
+                            if source == "existing-group":
+                                user.groups.add(group)
+                            relation = group.permissions
+                        relation.add(permission)
+                        groups_before = set(user.groups.all())
+                        direct_before = set(user.user_permissions.all())
+                        with self.assertRaisesRegex(CommandError, f"navigation_demo\\.{action}_{model}"):
+                            seeding.ensure_developer_read_access(user)
+                        self.assertEqual(set(relation.all()), {permission})
+                        self.assertEqual(set(user.groups.all()), groups_before)
+                        self.assertEqual(set(user.user_permissions.all()), direct_before)
+                        relation.remove(permission)
+                        user.delete()
 
     def test_developer_cannot_run_bulk_actions(self):
         from bulk_selection.models import Document

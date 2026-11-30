@@ -1,0 +1,123 @@
+bringing up nodes...
+bringing up nodes...
+
+uuu..uuuuuu..uuuuuuu..u.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.u. [ 60%]
+.uuuuuuuuu.Fuuuu.uu..                                                    [100%]
+=================================== FAILURES ===================================
+_ DeveloperSeedTest.test_navigation_reads_survive_repeated_shared_setup_and_feature_seed (repeat='0') _
+[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+self = <project.test_developer.DeveloperSeedTest testMethod=test_navigation_reads_survive_repeated_shared_setup_and_feature_seed>
+
+    def test_navigation_reads_survive_repeated_shared_setup_and_feature_seed(self):
+        from navigation_demo.seed import seed
+    
+        seed()
+        developer = get_user_model().objects.get(username="developer")
+        self.assertFalse(developer.user_permissions.exists())
+        expected = {
+            "navigation_demo.view_pagedefinition",
+            "navigation_demo.view_questiondefinition",
+            "navigation_demo.view_questionnaireanswer",
+            "navigation_demo.view_pageanswer",
+            "navigation_demo.view_questionanswer",
+        }
+        for repeat in range(2):
+            with self.subTest(repeat=repeat):
+                developer = seeding.ensure_demo_users()["developer"]
+                seeding.ensure_developer_read_access(developer)
+                before = set(get_user_model().objects.get(pk=developer.pk).get_all_permissions())
+>               self.assertEqual({perm for perm in before if perm.startswith("navigation_demo.")}, expected)
+E               AssertionError: Items in the second set but not the first:
+E               'navigation_demo.view_pageanswer'
+E               'navigation_demo.view_questiondefinition'
+E               'navigation_demo.view_pagedefinition'
+E               'navigation_demo.view_questionanswer'
+E               'navigation_demo.view_questionnaireanswer'
+
+project/test_developer.py:71: AssertionError
+_ DeveloperSeedTest.test_navigation_reads_survive_repeated_shared_setup_and_feature_seed (repeat='1') _
+[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+self = <project.test_developer.DeveloperSeedTest testMethod=test_navigation_reads_survive_repeated_shared_setup_and_feature_seed>
+
+    def test_navigation_reads_survive_repeated_shared_setup_and_feature_seed(self):
+        from navigation_demo.seed import seed
+    
+        seed()
+        developer = get_user_model().objects.get(username="developer")
+        self.assertFalse(developer.user_permissions.exists())
+        expected = {
+            "navigation_demo.view_pagedefinition",
+            "navigation_demo.view_questiondefinition",
+            "navigation_demo.view_questionnaireanswer",
+            "navigation_demo.view_pageanswer",
+            "navigation_demo.view_questionanswer",
+        }
+        for repeat in range(2):
+            with self.subTest(repeat=repeat):
+                developer = seeding.ensure_demo_users()["developer"]
+                seeding.ensure_developer_read_access(developer)
+                before = set(get_user_model().objects.get(pk=developer.pk).get_all_permissions())
+>               self.assertEqual({perm for perm in before if perm.startswith("navigation_demo.")}, expected)
+E               AssertionError: Items in the second set but not the first:
+E               'navigation_demo.view_pageanswer'
+E               'navigation_demo.view_questiondefinition'
+E               'navigation_demo.view_pagedefinition'
+E               'navigation_demo.view_questionanswer'
+E               'navigation_demo.view_questionnaireanswer'
+
+project/test_developer.py:71: AssertionError
+____________ DeveloperSeedTest.test_seed_creates_regular_developer _____________
+[gw4] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+self = <project.test_developer.DeveloperSeedTest testMethod=test_seed_creates_regular_developer>
+
+    def test_seed_creates_regular_developer(self):
+        output = StringIO()
+        call_command("seed", stdout=output)
+        self.assertTrue(get_user_model().objects.filter(username="developer").exists())
+        call_command("seed", stdout=output)
+        developer = get_user_model().objects.get(username="developer")
+        self.assertTrue(developer.is_active)
+        self.assertFalse(developer.is_staff)
+        self.assertFalse(developer.is_superuser)
+        self.assertTrue(self.client.login(username="developer", password="developer"))
+        self.assertEqual(developer.groups.get().name, crud_views_settings.manage_group)
+        self.assertFalse(
+            Group.objects.get(name=crud_views_settings.manage_group).user_set.exclude(pk=developer.pk).exists()
+        )
+        self.assertIn("developer/developer", output.getvalue())
+        perms = developer.get_all_permissions()
+        expected = """
+            library.view_author library.view_book library.view_contract
+            nested.view_company nested.view_department nested.view_employee nested.view_office
+            formsets.view_questionnaire formsets.view_question formsets.view_choice
+            formsets.view_checklist formsets.view_checklistitem workflow.view_campaign
+            polymorphic_demo.view_vehicle polymorphic_demo.view_car polymorphic_demo.view_truck
+            polymorphic_demo.view_motorcycle guardian_demo.view_document guardian_demo.view_note
+            object_detail.view_supplier object_detail.view_warehouse object_detail.view_tag object_detail.view_product
+            breadcrumbs.view_workspace breadcrumbs.view_board conditional.view_registration conditional.view_event
+            conditional.view_session conditional.view_speaker conditional.view_customer
+            formsets_conditional.view_conference formsets_conditional.view_session formsets_conditional.view_speaker
+            custom_form.view_contact context_buttons.view_ticket action_menus.view_chore action_menus.view_step
+            bulk_selection.view_document
+            label_modes.view_gadget flash_messages.view_notice disabled_actions.view_ticket
+            delete_demo.view_project delete_demo.view_task delete_demo.view_milestone resources.view_s3file
+            navigation_demo.view_pagedefinition navigation_demo.view_questiondefinition
+            navigation_demo.view_questionnaireanswer navigation_demo.view_pageanswer navigation_demo.view_questionanswer
+        """
+>       self.assertEqual(perms, set(expected.split()))
+E       AssertionError: Items in the second set but not the first:
+E       'navigation_demo.view_questiondefinition'
+E       'navigation_demo.view_questionnaireanswer'
+E       'navigation_demo.view_questionanswer'
+E       'navigation_demo.view_pageanswer'
+E       'navigation_demo.view_pagedefinition'
+
+project/test_developer.py:49: AssertionError
+=========================== short test summary info ============================
+SUBFAILED(repeat='0') project/test_developer.py::DeveloperSeedTest::test_navigation_reads_survive_repeated_shared_setup_and_feature_seed
+SUBFAILED(repeat='1') project/test_developer.py::DeveloperSeedTest::test_navigation_reads_survive_repeated_shared_setup_and_feature_seed
+FAILED project/test_developer.py::DeveloperSeedTest::test_seed_creates_regular_developer
+3 failed, 14 passed, 76 subtests passed in 8.87s

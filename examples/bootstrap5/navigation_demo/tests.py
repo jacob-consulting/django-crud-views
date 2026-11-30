@@ -3,9 +3,11 @@
 import importlib
 import json
 import re
+import subprocess
 from collections import Counter
 from contextlib import contextmanager
 from dataclasses import replace
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -391,6 +393,172 @@ def test_render_collection_entry_respects_destination_state(client, monkeypatch)
     response = client.get(reverse("questionnaire_answer-list"))
     assert response.status_code == 200 and root.title in response.content.decode()
     assert not html.fromstring(response.content).xpath('//a[normalize-space(.)="Explore experimental navigation"]')
+
+
+def exported_page(response):
+    document = html.fromstring(response.content)
+    payloads = document.xpath('//script[@id="navigation-demo-questionnaire-data"][@type="application/json"]')
+    assert len(payloads) == 1, "The actual page must embed its saved tree with json_script"
+    return document, payloads[0], json.loads(payloads[0].text)
+
+
+@pytest.mark.parametrize("readonly", [False, True])
+def test_export_reuse_same_result_on_real_page(client, monkeypatch, readonly):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",) if readonly else ("view", "change")))
+    provider = Mock(wraps=navigation.build_questionnaire_tree)
+    hook = Mock(wraps=navigation.question_metadata)
+    monkeypatch.setattr(navigation, "question_metadata", hook)
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {"questionnaire": replace(navigation.questionnaire_navigation, items=provider)},
+    )
+    saved = []
+    original = views.QuestionnaireNavigationMixin.cv_resolve_navigation
+
+    def remember(view, name):
+        result = original(view, name)
+        saved.append(result)
+        return result
+
+    monkeypatch.setattr(views.QuestionnaireNavigationMixin, "cv_resolve_navigation", remember)
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    assert response.status_code == 200
+    document, _, payload = exported_page(response)
+    assert len(saved) == 1
+    result = saved[0]
+    assert payload == result.to_data()
+    assert provider.call_count == 1
+    assert hook.call_count == (3 if readonly else 4)
+
+    def verify_hierarchy(items, container):
+        rows = container.xpath("./li")
+        assert [row.attrib["data-cv-experimental-node"] for row in rows] == [node["id"] for node in items]
+        for node, row in zip(items, rows, strict=True):
+            assert set(node) == {
+                "id",
+                "label",
+                "icon",
+                "url",
+                "active",
+                "active_ancestor",
+                "current_page",
+                "metadata",
+                "children",
+            }
+            assert row.xpath("./a/@href") == ([node["url"]] if node["url"] else [])
+            if node["children"]:
+                verify_hierarchy(node["children"], row.xpath("./ul")[0])
+
+    verify_hierarchy(payload, tree_element(response).xpath("./ul")[0])
+    assert len(document.xpath('//*[@id="navigation-demo-questionnaire-data"]')) == 1
+    if readonly:
+        _, _, kwargs = page_target(views, data, "question")
+        assert reverse("question_answer-update", kwargs=kwargs) not in json.dumps(payload)
+    for template in ("tree", "navbar"):
+        if template == "navbar":
+            with pytest.warns(RuntimeWarning, match="exceeds one dropdown level"):
+                result.render(template=f"crud_views/experimental/navigation/{template}.html")
+        else:
+            result.render(template=f"crud_views/experimental/navigation/{template}.html")
+        assert result.to_data() == payload
+    assert provider.call_count == 1 and hook.call_count == (3 if readonly else 4)
+
+
+def test_export_json_script_keeps_hostile_label_and_metadata_passive(client, monkeypatch):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    attack = '</script><img src=x onerror="alert(1)">&'
+
+    def supplied(context):
+        nodes = navigation.build_questionnaire_tree(context)
+        nodes[0].label = mark_safe(attack)
+        nodes[0].node_attrs["note"] = mark_safe(attack)
+        return nodes
+
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {"questionnaire": replace(navigation.questionnaire_navigation, items=supplied)},
+    )
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    document, script, payload = exported_page(response)
+    assert payload[0]["label"] == attack and payload[0]["metadata"]["note"] == attack
+    assert "<" not in script.text and "&" not in script.text
+    assert not document.xpath("//img[@onerror]")
+
+
+def test_export_script_consumes_real_page_and_empty_data_with_text_content(client):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    document, _, _ = exported_page(response)
+    assert document.xpath('//script[@defer][@src="/static/navigation_demo/export.js"]')
+    example_dir = Path(__file__).parent
+    source = example_dir / "static/navigation_demo/export.js"
+    assert source.is_file(), "The project-owned export consumer must exist"
+    runner = """
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const {JSDOM} = require('jsdom');
+const dom = new JSDOM(fs.readFileSync(0, 'utf8'), {runScripts: 'outside-only'});
+const window = dom.window;
+window.fetch = () => { throw new Error('Export must not fetch'); };
+Object.defineProperty(window.Element.prototype, 'innerHTML', {set() { throw new Error('Use textContent'); }});
+const source = fs.readFileSync(process.argv[1], 'utf8');
+window.eval(source);
+window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
+const count = window.document.querySelector('[data-navigation-demo-count]');
+assert.equal(count.textContent, '8');
+assert.equal(count.closest('[data-navigation-demo-export]').hidden, false);
+window.document.getElementById('navigation-demo-questionnaire-data').textContent = '[]';
+window.eval(source);
+window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
+assert.equal(count.textContent, '0');
+dom.window.close();
+"""
+    run = subprocess.run(
+        ["node", "-e", runner, str(source)],
+        input=response.content.decode(),
+        text=True,
+        capture_output=True,
+        timeout=30,
+        cwd=example_dir.parents[2],
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+
+
+def test_export_source_selection_is_explicit_and_app_relative():
+    views = page_views()
+    expected = (
+        "models.py",
+        "views.py",
+        "forms.py",
+        "navigation.py",
+        "templates/navigation_demo/node_content.html",
+        "templates/navigation_demo/crud_base.html",
+        "templates/navigation_demo/answer_list.html",
+        "static/navigation_demo/export.js",
+    )
+    for viewset in (views.cv_questionnaire_answer, views.cv_page_answer, views.cv_question_answer):
+        keys = (
+            ("list", "detail", "update", "review")
+            if viewset is views.cv_questionnaire_answer
+            else ("detail", "update", "review")
+        )
+        for key in keys:
+            assert viewset.get_view_class(key).example_source_files == expected
+    for name in expected:
+        path = Path(name)
+        assert not path.is_absolute() and ".." not in path.parts
+        assert (Path(__file__).parent / path).is_file()
 
 
 def demo_modules():

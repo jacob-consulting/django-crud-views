@@ -17055,8 +17055,8 @@
         },
         {
           "path": "src/crud_views/lib/resource.py",
-          "line": 38,
-          "quote": ""
+          "line": 39,
+          "quote": "_META_ATTRS = (\"verbose_name\", \"verbose_name_plural\", \"app_label\", \"pk_field\", \"pk_type\", \"ordering\")"
         },
         {
           "path": "src/crud_views/lib/resource.py",
@@ -17070,13 +17070,13 @@
         },
         {
           "path": "src/crud_views/lib/resource.py",
-          "line": 78,
-          "quote": ""
+          "line": 79,
+          "quote": "class Resource(BaseModel):"
         },
         {
           "path": "src/crud_views/lib/ancestors.py",
-          "line": 650,
-          "quote": "    \"\"\"The same database row: concrete model, primary key and database alias.\"\"\""
+          "line": 651,
+          "quote": "    return type(a)._meta.concrete_model is type(b)._meta.concrete_model and a.pk == b.pk and a._state.db == b._state.db"
         }
       ]
     },
@@ -17145,8 +17145,8 @@
         },
         {
           "path": ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-07-PLAN.md",
-          "line": 57,
-          "quote": ""
+          "line": 64,
+          "quote": "  <action>Per NAV-D03/NAV-D04/NAV-D06/NAV-D07/NAV-D08/NAV-D09/NAV-D10 implement the new independent models and register navigation_demo in INSTALLED_APPS. Namespace-package discovery is usable until task 2 writes its marker. Create real test data and isolated target registrations first; implement build_questionnaire_tree with the pinned draft's one ordered PageAnswer queryset select_related('page') and one Prefetch of QuestionAnswer.select_related('question').order_by(question position, PK), to_attr='navigation_questions'. Reuse the already-loaded context.root; make explicit owner/page/question NavNodes with nearest-first object ancestors and stable IDs. Hook completed overrides a supplied false metadata value. Compute answered/total in application loops without relation count/exists queries; no library completion policy. Instantiate questionnaire_navigation with explicit tree/content paths and owner 'questionnaire_answer'. Test direct Python resolution through the real public checker so this task provides a consumable navigation slice before page wiring. Provider query expectations are measured assertions, never totals for the request.</action>"
         }
       ]
     },
@@ -17225,13 +17225,13 @@
         },
         {
           "path": "examples/bootstrap5/project/templates/project/base.html",
-          "line": 35,
-          "quote": "    {% cv_config %}"
+          "line": 36,
+          "quote": "    {% cv_css %}"
         },
         {
           "path": "examples/bootstrap5/project/templates/project/base.html",
-          "line": 38,
-          "quote": ""
+          "line": 37,
+          "quote": "    {% cv_js %}"
         },
         {
           "path": "examples/bootstrap5/navbar_demo/templates/navbar_demo/crud_base.html",

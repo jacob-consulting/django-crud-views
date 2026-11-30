@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 14
+current_plan: 15
 status: executing
-stopped_at: Completed 06.55-15-PLAN.md
-last_updated: "2026-11-30T20:23:19.876Z"
+stopped_at: Completed 06.55-10-PLAN.md
+last_updated: "2026-11-30T20:57:27.998Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 15 complete; German navigation catalogues, real accessible rendering and early-429 shell verified
-state_head: 8c475b4faa40cbc2cec669d79543a04ec9df0462
+last_activity_desc: Phase 06.55 plan 10 complete; real browser matrix and responsive navigation acceptance verified
+state_head: 57d2e0beebb53f9205870758377f4df538d8ee6c
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 337
+  completed_plans: 338
 milestone_name: milestone
 ---
 
@@ -33,12 +33,20 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
-Current Plan: 14
+Current Plan: 15
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 15 complete; German navigation catalogues, real accessible rendering and early-429 shell verified
+Last activity: 2026-11-30 — Phase 06.55 plan 10 complete; real browser matrix and responsive navigation acceptance verified
 
-Next: $gsd-execute-phase 06.55 — Wave 9 browser plan 10, followed by final inventory/acceptance plan 12; plans 01–09, 11 and 13–15 are complete and 2 plans remain. Current Plan 14 is the execution counter, not the next plan filename.
+Next: $gsd-execute-phase 06.55 — Wave 10 final inventory/acceptance plan 12; plans 01–11 and 13–15 are complete and 1 plan remains. Current Plan 15 is the execution counter, not the next plan filename.
+
+### Phase 06.55 plan 10 — 2026-11-30
+
+- The actual example browser harness binds source/settings before setup, migrates an owned temporary database, uses real CSRF-protected login and validates cached assets. Startup/timeout failures prove process/directory cleanup; evidence rejects missing cases, mappings, identities, screenshots and unexpected errors.
+- All 25 browser scenarios and UI considerations pass, including nine real detail/update/review pages, Bootstrap keyboard/transitions, same-owner/current identity, main/tree coexistence, denied branches, alternate prefix, overrides, no-JS/failed-adapter fallbacks and zero-request disclosure. German layouts measure 1280/1280, 320/320 and 640/640 page/viewport widths with 200% root text in the last case. Experimental sizing/indent fixes and demo-only heading/source-path wrapping resolve measured overflow; the inherited shared shell is unchanged.
+- Exact commands pass six harness tests and both smoke receipts; terminal full matrix passes in 23.005s. Affected checks pass **23 JS**, **214 rendering**, and **179 example tests plus 81 subtests**, broad Python selections with six workers. Scoped Ruff/format, syntax and diff checks pass. Six expected browser errors are labelled; none are unexpected. Maintainer visual judgment, screen-reader and other-browser certification are not claimed.
+- Task commits `3a5259bb`, `99c57e14`, `499f878a`, `24d8ff4f`; final evidence `f536939b`; immediate SUMMARY `57d2e0be` precedes tracking. Both RED reports passed machine and semantic validation. No dependency installation, skipped authored verification, stable request-gate change or production database mutation occurred. Existing warnings and the optional WINDOWS header mismatch remain documented.
+- ROADMAP accepted **14/15 In Progress** before STATE advanced once to execution counter 15. Wave 9 is complete; final acceptance plan 12 is next. One metric and three decisions retained; totals **60/62 phases**, **338/339 authored plans**. Unscoped percentage is unchanged; only the SDK state.json updated_at delta was restored after comparison, preserving user dirt byte-for-byte. No phase completion or shipping action occurred.
 
 ### Phase 06.55 plan 15 — 2026-11-30
 
@@ -2387,6 +2395,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.55 P09 | 10min | 2 tasks | 10 files |
 | Phase 06.55 P11 | 12min | 3 tasks | 10 files |
 | Phase 06.55 P15 | 9min | 2 tasks | 6 files |
+| Phase 06.55 P10 | 27min | 2 tasks | 10 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2857,6 +2866,9 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Extend existing German catalogues by finite inspected source entries; preserve all prior translations and compile with cached polib.
 - [Phase 06.55]: Test translated accessible names and metadata on real authenticated pages, preserving English seed and teaching content.
 - [Phase 06.55]: Keep request users explicit and route metadata absent on early-429 fixtures; restore each locale test’s incoming active language.
+- [Phase 06.55]: Bind the actual example settings and source package before setup; use real CSRF-protected login and a migrated runner-owned loopback database.
+- [Phase 06.55]: Keep evidence fail-closed: exact scenarios and UI mappings, runtime/source identities, cached asset hashes, expected-error labels, screenshots and cleanup are mandatory.
+- [Phase 06.55]: Fix measured intrinsic-width and indentation defects inside experimental CSS; keep translated card/source-path wrapping local to the questionnaire example.
 
 ### Pending Todos
 
@@ -2968,6 +2980,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T20:23:09.822Z
-Stopped at: Completed 06.55-15-PLAN.md
+Last session: 2026-11-30T20:57:17.999Z
+Stopped at: Completed 06.55-10-PLAN.md
 Resume file: None

@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 12
+current_plan: 13
 status: executing
-stopped_at: Completed 06.55-09-PLAN.md
-last_updated: "2026-11-30T19:53:50.522Z"
+stopped_at: Completed 06.55-11-PLAN.md
+last_updated: "2026-11-30T20:10:13.684Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 09 complete; catalogue-driven main, shell controls and seed/source coexistence verified
-state_head: 0f39a10ffc31d62f3967cafe516154363e8919d8
+last_activity_desc: Phase 06.55 plan 11 complete; executable navigation reference, overrides and adoption policy verified
+state_head: 16c578000c50c7dc90b4bfbc7790d7ea1f6bf705
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 335
+  completed_plans: 336
 milestone_name: milestone
 ---
 
@@ -33,12 +33,20 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
-Current Plan: 12
+Current Plan: 13
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 09 complete; catalogue-driven main, shell controls and seed/source coexistence verified
+Last activity: 2026-11-30 — Phase 06.55 plan 11 complete; executable navigation reference, overrides and adoption policy verified
 
-Next: $gsd-execute-phase 06.55 — Wave 8 plans 11 and 15; plans 01–09, 13 and 14 are complete and 4 plans remain. Current Plan 12 is the execution counter, not the next plan filename.
+Next: $gsd-execute-phase 06.55 — Wave 8 plan 15, followed by browser plan 10 and final inventory/acceptance plan 12; plans 01–09, 11, 13 and 14 are complete and 3 plans remain. Current Plan 13 is the execution counter, not the next plan filename.
+
+### Phase 06.55 plan 11 — 2026-11-30
+
+- The complete experimental reference publishes implemented records, target/owner/metadata/identity rules, raw settings timing, explicit result reuse and measured costs. Actual direct/dotted settings bodies pass fresh-process startup and later registered CRUD resolution/export. Saved Vehicle/Car identity and negative alias cases measure zero SQL; absent/None resolver recipes distinguish named and literal states.
+- Both renderer override paths, full context, finite 17-key inventory, assets and five DOM markers are documented. The stock Collapse prerequisite, readable custom-adapter fallback and template/script override route are explicit. Real reversed demo backlinks, synchronized questionnaire draft and opt-in release/migration guidance preserve stable contracts and historic decisions.
+- Final exact docs checks pass **14 in 2.12s**; unchanged reciprocal demo guard passes **118 in 2.84s**; affected docs/rendering checks pass **398 in 3.37s**, six workers. Strict docs build passes in **1.49s**; actual generated sidebar destination, scoped Ruff/format and committed/worktree diff checks pass. No src changes or dependencies.
+- Task commits `e221a49a`, `9f796329`, `127509f0`; immediate SUMMARY `16c57800` precedes tracking. Parent-approved .pages enrollment preserves the existing awesome-pages owner. Optional WINDOWS append hit the already-recorded header mismatch and made no change. TDD is not applicable to this documentation plan; browser, translation and final inventory/runtime acceptance remain later plans.
+- ROADMAP accepted **12/15 In Progress** before STATE advanced once to execution counter13. Plan15 is next. One metric and three decisions retained; totals **60/62 phases**, **336/339 authored plans**. Unscoped percentage is unchanged; only the SDK state.json updated_at delta was restored after comparison, preserving user dirt byte-for-byte. No phase completion or shipping action occurred.
 
 ### Phase 06.55 plan 09 — 2026-11-30
 
@@ -2369,6 +2377,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.55 P08 | 12min | 3 tasks | 10 files |
 | Phase 06.55 P14 | 5min | 2 tasks | 4 files |
 | Phase 06.55 P09 | 10min | 2 tasks | 10 files |
+| Phase 06.55 P11 | 12min | 3 tasks | 10 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2833,6 +2842,9 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Keep explicit CRUD target pairs and variant records in the feature catalogue; navigation_groups projects menu entries without changing home/source metadata.
 - [Phase 06.55]: Resolve named main explicitly in the existing shell, using its one application-owned example-main render instance; load navigation CSS once globally and keep tree/export scripts scoped.
 - [Phase 06.55]: Preserve shared access and section semantics in real menu tests; keep the exact new documentation reference for dependent plan11.1 to complete.
+- [Phase 06.55]: Execute actual documented settings bodies in fresh interpreters through setup and resolution, with explicit checkout source paths.
+- [Phase 06.55]: Keep generated documentation navigation in its existing awesome-pages .pages owner rather than duplicate the tree in mkdocs.yml.
+- [Phase 06.55]: Document experimental policy for every surface while preserving stable NavBar, link checker, adapters and request contracts.
 
 ### Pending Todos
 
@@ -2944,6 +2956,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T19:53:40.655Z
-Stopped at: Completed 06.55-09-PLAN.md
+Last session: 2026-11-30T20:10:03.883Z
+Stopped at: Completed 06.55-11-PLAN.md
 Resume file: None

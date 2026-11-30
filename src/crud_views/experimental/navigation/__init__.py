@@ -113,4 +113,17 @@ class ResolvedNavigation:
         return render_to_string(template or self.template, data, request=request)
 
 
-__all__ = ["NavNode", "Navigation", "NavigationContext", "ResolvedNavigation", "ResolvedNode"]
+# Integration definitions are settings-safe too; operational imports stay local.
+from ._integration import CrudViewNavigationMixin, get_navigation, register_navigation, resolve_navigation  # noqa: E402
+
+__all__ = [
+    "CrudViewNavigationMixin",
+    "NavNode",
+    "Navigation",
+    "NavigationContext",
+    "ResolvedNavigation",
+    "ResolvedNode",
+    "get_navigation",
+    "register_navigation",
+    "resolve_navigation",
+]

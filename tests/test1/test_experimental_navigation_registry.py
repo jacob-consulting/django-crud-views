@@ -85,9 +85,11 @@ def test_registry_dotted_overrides_are_fresh_and_unused_names_are_inert(registry
             assert "must_not_import" not in sys.modules
         assert api.get_navigation("main") is original
     module.bad = 42
-    with override_settings(CRUD_VIEWS_NAVS={"bad": f"{module.__name__}.bad"}):
-        with pytest.raises(ImproperlyConfigured, match="Navigation"):
-            api.get_navigation("bad")
+    with (
+        override_settings(CRUD_VIEWS_NAVS={"bad": f"{module.__name__}.bad"}),
+        pytest.raises(ImproperlyConfigured, match="Navigation"),
+    ):
+        api.get_navigation("bad")
     forbidden.assert_not_called()
 
 
@@ -118,6 +120,44 @@ def test_registry_provider_top_five_scopes_and_orders_before_building(registry, 
         result = api.resolve_navigation("selected", api.NavigationContext(request=request))
     assert [node.label for node in result.nodes] == [f"Manager A {number}" for number in (7, 6, 5, 4, 3)]
     forbidden.assert_not_called()
+
+
+@pytest.mark.django_db
+def test_registry_forward_targets_resolve_after_url_registration(registry, django_assert_num_queries):
+    from django.contrib.auth.models import AnonymousUser
+    from django.test import RequestFactory
+    from django.urls import reverse
+
+    from crud_views.lib.views import DetailView
+    from crud_views.lib.viewset import ViewSet
+    from tests.test1.app.models import Publisher
+    from tests.test1.test_ancestor_authorization import isolated_routes
+
+    owner = Publisher.objects.create(name="Forward owner")
+    hook = Mock(return_value={})
+    declaration = api.Navigation(
+        items=[api.NavNode(id="owner", viewset="navforward", key="detail", obj=owner, metadata_hook=hook)]
+    )
+    with django_assert_num_queries(0):
+        api.register_navigation("forward", declaration)
+        assert api.get_navigation("forward") is declaration
+    hook.assert_not_called()
+
+    def build(suffix):
+        vs = ViewSet(name="navforward", model=Publisher)
+
+        class Detail(DetailView):
+            cv_viewset = vs
+
+        return vs, [vs]
+
+    with isolated_routes(build) as vs:
+        request = RequestFactory().get("/")
+        request.user = AnonymousUser()
+        with django_assert_num_queries(0):
+            result = api.resolve_navigation("forward", api.NavigationContext(request=request))
+        assert result.nodes[0].url == reverse(vs.get_router_name("detail"), kwargs={"pk": owner.pk})
+        hook.assert_called_once()
 
 
 def test_registry_fresh_process_settings_startup(tmp_path):

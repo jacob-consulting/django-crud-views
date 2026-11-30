@@ -1,0 +1,13 @@
+{
+  "command": "bash -eu -c 'cd examples/bootstrap5\\nPYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest project/tests.py::NavigationCatalogueTest::test_navigation_catalogue_enrolls_exact_documentation_and_landing -q --junitxml=../../.planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/09/task1-red.xml'",
+  "exitCode": 1,
+  "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\" time=\"1.150\" timestamp=\"2026-11-30T19:43:58.132403+00:00\" hostname=\"weaver-dev\"><testcase classname=\"project.tests.NavigationCatalogueTest\" name=\"test_navigation_catalogue_enrolls_exact_documentation_and_landing\" time=\"1.038\"><failure message=\"AssertionError: 0 != 1 : The single feature catalogue must enroll navigation_demo\">self = &lt;project.tests.NavigationCatalogueTest testMethod=test_navigation_catalogue_enrolls_exact_documentation_and_landing&gt;\n\n    def test_navigation_catalogue_enrolls_exact_documentation_and_landing(self):\n        from project.features import DocRef\n    \n        entries = [feature for feature in FEATURES if feature.app == \"navigation_demo\"]\n&gt;       self.assertEqual(len(entries), 1, \"The single feature catalogue must enroll navigation_demo\")\nE       AssertionError: 0 != 1 : The single feature catalogue must enroll navigation_demo\n\nproject/tests.py:695: AssertionError</failure></testcase></testsuite></testsuites>",
+  "targetTest": "test_navigation_catalogue_enrolls_exact_documentation_and_landing",
+  "targetFile": "examples/bootstrap5/project/tests.py",
+  "expected": "Exactly one navigation_demo feature with final landing and docs reference",
+  "actual": "AssertionError: 0 != 1; navigation_demo missing from FEATURES",
+  "reportPath": ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/09/task1-red.xml",
+  "runStartedAt": "2026-11-30T19:43:57.595713+00:00",
+  "reportModifiedAt": "2026-11-30T19:43:59.280802+00:00",
+  "semanticAssessment": "The target executed and failed on the explicit missing catalogue membership assertion, not setup or imports."
+}

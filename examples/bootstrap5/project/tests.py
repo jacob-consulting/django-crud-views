@@ -632,6 +632,188 @@ class DocRefsPanelTest(TestCase):
         self.assertNotIn("<ul", html)
 
 
+# The pre-migration inventory stays independent of new catalogue entries.
+PREEXISTING_NAVIGATION = {
+    "basics": [
+        ("author-list", "Library", "author", "list"),
+        ("author_card-card", "Card View", "author_card", "card"),
+        ("company-list", "Nested", "company", "list"),
+        ("s3file-list", "Resources", "s3file", "list"),
+        ("project-list", "Delete", "project", "list"),
+    ],
+    "forms": [
+        ("questionnaire-list", "Formsets", "questionnaire", "list"),
+        ("checklist-list", "Formsets Compact Checklist", "checklist", "list"),
+        ("service_request-list", "Queryset conditional standalone", "service_request", "list"),
+        ("service_batch-list", "Queryset conditional ordinary rows", "service_batch", "list"),
+        ("service_batch_compact-list", "Queryset conditional compact rows", "service_batch_compact", "list"),
+        ("registration-list", "Conditional simple", "registration", "list"),
+        ("customer-list", "Conditional complex", "customer", "list"),
+        ("conference-list", "Formsets + Conditional", "conference", "list"),
+        ("contact-list", "Custom Form View", "contact", "list"),
+        ("bulk_document-list", "Bulk Actions", "bulk_document", "list"),
+    ],
+    "ui": [
+        ("workspace-list", "Breadcrumbs", "workspace", "list"),
+        ("ticket-list", "Context Buttons", "ticket", "list"),
+        ("chore-list", "Action Menus", "chore", "list"),
+        ("gadget-list", "Label Modes & Icons", "gadget", "list"),
+        ("notice-compose", "Messages", "notice", "compose"),
+        ("lockable_ticket-list", "Disabled Actions", "lockable_ticket", "list"),
+        ("theming-index", "Theme", None, None),
+        ("navbar-demo-home", "ViewSet Navigation", None, None),
+    ],
+    "extensions": [
+        ("campaign-list", "Workflow", "campaign", "list"),
+        ("vehicle-list", "Polymorphic", "vehicle", "list"),
+        ("document-list", "Guardian", "document", "list"),
+        ("product-list", "Object Detail", "product", "list"),
+    ],
+}
+
+
+@override_settings(CRUD_VIEWS_NAVIGATION_DIAGNOSTICS="off")
+class NavigationCatalogueTest(TestCase):
+    @staticmethod
+    def context(actor, name="home", **kwargs):
+        from django.test import RequestFactory
+        from django.urls import resolve
+
+        from crud_views.experimental.navigation import NavigationContext
+
+        request = RequestFactory().get(reverse(name, kwargs=kwargs))
+        request.user = actor
+        request.resolver_match = resolve(request.path)
+        view = request.resolver_match.func.view_class()
+        view.setup(request, **request.resolver_match.kwargs)
+        return NavigationContext(request=request, view=view)
+
+    def test_navigation_catalogue_enrolls_exact_documentation_and_landing(self):
+        from project.features import DocRef
+
+        entries = [feature for feature in FEATURES if feature.app == "navigation_demo"]
+        self.assertEqual(len(entries), 1, "The single feature catalogue must enroll navigation_demo")
+        feature = entries[0]
+        self.assertEqual(feature.url_name, "questionnaire_answer-list")
+        self.assertEqual(feature.group, "ui")
+        self.assertIn("Experimental", feature.title)
+        self.assertEqual(
+            feature.docs,
+            (
+                DocRef(
+                    page="reference/experimental_navigation.md",
+                    label="Experimental navigation: questionnaire answer example",
+                    anchor="questionnaire-answer-example",
+                ),
+            ),
+        )
+        for text in ("minor releases", "patch releases", "navigation.py"):
+            self.assertIn(text, feature.about + feature.look_at)
+
+    def test_navigation_catalogue_preserves_all_27_destinations_and_explicit_targets(self):
+        from django.urls import resolve
+        from project.features import navigation_groups
+        from project.templatetags.example_tags import get_feature_groups
+
+        groups = navigation_groups()
+        self.assertEqual(get_feature_groups({})["groups"], groups)
+        actual = {
+            group.key: [
+                (f.url_name, f.title, f.navigation_viewset, f.navigation_key)
+                for f in features
+                if f.app != "navigation_demo"
+            ]
+            for group, features in groups
+        }
+        self.assertEqual(actual, PREEXISTING_NAVIGATION)
+        self.assertEqual(sum(map(len, actual.values())), 27)
+        for _, features in groups:
+            for feature in features:
+                self.assertEqual(feature.icon, next(f.icon for f in FEATURES if f.app == feature.app))
+                if feature.navigation_viewset:
+                    target = resolve(reverse(feature.url_name)).func.view_class
+                    self.assertEqual(target.cv_viewset.name, feature.navigation_viewset)
+                    self.assertIs(target.cv_viewset.get_view_class(feature.navigation_key), target)
+        # Home/source descriptions retain their original title and landing metadata.
+        self.assertEqual(next(f.title for f in FEATURES if f.app == "conditional"), "Conditional")
+        self.assertEqual(
+            next(f.title for f in FEATURES if f.app == "queryset_conditional"), "Queryset conditional fields"
+        )
+
+    def test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target(self):
+        from unittest.mock import patch
+        from project.navigation import main_navigation
+
+        from crud_views.lib import link_access
+
+        admin = get_user_model().objects.create_superuser(username="navigation-allowed", password="pw")
+        context = self.context(admin)
+        with patch.object(link_access, "check_link_access", wraps=link_access.check_link_access) as checker:
+            result = main_navigation.resolve(context, name="main")
+        self.assertEqual(result.label, "Main navigation")
+        self.assertEqual([node.id for node in result.nodes], list(PREEXISTING_NAVIGATION))
+        for group in result.nodes:
+            baseline = [node for node in group.children if node.id != "questionnaire_answer-list"]
+            self.assertEqual(
+                [(n.url, n.label) for n in baseline],
+                [(reverse(name), label) for name, label, _, _ in PREEXISTING_NAVIGATION[group.id]],
+            )
+        expected = [
+            (viewset, key) for rows in PREEXISTING_NAVIGATION.values() for _, _, viewset, key in rows if viewset
+        ]
+        expected.insert(expected.index(("campaign", "list")), ("questionnaire_answer", "list"))
+        self.assertEqual(
+            [(call.args[0].cv_viewset.name, call.args[0].cv_key) for call in checker.call_args_list], expected
+        )
+        self.assertTrue(
+            all(call.kwargs["obj"] is None and not call.kwargs["known_ancestors"] for call in checker.call_args_list)
+        )
+
+    def test_navigation_anonymous_readonly_and_compose_add_admission(self):
+        from django.contrib.auth.models import AnonymousUser
+        from flash_messages.models import Notice
+        from library.models import Author
+        from project.navigation import main_navigation
+        from project.seeding import grant_model_perms
+
+        def links(actor):
+            result = main_navigation.resolve(self.context(actor), name="main")
+            return {node.id: node for group in result.nodes for node in group.children}
+
+        # Shared Guardian policy deliberately permits its anonymous top-level collection link.
+        self.assertEqual(set(links(AnonymousUser())), {"document-list", "theming-index", "navbar-demo-home"})
+        reader = get_user_model().objects.create_user(username="navigation-reader")
+        grant_model_perms(reader, Author, actions=("view",))
+        grant_model_perms(reader, Notice, actions=("view",))
+        self.assertEqual(
+            set(links(reader)),
+            {"author-list", "author_card-card", "document-list", "theming-index", "navbar-demo-home"},
+        )
+        self.assertNotIn("notice-compose", links(reader))
+        grant_model_perms(reader, Notice, actions=("add",))
+        reader = get_user_model().objects.get(pk=reader.pk)
+        self.assertIn("notice-compose", links(reader))
+        self.assertEqual(self.client.get(reverse("document-list")).status_code, 302)
+
+    def test_navigation_collection_descendants_and_ordinary_exact_routes(self):
+        from project.navigation import main_navigation
+
+        admin = get_user_model().objects.create_superuser(username="navigation-active", password="pw")
+        for route, kwargs, selected in (
+            ("author-create", {}, "author-list"),
+            ("department-create", {"company_pk": 91}, "company-list"),
+            ("theming-index", {}, "theming-index"),
+            ("navbar-demo-home", {}, "navbar-demo-home"),
+            ("navbar_customer-create", {"navbar_tenant_pk": 91}, None),
+        ):
+            result = main_navigation.resolve(self.context(admin, route, **kwargs), name="main")
+            nodes = [node for group in result.nodes for node in group.children]
+            self.assertEqual([n.id for n in nodes if n.active or n.active_ancestor], [selected] if selected else [])
+            if selected:
+                node = next(n for n in nodes if n.id == selected)
+                self.assertEqual(node.current_page, selected in {"theming-index", "navbar-demo-home"})
+
+
 class FeatureGroupsTest(SimpleTestCase):
     def test_every_feature_has_a_known_group_and_no_group_is_empty(self):
         from project.features import GROUPS, feature_groups
@@ -668,6 +850,7 @@ class FeatureGroupsTest(SimpleTestCase):
                     "disabled_actions",
                     "theming",
                     "navbar_demo",
+                    "navigation_demo",
                 ],
                 "extensions": ["workflow", "polymorphic_demo", "guardian_demo", "object_detail"],
             },

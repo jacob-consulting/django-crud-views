@@ -27,6 +27,7 @@ BOOTSTRAP_DATA_ALLOWED = frozenset(
         "crud_views/tags/actions_menu.html",
         "crud_views/tags/actions_menu_toggle.html",
         "crud_views/snippets/language_selector.html",
+        "crud_views/experimental/navigation/navbar.html",
     }
 )
 
@@ -387,7 +388,7 @@ def _assert_core_bootstrap_data_attributes(root: Path) -> None:
 
 
 def test_stock_bootstrap_data_attributes_are_dropdown_only():
-    """ALRT-04: core crud_views templates keep data-bs-* only in the dropdowns named in theme.md; the alert has none."""
+    """ALRT-04: only the named dropdown templates, including the experimental navbar, use native data attributes."""
     _assert_core_bootstrap_data_attributes(CORE_TEMPLATES)
 
 

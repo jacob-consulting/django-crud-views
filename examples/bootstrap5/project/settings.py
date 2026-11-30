@@ -14,6 +14,22 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-example-project-do-not-use-in-production"
 DEBUG = True  # NOSONAR S4507: local example only; settings_demo.py sets DEBUG = False
 
+# Navigation emits count-only INFO records; the example owns their console output.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "navigation_console": {"class": "logging.StreamHandler", "level": "INFO"},
+    },
+    "loggers": {
+        "crud_views.experimental.navigation": {
+            "handlers": ["navigation_console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
+}
+
 # Set when developing through the Cloudflare tunnel, see dev/docker-compose.yaml
 _tunnel_host = os.environ.get("DEV_TUNNEL_HOSTNAME", "")
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", _tunnel_host] if _tunnel_host else []

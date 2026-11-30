@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from io import StringIO
 
 import pytest
+from django.conf import settings as django_settings
 from django.contrib.auth.models import AnonymousUser
 from django.test import RequestFactory
 
@@ -15,13 +16,20 @@ LOGGER = "crud_views.experimental.navigation"
 NAME = "example-counts\nsecond-line"
 
 
+def configured_handlers():
+    # Pytest also attaches capture handlers to non-propagating loggers. Observe
+    # only the named handlers that Django installed from the example settings.
+    names = django_settings.LOGGING.get("loggers", {}).get(LOGGER, {}).get("handlers", ())
+    return [handler for handler in logging.getLogger(LOGGER).handlers if handler.name in names]
+
+
 @contextmanager
 def configured_stream():
     """Redirect application-owned handlers without installing or reconfiguring them."""
     stream = StringIO()
     originals = []
     try:
-        for handler in logging.getLogger(LOGGER).handlers:
+        for handler in configured_handlers():
             if isinstance(handler, logging.StreamHandler):
                 originals.append((handler, handler.setStream(stream)))
         yield stream
@@ -94,9 +102,10 @@ def test_example_logger_preserves_other_logging_and_does_not_propagate(settings)
     assert logger.level == logging.INFO
     assert logger.propagate is False
     assert logger.disabled is False
-    assert len(logger.handlers) == 1
-    assert type(logger.handlers[0]) is logging.StreamHandler
-    assert logger.handlers[0].level == logging.INFO
+    handlers = configured_handlers()
+    assert len(handlers) == 1
+    assert type(handlers[0]) is logging.StreamHandler
+    assert handlers[0].level == logging.INFO
     assert logging.getLogger("django").disabled is False
     assert logging.getLogger("django.server").handlers
 
@@ -117,10 +126,9 @@ def test_example_logger_preserves_other_logging_and_does_not_propagate(settings)
 
 
 def test_console_stream_is_restored_even_on_failure():
-    handler = logging.getLogger(LOGGER).handlers[0]
+    handler = configured_handlers()[0]
     original = handler.stream
-    with pytest.raises(RuntimeError, match="test failure"):
-        with configured_stream() as output:
-            assert handler.stream is output
-            raise RuntimeError("test failure")
+    with pytest.raises(RuntimeError, match="test failure"), configured_stream() as output:
+        assert handler.stream is output
+        raise RuntimeError("test failure")
     assert handler.stream is original

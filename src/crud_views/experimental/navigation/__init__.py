@@ -100,17 +100,9 @@ class ResolvedNavigation:
         return navigation_data(self)
 
     def render(self, *, context=None, template=None, instance_id=None):
-        from uuid import uuid4
+        from ._render import render_result
 
-        from django.core.exceptions import ImproperlyConfigured
-        from django.template.loader import render_to_string
-
-        if instance_id is not None and (not isinstance(instance_id, str) or not instance_id.strip()):
-            raise ImproperlyConfigured("Navigation instance_id must be a nonempty string.")
-        data = context.flatten() if hasattr(context, "flatten") else dict(context or {})
-        request = data.get("request", getattr(context, "request", None))
-        data.update(navigation=self, nodes=self.nodes, instance_id=instance_id or f"navigation-{uuid4().hex}")
-        return render_to_string(template or self.template, data, request=request)
+        return render_result(self, context=context, template=template, instance_id=instance_id)
 
 
 # Integration definitions are settings-safe too; operational imports stay local.

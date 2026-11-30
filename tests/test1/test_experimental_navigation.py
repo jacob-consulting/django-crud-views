@@ -79,7 +79,8 @@ def test_registered_destination_tracer(client, monkeypatch):
         document = html.fromstring(response.content)
         anchors = document.xpath("//a")
         url = reverse(routes.vs.get_router_name("detail"), kwargs={"pk": publisher.pk})
-        assert [(anchor.text_content(), anchor.get("href")) for anchor in anchors] == [(publisher.name, url)]
+        assert [(anchor.text.strip(), anchor.get("href")) for anchor in anchors] == [(publisher.name, url)]
+        assert [suffix.text_content().strip() for suffix in anchors[0].xpath("./span")] == ["Current item"]
         assert not document.xpath("//script[not(@type='application/json')]")
         exported = json.loads(document.xpath("//script[@id='navigation-data']/text()")[0])
         assert exported == retained[-1].to_data()

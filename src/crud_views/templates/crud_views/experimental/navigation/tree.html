@@ -1,12 +1,5 @@
-{% autoescape on %}
-{% if not nested %}<nav aria-label="{{ navigation.label }}" id="{{ instance_id }}">{% endif %}
-<ul>
-  {% for node in nodes %}
-    <li>
-      {% if node.url %}<a href="{{ node.url }}"{% if node.current_page %} aria-current="page"{% endif %}>{{ node.label }}</a>{% else %}<span>{{ node.label }}</span>{% endif %}
-      {% if node.children %}{% include "crud_views/experimental/navigation/tree.html" with nodes=node.children nested=True %}{% endif %}
-    </li>
-  {% endfor %}
-</ul>
-{% if not nested %}</nav>{% endif %}
-{% endautoescape %}
+{% load crud_views %}{% autoescape on %}{% if nodes %}<nav id="{{ render_id }}" aria-label="{{ navigation.label|force_escape }}" class="{% cv_button_class 'experimental-navigation-tree' 'wrapper' %}" data-cv-experimental-navigation="tree">
+  <ul class="{% cv_button_class 'experimental-navigation-tree' 'list' %}">
+    {% for node in nodes %}{% include "crud_views/experimental/navigation/children.html" with depth=node.depth panel_id=node.panel_id initial_open=node.initial_open %}{% endfor %}
+  </ul>
+</nav>{% endif %}{% endautoescape %}

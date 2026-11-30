@@ -1,17 +1,19 @@
 """Presentation-only copies of an explicitly resolved navigation."""
 
+import json
 import warnings
 from uuid import uuid4
 
 from django.core.exceptions import ImproperlyConfigured
 from django.template.loader import render_to_string
+from django.utils.translation import gettext
 
 from ._resolver import _json_snapshot, _plain
 
 _TOP_TEMPLATE = "crud_views/experimental/navigation/navbar.html"
 
 
-def _display_nodes(nodes, render_id):
+def _display_nodes(nodes, render_id, depth=0):
     """Drop upstream HTML trust and add DOM coordinates without changing exported records."""
     return [
         {
@@ -23,8 +25,18 @@ def _display_nodes(nodes, render_id):
             "active_ancestor": node.active_ancestor,
             "current_page": node.current_page,
             "metadata": _json_snapshot(node.metadata),
+            "depth": depth,
             "panel_id": f"{render_id}-panel-{node.id.encode('utf-8').hex()}",
-            "children": _display_nodes(node.children, render_id),
+            "initial_open": depth == 0 or node.active or node.active_ancestor or node.current_page,
+            "expand_label": gettext("Expand %(label)s") % {"label": _plain(node.label)},
+            "collapse_label": gettext("Collapse %(label)s") % {"label": _plain(node.label)},
+            "toggle_labels": json.dumps(
+                {
+                    "expand": gettext("Expand %(label)s") % {"label": _plain(node.label)},
+                    "collapse": gettext("Collapse %(label)s") % {"label": _plain(node.label)},
+                }
+            ),
+            "children": _display_nodes(node.children, render_id, depth + 1),
         }
         for node in nodes
     ]

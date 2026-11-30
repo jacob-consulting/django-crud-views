@@ -1,8 +1,13 @@
 """Application-owned answer selection, real destination checks and measured data costs."""
 
 import importlib
+import json
+import re
+from collections import Counter
 from contextlib import contextmanager
+from dataclasses import replace
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 from django.contrib.auth import get_user_model
@@ -15,6 +20,7 @@ from project.seeding import grant_model_perms
 
 from crud_views.experimental.navigation import NavigationContext
 from crud_views.lib import check as check_module
+from crud_views.lib import link_access
 from crud_views.lib.views import DetailViewPermissionRequired, UpdateViewPermissionRequired
 from crud_views.lib.viewset import _REGISTRY, _REGISTRY_LOCK, ParentViewSet, ViewSet
 
@@ -302,3 +308,152 @@ def test_migration_answer_uniqueness_and_cascade():
     assert models.QuestionAnswer.objects.count() == 1
     assert models.PageDefinition.objects.count() == 3
     assert models.QuestionDefinition.objects.count() == 4
+
+
+def sql_category(sql):
+    """Attribute the outer SELECT, separately from joined definitions and auth work."""
+    outer = re.search(r'\bfrom "([^"]+)"', sql.lower())
+    table = outer.group(1) if outer else None
+    if table and table.startswith("navigation_demo_"):
+        return "answer_data"
+    return {
+        "auth_permission": "permission",
+        "django_content_type": "content_type",
+        "auth_user": "actor",
+        "auth_group": "group",
+    }.get(table, "other")
+
+
+@pytest.mark.parametrize("warm", [False, True], ids=["cold", "warm"])
+@pytest.mark.parametrize("page_count, questions_per_page", [(0, 0), (1, 0), (1, 1), (3, 8), (12, 12)])
+def test_cost_provider_checker_and_hook_boundaries(rf, monkeypatch, request, warm, page_count, questions_per_page):
+    models, navigation = demo_modules()
+    owner = models.QuestionnaireAnswer.objects.create(title="Measured owner")
+    for number in range(page_count):
+        # Duplicate positions also prove the PK tie-break remains deterministic.
+        definition = models.PageDefinition.objects.create(title=f"Page {number}", position=number // 2)
+        page = models.PageAnswer.objects.create(questionnaire_answer=owner, page=definition)
+        for position in range(questions_per_page):
+            question = models.QuestionDefinition.objects.create(
+                page=definition, label=f"Question {position}", position=position // 2
+            )
+            models.QuestionAnswer.objects.create(page_answer=page, question=question, is_answered=position % 2 == 0)
+    actor = actor_for(models)
+    # The application's already-loaded owner is an explicit boundary: one lookup
+    # here, never charged to the provider or hidden inside URL reversal.
+    with CaptureQueriesContext(connection) as root_queries:
+        root = models.QuestionnaireAnswer.objects.get(pk=owner.pk)
+    assert len(root_queries) == 1
+    context = navigation_context(rf, actor, root)
+    provider_queries, hook_queries, supplied_nodes = [], [], []
+    original_hook = navigation.question_metadata
+
+    def measured_hook(context, node):
+        with CaptureQueriesContext(connection) as queries:
+            result = original_hook(context, node)
+        hook_queries.append(list(queries))
+        return result
+
+    def measured_provider(context):
+        with CaptureQueriesContext(connection) as queries:
+            nodes = navigation.build_questionnaire_tree(context)
+        provider_queries.extend(queries)
+        supplied_nodes.extend(nodes)
+        return nodes
+
+    with registered_targets(models):
+        check_module._VOCAB_CACHE.clear()
+        ContentType.objects.clear_cache()
+        if warm:
+            navigation.questionnaire_navigation.resolve(context)
+        monkeypatch.setattr(navigation, "question_metadata", measured_hook)
+        checker = Mock(wraps=link_access.check_link_access)
+        monkeypatch.setattr(link_access, "check_link_access", checker)
+        declaration = replace(navigation.questionnaire_navigation, items=measured_provider)
+        with CaptureQueriesContext(connection) as resolution_queries:
+            result = declaration.resolve(context)
+        with CaptureQueriesContext(connection) as export_queries:
+            first_export = result.to_data()
+            assert result.to_data() == first_export
+
+    data_queries = [query for query in resolution_queries if sql_category(query["sql"]) == "answer_data"]
+    categories = dict(Counter(sql_category(query["sql"]) for query in resolution_queries))
+    assert len(provider_queries) == (2 if page_count else 1)
+    assert data_queries == provider_queries  # No additional relationship read in checking/reversal.
+    assert all(query["sql"].lstrip().upper().startswith("SELECT") for query in provider_queries)
+    assert all(
+        "COUNT(" not in query["sql"].upper() and "LIMIT 1" not in query["sql"].upper() for query in provider_queries
+    )
+    assert len(hook_queries) == page_count * questions_per_page
+    assert all(queries == [] for queries in hook_queries)
+    assert len(export_queries) == 0
+    assert categories.get("other", 0) == 0, list(resolution_queries)
+    if warm:
+        assert len(resolution_queries) == len(provider_queries)
+    else:
+        assert categories.get("permission", 0) > 0
+    source_root = supplied_nodes[0]
+    assert source_root.obj is root
+    source_nodes = [source_root]
+    for page in source_root.children:
+        source_nodes.append(page)
+        source_nodes.extend(page.children)
+    assert checker.call_count == len(source_nodes) == 1 + page_count + page_count * questions_per_page
+    for call, node in zip(checker.call_args_list, source_nodes, strict=True):
+        assert call.kwargs["obj"] is node.obj
+        assert len(call.kwargs["known_ancestors"]) == len(node.known_ancestors)
+        assert all(
+            actual is expected
+            for actual, expected in zip(call.kwargs["known_ancestors"], node.known_ancestors, strict=True)
+        )
+    assert [page.label for page in result.nodes[0].children] == [f"Page {number}" for number in range(page_count)]
+    for page in result.nodes[0].children:
+        assert [node.label for node in page.children] == [
+            f"Question {position}" for position in range(questions_per_page)
+        ]
+    request.node.user_properties.append(
+        (
+            "query_costs",
+            json.dumps(
+                {
+                    "pages": page_count,
+                    "questions_per_page": questions_per_page,
+                    "warm": warm,
+                    "prior_owner_lookup": len(root_queries),
+                    "provider": len(provider_queries),
+                    "hook": sum(map(len, hook_queries)),
+                    "resolver_relationship_reads": len(data_queries) - len(provider_queries),
+                    "export": len(export_queries),
+                    "resolution_categories": categories,
+                    "resolution_total": len(resolution_queries),
+                },
+                sort_keys=True,
+            ),
+        )
+    )
+
+
+def test_provider_fresh_completion_changes_destination_and_preserves_id(rf):
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    context = navigation_context(rf, actor_for(models), data.root)
+    answer = data.questions[0]
+    with registered_targets(models) as targets:
+        original = navigation.questionnaire_navigation.resolve(context)
+        original_question = original.nodes[0].children[0].children[2]
+        assert original_question.url.endswith("/update/")
+        models.QuestionAnswer.objects.filter(pk=answer.pk).update(is_answered=True, answer="A new answer")
+        with CaptureQueriesContext(connection) as queries:
+            fresh = navigation.questionnaire_navigation.resolve(context)
+        fresh_question = fresh.nodes[0].children[0].children[2]
+        assert fresh_question.url == reverse(
+            targets.question.get_router_name("detail"),
+            kwargs={"questionnaire_answer_pk": data.root.pk, "page_answer_pk": data.first.pk, "pk": answer.pk},
+        )
+    assert len(queries) == 2
+    assert fresh_question.id == original_question.id == f"question-answer:{answer.pk}"
+    assert fresh_question.metadata == {"completed": True}
+    assert fresh.nodes[0].metadata == {"answered": 4, "total": 4, "completed": True}
+    assert original.nodes[0].metadata == {"answered": 3, "total": 4, "completed": False}
+    assert original_question.metadata == {"completed": False}
+    assert original_question.url.endswith("/update/")

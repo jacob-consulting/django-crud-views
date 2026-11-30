@@ -7,6 +7,7 @@ from unittest.mock import Mock
 
 import pytest
 from django.http import HttpResponse
+from django.core.exceptions import ImproperlyConfigured
 from django.template import Context, Template
 from django.urls import reverse
 from django.utils.safestring import mark_safe
@@ -111,3 +112,133 @@ def test_declarations_preserve_values_until_resolution():
     assert node.children is provider
     assert navigation.items is provider
     provider.assert_not_called()
+
+
+def context_for_tree():
+    api = navigation_api()
+    return api.NavigationContext(request=SimpleNamespace(user=Mock(), path_info="/elsewhere/"))
+
+
+def test_provider_tree_metadata_snapshot_and_fresh_resolution():
+    api = navigation_api()
+    calls = []
+    data = {"nested": [mark_safe("<b>original</b>")], "unchanged": True}
+    hook_data = {"count": 4}
+
+    def hook(context, node):
+        calls.append(("hook", node.id))
+        return {"progress": hook_data, "caption": mark_safe("<i>hook</i>")}
+
+    leaf = api.NavNode(id="leaf", label="Leaf", url="/leaf/", metadata_hook=hook, progress=data, nullable=None)
+
+    def children(context):
+        calls.append("children")
+        yield leaf
+        calls.append("children exhausted")
+
+    def provider(context):
+        calls.append("provider")
+        yield api.NavNode(id="root", label="Root", children=children, progress=data)
+        yield api.NavNode(id="last", label="Last", url="/last/")
+        calls.append("provider exhausted")
+
+    navigation = api.Navigation(items=provider, template="crud_views/experimental/navigation/tree.html")
+    result = navigation.resolve(context_for_tree())
+    assert [node.id for node in result.nodes] == ["root", "last"]
+    root = result.nodes[0]
+    assert root.metadata == {"progress": data}
+    assert root.children[0].metadata == {"progress": {"count": 4}, "caption": "<i>hook</i>", "nullable": None}
+    assert type(root.metadata["progress"]["nested"][0]) is str
+    assert type(root.children[0].metadata["caption"]) is str
+    assert leaf.node_attrs == {"progress": data, "nullable": None}
+    expected_calls = ["provider", "children", ("hook", "leaf"), "children exhausted", "provider exhausted"]
+    assert calls == expected_calls
+    data["nested"].append("later")
+    hook_data["count"] = 8
+    exported = result.to_data()
+    exported[0]["metadata"]["progress"]["nested"].append("consumer")
+    exported[0]["children"][0]["metadata"]["progress"]["count"] = 99
+    result.render()
+    assert root.metadata["progress"]["nested"] == ["<b>original</b>"]
+    assert result.to_data()[0]["children"][0]["metadata"]["progress"] == {"count": 4}
+    assert calls == expected_calls
+    fresh = navigation.resolve(context_for_tree())
+    assert fresh.nodes[0].metadata["progress"]["nested"] == ["<b>original</b>", "later"]
+    assert fresh.nodes[0].children[0].metadata["progress"] == {"count": 8}
+    assert calls == expected_calls * 2
+
+
+@pytest.mark.parametrize("prune", [False, True])
+def test_denied_branches_and_empty_groups_only_hook_retained_nodes(prune):
+    api = navigation_api()
+    hook = Mock(return_value={"aggregate": 9})
+    child_provider = Mock(return_value=[api.NavNode(id="allowed", label="Allowed", url="/allowed/", metadata_hook=hook)])
+    nodes = [
+        api.NavNode(id="denied", label="Denied", url="/secret/", permission="secret", children=child_provider, metadata_hook=hook),
+        api.NavNode(id="leaf", label="Denied leaf", url="/hidden/", permission="secret", metadata_hook=hook),
+        api.NavNode(id="empty", label="Empty", metadata_hook=hook),
+        api.NavNode(id="empty-parent", label="Empty parent", children=[api.NavNode(id="empty-child", label="Empty")], metadata_hook=hook),
+    ]
+    context = context_for_tree()
+    context.request.user.has_perm.return_value = False
+    result = api.Navigation(items=nodes, hide_denied_branches=prune).resolve(context)
+    if prune:
+        assert result.nodes == []
+        child_provider.assert_not_called()
+        hook.assert_not_called()
+    else:
+        assert [node.id for node in result.nodes] == ["denied"]
+        assert result.nodes[0].url is None
+        assert result.nodes[0].metadata == {"aggregate": 9}
+        assert [call.args[1].id for call in hook.call_args_list] == ["allowed", "denied"]
+        exported = json.dumps(result.to_data())
+        assert "/allowed/" in exported
+        assert "/secret/" not in exported and "/hidden/" not in exported
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf"), {1: "bad"}, (1, 2), {1, 2}, object(), lambda: None, Publisher(name="unsaved"), Publisher.objects.all()])
+def test_metadata_rejects_non_json_values_without_evaluation(value):
+    api = navigation_api()
+    node = api.NavNode(id="invalid", label="Invalid", url="/ok/", value=value)
+    with pytest.raises(ImproperlyConfigured, match="metadata"):
+        api.Navigation(items=[node]).resolve(context_for_tree())
+
+
+@pytest.mark.parametrize("hook_result", [None, [], "bad"])
+def test_metadata_hook_requires_mapping(hook_result):
+    api = navigation_api()
+    node = api.NavNode(id="invalid", label="Invalid", url="/ok/", metadata_hook=lambda context, node: hook_result)
+    with pytest.raises(ImproperlyConfigured, match="mapping"):
+        api.Navigation(items=[node]).resolve(context_for_tree())
+
+
+def test_metadata_cycles_fail_but_shared_containers_are_snapshotted():
+    api = navigation_api()
+    shared = [None, True, 3, 1.5, "text", {"key": []}]
+    node = api.NavNode(id="shared", label="Shared", url="/ok/", a=shared, b=shared)
+    result = api.Navigation(items=[node]).resolve(context_for_tree())
+    assert result.nodes[0].metadata == {"a": shared, "b": shared}
+    result.nodes[0].metadata["a"].append("new")
+    assert result.nodes[0].metadata["b"] == shared
+    shared.append(shared)
+    with pytest.raises(ImproperlyConfigured, match="cycl.*metadata|metadata.*cycl"):
+        api.Navigation(items=[node]).resolve(context_for_tree())
+
+
+@pytest.mark.parametrize("cycle", [False, True])
+def test_evaluated_tree_rejects_repeated_ids_and_cycles(cycle):
+    api = navigation_api()
+    parent = api.NavNode(id="parent", label="Parent")
+    parent.children = [parent if cycle else api.NavNode(id="parent", label="Duplicate", url="/ok/")]
+    with pytest.raises(ImproperlyConfigured, match="duplicate|cycl"):
+        api.Navigation(items=[parent]).resolve(context_for_tree())
+
+
+def test_pruned_branch_does_not_evaluate_children_or_metadata():
+    api = navigation_api()
+    forbidden = Mock(side_effect=AssertionError("Pruned work executed"))
+    context = context_for_tree()
+    context.request.user.has_perm.return_value = False
+    node = api.NavNode(id="denied", label="Denied", url="/secret/", permission="secret", children=forbidden, metadata_hook=forbidden, invalid=object())
+    assert api.Navigation(items=[node], hide_denied_branches=True).resolve(context).nodes == []
+    forbidden.assert_not_called()

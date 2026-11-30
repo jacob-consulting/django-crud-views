@@ -1,24 +1,24 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 7
-current_phase_name: Theme-surface stability policy
+current_phase: "06.55"
+current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
 current_plan: Not started
 status: planning
-stopped_at: Phase 06.54 complete, ready to plan Phase 7
-last_updated: "2026-11-29T21:52:29.941Z"
-last_activity: 2026-11-29
-last_activity_desc: "Phase 06.54 shipped as PR #422"
-state_head: 879f87e6e70dc7eb715e247033e35f5f9df258de
+stopped_at: Phase 06.55 context gathered; ready for planning
+last_updated: "2026-11-30T09:26:48.295Z"
+last_activity: 2026-11-30
+last_activity_desc: Phase 06.55 context gathered; five navigation decisions captured
+state_head: c6e38c263bd57648d7c9f61953759d9e3473ddf8
 progress:
-  total_phases: 61
+  total_phases: 62
   completed_phases: 60
   total_plans: 324
   completed_plans: 324
 milestone_name: milestone
 ---
 
-Total Phases: 61
+Total Phases: 62
 Completed Phases: 60
 
 # Project State
@@ -28,17 +28,17 @@ Completed Phases: 60
 See: .planning/PROJECT.md (updated 2026-11-29)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 7 — Theme-surface stability policy (after Phase 06.54 shipping)
+**Current focus:** Phase 06.55 — Experimental navigation (#423), before Phase 7 stability classification
 
 ## Current Position
 
-Phase: 7 — Theme-surface stability policy
+Phase: 06.55 — Add experimental navigation with dynamic menus and entity trees - stage 5 (#423)
 Current Plan: Not started
 Total Plans in Phase: 0 (not planned)
 Status: Ready to plan
-Last activity: 2026-11-29 -- Phase 06.54 shipped as PR #422
+Last activity: 2026-11-30 -- Phase 06.55 context gathered; five navigation decisions captured
 
-Next: Ship completed Phase 06.54 as authorized, refresh codebase maps, then plan Phase 7. Phase 06.54 is verified 20/20 with a clean deep review; no new phase is started automatically.
+Next: $gsd-plan-phase 06.55 — use the issue handover and approved CONTEXT.md decisions; coordinate experimental classification with Phase 7.
 
 ### Phase 06.54 completion — 2026-11-29
 
@@ -2797,6 +2797,7 @@ None yet.
 - Phase 06.52 inserted after Phase 06.51: Publish check_link_access as the documented way to decide a link - stage 3c (#414); approved D-53/D-54, baseline 1d538046 after merged PR #415. Before Phase 7 and the 1.0 freeze; PR target feature/link-access-check-design. (URGENT)
 - Phase 06.53 inserted after Phase 06.52: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418); settled issue handover, reviewed baseline 8abd1e8b, PR target feature/link-access-check-design. Land before the feature branch merges to main and before Phase 7. (URGENT)
 - Phase 06.54 inserted after Phase 06.53: Make generated breadcrumb links respect target access - stage 4 (#419); settled issue handover, denied title-only items and guard ancestor reuse. Start implementation on main after stages 1–3 and #418 land; complete before Phase 7. (URGENT)
+- Phase 06.55 inserted after Phase 06.54: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423); NAV-D01–NAV-D24 and all 12 acceptance criteria preserved. Follow shipped stages 1–4; deliver shared resolver then declarations/providers/renderers together, with example main-menu adoption and explicit experimental classification before Phase 7. (URGENT)
 
 ## Deferred Items
 
@@ -2806,6 +2807,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-29T21:50:51Z
-Stopped at: Phase 06.54 complete; shipping authorized, then Phase 7 ready to plan
-Resume file: None
+Last session: 2026-11-30T09:26:32.946Z
+Stopped at: Phase 06.55 context gathered; ready for planning
+Resume file: .planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-CONTEXT.md

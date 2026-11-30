@@ -524,3 +524,25 @@ def test_template_explicit_root_global_lookup_and_saved_result_reuse(registry):
     assert provider_calls[0].root == "Explicit caption" and provider_calls[0].view is None
     assert context["tree"].to_data()[0]["id"] == "root"
     assert len(provider_calls) == 1
+
+
+def test_attachment_direct_declaration_ignores_global_override_and_custom_context_is_used(registry):
+    request = SimpleNamespace(user=Mock(), path_info="/")
+
+    class View(api.CrudViewNavigationMixin):
+        cv_navigations = {
+            "main": api.Navigation(items=lambda context: [api.NavNode(id="local", label=context.root, url="/local/")])
+        }
+
+        def cv_get_navigation_context(self, name):
+            context = super().cv_get_navigation_context(name)
+            context.root = "Application context"
+            return context
+
+    view = View()
+    view.request = request
+    forbidden = Mock(side_effect=AssertionError("direct declaration replaced by a project name"))
+    with override_settings(CRUD_VIEWS_NAVS={"main": api.Navigation(items=forbidden)}):
+        result = view.cv_resolve_navigation("main")
+    assert [(node.id, node.label, node.url) for node in result.nodes] == [("local", "Application context", "/local/")]
+    forbidden.assert_not_called()

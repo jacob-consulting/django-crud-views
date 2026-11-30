@@ -99,7 +99,9 @@ def node_for(vs, obj=None, known=(), *, key=None, id="entity", **kwargs):
 def view_context(vs, obj=None, known=(), *, key="detail", resolver="present", path=None):
     target = vs.get_view_class(key)
     kwargs = {
-        edge.get_pk_name(): ancestor.pk for (edge, _), ancestor in zip(vs_chain(vs), known) if ancestor is not None
+        edge.get_pk_name(): ancestor.pk
+        for (edge, _), ancestor in zip(vs_chain(vs), known, strict=False)
+        if ancestor is not None
     }
     if target.cv_object:
         kwargs[vs.pk_name] = obj.pk
@@ -350,3 +352,41 @@ def test_denied_update_preserves_allowed_descendant_without_detail_fallback(worl
     assert reverse(world.owner.get_router_name("detail"), kwargs={"pk": world.publisher.pk}) not in str(
         result.to_data()
     )
+
+
+def test_missing_supplied_higher_scope_never_becomes_a_wildcard(world):
+    ctx = view_context(world.note, world.note_obj, (world.book_obj, world.publisher), key="review")
+    nodes = [
+        node_for(world.note, world.note_obj, (world.book_obj, None), url_kwargs={"book_parent_pk": world.publisher.pk}),
+        node_for(world.note, known=(world.book_obj,), id="section", url_kwargs={"book_parent_pk": world.publisher.pk}),
+    ]
+    with CaptureQueriesContext(connection) as queries:
+        tree = resolved(nodes, ctx)
+    assert [flags(node) for node in tree] == [(False, False, False), (False, False, False)]
+    assert len(queries) == 0
+
+
+def test_unknown_current_ancestors_are_not_inferred_from_objects_or_root(world):
+    ctx = view_context(world.book, world.book_obj, (world.publisher,), key="review")
+    del ctx.view._cv_ancestor_state
+    ctx.root = world.publisher
+    ctx.known_ancestors = (world.publisher,)
+    with CaptureQueriesContext(connection) as queries:
+        tree = resolved(
+            [
+                node_for(world.book, world.book_obj, (world.publisher,)),
+                node_for(world.book, known=(world.publisher,), id="section"),
+            ],
+            ctx,
+        )
+    assert [flags(node) for node in tree] == [(False, False, False), (False, False, False)]
+    assert len(queries) == 0
+
+
+def test_unsaved_source_and_resource_without_pk_do_not_match(world):
+    ctx = view_context(world.owner, world.publisher)
+    source = Publisher(pk=world.publisher.pk)
+    assert not resolved([node_for(world.owner, source)], ctx)[0].active
+    ctx = view_context(world.resource, Row(pk="same"), (world.car_obj, world.publisher))
+    ctx.view.object = Row(pk=None)
+    assert not resolved([node_for(world.resource, Row(pk="same"), (world.car_obj, world.publisher))], ctx)[0].active

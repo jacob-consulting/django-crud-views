@@ -278,3 +278,15 @@ def test_pruned_branch_does_not_evaluate_children_or_metadata():
     )
     assert api.Navigation(items=[node], hide_denied_branches=True).resolve(context).nodes == []
     forbidden.assert_not_called()
+
+
+def test_duplicate_id_on_removed_node_still_fails_for_full_evaluated_tree():
+    api = navigation_api()
+    context = context_for_tree()
+    context.request.user.has_perm.return_value = False
+    nodes = [
+        api.NavNode(id="repeat", label="Denied", url="/denied/", permission="secret"),
+        api.NavNode(id="repeat", label="Allowed", url="/allowed/"),
+    ]
+    with pytest.raises(ImproperlyConfigured, match="duplicate"):
+        api.Navigation(items=nodes).resolve(context)

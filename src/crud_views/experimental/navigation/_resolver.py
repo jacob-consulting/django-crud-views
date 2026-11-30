@@ -11,7 +11,8 @@ from django.utils.translation import gettext
 from crud_views.lib import link_access
 
 from . import NavNode, ResolvedNavigation, ResolvedNode
-from ._routes import crud_destination, crud_url, destination_kind, ordinary_url
+from ._identity import crud_activity, current_location
+from ._routes import crud_destination, crud_url, destination_kind, named_route_matches, ordinary_url
 
 
 def _plain(value):
@@ -70,6 +71,7 @@ def _metadata(node, context, where):
 def resolve_navigation(navigation, context, *, name):
     seen = set()
     stack = set()
+    location = current_location(context)
 
     def build(items, parent="items"):
         result = []
@@ -86,6 +88,8 @@ def resolve_navigation(navigation, context, *, name):
                 kind = destination_kind(node)
                 vs, target = crud_destination(node) if kind == "crud" else (None, None)
                 active = False
+                section = False
+                current_page = False
                 url = None
                 if kind == "crud":
                     allowed = bool(
@@ -95,8 +99,11 @@ def resolve_navigation(navigation, context, *, name):
                     )
                     if allowed:
                         url = crud_url(node, vs, target)
+                        active, section = crud_activity(node, vs, target, location)
+                        current_page = named_route_matches(url, context.request)
                 elif kind in {"named", "literal"}:
                     url, active = ordinary_url(node, context.request, kind)
+                    current_page = active
                     allowed = url is not None
                 else:
                     allowed = True
@@ -137,7 +144,9 @@ def resolve_navigation(navigation, context, *, name):
                     icon=_plain(icon) if icon is not None else None,
                     url=url,
                     active=active,
-                    current_page=active,
+                    active_ancestor=section
+                    or any(child.active or child.active_ancestor or child.current_page for child in children),
+                    current_page=current_page,
                     metadata=_metadata(node, context, where),
                     children=children,
                 )

@@ -1,0 +1,31 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_actions_exact_routes_and_owner_context[detail-owner] ___________
+
+client = <django.test.client.Client object at 0x770e539c83b0>, kind = 'owner'
+key = 'detail'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+>       views = page_views()
+                ^^^^^^^^^^^^
+
+navigation_demo/tests.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def page_views():
+        try:
+            views = importlib.import_module("navigation_demo.views")
+        except ModuleNotFoundError as exc:
+            if exc.name != "navigation_demo.views":
+                raise
+            views = None
+>       assert views is not None, "Prepared answers must have real registered request views"
+E       AssertionError: Prepared answers must have real registered request views
+E       assert None is not None
+
+navigation_demo/tests.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[detail-owner]
+1 failed in 0.84s

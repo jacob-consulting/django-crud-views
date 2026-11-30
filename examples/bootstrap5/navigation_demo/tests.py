@@ -15,7 +15,8 @@ from django.contrib.contenttypes.models import ContentType
 from django.db import connection
 from django.test import override_settings
 from django.test.utils import CaptureQueriesContext
-from django.urls import clear_url_caches, reverse
+from django.urls import clear_url_caches, resolve, reverse
+from lxml import html
 from project.seeding import grant_model_perms
 
 from crud_views.experimental.navigation import NavigationContext
@@ -25,6 +26,184 @@ from crud_views.lib.views import DetailViewPermissionRequired, UpdateViewPermiss
 from crud_views.lib.viewset import _REGISTRY, _REGISTRY_LOCK, ParentViewSet, ViewSet
 
 pytestmark = pytest.mark.django_db
+
+
+def page_views():
+    try:
+        views = importlib.import_module("navigation_demo.views")
+    except ModuleNotFoundError as exc:
+        if exc.name != "navigation_demo.views":
+            raise
+        views = None
+    assert views is not None, "Prepared answers must have real registered request views"
+    return views
+
+
+def page_target(views, data, kind):
+    if kind == "owner":
+        return views.cv_questionnaire_answer, data.root, {"pk": data.root.pk}
+    kwargs = {"questionnaire_answer_pk": data.root.pk, "pk": data.first.pk}
+    if kind == "page":
+        return views.cv_page_answer, data.first, kwargs
+    kwargs.update(page_answer_pk=data.first.pk, pk=data.questions[0].pk)
+    return views.cv_question_answer, data.questions[0], kwargs
+
+
+def walk_nodes(nodes):
+    for node in nodes:
+        yield node
+        yield from walk_nodes(node.children)
+
+
+def assert_owner_context(response, data):
+    view = response.context["view"]
+    context = view.cv_get_navigation_context("questionnaire")
+    assert context.root == data.root
+    assert context.known_ancestors == ()
+    if view.cv_viewset.name == "questionnaire_answer":
+        assert context.root is view.object
+    else:
+        from crud_views.lib.ancestors import _resolved_ancestor
+
+        assert context.root is _resolved_ancestor(view, "questionnaire_answer")
+        if view.cv_viewset.name == "question_answer":
+            assert _resolved_ancestor(view, "page_answer") == data.first
+    return view
+
+
+def cancel_href(response):
+    links = html.fromstring(response.content).xpath('//form//a[@name="reset"]/@href')
+    assert len(links) == 1, "The actual crispy form must render one native Cancel link"
+    return links[0]
+
+
+@pytest.mark.parametrize("kind", ["owner", "page", "question"])
+@pytest.mark.parametrize("key", ["detail", "update", "review"])
+def test_actions_exact_routes_and_owner_context(client, kind, key):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    viewset, obj, kwargs = page_target(views, data, kind)
+    urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+    assert len(set(urls.values())) == 3
+    assert urls["review"].endswith("/review/")
+    match = resolve(urls[key])
+    assert match.func.view_class is viewset.get_view_class(key)
+    assert match.kwargs == kwargs
+    response = client.get(urls[key])
+    assert response.status_code == 200
+    view = assert_owner_context(response, data)
+    assert type(view) is viewset.get_view_class(key)
+    assert view.cv_key == key
+    assert response.context["object"] == obj
+    result = view.cv_resolve_navigation("questionnaire")
+    selected = [node for node in walk_nodes(result.nodes) if node.active]
+    assert [node.id for node in selected] == [f"{viewset.name.replace('_', '-')}:{obj.pk}"]
+    assert selected[0].current_page is (key == ("update" if kind == "question" else "detail"))
+    assert [node.id for node in walk_nodes(result.nodes) if node.active_ancestor] == (
+        []
+        if kind == "owner"
+        else [f"questionnaire-answer:{data.root.pk}"] + ([f"page-answer:{data.first.pk}"] if kind == "question" else [])
+    )
+    assert not viewset.is_view_registered("delete")
+    if kind != "owner":
+        assert not viewset.is_view_registered("list")
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+def test_update_bare_get_cancel_and_scalar_post(client, kind):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    viewset, obj, kwargs = page_target(views, data, kind)
+    update = reverse(viewset.get_router_name("update"), kwargs=kwargs)
+    detail = reverse(viewset.get_router_name("detail"), kwargs=kwargs)
+    assert "?" not in update
+    response = client.get(update)
+    assert response.status_code == 200
+    assert_owner_context(response, data)
+    assert cancel_href(response) == detail
+    fields = set(response.context["form"].fields)
+    assert fields == ({"answer", "is_answered"} if kind == "question" else set())
+    before = (
+        data.first.questionnaire_answer_id,
+        data.first.page_id,
+        data.questions[0].page_answer_id,
+        data.questions[0].question_id,
+    )
+    response = client.post(
+        update,
+        {
+            "answer": "Saved answer",
+            "is_answered": "on",
+            "page": 999999,
+            "questionnaire_answer": data.other.pk,
+            "page_answer": data.later.pk,
+            "question": data.questions[1].question_id,
+        },
+    )
+    assert response.status_code == 302
+    assert response["Location"] == detail
+    response = client.get(response["Location"])
+    assert response.status_code == 200
+    assert response.context["object"] == obj
+    view = assert_owner_context(response, data)
+    data.first.refresh_from_db()
+    data.questions[0].refresh_from_db()
+    assert before == (
+        data.first.questionnaire_answer_id,
+        data.first.page_id,
+        data.questions[0].page_answer_id,
+        data.questions[0].question_id,
+    )
+    if kind == "question":
+        assert data.questions[0].answer == "Saved answer"
+        assert data.questions[0].is_answered is True
+        node = next(
+            node
+            for node in walk_nodes(view.cv_resolve_navigation("questionnaire").nodes)
+            if node.id == f"question-answer:{obj.pk}"
+        )
+        assert node.url == detail
+
+
+@pytest.mark.parametrize("kind", ["owner", "page", "question"])
+@pytest.mark.parametrize("key", ["detail", "update", "review"])
+def test_request_gate_authentication_denied_and_missing(client, kind, key):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    viewset, _, kwargs = page_target(views, data, kind)
+    url = reverse(viewset.get_router_name(key), kwargs=kwargs)
+    response = client.get(url)
+    assert response.status_code == 302 and response["Location"].startswith("/login/")
+    client.force_login(get_user_model().objects.create_user(username="no-grants"))
+    assert client.get(url).status_code == 403
+    client.force_login(actor_for(models))
+    assert client.get(reverse(viewset.get_router_name(key), kwargs={**kwargs, "pk": 999999})).status_code == 404
+    if kind != "owner":
+        wrong = reverse(viewset.get_router_name(key), kwargs={**kwargs, "questionnaire_answer_pk": data.other.pk})
+        assert client.get(wrong).status_code == 404
+        if key == "update":
+            assert client.post(wrong, {"answer": "Forbidden", "is_answered": "on"}).status_code == 404
+    if kind == "question":
+        wrong = reverse(viewset.get_router_name(key), kwargs={**kwargs, "page_answer_pk": data.later.pk})
+        assert client.get(wrong).status_code == 404
+
+
+def test_request_gate_read_only_update_does_not_write(client):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",)))
+    viewset, answer, kwargs = page_target(views, data, "question")
+    update = reverse(viewset.get_router_name("update"), kwargs=kwargs)
+    assert client.get(update).status_code == 403
+    assert client.post(update, {"answer": "Forbidden", "is_answered": "on"}).status_code == 403
+    answer.refresh_from_db()
+    assert answer.answer == "" and answer.is_answered is False
 
 
 def demo_modules():

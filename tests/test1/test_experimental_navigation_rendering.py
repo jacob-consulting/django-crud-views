@@ -12,9 +12,9 @@ from django.test import RequestFactory, override_settings
 from django.utils.safestring import mark_safe
 from lxml import html
 
-from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode
 from crud_views.apps import CrudViewsConfig
 from crud_views.checks import check_button_classes
+from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode
 from crud_views.lib import button_classes as bc
 from tests.test1.test_experimental_navigation_identity import node_for, view_context, world  # noqa: F401
 

@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 10
+current_plan: 11
 status: executing
-stopped_at: Completed 06.55-08-PLAN.md
-last_updated: "2026-11-30T19:28:55.644Z"
+stopped_at: Completed 06.55-14-PLAN.md
+last_updated: "2026-11-30T19:39:37.140Z"
 last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 plan 08 complete; guarded prepared-answer pages and saved HTML/JSON reuse verified
-state_head: 3cc433eb7e2580c3637cca6ed3b1ae5d6fd06ade
+last_activity_desc: Phase 06.55 plan 14 complete; exact developer reads and observable count-only example logging verified
+state_head: 50b6ff1871adc00cdf28c4b1e65b7b16400e054e
 progress:
   total_phases: 62
   completed_phases: 60
   total_plans: 339
-  completed_plans: 333
+  completed_plans: 334
 milestone_name: milestone
 ---
 
@@ -33,12 +33,20 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 ## Current Position
 
 Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — EXECUTING
-Current Plan: 10
+Current Plan: 11
 Total Plans in Phase: 15
 Status: Ready to execute
-Last activity: 2026-11-30 — Phase 06.55 plan 08 complete; guarded prepared-answer pages and saved HTML/JSON reuse verified
+Last activity: 2026-11-30 — Phase 06.55 plan 14 complete; exact developer reads and observable count-only example logging verified
 
-Next: $gsd-execute-phase 06.55 — Wave 6 plan 14, then Wave 7 plan 09; plans 01–08 and 13 are complete and 6 plans remain. Current Plan 10 is the execution counter, not the next plan filename.
+Next: $gsd-execute-phase 06.55 — Wave 7 plan 09; plans 01–08, 13 and 14 are complete and 5 plans remain. Current Plan 11 is the execution counter, not the next plan filename.
+
+### Phase 06.55 plan 14 — 2026-11-30
+
+- The shared developer allowlist adds exactly five navigation view permissions. Full-set assertions, repeated shared setup/feature seeding and 45 new write-conflict subcases preserve existing credentials, groups, object grants and rollback coverage. Feature seeds still grant no developer permissions.
+- The example owns one INFO navigation_console handler with propagation disabled and existing loggers retained. Real static-node build/render/export reaches its actual stream; absent/None and all explicit modes under both DEBUG values, count-only JSON, no duplicate propagation and stream restoration pass. Library diagnostics and stable source remain unchanged.
+- Final exact commands pass **15 plus 78 subtests in 9.01s** and **15 in 1.23s**. Affected examples pass **152 plus 156 subtests in 17.05s**; library diagnostics pass **73 in 3.90s**, six workers. Django, scoped Ruff/format and diff checks pass. Five existing Campaign warnings remain documented.
+- Task commits `79e52e7e`, `001e132c`, `13259c26`, `33eb0832`; affected evidence `d5b5d7c1`; immediate SUMMARY `50b6ff18` precedes tracking. Both RED reports passed machine and semantic validation; a supported single-target JUnit rerun resolved the subtest report mismatch. Pytest handler capture is excluded by configured application handler names.
+- ROADMAP accepted **10/15 In Progress** before STATE advanced once to execution counter11. Wave6 is complete; plan09 is next. One metric and three decisions retained; totals **60/62 phases**, **334/339 authored plans**. Unscoped percentage remains unchanged; only the SDK state.json updated_at delta is restored after comparison, preserving user dirt byte-for-byte. No phase completion or shipping action occurred.
 
 ### Phase 06.55 plan 08 — 2026-11-30
 
@@ -2351,6 +2359,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.55 P06 | 11min | 2 tasks | 8 files |
 | Phase 06.55 P13 | 7min | 2 tasks | 6 files |
 | Phase 06.55 P08 | 12min | 3 tasks | 10 files |
+| Phase 06.55 P14 | 5min | 2 tasks | 4 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2809,6 +2818,9 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Keep page relationships immutable: PageAnswer has no scalar edit fields, so its explicit form fields are empty; child Cancel and save destinations are detail.
 - [Phase 06.55]: Supply source page_count from already-loaded provider rows so denied empty pages cannot trigger false no-pages copy, without additional SQL.
 - [Phase 06.55]: Resolve once in the existing cv_navbar insertion block; reuse that result for HTML and json_script, with app-relative source files and external textContent consumption.
+- [Phase 06.55]: Keep all five navigation model reads in the shared explicit developer allowlist; feature seeds never grant developer permissions.
+- [Phase 06.55]: Configure one application-owned navigation_console StreamHandler at INFO with propagation disabled and existing loggers retained.
+- [Phase 06.55]: Observe named application handlers directly and restore their streams in finally; exclude pytest capture handlers.
 
 ### Pending Todos
 
@@ -2920,6 +2932,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T19:28:31.939Z
-Stopped at: Completed 06.55-08-PLAN.md
+Last session: 2026-11-30T19:39:27.716Z
+Stopped at: Completed 06.55-14-PLAN.md
 Resume file: None

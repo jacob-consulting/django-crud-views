@@ -2608,7 +2608,7 @@ Plans:
 **Diagnostics and compatibility:** Measure attributable provider, resolution and render/export queries per navigation, excluding prior work. Diagnostics default to log under DEBUG and off otherwise, with explicit off/log/comment/both modes and counts rather than SQL. Inventory every experimental Python/settings/tag/template/context/class-key surface, including guard-test classification. Minor releases may change experimental APIs with changelog/migration guidance; patches preserve compatibility. Existing stable APIs and non-opt-in golden output remain intact.
 **Acceptance:** Preserve all 12 issue criteria, especially cross-action entity identity without equal-PK scope collisions, unused-declaration zero work, actual main-menu adoption alongside the scoped tree, measured provider versus permission/hook costs, Guardian/state ordering, both denied-branch modes, metadata precedence and explicit result reuse, namespaced/nested URLs and missing-coordinate errors, accessible renderers and override precedence, all diagnostics modes and disabled-path cost, experimental stability classification, and focused/full multicore/frontend/docs/lint verification.
 **Out of scope:** Lazy child loading, AJAX endpoints or bundled JS tree, automatic tree/decision/cross-request caches, relation traversal or model-to-ViewSet inference, questionnaire business engine, badge schema, per-node action collections, built-in groups/non_empty options, request-gate changes and migration of stable package renderers. Exact API spellings and plan decomposition remain delegated planning details; keep the usage draft synchronized.
-**Plans:** 9/15 plans executed / 35 tasks in 10 waves; converged after 8 external review cycles with zero unresolved HIGH or actionable non-HIGH concerns and zero open plan-revision conflicts. Internal plan verification passed; plans 01–08 and 13 are complete. Wave 6 plan 14 is next, followed by Wave 7 plan 09.
+**Plans:** 10/15 plans executed / 35 tasks in 10 waves; converged after 8 external review cycles with zero unresolved HIGH or actionable non-HIGH concerns and zero open plan-revision conflicts. Internal plan verification passed; plans 01–08, 13 and 14 are complete. Wave 6 is complete; Wave 7 plan 09 is next.
 
 Plans:
 **Wave 1**
@@ -2629,11 +2629,11 @@ Plans:
 - [x] 06.55-06-PLAN.md — Measure named navigation work by build, render and export without SQL logging or hidden rebuilds
 - [x] 06.55-13-PLAN.md — Integrate experimental renderers with the existing theme guards and canonical references
 
-**Wave 6** *(in progress)*
+**Wave 6** *(complete)*
 - [x] 06.55-08-PLAN.md — Make the prepared-answer navigation reachable on real owner and descendant pages
-- [ ] 06.55-14-PLAN.md — Complete example developer permissions and observable count logging before main adoption
+- [x] 06.55-14-PLAN.md — Complete example developer permissions and observable count logging before main adoption
 
-**Wave 7** *(blocked on Wave 6 completion)*
+**Wave 7** *(ready)*
 - [ ] 06.55-09-PLAN.md — Migrate the actual example feature menu to named main and enroll the questionnaire demo
 
 **Wave 8** *(blocked on Wave 7 completion)*

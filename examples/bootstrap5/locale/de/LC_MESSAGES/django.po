@@ -23,6 +23,8 @@ msgstr ""
 #: disabled_actions/models.py:6 formsets/models.py:7
 #: formsets_conditional/models.py:26 guardian_demo/models.py:7
 #: library/models.py:26
+#: navigation_demo/models.py:8
+#: navigation_demo/models.py:35
 msgid "title"
 msgstr "Titel"
 
@@ -656,6 +658,7 @@ msgid "questionnaires"
 msgstr "Fragebögen"
 
 #: formsets/models.py:25 formsets/models.py:33
+#: navigation_demo/models.py:71
 msgid "question"
 msgstr "Frage"
 
@@ -664,6 +667,7 @@ msgid "questions"
 msgstr "Fragen"
 
 #: formsets/models.py:34
+#: navigation_demo/models.py:22
 msgid "label"
 msgstr "Bezeichnung"
 
@@ -1527,6 +1531,7 @@ msgid "Draft"
 msgstr "Entwurf"
 
 #: workflow/models.py:11
+#: navigation_demo/templates/navigation_demo/node_content.html:2
 msgid "Completed"
 msgstr "Abgeschlossen"
 
@@ -1718,3 +1723,121 @@ msgid "Owner assigned to %(count)s document."
 msgid_plural "Owner assigned to %(count)s documents."
 msgstr[0] "Eigentümer %(count)s Dokument zugewiesen."
 msgstr[1] "Eigentümer %(count)s Dokumenten zugewiesen."
+
+#: project/navigation.py:25
+msgid "Main navigation"
+msgstr "Hauptnavigation"
+
+#: navigation_demo/models.py:9 navigation_demo/models.py:23
+msgid "position"
+msgstr "Position"
+
+#: navigation_demo/models.py:21 navigation_demo/models.py:53
+msgid "page"
+msgstr "Seite"
+
+#: navigation_demo/models.py:73
+msgid "answer"
+msgstr "Antwort"
+
+#: navigation_demo/models.py:72
+msgid "answered"
+msgstr "beantwortet"
+
+#: navigation_demo/models.py:13
+msgid "page definition"
+msgstr "Seitendefinition"
+
+#: navigation_demo/models.py:14
+msgid "page definitions"
+msgstr "Seitendefinitionen"
+
+#: navigation_demo/models.py:27
+msgid "question definition"
+msgstr "Fragendefinition"
+
+#: navigation_demo/models.py:28
+msgid "question definitions"
+msgstr "Fragendefinitionen"
+
+#: navigation_demo/models.py:39 navigation_demo/models.py:51
+msgid "questionnaire answer"
+msgstr "Fragebogenantwort"
+
+#: navigation_demo/models.py:40
+msgid "questionnaire answers"
+msgstr "Fragebogenantworten"
+
+#: navigation_demo/models.py:57 navigation_demo/models.py:69
+msgid "page answer"
+msgstr "Seitenantwort"
+
+#: navigation_demo/models.py:58
+msgid "page answers"
+msgstr "Seitenantworten"
+
+#: navigation_demo/models.py:77
+msgid "question answer"
+msgstr "Fragenantwort"
+
+#: navigation_demo/models.py:78
+msgid "question answers"
+msgstr "Fragenantworten"
+
+#: navigation_demo/views.py:71
+msgid "Questionnaire answer"
+msgstr "Fragebogenantwort"
+
+#: navigation_demo/views.py:91
+msgid "Page answer"
+msgstr "Seitenantwort"
+
+#: navigation_demo/views.py:114
+msgid "Question answer"
+msgstr "Fragenantwort"
+
+#: navigation_demo/views.py:85 navigation_demo/views.py:86
+#: navigation_demo/views.py:107 navigation_demo/views.py:108
+#: navigation_demo/views.py:131 navigation_demo/views.py:132
+msgid "Review"
+msgstr "Prüfen"
+
+#: navigation_demo/templates/navigation_demo/node_content.html:2
+msgid "In progress"
+msgstr "In Bearbeitung"
+
+#: navigation_demo/templates/navigation_demo/node_content.html:3
+#, python-format
+msgid "%(answered)s of %(total)s answered"
+msgstr "%(answered)s von %(total)s beantwortet"
+
+#: navigation_demo/templates/navigation_demo/crud_base.html:9
+msgid "Exported navigation nodes:"
+msgstr "Exportierte Navigationseinträge:"
+
+#: navigation_demo/templates/navigation_demo/crud_base.html:12
+msgid "This questionnaire has no pages yet."
+msgstr "Dieser Fragebogen hat noch keine Seiten."
+
+#: navigation_demo/templates/navigation_demo/crud_base.html:14
+#: navigation_demo/templates/navigation_demo/answer_list.html:2
+msgid ""
+"Experimental navigation. APIs may change in minor releases; patch releases "
+"preserve compatibility."
+msgstr ""
+"Experimentelle Navigation. APIs können sich in Minor-Releases ändern; Patch-"
+"Releases bleiben kompatibel."
+
+#: navigation_demo/templates/navigation_demo/answer_list.html:8
+msgid "Explore experimental navigation"
+msgstr "Experimentelle Navigation erkunden"
+
+#: navigation_demo/templates/navigation_demo/answer_list.html:13
+msgid ""
+"No questionnaire answers are available. Return to the examples home page."
+msgstr ""
+"Keine Fragebogenantworten vorhanden. Zurück zur Startseite der Beispiele."
+
+#: navigation_demo/templates/navigation_demo/answer_list.html:14
+msgid "Examples home"
+msgstr "Startseite der Beispiele"

@@ -2,7 +2,6 @@
 {% load static i18n crud_views_experimental_navigation %}
 
 {% block cv_navbar %}
-    <link rel="stylesheet" href="{% static 'crud_views/experimental/navigation/navigation.css' %}">
     {% resolve_navigation 'questionnaire' as tree %}
     {% render_navigation tree %}
     {{ tree.to_data|json_script:"navigation-demo-questionnaire-data" }}

@@ -648,7 +648,7 @@ class SourceAndNavigationTests(TestCase):
         self.assertNotContains(page, "queryset_conditional/inlines.py")
 
     def test_all_pages_show_only_relevant_source_and_active_navigation(self):
-        from project.tests import ACTIVE_NAV_GROUP, ACTIVE_NAV_ITEM, navbar_html
+        from project.tests import active_nav_groups, active_nav_items, navbar_html
 
         category = ServiceCategory.objects.create(code="general")
         service = Service.objects.create(name="General", category=category)
@@ -687,8 +687,8 @@ class SourceAndNavigationTests(TestCase):
                     for unrelated in ("Conference", "Questionnaire", "Customer", "formsets_conditional"):
                         self.assertNotIn(unrelated, sources)
                     nav = navbar_html(page)
-                    self.assertEqual(ACTIVE_NAV_GROUP.findall(nav), ["forms"])
-                    self.assertEqual(ACTIVE_NAV_ITEM.findall(nav), [reverse(f"{variant}-list")])
+                    self.assertEqual(active_nav_groups(nav), ["forms"])
+                    self.assertEqual(active_nav_items(nav), [reverse(f"{variant}-list")])
                     for name in ("service_request", "service_batch", "service_batch_compact"):
                         self.assertIn(reverse(f"{name}-list"), nav)
 

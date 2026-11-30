@@ -360,8 +360,8 @@ class CompactFormsetsCatalogTest(TestCase):
             page = self.client.get(url)
             self.assertContains(page, escape(feature.about))
             self.assertContains(page, escape(feature.look_at))
-            self.assertEqual(ACTIVE_NAV_GROUP.findall(navbar_html(page)), ["forms"])
-            self.assertEqual(ACTIVE_NAV_ITEM.findall(navbar_html(page)), [reverse("checklist-list")])
+            self.assertEqual(active_nav_groups(navbar_html(page)), ["forms"])
+            self.assertEqual(active_nav_items(navbar_html(page)), [reverse("checklist-list")])
             document = html.fromstring(page.content)
             models_code = document.cssselect("#snippet-formsets-models-py")[0].text_content()
             views_code = document.cssselect("#snippet-formsets-views-py")[0].text_content()
@@ -400,8 +400,8 @@ class CompactFormsetsCatalogTest(TestCase):
             self.assertContains(page, escape(feature.look_at))
             self.assertContains(page, "#compact-layout")
             nav = navbar_html(page)
-            self.assertEqual(ACTIVE_NAV_GROUP.findall(nav), ["forms"])
-            self.assertEqual(ACTIVE_NAV_ITEM.findall(nav), [reverse("questionnaire-list")])
+            self.assertEqual(active_nav_groups(nav), ["forms"])
+            self.assertEqual(active_nav_items(nav), [reverse("questionnaire-list")])
             document = html.fromstring(page.content)
             code = document.cssselect("#snippet-formsets-views-py")[0].text_content()
             for name in (
@@ -933,17 +933,42 @@ class FeatureGroupsTest(SimpleTestCase):
             feature_groups()
 
 
-NAV_GROUP_ID = re.compile(r'id="nav-group-([a-z]+)"')
-ACTIVE_NAV_GROUP = re.compile(r'id="nav-group-(\w+)"[^>]*\bactive\b')
-ACTIVE_NAV_ITEM = re.compile(r'<a class="dropdown-item active" aria-current="page" href="([^"]+)"')
 ICON_TAG = re.compile(r'<i class="fa[^"]*"[^>]*>')
 
 
 def navbar_html(resp) -> str:
     """Only the top navbar: the breadcrumb is another <nav>, and some pages add their own dropdowns."""
-    body = resp.content.decode()
-    start = body.index('<nav class="navbar')
-    return body[start : body.index("</nav>", start)]
+    from lxml import html
+
+    shell = html.fromstring(resp.content).xpath('//nav[contains(@class,"navbar-expand-xl")]')[0]
+    return html.tostring(shell, encoding="unicode")
+
+
+def nav_group_ids(markup):
+    from lxml import html
+
+    return html.fromstring(markup).xpath(
+        '//nav[@data-cv-experimental-navigation="top"]/ul/li/@data-cv-experimental-node'
+    )
+
+
+def active_nav_groups(markup):
+    from lxml import html
+
+    return html.fromstring(markup).xpath(
+        '//nav[@data-cv-experimental-navigation="top"]/ul/li'
+        '[button[contains(@class,"text-decoration-underline") or contains(@class,"active")]]'
+        "/@data-cv-experimental-node"
+    )
+
+
+def active_nav_items(markup):
+    from lxml import html
+
+    return html.fromstring(markup).xpath(
+        '//nav[@data-cv-experimental-navigation="top"]//a'
+        '[contains(@class,"text-decoration-underline") or contains(@class,"active")]/@href'
+    )
 
 
 class NavGroupsTest(TestCase):
@@ -952,20 +977,28 @@ class NavGroupsTest(TestCase):
         cls.admin = get_user_model().objects.create_superuser(username="nav-admin", password="pw")
 
     def test_four_group_dropdowns_on_home_and_feature_page(self):
+        self.client.force_login(self.admin)
         nav = navbar_html(self.client.get(reverse("home")))
-        self.assertEqual(NAV_GROUP_ID.findall(nav), ["basics", "forms", "ui", "extensions"])
+        self.assertEqual(nav_group_ids(nav), ["basics", "forms", "ui", "extensions"])
         self.client.force_login(self.admin)
         nav = navbar_html(self.client.get(reverse("author-list")))
-        self.assertEqual(NAV_GROUP_ID.findall(nav), ["basics", "forms", "ui", "extensions"])
+        self.assertEqual(nav_group_ids(nav), ["basics", "forms", "ui", "extensions"])
 
     def test_group_toggles_are_buttons(self):
         # a real <button>, not <a role="button">: keyboard accessible without extra handlers (Sonar Web:S6819)
+        from lxml import html
+
+        self.client.force_login(self.admin)
         nav = navbar_html(self.client.get(reverse("home")))
         for key in ("basics", "forms", "ui", "extensions"):
-            self.assertIn(f'<button type="button" id="nav-group-{key}" class="nav-link dropdown-toggle', nav)
+            toggles = html.fromstring(nav).xpath(
+                '//li[@data-cv-experimental-node=$key]/button[@type="button"][@data-bs-toggle="dropdown"]', key=key
+            )
+            self.assertEqual(len(toggles), 1)
         self.assertNotIn('role="button"', nav)
 
     def test_nav_links_every_feature(self):
+        self.client.force_login(self.admin)
         nav = navbar_html(self.client.get(reverse("home")))
         for feature in FEATURES:
             self.assertIn(f'href="{reverse(feature.url_name)}"', nav, feature.app)
@@ -974,23 +1007,27 @@ class NavGroupsTest(TestCase):
         checklist_link = html.fromstring(nav).xpath("//a[@href=$url]", url=reverse("checklist-list"))
         self.assertEqual(len(checklist_link), 1)
         self.assertEqual(checklist_link[0].text_content().strip(), "Formsets Compact Checklist")
-        self.assertEqual(checklist_link[0].getparent().getparent().get("aria-labelledby"), "nav-group-forms")
+        dropdown = checklist_link[0].getparent().getparent()
+        self.assertEqual(dropdown.getparent().get("data-cv-experimental-node"), "forms")
+        self.assertEqual(dropdown.get("aria-labelledby"), dropdown.getparent().xpath("./button/@id")[0])
 
     def test_feature_page_marks_its_group_active(self):
         self.client.force_login(self.admin)
         for feature in FEATURES:
             with self.subTest(app=feature.app):
                 nav = navbar_html(self.client.get(reverse(feature.url_name)))
-                self.assertEqual(ACTIVE_NAV_GROUP.findall(nav), [feature.group])
-                self.assertEqual(nav.count('aria-current="true"'), 1)
-                self.assertEqual(ACTIVE_NAV_ITEM.findall(nav), [reverse(feature.url_name)])
+                self.assertEqual(active_nav_groups(nav), [feature.group])
+                self.assertEqual(nav.count('aria-current="true"'), 0)
+                self.assertEqual(active_nav_items(nav), [reverse(feature.url_name)])
                 self.assertEqual(nav.count('aria-current="page"'), 1)
 
     def test_non_landing_page_marks_its_group_active(self):
         self.client.force_login(self.admin)
         nav = navbar_html(self.client.get(reverse("author-create")))
-        self.assertEqual(ACTIVE_NAV_GROUP.findall(nav), ["basics"])
-        self.assertEqual(ACTIVE_NAV_ITEM.findall(nav), [reverse("author-list")])
+        self.assertEqual(active_nav_groups(nav), ["basics"])
+        self.assertEqual(active_nav_items(nav), [reverse("author-list")])
+        self.assertNotIn('aria-current="page"', nav)
+        self.assertIn("Current section", nav)
 
     def test_nav_icons_hidden_from_screen_readers(self):
         nav = navbar_html(self.client.get(reverse("home")))
@@ -1005,10 +1042,10 @@ class NavGroupsTest(TestCase):
         for name in ("home", "login"):
             with self.subTest(page=name):
                 nav = navbar_html(self.client.get(reverse(name)))
-                self.assertEqual(ACTIVE_NAV_GROUP.findall(nav), [])
+                self.assertEqual(active_nav_groups(nav), [])
                 self.assertNotIn('aria-current="true"', nav)
                 self.assertNotIn('aria-current="page"', nav)
-                self.assertEqual(ACTIVE_NAV_ITEM.findall(nav), [])
+                self.assertEqual(active_nav_items(nav), [])
 
     def test_tag_without_view_in_context(self):
         from project.templatetags.example_tags import get_feature_groups
@@ -1028,10 +1065,11 @@ class NavGroupsTest(TestCase):
         from project.features import GROUPS, FeatureGroup
 
         empty = FeatureGroup(key="empty", title="Empty", icon="fa-solid fa-ban")
+        self.client.force_login(self.admin)
         with mock.patch("project.features.GROUPS", [*GROUPS, empty]):
             nav = navbar_html(self.client.get(reverse("home")))
-        self.assertNotIn('id="nav-group-empty"', nav)
-        self.assertEqual(len(NAV_GROUP_ID.findall(nav)), 4)
+        self.assertNotIn('data-cv-experimental-node="empty"', nav)
+        self.assertEqual(len(nav_group_ids(nav)), 4)
 
 
 class HomeGroupsTest(TestCase):

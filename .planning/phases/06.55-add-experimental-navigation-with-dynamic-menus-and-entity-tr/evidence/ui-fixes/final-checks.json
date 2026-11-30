@@ -1,0 +1,2923 @@
+{
+  "product_revision": "ebaffbb4d3f1365e2eebc98342126d80955fac3e",
+  "baseline_revision": "e5200117",
+  "commits": [
+    "ff904db4",
+    "ebaffbb4"
+  ],
+  "checks": {
+    "artifacts": {
+      "command": "python3 /tmp/cv-0655-ui-artifacts.py",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-11-30T21:54:18Z",
+      "duration_seconds": 0.216,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-ui-fixes-receipts/artifacts.log",
+      "sha256": "5751569925c904a2d8c02bc0a7b309539ea9c3798541012a1fdae4ffa7bb931d",
+      "console_text": "{\"source_hashes_verified\":68,\"image_hashes_verified\":16,\"revision\":\"ebaffbb4d3f1365e2eebc98342126d80955fac3e\",\"cleanup\":{\"pid\":2334458,\"stopped\":true,\"directory\":\"/tmp/cv-manage-xaIkau\",\"databaseRemoved\":true}}\n{\"artifacts\": {\"django_crud_views-0.30.0-py3-none-any.whl\": {\"sha256\": \"8d229c25b716c7bd24f43ab7d9139b090a87735d6038f321b550bad897bfe2b3\", \"source_identical_members\": 15}, \"django_crud_views-0.30.0.tar.gz\": {\"sha256\": \"011406f522956863d500e389de7c0c0c2df9cdd657a5401ed8e40e8889e179ec\", \"source_identical_members\": 15}}, \"installed_source_identical_members\": 15}\n"
+    },
+    "browser-harness": {
+      "command": "node --test tests/browser/*.test.cjs",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-11-30T21:51:57Z",
+      "duration_seconds": 2.609,
+      "exit_code": 1,
+      "console": "/tmp/cv-0655-ui-fixes-receipts/browser-harness.log",
+      "sha256": "950bda23ce872b25aee5b85f50ff455cf40f7040a17f4819eb224485c4856a56",
+      "console_text": "\u2714 fingerprints include untracked source and required harness bytes (68.817266ms)\n\u2714 receipt validation rejects missing cases, false measurements, failed assets and leaks (11.554394ms)\n\u2714 read-only receipt verification rejects stale bytes and changed captures (37.356388ms)\n\u2714 smoke evidence rejects missing required cases (3.298668ms)\n\u2714 full evidence rejects smoke-only results (0.481091ms)\n\u2714 options reject unknown cases and flags (0.359775ms)\n\u2714 stock delegation cannot satisfy migrated root identity (2.598615ms)\n\u2714 missing runtime writes failed evidence (112.322513ms)\n\u2714 OS spawn failure replaces stale success with failed evidence (209.843083ms)\n\u2714 directory runtime override replaces stale success with failed evidence (117.39443ms)\n\u2714 fixture exiting before readiness records owned process cleanup (210.431282ms)\n\u2714 browser close failure still stops only the owned child (40.215141ms)\n\u2714 full validation rejects missing, corrupt or non-durable screenshots (5.591091ms)\n\u2714 full validation rejects zero modal observations and strict leakage (4.783271ms)\n\u2714 full validation rejects incorrect nonzero specimen counts (0.91658ms)\n\u2714 missing asset manifest fails closed (3.275134ms)\n\u2714 exact local bytes are accepted and undeclared URLs rejected (1.530105ms)\n\u2714 missing file and incorrect hash fail closed (2.889865ms)\n\u2714 SRI is checked against fixture declaration, not a substituted manifest (1.332983ms)\n\u2714 manifest paths cannot escape through traversal or symlink (1.586912ms)\n\u2714 CSS dependencies must be declared and unexpected manifest entries are rejected (2.13648ms)\n\u2714 options reject unknown cases, flags and missing values (1.313156ms)\n\u2714 default reports live in distinct private directories (1.063672ms)\n\u2714 sequential operations settle before the next starts and stop after rejection (12.80248ms)\n\u2714 git executable must be an explicit immutable executable file (1.438209ms)\n\u2714 startup readiness handles split output and removes listeners (0.466922ms)\n\u2714 startup timeout and early process exit reject without retaining listeners (14.011675ms)\n\u2714 explicit unavailable runtime exits nonzero without browser launch (53.734859ms)\n\u2714 owned process cleanup terminates only the supplied child (14.314021ms)\n\u2714 browser close rejection still tears down owned server and finalizes the primary failure report (7.073461ms)\n\u2714 secondary teardown and report errors cannot mask the primary orchestration failure (1.593582ms)\n\u2714 temporary report and failed ordinary run never write canonical evidence (13.288769ms)\n\u2714 a variant mismatch cannot overwrite another canonical report (4.058894ms)\n\u2714 failed explicit canonical refresh preserves the canonical report and captures (2.794034ms)\n\u2714 successful explicit canonical refresh publishes all captures before its report (3.940341ms)\n\u2714 accepts the captured choice outcomes (19.115586ms)\n\u2714 rejects contradictory initial-create-edit observation even with passed=true (20.256134ms)\n\u2714 rejects contradictory keyboard-change observation even with passed=true (17.540119ms)\n\u2714 rejects contradictory shared-active-kept observation even with passed=true (16.325868ms)\n\u2714 rejects contradictory unsaved-away-back observation even with passed=true (13.131265ms)\n\u2714 rejects contradictory final-inactive-cleared observation even with passed=true (12.715652ms)\n\u2714 rejects contradictory invalid-controller-zero-save observation even with passed=true (8.095796ms)\n\u2714 rejects contradictory active-required-redisplay observation even with passed=true (9.699162ms)\n\u2714 rejects contradictory exact-prefix-two-forms observation even with passed=true (10.899232ms)\n\u2714 rejects contradictory disabled-trusted observation even with passed=true (11.530812ms)\n\u2714 rejects contradictory independent-disabled observation even with passed=true (34.71172ms)\n\u2714 rejects contradictory native-reset observation even with passed=true (8.665791ms)\n\u2714 rejects contradictory canceled-reset observation even with passed=true (7.243765ms)\n\u2714 rejects contradictory modal-422-rebind observation even with passed=true (7.454605ms)\n\u2714 rejects contradictory unload-listener-cleanup observation even with passed=true (9.274848ms)\n\u2714 rejects contradictory usable-radio-focus observation even with passed=true (9.875385ms)\n\u2714 rejects contradictory adversarial-token-inert observation even with passed=true (12.151386ms)\n\u2714 rejects contradictory initial-create-edit: native control count (11.200207ms)\n\u2714 rejects contradictory final-inactive-cleared: reopened clearing (9.89431ms)\n\u2714 rejects contradictory invalid-controller-zero-save: native error (12.13998ms)\n\u2714 rejects contradictory invalid-controller-zero-save: database preservation (18.703779ms)\n\u2714 rejects contradictory disabled-trusted: disabled controller (15.476239ms)\n\u2714 rejects contradictory independent-disabled: release on active (28.966887ms)\n\u2714 rejects contradictory modal-422-rebind: unload timing (9.367234ms)\n\u2714 rejects contradictory modal-422-rebind: rebound field (12.142845ms)\n\u2714 rejects contradictory usable-radio-focus: checked radio (10.370195ms)\n\u2714 rejects contradictory adversarial-token-inert: native control count (10.209033ms)\n\u2714 compact default accepts historical paths without override (9.123461ms)\n\u2714 compact override accepts local receipt paths (6.213647ms)\n\u2714 compact rejects mismatched root {\"destination\":\".planning/phases/06.44-css-tokens-for-manage-pages-and-formsets-with-bootstrap-fall/evidence/compact-captures\"} (17.792594ms)\n\u2714 compact rejects mismatched root {\"flag\":\".planning/phases/06.44-css-tokens-for-manage-pages-and-formsets-with-bootstrap-fall/evidence/compact-captures\"} (4.940116ms)\n\u2714 compact rejects outside override ../outside (1.147649ms)\n\u2714 compact rejects outside override /tmp/cv-outside-captures (0.978507ms)\n\u2714 compact rejects traversal (7.192775ms)\n\u2714 compact rejects nested directory (6.562929ms)\n\u2714 compact rejects missing PNG (5.846693ms)\n\u2714 compact rejects stale PNG (5.691118ms)\n\u2714 compact rejects stale source (6.090158ms)\n\u2714 compact rejects unsafe Git destination {\"ignored\":false} (4.662003ms)\n\u2714 compact rejects unsafe Git destination {\"flag\":\".planning/phases/06.44-css-tokens-for-manage-pages-and-formsets-with-bootstrap-fall/evidence/compact-captures\",\"destination\":\".planning/phases/06.44-css-tokens-for-manage-pages-and-formsets-with-bootstrap-fall/evidence/compact-captures\",\"tracked\":true} (4.807173ms)\n\u2714 compact writer and checker agree for default (5.481751ms)\n\u2714 compact writer and checker agree for .planning/phases/06.44-css-tokens-for-manage-pages-and-formsets-with-bootstrap-fall/evidence/compact-captures (5.793841ms)\n\u2714 compact writer rejects unsafe override before screenshot {\"ignored\":false} (4.568575ms)\n\u2714 compact writer rejects unsafe override before screenshot {\"tracked\":true} (5.114045ms)\n\u2714 compact default writer preserves tracked historical destination behavior (4.37008ms)\n\u2714 compact override writer rejects later symlink leaf before writing (10.876563ms)\n\u2714 compact override checker rejects later symlink leaf before writing (12.688966ms)\n\u2714 compact override writer rejects later dangling symlink leaf before writing (6.737077ms)\n\u2714 compact override checker rejects later dangling symlink leaf before writing (8.770765ms)\n\u2714 compact override writer rejects later directory leaf before writing (7.690157ms)\n\u2714 compact override checker rejects later directory leaf before writing (10.773161ms)\n\u2714 rejects a passing report with no executed smoke case (1.895767ms)\n\u2714 all selection requires responsive and failure scenarios for every UI consideration (1.966785ms)\n\u2714 rejects invalid selection and missing option values (0.366164ms)\n\u2714 startup failure and timeout stop only the owned child and remove its directory (215.13331ms)\n\u2714 missing runtime and missing assets produce nonpassing evidence without spawning a server (154.787318ms)\n\u2714 evidence rejects missing or contradictory smoke, source, asset, screenshot and cleanup receipts (105.841347ms)\n\u2714 compact styles distinguish borders from complete suppression (10.51839ms)\n\u2714 buffers split readiness records until the terminating newline (3.123437ms)\n\u2714 malformed complete records reject readiness and reach caller finally cleanup (0.587148ms)\n\u2714 an unterminated record followed by host exit is a startup failure (0.333108ms)\n\u2714 empty or incomplete evidence never passes (232.128521ms)\n\u2714 all 52 exact UI source IDs require passed cases and actual captures/DOM facts (21.714421ms)\n\u2714 Resource layouts and empty states require bilingual narrow/wide captures and DOM facts (263.232247ms)\n\u2714 assets, CSP, errors, sources and owned cleanup are mandatory (19.657562ms)\n\u2714 unrelated holder scenarios cannot prove view, child or check cardinality (11.614137ms)\n\u2714 criterion measurements, assertions and exact cardinalities are mandatory (18.965571ms)\n\u2714 startup timeout cleans only owned process/data and retains diagnostics (281.972475ms)\n\u2714 missing executable and early startup failure are cleaned (112.736342ms)\n\u2714 missing/mismatched cached bytes and undeclared remote URLs fail closed (6.118205ms)\n\u2714 browser close rejection still terminates and reaps fixture (52.161645ms)\n\u2714 browser close timeout still terminates and reaps fixture (112.319198ms)\n\u2714 successful cleanup retains a passing report (61.039446ms)\n\u2714 early startup failure retains original failure without resources (4.028112ms)\n\u2714 browser failure and server timeout retain both errors and reap after SIGKILL (104.486344ms)\nnode:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: Select an existing CV_FOCUS_PYTHON interpreter\n    at Object.<anonymous> (/home/alex/projects/alex/django-crud-views/tests/browser/presentation-config.test.cjs:8:1)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.21.0\n\u2716 tests/browser/presentation-config.test.cjs (48.33493ms)\n\u2714 evidence rejects missing required cases (3.621702ms)\n\u2714 valid complete schema passes, while missing and duplicate IDs reject (75.057901ms)\n\u2714 navigation evidence rejects false success, modal requests and wrong rows (43.464891ms)\n\u2714 Enter requires exact anchor focus and document resource type (36.359158ms)\n\u2714 matrix covers capped plain previews on every stock/custom page/modal surface (0.935437ms)\n\u2714 evidence rejects protected anchors and false preview counts (34.977996ms)\n\u2714 evidence rejects missing shortening and an empty detail frame when blockers exhaust the budget (34.097976ms)\n\u2714 evidence rejects stale source, recipe, screenshot and failed cleanup (245.676957ms)\n\u2714 recipe extraction rejects separated, duplicate, wrong-language markers and final-LF differences (21.012215ms)\n\u2714 options reject unsupported modes and flags (0.477157ms)\n\u2714 browser-close failure still stops owned child and preserves unrelated child (22.837996ms)\n\u2714 asynchronous OS spawn errors replace stale success with failure (269.212172ms)\n\u2714 early fixture exit records owned cleanup (318.210246ms)\n\u2714 shared recorded interpreter resolver exists without starting the CLI (6.235897ms)\n\u2714 asset capture reads each actual URL once and retains body errors without an unhandled rejection (1.826763ms)\n\u2716 real Tabler create uses the native check icon from its registered form floor (152.326913ms)\n\u2716 fresh process resolves the recorded executable with both overrides absent (210.062344ms)\n\u2714 actual CLI rejects invalid port \"\" first (42.873498ms)\n\u2714 actual CLI rejects invalid port \"bad\" first (72.42525ms)\n\u2714 actual CLI rejects invalid port \"8143\" first (79.917106ms)\n\u2714 actual CLI rejects invalid port \"8144\" first (82.703037ms)\n\u2714 actual CLI rejects invalid port \"1023\" first (78.610989ms)\n\u2714 actual CLI rejects invalid port \"65536\" first (55.706421ms)\n\u2714 actual CLI rejects invalid port \"8145.1\" first (39.761487ms)\n\u2714 CV_THEME_PYTHON rejects \"\" (4.142408ms)\n\u2714 CV_THEME_PYTHON rejects \"relative\" (3.405565ms)\n\u2714 CV_THEME_PYTHON rejects \"/wrong/python\" (2.274228ms)\n\u2714 CV_FOCUS_PYTHON rejects \"\" (2.446666ms)\n\u2714 CV_FOCUS_PYTHON rejects \"relative\" (2.882996ms)\n\u2714 CV_FOCUS_PYTHON rejects \"/wrong/python\" (1.83211ms)\n\u2714 presentation collision preserves the existing listener (69.283258ms)\n\u2716 recorded root and runtime resolve from an isolated script location with spaces, independently of cwd and siblings (238.060068ms)\n\u2714 partial delivery form writer preserves every other slot and cannot certify completion (4.931713ms)\n\u2716 browser startup failure cleans up its owned server and temporary copies (133.05318ms)\n\u2714 empty execution cannot pass workflow acceptance (1.478704ms)\n\u2714 each required case and both owned cleanups are mandatory (4.517163ms)\n\u2714 startup timeout stops only the owned process and removes its temporary database (183.739106ms)\n\u2714 asynchronous executable failure retains diagnostics and cleans temporary data (29.946375ms)\n\u2714 missing or failed required stylesheet cannot pass (1.031819ms)\n\u2714 all requires actual label-safety and native Enter cases (2.135578ms)\n\u2714 smoke: complete control accepted (0.796906ms)\n\u2714 smoke: empty receipt rejected (0.260608ms)\n\u2714 smoke: missing native-first-page rejected (1.033352ms)\n\u2714 smoke: missing required-recovery-page rejected (0.159239ms)\n\u2714 smoke: failed case rejected (0.19657ms)\n\u2714 smoke: cleanup required (0.137259ms)\n\u2714 smoke: missing manifest directory rejected (0.128325ms)\n\u2714 smoke: missing manifest path rejected (0.10267ms)\n\u2714 smoke: missing manifest suppliedDirectory rejected (0.153712ms)\n\u2714 smoke: missing manifest sha256 rejected (0.151037ms)\n\u2714 smoke: missing command rejected (0.18216ms)\n\u2714 smoke: missing environment rejected (0.458921ms)\n\u2714 smoke: missing sources rejected (0.125443ms)\n\u2714 smoke: asset environment setting required (0.242112ms)\n\u2714 all: complete control accepted (0.156024ms)\n\u2714 all: empty receipt rejected (0.124571ms)\n\u2714 all: missing native-first-page rejected (0.10146ms)\n\u2714 all: missing required-recovery-page rejected (0.084445ms)\n\u2714 all: missing label-safety-page rejected (0.080602ms)\n\u2714 all: missing label-safety-modal rejected (0.086199ms)\n\u2714 all: missing empty-page rejected (0.935047ms)\n\u2714 all: missing empty-modal rejected (0.116952ms)\n\u2714 all: missing one-page rejected (0.105235ms)\n\u2714 all: missing one-modal rejected (0.089654ms)\n\u2714 all: missing all-none-page rejected (0.079519ms)\n\u2714 all: missing all-none-modal rejected (0.231129ms)\n\u2714 all: missing optional-page rejected (0.112555ms)\n\u2714 all: missing optional-modal rejected (0.083185ms)\n\u2714 all: missing mixed-page rejected (0.110733ms)\n\u2714 all: missing mixed-modal rejected (0.272605ms)\n\u2714 all: missing initial-blockers-page rejected (0.128016ms)\n\u2714 all: missing initial-blockers-modal rejected (0.083213ms)\n\u2714 all: missing post-blockers-page rejected (0.074773ms)\n\u2714 all: missing post-blockers-modal rejected (0.258515ms)\n\u2714 all: missing late-refusal-page rejected (0.10088ms)\n\u2714 all: missing late-refusal-modal rejected (0.853153ms)\n\u2714 all: missing invalid-choice-page rejected (0.082775ms)\n\u2714 all: missing invalid-choice-modal rejected (0.197371ms)\n\u2714 all: missing custom-errors-page rejected (0.084126ms)\n\u2714 all: missing custom-errors-modal rejected (0.052652ms)\n\u2714 all: missing cancel-omitted-page rejected (1.227469ms)\n\u2714 all: missing cancel-omitted-modal rejected (0.562324ms)\n\u2714 all: missing implicit-submit-custom-input-page rejected (0.419948ms)\n\u2714 all: missing textarea-enter-page rejected (0.083084ms)\n\u2714 all: missing modal-lifecycle rejected (0.056086ms)\n\u2714 all: missing radio-custom-page rejected (0.052003ms)\n\u2714 all: missing repeated-forms-page rejected (0.061965ms)\n\u2714 all: missing cancel-page rejected (0.051642ms)\n\u2714 all: missing keyboard-page rejected (0.05067ms)\n\u2714 all: missing long-page-375 rejected (0.050731ms)\n\u2714 all: missing long-page-1440 rejected (0.084937ms)\n\u2714 all: missing long-modal-375 rejected (0.087811ms)\n\u2714 all: missing long-modal-1440 rejected (0.080601ms)\n\u2714 all: failed case rejected (0.085578ms)\n\u2714 all: cleanup required (0.104813ms)\n\u2714 all: missing manifest directory rejected (1.446751ms)\n\u2714 all: missing manifest path rejected (0.170524ms)\n\u2714 all: missing manifest suppliedDirectory rejected (0.102611ms)\n\u2714 all: missing manifest sha256 rejected (0.092386ms)\n\u2714 all: missing command rejected (0.092136ms)\n\u2714 all: missing environment rejected (0.150026ms)\n\u2714 all: missing sources rejected (0.100158ms)\n\u2714 all: asset environment setting required (0.622066ms)\n\u2714 local assets enforce declarations, hashes, SRI, transitive fonts and containment (5.250752ms)\n\u2139 tests 215\n\u2139 suites 0\n\u2139 pass 210\n\u2139 fail 5\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 2536.588981\n\n\u2716 failing tests:\n\ntest at tests/browser/presentation-config.test.cjs:1:1\n\u2716 tests/browser/presentation-config.test.cjs (48.33493ms)\n  'test failed'\n\ntest at tests/browser/theme-adoption-config.test.cjs:27:1\n\u2716 real Tabler create uses the native check icon from its registered form floor (152.326913ms)\n  AssertionError [ERR_ASSERTION]: Traceback (most recent call last):\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 407, in from_name\n      return next(iter(cls.discover(name=name)))\n  StopIteration\n  \n  During handling of the above exception, another exception occurred:\n  \n  Traceback (most recent call last):\n    File \"<string>\", line 1, in <module>\n      import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\n                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\n      return distribution(distribution_name).version\n             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 960, in distribution\n      return Distribution.from_name(distribution_name)\n             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 409, in from_name\n      raise PackageNotFoundError(name)\n  importlib.metadata.PackageNotFoundError: No package metadata was found for tblib\n  Error: Command failed: /home/alex/projects/alex/tabler-test/.venv/bin/python -c import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\n  Traceback (most recent call last):\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 407, in from_name\n      return next(iter(cls.discover(name=name)))\n  StopIteration\n  \n  During handling of the above exception, another exception occurred:\n  \n  Traceback (most recent call last):\n    File \"<string>\", line 1, in <module>\n      import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\n                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\n      return distribution(distribution_name).version\n             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 960, in distribution\n      return Distribution.from_name(distribution_name)\n             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 409, in from_name\n      raise PackageNotFoundError(name)\n  importlib.metadata.PackageNotFoundError: No package metadata was found for tblib\n  \n      at genericNodeError (node:internal/errors:986:15)\n      at wrappedFn (node:internal/errors:540:14)\n      at checkExecSyncError (node:child_process:942:11)\n      at Object.execFileSync (node:child_process:978:15)\n      at resolveCompanionPython (/home/alex/projects/alex/django-crud-views/tests/browser/theme-adoption.cjs:26:63)\n      at configuration (/home/alex/projects/alex/django-crud-views/tests/browser/theme-adoption.cjs:65:22)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async main (/home/alex/projects/alex/django-crud-views/tests/browser/theme-adoption.cjs:367:18)\n  \n  \n  1 !== 0\n  \n      at TestContext.<anonymous> (/home/alex/projects/alex/django-crud-views/tests/browser/theme-adoption-config.test.cjs:33:16)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/browser/theme-adoption-config.test.cjs:42:1\n\u2716 fresh process resolves the recorded executable with both overrides absent (210.062344ms)\n  AssertionError [ERR_ASSERTION]: Traceback (most recent call last):\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 407, in from_name\n      return next(iter(cls.discover(name=name)))\n  StopIteration\n  \n  During handling of the above exception, another exception occurred:\n  \n  Traceback (most recent call last):\n    File \"<string>\", line 1, in <module>\n      import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\n                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\n      return distribution(distribution_name).version\n             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 960, in distribution\n      return Distribution.from_name(distribution_name)\n             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 409, in from_name\n      raise PackageNotFoundError(name)\n  importlib.metadata.PackageNotFoundError: No package metadata was found for tblib\n  node:child_process:981\n      throw err;\n      ^\n  \n  Error: Command failed: /home/alex/projects/alex/tabler-test/.venv/bin/python -c import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\n  Traceback (most recent call last):\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 407, in from_name\n      return next(iter(cls.discover(name=name)))\n  StopIteration\n  \n  During handling of the above exception, another exception occurred:\n  \n  Traceback (most recent call last):\n    File \"<string>\", line 1, in <module>\n      import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\n                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\n      return distribution(distribution_name).version\n             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 960, in distribution\n      return Distribution.from_name(distribution_name)\n             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 409, in from_name\n      raise PackageNotFoundError(name)\n  importlib.metadata.PackageNotFoundError: No package metadata was found for tblib\n  \n      at genericNodeError (node:internal/errors:986:15)\n      at wrappedFn (node:internal/errors:540:14)\n      at checkExecSyncError (node:child_process:942:11)\n      at Object.execFileSync (node:child_process:978:15)\n      at Object.resolveCompanionPython (/home/alex/projects/alex/django-crud-views/tests/browser/theme-adoption.cjs:26:63)\n      at [eval]:1:115\n      at runScriptInThisContext (node:internal/vm:219:10)\n      at node:internal/process/execution:451:12\n      at [eval]-wrapper:6:24\n      at runScriptInContext (node:internal/process/execution:449:60) {\n    status: 1,\n    signal: null,\n    output: [\n      null,\n      '',\n      'Traceback (most recent call last):\\n' +\n        '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 407, in from_name\\n' +\n        '    return next(iter(cls.discover(name=name)))\\n' +\n        'StopIteration\\n' +\n        '\\n' +\n        'During handling of the above exception, another exception occurred:\\n' +\n        '\\n' +\n        'Traceback (most recent call last):\\n' +\n        '  File \"<string>\", line 1, in <module>\\n' +\n        \"    import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\\n\" +\n        '                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\\n' +\n        '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\\n' +\n        '    return distribution(distribution_name).version\\n' +\n        '           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n' +\n        '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 960, in distribution\\n' +\n        '    return Distribution.from_name(distribution_name)\\n' +\n        '           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n' +\n        '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 409, in from_name\\n' +\n        '    raise PackageNotFoundError(name)\\n' +\n        'importlib.metadata.PackageNotFoundError: No package metadata was found for tblib\\n'\n    ],\n    pid: 2333165,\n    stdout: '',\n    stderr: 'Traceback (most recent call last):\\n' +\n      '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 407, in from_name\\n' +\n      '    return next(iter(cls.discover(name=name)))\\n' +\n      'StopIteration\\n' +\n      '\\n' +\n      'During handling of the above exception, another exception occurred:\\n' +\n      '\\n' +\n      'Traceback (most recent call last):\\n' +\n      '  File \"<string>\", line 1, in <module>\\n' +\n      \"    import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\\n\" +\n      '                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\\n' +\n      '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\\n' +\n      '    return distribution(distribution_name).version\\n' +\n      '           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n' +\n      '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 960, in distribution\\n' +\n      '    return Distribution.from_name(distribution_name)\\n' +\n      '           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n' +\n      '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 409, in from_name\\n' +\n      '    raise PackageNotFoundError(name)\\n' +\n      'importlib.metadata.PackageNotFoundError: No package metadata was found for tblib\\n'\n  }\n  \n  Node.js v24.21.0\n  \n  \n  1 !== 0\n  \n      at TestContext.<anonymous> (/home/alex/projects/alex/django-crud-views/tests/browser/theme-adoption-config.test.cjs:45:12)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/browser/theme-adoption-config.test.cjs:68:1\n\u2716 recorded root and runtime resolve from an isolated script location with spaces, independently of cwd and siblings (238.060068ms)\n  AssertionError [ERR_ASSERTION]: Traceback (most recent call last):\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 407, in from_name\n      return next(iter(cls.discover(name=name)))\n  StopIteration\n  \n  During handling of the above exception, another exception occurred:\n  \n  Traceback (most recent call last):\n    File \"<string>\", line 1, in <module>\n      import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\n                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\n      return distribution(distribution_name).version\n             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 960, in distribution\n      return Distribution.from_name(distribution_name)\n             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 409, in from_name\n      raise PackageNotFoundError(name)\n  importlib.metadata.PackageNotFoundError: No package metadata was found for tblib\n  Error: Command failed: /tmp/theme config Aaw3FC/venv with spaces/bin/python -c import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\n  Traceback (most recent call last):\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 407, in from_name\n      return next(iter(cls.discover(name=name)))\n  StopIteration\n  \n  During handling of the above exception, another exception occurred:\n  \n  Traceback (most recent call last):\n    File \"<string>\", line 1, in <module>\n      import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\n                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\n      return distribution(distribution_name).version\n             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 960, in distribution\n      return Distribution.from_name(distribution_name)\n             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n    File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 409, in from_name\n      raise PackageNotFoundError(name)\n  importlib.metadata.PackageNotFoundError: No package metadata was found for tblib\n  \n      at genericNodeError (node:internal/errors:986:15)\n      at wrappedFn (node:internal/errors:540:14)\n      at checkExecSyncError (node:child_process:942:11)\n      at Object.execFileSync (node:child_process:978:15)\n      at resolveCompanionPython (/tmp/theme config Aaw3FC/core copy/tests/browser/theme-adoption.cjs:26:63)\n      at Object.configuration (/tmp/theme config Aaw3FC/core copy/tests/browser/theme-adoption.cjs:65:22)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n    status: 1,\n    signal: null,\n    output: [\n      null,\n      '',\n      'Traceback (most recent call last):\\n' +\n        '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 407, in from_name\\n' +\n        '    return next(iter(cls.discover(name=name)))\\n' +\n        'StopIteration\\n' +\n        '\\n' +\n        'During handling of the above exception, another exception occurred:\\n' +\n        '\\n' +\n        'Traceback (most recent call last):\\n' +\n        '  File \"<string>\", line 1, in <module>\\n' +\n        \"    import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\\n\" +\n        '                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\\n' +\n        '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\\n' +\n        '    return distribution(distribution_name).version\\n' +\n        '           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n' +\n        '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 960, in distribution\\n' +\n        '    return Distribution.from_name(distribution_name)\\n' +\n        '           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n' +\n        '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 409, in from_name\\n' +\n        '    raise PackageNotFoundError(name)\\n' +\n        'importlib.metadata.PackageNotFoundError: No package metadata was found for tblib\\n'\n    ],\n    pid: 2333278,\n    stdout: '',\n    stderr: 'Traceback (most recent call last):\\n' +\n      '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 407, in from_name\\n' +\n      '    return next(iter(cls.discover(name=name)))\\n' +\n      'StopIteration\\n' +\n      '\\n' +\n      'During handling of the above exception, another exception occurred:\\n' +\n      '\\n' +\n      'Traceback (most recent call last):\\n' +\n      '  File \"<string>\", line 1, in <module>\\n' +\n      \"    import importlib.metadata,json,sys;print(json.dumps({'python':list(sys.version_info[:3]),'prefix':sys.prefix,'versions':{n:importlib.metadata.version(n) for n in ['Django','django-crispy-forms','crispy-bootstrap5','pytest','pytest-django','pytest-xdist','tblib']},'missing':[]}))\\n\" +\n      '                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\\n' +\n      '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\\n' +\n      '    return distribution(distribution_name).version\\n' +\n      '           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n' +\n      '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 960, in distribution\\n' +\n      '    return Distribution.from_name(distribution_name)\\n' +\n      '           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\\n' +\n      '  File \"/home/alex/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/importlib/metadata/__init__.py\", line 409, in from_name\\n' +\n      '    raise PackageNotFoundError(name)\\n' +\n      'importlib.metadata.PackageNotFoundError: No package metadata was found for tblib\\n'\n  }\n  \n  \n  1 !== 0\n  \n      at TestContext.<anonymous> (/home/alex/projects/alex/django-crud-views/tests/browser/theme-adoption-config.test.cjs:88:20)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/browser/theme-adoption-config.test.cjs:116:1\n\u2716 browser startup failure cleans up its owned server and temporary copies (133.05318ms)\n  Error: ENOENT: no such file or directory, open '/tmp/theme-cleanup-0VMnK7/failure.json'\n      at Object.openSync (node:fs:621:18)\n      at Object.readFileSync (node:fs:487:35)\n      at TestContext.<anonymous> (/home/alex/projects/alex/django-crud-views/tests/browser/theme-adoption-config.test.cjs:122:66)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    errno: -2,\n    code: 'ENOENT',\n    syscall: 'open',\n    path: '/tmp/theme-cleanup-0VMnK7/failure.json'\n  }\n"
+    },
+    "final-browser": {
+      "command": "node tests/browser/experimental-navigation.cjs --case all --output /tmp/cv-0655-browser-ui-fixed/report.json",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-11-30T21:53:06Z",
+      "duration_seconds": 26.89,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-ui-fixes-receipts/final-browser.log",
+      "sha256": "3469d8f422e6ee644a5c18f3e1a815667a14db368dd13e52e413212e255adef9",
+      "console_text": "{\"status\":\"passed\",\"cases\":25,\"durationSeconds\":25.318,\"output\":\"/tmp/cv-0655-browser-ui-fixed/report.json\"}\n"
+    },
+    "focused-core": {
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_rendering.py tests/test1/test_experimental_navigation_inventory.py tests/test1/test_experimental_navigation_preservation.py tests/test1/test_i18n.py -n 4 -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-11-30T21:51:57Z",
+      "duration_seconds": 6.992,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-ui-fixes-receipts/focused-core.log",
+      "sha256": "05429a84956400660f732bea1118f99e238c0382188d4e26d8e1231947e21b29",
+      "console_text": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 27%]\n........................................................................ [ 54%]\n........................................................................ [ 82%]\n...............................................                          [100%]\n263 passed in 5.98s\n"
+    },
+    "focused-examples": {
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py test_i18n.py -n 4 -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "started": "2026-11-30T21:51:57Z",
+      "duration_seconds": 13.309,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-ui-fixes-receipts/focused-examples.log",
+      "sha256": "6a96e614f06ab5418f064c360c654aecc586d01054c5892e261fecb0174c6919",
+      "console_text": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 63%]\n.........................................                                [100%]\n113 passed in 12.44s\n"
+    },
+    "installed-smoke": {
+      "command": "PYTHONPATH=/tmp/cv-0655-installed-ui-fixed .nox/tests-3-12-django-6-0/bin/python /tmp/cv-0655-ui-wheel-smoke.py",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-11-30T21:53:49Z",
+      "duration_seconds": 0.536,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-ui-fixes-receipts/installed-smoke.log",
+      "sha256": "e4682aeda341b35386519dc9ec69d1bdb2b3b069e3159044626cf20d1bbd3ee8",
+      "console_text": "{\"package\": \"/tmp/cv-0655-installed-ui-fixed/crud_views/__init__.py\", \"template\": \"/tmp/cv-0655-installed-ui-fixed/crud_views/templates/crud_views/experimental/navigation/tree.html\", \"django\": \"6.0.10\", \"settings_safe\": true, \"render_export\": true, \"all_loaded_package_modules_installed\": true}\n"
+    },
+    "javascript": {
+      "command": "npm test",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-11-30T21:53:06Z",
+      "duration_seconds": 10.362,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-ui-fixes-receipts/javascript.log",
+      "sha256": "026ecef8989eefffcf0fed2f9065b5dfbd97599403d1919eb4b3d9de96db03d1",
+      "console_text": "\n> django-crud-views-js-tests@1.0.0 test\n> vitest run\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.js:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.0 /home/alex/projects/alex/django-crud-views\n\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\n\n Test Files  14 passed (14)\n      Tests  584 passed (584)\n   Start at  21:53:06\n   Duration  9.96s (tests 61%, environment 33%, setup 4%, import 1%)\n\nEnvironment  jsdom was created 14 times \u00b7 9.30s total, 33% of tracked time\n             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)\n             learn more: https://vitest.dev/guide/improving-performance#test-environments\n\n"
+    },
+    "navigation-harness": {
+      "command": "node --test tests/browser/experimental-navigation.test.cjs",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-11-30T21:52:55Z",
+      "duration_seconds": 1.807,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-ui-fixes-receipts/navigation-harness.log",
+      "sha256": "92cf7e82ae0876b37250293d78b56c12a5a394658164e0603bcff2e740880681",
+      "console_text": "\u2714 rejects a passing report with no executed smoke case (1.796742ms)\n\u2714 all selection requires responsive and failure scenarios for every UI consideration (1.552466ms)\n\u2714 rejects invalid selection and missing option values (0.308465ms)\n\u2714 startup failure and timeout stop only the owned child and remove its directory (211.112961ms)\n\u2714 missing runtime and missing assets produce nonpassing evidence without spawning a server (130.998689ms)\n\u2714 evidence rejects missing or contradictory smoke, source, asset, screenshot and cleanup receipts (79.909432ms)\n\u2139 tests 6\n\u2139 suites 0\n\u2139 pass 6\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 1770.16276\n"
+    },
+    "packaging": {
+      "command": "uv build --offline --out-dir /tmp/cv-0655-dist-ui-fixed && .nox/tests-3-12-django-6-0/bin/python scripts/check_dist.py /tmp/cv-0655-dist-ui-fixed && .nox/tests-3-12-django-6-0/bin/python scripts/check_navigation_dist.py /tmp/cv-0655-dist-ui-fixed",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-11-30T21:53:06Z",
+      "duration_seconds": 2.746,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-ui-fixes-receipts/packaging.log",
+      "sha256": "f547cffac7e7e42fd6634587c0b4cd7b954abfee0af8bc0c5b68b7ad51185599",
+      "console_text": "Building source distribution...\nBuilding wheel from source distribution...\nSuccessfully built /tmp/cv-0655-dist-ui-fixed/django_crud_views-0.30.0.tar.gz\nSuccessfully built /tmp/cv-0655-dist-ui-fixed/django_crud_views-0.30.0-py3-none-any.whl\nok   django_crud_views-0.30.0.tar.gz\nok   django_crud_views-0.30.0-py3-none-any.whl\nok   django_crud_views-0.30.0.tar.gz: all 15 experimental navigation members\nok   django_crud_views-0.30.0-py3-none-any.whl: all 15 experimental navigation members\n"
+    },
+    "presentation-config": {
+      "command": "CV_FOCUS_PYTHON=/home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python node --test tests/browser/presentation-config.test.cjs",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-11-30T21:53:17Z",
+      "duration_seconds": 0.48,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-ui-fixes-receipts/presentation-config.log",
+      "sha256": "724606f3c6ae076fa4b6fced67c69bbdd1b9191b4133c1bc166f8ee69371edd5",
+      "console_text": "\u2714 node rejects port \"8143\" before runtime discovery (33.483418ms)\n\u2714 node rejects port \"8144\" before runtime discovery (34.468823ms)\n\u2714 node rejects port \"1023\" before runtime discovery (33.312563ms)\n\u2714 node rejects port \"65536\" before runtime discovery (32.955612ms)\n\u2714 node rejects port \"\" before runtime discovery (29.555977ms)\n\u2714 node rejects port \"no-port\" before runtime discovery (29.79882ms)\n\u2714 node rejects port \"8145.5\" before runtime discovery (31.032836ms)\n\u2714 python rejects port \"8143\" before runtime discovery (23.782565ms)\n\u2714 python rejects port \"8144\" before runtime discovery (23.269689ms)\n\u2714 python rejects port \"1023\" before runtime discovery (22.597784ms)\n\u2714 python rejects port \"65536\" before runtime discovery (23.026124ms)\n\u2714 python rejects port \"\" before runtime discovery (22.156957ms)\n\u2714 python rejects port \"no-port\" before runtime discovery (22.942629ms)\n\u2714 python rejects port \"8145.5\" before runtime discovery (23.150455ms)\n\u2139 tests 14\n\u2139 suites 0\n\u2139 pass 14\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 442.552807\n"
+    },
+    "source-hygiene": {
+      "command": "git diff --exit-code 1fe37bf5f7874b39d5d661f55508ab3979e57251 HEAD -- tests/browser/theme-adoption.cjs tests/browser/theme-adoption-config.test.cjs tests/browser/presentation-config.test.cjs && git diff --check e5200117 HEAD && git diff --check && node --check tests/browser/experimental-navigation.cjs",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-11-30T21:53:50Z",
+      "duration_seconds": 0.042,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-ui-fixes-receipts/source-hygiene.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "console_text": ""
+    },
+    "wheel-install": {
+      "command": "uv pip install --offline --no-deps --target /tmp/cv-0655-installed-ui-fixed /tmp/cv-0655-dist-ui-fixed/django_crud_views-0.30.0-py3-none-any.whl",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-11-30T21:53:49Z",
+      "duration_seconds": 0.039,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-ui-fixes-receipts/wheel-install.log",
+      "sha256": "2322931d2a9c3641d67b2ae7cedb37cf2c4cf01f42970077b33173f14c70f7ef",
+      "console_text": "Using CPython 3.12.3 interpreter at: .venv/bin/python\nResolved 1 package in 1ms\nPrepared 1 package in 12ms\nInstalled 1 package in 8ms\n + django-crud-views==0.30.0 (from file:///tmp/cv-0655-dist-ui-fixed/django_crud_views-0.30.0-py3-none-any.whl)\n"
+    }
+  },
+  "red_green": {
+    "ui01": {
+      "red": {
+        "report": "/tmp/cv-0655-ui01-red/report.json",
+        "sha256": "7cbcddd122bfdecc4411c4caa1f6a1b7de8c247dacac3d82cf77a0a5dd82925a",
+        "revision": "e5200117293a93a10afdd4be02641e636928d1dc",
+        "status": "failed",
+        "error": "AssertionError [ERR_ASSERTION]: Child label must retain the disclosure gutter: {\"id\":\"question-answer:1\",\"leaf\":true,\"x\":138,\"parentX\":162,\"indent\":16}\n    at treeAlignment (/home/alex/projects/alex/django-crud-views/tests/browser/experimental-navigation.cjs:158:9)\n    at async smoke (/home/alex/projects/alex/django-crud-views/tests/browser/experimental-navigation.cjs:190:23)\n    at async runCases (/home/alex/projects/alex/django-crud-views/tests/browser/experimental-navigation.cjs:201:18)\n    at async main (/home/alex/projects/alex/django-crud-views/tests/browser/experimental-navigation.cjs:592:9)",
+        "case_count": 0,
+        "duration_seconds": 5.591,
+        "cleanup": {
+          "pid": 2319026,
+          "stopped": true,
+          "directory": "/tmp/cv-manage-kqSGPw",
+          "databaseRemoved": true
+        },
+        "source_hashes": {
+          "examples/bootstrap5/navigation_demo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/navigation_demo/forms.py": "fe5bd8e61a731d68c05aa2ab6181581321bef84f3adf2550573f580a743b7268",
+          "examples/bootstrap5/navigation_demo/migrations/0001_initial.py": "97a539822150488785b1aa94768e66c139f24424eec2b1e78494ba6171e25109",
+          "examples/bootstrap5/navigation_demo/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/navigation_demo/models.py": "2972d231aed2ed46207a5c293c9fe28a095573c9e240a6a2caadba6e25b41301",
+          "examples/bootstrap5/navigation_demo/navigation.py": "66bd2fb7946ee878c59ddeacc6be42c65fae5589b48af8269744b8adb0426b53",
+          "examples/bootstrap5/navigation_demo/seed.py": "6657d80566fcd79bc3910a7c4f1cfe542d56b2013400f7da40b29a508b5a7b8f",
+          "examples/bootstrap5/navigation_demo/static/navigation_demo/export.js": "67964bbeda7ba7654bd5289d1541d1f47b57531c952b5e6f963458101e6ed993",
+          "examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css": "7799a5f3c16da13811740781f2f64974037f45a4bef33ce0944a6525142d0551",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/answer_list.html": "95154d298534042ce55c289e49366899f22bab91b2dfb392aa1aaec6876af8d0",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/base.html": "19f04ed4e93952b05d89d8e17347702cfb217d341ca87ae92cafa2866d76d716",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html": "de3a96ef1731de09992b458e194df454b148bd7fedad013f5f33146deb0373ef",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/node_content.html": "b78c3455fb49f7b734fe3bbc77d8ceb864f23361791f4fd79d74969685c76e52",
+          "examples/bootstrap5/navigation_demo/tests.py": "bdf503d0c9bc9d23ec02bcac54c1c9cee73e81dd2c512c95fc3bf1f5e9f5a2ad",
+          "examples/bootstrap5/navigation_demo/urls.py": "32213d0487d1ee6823275cad70848f51be25f68ac51cc87e6acfb7e7db84eb71",
+          "examples/bootstrap5/navigation_demo/views.py": "800923fe7a991ecb3e13268397ab420f319052a83f9577c5e6ad11567e9f29a4",
+          "examples/bootstrap5/project/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/asgi.py": "286cb3a5058263bde12c2f108cb9538445890c92cee460b2c66231b376b8f14a",
+          "examples/bootstrap5/project/boot.py": "7037a2e0244420908ff6985e94654ba36bd0d95a438fb02eabaa62597f87a147",
+          "examples/bootstrap5/project/context_processors.py": "b26b70cae5cfcd6ecaf05a750afca44481a257a7e803b03cf376fd5da86a48d5",
+          "examples/bootstrap5/project/features.py": "be579b8ac80620e9fb5f9eddb6cf5cebde68486632f79d37f1c3130ed71a17bd",
+          "examples/bootstrap5/project/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/management/commands/seed.py": "63ce8b1e174ef8f53113511fc410538351871e9f02646f255a49411319f9a3fc",
+          "examples/bootstrap5/project/navigation.py": "8192d0b1de37ddf57d5909655194f7104bea80c24dcc45c3ea9b6347ebe2d556",
+          "examples/bootstrap5/project/ratelimit.py": "0c97b31c723685d0ba2566370552775212f86d974ae3e45cae3048537d7d56f6",
+          "examples/bootstrap5/project/seeding.py": "172e206ede9091b7d9d19273263c9298b7c16dc9808a175b7b8de304ce9e7603",
+          "examples/bootstrap5/project/settings.py": "6245b767adc6bea421958fbb6ac5d5d537d18777a1559e3f7af360b89e774dbb",
+          "examples/bootstrap5/project/settings_demo.py": "2cb0dabab3ace8c01dbe6bde32c3abb3032833c3db42562a84d0cf7ff10c39e1",
+          "examples/bootstrap5/project/templates/project/429.html": "27007ab7f92d5474ea7f6044f8d98112272d3f1d6f85450db4c2b2f0b243f168",
+          "examples/bootstrap5/project/templates/project/base.html": "c5e93ffd7b3263f07a8412f75ca15d7b6d5fb2d8c0eae5755574924a27c7efba",
+          "examples/bootstrap5/project/templates/project/crud_views.html": "0552ec161944f826f16f53960e6157010086cc265a15a8ae23acf0d7ab62398d",
+          "examples/bootstrap5/project/templates/project/example_about.html": "c420845242cf5a4338446e28dd347a0b079aaad8626e5b00c0b860aa661b47e8",
+          "examples/bootstrap5/project/templates/project/footer.html": "8af78a26702344c03f56d80b72fcabecc5d9e0531a803390adc5b5ff2160b192",
+          "examples/bootstrap5/project/templates/project/home.html": "6459b20f2912598ae753f878dcb150edd06520969d3fcdac47ab5f5f70bd76ac",
+          "examples/bootstrap5/project/templates/project/nav.html": "9dab01619f167df9b506cd4886a19baf36d0cad4801394769835fafc05b71619",
+          "examples/bootstrap5/project/templates/project/snippet_panels.html": "71119fe784ca1cf15d67c7aabcb73615ca658c877e9daf246dc897bb5a19ef03",
+          "examples/bootstrap5/project/templates/registration/login.html": "8b3945cef8bedf6f86fed0a73127842d30c60864538e170dc31d7baaeae9992b",
+          "examples/bootstrap5/project/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/templatetags/example_tags.py": "2e822a9470320905876f87a01f210cab77749dc879cb981b1e89558aefd940e0",
+          "examples/bootstrap5/project/test_boot.py": "a3fc55ab63abf5f316ca78e562ccf63e8e8d980e0bb55956c6afb4e049d20d1a",
+          "examples/bootstrap5/project/test_demo.py": "c0b24f7b7dc54a431771487eb2229b562f38ddd9e2c22e7e864ae90d0fa924a9",
+          "examples/bootstrap5/project/test_developer.py": "88e5a426ab598fb54be66e5ac610dcc8b33205064711ab83dbbadc2ac400773e",
+          "examples/bootstrap5/project/test_navigation_logging.py": "0a6d8fb0139b46406dc5e2c692ff032fa44224b61c7241763ef6ffdf4d43224f",
+          "examples/bootstrap5/project/test_ratelimit.py": "36294b6581e3ff2a9e0cec956192bbbf390d7d827217c1b21a17bbac82dde4eb",
+          "examples/bootstrap5/project/testing.py": "939a1b53ed4a6283ec74c2ee61d92fe81a15f661053cc1437d7a0ab2ef60d3ed",
+          "examples/bootstrap5/project/tests.py": "19058dac41e99f6c8a44ed86deb7d1ceba3e9078886921eb3f5f770204e56dc6",
+          "examples/bootstrap5/project/urls.py": "c144084c8e0336f629b653bb65337c65af8035e8e0dfa4cdff3422dbe7c4b2b8",
+          "examples/bootstrap5/project/urls_demo.py": "7b3afb438b8b54a83a415e5c54936b891e26de7beac9be69b2791c53973b3535",
+          "examples/bootstrap5/project/views.py": "04a7c3caa5aa4f2fdc0e56adb64df69fe315961e03c7b569b450b2cb61c7f23b",
+          "examples/bootstrap5/project/wsgi.py": "e3b10db172b3a40bc9ca05a08c50db794ab8a4f3685ad5b88c8321a074211460",
+          "src/crud_views/experimental/__init__.py": "e3454d652109ca12b523d84c05b1583c9c6b8f4272cb5a8e81cf1b8b3c2aab57",
+          "src/crud_views/experimental/navigation/__init__.py": "3c1d821c2d5e5e1a89f18cc70287e8f67c0627571a857cc7fe069e62067b24ef",
+          "src/crud_views/experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+          "src/crud_views/experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+          "src/crud_views/experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+          "src/crud_views/experimental/navigation/_render.py": "413fe395eb4a979dcd3fb8dc3358fcde0a03df5791926ea84d31a5af1ffc2237",
+          "src/crud_views/experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
+          "src/crud_views/experimental/navigation/_routes.py": "21da1d2c645357cd3b1ec47b05debca6e58cfa68e6f29a28c684913c0b9c60c9",
+          "src/crud_views/static/crud_views/experimental/navigation/navigation.css": "182bb05a118042d3181cc015c342d66ce904d962ada1513806b9a2584c4a8030",
+          "src/crud_views/static/crud_views/experimental/navigation/tree.js": "9b80a89f9382be8355efed3c52061884cfb15cd4fff87b071af41f85e0af4619",
+          "src/crud_views/templates/crud_views/experimental/navigation/children.html": "23e3d08d4898ff59bb9161ee75f1d768b4333bbc950868bf6afa713fcb8f9a22",
+          "src/crud_views/templates/crud_views/experimental/navigation/navbar.html": "033478dfd9733c21e7504be743f65a03a3e8ea577a107e1bc49f4864887fe2bf",
+          "src/crud_views/templates/crud_views/experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+          "src/crud_views/templates/crud_views/experimental/navigation/tree.html": "ca8736902020845e9b333d707346b64ffe864395bda5b34671fd6cc76f9c4e71",
+          "tests/browser/experimental-navigation.cjs": "ad8b562d1d47fc45b2f3ad9c04d77ff8f4afff435dd12dcc41a81f6563a23bf5",
+          "tests/browser/experimental_navigation_server.py": "4376798758e0ba52940f7e1fe382e33c1587369f077870636d1c4b6f5dc3c900",
+          "tests/browser/experimental-navigation.test.cjs": "f6c54fedafc95caa1d4061b40e2ce17c10090c67ac18c1dd4ec526c47a84e45e"
+        },
+        "screenshots": [
+          {
+            "case": "smoke",
+            "path": "screenshots/smoke.png",
+            "sha256": "0c1d4c4f678019e6a35072231c228bab6f0cc48b75bd3df19487499b4abac14b"
+          }
+        ]
+      },
+      "green": {
+        "report": "/tmp/cv-0655-ui01-green/report.json",
+        "sha256": "74218db3c8bd3a2c351eb943f34d124f04003152673efba372fc3b640385211d",
+        "revision": "e5200117293a93a10afdd4be02641e636928d1dc",
+        "status": "passed",
+        "error": null,
+        "case_count": 25,
+        "duration_seconds": 25.446,
+        "cleanup": {
+          "pid": 2323283,
+          "stopped": true,
+          "directory": "/tmp/cv-manage-PKyqJU",
+          "databaseRemoved": true
+        },
+        "source_hashes": {
+          "examples/bootstrap5/navigation_demo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/navigation_demo/forms.py": "fe5bd8e61a731d68c05aa2ab6181581321bef84f3adf2550573f580a743b7268",
+          "examples/bootstrap5/navigation_demo/migrations/0001_initial.py": "97a539822150488785b1aa94768e66c139f24424eec2b1e78494ba6171e25109",
+          "examples/bootstrap5/navigation_demo/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/navigation_demo/models.py": "2972d231aed2ed46207a5c293c9fe28a095573c9e240a6a2caadba6e25b41301",
+          "examples/bootstrap5/navigation_demo/navigation.py": "66bd2fb7946ee878c59ddeacc6be42c65fae5589b48af8269744b8adb0426b53",
+          "examples/bootstrap5/navigation_demo/seed.py": "6657d80566fcd79bc3910a7c4f1cfe542d56b2013400f7da40b29a508b5a7b8f",
+          "examples/bootstrap5/navigation_demo/static/navigation_demo/export.js": "67964bbeda7ba7654bd5289d1541d1f47b57531c952b5e6f963458101e6ed993",
+          "examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css": "7799a5f3c16da13811740781f2f64974037f45a4bef33ce0944a6525142d0551",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/answer_list.html": "95154d298534042ce55c289e49366899f22bab91b2dfb392aa1aaec6876af8d0",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/base.html": "19f04ed4e93952b05d89d8e17347702cfb217d341ca87ae92cafa2866d76d716",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html": "de3a96ef1731de09992b458e194df454b148bd7fedad013f5f33146deb0373ef",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/node_content.html": "b78c3455fb49f7b734fe3bbc77d8ceb864f23361791f4fd79d74969685c76e52",
+          "examples/bootstrap5/navigation_demo/tests.py": "bdf503d0c9bc9d23ec02bcac54c1c9cee73e81dd2c512c95fc3bf1f5e9f5a2ad",
+          "examples/bootstrap5/navigation_demo/urls.py": "32213d0487d1ee6823275cad70848f51be25f68ac51cc87e6acfb7e7db84eb71",
+          "examples/bootstrap5/navigation_demo/views.py": "800923fe7a991ecb3e13268397ab420f319052a83f9577c5e6ad11567e9f29a4",
+          "examples/bootstrap5/project/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/asgi.py": "286cb3a5058263bde12c2f108cb9538445890c92cee460b2c66231b376b8f14a",
+          "examples/bootstrap5/project/boot.py": "7037a2e0244420908ff6985e94654ba36bd0d95a438fb02eabaa62597f87a147",
+          "examples/bootstrap5/project/context_processors.py": "b26b70cae5cfcd6ecaf05a750afca44481a257a7e803b03cf376fd5da86a48d5",
+          "examples/bootstrap5/project/features.py": "be579b8ac80620e9fb5f9eddb6cf5cebde68486632f79d37f1c3130ed71a17bd",
+          "examples/bootstrap5/project/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/management/commands/seed.py": "63ce8b1e174ef8f53113511fc410538351871e9f02646f255a49411319f9a3fc",
+          "examples/bootstrap5/project/navigation.py": "8192d0b1de37ddf57d5909655194f7104bea80c24dcc45c3ea9b6347ebe2d556",
+          "examples/bootstrap5/project/ratelimit.py": "0c97b31c723685d0ba2566370552775212f86d974ae3e45cae3048537d7d56f6",
+          "examples/bootstrap5/project/seeding.py": "172e206ede9091b7d9d19273263c9298b7c16dc9808a175b7b8de304ce9e7603",
+          "examples/bootstrap5/project/settings.py": "6245b767adc6bea421958fbb6ac5d5d537d18777a1559e3f7af360b89e774dbb",
+          "examples/bootstrap5/project/settings_demo.py": "2cb0dabab3ace8c01dbe6bde32c3abb3032833c3db42562a84d0cf7ff10c39e1",
+          "examples/bootstrap5/project/templates/project/429.html": "27007ab7f92d5474ea7f6044f8d98112272d3f1d6f85450db4c2b2f0b243f168",
+          "examples/bootstrap5/project/templates/project/base.html": "c5e93ffd7b3263f07a8412f75ca15d7b6d5fb2d8c0eae5755574924a27c7efba",
+          "examples/bootstrap5/project/templates/project/crud_views.html": "0552ec161944f826f16f53960e6157010086cc265a15a8ae23acf0d7ab62398d",
+          "examples/bootstrap5/project/templates/project/example_about.html": "c420845242cf5a4338446e28dd347a0b079aaad8626e5b00c0b860aa661b47e8",
+          "examples/bootstrap5/project/templates/project/footer.html": "8af78a26702344c03f56d80b72fcabecc5d9e0531a803390adc5b5ff2160b192",
+          "examples/bootstrap5/project/templates/project/home.html": "6459b20f2912598ae753f878dcb150edd06520969d3fcdac47ab5f5f70bd76ac",
+          "examples/bootstrap5/project/templates/project/nav.html": "9dab01619f167df9b506cd4886a19baf36d0cad4801394769835fafc05b71619",
+          "examples/bootstrap5/project/templates/project/snippet_panels.html": "71119fe784ca1cf15d67c7aabcb73615ca658c877e9daf246dc897bb5a19ef03",
+          "examples/bootstrap5/project/templates/registration/login.html": "8b3945cef8bedf6f86fed0a73127842d30c60864538e170dc31d7baaeae9992b",
+          "examples/bootstrap5/project/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/templatetags/example_tags.py": "2e822a9470320905876f87a01f210cab77749dc879cb981b1e89558aefd940e0",
+          "examples/bootstrap5/project/test_boot.py": "a3fc55ab63abf5f316ca78e562ccf63e8e8d980e0bb55956c6afb4e049d20d1a",
+          "examples/bootstrap5/project/test_demo.py": "c0b24f7b7dc54a431771487eb2229b562f38ddd9e2c22e7e864ae90d0fa924a9",
+          "examples/bootstrap5/project/test_developer.py": "88e5a426ab598fb54be66e5ac610dcc8b33205064711ab83dbbadc2ac400773e",
+          "examples/bootstrap5/project/test_navigation_logging.py": "0a6d8fb0139b46406dc5e2c692ff032fa44224b61c7241763ef6ffdf4d43224f",
+          "examples/bootstrap5/project/test_ratelimit.py": "36294b6581e3ff2a9e0cec956192bbbf390d7d827217c1b21a17bbac82dde4eb",
+          "examples/bootstrap5/project/testing.py": "939a1b53ed4a6283ec74c2ee61d92fe81a15f661053cc1437d7a0ab2ef60d3ed",
+          "examples/bootstrap5/project/tests.py": "19058dac41e99f6c8a44ed86deb7d1ceba3e9078886921eb3f5f770204e56dc6",
+          "examples/bootstrap5/project/urls.py": "c144084c8e0336f629b653bb65337c65af8035e8e0dfa4cdff3422dbe7c4b2b8",
+          "examples/bootstrap5/project/urls_demo.py": "7b3afb438b8b54a83a415e5c54936b891e26de7beac9be69b2791c53973b3535",
+          "examples/bootstrap5/project/views.py": "04a7c3caa5aa4f2fdc0e56adb64df69fe315961e03c7b569b450b2cb61c7f23b",
+          "examples/bootstrap5/project/wsgi.py": "e3b10db172b3a40bc9ca05a08c50db794ab8a4f3685ad5b88c8321a074211460",
+          "src/crud_views/experimental/__init__.py": "e3454d652109ca12b523d84c05b1583c9c6b8f4272cb5a8e81cf1b8b3c2aab57",
+          "src/crud_views/experimental/navigation/__init__.py": "3c1d821c2d5e5e1a89f18cc70287e8f67c0627571a857cc7fe069e62067b24ef",
+          "src/crud_views/experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+          "src/crud_views/experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+          "src/crud_views/experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+          "src/crud_views/experimental/navigation/_render.py": "413fe395eb4a979dcd3fb8dc3358fcde0a03df5791926ea84d31a5af1ffc2237",
+          "src/crud_views/experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
+          "src/crud_views/experimental/navigation/_routes.py": "21da1d2c645357cd3b1ec47b05debca6e58cfa68e6f29a28c684913c0b9c60c9",
+          "src/crud_views/static/crud_views/experimental/navigation/navigation.css": "6fc380de86b1629d2d884c1ffda198862d58a3ce3833c20b6d538d47f33add54",
+          "src/crud_views/static/crud_views/experimental/navigation/tree.js": "9b80a89f9382be8355efed3c52061884cfb15cd4fff87b071af41f85e0af4619",
+          "src/crud_views/templates/crud_views/experimental/navigation/children.html": "23e3d08d4898ff59bb9161ee75f1d768b4333bbc950868bf6afa713fcb8f9a22",
+          "src/crud_views/templates/crud_views/experimental/navigation/navbar.html": "033478dfd9733c21e7504be743f65a03a3e8ea577a107e1bc49f4864887fe2bf",
+          "src/crud_views/templates/crud_views/experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+          "src/crud_views/templates/crud_views/experimental/navigation/tree.html": "ca8736902020845e9b333d707346b64ffe864395bda5b34671fd6cc76f9c4e71",
+          "tests/browser/experimental-navigation.cjs": "ad8b562d1d47fc45b2f3ad9c04d77ff8f4afff435dd12dcc41a81f6563a23bf5",
+          "tests/browser/experimental_navigation_server.py": "4376798758e0ba52940f7e1fe382e33c1587369f077870636d1c4b6f5dc3c900",
+          "tests/browser/experimental-navigation.test.cjs": "f6c54fedafc95caa1d4061b40e2ce17c10090c67ac18c1dd4ec526c47a84e45e"
+        },
+        "screenshots": [
+          {
+            "case": "smoke",
+            "path": "screenshots/smoke.png",
+            "sha256": "532d4e1be27728764613fe94b9dccfc4179b499d5cddea83e77d701fdd7eec3a"
+          },
+          {
+            "case": "keyboard",
+            "path": "screenshots/keyboard.png",
+            "sha256": "7791b56052b59ae20954e61e5458263c85e4d6f789e81d78582b486230350bc8"
+          },
+          {
+            "case": "prefix",
+            "path": "screenshots/prefix.png",
+            "sha256": "2806c492b71b0d3c7eb1df0c99e943ee7e374c2ac7105565207ba06e0ad20f29"
+          },
+          {
+            "case": "layout-1280",
+            "path": "screenshots/layout-1280.png",
+            "sha256": "415bc01a411ed8c74aab719961769a50cd9bdc928a527aa67f002c2d03939713"
+          },
+          {
+            "case": "layout-1280-tree",
+            "path": "screenshots/layout-1280-tree.png",
+            "sha256": "63172f409c25f84800f744df8a53feee2c1528d96166e86ebd82e0392d5954d7"
+          },
+          {
+            "case": "layout-320",
+            "path": "screenshots/layout-320.png",
+            "sha256": "168c18324f5740259cc20987cf14ee5d963386d3f002a275c09df631b335df2b"
+          },
+          {
+            "case": "layout-320-tree",
+            "path": "screenshots/layout-320-tree.png",
+            "sha256": "8cf3411c3b072ba46a78f59cd48962894e4dba2cb3ff3f6d3abb73265f29d55f"
+          },
+          {
+            "case": "layout-reflow",
+            "path": "screenshots/layout-reflow.png",
+            "sha256": "ceeb76014e7e4ea71f699e945d608e13e17c93b48fe4b3ecac03653d8684529c"
+          },
+          {
+            "case": "layout-reflow-tree",
+            "path": "screenshots/layout-reflow-tree.png",
+            "sha256": "c68b2bc5e26d8c2e27bd56881d13e668df86706d47f01be1ad1ab40c40563870"
+          },
+          {
+            "case": "no-js",
+            "path": "screenshots/no-js.png",
+            "sha256": "ead72333f96d63d1a6667877d90f3861e4a6e1bd037781086facadbc7aa4ffc9"
+          },
+          {
+            "case": "missing-adapter",
+            "path": "screenshots/missing-adapter.png",
+            "sha256": "5064c8cb1fb87ce24e3f991d13c91baabd9161ce1c99692d60d67d376e00d9a5"
+          },
+          {
+            "case": "failed-adapter",
+            "path": "screenshots/failed-adapter.png",
+            "sha256": "5064c8cb1fb87ce24e3f991d13c91baabd9161ce1c99692d60d67d376e00d9a5"
+          },
+          {
+            "case": "entry",
+            "path": "screenshots/entry.png",
+            "sha256": "2f1a8fee0d288b68b5699f7485755b7e8614819d7e7f1ee0d8a5495344ee8a34"
+          },
+          {
+            "case": "entry-reflow",
+            "path": "screenshots/entry-reflow.png",
+            "sha256": "4127f7e96a58fa74413544b9b1f2282fb80cc7eefa93202d3b9285750832969e"
+          },
+          {
+            "case": "empty-entry",
+            "path": "screenshots/empty-entry.png",
+            "sha256": "0a7f930dd965bb470fabaabf0ab84d7bc5b2aff4881b30c4fb2cc9f53db173bb"
+          },
+          {
+            "case": "empty-entry-reflow",
+            "path": "screenshots/empty-entry-reflow.png",
+            "sha256": "9ab51d551fc1d41639af55a4efeaf15dfb2770c67d2119619334e9814e8381c8"
+          }
+        ]
+      }
+    },
+    "ui02": {
+      "red": {
+        "report": "/tmp/cv-0655-ui02-red/report.json",
+        "sha256": "06cee76e64c744f38ac4f328df25a3ad886da0f336cb1e0c67acd10cc941660e",
+        "revision": "ff904db4e9be92b22d818341029e55a3e4d8b659",
+        "status": "failed",
+        "error": "AssertionError [ERR_ASSERTION]: Metadata must be neutral unless current: {\"text\":\"In progress\",\"current\":false,\"section\":true,\"color\":\"rgb(13, 110, 253)\",\"decorations\":[\"none\",\"underline\",\"none\",\"none\"],\"captionDecoration\":null}\n+ actual - expected\n\n+ 'rgb(13, 110, 253)'\n- 'rgba(33, 37, 41, 0.75)'\n      ^\n\n    at metadataPresentation (/home/alex/projects/alex/django-crud-views/tests/browser/experimental-navigation.cjs:178:16)\n    at async smoke (/home/alex/projects/alex/django-crud-views/tests/browser/experimental-navigation.cjs:213:22)\n    at async runCases (/home/alex/projects/alex/django-crud-views/tests/browser/experimental-navigation.cjs:224:18)\n    at async main (/home/alex/projects/alex/django-crud-views/tests/browser/experimental-navigation.cjs:617:9)",
+        "case_count": 0,
+        "duration_seconds": 4.856,
+        "cleanup": {
+          "pid": 2331783,
+          "stopped": true,
+          "directory": "/tmp/cv-manage-lXqaYK",
+          "databaseRemoved": true
+        },
+        "source_hashes": {
+          "examples/bootstrap5/navigation_demo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/navigation_demo/forms.py": "fe5bd8e61a731d68c05aa2ab6181581321bef84f3adf2550573f580a743b7268",
+          "examples/bootstrap5/navigation_demo/migrations/0001_initial.py": "97a539822150488785b1aa94768e66c139f24424eec2b1e78494ba6171e25109",
+          "examples/bootstrap5/navigation_demo/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/navigation_demo/models.py": "2972d231aed2ed46207a5c293c9fe28a095573c9e240a6a2caadba6e25b41301",
+          "examples/bootstrap5/navigation_demo/navigation.py": "66bd2fb7946ee878c59ddeacc6be42c65fae5589b48af8269744b8adb0426b53",
+          "examples/bootstrap5/navigation_demo/seed.py": "6657d80566fcd79bc3910a7c4f1cfe542d56b2013400f7da40b29a508b5a7b8f",
+          "examples/bootstrap5/navigation_demo/static/navigation_demo/export.js": "67964bbeda7ba7654bd5289d1541d1f47b57531c952b5e6f963458101e6ed993",
+          "examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css": "7799a5f3c16da13811740781f2f64974037f45a4bef33ce0944a6525142d0551",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/answer_list.html": "95154d298534042ce55c289e49366899f22bab91b2dfb392aa1aaec6876af8d0",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/base.html": "19f04ed4e93952b05d89d8e17347702cfb217d341ca87ae92cafa2866d76d716",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html": "de3a96ef1731de09992b458e194df454b148bd7fedad013f5f33146deb0373ef",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/node_content.html": "b78c3455fb49f7b734fe3bbc77d8ceb864f23361791f4fd79d74969685c76e52",
+          "examples/bootstrap5/navigation_demo/tests.py": "bdf503d0c9bc9d23ec02bcac54c1c9cee73e81dd2c512c95fc3bf1f5e9f5a2ad",
+          "examples/bootstrap5/navigation_demo/urls.py": "32213d0487d1ee6823275cad70848f51be25f68ac51cc87e6acfb7e7db84eb71",
+          "examples/bootstrap5/navigation_demo/views.py": "800923fe7a991ecb3e13268397ab420f319052a83f9577c5e6ad11567e9f29a4",
+          "examples/bootstrap5/project/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/asgi.py": "286cb3a5058263bde12c2f108cb9538445890c92cee460b2c66231b376b8f14a",
+          "examples/bootstrap5/project/boot.py": "7037a2e0244420908ff6985e94654ba36bd0d95a438fb02eabaa62597f87a147",
+          "examples/bootstrap5/project/context_processors.py": "b26b70cae5cfcd6ecaf05a750afca44481a257a7e803b03cf376fd5da86a48d5",
+          "examples/bootstrap5/project/features.py": "be579b8ac80620e9fb5f9eddb6cf5cebde68486632f79d37f1c3130ed71a17bd",
+          "examples/bootstrap5/project/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/management/commands/seed.py": "63ce8b1e174ef8f53113511fc410538351871e9f02646f255a49411319f9a3fc",
+          "examples/bootstrap5/project/navigation.py": "8192d0b1de37ddf57d5909655194f7104bea80c24dcc45c3ea9b6347ebe2d556",
+          "examples/bootstrap5/project/ratelimit.py": "0c97b31c723685d0ba2566370552775212f86d974ae3e45cae3048537d7d56f6",
+          "examples/bootstrap5/project/seeding.py": "172e206ede9091b7d9d19273263c9298b7c16dc9808a175b7b8de304ce9e7603",
+          "examples/bootstrap5/project/settings.py": "6245b767adc6bea421958fbb6ac5d5d537d18777a1559e3f7af360b89e774dbb",
+          "examples/bootstrap5/project/settings_demo.py": "2cb0dabab3ace8c01dbe6bde32c3abb3032833c3db42562a84d0cf7ff10c39e1",
+          "examples/bootstrap5/project/templates/project/429.html": "27007ab7f92d5474ea7f6044f8d98112272d3f1d6f85450db4c2b2f0b243f168",
+          "examples/bootstrap5/project/templates/project/base.html": "c5e93ffd7b3263f07a8412f75ca15d7b6d5fb2d8c0eae5755574924a27c7efba",
+          "examples/bootstrap5/project/templates/project/crud_views.html": "0552ec161944f826f16f53960e6157010086cc265a15a8ae23acf0d7ab62398d",
+          "examples/bootstrap5/project/templates/project/example_about.html": "c420845242cf5a4338446e28dd347a0b079aaad8626e5b00c0b860aa661b47e8",
+          "examples/bootstrap5/project/templates/project/footer.html": "8af78a26702344c03f56d80b72fcabecc5d9e0531a803390adc5b5ff2160b192",
+          "examples/bootstrap5/project/templates/project/home.html": "6459b20f2912598ae753f878dcb150edd06520969d3fcdac47ab5f5f70bd76ac",
+          "examples/bootstrap5/project/templates/project/nav.html": "9dab01619f167df9b506cd4886a19baf36d0cad4801394769835fafc05b71619",
+          "examples/bootstrap5/project/templates/project/snippet_panels.html": "71119fe784ca1cf15d67c7aabcb73615ca658c877e9daf246dc897bb5a19ef03",
+          "examples/bootstrap5/project/templates/registration/login.html": "8b3945cef8bedf6f86fed0a73127842d30c60864538e170dc31d7baaeae9992b",
+          "examples/bootstrap5/project/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/templatetags/example_tags.py": "2e822a9470320905876f87a01f210cab77749dc879cb981b1e89558aefd940e0",
+          "examples/bootstrap5/project/test_boot.py": "a3fc55ab63abf5f316ca78e562ccf63e8e8d980e0bb55956c6afb4e049d20d1a",
+          "examples/bootstrap5/project/test_demo.py": "c0b24f7b7dc54a431771487eb2229b562f38ddd9e2c22e7e864ae90d0fa924a9",
+          "examples/bootstrap5/project/test_developer.py": "88e5a426ab598fb54be66e5ac610dcc8b33205064711ab83dbbadc2ac400773e",
+          "examples/bootstrap5/project/test_navigation_logging.py": "0a6d8fb0139b46406dc5e2c692ff032fa44224b61c7241763ef6ffdf4d43224f",
+          "examples/bootstrap5/project/test_ratelimit.py": "36294b6581e3ff2a9e0cec956192bbbf390d7d827217c1b21a17bbac82dde4eb",
+          "examples/bootstrap5/project/testing.py": "939a1b53ed4a6283ec74c2ee61d92fe81a15f661053cc1437d7a0ab2ef60d3ed",
+          "examples/bootstrap5/project/tests.py": "19058dac41e99f6c8a44ed86deb7d1ceba3e9078886921eb3f5f770204e56dc6",
+          "examples/bootstrap5/project/urls.py": "c144084c8e0336f629b653bb65337c65af8035e8e0dfa4cdff3422dbe7c4b2b8",
+          "examples/bootstrap5/project/urls_demo.py": "7b3afb438b8b54a83a415e5c54936b891e26de7beac9be69b2791c53973b3535",
+          "examples/bootstrap5/project/views.py": "04a7c3caa5aa4f2fdc0e56adb64df69fe315961e03c7b569b450b2cb61c7f23b",
+          "examples/bootstrap5/project/wsgi.py": "e3b10db172b3a40bc9ca05a08c50db794ab8a4f3685ad5b88c8321a074211460",
+          "src/crud_views/experimental/__init__.py": "e3454d652109ca12b523d84c05b1583c9c6b8f4272cb5a8e81cf1b8b3c2aab57",
+          "src/crud_views/experimental/navigation/__init__.py": "3c1d821c2d5e5e1a89f18cc70287e8f67c0627571a857cc7fe069e62067b24ef",
+          "src/crud_views/experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+          "src/crud_views/experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+          "src/crud_views/experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+          "src/crud_views/experimental/navigation/_render.py": "413fe395eb4a979dcd3fb8dc3358fcde0a03df5791926ea84d31a5af1ffc2237",
+          "src/crud_views/experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
+          "src/crud_views/experimental/navigation/_routes.py": "21da1d2c645357cd3b1ec47b05debca6e58cfa68e6f29a28c684913c0b9c60c9",
+          "src/crud_views/static/crud_views/experimental/navigation/navigation.css": "6fc380de86b1629d2d884c1ffda198862d58a3ce3833c20b6d538d47f33add54",
+          "src/crud_views/static/crud_views/experimental/navigation/tree.js": "9b80a89f9382be8355efed3c52061884cfb15cd4fff87b071af41f85e0af4619",
+          "src/crud_views/templates/crud_views/experimental/navigation/children.html": "23e3d08d4898ff59bb9161ee75f1d768b4333bbc950868bf6afa713fcb8f9a22",
+          "src/crud_views/templates/crud_views/experimental/navigation/navbar.html": "033478dfd9733c21e7504be743f65a03a3e8ea577a107e1bc49f4864887fe2bf",
+          "src/crud_views/templates/crud_views/experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+          "src/crud_views/templates/crud_views/experimental/navigation/tree.html": "ca8736902020845e9b333d707346b64ffe864395bda5b34671fd6cc76f9c4e71",
+          "tests/browser/experimental-navigation.cjs": "621b199da56f879a12441134800c7faa9335171a1a603a82dbd3f7567e406158",
+          "tests/browser/experimental_navigation_server.py": "4376798758e0ba52940f7e1fe382e33c1587369f077870636d1c4b6f5dc3c900",
+          "tests/browser/experimental-navigation.test.cjs": "f6c54fedafc95caa1d4061b40e2ce17c10090c67ac18c1dd4ec526c47a84e45e"
+        },
+        "screenshots": [
+          {
+            "case": "smoke",
+            "path": "screenshots/smoke.png",
+            "sha256": "532d4e1be27728764613fe94b9dccfc4179b499d5cddea83e77d701fdd7eec3a"
+          }
+        ]
+      },
+      "green": {
+        "report": "/tmp/cv-0655-ui02-green/report.json",
+        "sha256": "3de825e6ccdcaf791171f5846f0e3007d65efbd390371447c12547a2c31f37ce",
+        "revision": "ff904db4e9be92b22d818341029e55a3e4d8b659",
+        "status": "passed",
+        "error": null,
+        "case_count": 25,
+        "duration_seconds": 23.14,
+        "cleanup": {
+          "pid": 2332322,
+          "stopped": true,
+          "directory": "/tmp/cv-manage-ZfQ4RY",
+          "databaseRemoved": true
+        },
+        "source_hashes": {
+          "examples/bootstrap5/navigation_demo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/navigation_demo/forms.py": "fe5bd8e61a731d68c05aa2ab6181581321bef84f3adf2550573f580a743b7268",
+          "examples/bootstrap5/navigation_demo/migrations/0001_initial.py": "97a539822150488785b1aa94768e66c139f24424eec2b1e78494ba6171e25109",
+          "examples/bootstrap5/navigation_demo/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/navigation_demo/models.py": "2972d231aed2ed46207a5c293c9fe28a095573c9e240a6a2caadba6e25b41301",
+          "examples/bootstrap5/navigation_demo/navigation.py": "66bd2fb7946ee878c59ddeacc6be42c65fae5589b48af8269744b8adb0426b53",
+          "examples/bootstrap5/navigation_demo/seed.py": "6657d80566fcd79bc3910a7c4f1cfe542d56b2013400f7da40b29a508b5a7b8f",
+          "examples/bootstrap5/navigation_demo/static/navigation_demo/export.js": "67964bbeda7ba7654bd5289d1541d1f47b57531c952b5e6f963458101e6ed993",
+          "examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css": "7c19cb7e355a366a4003e7d97f951856285de162a570b2f37005c28afaf15913",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/answer_list.html": "95154d298534042ce55c289e49366899f22bab91b2dfb392aa1aaec6876af8d0",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/base.html": "19f04ed4e93952b05d89d8e17347702cfb217d341ca87ae92cafa2866d76d716",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html": "de3a96ef1731de09992b458e194df454b148bd7fedad013f5f33146deb0373ef",
+          "examples/bootstrap5/navigation_demo/templates/navigation_demo/node_content.html": "beec019632a4c8ac8c244532877079d8be88fedd4191273660da6f75a62418dc",
+          "examples/bootstrap5/navigation_demo/tests.py": "bdf503d0c9bc9d23ec02bcac54c1c9cee73e81dd2c512c95fc3bf1f5e9f5a2ad",
+          "examples/bootstrap5/navigation_demo/urls.py": "32213d0487d1ee6823275cad70848f51be25f68ac51cc87e6acfb7e7db84eb71",
+          "examples/bootstrap5/navigation_demo/views.py": "800923fe7a991ecb3e13268397ab420f319052a83f9577c5e6ad11567e9f29a4",
+          "examples/bootstrap5/project/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/asgi.py": "286cb3a5058263bde12c2f108cb9538445890c92cee460b2c66231b376b8f14a",
+          "examples/bootstrap5/project/boot.py": "7037a2e0244420908ff6985e94654ba36bd0d95a438fb02eabaa62597f87a147",
+          "examples/bootstrap5/project/context_processors.py": "b26b70cae5cfcd6ecaf05a750afca44481a257a7e803b03cf376fd5da86a48d5",
+          "examples/bootstrap5/project/features.py": "be579b8ac80620e9fb5f9eddb6cf5cebde68486632f79d37f1c3130ed71a17bd",
+          "examples/bootstrap5/project/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/management/commands/seed.py": "63ce8b1e174ef8f53113511fc410538351871e9f02646f255a49411319f9a3fc",
+          "examples/bootstrap5/project/navigation.py": "8192d0b1de37ddf57d5909655194f7104bea80c24dcc45c3ea9b6347ebe2d556",
+          "examples/bootstrap5/project/ratelimit.py": "0c97b31c723685d0ba2566370552775212f86d974ae3e45cae3048537d7d56f6",
+          "examples/bootstrap5/project/seeding.py": "172e206ede9091b7d9d19273263c9298b7c16dc9808a175b7b8de304ce9e7603",
+          "examples/bootstrap5/project/settings.py": "6245b767adc6bea421958fbb6ac5d5d537d18777a1559e3f7af360b89e774dbb",
+          "examples/bootstrap5/project/settings_demo.py": "2cb0dabab3ace8c01dbe6bde32c3abb3032833c3db42562a84d0cf7ff10c39e1",
+          "examples/bootstrap5/project/templates/project/429.html": "27007ab7f92d5474ea7f6044f8d98112272d3f1d6f85450db4c2b2f0b243f168",
+          "examples/bootstrap5/project/templates/project/base.html": "c5e93ffd7b3263f07a8412f75ca15d7b6d5fb2d8c0eae5755574924a27c7efba",
+          "examples/bootstrap5/project/templates/project/crud_views.html": "0552ec161944f826f16f53960e6157010086cc265a15a8ae23acf0d7ab62398d",
+          "examples/bootstrap5/project/templates/project/example_about.html": "c420845242cf5a4338446e28dd347a0b079aaad8626e5b00c0b860aa661b47e8",
+          "examples/bootstrap5/project/templates/project/footer.html": "8af78a26702344c03f56d80b72fcabecc5d9e0531a803390adc5b5ff2160b192",
+          "examples/bootstrap5/project/templates/project/home.html": "6459b20f2912598ae753f878dcb150edd06520969d3fcdac47ab5f5f70bd76ac",
+          "examples/bootstrap5/project/templates/project/nav.html": "9dab01619f167df9b506cd4886a19baf36d0cad4801394769835fafc05b71619",
+          "examples/bootstrap5/project/templates/project/snippet_panels.html": "71119fe784ca1cf15d67c7aabcb73615ca658c877e9daf246dc897bb5a19ef03",
+          "examples/bootstrap5/project/templates/registration/login.html": "8b3945cef8bedf6f86fed0a73127842d30c60864538e170dc31d7baaeae9992b",
+          "examples/bootstrap5/project/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "examples/bootstrap5/project/templatetags/example_tags.py": "2e822a9470320905876f87a01f210cab77749dc879cb981b1e89558aefd940e0",
+          "examples/bootstrap5/project/test_boot.py": "a3fc55ab63abf5f316ca78e562ccf63e8e8d980e0bb55956c6afb4e049d20d1a",
+          "examples/bootstrap5/project/test_demo.py": "c0b24f7b7dc54a431771487eb2229b562f38ddd9e2c22e7e864ae90d0fa924a9",
+          "examples/bootstrap5/project/test_developer.py": "88e5a426ab598fb54be66e5ac610dcc8b33205064711ab83dbbadc2ac400773e",
+          "examples/bootstrap5/project/test_navigation_logging.py": "0a6d8fb0139b46406dc5e2c692ff032fa44224b61c7241763ef6ffdf4d43224f",
+          "examples/bootstrap5/project/test_ratelimit.py": "36294b6581e3ff2a9e0cec956192bbbf390d7d827217c1b21a17bbac82dde4eb",
+          "examples/bootstrap5/project/testing.py": "939a1b53ed4a6283ec74c2ee61d92fe81a15f661053cc1437d7a0ab2ef60d3ed",
+          "examples/bootstrap5/project/tests.py": "19058dac41e99f6c8a44ed86deb7d1ceba3e9078886921eb3f5f770204e56dc6",
+          "examples/bootstrap5/project/urls.py": "c144084c8e0336f629b653bb65337c65af8035e8e0dfa4cdff3422dbe7c4b2b8",
+          "examples/bootstrap5/project/urls_demo.py": "7b3afb438b8b54a83a415e5c54936b891e26de7beac9be69b2791c53973b3535",
+          "examples/bootstrap5/project/views.py": "04a7c3caa5aa4f2fdc0e56adb64df69fe315961e03c7b569b450b2cb61c7f23b",
+          "examples/bootstrap5/project/wsgi.py": "e3b10db172b3a40bc9ca05a08c50db794ab8a4f3685ad5b88c8321a074211460",
+          "src/crud_views/experimental/__init__.py": "e3454d652109ca12b523d84c05b1583c9c6b8f4272cb5a8e81cf1b8b3c2aab57",
+          "src/crud_views/experimental/navigation/__init__.py": "3c1d821c2d5e5e1a89f18cc70287e8f67c0627571a857cc7fe069e62067b24ef",
+          "src/crud_views/experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+          "src/crud_views/experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+          "src/crud_views/experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+          "src/crud_views/experimental/navigation/_render.py": "413fe395eb4a979dcd3fb8dc3358fcde0a03df5791926ea84d31a5af1ffc2237",
+          "src/crud_views/experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
+          "src/crud_views/experimental/navigation/_routes.py": "21da1d2c645357cd3b1ec47b05debca6e58cfa68e6f29a28c684913c0b9c60c9",
+          "src/crud_views/static/crud_views/experimental/navigation/navigation.css": "6fc380de86b1629d2d884c1ffda198862d58a3ce3833c20b6d538d47f33add54",
+          "src/crud_views/static/crud_views/experimental/navigation/tree.js": "9b80a89f9382be8355efed3c52061884cfb15cd4fff87b071af41f85e0af4619",
+          "src/crud_views/templates/crud_views/experimental/navigation/children.html": "23e3d08d4898ff59bb9161ee75f1d768b4333bbc950868bf6afa713fcb8f9a22",
+          "src/crud_views/templates/crud_views/experimental/navigation/navbar.html": "033478dfd9733c21e7504be743f65a03a3e8ea577a107e1bc49f4864887fe2bf",
+          "src/crud_views/templates/crud_views/experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+          "src/crud_views/templates/crud_views/experimental/navigation/tree.html": "ca8736902020845e9b333d707346b64ffe864395bda5b34671fd6cc76f9c4e71",
+          "tests/browser/experimental-navigation.cjs": "621b199da56f879a12441134800c7faa9335171a1a603a82dbd3f7567e406158",
+          "tests/browser/experimental_navigation_server.py": "4376798758e0ba52940f7e1fe382e33c1587369f077870636d1c4b6f5dc3c900",
+          "tests/browser/experimental-navigation.test.cjs": "f6c54fedafc95caa1d4061b40e2ce17c10090c67ac18c1dd4ec526c47a84e45e"
+        },
+        "screenshots": [
+          {
+            "case": "smoke",
+            "path": "screenshots/smoke.png",
+            "sha256": "ad1780f0c4c59c1fc31d3cafffed369b79a9703a7ed08b9de7fe19a93be77d50"
+          },
+          {
+            "case": "keyboard",
+            "path": "screenshots/keyboard.png",
+            "sha256": "4e2eab083d71dd58d30e6d6f579688fddaffb30926e2f11efd3dc872751a9e48"
+          },
+          {
+            "case": "prefix",
+            "path": "screenshots/prefix.png",
+            "sha256": "2e4c674a303e861cdb7241460d81f8038fc8b24f4ed6236b36bc9f5fb7a38106"
+          },
+          {
+            "case": "layout-1280",
+            "path": "screenshots/layout-1280.png",
+            "sha256": "415bc01a411ed8c74aab719961769a50cd9bdc928a527aa67f002c2d03939713"
+          },
+          {
+            "case": "layout-1280-tree",
+            "path": "screenshots/layout-1280-tree.png",
+            "sha256": "63172f409c25f84800f744df8a53feee2c1528d96166e86ebd82e0392d5954d7"
+          },
+          {
+            "case": "layout-320",
+            "path": "screenshots/layout-320.png",
+            "sha256": "4b4e0a8bbdf434d1dbe6c4aacf5fef44c8dbba9930a9bf1803984e3daaa13f1a"
+          },
+          {
+            "case": "layout-320-tree",
+            "path": "screenshots/layout-320-tree.png",
+            "sha256": "8cf3411c3b072ba46a78f59cd48962894e4dba2cb3ff3f6d3abb73265f29d55f"
+          },
+          {
+            "case": "layout-reflow",
+            "path": "screenshots/layout-reflow.png",
+            "sha256": "fe139a6a7033e5371052c2b63941358af0c3c11d76aab2afe47d159c9d8e5a16"
+          },
+          {
+            "case": "layout-reflow-tree",
+            "path": "screenshots/layout-reflow-tree.png",
+            "sha256": "c68b2bc5e26d8c2e27bd56881d13e668df86706d47f01be1ad1ab40c40563870"
+          },
+          {
+            "case": "no-js",
+            "path": "screenshots/no-js.png",
+            "sha256": "905b441c203d60796e0c43256909f0e89f2b2ce46a9b54b5bed5cd8f4942eace"
+          },
+          {
+            "case": "missing-adapter",
+            "path": "screenshots/missing-adapter.png",
+            "sha256": "c868b483b924caa712afd25cafbcf0e5e286d4dd67edbda970b507c20461e949"
+          },
+          {
+            "case": "failed-adapter",
+            "path": "screenshots/failed-adapter.png",
+            "sha256": "c868b483b924caa712afd25cafbcf0e5e286d4dd67edbda970b507c20461e949"
+          },
+          {
+            "case": "entry",
+            "path": "screenshots/entry.png",
+            "sha256": "2f1a8fee0d288b68b5699f7485755b7e8614819d7e7f1ee0d8a5495344ee8a34"
+          },
+          {
+            "case": "entry-reflow",
+            "path": "screenshots/entry-reflow.png",
+            "sha256": "4127f7e96a58fa74413544b9b1f2282fb80cc7eefa93202d3b9285750832969e"
+          },
+          {
+            "case": "empty-entry",
+            "path": "screenshots/empty-entry.png",
+            "sha256": "0a7f930dd965bb470fabaabf0ab84d7bc5b2aff4881b30c4fb2cc9f53db173bb"
+          },
+          {
+            "case": "empty-entry-reflow",
+            "path": "screenshots/empty-entry-reflow.png",
+            "sha256": "9ab51d551fc1d41639af55a4efeaf15dfb2770c67d2119619334e9814e8381c8"
+          }
+        ]
+      }
+    }
+  },
+  "final_browser": {
+    "report": "/tmp/cv-0655-browser-ui-fixed/report.json",
+    "sha256": "6e6b6cfe51e8d05172fd2a76e1961838ec219bb966ee8a9b7dac225d2cb803a7",
+    "runtime": {
+      "node": "v24.21.0",
+      "python": "3.12.3",
+      "django": "6.0.10",
+      "pythonPath": "/home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python",
+      "packagePath": "/home/alex/projects/alex/django-crud-views/src/crud_views/__init__.py",
+      "settingsPath": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5/project/settings.py",
+      "playwright": "1.64.1",
+      "playwrightPath": "/home/alex/.npm/_npx/e41f203b7505f1fb/node_modules/playwright",
+      "chromiumPath": "/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+      "chromium": "159.0.8154.6"
+    },
+    "source_hashes": {
+      "examples/bootstrap5/navigation_demo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/navigation_demo/forms.py": "fe5bd8e61a731d68c05aa2ab6181581321bef84f3adf2550573f580a743b7268",
+      "examples/bootstrap5/navigation_demo/migrations/0001_initial.py": "97a539822150488785b1aa94768e66c139f24424eec2b1e78494ba6171e25109",
+      "examples/bootstrap5/navigation_demo/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/navigation_demo/models.py": "2972d231aed2ed46207a5c293c9fe28a095573c9e240a6a2caadba6e25b41301",
+      "examples/bootstrap5/navigation_demo/navigation.py": "66bd2fb7946ee878c59ddeacc6be42c65fae5589b48af8269744b8adb0426b53",
+      "examples/bootstrap5/navigation_demo/seed.py": "6657d80566fcd79bc3910a7c4f1cfe542d56b2013400f7da40b29a508b5a7b8f",
+      "examples/bootstrap5/navigation_demo/static/navigation_demo/export.js": "67964bbeda7ba7654bd5289d1541d1f47b57531c952b5e6f963458101e6ed993",
+      "examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css": "7c19cb7e355a366a4003e7d97f951856285de162a570b2f37005c28afaf15913",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/answer_list.html": "95154d298534042ce55c289e49366899f22bab91b2dfb392aa1aaec6876af8d0",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/base.html": "19f04ed4e93952b05d89d8e17347702cfb217d341ca87ae92cafa2866d76d716",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html": "de3a96ef1731de09992b458e194df454b148bd7fedad013f5f33146deb0373ef",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/node_content.html": "beec019632a4c8ac8c244532877079d8be88fedd4191273660da6f75a62418dc",
+      "examples/bootstrap5/navigation_demo/tests.py": "bdf503d0c9bc9d23ec02bcac54c1c9cee73e81dd2c512c95fc3bf1f5e9f5a2ad",
+      "examples/bootstrap5/navigation_demo/urls.py": "32213d0487d1ee6823275cad70848f51be25f68ac51cc87e6acfb7e7db84eb71",
+      "examples/bootstrap5/navigation_demo/views.py": "800923fe7a991ecb3e13268397ab420f319052a83f9577c5e6ad11567e9f29a4",
+      "examples/bootstrap5/project/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/project/asgi.py": "286cb3a5058263bde12c2f108cb9538445890c92cee460b2c66231b376b8f14a",
+      "examples/bootstrap5/project/boot.py": "7037a2e0244420908ff6985e94654ba36bd0d95a438fb02eabaa62597f87a147",
+      "examples/bootstrap5/project/context_processors.py": "b26b70cae5cfcd6ecaf05a750afca44481a257a7e803b03cf376fd5da86a48d5",
+      "examples/bootstrap5/project/features.py": "be579b8ac80620e9fb5f9eddb6cf5cebde68486632f79d37f1c3130ed71a17bd",
+      "examples/bootstrap5/project/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/project/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/project/management/commands/seed.py": "63ce8b1e174ef8f53113511fc410538351871e9f02646f255a49411319f9a3fc",
+      "examples/bootstrap5/project/navigation.py": "8192d0b1de37ddf57d5909655194f7104bea80c24dcc45c3ea9b6347ebe2d556",
+      "examples/bootstrap5/project/ratelimit.py": "0c97b31c723685d0ba2566370552775212f86d974ae3e45cae3048537d7d56f6",
+      "examples/bootstrap5/project/seeding.py": "172e206ede9091b7d9d19273263c9298b7c16dc9808a175b7b8de304ce9e7603",
+      "examples/bootstrap5/project/settings.py": "6245b767adc6bea421958fbb6ac5d5d537d18777a1559e3f7af360b89e774dbb",
+      "examples/bootstrap5/project/settings_demo.py": "2cb0dabab3ace8c01dbe6bde32c3abb3032833c3db42562a84d0cf7ff10c39e1",
+      "examples/bootstrap5/project/templates/project/429.html": "27007ab7f92d5474ea7f6044f8d98112272d3f1d6f85450db4c2b2f0b243f168",
+      "examples/bootstrap5/project/templates/project/base.html": "c5e93ffd7b3263f07a8412f75ca15d7b6d5fb2d8c0eae5755574924a27c7efba",
+      "examples/bootstrap5/project/templates/project/crud_views.html": "0552ec161944f826f16f53960e6157010086cc265a15a8ae23acf0d7ab62398d",
+      "examples/bootstrap5/project/templates/project/example_about.html": "c420845242cf5a4338446e28dd347a0b079aaad8626e5b00c0b860aa661b47e8",
+      "examples/bootstrap5/project/templates/project/footer.html": "8af78a26702344c03f56d80b72fcabecc5d9e0531a803390adc5b5ff2160b192",
+      "examples/bootstrap5/project/templates/project/home.html": "6459b20f2912598ae753f878dcb150edd06520969d3fcdac47ab5f5f70bd76ac",
+      "examples/bootstrap5/project/templates/project/nav.html": "9dab01619f167df9b506cd4886a19baf36d0cad4801394769835fafc05b71619",
+      "examples/bootstrap5/project/templates/project/snippet_panels.html": "71119fe784ca1cf15d67c7aabcb73615ca658c877e9daf246dc897bb5a19ef03",
+      "examples/bootstrap5/project/templates/registration/login.html": "8b3945cef8bedf6f86fed0a73127842d30c60864538e170dc31d7baaeae9992b",
+      "examples/bootstrap5/project/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/project/templatetags/example_tags.py": "2e822a9470320905876f87a01f210cab77749dc879cb981b1e89558aefd940e0",
+      "examples/bootstrap5/project/test_boot.py": "a3fc55ab63abf5f316ca78e562ccf63e8e8d980e0bb55956c6afb4e049d20d1a",
+      "examples/bootstrap5/project/test_demo.py": "c0b24f7b7dc54a431771487eb2229b562f38ddd9e2c22e7e864ae90d0fa924a9",
+      "examples/bootstrap5/project/test_developer.py": "88e5a426ab598fb54be66e5ac610dcc8b33205064711ab83dbbadc2ac400773e",
+      "examples/bootstrap5/project/test_navigation_logging.py": "0a6d8fb0139b46406dc5e2c692ff032fa44224b61c7241763ef6ffdf4d43224f",
+      "examples/bootstrap5/project/test_ratelimit.py": "36294b6581e3ff2a9e0cec956192bbbf390d7d827217c1b21a17bbac82dde4eb",
+      "examples/bootstrap5/project/testing.py": "939a1b53ed4a6283ec74c2ee61d92fe81a15f661053cc1437d7a0ab2ef60d3ed",
+      "examples/bootstrap5/project/tests.py": "19058dac41e99f6c8a44ed86deb7d1ceba3e9078886921eb3f5f770204e56dc6",
+      "examples/bootstrap5/project/urls.py": "c144084c8e0336f629b653bb65337c65af8035e8e0dfa4cdff3422dbe7c4b2b8",
+      "examples/bootstrap5/project/urls_demo.py": "7b3afb438b8b54a83a415e5c54936b891e26de7beac9be69b2791c53973b3535",
+      "examples/bootstrap5/project/views.py": "04a7c3caa5aa4f2fdc0e56adb64df69fe315961e03c7b569b450b2cb61c7f23b",
+      "examples/bootstrap5/project/wsgi.py": "e3b10db172b3a40bc9ca05a08c50db794ab8a4f3685ad5b88c8321a074211460",
+      "src/crud_views/experimental/__init__.py": "e3454d652109ca12b523d84c05b1583c9c6b8f4272cb5a8e81cf1b8b3c2aab57",
+      "src/crud_views/experimental/navigation/__init__.py": "3c1d821c2d5e5e1a89f18cc70287e8f67c0627571a857cc7fe069e62067b24ef",
+      "src/crud_views/experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+      "src/crud_views/experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+      "src/crud_views/experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+      "src/crud_views/experimental/navigation/_render.py": "413fe395eb4a979dcd3fb8dc3358fcde0a03df5791926ea84d31a5af1ffc2237",
+      "src/crud_views/experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
+      "src/crud_views/experimental/navigation/_routes.py": "21da1d2c645357cd3b1ec47b05debca6e58cfa68e6f29a28c684913c0b9c60c9",
+      "src/crud_views/static/crud_views/experimental/navigation/navigation.css": "6fc380de86b1629d2d884c1ffda198862d58a3ce3833c20b6d538d47f33add54",
+      "src/crud_views/static/crud_views/experimental/navigation/tree.js": "9b80a89f9382be8355efed3c52061884cfb15cd4fff87b071af41f85e0af4619",
+      "src/crud_views/templates/crud_views/experimental/navigation/children.html": "23e3d08d4898ff59bb9161ee75f1d768b4333bbc950868bf6afa713fcb8f9a22",
+      "src/crud_views/templates/crud_views/experimental/navigation/navbar.html": "033478dfd9733c21e7504be743f65a03a3e8ea577a107e1bc49f4864887fe2bf",
+      "src/crud_views/templates/crud_views/experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+      "src/crud_views/templates/crud_views/experimental/navigation/tree.html": "ca8736902020845e9b333d707346b64ffe864395bda5b34671fd6cc76f9c4e71",
+      "tests/browser/experimental-navigation.cjs": "621b199da56f879a12441134800c7faa9335171a1a603a82dbd3f7567e406158",
+      "tests/browser/experimental_navigation_server.py": "4376798758e0ba52940f7e1fe382e33c1587369f077870636d1c4b6f5dc3c900",
+      "tests/browser/experimental-navigation.test.cjs": "f6c54fedafc95caa1d4061b40e2ce17c10090c67ac18c1dd4ec526c47a84e45e"
+    },
+    "screenshots": [
+      {
+        "case": "smoke",
+        "path": "screenshots/smoke.png",
+        "sha256": "ad1780f0c4c59c1fc31d3cafffed369b79a9703a7ed08b9de7fe19a93be77d50"
+      },
+      {
+        "case": "keyboard",
+        "path": "screenshots/keyboard.png",
+        "sha256": "4313fa8a5a3ff0f975fe173df42bdf7750a3498bf4274c0ab8d8230a4f1574f8"
+      },
+      {
+        "case": "prefix",
+        "path": "screenshots/prefix.png",
+        "sha256": "2e4c674a303e861cdb7241460d81f8038fc8b24f4ed6236b36bc9f5fb7a38106"
+      },
+      {
+        "case": "layout-1280",
+        "path": "screenshots/layout-1280.png",
+        "sha256": "415bc01a411ed8c74aab719961769a50cd9bdc928a527aa67f002c2d03939713"
+      },
+      {
+        "case": "layout-1280-tree",
+        "path": "screenshots/layout-1280-tree.png",
+        "sha256": "63172f409c25f84800f744df8a53feee2c1528d96166e86ebd82e0392d5954d7"
+      },
+      {
+        "case": "layout-320",
+        "path": "screenshots/layout-320.png",
+        "sha256": "4b4e0a8bbdf434d1dbe6c4aacf5fef44c8dbba9930a9bf1803984e3daaa13f1a"
+      },
+      {
+        "case": "layout-320-tree",
+        "path": "screenshots/layout-320-tree.png",
+        "sha256": "8cf3411c3b072ba46a78f59cd48962894e4dba2cb3ff3f6d3abb73265f29d55f"
+      },
+      {
+        "case": "layout-reflow",
+        "path": "screenshots/layout-reflow.png",
+        "sha256": "d928ba2c34ea230c2d7a9848671fde2f8d08cb1e2cb07a4ff429b696dfb21b69"
+      },
+      {
+        "case": "layout-reflow-tree",
+        "path": "screenshots/layout-reflow-tree.png",
+        "sha256": "c68b2bc5e26d8c2e27bd56881d13e668df86706d47f01be1ad1ab40c40563870"
+      },
+      {
+        "case": "no-js",
+        "path": "screenshots/no-js.png",
+        "sha256": "905b441c203d60796e0c43256909f0e89f2b2ce46a9b54b5bed5cd8f4942eace"
+      },
+      {
+        "case": "missing-adapter",
+        "path": "screenshots/missing-adapter.png",
+        "sha256": "c868b483b924caa712afd25cafbcf0e5e286d4dd67edbda970b507c20461e949"
+      },
+      {
+        "case": "failed-adapter",
+        "path": "screenshots/failed-adapter.png",
+        "sha256": "c868b483b924caa712afd25cafbcf0e5e286d4dd67edbda970b507c20461e949"
+      },
+      {
+        "case": "entry",
+        "path": "screenshots/entry.png",
+        "sha256": "2f1a8fee0d288b68b5699f7485755b7e8614819d7e7f1ee0d8a5495344ee8a34"
+      },
+      {
+        "case": "entry-reflow",
+        "path": "screenshots/entry-reflow.png",
+        "sha256": "4127f7e96a58fa74413544b9b1f2282fb80cc7eefa93202d3b9285750832969e"
+      },
+      {
+        "case": "empty-entry",
+        "path": "screenshots/empty-entry.png",
+        "sha256": "0a7f930dd965bb470fabaabf0ab84d7bc5b2aff4881b30c4fb2cc9f53db173bb"
+      },
+      {
+        "case": "empty-entry-reflow",
+        "path": "screenshots/empty-entry-reflow.png",
+        "sha256": "9ab51d551fc1d41639af55a4efeaf15dfb2770c67d2119619334e9814e8381c8"
+      }
+    ],
+    "cases": [
+      {
+        "id": "smoke",
+        "criteria": {
+          "E1.loading": [
+            "login",
+            "sameOwner",
+            "currentEntity",
+            "hiddenDescendants",
+            "disclosureRequests",
+            "owner",
+            "questionURL",
+            "exportedNodes",
+            "alignment",
+            "metadata"
+          ],
+          "E2.loading": [
+            "login",
+            "sameOwner",
+            "currentEntity",
+            "hiddenDescendants",
+            "disclosureRequests",
+            "owner",
+            "questionURL",
+            "exportedNodes",
+            "alignment",
+            "metadata"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "login",
+          "sameOwner",
+          "currentEntity",
+          "hiddenDescendants",
+          "disclosureRequests",
+          "owner",
+          "questionURL",
+          "exportedNodes",
+          "alignment",
+          "metadata"
+        ]
+      },
+      {
+        "id": "actions",
+        "criteria": {
+          "E2.populated": [
+            "actions",
+            "sameOwner",
+            "sectionDistinct"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "actions",
+          "sameOwner",
+          "sectionDistinct"
+        ]
+      },
+      {
+        "id": "keyboard",
+        "criteria": {
+          "E2.loading": [
+            "initial",
+            "firstClicks",
+            "enterSpace",
+            "tabOrder",
+            "focus",
+            "refused",
+            "focusReturn",
+            "repeatedInit",
+            "disclosureRequests",
+            "dropdownEscape"
+          ],
+          "E2.populated": [
+            "initial",
+            "firstClicks",
+            "enterSpace",
+            "tabOrder",
+            "focus",
+            "refused",
+            "focusReturn",
+            "repeatedInit",
+            "disclosureRequests",
+            "dropdownEscape"
+          ],
+          "E3.loading": [
+            "initial",
+            "firstClicks",
+            "enterSpace",
+            "tabOrder",
+            "focus",
+            "refused",
+            "focusReturn",
+            "repeatedInit",
+            "disclosureRequests",
+            "dropdownEscape"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "initial",
+          "firstClicks",
+          "enterSpace",
+          "tabOrder",
+          "focus",
+          "refused",
+          "focusReturn",
+          "repeatedInit",
+          "disclosureRequests",
+          "dropdownEscape"
+        ]
+      },
+      {
+        "id": "prefix",
+        "criteria": {
+          "E3.loading": [
+            "initial",
+            "firstClicks",
+            "enterSpace",
+            "tabOrder",
+            "focus",
+            "refused",
+            "focusReturn",
+            "repeatedInit",
+            "disclosureRequests",
+            "dropdownEscape"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "initial",
+          "firstClicks",
+          "enterSpace",
+          "tabOrder",
+          "focus",
+          "refused",
+          "focusReturn",
+          "repeatedInit",
+          "disclosureRequests",
+          "dropdownEscape"
+        ]
+      },
+      {
+        "id": "deep-projection",
+        "criteria": {
+          "E1.populated": [
+            "retainedLinks",
+            "exportDepth",
+            "oneDropdown",
+            "escaped",
+            "unchangedExport"
+          ],
+          "E1.zero-one-many": [
+            "retainedLinks",
+            "exportDepth",
+            "oneDropdown",
+            "escaped",
+            "unchangedExport"
+          ],
+          "E2.zero-one-many": [
+            "retainedLinks",
+            "exportDepth",
+            "oneDropdown",
+            "escaped",
+            "unchangedExport"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "retainedLinks",
+          "exportDepth",
+          "oneDropdown",
+          "escaped",
+          "unchangedExport"
+        ]
+      },
+      {
+        "id": "layout-1280",
+        "criteria": {
+          "E1.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E1.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E2.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E2.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E3.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E4.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E4.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "viewport",
+          "pageWidth",
+          "menu",
+          "tree",
+          "controls",
+          "links",
+          "language",
+          "fontSize",
+          "metadata",
+          "scrollX",
+          "internalOverflow",
+          "overflowing",
+          "alignment",
+          "metadataPresentation",
+          "reflow",
+          "contrast"
+        ]
+      },
+      {
+        "id": "layout-320",
+        "criteria": {
+          "E1.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E1.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E2.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E2.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E3.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E4.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E4.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "viewport",
+          "pageWidth",
+          "menu",
+          "tree",
+          "controls",
+          "links",
+          "language",
+          "fontSize",
+          "metadata",
+          "scrollX",
+          "internalOverflow",
+          "overflowing",
+          "alignment",
+          "metadataPresentation",
+          "reflow",
+          "contrast"
+        ]
+      },
+      {
+        "id": "layout-reflow",
+        "criteria": {
+          "E1.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E1.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E2.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E2.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E3.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E4.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E4.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "viewport",
+          "pageWidth",
+          "menu",
+          "tree",
+          "controls",
+          "links",
+          "language",
+          "fontSize",
+          "metadata",
+          "scrollX",
+          "internalOverflow",
+          "overflowing",
+          "alignment",
+          "metadataPresentation",
+          "reflow",
+          "contrast"
+        ]
+      },
+      {
+        "id": "empty",
+        "criteria": {
+          "E1.empty": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ],
+          "E1.zero-one-many": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ],
+          "E2.empty": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ],
+          "E2.zero-one-many": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "nodes",
+          "wrappers",
+          "toggles",
+          "optionalIcons",
+          "labels"
+        ]
+      },
+      {
+        "id": "one",
+        "criteria": {
+          "E1.partial": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ],
+          "E1.zero-one-many": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ],
+          "E2.partial": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ],
+          "E2.zero-one-many": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "nodes",
+          "wrappers",
+          "toggles",
+          "optionalIcons",
+          "labels"
+        ]
+      },
+      {
+        "id": "no-match",
+        "criteria": {},
+        "passed": true,
+        "fact_keys": [
+          "nodes",
+          "wrappers",
+          "toggles",
+          "optionalIcons",
+          "labels"
+        ]
+      },
+      {
+        "id": "empty-owner",
+        "criteria": {
+          "E2.empty": [
+            "leaf",
+            "toggles",
+            "explanation"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "leaf",
+          "toggles",
+          "explanation"
+        ]
+      },
+      {
+        "id": "equal-pk",
+        "criteria": {},
+        "passed": true,
+        "fact_keys": [
+          "distinctScope",
+          "distinctViewSet",
+          "collectionSection",
+          "exactNamed",
+          "literalPrefixInactive"
+        ]
+      },
+      {
+        "id": "theme",
+        "criteria": {},
+        "passed": true,
+        "fact_keys": [
+          "treeStructure",
+          "topStructure",
+          "treeContent",
+          "topContent",
+          "classLayer"
+        ]
+      },
+      {
+        "id": "overrides",
+        "criteria": {},
+        "passed": true,
+        "fact_keys": [
+          "treeStructure",
+          "topStructure",
+          "treeContent",
+          "topContent",
+          "classLayer"
+        ]
+      },
+      {
+        "id": "reduced-motion",
+        "criteria": {},
+        "passed": true,
+        "fact_keys": [
+          "duration",
+          "media"
+        ]
+      },
+      {
+        "id": "no-js",
+        "criteria": {
+          "E2.error": [
+            "visibleLinks",
+            "links",
+            "hiddenControls",
+            "visiblePanels",
+            "alignment",
+            "metadata"
+          ],
+          "E3.error": [
+            "visibleLinks",
+            "links",
+            "hiddenControls",
+            "visiblePanels",
+            "alignment",
+            "metadata"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "visibleLinks",
+          "links",
+          "hiddenControls",
+          "visiblePanels",
+          "alignment",
+          "metadata"
+        ]
+      },
+      {
+        "id": "missing-adapter",
+        "criteria": {
+          "E2.error": [
+            "visibleLinks",
+            "links",
+            "hiddenControls",
+            "visiblePanels",
+            "alignment",
+            "metadata"
+          ],
+          "E3.error": [
+            "visibleLinks",
+            "links",
+            "hiddenControls",
+            "visiblePanels",
+            "alignment",
+            "metadata"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "visibleLinks",
+          "links",
+          "hiddenControls",
+          "visiblePanels",
+          "alignment",
+          "metadata"
+        ]
+      },
+      {
+        "id": "failed-adapter",
+        "criteria": {
+          "E3.error": [
+            "visibleLinks",
+            "links",
+            "hiddenControls",
+            "visiblePanels",
+            "alignment",
+            "metadata"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "visibleLinks",
+          "links",
+          "hiddenControls",
+          "visiblePanels",
+          "alignment",
+          "metadata"
+        ]
+      },
+      {
+        "id": "entry",
+        "criteria": {
+          "E5.loading": [
+            "receipts",
+            "translated",
+            "reachable"
+          ],
+          "E5.overflow": [
+            "receipts",
+            "translated",
+            "reachable"
+          ],
+          "E5.long-text": [
+            "receipts",
+            "translated",
+            "reachable"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "receipts",
+          "translated",
+          "reachable"
+        ]
+      },
+      {
+        "id": "empty-entry",
+        "criteria": {
+          "E5.overflow": [
+            "receipts",
+            "translated",
+            "reachable"
+          ],
+          "E5.long-text": [
+            "receipts",
+            "translated",
+            "reachable"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "receipts",
+          "translated",
+          "reachable"
+        ]
+      },
+      {
+        "id": "denied-group",
+        "criteria": {
+          "E2.partial": [
+            "retained",
+            "deniedURLAbsent",
+            "grouping"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "retained",
+          "deniedURLAbsent",
+          "grouping"
+        ]
+      },
+      {
+        "id": "denied-prune",
+        "criteria": {
+          "E2.partial": [
+            "retained",
+            "deniedURLAbsent",
+            "grouping"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "retained",
+          "deniedURLAbsent",
+          "grouping"
+        ]
+      },
+      {
+        "id": "errors",
+        "criteria": {
+          "E1.error": [
+            "errorStatuses",
+            "neverEmptySuccess"
+          ],
+          "E2.error": [
+            "errorStatuses",
+            "neverEmptySuccess"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "errorStatuses",
+          "neverEmptySuccess"
+        ]
+      },
+      {
+        "id": "destinations",
+        "criteria": {
+          "E5.error": [
+            "denied",
+            "missing",
+            "anonymousLogin",
+            "backReload"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "denied",
+          "missing",
+          "anonymousLogin",
+          "backReload"
+        ]
+      }
+    ],
+    "ui": {
+      "E1.empty": [
+        "empty"
+      ],
+      "E1.loading": [
+        "smoke"
+      ],
+      "E1.error": [
+        "errors"
+      ],
+      "E1.populated": [
+        "deep-projection"
+      ],
+      "E1.partial": [
+        "one"
+      ],
+      "E1.overflow": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E1.zero-one-many": [
+        "empty",
+        "one",
+        "deep-projection"
+      ],
+      "E1.long-text": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E2.empty": [
+        "empty",
+        "empty-owner"
+      ],
+      "E2.loading": [
+        "smoke",
+        "keyboard"
+      ],
+      "E2.error": [
+        "errors",
+        "no-js",
+        "missing-adapter"
+      ],
+      "E2.populated": [
+        "actions",
+        "keyboard"
+      ],
+      "E2.partial": [
+        "one",
+        "denied-group",
+        "denied-prune"
+      ],
+      "E2.overflow": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E2.zero-one-many": [
+        "empty",
+        "one",
+        "deep-projection"
+      ],
+      "E2.long-text": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E3.loading": [
+        "keyboard",
+        "prefix"
+      ],
+      "E3.error": [
+        "no-js",
+        "missing-adapter",
+        "failed-adapter"
+      ],
+      "E3.long-text": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E4.overflow": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E4.long-text": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E5.loading": [
+        "entry"
+      ],
+      "E5.error": [
+        "destinations"
+      ],
+      "E5.overflow": [
+        "entry",
+        "empty-entry"
+      ],
+      "E5.long-text": [
+        "entry",
+        "empty-entry"
+      ]
+    },
+    "cleanup": {
+      "pid": 2334458,
+      "stopped": true,
+      "directory": "/tmp/cv-manage-xaIkau",
+      "databaseRemoved": true
+    },
+    "failures": [],
+    "smoke_facts": {
+      "login": true,
+      "sameOwner": true,
+      "currentEntity": true,
+      "hiddenDescendants": 2,
+      "disclosureRequests": 0,
+      "owner": "questionnaire-answer:101",
+      "questionURL": "http://127.0.0.1:46419/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/update/",
+      "exportedNodes": 2043,
+      "alignment": [
+        {
+          "id": "questionnaire-answer:101",
+          "leaf": false,
+          "x": 146,
+          "parentX": null,
+          "indent": null
+        },
+        {
+          "id": "page-answer:1",
+          "leaf": false,
+          "x": 162,
+          "parentX": 146,
+          "indent": 16
+        },
+        {
+          "id": "question-answer:1",
+          "leaf": true,
+          "x": 178,
+          "parentX": 162,
+          "indent": 16
+        },
+        {
+          "id": "question-answer:2",
+          "leaf": true,
+          "x": 178,
+          "parentX": 162,
+          "indent": 16
+        },
+        {
+          "id": "page-answer:2",
+          "leaf": false,
+          "x": 162,
+          "parentX": 146,
+          "indent": 16
+        },
+        {
+          "id": "question-answer:3",
+          "leaf": true,
+          "x": 178,
+          "parentX": 162,
+          "indent": 16
+        },
+        {
+          "id": "question-answer:4",
+          "leaf": true,
+          "x": 178,
+          "parentX": 162,
+          "indent": 16
+        }
+      ],
+      "metadata": [
+        {
+          "text": "In progress",
+          "current": false,
+          "section": true,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "underline"
+        },
+        {
+          "text": "2 of 4 answered",
+          "current": false,
+          "section": true,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "underline"
+        },
+        {
+          "text": "In progress",
+          "current": false,
+          "section": true,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "underline"
+        },
+        {
+          "text": "1 of 2 answered",
+          "current": false,
+          "section": true,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "underline"
+        },
+        {
+          "text": "Completed",
+          "current": false,
+          "section": false,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "none"
+        },
+        {
+          "text": "In progress",
+          "current": true,
+          "section": false,
+          "color": "rgb(255, 255, 255)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "none"
+        },
+        {
+          "text": "In progress",
+          "current": false,
+          "section": false,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "none"
+        },
+        {
+          "text": "1 of 2 answered",
+          "current": false,
+          "section": false,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "none"
+        },
+        {
+          "text": "Completed",
+          "current": false,
+          "section": false,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "none"
+        },
+        {
+          "text": "In progress",
+          "current": false,
+          "section": false,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "none"
+        }
+      ]
+    },
+    "layout": {
+      "layout-1280": {
+        "viewport": 1280,
+        "page_width": 1280,
+        "alignment": [
+          {
+            "id": "group-0",
+            "leaf": false,
+            "x": 146,
+            "parentX": null,
+            "indent": null
+          },
+          {
+            "id": "group-1",
+            "leaf": false,
+            "x": 162,
+            "parentX": 146,
+            "indent": 16
+          },
+          {
+            "id": "group-2",
+            "leaf": false,
+            "x": 178,
+            "parentX": 162,
+            "indent": 16
+          },
+          {
+            "id": "group-3",
+            "leaf": false,
+            "x": 194,
+            "parentX": 178,
+            "indent": 16
+          },
+          {
+            "id": "group-4",
+            "leaf": false,
+            "x": 210,
+            "parentX": 194,
+            "indent": 16
+          },
+          {
+            "id": "group-5",
+            "leaf": false,
+            "x": 226,
+            "parentX": 210,
+            "indent": 16
+          },
+          {
+            "id": "leaf-0",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-1",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-2",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-3",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-4",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-5",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-6",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-7",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-8",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-9",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-10",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-11",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-12",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-13",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-14",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-15",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-16",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-17",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-18",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-19",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-20",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-21",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-22",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-23",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-24",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-25",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-26",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-27",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-28",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-29",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          }
+        ],
+        "minimum_control_width": 40,
+        "minimum_control_height": 42,
+        "minimum_contrast": 4.500782787406787
+      },
+      "layout-320": {
+        "viewport": 320,
+        "page_width": 320,
+        "alignment": [
+          {
+            "id": "group-0",
+            "leaf": false,
+            "x": 76,
+            "parentX": null,
+            "indent": null
+          },
+          {
+            "id": "group-1",
+            "leaf": false,
+            "x": 92,
+            "parentX": 76,
+            "indent": 16
+          },
+          {
+            "id": "group-2",
+            "leaf": false,
+            "x": 108,
+            "parentX": 92,
+            "indent": 16
+          },
+          {
+            "id": "group-3",
+            "leaf": false,
+            "x": 124,
+            "parentX": 108,
+            "indent": 16
+          },
+          {
+            "id": "group-4",
+            "leaf": false,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "group-5",
+            "leaf": false,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-0",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-1",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-2",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-3",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-4",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-5",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-6",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-7",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-8",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-9",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-10",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-11",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-12",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-13",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-14",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-15",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-16",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-17",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-18",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-19",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-20",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-21",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-22",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-23",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-24",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-25",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-26",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-27",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-28",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-29",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          }
+        ],
+        "minimum_control_width": 40,
+        "minimum_control_height": 42,
+        "minimum_contrast": 4.500782787406787
+      },
+      "layout-reflow": {
+        "viewport": 640,
+        "page_width": 640,
+        "alignment": [
+          {
+            "id": "group-0",
+            "leaf": false,
+            "x": 202,
+            "parentX": null,
+            "indent": null
+          },
+          {
+            "id": "group-1",
+            "leaf": false,
+            "x": 234,
+            "parentX": 202,
+            "indent": 32
+          },
+          {
+            "id": "group-2",
+            "leaf": false,
+            "x": 266,
+            "parentX": 234,
+            "indent": 32
+          },
+          {
+            "id": "group-3",
+            "leaf": false,
+            "x": 298,
+            "parentX": 266,
+            "indent": 32
+          },
+          {
+            "id": "group-4",
+            "leaf": false,
+            "x": 330,
+            "parentX": 298,
+            "indent": 32
+          },
+          {
+            "id": "group-5",
+            "leaf": false,
+            "x": 362,
+            "parentX": 330,
+            "indent": 32
+          },
+          {
+            "id": "leaf-0",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-1",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-2",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-3",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-4",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-5",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-6",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-7",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-8",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-9",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-10",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-11",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-12",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-13",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-14",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-15",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-16",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-17",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-18",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-19",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-20",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-21",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-22",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-23",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-24",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-25",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-26",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-27",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-28",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-29",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          }
+        ],
+        "minimum_control_width": 80,
+        "minimum_control_height": 82,
+        "minimum_contrast": 4.500782787406787
+      }
+    }
+  },
+  "helper_sources": {
+    "/tmp/cv-0655-ui-gate.py": "import hashlib\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport time\n\nname, command = sys.argv[1:]\ndirectory = Path('/tmp/cv-0655-ui-fixes-receipts')\ndirectory.mkdir(exist_ok=True)\nstarted = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())\nbefore = time.monotonic()\nresult = subprocess.run(command, shell=True, executable='/bin/bash', text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)\nlog = directory / (name + '.log')\nlog.write_text(result.stdout)\nreceipt = {'command': command, 'cwd': str(Path.cwd()), 'started': started, 'duration_seconds': round(time.monotonic()-before, 3), 'exit_code': result.returncode, 'console': str(log), 'sha256': hashlib.sha256(log.read_bytes()).hexdigest()}\n(directory / (name + '.json')).write_text(json.dumps(receipt, indent=2)+'\\n')\nprint(json.dumps(receipt))\nprint(result.stdout[-3500:])\nsys.exit(result.returncode)\n",
+    "/tmp/cv-0655-ui-artifacts.py": "import hashlib\nimport json\nfrom pathlib import Path\nimport runpy\nimport subprocess\nimport tarfile\nimport zipfile\n\nroot = Path.cwd()\nrequired = sorted(runpy.run_path('scripts/check_navigation_dist.py')['REQUIRED_MEMBERS'])\nartifacts = {}\nfor path in sorted(Path('/tmp/cv-0655-dist-ui-fixed').iterdir()):\n    if path.suffix == '.whl':\n        with zipfile.ZipFile(path) as archive:\n            assert all(archive.read(member) == (root/'src'/member).read_bytes() for member in required)\n    elif path.name.endswith('.tar.gz'):\n        with tarfile.open(path) as archive:\n            names = {member.name.split('/',1)[-1]:member for member in archive.getmembers() if member.isfile()}\n            assert all(archive.extractfile(names['src/'+member]).read() == (root/'src'/member).read_bytes() for member in required)\n            assert archive.extractfile(names['tests/browser/experimental-navigation.cjs']).read() == (root/'tests/browser/experimental-navigation.cjs').read_bytes()\n    else:\n        continue\n    artifacts[path.name] = {'sha256':hashlib.sha256(path.read_bytes()).hexdigest(), 'source_identical_members':len(required)}\nassert len(artifacts) == 2\ninstalled = Path('/tmp/cv-0655-installed-ui-fixed')\nassert all((installed/member).read_bytes() == (root/'src'/member).read_bytes() for member in required)\nprint(json.dumps({'artifacts':artifacts, 'installed_source_identical_members':len(required)}))\nsubprocess.run(['node', '-e', '''const fs=require('node:fs');const runner=require('./tests/browser/experimental-navigation.cjs');const file='/tmp/cv-0655-browser-ui-fixed/report.json';const report=JSON.parse(fs.readFileSync(file));runner.validateEvidence(report,'all',file);console.log(JSON.stringify({source_hashes_verified:Object.keys(report.sourceHashes).length,image_hashes_verified:report.screenshots.length,revision:report.revision,cleanup:report.cleanup}));'''], check=True)\n",
+    "/tmp/cv-0655-ui-wheel-smoke.py": "import json\nfrom pathlib import Path\nimport sys\n\nimport crud_views\nfrom crud_views.experimental.navigation import Navigation, NavigationContext, NavNode\nfrom django.conf import settings\n\ninstalled = Path('/tmp/cv-0655-installed-ui-fixed').resolve()\nassert Path(crud_views.__file__).resolve().is_relative_to(installed)\nassert not settings.configured\ndeclaration = Navigation(items=[NavNode(id='wheel', label='Installed <wheel>', url='/')], template='crud_views/experimental/navigation/tree.html')\nsettings.configure(SECRET_KEY='wheel-smoke', INSTALLED_APPS=['django.contrib.auth','django.contrib.contenttypes','crud_views'], DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3','NAME': ':memory:'}}, TEMPLATES=[{'BACKEND':'django.template.backends.django.DjangoTemplates','APP_DIRS':True}], CRUD_VIEWS_NAVIGATION_DIAGNOSTICS='off', ROOT_URLCONF=__name__)\nurlpatterns = []\nimport django\ndjango.setup()\nfrom django.contrib.auth.models import AnonymousUser\nfrom django.test import RequestFactory\nfrom django.template.loader import get_template\nrequest = RequestFactory().get('/')\nrequest.user = AnonymousUser()\nresult = declaration.resolve(NavigationContext(request=request))\nhtml = result.render(instance_id='wheel')\nassert 'Installed &lt;wheel&gt;' in html\nassert result.to_data()[0]['url'] == '/'\ntemplate = get_template(declaration.template).origin.name\nassert Path(template).resolve().is_relative_to(installed)\nfor name,module in tuple(sys.modules.items()):\n    if name.startswith('crud_views') and getattr(module,'__file__',None):\n        assert Path(module.__file__).resolve().is_relative_to(installed), (name,module.__file__)\nprint(json.dumps({'package':crud_views.__file__, 'template':template, 'django':django.get_version(), 'settings_safe':True, 'render_export':True, 'all_loaded_package_modules_installed':True}))\n"
+  }
+}

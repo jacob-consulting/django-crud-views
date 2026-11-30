@@ -107,6 +107,7 @@ These decisions are planning inputs, not questions to reopen without a new maint
 | NAV-D21 | Experimental breaking API changes may ship in minor releases with changelog and migration guidance. Patch releases preserve API compatibility. Promotion to stable requires an explicit decision. |
 | NAV-D22 | Attaching a navigation declares availability only. Resolve it when a template or Python consumer explicitly requests it; unused declarations incur no provider or access-check queries. Each resolution builds the complete tree, without automatic memoization. |
 | NAV-D23 | Build the runnable questionnaire example in the example app and migrate the example project's grouped top-menu links to the new feature as a named `main` navigation. Feed it from the existing feature catalogue. Questionnaire pages demonstrate `main` and the scoped tree together. The navbar shell, language selector and login/logout controls remain ordinary application templates. |
+| NAV-D24 | Both stock renderers use experimental template paths and visibly experimental class keys in the existing class registry. Register their finite styling slots as recognized defaults, preserve defaults -> theme -> project-settings precedence, and explicitly classify every template/key as experimental in the stability inventory and its guard test. No separate experimental class registry. |
 
 ## API shape to plan against
 
@@ -232,7 +233,30 @@ the underlying data export. Runtime depth checks do not execute providers during
 Keep structural templates distinct from overridable node content. Content templates receive the resolved node's
 label, icon and metadata; they do not recheck access or rebuild children. Reuse existing icon support. Any new
 templates, tags, settings and theme keys are experimental; do not migrate stable NavBar leaves or add a stable
-button-data location merely to render navigation. Precise class keys and implementation files are planner choices.
+button-data location merely to render navigation. Both stock renderers use the existing class registry under the
+boundary below; the precise finite slot inventory and implementation files remain planner choices.
+
+### Experimental templates and class keys
+
+Keep both stock renderer templates under `crud_views/experimental/navigation/`, for example `navbar.html` for the
+top navigation and `tree.html` for the object tree. Their structural/content leaves follow the same experimental
+path namespace. Downstream themes override those paths using normal Django template precedence. Document that these
+override paths and their contexts follow the experimental compatibility policy.
+
+Provide class-registry entries for the actual styling slots used by these templates. Use visibly experimental,
+renderer-specific names, for example `experimental-navigation-top:link`,
+`experimental-navigation-top:link-active`, `experimental-navigation-tree:link` and
+`experimental-navigation-tree:link-active`. These spellings illustrate the approved namespace; the planner settles
+the complete finite set. Declare each as a recognized default so legitimate theme/project overrides pass the
+registry's checks; keep unknown-key/typo checks effective. Do not implement a blanket prefix bypass.
+
+Use the existing registry and its defaults -> theme registration -> project settings precedence. Registration makes
+a styling slot available; it does not make that slot stable. List every experimental key/template explicitly in
+the stability inventory and classify it as experimental in the planned guard test. Do not create another registry
+or automatically freeze these keys with the stable ones. The already-agreed minor-release migration policy applies
+to these template paths, contexts and class keys as well as the Python API.
+
+### Resolved data and labels
 
 Proposed exported fields are `id`, `label`, `icon`, `url`, `active`, `active_ancestor`, `metadata` and `children`.
 Values are JSON-compatible; the payload does not contain models, QuerySets, view objects, callbacks, template output,
@@ -337,11 +361,15 @@ first-version experiment solve every downstream case.
 9. Cover the stock navbar/tree depth behavior, content-template overrides, escaped labels/metadata, stable IDs and
    accessible distinction between current entity and ancestor section. A data-export example demonstrates how a
    project can consume the result without a bundled JavaScript tree.
+   Cover both experimental template override paths and their registered class slots, theme/project precedence,
+   recognition of declared keys and warnings for unknown keys. The registry remains the existing shared registry.
 10. Verify diagnostics defaults and all four explicit modes, including DEBUG=False with explicit collection. Counts
     cover lazy provider work and access checks, exclude prior queries, distinguish build/render/export, and show
     no newly incurred build cost when a result is reused. Verify no collector on the disabled path.
 11. Document experimental status for every new surface and update stability/Phase 7 classification. Include the
     minor-release migration policy and the approved application/library responsibility split.
+    Explicitly inventory the actual experimental template/context and class-key names; the guard test must classify
+    them as experimental rather than freezing or silently ignoring them.
 12. Preserve unrelated APIs and golden output for consumers that do not opt in. Run focused new regressions, the
     full suite with multiple pytest workers, relevant frontend checks, strict docs and lint/format checks as required
     by the repository. Choose tests for behavior and measured cost, not internal implementation mirroring.

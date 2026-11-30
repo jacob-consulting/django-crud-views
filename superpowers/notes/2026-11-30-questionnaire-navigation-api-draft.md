@@ -289,6 +289,13 @@ children; the content template is not responsible for nesting or access checks:
 The metadata payload has ordinary text/numeric/boolean/list/mapping values, not pre-rendered HTML. A custom template
 or JavaScript renderer decides whether to use badges, icons, progress text or another presentation.
 
+The maintainer also approved experimental template paths for both stock renderers and styling slots in the existing
+class registry (NAV-D24). Stock paths live under `crud_views/experimental/navigation/`; themes override those paths
+normally. Class keys visibly identify the experiment and renderer, for example `experimental-navigation-tree:link`
+and `experimental-navigation-top:link`. Registered defaults, theme registrations and project overrides retain their
+usual precedence. The precise slot inventory is still a planner choice, and each actual key/template must be
+classified as experimental in the stability inventory. Custom completion badges remain application-owned markup.
+
 ## Dynamic children use the same provider shape
 
 The candidate API also accepts a provider at a node's `children` position:

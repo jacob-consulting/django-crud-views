@@ -2799,5 +2799,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.52. Publish check_link_access as the documented way to decide a link - stage 3c (#414) | 3/3 | Complete | 2026-11-26 |
 | 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 3/3 | Complete | 2026-11-29 |
 | 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 3/3 | Complete | 2026-11-29 |
-| 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 13/15 | In Progress | - |
+| 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 14/15 | In Progress | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

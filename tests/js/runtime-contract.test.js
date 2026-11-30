@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 const harness = "tests/js/runtime-contract.test.js";
 const requiredFiles = [
     "adapters", "css-tokens", "formset", "harness", "list.filter", "modal", "object-detail-tabs", "toggle", "tooltip", "viewset", "bulk",
+    "experimental-navigation",
 ].map(name => `tests/js/${name}.test.js`);
 
 describe("test runtime boundary", () => {
@@ -25,6 +26,7 @@ describe("test runtime boundary", () => {
             "package.json", "vitest.config.js", "vitest.integration.config.js",
             "tests/js", "tests/js-integration", "tests/test1/golden/alerts",
             "src/crud_views/static/crud_views/js", "docs/reference/javascript.md",
+            "src/crud_views/static/crud_views/experimental/navigation",
             "src/crud_views/static/crud_views/css/manage.css", "src/crud_views/static/crud_views/css/formset.css",
             "docs/reference/theme.md",
             "src/crud_views_object_detail/static/crud_views_object_detail/js",
@@ -70,6 +72,8 @@ describe("test runtime boundary", () => {
         expect(environment.CV_FRAGMENT_PYTHON).toBeUndefined();
         expect(fs.existsSync(path.join(directory,
             "src/crud_views_object_detail/static/crud_views_object_detail/js/tabs.js"))).toBe(true);
+        expect(fs.existsSync(path.join(directory,
+            "src/crud_views/static/crud_views/experimental/navigation/tree.js"))).toBe(true);
         for (const name of requiredFiles) expect(expectedFiles).toContain(name);
         const { result, report } = run("vitest.config.js", "ordinary", ["--exclude", harness]);
         const failures = report.testResults.flatMap(file => file.assertionResults)

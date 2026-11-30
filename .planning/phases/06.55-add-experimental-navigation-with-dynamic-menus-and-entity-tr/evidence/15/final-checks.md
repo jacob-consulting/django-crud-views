@@ -24,6 +24,7 @@ Exit 0: **45 passed in 8.34s**. Includes both the preserved `test_demo_chrome_re
 - Same example environment, serial diagnostic pair `test_i18n.py::test_demo_pages_render_german project/tests.py::NavigationCatalogueTest::test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target`: before fixture isolation **1 failed, 1 passed in 1.73s** (expected Main navigation, observed Hauptnavigation); after isolation **2 passed in 1.87s**. Serial order is required to reproduce the leaked active language. The initial combined failure report is preserved as `example-before-isolation-fix.xml`; successful ordered report is `language-isolation-green.xml`.
 - `.venv/bin/ruff check tests/test1/test_i18n.py examples/bootstrap5/test_i18n.py` and matching `ruff format --check`: pass.
 - `git diff --check`: pass.
+- Postcommit range check: product, test and Markdown changes pass `git diff --check 881658a4 HEAD -- <changed product/test/Markdown paths>`. The unrestricted range check flags only runner-emitted whitespace-only lines in `task1-red.xml:3`, `task2-red.xml:3` and `example-before-isolation-fix.xml:5,8`. These raw failure reports are deliberately preserved unchanged for RED/reproduction evidence; no code or catalogue whitespace error remains.
 
 ## Catalogue preservation
 

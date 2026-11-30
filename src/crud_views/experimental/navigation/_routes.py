@@ -4,7 +4,7 @@ from collections.abc import Mapping
 from urllib.parse import unquote, urlsplit
 
 from django.core.exceptions import ImproperlyConfigured
-from django.urls import resolve, reverse
+from django.urls import get_script_prefix, resolve, reverse
 
 from crud_views.lib.ancestors import _walk_ancestors
 from crud_views.lib.exceptions import ViewSetKeyFoundError, ViewSetNotFoundError
@@ -103,7 +103,9 @@ def named_route_matches(url, request):
     current = getattr(request, "resolver_match", None)
     if current is None:
         return False
-    destination = resolve(unquote(urlsplit(url).path))
+    # reverse() quotes the script prefix too; resolve() needs decoded path_info.
+    path_info = unquote(urlsplit(url).path).removeprefix(get_script_prefix())
+    destination = resolve("/" + path_info)
     return (
         current.view_name == destination.view_name
         and current.args == destination.args

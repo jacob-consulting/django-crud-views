@@ -4,6 +4,7 @@ import json
 from collections import Counter
 from types import ModuleType, SimpleNamespace
 from unittest.mock import Mock
+from urllib.parse import quote
 from uuid import uuid4
 
 import pytest
@@ -13,8 +14,9 @@ from django.db import connection
 from django.http import HttpResponse
 from django.test import RequestFactory, override_settings
 from django.test.utils import CaptureQueriesContext
-from django.urls import NoReverseMatch, include, path, resolve, reverse
+from django.urls import NoReverseMatch, get_script_prefix, include, path, resolve, reverse, set_script_prefix
 from django.utils.safestring import mark_safe
+from lxml import html
 
 from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode
 from crud_views.lib import link_access
@@ -371,12 +373,44 @@ def _ok(request, **kwargs):
 
 
 @pytest.fixture
+def script_prefix(request):
+    original = get_script_prefix()
+    set_script_prefix(request.param)
+    try:
+        yield request.param
+    finally:
+        set_script_prefix(original)
+
+
+@pytest.mark.parametrize("script_prefix", ["/", "/mounted/", "/café space/%2F/"], indirect=True)
+@pytest.mark.parametrize("current", ["same", "other-object", "other-action"])
+def test_crud_urls_under_script_prefix_keep_exact_current_page(routes, script_prefix, current):
+    vs = routes.publisher
+    key = "list" if current == "other-action" else "detail"
+    kwargs = {} if key == "list" else {"publisher_id": 8 if current == "other-object" else 7}
+    current_url = reverse(vs.get_router_name(key), kwargs=kwargs)
+    path_info = current_url.removeprefix(quote(script_prefix[:-1]))
+    ctx = context(url=path_info)
+    ctx.request.resolver_match = resolve(path_info)
+    node = NavNode(id="entry", label="Publisher", viewset=vs, key="detail", obj=Publisher(pk=7))
+    result = Navigation(items=[node]).resolve(ctx)
+    expected = reverse(vs.get_router_name("detail"), kwargs={"publisher_id": 7})
+    assert expected.startswith(quote(script_prefix))
+    assert result.to_data()[0]["url"] == expected
+    assert result.nodes[0].current_page is (current == "same")
+    anchor = html.fromstring(result.render()).xpath("//a")[0]
+    assert anchor.get("href") == expected
+    assert (anchor.get("aria-current") == "page") is (current == "same")
+
+
+@pytest.fixture
 def ordinary_routes():
     patterns = [
         path("help/", _ok, name="help"),
         path("help/faq/", _ok, name="faq"),
         path("items/<int:pk>/", _ok, name="item"),
         path("authors/<uuid:pk>/", _ok, name="author"),
+        path("labels/<str:label>/", _ok, name="label"),
     ]
     module = ModuleType("navigation_ordinary_routes")
     module.urlpatterns = [
@@ -388,13 +422,26 @@ def ordinary_routes():
 
 
 @pytest.mark.parametrize(
-    "kind", ["exact", "string-int", "uuid", "different-argument", "different-namespace", "descendant", "no-match"]
+    "kind",
+    [
+        "exact",
+        "string-int",
+        "uuid",
+        "percent-argument",
+        "different-argument",
+        "different-namespace",
+        "descendant",
+        "no-match",
+    ],
 )
-def test_named_urls_match_exact_normalized_route(ordinary_routes, kind):
+@pytest.mark.parametrize("script_prefix", ["/", "/mounted/", "/café space/%2F/"], indirect=True)
+def test_named_urls_match_exact_normalized_route(ordinary_routes, kind, script_prefix):
     url_name, kwargs, current = "one:item", {"pk": "7"}, "/one/items/7/"
     if kind == "uuid":
         pk = uuid4()
         url_name, kwargs, current = "one:author", {"pk": str(pk)}, f"/one/authors/{pk}/"
+    elif kind == "percent-argument":
+        url_name, kwargs, current = "one:label", {"label": "café%2F"}, "/one/labels/café%2F/"
     elif kind == "different-argument":
         current = "/one/items/8/"
     elif kind == "different-namespace":
@@ -405,13 +452,19 @@ def test_named_urls_match_exact_normalized_route(ordinary_routes, kind):
     if kind != "no-match":
         ctx.request.resolver_match = resolve(current)
     node = NavNode(id="entry", label="Entry", url_name=url_name, url_kwargs=kwargs)
-    item = resolved(node, ctx)[0]
-    assert item["active"] is (kind in {"exact", "string-int", "uuid"})
+    result = Navigation(items=[node]).resolve(ctx)
+    item = result.to_data()[0]
+    assert item["active"] is (kind in {"exact", "string-int", "uuid", "percent-argument"})
     assert item["current_page"] is item["active"]
     assert item["url"] == reverse(url_name, kwargs=kwargs)
+    assert item["url"].startswith(quote(script_prefix))
+    anchor = html.fromstring(result.render()).xpath("//a")[0]
+    assert anchor.get("href") == item["url"]
+    assert (anchor.get("aria-current") == "page") is item["current_page"]
 
 
-def test_named_positional_args_and_optional_permission(ordinary_routes):
+@pytest.mark.parametrize("script_prefix", ["/", "/mounted/", "/café space/%2F/"], indirect=True)
+def test_named_positional_args_and_optional_permission(ordinary_routes, script_prefix):
     actor = Mock()
     actor.has_perm.return_value = True
     ctx = context(user=actor, url="/one/items/7/")

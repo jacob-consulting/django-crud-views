@@ -7,6 +7,11 @@ explicitly on each node. The exact new names and integration signatures remain p
 
 Included in [issue #423 and its GSD handover](https://github.com/jacob-consulting/django-crud-views/issues/423).
 
+The runnable example belongs in `examples/bootstrap5`. The maintainer additionally approved migrating the example
+project's grouped top-menu links to a named `main` navigation using the same feature, fed by the existing feature
+catalogue. Questionnaire pages will show `main` and the scoped questionnaire tree together; the navbar shell,
+language selector and login/logout controls remain ordinary application templates.
+
 Related: [navigation exploration](2026-11-02-navigation-concept-exploration.md),
 [shared link-access design](../specs/2026-11-23-link-access-check-design.md),
 [stage 5 design and handover](../specs/2026-11-30-experimental-navigation-design.md),

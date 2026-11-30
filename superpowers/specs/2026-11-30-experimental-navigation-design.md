@@ -106,6 +106,7 @@ These decisions are planning inputs, not questions to reopen without a new maint
 | NAV-D20 | Ship in 1.0.0 under an explicit experimental namespace. Documentation and examples state that its API may change and it is excluded from the stable contract. |
 | NAV-D21 | Experimental breaking API changes may ship in minor releases with changelog and migration guidance. Patch releases preserve API compatibility. Promotion to stable requires an explicit decision. |
 | NAV-D22 | Attaching a navigation declares availability only. Resolve it when a template or Python consumer explicitly requests it; unused declarations incur no provider or access-check queries. Each resolution builds the complete tree, without automatic memoization. |
+| NAV-D23 | Build the runnable questionnaire example in the example app and migrate the example project's grouped top-menu links to the new feature as a named `main` navigation. Feed it from the existing feature catalogue. Questionnaire pages demonstrate `main` and the scoped tree together. The navbar shell, language selector and login/logout controls remain ordinary application templates. |
 
 ## API shape to plan against
 
@@ -243,6 +244,23 @@ from the supplied object without a fake view. An object label's `__str__` may pe
 measurement. Plain URL/group labels are explicit. Preserve lazy translation until resolution under the current
 request language. Icon selection can use an explicit value or the ViewSet's existing header icon.
 
+### Example-app adoption
+
+The migration approved after filing #423 is an explicit example-app deliverable. Adapt the grouped feature links
+currently produced by `examples/bootstrap5/project/templatetags/example_tags.py:get_feature_groups` and rendered by
+`project/templates/project/nav.html` into a provider for the named `main` navigation. Keep `project/features.py` as
+the source catalogue used by the home page, feature descriptions and source panels; do not introduce a second list
+of example features. Preserve the catalogue's grouping, order, captions and existing destination variants, subject
+to the new resolver's agreed access filtering.
+
+CRUD destinations use explicit registered ViewSet/key metadata where shared access checking is intended; do not
+infer that mapping automatically from URL names. Actual non-CRUD links use the ordinary URL-target path. The existing
+navbar shell, brand, language selector and login/logout controls remain application template composition. This
+explicit adoption does not migrate the stable package NavBar API or other unrelated consumers.
+
+The runnable questionnaire example in `examples/bootstrap5` must show this global `main` navigation and its own
+entity-scoped tree on the same page. Label the feature experimental in its example explanation/source material.
+
 ### Query diagnostics
 
 Use a navigation-specific setting, with the exact name left to the planner. An absent setting means `log` with
@@ -300,6 +318,9 @@ first-version experiment solve every downstream case.
    child-position callables work without requiring one query per node or per parent.
    Attaching an unused navigation must invoke no provider, access check or metadata hook and incur no attributable
    database work. Requesting one name must not build its unused siblings.
+   Migrate the example project's actual grouped top menu to named `main`, retaining the feature catalogue as its
+   source, and demonstrate `main` alongside the questionnaire tree. Cover current grouped destinations, applicable
+   access filtering and active selection while preserving the template's language and login/logout controls.
 4. Demonstrate `select_related`/`prefetch_related` in the actual runnable example. Measure provider data queries
    separately from permission queries and hook costs. The draft's two-SELECT expectation must become evidence, not
    an untested performance claim.

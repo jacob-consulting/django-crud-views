@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="0.571" timestamp="2026-11-30T17:15:34.208150+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_experimental_navigation_access" name="test_conflicting_own_coordinate_is_rejected[node]" time="0.344"><failure message="Failed: DID NOT RAISE ImproperlyConfigured">routes = namespace(publisher=ViewSet(navpube71f6f8c), proxy=ViewSet(navproxye71f6f8c), author=ViewSet(navauthore71f6f8c), book=...vguardiane71f6f8c), custom=&lt;class 'crud_views.lib.view.meta.Custom'&gt;, post=&lt;class 'crud_views.lib.view.meta.PostOnly'&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x79512647e750&gt;
+source = 'node'
+
+    @pytest.mark.parametrize("source", ["node", "target", "both"])
+    def test_conflicting_own_coordinate_is_rejected(routes, monkeypatch, source):
+        target = routes.publisher.get_view_class("detail")
+        if source in {"target", "both"}:
+            monkeypatch.setattr(target, "cv_get_url_extra_kwargs", lambda: {"publisher_id": 99})
+        extras = {"publisher_id": 99 if source == "node" else 7} if source in {"node", "both"} else None
+&gt;       with pytest.raises(ImproperlyConfigured, match="access.*entry.*publisher_id"):
+E       Failed: DID NOT RAISE ImproperlyConfigured
+
+tests/test1/test_experimental_navigation_access.py:96: Failed</failure></testcase><testcase classname="tests.test1.test_experimental_navigation_access" name="test_conflicting_own_coordinate_is_rejected[target]" time="0.018"><failure message="Failed: DID NOT RAISE ImproperlyConfigured">routes = namespace(publisher=ViewSet(navpub05837955), proxy=ViewSet(navproxy05837955), author=ViewSet(navauthor05837955), book=...vguardian05837955), custom=&lt;class 'crud_views.lib.view.meta.Custom'&gt;, post=&lt;class 'crud_views.lib.view.meta.PostOnly'&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x79512639bf50&gt;
+source = 'target'
+
+    @pytest.mark.parametrize("source", ["node", "target", "both"])
+    def test_conflicting_own_coordinate_is_rejected(routes, monkeypatch, source):
+        target = routes.publisher.get_view_class("detail")
+        if source in {"target", "both"}:
+            monkeypatch.setattr(target, "cv_get_url_extra_kwargs", lambda: {"publisher_id": 99})
+        extras = {"publisher_id": 99 if source == "node" else 7} if source in {"node", "both"} else None
+&gt;       with pytest.raises(ImproperlyConfigured, match="access.*entry.*publisher_id"):
+E       Failed: DID NOT RAISE ImproperlyConfigured
+
+tests/test1/test_experimental_navigation_access.py:96: Failed</failure></testcase><testcase classname="tests.test1.test_experimental_navigation_access" name="test_conflicting_own_coordinate_is_rejected[both]" time="0.017"><failure message="Failed: DID NOT RAISE ImproperlyConfigured">routes = namespace(publisher=ViewSet(navpub71bc936d), proxy=ViewSet(navproxy71bc936d), author=ViewSet(navauthor71bc936d), book=...vguardian71bc936d), custom=&lt;class 'crud_views.lib.view.meta.Custom'&gt;, post=&lt;class 'crud_views.lib.view.meta.PostOnly'&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x79512639a6c0&gt;
+source = 'both'
+
+    @pytest.mark.parametrize("source", ["node", "target", "both"])
+    def test_conflicting_own_coordinate_is_rejected(routes, monkeypatch, source):
+        target = routes.publisher.get_view_class("detail")
+        if source in {"target", "both"}:
+            monkeypatch.setattr(target, "cv_get_url_extra_kwargs", lambda: {"publisher_id": 99})
+        extras = {"publisher_id": 99 if source == "node" else 7} if source in {"node", "both"} else None
+&gt;       with pytest.raises(ImproperlyConfigured, match="access.*entry.*publisher_id"):
+E       Failed: DID NOT RAISE ImproperlyConfigured
+
+tests/test1/test_experimental_navigation_access.py:96: Failed</failure></testcase></testsuite></testsuites>

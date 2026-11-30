@@ -8,7 +8,6 @@ from dataclasses import dataclass, field
 from typing import Any
 
 
-@dataclass(kw_only=True, init=False)
 class NavNode:
     """One explicit destination or group; extra keyword arguments are metadata."""
 

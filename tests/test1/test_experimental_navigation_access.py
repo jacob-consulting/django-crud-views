@@ -1,6 +1,6 @@
 """Explicit navigation coordinates, destination-owned checks and ordinary URLs."""
 
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 from unittest.mock import Mock
 from uuid import uuid4
 
@@ -12,6 +12,7 @@ from django.http import HttpResponse
 from django.test import RequestFactory, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.urls import NoReverseMatch, include, path, resolve, reverse
+from django.utils.safestring import mark_safe
 
 from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode
 from crud_views.lib import link_access
@@ -113,7 +114,7 @@ def test_explicit_coordinates_no_relationship_reads(routes, kind, monkeypatch):
     publisher = Publisher(pk=3, name="Publisher")
     book = Book(pk=5, title="Book", publisher_id=3)
     note = BookNote(pk=9, note="Note", book_id=5)
-    author = Author(pk=uuid4(), name="Author")
+    author = Author(pk=uuid4(), first_name="Author")
     cases = {
         "int": (routes.publisher, "detail", publisher, (), {"publisher_id": 3}),
         "uuid": (routes.author, "detail", author, (), {"pk": author.pk}),
@@ -279,6 +280,7 @@ def test_guardian_anonymous_top_level_list_preserves_checker_result(routes, anon
         expected = link_access.check_link_access(target, actor)
         result = resolved(NavNode(id="entry", viewset=routes.guardian, key="list"), context(user=actor))
     assert bool(result) is bool(expected)
+    assert expected is link_access.LinkAccess.ALLOWED
 
 
 def test_provider_checker_and_reversal_errors_propagate(routes, monkeypatch):
@@ -290,6 +292,7 @@ def test_provider_checker_and_reversal_errors_propagate(routes, monkeypatch):
     with pytest.raises(RuntimeError) as raised:
         Navigation(items=provider).resolve(context(), name="failing")
     assert raised.value is error
+    assert any("failing" in note for note in error.__notes__)
     node = NavNode(id="entry", viewset=routes.publisher, key="detail", obj=Publisher(pk=3))
     with monkeypatch.context() as patch:
         patch.setattr(link_access, "check_link_access", Mock(side_effect=error))
@@ -299,6 +302,64 @@ def test_provider_checker_and_reversal_errors_propagate(routes, monkeypatch):
     node.url_kwargs = {"unexpected": 4}
     with pytest.raises(NoReverseMatch):
         resolved(node)
+
+
+def test_namespaced_crud_preserves_selected_key_and_extra_kwargs(routes, monkeypatch):
+    target = routes.custom
+    extra = {"section": "summary"}
+    monkeypatch.setattr(target, "cv_get_url_extra_kwargs", lambda: extra)
+    monkeypatch.setattr(routes.publisher, "app", "reports")
+    patterns = [
+        path("publishers/<int:publisher_id>/<slug:section>/", target.as_view(), name=f"{routes.publisher.name}-inspect")
+    ]
+    module = ModuleType("navigation_namespaced_crud")
+    module.urlpatterns = [path("reports/", include((patterns, "reports"), namespace="reports"))]
+    with override_settings(ROOT_URLCONF=module):
+        data = resolved(
+            NavNode(
+                id="entry",
+                viewset=routes.publisher.name,
+                key="inspect",
+                obj=Publisher(pk=3),
+                url_kwargs={"section": "summary"},
+            )
+        )
+        assert data[0]["url"] == "/reports/publishers/3/summary/"
+        assert resolve(data[0]["url"]).func.view_class is target
+        with pytest.raises(ImproperlyConfigured, match="section"):
+            resolved(
+                NavNode(
+                    id="entry",
+                    viewset=routes.publisher,
+                    key="inspect",
+                    obj=Publisher(pk=3),
+                    url_kwargs={"section": "other"},
+                )
+            )
+    assert extra == {"section": "summary"}
+
+
+def test_state_denied_target_has_no_fallback_or_reversal(routes, monkeypatch):
+    state = Mock(return_value=False)
+    extra = Mock(side_effect=AssertionError("denied destination reversed"))
+    monkeypatch.setattr(routes.custom, "cv_action_enabled", state)
+    monkeypatch.setattr(routes.custom, "cv_get_url_extra_kwargs", extra)
+    obj = Publisher(pk=3)
+    ctx = context()
+    assert resolved(NavNode(id="entry", viewset=routes.publisher, key="inspect", obj=obj), ctx) == []
+    state.assert_called_once_with(ctx.request.user, obj)
+    extra.assert_not_called()
+
+
+def test_safe_labels_are_plain_and_export_is_independent(routes):
+    label = mark_safe("<b>Publisher</b>")
+    node = NavNode(id="entry", label=label, viewset=routes.publisher, key="detail", obj=Publisher(pk=3))
+    result = Navigation(items=[node], template="crud_views/experimental/navigation/tree.html").resolve(context())
+    assert type(result.nodes[0].label) is str
+    assert "&lt;b&gt;Publisher&lt;/b&gt;" in result.render()
+    data = result.to_data()
+    data[0]["children"].append({"label": "changed"})
+    assert result.to_data()[0]["children"] == []
 
 
 def _ok(request, **kwargs):
@@ -313,12 +374,11 @@ def ordinary_routes():
         path("items/<int:pk>/", _ok, name="item"),
         path("authors/<uuid:pk>/", _ok, name="author"),
     ]
-    module = SimpleNamespace(
-        urlpatterns=[
-            path("one/", include((patterns, "one"), namespace="one")),
-            path("two/", include((patterns, "two"), namespace="two")),
-        ]
-    )
+    module = ModuleType("navigation_ordinary_routes")
+    module.urlpatterns = [
+        path("one/", include((patterns, "one"), namespace="one")),
+        path("two/", include((patterns, "two"), namespace="two")),
+    ]
     with override_settings(ROOT_URLCONF=module):
         yield
 
@@ -388,6 +448,7 @@ def test_literal_urls_use_exact_local_path_only(url, expected):
         "https:///missing-host",
         " /help/",
         "/help/\x7f",
+        "/help/\x85",
     ],
 )
 def test_unsafe_literal_urls_rejected(url):

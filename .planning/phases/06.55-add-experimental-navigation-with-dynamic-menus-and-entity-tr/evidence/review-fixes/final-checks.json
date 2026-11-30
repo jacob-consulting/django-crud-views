@@ -1,0 +1,2686 @@
+{
+  "product_revision": "c9b74de076136dd48d8d634c82789d628e1400a1",
+  "baseline_revision": "764c50979717599640ce1441eb109cc1563d24a3",
+  "commits": [
+    "a82fb93a",
+    "522709fa",
+    "657a2675",
+    "c9b74de0"
+  ],
+  "verification_location": "Main checkout /home/alex/projects/alex/django-crud-views; cached environments, explicit source PYTHONPATH. Separate installed-wheel target used only for package smoke.",
+  "source_hashes": {
+    "src/crud_views/experimental/navigation/_routes.py": "70fdde0ab1477208652e7aaf3235dd99452b8820da326385f3a52d7724965138",
+    "tests/test1/test_experimental_navigation_access.py": "52efb675cfbdb7507bbffccb09713e715cf26c0bf64b239c62ab0645f60ae6e4",
+    "examples/bootstrap5/navigation_demo/tests.py": "c0c847a9f180bfd8d7a04cbadade6a9751f6cc5efc940c8899deda61551919c7",
+    "examples/bootstrap5/project/tests.py": "9cab553dc8a035e945970ae1fb5b07be218e234b0e6cc1fd20fc1cb74a1cd0b0"
+  },
+  "python_ast_parse": [
+    "src/crud_views/experimental/navigation/_routes.py",
+    "tests/test1/test_experimental_navigation_access.py",
+    "examples/bootstrap5/navigation_demo/tests.py",
+    "examples/bootstrap5/project/tests.py"
+  ],
+  "checks": {
+    "artifacts-after-portability": {
+      "command": "python3 /tmp/cv-0655-review-artifacts.py",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "c9b74de076136dd48d8d634c82789d628e1400a1",
+      "started": "2026-11-30T22:19:15Z",
+      "duration_seconds": 0.206,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/artifacts-after-portability.log",
+      "sha256": "a0045bce212ca60a21912d4ee594272172ad9708f781e24c659f8a0921e4e48c",
+      "console_text": "{\"source_hashes_verified\":68,\"image_hashes_verified\":16,\"revision\":\"c9b74de076136dd48d8d634c82789d628e1400a1\",\"cleanup\":{\"pid\":2442915,\"stopped\":true,\"directory\":\"/tmp/cv-manage-K1wjmn\",\"databaseRemoved\":true}}\n{\"artifacts\": {\"django_crud_views-0.30.0-py3-none-any.whl\": {\"sha256\": \"c9ba1b02958d9115e56e43dd2de578badc490d6071ea028b136cacf3831134d6\", \"source_identical_members\": 15}, \"django_crud_views-0.30.0.tar.gz\": {\"sha256\": \"351df6bd044d2b00e186202ec062aac95fb217d8e6ea484e799b87d1b50d8302\", \"source_identical_members\": 15}}, \"installed_source_identical_members\": 15}\n"
+    },
+    "artifacts": {
+      "command": "python3 /tmp/cv-0655-review-artifacts.py",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:15:22Z",
+      "duration_seconds": 0.202,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/artifacts.log",
+      "sha256": "f29b6f3c5355ab8f0136c7e5c9f37909b15d9769d90389b6135bb6d21fc879e0",
+      "console_text": "{\"source_hashes_verified\":68,\"image_hashes_verified\":16,\"revision\":\"522709faf5797da485a57286817cc38962964f53\",\"cleanup\":{\"pid\":2435823,\"stopped\":true,\"directory\":\"/tmp/cv-manage-ck0UNa\",\"databaseRemoved\":true}}\n{\"artifacts\": {\"django_crud_views-0.30.0-py3-none-any.whl\": {\"sha256\": \"c9ba1b02958d9115e56e43dd2de578badc490d6071ea028b136cacf3831134d6\", \"source_identical_members\": 15}, \"django_crud_views-0.30.0.tar.gz\": {\"sha256\": \"1574403fc6a8a11c9b16eb60aacff92c22b732a9ea2c21ad75aca5cd8450cd67\", \"source_identical_members\": 15}}, \"installed_source_identical_members\": 15}\n"
+    },
+    "compatibility-core-42": {
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-4-2/bin/python -m pytest tests/test1/test_experimental_navigation*.py -n 4 --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "a82fb93af6c6b33477ef5816d230ec3eb3b17fdb",
+      "started": "2026-11-30T22:14:03Z",
+      "duration_seconds": 5.345,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/compatibility-core-42.log",
+      "sha256": "c8b11f5287b6edfd4a90756867deb523b43430dbf0c12fde8bc679ab1de6a6b9",
+      "console_text": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 12%]\n........................................................................ [ 25%]\n........................................................................ [ 38%]\n........................................................................ [ 51%]\n........................................................................ [ 64%]\n........................................................................ [ 77%]\n........................................................................ [ 89%]\n.........................................................                [100%]\n561 passed in 4.45s\n"
+    },
+    "compatibility-core-52": {
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-5-2/bin/python -m pytest tests/test1/test_experimental_navigation*.py -n 4 --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:14:52Z",
+      "duration_seconds": 6.27,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/compatibility-core-52.log",
+      "sha256": "d7d391699b30d4e35b8e2a280f4d9df8a846b0ab9a33b2e6f51d399c03081781",
+      "console_text": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 12%]\n........................................................................ [ 25%]\n........................................................................ [ 38%]\n........................................................................ [ 51%]\n........................................................................ [ 64%]\n........................................................................ [ 77%]\n........................................................................ [ 89%]\n.........................................................                [100%]\n561 passed in 5.31s\n"
+    },
+    "compatibility-examples-42": {
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-4-2/bin/python -m pytest navigation_demo/tests.py project/tests.py -n 4 --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:15:22Z",
+      "duration_seconds": 11.805,
+      "exit_code": 1,
+      "console": "/tmp/cv-0655-review-fixes-receipts/compatibility-examples-42.log",
+      "sha256": "f2d7af1af1c8be396c41daee76df55b9f76f7055c38cd480062dc3a073722ffc",
+      "console_text": "bringing up nodes...\nbringing up nodes...\n\n........................................................uu.........u.... [ 52%]\n...u.....u..uu.................uuuuuuuuuuuuuuFu..u.uuuuu.u.uuFuuuuuuuuuu [ 78%]\nuu.uuuuuuuuuuu.u.uu..uuuuu.uu..u.u....u...........u..uuuuuuuuuuuuu.....  [100%]\n=================================== FAILURES ===================================\n_ NavigationCatalogueTest.test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target _\n[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-4-2/bin/python\n\nself = <project.tests.NavigationCatalogueTest testMethod=test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target>\n\n    def test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target(self):\n        from unittest.mock import patch\n    \n        from crud_views.lib import link_access\n        from project.navigation import main_navigation\n    \n        admin = get_user_model().objects.create_superuser(username=\"navigation-allowed\", password=\"pw\")\n        context = self.context(admin)\n        with patch.object(link_access, \"check_link_access\", wraps=link_access.check_link_access) as checker:\n            result = main_navigation.resolve(context, name=\"main\")\n>       self.assertEqual(result.label, \"Main navigation\")\nE       AssertionError: 'Hauptnavigation' != 'Main navigation'\nE       - Hauptnavigation\nE       ? ^ ^^^\nE       + Main navigation\nE       ? ^ ^^^\n\nproject/tests.py:754: AssertionError\n_ NavigationShellTest.test_navigation_authenticated_shell_keeps_real_csrf_logout _\n[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-4-2/bin/python\n\nself = <project.tests.NavigationShellTest testMethod=test_navigation_authenticated_shell_keeps_real_csrf_logout>\n\n    def test_navigation_authenticated_shell_keeps_real_csrf_logout(self):\n        from django.test import Client\n        from lxml import html\n    \n        actor = get_user_model().objects.create_user(username=\"shell-reader\")\n        client = Client(enforce_csrf_checks=True)\n        client.force_login(actor)\n        page = client.get(reverse(\"home\"))\n        shell = html.fromstring(page.content).xpath('//nav[contains(@class,\"navbar-expand-xl\")]')[0]\n        self.assertTrue(shell.xpath('.//span[normalize-space(.)=\"shell-reader\"]'))\n        forms = shell.xpath('.//form[@action=$url][@method=\"post\"]', url=reverse(\"logout\"))\n        self.assertEqual(len(forms), 1)\n        token = forms[0].xpath('.//input[@name=\"csrfmiddlewaretoken\"]/@value')\n        self.assertEqual(len(token), 1)\n        self.assertEqual(client.post(reverse(\"logout\")).status_code, 403)\n>       self.assertEqual(client.get(reverse(\"logout\")).status_code, 405)\nE       AssertionError: 302 != 405\n\nproject/tests.py:870: AssertionError\n------------------------------ Captured log call -------------------------------\nWARNING  django.security.csrf:log.py:246 Forbidden (CSRF token missing.): /logout/\n=============================== warnings summary ===============================\nproject/tests.py::HomePageTest::test_every_feature_landing_page_renders\nproject/tests.py::ExampleAboutTest::test_every_feature_page_shows_about\nproject/tests.py::BreadcrumbAdoptionTest::test_every_feature_landing_page_shows_breadcrumb\nproject/tests.py::DocRefsPanelTest::test_every_feature_page_lists_its_doc_refs\nproject/tests.py::NavGroupsTest::test_feature_page_marks_its_group_active\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-4-2/lib/python3.12/site-packages/django/views/generic/list.py:91: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'workflow.models.Campaign'> QuerySet.\n    return self.paginator_class(\n\nproject/tests.py::NavigationShellTest::test_navigation_authenticated_shell_keeps_real_csrf_logout\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-4-2/lib/python3.12/site-packages/django/contrib/auth/views.py:142: RemovedInDjango50Warning: Log out via GET requests is deprecated and will be removed in Django 5.0. Use POST requests for logging out.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED project/tests.py::NavigationCatalogueTest::test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target\nFAILED project/tests.py::NavigationShellTest::test_navigation_authenticated_shell_keeps_real_csrf_logout\n2 failed, 132 passed, 6 warnings, 81 subtests passed in 10.98s\n"
+    },
+    "compatibility-examples-52": {
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-5-2/bin/python -m pytest navigation_demo/tests.py project/tests.py -n 4 --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:15:42Z",
+      "duration_seconds": 15.475,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/compatibility-examples-52.log",
+      "sha256": "a7181cd0c31cb183d7cf45e12f3ee48d9ffbebdb5f67b4aa424acfebe88c2bb5",
+      "console_text": "bringing up nodes...\nbringing up nodes...\n\n........................................................uu.........uu.u. [ 50%]\n....u......u.......uuuuuuuu.uuuuuuu.uuuuuuuuu...................uuuuu.uu [ 79%]\nuuuuu.uu..u.u.uu..u..uu.u......u....uuuuuuuuuuuuuuuuuuuuuuu.uu..u.u....  [100%]\n=============================== warnings summary ===============================\nnavigation_demo/tests.py: 16 warnings\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-5-2/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1148: RemovedInDjango60Warning: The default scheme will be changed from 'http' to 'https' in Django 6.0. Pass the forms.URLField.assume_scheme argument to silence this warning, or set the FORMS_URLFIELD_ASSUME_HTTPS transitional setting to True to opt into using 'https' as the new default scheme.\n    return form_class(**defaults)\n\nproject/tests.py::HomePageTest::test_every_feature_landing_page_renders\nproject/tests.py::ExampleAboutTest::test_every_feature_page_shows_about\nproject/tests.py::BreadcrumbAdoptionTest::test_every_feature_landing_page_shows_breadcrumb\nproject/tests.py::DocRefsPanelTest::test_every_feature_page_lists_its_doc_refs\nproject/tests.py::NavGroupsTest::test_feature_page_marks_its_group_active\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-5-2/lib/python3.12/site-packages/django/views/generic/list.py:91: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'workflow.models.Campaign'> QuerySet.\n    return self.paginator_class(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n134 passed, 21 warnings, 81 subtests passed in 14.58s\n"
+    },
+    "core-byte-preservation": {
+      "command": "git diff --exit-code a82fb93a HEAD -- src tests",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "c9b74de076136dd48d8d634c82789d628e1400a1",
+      "started": "2026-11-30T22:20:26Z",
+      "duration_seconds": 0.004,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/core-byte-preservation.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "console_text": ""
+    },
+    "cr01-green": {
+      "command": "PYTHONPATH=src .venv/bin/pytest tests/test1/test_experimental_navigation_access.py -k \"script_prefix or named_urls_match or named_positional\" -n 4 --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "764c50979717599640ce1441eb109cc1563d24a3",
+      "started": "2026-11-30T22:12:49Z",
+      "duration_seconds": 2.884,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/cr01-green.log",
+      "sha256": "afd86438f817476e2dbebfe424fe9c5fd6f86fdf97de0c8f125de00ea7b4bde8",
+      "console_text": "bringing up nodes...\nbringing up nodes...\n\n....................................                                     [100%]\n36 passed in 1.92s\n"
+    },
+    "cr01-red": {
+      "command": "PYTHONPATH=src .venv/bin/pytest tests/test1/test_experimental_navigation_access.py -k \"script_prefix or named_urls_match or named_positional\" -n 4 --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "764c50979717599640ce1441eb109cc1563d24a3",
+      "started": "2026-11-30T22:12:22Z",
+      "duration_seconds": 2.915,
+      "exit_code": 1,
+      "console": "/tmp/cv-0655-review-fixes-receipts/cr01-red.log",
+      "sha256": "16ddac658b2d321aadd4704f395e10ab4a9122938b1cf7404d0f4881778079c1",
+      "console_excerpt": "E           django.urls.exceptions.Resolver404: {'tried': [[<URLPattern '^navpub0d3d882b/manage/$' [name='navpub0d3d882b-manage']>], [<URLPattern '^navpub0d3d882b/(?P<publisher_id>\\d+)/detail/$' [name='navpub0d3d882b-detail']>], [<URLPattern '^navpub0d3d882b/$' [name='navpub0d3d882b-list']>], [<URLPattern '^navpub0d3d882b/(?P<publisher_id>\\d+)/custom/$' [name='navpub0d3d882b-inspect']>], [<URLPattern '^navpub0d3d882b/(?P<publisher_id>\\d+)/detail/$' [name='navpub0d3d882b-post']>], [<URLPattern '^\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLPattern '^navpub147ba4f9/manage/$' [name='navpub147ba4f9-manage']>], [<URLPattern '^navpub147ba4f9/(?P<publisher_id>\\d+)/detail/$' [name='navpub147ba4f9-detail']>], [<URLPattern '^navpub147ba4f9/$' [name='navpub147ba4f9-list']>], [<URLPattern '^navpub147ba4f9/(?P<publisher_id>\\d+)/custom/$' [name='navpub147ba4f9-inspect']>], [<URLPattern '^navpub147ba4f9/(?P<publisher_id>\\d+)/detail/$' [name='navpub147ba4f9-post']>], [<URLPattern '^\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLPattern '^navpubd752c476/manage/$' [name='navpubd752c476-manage']>], [<URLPattern '^navpubd752c476/(?P<publisher_id>\\d+)/detail/$' [name='navpubd752c476-detail']>], [<URLPattern '^navpubd752c476/$' [name='navpubd752c476-list']>], [<URLPattern '^navpubd752c476/(?P<publisher_id>\\d+)/custom/$' [name='navpubd752c476-inspect']>], [<URLPattern '^navpubd752c476/(?P<publisher_id>\\d+)/detail/$' [name='navpubd752c476-post']>], [<URLPattern '^\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLPattern '^navpub87919436/manage/$' [name='navpub87919436-manage']>], [<URLPattern '^navpub87919436/(?P<publisher_id>\\d+)/detail/$' [name='navpub87919436-detail']>], [<URLPattern '^navpub87919436/$' [name='navpub87919436-list']>], [<URLPattern '^navpub87919436/(?P<publisher_id>\\d+)/custom/$' [name='navpub87919436-inspect']>], [<URLPattern '^navpub87919436/(?P<publisher_id>\\d+)/detail/$' [name='navpub87919436-post']>], [<URLPattern '^\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLPattern '^navpub2234e32c/manage/$' [name='navpub2234e32c-manage']>], [<URLPattern '^navpub2234e32c/(?P<publisher_id>\\d+)/detail/$' [name='navpub2234e32c-detail']>], [<URLPattern '^navpub2234e32c/$' [name='navpub2234e32c-list']>], [<URLPattern '^navpub2234e32c/(?P<publisher_id>\\d+)/custom/$' [name='navpub2234e32c-inspect']>], [<URLPattern '^navpub2234e32c/(?P<publisher_id>\\d+)/detail/$' [name='navpub2234e32c-post']>], [<URLPattern '^\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'mounted/one/items/7/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'mounted/one/items/7/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLPattern '^navpubc420be94/manage/$' [name='navpubc420be94-manage']>], [<URLPattern '^navpubc420be94/(?P<publisher_id>\\d+)/detail/$' [name='navpubc420be94-detail']>], [<URLPattern '^navpubc420be94/$' [name='navpubc420be94-list']>], [<URLPattern '^navpubc420be94/(?P<publisher_id>\\d+)/custom/$' [name='navpubc420be94-inspect']>], [<URLPattern '^navpubc420be94/(?P<publisher_id>\\d+)/detail/$' [name='navpubc420be94-post']>], [<URLPattern '^\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'mounted/one/items/7/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'mounted/one/labels/café%2F/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'mounted/one/authors/7251bd61-80b8-4012-b607-8a5f3004ca4e/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'café space/%2F/one/items/7/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'mounted/one/items/7/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'mounted/one/help/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'café space/%2F/one/labels/café%2F/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'café space/%2F/one/items/7/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'café space/%2F/one/authors/f232bb61-0bcc-4cbb-91e3-66b2a13c6d64/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'café space/%2F/one/items/7/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'café space/%2F/one/items/7/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'café space/%2F/one/help/'}\nE           Navigation 'navigation', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'mounted/one/items/7/'}\nE           Navigation 'access', node 'entry'\nE           django.urls.exceptions.Resolver404: {'tried': [[<URLResolver <URLPattern list> (one:one) 'one/'>], [<URLResolver <URLPattern list> (two:two) 'two/'>]], 'path': 'café space/%2F/one/items/7/'}\nE           Navigation 'access', node 'entry'\nFAILED tests/test1/test_experimental_navigation_access.py::test_crud_urls_under_script_prefix_keep_exact_current_page[same-/caf\\xe9 space/%2F/]\nFAILED tests/test1/test_experimental_navigation_access.py::test_crud_urls_under_script_prefix_keep_exact_current_page[other-object-/mounted/]\nFAILED tests/test1/test_experimental_navigation_access.py::test_crud_urls_under_script_prefix_keep_exact_current_page[other-action-/mounted/]\nFAILED tests/test1/test_experimental_navigation_access.py::test_crud_urls_under_script_prefix_keep_exact_current_page[same-/mounted/]\nFAILED tests/test1/test_experimental_navigation_access.py::test_crud_urls_under_script_prefix_keep_exact_current_page[other-object-/caf\\xe9 space/%2F/]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/mounted/-string-int]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/mounted/-exact]\nFAILED tests/test1/test_experimental_navigation_access.py::test_crud_urls_under_script_prefix_keep_exact_current_page[other-action-/caf\\xe9 space/%2F/]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/mounted/-different-argument]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/mounted/-percent-argument]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/mounted/-uuid]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/caf\\xe9 space/%2F/-exact]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/mounted/-different-namespace]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/mounted/-descendant]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/caf\\xe9 space/%2F/-percent-argument]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/caf\\xe9 space/%2F/-string-int]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/caf\\xe9 space/%2F/-uuid]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/caf\\xe9 space/%2F/-different-argument]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/caf\\xe9 space/%2F/-different-namespace]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_urls_match_exact_normalized_route[/caf\\xe9 space/%2F/-descendant]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_positional_args_and_optional_permission[/mounted/]\nFAILED tests/test1/test_experimental_navigation_access.py::test_named_positional_args_and_optional_permission[/caf\\xe9 space/%2F/]\n22 failed, 14 passed in 2.09s",
+      "excerpt_policy": "Exception lines capped at 500 characters plus failure summary; complete 548 KB traceback log remains at console path with its verified SHA-256."
+    },
+    "final-browser-after-portability": {
+      "command": "node tests/browser/experimental-navigation.cjs --case all --output /tmp/cv-0655-browser-review-fixed/report.json",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "c9b74de076136dd48d8d634c82789d628e1400a1",
+      "started": "2026-11-30T22:18:18Z",
+      "duration_seconds": 26.709,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/final-browser-after-portability.log",
+      "sha256": "fe9e8e874cce3b9f1d842b95565571c5b08b6c68c98a002c017f29df51613f1a",
+      "console_text": "{\"status\":\"passed\",\"cases\":25,\"durationSeconds\":25.149,\"output\":\"/tmp/cv-0655-browser-review-fixed/report.json\"}\n"
+    },
+    "final-browser": {
+      "command": "node tests/browser/experimental-navigation.cjs --case all --output /tmp/cv-0655-browser-review-fixed/report.json",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:14:15Z",
+      "duration_seconds": 24.288,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/final-browser.log",
+      "sha256": "b878d17bdf61519ffce0774eaef69415c9a0908bc49c1785c0908304b271f4a3",
+      "console_text": "{\"status\":\"passed\",\"cases\":25,\"durationSeconds\":22.736,\"output\":\"/tmp/cv-0655-browser-review-fixed/report.json\"}\n"
+    },
+    "final-examples-42": {
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-4-2/bin/python -m pytest navigation_demo/tests.py project/tests.py -n 4 --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "c9b74de076136dd48d8d634c82789d628e1400a1",
+      "started": "2026-11-30T22:18:18Z",
+      "duration_seconds": 12.311,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/final-examples-42.log",
+      "sha256": "3de60d86e84cac7a5adf33a719350926f0f56b79ea4706da29be6b2185a87dc4",
+      "console_text": "bringing up nodes...\nbringing up nodes...\n\n........................................................uu.........uu... [ 50%]\n.......u....uu................uuu.uuuuuuuu.uu...uuuuuuuu....uuuuu.uuuuuu [ 79%]\nu.uuuuuuuuuuuuuuuuuu.uu.u.u.uuuu...u.u....u..........uuuuuu..uuuuuu....  [100%]\n=============================== warnings summary ===============================\nproject/tests.py::HomePageTest::test_every_feature_landing_page_renders\nproject/tests.py::ExampleAboutTest::test_every_feature_page_shows_about\nproject/tests.py::BreadcrumbAdoptionTest::test_every_feature_landing_page_shows_breadcrumb\nproject/tests.py::DocRefsPanelTest::test_every_feature_page_lists_its_doc_refs\nproject/tests.py::NavGroupsTest::test_feature_page_marks_its_group_active\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-4-2/lib/python3.12/site-packages/django/views/generic/list.py:91: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'workflow.models.Campaign'> QuerySet.\n    return self.paginator_class(\n\nproject/tests.py::NavigationShellTest::test_navigation_authenticated_shell_keeps_real_csrf_logout\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-4-2/lib/python3.12/site-packages/django/contrib/auth/views.py:142: RemovedInDjango50Warning: Log out via GET requests is deprecated and will be removed in Django 5.0. Use POST requests for logging out.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n134 passed, 6 warnings, 81 subtests passed in 11.53s\n"
+    },
+    "final-examples-52": {
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-5-2/bin/python -m pytest navigation_demo/tests.py project/tests.py -n 4 --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "c9b74de076136dd48d8d634c82789d628e1400a1",
+      "started": "2026-11-30T22:18:47Z",
+      "duration_seconds": 16.68,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/final-examples-52.log",
+      "sha256": "f139213844f8001202cd0288a8032075e3ad16f411b2917b5a2e8b2a2a7da730",
+      "console_text": "bringing up nodes...\nbringing up nodes...\n\n........................................................uu.........uu.u. [ 50%]\n.........u...u.......uuuuuu.uuuuuuuu.uuuu.u...u...uuuu.u....u.u.uuuuu..u [ 78%]\nuu..uuuuuu.uuuuuuuuuu.u.u..u.u..u..u..........u.uuuuuu.uuuuuuuu..uu....  [100%]\n=============================== warnings summary ===============================\nnavigation_demo/tests.py: 16 warnings\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-5-2/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1148: RemovedInDjango60Warning: The default scheme will be changed from 'http' to 'https' in Django 6.0. Pass the forms.URLField.assume_scheme argument to silence this warning, or set the FORMS_URLFIELD_ASSUME_HTTPS transitional setting to True to opt into using 'https' as the new default scheme.\n    return form_class(**defaults)\n\nproject/tests.py::HomePageTest::test_every_feature_landing_page_renders\nproject/tests.py::ExampleAboutTest::test_every_feature_page_shows_about\nproject/tests.py::DocRefsPanelTest::test_every_feature_page_lists_its_doc_refs\nproject/tests.py::BreadcrumbAdoptionTest::test_every_feature_landing_page_shows_breadcrumb\nproject/tests.py::NavGroupsTest::test_feature_page_marks_its_group_active\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-5-2/lib/python3.12/site-packages/django/views/generic/list.py:91: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'workflow.models.Campaign'> QuerySet.\n    return self.paginator_class(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n134 passed, 21 warnings, 81 subtests passed in 15.91s\n"
+    },
+    "final-examples-60": {
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py project/tests.py -n 4 --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "c9b74de076136dd48d8d634c82789d628e1400a1",
+      "started": "2026-11-30T22:18:57Z",
+      "duration_seconds": 18.063,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/final-examples-60.log",
+      "sha256": "0d36ca090f8bc957820818f2bffebfeb649954b4feb195f7913be7ec082fba73",
+      "console_text": "bringing up nodes...\nbringing up nodes...\n\n........................................................uu.........uu..u [ 50%]\n.........u.u.......u.uuuuuuuuuu.uuuuuuuuuuuuu....................uuuuuuu [ 80%]\nuuuuuu.uu..uu..uu.u..u.uu....u.......uuuuuuuuuuuuuuuuuuuuuu.uu.uu......  [100%]\n=============================== warnings summary ===============================\nproject/tests.py::HomePageTest::test_every_feature_landing_page_renders\nproject/tests.py::ExampleAboutTest::test_every_feature_page_shows_about\nproject/tests.py::BreadcrumbAdoptionTest::test_every_feature_landing_page_shows_breadcrumb\nproject/tests.py::DocRefsPanelTest::test_every_feature_page_lists_its_doc_refs\nproject/tests.py::NavGroupsTest::test_feature_page_marks_its_group_active\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/views/generic/list.py:91: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'workflow.models.Campaign'> QuerySet.\n    return self.paginator_class(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n134 passed, 5 warnings, 81 subtests passed in 17.35s\n"
+    },
+    "final-source-hygiene": {
+      "command": ".venv/bin/ruff check src/crud_views/experimental/navigation/_routes.py tests/test1/test_experimental_navigation_access.py examples/bootstrap5/navigation_demo/tests.py examples/bootstrap5/project/tests.py && .venv/bin/ruff format --check src/crud_views/experimental/navigation/_routes.py tests/test1/test_experimental_navigation_access.py examples/bootstrap5/navigation_demo/tests.py examples/bootstrap5/project/tests.py && git diff --check 764c5097 HEAD -- src tests examples && git diff --check",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "c9b74de076136dd48d8d634c82789d628e1400a1",
+      "started": "2026-11-30T22:19:16Z",
+      "duration_seconds": 0.037,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/final-source-hygiene.log",
+      "sha256": "4bd8248f4985e327cd636d5b563aa46d1d34db2021498c8d8b37613b35f181d1",
+      "console_text": "All checks passed!\n4 files already formatted\n"
+    },
+    "installed-smoke-after-portability": {
+      "command": "PYTHONPATH=/tmp/cv-0655-installed-review-fixed .nox/tests-3-12-django-6-0/bin/python /tmp/cv-0655-review-wheel-smoke.py",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "c9b74de076136dd48d8d634c82789d628e1400a1",
+      "started": "2026-11-30T22:18:48Z",
+      "duration_seconds": 0.722,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/installed-smoke-after-portability.log",
+      "sha256": "2492e7d4d7dc1c2e32a528b18f06df56d23b0f3a57a322899ccb08199ef1982f",
+      "console_text": "{\"package\": \"/tmp/cv-0655-installed-review-fixed/crud_views/__init__.py\", \"template\": \"/tmp/cv-0655-installed-review-fixed/crud_views/templates/crud_views/experimental/navigation/tree.html\", \"django\": \"6.0.10\", \"script_prefixed_named_route\": true, \"settings_safe\": true, \"render_export\": true, \"all_loaded_package_modules_installed\": true}\n"
+    },
+    "installed-smoke": {
+      "command": "PYTHONPATH=/tmp/cv-0655-installed-review-fixed .nox/tests-3-12-django-6-0/bin/python /tmp/cv-0655-review-wheel-smoke.py",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:15:09Z",
+      "duration_seconds": 0.552,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/installed-smoke.log",
+      "sha256": "2492e7d4d7dc1c2e32a528b18f06df56d23b0f3a57a322899ccb08199ef1982f",
+      "console_text": "{\"package\": \"/tmp/cv-0655-installed-review-fixed/crud_views/__init__.py\", \"template\": \"/tmp/cv-0655-installed-review-fixed/crud_views/templates/crud_views/experimental/navigation/tree.html\", \"django\": \"6.0.10\", \"script_prefixed_named_route\": true, \"settings_safe\": true, \"render_export\": true, \"all_loaded_package_modules_installed\": true}\n"
+    },
+    "language-green": {
+      "command": "PYTHONPATH=/tmp:../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-4-2/bin/python -m pytest -p cv_0655_review_language project/tests.py::NavigationCatalogueTest::test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:17:29Z",
+      "duration_seconds": 1.857,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/language-green.log",
+      "sha256": "55959fc1472819f6afa14ec7e2cd60f6887676356b23f7aa50cb38bbbd9285ee",
+      "console_text": ".                                                                        [100%]\n1 passed in 0.95s\n"
+    },
+    "language-red": {
+      "command": "PYTHONPATH=/tmp:../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-4-2/bin/python -m pytest -p cv_0655_review_language project/tests.py::NavigationCatalogueTest::test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:17:16Z",
+      "duration_seconds": 1.952,
+      "exit_code": 1,
+      "console": "/tmp/cv-0655-review-fixes-receipts/language-red.log",
+      "sha256": "0947ebee047d3ba783eed007b7d59c7814742042379ed56e7b33d0d9bad9833d",
+      "console_text": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ NavigationCatalogueTest.test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target _\n\nself = <project.tests.NavigationCatalogueTest testMethod=test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target>\n\n    def test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target(self):\n        from unittest.mock import patch\n    \n        from crud_views.lib import link_access\n        from project.navigation import main_navigation\n    \n        admin = get_user_model().objects.create_superuser(username=\"navigation-allowed\", password=\"pw\")\n        context = self.context(admin)\n        with patch.object(link_access, \"check_link_access\", wraps=link_access.check_link_access) as checker:\n            result = main_navigation.resolve(context, name=\"main\")\n>       self.assertEqual(result.label, \"Main navigation\")\nE       AssertionError: 'Hauptnavigation' != 'Main navigation'\nE       - Hauptnavigation\nE       ? ^ ^^^\nE       + Main navigation\nE       ? ^ ^^^\n\nproject/tests.py:754: AssertionError\n=========================== short test summary info ============================\nFAILED project/tests.py::NavigationCatalogueTest::test_navigation_allowed_inventory_uses_shared_checker_for_each_exact_target\n1 failed in 1.03s\n"
+    },
+    "logout-green": {
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-4-2/bin/python -m pytest project/tests.py::NavigationShellTest::test_navigation_authenticated_shell_keeps_real_csrf_logout --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "657a2675b88ca44eb3b98b1ce204f21b458bdfb2",
+      "started": "2026-11-30T22:17:49Z",
+      "duration_seconds": 1.827,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/logout-green.log",
+      "sha256": "214026ed3959f558e819bf6dd1a2092f954cabb231cf4b303755bdd1ebe9839d",
+      "console_text": ".                                                                        [100%]\n=============================== warnings summary ===============================\nproject/tests.py::NavigationShellTest::test_navigation_authenticated_shell_keeps_real_csrf_logout\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-4-2/lib/python3.12/site-packages/django/contrib/auth/views.py:142: RemovedInDjango50Warning: Log out via GET requests is deprecated and will be removed in Django 5.0. Use POST requests for logging out.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.89s\n"
+    },
+    "logout-red": {
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-4-2/bin/python -m pytest project/tests.py::NavigationShellTest::test_navigation_authenticated_shell_keeps_real_csrf_logout --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:17:18Z",
+      "duration_seconds": 1.937,
+      "exit_code": 1,
+      "console": "/tmp/cv-0655-review-fixes-receipts/logout-red.log",
+      "sha256": "619c4067b7738fb3a256d051df19079a10895288a23f7395a57abda7c795c8c5",
+      "console_text": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ NavigationShellTest.test_navigation_authenticated_shell_keeps_real_csrf_logout _\n\nself = <project.tests.NavigationShellTest testMethod=test_navigation_authenticated_shell_keeps_real_csrf_logout>\n\n    def test_navigation_authenticated_shell_keeps_real_csrf_logout(self):\n        from django.test import Client\n        from lxml import html\n    \n        actor = get_user_model().objects.create_user(username=\"shell-reader\")\n        client = Client(enforce_csrf_checks=True)\n        client.force_login(actor)\n        page = client.get(reverse(\"home\"))\n        shell = html.fromstring(page.content).xpath('//nav[contains(@class,\"navbar-expand-xl\")]')[0]\n        self.assertTrue(shell.xpath('.//span[normalize-space(.)=\"shell-reader\"]'))\n        forms = shell.xpath('.//form[@action=$url][@method=\"post\"]', url=reverse(\"logout\"))\n        self.assertEqual(len(forms), 1)\n        token = forms[0].xpath('.//input[@name=\"csrfmiddlewaretoken\"]/@value')\n        self.assertEqual(len(token), 1)\n        self.assertEqual(client.post(reverse(\"logout\")).status_code, 403)\n>       self.assertEqual(client.get(reverse(\"logout\")).status_code, 405)\nE       AssertionError: 302 != 405\n\nproject/tests.py:870: AssertionError\n------------------------------ Captured log call -------------------------------\nWARNING  django.security.csrf:log.py:246 Forbidden (CSRF token missing.): /logout/\n=============================== warnings summary ===============================\nproject/tests.py::NavigationShellTest::test_navigation_authenticated_shell_keeps_real_csrf_logout\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-4-2/lib/python3.12/site-packages/django/contrib/auth/views.py:142: RemovedInDjango50Warning: Log out via GET requests is deprecated and will be removed in Django 5.0. Use POST requests for logging out.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED project/tests.py::NavigationShellTest::test_navigation_authenticated_shell_keeps_real_csrf_logout\n1 failed, 1 warning in 0.95s\n"
+    },
+    "navigation-core": {
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation*.py -n 4 --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "a82fb93af6c6b33477ef5816d230ec3eb3b17fdb",
+      "started": "2026-11-30T22:13:43Z",
+      "duration_seconds": 5.755,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/navigation-core.log",
+      "sha256": "f6eede10ff079a9f2693ed68aafc9a38a9552c97c648403172b6ee49a10eadcf",
+      "console_text": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 12%]\n........................................................................ [ 25%]\n........................................................................ [ 38%]\n........................................................................ [ 51%]\n........................................................................ [ 64%]\n........................................................................ [ 77%]\n........................................................................ [ 89%]\n.........................................................                [100%]\n561 passed in 4.97s\n"
+    },
+    "navigation-examples": {
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py project/tests.py -n 4 --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:14:52Z",
+      "duration_seconds": 16.756,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/navigation-examples.log",
+      "sha256": "a255c70f4857709b7e9b7ae0c226742d5fbb6ca53b74b17a60a615443efd40e1",
+      "console_text": "bringing up nodes...\nbringing up nodes...\n\n.................................................uu..................... [ 52%]\nu..u..u......uuuuuuuuuu.uuuuuuuuuuuuuuuu....uuu..uuuuuuuuuuuu.u..uu..u.. [ 70%]\n..u.uuuu..........uuu.u...u.u...u..u.........uuuuuuuuuuuuuuuuuu........  [100%]\n=============================== warnings summary ===============================\nproject/tests.py::HomePageTest::test_every_feature_landing_page_renders\nproject/tests.py::ExampleAboutTest::test_every_feature_page_shows_about\nproject/tests.py::BreadcrumbAdoptionTest::test_every_feature_landing_page_shows_breadcrumb\nproject/tests.py::DocRefsPanelTest::test_every_feature_page_lists_its_doc_refs\nproject/tests.py::NavGroupsTest::test_feature_page_marks_its_group_active\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/views/generic/list.py:91: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'workflow.models.Campaign'> QuerySet.\n    return self.paginator_class(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n134 passed, 5 warnings, 81 subtests passed in 16.03s\n"
+    },
+    "packaging-after-portability": {
+      "command": "uv build --offline --out-dir /tmp/cv-0655-dist-review-fixed && .nox/tests-3-12-django-6-0/bin/python scripts/check_dist.py /tmp/cv-0655-dist-review-fixed && .nox/tests-3-12-django-6-0/bin/python scripts/check_navigation_dist.py /tmp/cv-0655-dist-review-fixed",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "c9b74de076136dd48d8d634c82789d628e1400a1",
+      "started": "2026-11-30T22:18:18Z",
+      "duration_seconds": 1.854,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/packaging-after-portability.log",
+      "sha256": "1f9e04e7b9aba1ca91f778ae107653ceb8190d93d235d9d074c23d2d31413498",
+      "console_text": "Building source distribution...\nBuilding wheel from source distribution...\nSuccessfully built /tmp/cv-0655-dist-review-fixed/django_crud_views-0.30.0.tar.gz\nSuccessfully built /tmp/cv-0655-dist-review-fixed/django_crud_views-0.30.0-py3-none-any.whl\nok   django_crud_views-0.30.0.tar.gz\nok   django_crud_views-0.30.0-py3-none-any.whl\nok   django_crud_views-0.30.0.tar.gz: all 15 experimental navigation members\nok   django_crud_views-0.30.0-py3-none-any.whl: all 15 experimental navigation members\n"
+    },
+    "packaging": {
+      "command": "uv build --offline --out-dir /tmp/cv-0655-dist-review-fixed && .nox/tests-3-12-django-6-0/bin/python scripts/check_dist.py /tmp/cv-0655-dist-review-fixed && .nox/tests-3-12-django-6-0/bin/python scripts/check_navigation_dist.py /tmp/cv-0655-dist-review-fixed",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:14:16Z",
+      "duration_seconds": 1.844,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/packaging.log",
+      "sha256": "1f9e04e7b9aba1ca91f778ae107653ceb8190d93d235d9d074c23d2d31413498",
+      "console_text": "Building source distribution...\nBuilding wheel from source distribution...\nSuccessfully built /tmp/cv-0655-dist-review-fixed/django_crud_views-0.30.0.tar.gz\nSuccessfully built /tmp/cv-0655-dist-review-fixed/django_crud_views-0.30.0-py3-none-any.whl\nok   django_crud_views-0.30.0.tar.gz\nok   django_crud_views-0.30.0-py3-none-any.whl\nok   django_crud_views-0.30.0.tar.gz: all 15 experimental navigation members\nok   django_crud_views-0.30.0-py3-none-any.whl: all 15 experimental navigation members\n"
+    },
+    "source-hygiene": {
+      "command": ".venv/bin/ruff check src/crud_views/experimental/navigation/_routes.py tests/test1/test_experimental_navigation_access.py examples/bootstrap5/navigation_demo/tests.py && .venv/bin/ruff format --check src/crud_views/experimental/navigation/_routes.py tests/test1/test_experimental_navigation_access.py examples/bootstrap5/navigation_demo/tests.py && git diff --check 764c5097 HEAD -- src tests examples && git diff --check",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:15:23Z",
+      "duration_seconds": 0.035,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/source-hygiene.log",
+      "sha256": "c6486b51f483249343d4a4bdb91c41be31f0bdc28887b2f4cd4800e174f8bd6b",
+      "console_text": "All checks passed!\n3 files already formatted\n"
+    },
+    "wheel-install-after-portability": {
+      "command": "uv pip install --offline --no-deps --target /tmp/cv-0655-installed-review-fixed /tmp/cv-0655-dist-review-fixed/django_crud_views-0.30.0-py3-none-any.whl",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "c9b74de076136dd48d8d634c82789d628e1400a1",
+      "started": "2026-11-30T22:18:48Z",
+      "duration_seconds": 0.062,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/wheel-install-after-portability.log",
+      "sha256": "8dc49848694e550bf4384384867f9d9d503f690f1772b7db1a94c09793cc071b",
+      "console_text": "Using CPython 3.12.3 interpreter at: .venv/bin/python\nResolved 1 package in 1ms\nPrepared 1 package in 27ms\nInstalled 1 package in 15ms\n + django-crud-views==0.30.0 (from file:///tmp/cv-0655-dist-review-fixed/django_crud_views-0.30.0-py3-none-any.whl)\n"
+    },
+    "wheel-install": {
+      "command": "uv pip install --offline --no-deps --target /tmp/cv-0655-installed-review-fixed /tmp/cv-0655-dist-review-fixed/django_crud_views-0.30.0-py3-none-any.whl",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "revision": "522709faf5797da485a57286817cc38962964f53",
+      "started": "2026-11-30T22:15:09Z",
+      "duration_seconds": 0.042,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/wheel-install.log",
+      "sha256": "5cc954d648ecc3ff79ee3f10c180bbaba6c38900b5a2c1e487050672a5a06dff",
+      "console_text": "Using CPython 3.12.3 interpreter at: .venv/bin/python\nResolved 1 package in 1ms\nPrepared 1 package in 15ms\nInstalled 1 package in 8ms\n + django-crud-views==0.30.0 (from file:///tmp/cv-0655-dist-review-fixed/django_crud_views-0.30.0-py3-none-any.whl)\n"
+    },
+    "wr01-green": {
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py::test_render_denied_empty_pages_do_not_claim_no_source_pages --no-cov -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "a82fb93af6c6b33477ef5816d230ec3eb3b17fdb",
+      "started": "2026-11-30T22:13:59Z",
+      "duration_seconds": 1.875,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/wr01-green.log",
+      "sha256": "f198f860ca02de44cb948b656eb5540efce07ed67ca9fdf1bda5638bc1ad39a4",
+      "console_text": ".                                                                        [100%]\n1 passed in 1.00s\n"
+    },
+    "wr01-old-mutation": {
+      "command": "PYTHONPATH=/tmp:../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest -p cv_0655_review_mutation navigation_demo/tests.py::test_render_denied_empty_pages_do_not_claim_no_source_pages --no-cov -q -s",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "a82fb93af6c6b33477ef5816d230ec3eb3b17fdb",
+      "started": "2026-11-30T22:13:31Z",
+      "duration_seconds": 2.096,
+      "exit_code": 0,
+      "console": "/tmp/cv-0655-review-fixes-receipts/wr01-old-mutation.log",
+      "sha256": "08b6844a699272b93feac076a7084218dac2d1c43a6cdf0b5d934556d592fc38",
+      "console_text": "REGRESSION VISIBLE: 1\n.\n1 passed in 1.05s\n"
+    },
+    "wr01-red-mutation": {
+      "command": "PYTHONPATH=/tmp:../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest -p cv_0655_review_mutation navigation_demo/tests.py::test_render_denied_empty_pages_do_not_claim_no_source_pages --no-cov -q -s",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "revision": "a82fb93af6c6b33477ef5816d230ec3eb3b17fdb",
+      "started": "2026-11-30T22:13:57Z",
+      "duration_seconds": 2.288,
+      "exit_code": 1,
+      "console": "/tmp/cv-0655-review-fixes-receipts/wr01-red-mutation.log",
+      "sha256": "7a51a261e148dd712a4bd3a0fbe314672140677a9fd11de82bdbaf58b4347427",
+      "console_text": "REGRESSION VISIBLE: 1\nF\n=================================== FAILURES ===================================\n_________ test_render_denied_empty_pages_do_not_claim_no_source_pages __________\n\nclient = <django.test.client.Client object at 0x7cf7b46c21b0>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cf7b46048c0>\n\n    def test_render_denied_empty_pages_do_not_claim_no_source_pages(client, monkeypatch):\n        views = page_views()\n        models, _ = demo_modules()\n        data = prepared_answers(models)\n        models.QuestionAnswer.objects.all().delete()\n        client.force_login(actor_for(models))\n        monkeypatch.setattr(views.PageAnswerDetailView, \"cv_action_enabled\", classmethod(lambda cls, user, obj=None: False))\n        response = client.get(reverse(\"questionnaire_answer-detail\", kwargs={\"pk\": data.root.pk}))\n        tree = tree_element(response)\n        assert len(tree.xpath(\".//li\")) == 1\n        # The source panel legitimately displays this conditional's literal copy.\n>       assert not html.fromstring(response.content).xpath(\n            '//main//p[normalize-space(.)=\"This questionnaire has no pages yet.\"]'\n        )\nE       assert not [<Element p at 0x7cf7b4b832f0>]\nE        +  where [<Element p at 0x7cf7b4b832f0>] = xpath('//main//p[normalize-space(.)=\"This questionnaire has no pages yet.\"]')\nE        +    where xpath = <Element html at 0x7cf7b4888730>.xpath\nE        +      where <Element html at 0x7cf7b4888730> = <function fromstring at 0x7cf7b4678680>(b'\\n\\n\\n\\n<!DOCTYPE html>\\n\\n<html lang=\"en\">\\n<head>\\n    <meta charset=\"utf-8\"/>\\n    <meta http-equiv=\"x-ua-compati...ner\">\\n        <i class=\"fa-solid fa-globe\" aria-hidden=\"true\"></i> Live demo</a>\\n</footer>\\n\\n\\n\\n</body>\\n</html>\\n')\nE        +        where <function fromstring at 0x7cf7b4678680> = html.fromstring\nE        +        and   b'\\n\\n\\n\\n<!DOCTYPE html>\\n\\n<html lang=\"en\">\\n<head>\\n    <meta charset=\"utf-8\"/>\\n    <meta http-equiv=\"x-ua-compati...ner\">\\n        <i class=\"fa-solid fa-globe\" aria-hidden=\"true\"></i> Live demo</a>\\n</footer>\\n\\n\\n\\n</body>\\n</html>\\n' = <TemplateResponse status_code=200, \"text/html; charset=utf-8\">.content\n\nnavigation_demo/tests.py:404: AssertionError\n=========================== short test summary info ============================\nFAILED navigation_demo/tests.py::test_render_denied_empty_pages_do_not_claim_no_source_pages\n1 failed in 1.26s\n"
+    }
+  },
+  "red_green": {
+    "CR-01": {
+      "red": "cr01-red",
+      "green": "cr01-green",
+      "red_result": "22 failed, 14 passed",
+      "green_result": "36 passed"
+    },
+    "WR-01": {
+      "false_negative": "wr01-old-mutation",
+      "red": "wr01-red-mutation",
+      "green": "wr01-green",
+      "mutation": "Provider page_count=0; Client.get independently asserts exactly one forbidden paragraph exists."
+    },
+    "verification_language": {
+      "red": "language-red",
+      "green": "language-green",
+      "trigger": "Incoming German translation state; same English inventory test under translation.override(de)."
+    },
+    "verification_logout": {
+      "red": "logout-red",
+      "green": "logout-green",
+      "trigger": "Supported Django 4.2 LogoutView still allows GET; valid POST must run while authenticated."
+    }
+  },
+  "superseded_checks": {
+    "final-browser": "Superseded by final-browser-after-portability; original browser directory moved to /tmp/cv-0655-browser-review-before-portability.",
+    "packaging": "Superseded by packaging-after-portability; original archive directory moved to /tmp/cv-0655-dist-review-before-portability.",
+    "wheel-install": "Superseded by wheel-install-after-portability; original target moved to /tmp/cv-0655-installed-review-before-portability.",
+    "installed-smoke": "Superseded by installed-smoke-after-portability.",
+    "artifacts": "Superseded by artifacts-after-portability.",
+    "compatibility-examples-42": "Two phase test portability defects reproduced and fixed; final-examples-42 now passes.",
+    "compatibility-examples-52": "Passed before portability fixes; final-examples-52 reruns final source.",
+    "navigation-examples": "Passed before portability fixes; final-examples-60 reruns final source.",
+    "source-hygiene": "Superseded by final-source-hygiene."
+  },
+  "core_provenance": "Core runs occurred at a82fb93a (Django 6.0/4.2) and 522709fa (5.2). core-byte-preservation verifies all src/ and tests/ bytes unchanged from a82fb93a to final c9b74de0; later edits only changed example tests.",
+  "final_browser": {
+    "report": "/tmp/cv-0655-browser-review-fixed/report.json",
+    "sha256": "8ba46ab6d3815c1e339024fde3282cdb57c8b82dda990e3c970a6b973ddc4486",
+    "revision": "c9b74de076136dd48d8d634c82789d628e1400a1",
+    "duration_seconds": 25.149,
+    "runtime": {
+      "node": "v24.21.0",
+      "python": "3.12.3",
+      "django": "6.0.10",
+      "pythonPath": "/home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python",
+      "packagePath": "/home/alex/projects/alex/django-crud-views/src/crud_views/__init__.py",
+      "settingsPath": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5/project/settings.py",
+      "playwright": "1.64.1",
+      "playwrightPath": "/home/alex/.npm/_npx/e41f203b7505f1fb/node_modules/playwright",
+      "chromiumPath": "/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+      "chromium": "159.0.8154.6"
+    },
+    "source_hashes": {
+      "examples/bootstrap5/navigation_demo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/navigation_demo/forms.py": "fe5bd8e61a731d68c05aa2ab6181581321bef84f3adf2550573f580a743b7268",
+      "examples/bootstrap5/navigation_demo/migrations/0001_initial.py": "97a539822150488785b1aa94768e66c139f24424eec2b1e78494ba6171e25109",
+      "examples/bootstrap5/navigation_demo/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/navigation_demo/models.py": "2972d231aed2ed46207a5c293c9fe28a095573c9e240a6a2caadba6e25b41301",
+      "examples/bootstrap5/navigation_demo/navigation.py": "66bd2fb7946ee878c59ddeacc6be42c65fae5589b48af8269744b8adb0426b53",
+      "examples/bootstrap5/navigation_demo/seed.py": "6657d80566fcd79bc3910a7c4f1cfe542d56b2013400f7da40b29a508b5a7b8f",
+      "examples/bootstrap5/navigation_demo/static/navigation_demo/export.js": "67964bbeda7ba7654bd5289d1541d1f47b57531c952b5e6f963458101e6ed993",
+      "examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css": "7c19cb7e355a366a4003e7d97f951856285de162a570b2f37005c28afaf15913",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/answer_list.html": "95154d298534042ce55c289e49366899f22bab91b2dfb392aa1aaec6876af8d0",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/base.html": "19f04ed4e93952b05d89d8e17347702cfb217d341ca87ae92cafa2866d76d716",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html": "de3a96ef1731de09992b458e194df454b148bd7fedad013f5f33146deb0373ef",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/node_content.html": "beec019632a4c8ac8c244532877079d8be88fedd4191273660da6f75a62418dc",
+      "examples/bootstrap5/navigation_demo/tests.py": "c0c847a9f180bfd8d7a04cbadade6a9751f6cc5efc940c8899deda61551919c7",
+      "examples/bootstrap5/navigation_demo/urls.py": "32213d0487d1ee6823275cad70848f51be25f68ac51cc87e6acfb7e7db84eb71",
+      "examples/bootstrap5/navigation_demo/views.py": "800923fe7a991ecb3e13268397ab420f319052a83f9577c5e6ad11567e9f29a4",
+      "examples/bootstrap5/project/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/project/asgi.py": "286cb3a5058263bde12c2f108cb9538445890c92cee460b2c66231b376b8f14a",
+      "examples/bootstrap5/project/boot.py": "7037a2e0244420908ff6985e94654ba36bd0d95a438fb02eabaa62597f87a147",
+      "examples/bootstrap5/project/context_processors.py": "b26b70cae5cfcd6ecaf05a750afca44481a257a7e803b03cf376fd5da86a48d5",
+      "examples/bootstrap5/project/features.py": "be579b8ac80620e9fb5f9eddb6cf5cebde68486632f79d37f1c3130ed71a17bd",
+      "examples/bootstrap5/project/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/project/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/project/management/commands/seed.py": "63ce8b1e174ef8f53113511fc410538351871e9f02646f255a49411319f9a3fc",
+      "examples/bootstrap5/project/navigation.py": "8192d0b1de37ddf57d5909655194f7104bea80c24dcc45c3ea9b6347ebe2d556",
+      "examples/bootstrap5/project/ratelimit.py": "0c97b31c723685d0ba2566370552775212f86d974ae3e45cae3048537d7d56f6",
+      "examples/bootstrap5/project/seeding.py": "172e206ede9091b7d9d19273263c9298b7c16dc9808a175b7b8de304ce9e7603",
+      "examples/bootstrap5/project/settings.py": "6245b767adc6bea421958fbb6ac5d5d537d18777a1559e3f7af360b89e774dbb",
+      "examples/bootstrap5/project/settings_demo.py": "2cb0dabab3ace8c01dbe6bde32c3abb3032833c3db42562a84d0cf7ff10c39e1",
+      "examples/bootstrap5/project/templates/project/429.html": "27007ab7f92d5474ea7f6044f8d98112272d3f1d6f85450db4c2b2f0b243f168",
+      "examples/bootstrap5/project/templates/project/base.html": "c5e93ffd7b3263f07a8412f75ca15d7b6d5fb2d8c0eae5755574924a27c7efba",
+      "examples/bootstrap5/project/templates/project/crud_views.html": "0552ec161944f826f16f53960e6157010086cc265a15a8ae23acf0d7ab62398d",
+      "examples/bootstrap5/project/templates/project/example_about.html": "c420845242cf5a4338446e28dd347a0b079aaad8626e5b00c0b860aa661b47e8",
+      "examples/bootstrap5/project/templates/project/footer.html": "8af78a26702344c03f56d80b72fcabecc5d9e0531a803390adc5b5ff2160b192",
+      "examples/bootstrap5/project/templates/project/home.html": "6459b20f2912598ae753f878dcb150edd06520969d3fcdac47ab5f5f70bd76ac",
+      "examples/bootstrap5/project/templates/project/nav.html": "9dab01619f167df9b506cd4886a19baf36d0cad4801394769835fafc05b71619",
+      "examples/bootstrap5/project/templates/project/snippet_panels.html": "71119fe784ca1cf15d67c7aabcb73615ca658c877e9daf246dc897bb5a19ef03",
+      "examples/bootstrap5/project/templates/registration/login.html": "8b3945cef8bedf6f86fed0a73127842d30c60864538e170dc31d7baaeae9992b",
+      "examples/bootstrap5/project/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/project/templatetags/example_tags.py": "2e822a9470320905876f87a01f210cab77749dc879cb981b1e89558aefd940e0",
+      "examples/bootstrap5/project/test_boot.py": "a3fc55ab63abf5f316ca78e562ccf63e8e8d980e0bb55956c6afb4e049d20d1a",
+      "examples/bootstrap5/project/test_demo.py": "c0b24f7b7dc54a431771487eb2229b562f38ddd9e2c22e7e864ae90d0fa924a9",
+      "examples/bootstrap5/project/test_developer.py": "88e5a426ab598fb54be66e5ac610dcc8b33205064711ab83dbbadc2ac400773e",
+      "examples/bootstrap5/project/test_navigation_logging.py": "0a6d8fb0139b46406dc5e2c692ff032fa44224b61c7241763ef6ffdf4d43224f",
+      "examples/bootstrap5/project/test_ratelimit.py": "36294b6581e3ff2a9e0cec956192bbbf390d7d827217c1b21a17bbac82dde4eb",
+      "examples/bootstrap5/project/testing.py": "939a1b53ed4a6283ec74c2ee61d92fe81a15f661053cc1437d7a0ab2ef60d3ed",
+      "examples/bootstrap5/project/tests.py": "9cab553dc8a035e945970ae1fb5b07be218e234b0e6cc1fd20fc1cb74a1cd0b0",
+      "examples/bootstrap5/project/urls.py": "c144084c8e0336f629b653bb65337c65af8035e8e0dfa4cdff3422dbe7c4b2b8",
+      "examples/bootstrap5/project/urls_demo.py": "7b3afb438b8b54a83a415e5c54936b891e26de7beac9be69b2791c53973b3535",
+      "examples/bootstrap5/project/views.py": "04a7c3caa5aa4f2fdc0e56adb64df69fe315961e03c7b569b450b2cb61c7f23b",
+      "examples/bootstrap5/project/wsgi.py": "e3b10db172b3a40bc9ca05a08c50db794ab8a4f3685ad5b88c8321a074211460",
+      "src/crud_views/experimental/__init__.py": "e3454d652109ca12b523d84c05b1583c9c6b8f4272cb5a8e81cf1b8b3c2aab57",
+      "src/crud_views/experimental/navigation/__init__.py": "3c1d821c2d5e5e1a89f18cc70287e8f67c0627571a857cc7fe069e62067b24ef",
+      "src/crud_views/experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+      "src/crud_views/experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+      "src/crud_views/experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+      "src/crud_views/experimental/navigation/_render.py": "413fe395eb4a979dcd3fb8dc3358fcde0a03df5791926ea84d31a5af1ffc2237",
+      "src/crud_views/experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
+      "src/crud_views/experimental/navigation/_routes.py": "70fdde0ab1477208652e7aaf3235dd99452b8820da326385f3a52d7724965138",
+      "src/crud_views/static/crud_views/experimental/navigation/navigation.css": "6fc380de86b1629d2d884c1ffda198862d58a3ce3833c20b6d538d47f33add54",
+      "src/crud_views/static/crud_views/experimental/navigation/tree.js": "9b80a89f9382be8355efed3c52061884cfb15cd4fff87b071af41f85e0af4619",
+      "src/crud_views/templates/crud_views/experimental/navigation/children.html": "23e3d08d4898ff59bb9161ee75f1d768b4333bbc950868bf6afa713fcb8f9a22",
+      "src/crud_views/templates/crud_views/experimental/navigation/navbar.html": "033478dfd9733c21e7504be743f65a03a3e8ea577a107e1bc49f4864887fe2bf",
+      "src/crud_views/templates/crud_views/experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+      "src/crud_views/templates/crud_views/experimental/navigation/tree.html": "ca8736902020845e9b333d707346b64ffe864395bda5b34671fd6cc76f9c4e71",
+      "tests/browser/experimental-navigation.cjs": "621b199da56f879a12441134800c7faa9335171a1a603a82dbd3f7567e406158",
+      "tests/browser/experimental_navigation_server.py": "4376798758e0ba52940f7e1fe382e33c1587369f077870636d1c4b6f5dc3c900",
+      "tests/browser/experimental-navigation.test.cjs": "f6c54fedafc95caa1d4061b40e2ce17c10090c67ac18c1dd4ec526c47a84e45e"
+    },
+    "screenshots": [
+      {
+        "case": "smoke",
+        "path": "screenshots/smoke.png",
+        "sha256": "ad1780f0c4c59c1fc31d3cafffed369b79a9703a7ed08b9de7fe19a93be77d50"
+      },
+      {
+        "case": "keyboard",
+        "path": "screenshots/keyboard.png",
+        "sha256": "9998edb14b90a3aa255b2689f45de5009fe29a9a40833549d552c27761316bcc"
+      },
+      {
+        "case": "prefix",
+        "path": "screenshots/prefix.png",
+        "sha256": "2e4c674a303e861cdb7241460d81f8038fc8b24f4ed6236b36bc9f5fb7a38106"
+      },
+      {
+        "case": "layout-1280",
+        "path": "screenshots/layout-1280.png",
+        "sha256": "415bc01a411ed8c74aab719961769a50cd9bdc928a527aa67f002c2d03939713"
+      },
+      {
+        "case": "layout-1280-tree",
+        "path": "screenshots/layout-1280-tree.png",
+        "sha256": "63172f409c25f84800f744df8a53feee2c1528d96166e86ebd82e0392d5954d7"
+      },
+      {
+        "case": "layout-320",
+        "path": "screenshots/layout-320.png",
+        "sha256": "ac596c76e047101588d088db388e19986a99441937bad6f5523b764326b5a10d"
+      },
+      {
+        "case": "layout-320-tree",
+        "path": "screenshots/layout-320-tree.png",
+        "sha256": "8cf3411c3b072ba46a78f59cd48962894e4dba2cb3ff3f6d3abb73265f29d55f"
+      },
+      {
+        "case": "layout-reflow",
+        "path": "screenshots/layout-reflow.png",
+        "sha256": "d8c76c2460253d67fdf325c92b57cf58ecaf79549243b2ecd18033b18ea572e5"
+      },
+      {
+        "case": "layout-reflow-tree",
+        "path": "screenshots/layout-reflow-tree.png",
+        "sha256": "c68b2bc5e26d8c2e27bd56881d13e668df86706d47f01be1ad1ab40c40563870"
+      },
+      {
+        "case": "no-js",
+        "path": "screenshots/no-js.png",
+        "sha256": "905b441c203d60796e0c43256909f0e89f2b2ce46a9b54b5bed5cd8f4942eace"
+      },
+      {
+        "case": "missing-adapter",
+        "path": "screenshots/missing-adapter.png",
+        "sha256": "c868b483b924caa712afd25cafbcf0e5e286d4dd67edbda970b507c20461e949"
+      },
+      {
+        "case": "failed-adapter",
+        "path": "screenshots/failed-adapter.png",
+        "sha256": "c868b483b924caa712afd25cafbcf0e5e286d4dd67edbda970b507c20461e949"
+      },
+      {
+        "case": "entry",
+        "path": "screenshots/entry.png",
+        "sha256": "2f1a8fee0d288b68b5699f7485755b7e8614819d7e7f1ee0d8a5495344ee8a34"
+      },
+      {
+        "case": "entry-reflow",
+        "path": "screenshots/entry-reflow.png",
+        "sha256": "4127f7e96a58fa74413544b9b1f2282fb80cc7eefa93202d3b9285750832969e"
+      },
+      {
+        "case": "empty-entry",
+        "path": "screenshots/empty-entry.png",
+        "sha256": "0a7f930dd965bb470fabaabf0ab84d7bc5b2aff4881b30c4fb2cc9f53db173bb"
+      },
+      {
+        "case": "empty-entry-reflow",
+        "path": "screenshots/empty-entry-reflow.png",
+        "sha256": "9ab51d551fc1d41639af55a4efeaf15dfb2770c67d2119619334e9814e8381c8"
+      }
+    ],
+    "cases": [
+      {
+        "id": "smoke",
+        "criteria": {
+          "E1.loading": [
+            "login",
+            "sameOwner",
+            "currentEntity",
+            "hiddenDescendants",
+            "disclosureRequests",
+            "owner",
+            "questionURL",
+            "exportedNodes",
+            "alignment",
+            "metadata"
+          ],
+          "E2.loading": [
+            "login",
+            "sameOwner",
+            "currentEntity",
+            "hiddenDescendants",
+            "disclosureRequests",
+            "owner",
+            "questionURL",
+            "exportedNodes",
+            "alignment",
+            "metadata"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "login",
+          "sameOwner",
+          "currentEntity",
+          "hiddenDescendants",
+          "disclosureRequests",
+          "owner",
+          "questionURL",
+          "exportedNodes",
+          "alignment",
+          "metadata"
+        ]
+      },
+      {
+        "id": "actions",
+        "criteria": {
+          "E2.populated": [
+            "actions",
+            "sameOwner",
+            "sectionDistinct"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "actions",
+          "sameOwner",
+          "sectionDistinct"
+        ]
+      },
+      {
+        "id": "keyboard",
+        "criteria": {
+          "E2.loading": [
+            "initial",
+            "firstClicks",
+            "enterSpace",
+            "tabOrder",
+            "focus",
+            "refused",
+            "focusReturn",
+            "repeatedInit",
+            "disclosureRequests",
+            "dropdownEscape"
+          ],
+          "E2.populated": [
+            "initial",
+            "firstClicks",
+            "enterSpace",
+            "tabOrder",
+            "focus",
+            "refused",
+            "focusReturn",
+            "repeatedInit",
+            "disclosureRequests",
+            "dropdownEscape"
+          ],
+          "E3.loading": [
+            "initial",
+            "firstClicks",
+            "enterSpace",
+            "tabOrder",
+            "focus",
+            "refused",
+            "focusReturn",
+            "repeatedInit",
+            "disclosureRequests",
+            "dropdownEscape"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "initial",
+          "firstClicks",
+          "enterSpace",
+          "tabOrder",
+          "focus",
+          "refused",
+          "focusReturn",
+          "repeatedInit",
+          "disclosureRequests",
+          "dropdownEscape"
+        ]
+      },
+      {
+        "id": "prefix",
+        "criteria": {
+          "E3.loading": [
+            "initial",
+            "firstClicks",
+            "enterSpace",
+            "tabOrder",
+            "focus",
+            "refused",
+            "focusReturn",
+            "repeatedInit",
+            "disclosureRequests",
+            "dropdownEscape"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "initial",
+          "firstClicks",
+          "enterSpace",
+          "tabOrder",
+          "focus",
+          "refused",
+          "focusReturn",
+          "repeatedInit",
+          "disclosureRequests",
+          "dropdownEscape"
+        ]
+      },
+      {
+        "id": "deep-projection",
+        "criteria": {
+          "E1.populated": [
+            "retainedLinks",
+            "exportDepth",
+            "oneDropdown",
+            "escaped",
+            "unchangedExport"
+          ],
+          "E1.zero-one-many": [
+            "retainedLinks",
+            "exportDepth",
+            "oneDropdown",
+            "escaped",
+            "unchangedExport"
+          ],
+          "E2.zero-one-many": [
+            "retainedLinks",
+            "exportDepth",
+            "oneDropdown",
+            "escaped",
+            "unchangedExport"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "retainedLinks",
+          "exportDepth",
+          "oneDropdown",
+          "escaped",
+          "unchangedExport"
+        ]
+      },
+      {
+        "id": "layout-1280",
+        "criteria": {
+          "E1.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E1.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E2.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E2.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E3.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E4.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E4.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "viewport",
+          "pageWidth",
+          "menu",
+          "tree",
+          "controls",
+          "links",
+          "language",
+          "fontSize",
+          "metadata",
+          "scrollX",
+          "internalOverflow",
+          "overflowing",
+          "alignment",
+          "metadataPresentation",
+          "reflow",
+          "contrast"
+        ]
+      },
+      {
+        "id": "layout-320",
+        "criteria": {
+          "E1.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E1.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E2.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E2.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E3.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E4.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E4.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "viewport",
+          "pageWidth",
+          "menu",
+          "tree",
+          "controls",
+          "links",
+          "language",
+          "fontSize",
+          "metadata",
+          "scrollX",
+          "internalOverflow",
+          "overflowing",
+          "alignment",
+          "metadataPresentation",
+          "reflow",
+          "contrast"
+        ]
+      },
+      {
+        "id": "layout-reflow",
+        "criteria": {
+          "E1.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E1.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E2.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E2.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E3.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E4.overflow": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ],
+          "E4.long-text": [
+            "viewport",
+            "pageWidth",
+            "menu",
+            "tree",
+            "controls",
+            "links",
+            "language",
+            "fontSize",
+            "metadata",
+            "scrollX",
+            "internalOverflow",
+            "overflowing",
+            "alignment",
+            "metadataPresentation",
+            "reflow",
+            "contrast"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "viewport",
+          "pageWidth",
+          "menu",
+          "tree",
+          "controls",
+          "links",
+          "language",
+          "fontSize",
+          "metadata",
+          "scrollX",
+          "internalOverflow",
+          "overflowing",
+          "alignment",
+          "metadataPresentation",
+          "reflow",
+          "contrast"
+        ]
+      },
+      {
+        "id": "empty",
+        "criteria": {
+          "E1.empty": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ],
+          "E1.zero-one-many": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ],
+          "E2.empty": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ],
+          "E2.zero-one-many": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "nodes",
+          "wrappers",
+          "toggles",
+          "optionalIcons",
+          "labels"
+        ]
+      },
+      {
+        "id": "one",
+        "criteria": {
+          "E1.partial": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ],
+          "E1.zero-one-many": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ],
+          "E2.partial": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ],
+          "E2.zero-one-many": [
+            "nodes",
+            "wrappers",
+            "toggles",
+            "optionalIcons",
+            "labels"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "nodes",
+          "wrappers",
+          "toggles",
+          "optionalIcons",
+          "labels"
+        ]
+      },
+      {
+        "id": "no-match",
+        "criteria": {},
+        "passed": true,
+        "fact_keys": [
+          "nodes",
+          "wrappers",
+          "toggles",
+          "optionalIcons",
+          "labels"
+        ]
+      },
+      {
+        "id": "empty-owner",
+        "criteria": {
+          "E2.empty": [
+            "leaf",
+            "toggles",
+            "explanation"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "leaf",
+          "toggles",
+          "explanation"
+        ]
+      },
+      {
+        "id": "equal-pk",
+        "criteria": {},
+        "passed": true,
+        "fact_keys": [
+          "distinctScope",
+          "distinctViewSet",
+          "collectionSection",
+          "exactNamed",
+          "literalPrefixInactive"
+        ]
+      },
+      {
+        "id": "theme",
+        "criteria": {},
+        "passed": true,
+        "fact_keys": [
+          "treeStructure",
+          "topStructure",
+          "treeContent",
+          "topContent",
+          "classLayer"
+        ]
+      },
+      {
+        "id": "overrides",
+        "criteria": {},
+        "passed": true,
+        "fact_keys": [
+          "treeStructure",
+          "topStructure",
+          "treeContent",
+          "topContent",
+          "classLayer"
+        ]
+      },
+      {
+        "id": "reduced-motion",
+        "criteria": {},
+        "passed": true,
+        "fact_keys": [
+          "duration",
+          "media"
+        ]
+      },
+      {
+        "id": "no-js",
+        "criteria": {
+          "E2.error": [
+            "visibleLinks",
+            "links",
+            "hiddenControls",
+            "visiblePanels",
+            "alignment",
+            "metadata"
+          ],
+          "E3.error": [
+            "visibleLinks",
+            "links",
+            "hiddenControls",
+            "visiblePanels",
+            "alignment",
+            "metadata"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "visibleLinks",
+          "links",
+          "hiddenControls",
+          "visiblePanels",
+          "alignment",
+          "metadata"
+        ]
+      },
+      {
+        "id": "missing-adapter",
+        "criteria": {
+          "E2.error": [
+            "visibleLinks",
+            "links",
+            "hiddenControls",
+            "visiblePanels",
+            "alignment",
+            "metadata"
+          ],
+          "E3.error": [
+            "visibleLinks",
+            "links",
+            "hiddenControls",
+            "visiblePanels",
+            "alignment",
+            "metadata"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "visibleLinks",
+          "links",
+          "hiddenControls",
+          "visiblePanels",
+          "alignment",
+          "metadata"
+        ]
+      },
+      {
+        "id": "failed-adapter",
+        "criteria": {
+          "E3.error": [
+            "visibleLinks",
+            "links",
+            "hiddenControls",
+            "visiblePanels",
+            "alignment",
+            "metadata"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "visibleLinks",
+          "links",
+          "hiddenControls",
+          "visiblePanels",
+          "alignment",
+          "metadata"
+        ]
+      },
+      {
+        "id": "entry",
+        "criteria": {
+          "E5.loading": [
+            "receipts",
+            "translated",
+            "reachable"
+          ],
+          "E5.overflow": [
+            "receipts",
+            "translated",
+            "reachable"
+          ],
+          "E5.long-text": [
+            "receipts",
+            "translated",
+            "reachable"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "receipts",
+          "translated",
+          "reachable"
+        ]
+      },
+      {
+        "id": "empty-entry",
+        "criteria": {
+          "E5.overflow": [
+            "receipts",
+            "translated",
+            "reachable"
+          ],
+          "E5.long-text": [
+            "receipts",
+            "translated",
+            "reachable"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "receipts",
+          "translated",
+          "reachable"
+        ]
+      },
+      {
+        "id": "denied-group",
+        "criteria": {
+          "E2.partial": [
+            "retained",
+            "deniedURLAbsent",
+            "grouping"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "retained",
+          "deniedURLAbsent",
+          "grouping"
+        ]
+      },
+      {
+        "id": "denied-prune",
+        "criteria": {
+          "E2.partial": [
+            "retained",
+            "deniedURLAbsent",
+            "grouping"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "retained",
+          "deniedURLAbsent",
+          "grouping"
+        ]
+      },
+      {
+        "id": "errors",
+        "criteria": {
+          "E1.error": [
+            "errorStatuses",
+            "neverEmptySuccess"
+          ],
+          "E2.error": [
+            "errorStatuses",
+            "neverEmptySuccess"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "errorStatuses",
+          "neverEmptySuccess"
+        ]
+      },
+      {
+        "id": "destinations",
+        "criteria": {
+          "E5.error": [
+            "denied",
+            "missing",
+            "anonymousLogin",
+            "backReload"
+          ]
+        },
+        "passed": true,
+        "fact_keys": [
+          "denied",
+          "missing",
+          "anonymousLogin",
+          "backReload"
+        ]
+      }
+    ],
+    "ui": {
+      "E1.empty": [
+        "empty"
+      ],
+      "E1.loading": [
+        "smoke"
+      ],
+      "E1.error": [
+        "errors"
+      ],
+      "E1.populated": [
+        "deep-projection"
+      ],
+      "E1.partial": [
+        "one"
+      ],
+      "E1.overflow": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E1.zero-one-many": [
+        "empty",
+        "one",
+        "deep-projection"
+      ],
+      "E1.long-text": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E2.empty": [
+        "empty",
+        "empty-owner"
+      ],
+      "E2.loading": [
+        "smoke",
+        "keyboard"
+      ],
+      "E2.error": [
+        "errors",
+        "no-js",
+        "missing-adapter"
+      ],
+      "E2.populated": [
+        "actions",
+        "keyboard"
+      ],
+      "E2.partial": [
+        "one",
+        "denied-group",
+        "denied-prune"
+      ],
+      "E2.overflow": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E2.zero-one-many": [
+        "empty",
+        "one",
+        "deep-projection"
+      ],
+      "E2.long-text": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E3.loading": [
+        "keyboard",
+        "prefix"
+      ],
+      "E3.error": [
+        "no-js",
+        "missing-adapter",
+        "failed-adapter"
+      ],
+      "E3.long-text": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E4.overflow": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E4.long-text": [
+        "layout-1280",
+        "layout-320",
+        "layout-reflow"
+      ],
+      "E5.loading": [
+        "entry"
+      ],
+      "E5.error": [
+        "destinations"
+      ],
+      "E5.overflow": [
+        "entry",
+        "empty-entry"
+      ],
+      "E5.long-text": [
+        "entry",
+        "empty-entry"
+      ]
+    },
+    "cleanup": {
+      "pid": 2442915,
+      "stopped": true,
+      "directory": "/tmp/cv-manage-K1wjmn",
+      "databaseRemoved": true
+    },
+    "failures": [],
+    "smoke_facts": {
+      "login": true,
+      "sameOwner": true,
+      "currentEntity": true,
+      "hiddenDescendants": 2,
+      "disclosureRequests": 0,
+      "owner": "questionnaire-answer:101",
+      "questionURL": "http://127.0.0.1:43471/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/update/",
+      "exportedNodes": 2043,
+      "alignment": [
+        {
+          "id": "questionnaire-answer:101",
+          "leaf": false,
+          "x": 146,
+          "parentX": null,
+          "indent": null
+        },
+        {
+          "id": "page-answer:1",
+          "leaf": false,
+          "x": 162,
+          "parentX": 146,
+          "indent": 16
+        },
+        {
+          "id": "question-answer:1",
+          "leaf": true,
+          "x": 178,
+          "parentX": 162,
+          "indent": 16
+        },
+        {
+          "id": "question-answer:2",
+          "leaf": true,
+          "x": 178,
+          "parentX": 162,
+          "indent": 16
+        },
+        {
+          "id": "page-answer:2",
+          "leaf": false,
+          "x": 162,
+          "parentX": 146,
+          "indent": 16
+        },
+        {
+          "id": "question-answer:3",
+          "leaf": true,
+          "x": 178,
+          "parentX": 162,
+          "indent": 16
+        },
+        {
+          "id": "question-answer:4",
+          "leaf": true,
+          "x": 178,
+          "parentX": 162,
+          "indent": 16
+        }
+      ],
+      "metadata": [
+        {
+          "text": "In progress",
+          "current": false,
+          "section": true,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "underline"
+        },
+        {
+          "text": "2 of 4 answered",
+          "current": false,
+          "section": true,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "underline"
+        },
+        {
+          "text": "In progress",
+          "current": false,
+          "section": true,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "underline"
+        },
+        {
+          "text": "1 of 2 answered",
+          "current": false,
+          "section": true,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "underline"
+        },
+        {
+          "text": "Completed",
+          "current": false,
+          "section": false,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "none"
+        },
+        {
+          "text": "In progress",
+          "current": true,
+          "section": false,
+          "color": "rgb(255, 255, 255)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "none"
+        },
+        {
+          "text": "In progress",
+          "current": false,
+          "section": false,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "none"
+        },
+        {
+          "text": "1 of 2 answered",
+          "current": false,
+          "section": false,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "none"
+        },
+        {
+          "text": "Completed",
+          "current": false,
+          "section": false,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "none"
+        },
+        {
+          "text": "In progress",
+          "current": false,
+          "section": false,
+          "color": "rgba(33, 37, 41, 0.75)",
+          "decorations": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "captionDecoration": "none"
+        }
+      ]
+    },
+    "layout": {
+      "layout-1280": {
+        "viewport": 1280,
+        "page_width": 1280,
+        "alignment": [
+          {
+            "id": "group-0",
+            "leaf": false,
+            "x": 146,
+            "parentX": null,
+            "indent": null
+          },
+          {
+            "id": "group-1",
+            "leaf": false,
+            "x": 162,
+            "parentX": 146,
+            "indent": 16
+          },
+          {
+            "id": "group-2",
+            "leaf": false,
+            "x": 178,
+            "parentX": 162,
+            "indent": 16
+          },
+          {
+            "id": "group-3",
+            "leaf": false,
+            "x": 194,
+            "parentX": 178,
+            "indent": 16
+          },
+          {
+            "id": "group-4",
+            "leaf": false,
+            "x": 210,
+            "parentX": 194,
+            "indent": 16
+          },
+          {
+            "id": "group-5",
+            "leaf": false,
+            "x": 226,
+            "parentX": 210,
+            "indent": 16
+          },
+          {
+            "id": "leaf-0",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-1",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-2",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-3",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-4",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-5",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-6",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-7",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-8",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-9",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-10",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-11",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-12",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-13",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-14",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-15",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-16",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-17",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-18",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-19",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-20",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-21",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-22",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-23",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-24",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-25",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-26",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-27",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-28",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          },
+          {
+            "id": "leaf-29",
+            "leaf": true,
+            "x": 242,
+            "parentX": 226,
+            "indent": 16
+          }
+        ],
+        "minimum_control_width": 40,
+        "minimum_control_height": 42,
+        "minimum_contrast": 4.500782787406787
+      },
+      "layout-320": {
+        "viewport": 320,
+        "page_width": 320,
+        "alignment": [
+          {
+            "id": "group-0",
+            "leaf": false,
+            "x": 76,
+            "parentX": null,
+            "indent": null
+          },
+          {
+            "id": "group-1",
+            "leaf": false,
+            "x": 92,
+            "parentX": 76,
+            "indent": 16
+          },
+          {
+            "id": "group-2",
+            "leaf": false,
+            "x": 108,
+            "parentX": 92,
+            "indent": 16
+          },
+          {
+            "id": "group-3",
+            "leaf": false,
+            "x": 124,
+            "parentX": 108,
+            "indent": 16
+          },
+          {
+            "id": "group-4",
+            "leaf": false,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "group-5",
+            "leaf": false,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-0",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-1",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-2",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-3",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-4",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-5",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-6",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-7",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-8",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-9",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-10",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-11",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-12",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-13",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-14",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-15",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-16",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-17",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-18",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-19",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-20",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-21",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-22",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-23",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-24",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-25",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-26",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-27",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-28",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          },
+          {
+            "id": "leaf-29",
+            "leaf": true,
+            "x": 124,
+            "parentX": 124,
+            "indent": 0
+          }
+        ],
+        "minimum_control_width": 40,
+        "minimum_control_height": 42,
+        "minimum_contrast": 4.500782787406787
+      },
+      "layout-reflow": {
+        "viewport": 640,
+        "page_width": 640,
+        "alignment": [
+          {
+            "id": "group-0",
+            "leaf": false,
+            "x": 202,
+            "parentX": null,
+            "indent": null
+          },
+          {
+            "id": "group-1",
+            "leaf": false,
+            "x": 234,
+            "parentX": 202,
+            "indent": 32
+          },
+          {
+            "id": "group-2",
+            "leaf": false,
+            "x": 266,
+            "parentX": 234,
+            "indent": 32
+          },
+          {
+            "id": "group-3",
+            "leaf": false,
+            "x": 298,
+            "parentX": 266,
+            "indent": 32
+          },
+          {
+            "id": "group-4",
+            "leaf": false,
+            "x": 330,
+            "parentX": 298,
+            "indent": 32
+          },
+          {
+            "id": "group-5",
+            "leaf": false,
+            "x": 362,
+            "parentX": 330,
+            "indent": 32
+          },
+          {
+            "id": "leaf-0",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-1",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-2",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-3",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-4",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-5",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-6",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-7",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-8",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-9",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-10",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-11",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-12",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-13",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-14",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-15",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-16",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-17",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-18",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-19",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-20",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-21",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-22",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-23",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-24",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-25",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-26",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-27",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-28",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          },
+          {
+            "id": "leaf-29",
+            "leaf": true,
+            "x": 394,
+            "parentX": 362,
+            "indent": 32
+          }
+        ],
+        "minimum_control_width": 80,
+        "minimum_control_height": 82,
+        "minimum_contrast": 4.500782787406787
+      }
+    },
+    "ui_layout_measurements_identical_to_prior_ui_corrected_report": true,
+    "identical_screenshot_hash_count": 13,
+    "screenshot_byte_identity_not_claimed": true
+  },
+  "helper_sources": {
+    "/tmp/cv-0655-review-gate.py": "import hashlib\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport time\n\nname, command = sys.argv[1:]\ndirectory = Path('/tmp/cv-0655-review-fixes-receipts')\ndirectory.mkdir(exist_ok=True)\nstarted = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())\nrevision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()\nbefore = time.monotonic()\nresult = subprocess.run(command, shell=True, executable='/bin/bash', text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)\nlog = directory / (name + '.log')\nlog.write_text(result.stdout)\nreceipt = {'command': command, 'cwd': str(Path.cwd()), 'revision': revision, 'started': started, 'duration_seconds': round(time.monotonic()-before, 3), 'exit_code': result.returncode, 'console': str(log), 'sha256': hashlib.sha256(log.read_bytes()).hexdigest()}\n(directory / (name + '.json')).write_text(json.dumps(receipt, indent=2)+'\\n')\nprint(json.dumps(receipt))\nprint(result.stdout[-3500:])\nsys.exit(result.returncode)\n",
+    "/tmp/cv_0655_review_mutation.py": "\"\"\"WR-01: induce the incorrect empty state without changing product files.\"\"\"\n\nimport pytest\n\n\n@pytest.fixture(autouse=True)\ndef incorrect_page_count(request, monkeypatch):\n    if request.node.name != \"test_render_denied_empty_pages_do_not_claim_no_source_pages\":\n        return\n    from django.test import Client\n    from lxml import html\n    from navigation_demo.navigation import questionnaire_navigation\n\n    original_items = questionnaire_navigation.items\n    original_get = Client.get\n\n    def items(context):\n        nodes = original_items(context)\n        nodes[0].node_attrs[\"page_count\"] = 0\n        return nodes\n\n    def get(client, *args, **kwargs):\n        response = original_get(client, *args, **kwargs)\n        paragraphs = html.fromstring(response.content).xpath(\n            '//main//p[normalize-space(.)=\"This questionnaire has no pages yet.\"]'\n        )\n        assert len(paragraphs) == 1, \"Mutation must render the forbidden empty-state paragraph\"\n        print(\"REGRESSION VISIBLE: 1\")\n        return response\n\n    monkeypatch.setattr(questionnaire_navigation, \"items\", items)\n    monkeypatch.setattr(Client, \"get\", get)\n",
+    "/tmp/cv_0655_review_language.py": "\"\"\"Reproduce incoming translation state left by an earlier translated request.\"\"\"\n\nimport pytest\nfrom django.utils import translation\n\n\n@pytest.fixture(autouse=True)\ndef incoming_german_language():\n    with translation.override(\"de\"):\n        yield\n",
+    "/tmp/cv-0655-review-artifacts.py": "import hashlib\nimport json\nfrom pathlib import Path\nimport runpy\nimport subprocess\nimport tarfile\nimport zipfile\n\nroot = Path.cwd()\nrequired = sorted(runpy.run_path('scripts/check_navigation_dist.py')['REQUIRED_MEMBERS'])\nartifacts = {}\nfor path in sorted(Path('/tmp/cv-0655-dist-review-fixed').iterdir()):\n    if path.suffix == '.whl':\n        with zipfile.ZipFile(path) as archive:\n            assert all(archive.read(member) == (root/'src'/member).read_bytes() for member in required)\n    elif path.name.endswith('.tar.gz'):\n        with tarfile.open(path) as archive:\n            names = {member.name.split('/',1)[-1]:member for member in archive.getmembers() if member.isfile()}\n            assert all(archive.extractfile(names['src/'+member]).read() == (root/'src'/member).read_bytes() for member in required)\n            assert archive.extractfile(names['tests/browser/experimental-navigation.cjs']).read() == (root/'tests/browser/experimental-navigation.cjs').read_bytes()\n    else:\n        continue\n    artifacts[path.name] = {'sha256':hashlib.sha256(path.read_bytes()).hexdigest(), 'source_identical_members':len(required)}\nassert len(artifacts) == 2\ninstalled = Path('/tmp/cv-0655-installed-review-fixed')\nassert all((installed/member).read_bytes() == (root/'src'/member).read_bytes() for member in required)\nprint(json.dumps({'artifacts':artifacts, 'installed_source_identical_members':len(required)}))\nsubprocess.run(['node', '-e', '''const fs=require('node:fs');const runner=require('./tests/browser/experimental-navigation.cjs');const file='/tmp/cv-0655-browser-review-fixed/report.json';const report=JSON.parse(fs.readFileSync(file));runner.validateEvidence(report,'all',file);console.log(JSON.stringify({source_hashes_verified:Object.keys(report.sourceHashes).length,image_hashes_verified:report.screenshots.length,revision:report.revision,cleanup:report.cleanup}));'''], check=True)\n",
+    "/tmp/cv-0655-review-wheel-smoke.py": "import json\nfrom pathlib import Path\nimport sys\n\nimport crud_views\nfrom crud_views.experimental.navigation import Navigation, NavigationContext, NavNode\nfrom django.conf import settings\n\ninstalled = Path('/tmp/cv-0655-installed-review-fixed').resolve()\nassert Path(crud_views.__file__).resolve().is_relative_to(installed)\nassert not settings.configured\ndeclaration = Navigation(items=[NavNode(id='wheel', label='Installed <wheel>', url='/')], template='crud_views/experimental/navigation/tree.html')\nsettings.configure(SECRET_KEY='wheel-smoke', INSTALLED_APPS=['django.contrib.auth','django.contrib.contenttypes','crud_views'], DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3','NAME': ':memory:'}}, TEMPLATES=[{'BACKEND':'django.template.backends.django.DjangoTemplates','APP_DIRS':True}], CRUD_VIEWS_NAVIGATION_DIAGNOSTICS='off', ROOT_URLCONF=__name__)\nurlpatterns = []\nimport django\ndjango.setup()\nfrom django.contrib.auth.models import AnonymousUser\nfrom django.test import RequestFactory\nfrom django.template.loader import get_template\nrequest = RequestFactory().get('/')\nrequest.user = AnonymousUser()\nresult = declaration.resolve(NavigationContext(request=request))\nhtml = result.render(instance_id='wheel')\nassert 'Installed &lt;wheel&gt;' in html\nassert result.to_data()[0]['url'] == '/'\ntemplate = get_template(declaration.template).origin.name\nassert Path(template).resolve().is_relative_to(installed)\nfor name,module in tuple(sys.modules.items()):\n    if name.startswith('crud_views') and getattr(module,'__file__',None):\n        assert Path(module.__file__).resolve().is_relative_to(installed), (name,module.__file__)\nfrom django.urls import get_script_prefix, path, resolve, set_script_prefix\nurlpatterns = [path('help/', lambda request: None, name='help')]\nrequest.path_info = '/help/'\nrequest.resolver_match = resolve(request.path_info)\nprevious_prefix = get_script_prefix()\nset_script_prefix('/mounted/')\ntry:\n    named = Navigation(items=[NavNode(id='help', label='Help', url_name='help')]).resolve(NavigationContext(request=request))\n    assert named.nodes[0].current_page\n    assert named.to_data()[0]['url'] == '/mounted/help/'\n    assert 'href=\"/mounted/help/\"' in named.render()\nfinally:\n    set_script_prefix(previous_prefix)\nprint(json.dumps({'package':crud_views.__file__, 'template':template, 'django':django.get_version(), 'script_prefixed_named_route':True, 'settings_safe':True, 'render_export':True, 'all_loaded_package_modules_installed':True}))\n",
+    "/tmp/cv-0655-review-receipts.py": "import ast\nimport hashlib\nimport json\nfrom pathlib import Path\nimport subprocess\n\n\ndef sha(path):\n    return hashlib.sha256(path.read_bytes()).hexdigest()\n\n\ndirectory = Path('/tmp/cv-0655-review-fixes-receipts')\nchecks = {}\nfor path in sorted(directory.glob('*.json')):\n    receipt = json.loads(path.read_text())\n    log = Path(receipt['console'])\n    assert sha(log) == receipt['sha256']\n    if path.stem == 'cr01-red':\n        receipt['console_excerpt'] = '\\n'.join(line[:500] for line in log.read_text().splitlines()\n            if line.startswith(('E ', 'FAILED ')) or '22 failed, 14 passed' in line)\n        receipt['excerpt_policy'] = 'Exception lines capped at 500 characters plus failure summary; complete 548 KB traceback log remains at console path with its verified SHA-256.'\n    else:\n        receipt['console_text'] = log.read_text()\n    checks[path.stem] = receipt\n\nbrowser_path = Path('/tmp/cv-0655-browser-review-fixed/report.json')\nbrowser = json.loads(browser_path.read_text())\nassert browser['revision'] == subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()\nfor relative, expected in browser['sourceHashes'].items():\n    assert sha(Path(relative)) == expected\nfor image in browser['screenshots']:\n    assert sha(browser_path.parent / image['path']) == image['sha256']\nold_browser = json.loads(Path('/tmp/cv-0655-browser-ui-fixed/report.json').read_text())\nassert old_browser['layoutObservations'] == browser['layoutObservations']\nmodified_files = ['src/crud_views/experimental/navigation/_routes.py', 'tests/test1/test_experimental_navigation_access.py', 'examples/bootstrap5/navigation_demo/tests.py', 'examples/bootstrap5/project/tests.py']\nfor name in modified_files:\n    ast.parse(Path(name).read_text())\nhelpers = ['/tmp/cv-0655-review-gate.py', '/tmp/cv_0655_review_mutation.py', '/tmp/cv_0655_review_language.py', '/tmp/cv-0655-review-artifacts.py', '/tmp/cv-0655-review-wheel-smoke.py', '/tmp/cv-0655-review-receipts.py']\nresult = {\n    'product_revision': browser['revision'],\n    'baseline_revision': '764c50979717599640ce1441eb109cc1563d24a3',\n    'commits': ['a82fb93a', '522709fa', '657a2675', 'c9b74de0'],\n    'verification_location': 'Main checkout /home/alex/projects/alex/django-crud-views; cached environments, explicit source PYTHONPATH. Separate installed-wheel target used only for package smoke.',\n    'source_hashes': {name: sha(Path(name)) for name in modified_files},\n    'python_ast_parse': modified_files,\n    'checks': checks,\n    'red_green': {\n        'CR-01': {'red':'cr01-red', 'green':'cr01-green', 'red_result':'22 failed, 14 passed', 'green_result':'36 passed'},\n        'WR-01': {'false_negative':'wr01-old-mutation', 'red':'wr01-red-mutation', 'green':'wr01-green', 'mutation':'Provider page_count=0; Client.get independently asserts exactly one forbidden paragraph exists.'},\n        'verification_language': {'red':'language-red', 'green':'language-green', 'trigger':'Incoming German translation state; same English inventory test under translation.override(de).'},\n        'verification_logout': {'red':'logout-red', 'green':'logout-green', 'trigger':'Supported Django 4.2 LogoutView still allows GET; valid POST must run while authenticated.'},\n    },\n    'superseded_checks': {\n        'final-browser':'Superseded by final-browser-after-portability; original browser directory moved to /tmp/cv-0655-browser-review-before-portability.',\n        'packaging':'Superseded by packaging-after-portability; original archive directory moved to /tmp/cv-0655-dist-review-before-portability.',\n        'wheel-install':'Superseded by wheel-install-after-portability; original target moved to /tmp/cv-0655-installed-review-before-portability.',\n        'installed-smoke':'Superseded by installed-smoke-after-portability.',\n        'artifacts':'Superseded by artifacts-after-portability.',\n        'compatibility-examples-42':'Two phase test portability defects reproduced and fixed; final-examples-42 now passes.',\n        'compatibility-examples-52':'Passed before portability fixes; final-examples-52 reruns final source.',\n        'navigation-examples':'Passed before portability fixes; final-examples-60 reruns final source.',\n        'source-hygiene':'Superseded by final-source-hygiene.',\n    },\n    'core_provenance': 'Core runs occurred at a82fb93a (Django 6.0/4.2) and 522709fa (5.2). core-byte-preservation verifies all src/ and tests/ bytes unchanged from a82fb93a to final c9b74de0; later edits only changed example tests.',\n    'final_browser': {\n        'report':str(browser_path), 'sha256':sha(browser_path), 'revision':browser['revision'],\n        'duration_seconds':browser['durationSeconds'], 'runtime':browser['runtime'],\n        'source_hashes':browser['sourceHashes'], 'screenshots':browser['screenshots'],\n        'cases':[{**{k:v for k,v in case.items() if k != 'facts'}, 'fact_keys':list(case['facts'])} for case in browser['cases']],\n        'ui':browser['ui'], 'cleanup':browser['cleanup'], 'failures':browser['failures'],\n        'smoke_facts':next(case['facts'] for case in browser['cases'] if case['id']=='smoke'),\n        'layout':{case['id']:{'viewport':case['facts']['viewport'], 'page_width':case['facts']['pageWidth'],\n            'alignment':case['facts']['alignment'],\n            'minimum_control_width':min(item['width'] for item in case['facts']['controls']),\n            'minimum_control_height':min(item['height'] for item in case['facts']['controls']),\n            'minimum_contrast':min(item['ratio'] for item in case['facts']['contrast'])}\n            for case in browser['cases'] if case['id'].startswith('layout-')},\n        'ui_layout_measurements_identical_to_prior_ui_corrected_report':True,\n        'identical_screenshot_hash_count':sum(image['sha256']==next(old['sha256'] for old in old_browser['screenshots'] if old['case']==image['case']) for image in browser['screenshots']),\n        'screenshot_byte_identity_not_claimed':True,\n    },\n    'helper_sources':{name:Path(name).read_text() for name in helpers},\n    'limits':['Prior full core 21141, examples 745, JavaScript 584 results were not repeated or relabelled for this bounded fix.', 'Four external Tabler harness failures involving missing tblib remain documented in prior UI evidence; no repair or retry.', 'Browser uses owned ephemeral port; port 9000 was not started and 8080 was untouched.', 'Maintainer visual and screen-reader acceptance remains separate.'],\n}\nprint(json.dumps(result, indent=2))\n"
+  },
+  "limits": [
+    "Prior full core 21141, examples 745, JavaScript 584 results were not repeated or relabelled for this bounded fix.",
+    "Four external Tabler harness failures involving missing tblib remain documented in prior UI evidence; no repair or retry.",
+    "Browser uses owned ephemeral port; port 9000 was not started and 8080 was untouched.",
+    "Maintainer visual and screen-reader acceptance remains separate."
+  ]
+}

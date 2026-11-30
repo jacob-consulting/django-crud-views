@@ -81,6 +81,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.52: Publish check_link_access as the documented way to decide a link - stage 3c (#414) (INSERTED)** (completed 2026-11-26)
 - [x] **Phase 06.53: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) (INSERTED)** (completed 2026-11-29)
 - [x] **Phase 06.54: Make generated breadcrumb links respect target access - stage 4 (#419) (INSERTED)** - complete: 3/3 plans, 20/20 verified; clean review after CR-01 correction. (completed 2026-11-29)
+- [ ] **Phase 06.55: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) (INSERTED)**
 - [ ] **Phase 7: Theme-surface stability policy** - plan 4: `stability.md` freezes the theme surface; a guard test checks it in both directions
 
 ## Backlog decisions
@@ -2594,6 +2595,24 @@ Plans:
 **Wave 3** *(complete; phase verification passed 20/20)*
 - [x] 06.54-03-PLAN.md — Breadcrumb/link-access references, migration and complete-source validation
 
+### Phase 06.55: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) (INSERTED)
+
+**Goal:** Deliver opt-in named menus and entity-rooted navigation trees under `crud_views.experimental.navigation` in 1.0.0, with dynamic application builders, one shared access-aware result for HTML/data export, and explicit experimental compatibility.
+**Source:** [Issue #423](https://github.com/jacob-consulting/django-crud-views/issues/423), stage 5 of the shared-link-access work. All 24 fixed decisions (NAV-D01–NAV-D24), all 12 acceptance criteria and the usage examples are preserved in `06.55-ISSUE-423.md`. Read the [design handover](https://github.com/jacob-consulting/django-crud-views/blob/c9f978edfa85f15b51e42be3b2bf113711d41b8c/superpowers/specs/2026-11-30-experimental-navigation-design.md) and [questionnaire draft](https://github.com/jacob-consulting/django-crud-views/blob/c9f978edfa85f15b51e42be3b2bf113711d41b8c/superpowers/notes/2026-11-30-questionnaire-navigation-api-draft.md) at their pinned revision. Conflicting November 2 exploration recommendations are historical only.
+**Requirements**: None assigned; use the approved issue acceptance criteria.
+**Depends on:** Phase 06.54
+**Ordering:** Follow shipped stages 1–4. Implement the shared resolver (C) before declarations/providers/renderers (A), delivering them together. Complete and coordinate the experimental inventory with Phase 7 before the 1.0.0 freeze; do not depend on #314.
+**Scope:** Multiple named global/scoped navigations; whole-tree and injected-child providers; explicit registered CRUD targets, own objects and nearest-first ancestors; ordinary URLs and grouping nodes; arbitrary JSON-compatible metadata with hook overrides; one retained tree for stock navbar/tree renderers, custom node content and data export. Entity-based active selection and its ancestor path persist across detail/update/custom pages while retaining the owner root. Applications own querysets, ordering, destinations and business rules.
+**Access and execution:** Reuse the shared link check and request-scoped Guardian grants without changing request authorization. Denied parents with accessible children remain unlinked groups by default; a per-navigation option removes their branches. Denied URLs never appear in export. Attachment declares availability only: unused navigations execute no provider/check/hook. Each requested resolution builds the complete tree afresh; explicit result reuse shares HTML/export work. No object/ancestor fetch solely for target resolution.
+**Examples and theme surfaces:** Add the runnable QuestionnaireAnswer → PageAnswer → QuestionAnswer example with prepared responses, measured prefetch costs and existing seed/catalogue/source-panel integration. Migrate the example project's grouped feature menu to named `main`, retaining its catalogue and application navbar/language/authentication controls. Both stock renderers use experimental template paths and finite experimental class keys registered through the existing registry, retaining defaults → theme → project precedence and unknown-key checks.
+**Diagnostics and compatibility:** Measure attributable provider, resolution and render/export queries per navigation, excluding prior work. Diagnostics default to log under DEBUG and off otherwise, with explicit off/log/comment/both modes and counts rather than SQL. Inventory every experimental Python/settings/tag/template/context/class-key surface, including guard-test classification. Minor releases may change experimental APIs with changelog/migration guidance; patches preserve compatibility. Existing stable APIs and non-opt-in golden output remain intact.
+**Acceptance:** Preserve all 12 issue criteria, especially cross-action entity identity without equal-PK scope collisions, unused-declaration zero work, actual main-menu adoption alongside the scoped tree, measured provider versus permission/hook costs, Guardian/state ordering, both denied-branch modes, metadata precedence and explicit result reuse, namespaced/nested URLs and missing-coordinate errors, accessible renderers and override precedence, all diagnostics modes and disabled-path cost, experimental stability classification, and focused/full multicore/frontend/docs/lint verification.
+**Out of scope:** Lazy child loading, AJAX endpoints or bundled JS tree, automatic tree/decision/cross-request caches, relation traversal or model-to-ViewSet inference, questionnaire business engine, badge schema, per-node action collections, built-in groups/non_empty options, request-gate changes and migration of stable package renderers. Exact API spellings and plan decomposition remain delegated planning details; keep the usage draft synchronized.
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run $gsd-plan-phase 06.55 to break down)
+
 ### Phase 7: Theme-surface stability policy
 
 **Goal**: Theme authors can see exactly which names they may rely on at 1.0.0, and a test stops any public theme name
@@ -2607,6 +2626,7 @@ Phase 06.47 must also settle before this freeze; inventory the four bulk variant
 Stage 3b (Phase 06.51, #413) and stage 3c (Phase 06.52, #414) must settle in that order before this freeze; carry their final Guardian link, Cancel and public link-check contracts into the stability review.
 Phase 06.53 (#418) must also settle before this freeze; include the corrected Guardian supplied-parent precedence and exact registered-target requirement in the public link-check contract.
 Phase 06.54 (#419) must also settle before this freeze; include generated breadcrumb target-access checks, denied title-only items and preserved project-prefix/active-item behavior.
+Phase 06.55 (#423) must also settle before this freeze; explicitly inventory and guard-classify its navigation Python/settings/tags/templates/contexts/class keys as experimental, preserving the minor-release migration and patch-compatibility policy without freezing them as stable.
 **Depends on**: Phase 6.10, Phase 4 and Phase 5 (and so, transitively, Phases 6.9, 6.8, 6.7, 6.6, 6.5, 6.4, 6.3, 6.2, 6.1, 6, 1 and 2). It merges last, before the 1.0.0
 bump. If Phases 4/5 are dropped, it depends on Phase 6.10 only and documents the surface as it is. Include the cancel
 tag key, `Button(tag=...)` and form-leaf `cv_tag` contract introduced by #275, plus the settled request,
@@ -2745,4 +2765,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.52. Publish check_link_access as the documented way to decide a link - stage 3c (#414) | 3/3 | Complete | 2026-11-26 |
 | 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 3/3 | Complete | 2026-11-29 |
 | 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 3/3 | Complete | 2026-11-29 |
+| 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 0/TBD | Not started | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.220" timestamp="2026-11-30T18:10:31.219628+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_experimental_navigation_rendering.TestExperimentalNavigationClasses" name="test_exact_finite_installed_app_defaults" time="0.002"><failure message="AssertionError: assert set() == {'experimenta...section', ...}&#10;  &#10;  Extra items in the right set:&#10;  'experimental-navigation-top:dropdown'&#10;  'experimental-navigation-top:link'&#10;  'experimental-navigation-top:link-active'&#10;  'experimental-navigation-top:group'&#10;  'experimental-navigation-tree:item'...&#10;  &#10;  ...Full output truncated, use '-vv' to show">self = &lt;tests.test1.test_experimental_navigation_rendering.TestExperimentalNavigationClasses object at 0x71d17c986cc0&gt;
+
+    def test_exact_finite_installed_app_defaults(self):
+        defaults = getattr(CrudViewsConfig, "crud_views_button_class_defaults", {})
+&gt;       assert set(defaults) == set(CLASS_KEYS)
+E       AssertionError: assert set() == {'experimenta...section', ...}
+E         
+E         Extra items in the right set:
+E         'experimental-navigation-top:dropdown'
+E         'experimental-navigation-top:link'
+E         'experimental-navigation-top:link-active'
+E         'experimental-navigation-top:group'
+E         'experimental-navigation-tree:item'...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test1/test_experimental_navigation_rendering.py:437: AssertionError</failure></testcase></testsuite></testsuites>

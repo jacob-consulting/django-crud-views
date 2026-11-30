@@ -13,6 +13,9 @@ from django.utils.safestring import mark_safe
 from lxml import html
 
 from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode
+from crud_views.apps import CrudViewsConfig
+from crud_views.checks import check_button_classes
+from crud_views.lib import button_classes as bc
 from tests.test1.test_experimental_navigation_identity import node_for, view_context, world  # noqa: F401
 
 BASE = "crud_views/experimental/navigation/"
@@ -394,3 +397,112 @@ def test_tree_escape_upstream_safety_after_result_reuse():
     assert tree.xpath(".//nav/@aria-label") == [str(result.label)]
     labels = json.loads(tree.xpath(".//button/@data-cv-experimental-toggle")[0])
     assert labels["expand"] == "Expand <script>boom()</script>"
+
+
+CLASS_KEYS = [
+    f"experimental-navigation-{renderer}:{slot}"
+    for renderer, slots in (
+        ("top", ("wrapper", "list", "item", "link", "link-active", "link-section", "toggle", "group", "dropdown")),
+        ("tree", ("wrapper", "list", "item", "link", "link-active", "link-section", "toggle", "group")),
+    )
+    for slot in slots
+]
+
+
+def class_sample(key):
+    renderer = "top" if "-top:" in key else "tree"
+    result = resolve(deep_items(), template=TOP if renderer == "top" else TREE)
+    result.nodes[0].children[0].active = True
+    result.nodes[0].children[2].active_ancestor = True
+    if renderer == "top":
+        with pytest.warns(RuntimeWarning, match="flattened"):
+            return document(render_tag(result))
+    return document(render_tag(result))
+
+
+class TestExperimentalNavigationClasses:
+    @pytest.fixture(autouse=True)
+    def isolate_registry(self):
+        snapshot = dict(bc._THEME_BUTTON_CLASSES)
+        bc._THEME_BUTTON_CLASSES.clear()
+        bc.reset_button_classes_cache()
+        with override_settings(CRUD_VIEWS_BUTTON_CLASSES={}):
+            yield
+        bc._THEME_BUTTON_CLASSES.clear()
+        bc._THEME_BUTTON_CLASSES.update(snapshot)
+        bc.reset_button_classes_cache()
+
+    def test_exact_finite_installed_app_defaults(self):
+        defaults = getattr(CrudViewsConfig, "crud_views_button_class_defaults", {})
+        assert set(defaults) == set(CLASS_KEYS)
+        assert len(CLASS_KEYS) == 17
+        assert not any(key.startswith("experimental-navigation-") for key in bc.DEFAULT_BUTTON_CLASSES)
+        assert check_button_classes() == []
+
+    @pytest.mark.parametrize("key", CLASS_KEYS)
+    def test_each_default_theme_and_project_slot_changes_rendered_classes(self, key):
+        location, slot = key.split(":")
+        default = bc.get_button_class(location, slot)
+        assert default
+        assert any(set(default.split()) <= set(classes.split()) for classes in class_sample(key).xpath(".//@class"))
+        bc.register_button_classes({key: "theme-marker"})
+        assert class_sample(key).xpath(".//*[contains(concat(' ', @class, ' '), ' theme-marker ')]")
+        with override_settings(CRUD_VIEWS_BUTTON_CLASSES={key: "project-marker"}):
+            tree = class_sample(key)
+            assert tree.xpath(".//*[contains(concat(' ', @class, ' '), ' project-marker ')]")
+            assert not tree.xpath(".//*[contains(concat(' ', @class, ' '), ' theme-marker ')]")
+            assert check_button_classes() == []
+        assert bc.get_button_class(location, slot) == "theme-marker"
+
+    @pytest.mark.parametrize("source", ["theme", "settings"])
+    @pytest.mark.parametrize("key", CLASS_KEYS)
+    @pytest.mark.parametrize("value", ["chosen", "", None, 42])
+    def test_all_slots_recognized_without_widening_value_validation(self, source, key, value):
+        if source == "theme":
+            bc.register_button_classes({key: value})
+        with override_settings(CRUD_VIEWS_BUTTON_CLASSES={key: value} if source == "settings" else {}):
+            assert [message.id for message in check_button_classes()] == (["crud_views.E361"] if value == 42 else [])
+            assert bc.get_button_class(*key.split(":")) == (value if isinstance(value, str) else "")
+
+    @pytest.mark.parametrize("source", ["theme", "settings"])
+    @pytest.mark.parametrize(
+        "key",
+        [
+            "experimental-navigation-top:lnik",
+            "experimental-navigation-tree:lnik",
+            "experimental-navigation-tree:dropdown",
+            "experimental-navigation-top:link:icon",
+            "experimental-navigation-tree:link:label",
+            "experimental-navigation-other:wrapper",
+            "experimental-navigation-top:future",
+            "experimental-navigation-tree:group ",
+        ],
+    )
+    def test_unknown_experimental_keys_still_warn(self, source, key):
+        if source == "theme":
+            bc.register_button_classes({key: "typo"})
+        with override_settings(CRUD_VIEWS_BUTTON_CLASSES={key: "typo"} if source == "settings" else {}):
+            (message,) = check_button_classes()
+            assert message.id == "crud_views.W362"
+            assert message.msg == f"Button class {key!r} is not a known key (typo?)."
+
+    def test_stock_top_dropdown_retains_bootstrap_keyboard_selectors(self):
+        tree = class_sample("experimental-navigation-top:link")
+        assert tree.xpath(".//button[contains(concat(' ', @class, ' '), ' dropdown-toggle ')]")
+        dropdown = tree.xpath(".//ul[contains(concat(' ', @class, ' '), ' dropdown-menu ')]")
+        assert len(dropdown) == 1
+        assert len(dropdown[0].xpath(".//a[contains(concat(' ', @class, ' '), ' dropdown-item ')]")) == 5
+
+    def test_experimental_classes_do_not_change_stable_navbar_output(self):
+        template = Template('{% include "crud_views/tags/navbar_items.html" %}')
+        context = Context(
+            {
+                "cv_navbar": SimpleNamespace(
+                    label="Owner", items=[SimpleNamespace(label="Books", icon=None, url="/books/", active=True)]
+                )
+            }
+        )
+        before = template.render(context)
+        bc.register_button_classes(dict.fromkeys(CLASS_KEYS, "experimental-only"))
+        assert template.render(context) == before
+        assert "experimental" not in before

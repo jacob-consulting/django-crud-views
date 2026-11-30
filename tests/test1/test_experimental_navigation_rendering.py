@@ -6,12 +6,14 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
-from django.template import Context, Template
+from django.core.exceptions import ImproperlyConfigured
+from django.template import Context, RequestContext, Template
 from django.test import RequestFactory, override_settings
 from django.utils.safestring import mark_safe
 from lxml import html
 
 from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode
+from tests.test1.test_experimental_navigation_identity import node_for, view_context, world  # noqa: F401
 
 BASE = "crud_views/experimental/navigation/"
 TOP = BASE + "navbar.html"
@@ -206,3 +208,189 @@ def test_content_errors_propagate():
     result = resolve([NavNode(id="one", label="One", url="/one/")])
     with templates({CONTENT: "{% invalid_template_tag %}"}), pytest.raises(Exception, match="invalid_template_tag"):
         render_tag(result)
+
+
+def test_tree_complete_initial_dom_and_hidden_disclosure():
+    result = resolve(deep_items(), template=TREE)
+    tree = document(render_tag(result))
+    buttons = tree.xpath(".//button")
+    assert len(buttons) == 3
+    assert links(render_tag(result)) == ["/root/", "/first/", "/group/", "/deep/", "/second/", "/last/", "/after/"]
+    assert not tree.xpath(".//ul[@hidden] | .//ul[@style] | .//*[@role] | .//h1")
+    for button in buttons:
+        assert button.get("type") == "button"
+        assert "hidden" in button.attrib
+        assert button.get("aria-expanded") == "true"
+        panel = tree.xpath(".//ul[@id=$target]", target=button.get("aria-controls"))
+        assert len(panel) == 1
+        assert "data-cv-experimental-panel" in panel[0].attrib
+        assert not panel[0].get("class", "").split().count("collapse")
+        labels = json.loads(button.get("data-cv-experimental-toggle"))
+        assert labels["expand"].startswith("Expand ")
+        assert labels["collapse"] == button.get("aria-label")
+        assert button.get("data-bs-toggle") is None
+    assert not tree.xpath(".//li[@data-cv-experimental-node='first']/button")
+    assert len(tree.xpath(".//nav/ul/li/ul/li/ul/li/ul/li")) == 1
+
+
+def test_tree_initial_root_and_current_path_markers():
+    result = resolve(deep_items(), template=TREE)
+    result.nodes[0].active_ancestor = True
+    result.nodes[0].children[1].active_ancestor = True
+    result.nodes[0].children[1].children[0].active_ancestor = True
+    result.nodes[0].children[1].children[0].children[0].active = True
+    tree = document(render_tag(result))
+    assert tree.xpath(".//ul[@data-cv-experimental-panel]/@data-cv-experimental-initial-open") == ["true"] * 3
+
+
+def test_tree_no_active_match_opens_only_roots_and_invents_no_selection():
+    result = resolve(deep_items(), template=TREE)
+    tree = document(render_tag(result))
+    assert tree.xpath(".//ul[@data-cv-experimental-panel]/@data-cv-experimental-initial-open") == [
+        "true",
+        "false",
+        "false",
+    ]
+    assert not tree.xpath(".//*[@aria-current] | .//*[@aria-selected]")
+    assert "Current item" not in tree.text_content()
+    assert "Current section" not in tree.text_content()
+
+
+@pytest.mark.parametrize("template", [TOP, TREE])
+@pytest.mark.parametrize("mode", ["off", "log", "comment", "both"])
+def test_empty_result_has_no_wrapper_even_with_diagnostics(template, mode):
+    result = resolve([], template=template)
+    with override_settings(CRUD_VIEWS_NAVIGATION_DIAGNOSTICS=mode):
+        assert render_tag(result) == result.render() == ""
+
+
+def test_tree_owner_only_and_optional_metadata_have_plain_label_without_toggle():
+    result = resolve([NavNode(id="owner", label="Owner", url="/owner/")], template=TREE)
+    tree = document(render_tag(result))
+    assert tree.xpath(".//nav/ul/li/a/@href") == ["/owner/"]
+    assert "Owner" in tree.text_content()
+    assert not tree.xpath(".//button | .//i | .//h1 | .//h2")
+
+
+@pytest.mark.parametrize("prune", [False, True])
+def test_tree_denied_group_or_pruned_branch(prune):
+    result = resolve(
+        [
+            NavNode(
+                id="denied",
+                label="Denied owner",
+                url="/denied/",
+                permission="secret",
+                children=[NavNode(id="allowed", label="Allowed", url="/allowed/")],
+            )
+        ],
+        template=TREE,
+        hide_denied_branches=prune,
+    )
+    rendered = render_tag(result)
+    assert "/denied/" not in rendered
+    if prune:
+        assert rendered == ""
+    else:
+        tree = document(rendered)
+        assert links(rendered) == ["/allowed/"]
+        assert tree.xpath(".//li[@data-cv-experimental-node='denied']/span")
+        assert not tree.xpath(".//li[@data-cv-experimental-node='denied']/a")
+
+
+@pytest.mark.parametrize("template", [TOP, TREE])
+@pytest.mark.parametrize("key", ["detail", "update", "review"])
+def test_aria_entity_page_and_scoped_section_are_distinct(world, template, key):  # noqa: F811
+    context = view_context(world.book, world.book_obj, (world.publisher,), key=key)
+    result = Navigation(
+        items=[
+            NavNode(
+                id="root",
+                label="Owner",
+                children=[
+                    node_for(world.book, known=(world.publisher,), id="collection"),
+                    node_for(world.book, world.book_obj, (world.publisher,), id="entity"),
+                    node_for(world.book, known=(world.other_publisher,), id="other-scope"),
+                ],
+            )
+        ],
+        template=template,
+    ).resolve(context)
+    tree = document(render_tag(result))
+    entity = tree.xpath(".//li[@data-cv-experimental-node='entity']/a")[0]
+    assert entity.get("aria-current") == ("page" if key == "detail" else "true")
+    assert ("Current item" in entity.text_content()) is (key != "detail")
+    section = tree.xpath(".//li[@data-cv-experimental-node='collection']/a")[0]
+    assert section.get("aria-current") is None
+    assert "Current section" in section.text_content()
+    other = tree.xpath(".//li[@data-cv-experimental-node='other-scope']/a")[0]
+    assert other.get("aria-current") is None
+    assert "Current section" not in other.text_content()
+    assert not tree.xpath(".//*[@aria-selected]")
+
+
+def test_instance_ids_are_safe_unique_and_do_not_change_export():
+    items = [
+        NavNode(id=name, label=name, children=[NavNode(id=name + " leaf", label="Leaf", url="/leaf/")])
+        for name in ("a b", "a-b", "a_b", 'ä<>"', "61")
+    ]
+    result = resolve(items, template=TREE)
+    before = result.to_data()
+    tree = document(render_tag(result) + render_tag(result))
+    ids = tree.xpath(".//*[@id]/@id")
+    assert len(ids) == len(set(ids))
+    assert all(value.isascii() and all(c.isalnum() or c == "-" for c in value) for value in ids)
+    assert all(tree.xpath(".//*[@id=$target]", target=target) for target in tree.xpath(".//button/@aria-controls"))
+    for nav in tree.xpath(".//nav"):
+        assert all(nav.xpath(".//*[@id=$target]", target=target) for target in nav.xpath(".//button/@aria-controls"))
+    assert result.to_data() == before
+    assert result.render(instance_id="left") != result.render(instance_id="right")
+
+
+@pytest.mark.parametrize("instance_id", ["", " ", 3, [], False])
+def test_instance_id_rejects_invalid_explicit_values(instance_id):
+    with pytest.raises(ImproperlyConfigured, match="instance_id"):
+        resolve([NavNode(id="one", label="One", url="/one/")]).render(instance_id=instance_id)
+
+
+@pytest.mark.parametrize("template", [TOP, TREE])
+def test_tree_and_top_direct_render_match_tag_context_and_content_override(template):
+    result = resolve([NavNode(id="one", label="One", url="/one/")], template=template)
+    request = RequestFactory().get("/caller/")
+    request_context = RequestContext(request, {"sentinel": "retained"})
+    with templates({CONTENT: "{{ sentinel }} {{ request.path }} {{ node.label }}"}):
+        direct = result.render(context=request_context, instance_id="same")
+        tagged = Template(
+            "{% load crud_views_experimental_navigation %}{% render_navigation result instance_id='same' %}"
+        ).render(RequestContext(request, {"sentinel": "retained", "result": result}))
+    assert direct == tagged
+    assert "retained /caller/ One" in document(direct).text_content()
+
+
+def test_tree_recursive_override_receives_depth_panel_state_and_caller():
+    result = resolve(deep_items(), template=TREE)
+    with templates(
+        {
+            BASE + "children.html": (
+                "{{ node.label }}|{{ depth }}|{{ panel_id }}|{{ initial_open }}|{{ sentinel }}|{{ render_id }}"
+            )
+        }
+    ):
+        rendered = render_tag(result, sentinel="caller")
+    assert "Root|0|cv-navigation-" in rendered
+    assert "|True|caller|cv-navigation-" in rendered
+
+
+def test_tree_escape_upstream_safety_after_result_reuse():
+    result = resolve(
+        [NavNode(id="root", label="Root", children=[NavNode(id="child", label="Child", url="/ok/")])], template=TREE
+    )
+    result.label = mark_safe('<img src=x onerror="boom()">')
+    result.nodes[0].label = mark_safe("<script>boom()</script>")
+    result.nodes[0].metadata = {"status": mark_safe('<svg onload="boom()">')}
+    with templates({CONTENT: "{{ node.label }} {{ node.metadata.status }}"}):
+        tree = document(render_tag(result))
+    assert not tree.xpath(".//img | .//script | .//svg")
+    assert tree.xpath(".//nav/@aria-label") == [str(result.label)]
+    labels = json.loads(tree.xpath(".//button/@data-cv-experimental-toggle")[0])
+    assert labels["expand"] == "Expand <script>boom()</script>"

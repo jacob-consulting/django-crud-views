@@ -1,0 +1,13 @@
+{
+  "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_rendering.py::test_tree_complete_initial_dom_and_hidden_disclosure -q --junitxml=.planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/04/tree-red.xml",
+  "exitCode": 1,
+  "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\" time=\"0.229\" timestamp=\"2026-11-30T18:07:13.707097+00:00\" hostname=\"weaver-dev\"><testcase classname=\"tests.test1.test_experimental_navigation_rendering\" name=\"test_tree_complete_initial_dom_and_hidden_disclosure\" time=\"0.014\"><failure message=\"assert 0 == 3&#10; +  where 0 = len([])\">def test_tree_complete_initial_dom_and_hidden_disclosure():\n        result = resolve(deep_items(), template=TREE)\n        tree = document(render_tag(result))\n        buttons = tree.xpath(\".//button\")\n&gt;       assert len(buttons) == 3\nE       assert 0 == 3\nE        +  where 0 = len([])\n\ntests/test1/test_experimental_navigation_rendering.py:217: AssertionError</failure></testcase></testsuite></testsuites>",
+  "targetTest": "test_tree_complete_initial_dom_and_hidden_disclosure",
+  "targetFile": "tests/test1/test_experimental_navigation_rendering.py",
+  "expected": "3 hidden disclosure buttons, one for each branch",
+  "actual": "0 disclosure buttons",
+  "reportPath": ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/04/tree-red.xml",
+  "runStartedAt": "2026-11-30T18:07:13.707097+00:00",
+  "reportModifiedAt": "2026-11-30T18:07:13.934686+00:00",
+  "semanticAssessment": "The target reaches the intended disclosure count assertion and fails with 0 instead of 3; fixture and rendering execute."
+}

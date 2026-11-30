@@ -60,7 +60,7 @@ def test_registered_destination_tracer(client, monkeypatch):
                 result = navigation.resolve(api.NavigationContext(request=self.request, view=self), name="tracer")
                 retained.append(result)
                 markup = Template(
-                    '{% load crud_views_experimental_navigation %}{% render_navigation result %}'
+                    "{% load crud_views_experimental_navigation %}{% render_navigation result %}"
                     '{{ exported|json_script:"navigation-data" }}'
                 ).render(Context({**context, "result": result, "exported": result.to_data()}))
                 return HttpResponse(markup)

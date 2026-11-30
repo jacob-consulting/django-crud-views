@@ -111,4 +111,4 @@ class ResolvedNavigation:
         return render_to_string(template or self.template, data, request=request)
 
 
-__all__ = ["NavNode", "Navigation", "NavigationContext", "ResolvedNode", "ResolvedNavigation"]
+__all__ = ["NavNode", "Navigation", "NavigationContext", "ResolvedNavigation", "ResolvedNode"]

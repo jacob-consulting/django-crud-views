@@ -236,6 +236,47 @@ def test_tree_complete_initial_dom_and_hidden_disclosure():
     assert len(tree.xpath(".//nav/ul/li/ul/li/ul/li/ul/li")) == 1
 
 
+def test_tree_aria_disclosure_names_preserve_translation_long_labels_and_instance_scope(monkeypatch):
+    from crud_views.experimental.navigation import _render
+
+    translated = {"Expand %(label)s": "Öffnen: %(label)s", "Collapse %(label)s": "Schließen: %(label)s"}
+    monkeypatch.setattr(_render, "gettext", lambda text: translated.get(text, text))
+    label = mark_safe('Ein langer Name <img src=x onerror=alert(1)> " & ' * 8)
+    result = resolve(
+        [NavNode(id="root", label=label, children=[NavNode(id="leaf", label="Leaf", url="/leaf/")])],
+        template=TREE,
+    )
+    rendered = result.render(instance_id="left") + result.render(instance_id="right")
+    dom = document(rendered)
+    assert not dom.xpath(".//img | .//script | .//style | .//link | .//*[@tabindex]")
+    targets = []
+    for nav in dom.xpath(".//nav"):
+        (button,) = nav.xpath(".//button")
+        labels = json.loads(button.get("data-cv-experimental-toggle"))
+        assert labels == {"expand": f"Öffnen: {label}", "collapse": f"Schließen: {label}"}
+        assert button.get("aria-label") == labels["collapse"]
+        assert button.get("aria-expanded") == "true"
+        assert "hidden" in button.attrib
+        target = button.get("aria-controls")
+        assert len(nav.xpath(".//ul[@id=$target]", target=target)) == 1
+        targets.append(target)
+        assert nav.xpath(".//a/@href") == ["/leaf/"]
+    assert len(set(targets)) == 2
+
+
+def test_tree_keeps_assets_explicitly_opt_in(asset_registry):
+    from django.contrib.staticfiles import finders
+
+    assets = Template("{% load crud_views %}{% cv_js %}{% cv_css %}")
+    before = assets.render(Context({}))
+    rendered = render_tag(resolve(deep_items(), template=TREE))
+    assert assets.render(Context({})) == before
+    assert "experimental/navigation" not in before
+    assert not document(rendered).xpath(".//script | .//style | .//link")
+    for name in ("tree.js", "navigation.css"):
+        assert finders.find(f"crud_views/experimental/navigation/{name}")
+
+
 def test_tree_initial_root_and_current_path_markers():
     result = resolve(deep_items(), template=TREE)
     result.nodes[0].active_ancestor = True

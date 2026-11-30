@@ -5,7 +5,7 @@ globalThis.cv = globalThis.cv || {};
     const TREE = '[data-cv-experimental-navigation="tree"]';
     const PANEL = "[data-cv-experimental-panel]";
     const TOGGLE = "[data-cv-experimental-toggle]";
-    const initialized = new WeakSet();
+    const initialized = new WeakMap();
     const failed = new WeakSet();
 
     function owned(tree, selector) {
@@ -16,10 +16,16 @@ globalThis.cv = globalThis.cv || {};
         for (const panel of owned(tree, PANEL)) {
             panel.classList.remove("collapse", "collapsing", "show");
             panel.style.removeProperty("height");
+            // A library transition queued before failure may still restore `collapse`.
+            // Keep the failed tree readable even after that callback, without subscribing
+            // to library lifecycle events or modifying the shared adapter.
+            if (failed.has(tree)) panel.style.display = "block";
         }
         for (const button of owned(tree, TOGGLE)) {
             button.hidden = true;
             button.setAttribute("aria-expanded", "true");
+            const labels = initialized.get(button);
+            if (labels) button.setAttribute("aria-label", labels.collapse);
         }
     }
 
@@ -59,7 +65,11 @@ globalThis.cv = globalThis.cv || {};
                 button.addEventListener("click", () => {
                     if (failed.has(tree)) return;
                     try {
+                        const returnFocus = open && panel.contains(document.activeElement);
                         if (cv.adapters.collapse.toggle(panel) === true) {
+                            // Accepted synchronously, before the browser paints the collapse.
+                            // Refused toggles must not move focus, even temporarily.
+                            if (returnFocus) button.focus();
                             open = !open;
                             update();
                         }
@@ -67,7 +77,7 @@ globalThis.cv = globalThis.cv || {};
                         fail(tree, error);
                     }
                 });
-                initialized.add(button);
+                initialized.set(button, labels);
                 button.hidden = false;
             }
         } catch (error) {

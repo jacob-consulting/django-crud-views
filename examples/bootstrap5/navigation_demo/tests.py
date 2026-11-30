@@ -366,6 +366,33 @@ def test_render_metadata_and_labels_escape_upstream_safe_strings(client, monkeyp
     assert f"{attack} of 4 answered" in tree.text_content()
 
 
+def test_render_denied_empty_pages_do_not_claim_no_source_pages(client, monkeypatch):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    models.QuestionAnswer.objects.all().delete()
+    client.force_login(actor_for(models))
+    monkeypatch.setattr(views.PageAnswerDetailView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: False))
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    tree = tree_element(response)
+    assert len(tree.xpath(".//li")) == 1
+    assert "This questionnaire has no pages yet." not in response.content.decode()
+    assert "0 of 0 answered" in tree.text_content()
+
+
+def test_render_collection_entry_respects_destination_state(client, monkeypatch):
+    views = page_views()
+    models, _ = demo_modules()
+    root = models.QuestionnaireAnswer.objects.create(title="Readable title")
+    client.force_login(actor_for(models))
+    monkeypatch.setattr(
+        views.QuestionnaireAnswerDetailView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: False)
+    )
+    response = client.get(reverse("questionnaire_answer-list"))
+    assert response.status_code == 200 and root.title in response.content.decode()
+    assert not html.fromstring(response.content).xpath('//a[normalize-space(.)="Explore experimental navigation"]')
+
+
 def demo_modules():
     """Keep the initial missing app an explicit feature assertion, not a collection error."""
     try:
@@ -473,7 +500,7 @@ def test_provider_prepared_answers_resolve_real_destinations(rf):
         assert root.id == f"questionnaire-answer:{data.root.pk}"
         assert root.label == data.root.title
         assert root.url == reverse(targets.owner.get_router_name("detail"), kwargs={"pk": data.root.pk})
-        assert root.metadata == {"answered": 3, "total": 4, "completed": False}
+        assert root.metadata == {"page_count": 3, "answered": 3, "total": 4, "completed": False}
         assert [page.label for page in root.children] == ["First page", "Later page", "Empty page"]
         assert [page.metadata for page in root.children] == [
             {"answered": 2, "total": 3, "completed": False},
@@ -519,7 +546,7 @@ def test_provider_batches_data_and_reuses_loaded_root(rf, page_count):
     assert all(query["sql"].lstrip().upper().startswith("SELECT") for query in queries)
     assert nodes[0].obj is root
     assert len(nodes[0].children) == page_count
-    assert nodes[0].node_attrs == {"answered": 0, "total": page_count * 4, "completed": False}
+    assert nodes[0].node_attrs == {"page_count": page_count, "answered": 0, "total": page_count * 4, "completed": False}
     for page in nodes[0].children:
         assert page.known_ancestors == (root,)
         for question in page.children:
@@ -547,7 +574,7 @@ def test_provider_denied_question_does_not_recalculate_source_totals(rf):
     with registered_targets(models):
         result = navigation.questionnaire_navigation.resolve(context)
     root = result.nodes[0]
-    assert root.metadata == {"answered": 3, "total": 4, "completed": False}
+    assert root.metadata == {"page_count": 3, "answered": 3, "total": 4, "completed": False}
     assert root.children[0].metadata == {"answered": 2, "total": 3, "completed": False}
     assert [node.label for node in root.children[0].children] == ["Answered first", "Answered tie"]
     assert all(node.id != f"question-answer:{data.questions[0].pk}" for node in root.children[0].children)
@@ -792,7 +819,7 @@ def test_provider_fresh_completion_changes_destination_and_preserves_id(rf):
     assert len(queries) == 2
     assert fresh_question.id == original_question.id == f"question-answer:{answer.pk}"
     assert fresh_question.metadata == {"completed": True}
-    assert fresh.nodes[0].metadata == {"answered": 4, "total": 4, "completed": True}
-    assert original.nodes[0].metadata == {"answered": 3, "total": 4, "completed": False}
+    assert fresh.nodes[0].metadata == {"page_count": 3, "answered": 4, "total": 4, "completed": True}
+    assert original.nodes[0].metadata == {"page_count": 3, "answered": 3, "total": 4, "completed": False}
     assert original_question.metadata == {"completed": False}
     assert original_question.url.endswith("/update/")

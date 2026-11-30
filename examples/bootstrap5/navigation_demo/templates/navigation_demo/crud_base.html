@@ -1,0 +1,13 @@
+{% extends "project/crud_views.html" %}
+{% load static i18n crud_views_experimental_navigation %}
+
+{% block cv_navbar %}
+    <link rel="stylesheet" href="{% static 'crud_views/experimental/navigation/navigation.css' %}">
+    {% resolve_navigation 'questionnaire' as tree %}
+    {% render_navigation tree %}
+    {% if tree.nodes.0.metadata.page_count == 0 %}
+        <p>{% translate "This questionnaire has no pages yet." %}</p>
+    {% endif %}
+    <p class="small text-break">{% translate "Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility." %}</p>
+    <script defer src="{% static 'crud_views/experimental/navigation/tree.js' %}"></script>
+{% endblock cv_navbar %}

@@ -1,9 +1,9 @@
 """The application owns selection, ordering, completion and batched relation loading."""
 
 from django.db.models import Prefetch
-from navigation_demo.models import PageAnswer, QuestionAnswer
 
 from crud_views.experimental.navigation import Navigation, NavNode
+from navigation_demo.models import PageAnswer, QuestionAnswer
 
 
 def question_metadata(context, node):
@@ -75,6 +75,7 @@ def build_questionnaire_tree(context):
             key="detail",
             obj=root,
             children=page_nodes,
+            page_count=len(page_nodes),
             answered=total_answered,
             total=total_questions,
             completed=total_questions > 0 and total_answered == total_questions,

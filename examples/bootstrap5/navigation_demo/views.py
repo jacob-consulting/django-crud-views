@@ -1,10 +1,12 @@
 """Ordinary guarded CRUD pages explicitly opt into the prepared-answer tree."""
 
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from project.views import BreadcrumbMixin
 
 from crud_views.experimental.navigation import CrudViewNavigationMixin
 from crud_views.lib.crispy import CrispyViewMixin
+from crud_views.lib.link_access import LinkAccess, check_link_access
 from crud_views.lib.views import ListViewPermissionRequired, UpdateViewPermissionRequired
 from crud_views.lib.viewset import AncestorPolicy, ParentViewSet, ViewSet
 from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired
@@ -29,10 +31,26 @@ cv_question_answer = ViewSet(
 
 class QuestionnaireNavigationMixin(CrudViewNavigationMixin):
     cv_navigations = {"questionnaire": questionnaire_navigation}
+    cv_extends_template = "navigation_demo/crud_base.html"
 
 
 class QuestionnaireAnswerListView(BreadcrumbMixin, ListViewPermissionRequired):
     cv_viewset = cv_questionnaire_answer
+    cv_content_template = "navigation_demo/answer_list.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        target = self.cv_viewset.get_view_class("detail")
+        context["answer_entries"] = [
+            {
+                "answer": answer,
+                "url": reverse(self.cv_viewset.get_router_name("detail"), kwargs={"pk": answer.pk})
+                if check_link_access(target, user=self.request.user, obj=answer) is LinkAccess.ALLOWED
+                else None,
+            }
+            for answer in context["object_list"]
+        ]
+        return context
 
 
 class QuestionnaireAnswerDetailView(QuestionnaireNavigationMixin, BreadcrumbMixin, ObjectDetailViewPermissionRequired):

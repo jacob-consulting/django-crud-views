@@ -1,0 +1,15 @@
+{% load i18n %}
+<p class="small text-break">{% translate "Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility." %}</p>
+{% if answer_entries %}
+    <ul class="list-unstyled">
+        {% for entry in answer_entries %}
+            <li class="mb-3 text-break">
+                <span>{{ entry.answer.title }}</span>
+                {% if entry.url %}<a class="d-block" href="{{ entry.url }}">{% translate "Explore experimental navigation" %}</a>{% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="text-break">{% translate "No questionnaire answers are available. Return to the examples home page." %}</p>
+    <a href="{% url 'home' %}">{% translate "Examples home" %}</a>
+{% endif %}

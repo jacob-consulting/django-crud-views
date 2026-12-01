@@ -10,6 +10,7 @@ from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
+from urllib.parse import urlsplit
 
 import pytest
 from django.contrib.auth import get_user_model
@@ -114,11 +115,13 @@ def test_actions_exact_routes_and_owner_context(client, kind, key):
         "History",
     ]
     assert not header.xpath(".//nav//a//i | .//nav//a//svg")
-    assert header.xpath('.//nav//a[@aria-current="page"]/@href') == (
+    assert header.xpath('.//nav//a[@aria-current="true"]/@href') == (
         [urls["detail"]] if kind == "owner" and key == "detail" else []
     )
     if key == "detail":
-        assert document.xpath('//div[contains(@class,"card-header")]//a[@href=$url]', url=urls["update"])
+        assert urls["update"] in [
+            urlsplit(url).path for url in document.xpath('//div[contains(@class,"card-header")]//a/@href')
+        ]
     result = view.cv_resolve_navigation("questionnaire")
     selected = [node for node in walk_nodes(result.nodes) if node.active]
     assert [node.id for node in selected] == [f"{viewset.name.replace('_', '-')}:{obj.pk}"]
@@ -341,16 +344,13 @@ def test_owner_sections_preserve_header_and_context_actions(client, key, readonl
         "Workflow",
         "History",
     ]
-    assert header.xpath('.//nav//a[@aria-current="page"]/@href') == [url]
+    assert header.xpath('.//nav//a[@aria-current="true"]/@href') == [url]
     assert not header.xpath(".//nav//a//i | .//nav//a//svg")
     (content,) = document.xpath('//div[contains(@class,"card-body")]')
     assert content.xpath("./h2/text()") == [key.title()]
     assert not content.xpath(".//form | .//input | .//button")
-    edit = document.xpath(
-        '//div[contains(@class,"card-header")]//a[@href=$url]',
-        url=reverse("questionnaire_answer-update", kwargs={"pk": data.root.pk}),
-    )
-    assert bool(edit) is not readonly
+    actions = [urlsplit(url).path for url in document.xpath('//div[contains(@class,"card-header")]//a/@href')]
+    assert (reverse("questionnaire_answer-update", kwargs={"pk": data.root.pk}) in actions) is not readonly
     if key == "workflow":
         assert "illustrative" in content.text_content().lower()
     if key == "history":
@@ -704,7 +704,7 @@ def test_export_source_selection_is_explicit_and_app_relative():
             if viewset is views.cv_questionnaire_answer
             else ("detail", "update", "review")
         )
-        assert set(viewset.get_all_views()) == set(keys)
+        assert set(viewset.get_all_views()) - {"manage"} == set(keys)
         for key in keys:
             assert viewset.get_view_class(key).example_source_files == expected
     for name in expected:

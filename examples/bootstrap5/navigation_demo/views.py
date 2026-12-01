@@ -1,6 +1,7 @@
 """Ordinary guarded CRUD pages explicitly opt into the prepared-answer tree."""
 
 import django_tables2 as tables
+from django.db.models import Prefetch
 from django.utils.translation import gettext_lazy as _
 from project.views import BreadcrumbMixin
 
@@ -25,6 +26,9 @@ EXAMPLE_SOURCE_FILES = (
     "templates/navigation_demo/base.html",
     "templates/navigation_demo/crud_base.html",
     "templates/navigation_demo/answer_list.html",
+    "templates/navigation_demo/preview.html",
+    "templates/navigation_demo/workflow.html",
+    "templates/navigation_demo/history.html",
     "static/navigation_demo/export.js",
     "static/navigation_demo/navigation.css",
 )
@@ -49,9 +53,10 @@ class QuestionnaireNavigationMixin(CrudViewNavBarMixin, CrudViewNavigationMixin)
     cv_navbar = NavBar(
         viewset="questionnaire_answer",
         items=[
-            NavItem(key="detail", label=_("View"), icon=""),
-            NavItem(key="update", label=_("Edit"), icon=""),
-            NavItem(key="review", label=_("Review"), icon=""),
+            NavItem(key="detail", label=_("Detail"), icon=""),
+            NavItem(key="preview", label=_("Preview"), icon=""),
+            NavItem(key="workflow", label=_("Workflow"), icon=""),
+            NavItem(key="history", label=_("History"), icon=""),
         ],
     )
     cv_extends_template = "navigation_demo/crud_base.html"
@@ -96,6 +101,73 @@ class QuestionnaireAnswerReviewView(QuestionnaireAnswerDetailView):
     cv_path = "review"
     cv_action_label_template_code = _("Review")
     cv_action_short_label_template_code = _("Review")
+
+
+class QuestionnaireAnswerPreviewView(QuestionnaireAnswerDetailView):
+    cv_viewset = cv_questionnaire_answer
+    cv_key = "preview"
+    cv_path = "preview"
+    cv_action_label_template_code = _("Preview")
+    cv_action_short_label_template_code = _("Preview")
+    cv_property_display = []
+    cv_content_template = "navigation_demo/preview.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # The request gate admits this owner; the scoped query establishes membership.
+        # Detail link decisions then filter presentation using already-loaded ancestors.
+        pages = (
+            PageAnswer.objects.filter(questionnaire_answer_id=self.object.pk)
+            .select_related("page")
+            .order_by("page__position", "pk")
+            .prefetch_related(
+                Prefetch(
+                    "question_answers",
+                    queryset=QuestionAnswer.objects.select_related("question").order_by("question__position", "pk"),
+                    to_attr="preview_questions",
+                )
+            )
+        )
+        page_detail = cv_page_answer.get_view_class("detail")
+        question_detail = cv_question_answer.get_view_class("detail")
+        preview_pages = []
+        for page in pages:
+            if (
+                check_link_access(page_detail, user=self.request.user, obj=page, known_ancestors=(self.object,))
+                is not LinkAccess.ALLOWED
+            ):
+                continue
+            page.preview_questions = [
+                answer
+                for answer in page.preview_questions
+                if check_link_access(
+                    question_detail, user=self.request.user, obj=answer, known_ancestors=(page, self.object)
+                )
+                is LinkAccess.ALLOWED
+            ]
+            preview_pages.append(page)
+        context["preview_pages"] = preview_pages
+        return context
+
+
+class QuestionnaireAnswerWorkflowView(QuestionnaireAnswerDetailView):
+    cv_viewset = cv_questionnaire_answer
+    cv_key = "workflow"
+    cv_path = "workflow"
+    cv_action_label_template_code = _("Workflow")
+    cv_action_short_label_template_code = _("Workflow")
+    cv_property_display = []
+    cv_content_template = "navigation_demo/workflow.html"
+
+
+class QuestionnaireAnswerHistoryView(QuestionnaireAnswerDetailView):
+    cv_viewset = cv_questionnaire_answer
+    cv_key = "history"
+    cv_path = "history"
+    cv_action_label_template_code = _("History")
+    cv_action_short_label_template_code = _("History")
+    cv_property_display = []
+    cv_content_template = "navigation_demo/history.html"
 
 
 class PageAnswerDetailView(QuestionnaireNavigationMixin, BreadcrumbMixin, ObjectDetailViewPermissionRequired):

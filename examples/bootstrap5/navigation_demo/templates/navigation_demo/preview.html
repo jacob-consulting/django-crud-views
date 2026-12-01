@@ -1,0 +1,17 @@
+{% load i18n %}
+<h2>{% translate "Preview" %}</h2>
+{% for page in preview_pages %}
+    <section>
+        <h3>{{ page.page.title }}</h3>
+        <dl>
+            {% for question in page.preview_questions %}
+                <dt>{{ question.question.label }}</dt>
+                <dd>{% if question.answer.strip %}{{ question.answer|linebreaksbr }}{% else %}{% translate "Not answered" %}{% endif %}</dd>
+            {% empty %}
+                <div>{% translate "No readable questions on this page." %}</div>
+            {% endfor %}
+        </dl>
+    </section>
+{% empty %}
+    <p>{% translate "No readable pages are available for this questionnaire." %}</p>
+{% endfor %}

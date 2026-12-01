@@ -152,7 +152,15 @@ A **patch release** preserves compatibility. Stable status requires **explicit p
 the maintainer. Internal underscore modules are listed for delivery completeness; listing
 one does not make its private helpers public.
 
-The [experimental navigation reference](../reference/experimental_navigation.md) defines
+The `crud_views_experimental` app ships in the same distribution, with no extra dependencies.
+Enable it explicitly in `INSTALLED_APPS` and import from `crud_views_experimental.navigation`.
+`CrudViewsExperimentalConfig.ready()` registers the navigation checks; this AppConfig also
+owns the 18 class defaults. App activation provides its template tag loader, templates,
+static assets and German catalogue. Core-only startup registers neither experimental checks
+nor defaults. The old import/template/static locations have no compatibility aliases; see
+the [direct migration](../migrating-1.0.md#experimental-navigation-app-move).
+
+The [experimental navigation reference](../experimental/navigation.md) defines
 constructor defaults, validation, supported values, callable signatures, ownership and result
 semantics for this inventory. The settings-reference statement above excludes exactly
 `CRUD_VIEWS_NAVS` and `CRUD_VIEWS_NAVIGATION_DIAGNOSTICS` from its stable promise.
@@ -183,27 +191,31 @@ four supplied values and the recursive include's `node`, `depth`, `panel_id` and
 keys inside the serialized `toggle_labels` JSON, while `heading` belongs only to the
 flattened top-menu projection. Export is a list of the exact `ResolvedNode` fields,
 recursively, with independent JSON-compatible metadata copies; it excludes diagnostics.
-Paths below are repository paths: remove `src/crud_views/templates/` for template
-loader names and `src/crud_views/static/` for static asset names.
+Paths below are repository paths: remove `src/crud_views_experimental/templates/` for template
+loader names and `src/crud_views_experimental/static/` for static asset names.
 
 <!-- navigation-inventory:start -->
 
 | Kind | Exact entry | Classification |
 | --- | --- | --- |
-| module | `src/crud_views/experimental/__init__.py` | Experimental |
-| module | `src/crud_views/experimental/navigation/__init__.py` | Experimental |
-| module | `src/crud_views/experimental/navigation/_diagnostics.py` | Experimental |
-| module | `src/crud_views/experimental/navigation/_identity.py` | Experimental |
-| module | `src/crud_views/experimental/navigation/_integration.py` | Experimental |
-| module | `src/crud_views/experimental/navigation/_render.py` | Experimental |
-| module | `src/crud_views/experimental/navigation/_resolver.py` | Experimental |
-| module | `src/crud_views/experimental/navigation/_routes.py` | Experimental |
-| template | `src/crud_views/templates/crud_views/experimental/navigation/children.html` | Experimental |
-| template | `src/crud_views/templates/crud_views/experimental/navigation/navbar.html` | Experimental |
-| template | `src/crud_views/templates/crud_views/experimental/navigation/node_content.html` | Experimental |
-| template | `src/crud_views/templates/crud_views/experimental/navigation/tree.html` | Experimental |
-| asset | `src/crud_views/static/crud_views/experimental/navigation/navigation.css` | Experimental |
-| asset | `src/crud_views/static/crud_views/experimental/navigation/tree.js` | Experimental |
+| module | `src/crud_views_experimental/__init__.py` | Experimental |
+| module | `src/crud_views_experimental/apps.py` | Experimental |
+| module | `src/crud_views_experimental/templatetags/__init__.py` | Experimental |
+| catalogue | `src/crud_views_experimental/locale/de/LC_MESSAGES/django.po` | Experimental |
+| catalogue | `src/crud_views_experimental/locale/de/LC_MESSAGES/django.mo` | Experimental |
+| module | `src/crud_views_experimental/navigation/__init__.py` | Experimental |
+| module | `src/crud_views_experimental/navigation/_diagnostics.py` | Experimental |
+| module | `src/crud_views_experimental/navigation/_identity.py` | Experimental |
+| module | `src/crud_views_experimental/navigation/_integration.py` | Experimental |
+| module | `src/crud_views_experimental/navigation/_render.py` | Experimental |
+| module | `src/crud_views_experimental/navigation/_resolver.py` | Experimental |
+| module | `src/crud_views_experimental/navigation/_routes.py` | Experimental |
+| template | `src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html` | Experimental |
+| template | `src/crud_views_experimental/templates/crud_views_experimental/navigation/navbar.html` | Experimental |
+| template | `src/crud_views_experimental/templates/crud_views_experimental/navigation/node_content.html` | Experimental |
+| template | `src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html` | Experimental |
+| asset | `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css` | Experimental |
+| asset | `src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js` | Experimental |
 | example-file | `examples/bootstrap5/navigation_demo/__init__.py` | Example only |
 | example-file | `examples/bootstrap5/navigation_demo/forms.py` | Example only |
 | example-file | `examples/bootstrap5/navigation_demo/migrations/0001_initial.py` | Example only |
@@ -217,6 +229,10 @@ loader names and `src/crud_views/static/` for static asset names.
 | example-file | `examples/bootstrap5/navigation_demo/templates/navigation_demo/base.html` | Example only |
 | example-file | `examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html` | Example only |
 | example-file | `examples/bootstrap5/navigation_demo/templates/navigation_demo/node_content.html` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/templates/navigation_demo/preview.html` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/templates/navigation_demo/workflow.html` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/templates/navigation_demo/history.html` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/templates/navigation_demo/help.html` | Example only |
 | example-file | `examples/bootstrap5/navigation_demo/tests.py` | Example only |
 | example-file | `examples/bootstrap5/navigation_demo/urls.py` | Example only |
 | example-file | `examples/bootstrap5/navigation_demo/views.py` | Example only |
@@ -304,7 +320,7 @@ loader names and `src/crud_views/static/` for static asset names.
 | tag-parameter | `resolve_navigation.name` | Experimental |
 | tag-parameter | `resolve_navigation.root` | Experimental |
 | tag-parameter | `resolve_navigation.view` | Experimental |
-| tag-library | `src/crud_views/templatetags/crud_views_experimental_navigation.py` | Experimental |
+| tag-library | `src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py` | Experimental |
 | display-field | `active` | Experimental |
 | display-field | `active_ancestor` | Experimental |
 | display-field | `children` | Experimental |
@@ -369,8 +385,9 @@ loader names and `src/crud_views/static/` for static asset names.
 
 The developer depth warning is a `RuntimeWarning` when the stock navbar projects more
 than one dropdown level into headings and links. The retained/exported tree keeps its depth.
-The logger is exactly `crud_views.experimental.navigation`, at INFO, with JSON records
-containing `name`, `operation`, `queries`, and per-alias `databases` counts. Operations
+The logger identifier remains exactly `crud_views.experimental.navigation`, at INFO; it is
+not a Python import namespace. Its JSON records contain `name`, `operation`, `queries`,
+and per-alias `databases` counts. Operations
 are `build`, `render`, and `export`; only the latest record per operation is retained in
 `ResolvedNavigation.diagnostics`. Render comments additionally carry
 `original_build_queries` (null when unmeasured). No SQL or parameters are logged.
@@ -396,6 +413,12 @@ The questionnaire entry/list and nine owner/page/question detail/update/review r
 ordinary scoped request gates. The provider owns ordering and source totals `answered`,
 `total`, `completed` and `page_count`; these are application metadata, not library
 fields. In particular `page_count` describes source pages before access filtering.
+The owner NavBar has Detail, Preview, Workflow and History. Preview displays saved answers
+grouped by page, marks blanks and filters child read access; it does not depend on completion
+flags. Workflow and History are explicitly illustrative. PageAnswer and QuestionAnswer each
+have a guarded, instance-specific Help sibling sharing one FAQ in modal and full-page modes.
+Edit and Help remain current-object context actions. These view classes and body templates
+are example-only; they add no stable package API or real workflow/history engine.
 The demo's `export.js` consumes one retained result through `json_script` and textContent.
 Its `navigation.css` and `base.html` wrapper scope heading/source-panel wrapping to the
 demo, preserving the shared shell. Both are explicitly in the source-panel selection.
@@ -405,9 +428,10 @@ The integration in `examples/bootstrap5/project/navigation.py`, `features.py`,
 `templates/project/base.html`, `settings.py`, `urls.py` and `seeding.py` is likewise
 example-only: the feature catalogue supplies named `main`, the shell resolves it explicitly,
 five developer view permissions are enrolled, and a dedicated INFO console handler makes
-diagnostics observable without changing library logging policy. Existing core and example
-German PO/MO catalogues contain the delivered navigation labels; translation tests restore
-the caller's language. These catalogue additions do not create a new locale API.
+diagnostics observable without changing library logging policy. The app's
+`crud_views_experimental/locale/de/LC_MESSAGES` PO/MO pair owns library navigation labels;
+`examples/bootstrap5/locale/de/LC_MESSAGES` owns the catalogue, section and Help translations.
+Translation tests restore the caller's language. These catalogue additions do not create a new locale API.
 
 Phase 7 must retain this explicit tier when extending the broader stability guard. The
 bounded guard in `tests/test1/test_experimental_navigation_inventory.py` compares AST,

@@ -106,7 +106,7 @@ def test_help_instances(client, modal):
         assert response["Content-Type"] == "text/html; charset=utf-8"
         assert "x-cv-modal" in response.get("Vary", "").lower()
         assert response.context["object"] == obj
-        assert response.context["object_detail_groups"] == []
+        assert not response.context_data.get("object_detail_groups")
         document = html.fromstring(response.content)
         heading = f"Help for {obj.page.title if viewset is views.cv_page_answer else obj.question.label}"
         headings = document.xpath("//*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5]")

@@ -29,6 +29,7 @@ EXAMPLE_SOURCE_FILES = (
     "templates/navigation_demo/preview.html",
     "templates/navigation_demo/workflow.html",
     "templates/navigation_demo/history.html",
+    "templates/navigation_demo/help.html",
     "static/navigation_demo/export.js",
     "static/navigation_demo/navigation.css",
 )
@@ -173,6 +174,7 @@ class QuestionnaireAnswerHistoryView(QuestionnaireAnswerDetailView):
 class PageAnswerDetailView(QuestionnaireNavigationMixin, BreadcrumbMixin, ObjectDetailViewPermissionRequired):
     cv_viewset = cv_page_answer
     cv_property_display = [{"title": _("Page answer"), "properties": ["id", "page", "questionnaire_answer"]}]
+    cv_context_actions = [*ObjectDetailViewPermissionRequired.cv_context_actions, "help"]
 
 
 class PageAnswerUpdateView(
@@ -182,6 +184,7 @@ class PageAnswerUpdateView(
     form_class = PageAnswerForm
     cv_success_key = "detail"
     cv_cancel_key = "detail"
+    cv_context_actions = [*UpdateViewPermissionRequired.cv_context_actions, "help"]
 
 
 class PageAnswerReviewView(PageAnswerDetailView):
@@ -192,11 +195,27 @@ class PageAnswerReviewView(PageAnswerDetailView):
     cv_action_short_label_template_code = _("Review")
 
 
+class PageAnswerHelpView(PageAnswerDetailView):
+    cv_viewset = cv_page_answer
+    cv_key = "help"
+    cv_path = "help"
+    cv_modal = True
+    cv_property_display = []
+    cv_content_template = "navigation_demo/help.html"
+    cv_header_template_code = (
+        "{% load i18n %}{% blocktranslate with title=object.page.title %}Help for {{ title }}{% endblocktranslate %}"
+    )
+    cv_action_label_template_code = _("Help")
+    cv_action_short_label_template_code = _("Help")
+    cv_context_action_label_mode = "label"
+
+
 class QuestionAnswerDetailView(QuestionnaireNavigationMixin, BreadcrumbMixin, ObjectDetailViewPermissionRequired):
     cv_viewset = cv_question_answer
     cv_property_display = [
         {"title": _("Question answer"), "properties": ["id", "question", "answer", "is_answered", "page_answer"]}
     ]
+    cv_context_actions = [*ObjectDetailViewPermissionRequired.cv_context_actions, "help"]
 
 
 class QuestionAnswerUpdateView(
@@ -206,6 +225,7 @@ class QuestionAnswerUpdateView(
     form_class = QuestionAnswerForm
     cv_success_key = "detail"
     cv_cancel_key = "detail"
+    cv_context_actions = [*UpdateViewPermissionRequired.cv_context_actions, "help"]
 
 
 class QuestionAnswerReviewView(QuestionAnswerDetailView):
@@ -214,3 +234,19 @@ class QuestionAnswerReviewView(QuestionAnswerDetailView):
     cv_path = "review"
     cv_action_label_template_code = _("Review")
     cv_action_short_label_template_code = _("Review")
+
+
+class QuestionAnswerHelpView(QuestionAnswerDetailView):
+    cv_viewset = cv_question_answer
+    cv_key = "help"
+    cv_path = "help"
+    cv_modal = True
+    cv_property_display = []
+    cv_content_template = "navigation_demo/help.html"
+    cv_header_template_code = (
+        "{% load i18n %}{% blocktranslate with title=object.question.label %}"
+        "Help for {{ title }}{% endblocktranslate %}"
+    )
+    cv_action_label_template_code = _("Help")
+    cv_action_short_label_template_code = _("Help")
+    cv_context_action_label_mode = "label"

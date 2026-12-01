@@ -1,0 +1,24 @@
+{
+  "head": "164397456e38aa33473a5055fb53b2df6ccc3622",
+  "checks": [
+    {
+      "command": ".nox/tests-3-12-django-6-0/bin/python scripts/check_experimental_install.py",
+      "exitCode": 0,
+      "output": "test_installed_app (__main__.InstalledAppAcceptance.test_installed_app) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 3.203s\n\nOK\nok   django_crud_views-0.30.0.tar.gz\nok   django_crud_views-0.30.0-py3-none-any.whl\nok   django_crud_views-0.30.0.tar.gz: all 19 experimental navigation members\nok   django_crud_views-0.30.0-py3-none-any.whl: all 19 experimental navigation members\nCORE_OMITTED_OK\nEXPERIMENTAL_ENABLED_OK\n",
+      "wallTimeSeconds": 3.117130199
+    },
+    {
+      "command": "bash -eu -c 'cd examples/bootstrap5\nPYTHONPATH=../../src:../.. DJANGO_SETTINGS_MODULE=project.settings CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python manage.py check'",
+      "exitCode": 0,
+      "output": "System check identified no issues (0 silenced).\n",
+      "wallTimeSeconds": 0.824100513
+    },
+    {
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_app.py -n 6 -q",
+      "exitCode": 0,
+      "output": "bringing up nodes...\nbringing up nodes...\n\n.......                                                                  [100%]\n7 passed in 1.89s\n",
+      "wallTimeSeconds": 2.700835646
+    }
+  ],
+  "scope": "Authored plan-01 checks; no phase-wide or browser acceptance claimed."
+}

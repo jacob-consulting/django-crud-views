@@ -149,6 +149,47 @@ def test_top_one_dropdown_uses_native_button_and_theme_data_prefix():
         data_prefix.register_data_prefix(original)
 
 
+@pytest.mark.parametrize("consumer", ["link", "toggle", "dropdown-link", "group"])
+def test_top_containing_section_uses_active_text_without_false_page_current(consumer):
+    result = resolve(
+        [
+            NavNode(
+                id="section",
+                label="Section",
+                url="/section/" if consumer == "link" else None,
+                children=[
+                    NavNode(id="collection", label="Collection", url="/collection/"),
+                    NavNode(id="group", label="Group", children=[NavNode(id="leaf", label="Leaf", url="/leaf/")]),
+                    NavNode(id="current", label="Current", url="/current/"),
+                ],
+            )
+        ]
+    )
+    section = result.nodes[0]
+    section.active_ancestor = True
+    section.children[0].active_ancestor = True
+    section.children[1].active_ancestor = True
+    section.children[2].current_page = True
+    with pytest.warns(RuntimeWarning, match="flattened"):
+        tree = document(render_tag(result))
+    selectors = {
+        "link": ".//li[@data-cv-experimental-node='section']/a",
+        "toggle": ".//li[@data-cv-experimental-node='section']/button",
+        "dropdown-link": ".//li[@data-cv-experimental-node='collection']/a",
+        "group": ".//li[@data-cv-experimental-node='group']/span",
+    }
+    (element,) = tree.xpath(selectors[consumer])
+    assert "active" in element.get("class").split()
+    assert "text-decoration-underline" not in element.get("class").split()
+    assert element.get("aria-current") is None
+    assert "Current section" in element.text_content()
+    assert element.xpath("./span[contains(@class, 'visually-hidden')]")
+    assert tree.xpath(".//*[@aria-current='page']/@href") == ["/current/"]
+    assert tree.xpath(".//button/@aria-expanded") == ["false"]
+    if consumer == "dropdown-link":
+        assert "dropdown-item" in element.get("class").split()
+
+
 @pytest.mark.parametrize("prune", [False, True])
 def test_top_denied_destinations_never_reach_markup(prune):
     result = resolve(

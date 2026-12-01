@@ -12,7 +12,6 @@ from django.core.exceptions import ImproperlyConfigured
 from django.template import Context, Template
 from django.test import override_settings
 
-from crud_views.apps import CrudViewsConfig
 from crud_views.lib import button_classes as bc
 from crud_views.lib.button_classes import (
     DEFAULT_BUTTON_CLASSES,
@@ -24,6 +23,7 @@ from crud_views.lib.button_classes import (
     register_button_classes,
     reset_button_classes_cache,
 )
+from crud_views_experimental.apps import CrudViewsExperimentalConfig
 from tests.lib.helper.icons import HOST_ICONS, HOST_LIBRARY
 
 EXPECTED_KEYS = {
@@ -166,7 +166,7 @@ EXPERIMENTAL_KEYS = {
 
 def test_experimental_defaults_are_a_separate_finite_inventory():
     assert len(EXPERIMENTAL_KEYS) == 18
-    assert set(CrudViewsConfig.crud_views_button_class_defaults) == EXPERIMENTAL_KEYS
+    assert set(CrudViewsExperimentalConfig.crud_views_button_class_defaults) == EXPERIMENTAL_KEYS
     assert EXPECTED_KEYS.isdisjoint(EXPERIMENTAL_KEYS)
     assert set(DEFAULT_BUTTON_CLASSES) == EXPECTED_KEYS
 
@@ -364,7 +364,7 @@ def test_workflow_app_defaults_lifecycle(monkeypatch):
 
     core = dict(DEFAULT_BUTTON_CLASSES)
     workflow = dict(CrudViewsWorkflowConfig.crud_views_button_class_defaults)
-    experimental = dict(CrudViewsConfig.crud_views_button_class_defaults)
+    experimental = dict(CrudViewsExperimentalConfig.crud_views_button_class_defaults)
     installed_core = core | experimental
     assert len(core) == 142
     assert len(workflow) == 18
@@ -379,7 +379,7 @@ def test_workflow_app_defaults_lifecycle(monkeypatch):
     assert len(get_button_classes()) == 178
     register_button_classes({"workflow:badge-purple": "theme-purple"})
     seen = []
-    original_ready = CrudViewsConfig.ready
+    original_ready = CrudViewsExperimentalConfig.ready
 
     def ready(config):
         # Population runs this before override_settings emits setting_changed.
@@ -387,7 +387,7 @@ def test_workflow_app_defaults_lifecycle(monkeypatch):
         assert "workflow:badge-info" not in get_button_classes()
         original_ready(config)
 
-    monkeypatch.setattr(CrudViewsConfig, "ready", ready)
+    monkeypatch.setattr(CrudViewsExperimentalConfig, "ready", ready)
     installed = [app for app in settings.INSTALLED_APPS if not app.startswith("crud_views_workflow")]
     with override_settings(CRUD_VIEWS_BUTTON_CLASSES={"workflow:badge-light": "project-light"}):
         for _ in range(2):
@@ -416,7 +416,7 @@ def test_workflow_app_defaults_lifecycle(monkeypatch):
         assert bc._heading_class("group", "icon-inline") == "me-2"
     assert core == DEFAULT_BUTTON_CLASSES
     assert CrudViewsWorkflowConfig.crud_views_button_class_defaults == workflow
-    assert CrudViewsConfig.crud_views_button_class_defaults == experimental
+    assert CrudViewsExperimentalConfig.crud_views_button_class_defaults == experimental
 
 
 @pytest.mark.parametrize("source", ["theme", "settings"])
@@ -451,7 +451,10 @@ def test_workflow_transition_key_checks(source, slot):
         ([{"form:submit": "collision"}], "provider0", "form:submit"),
         ([{"custom:slot": "first"}, {"custom:slot": "second"}], "provider1", "custom:slot"),
         (
-            [CrudViewsConfig.crud_views_button_class_defaults, {"experimental-navigation-tree:toggle": "collision"}],
+            [
+                CrudViewsExperimentalConfig.crud_views_button_class_defaults,
+                {"experimental-navigation-tree:toggle": "collision"},
+            ],
             "provider1",
             "experimental-navigation-tree:toggle",
         ),
@@ -522,18 +525,20 @@ if not WORKFLOW_FIRST:
     providers.reverse()
 settings.configure(
     SECRET_KEY="probe",
-    INSTALLED_APPS=["django.contrib.auth", "django.contrib.contenttypes", "crud_views", *providers],
+    INSTALLED_APPS=[
+        "django.contrib.auth", "django.contrib.contenttypes", "crud_views", "crud_views_experimental", *providers
+    ],
     CRUD_VIEWS_BUTTON_CLASSES={"workflow:badge-light": "project-light"},
 )
 from crud_views.lib import button_classes as bc
 assert len(bc.DEFAULT_BUTTON_CLASSES) == 142
 assert bc.get_button_classes() == {**bc.DEFAULT_BUTTON_CLASSES, "workflow:badge-light": "project-light"}
 django.setup()
-from crud_views.apps import CrudViewsConfig
+from crud_views_experimental.apps import CrudViewsExperimentalConfig
 from crud_views_workflow.apps import CrudViewsWorkflowConfig
-assert len(CrudViewsConfig.crud_views_button_class_defaults) == 18
+assert len(CrudViewsExperimentalConfig.crud_views_button_class_defaults) == 18
 assert len(CrudViewsWorkflowConfig.crud_views_button_class_defaults) == 18
-defaults = bc.DEFAULT_BUTTON_CLASSES | CrudViewsConfig.crud_views_button_class_defaults
+defaults = bc.DEFAULT_BUTTON_CLASSES | CrudViewsExperimentalConfig.crud_views_button_class_defaults
 if WORKFLOW_INSTALLED:
     defaults |= CrudViewsWorkflowConfig.crud_views_button_class_defaults
 assert bc._get_default_button_classes() == defaults

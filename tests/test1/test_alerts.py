@@ -2,6 +2,7 @@
 
 import os
 import re
+import shutil
 from pathlib import Path
 
 import pytest
@@ -21,13 +22,14 @@ ROOT = Path(__file__).resolve().parents[2]
 ALERT_GOLDEN_DIR = Path(__file__).parent / "golden" / "alerts"
 THEME_MD = ROOT / "docs" / "reference" / "theme.md"
 CORE_TEMPLATES = ROOT / "src" / "crud_views" / "templates"
+EXPERIMENTAL_TEMPLATES = ROOT / "src" / "crud_views_experimental" / "templates"
 TEMPLATE_FENCE = re.compile(r"^```(?:django|html)\n(.*?)^```", re.MULTILINE | re.DOTALL)
 BOOTSTRAP_DATA_ALLOWED = frozenset(
     {
         "crud_views/tags/actions_menu.html",
         "crud_views/tags/actions_menu_toggle.html",
         "crud_views/snippets/language_selector.html",
-        "crud_views/experimental/navigation/navbar.html",
+        "crud_views_experimental/navigation/navbar.html",
     }
 )
 
@@ -387,9 +389,10 @@ def _assert_core_bootstrap_data_attributes(root: Path) -> None:
     assert not forbidden, f"Bootstrap data attributes outside the dropdown templates: {forbidden}"
 
 
-def test_stock_bootstrap_data_attributes_are_dropdown_only():
+@pytest.mark.parametrize("root", [CORE_TEMPLATES, EXPERIMENTAL_TEMPLATES])
+def test_stock_bootstrap_data_attributes_are_dropdown_only(root):
     """ALRT-04: only the named dropdown templates, including the experimental navbar, use native data attributes."""
-    _assert_core_bootstrap_data_attributes(CORE_TEMPLATES)
+    _assert_core_bootstrap_data_attributes(root)
 
 
 @pytest.mark.parametrize("prefix", ["bs", "{% cv_data_prefix %}"])
@@ -412,14 +415,14 @@ def test_core_bootstrap_data_attribute_guard_rejects_forbidden_path(tmp_path, pr
 @pytest.mark.parametrize(
     "forbidden",
     [
-        "crud_views/experimental/navigation/tree.html",
-        "crud_views/experimental/navigation/children.html",
-        "crud_views/experimental/navigation/other.html",
+        "crud_views_experimental/navigation/tree.html",
+        "crud_views_experimental/navigation/children.html",
+        "crud_views_experimental/navigation/other.html",
         "other/experimental/navigation/navbar.html",
     ],
 )
 def test_experimental_dropdown_allowance_is_an_exact_path(tmp_path, prefix, forbidden):
-    navbar = tmp_path / "crud_views/experimental/navigation/navbar.html"
+    navbar = tmp_path / "crud_views_experimental/navigation/navbar.html"
     navbar.parent.mkdir(parents=True)
     navbar.write_text(f'<button data-{prefix}-toggle="dropdown"></button>')
     _assert_core_bootstrap_data_attributes(tmp_path)
@@ -429,3 +432,18 @@ def test_experimental_dropdown_allowance_is_an_exact_path(tmp_path, prefix, forb
     other.write_text(f'<button data-{prefix}-toggle="collapse"></button>')
     with pytest.raises(AssertionError, match=re.escape(forbidden)):
         _assert_core_bootstrap_data_attributes(tmp_path)
+
+
+@pytest.mark.parametrize("prefix", ["bs", "{% cv_data_prefix %}"])
+@pytest.mark.parametrize("name", ["tree.html", "children.html", "other.html"])
+def test_shipped_experimental_templates_reject_native_attribute_mutations(tmp_path, prefix, name):
+    root = tmp_path / "templates"
+    shutil.copytree(EXPERIMENTAL_TEMPLATES, root)
+    _assert_core_bootstrap_data_attributes(root)
+    navbar = root / "crud_views_experimental/navigation/navbar.html"
+    assert "data-{% cv_data_prefix %}-toggle" in navbar.read_text()
+    target = root / "crud_views_experimental/navigation" / name
+    original = target.read_text() if target.exists() else ""
+    target.write_text(original + f'<button data-{prefix}-toggle="collapse"></button>')
+    with pytest.raises(AssertionError, match=re.escape(target.relative_to(root).as_posix())):
+        _assert_core_bootstrap_data_attributes(root)

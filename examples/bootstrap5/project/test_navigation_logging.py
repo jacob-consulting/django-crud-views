@@ -10,7 +10,7 @@ from django.conf import settings as django_settings
 from django.contrib.auth.models import AnonymousUser
 from django.test import RequestFactory
 
-from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode
+from crud_views_experimental.navigation import Navigation, NavigationContext, NavNode
 
 LOGGER = "crud_views.experimental.navigation"
 NAME = "example-counts\nsecond-line"

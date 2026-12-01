@@ -14,14 +14,14 @@ from django.http import HttpResponse
 from django.template import Context, Template
 from django.test import override_settings
 
-from crud_views.experimental import navigation as api
+from crud_views_experimental import navigation as api
 
 
 def test_registry_named_override_and_restore():
     assert callable(getattr(api, "register_navigation", None)), "Named declarations need a registration API"
     first = api.Navigation(items=())
     second = api.Navigation(items=())
-    from crud_views.experimental.navigation import _integration
+    from crud_views_experimental.navigation import _integration
 
     snapshot = dict(_integration._REGISTRY)
     try:
@@ -40,7 +40,7 @@ def test_registry_named_override_and_restore():
 
 @pytest.fixture
 def registry(monkeypatch):
-    from crud_views.experimental.navigation import _integration
+    from crud_views_experimental.navigation import _integration
 
     monkeypatch.setattr(_integration, "_REGISTRY", {})
     with override_settings(CRUD_VIEWS_NAVS={}):
@@ -187,7 +187,7 @@ def test_registry_fresh_process_settings_startup(tmp_path):
         assert Path(crud_views.__file__).resolve() == Path({str(source / "crud_views/__init__.py")!r})
         from django.conf import settings
         from django.utils.functional import lazy
-        from crud_views.experimental.navigation import (
+        from crud_views_experimental.navigation import (
             NavNode, Navigation, NavigationContext, ResolvedNavigation, ResolvedNode,
             register_navigation, get_navigation, resolve_navigation, CrudViewNavigationMixin,
         )
@@ -199,7 +199,7 @@ def test_registry_fresh_process_settings_startup(tmp_path):
         register_navigation('early', nav)
         assert not settings.configured
         for name in ('_resolver', '_routes', '_identity', '_render', '_diagnostics'):
-            assert 'crud_views.experimental.navigation.' + name not in sys.modules
+            assert 'crud_views_experimental.navigation.' + name not in sys.modules
         for name in ('settings', 'ancestors', 'viewset'):
             assert 'crud_views.lib.' + name not in sys.modules
         print('IMPORT-STAGE-OK')
@@ -209,7 +209,7 @@ def test_registry_fresh_process_settings_startup(tmp_path):
     )
     (tmp_path / "nav_settings.py").write_text(
         textwrap.dedent("""
-        from crud_views.experimental.navigation import Navigation, NavNode
+        from crud_views_experimental.navigation import Navigation, NavNode
         calls = []
         def hook(context, node):
             calls.append('hook')
@@ -223,7 +223,7 @@ def test_registry_fresh_process_settings_startup(tmp_path):
             'unused': 'nav_unused.declaration',
         }
         SECRET_KEY = 'isolated-navigation-startup'
-        INSTALLED_APPS = ['django.contrib.contenttypes', 'django.contrib.auth', 'crud_views']
+        INSTALLED_APPS = ['django.contrib.contenttypes', 'django.contrib.auth', 'crud_views', 'crud_views_experimental']
         ROOT_URLCONF = 'nav_urls'
         TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'APP_DIRS': True}]
         CRUD_VIEWS_MANAGE_GROUP = 'NAV-FINAL-SETTING-SENTINEL'
@@ -233,7 +233,7 @@ def test_registry_fresh_process_settings_startup(tmp_path):
     (tmp_path / "nav_requested.py").write_text(
         textwrap.dedent("""
         from django.contrib.auth.models import User
-        from crud_views.experimental.navigation import Navigation, NavNode
+        from crud_views_experimental.navigation import Navigation, NavNode
         from nav_settings import calls
         def provider(context):
             calls.append('requested-provider')
@@ -263,7 +263,7 @@ def test_registry_fresh_process_settings_startup(tmp_path):
         def forbidden(*args, **kwargs):
             raise AssertionError('ordinary navigation called CRUD checker')
         link_access.check_link_access = forbidden
-        from crud_views.experimental.navigation import NavigationContext, get_navigation, resolve_navigation
+        from crud_views_experimental.navigation import NavigationContext, get_navigation, resolve_navigation
         request = RequestFactory().get('/')
         request.user = AnonymousUser()
         context = NavigationContext(request=request)
@@ -352,14 +352,14 @@ def test_owner_attachment_real_descendants_reuse_loaded_identity(registry, clien
             ]
 
         direct = api.Navigation(
-            viewset=owner.name, items=provider, template="crud_views/experimental/navigation/tree.html"
+            viewset=owner.name, items=provider, template="crud_views_experimental/navigation/tree.html"
         )
         api.register_navigation("shared-owner", direct)
         api.register_navigation(
             "main",
             api.Navigation(
                 items=[api.NavNode(id="help", label="Help", url="/help/")],
-                template="crud_views/experimental/navigation/tree.html",
+                template="crud_views_experimental/navigation/tree.html",
             ),
         )
 
@@ -510,7 +510,7 @@ def test_template_explicit_root_global_lookup_and_saved_result_reuse(registry):
         return [api.NavNode(id="root", label=context.root, url="/root/")]
 
     api.register_navigation(
-        "off-page", api.Navigation(items=provider, template="crud_views/experimental/navigation/tree.html")
+        "off-page", api.Navigation(items=provider, template="crud_views_experimental/navigation/tree.html")
     )
     request = SimpleNamespace(user=Mock(), path_info="/")
     context = Context({"request": request, "root": "Explicit caption", "off_page": None})

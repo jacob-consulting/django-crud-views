@@ -10,14 +10,14 @@ from django.test import override_settings
 from django.urls import clear_url_caches
 from django.utils.functional import lazy
 
-from crud_views.experimental import navigation as api
-from crud_views.experimental.navigation import _integration
 from crud_views.lib.views import DetailView, ListView
 from crud_views.lib.viewset import ViewSet
+from crud_views_experimental import navigation as api
+from crud_views_experimental.navigation import _integration
 from tests.test1.app.models import Publisher
 from tests.test1.test_ancestor_authorization import isolated_routes
 
-TREE = "crud_views/experimental/navigation/tree.html"
+TREE = "crud_views_experimental/navigation/tree.html"
 
 
 @pytest.fixture(autouse=True)

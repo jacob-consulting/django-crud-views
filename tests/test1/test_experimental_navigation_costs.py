@@ -11,7 +11,7 @@ from django.test import override_settings
 from django.test.utils import CaptureQueriesContext
 from lxml import html
 
-from crud_views.experimental.navigation import Navigation, NavNode
+from crud_views_experimental.navigation import Navigation, NavNode
 from tests.test1.app.models import Publisher
 from tests.test1.test_experimental_navigation_access import context
 from tests.test1.test_experimental_navigation_rendering import render_tag, templates
@@ -79,7 +79,7 @@ def test_diagnostics_defaults_and_explicit_modes(debug, mode, settings, caplog):
 def test_disabled_diagnostics_never_installs_or_constructs_collector(monkeypatch, settings):
     # Import the lazy consumers before patching, so neither captures a temporary
     # collector spy in its module globals and leaks it to subsequent tests.
-    from crud_views.experimental.navigation import _diagnostics, _render, _resolver
+    from crud_views_experimental.navigation import _diagnostics, _render, _resolver
 
     def forbidden(*args, **kwargs):
         pytest.fail("disabled diagnostics constructed a collector")
@@ -401,7 +401,7 @@ def test_diagnostics_multiple_names_and_unmeasured_original_build(settings, capl
 
 @pytest.mark.parametrize("mode", [True, False, 0, "", "LOG", " log ", [], {}])
 def test_diagnostics_mode_check_is_metadata_only(mode, settings, monkeypatch):
-    from crud_views.experimental.navigation import _integration
+    from crud_views_experimental.navigation import _integration
 
     def forbidden(ctx):
         pytest.fail("system check ran a provider")
@@ -418,7 +418,7 @@ def test_diagnostics_mode_check_is_metadata_only(mode, settings, monkeypatch):
 
 @pytest.mark.parametrize("mode", [None, "off", "log", "comment", "both"])
 def test_diagnostics_mode_check_accepts_supported_settings(mode, settings, monkeypatch):
-    from crud_views.experimental.navigation import _integration
+    from crud_views_experimental.navigation import _integration
 
     monkeypatch.setattr(_integration, "_REGISTRY", {})
     settings.CRUD_VIEWS_NAVS = {}

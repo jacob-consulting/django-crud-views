@@ -12,13 +12,13 @@ from django.test import RequestFactory, override_settings
 from django.utils.safestring import mark_safe
 from lxml import html
 
-from crud_views.apps import CrudViewsConfig
 from crud_views.checks import check_button_classes
-from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode
 from crud_views.lib import button_classes as bc
+from crud_views_experimental.apps import CrudViewsExperimentalConfig
+from crud_views_experimental.navigation import Navigation, NavigationContext, NavNode
 from tests.test1.test_experimental_navigation_identity import node_for, view_context, world  # noqa: F401
 
-BASE = "crud_views/experimental/navigation/"
+BASE = "crud_views_experimental/navigation/"
 TOP = BASE + "navbar.html"
 TREE = BASE + "tree.html"
 CONTENT = BASE + "node_content.html"
@@ -237,7 +237,7 @@ def test_tree_complete_initial_dom_and_hidden_disclosure():
 
 
 def test_tree_aria_disclosure_names_preserve_translation_long_labels_and_instance_scope(monkeypatch):
-    from crud_views.experimental.navigation import _render
+    from crud_views_experimental.navigation import _render
 
     translated = {"Expand %(label)s": "Öffnen: %(label)s", "Collapse %(label)s": "Schließen: %(label)s"}
     monkeypatch.setattr(_render, "gettext", lambda text: translated.get(text, text))
@@ -271,10 +271,10 @@ def test_tree_keeps_assets_explicitly_opt_in(asset_registry):
     before = assets.render(Context({}))
     rendered = render_tag(resolve(deep_items(), template=TREE))
     assert assets.render(Context({})) == before
-    assert "experimental/navigation" not in before
+    assert "crud_views_experimental/navigation" not in before
     assert not document(rendered).xpath(".//script | .//style | .//link")
     for name in ("tree.js", "navigation.css"):
-        assert finders.find(f"crud_views/experimental/navigation/{name}")
+        assert finders.find(f"crud_views_experimental/navigation/{name}")
 
 
 def test_tree_initial_root_and_current_path_markers():
@@ -488,7 +488,7 @@ class TestExperimentalNavigationClasses:
         bc.reset_button_classes_cache()
 
     def test_exact_finite_installed_app_defaults(self):
-        defaults = getattr(CrudViewsConfig, "crud_views_button_class_defaults", {})
+        defaults = getattr(CrudViewsExperimentalConfig, "crud_views_button_class_defaults", {})
         assert set(defaults) == set(CLASS_KEYS)
         assert len(CLASS_KEYS) == 18
         assert not any(key.startswith("experimental-navigation-") for key in bc.DEFAULT_BUTTON_CLASSES)

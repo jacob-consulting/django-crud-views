@@ -23,9 +23,9 @@ from tests.test1.test_ancestor_authorization import _user, isolated_routes
 def navigation_api():
     """Report the new public API as an assertion until the package exists."""
     try:
-        api = importlib.import_module("crud_views.experimental.navigation")
+        api = importlib.import_module("crud_views_experimental.navigation")
     except ModuleNotFoundError as exc:
-        if exc.name not in {"crud_views.experimental", "crud_views.experimental.navigation"}:
+        if exc.name not in {"crud_views_experimental", "crud_views_experimental.navigation"}:
             raise
         api = None
     assert api is not None, "The experimental shared navigation resolver must be available"
@@ -49,7 +49,7 @@ def test_registered_destination_tracer(client, monkeypatch):
             provider_calls.append(context)
             return [api.NavNode(id="publisher", viewset=vs, key="detail", obj=context.view.object)]
 
-        navigation = api.Navigation(items=provider, template="crud_views/experimental/navigation/tree.html")
+        navigation = api.Navigation(items=provider, template="crud_views_experimental/navigation/tree.html")
 
         class Host(DetailView):
             cv_viewset = vs
@@ -143,7 +143,7 @@ def test_provider_tree_metadata_snapshot_and_fresh_resolution():
         yield api.NavNode(id="last", label="Last", url="/last/")
         calls.append("provider exhausted")
 
-    navigation = api.Navigation(items=provider, template="crud_views/experimental/navigation/tree.html")
+    navigation = api.Navigation(items=provider, template="crud_views_experimental/navigation/tree.html")
     result = navigation.resolve(context_for_tree())
     assert [node.id for node in result.nodes] == ["root", "last"]
     root = result.nodes[0]

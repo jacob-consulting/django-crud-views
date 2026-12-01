@@ -22,11 +22,11 @@ from django.utils.safestring import mark_safe
 from lxml import html
 from project.seeding import grant_model_perms
 
-from crud_views.experimental.navigation import NavigationContext
 from crud_views.lib import check as check_module
 from crud_views.lib import link_access
 from crud_views.lib.views import DetailViewPermissionRequired, UpdateViewPermissionRequired
 from crud_views.lib.viewset import _REGISTRY, _REGISTRY_LOCK, ParentViewSet, ViewSet
+from crud_views_experimental.navigation import NavigationContext
 
 pytestmark = pytest.mark.django_db
 
@@ -270,13 +270,13 @@ def test_render_tree_placement_controls_and_bare_update_link(client):
     assert "3 of 4 answered" in tree.text_content()
     assert "Completed" in tree.text_content() and "In progress" in tree.text_content()
     styles = document.xpath('//link[@rel="stylesheet"]/@href')
-    assert "/static/crud_views/experimental/navigation/navigation.css" in styles
+    assert "/static/crud_views_experimental/navigation/navigation.css" in styles
     assert "/static/navigation_demo/navigation.css" in styles
     scripts = document.xpath("//script[@src]/@src")
     assert scripts.index("/static/crud_views/js/viewset.js") < scripts.index(
-        "/static/crud_views/experimental/navigation/tree.js"
+        "/static/crud_views_experimental/navigation/tree.js"
     )
-    assert document.xpath('//script[@src="/static/crud_views/experimental/navigation/tree.js"][@defer]')
+    assert document.xpath('//script[@src="/static/crud_views_experimental/navigation/tree.js"][@defer]')
     _, question, kwargs = page_target(views, data, "question")
     link = tree.xpath(f'.//li[@data-cv-experimental-node="question-answer:{question.pk}"]/a/@href')
     assert link == [reverse("question_answer-update", kwargs=kwargs)]
@@ -392,7 +392,7 @@ def test_render_empty_result_and_no_matching_entity(client, monkeypatch):
     response = client.get(url)
     assert response.status_code == 200
     assert not html.fromstring(response.content).xpath('//*[@data-cv-experimental-navigation="tree"]')
-    from crud_views.experimental.navigation import NavNode
+    from crud_views_experimental.navigation import NavNode
 
     monkeypatch.setattr(
         views.QuestionnaireNavigationMixin,
@@ -531,9 +531,9 @@ def test_export_reuse_same_result_on_real_page(client, monkeypatch, readonly):
     for template in ("tree", "navbar"):
         if template == "navbar":
             with pytest.warns(RuntimeWarning, match="exceeds one dropdown level"):
-                result.render(template=f"crud_views/experimental/navigation/{template}.html")
+                result.render(template=f"crud_views_experimental/navigation/{template}.html")
         else:
-            result.render(template=f"crud_views/experimental/navigation/{template}.html")
+            result.render(template=f"crud_views_experimental/navigation/{template}.html")
         assert result.to_data() == payload
     assert provider.call_count == 1 and hook.call_count == (3 if readonly else 4)
 
@@ -636,7 +636,7 @@ def test_export_source_selection_is_explicit_and_app_relative():
 def test_navigation_main_and_questionnaire_resolve_independently_on_real_descendant(client, monkeypatch):
     from project.navigation import main_navigation
 
-    from crud_views.experimental.navigation import Navigation, resolve_navigation
+    from crud_views_experimental.navigation import Navigation, resolve_navigation
 
     views = page_views()
     models, navigation = demo_modules()
@@ -679,10 +679,10 @@ def test_navigation_main_and_questionnaire_resolve_independently_on_real_descend
         assert main_provider.call_count == tree_provider.call_count == 1
         unused.assert_not_called()
         assert payload[0]["id"] == f"questionnaire-answer:{data.root.pk}"
-        assert document.xpath('//link[@href="/static/crud_views/experimental/navigation/navigation.css"]/@href') == [
-            "/static/crud_views/experimental/navigation/navigation.css"
+        assert document.xpath('//link[@href="/static/crud_views_experimental/navigation/navigation.css"]/@href') == [
+            "/static/crud_views_experimental/navigation/navigation.css"
         ]
-        assert len(document.xpath('//script[@src="/static/crud_views/experimental/navigation/tree.js"]')) == 1
+        assert len(document.xpath('//script[@src="/static/crud_views_experimental/navigation/tree.js"]')) == 1
         assert len(document.xpath('//script[@src="/static/navigation_demo/export.js"]')) == 1
         view = response.context["view"]
         resolve_navigation("main", NavigationContext(request=view.request, view=view))
@@ -890,7 +890,7 @@ def test_provider_prepared_answers_resolve_real_destinations(rf):
                 targets.question.get_router_name("detail" if answer.is_answered else "update"),
                 kwargs={"questionnaire_answer_pk": data.root.pk, "page_answer_pk": data.first.pk, "pk": answer.pk},
             )
-        assert result.template == "crud_views/experimental/navigation/tree.html"
+        assert result.template == "crud_views_experimental/navigation/tree.html"
         assert result.node_content_template == "navigation_demo/node_content.html"
         assert navigation.questionnaire_navigation.viewset == "questionnaire_answer"
 

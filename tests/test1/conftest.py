@@ -71,6 +71,7 @@ def pytest_configure():
             "crud_views_object_detail",
             "tests.test1.od_app",
             "crud_views.apps.CrudViewsConfig",
+            "crud_views_experimental.apps.CrudViewsExperimentalConfig",
             "django_fsm",
             "crud_views_workflow.apps.CrudViewsWorkflowConfig",
             "crud_views_polymorphic.apps.CrudViewsPolymorphicConfig",

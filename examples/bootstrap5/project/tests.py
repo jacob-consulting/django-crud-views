@@ -680,7 +680,7 @@ class NavigationCatalogueTest(TestCase):
         from django.test import RequestFactory
         from django.urls import resolve
 
-        from crud_views.experimental.navigation import NavigationContext
+        from crud_views_experimental.navigation import NavigationContext
 
         request = RequestFactory().get(reverse(name, kwargs=kwargs))
         request.user = actor
@@ -848,8 +848,8 @@ class NavigationShellTest(TestCase):
         self.assertTrue(shell.xpath('.//form[@action=$url][@method="post"]', url=reverse("set_language")))
         self.assertFalse(shell.xpath(".//form[@action=$url]", url=reverse("logout")))
         self.assertEqual(
-            document.xpath('//link[@href="/static/crud_views/experimental/navigation/navigation.css"]/@href'),
-            ["/static/crud_views/experimental/navigation/navigation.css"],
+            document.xpath('//link[@href="/static/crud_views_experimental/navigation/navigation.css"]/@href'),
+            ["/static/crud_views_experimental/navigation/navigation.css"],
         )
         self.assertFalse(document.xpath('//script[contains(@src,"experimental/navigation/tree.js")]'))
         self.assertTrue(document.xpath('//script[contains(@src,"bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js")]'))

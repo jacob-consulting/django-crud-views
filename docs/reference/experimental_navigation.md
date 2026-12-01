@@ -437,7 +437,14 @@ to detail, unanswered questions to update. Empty pages/owners are incomplete by 
 `answered`, `total`, `completed` and root `page_count` describe selected source rows before access filtering;
 `page_count` distinguishes truly absent pages from pages whose destinations were denied without another query.
 
-The scoped tree appears after breadcrumbs and before normal page content. The global named `main` menu uses
+The questionnaire-only template places a shared root-instance header above a left tree and the ordinary
+Bootstrap content card on the right. It reuses `CrudViewNavBarMixin` for the root identity and permission-aware
+View/Edit/Review links, so the owner stays the same on page/question routes. Progress uses the already-resolved
+tree metadata. On narrow screens a Bootstrap toggle reveals the navigation; without JavaScript it stays
+expanded. Small unboxed chevrons retain 40px targets and visible keyboard focus. These layout and color rules
+belong to the example stylesheet; the shared CRUD shell and stock library renderer stay unchanged.
+
+The global named `main` menu uses
 the existing feature catalogue, preserving grouped destinations and the ordinary navbar shell, language and
 CSRF-protected authentication controls. One saved questionnaire result supplies HTML and passive `json_script`
 data; the optional export panel reads text without fetch or `innerHTML`. Other CRUD actions remain on the page.

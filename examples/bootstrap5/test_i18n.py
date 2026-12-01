@@ -369,6 +369,8 @@ NAVIGATION_MESSAGES = {
     "Page answer": ("Seitenantwort", ["navigation_demo/views.py"]),
     "Question answer": ("Fragenantwort", ["navigation_demo/views.py"]),
     "Review": ("Prüfen", ["navigation_demo/views.py"]),
+    "View": ("Ansehen", ["navigation_demo/views.py"]),
+    "Questionnaire navigation": ("Fragebogennavigation", ["navigation_demo/templates/navigation_demo/crud_base.html"]),
     "Completed": ("Abgeschlossen", ["navigation_demo/templates/navigation_demo/node_content.html"]),
     "In progress": ("In Bearbeitung", ["navigation_demo/templates/navigation_demo/node_content.html"]),
     "%(answered)s of %(total)s answered": (
@@ -468,6 +470,13 @@ def test_navigation_demo_pages_render_german(client, django_user_model, kind, ke
     document = html.fromstring(response.content)
     (main,) = document.xpath('//nav[@data-cv-experimental-navigation="top"]')
     (tree,) = document.xpath('//nav[@data-cv-experimental-navigation="tree"]')
+    (owner_header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+    assert owner.title in owner_header.text_content()
+    assert "Fragebogenantwort" in owner_header.text_content()
+    assert "1 von 2 beantwortet" in owner_header.text_content()
+    assert owner_header.xpath(".//nav//a/text()") == ["Ansehen", "Bearbeiten", "Prüfen"]
+    assert not owner_header.xpath(".//b | .//*[@title='unsafe']")
+    assert "Fragebogennavigation" in document.xpath("//button[@data-navigation-demo-toggle]")[0].text_content()
     assert main.get("aria-label") == "Hauptnavigation"
     assert tree.get("aria-label") == f"Navigation für {owner.title}"
     assert "Aktueller Bereich" in main.text_content()

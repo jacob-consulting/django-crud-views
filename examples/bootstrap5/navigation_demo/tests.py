@@ -100,6 +100,13 @@ def test_actions_exact_routes_and_owner_context(client, kind, key):
     assert type(view) is viewset.get_view_class(key)
     assert view.cv_key == key
     assert response.context["object"] == obj
+    document = html.fromstring(response.content)
+    (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+    assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+    assert header.xpath(".//nav//a/@href") == [
+        reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
+        for action in ("detail", "update", "review")
+    ]
     result = view.cv_resolve_navigation("questionnaire")
     selected = [node for node in walk_nodes(result.nodes) if node.active]
     assert [node.id for node in selected] == [f"{viewset.name.replace('_', '-')}:{obj.pk}"]
@@ -253,7 +260,11 @@ def test_render_tree_placement_controls_and_bare_update_link(client):
     scoped = document.xpath('//nav[@data-cv-experimental-navigation="tree"]')[0]
     breadcrumb = document.xpath('//nav[@aria-label="breadcrumb"]')[0]
     shell = document.xpath('//main/div[@class="navigation-demo"]')[0]
-    card = shell.xpath('./div[contains(concat(" ",normalize-space(@class)," ")," card ")]')[0]
+    header = shell.xpath('./header[@class="navigation-demo-owner"]')[0]
+    split = shell.xpath('./div[@class="navigation-demo-split"]')[0]
+    card = split.xpath('./div[contains(concat(" ",normalize-space(@class)," ")," card ")]')[0]
+    assert scoped in split.xpath("./aside//nav")
+    assert ordered.index(breadcrumb) < ordered.index(header) < ordered.index(split)
     assert ordered.index(breadcrumb) < ordered.index(scoped) < ordered.index(card)
     assert card.xpath('.//a[contains(@href,"/update/")]')
     assert "3 of 4 answered" in tree.text_content()
@@ -276,6 +287,21 @@ def test_render_tree_placement_controls_and_bare_update_link(client):
     assert_owner_context(form, data)
     assert cancel_href(form) == reverse("question_answer-detail", kwargs=kwargs)
     assert tree_element(form).xpath('.//a[@aria-current="page"]/@href') == link
+
+
+def test_shared_owner_header_omits_denied_edit_on_descendant(client):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",)))
+    _, _, kwargs = page_target(views, data, "question")
+    response = client.get(reverse("question_answer-detail", kwargs=kwargs))
+    assert response.status_code == 200
+    (header,) = html.fromstring(response.content).xpath('//header[@class="navigation-demo-owner"]')
+    assert data.root.title in header.text_content()
+    assert header.xpath(".//nav//a/@href") == [
+        reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk}) for key in ("detail", "review")
+    ]
 
 
 @pytest.mark.parametrize("count", [0, 1, 3])

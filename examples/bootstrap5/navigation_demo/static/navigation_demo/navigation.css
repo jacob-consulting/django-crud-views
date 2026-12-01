@@ -23,8 +23,109 @@
 
 .navigation-demo .navigation-demo-metadata {
     color: var(--bs-secondary-color);
+    display: block;
+}
+
+.navigation-demo .navigation-demo-caption {
+    display: block;
 }
 
 .navigation-demo [aria-current] > .navigation-demo-metadata {
     color: inherit;
+}
+
+/* A shared owner navbar spans the left tree and ordinary Bootstrap content card.
+   Keep this example's layout independent of the shared CRUD template. */
+.navigation-demo-owner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-block: .5rem 1.5rem;
+    margin-block-end: 1.5rem;
+    border-block-end: 1px solid var(--bs-border-color);
+}
+
+.navigation-demo-owner > *,
+.navigation-demo-split > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.navigation-demo-owner .cv-navbar-identity {
+    font-size: 1.75rem;
+}
+
+.navigation-demo-split {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.navigation-demo-mobile-toggle:not([hidden]) {
+    display: block;
+    margin-block-end: 1rem;
+}
+
+.navigation-demo [data-cv-experimental-navigation="tree"] li {
+    column-gap: 0;
+}
+
+.navigation-demo [data-cv-experimental-navigation="tree"] li > :is(a, span) {
+    padding: .5rem;
+    font-size: .875rem;
+}
+
+.navigation-demo [data-cv-experimental-navigation="tree"] [aria-current] {
+    color: #084298 !important;
+    background-color: #e7f1ff !important;
+    box-shadow: inset 3px 0 #0d6efd;
+}
+
+/* Retain the stock 40px hit area and focus ring; only the glyph is small. */
+.navigation-demo [data-cv-experimental-toggle] {
+    border: 0;
+    background: transparent;
+    color: var(--bs-body-color);
+    box-shadow: none;
+}
+
+.navigation-demo [data-cv-experimental-toggle]:hover {
+    background: var(--bs-tertiary-bg);
+}
+
+.navigation-demo [data-cv-experimental-toggle] > span {
+    font-size: 0;
+    width: .75rem;
+    height: .75rem;
+}
+
+.navigation-demo [data-cv-experimental-toggle] > span::before {
+    content: "";
+    display: block;
+    width: .375rem;
+    height: .375rem;
+    margin: .1875rem;
+    border-block-start: 1.5px solid currentColor;
+    border-inline-end: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+
+@media (min-width: 992px) {
+    .navigation-demo-split {
+        grid-template-columns: 17.5rem minmax(0, 1fr);
+    }
+
+    .navigation-demo-sidebar,
+    .navigation-demo-sidebar.collapse {
+        display: block;
+        height: auto !important;
+        padding-inline-end: 1rem;
+        border-inline-end: 1px solid var(--bs-border-color);
+    }
+
+    .navigation-demo-mobile-toggle:not([hidden]) {
+        display: none;
+    }
 }

@@ -7,6 +7,7 @@ from project.views import BreadcrumbMixin
 from crud_views.experimental.navigation import CrudViewNavigationMixin
 from crud_views.lib.crispy import CrispyViewMixin
 from crud_views.lib.link_access import LinkAccess, check_link_access
+from crud_views.lib.navbar import CrudViewNavBarMixin, NavBar, NavItem
 from crud_views.lib.views import ListViewPermissionRequired, UpdateViewPermissionRequired
 from crud_views.lib.viewset import AncestorPolicy, ParentViewSet, ViewSet
 from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired
@@ -42,8 +43,16 @@ cv_question_answer = ViewSet(
 )
 
 
-class QuestionnaireNavigationMixin(CrudViewNavigationMixin):
+class QuestionnaireNavigationMixin(CrudViewNavBarMixin, CrudViewNavigationMixin):
     cv_navigations = {"questionnaire": questionnaire_navigation}
+    cv_navbar = NavBar(
+        viewset="questionnaire_answer",
+        items=[
+            NavItem(key="detail", label=_("View"), icon=""),
+            NavItem(key="update", label=_("Edit"), icon=""),
+            NavItem(key="review", label=_("Review"), icon=""),
+        ],
+    )
     cv_extends_template = "navigation_demo/crud_base.html"
     example_source_files = EXAMPLE_SOURCE_FILES
 

@@ -3,6 +3,16 @@
     "use strict";
 
     function showExportCounts() {
+        // The entire pane is readable without JS/Bootstrap. Enhancement only
+        // collapses it on narrow screens; desktop CSS always exposes the tree.
+        const toggle = document.querySelector("[data-navigation-demo-toggle]");
+        if (toggle && window.bootstrap?.Collapse) {
+            const sidebar = document.getElementById(toggle.getAttribute("aria-controls"));
+            if (sidebar) {
+                sidebar.classList.add("collapse");
+                toggle.hidden = false;
+            }
+        }
         for (const explanation of document.querySelectorAll("[data-navigation-demo-export]")) {
             const source = document.getElementById(explanation.dataset.navigationDemoExport);
             const output = explanation.querySelector("[data-navigation-demo-count]");

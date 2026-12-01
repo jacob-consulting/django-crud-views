@@ -60,7 +60,7 @@ msgstr "Schritte"
 msgid "Details"
 msgstr "Details"
 
-#: action_menus/views.py:73 card_view/views.py:37
+#: action_menus/views.py:73 card_view/views.py:37 navigation_demo/views.py:52
 msgid "Edit"
 msgstr "Bearbeiten"
 
@@ -1532,6 +1532,7 @@ msgstr "Entwurf"
 
 #: workflow/models.py:11
 #: navigation_demo/templates/navigation_demo/node_content.html:2
+#: navigation_demo/templates/navigation_demo/crud_base.html:17
 msgid "Completed"
 msgstr "Abgeschlossen"
 
@@ -1784,43 +1785,47 @@ msgstr "Fragenantwort"
 msgid "question answers"
 msgstr "Fragenantworten"
 
-#: navigation_demo/views.py:74
+#: navigation_demo/views.py:83
+#: navigation_demo/templates/navigation_demo/crud_base.html:13
 msgid "Questionnaire answer"
 msgstr "Fragebogenantwort"
 
-#: navigation_demo/views.py:94
+#: navigation_demo/views.py:103
 msgid "Page answer"
 msgstr "Seitenantwort"
 
-#: navigation_demo/views.py:117
+#: navigation_demo/views.py:126
 msgid "Question answer"
 msgstr "Fragenantwort"
 
-#: navigation_demo/views.py:88 navigation_demo/views.py:89
-#: navigation_demo/views.py:110 navigation_demo/views.py:111
-#: navigation_demo/views.py:134 navigation_demo/views.py:135
+#: navigation_demo/views.py:53 navigation_demo/views.py:97
+#: navigation_demo/views.py:98 navigation_demo/views.py:119
+#: navigation_demo/views.py:120 navigation_demo/views.py:143
+#: navigation_demo/views.py:144
 msgid "Review"
 msgstr "Prüfen"
 
 #: navigation_demo/templates/navigation_demo/node_content.html:2
+#: navigation_demo/templates/navigation_demo/crud_base.html:17
 msgid "In progress"
 msgstr "In Bearbeitung"
 
 #: navigation_demo/templates/navigation_demo/node_content.html:3
+#: navigation_demo/templates/navigation_demo/crud_base.html:18
 #, python-format
 msgid "%(answered)s of %(total)s answered"
 msgstr "%(answered)s von %(total)s beantwortet"
 
-#: navigation_demo/templates/navigation_demo/crud_base.html:9
+#: navigation_demo/templates/navigation_demo/crud_base.html:57
 msgid "Exported navigation nodes:"
 msgstr "Exportierte Navigationseinträge:"
 
-#: navigation_demo/templates/navigation_demo/crud_base.html:12
+#: navigation_demo/templates/navigation_demo/crud_base.html:34
 msgid "This questionnaire has no pages yet."
 msgstr "Dieser Fragebogen hat noch keine Seiten."
 
-#: navigation_demo/templates/navigation_demo/crud_base.html:14
 #: navigation_demo/templates/navigation_demo/answer_list.html:2
+#: navigation_demo/templates/navigation_demo/crud_base.html:59
 msgid ""
 "Experimental navigation. APIs may change in minor releases; patch releases "
 "preserve compatibility."
@@ -1841,3 +1846,11 @@ msgstr ""
 #: navigation_demo/templates/navigation_demo/answer_list.html:14
 msgid "Examples home"
 msgstr "Startseite der Beispiele"
+
+#: navigation_demo/views.py:51
+msgid "View"
+msgstr "Ansehen"
+
+#: navigation_demo/templates/navigation_demo/crud_base.html:28
+msgid "Questionnaire navigation"
+msgstr "Fragebogennavigation"

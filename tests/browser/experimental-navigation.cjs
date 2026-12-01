@@ -175,7 +175,7 @@ async function metadataPresentation(page) {
         }));
     assert(rows.length, 'Metadata fixture must include visible supplied progress');
     for (const row of rows) {
-        assert.equal(row.color, row.current ? 'rgb(255, 255, 255)' : 'rgba(33, 37, 41, 0.75)',
+        assert.equal(row.color, row.current ? 'rgb(8, 66, 152)' : 'rgba(33, 37, 41, 0.75)',
             `Metadata must be neutral unless current: ${JSON.stringify(row)}`);
         assert(row.decorations.every(value => value === 'none'), `Metadata inherits underline: ${JSON.stringify(row)}`);
         if (row.section) assert.equal(row.captionDecoration, 'underline', 'Ancestor caption must keep its underline');
@@ -260,12 +260,46 @@ async function runCases(env, selection) {
             assert.equal(await page.locator(`${TOP} a[href="${ready.urls.entry}"]`).getAttribute('aria-current'), null);
             assert.match(await page.locator(`${TOP} a[href="${ready.urls.entry}"]`).textContent(), /Current section/);
             assert(await page.locator('h1').count());
+            assert.equal(await page.locator('.navigation-demo-owner .cv-navbar-identity').textContent(), data[0].label);
+            assert.deepEqual(await page.locator('.navigation-demo-owner nav a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
+                ['detail', 'update', 'review'].map(key => ready.urls.owner[key]));
+            const layout = await page.evaluate(() => {
+                const bounds = selector => {
+                    const r = document.querySelector(selector).getBoundingClientRect();
+                    return {x: r.x, y: r.y, right: r.right, bottom: r.bottom, width: r.width};
+                };
+                return {header: bounds('.navigation-demo-owner'), tree: bounds('.navigation-demo-sidebar'), content: bounds('.navigation-demo-content')};
+            });
+            assert(layout.header.bottom <= layout.tree.y && layout.header.bottom <= layout.content.y);
+            assert(layout.tree.right < layout.content.x && Math.abs(layout.tree.y - layout.content.y) < 1);
+            assert(layout.header.width > layout.tree.width + layout.content.width);
             const state = await initialState();
             actions.push({entity, action, current: exact ? 'page' : 'true', open: state.panels.filter(item => item.actual).length,
-                contrast: await contrast(page), metadata: await metadataPresentation(page)});
+                layout, contrast: await contrast(page), metadata: await metadataPresentation(page)});
         }
     }
-    add('actions', {actions, sameOwner: true, sectionDistinct: true});
+    await visit('stock', ready.urls.question.update);
+    await capture('layout-a-desktop');
+    await page.setViewportSize({width: 375, height: 900});
+    await visit('stock', ready.urls.question.update);
+    const paneToggle = page.locator('[data-navigation-demo-toggle]');
+    assert.equal(await page.locator(TREE).isVisible(), false);
+    assert(await page.locator('.navigation-demo-owner').isVisible());
+    await capture('layout-a-mobile');
+    await paneToggle.click();
+    await page.locator('#navigation-demo-sidebar.show').waitFor();
+    assert(await page.locator(TREE).isVisible());
+    await capture('layout-a-mobile-tree');
+    await Promise.all([
+        page.waitForNavigation({waitUntil: 'load'}),
+        page.locator(`${TREE} a[href="${ready.urls.question.update}"]`).click(),
+    ]);
+    assert.equal(await page.locator(TREE).isVisible(), false);
+    assert.equal(await page.locator('.navigation-demo-owner .cv-navbar-identity').textContent(), (await treeData())[0].label);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.setViewportSize({width: 1280, height: 900});
+    assert(await page.locator(TREE).isVisible(), 'A collapsed phone pane must reappear on desktop');
+    add('actions', {actions, sameOwner: true, sectionDistinct: true, mobile: {toggle: true, closeAfterNavigation: true, reflow: true, desktopRestored: true}});
 
     async function keyboard(scenario) {
         await visit(scenario);
@@ -365,6 +399,14 @@ async function runCases(env, selection) {
         await ctx.addCookies([{name: 'django_language', value: 'de', url: base}]);
         await visit('deep', ready.urls.owner.detail);
         if (zoom === 2) await page.evaluate(() => {document.documentElement.style.fontSize = '200%';});
+        if (width < 992) {
+            const toggle = page.locator('[data-navigation-demo-toggle]');
+            assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+            assert.equal(await page.locator(TREE).isVisible(), false);
+            await toggle.click();
+            await page.locator('#navigation-demo-sidebar.show').waitFor();
+            assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+        }
         if (width < 1200) {await page.locator('.navbar-toggler').click(); await page.locator('#navbarCollapse.show').waitFor();}
         await page.locator(`${TOP} button`).first().click();
         // Open every already-rendered branch through the real enhancer.
@@ -377,7 +419,9 @@ async function runCases(env, selection) {
             const bounds = menu.getBoundingClientRect();
             const controls = [...tree.querySelectorAll(TOGGLE)].map(button => {
                 const rect = button.getBoundingClientRect(), labels = JSON.parse(button.dataset.cvExperimentalToggle);
-                return {width: rect.width, height: rect.height, name: button.getAttribute('aria-label'),
+                const style = getComputedStyle(button), glyph = button.querySelector('span').getBoundingClientRect();
+                return {width: rect.width, height: rect.height, glyphWidth: glyph.width, glyphHeight: glyph.height,
+                    border: style.borderTopWidth, background: style.backgroundColor, name: button.getAttribute('aria-label'),
                     expected: labels[button.getAttribute('aria-expanded') === 'true' ? 'collapse' : 'expand'],
                     targets: tree.querySelectorAll(`[id="${button.getAttribute('aria-controls')}"]`).length};
             });
@@ -410,6 +454,7 @@ async function runCases(env, selection) {
         assert(facts.tree.height > 900 && facts.tree.overflow === 'visible', 'Tree must use document scrolling');
         if (width === 320) assert(facts.tree.indents.slice(3).every(value => value === 0));
         assert(facts.controls.every(item => item.width >= 40 && item.height >= 40 && item.name === item.expected && item.targets === 1));
+        assert(facts.controls.every(item => item.border === '0px' && item.glyphWidth <= 12 * zoom && item.glyphHeight <= 12 * zoom), 'Small unboxed disclosure glyphs');
         assert(facts.controls.every(item => /zuklappen$/.test(item.name)), 'Localized disclosure missing');
         assert(facts.links.every(link => link.text.length > 20 && link.overflow !== 'ellipsis' && !link.hidden && link.scroll <= link.client + 1));
         assert(facts.metadata.some(text => text.includes('<img src=x')));

@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.56"
 current_phase_name: Give experimental features their own Django app and clarify questionnaire navigation
-current_plan: 6
+current_plan: 7
 status: executing
-stopped_at: Completed 06.56-05-PLAN.md
-last_updated: "2026-12-01T17:15:15.145Z"
+stopped_at: Completed 06.56-06-PLAN.md
+last_updated: "2026-12-01T17:30:04.796Z"
 last_activity: 2026-12-01
-last_activity_desc: Phase 06.56 plan 05 complete; plan 06 next
-state_head: c3da85689673771ebdb7d4436c3fd9717de60059
+last_activity_desc: Phase 06.56 plan 06 complete; plan 07 next
+state_head: 127a0970b38a7a8f42dd2777f689f7a99541a3e4
 progress:
   total_phases: 63
   completed_phases: 61
   total_plans: 347
-  completed_plans: 345
+  completed_plans: 346
 milestone_name: milestone
 ---
 
@@ -33,14 +33,20 @@ See: .planning/PROJECT.md (updated 2026-12-01)
 ## Current Position
 
 Phase: 06.56 (Give experimental features their own Django app and clarify questionnaire navigation) — EXECUTING
-Current Plan: 6
+Current Plan: 7
 Total Plans in Phase: 7
 Status: Ready to execute
-Last activity: 2026-12-01 — Phase 06.56 plan 05 complete; plan 06 next
+Last activity: 2026-12-01 — Phase 06.56 plan 06 complete; plan 07 next
 
-Next: Execute wave 5 plan 06.56-06; plans 01/02/03/04/05 are complete (5/7 plans). Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07 (Theme-surface stability policy). Phase 06.56 is executing; Phase 07 has not started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The example implements the standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. At the maintainer’s request, port 9000 was stopped and the normal example SQLite database was migrated and seeded on 2026-12-01. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder (served at /blueprints/ when the saved preview is started). Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. Shipped as PR #424 against main: https://github.com/jacob-consulting/django-crud-views/pull/424. CI and merge are pending; no issue closure has occurred.
+Next: Execute wave 6 plan 06.56-07; plans 01/02/03/04/05/06 are complete (6/7 plans). Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07 (Theme-surface stability policy). Phase 06.56 is executing; Phase 07 has not started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The example implements the standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. At the maintainer’s request, port 9000 was stopped and the normal example SQLite database was migrated and seeded on 2026-12-01. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder (served at /blueprints/ when the saved preview is started). Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. Shipped as PR #424 against main: https://github.com/jacob-consulting/django-crud-views/pull/424. CI and merge are pending; no issue closure has occurred.
 
 Progress: [█████████░] 97%
+
+### Phase 06.56 plan 06 — 2026-12-01
+
+- Current adoption/release guidance now publishes one direct app/import/template/static migration; the six-app inventory and guide/draft owner-section/Edit/Help narrative agree. German sections, saved answers, blanks and instance Help use 23 new messages while preserving all 433 existing translations and exact PO/MO parity.
+- All authored checks pass: 18 documentation, 20 German and 29 inventory/archive tests plus strict MkDocs. Broader checks pass 69 core and 219 example tests with six workers; scoped Ruff, formatting and diff checks pass. The final inventory classifies 180 entries across 20 categories; both archive forms exercise all 19 omissions and 15 old-member insertions. Browser and installed-wheel acceptance remain with plan 07.
+- Task commits `85dfe590`, `1a5fcc18`, `eb648a6d`, `34377646`, `27ae8ce5`, `deea9988`; immediate SUMMARY/evidence `127a0970` precedes tracking. Both RED reports passed machine/semantic validation. ROADMAP accepted 6/7 In Progress; its stale decimal-phase progress-table row was aligned to the accepted count. STATE advanced once to plan 7, with one metric and three decisions. Unscoped percentage is unchanged; original state.json bytes are preserved. No phase completion or shipping action occurred.
 
 ### Phase 06.56 plan 05 — 2026-12-01
 
@@ -2437,6 +2443,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.56 P03 | 7min | 2 tasks | 5 files |
 | Phase 06.56 P04 | 8min | 2 tasks | 16 files |
 | Phase 06.56 P05 | 7min | 2 tasks | 3 files |
+| Phase 06.56 P06 | 12min | 3 tasks | 12 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2930,6 +2937,9 @@ Recent decisions affecting current work:
 - [Phase 06.56]: Document independent optional-app contributions and execute activation from the published recipes themselves.
 - [Phase 06.56]: Keep Help on the existing cascading ancestor and local view permission paths in both response modes.
 - [Phase 06.56]: Translate Help headers through the established lazy gettext template-code declaration, with escaped instance values.
+- [Phase 06.56]: Retain the logger identifier separately from the directly moved Python import namespace.
+- [Phase 06.56]: Use existing polib and bounded source inspection without installing gettext or changing dependencies.
+- [Phase 06.56]: Preserve the already-correct independent archive inspectors and extend their exact mutation evidence.
 
 ### Pending Todos
 
@@ -3042,6 +3052,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-01T17:15:06.584Z
-Stopped at: Completed 06.56-05-PLAN.md
+Last session: 2026-12-01T17:29:55.569Z
+Stopped at: Completed 06.56-06-PLAN.md
 Resume file: None

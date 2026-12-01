@@ -2666,7 +2666,7 @@ Plans:
 4. Detail, Preview, Workflow and History open their intended sections. Preview groups actual answers in questionnaire/page order and marks unanswered questions; Workflow and History are clearly illustrative. Edit is a context action with no duplicate NavBar entry, and none of the four sections is selected on a question edit page.
 5. Help for two different questions and a page targets each instance's nested URL, displays its title/label with the shared FAQ, and enforces view permissions and the complete parent chain for modal and direct requests.
 6. Opening and closing Help from an edit page preserves its URL and unsaved answer; direct Help requests render a readable full page.
-**Plans:** 5/7 plans executed / 15 tasks in 6 waves
+**Plans:** 6/7 plans executed / 15 tasks in 6 waves
 
 Plans:
 **Wave 1**
@@ -2683,7 +2683,7 @@ Plans:
 - [x] 06.56-05-PLAN.md — Instance Help through existing guarded modal targets (wave 4)
 
 **Wave 5** *(blocked on Wave 4 completion)*
-- [ ] 06.56-06-PLAN.md — Migration guidance, exact inventory and translated example (wave 5)
+- [x] 06.56-06-PLAN.md — Migration guidance, exact inventory and translated example (wave 5)
 
 **Wave 6** *(blocked on Wave 5 completion)*
 - [ ] 06.56-07-PLAN.md — Real-browser draft preservation and integrated acceptance (wave 6)
@@ -2843,5 +2843,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 3/3 | Complete | 2026-11-29 |
 | 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 3/3 | Complete | 2026-11-29 |
 | 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 16/16 | In Progress | - |
-| 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 2/7 | In Progress | - |
+| 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 6/7 | In Progress | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

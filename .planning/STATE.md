@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.56"
 current_phase_name: Give experimental features their own Django app and clarify questionnaire navigation
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: Completed 06.56-01-PLAN.md
-last_updated: "2026-12-01T16:30:47.578Z"
+stopped_at: Completed 06.56-02-PLAN.md
+last_updated: "2026-12-01T16:41:28.577Z"
 last_activity: 2026-12-01
-last_activity_desc: Phase 06.56 plan 01 complete; plan 02 ready
-state_head: 545f36ece6ded3dcecf28453c759389b57cea9b6
+last_activity_desc: Phase 06.56 plan 02 complete; plans 03/04 ready
+state_head: 7bcd030ceb00841bc2a78def4f81767a845a80d9
 progress:
   total_phases: 63
   completed_phases: 61
   total_plans: 347
-  completed_plans: 341
+  completed_plans: 342
 milestone_name: milestone
 ---
 
@@ -33,12 +33,12 @@ See: .planning/PROJECT.md (updated 2026-12-01)
 ## Current Position
 
 Phase: 06.56 (Give experimental features their own Django app and clarify questionnaire navigation) — EXECUTING
-Current Plan: 2
+Current Plan: 3
 Total Plans in Phase: 7
 Status: Ready to execute
-Last activity: 2026-12-01 — Phase 06.56 plan 01 complete; plan 02 ready
+Last activity: 2026-12-01 — Phase 06.56 plan 02 complete; plans 03/04 ready
 
-Next: Execute 06.56-02-PLAN.md to migrate regression and provenance consumers; plan 01 is complete (1/7 plans). Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07 (Theme-surface stability policy). Phase 06.56 is executing; Phase 07 has not started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The example implements the standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. At the maintainer’s request, port 9000 was stopped and the normal example SQLite database was migrated and seeded on 2026-12-01. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder (served at /blueprints/ when the saved preview is started). Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. Shipped as PR #424 against main: https://github.com/jacob-consulting/django-crud-views/pull/424. CI and merge are pending; no issue closure has occurred.
+Next: Execute wave 3 plans 06.56-03 and 06.56-04; plans 01/02 are complete (2/7 plans). Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07 (Theme-surface stability policy). Phase 06.56 is executing; Phase 07 has not started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The example implements the standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. At the maintainer’s request, port 9000 was stopped and the normal example SQLite database was migrated and seeded on 2026-12-01. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder (served at /blueprints/ when the saved preview is started). Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. Shipped as PR #424 against main: https://github.com/jacob-consulting/django-crud-views/pull/424. CI and merge are pending; no issue closure has occurred.
 
 Progress: [█████████░] 97%
 
@@ -2415,6 +2415,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.55 P10 | 27min | 2 tasks | 10 files |
 | Phase 06.55 P12 | 19min | 2 tasks | 9 files |
 | Phase 06.56 P01 | 8min | 2 tasks | 41 files |
+| Phase 06.56 P02 | 6min | 2 tasks | 22 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2900,6 +2901,8 @@ Recent decisions affecting current work:
 - [Phase 06.56]: Reuse the existing AppConfig class-default collector and Django check registry without new activation state.
 - [Phase 06.56]: Prove wheel behavior with -I -S children outside the checkout and explicit installed-origin assertions.
 - [Phase 06.56]: Move only five navigation-exclusive German messages; preserve all other core translations and existing catalogue workflows.
+- [Phase 06.56]: Preserve the existing diagnostics logger identifier while migrating executable imports and paths.
+- [Phase 06.56]: Verify both moved CSS and JavaScript bytes and the experimental package origin in browser receipts.
 
 ### Pending Todos
 
@@ -3012,6 +3015,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-01T16:30:31.392Z
-Stopped at: Completed 06.56-01-PLAN.md
+Last session: 2026-12-01T16:41:19.852Z
+Stopped at: Completed 06.56-02-PLAN.md
 Resume file: None

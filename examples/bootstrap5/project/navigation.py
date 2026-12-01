@@ -2,7 +2,7 @@
 
 from django.utils.translation import gettext_lazy as _
 
-from crud_views.experimental.navigation import Navigation, NavNode
+from crud_views_experimental.navigation import Navigation, NavNode
 from project.features import navigation_groups
 
 

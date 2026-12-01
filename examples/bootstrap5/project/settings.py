@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "polymorphic",
     "guardian",
     "crud_views.apps.CrudViewsConfig",
+    "crud_views_experimental",
     "crud_views_workflow.apps.CrudViewsWorkflowConfig",
     "crud_views_polymorphic.apps.CrudViewsPolymorphicConfig",
     "crud_views_guardian.apps.CrudViewsGuardianConfig",

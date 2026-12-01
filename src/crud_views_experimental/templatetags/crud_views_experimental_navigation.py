@@ -9,8 +9,8 @@ _UNSET = object()
 @register.simple_tag(takes_context=True)
 def resolve_navigation(context, name, root=None, view=_UNSET):
     """Resolve a local attachment or global name, normally with ``as result``."""
-    from crud_views.experimental.navigation import CrudViewNavigationMixin, NavigationContext
-    from crud_views.experimental.navigation import resolve_navigation as resolve_named_navigation
+    from crud_views_experimental.navigation import CrudViewNavigationMixin, NavigationContext
+    from crud_views_experimental.navigation import resolve_navigation as resolve_named_navigation
 
     if view is _UNSET:
         view = context.get("view")
@@ -24,6 +24,6 @@ def resolve_navigation(context, name, root=None, view=_UNSET):
 
 @register.simple_tag(takes_context=True)
 def render_navigation(context, result, template=None, instance_id=None):
-    from crud_views.experimental.navigation._render import render_result
+    from crud_views_experimental.navigation._render import render_result
 
     return render_result(result, context=context, template=template, instance_id=instance_id)

@@ -4,13 +4,13 @@ import django_tables2 as tables
 from django.utils.translation import gettext_lazy as _
 from project.views import BreadcrumbMixin
 
-from crud_views.experimental.navigation import CrudViewNavigationMixin
 from crud_views.lib.crispy import CrispyViewMixin
 from crud_views.lib.link_access import LinkAccess, check_link_access
 from crud_views.lib.navbar import CrudViewNavBarMixin, NavBar, NavItem
 from crud_views.lib.table import Table
 from crud_views.lib.views import ListViewPermissionRequired, ListViewTableMixin, UpdateViewPermissionRequired
 from crud_views.lib.viewset import AncestorPolicy, ParentViewSet, ViewSet
+from crud_views_experimental.navigation import CrudViewNavigationMixin
 from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired
 from navigation_demo.forms import PageAnswerForm, QuestionAnswerForm, QuestionnaireAnswerForm
 from navigation_demo.models import PageAnswer, QuestionAnswer, QuestionnaireAnswer

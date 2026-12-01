@@ -12,7 +12,7 @@ from django.utils.translation import gettext
 from ._diagnostics import collect, get_mode, render_comment
 from ._resolver import _json_snapshot, _plain
 
-_TOP_TEMPLATE = "crud_views/experimental/navigation/navbar.html"
+_TOP_TEMPLATE = "crud_views_experimental/navigation/navbar.html"
 
 
 def _display_nodes(nodes, render_id, depth=0):

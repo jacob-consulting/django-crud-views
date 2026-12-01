@@ -2,7 +2,7 @@
 
 from django.db.models import Prefetch
 
-from crud_views.experimental.navigation import Navigation, NavNode
+from crud_views_experimental.navigation import Navigation, NavNode
 from navigation_demo.models import PageAnswer, QuestionAnswer
 
 
@@ -87,6 +87,6 @@ questionnaire_navigation = Navigation(
     viewset="questionnaire_answer",
     items=build_questionnaire_tree,
     hide_denied_branches=False,
-    template="crud_views/experimental/navigation/tree.html",
+    template="crud_views_experimental/navigation/tree.html",
     node_content_template="navigation_demo/node_content.html",
 )

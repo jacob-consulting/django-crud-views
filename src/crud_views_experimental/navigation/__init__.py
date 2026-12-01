@@ -60,8 +60,8 @@ class Navigation:
     items: Any
     viewset: Any = None
     hide_denied_branches: bool = False
-    template: str = "crud_views/experimental/navigation/navbar.html"
-    node_content_template: str = "crud_views/experimental/navigation/node_content.html"
+    template: str = "crud_views_experimental/navigation/navbar.html"
+    node_content_template: str = "crud_views_experimental/navigation/node_content.html"
     label: Any = None
 
     def resolve(self, context, *, name="navigation"):

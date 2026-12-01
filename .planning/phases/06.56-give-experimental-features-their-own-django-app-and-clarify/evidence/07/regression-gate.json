@@ -938,6 +938,7 @@
     "Full21,220 core,852examples+350subtests and584frontend suites completed before review fixes.",
     "Review changes are confined to example text/translations/tests and one browser expected literal.",
     "Affected303examples+81subtests,47docs/inventory,7browservalidators and31realbrowser cases passed after review fixes.",
-    "No core, installed package, or JS library source changed after full runs."
+    "No core, installed package, or JS library source changed after full runs.",
+    "Listed other_files include support modules and prior browser harnesses. They were not all rerun; no standalone prior browser pass is claimed. Shared stable behavior was covered by full core/frontend suites and the current questionnaire browser suite."
   ]
 }

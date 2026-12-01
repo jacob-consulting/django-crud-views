@@ -116,7 +116,8 @@ test('evidence rejects missing or contradictory smoke, source, asset, screenshot
             for (const criterion of Object.keys(item.criteria)) item.criteria[criterion] = Object.keys(facts);
         }
         all.screenshots = ['smoke', 'layout-1280', 'layout-320', 'layout-reflow', 'keyboard', 'entry', 'empty-entry',
-            'menu-section-active', 'menu-section-open', 'preview-readout', 'help-draft-preservation']
+            'menu-section-active', 'menu-section-open', 'preview-readout', 'help-draft-preservation',
+            ...newFacts['owner-sections'].headingScale.map(item => item.screenshot)]
             .map(id => ({...baseline.screenshots[0], case: id}));
         runner.validateEvidence(all, 'all', output);
         // Every required fact is necessary, including nested before/after observations.
@@ -153,6 +154,40 @@ test('evidence rejects missing or contradictory smoke, source, asset, screenshot
             const mutated = structuredClone(all); change(mutated);
             assert.throws(() => runner.validateEvidence(mutated, 'all', output));
         }
+        const scales = report => report.cases.find(item => item.id === 'owner-sections').facts.headingScale;
+        const headingChanges = [
+            ['missing measurements', r => {delete r.cases.find(item => item.id === 'owner-sections').facts.headingScale;}],
+            ['duplicate combination', r => {scales(r)[1] = structuredClone(scales(r)[0]);}],
+            ['wrong viewport', r => {scales(r)[0].width = 320;}],
+            ['wrong locale', r => {scales(r)[0].language = 'fr';}],
+            ['wrong section', r => {scales(r)[0].key = 'detail';}],
+            ['empty Preview pages', r => {scales(r)[0].pages = [];}],
+            ['flattened page outline', r => {scales(r)[0].pages[0].tag = 'H2';}],
+            ['wrong panel tag', r => {scales(r)[0].panel[0].tag = 'H3';}],
+            ['wrong section tag', r => {scales(r)[0].section[0].tag = 'H3';}],
+            ['missing panel', r => {scales(r)[0].panel = [];}],
+            ['extra section', r => {scales(r)[0].section.push(scales(r)[0].section[0]);}],
+            ['equal panel and section', r => {scales(r)[0].section[0].fontSize = 28;}],
+            ['inverted panel and section', r => {scales(r)[0].section[0].fontSize = 32;}],
+            ['equal section and page', r => {scales(r)[0].pages[0].fontSize = 24;}],
+            ['inverted section and page', r => {scales(r)[0].pages[0].fontSize = 28;}],
+            ['unrelated screenshot', r => {scales(r)[0].screenshot = 'smoke';}],
+        ];
+        for (const part of ['panel', 'section', 'pages']) {
+            for (const invalid of [0, -1, null, '24', NaN, Infinity]) {
+                headingChanges.push([`${part} invalid size ${invalid}`, r => {scales(r)[0][part][0].fontSize = invalid;}]);
+            }
+        }
+        for (const [index, item] of scales(all).entries()) {
+            headingChanges.push([`missing combination ${item.screenshot}`, r => {scales(r).splice(index, 1);}]);
+            headingChanges.push([`missing screenshot ${item.screenshot}`, r => {
+                r.screenshots = r.screenshots.filter(shot => shot.case !== item.screenshot);
+            }]);
+        }
+        for (const [reason, change] of headingChanges) {
+            const mutated = structuredClone(all); change(mutated);
+            assert.throws(() => runner.validateEvidence(mutated, 'all', output), reason);
+        }
     } finally {fs.rmSync(directory, {recursive: true, force: true});}
 });
 
@@ -174,7 +209,11 @@ function acceptanceFacts() {
         'owner-sections': {sections: ['detail', 'preview', 'workflow', 'history'].map((key, index) => ({key,
             url: ownerHrefs[index], expectedURL: ownerHrefs[index], activeHrefs: [ownerHrefs[index]],
             owner: 'Example owner', expectedOwner: 'Example owner',
-            heading: key[0].toUpperCase() + key.slice(1), illustrative: ['workflow', 'history'].includes(key)}))},
+            heading: key[0].toUpperCase() + key.slice(1), illustrative: ['workflow', 'history'].includes(key)})),
+            headingScale: ['preview', 'workflow', 'history'].flatMap(key => ['en', 'de'].flatMap(language =>
+                [1280, 375].map(width => ({key, language, width, screenshot: `heading-${key}-${language}-${width}`,
+                    panel: [{tag: 'H1', fontSize: 28}], section: [{tag: 'H2', fontSize: 24}],
+                    pages: key === 'preview' ? [{tag: 'H3', fontSize: 20}] : []}))))},
         'preview-readout': {pages: [{title: 'First', questions: [{label: 'One', answer: 'Saved'}, {label: 'Two', answer: 'Not answered'}]}],
             expectedPages: [{title: 'First', questions: [{label: 'One', answer: 'Saved'}, {label: 'Two', answer: 'Not answered'}]}]},
         'help-instances': {instances: [help(1), help(2), {...help(3), url: '/owner/101/page/1/help/', expectedURL: '/owner/101/page/1/help/'}],

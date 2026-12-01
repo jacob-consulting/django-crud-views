@@ -82,6 +82,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.53: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) (INSERTED)** (completed 2026-11-29)
 - [x] **Phase 06.54: Make generated breadcrumb links respect target access - stage 4 (#419) (INSERTED)** - complete: 3/3 plans, 20/20 verified; clean review after CR-01 correction. (completed 2026-11-29)
 - [x] **Phase 06.55: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) (INSERTED)** (completed 2026-12-01)
+- [ ] **Phase 06.56: Give experimental features their own Django app and clarify questionnaire navigation (#425) (INSERTED)**
 - [ ] **Phase 7: Theme-surface stability policy** - plan 4: `stability.md` freezes the theme surface; a guard test checks it in both directions
 
 ## Backlog decisions
@@ -2650,6 +2651,32 @@ Plans:
 **Wave 11** *(complete; UAT gaps verified)*
 - [x] 06.55-16-PLAN.md — Implement selected split layout A and preserve all interactive blueprints
 
+### Phase 06.56: Give experimental features their own Django app and clarify questionnaire navigation (#425) (INSERTED)
+
+**Goal:** Ship experimental navigation in an explicitly enabled `crud_views_experimental` Django app within the existing wheel, make experimental features discoverable in the example and docs, and clarify questionnaire owner navigation, context actions and instance Help.
+**Source:** [Issue #425](https://github.com/jacob-consulting/django-crud-views/issues/425), follow-up to Phase 06.55 (#423). The settled D-01–D-07 decisions, all six acceptance criteria and implementation notes are preserved in `06.56-ISSUE-425.md`.
+**Requirements**: None assigned; use the approved issue acceptance criteria.
+**Depends on:** Phase 06.55
+**Ordering:** Complete before Phase 7 inventories the final experimental surface. The separate consolidated SonarQube cleanup (#426) remains a prerequisite before starting Phase 7.
+**Scope:** Move the navigation API to `crud_views_experimental.navigation`, with app-owned checks, theme defaults, tags, templates and assets; core must run without enabling the app. Keep one wheel and release process, with no experimental dependency extra. Add top-level Experimental catalogue/docs sections. Keep the answer tree and standard owner-anchored NavBar with Detail, real read-only Preview, illustrative Workflow and illustrative History; Edit stays in the current object's toolbar. Add per-instance modal Help to PageAnswer and QuestionAnswer using their nested URLs, shared FAQ body, existing authorization and a full-page fallback. Carry forward #423's experimental compatibility policy. Inspect existing containing-menu highlighting after regrouping before changing the renderer; its exact visual treatment remains open.
+**Success Criteria**:
+1. A built-wheel installation runs core without the experimental app and registers no experimental checks or theme defaults; enabling the app supplies working navigation checks, templates and assets in the example.
+2. The example demo and documentation guide are reachable under top-level Experimental sections, with updated links and explicit opt-in/stability guidance.
+3. A nested question edit page retains containing-menu indication, selected tree question and all four permission-appropriate NavBar destinations for the same questionnaire owner; read-only users gain no Edit access.
+4. Detail, Preview, Workflow and History open their intended sections. Preview groups actual answers in questionnaire/page order and marks unanswered questions; Workflow and History are clearly illustrative. Edit is a context action with no duplicate NavBar entry, and none of the four sections is selected on a question edit page.
+5. Help for two different questions and a page targets each instance's nested URL, displays its title/label with the shared FAQ, and enforces view permissions and the complete parent chain for modal and direct requests.
+6. Opening and closing Help from an edit page preserves its URL and unsaved answer; direct Help requests render a readable full page.
+**Plans:** 7 plans / 15 tasks in 6 waves
+
+Plans:
+- [ ] 06.56-01-PLAN.md — App ownership and installed-wheel tracer (wave 1)
+- [ ] 06.56-02-PLAN.md — Migrate regression and provenance consumers (wave 2)
+- [ ] 06.56-03-PLAN.md — Four owner sections and authorized saved-answer Preview (wave 3)
+- [ ] 06.56-04-PLAN.md — Experimental catalogue, guide and Bootstrap containing-menu style (wave 3)
+- [ ] 06.56-05-PLAN.md — Instance Help through existing guarded modal targets (wave 4)
+- [ ] 06.56-06-PLAN.md — Migration guidance, exact inventory and translated example (wave 5)
+- [ ] 06.56-07-PLAN.md — Real-browser draft preservation and integrated acceptance (wave 6)
+
 ### Phase 7: Theme-surface stability policy
 
 **Goal**: Theme authors can see exactly which names they may rely on at 1.0.0, and a test stops any public theme name
@@ -2665,6 +2692,7 @@ Stage 3b (Phase 06.51, #413) and stage 3c (Phase 06.52, #414) must settle in tha
 Phase 06.53 (#418) must also settle before this freeze; include the corrected Guardian supplied-parent precedence and exact registered-target requirement in the public link-check contract.
 Phase 06.54 (#419) must also settle before this freeze; include generated breadcrumb target-access checks, denied title-only items and preserved project-prefix/active-item behavior.
 Phase 06.55 (#423) must also settle before this freeze; explicitly inventory and guard-classify its navigation Python/settings/tags/templates/contexts/class keys as experimental, preserving the minor-release migration and patch-compatibility policy without freezing them as stable.
+Phase 06.56 (#425) must also settle before this freeze; inventory the final `crud_views_experimental` app ownership, opt-in integration and moved public paths while preserving the experimental compatibility policy.
 **Depends on**: Phase 6.10, Phase 4 and Phase 5 (and so, transitively, Phases 6.9, 6.8, 6.7, 6.6, 6.5, 6.4, 6.3, 6.2, 6.1, 6, 1 and 2). It merges last, before the 1.0.0
 bump. If Phases 4/5 are dropped, it depends on Phase 6.10 only and documents the surface as it is. Include the cancel
 tag key, `Button(tag=...)` and form-leaf `cv_tag` contract introduced by #275, plus the settled request,
@@ -2804,4 +2832,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 3/3 | Complete | 2026-11-29 |
 | 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 3/3 | Complete | 2026-11-29 |
 | 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 16/16 | In Progress | - |
+| 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 0/TBD | Not started | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

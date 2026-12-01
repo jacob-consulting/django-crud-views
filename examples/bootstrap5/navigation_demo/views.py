@@ -110,6 +110,7 @@ class QuestionnaireAnswerPreviewView(QuestionnaireAnswerDetailView):
     cv_path = "preview"
     cv_action_label_template_code = _("Preview")
     cv_action_short_label_template_code = _("Preview")
+    cv_paragraph_template_code = _("Read saved answers together, including unanswered questions.")
     cv_property_display = []
     cv_content_template = "navigation_demo/preview.html"
 
@@ -157,6 +158,7 @@ class QuestionnaireAnswerWorkflowView(QuestionnaireAnswerDetailView):
     cv_path = "workflow"
     cv_action_label_template_code = _("Workflow")
     cv_action_short_label_template_code = _("Workflow")
+    cv_paragraph_template_code = _("Explore an illustrative questionnaire workflow.")
     cv_property_display = []
     cv_content_template = "navigation_demo/workflow.html"
 
@@ -167,6 +169,7 @@ class QuestionnaireAnswerHistoryView(QuestionnaireAnswerDetailView):
     cv_path = "history"
     cv_action_label_template_code = _("History")
     cv_action_short_label_template_code = _("History")
+    cv_paragraph_template_code = _("Read sample changes illustrating a questionnaire history.")
     cv_property_display = []
     cv_content_template = "navigation_demo/history.html"
 

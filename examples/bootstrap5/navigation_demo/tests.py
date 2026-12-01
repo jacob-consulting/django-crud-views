@@ -617,9 +617,16 @@ def test_shared_owner_header_omits_denied_edit_on_descendant(client):
     )
 
 
-@pytest.mark.parametrize("key", ["preview", "workflow", "history"])
+@pytest.mark.parametrize(
+    "key, paragraph",
+    [
+        ("preview", "Read saved answers together, including unanswered questions."),
+        ("workflow", "Explore an illustrative questionnaire workflow."),
+        ("history", "Read sample changes illustrating a questionnaire history."),
+    ],
+)
 @pytest.mark.parametrize("readonly", [False, True])
-def test_owner_sections_preserve_header_and_context_actions(client, key, readonly):
+def test_owner_sections_preserve_header_and_context_actions(client, key, paragraph, readonly):
     views = page_views()
     assert views.cv_questionnaire_answer.is_view_registered(key), f"Owner {key} section must be registered"
     models, _ = demo_modules()
@@ -640,6 +647,9 @@ def test_owner_sections_preserve_header_and_context_actions(client, key, readonl
     ]
     assert header.xpath('.//nav//a[@aria-current="true"]/@href') == [url]
     assert not header.xpath(".//nav//a//i | .//nav//a//svg")
+    (card_header,) = document.cssselect(".navigation-demo-content > .card-header")
+    assert paragraph in card_header.text_content()
+    assert response.context["view"].cv_paragraph == paragraph
     (content,) = document.xpath('//div[contains(@class,"card-body")]')
     assert content.xpath("./h2/text()") == [key.title()]
     assert not content.xpath(".//form | .//input | .//button")

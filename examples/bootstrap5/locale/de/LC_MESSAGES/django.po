@@ -1723,17 +1723,17 @@ msgstr "Fragenantworten"
 msgid "Questionnaire answer"
 msgstr "Fragebogenantwort"
 
-#: navigation_demo/views.py:176
+#: navigation_demo/views.py:179
 msgid "Page answer"
 msgstr "Seitenantwort"
 
-#: navigation_demo/views.py:214
+#: navigation_demo/views.py:217
 msgid "Question answer"
 msgstr "Fragenantwort"
 
 #: navigation_demo/views.py:103 navigation_demo/views.py:104
-#: navigation_demo/views.py:194 navigation_demo/views.py:195
-#: navigation_demo/views.py:233 navigation_demo/views.py:234
+#: navigation_demo/views.py:197 navigation_demo/views.py:198
+#: navigation_demo/views.py:236 navigation_demo/views.py:237
 msgid "Review"
 msgstr "Prüfen"
 
@@ -1793,27 +1793,27 @@ msgid "Preview"
 msgstr "Vorschau"
 
 #: navigation_demo/templates/navigation_demo/workflow.html:2
-#: navigation_demo/views.py:59 navigation_demo/views.py:158
-#: navigation_demo/views.py:159
+#: navigation_demo/views.py:59 navigation_demo/views.py:159
+#: navigation_demo/views.py:160
 msgid "Workflow"
 msgstr "Ablauf"
 
 #: navigation_demo/templates/navigation_demo/history.html:2
-#: navigation_demo/views.py:60 navigation_demo/views.py:168
-#: navigation_demo/views.py:169
+#: navigation_demo/views.py:60 navigation_demo/views.py:170
+#: navigation_demo/views.py:171
 msgid "History"
 msgstr "Verlauf"
 
-#: navigation_demo/views.py:206 navigation_demo/views.py:207
-#: navigation_demo/views.py:245 navigation_demo/views.py:246
+#: navigation_demo/views.py:209 navigation_demo/views.py:210
+#: navigation_demo/views.py:248 navigation_demo/views.py:249
 msgid "Help"
 msgstr "Hilfe"
 
-#: navigation_demo/views.py:205
+#: navigation_demo/views.py:208
 msgid "Help for {{ object.page.title }}"
 msgstr "Hilfe für {{ object.page.title }}"
 
-#: navigation_demo/views.py:244
+#: navigation_demo/views.py:247
 msgid "Help for {{ object.question.label }}"
 msgstr "Hilfe für {{ object.question.label }}"
 
@@ -1897,6 +1897,21 @@ msgstr ""
 msgctxt "feature group"
 msgid "Experimental"
 msgstr "Experimentell"
+
+#: navigation_demo/views.py:113
+msgid "Read saved answers together, including unanswered questions."
+msgstr ""
+"Lesen Sie gespeicherte Antworten gemeinsam, einschließlich unbeantworteter "
+"Fragen."
+
+#: navigation_demo/views.py:161
+msgid "Explore an illustrative questionnaire workflow."
+msgstr "Erkunden Sie einen beispielhaften Fragebogenablauf."
+
+#: navigation_demo/views.py:172
+msgid "Read sample changes illustrating a questionnaire history."
+msgstr ""
+"Lesen Sie Beispieländerungen, die einen Fragebogenverlauf veranschaulichen."
 
 #~ msgid "Easy"
 #~ msgstr "Leicht"

@@ -405,6 +405,23 @@ NAVIGATION_MESSAGES = {
     "Examples home": ("Startseite der Beispiele", ["navigation_demo/templates/navigation_demo/answer_list.html"]),
 }
 
+SECTION_PARAGRAPHS = {
+    "preview": (
+        "Read saved answers together, including unanswered questions.",
+        "Lesen Sie gespeicherte Antworten gemeinsam, einschließlich unbeantworteter Fragen.",
+    ),
+    "workflow": (
+        "Explore an illustrative questionnaire workflow.",
+        "Erkunden Sie einen beispielhaften Fragebogenablauf.",
+    ),
+    "history": (
+        "Read sample changes illustrating a questionnaire history.",
+        "Lesen Sie Beispieländerungen, die einen Fragebogenverlauf veranschaulichen.",
+    ),
+}
+for _msgid, _german in SECTION_PARAGRAPHS.values():
+    NAVIGATION_MESSAGES[_msgid] = (_german, ["navigation_demo/views.py"])
+
 SECTION_MESSAGES = {
     "preview": {
         "Not answered": "Nicht beantwortet",
@@ -627,6 +644,12 @@ def test_experimental_sections_and_help_translations(client, django_user_model, 
     assert response.status_code == 200
     # Modal fragments have no HTML meta charset; decode using the HTTP response charset.
     document = html.fromstring(response.content.decode(response.charset))
+    if kind == "owner":
+        (card_header,) = document.cssselect(".navigation-demo-content > .card-header")
+        english, german = SECTION_PARAGRAPHS[key]
+        assert german in card_header.text_content()
+        assert english not in card_header.text_content()
+        assert response.context["view"].cv_paragraph == german
     content = document.cssselect(".navigation-demo-help")[0] if key == "help" else document.cssselect(".card-body")[0]
     text = content.text_content()
     if key == "preview":

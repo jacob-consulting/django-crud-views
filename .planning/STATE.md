@@ -1,44 +1,47 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.55"
-current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
-current_plan: 15
-status: verifying
-stopped_at: Phase 06.55 option A implemented and verified; final visual UAT pending, A/B/C archived
-last_updated: "2026-12-01T07:16:47Z"
+current_phase: 7
+current_phase_name: Theme-surface stability policy
+current_plan: Not started
+status: planning
+stopped_at: Phase 06.55 complete, ready to plan Phase 7
+last_updated: "2026-12-01T08:42:20.505653Z"
 last_activity: 2026-12-01
-last_activity_desc: Standard questionnaire overview table implemented and checked; A/B/C blueprints remain preserved
-state_head: 105815a0
+last_activity_desc: Phase 06.55 complete, transitioned to Phase 7
+state_head: 2ce6b35c2a1e2ce7ed56348c4bc48af4fd64ba9f
 progress:
   total_phases: 62
-  completed_phases: 60
+  completed_phases: 61
   total_plans: 340
   completed_plans: 340
+  percent: 98
 milestone_name: milestone
 ---
 
 Total Phases: 62
-Completed Phases: 60
+Completed Phases: 61
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-11-29)
+See: .planning/PROJECT.md (updated 2026-12-01)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.55 — Add experimental navigation with dynamic menus and entity trees - stage 5
+**Current focus:** Phase 7 — Theme-surface stability policy
 
 ## Current Position
 
-Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — IMPLEMENTED LAYOUT UAT
-Current Plan: 16
-Total Plans in Phase: 16
-Status: 16/16 plans executed — option A implemented; final visual acceptance and verification refresh pending
-Last activity: 2026-12-01 — Option A implemented and checked; full A/B/C blueprint archive retained in the phase folder
+Phase: 7 — Theme-surface stability policy
+Current Plan: Not started
+Total Plans in Phase: 0
+Status: Ready to plan
+Last activity: 2026-12-01 — Phase 06.55 complete, transitioned to Phase 7
 
-Next: Review implemented A at https://cv.jacob-consulting.org/experimental-navigation/questionnaire_answer/ (alice/alice). The shared QuestionnaireAnswer header spans a left tree and ordinary Bootstrap content card; chevrons are light and unboxed. All original plans plus gap plan 16 are executed. Final checks: 747 examples +350 subtests and 25 browser scenarios after standard overview adoption; prior locale/inventory checks retained. Complete A/B/C blueprints (including B) and restart launcher are preserved at the phase's previews/navigation-split-layout/ and served at /blueprints/. Final visual UAT and fresh whole-phase verification remain pending; old verification fingerprints are historical. The live server uses a disposable database and leaves port 8080 untouched. No ship/push/merge or phase completion.
+Next: Specify/plan Phase 7 (Theme-surface stability policy); no next-phase execution has started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The live example remains at https://cv.jacob-consulting.org/experimental-navigation/questionnaire_answer/ (alice/alice), with standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder and at /blueprints/. Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. No ship, push, merge or issue closure has occurred.
+
+Progress: 61/62 phases complete; 340/340 authored plans complete.
 
 ### Phase 06.55 plan 12 — 2026-11-30
 
@@ -2088,7 +2091,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 313
+- Total plans completed: 329
 
 - Total plans completed: 186
 - Average duration: -
@@ -2154,6 +2157,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.52 | 3 | - | - |
 | 06.53 | 3 | - | - |
 | 06.54 | 3 | - | - |
+| 06.55 | 16 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -2416,6 +2420,12 @@ The following dated checkpoints and accumulated decisions preserve execution his
 ## Accumulated Context
 
 ### Decisions
+
+- [Phase 06.55 final]: Keep named menus and entity trees opt-in and experimental; the shared access-aware result serves HTML and data without hidden rebuilds.
+- [Phase 06.55 final]: Use the original Bootstrap 5.3 top navbar; scope custom styling to the questionnaire tree and preserve shared owner header/list overview.
+- [Phase 06.55 final]: Retain 18 finite experimental class slots separately from the stable142 core/18 workflow keys; installed totals160/178.
+- [Phase 06.55 final]: Explicitly log count-only navigation build/render/export diagnostics in the example; totals exclude earlier request work.
+- [Phase 06.55 final]: Keep all A/B/C blueprints and their stdlib restart launcher in the phase archive, including B.
 
 - [Phase 06.51] Shared target-aligned link checks now enforce declared parent and known higher gates; nested Guardian create admits the actor and immediate parent before overrides. Preserve request authorization, bounded actual-Cancel parent lookup and the documented parent-only ordinary-link/Cancel distinction. Retire obsolete adapters only after their last caller moves; keep historical evidence immutable and current measurements source-bound.
 
@@ -2857,7 +2867,7 @@ Recent decisions affecting current work:
 - [Phase 06.55]: Keep latest build/render/export records in a bounded result.diagnostics mapping, outside to_data().
 - [Phase 06.55]: Read raw diagnostic settings per operation; absent/None follows DEBUG and off never constructs a collector.
 - [Phase 06.55]: Log count-only JSON at INFO; render comments label original_build_queries separately, with null for an unmeasured build.
-- [Phase 06.55]: Keep stable 142 core and 18 workflow inventories separate from the 17 installed experimental keys; effective totals are 159 without workflow and 177 with workflow.
+- [Phase 06.55]: Keep stable 142 core and 18 workflow inventories separate from the 18 installed experimental keys; effective totals are 160 without workflow and 178 with workflow (updated after the dropdown-link correction).
 - [Phase 06.55]: Allow only the experimental navbar exact template path and exact AppConfig default-value spans; keep unrelated literals, slots and native tree toggles rejected.
 - [Phase 06.55]: Document raw call-time navigation settings in a separately classified experimental section; plan11 supplies the full reference and final stability policy.
 - [Phase 06.55]: Keep page relationships immutable: PageAnswer has no scalar edit fields, so its explicit form fields are empty; child Cancel and save destinations are detail.
@@ -2992,6 +3002,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-01T07:16:47Z
-Stopped at: Phase 06.55 option A implemented and verified; final visual UAT pending, A/B/C archived
+Last session: 2026-12-01T08:42:20.505653Z
+Stopped at: Phase 06.55 complete, ready to plan Phase 7
 Resume file: None

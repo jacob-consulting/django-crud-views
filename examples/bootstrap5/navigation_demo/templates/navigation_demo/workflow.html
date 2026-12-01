@@ -1,5 +1,5 @@
-{% load i18n %}
-<h2>{% translate "Workflow" %}</h2>
+{% load i18n crud_views %}
+{% cv_heading level=2 size=4 %}{% translate "Workflow" %}{% endcv_heading %}
 <p>{% translate "This illustrative workflow shows how a questionnaire could progress. No transitions are performed." %}</p>
 <ol>
     <li>{% translate "Draft: save answers while working through the pages." %}</li>

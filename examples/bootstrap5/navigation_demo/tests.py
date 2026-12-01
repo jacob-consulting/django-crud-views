@@ -16,6 +16,7 @@ import pytest
 from django.contrib.auth import get_user_model
 from django.contrib.contenttypes.models import ContentType
 from django.db import connection
+from django.template.loader import render_to_string
 from django.test import override_settings
 from django.test.utils import CaptureQueriesContext
 from django.urls import clear_url_caches, resolve, reverse
@@ -378,6 +379,214 @@ def test_preview_saved_answers_independent_of_completion(client):
         "Yes",
     ]
     assert "No readable questions on this page." in content.text_content()
+
+
+def preview_content(response):
+    assert response.status_code == 200
+    (content,) = html.fromstring(response.content).xpath('//div[contains(@class,"card-body")]')
+    return content
+
+
+def test_preview_saved_answers_order_escape_isolation_and_no_writes(client):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    # Equal definition positions must use answer PKs, not insertion/prefetch accidents.
+    models.PageDefinition.objects.filter(pk=data.later.page_id).update(position=10)
+    page_title = '<script>alert("page")</script>'
+    question_label = '<img src=x onerror="question()">'
+    saved_answer = "  <script>answer()</script>\nSecond line & more  "
+    models.PageDefinition.objects.filter(pk=data.first.page_id).update(title=page_title)
+    models.QuestionDefinition.objects.filter(pk=data.questions[0].question_id).update(label=question_label)
+    models.QuestionAnswer.objects.filter(pk=data.questions[0].pk).update(answer=saved_answer, is_answered=False)
+    other_definition = models.PageDefinition.objects.create(title="Private other-owner page")
+    other_question = models.QuestionDefinition.objects.create(
+        page=other_definition, label="Private other-owner question"
+    )
+    other_page = models.PageAnswer.objects.create(questionnaire_answer=data.other, page=other_definition)
+    models.QuestionAnswer.objects.create(
+        page_answer=other_page, question=other_question, answer="Private other-owner saved answer"
+    )
+    before = {model: list(model.objects.order_by("pk").values()) for model in all_demo_models(models)}
+    client.force_login(actor_for(models, actions=("view",)))
+    response = client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk}))
+    content = preview_content(response)
+    assert content.xpath(".//h3/text()") == ["Later page", page_title, "Empty page"]
+    assert content.xpath(".//dt/text()") == ["Later answer", "Answered first", "Answered tie", question_label]
+    assert not content.xpath(".//script | .//img | .//form | .//input")
+    (saved,) = content.xpath(".//dd[br]")
+    assert len(saved.xpath("./br")) == 1
+    assert saved.text_content() == saved_answer.replace("\n", "")
+    assert content.xpath(".//section[2]//dt[last()]/text()") == [question_label]
+    for denied in (data.other.title, other_definition.title, other_question.label, "Private other-owner saved answer"):
+        assert denied not in response.content.decode()
+    assert {model: list(model.objects.order_by("pk").values()) for model in all_demo_models(models)} == before
+
+
+@pytest.mark.parametrize("answer", ["", " \n\t ", "  Saved text  "])
+@pytest.mark.parametrize("answered", [False, True])
+def test_preview_saved_answers_blankness_ignores_flags(client, answer, answered):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    models.QuestionAnswer.objects.filter(pk=data.questions[0].pk).update(answer=answer, is_answered=answered)
+    client.force_login(actor_for(models, actions=("view",)))
+    content = preview_content(client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk})))
+    (shown,) = content.xpath('.//dt[normalize-space(.)="Unanswered"]/following-sibling::dd[1]')
+    assert shown.text_content() == (answer if answer.strip() else "Not answered")
+
+
+def test_preview_saved_answers_no_pages(client):
+    page_views()
+    models, _ = demo_modules()
+    root = models.QuestionnaireAnswer.objects.create(title="No pages")
+    client.force_login(actor_for(models, actions=("view",)))
+    content = preview_content(client.get(reverse("questionnaire_answer-preview", kwargs={"pk": root.pk})))
+    assert not content.xpath(".//h3 | .//dt | .//dd")
+    assert "No readable pages are available for this questionnaire." in content.text_content()
+
+
+@pytest.mark.parametrize("missing", ["page", "question"])
+def test_preview_permissions_model_grants_filter_readout(client, missing):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    actor = get_user_model().objects.create_user(username="partial-preview")
+    grant_model_perms(actor, models.QuestionnaireAnswer, actions=("view",))
+    permitted = models.QuestionAnswer if missing == "page" else models.PageAnswer
+    grant_model_perms(actor, permitted, actions=("view",))
+    client.force_login(actor)
+    response = client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk}))
+    content = preview_content(response)
+    assert not content.xpath(".//dt | .//dd")
+    for answer in data.questions:
+        assert answer.question.label not in content.text_content()
+    if missing == "page":
+        assert not content.xpath(".//h3")
+        assert "No readable pages are available for this questionnaire." in content.text_content()
+        assert not response.context["preview_pages"]
+    else:
+        assert content.xpath(".//h3/text()") == ["First page", "Later page", "Empty page"]
+        assert content.text_content().count("No readable questions on this page.") == 3
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("hook", ["cv_has_access", "cv_action_enabled"])
+def test_preview_permissions_per_target_denial(client, monkeypatch, kind, hook):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    denied = data.first if kind == "page" else data.questions[1]
+    target = views.cv_page_answer if kind == "page" else views.cv_question_answer
+    monkeypatch.setattr(
+        target.get_view_class("detail"),
+        hook,
+        classmethod(lambda cls, user, obj=None: obj is not None and obj.pk != denied.pk),
+    )
+    # Unique answer values make leakage assertions independent of other allowed rows.
+    for answer in data.questions:
+        models.QuestionAnswer.objects.filter(pk=answer.pk).update(answer=f"Saved answer {answer.pk} secret")
+    client.force_login(actor_for(models))
+    response = client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk}))
+    content = preview_content(response)
+    denied_questions = data.questions[:3] if kind == "page" else [denied]
+    for answer in denied_questions:
+        assert answer.question.label not in content.text_content()
+        assert f"Saved answer {answer.pk} secret" not in response.content.decode()
+    if kind == "page":
+        assert data.first.page.title not in content.text_content()
+        assert [page.pk for page in response.context["preview_pages"]] == [data.later.pk, data.empty.pk]
+    assert "Later answer" in content.text_content()
+
+
+@pytest.mark.parametrize("actor_kind, status", [("anonymous", 302), ("inactive", 302), ("no-grants", 403)])
+def test_preview_permissions_request_gate(client, monkeypatch, actor_kind, status):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    if actor_kind != "anonymous":
+        actor = (
+            actor_for(models) if actor_kind == "inactive" else get_user_model().objects.create_user(username="denied")
+        )
+        if actor_kind == "inactive":
+            actor.is_active = False
+            actor.save(update_fields=["is_active"])
+        client.force_login(actor)
+    projection = Mock(side_effect=AssertionError("Denied requests must not project child content"))
+    monkeypatch.setattr(views.QuestionnaireAnswerPreviewView, "get_context_data", projection)
+    response = client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk}))
+    assert response.status_code == status
+    projection.assert_not_called()
+    for title in (data.root.title, data.first.page.title, data.questions[0].question.label):
+        assert title not in response.content.decode()
+
+
+def test_preview_permissions_root_gate_and_post_remain_authoritative(client, monkeypatch):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    url = reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk})
+    before = list(models.QuestionAnswer.objects.order_by("pk").values())
+    assert client.post(url, {"answer": "Unexpected write", "is_answered": "on"}).status_code == 405
+    assert list(models.QuestionAnswer.objects.order_by("pk").values()) == before
+    assert client.get(reverse("questionnaire_answer-preview", kwargs={"pk": 999999})).status_code == 404
+    monkeypatch.setattr(views.QuestionnaireAnswerPreviewView, "has_permission", lambda self: False)
+    checker = Mock(side_effect=AssertionError("Child link eligibility cannot admit the root request"))
+    monkeypatch.setattr(views, "check_link_access", checker)
+    assert client.get(url).status_code == 403
+    checker.assert_not_called()
+
+
+@pytest.mark.parametrize("page_count", [0, 1, 8])
+def test_preview_projection_two_queries_and_loaded_ancestors(rf, monkeypatch, page_count):
+    views = page_views()
+    models, _ = demo_modules()
+    root = models.QuestionnaireAnswer.objects.create(title="Projection costs")
+    for index in range(page_count):
+        definition = models.PageDefinition.objects.create(title=f"Page {index}", position=index)
+        page = models.PageAnswer.objects.create(questionnaire_answer=root, page=definition)
+        for position in range(3):
+            question = models.QuestionDefinition.objects.create(
+                page=definition, label=f"Question {position}", position=position
+            )
+            models.QuestionAnswer.objects.create(page_answer=page, question=question, answer="Saved")
+    actor = actor_for(models, actions=("view",))
+    actor.get_all_permissions()
+    request = rf.get(reverse("questionnaire_answer-preview", kwargs={"pk": root.pk}))
+    request.user = actor
+    view = views.QuestionnaireAnswerPreviewView()
+    view.setup(request, pk=str(root.pk))
+    view.object = root
+    checker = Mock(wraps=link_access.check_link_access)
+    monkeypatch.setattr(views, "check_link_access", checker)
+    # Isolate the explicit projection from request admission, navbar and tree rendering.
+    with CaptureQueriesContext(connection) as projection_queries:
+        context = view.get_context_data()
+        pages = context["preview_pages"]
+        values = [
+            (page.page.title, [(answer.question.label, answer.answer) for answer in page.preview_questions])
+            for page in pages
+        ]
+    assert len(projection_queries) == (2 if page_count else 1)
+    assert len(values) == page_count
+    assert checker.call_count == page_count * 4
+    for call in checker.call_args_list:
+        obj = call.kwargs["obj"]
+        known = call.kwargs["known_ancestors"]
+        assert known[-1] is root
+        if call.args[0] is views.cv_page_answer.get_view_class("detail"):
+            assert known == (root,)
+            assert obj.questionnaire_answer_id == root.pk
+        else:
+            assert call.args[0] is views.cv_question_answer.get_view_class("detail")
+            assert len(known) == 2
+            assert any(known[0] is page for page in pages)
+            assert obj.page_answer_id == known[0].pk
+    with CaptureQueriesContext(connection) as rendering_queries:
+        rendered = render_to_string("navigation_demo/preview.html", context)
+    assert len(rendering_queries) == 0
+    assert rendered.count("<dt>") == page_count * 3
 
 
 @pytest.mark.parametrize("count", [0, 1, 3])

@@ -105,8 +105,20 @@ def test_actions_exact_routes_and_owner_context(client, kind, key):
     assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
     assert header.xpath(".//nav//a/@href") == [
         reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
-        for action in ("detail", "update", "review")
+        for action in ("detail", "preview", "workflow", "history")
     ]
+    assert [link.text_content().strip() for link in header.xpath(".//nav//a")] == [
+        "Detail",
+        "Preview",
+        "Workflow",
+        "History",
+    ]
+    assert not header.xpath(".//nav//a//i | .//nav//a//svg")
+    assert header.xpath('.//nav//a[@aria-current="page"]/@href') == (
+        [urls["detail"]] if kind == "owner" and key == "detail" else []
+    )
+    if key == "detail":
+        assert document.xpath('//div[contains(@class,"card-header")]//a[@href=$url]', url=urls["update"])
     result = view.cv_resolve_navigation("questionnaire")
     selected = [node for node in walk_nodes(result.nodes) if node.active]
     assert [node.id for node in selected] == [f"{viewset.name.replace('_', '-')}:{obj.pk}"]
@@ -300,8 +312,72 @@ def test_shared_owner_header_omits_denied_edit_on_descendant(client):
     (header,) = html.fromstring(response.content).xpath('//header[@class="navigation-demo-owner"]')
     assert data.root.title in header.text_content()
     assert header.xpath(".//nav//a/@href") == [
-        reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk}) for key in ("detail", "review")
+        reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk})
+        for key in ("detail", "preview", "workflow", "history")
     ]
+    assert not html.fromstring(response.content).xpath(
+        '//div[contains(@class,"card-header")]//a[contains(@href,"/update/")]'
+    )
+
+
+@pytest.mark.parametrize("key", ["preview", "workflow", "history"])
+@pytest.mark.parametrize("readonly", [False, True])
+def test_owner_sections_preserve_header_and_context_actions(client, key, readonly):
+    views = page_views()
+    assert views.cv_questionnaire_answer.is_view_registered(key), f"Owner {key} section must be registered"
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",) if readonly else ("view", "change")))
+    url = reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk})
+    response = client.get(url)
+    assert response.status_code == 200
+    assert_owner_context(response, data)
+    document = html.fromstring(response.content)
+    (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+    assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+    assert [link.text_content().strip() for link in header.xpath(".//nav//a")] == [
+        "Detail",
+        "Preview",
+        "Workflow",
+        "History",
+    ]
+    assert header.xpath('.//nav//a[@aria-current="page"]/@href') == [url]
+    assert not header.xpath(".//nav//a//i | .//nav//a//svg")
+    (content,) = document.xpath('//div[contains(@class,"card-body")]')
+    assert content.xpath("./h2/text()") == [key.title()]
+    assert not content.xpath(".//form | .//input | .//button")
+    edit = document.xpath(
+        '//div[contains(@class,"card-header")]//a[@href=$url]',
+        url=reverse("questionnaire_answer-update", kwargs={"pk": data.root.pk}),
+    )
+    assert bool(edit) is not readonly
+    if key == "workflow":
+        assert "illustrative" in content.text_content().lower()
+    if key == "history":
+        assert all("sample" in item.text_content().lower() for item in content.xpath(".//li"))
+        assert content.xpath(".//li")
+
+
+def test_preview_saved_answers_independent_of_completion(client):
+    views = page_views()
+    assert views.cv_questionnaire_answer.is_view_registered("preview"), "Saved answers need a Preview section"
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    models.QuestionAnswer.objects.filter(pk=data.questions[0].pk).update(answer="A saved draft")
+    models.QuestionAnswer.objects.filter(pk=data.questions[1].pk).update(answer="   \n\t")
+    client.force_login(actor_for(models, actions=("view",)))
+    response = client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk}))
+    assert response.status_code == 200
+    (content,) = html.fromstring(response.content).xpath('//div[contains(@class,"card-body")]')
+    assert content.xpath(".//h3/text()") == ["First page", "Later page", "Empty page"]
+    assert content.xpath(".//dt/text()") == ["Answered first", "Answered tie", "Unanswered", "Later answer"]
+    assert [answer.text_content().strip() for answer in content.xpath(".//dd")] == [
+        "Not answered",
+        "Yes",
+        "A saved draft",
+        "Yes",
+    ]
+    assert "No readable questions on this page." in content.text_content()
 
 
 @pytest.mark.parametrize("count", [0, 1, 3])
@@ -616,15 +692,19 @@ def test_export_source_selection_is_explicit_and_app_relative():
         "templates/navigation_demo/base.html",
         "templates/navigation_demo/crud_base.html",
         "templates/navigation_demo/answer_list.html",
+        "templates/navigation_demo/preview.html",
+        "templates/navigation_demo/workflow.html",
+        "templates/navigation_demo/history.html",
         "static/navigation_demo/export.js",
         "static/navigation_demo/navigation.css",
     )
     for viewset in (views.cv_questionnaire_answer, views.cv_page_answer, views.cv_question_answer):
         keys = (
-            ("list", "detail", "update", "review")
+            ("list", "detail", "update", "review", "preview", "workflow", "history")
             if viewset is views.cv_questionnaire_answer
             else ("detail", "update", "review")
         )
+        assert set(viewset.get_all_views()) == set(keys)
         for key in keys:
             assert viewset.get_view_class(key).example_source_files == expected
     for name in expected:
@@ -692,7 +772,16 @@ def test_navigation_main_and_questionnaire_resolve_independently_on_real_descend
         unused.assert_not_called()
 
 
-@pytest.mark.parametrize("route", ["questionnaire_answer-list", "question_answer-update"])
+@pytest.mark.parametrize(
+    "route",
+    [
+        "questionnaire_answer-list",
+        "question_answer-update",
+        "questionnaire_answer-preview",
+        "questionnaire_answer-workflow",
+        "questionnaire_answer-history",
+    ],
+)
 def test_navigation_source_panels_render_actual_selected_files(client, route):
     from project.features import FEATURES
 
@@ -701,6 +790,9 @@ def test_navigation_source_panels_render_actual_selected_files(client, route):
     data = prepared_answers(models)
     client.force_login(actor_for(models))
     kwargs = page_target(views, data, "question")[2] if route == "question_answer-update" else {}
+    if route in {"questionnaire_answer-preview", "questionnaire_answer-workflow", "questionnaire_answer-history"}:
+        assert views.cv_questionnaire_answer.is_view_registered(route.split("-")[-1])
+        kwargs = {"pk": data.root.pk}
     response = client.get(reverse(route, kwargs=kwargs))
     assert response.status_code == 200
     document = html.fromstring(response.content)

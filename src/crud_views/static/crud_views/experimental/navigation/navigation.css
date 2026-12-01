@@ -1,5 +1,5 @@
-/* Opt-in stock navigation styles. All selectors stay inside experimental wrappers. */
-[data-cv-experimental-navigation] {
+/* Opt-in tree styles. Top navigation uses the host Bootstrap navbar unchanged. */
+[data-cv-experimental-navigation="tree"] {
     min-width: 0;
     max-inline-size: 100%;
     font-family: inherit;
@@ -9,58 +9,28 @@
     overflow-wrap: anywhere;
 }
 
-[data-cv-experimental-navigation] :is(ul, li, a, button, span, small) {
+[data-cv-experimental-navigation="tree"] :is(ul, li, a, button, span, small) {
     min-width: 0;
 }
 
-[data-cv-experimental-navigation] :is(a, button, .dropdown-header, .badge) {
+[data-cv-experimental-navigation="tree"] :is(a, button, .dropdown-header, .badge) {
     white-space: normal;
     overflow-wrap: anywhere;
 }
 
-[data-cv-experimental-navigation] :is(small, .small) {
+[data-cv-experimental-navigation="tree"] :is(small, .small) {
     font-size: .875rem;
     font-weight: 400;
     line-height: 1.5;
 }
 
-[data-cv-experimental-navigation] i[aria-hidden="true"] {
+[data-cv-experimental-navigation="tree"] i[aria-hidden="true"] {
     margin-inline-end: .25rem;
 }
 
-[data-cv-experimental-navigation] :is(a, button):focus-visible {
+[data-cv-experimental-navigation="tree"] :is(a, button):focus-visible {
     outline: 2px solid var(--bs-emphasis-color, currentColor);
     outline-offset: 2px;
-}
-
-[data-cv-experimental-navigation="top"] {
-    position: relative;
-    /* A percentage alone cannot cap the intrinsic width of a collapsed navbar's
-       flex child when a group has its own long link. Keep a definite viewport cap. */
-    max-inline-size: calc(100vw - 1.5rem);
-}
-
-/* Expanded dropdowns anchor to the menu wrapper, keeping the rightmost group
-   inside the same available width. Bootstrap retains its narrow-screen flow. */
-[data-cv-experimental-navigation="top"] > ul > li {
-    position: static;
-}
-
-[data-cv-experimental-navigation="top"] .dropdown-menu {
-    inset-inline-start: 0;
-    inset-inline-end: auto;
-    inline-size: max-content;
-    min-inline-size: min(10rem, 100%);
-    max-inline-size: min(32rem, 100%, calc(100vw - 2rem));
-    max-block-size: calc(100vh - 5rem);
-    max-block-size: calc(100dvh - 5rem);
-    overflow-y: auto;
-}
-
-[data-cv-experimental-navigation="top"] .dropdown-header {
-    font-size: 1rem;
-    font-weight: 500;
-    text-decoration: underline;
 }
 
 [data-cv-experimental-navigation="tree"] ul {

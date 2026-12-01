@@ -535,7 +535,8 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 - **Experimental navigation dropdowns** (#423): dropdown links now use Bootstrap's own item styling,
   keeping their text readable inside a dark navbar. The separate `experimental-navigation-top:dropdown-link`
-  class slot allows themes to customize those entries independently of top-level links.
+  class slot allows themes to customize those entries independently of top-level links. Top menus retain
+  standard Bootstrap positioning and sizing; each dropdown opens beneath its own item.
 
 - **Guardian create supplied parents** (#418): concrete-compatible supplied parents now keep their row identity,
   including under proxy declarations. A Folder that also fits the child model checks its own PK; pass

@@ -38,8 +38,8 @@ function uiMappings() {
     const layout = ['layout-1280', 'layout-320', 'layout-reflow'];
     return {
         'E1.empty': ['empty'], 'E1.loading': ['smoke'], 'E1.error': ['errors'],
-        'E1.populated': ['deep-projection'], 'E1.partial': ['one'], 'E1.overflow': layout,
-        'E1.zero-one-many': ['empty', 'one', 'deep-projection'], 'E1.long-text': layout,
+        'E1.populated': ['deep-projection'], 'E1.partial': ['one'], 'E1.overflow': ['smoke'],
+        'E1.zero-one-many': ['empty', 'one', 'deep-projection'], 'E1.long-text': ['smoke', 'deep-projection'],
         'E2.empty': ['empty', 'empty-owner'], 'E2.loading': ['smoke', 'keyboard'], 'E2.error': ['errors', 'no-js', 'missing-adapter'],
         'E2.populated': ['actions', 'keyboard'], 'E2.partial': ['one', 'denied-group', 'denied-prune'],
         'E2.overflow': layout, 'E2.zero-one-many': ['empty', 'one', 'deep-projection'], 'E2.long-text': layout,
@@ -227,12 +227,31 @@ async function smoke(env) {
             assert.equal(await menu.getAttribute('aria-expanded'), 'true');
             const links = page.locator(`${TOP} .dropdown-menu.show a`);
             assert(await links.count() > 0);
+            const placement = await menu.evaluate(toggle => {
+                const item = toggle.parentElement, dropdown = item.querySelector('.dropdown-menu');
+                const box = dropdown.getBoundingClientRect(), trigger = toggle.getBoundingClientRect();
+                const style = getComputedStyle(dropdown), next = item.nextElementSibling;
+                return {itemLeft: item.getBoundingClientRect().left, left: box.left, top: box.top, bottom: box.bottom,
+                    triggerBottom: trigger.bottom, nextTop: next?.getBoundingClientRect().top,
+                    position: style.position, maxHeight: style.maxHeight, overflow: style.overflowY,
+                    whiteSpace: getComputedStyle(dropdown.querySelector('a')).whiteSpace};
+            });
+            assert(Math.abs(placement.left - placement.itemLeft) <= 1,
+                `Dropdown must open beneath its own menu item: ${JSON.stringify(placement)}`);
+            assert.equal(placement.position, width >= 1200 ? 'absolute' : 'static');
+            assert(placement.top >= placement.triggerBottom, 'Dropdown must appear below its trigger');
+            assert.equal(placement.maxHeight, 'none', 'Bootstrap owns dropdown height');
+            assert.equal(placement.overflow, 'visible', 'Bootstrap menus use document scrolling');
+            assert.equal(placement.whiteSpace, 'nowrap', 'Retain stock Bootstrap item wrapping');
+            if (width < 1200 && placement.nextTop !== undefined) {
+                assert(placement.nextTop >= placement.bottom, 'Mobile dropdown must push the next group down');
+            }
             const normal = await contrast(page);
             await links.first().hover();
             const hovered = await contrast(page);
             await links.first().focus();
             const focused = await contrast(page);
-            topMenus.push({width, label: await menu.innerText(), normal, hovered, focused});
+            topMenus.push({width, label: await menu.innerText(), placement, normal, hovered, focused});
             await capture(`top-menu-${width}-${topMenus.length}`);
             await page.keyboard.press('Escape');
             assert.equal(await menu.getAttribute('aria-expanded'), 'false');
@@ -420,12 +439,19 @@ async function runCases(env, selection) {
     const beforeExport = JSON.stringify(data);
     await page.locator(`${TOP} button`).first().click();
     assert.equal(JSON.stringify(await treeData()), beforeExport);
-    add('deep-projection', {retainedLinks: hrefs.length, exportDepth: 7, oneDropdown: true, escaped: true, unchangedExport: true});
+    const stockSizing = await page.locator(`${TOP} .dropdown-menu`).evaluate(menu => ({
+        maxHeight: getComputedStyle(menu).maxHeight, overflow: getComputedStyle(menu).overflowY,
+        whiteSpace: getComputedStyle(menu.querySelector('a')).whiteSpace,
+    }));
+    assert.deepEqual(stockSizing, {maxHeight: 'none', overflow: 'visible', whiteSpace: 'nowrap'});
+    add('deep-projection', {retainedLinks: hrefs.length, exportDepth: 7, oneDropdown: true, escaped: true,
+        unchangedExport: true, stockSizing});
 
     for (const [id, width, zoom] of [['layout-1280', 1280, 1], ['layout-320', 320, 1], ['layout-reflow', 640, 2]]) {
         await page.setViewportSize({width, height: 900});
         await ctx.addCookies([{name: 'django_language', value: 'de', url: base}]);
-        await visit('deep', ready.urls.owner.detail);
+        // Stress the tree while retaining the example's ordinary Bootstrap navbar.
+        await visit('deep-tree', ready.urls.owner.detail);
         if (zoom === 2) await page.evaluate(() => {document.documentElement.style.fontSize = '200%';});
         if (width < 992) {
             const toggle = page.locator('[data-navigation-demo-toggle]');
@@ -453,7 +479,7 @@ async function runCases(env, selection) {
                     expected: labels[button.getAttribute('aria-expanded') === 'true' ? 'collapse' : 'expand'],
                     targets: tree.querySelectorAll(`[id="${button.getAttribute('aria-controls')}"]`).length};
             });
-            const links = [...tree.querySelectorAll('a'), ...top.querySelectorAll('a')].map(link => {
+            const links = [...tree.querySelectorAll('a')].map(link => {
                 const style = getComputedStyle(link); return {text: link.textContent, overflow: style.textOverflow,
                     scroll: link.scrollWidth, client: link.clientWidth, hidden: style.visibility === 'hidden'};
             });
@@ -477,8 +503,7 @@ async function runCases(env, selection) {
         facts.alignment = await treeAlignment(page);
         facts.metadataPresentation = await metadataPresentation(page);
         assert(facts.pageWidth <= facts.viewport + 1, `${id}: page overflow ${facts.pageWidth}/${facts.viewport}`);
-        assert(facts.menu.left >= -1 && facts.menu.right <= facts.viewport + 1 && facts.menu.overflow === 'auto');
-        assert(facts.menu.scroll > facts.menu.client, 'Many dropdown entries must actually scroll');
+        assert(facts.menu.left >= -1 && facts.menu.right <= facts.viewport + 1 && facts.menu.overflow === 'visible');
         assert(facts.tree.height > 900 && facts.tree.overflow === 'visible', 'Tree must use document scrolling');
         if (width === 320) assert(facts.tree.indents.slice(3).every(value => value === 0));
         assert(facts.controls.every(item => item.width >= 40 && item.height >= 40 && item.name === item.expected && item.targets === 1));

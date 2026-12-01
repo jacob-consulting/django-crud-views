@@ -263,6 +263,7 @@ class FixtureMiddleware:
                 )
             elif scenario in {
                 "deep",
+                "deep-tree",
                 "empty",
                 "one",
                 "denied-group",
@@ -283,7 +284,7 @@ class FixtureMiddleware:
                 stack.enter_context(
                     patch.object(QuestionnaireNavigationMixin, "cv_navigations", {"questionnaire": tree})
                 )
-                if scenario != "equal-pk":
+                if scenario not in {"equal-pk", "deep-tree"}:
                     main = Navigation(
                         items=provider, label="Hauptnavigation", hide_denied_branches=tree.hide_denied_branches
                     )

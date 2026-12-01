@@ -344,8 +344,11 @@ hidden “Current item” text. Section/ancestor highlighting adds “Current se
 Landmarks are labelled; links and buttons are separate native controls with normal Tab/Enter/Space behavior.
 Disclosure has descriptive translated names, unique `aria-controls`, synchronized `aria-expanded` and focus return
 before an accepted collapse hides a focused descendant. Missing scripts/dependencies or enhancement failure leave
-readable links. Scoped CSS wraps long text, retains visible focus and natural tree height, gives toggles 40px targets,
-and limits dropdowns to the viewport. Translatable source does not itself certify a translated catalogue.
+readable links. Scoped tree CSS wraps long text, retains visible focus and natural height, and gives toggles 40px
+targets. The top menu uses the host Bootstrap navbar's normal positioning, sizing, nowrap labels and document
+scrolling. Unusually long menu labels/lists may need application-owned styles or the tree renderer; the stock
+top menu does not guarantee viewport containment for arbitrary content. Translatable source does not itself
+certify a translated catalogue.
 
 ## INSTALLED_APPS ordering (the one rule that matters)
 

@@ -6,10 +6,10 @@ current_phase_name: Add experimental navigation with dynamic menus and entity tr
 current_plan: 15
 status: verifying
 stopped_at: Phase 06.55 option A implemented and verified; final visual UAT pending, A/B/C archived
-last_updated: "2026-12-01T06:46:17Z"
+last_updated: "2026-12-01T07:16:47Z"
 last_activity: 2026-12-01
-last_activity_desc: Implemented selected layout A, verified the example and preserved A/B/C with a restart launcher
-state_head: bbf9537d
+last_activity_desc: Standard questionnaire overview table implemented and checked; A/B/C blueprints remain preserved
+state_head: 105815a0
 progress:
   total_phases: 62
   completed_phases: 60
@@ -38,7 +38,7 @@ Total Plans in Phase: 16
 Status: 16/16 plans executed — option A implemented; final visual acceptance and verification refresh pending
 Last activity: 2026-12-01 — Option A implemented and checked; full A/B/C blueprint archive retained in the phase folder
 
-Next: Review implemented A at http://localhost:9000/experimental-navigation/questionnaire_answer/101/detail/ (alice/alice). The shared QuestionnaireAnswer header spans a left tree and ordinary Bootstrap content card; chevrons are light and unboxed. All original plans plus gap plan 16 are executed. Final checks: 746 examples +350 subtests, 45 locale, 41 guards, 25 browser scenarios. Complete A/B/C blueprints (including B) and restart launcher are preserved at the phase's previews/navigation-split-layout/ and served at /blueprints/. Final visual UAT and fresh whole-phase verification remain pending; old verification fingerprints are historical. The live server uses a disposable database and leaves port 8080 untouched. No ship/push/merge or phase completion.
+Next: Review implemented A at https://cv.jacob-consulting.org/experimental-navigation/questionnaire_answer/ (alice/alice). The shared QuestionnaireAnswer header spans a left tree and ordinary Bootstrap content card; chevrons are light and unboxed. All original plans plus gap plan 16 are executed. Final checks: 747 examples +350 subtests and 25 browser scenarios after standard overview adoption; prior locale/inventory checks retained. Complete A/B/C blueprints (including B) and restart launcher are preserved at the phase's previews/navigation-split-layout/ and served at /blueprints/. Final visual UAT and fresh whole-phase verification remain pending; old verification fingerprints are historical. The live server uses a disposable database and leaves port 8080 untouched. No ship/push/merge or phase completion.
 
 ### Phase 06.55 plan 12 — 2026-11-30
 
@@ -2992,6 +2992,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-01T06:47:17Z
+Last session: 2026-12-01T07:16:47Z
 Stopped at: Phase 06.55 option A implemented and verified; final visual UAT pending, A/B/C archived
 Resume file: None

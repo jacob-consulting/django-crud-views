@@ -412,8 +412,11 @@ def test_documented_experimental_section_and_catalogue_have_reciprocal_links():
     assert f"]({live})" in REFERENCE.read_text() and f"]({live})" in index
 
 
-def test_documented_questionnaire_example_narrative():
-    section = REFERENCE.read_text().split("## Questionnaire answer example\n", 1)[1].split("## Supported bounds", 1)[0]
+@pytest.mark.parametrize(
+    "document", [REFERENCE, ROOT / "superpowers/notes/2026-11-30-questionnaire-navigation-api-draft.md"]
+)
+def test_documented_questionnaire_example_narrative(document):
+    section = document.read_text().split("## Questionnaire answer example\n", 1)[1].split("\n## ", 1)[0]
     assert re.findall(r"^\d\. \*\*(\w+)\*\*", section, re.MULTILINE) == ["Detail", "Preview", "Workflow", "History"]
     normalized = " ".join(section.split())
     for phrase in (
@@ -438,7 +441,48 @@ def test_documented_questionnaire_example_narrative():
         "preserves the edit URL and unsaved answer",
     ):
         assert phrase in normalized
-    assert "(../reference/navbar.md)" in section and "(../reference/modals.md)" in section
+    for name in ("navbar", "modals"):
+        (link,) = re.findall(rf"\]\(([^)]+/{name}\.md)\)", section)
+        assert (document.parent / link).resolve() == ROOT / f"docs/reference/{name}.md"
+
+
+def test_documented_direct_app_migration_and_current_adoption():
+    migration = (ROOT / "docs/migrating-1.0.md").read_text().split("## Experimental navigation adoption", 1)[1]
+    migration = migration.split("## Link access hooks", 1)[0]
+    unreleased = (ROOT / "CHANGELOG.md").read_text().split("## Unreleased\n", 1)[1].split("\n## ", 1)[0]
+    breaking = unreleased.split("### Breaking\n", 1)[1].split("\n### ", 1)[0]
+    added = unreleased.split("- **Experimental navigation** (#423):", 1)[1].split("\n- ", 1)[0]
+    for text in (migration, breaking):
+        for token in (
+            "crud_views_experimental",
+            "INSTALLED_APPS",
+            "crud_views_experimental.navigation",
+            "crud_views_experimental/navigation/",
+            "same",
+            "dependencies",
+            "logger",
+            "Restart",
+        ):
+            assert token.lower() in text.lower()
+    for token in (
+        "navbar.html",
+        "tree.html",
+        "children.html",
+        "node_content.html",
+        "tree.css",
+        "tree.js",
+        "collectstatic",
+    ):
+        assert token in migration
+    assert "#experimental-navigation-app-move)" in breaking
+    assert "crud_views_experimental.navigation" in added
+    assert "crud_views.experimental.navigation" not in added
+    assert "docs/experimental/navigation.md" in added and "reference/experimental_navigation.md" not in added
+    readme = (ROOT / "README.md").read_text()
+    assert "INSTALLED_APPS" in readme and "crud_views_experimental.navigation" in readme
+    assert "(docs/experimental/navigation.md)" in readme
+    assert "six separate Django apps" in (ROOT / "CLAUDE.md").read_text()
+    assert "docs/experimental/.pages" in (ROOT / "mkdocs.yml").read_text()
 
 
 def test_documented_compatibility_covers_each_public_surface():

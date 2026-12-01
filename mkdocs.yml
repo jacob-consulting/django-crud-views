@@ -1,7 +1,7 @@
 site_name: Django CRUD Views
 theme: readthedocs
-# Navigation is owned by docs/.pages and docs/reference/.pages (awesome-pages).
-# The experimental navigation reference is enrolled there under Actions & navigation.
+# Navigation is owned by docs/.pages, docs/reference/.pages and docs/experimental/.pages (awesome-pages).
+# Experimental navigation has its own top-level Experimental section.
 plugins:
     - search
     - awesome-pages

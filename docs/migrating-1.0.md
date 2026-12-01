@@ -7,12 +7,14 @@ touch.
 
 ## Experimental navigation adoption
 
-Issue #423 ships **opt-in experimental navigation in 1.0.0**. Existing projects need no navigation migration;
+Issue #423 ships **opt-in experimental navigation in 1.0.0**. Projects that have not adopted it need no navigation migration;
 the stable `NavBar`, `check_link_access` and destination request gates keep their contracts. The example project
 deliberately adopts named `main` from its feature catalogue and a separate QuestionnaireAnswer → PageAnswer →
 QuestionAnswer tree. Its navbar shell, language/authentication controls and existing formsets demo remain.
 
-To adopt the [experimental API](reference/experimental_navigation.md):
+To adopt the [experimental API](experimental/navigation.md), first add `"crud_views_experimental"` alongside
+`"crud_views"` in `INSTALLED_APPS`. It is bundled in the same `django-crud-views` wheel, with no extra dependencies
+and no separate experimental extra. Import declarations from `crud_views_experimental.navigation`.
 
 1. Define static nodes or a synchronous finite provider. Own tenant/role selection, ordering and aggregates;
    supply exact registered GET targets, objects and nearest-first ancestors. A visible link does not guarantee
@@ -33,10 +35,38 @@ To adopt the [experimental API](reference/experimental_navigation.md):
 The experimental compatibility exception covers **Python declarations/results/mixin, settings, template tags,
 templates, contexts, class slots, static CSS/JavaScript assets, JavaScript API/DOM markers and system-check IDs**.
 The Python namespace alone does not classify settings or theme surfaces. Review the explicit
-[stability inventory](development/stability.md) and [experimental surface table](reference/experimental_navigation.md#experimental-compatibility)
+[stability inventory](development/stability.md) and [experimental surface table](experimental/navigation.md#experimental-compatibility)
 when maintaining overrides. Experimental breaking API changes may occur in minor releases, with changelog and
 migration guidance. Patch releases preserve compatibility. Promotion to stable requires a separate explicit
 maintainer decision; shipping in 1.0.0 or adding a recognized class key is not automatic graduation.
+
+### Experimental navigation app move
+
+Issue #425 directly moves the pre-1.0 experimental surface. Existing experimental consumers must update every
+import, named template override and static include; no aliases or compatibility shims retain the former paths.
+Core-only projects may continue to omit the app. Installing the distribution places its files on disk;
+`INSTALLED_APPS` activation enables the navigation checks, class defaults, tag discovery and German catalogue.
+
+| Surface | Before | After |
+| --- | --- | --- |
+| Django apps | `"crud_views"` | `"crud_views", "crud_views_experimental"` |
+| Python imports | `crud_views.experimental.navigation` | `crud_views_experimental.navigation` |
+| Templates and override directory | `crud_views/experimental/navigation/` | `crud_views_experimental/navigation/` |
+| Static asset directory | `crud_views/experimental/navigation/` | `crud_views_experimental/navigation/` |
+| Guide | `reference/experimental_navigation.md` | [Experimental navigation](experimental/navigation.md) |
+
+Move overrides for `navbar.html`, `tree.html`, `children.html` and `node_content.html` to the new template
+directory. Update any explicit `Navigation.template`, `node_content_template`, `{% include %}` and template-loader
+paths. Update `{% static %}` includes for `tree.css` and `tree.js` to the new static directory. The tag load name
+`crud_views_experimental_navigation`, settings, class-slot keys and JavaScript API remain unchanged.
+The logger identifier **`crud_views.experimental.navigation` remains unchanged**; keep that string in `LOGGING`.
+It is a logger name, not a supported Python import namespace.
+
+After deploying these changes, restart Django processes so the app registry and theme defaults are rebuilt,
+run your normal `collectstatic` deployment step, and refresh collected static assets and their CDN/browser caches.
+Review [theme overrides](reference/theme.md#experimental-navigation-overrides) and
+[JavaScript integration](reference/javascript.md#experimental-navigation) for the complete current contracts.
+These are migration instructions; no downstream deployed configuration has been inspected.
 
 ## Link access hooks
 

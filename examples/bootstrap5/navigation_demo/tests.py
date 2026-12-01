@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 import pytest
 from django.contrib.auth import get_user_model
 from django.contrib.contenttypes.models import ContentType
+from django.core.exceptions import PermissionDenied
 from django.db import connection
 from django.template.loader import render_to_string
 from django.test import override_settings
@@ -134,7 +135,7 @@ def test_help_instances(client, modal):
 
 @pytest.mark.parametrize("kind", ["page", "question"])
 @pytest.mark.parametrize("key", ["detail", "update", "review"])
-def test_help_presentation(client, kind, key):
+def test_help_presentation(client, caplog, kind, key):
     views = page_views()
     models, _ = demo_modules()
     data = prepared_answers(models)
@@ -152,6 +153,7 @@ def test_help_presentation(client, kind, key):
     assert help_link.get("aria-label", "Help") == "Help"
     assert help_link.get("data-cv-modal") is not None
     assert not help_link.xpath(".//i | .//svg")
+    assert not [record for record in caplog.records if record.levelno >= 30 and "icon" in record.message.lower()]
     detail_url = reverse(viewset.get_router_name("detail"), kwargs=kwargs)
     (detail_link,) = [link for link in actions if urlsplit(link.get("href")).path == detail_url]
     assert detail_link.xpath(".//i | .//svg"), "Existing context actions keep the icon-only example floor"
@@ -159,6 +161,218 @@ def test_help_presentation(client, kind, key):
     assert viewset.get_view_class("update").cv_modal is False
     if key == "update":
         assert document.xpath("//form[@method='post']")
+        response = client.get(reverse(viewset.get_router_name(key), kwargs=kwargs), headers={"X-CV-Modal": "true"})
+        assert response.status_code == 200
+        assert html.fromstring(response.content).xpath("//form[@method='post']")
+        assert_owner_context(response, data)
+
+
+@pytest.mark.parametrize("modal", [False, True])
+@pytest.mark.parametrize(
+    "kind, denied",
+    [(kind, denied) for kind in ("page", "question") for denied in ("target", "owner")] + [("question", "page")],
+)
+def test_help_permissions_each_model_grant(client, kind, denied, modal):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    models.QuestionAnswer.objects.filter(pk=data.questions[0].pk).update(answer="Private saved answer")
+    viewset, _, kwargs = page_target(views, data, kind)
+    target_model = models.PageAnswer if kind == "page" else models.QuestionAnswer
+    denied_model = {"target": target_model, "owner": models.QuestionnaireAnswer, "page": models.PageAnswer}[denied]
+    actor = get_user_model().objects.create_user(username="help-partial-grants")
+    for model in (models.QuestionnaireAnswer, models.PageAnswer, models.QuestionAnswer):
+        if model is not denied_model:
+            grant_model_perms(actor, model, actions=("view",))
+    client.force_login(actor)
+    response = client.get(
+        reverse(viewset.get_router_name("help"), kwargs=kwargs), headers={"X-CV-Modal": "true"} if modal else {}
+    )
+    assert response.status_code == 403
+    assert_help_undisclosed(response, data)
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("modal", [False, True])
+@pytest.mark.parametrize("actor_kind, status", [("anonymous", 302), ("inactive", 302), ("no-grants", 403)])
+def test_help_permissions_actor_admission(client, kind, modal, actor_kind, status):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    models.QuestionAnswer.objects.filter(pk=data.questions[0].pk).update(answer="Private saved answer")
+    if actor_kind != "anonymous":
+        actor = (
+            actor_for(models) if actor_kind == "inactive" else get_user_model().objects.create_user(username="denied")
+        )
+        if actor_kind == "inactive":
+            actor.is_active = False
+            actor.save(update_fields=["is_active"])
+        client.force_login(actor)
+    viewset, _, kwargs = page_target(views, data, kind)
+    response = client.get(
+        reverse(viewset.get_router_name("help"), kwargs=kwargs), headers={"X-CV-Modal": "true"} if modal else {}
+    )
+    assert response.status_code == status
+    if status == 302:
+        assert response["Location"].startswith("/login/")
+    assert_help_undisclosed(response, data)
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("modal", [False, True])
+def test_help_permissions_authenticated_inactive_actor(rf, monkeypatch, kind, modal):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    actor = actor_for(models)
+    actor.is_active = False
+    # ModelBackend rejects inactive sessions; exercise the guard with an authenticated inactive actor too.
+    viewset, _, kwargs = page_target(views, data, kind)
+    target = viewset.get_view_class("help")
+    render = Mock(side_effect=AssertionError("Inactive actors must not reach instance rendering"))
+    monkeypatch.setattr(target, "get_context_data", render)
+    request = rf.get(
+        reverse(viewset.get_router_name("help"), kwargs=kwargs), headers={"X-CV-Modal": "true"} if modal else {}
+    )
+    request.user = actor
+    with pytest.raises(PermissionDenied):
+        target.as_view()(request, **kwargs)
+    render.assert_not_called()
+
+
+def assert_help_undisclosed(response, data):
+    body = response.content.decode()
+    for protected in (
+        data.root.title,
+        data.first.page.title,
+        data.questions[0].question.label,
+        "Help for",
+        "Can I finish this later?",
+        "Private saved answer",
+    ):
+        assert protected not in body
+
+
+@pytest.mark.parametrize("modal", [False, True])
+@pytest.mark.parametrize(
+    "kind, coordinate",
+    [(kind, coordinate) for kind in ("page", "question") for coordinate in ("target", "owner", "wrong-owner")]
+    + [("question", coordinate) for coordinate in ("page", "wrong-page", "other-owner-page")],
+)
+def test_help_permissions_nested_coordinates(client, kind, coordinate, modal):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    data.questions[0].answer = "Private saved answer"
+    data.questions[0].save(update_fields=["answer"])
+    client.force_login(actor_for(models, actions=("view",)))
+    viewset, _, kwargs = page_target(views, data, kind)
+    if coordinate == "target":
+        kwargs["pk"] = 999999
+    elif coordinate == "owner":
+        kwargs["questionnaire_answer_pk"] = 999999
+    elif coordinate == "wrong-owner":
+        kwargs["questionnaire_answer_pk"] = data.other.pk
+    elif coordinate == "page":
+        kwargs["page_answer_pk"] = 999999
+    elif coordinate == "wrong-page":
+        kwargs["page_answer_pk"] = data.later.pk
+    else:
+        kwargs["page_answer_pk"] = models.PageAnswer.objects.get(questionnaire_answer=data.other).pk
+    response = client.get(
+        reverse(viewset.get_router_name("help"), kwargs=kwargs), headers={"X-CV-Modal": "true"} if modal else {}
+    )
+    assert response.status_code == 404
+    assert_help_undisclosed(response, data)
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("modal", [False, True])
+def test_help_permissions_local_view_gate(client, monkeypatch, kind, modal):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    models.QuestionAnswer.objects.filter(pk=data.questions[0].pk).update(answer="Private saved answer")
+    client.force_login(actor_for(models))
+    viewset, _, kwargs = page_target(views, data, kind)
+    target = viewset.get_view_class("help")
+    monkeypatch.setattr(target, "has_permission", lambda self: False)
+    render = Mock(side_effect=AssertionError("Denied Help must not render protected instance content"))
+    monkeypatch.setattr(target, "get_context_data", render)
+    response = client.get(
+        reverse(viewset.get_router_name("help"), kwargs=kwargs), headers={"X-CV-Modal": "true"} if modal else {}
+    )
+    assert response.status_code == 403
+    render.assert_not_called()
+    assert_help_undisclosed(response, data)
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("modal", [False, True])
+def test_help_permissions_readonly_and_no_writes(client, kind, modal):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    data.questions[0].answer = "Private saved answer"
+    data.questions[0].save(update_fields=["answer"])
+    client.force_login(actor_for(models, actions=("view",)))
+    viewset, _, kwargs = page_target(views, data, kind)
+    help_url = reverse(viewset.get_router_name("help"), kwargs=kwargs)
+    update_url = reverse(viewset.get_router_name("update"), kwargs=kwargs)
+    snapshot = {model: list(model.objects.order_by("pk").values()) for model in all_demo_models(models)}
+    headers = {"X-CV-Modal": "true"} if modal else {}
+    assert client.get(help_url, headers=headers).status_code == 200
+    response = client.get(reverse(viewset.get_router_name("detail"), kwargs=kwargs))
+    assert response.status_code == 200
+    actions = html.fromstring(response.content).xpath('//div[contains(@class,"card-header")]//a')
+    (help_link,) = [link for link in actions if urlsplit(link.get("href")).path == help_url]
+    assert help_link.text_content().strip() == "Help"
+    assert update_url not in [urlsplit(link.get("href")).path for link in actions]
+    assert client.get(update_url).status_code == 403
+    payload = {"answer": "Forbidden change", "is_answered": "on", "title": "Forbidden title"}
+    assert client.post(help_url, payload, headers=headers).status_code == 405
+    assert client.post(update_url, payload).status_code == 403
+    assert snapshot == {model: list(model.objects.order_by("pk").values()) for model in all_demo_models(models)}
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("modal", [False, True])
+def test_help_render_hostile_instance_headings(client, kind, modal):
+    from django.utils.html import escape
+
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    viewset, obj, kwargs = page_target(views, data, kind)
+    hostile = '<img src=x onerror="alert(1)"> & <script>private()</script>'
+    if kind == "page":
+        obj.page.title = hostile
+        obj.page.save(update_fields=["title"])
+        other = data.later
+        other_label = other.page.title
+    else:
+        obj.question.label = hostile
+        obj.question.save(update_fields=["label"])
+        other = data.questions[1]
+        other_label = other.question.label
+    client.force_login(actor_for(models, actions=("view",)))
+    bodies = []
+    for current, label in ((obj, hostile), (other, other_label)):
+        response = client.get(
+            reverse(viewset.get_router_name("help"), kwargs={**kwargs, "pk": current.pk}),
+            headers={"X-CV-Modal": "true"} if modal else {},
+        )
+        assert response.status_code == 200
+        document = html.fromstring(response.content)
+        selector = '//*[contains(@class,"modal-title")]' if modal else '//div[contains(@class,"card-header")]//h1'
+        (heading,) = document.xpath(selector)
+        assert heading.text_content().strip() == f"Help for {label}"
+        assert not heading.xpath(".//img | .//script")
+        if current == obj:
+            assert str(escape(hostile)) in response.content.decode()
+            assert hostile not in response.content.decode()
+        bodies.append(document.xpath('//*[@class="navigation-demo-help"]')[0].text_content())
+    assert bodies[0] == bodies[1]
 
 
 @pytest.mark.parametrize("kind", ["owner", "page", "question"])

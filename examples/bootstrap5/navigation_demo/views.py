@@ -202,9 +202,7 @@ class PageAnswerHelpView(PageAnswerDetailView):
     cv_modal = True
     cv_property_display = []
     cv_content_template = "navigation_demo/help.html"
-    cv_header_template_code = (
-        "{% load i18n %}{% blocktranslate with title=object.page.title %}Help for {{ title }}{% endblocktranslate %}"
-    )
+    cv_header_template_code = _("Help for {{ object.page.title }}")
     cv_action_label_template_code = _("Help")
     cv_action_short_label_template_code = _("Help")
     cv_context_action_label_mode = "label"
@@ -243,10 +241,7 @@ class QuestionAnswerHelpView(QuestionAnswerDetailView):
     cv_modal = True
     cv_property_display = []
     cv_content_template = "navigation_demo/help.html"
-    cv_header_template_code = (
-        "{% load i18n %}{% blocktranslate with title=object.question.label %}"
-        "Help for {{ title }}{% endblocktranslate %}"
-    )
+    cv_header_template_code = _("Help for {{ object.question.label }}")
     cv_action_label_template_code = _("Help")
     cv_action_short_label_template_code = _("Help")
     cv_context_action_label_mode = "label"

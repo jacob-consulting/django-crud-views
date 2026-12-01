@@ -82,6 +82,85 @@ def cancel_href(response):
     return links[0]
 
 
+@pytest.mark.parametrize("modal", [False, True])
+def test_help_instances(client, modal):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    assert views.cv_page_answer.is_view_registered("help"), "Each page needs a registered Help sibling"
+    assert views.cv_question_answer.is_view_registered("help"), "Each question needs a registered Help sibling"
+    targets = [page_target(views, data, "page"), page_target(views, data, "question")]
+    viewset, _, kwargs = targets[-1]
+    targets.append((viewset, data.questions[1], {**kwargs, "pk": data.questions[1].pk}))
+    bodies = []
+    urls = []
+    for viewset, obj, kwargs in targets:
+        url = reverse(viewset.get_router_name("help"), kwargs=kwargs)
+        urls.append(url)
+        match = resolve(url)
+        assert match.func.view_class is viewset.get_view_class("help")
+        assert match.kwargs == {key: str(value) for key, value in kwargs.items()}
+        response = client.get(url, headers={"X-CV-Modal": "true"} if modal else {})
+        assert response.status_code == 200
+        assert response["Content-Type"] == "text/html; charset=utf-8"
+        assert "x-cv-modal" in response.get("Vary", "").lower()
+        assert response.context["object"] == obj
+        assert response.context["object_detail_groups"] == []
+        document = html.fromstring(response.content)
+        heading = f"Help for {obj.page.title if viewset is views.cv_page_answer else obj.question.label}"
+        headings = document.xpath("//*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5]")
+        assert heading in [node.text_content().strip() for node in headings]
+        (faq,) = document.xpath('//*[@class="navigation-demo-help"]')
+        bodies.append(faq.text_content().strip())
+        assert "Can I finish this later?" in bodies[-1]
+        assert "Save" in bodies[-1] and "Preview" in bodies[-1]
+        assert not faq.xpath(".//form | .//input | .//textarea")
+        if modal:
+            assert document.xpath('//*[contains(@class,"modal-title")]')[0].text_content().strip() == heading
+            assert not document.xpath('//header[@class="navigation-demo-owner"]')
+        else:
+            assert_owner_context(response, data)
+            tree_element(response)
+            (owner,) = document.xpath('//header[@class="navigation-demo-owner"]')
+            assert owner.xpath(".//nav//a/@href") == [
+                reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk})
+                for key in ("detail", "preview", "workflow", "history")
+            ]
+            assert not owner.xpath(".//nav//a[@aria-current]")
+    assert len(set(urls)) == 3
+    assert len(set(bodies)) == 1
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("key", ["detail", "update", "review"])
+def test_help_presentation(client, kind, key):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    viewset, _, kwargs = page_target(views, data, kind)
+    assert viewset.is_view_registered("help"), "The current object needs an explicit Help action"
+    help_url = reverse(viewset.get_router_name("help"), kwargs=kwargs)
+    with override_settings(CRUD_VIEWS_STRICT=True):
+        response = client.get(reverse(viewset.get_router_name(key), kwargs=kwargs))
+    assert response.status_code == 200
+    document = html.fromstring(response.content)
+    actions = document.xpath('//div[contains(@class,"card-header")]//a')
+    (help_link,) = [link for link in actions if urlsplit(link.get("href")).path == help_url]
+    assert help_link.text_content().strip() == "Help"
+    assert help_link.get("aria-label", "Help") == "Help"
+    assert help_link.get("data-cv-modal") is not None
+    assert not help_link.xpath(".//i | .//svg")
+    detail_url = reverse(viewset.get_router_name("detail"), kwargs=kwargs)
+    (detail_link,) = [link for link in actions if urlsplit(link.get("href")).path == detail_url]
+    assert detail_link.xpath(".//i | .//svg"), "Existing context actions keep the icon-only example floor"
+    assert not detail_link.get("data-cv-modal")
+    assert viewset.get_view_class("update").cv_modal is False
+    if key == "update":
+        assert document.xpath("//form[@method='post']")
+
+
 @pytest.mark.parametrize("kind", ["owner", "page", "question"])
 @pytest.mark.parametrize("key", ["detail", "update", "review"])
 def test_actions_exact_routes_and_owner_context(client, kind, key):
@@ -904,6 +983,7 @@ def test_export_source_selection_is_explicit_and_app_relative():
         "templates/navigation_demo/preview.html",
         "templates/navigation_demo/workflow.html",
         "templates/navigation_demo/history.html",
+        "templates/navigation_demo/help.html",
         "static/navigation_demo/export.js",
         "static/navigation_demo/navigation.css",
     )
@@ -911,7 +991,7 @@ def test_export_source_selection_is_explicit_and_app_relative():
         keys = (
             ("list", "detail", "update", "review", "preview", "workflow", "history")
             if viewset is views.cv_questionnaire_answer
-            else ("detail", "update", "review")
+            else ("detail", "update", "review", "help")
         )
         assert set(viewset.get_all_views()) - {"manage"} == set(keys)
         for key in keys:
@@ -989,6 +1069,8 @@ def test_navigation_main_and_questionnaire_resolve_independently_on_real_descend
         "questionnaire_answer-preview",
         "questionnaire_answer-workflow",
         "questionnaire_answer-history",
+        "page_answer-help",
+        "question_answer-help",
     ],
 )
 def test_navigation_source_panels_render_actual_selected_files(client, route):
@@ -999,6 +1081,10 @@ def test_navigation_source_panels_render_actual_selected_files(client, route):
     data = prepared_answers(models)
     client.force_login(actor_for(models))
     kwargs = page_target(views, data, "question")[2] if route == "question_answer-update" else {}
+    if route in {"page_answer-help", "question_answer-help"}:
+        kind = "page" if route == "page_answer-help" else "question"
+        viewset, _, kwargs = page_target(views, data, kind)
+        assert viewset.is_view_registered("help")
     if route in {"questionnaire_answer-preview", "questionnaire_answer-workflow", "questionnaire_answer-history"}:
         assert views.cv_questionnaire_answer.is_view_registered(route.split("-")[-1])
         kwargs = {"pk": data.root.pk}

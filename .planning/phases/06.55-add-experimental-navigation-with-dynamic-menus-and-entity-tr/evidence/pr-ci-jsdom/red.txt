@@ -1,0 +1,88 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_export_script_consumes_real_page_and_empty_data_with_text_content ____
+
+client = <django.test.client.Client object at 0x712d28686960>
+
+    def test_export_script_consumes_real_page_and_empty_data_with_text_content(client):
+        page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+        document, _, _ = exported_page(response)
+        assert document.xpath('//script[@defer][@src="/static/navigation_demo/export.js"]')
+        example_dir = Path(__file__).parent
+        source = example_dir / "static/navigation_demo/export.js"
+        assert source.is_file(), "The project-owned export consumer must exist"
+        runner = """
+    const fs = require('node:fs');
+    const assert = require('node:assert/strict');
+    const {JSDOM} = require('jsdom');
+    const dom = new JSDOM(fs.readFileSync(0, 'utf8'), {runScripts: 'outside-only'});
+    const window = dom.window;
+    window.fetch = () => { throw new Error('Export must not fetch'); };
+    Object.defineProperty(window.Element.prototype, 'innerHTML', {set() { throw new Error('Use textContent'); }});
+    const source = fs.readFileSync(process.argv[1], 'utf8');
+    window.eval(source);
+    window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
+    const count = window.document.querySelector('[data-navigation-demo-count]');
+    assert.equal(count.textContent, '8');
+    assert.equal(count.closest('[data-navigation-demo-export]').hidden, false);
+    window.document.getElementById('navigation-demo-questionnaire-data').textContent = '[]';
+    window.eval(source);
+    window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
+    assert.equal(count.textContent, '0');
+    dom.window.close();
+    """
+        run = subprocess.run(
+            ["node", "-e", runner, str(source)],
+            input=response.content.decode(),
+            text=True,
+            capture_output=True,
+            timeout=30,
+            cwd=example_dir.parents[2],
+        )
+>       assert run.returncode == 0, run.stdout + run.stderr
+E       AssertionError: node:internal/modules/cjs/loader:1568
+E           throw err;
+E           ^
+E         
+E         Error: Cannot find module 'jsdom'
+E         Require stack:
+E         - /tmp/cv-424-ci-repro/[eval]
+E             at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+E             at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+E             at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+E             at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+E             at Module._load (node:internal/modules/cjs/loader:1341:5)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.require (node:internal/modules/cjs/loader:1674:12)
+E             at require (node:internal/modules/helpers:157:16)
+E             at [eval]:4:17
+E             at runScriptInThisContext (node:internal/vm:219:10) {
+E           code: 'MODULE_NOT_FOUND',
+E           requireStack: [ '/tmp/cv-424-ci-repro/[eval]' ]
+E         }
+E         
+E         Node.js v24.21.0
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['node', '-e', "\nconst fs = require('node:fs');\nconst assert = require('node:assert/strict');\...vm:219:10) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [ '/tmp/cv-424-ci-repro/[eval]' ]\n}\n\nNode.js v24.21.0\n").returncode
+
+navigation_demo/tests.py:605: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 4}, "name": "questionnaire", "operation": "build", "queries": 4}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 4}, "name": "questionnaire", "operation": "build", "queries": 4}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+=========================== short test summary info ============================
+FAILED navigation_demo/tests.py::test_export_script_consumes_real_page_and_empty_data_with_text_content
+1 failed in 1.37s

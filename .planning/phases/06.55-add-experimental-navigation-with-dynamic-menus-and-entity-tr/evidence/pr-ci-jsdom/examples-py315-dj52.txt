@@ -1,0 +1,40 @@
+bringing up nodes...
+bringing up nodes...
+
+.................................uuuuuu...uu....uu..uu.uu.uu.u.u.uuuuuuu [  6%]
+uuuuuuuuu.uu.u.u.u..uuuu..uuu.u.uu.uu.u..uu..........uu.......u..u...... [ 11%]
+uuuuuu.uuu...uuuuuuuuuuu...uuuu..uu.uu.uu.uuu.u.u....................... [ 16%]
+.................uuuu.uuuuuu......uuuuuuu...............uuuuu.u.uuu.uuuu [ 22%]
+uuu.................uu......uu......................u.u..uuuu.u.uuu..uu. [ 29%]
+........................................................................ [ 38%]
+...................uu.uu..............................uuuuuuuuuuuuuuuuuu [ 45%]
+uuuu.uu........uuu.uuuuuuuuu.uuuuuuuuuuuuuuu..............uuuuuu.uuuuuuu [ 49%]
+uuuuuuuuuuu...uu..............uu.uu..............uuu.u.u.u.uu......uuu.. [ 54%]
+.uu..uu......uuuu.uu.uu..uuuuuu...........u................u.u..uu..u.uu [ 61%]
+uuuuuuuuuu.uuu.uuuuuuuuuuuuuuuuuuuu.uuuu.uuuuuu.uu...uuu.uuuuuu......... [ 63%]
+.u.uuu............u...u...u.....u.u..................................... [ 71%]
+........................................................................ [ 81%]
+........................................................................ [ 91%]
+......................u.u..................uuuu..........uuuuuuuuu.uuu.u [ 98%]
+uu..........uu...                                                        [100%]
+=============================== warnings summary ===============================
+../../../../home/alex/projects/alex/django-crud-views/.nox/examples-3-15-django-5-2/lib/python3.15/site-packages/django/db/models/fields/__init__.py:1148: 16 warnings
+formsets/tests.py: 2 warnings
+conditional/tests.py: 2 warnings
+custom_form/tests.py: 2 warnings
+action_menus/tests.py: 2 warnings
+queryset_conditional/tests.py: 8 warnings
+  /home/alex/projects/alex/django-crud-views/.nox/examples-3-15-django-5-2/lib/python3.15/site-packages/django/db/models/fields/__init__.py:1148: RemovedInDjango60Warning: The default scheme will be changed from 'http' to 'https' in Django 6.0. Pass the forms.URLField.assume_scheme argument to silence this warning, or set the FORMS_URLFIELD_ASSUME_HTTPS transitional setting to True to opt into using 'https' as the new default scheme.
+    return form_class(**defaults)
+
+project/tests.py::BreadcrumbAdoptionTest::test_every_feature_landing_page_shows_breadcrumb
+project/tests.py::DocRefsPanelTest::test_every_feature_page_lists_its_doc_refs
+project/tests.py::NavGroupsTest::test_feature_page_marks_its_group_active
+project/tests.py::HomePageTest::test_every_feature_landing_page_renders
+workflow/tests.py::CampaignWorkflowTest::test_list_renders_with_snippets
+project/tests.py::ExampleAboutTest::test_every_feature_page_shows_about
+  /home/alex/projects/alex/django-crud-views/.nox/examples-3-15-django-5-2/lib/python3.15/site-packages/django/views/generic/list.py:91: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'workflow.models.Campaign'> QuerySet.
+    return self.paginator_class(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+747 passed, 38 warnings, 350 subtests passed in 63.89s (0:01:03)

@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-01T09:53:19.300043Z",
+  "pr": 424,
+  "failed_ci_run": "https://github.com/jacob-consulting/django-crud-views/actions/runs/46612574695",
+  "baseline": "485258a97184ad4b33fbe6354f4aa470f614e923",
+  "root_cause": "Python CI runs the real-page JSON export jsdom test without installing the repository npm development dependencies. Python 3.15 failed with MODULE_NOT_FOUND on Django 5.2 and 6.0; the other Python matrix jobs were cancelled.",
+  "fix": "Use actions/setup-node@v7 with cached Node 22 and npm ci --ignore-scripts in each Python job, matching the existing JavaScript workflow.",
+  "changed_file": ".github/workflows/tests.yml",
+  "sha256": "9d5be99b823a4b7575198194c0413bb01161464531aa4122c2bb8ab4d3f90a85",
+  "runtime_source_changes": false,
+  "reproduction": {
+    "checkout": "/tmp/cv-424-ci-repro",
+    "node": "24.21.0",
+    "initial_python": "3.12.3",
+    "initial_django": "6.0.10",
+    "red": "Unchanged export test fails with Cannot find module jsdom in checkout without node_modules",
+    "green": "Same test passes after npm ci --ignore-scripts; no application or test changes"
+  },
+  "checks": [
+    {
+      "check": "workflow YAML parses; setup-node and npm ci precede example tests in the common matrix steps",
+      "result": "passed"
+    },
+    {
+      "check": "full example suite, Python 3.15.0rc2, Django 5.2.19, four workers",
+      "result": "747 passed, 350 subtests passed; 38 warnings; 63.89s",
+      "exit_code": 0
+    },
+    {
+      "check": "full example suite, Python 3.15.0rc2, Django 6.0.10, four workers",
+      "result": "747 passed, 350 subtests passed; 6 warnings; 71.95s",
+      "exit_code": 0
+    }
+  ],
+  "command_pattern": "env -u NODE_PATH PYTHONPATH=/tmp/cv-424-ci-repro/src CV_ACCESS_RECORD_REQUESTS=0 <cached examples environment>/bin/python -m pytest -n 4 --no-cov -q",
+  "separate_pr_gate": "SonarCloud reports a new-code reliability rating failure; this test-dependency correction does not claim that separate gate passes."
+}

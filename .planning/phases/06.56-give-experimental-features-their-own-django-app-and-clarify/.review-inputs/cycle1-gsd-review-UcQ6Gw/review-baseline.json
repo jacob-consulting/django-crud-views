@@ -1,0 +1,14 @@
+{
+  "cycle": 1,
+  "plan_commit": "40ee6941",
+  "reviewed_commit": "282045cab1c1db2c242bc4be6b46762418724fff",
+  "plans": [
+    ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+    ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+    ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md",
+    ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+    ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+    ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+    ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md"
+  ]
+}

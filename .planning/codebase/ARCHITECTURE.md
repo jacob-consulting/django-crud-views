@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 8dfba08128014a8a22dd371c4682e612c79c54b9
+last_mapped_commit: 1013392c16a752a5db52e84dba7a9d79768696ef
 last_mapped_at: 2026-12-01
 ---
 <!-- refreshed: 2026-12-01 -->
@@ -26,7 +26,7 @@ Cooperative Django CBVs / authorization / data adapters
 Forms / tables / detail grids / optional navigation
   src/crud_views/lib/crispy/
   src/crud_views_object_detail/lib/
-  src/crud_views/experimental/navigation/
+  src/crud_views_experimental/navigation/
                     |
 Django templates -> Bootstrap 5 UI -> progressive JavaScript
   src/crud_views/templates/crud_views/
@@ -49,7 +49,8 @@ Django templates -> Bootstrap 5 UI -> progressive JavaScript
 | Bulk actions | Selection, eligibility review, confirmation and guarded execution | `src/crud_views/lib/bulk/__init__.py` |
 | Presentation | Template tags, normalized actions, button classes and assets | `src/crud_views/templatetags/crud_views.py`, `src/crud_views/lib/view/action_menu.py`, `src/crud_views/lib/assets.py` |
 | Manage introspection | Configuration provenance, inspection and optional access traces | `src/crud_views/lib/views/manage.py`, `src/crud_views/lib/manage_report.py` |
-| Experimental navigation | Explicit trees, permission filtering, retained results and rendering | `src/crud_views/experimental/navigation/__init__.py` |
+| Owner section navigation | Lazy owner identity and permission-filtered section links | `src/crud_views/lib/navbar.py` |
+| Experimental navigation | Explicit trees, permission filtering, retained results and rendering | `src/crud_views_experimental/navigation/__init__.py` |
 
 ## Pattern Overview
 
@@ -59,7 +60,8 @@ Django templates -> Bootstrap 5 UI -> progressive JavaScript
 - Construct a Pydantic ViewSet, then attach concrete subclasses with `cv_viewset`; registration occurs at class definition in `src/crud_views/lib/view/meta.py`.
 - Include `viewset.urlpatterns` in the host URLconf; routes combine ancestor prefixes/PKs, prefix, optional object PK, view path and contributed suffix in `src/crud_views/lib/viewset/__init__.py`.
 - Compose optional behavior through cooperative mixins before the concrete view; examples are in `examples/bootstrap5/navigation_demo/views.py`.
-- Five Django packages share one distribution: `src/crud_views/`, `src/crud_views_object_detail/`, `src/crud_views_workflow/`, `src/crud_views_polymorphic/`, and `src/crud_views_guardian/`.
+- Six Django apps share one distribution: `src/crud_views/`, `src/crud_views_object_detail/`, `src/crud_views_workflow/`, `src/crud_views_polymorphic/`, `src/crud_views_guardian/`, and `src/crud_views_experimental/`; wheel membership is explicit in `pyproject.toml`.
+- Install `crud_views_experimental` explicitly to activate its navigation checks, template tags, template discovery, static discovery and app-provided button-class defaults (`src/crud_views_experimental/apps.py`). Its package ships with the distribution; installing the core app alone does not activate this integration.
 - Follow the developer-maintainability constraint in `CLAUDE.md`: use bounded, explainable, opt-in additions and preserve established paths without a concrete reason to alter them.
 
 ## Layers
@@ -92,6 +94,14 @@ Django templates -> Bootstrap 5 UI -> progressive JavaScript
 - Depends on: Core views plus the relevant Django integration.
 - Used by: Explicitly selected application view classes.
 
+**Experimental navigation app:**
+- Purpose: Provide explicitly requested trees without coupling the core app to experimental discovery.
+- Location: `src/crud_views_experimental/`.
+- Contains: Settings-safe declarations, private resolver/integration modules, its own AppConfig, tag library, namespaced templates and static resources.
+- Depends on: Core link access/ViewSet APIs at resolution time; application providers for data selection.
+- Used by: Explicitly opted-in projects such as `examples/bootstrap5/project/settings.py` and `examples/bootstrap5/navigation_demo/views.py`.
+- Activation: `src/crud_views_experimental/apps.py` registers experimental checks; `src/crud_views/apps.py` imports core checks only.
+
 **Rendering and browser behavior:**
 - Purpose: Convert endpoint state to Bootstrap 5 UI and enhance forms/actions.
 - Location: `src/crud_views/templates/crud_views/`, `src/crud_views/templatetags/`, `src/crud_views/static/crud_views/`.
@@ -118,22 +128,33 @@ Django templates -> Bootstrap 5 UI -> progressive JavaScript
 4. Return a normal success redirect, or modal 204 with `X-CV-Redirect`; invalid modal forms return 422 (`src/crud_views/lib/views/mixins.py:92`).
 5. Preserve delete-specific protection/preview/write handling and workflow execution boundaries (`src/crud_views/lib/views/delete.py`, `src/crud_views_workflow/lib/views.py`).
 
+### Owner Sections and Page Composition
+
+1. Attach `CrudViewNavBarMixin` with an explicit `NavBar(viewset=..., items=[NavItem(...)])`; select object endpoints on the owner or collection endpoints on direct children (`src/crud_views/lib/navbar.py`).
+2. Expose one view-instance `SimpleLazyObject` as `cv_navbar`; the template triggers building. Modal requests expose no navbar (`src/crud_views/lib/navbar.py`).
+3. Reuse the current object or guarded ancestor, apply link-access checks, reverse declared destinations and mark the active owner key or child section (`src/crud_views/lib/navbar.py`).
+4. Render identity and items together with `cv_navbar`, or compose `cv_navbar_identity` and `cv_navbar_items` separately. The tag fragments live in `src/crud_views/templates/crud_views/tags/navbar.html`, `navbar_identity.html`, and `navbar_items.html`.
+5. The questionnaire example combines stable owner sections (Detail, Preview, Workflow, History) with an experimental page/question tree. Its owner header uses separate identity/items, while the content card uses `cv_heading` with `level=1`, `size=3` and `cv_heading_icon` (`examples/bootstrap5/navigation_demo/views.py`, `examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html`).
+6. Page/question Edit stays attached to the current object and returns to detail. Help uses registered `help` endpoints with `cv_modal=True` and contextual headers, rendering shared `examples/bootstrap5/navigation_demo/templates/navigation_demo/help.html` (`examples/bootstrap5/navigation_demo/views.py`).
+7. Preview separately queries saved answers with batched relations and explicit link-access filtering. Workflow/History content is illustrative example data, not a workflow-engine integration or persisted audit feature (`examples/bootstrap5/navigation_demo/views.py`, `examples/bootstrap5/navigation_demo/templates/navigation_demo/workflow.html`, `examples/bootstrap5/navigation_demo/templates/navigation_demo/history.html`).
+
 ### Experimental Navigation Resolution and Reuse
 
-1. Declare Navigation/NavNode records or register a named declaration; public imports/construction are settings-safe (`src/crud_views/experimental/navigation/__init__.py`, `src/crud_views/experimental/navigation/_integration.py`).
-2. Resolve explicitly through a declaration, name, mixin method or template tag; merely attaching `cv_navigations` does not build a tree (`src/crud_views/experimental/navigation/_integration.py`, `src/crud_views/templatetags/crud_views_experimental_navigation.py`).
-3. For an owned tree, reuse an already resolved owner/ancestor or require an explicit root; do not load a missing root (`src/crud_views/experimental/navigation/_integration.py`).
-4. Run application providers; validate destination shape; call `check_link_access()` for CRUD targets; reverse allowed destinations from explicit coordinates (`src/crud_views/experimental/navigation/_resolver.py`, `src/crud_views/experimental/navigation/_routes.py`).
-5. Compute route/object activity, retain allowed descendants according to `hide_denied_branches`, and snapshot plain labels plus strict JSON metadata (`src/crud_views/experimental/navigation/_identity.py`, `src/crud_views/experimental/navigation/_resolver.py`).
-6. Reuse one ResolvedNavigation for `to_data()` and multiple `render()` calls; these do not rerun providers or metadata hooks (`src/crud_views/experimental/navigation/__init__.py`, `src/crud_views/experimental/navigation/_render.py`).
-7. Tree templates preserve nesting; the top navbar projection flattens deeper dropdown contents with a warning. Rendering adds per-instance DOM IDs without changing export records (`src/crud_views/experimental/navigation/_render.py`).
-8. Count build/export/render database executions separately, with bounded latest-operation records and no SQL retention (`src/crud_views/experimental/navigation/_diagnostics.py`).
+1. Enable the experimental app in the host's `INSTALLED_APPS` (`src/crud_views_experimental/apps.py`). Declare Navigation/NavNode records or register a named declaration; public imports/construction are settings-safe (`src/crud_views_experimental/navigation/__init__.py`, `src/crud_views_experimental/navigation/_integration.py`).
+2. Resolve explicitly through a declaration, name, mixin method or template tag; merely attaching `cv_navigations` does not build a tree (`src/crud_views_experimental/navigation/_integration.py`, `src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py`).
+3. For an owned tree, reuse an already resolved owner/ancestor or require an explicit root; do not load a missing root (`src/crud_views_experimental/navigation/_integration.py`).
+4. Run application providers; validate destination shape; call `check_link_access()` for CRUD targets; reverse allowed destinations from explicit coordinates (`src/crud_views_experimental/navigation/_resolver.py`, `src/crud_views_experimental/navigation/_routes.py`).
+5. Compute route/object activity, retain allowed descendants according to `hide_denied_branches`, and snapshot plain labels plus strict JSON metadata (`src/crud_views_experimental/navigation/_identity.py`, `src/crud_views_experimental/navigation/_resolver.py`).
+6. Reuse one ResolvedNavigation for `to_data()` and multiple `render()` calls; these do not rerun providers or metadata hooks (`src/crud_views_experimental/navigation/__init__.py`, `src/crud_views_experimental/navigation/_render.py`).
+7. Tree templates preserve nesting; the top navbar projection flattens deeper dropdown contents with a warning. Rendering adds per-instance DOM IDs without changing export records (`src/crud_views_experimental/navigation/_render.py`).
+8. Count build/export/render database executions separately, with bounded latest-operation records and no SQL retention (`src/crud_views_experimental/navigation/_diagnostics.py`).
 
 **State Management:**
 - ViewSets live in a process-wide ordered registry; registration and snapshots use a lock (`src/crud_views/lib/viewset/__init__.py`).
 - Resolved ancestor state lives on view instances; filter/cancel state uses Django sessions (`src/crud_views/lib/ancestors.py`, `src/crud_views/lib/session.py`, `src/crud_views/lib/view/cancel.py`).
-- Most core settings use a startup singleton; navigation declarations and diagnostics are read at invocation (`src/crud_views/lib/settings.py`, `src/crud_views/experimental/navigation/_integration.py`).
-- Navigation results are explicit caller-owned snapshots without automatic request caching or permission-cache invalidation (`src/crud_views/experimental/navigation/__init__.py`, `src/crud_views/experimental/navigation/_diagnostics.py`).
+- Owner-section navigation caches its lazy projection only on the current view instance; modal requests omit it (`src/crud_views/lib/navbar.py`).
+- Most core settings use a startup singleton; navigation declarations and diagnostics are read at invocation (`src/crud_views/lib/settings.py`, `src/crud_views_experimental/navigation/_integration.py`).
+- Navigation results are explicit caller-owned snapshots without automatic request caching or permission-cache invalidation (`src/crud_views_experimental/navigation/__init__.py`, `src/crud_views_experimental/navigation/_diagnostics.py`).
 
 ## Key Abstractions
 
@@ -157,9 +178,14 @@ Django templates -> Bootstrap 5 UI -> progressive JavaScript
 - Examples: `src/crud_views/lib/link_access.py`, `examples/bootstrap5/navigation_demo/views.py`.
 - Pattern: Supply target, actor, optional object and nearest-first ancestors explicitly; link checks do not replace endpoint dispatch authorization.
 
+**NavBar / NavItem:**
+- Purpose: Stable, bounded owner sections with identity and active-state tracking.
+- Examples: `src/crud_views/lib/navbar.py`, `examples/bootstrap5/navigation_demo/views.py`.
+- Pattern: Declare destinations explicitly; reuse guarded owner objects; render through core tags. This is separate from application-supplied tree providers.
+
 **Navigation / ResolvedNavigation:**
 - Purpose: Separate application-owned discovery from reusable display data.
-- Examples: `src/crud_views/experimental/navigation/__init__.py`, `examples/bootstrap5/navigation_demo/navigation.py`.
+- Examples: `src/crud_views_experimental/navigation/__init__.py`, `examples/bootstrap5/navigation_demo/navigation.py`.
 - Pattern: Providers own queryset scope, ordering and batching; the library filters declared destinations and renders retained data.
 
 ## Entry Points
@@ -170,12 +196,12 @@ Django templates -> Bootstrap 5 UI -> progressive JavaScript
 - Responsibilities: Import declarations and include generated ViewSet routes.
 
 **Django startup and checks:**
-- Location: `src/crud_views/apps.py`, `src/crud_views/checks.py`, `src/crud_views_guardian/apps.py`.
+- Location: `src/crud_views/apps.py`, `src/crud_views/checks.py`, `src/crud_views_guardian/apps.py`, `src/crud_views_workflow/apps.py`, `src/crud_views_experimental/apps.py`.
 - Triggers: App population and explicit Django system-check execution.
-- Responsibilities: Register checks; validate settings, ViewSets, templates, assets, ancestry and navigation without executing application providers.
+- Responsibilities: Core/extension AppConfigs register their own checks. Experimental navigation checks run only when its app is installed and inspect declarations without executing application providers.
 
 **Template APIs:**
-- Location: `src/crud_views/templatetags/crud_views.py`, `src/crud_views/templatetags/crud_views_formsets.py`, `src/crud_views/templatetags/crud_views_experimental_navigation.py`.
+- Location: `src/crud_views/templatetags/crud_views.py`, `src/crud_views/templatetags/crud_views_formsets.py`, `src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py`.
 - Triggers: Template rendering.
 - Responsibilities: Render CRUD UI, nested editors, assets and explicitly requested navigation.
 
@@ -186,12 +212,13 @@ Django templates -> Bootstrap 5 UI -> progressive JavaScript
 
 ## Architectural Constraints
 
-- **Threading:** Request handling and providers are synchronous; navigation diagnostics do not attribute async/thread work (`src/crud_views/experimental/navigation/_diagnostics.py`).
-- **Global state:** ViewSet/asset registries are lock-protected; navigation has a separate declaration registry; settings are largely startup snapshots (`src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/assets.py`, `src/crud_views/experimental/navigation/_integration.py`, `src/crud_views/lib/settings.py`).
-- **Import cycles:** Keep resource.py a leaf: importing any viewset submodule executes its initializer and can reenter Resource initialization (`src/crud_views/lib/resource.py`). Keep operational navigation imports local for settings-safe declarations (`src/crud_views/experimental/navigation/__init__.py`).
+- **Threading:** Request handling and providers are synchronous; navigation diagnostics do not attribute async/thread work (`src/crud_views_experimental/navigation/_diagnostics.py`).
+- **Global state:** ViewSet/asset registries are lock-protected; navigation has a separate declaration registry; settings are largely startup snapshots (`src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/assets.py`, `src/crud_views_experimental/navigation/_integration.py`, `src/crud_views/lib/settings.py`).
+- **Import cycles:** Keep resource.py a leaf: importing any viewset submodule executes its initializer and can reenter Resource initialization (`src/crud_views/lib/resource.py`). Keep operational navigation imports local for settings-safe declarations (`src/crud_views_experimental/navigation/__init__.py`).
 - **Nested database support:** Nested ORM reads, writes and parent attachments are constrained to the default database; preserve checks when overriding querysets (`src/crud_views/lib/ancestor_db.py`).
-- **Explicit ownership:** Navigation does not discover model relationships, infer objects from request kwargs or impose tenant scope; application providers own selection/batching (`src/crud_views/experimental/navigation/_routes.py`, `examples/bootstrap5/navigation_demo/navigation.py`).
-- **Opt-in assets:** Include experimental navigation CSS/tree JavaScript explicitly (`src/crud_views/static/crud_views/experimental/navigation/`, `examples/bootstrap5/navigation_demo/templates/navigation_demo/base.html`).
+- **Explicit ownership:** Navigation does not discover model relationships, infer objects from request kwargs or impose tenant scope; application providers own selection/batching (`src/crud_views_experimental/navigation/_routes.py`, `examples/bootstrap5/navigation_demo/navigation.py`).
+- **Optional app ownership:** Keep experimental code, tags, templates, assets and check registration under `src/crud_views_experimental/`; core startup must not import experimental implementation (`src/crud_views/apps.py`, `src/crud_views_experimental/apps.py`).
+- **Opt-in assets:** Include experimental navigation CSS/tree JavaScript explicitly; the example includes navigation CSS in `examples/bootstrap5/project/templates/project/base.html` and tree JavaScript in `examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html` (`src/crud_views_experimental/static/crud_views_experimental/navigation/`).
 
 ## Anti-Patterns
 
@@ -203,9 +230,9 @@ Django templates -> Bootstrap 5 UI -> progressive JavaScript
 
 ### Import-Time Evaluation of Application Work
 
-**What happens:** Expanding lazy pipeline sources in settings or resolving navigation during declaration construction runs work without the required context (`src/crud_views/lib/pipeline.py`, `src/crud_views/experimental/navigation/__init__.py`).
+**What happens:** Expanding lazy pipeline sources in settings or resolving navigation during declaration construction runs work without the required context (`src/crud_views/lib/pipeline.py`, `src/crud_views_experimental/navigation/__init__.py`).
 **Why it's wrong:** App-registry access can fail, settings can be captured partially, and providers can run without an authorized request/root.
-**Do this instead:** Pass cv_sources() lazily, use its before/after composition, and resolve navigation explicitly after authorization (`src/crud_views/lib/pipeline.py`, `src/crud_views/experimental/navigation/_integration.py`).
+**Do this instead:** Pass cv_sources() lazily, use its before/after composition, and resolve navigation explicitly after authorization (`src/crud_views/lib/pipeline.py`, `src/crud_views_experimental/navigation/_integration.py`).
 
 ## Error Handling
 
@@ -213,17 +240,17 @@ Django templates -> Bootstrap 5 UI -> progressive JavaScript
 
 **Patterns:**
 - Pydantic validators and cv_raise() reject invalid configuration/registration (`src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/exceptions.py`).
-- System checks validate configuration with stable IDs; navigation uses experimental_navigation.E001 through E005 (`src/crud_views/checks.py`, `src/crud_views/experimental/navigation/_integration.py`).
+- System checks validate configuration with stable IDs; navigation uses experimental_navigation.E001 through E005 (`src/crud_views/checks.py`, `src/crud_views_experimental/navigation/_integration.py`).
 - Missing/wrong-parent objects follow 404 paths; malformed formset fragment inputs raise BadRequest (`src/crud_views/lib/ancestors.py`, `src/crud_views/lib/formsets/mixins.py`).
-- Navigation configuration errors gain node context; provider exceptions preserve their type and receive notes (`src/crud_views/experimental/navigation/_resolver.py`).
+- Navigation configuration errors gain node context; provider exceptions preserve their type and receive notes (`src/crud_views_experimental/navigation/_resolver.py`).
 - Delete refusal returns protected-object feedback; workflow refusal uses validation errors (`src/crud_views/lib/views/delete.py`, `src/crud_views_workflow/lib/execution.py`).
 
 ## Cross-Cutting Concerns
 
-**Logging:** Context-local access traces and operation-local navigation counts; navigation uses the crud_views.experimental.navigation logger without installing handlers (`src/crud_views/lib/access_trace.py`, `src/crud_views/experimental/navigation/_diagnostics.py`).
+**Logging:** Context-local access traces and operation-local navigation counts; navigation uses the crud_views.experimental.navigation logger without installing handlers (`src/crud_views/lib/access_trace.py`, `src/crud_views_experimental/navigation/_diagnostics.py`).
 **Validation:** Pydantic declarations, Django checks, forms, conditional rules and formset ancestry validation (`src/crud_views/lib/check.py`, `src/crud_views/lib/conditional/group.py`, `src/crud_views/lib/formsets/mixins.py`).
 **Authentication:** Host Django authentication/backends; core permission variants use model permissions, Guardian variants add object-aware access (`src/crud_views/lib/view/base.py`, `src/crud_views_guardian/lib/mixins.py`).
-**Presentation policy:** Use centralized button classes, label modes and icons; experimental navigation slots are separate from the stable inventory (`src/crud_views/lib/button_classes.py`, `src/crud_views/lib/view/label_mode.py`, `src/crud_views/apps.py`).
+**Presentation policy:** Use centralized button classes, label modes and icons; experimental navigation slots are separate from the stable inventory (`src/crud_views/lib/button_classes.py`, `src/crud_views/lib/view/label_mode.py`, `src/crud_views_experimental/apps.py`).
 **Assets:** Register application bundles at app readiness; tags emit core then application assets with optional lazy pipeline integration (`src/crud_views/lib/assets.py`, `src/crud_views/lib/pipeline.py`).
 
 ---

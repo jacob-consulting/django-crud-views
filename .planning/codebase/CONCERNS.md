@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 8dfba08128014a8a22dd371c4682e612c79c54b9
+last_mapped_commit: 1013392c16a752a5db52e84dba7a9d79768696ef
 last_mapped_at: 2026-12-01
 ---
 <!-- refreshed: 2026-12-01 -->
@@ -8,6 +8,24 @@ last_mapped_at: 2026-12-01
 **Analysis Date:** 2026-12-01
 
 ## Tech Debt
+
+**Consolidated quality-gate prerequisite:**
+- Issue: consolidated SonarQube cleanup #426 is a separate required prerequisite before Phase 07, including the main-branch backlog and PR #424 findings.
+- Files: `.planning/ROADMAP.md`, `.planning/STATE.md`.
+- Impact: Phase 07 must not start until each item has a verified fix or justified non-actionable disposition and the applicable quality gate passes. This map does not independently enumerate or recertify remote scanner findings.
+- Fix approach: handle #426 as its own bounded cleanup; do not treat completed Phase 06.56 app ownership or accepted heading/Help behavior as unresolved work.
+
+**Frontend test configuration loader notice:**
+- Issue: `vitest.config.js` uses ESM syntax while Vite loads this unchanged configuration as CommonJS and warns about its future default native loader.
+- Files: `vitest.config.js`, `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/deferred-items.md`.
+- Impact: a future loader change can require configuration migration. The phase evidence records 584 passing frontend tests across 14 files; the notice is not a failing frontend gate.
+- Fix approach: migrate the config module format when updating the runner. Existing jsdom document-navigation notices are environment diagnostics, not established product failures.
+
+**Optional workflow ledger header mismatch:**
+- Issue: the optional WINDOWS ledger table header/separator disagrees with its fenced JSON source; `gsd-tools windows append` refuses the mismatch without changing data.
+- Files: `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/deferred-items.md`.
+- Impact: optional cross-phase ledger recording is blocked; product checks are unaffected and no data-row mismatch is reported.
+- Fix approach: reconcile the ledger presentation with its source separately from package behavior.
 
 **Placeholder reporting command:**
 - Issue: `crud_views_show` advertises a report but `handle()` contains only `pass`.
@@ -35,11 +53,17 @@ last_mapped_at: 2026-12-01
 
 **Experimental navigation has a separate settings lifetime:**
 - Issue: experimental navigation deliberately reads raw settings on lookup or operation, while core settings and theme registries retain their startup contracts.
-- Files: `src/crud_views/experimental/navigation/_integration.py`, `src/crud_views/experimental/navigation/_diagnostics.py`, `src/crud_views/lib/settings.py`, `docs/reference/experimental_navigation.md`.
+- Files: `src/crud_views_experimental/navigation/_integration.py`, `src/crud_views_experimental/navigation/_diagnostics.py`, `src/crud_views/lib/settings.py`, `docs/experimental/navigation.md`.
 - Impact: runtime overrides cannot be assumed to refresh every subsystem uniformly. Navigation defaults also persist in a module registry; re-registering a different declaration under an existing name raises.
 - Fix approach: retain explicit startup registration and restore registry state in tests. Preserve call-time `CRUD_VIEWS_NAVS` and diagnostics behavior without generalizing it to unrelated settings.
 
 ## Known Bugs
+
+**Example Campaign queryset lacks deterministic pagination ordering:**
+- Symptoms: the all-feature catalogue rendering test emits Django's `UnorderedObjectListWarning` for Campaign pagination.
+- Files: `examples/bootstrap5/workflow/models.py`, `examples/bootstrap5/workflow/views.py`, `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/deferred-items.md`.
+- Trigger: paginate the example workflow Campaign queryset without an explicit table sort; neither model Meta nor the list view declares stable default ordering.
+- Workaround: select an explicit table sort; a bounded follow-up can add deterministic default ordering. The recorded 29 selected tests and 26 subtests pass; no pagination failure is established by this map.
 
 **Invalid polymorphic content-type selection:**
 - Symptoms: nonexistent IDs raise `ContentType.DoesNotExist`; a resolved model without a configured form raises `ValueError`. The latter message uses `self.object.__class__`, which can name `NoneType` during create.
@@ -51,7 +75,7 @@ last_mapped_at: 2026-12-01
 
 **Experimental navigation providers own selection and ordinary-URL authorization:**
 - Risk: providers can select data outside an application's tenant or visibility scope. Ordinary URLs without explicit `permission` have no inferred CRUD authorization; source aggregates can include rows whose destinations are removed.
-- Files: `src/crud_views/experimental/navigation/_resolver.py`, `src/crud_views/experimental/navigation/_routes.py`, `docs/reference/experimental_navigation.md`, `examples/bootstrap5/navigation_demo/navigation.py`.
+- Files: `src/crud_views_experimental/navigation/_resolver.py`, `src/crud_views_experimental/navigation/_routes.py`, `docs/experimental/navigation.md`, `examples/bootstrap5/navigation_demo/navigation.py`.
 - Current mitigation: explicit registered CRUD destinations use the public checker. Denied leaves disappear; denied parents become URL-free groups or pruned branches. Literal URLs reject unsafe schemes, protocol-relative paths, backslashes and control characters. Labels and JSON metadata lose upstream HTML-safe trust. Export and HTML consume the same filtered result. System checks inspect declaration shape without executing providers, consuming custom iterables or importing dotted declarations.
 - Recommendations: scope provider queries before building nodes and choose safe aggregate semantics in the application. Keep destination gates authoritative; the documented anonymous Guardian list-link exception can still lead to login. Use `json_script` and `textContent` for passive JSON consumers. A saved result is a detached snapshot: explicitly resolve again when current permissions must be reflected. These are documented extension boundaries, not established package leaks.
 
@@ -85,7 +109,7 @@ last_mapped_at: 2026-12-01
 
 **Every explicit experimental resolution builds a complete tree:**
 - Problem: providers, label coercion, access checks and retained-node metadata execute again on another resolution; application hooks can add per-node queries.
-- Files: `src/crud_views/experimental/navigation/_resolver.py`, `src/crud_views/experimental/navigation/_diagnostics.py`, `tests/test1/test_experimental_navigation_costs.py`, `tests/test1/test_experimental_navigation_access.py`, `docs/reference/experimental_navigation.md`.
+- Files: `src/crud_views_experimental/navigation/_resolver.py`, `src/crud_views_experimental/navigation/_diagnostics.py`, `tests/test1/test_experimental_navigation_costs.py`, `tests/test1/test_experimental_navigation_access.py`, `docs/experimental/navigation.md`.
 - Cause: resolution intentionally has no implicit request/cross-request cache or deferred child loading. Diagnostics count synchronous work inside each operation; earlier owner reads are outside scope and nested measurements overlap. Async/cross-thread attribution is unsupported.
 - Improvement path: batch joins/prefetches in application providers and explicitly reuse one resolved result for rendering/export. Do not equate fixture query counts with HTTP latency or all-page query budgets. Saved stock-result consumers avoid re-running providers, access and hooks; custom templates can query during render.
 
@@ -103,11 +127,23 @@ last_mapped_at: 2026-12-01
 
 ## Fragile Areas
 
+**Experimental app opt-in and distribution ownership:**
+- Files: `src/crud_views_experimental/apps.py`, `src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py`, `src/crud_views_experimental/templates/crud_views_experimental/navigation/`, `src/crud_views_experimental/static/crud_views_experimental/navigation/`, `scripts/check_navigation_dist.py`, `tests/test1/test_experimental_navigation_inventory.py`.
+- Why fragile: Python declarations, Django app installation, checks, tags, template/static discovery and archive ownership must remain aligned. The stable core is not the owner of the experimental navigation integration.
+- Safe modification: preserve explicit `crud_views_experimental` installation and imports under `crud_views_experimental.navigation`; retain inert declarations and clear opt-in diagnostics. Update inventory, archives, docs and examples together when changing the experimental surface.
+- Test coverage: app ownership and opt-in acceptance are complete in `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-VERIFICATION.md` (24/24). No unresolved ownership or removed-path compatibility requirement is inferred.
+
+**Shared modal has an accepted accessible-name limitation:**
+- Files: `src/crud_views/templates/crud_views/modal/shell.html`, `src/crud_views/templates/crud_views/modal/content.html`, `src/crud_views/static/crud_views/js/modal.js`, `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-UAT.md`, `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-UI-REVIEW.md`.
+- Why fragile: the inherited modal shell does not associate its visible title with an accessible dialog name. Help content, focus restoration, direct URLs and draft preservation have separate behavior and evidence.
+- Safe modification: preserve the accepted behavior; any naming follow-up should bind a unique visible title through the shared modal lifecycle and validate reuse/replacement, Close and Escape. Do not reopen this as a failed Phase 06.56 criterion.
+- Test coverage: human UAT is accepted 3/3, explicitly including the inherited unnamed-dialog limitation. Universal assistive-technology certification is not implied. Example Preview/Workflow/History heading hierarchy uses the configured heading slots and is accepted.
+
 **Experimental navigation identity, scope and startup boundaries:**
-- Files: `src/crud_views/experimental/navigation/_identity.py`, `src/crud_views/experimental/navigation/_routes.py`, `src/crud_views/experimental/navigation/_integration.py`, `src/crud_views/experimental/navigation/__init__.py`.
+- Files: `src/crud_views_experimental/navigation/_identity.py`, `src/crud_views_experimental/navigation/_routes.py`, `src/crud_views_experimental/navigation/_integration.py`, `src/crud_views_experimental/navigation/__init__.py`.
 - Why fragile: entity activity, containing-section activity and exact destination pages are distinct. Identity uses saved PK, declared model, database alias and complete ordered ancestry. Registration/construction must remain safe before Django settings and app setup.
 - Safe modification: retain explicit route coordinates, no relationship discovery, no missing-scope wildcard and no current-path resolve fallback. Keep operational imports local and unused attachments inert. Respect experimental compatibility across settings, tags, templates, class slots, assets and check IDs, not just Python imports. Minor experimental breaking changes require changelog and migration guidance; patch compatibility remains promised.
-- Test coverage: `tests/test1/test_experimental_navigation_identity.py`, `tests/test1/test_experimental_navigation_registry.py`, `tests/test1/test_experimental_navigation_preservation.py`, `tests/test1/test_experimental_navigation_inventory.py`, `tests/test1/test_experimental_navigation_checks.py`, `tests/test1/test_experimental_navigation_docs.py`. Unsupported inheritance-PK translation and identical independent mount scopes are explicit limits in `docs/reference/experimental_navigation.md`.
+- Test coverage: `tests/test1/test_experimental_navigation_identity.py`, `tests/test1/test_experimental_navigation_registry.py`, `tests/test1/test_experimental_navigation_preservation.py`, `tests/test1/test_experimental_navigation_inventory.py`, `tests/test1/test_experimental_navigation_checks.py`, `tests/test1/test_experimental_navigation_docs.py`. Unsupported inheritance-PK translation and identical independent mount scopes are explicit limits in `docs/experimental/navigation.md`.
 
 **Native deletion adaptation and trusted preview extensions:**
 - Files: `src/crud_views/lib/deletion.py`, `src/crud_views/lib/views/delete.py`, `tests/test1/test_polymorphic.py`, `tests/test1/test_delete_preview_limit.py`.
@@ -167,7 +203,7 @@ last_mapped_at: 2026-12-01
 
 **Finite synchronous navigation trees:**
 - Current capacity: complete recursive tree construction and export, with duplicate-ID and cycle validation but no published node-count budget.
-- Files: `src/crud_views/experimental/navigation/_resolver.py`, `docs/reference/experimental_navigation.md`.
+- Files: `src/crud_views_experimental/navigation/_resolver.py`, `docs/experimental/navigation.md`.
 - Limit: applications must supply finite synchronous iterables. Consumed generators are not rewound; async providers, automatic tree caches and deferred child loading are unsupported. No maximum supported recursion depth is promised.
 - Scaling path: bound selection in providers and return fresh iterables. The example's 12-page/144-question fixture is evidence for its provider batching, not a package-wide capacity limit.
 
@@ -193,7 +229,7 @@ last_mapped_at: 2026-12-01
 
 ## Missing Critical Features
 
-None independently confirmed. Partial ancestry and absent membership/rendering-view checks in `docs/reference/link_access.md`, parent-only link/Cancel semantics in `docs/reference/guardian.md`, Resource behavior in `src/crud_views/lib/resource.py`, bulk database/PK bounds in `docs/reference/bulk_actions.md`, and supported experimental-navigation bounds in `docs/reference/experimental_navigation.md` are accepted contracts, not requests to broaden scope.
+None independently confirmed. Partial ancestry and absent membership/rendering-view checks in `docs/reference/link_access.md`, parent-only link/Cancel semantics in `docs/reference/guardian.md`, Resource behavior in `src/crud_views/lib/resource.py`, bulk database/PK bounds in `docs/reference/bulk_actions.md`, and supported experimental-navigation bounds in `docs/experimental/navigation.md` are accepted contracts, not requests to broaden scope.
 
 ## Test Coverage Gaps
 

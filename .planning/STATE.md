@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "06.56"
 current_phase_name: Give experimental features their own Django app and clarify questionnaire navigation
 current_plan: 8
-status: planning
-stopped_at: Phase 06.56 UAT complete; heading gap plan 08 verified and ready for execution
-last_updated: "2026-12-01T19:10:55Z"
+status: verifying
+stopped_at: Phase 06.56 gap plan 08 complete; automated verification passed, UAT Test 2 pending
+last_updated: "2026-12-01T19:51:15Z"
 last_activity: 2026-12-01
-last_activity_desc: Phase 06.56 UAT 2 passed, 1 diagnosed heading issue; plan 08 checked with zero findings
-state_head: 3234b38e7dfcfece168687f5c40534a4c4f28215
+last_activity_desc: Phase 06.56 heading gap implemented and verified; visual recheck pending
+state_head: b3c20787ece55b0ed61965cbdb36189f6187ff0b
 progress:
   total_phases: 63
   completed_phases: 61
   total_plans: 348
-  completed_plans: 347
+  completed_plans: 348
 milestone_name: milestone
 ---
 
@@ -32,15 +32,23 @@ See: .planning/PROJECT.md (updated 2026-12-01)
 
 ## Current Position
 
-Phase: 06.56 (Give experimental features their own Django app and clarify questionnaire navigation) — GAP FIX READY
+Phase: 06.56 (Give experimental features their own Django app and clarify questionnaire navigation) — HUMAN VERIFICATION
 Current Plan: 8
 Total Plans in Phase: 8
-Status: Ready to execute verified UAT gap plan 08
-Last activity: 2026-12-01 — UAT complete: 2 passed, 1 heading issue; diagnosis and plan review complete
+Status: All 8 plans executed; human verification required
+Last activity: 2026-12-01 — Heading gap corrected; 24/24 technical truths verified, only UAT Test 2 pending
 
-Next: $gsd-execute-phase 06.56 --gaps-only — execute 06.56-08-PLAN.md for G-06.56-2. Seven of eight plans are executed; plan 08 fixes Preview/Workflow/History heading sizing through existing theme slots and verifies the preserved semantic outline. UAT Tests 1 and 3 passed, including acceptance of the stated inherited unnamed-dialog limitation. Test 2 requires correction and a focused visual recheck. The existing automated report remains human_needed and must be refreshed after implementation; do not advance or ship on the unresolved gap. Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07. Phase 07 has not started.
+Next: $gsd-verify-work 06.56 — recheck only UAT Test 2: corrected Preview, Workflow and History heading hierarchy at desktop/mobile widths in English and German. Tests 1 and 3 remain passed, including acceptance of the inherited unnamed-dialog limitation. All 8 plans are executed; G-06.56-2 is technically resolved and the fresh verification status is human_needed. Complete visual acceptance before phase completion or shipping. Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07. Phase 07 has not started.
 
 Progress: [█████████░] 97%
+
+### Phase 06.56 plan 08 and gap verification — 2026-12-01
+
+- All 8 plans / 17 tasks are executed. Three example templates now consume registry size-4/size-5 beneath the existing size-3 panel, preserving h1/h2/h3 and theme overrides/suppression.
+- Fresh checks pass: 41 focused example, 360 heading/registry, 229 navigation/i18n, seven Node validators and 31 browser cases with 49 screenshots and 88 source hashes. All twelve affected section/locale/viewport captures have descending sizes. The mandatory tracer repeat passes 41; scoped lint/format/syntax/build checks pass.
+- Final verification: human_needed, 24/24 technical truths, ten locked decisions honored, no blocking gaps. Independent request/validator/installed-app checks pass. Validation covers 17/17 tasks; security closes 17/17 authored threats; UI scores 22/24; code review/disposition has zero open findings.
+- UAT Tests 1 and 3 remain passed. G-06.56-2 is technically resolved, with its original report retained; only Test 2's focused visual recheck is pending. No phase completion, shipping or next-phase execution occurred.
+- Task commits f3077cbb, d02e1ef9, e7ba7c86 and 684ec61c; immediate summary ced34dd9. Historical broad matrices are distinguished from fresh bounded checks. Schema gate has no drift; UI gate has degraded scope, supported by explicit browser/UI evidence. Codebase map drift remains an advisory for the required post-ship refresh.
 
 ### Phase 06.56 UAT and heading gap plan — 2026-12-01
 
@@ -2465,6 +2473,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.56 P05 | 7min | 2 tasks | 3 files |
 | Phase 06.56 P06 | 12min | 3 tasks | 12 files |
 | Phase 06.56 P07 | 22min | 2 tasks | 10 files |
+| Phase 06.56 P08 | 6min | 2 tasks | 9 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2964,6 +2973,8 @@ Recent decisions affecting current work:
 - [Phase 06.56]: Measure persisted answers through read-only access to the owned temporary database without adding an HTTP endpoint.
 - [Phase 06.56]: Preserve the successful browser receipt across documentation-only acceptance work after validating every source and screenshot hash.
 - [Phase 06.56]: Keep automated acceptance separate from maintainer visual and screen-reader judgment.
+- [Phase 06.56]: Preserve nested h3 semantics while consuming the existing size-5 registry slot; direct sections use cv_heading size-4.
+- [Phase 06.56]: Certify the default theme with computed descending sizes while retaining supported theme overrides and suppression.
 
 ### Pending Todos
 
@@ -3076,6 +3087,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-01T17:57:25.180Z
-Stopped at: Completed 06.56-07-PLAN.md
+Last session: 2026-12-01T19:50:27.603Z
+Stopped at: Completed 06.56-08; verification human_needed, only UAT Test 2 pending
 Resume file: None

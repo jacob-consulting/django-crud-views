@@ -1,0 +1,61 @@
+{
+  "review_commit": "421b04b1",
+  "reference": "../cycle2-gsd-review-BcCzKo/prior-finding-closure.json",
+  "sha256": "587ff8006be93d5834884bfdf253eaaac4f450390ee530cf90fdd53802b88386",
+  "ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16"
+  ],
+  "current_preservation": "Fresh cycle3 reviewers confirm the earlier fixes remain intact; details retained in their raw reports.",
+  "reviewer_preservation_evidence": {
+    "grok-review": {
+      "report": "gsd-review-grok-review.md",
+      "passages": [
+        {
+          "line": 98,
+          "quote": "## R1\u2013R16\n\nIntact in executable task text, not only ledgers. Spot-checked anchors still match: class counts 142/160/178 in `test_theme_adoption_docs.py:386-443`, Help label mode at `base.py:159`, label-only icons at `navbar.py:114-116`, and `hidden.bs.modal` plus focus restore in `adapters.js:37-55` and `modal.js:105-113`. No settled choice reopened.\n\nPlan-level verdict: sign off all seven plans. This is not product acceptance."
+        }
+      ]
+    },
+    "fable-review": {
+      "report": "gsd-review-fable-review.md",
+      "passages": [
+        {
+          "line": 3,
+          "quote": "**Verdict: plan-level sign-off.** R17\u2013R19 are closed in executable PLAN content, the R1\u2013R16 fixes are intact, and I found no HIGH, MEDIUM or LOW concern in any of the seven plans. I have four non-binding INFO notes. Product execution has not happened and nothing below certifies it.\n\n**How I checked.** Read-only inspection of the checkout at HEAD `700f2d81`. I ran no test suites and did not run `manage.py check`. One limit: the harness refused a textual `git diff 421b04b1..700f2d81`, so I confirmed R1\u2013R16 through the diffstat, a `git grep` of every `Addresses review concern Rn` marker at `700f2d81`, and reading the full plan texts.\n\n**Key cross-plan check.** I grepped tracked files outside `.planning` and `superpowers` for the old import, template, static and guide paths. All 46 hits are owned by a plan's `files_modified` or `files_deleted`; no consumer is orphaned."
+        },
+        {
+          "line": 5,
+          "quote": "**How I checked.** Read-only inspection of the checkout at HEAD `700f2d81`. I ran no test suites and did not run `manage.py check`. One limit: the harness refused a textual `git diff 421b04b1..700f2d81`, so I confirmed R1\u2013R16 through the diffstat, a `git grep` of every `Addresses review concern Rn` marker at `700f2d81`, and reading the full plan texts.\n\n**Key cross-plan check.** I grepped tracked files outside `.planning` and `superpowers` for the old import, template, static and guide paths. All 46 hits are owned by a plan's `files_modified` or `files_deleted`; no consumer is orphaned.\n\n---"
+        },
+        {
+          "line": 145,
+          "quote": "## R1\u2013R16\n\n**Intact.** Every marker is present at `700f2d81`:\n- Plan 01: R3, R12, R8.\n- Plan 02: R1, R13, R5."
+        }
+      ]
+    },
+    "gemini-review": {
+      "report": "gsd-review-gemini-review.md",
+      "passages": [
+        {
+          "line": 157,
+          "quote": "## Confirmation of Prior Cycle-1 Fixes (R1\u2013R16)\n\nAll sixteen Cycle-1 fixes (`R1`\u2013`R16`) signed off at `421b04b1` remain intact at `700f2d81` (verified via `git diff 421b04b1..700f2d81` and direct source inspection):\n- **R1 / R2 / R13:** `02.1` and `04.2` retain `test_button_classes_templates.py`, `test_theme_adoption_docs.py` (142/160/160/178 optional-app matrix), `project/test_navigation_logging.py`, all five reference backlinks (`index.md`, `settings.md`, `buttons.md`, `theme.md`, `javascript.md`), and dual-root `test_alerts.py` scanning with negative mutation coverage.\n- **R3 / R6 / R7 / R8 / R12:** `01.1`, `01.2`, `06.1`, and `06.2` retain tracked-only `read_first` prerequisites, `taskfile.yaml`/`settings_i18n.py`/`docs/development/i18n.md` enrollment, line-exact German `.po` resynchronization, Unreleased `#423` + Breaking `#425` changelog/migration updates, and `scripts/check_dist.py` / `CLAUDE.md` / `mkdocs.yml` six-app metadata updates."
+        }
+      ]
+    }
+  }
+}

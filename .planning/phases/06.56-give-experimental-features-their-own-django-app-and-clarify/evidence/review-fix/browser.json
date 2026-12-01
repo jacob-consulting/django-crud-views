@@ -1,0 +1,755 @@
+{
+  "captured": "2026-12-01T18:20:26.664Z",
+  "command": [
+    "/home/alex/.nvm/versions/node/v24.21.0/bin/node",
+    "/home/alex/projects/alex/django-crud-views/tests/browser/experimental-navigation.cjs",
+    "--case",
+    "all",
+    "--output",
+    "/tmp/cv-0656-browser-6W2LKX/report.json"
+  ],
+  "revision": "4a697a5698554a455714fa020297ba1622f41eab",
+  "status": "passed",
+  "durationSeconds": 53.835,
+  "runtime": {
+    "node": "v24.21.0",
+    "python": "3.12.3",
+    "django": "6.0.10",
+    "pythonPath": "/home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python",
+    "packagePath": "/home/alex/projects/alex/django-crud-views/src/crud_views/__init__.py",
+    "experimentalPackagePath": "/home/alex/projects/alex/django-crud-views/src/crud_views_experimental/__init__.py",
+    "settingsPath": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5/project/settings.py",
+    "playwright": "1.65.1",
+    "playwrightPath": "/home/alex/.npm/_npx/705bc6b22212b352/node_modules/playwright",
+    "chromiumPath": "/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+    "chromium": "159.0.8154.6"
+  },
+  "sourceHashes": {
+    "examples/bootstrap5/navigation_demo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "examples/bootstrap5/navigation_demo/forms.py": "fe5bd8e61a731d68c05aa2ab6181581321bef84f3adf2550573f580a743b7268",
+    "examples/bootstrap5/navigation_demo/migrations/0001_initial.py": "97a539822150488785b1aa94768e66c139f24424eec2b1e78494ba6171e25109",
+    "examples/bootstrap5/navigation_demo/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "examples/bootstrap5/navigation_demo/models.py": "2972d231aed2ed46207a5c293c9fe28a095573c9e240a6a2caadba6e25b41301",
+    "examples/bootstrap5/navigation_demo/navigation.py": "83674358cd0c37fad586cf43a56b3d394860babf82f6e6d6bac2190dbc1b9148",
+    "examples/bootstrap5/navigation_demo/seed.py": "6657d80566fcd79bc3910a7c4f1cfe542d56b2013400f7da40b29a508b5a7b8f",
+    "examples/bootstrap5/navigation_demo/static/navigation_demo/export.js": "0e8993462569bf4d99519ebdd81fdddbe0e3243693fee67bab289e3ac07296a0",
+    "examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css": "8cb7cba0b09f6695a0d894e96c62003aa763ad1683782bc051246030a9f68725",
+    "examples/bootstrap5/navigation_demo/templates/navigation_demo/answer_list.html": "b68a58c20026731d0c544be291121182df1c635d0021d48e6de26a60801a9f74",
+    "examples/bootstrap5/navigation_demo/templates/navigation_demo/base.html": "19f04ed4e93952b05d89d8e17347702cfb217d341ca87ae92cafa2866d76d716",
+    "examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html": "86a8f41255bc25c89b7a427d6d2f647fe3b20035d6f93793a3eb84a6b79ae27d",
+    "examples/bootstrap5/navigation_demo/templates/navigation_demo/help.html": "a567d063672fa9bd3c41cc7a00cccacf6d9b803dcf8b6a4b5d45500cd9052871",
+    "examples/bootstrap5/navigation_demo/templates/navigation_demo/history.html": "d1da774758ee61190197d3062b13170ab7d044ce678da79c8c86eb00ea4c65a8",
+    "examples/bootstrap5/navigation_demo/templates/navigation_demo/node_content.html": "beec019632a4c8ac8c244532877079d8be88fedd4191273660da6f75a62418dc",
+    "examples/bootstrap5/navigation_demo/templates/navigation_demo/preview.html": "daa76d4976f6b1eac793560d775017a1c7c7e6b624d4aa3af1ec4829a606369a",
+    "examples/bootstrap5/navigation_demo/templates/navigation_demo/workflow.html": "ccdb8dc6332cbbf1679668f52bdddb0a8fde7353dfce2f08b9b122fe177f12b0",
+    "examples/bootstrap5/navigation_demo/tests.py": "3e97c313e09086df86bcc7eb9cfd59133043efb64c72647ad797e45ba620efec",
+    "examples/bootstrap5/navigation_demo/urls.py": "32213d0487d1ee6823275cad70848f51be25f68ac51cc87e6acfb7e7db84eb71",
+    "examples/bootstrap5/navigation_demo/views.py": "1c2007e9c03b00c87926bec62465d55b0fdcb0738a2fc1cbed94e05d3b12192a",
+    "examples/bootstrap5/project/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "examples/bootstrap5/project/asgi.py": "286cb3a5058263bde12c2f108cb9538445890c92cee460b2c66231b376b8f14a",
+    "examples/bootstrap5/project/boot.py": "7037a2e0244420908ff6985e94654ba36bd0d95a438fb02eabaa62597f87a147",
+    "examples/bootstrap5/project/context_processors.py": "b26b70cae5cfcd6ecaf05a750afca44481a257a7e803b03cf376fd5da86a48d5",
+    "examples/bootstrap5/project/features.py": "f1bef3f36eb7ea939b4b906fe15e54766f7c0856b9d0905fd1dcdcf214b5a975",
+    "examples/bootstrap5/project/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "examples/bootstrap5/project/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "examples/bootstrap5/project/management/commands/seed.py": "63ce8b1e174ef8f53113511fc410538351871e9f02646f255a49411319f9a3fc",
+    "examples/bootstrap5/project/navigation.py": "790538276e8555cac4cee4225057b6b23eb5716b30dc772db87f1eea9aaa1a62",
+    "examples/bootstrap5/project/ratelimit.py": "0c97b31c723685d0ba2566370552775212f86d974ae3e45cae3048537d7d56f6",
+    "examples/bootstrap5/project/seeding.py": "172e206ede9091b7d9d19273263c9298b7c16dc9808a175b7b8de304ce9e7603",
+    "examples/bootstrap5/project/settings.py": "8e651b1b89eef8dc3bac7117be816108547ec7109e613231820fbc814217b1b9",
+    "examples/bootstrap5/project/settings_demo.py": "2cb0dabab3ace8c01dbe6bde32c3abb3032833c3db42562a84d0cf7ff10c39e1",
+    "examples/bootstrap5/project/templates/project/429.html": "27007ab7f92d5474ea7f6044f8d98112272d3f1d6f85450db4c2b2f0b243f168",
+    "examples/bootstrap5/project/templates/project/base.html": "e4807604bccb109cc010dbd2874552bf92106edd7b4809e9e9462b697b9f0e31",
+    "examples/bootstrap5/project/templates/project/crud_views.html": "0552ec161944f826f16f53960e6157010086cc265a15a8ae23acf0d7ab62398d",
+    "examples/bootstrap5/project/templates/project/example_about.html": "c420845242cf5a4338446e28dd347a0b079aaad8626e5b00c0b860aa661b47e8",
+    "examples/bootstrap5/project/templates/project/footer.html": "8af78a26702344c03f56d80b72fcabecc5d9e0531a803390adc5b5ff2160b192",
+    "examples/bootstrap5/project/templates/project/home.html": "6459b20f2912598ae753f878dcb150edd06520969d3fcdac47ab5f5f70bd76ac",
+    "examples/bootstrap5/project/templates/project/nav.html": "9dab01619f167df9b506cd4886a19baf36d0cad4801394769835fafc05b71619",
+    "examples/bootstrap5/project/templates/project/snippet_panels.html": "71119fe784ca1cf15d67c7aabcb73615ca658c877e9daf246dc897bb5a19ef03",
+    "examples/bootstrap5/project/templates/registration/login.html": "8b3945cef8bedf6f86fed0a73127842d30c60864538e170dc31d7baaeae9992b",
+    "examples/bootstrap5/project/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "examples/bootstrap5/project/templatetags/example_tags.py": "2e822a9470320905876f87a01f210cab77749dc879cb981b1e89558aefd940e0",
+    "examples/bootstrap5/project/test_boot.py": "a3fc55ab63abf5f316ca78e562ccf63e8e8d980e0bb55956c6afb4e049d20d1a",
+    "examples/bootstrap5/project/test_demo.py": "c0b24f7b7dc54a431771487eb2229b562f38ddd9e2c22e7e864ae90d0fa924a9",
+    "examples/bootstrap5/project/test_developer.py": "88e5a426ab598fb54be66e5ac610dcc8b33205064711ab83dbbadc2ac400773e",
+    "examples/bootstrap5/project/test_navigation_logging.py": "f038a082b908f80cf902f8404abedba43911263fa720172fc2bfe93b6483cc88",
+    "examples/bootstrap5/project/test_ratelimit.py": "36294b6581e3ff2a9e0cec956192bbbf390d7d827217c1b21a17bbac82dde4eb",
+    "examples/bootstrap5/project/testing.py": "939a1b53ed4a6283ec74c2ee61d92fe81a15f661053cc1437d7a0ab2ef60d3ed",
+    "examples/bootstrap5/project/tests.py": "1d272eff7fd4ca6e9cd9d81df5f0daf87ca2192f6af3c51b86ba71d227d7bdfd",
+    "examples/bootstrap5/project/urls.py": "c144084c8e0336f629b653bb65337c65af8035e8e0dfa4cdff3422dbe7c4b2b8",
+    "examples/bootstrap5/project/urls_demo.py": "7b3afb438b8b54a83a415e5c54936b891e26de7beac9be69b2791c53973b3535",
+    "examples/bootstrap5/project/views.py": "04a7c3caa5aa4f2fdc0e56adb64df69fe315961e03c7b569b450b2cb61c7f23b",
+    "examples/bootstrap5/project/wsgi.py": "e3b10db172b3a40bc9ca05a08c50db794ab8a4f3685ad5b88c8321a074211460",
+    "src/crud_views/static/crud_views/js/adapters.js": "3f50683e34a5151f5e278847085054337684ddabacb8ce61f457c27a31fa418a",
+    "src/crud_views/static/crud_views/js/bulk.js": "36a939572058f06f727cd6a71852371928f072bb8628b84da69f390443229bee",
+    "src/crud_views/static/crud_views/js/formset.js": "b8a48c082e12728cae16caa62b52f568ee281ac647eb8bbd9920a92b1570d025",
+    "src/crud_views/static/crud_views/js/list.filter.js": "86600d74a66dcd586a6eb749369b858a19e365b21f9ff17646b79457805810a3",
+    "src/crud_views/static/crud_views/js/manage.js": "c790b4176e86fed8ab8ce1ca12b497208990133cf804afe65b93d737335a9fe9",
+    "src/crud_views/static/crud_views/js/modal.js": "c8acbd5973f7e73f48537758394920c4923a67c6ccc10b6490742ca0e63c651e",
+    "src/crud_views/static/crud_views/js/toggle.js": "adbf2ca6c22708171a8ee76169930be17b73f395d489e8dd54d4580d67904e9a",
+    "src/crud_views/static/crud_views/js/tooltip.js": "69212dee6b30d655c08dbfeb2e423ede582c8b9ecf10358d64bf5d9196e62802",
+    "src/crud_views/static/crud_views/js/viewset.js": "f3a411cc7b779a88e40a86e8189eafcc8e9c965e47503f94cad218b7b9fd5367",
+    "src/crud_views/templates/crud_views/modal/content.html": "0c537498854336c1ff8179f5d8f87df0e567beab72ba8a57c50c7d3651b02257",
+    "src/crud_views/templates/crud_views/modal/shell.html": "bc5b91977d517671b9c246cbbbce5a813a0d8bc10caf36f8c78f214df15328ee",
+    "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
+    "src/crud_views_experimental/apps.py": "79dc943c110a1476dd38bdcca1e33a4e18393622ff83d12841e6001f5e4a8152",
+    "src/crud_views_experimental/locale/de/LC_MESSAGES/django.mo": "4f03940d553e6842f9e4af4153071b3b37b435160fd1b7838421e3f1ba8355bc",
+    "src/crud_views_experimental/locale/de/LC_MESSAGES/django.po": "1f9f13112215352ebe6aa64e5df7ef67dc8025a84959a4a7aeaa17859be32d5b",
+    "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
+    "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+    "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+    "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+    "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
+    "src/crud_views_experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
+    "src/crud_views_experimental/navigation/_routes.py": "70fdde0ab1477208652e7aaf3235dd99452b8820da326385f3a52d7724965138",
+    "src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css": "8b476c77b9895419047b83ef7c280efe6c2e5ec182119198ce363b38d6af2a74",
+    "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js": "9b80a89f9382be8355efed3c52061884cfb15cd4fff87b071af41f85e0af4619",
+    "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html": "8d33d2194935a12d1c87116865a8b00c3b5f2bfe4cd4768d2e0e96981b2dc36f",
+    "src/crud_views_experimental/templates/crud_views_experimental/navigation/navbar.html": "167dad366493c550362d8b9dbd8327973863220d0e7190327d788e79ccf90ea4",
+    "src/crud_views_experimental/templates/crud_views_experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+    "src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html": "97daf0ebf7c48685544158c40244000bd3b2a1086dcbe386e7bffe00b0e7ef75",
+    "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
+    "tests/browser/experimental-navigation.cjs": "c086b6fa3b1c49944a76e6a73cbb9ec0232f9453ddb71fb007074308cd4d4a0b",
+    "tests/browser/experimental-navigation.test.cjs": "336411a180ed2c1eda4bd953950558161a7f40ccbbe1bd81cb2e329105c9851a",
+    "tests/browser/experimental_navigation_server.py": "8a0f8d4554ab74f86dec807a128123df549319600fcd1dc99f6e5fb08d06eb23"
+  },
+  "screenshots": [
+    {
+      "case": "smoke",
+      "path": "screenshots/smoke.png",
+      "sha256": "3a23a0c7fba3a43e098ec143e3707041367d30390fa366ddbc015d307b531708"
+    },
+    {
+      "case": "top-menu-1280-1",
+      "path": "screenshots/top-menu-1280-1.png",
+      "sha256": "3073681bb036b87d74c47cdd11df57b1a6f7dd1be4729a4fbd5822d7c4dacbc7"
+    },
+    {
+      "case": "top-menu-1280-2",
+      "path": "screenshots/top-menu-1280-2.png",
+      "sha256": "c204d2d698a92e21361480db695f1947f39de9ed6e6d8c2335f26a5175e39cdb"
+    },
+    {
+      "case": "top-menu-1280-3",
+      "path": "screenshots/top-menu-1280-3.png",
+      "sha256": "567bbac8b87f01ba22814aeff773e8a3fb42d381ce26d1a83f0130ab857261ff"
+    },
+    {
+      "case": "top-menu-1280-4",
+      "path": "screenshots/top-menu-1280-4.png",
+      "sha256": "e6b3f300db9b65f12a52b68019e5c938e2fd864e4b2b3ebd7fd9d4350342ee3b"
+    },
+    {
+      "case": "top-menu-1280-5",
+      "path": "screenshots/top-menu-1280-5.png",
+      "sha256": "8311e0eaed0982c2029be17fdaa6cab5a43b5e708076de3866ca9a473c3293d0"
+    },
+    {
+      "case": "top-menu-375-6",
+      "path": "screenshots/top-menu-375-6.png",
+      "sha256": "005968ac0c76fc4c694731321ae463c3f6ebff59461ec758217c37901e11eb07"
+    },
+    {
+      "case": "top-menu-375-7",
+      "path": "screenshots/top-menu-375-7.png",
+      "sha256": "716c84437758393cd905aa0dba9c4be5b0487e46b0b6e816281909a73a18a7b3"
+    },
+    {
+      "case": "top-menu-375-8",
+      "path": "screenshots/top-menu-375-8.png",
+      "sha256": "9b88c674f589701d4b7873cbe1053c724565a51169d7339efded80edebb3ed68"
+    },
+    {
+      "case": "top-menu-375-9",
+      "path": "screenshots/top-menu-375-9.png",
+      "sha256": "5b59c452206a2087ced6e3988a9fa70885b0fa13464b0b3b44f9adc8d7ac8907"
+    },
+    {
+      "case": "top-menu-375-10",
+      "path": "screenshots/top-menu-375-10.png",
+      "sha256": "46a8e174546b21bf6c60d6ed2a7bd6789a1e7687e611717e410bf4647a9e38e8"
+    },
+    {
+      "case": "layout-a-desktop",
+      "path": "screenshots/layout-a-desktop.png",
+      "sha256": "5fe7dbce2c2c015ea91121146f220f3385c19129d1bf0e94cc4f958cb8cf1e29"
+    },
+    {
+      "case": "layout-a-mobile",
+      "path": "screenshots/layout-a-mobile.png",
+      "sha256": "89a6c71e7192cad4bf29a0033583ab39a0b4cc89ed7e486c1c55a63dedfbefd2"
+    },
+    {
+      "case": "layout-a-mobile-tree",
+      "path": "screenshots/layout-a-mobile-tree.png",
+      "sha256": "14f1b2fe0cd762e0815e1f63050dbe9cd82dd28aef11e0082e0c754d3e1923c3"
+    },
+    {
+      "case": "menu-section-active",
+      "path": "screenshots/menu-section-active.png",
+      "sha256": "5fe7dbce2c2c015ea91121146f220f3385c19129d1bf0e94cc4f958cb8cf1e29"
+    },
+    {
+      "case": "menu-section-open",
+      "path": "screenshots/menu-section-open.png",
+      "sha256": "427ed13402457495e82e50f5bb79de6fc2a9c56441d986a8de2cef5824b45c5b"
+    },
+    {
+      "case": "menu-section-mobile",
+      "path": "screenshots/menu-section-mobile.png",
+      "sha256": "61d1977895f49c73eb480e22793b3627fd46db6117e16d77db5570e5112dda47"
+    },
+    {
+      "case": "menu-section-mobile-open",
+      "path": "screenshots/menu-section-mobile-open.png",
+      "sha256": "4306c6dafc06c96f0722cceb7af8190eab747666786dbd0c036061d391dd2bf3"
+    },
+    {
+      "case": "menu-section-groups",
+      "path": "screenshots/menu-section-groups.png",
+      "sha256": "2dde8a5b3b06853dc33b10976b0730e05e97239c71e250854a3248571053ae70"
+    },
+    {
+      "case": "preview-readout",
+      "path": "screenshots/preview-readout.png",
+      "sha256": "bc550ee32303287a3709e1e73b5e630b75854bf0bf1f0bdc786c82e428c8593e"
+    },
+    {
+      "case": "help-draft-preservation",
+      "path": "screenshots/help-draft-preservation.png",
+      "sha256": "f0f0e9075cd7c0441025929114aff9de84947944e55f5803ed83d3c2fdf07b43"
+    },
+    {
+      "case": "help-draft-mobile",
+      "path": "screenshots/help-draft-mobile.png",
+      "sha256": "fee9f8776cf5ebc3e1804782963fdcedaafbec669a2594b140c91dc0c13b542d"
+    },
+    {
+      "case": "keyboard",
+      "path": "screenshots/keyboard.png",
+      "sha256": "0dafbf3e2d4cb953463cc28a2a7b835bc903e1f1b1e989431353f9d465981e53"
+    },
+    {
+      "case": "prefix",
+      "path": "screenshots/prefix.png",
+      "sha256": "1c4e37a4ac56455d12350dbb08b38205b21efda052ac85a49656a8167eb16d15"
+    },
+    {
+      "case": "layout-1280",
+      "path": "screenshots/layout-1280.png",
+      "sha256": "7238107be2ff49c0fac33bbdb32055285fa1e2b211872ae83f0f9abea63f64f2"
+    },
+    {
+      "case": "layout-1280-tree",
+      "path": "screenshots/layout-1280-tree.png",
+      "sha256": "cad23b38b8b93353d7210d1e29ea4208af6625a0d8f1007d0fe2b0d95359e6ec"
+    },
+    {
+      "case": "layout-320",
+      "path": "screenshots/layout-320.png",
+      "sha256": "24ebf0223fc19f0dbef5b49cab70e09bc9e0af7bfcdc516b03cc118e30c50a04"
+    },
+    {
+      "case": "layout-320-tree",
+      "path": "screenshots/layout-320-tree.png",
+      "sha256": "80fa99432e0bac1de68c56d0b1a7db123e3bd37845101a2133be3d7107349f4a"
+    },
+    {
+      "case": "layout-reflow",
+      "path": "screenshots/layout-reflow.png",
+      "sha256": "5886516495c33cdf4f1739a30726fdf2a2979872d92ff6628e7bbe4f44716316"
+    },
+    {
+      "case": "layout-reflow-tree",
+      "path": "screenshots/layout-reflow-tree.png",
+      "sha256": "2ba593b86af954fbc9429bf61a96b5d3dfb8e2aa684789f81cfdb8b42fcaa29b"
+    },
+    {
+      "case": "no-js",
+      "path": "screenshots/no-js.png",
+      "sha256": "a78a80c481c3065faf69652b1ecb86cf9fe9bc44cc16fb5ea5706cb95582c1ca"
+    },
+    {
+      "case": "missing-adapter",
+      "path": "screenshots/missing-adapter.png",
+      "sha256": "a78a80c481c3065faf69652b1ecb86cf9fe9bc44cc16fb5ea5706cb95582c1ca"
+    },
+    {
+      "case": "failed-adapter",
+      "path": "screenshots/failed-adapter.png",
+      "sha256": "a78a80c481c3065faf69652b1ecb86cf9fe9bc44cc16fb5ea5706cb95582c1ca"
+    },
+    {
+      "case": "entry",
+      "path": "screenshots/entry.png",
+      "sha256": "85e70b19ac73776085866e2833c4c1e545bda92e9d43633112170122265180b6"
+    },
+    {
+      "case": "entry-reflow",
+      "path": "screenshots/entry-reflow.png",
+      "sha256": "ab8cdb75f7fc27fc5e8df3abfc25973ffc81ed9c6839c94582237e6059abce7d"
+    },
+    {
+      "case": "empty-entry",
+      "path": "screenshots/empty-entry.png",
+      "sha256": "94d028daa4588464723096a947fcbb1339ff7f5115cb46a6417480603d4f555f"
+    },
+    {
+      "case": "empty-entry-reflow",
+      "path": "screenshots/empty-entry-reflow.png",
+      "sha256": "1298d5946399cea571cb4c4a1d8178a32b7e097dbc29ab2dbcd6c63101ab451a"
+    }
+  ],
+  "cleanup": {
+    "pid": 951406,
+    "stopped": true,
+    "directory": "/tmp/cv-manage-LseyYA",
+    "databaseRemoved": true
+  },
+  "humanJudgment": "Maintainer visual/screen-reader acceptance remains separate from automated browser measurements.",
+  "reportPath": "/tmp/cv-0656-browser-6W2LKX/report.json",
+  "reportSha256": "a393058a2d725fa66f336066df0befbe10cdc370ca35aa042381fe11509d4d52",
+  "validatedAtRevision": "4a697a5698554a455714fa020297ba1622f41eab",
+  "caseCount": 31,
+  "caseIDs": [
+    "smoke",
+    "actions",
+    "menu-section-active",
+    "preview-readout",
+    "owner-sections",
+    "help-instances",
+    "help-draft-preservation",
+    "readonly-owner-navigation",
+    "keyboard",
+    "prefix",
+    "deep-projection",
+    "layout-1280",
+    "layout-320",
+    "layout-reflow",
+    "empty",
+    "one",
+    "no-match",
+    "empty-owner",
+    "equal-pk",
+    "theme",
+    "overrides",
+    "reduced-motion",
+    "no-js",
+    "missing-adapter",
+    "failed-adapter",
+    "entry",
+    "empty-entry",
+    "denied-group",
+    "denied-prune",
+    "errors",
+    "destinations"
+  ],
+  "acceptanceCases": [
+    {
+      "id": "menu-section-active",
+      "facts": {
+        "ownerHrefs": [
+          "/experimental-navigation/questionnaire_answer/101/detail/",
+          "/experimental-navigation/questionnaire_answer/101/preview/",
+          "/experimental-navigation/questionnaire_answer/101/workflow/",
+          "/experimental-navigation/questionnaire_answer/101/history/"
+        ],
+        "expectedOwnerHrefs": [
+          "/experimental-navigation/questionnaire_answer/101/detail/",
+          "/experimental-navigation/questionnaire_answer/101/preview/",
+          "/experimental-navigation/questionnaire_answer/101/workflow/",
+          "/experimental-navigation/questionnaire_answer/101/history/"
+        ],
+        "ownerActive": 0,
+        "states": [
+          {
+            "width": 1280,
+            "closed": {
+              "active": true,
+              "color": "rgb(255, 255, 255)",
+              "expectedColor": "rgb(255, 255, 255)",
+              "decoration": "none",
+              "sectionText": "Current section",
+              "current": null,
+              "expanded": "false"
+            },
+            "open": {
+              "expanded": "true",
+              "entries": [
+                {
+                  "active": true,
+                  "decoration": "none",
+                  "current": null,
+                  "color": "rgb(255, 255, 255)",
+                  "background": "rgb(13, 110, 253)",
+                  "ratio": 4.500782787406787
+                }
+              ]
+            }
+          },
+          {
+            "width": 375,
+            "closed": {
+              "active": true,
+              "color": "rgb(255, 255, 255)",
+              "expectedColor": "rgb(255, 255, 255)",
+              "decoration": "none",
+              "sectionText": "Current section",
+              "current": null,
+              "expanded": "false"
+            },
+            "open": {
+              "expanded": "true",
+              "entries": [
+                {
+                  "active": true,
+                  "decoration": "none",
+                  "current": null,
+                  "color": "rgb(255, 255, 255)",
+                  "background": "rgb(13, 110, 253)",
+                  "ratio": 4.500782787406787
+                }
+              ]
+            }
+          }
+        ],
+        "treeCurrent": "page",
+        "groups": [
+          {
+            "active": true,
+            "color": "rgb(108, 117, 125)",
+            "expectedColor": "rgb(108, 117, 125)",
+            "decoration": "none",
+            "current": null,
+            "ratio": 4.500782787406787
+          }
+        ]
+      },
+      "criteria": {
+        "AC3.menu": [
+          "ownerHrefs",
+          "expectedOwnerHrefs",
+          "ownerActive",
+          "states",
+          "treeCurrent",
+          "groups"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "preview-readout",
+      "facts": {
+        "pages": [
+          {
+            "title": "About you",
+            "questions": [
+              {
+                "label": "What is your name?",
+                "answer": "A curious reader"
+              },
+              {
+                "label": "What do you enjoy?",
+                "answer": "Not answered"
+              }
+            ]
+          },
+          {
+            "title": "Your plans",
+            "questions": [
+              {
+                "label": "What would you like to learn?",
+                "answer": "Django navigation"
+              },
+              {
+                "label": "What is your next step?",
+                "answer": "Not answered"
+              }
+            ]
+          }
+        ],
+        "expectedPages": [
+          {
+            "title": "About you",
+            "questions": [
+              {
+                "label": "What is your name?",
+                "answer": "A curious reader"
+              },
+              {
+                "label": "What do you enjoy?",
+                "answer": "Not answered"
+              }
+            ]
+          },
+          {
+            "title": "Your plans",
+            "questions": [
+              {
+                "label": "What would you like to learn?",
+                "answer": "Django navigation"
+              },
+              {
+                "label": "What is your next step?",
+                "answer": "Not answered"
+              }
+            ]
+          }
+        ]
+      },
+      "criteria": {
+        "AC4.preview": [
+          "pages",
+          "expectedPages"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "owner-sections",
+      "facts": {
+        "sections": [
+          {
+            "key": "detail",
+            "url": "/experimental-navigation/questionnaire_answer/101/detail/",
+            "expectedURL": "/experimental-navigation/questionnaire_answer/101/detail/",
+            "activeHrefs": [
+              "/experimental-navigation/questionnaire_answer/101/detail/"
+            ],
+            "owner": "Getting started",
+            "expectedOwner": "Getting started",
+            "heading": "Questionnaire answer",
+            "illustrative": false
+          },
+          {
+            "key": "preview",
+            "url": "/experimental-navigation/questionnaire_answer/101/preview/",
+            "expectedURL": "/experimental-navigation/questionnaire_answer/101/preview/",
+            "activeHrefs": [
+              "/experimental-navigation/questionnaire_answer/101/preview/"
+            ],
+            "owner": "Getting started",
+            "expectedOwner": "Getting started",
+            "heading": "Preview",
+            "illustrative": false
+          },
+          {
+            "key": "workflow",
+            "url": "/experimental-navigation/questionnaire_answer/101/workflow/",
+            "expectedURL": "/experimental-navigation/questionnaire_answer/101/workflow/",
+            "activeHrefs": [
+              "/experimental-navigation/questionnaire_answer/101/workflow/"
+            ],
+            "owner": "Getting started",
+            "expectedOwner": "Getting started",
+            "heading": "Workflow",
+            "illustrative": true
+          },
+          {
+            "key": "history",
+            "url": "/experimental-navigation/questionnaire_answer/101/history/",
+            "expectedURL": "/experimental-navigation/questionnaire_answer/101/history/",
+            "activeHrefs": [
+              "/experimental-navigation/questionnaire_answer/101/history/"
+            ],
+            "owner": "Getting started",
+            "expectedOwner": "Getting started",
+            "heading": "History",
+            "illustrative": true
+          }
+        ]
+      },
+      "criteria": {
+        "AC3.owner": [
+          "sections"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "help-instances",
+      "facts": {
+        "instances": [
+          {
+            "url": "/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/help/",
+            "expectedURL": "/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/help/",
+            "heading": "Help for What do you enjoy?",
+            "faq": "Can I finish this later? Your saved answers remain available in Preview. If you are currently editing an answer, close Help and save before leaving. Where can I see all my answers together? Open Preview on the questionnaire to read your saved answers together, including questions you have not answered yet.",
+            "expectedFAQ": "Can I finish this later? Your saved answers remain available in Preview. If you are currently editing an answer, close Help and save before leaving. Where can I see all my answers together? Open Preview on the questionnaire to read your saved answers together, including questions you have not answered yet.",
+            "expectedHeading": "Help for What do you enjoy?",
+            "returnURL": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/update/",
+            "expectedReturnURL": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/update/"
+          },
+          {
+            "url": "/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/1/help/",
+            "expectedURL": "/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/1/help/",
+            "heading": "Help for What is your name?",
+            "faq": "Can I finish this later? Your saved answers remain available in Preview. If you are currently editing an answer, close Help and save before leaving. Where can I see all my answers together? Open Preview on the questionnaire to read your saved answers together, including questions you have not answered yet.",
+            "expectedFAQ": "Can I finish this later? Your saved answers remain available in Preview. If you are currently editing an answer, close Help and save before leaving. Where can I see all my answers together? Open Preview on the questionnaire to read your saved answers together, including questions you have not answered yet.",
+            "expectedHeading": "Help for What is your name?",
+            "returnURL": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/1/update/",
+            "expectedReturnURL": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/1/update/"
+          },
+          {
+            "url": "/experimental-navigation/questionnaire_answer/101/page_answer/1/help/",
+            "expectedURL": "/experimental-navigation/questionnaire_answer/101/page_answer/1/help/",
+            "heading": "Help for About you",
+            "faq": "Can I finish this later? Your saved answers remain available in Preview. If you are currently editing an answer, close Help and save before leaving. Where can I see all my answers together? Open Preview on the questionnaire to read your saved answers together, including questions you have not answered yet.",
+            "expectedFAQ": "Can I finish this later? Your saved answers remain available in Preview. If you are currently editing an answer, close Help and save before leaving. Where can I see all my answers together? Open Preview on the questionnaire to read your saved answers together, including questions you have not answered yet.",
+            "expectedHeading": "Help for About you",
+            "returnURL": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/update/",
+            "expectedReturnURL": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/update/"
+          }
+        ],
+        "direct": {
+          "url": "/experimental-navigation/questionnaire_answer/101/page_answer/1/help/",
+          "expectedURL": "/experimental-navigation/questionnaire_answer/101/page_answer/1/help/",
+          "heading": "Help for About you",
+          "expectedHeading": "Help for About you",
+          "faq": "Can I finish this later? Your saved answers remain available in Preview. If you are currently editing an answer, close Help and save before leaving. Where can I see all my answers together? Open Preview on the questionnaire to read your saved answers together, including questions you have not answered yet.",
+          "expectedFAQ": "Can I finish this later? Your saved answers remain available in Preview. If you are currently editing an answer, close Help and save before leaving. Where can I see all my answers together? Open Preview on the questionnaire to read your saved answers together, including questions you have not answered yet.",
+          "fullPage": true
+        }
+      },
+      "criteria": {
+        "AC5.instances": [
+          "instances",
+          "direct"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "help-draft-preservation",
+      "facts": {
+        "rounds": [
+          {
+            "width": 1280,
+            "close": "button",
+            "before": {
+              "url": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/update/",
+              "answer": "Unsaved browser draft 1280\nKeep this second line <&>",
+              "checked": true
+            },
+            "after": {
+              "url": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/update/",
+              "answer": "Unsaved browser draft 1280\nKeep this second line <&>",
+              "checked": true
+            },
+            "expectedURL": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/update/",
+            "draft": "Unsaved browser draft 1280\nKeep this second line <&>",
+            "savedBefore": {
+              "answer": "",
+              "checked": false
+            },
+            "savedAfter": {
+              "answer": "",
+              "checked": false
+            },
+            "helpURL": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/help/",
+            "requests": [
+              {
+                "url": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/help/",
+                "type": "fetch",
+                "method": "GET",
+                "modal": "true"
+              }
+            ],
+            "hidden": true,
+            "focusReturned": true
+          },
+          {
+            "width": 375,
+            "close": "Escape",
+            "before": {
+              "url": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/update/",
+              "answer": "Unsaved browser draft 375\nKeep this second line <&>",
+              "checked": true
+            },
+            "after": {
+              "url": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/update/",
+              "answer": "Unsaved browser draft 375\nKeep this second line <&>",
+              "checked": true
+            },
+            "expectedURL": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/update/",
+            "draft": "Unsaved browser draft 375\nKeep this second line <&>",
+            "savedBefore": {
+              "answer": "",
+              "checked": false
+            },
+            "savedAfter": {
+              "answer": "",
+              "checked": false
+            },
+            "helpURL": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/help/",
+            "requests": [
+              {
+                "url": "http://127.0.0.1:34859/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/help/",
+                "type": "fetch",
+                "method": "GET",
+                "modal": "true"
+              }
+            ],
+            "hidden": true,
+            "focusReturned": true
+          }
+        ]
+      },
+      "criteria": {
+        "AC6.draft": [
+          "rounds"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "readonly-owner-navigation",
+      "facts": {
+        "ownerHrefs": [
+          "/experimental-navigation/questionnaire_answer/101/detail/",
+          "/experimental-navigation/questionnaire_answer/101/preview/",
+          "/experimental-navigation/questionnaire_answer/101/workflow/",
+          "/experimental-navigation/questionnaire_answer/101/history/"
+        ],
+        "expectedOwnerHrefs": [
+          "/experimental-navigation/questionnaire_answer/101/detail/",
+          "/experimental-navigation/questionnaire_answer/101/preview/",
+          "/experimental-navigation/questionnaire_answer/101/workflow/",
+          "/experimental-navigation/questionnaire_answer/101/history/"
+        ],
+        "ownerActive": 0,
+        "editHrefs": [],
+        "helpURL": "/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/help/",
+        "expectedHelpURL": "/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/2/help/",
+        "helpVisible": true,
+        "authenticatedUser": "readonly",
+        "sections": [
+          "/experimental-navigation/questionnaire_answer/101/detail/",
+          "/experimental-navigation/questionnaire_answer/101/preview/",
+          "/experimental-navigation/questionnaire_answer/101/workflow/",
+          "/experimental-navigation/questionnaire_answer/101/history/"
+        ],
+        "helpHeading": "Help for What do you enjoy?",
+        "expectedHelpHeading": "Help for What do you enjoy?"
+      },
+      "criteria": {
+        "AC3.readonly": [
+          "ownerHrefs",
+          "expectedOwnerHrefs",
+          "ownerActive",
+          "editHrefs",
+          "helpURL",
+          "expectedHelpURL",
+          "helpVisible",
+          "authenticatedUser",
+          "sections",
+          "helpHeading",
+          "expectedHelpHeading"
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "historicalReceipt": "../07/07.1-browser.json"
+}

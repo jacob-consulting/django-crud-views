@@ -1,0 +1,16 @@
+{
+  "prompt_sha256": "430b70b798c074a723b034d46df683b53758d3afe0827224a45a8e5f785eac3e",
+  "prompt_bytes": 330294,
+  "reviewers": [
+    "fable-review",
+    "grok-review",
+    "gemini-review"
+  ],
+  "parallel_lanes": true,
+  "executing_runtime": "codex",
+  "timeouts": "normal configured; no inherited cycle1 deadline watcher",
+  "scope": "all seven complete plans/current validation, context/research/patterns/issue, relevant requirements, R17\u2013R19 closure and R1\u2013R16 preservation",
+  "product_tests_run": false,
+  "timeout_extension_request": "User requested +10min during cycle3. No supported live control for already armed spawnSync timeout; not applied, parent notified, active lane left intact.",
+  "timeout_outcome": "Original Gemini completed normally before its original cap; same-session fallback prepared but never started."
+}

@@ -23,7 +23,7 @@ msgstr ""
 #: disabled_actions/models.py:6 formsets/models.py:7
 #: formsets_conditional/models.py:26 guardian_demo/models.py:7
 #: library/models.py:26 navigation_demo/models.py:8
-#: navigation_demo/models.py:35 navigation_demo/views.py:70
+#: navigation_demo/models.py:35 navigation_demo/views.py:76
 msgid "title"
 msgstr "Titel"
 
@@ -59,7 +59,7 @@ msgstr "Schritte"
 msgid "Details"
 msgstr "Details"
 
-#: action_menus/views.py:73 card_view/views.py:37 navigation_demo/views.py:53
+#: action_menus/views.py:73 card_view/views.py:37
 msgid "Edit"
 msgstr "Bearbeiten"
 
@@ -656,8 +656,7 @@ msgstr "Fragebogen"
 msgid "questionnaires"
 msgstr "Fragebögen"
 
-#: formsets/models.py:25 formsets/models.py:33
-#: navigation_demo/models.py:71
+#: formsets/models.py:25 formsets/models.py:33 navigation_demo/models.py:71
 msgid "question"
 msgstr "Frage"
 
@@ -665,8 +664,7 @@ msgstr "Frage"
 msgid "questions"
 msgstr "Fragen"
 
-#: formsets/models.py:34
-#: navigation_demo/models.py:22
+#: formsets/models.py:34 navigation_demo/models.py:22
 msgid "label"
 msgstr "Bezeichnung"
 
@@ -1530,8 +1528,8 @@ msgid "Draft"
 msgstr "Entwurf"
 
 #: workflow/models.py:11
-#: navigation_demo/templates/navigation_demo/node_content.html:2
 #: navigation_demo/templates/navigation_demo/crud_base.html:17
+#: navigation_demo/templates/navigation_demo/node_content.html:2
 msgid "Completed"
 msgstr "Abgeschlossen"
 
@@ -1586,70 +1584,6 @@ msgstr "Kampagne »{{ object }}« aktualisiert"
 #: workflow/views.py:78
 msgid "Deleted campaign “{{ object }}”"
 msgstr "Kampagne »{{ object }}« gelöscht"
-
-#~ msgid "Easy"
-#~ msgstr "Leicht"
-
-#~ msgid "Medium"
-#~ msgstr "Mittel"
-
-#~ msgid "Hard"
-#~ msgstr "Schwer"
-
-#~ msgid "difficulty"
-#~ msgstr "Schwierigkeit"
-
-#~ msgid "servings"
-#~ msgstr "Portionen"
-
-#~ msgid "favorite"
-#~ msgstr "Favorit"
-
-#~ msgid "recipe"
-#~ msgstr "Rezept"
-
-#~ msgid "recipes"
-#~ msgstr "Rezepte"
-
-#~ msgid "Title A-Z"
-#~ msgstr "Titel A-Z"
-
-#~ msgid "Title Z-A"
-#~ msgstr "Titel Z-A"
-
-#~ msgid "Favorite"
-#~ msgstr "Favorit"
-
-#~ msgid "What and how much"
-#~ msgstr "Was und wie viel"
-
-#~ msgid "Preparation and metadata"
-#~ msgstr "Zubereitung und Metadaten"
-
-#~ msgid "Computed on the view"
-#~ msgstr "In der View berechnet"
-
-#, python-format
-#~ msgid "%(title)s — %(difficulty)s, serves %(servings)s"
-#~ msgstr "%(title)s — %(difficulty)s, für %(servings)s Personen"
-
-#~ msgid "Created recipe “{{ object }}”"
-#~ msgstr "Rezept »{{ object }}« erstellt"
-
-#~ msgid "Updated recipe “{{ object }}”"
-#~ msgstr "Rezept »{{ object }}« aktualisiert"
-
-#~ msgid "Deleted recipe “{{ object }}”"
-#~ msgstr "Rezept »{{ object }}« gelöscht"
-
-#~ msgid "Toggled favorite for “{{ object }}”"
-#~ msgstr "Favorit für »{{ object }}« umgeschaltet"
-
-#~ msgid "Could not toggle favorite for “{{ object }}”"
-#~ msgstr "Favorit für »{{ object }}« konnte nicht umgeschaltet werden"
-
-#~ msgid "NEW"
-#~ msgstr "NEU"
 
 #: bulk_selection/models.py:13
 msgid "status"
@@ -1785,32 +1719,31 @@ msgid "question answers"
 msgstr "Fragenantworten"
 
 #: navigation_demo/templates/navigation_demo/crud_base.html:13
-#: navigation_demo/views.py:83
+#: navigation_demo/views.py:89
 msgid "Questionnaire answer"
 msgstr "Fragebogenantwort"
 
-#: navigation_demo/views.py:103
+#: navigation_demo/views.py:179
 msgid "Page answer"
 msgstr "Seitenantwort"
 
-#: navigation_demo/views.py:126
+#: navigation_demo/views.py:217
 msgid "Question answer"
 msgstr "Fragenantwort"
 
-#: navigation_demo/views.py:54 navigation_demo/views.py:97
-#: navigation_demo/views.py:98 navigation_demo/views.py:119
-#: navigation_demo/views.py:120 navigation_demo/views.py:143
-#: navigation_demo/views.py:144
+#: navigation_demo/views.py:103 navigation_demo/views.py:104
+#: navigation_demo/views.py:197 navigation_demo/views.py:198
+#: navigation_demo/views.py:236 navigation_demo/views.py:237
 msgid "Review"
 msgstr "Prüfen"
 
-#: navigation_demo/templates/navigation_demo/node_content.html:2
 #: navigation_demo/templates/navigation_demo/crud_base.html:17
+#: navigation_demo/templates/navigation_demo/node_content.html:2
 msgid "In progress"
 msgstr "In Bearbeitung"
 
-#: navigation_demo/templates/navigation_demo/node_content.html:3
 #: navigation_demo/templates/navigation_demo/crud_base.html:18
+#: navigation_demo/templates/navigation_demo/node_content.html:3
 #, python-format
 msgid "%(answered)s of %(total)s answered"
 msgstr "%(answered)s von %(total)s beantwortet"
@@ -1823,8 +1756,8 @@ msgstr "Exportierte Navigationseinträge:"
 msgid "This questionnaire has no pages yet."
 msgstr "Dieser Fragebogen hat noch keine Seiten."
 
-#: navigation_demo/templates/navigation_demo/crud_base.html:59
 #: navigation_demo/templates/navigation_demo/answer_list.html:2
+#: navigation_demo/templates/navigation_demo/crud_base.html:59
 msgid ""
 "Experimental navigation. APIs may change in minor releases; patch releases "
 "preserve compatibility."
@@ -1842,10 +1775,212 @@ msgstr ""
 msgid "Examples home"
 msgstr "Startseite der Beispiele"
 
-#: navigation_demo/views.py:52
 msgid "View"
 msgstr "Ansehen"
 
 #: navigation_demo/templates/navigation_demo/crud_base.html:28
 msgid "Questionnaire navigation"
 msgstr "Fragebogennavigation"
+
+#: navigation_demo/views.py:57
+msgid "Detail"
+msgstr "Details"
+
+#: navigation_demo/templates/navigation_demo/preview.html:2
+#: navigation_demo/views.py:58 navigation_demo/views.py:111
+#: navigation_demo/views.py:112
+msgid "Preview"
+msgstr "Vorschau"
+
+#: navigation_demo/templates/navigation_demo/workflow.html:2
+#: navigation_demo/views.py:59 navigation_demo/views.py:159
+#: navigation_demo/views.py:160
+msgid "Workflow"
+msgstr "Ablauf"
+
+#: navigation_demo/templates/navigation_demo/history.html:2
+#: navigation_demo/views.py:60 navigation_demo/views.py:170
+#: navigation_demo/views.py:171
+msgid "History"
+msgstr "Verlauf"
+
+#: navigation_demo/views.py:209 navigation_demo/views.py:210
+#: navigation_demo/views.py:248 navigation_demo/views.py:249
+msgid "Help"
+msgstr "Hilfe"
+
+#: navigation_demo/views.py:208
+msgid "Help for {{ object.page.title }}"
+msgstr "Hilfe für {{ object.page.title }}"
+
+#: navigation_demo/views.py:247
+msgid "Help for {{ object.question.label }}"
+msgstr "Hilfe für {{ object.question.label }}"
+
+#: navigation_demo/templates/navigation_demo/preview.html:9
+msgid "Not answered"
+msgstr "Nicht beantwortet"
+
+#: navigation_demo/templates/navigation_demo/preview.html:11
+msgid "No readable questions on this page."
+msgstr "Keine lesbaren Fragen auf dieser Seite."
+
+#: navigation_demo/templates/navigation_demo/preview.html:16
+msgid "No readable pages are available for this questionnaire."
+msgstr "Für diesen Fragebogen sind keine lesbaren Seiten verfügbar."
+
+#: navigation_demo/templates/navigation_demo/workflow.html:3
+msgid ""
+"This illustrative workflow shows how a questionnaire could progress. No "
+"transitions are performed."
+msgstr ""
+"Dieser beispielhafte Ablauf zeigt, wie ein Fragebogen bearbeitet werden "
+"könnte. Es werden keine Übergänge ausgeführt."
+
+#: navigation_demo/templates/navigation_demo/workflow.html:5
+msgid "Draft: save answers while working through the pages."
+msgstr "Entwurf: Antworten während der Bearbeitung der Seiten speichern."
+
+#: navigation_demo/templates/navigation_demo/workflow.html:6
+msgid "Review: read the saved answers together in Preview."
+msgstr "Prüfung: Die gespeicherten Antworten gemeinsam in der Vorschau lesen."
+
+#: navigation_demo/templates/navigation_demo/workflow.html:7
+msgid "Complete: confirm the questionnaire is ready."
+msgstr "Abschluss: Bestätigen, dass der Fragebogen fertig ist."
+
+#: navigation_demo/templates/navigation_demo/history.html:3
+msgid ""
+"These sample changes illustrate a history. They are not recorded events for "
+"this questionnaire."
+msgstr ""
+"Diese Beispieländerungen veranschaulichen einen Verlauf. Sie sind keine "
+"aufgezeichneten Ereignisse dieses Fragebogens."
+
+#: navigation_demo/templates/navigation_demo/history.html:5
+msgid "Sample change: a questionnaire was prepared."
+msgstr "Beispieländerung: Ein Fragebogen wurde vorbereitet."
+
+#: navigation_demo/templates/navigation_demo/history.html:6
+msgid "Sample change: an answer was saved."
+msgstr "Beispieländerung: Eine Antwort wurde gespeichert."
+
+#: navigation_demo/templates/navigation_demo/history.html:7
+msgid "Sample change: saved answers were reviewed."
+msgstr "Beispieländerung: Gespeicherte Antworten wurden geprüft."
+
+#: navigation_demo/templates/navigation_demo/help.html:3
+msgid "Can I finish this later?"
+msgstr "Kann ich später weitermachen?"
+
+#: navigation_demo/templates/navigation_demo/help.html:5
+msgid "Where can I see all my answers together?"
+msgstr "Wo kann ich alle meine Antworten zusammen sehen?"
+
+#: navigation_demo/templates/navigation_demo/help.html:6
+msgid ""
+"Open Preview on the questionnaire to read your saved answers together, "
+"including questions you have not answered yet."
+msgstr ""
+"Öffnen Sie die Vorschau des Fragebogens, um Ihre gespeicherten Antworten "
+"gemeinsam zu lesen, einschließlich noch unbeantworteter Fragen."
+
+#: project/features.py:47
+msgctxt "feature group"
+msgid "Experimental"
+msgstr "Experimentell"
+
+#: navigation_demo/views.py:113
+msgid "Read saved answers together, including unanswered questions."
+msgstr ""
+"Lesen Sie gespeicherte Antworten gemeinsam, einschließlich unbeantworteter "
+"Fragen."
+
+#: navigation_demo/views.py:161
+msgid "Explore an illustrative questionnaire workflow."
+msgstr "Erkunden Sie einen beispielhaften Fragebogenablauf."
+
+#: navigation_demo/views.py:172
+msgid "Read sample changes illustrating a questionnaire history."
+msgstr ""
+"Lesen Sie Beispieländerungen, die einen Fragebogenverlauf veranschaulichen."
+
+#: navigation_demo/templates/navigation_demo/help.html:4
+msgid ""
+"Your saved answers remain available in Preview. If you are currently editing"
+" an answer, close Help and save before leaving."
+msgstr ""
+"Ihre gespeicherten Antworten bleiben in der Vorschau verfügbar. Wenn Sie "
+"gerade eine Antwort bearbeiten, schließen Sie die Hilfe und speichern Sie, "
+"bevor Sie die Seite verlassen."
+
+#~ msgid ""
+#~ "Save your current edit, then reopen the question from the tree when you are "
+#~ "ready to continue."
+#~ msgstr ""
+#~ "Speichern Sie Ihre aktuelle Bearbeitung und öffnen Sie die Frage wieder im "
+#~ "Baum, wenn Sie weitermachen möchten."
+
+#~ msgid "Easy"
+#~ msgstr "Leicht"
+
+#~ msgid "Medium"
+#~ msgstr "Mittel"
+
+#~ msgid "Hard"
+#~ msgstr "Schwer"
+
+#~ msgid "difficulty"
+#~ msgstr "Schwierigkeit"
+
+#~ msgid "servings"
+#~ msgstr "Portionen"
+
+#~ msgid "favorite"
+#~ msgstr "Favorit"
+
+#~ msgid "recipe"
+#~ msgstr "Rezept"
+
+#~ msgid "recipes"
+#~ msgstr "Rezepte"
+
+#~ msgid "Title A-Z"
+#~ msgstr "Titel A-Z"
+
+#~ msgid "Title Z-A"
+#~ msgstr "Titel Z-A"
+
+#~ msgid "Favorite"
+#~ msgstr "Favorit"
+
+#~ msgid "What and how much"
+#~ msgstr "Was und wie viel"
+
+#~ msgid "Preparation and metadata"
+#~ msgstr "Zubereitung und Metadaten"
+
+#~ msgid "Computed on the view"
+#~ msgstr "In der View berechnet"
+
+#, python-format
+#~ msgid "%(title)s — %(difficulty)s, serves %(servings)s"
+#~ msgstr "%(title)s — %(difficulty)s, für %(servings)s Personen"
+
+#~ msgid "Created recipe “{{ object }}”"
+#~ msgstr "Rezept »{{ object }}« erstellt"
+
+#~ msgid "Updated recipe “{{ object }}”"
+#~ msgstr "Rezept »{{ object }}« aktualisiert"
+
+#~ msgid "Deleted recipe “{{ object }}”"
+#~ msgstr "Rezept »{{ object }}« gelöscht"
+
+#~ msgid "Toggled favorite for “{{ object }}”"
+#~ msgstr "Favorit für »{{ object }}« umgeschaltet"
+
+#~ msgid "Could not toggle favorite for “{{ object }}”"
+#~ msgstr "Favorit für »{{ object }}« konnte nicht umgeschaltet werden"
+
+#~ msgid "NEW"
+#~ msgstr "NEU"

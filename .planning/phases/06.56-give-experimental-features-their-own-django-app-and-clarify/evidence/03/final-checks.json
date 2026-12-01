@@ -1,0 +1,40 @@
+{
+  "plan": "06.56-03",
+  "checks": [
+    {
+      "name": "03.1-final",
+      "command": "bash -eu -c 'cd examples/bootstrap5\nPYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py -k \"owner or actions or preview or sections or source\" -n 6 -q'",
+      "exitCode": 0,
+      "output": "bringing up nodes...\nbringing up nodes...\n\n......................................................                   [100%]\n54 passed in 3.27s\n"
+    },
+    {
+      "name": "03.2-final",
+      "command": "bash -eu -c 'cd examples/bootstrap5\nPYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py -k \"preview\" -n 6 -q'",
+      "exitCode": 0,
+      "output": "bringing up nodes...\nbringing up nodes...\n\n.........................                                                [100%]\n25 passed in 2.91s\n"
+    },
+    {
+      "name": "demo-regression",
+      "command": "bash -eu -c 'cd examples/bootstrap5\nPYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py project/tests.py::NavigationShellTest project/tests.py::NavigationCatalogueTest -n 6 -q'",
+      "exitCode": 0,
+      "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 66%]\n.....................................                                    [100%]\n109 passed in 13.30s\n"
+    },
+    {
+      "name": "lint-format",
+      "command": "source /tmp/cv-06.56-preserve/root-pin.sh && .venv/bin/ruff check examples/bootstrap5/navigation_demo/views.py examples/bootstrap5/navigation_demo/tests.py && .venv/bin/ruff format --check examples/bootstrap5/navigation_demo/views.py examples/bootstrap5/navigation_demo/tests.py && git diff --check 76aea466..HEAD -- examples/bootstrap5/navigation_demo",
+      "exitCode": 0,
+      "output": "All checks passed!\n2 files already formatted\n"
+    },
+    {
+      "name": "django-check",
+      "command": "bash -eu -c 'cd examples/bootstrap5\nPYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python manage.py check'",
+      "exitCode": 0,
+      "output": "System check identified no issues (0 silenced).\n"
+    }
+  ],
+  "tdd": {
+    "task_03_1": "RED_EVIDENCE_OK; missing Preview assertion failed before implementation",
+    "task_03_2": "Coverage-only after investigation: task 03.1 already supplies scoped filtering, escaping, non-writing and bounded loading. No new implementation or synthetic RED.",
+    "request_gate_note": "Normal request admission is has_permission; cv_has_access is a separate link decision. The request-denial test patches the actual request hook."
+  }
+}

@@ -11,11 +11,11 @@ from django.test import RequestFactory
 from django.test.utils import CaptureQueriesContext
 from django.urls import resolve, reverse
 
-from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode
 from crud_views.lib.ancestors import _AncestorState
 from crud_views.lib.resource import Resource, ResourceViewMixin
 from crud_views.lib.views import CreateView, DetailView, ListView, UpdateView
 from crud_views.lib.viewset import AncestorPolicy, ParentViewSet, ViewSet
+from crud_views_experimental.navigation import Navigation, NavigationContext, NavNode
 from tests.test1.app.models import Author, Book, BookNote, Car, Publisher, Truck, Vehicle
 from tests.test1.test_ancestor_authorization import isolated_routes
 
@@ -302,7 +302,7 @@ def test_missing_resolver_metadata_keeps_literal_and_crud_scope_independent(worl
         node_for(world.owner, id="section"),
     ]
     forbidden = Mock(side_effect=AssertionError("Resolved current path without resolver metadata"))
-    monkeypatch.setattr("crud_views.experimental.navigation._routes.resolve", forbidden)
+    monkeypatch.setattr("crud_views_experimental.navigation._routes.resolve", forbidden)
     with CaptureQueriesContext(connection) as queries:
         tree = resolved(nodes, ctx)
     assert [flags(node) for node in tree] == [

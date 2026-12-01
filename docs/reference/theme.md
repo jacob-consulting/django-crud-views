@@ -229,7 +229,7 @@ Retain overrides for other behavior. This is downstream adoption guidance; no do
 
 ## Experimental navigation overrides
 
-[Experimental navigation](experimental_navigation.md) has its own opt-in template, context, class and asset
+[Experimental navigation](../experimental/navigation.md) has its own opt-in template, context, class and asset
 contract. These names are experimental even though they use the ordinary Django loader and existing class
 registry. Minor releases may change them with changelog/migration guidance; patches preserve compatibility;
 stable promotion needs a separate explicit decision. Stable ViewSet Navigation remains independent.
@@ -238,12 +238,13 @@ stable promotion needs a separate explicit decision. Stable ViewSet Navigation r
 
 | Template path | Responsibility |
 | --- | --- |
-| `crud_views/experimental/navigation/navbar.html` | Stock Bootstrap top menu, one dropdown level |
-| `crud_views/experimental/navigation/tree.html` | Complete recursive tree landmark and root list |
-| `crud_views/experimental/navigation/children.html` | One tree node, optional disclosure and recursive children |
-| `crud_views/experimental/navigation/node_content.html` | Escaped icon/label content inside the structural link or group |
+| `crud_views_experimental/navigation/navbar.html` | Stock Bootstrap top menu, one dropdown level |
+| `crud_views_experimental/navigation/tree.html` | Complete recursive tree landmark and root list |
+| `crud_views_experimental/navigation/children.html` | One tree node, optional disclosure and recursive children |
+| `crud_views_experimental/navigation/node_content.html` | Escaped icon/label content inside the structural link or group |
 
-Override **either stock template** by placing the same path in a theme app before `crud_views` in
+Enable `crud_views_experimental` in `INSTALLED_APPS` first. Override **either stock template**
+by placing the same path in a theme app before `crud_views_experimental` in
 `INSTALLED_APPS`, or in a project template directory searched first. Normal Django loader precedence applies;
 a custom loader configuration owns its own order. A declaration's `template` or render-time `template=` can
 select another path. A declaration's `node_content_template` changes only the content inside each link/group.
@@ -278,7 +279,7 @@ no package badge schema. The reference example's richer content and progress lab
 
 ### Finite class slots
 
-These are complete class strings. Installed `CrudViewsConfig` defaults → theme `register_button_classes()` →
+These are complete class strings. Installed `CrudViewsExperimentalConfig` defaults → theme `register_button_classes()` →
 project `CRUD_VIEWS_BUTTON_CLASSES` applies per key. `None` or `""` clears classes. The registered defaults do
 not opt a page into rendering, and an arbitrary experimental prefix or mode suffix does not bypass unknown-key
 enforcement (`crud_views.W362`). See the canonical [button inventory](buttons.md#experimental-navigation-defaults).
@@ -291,7 +292,7 @@ enforcement (`crud_views.W362`). See the canonical [button inventory](buttons.md
 | `experimental-navigation-top:link` | `nav-link` |
 | `experimental-navigation-top:dropdown-link` | `dropdown-item` |
 | `experimental-navigation-top:link-active` | `active` |
-| `experimental-navigation-top:link-section` | `fw-medium text-decoration-underline` |
+| `experimental-navigation-top:link-section` | `active` |
 | `experimental-navigation-top:toggle` | `nav-link dropdown-toggle` |
 | `experimental-navigation-top:group` | `dropdown-header` |
 | `experimental-navigation-top:dropdown` | `dropdown-menu` |
@@ -306,6 +307,17 @@ enforcement (`crud_views.W362`). See the canonical [button inventory](buttons.md
 
 Top-level links and dropdown entries have separate slots so a dark navbar does not
 override text colors inside its light dropdown menus.
+
+The shared `link-section` slot applies to top links, containing toggles, dropdown
+links and unlinked group spans. Its `active` default gives a closed containing
+toggle Bootstrap active text without an underline; an opened containing dropdown
+link gets Bootstrap's `dropdown-item active` appearance. Hidden Current section
+text remains, and containment never adds `aria-current="page"`. The tree's
+separate section slot is unchanged.
+
+Core-only has 142 effective default keys; core + workflow has 160 effective
+default keys; core + experimental has 160 effective default keys; core + workflow
++ experimental has 178 effective default keys. The optional apps each contribute 18.
 
 In a theme's `AppConfig.ready()`:
 
@@ -329,7 +341,7 @@ link remain, with a `RuntimeWarning` saying the display was flattened and recomm
 The saved result and export keep their original hierarchy. Use the tree for visibly nested levels.
 
 The tree is a complete readable nested list before enhancement. Include the opt-in
-`crud_views/experimental/navigation/navigation.css` and `crud_views/experimental/navigation/tree.js` paths.
+`crud_views_experimental/navigation/navigation.css` and `crud_views_experimental/navigation/tree.js` paths.
 Stock enhancement needs callable `cv.adapters.collapse.toggle` **and** a Bootstrap-compatible `Collapse` on
 the namespace configured by `#cv-config` `data-js-namespace` (default `bootstrap`). Its initial `collapse`/`show`
 classes belong to this bounded stock renderer. A custom collapse adapter alone, without that compatible

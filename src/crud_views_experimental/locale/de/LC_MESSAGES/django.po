@@ -1,0 +1,46 @@
+# German translations for django-crud-views experimental navigation.
+# Copyright (C) 2024
+# This file is distributed under the same license as the django-crud-views package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-crud-views\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-22 10:16-0500\n"
+"PO-Revision-Date: 2026-04-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: navigation/_resolver.py:170
+#, python-format
+msgid "Navigation for %(object)s"
+msgstr "Navigation für %(object)s"
+
+#: navigation/_render.py:33 navigation/_render.py:37
+#: templates/crud_views_experimental/navigation/navbar.html:6
+#, python-format
+msgid "Expand %(label)s"
+msgstr "%(label)s aufklappen"
+
+#: navigation/_render.py:34 navigation/_render.py:38
+#, python-format
+msgid "Collapse %(label)s"
+msgstr "%(label)s zuklappen"
+
+#: templates/crud_views_experimental/navigation/children.html:3
+#: templates/crud_views_experimental/navigation/navbar.html:4
+#: templates/crud_views_experimental/navigation/navbar.html:9
+msgid "Current item"
+msgstr "Aktueller Eintrag"
+
+#: templates/crud_views_experimental/navigation/children.html:3
+#: templates/crud_views_experimental/navigation/navbar.html:4
+#: templates/crud_views_experimental/navigation/navbar.html:6
+#: templates/crud_views_experimental/navigation/navbar.html:9
+msgid "Current section"
+msgstr "Aktueller Bereich"

@@ -96,6 +96,12 @@ pip install django-crud-views
 
 Optional extras: `django-crud-views[guardian]` (per-object permissions), `django-crud-views[ordered]` (up/down ordering), `django-crud-views[all]` (everything).
 
+Experimental navigation ships in this same distribution with no extra dependencies. Enable it explicitly by
+adding `"crud_views_experimental"` alongside `"crud_views"` in `INSTALLED_APPS`, then import from
+`crud_views_experimental.navigation`. The [Experimental guide](docs/experimental/navigation.md) covers setup,
+templates and assets. Existing experimental consumers must follow the
+[direct path migration](docs/migrating-1.0.md#experimental-navigation-app-move); the API remains opt-in and experimental.
+
 **Try it online:** the [live demo](https://django-crud-views-demo.onrender.com/) runs the example project; data resets daily.
 The current seed provides `alice` / `alice`, `bob` / `bob`, and `developer/developer` for read access and developer
 diagnostics without write permissions. See the [demo account guide](docs/getting_started/demo.md) for the roles and

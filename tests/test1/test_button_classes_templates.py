@@ -14,10 +14,10 @@ from django.urls import reverse
 from django.utils import translation
 from lxml import html
 
-from crud_views.apps import CrudViewsConfig
 from crud_views.lib.button_classes import DEFAULT_BUTTON_CLASSES, FORM_KINDS, VARIANT_LOCATIONS
 from crud_views.lib.view.button_data import LOCATIONS, cv_button_data
 from crud_views.lib.view.label_mode import LABEL_MODES
+from crud_views_experimental.apps import CrudViewsExperimentalConfig
 from crud_views_workflow.apps import CrudViewsWorkflowConfig
 from tests.lib.helper.user import user_viewset_permission
 
@@ -61,8 +61,8 @@ EXEMPT_FILES = {"crud_views/lib/button_classes.py"}
 
 def _mask_app_defaults(source, rel):
     """Allow only declared default values; token counts cannot enforce their source location."""
-    if rel == "crud_views/apps.py":
-        class_name = "CrudViewsConfig"
+    if rel == "crud_views_experimental/apps.py":
+        class_name = "CrudViewsExperimentalConfig"
         expected = {"experimental-navigation-tree:toggle": "btn btn-outline-secondary"}
     elif rel == "crud_views_workflow/apps.py":
         class_name = "CrudViewsWorkflowConfig"
@@ -127,36 +127,42 @@ def test_workflow_literal_allowance_is_bounded(rel, body, extra, offending):
     "rel,cls,body,extra,offending",
     [
         (
-            "crud_views/apps.py",
-            "CrudViewsConfig",
+            "crud_views_experimental/apps.py",
+            "CrudViewsExperimentalConfig",
             '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
             "",
             False,
         ),
         (
-            "crud_views/apps.py",
-            "CrudViewsConfig",
+            "crud_views_experimental/apps.py",
+            "CrudViewsExperimentalConfig",
             '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
             'other = "btn"',
             True,
         ),
-        ("crud_views/apps.py", "CrudViewsConfig", '"experimental-navigation-tree:toggle": "btn btn-danger"', "", True),
         (
-            "crud_views/apps.py",
-            "CrudViewsConfig",
+            "crud_views_experimental/apps.py",
+            "CrudViewsExperimentalConfig",
+            '"experimental-navigation-tree:toggle": "btn btn-danger"',
+            "",
+            True,
+        ),
+        (
+            "crud_views_experimental/apps.py",
+            "CrudViewsExperimentalConfig",
             '"experimental-navigation-tree:unknown": "btn btn-outline-secondary"',
             "",
             True,
         ),
         (
             "other/apps.py",
-            "CrudViewsConfig",
+            "CrudViewsExperimentalConfig",
             '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
             "",
             True,
         ),
         (
-            "crud_views/apps.py",
+            "crud_views_experimental/apps.py",
             "OtherConfig",
             '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
             "",
@@ -201,7 +207,7 @@ def _assert_literal_slots_are_default(sources):
     shipped_defaults = (
         DEFAULT_BUTTON_CLASSES
         | CrudViewsWorkflowConfig.crud_views_button_class_defaults
-        | CrudViewsConfig.crud_views_button_class_defaults
+        | CrudViewsExperimentalConfig.crud_views_button_class_defaults
     )
     assert sorted(set(pairs) - set(shipped_defaults)) == []
     return pairs

@@ -369,7 +369,13 @@ NAVIGATION_MESSAGES = {
     "Page answer": ("Seitenantwort", ["navigation_demo/views.py"]),
     "Question answer": ("Fragenantwort", ["navigation_demo/views.py"]),
     "Review": ("Prüfen", ["navigation_demo/views.py"]),
-    "View": ("Ansehen", ["navigation_demo/views.py"]),
+    "Detail": ("Details", ["navigation_demo/views.py"]),
+    "Preview": ("Vorschau", ["navigation_demo/views.py", "navigation_demo/templates/navigation_demo/preview.html"]),
+    "Workflow": ("Ablauf", ["navigation_demo/views.py", "navigation_demo/templates/navigation_demo/workflow.html"]),
+    "History": ("Verlauf", ["navigation_demo/views.py", "navigation_demo/templates/navigation_demo/history.html"]),
+    "Help": ("Hilfe", ["navigation_demo/views.py"]),
+    "Help for {{ object.page.title }}": ("Hilfe für {{ object.page.title }}", ["navigation_demo/views.py"]),
+    "Help for {{ object.question.label }}": ("Hilfe für {{ object.question.label }}", ["navigation_demo/views.py"]),
     "Questionnaire navigation": ("Fragebogennavigation", ["navigation_demo/templates/navigation_demo/crud_base.html"]),
     "Completed": ("Abgeschlossen", ["navigation_demo/templates/navigation_demo/node_content.html"]),
     "In progress": ("In Bearbeitung", ["navigation_demo/templates/navigation_demo/node_content.html"]),
@@ -399,6 +405,76 @@ NAVIGATION_MESSAGES = {
     "Examples home": ("Startseite der Beispiele", ["navigation_demo/templates/navigation_demo/answer_list.html"]),
 }
 
+SECTION_PARAGRAPHS = {
+    "preview": (
+        "Read saved answers together, including unanswered questions.",
+        "Lesen Sie gespeicherte Antworten gemeinsam, einschließlich unbeantworteter Fragen.",
+    ),
+    "workflow": (
+        "Explore an illustrative questionnaire workflow.",
+        "Erkunden Sie einen beispielhaften Fragebogenablauf.",
+    ),
+    "history": (
+        "Read sample changes illustrating a questionnaire history.",
+        "Lesen Sie Beispieländerungen, die einen Fragebogenverlauf veranschaulichen.",
+    ),
+}
+for _msgid, _german in SECTION_PARAGRAPHS.values():
+    NAVIGATION_MESSAGES[_msgid] = (_german, ["navigation_demo/views.py"])
+
+SECTION_MESSAGES = {
+    "preview": {
+        "Not answered": "Nicht beantwortet",
+        "No readable questions on this page.": "Keine lesbaren Fragen auf dieser Seite.",
+        ("No readable pages are available for this questionnaire."): (
+            "Für diesen Fragebogen sind keine lesbaren Seiten verfügbar."
+        ),
+    },
+    "workflow": {
+        ("This illustrative workflow shows how a questionnaire could progress. No transitions are performed."): (
+            "Dieser beispielhafte Ablauf zeigt, wie ein Fragebogen bearbeitet werden könnte. Es werden "
+            "keine Übergänge ausgeführt."
+        ),
+        ("Draft: save answers while working through the pages."): (
+            "Entwurf: Antworten während der Bearbeitung der Seiten speichern."
+        ),
+        ("Review: read the saved answers together in Preview."): (
+            "Prüfung: Die gespeicherten Antworten gemeinsam in der Vorschau lesen."
+        ),
+        "Complete: confirm the questionnaire is ready.": "Abschluss: Bestätigen, dass der Fragebogen fertig ist.",
+    },
+    "history": {
+        ("These sample changes illustrate a history. They are not recorded events for this questionnaire."): (
+            "Diese Beispieländerungen veranschaulichen einen Verlauf. Sie sind keine aufgezeichneten "
+            "Ereignisse dieses Fragebogens."
+        ),
+        "Sample change: a questionnaire was prepared.": "Beispieländerung: Ein Fragebogen wurde vorbereitet.",
+        "Sample change: an answer was saved.": "Beispieländerung: Eine Antwort wurde gespeichert.",
+        "Sample change: saved answers were reviewed.": "Beispieländerung: Gespeicherte Antworten wurden geprüft.",
+    },
+    "help": {
+        "Can I finish this later?": "Kann ich später weitermachen?",
+        (
+            "Your saved answers remain available in Preview. If you are currently editing an answer, "
+            "close Help and save before leaving."
+        ): (
+            "Ihre gespeicherten Antworten bleiben in der Vorschau verfügbar. Wenn Sie gerade eine Antwort "
+            "bearbeiten, schließen Sie die Hilfe und speichern Sie, bevor Sie die Seite verlassen."
+        ),
+        "Where can I see all my answers together?": "Wo kann ich alle meine Antworten zusammen sehen?",
+        (
+            "Open Preview on the questionnaire to read your saved answers together, including questions "
+            "you have not answered yet."
+        ): (
+            "Öffnen Sie die Vorschau des Fragebogens, um Ihre gespeicherten Antworten gemeinsam zu "
+            "lesen, einschließlich noch unbeantworteter Fragen."
+        ),
+    },
+}
+for _section, _messages in SECTION_MESSAGES.items():
+    for _msgid, _german in _messages.items():
+        NAVIGATION_MESSAGES[_msgid] = (_german, [f"navigation_demo/templates/navigation_demo/{_section}.html"])
+
 
 def test_navigation_demo_catalog_entries():
     import polib
@@ -407,6 +483,15 @@ def test_navigation_demo_catalog_entries():
     catalog = polib.pofile(str(directory / "django.po"))
     with (directory / "django.mo").open("rb") as stream:
         compiled = gettext_mod.GNUTranslations(stream)
+    assert catalog.to_binary() == (directory / "django.mo").read_bytes()
+    group = catalog.find("Experimental", msgctxt="feature group")
+    assert group is not None and group.msgstr == "Experimentell"
+    assert compiled.pgettext("feature group", "Experimental") == "Experimentell"
+    for path, line in group.occurrences:
+        assert (
+            'pgettext_lazy("feature group", "Experimental")'
+            in (LOCALE_DIR.parent / path).read_text().splitlines()[int(line) - 1]
+        )
     for msgid, (german, paths) in NAVIGATION_MESSAGES.items():
         entry = catalog.find(msgid)
         assert entry is not None, f"missing German navigation entry: {msgid}"
@@ -470,7 +555,7 @@ def test_navigation_demo_pages_render_german(client, django_user_model, kind, ke
     assert owner.title in owner_header.text_content()
     assert "Fragebogenantwort" in owner_header.text_content()
     assert "1 von 2 beantwortet" in owner_header.text_content()
-    assert owner_header.xpath(".//nav//a/text()") == ["Ansehen", "Bearbeiten", "Prüfen"]
+    assert owner_header.xpath(".//nav//a/text()") == ["Details", "Vorschau", "Ablauf", "Verlauf"]
     assert not owner_header.xpath(".//b | .//*[@title='unsafe']")
     assert "Fragebogennavigation" in document.xpath("//button[@data-navigation-demo-toggle]")[0].text_content()
     assert main.get("aria-label") == "Hauptnavigation"
@@ -508,6 +593,107 @@ def test_navigation_demo_pages_render_german(client, django_user_model, kind, ke
     (logout,) = document.xpath("//form[@action=$url]", url=reverse("logout"))
     assert logout.get("method") == "post" and "Abmelden" in logout.text_content()
     assert logout.xpath('.//input[@name="csrfmiddlewaretoken"]/@value')
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "kind,key,modal",
+    [
+        ("owner", "preview", False),
+        ("owner", "workflow", False),
+        ("owner", "history", False),
+        ("page", "help", False),
+        ("page", "help", True),
+        ("question", "help", False),
+        ("question", "help", True),
+    ],
+)
+def test_experimental_sections_and_help_translations(client, django_user_model, kind, key, modal):
+    from django.urls import reverse
+    from lxml import html
+    from navigation_demo.models import (
+        PageAnswer,
+        PageDefinition,
+        QuestionAnswer,
+        QuestionDefinition,
+        QuestionnaireAnswer,
+    )
+
+    owner = QuestionnaireAnswer.objects.create(title='Owner & <b title="unsafe">scope</b>')
+    page = PageAnswer.objects.create(
+        questionnaire_answer=owner, page=PageDefinition.objects.create(title="Page <em>one</em>")
+    )
+    question = QuestionAnswer.objects.create(
+        page_answer=page,
+        question=QuestionDefinition.objects.create(page=page.page, label="Question <script>bad()</script>"),
+    )
+    QuestionAnswer.objects.create(
+        page_answer=page,
+        question=QuestionDefinition.objects.create(page=page.page, label="Saved question"),
+        answer="Saved <strong>text</strong>",
+    )
+    client.force_login(django_user_model.objects.create_superuser("sections-de", password="p"))
+    targets = {
+        "owner": ("questionnaire_answer", {"pk": owner.pk}),
+        "page": ("page_answer", {"questionnaire_answer_pk": owner.pk, "pk": page.pk}),
+        "question": (
+            "question_answer",
+            {"questionnaire_answer_pk": owner.pk, "page_answer_pk": page.pk, "pk": question.pk},
+        ),
+    }
+    viewset, kwargs = targets[kind]
+    url = reverse(f"{viewset}-{key}", kwargs=kwargs)
+    response = client.get(url, HTTP_ACCEPT_LANGUAGE="de", **({"HTTP_X_CV_MODAL": "true"} if modal else {}))
+    assert response.status_code == 200
+    # Modal fragments have no HTML meta charset; decode using the HTTP response charset.
+    document = html.fromstring(response.content.decode(response.charset))
+    if kind == "owner":
+        (card_header,) = document.cssselect(".navigation-demo-content > .card-header")
+        english, german = SECTION_PARAGRAPHS[key]
+        assert german in card_header.text_content()
+        assert english not in card_header.text_content()
+        assert response.context["view"].cv_paragraph == german
+    content = document.cssselect(".navigation-demo-help")[0] if key == "help" else document.cssselect(".card-body")[0]
+    text = content.text_content()
+    if key == "preview":
+        assert "Vorschau" in text and "Nicht beantwortet" in text
+        assert page.page.title in text and question.question.label in text and "Saved <strong>text</strong>" in text
+        assert not content.xpath(".//em | .//script | .//strong")
+        question.delete()
+        QuestionAnswer.objects.filter(page_answer=page).delete()
+        empty_page = html.fromstring(client.get(url, HTTP_ACCEPT_LANGUAGE="de").content)
+        assert (
+            SECTION_MESSAGES["preview"]["No readable questions on this page."]
+            in empty_page.cssselect(".card-body")[0].text_content()
+        )
+        page.delete()
+        empty_owner = html.fromstring(client.get(url, HTTP_ACCEPT_LANGUAGE="de").content)
+        assert (
+            SECTION_MESSAGES["preview"]["No readable pages are available for this questionnaire."]
+            in empty_owner.cssselect(".card-body")[0].text_content()
+        )
+    else:
+        for german in SECTION_MESSAGES[key].values():
+            assert german in text
+    if key == "help":
+        expected = f"Hilfe für {page.page.title if kind == 'page' else question.question.label}"
+        heading = document.cssselect(".modal-title") if modal else document.xpath("//h1")
+        assert any(node.text_content().strip() == expected for node in heading)
+        assert all(not node.xpath(".//em | .//script") for node in heading)
+    if not modal:
+        main = document.xpath('//nav[@data-cv-experimental-navigation="top"]')[0]
+        assert "Experimentell" in main.text_content()
+        assert document.xpath('//header[@class="navigation-demo-owner"]//nav//a/text()') == [
+            "Details",
+            "Vorschau",
+            "Ablauf",
+            "Verlauf",
+        ]
+        assert document.xpath('//form//input[@name="language"]/@value') == ["en", "de"]
+        logout = document.xpath("//form[@action=$url]", url=reverse("logout"))[0]
+        assert "Abmelden" in logout.text_content() and logout.xpath('.//input[@name="csrfmiddlewaretoken"]')
+        if kind != "owner":
+            assert document.xpath('//a[@href=$url][normalize-space(.)="Hilfe"]', url=url)
 
 
 @pytest.mark.django_db

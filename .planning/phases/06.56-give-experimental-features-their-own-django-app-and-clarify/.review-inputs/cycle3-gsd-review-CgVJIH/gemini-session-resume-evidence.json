@@ -1,0 +1,41 @@
+{
+  "session_id": "ses_dcdeeb5aeffeh29NY5DRITS9LQ",
+  "session_model": {
+    "id": "google/gemini-4-carbon",
+    "providerID": "openrouter",
+    "variant": "high"
+  },
+  "version": "1.18.33",
+  "session_times": {
+    "created": 1796136323666,
+    "updated": 1796137286912
+  },
+  "message_count": 33,
+  "last_message_metadata": [
+    {
+      "id": "msg_2321ef3f2001WvZiu20eji5Mc7",
+      "role": "assistant",
+      "modelID": "google/gemini-4-carbon",
+      "providerID": "openrouter",
+      "time": {
+        "created": 1796137219058,
+        "completed": 1796137286893
+      },
+      "finish": "tool-calls"
+    },
+    {
+      "id": "msg_2321ffcfe001StvAAIfdVsv2eY",
+      "role": "assistant",
+      "modelID": "google/gemini-4-carbon",
+      "providerID": "openrouter",
+      "time": {
+        "created": 1796137286910
+      }
+    }
+  ],
+  "supported_control": "opencode run --session <sessionID> (documented CLI help); no --fork or --continue-last ambiguity",
+  "intended_fallback": "Only after original ETIMEDOUT, continue the exact same persisted session under gsd-tools run-with-timeout 600; original and continuation outputs remain separate.",
+  "continuation_started": false,
+  "original_completed_before_timeout": true,
+  "outcome": "Prepared supported same-session continuation was not used because original Gemini lane completed normally."
+}

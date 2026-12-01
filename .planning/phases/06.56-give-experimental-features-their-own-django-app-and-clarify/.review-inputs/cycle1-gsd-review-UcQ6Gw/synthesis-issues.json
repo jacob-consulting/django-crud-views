@@ -1,0 +1,227 @@
+[
+  {
+    "id": "R1",
+    "severity": "HIGH",
+    "plans": [
+      "06.56-02",
+      "06.56-04"
+    ],
+    "required_property": "Every live consumer of the moved import/default ownership has an assigned migration task, and current default-count documentation agrees with app activation.",
+    "evidence": "No PLAN names tests/test1/test_button_classes_templates.py, tests/test1/test_theme_adoption_docs.py, or examples/bootstrap5/project/test_navigation_logging.py. Their current code pins CrudViewsConfig default ownership (test_button_classes_templates.py:64-66,201-205; test_theme_adoption_docs.py:39-46,427-444) or imports crud_views.experimental.navigation (test_navigation_logging.py:13). Removing the old module and moving defaults makes these consumers fail the terminal suites. The published 160/178 phrases also require distinguishing experimental-app enablement.",
+    "reviewers": [
+      "fable-review",
+      "grok-review",
+      "gemini-review"
+    ],
+    "classification": "existence-class, corroborated and direct-source-confirmed",
+    "fix_hint": "Assign the three files and focused checks to the migration task; update owner/literal allowances, explicit app setup, default-count prose and logger test import while preserving the logger string. This is one grouped migration finding, including the duplicate terminal-gate concern."
+  },
+  {
+    "id": "R2",
+    "severity": "HIGH",
+    "plans": [
+      "06.56-04"
+    ],
+    "required_property": "Every current reference backlink to the removed guide resolves through the supported Experimental documentation location.",
+    "evidence": "docs/reference/index.md:36 and settings.md:22,35,47 link experimental_navigation.md, while plan 04 deletes that guide and owns only buttons.md/theme.md/javascript.md among these backlinks. Neither index.md nor settings.md is assigned anywhere. test_experimental_navigation_docs.py:341-346 explicitly checks all five pages; the strict docs build also exposes the removed target.",
+    "reviewers": [
+      "grok-review",
+      "fable-review",
+      "gemini-review"
+    ],
+    "classification": "existence-class, Grok HIGH materially corroborated by Fable MEDIUM and direct source",
+    "fix_hint": "Include the two reference pages in 04.2 and retarget their links plus the existing exact-link assertions."
+  },
+  {
+    "id": "R3",
+    "severity": "MEDIUM",
+    "plans": [
+      "06.56-01",
+      "06.56-06"
+    ],
+    "required_property": "The maintained translation extraction/compilation workflow and its documentation include every shipped catalogue after the app move.",
+    "evidence": "taskfile.yaml:6,106-108 enumerates only the five old packages for extraction; settings_i18n.py:11-19 omits crud_views_experimental; docs/development/i18n.md:15-23,58-80 documents only those five. The plans create the new PO/MO but assign none of these maintenance inputs. The taskfile evidence independently confirms the actual extraction omission beyond Fable's initially uninspected settings citation.",
+    "reviewers": [
+      "fable-review",
+      "gemini-review"
+    ],
+    "fix_hint": "Assign the bounded taskfile/settings/i18n-guide enrollment alongside the catalogue move and validate the declared package list without adding a translation framework."
+  },
+  {
+    "id": "R4",
+    "severity": "MEDIUM",
+    "plans": [
+      "06.56-04",
+      "06.56-07"
+    ],
+    "required_property": "The effects of changing the shared top-navigation section class are explicitly covered for both the closed containing toggle and its other rendered consumers.",
+    "evidence": "navbar.html:4,6,9 uses experimental-navigation-top:link-section for top links, toggles, and dropdown entries/group spans. Replacing underline with active also makes containing dropdown entries render dropdown-item active. Plans 04.1/07.1 explicitly inspect the closed toggle but do not cover the open dropdown consequence.",
+    "reviewers": [
+      "fable-review"
+    ],
+    "fix_hint": "Add a focused server assertion and an open-dropdown observation/manual acceptance note for the inherited slot behavior, preserving the settled Bootstrap choice and ARIA distinction; no new class key is required."
+  },
+  {
+    "id": "R5",
+    "severity": "MEDIUM",
+    "plans": [
+      "06.56-02",
+      "06.56-07"
+    ],
+    "required_property": "The migrated browser server and new browser scenarios receive a real execution check at the producing task boundary before they are described as working.",
+    "evidence": "02.2 changes experimental_navigation_server.py import/template/static-marker paths but verifies only JS tests and validator self-tests. 07.1 writes six real-browser scenarios but checks only validator tests and node --check; their first real execution is 07.2, whose files are evidence documents. The existing runner still pins the old three owner links at experimental-navigation.cjs:311-312 until 07.1.",
+    "reviewers": [
+      "fable-review",
+      "gemini-review"
+    ],
+    "fix_hint": "Use the existing smoke case after the path migration and move the single final all-case run to the browser-producing task boundary; the terminal evidence task can record the same unchanged-source receipt instead of duplicating a broad run."
+  },
+  {
+    "id": "R6",
+    "severity": "MEDIUM",
+    "plans": [
+      "06.56-06"
+    ],
+    "required_property": "Existing German navigation expectations and exact PO source-line occurrences are reconciled with the changed views and four owner sections.",
+    "evidence": "examples/bootstrap5/test_i18n.py:372 still requires View in navigation_demo/views.py; :417-422 checks exact occurrence line numbers, and :473 requires the old three German owner labels. Plan 06.2 owns these files but directs new strings/tests and correct occurrence paths without explicitly assigning removal/retargeting of these existing expectations and line-exact records after plans 03/05.",
+    "reviewers": [
+      "fable-review",
+      "gemini-review"
+    ],
+    "fix_hint": "Make 06.2 explicitly resync all affected existing occurrence line numbers and update the removed View/old-owner-row assertions as well as adding new translation cases."
+  },
+  {
+    "id": "R7",
+    "severity": "MEDIUM",
+    "plans": [
+      "06.56-06"
+    ],
+    "required_property": "Current unreleased release notes expose the new supported import and guide rather than leaving contradictory adoption instructions.",
+    "evidence": "CHANGELOG.md:3 places the #423 Added entry under Unreleased; :736 names crud_views.experimental.navigation and :748 links the deleted guide. Plan 06.1 assigns a new Breaking/migration entry and broad current-release guidance, but does not explicitly identify this existing unreleased entry for amendment; the historical-text allowance must not be used for it.",
+    "reviewers": [
+      "grok-review",
+      "gemini-review"
+    ],
+    "fix_hint": "Explicitly amend the existing Unreleased #423 Added paragraph and link within 06.1 while leaving released history and before/after migration examples intact."
+  },
+  {
+    "id": "R8",
+    "severity": "LOW",
+    "plans": [
+      "06.56-06"
+    ],
+    "required_property": "Maintained developer package and documentation-navigation inventories reflect the new bundled app and docs section.",
+    "evidence": "CLAUDE.md:7-13 says five apps; AGENTS.md is a symlink to that file. scripts/check_dist.py:31 says five packages, and mkdocs.yml:3 describes the old .pages navigation owners. Plans do not own CLAUDE.md or mkdocs.yml or explicitly reconcile this inventory metadata.",
+    "reviewers": [
+      "fable-review"
+    ],
+    "fix_hint": "Assign the small developer-guide and navigation comment updates alongside release/docs reconciliation; update the symlink target only once."
+  },
+  {
+    "id": "R9",
+    "severity": "MEDIUM",
+    "plans": [
+      "06.56-07"
+    ],
+    "required_property": "The final verification includes the project's declared Ruff format gate and checks all phase-modified Python files.",
+    "evidence": ".planning/PROJECT.md:189 names ruff check and ruff format --check. Task 07.2 supplies only a scoped ruff check and omits changed tests/test1/conftest.py, test_alerts.py and test_button_classes.py from that scope. A formatting commit hook is not evidence that the specified check covered the final phase tree.",
+    "reviewers": [
+      "fable-review",
+      "gemini-review"
+    ],
+    "fix_hint": "Include format --check and derive a bounded Ruff scope from the complete phase-modified Python set, including files added by the migration revisions."
+  },
+  {
+    "id": "R10",
+    "severity": "LOW",
+    "plans": [
+      "06.56-07"
+    ],
+    "required_property": "Whitespace verification covers the phase-owned final working-tree changes as well as already committed changes.",
+    "evidence": "07.2 runs git diff --check 376c363557f1b11fd0f874c1b45ac07cfd4f6ae9..HEAD while creating/editing ACCEPTANCE.md and VALIDATION.md. That range excludes those uncommitted outputs at verification time.",
+    "reviewers": [
+      "fable-review"
+    ],
+    "fix_hint": "Also check the staged/unstaged phase-owned diff, or perform the range check at a point where the intended outputs are included; do not sweep unrelated user edits into this gate."
+  },
+  {
+    "id": "R11",
+    "severity": "HIGH",
+    "plans": [
+      "06.56-05"
+    ],
+    "required_property": "Each instance Help action is identifiable as Help in the existing context toolbar and has a valid presentation under the configured label mode.",
+    "evidence": "05.1 copies the detail-sibling composition and specifies key/path/modal/property/content/header, but omits the action label/short-label/icon configuration. DetailView at src/crud_views/lib/views/detail.py:16-19 supplies Detail labels and the detail eye icon; the example keeps the icon-only context floor (project/settings.py:166-168). The planned Help targets therefore inherit the same Detail presentation unless explicitly configured. An unregistered help icon or blank icon is not a valid correction under strict icon-only rendering.",
+    "reviewers": [
+      "gemini-review"
+    ],
+    "classification": "judgment-class, single source-cited reviewer; direct source confirms inherited presentation; counts without corroboration",
+    "fix_hint": "Specify translated Help action/short labels and a valid icon or supported label mode on the two Help classes, then assert their context links are identifiable as Help without changing stable toolbar infrastructure."
+  },
+  {
+    "id": "R12",
+    "severity": "LOW",
+    "plans": [
+      "06.56-01"
+    ],
+    "required_property": "Task read_first prerequisites exist before the task starts, or are explicitly identified as outputs to read after creation.",
+    "evidence": "01.1 read_first lists src/crud_views_experimental/navigation/__init__.py at plan line 204, although line 122 declares it a new file produced by that same task. The existing move source is already listed at line 190.",
+    "reviewers": [
+      "gemini-review"
+    ],
+    "fix_hint": "Read the existing source as the prerequisite and move the destination inspection after the relocation."
+  },
+  {
+    "id": "R13",
+    "severity": "MEDIUM",
+    "plans": [
+      "06.56-02"
+    ],
+    "required_property": "The native-attribute guard continues scanning actual moved experimental templates, not only an updated allowance fixture.",
+    "evidence": "tests/test1/test_alerts.py:23,390-392 scans only src/crud_views/templates. Task 02.1 changes the experimental allowlist owner/path but does not explicitly expand that production scan to src/crud_views_experimental/templates. The relocated templates could stop being scanned while fixture mutation tests still pass.",
+    "reviewers": [
+      "gemini-review"
+    ],
+    "fix_hint": "Assign the new template-root scan alongside the exact allowance update and retain a negative test that exercises the actual shipped experimental root."
+  },
+  {
+    "id": "R14",
+    "severity": "MEDIUM",
+    "plans": [
+      "06.56-03",
+      "06.56-05"
+    ],
+    "required_property": "The exact example source-panel inventory and its registered-view coverage are synchronized and verified when new section/Help templates and routes are added.",
+    "evidence": "navigation_demo/tests.py:608-634 hardcodes the existing ten EXAMPLE_SOURCE_FILES and old owner/child view keys. Plans 03/05 add four content partials and new keys, but their focused -k selections exclude this inventory and the source-panel render tests, and their actions do not explicitly reconcile the old tuple/key assertions.",
+    "reviewers": [
+      "gemini-review"
+    ],
+    "fix_hint": "Assign the existing inventory/key assertions to the producing tasks and add their focused selectors to verification; a new test harness is unnecessary."
+  },
+  {
+    "id": "R15",
+    "severity": "MEDIUM",
+    "plans": [
+      "06.56-03"
+    ],
+    "required_property": "The four owner destinations preserve the established label-only NavBar presentation and make their section content identifiable while retaining the shared owner header.",
+    "evidence": "Current NavItems explicitly use icon=\"\" (navigation_demo/views.py:52-54). Omission falls back to the detail eye icon (navbar.py:114-116; detail.py:19). The new sibling declaration instructions specify keys/action labels/content but do not preserve that explicit icon setting or distinguish the section content header from the generic detail header.",
+    "reviewers": [
+      "gemini-review"
+    ],
+    "fix_hint": "Retain icon=\"\" on the four NavItems and specify distinct translated section headings through the existing header/content mechanism, preserving the shared QuestionnaireAnswer anchor/header."
+  },
+  {
+    "id": "R16",
+    "severity": "MEDIUM",
+    "plans": [
+      "06.56-07"
+    ],
+    "required_property": "The Help focus-return assertion observes completion of the asynchronous modal hide lifecycle.",
+    "evidence": "The stock shell uses modal fade, and modal.js:109-113 restores the opener only inside adapter.onHidden. 07.1 describes closing and asserting focus but does not state the lifecycle wait, leaving a race between the assertion and Bootstrap transition completion.",
+    "reviewers": [
+      "gemini-review"
+    ],
+    "fix_hint": "Wait for the existing completed-hide/hidden state before checking focus, draft and URL; do not modify the modal adapter or use arbitrary sleeps."
+  }
+]

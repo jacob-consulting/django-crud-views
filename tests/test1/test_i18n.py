@@ -47,7 +47,7 @@ def test_german_translations_load():
         translation.deactivate()
 
 
-# NOTE: covers all five shipped packages (#88 Task 4 + Task 5), each with
+# NOTE: covers all shipped packages (#88 Task 4 + Task 5), each with
 # a fully translated de catalog.
 SHIPPED = {
     "crud_views_polymorphic": ["de"],
@@ -55,6 +55,7 @@ SHIPPED = {
     "crud_views_object_detail": ["de"],
     "crud_views": ["de"],
     "crud_views_workflow": ["de"],
+    "crud_views_experimental": ["de"],
 }
 
 
@@ -148,26 +149,27 @@ def test_guardian_manage_renders_translated():
 # supplied it, and an equality-only assertion would pass through gettext's identical-string fallback.
 
 CORE_DE = REPO / "src" / "crud_views" / "locale" / "de" / "LC_MESSAGES"
+EXPERIMENTAL_DE = REPO / "src" / "crud_views_experimental" / "locale" / "de" / "LC_MESSAGES"
 
 NAVIGATION_MESSAGES = {
-    "Navigation for %(object)s": ("Navigation für %(object)s", ["experimental/navigation/_resolver.py"]),
+    "Navigation for %(object)s": ("Navigation für %(object)s", ["navigation/_resolver.py"]),
     "Expand %(label)s": (
         "%(label)s aufklappen",
-        ["experimental/navigation/_render.py", "templates/crud_views/experimental/navigation/navbar.html"],
+        ["navigation/_render.py", "templates/crud_views_experimental/navigation/navbar.html"],
     ),
-    "Collapse %(label)s": ("%(label)s zuklappen", ["experimental/navigation/_render.py"]),
+    "Collapse %(label)s": ("%(label)s zuklappen", ["navigation/_render.py"]),
     "Current item": (
         "Aktueller Eintrag",
         [
-            "templates/crud_views/experimental/navigation/children.html",
-            "templates/crud_views/experimental/navigation/navbar.html",
+            "templates/crud_views_experimental/navigation/children.html",
+            "templates/crud_views_experimental/navigation/navbar.html",
         ],
     ),
     "Current section": (
         "Aktueller Bereich",
         [
-            "templates/crud_views/experimental/navigation/children.html",
-            "templates/crud_views/experimental/navigation/navbar.html",
+            "templates/crud_views_experimental/navigation/children.html",
+            "templates/crud_views_experimental/navigation/navbar.html",
         ],
     ),
 }
@@ -176,8 +178,8 @@ NAVIGATION_MESSAGES = {
 def test_navigation_catalog_entries():
     import polib
 
-    catalog = polib.pofile(str(CORE_DE / "django.po"))
-    with (CORE_DE / "django.mo").open("rb") as stream:
+    catalog = polib.pofile(str(EXPERIMENTAL_DE / "django.po"))
+    with (EXPERIMENTAL_DE / "django.mo").open("rb") as stream:
         compiled = gettext_mod.GNUTranslations(stream)
     for msgid, (german, paths) in NAVIGATION_MESSAGES.items():
         entry = catalog.find(msgid)
@@ -189,7 +191,7 @@ def test_navigation_catalog_entries():
         for path in paths:
             occurrences = [line for source, line in entry.occurrences if source == path]
             assert occurrences, (msgid, path)
-            source_lines = (REPO / "src" / "crud_views" / path).read_text().splitlines()
+            source_lines = (REPO / "src" / "crud_views_experimental" / path).read_text().splitlines()
             # Django blocktranslate extracts the same msgid from its template variable.
             source_text = msgid.replace("%(label)s", "{{ label }}") if path.endswith(".html") else msgid
             assert all(source_text in source_lines[int(line) - 1] for line in occurrences)
@@ -202,7 +204,7 @@ def test_navigation_german_render(template):
     from django.utils.safestring import mark_safe
     from lxml import html
 
-    from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode, ResolvedNode
+    from crud_views_experimental.navigation import Navigation, NavigationContext, NavNode, ResolvedNode
 
     label = mark_safe('<em title="unsafe">Fragen & Antworten</em>')
     request = RequestFactory().get("/elsewhere/")
@@ -210,7 +212,7 @@ def test_navigation_german_render(template):
     with translation.override("de"):
         result = Navigation(
             items=[NavNode(id="owner", label=label, url="/owner/")],
-            template=f"crud_views/experimental/navigation/{template}",
+            template=f"crud_views_experimental/navigation/{template}",
         ).resolve(NavigationContext(request=request, root=label))
         # Render the public resolved state contract; identity decisions have their own tests.
         result.nodes[0].active_ancestor = True

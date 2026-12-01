@@ -12,6 +12,7 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.auth",
     "crud_views",
+    "crud_views_experimental",
     "crud_views_workflow",
     "crud_views_polymorphic",
     "crud_views_guardian",

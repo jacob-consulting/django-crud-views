@@ -1,0 +1,653 @@
+[
+  {
+    "claim": "omitted_live_consumers",
+    "reviewer_severity": "HIGH",
+    "static_source_quotes": [
+      {
+        "path": "tests/test1/test_button_classes_templates.py",
+        "line": 64,
+        "quote": "    if rel == \"crud_views/apps.py\":"
+      },
+      {
+        "path": "tests/test1/test_button_classes_templates.py",
+        "line": 65,
+        "quote": "        class_name = \"CrudViewsConfig\""
+      },
+      {
+        "path": "tests/test1/test_button_classes_templates.py",
+        "line": 66,
+        "quote": "        expected = {\"experimental-navigation-tree:toggle\": \"btn btn-outline-secondary\"}"
+      },
+      {
+        "path": "tests/test1/test_button_classes_templates.py",
+        "line": 201,
+        "quote": "    shipped_defaults = ("
+      },
+      {
+        "path": "tests/test1/test_button_classes_templates.py",
+        "line": 202,
+        "quote": "        DEFAULT_BUTTON_CLASSES"
+      },
+      {
+        "path": "tests/test1/test_button_classes_templates.py",
+        "line": 203,
+        "quote": "        | CrudViewsWorkflowConfig.crud_views_button_class_defaults"
+      },
+      {
+        "path": "tests/test1/test_button_classes_templates.py",
+        "line": 204,
+        "quote": "        | CrudViewsConfig.crud_views_button_class_defaults"
+      },
+      {
+        "path": "tests/test1/test_theme_adoption_docs.py",
+        "line": 39,
+        "quote": "    assert documented == CrudViewsConfig.crud_views_button_class_defaults"
+      },
+      {
+        "path": "tests/test1/test_theme_adoption_docs.py",
+        "line": 40,
+        "quote": "    assert len(documented) == 18"
+      },
+      {
+        "path": "tests/test1/test_theme_adoption_docs.py",
+        "line": 42,
+        "quote": "        \"160 effective default keys without workflow\","
+      },
+      {
+        "path": "tests/test1/test_theme_adoption_docs.py",
+        "line": 43,
+        "quote": "        \"178 effective default keys with workflow\","
+      },
+      {
+        "path": "tests/test1/test_theme_adoption_docs.py",
+        "line": 45,
+        "quote": "        \"installed by `CrudViewsConfig`\","
+      },
+      {
+        "path": "tests/test1/test_theme_adoption_docs.py",
+        "line": 46,
+        "quote": "        \"experimental_navigation.md\","
+      },
+      {
+        "path": "tests/test1/test_theme_adoption_docs.py",
+        "line": 427,
+        "quote": "    INSTALLED_APPS=[\"django.contrib.auth\", \"django.contrib.contenttypes\", \"crud_views\", *providers],"
+      },
+      {
+        "path": "tests/test1/test_theme_adoption_docs.py",
+        "line": 442,
+        "quote": "assert len(CrudViewsConfig.crud_views_button_class_defaults) == 18"
+      },
+      {
+        "path": "tests/test1/test_theme_adoption_docs.py",
+        "line": 443,
+        "quote": "assert len(bc._get_default_button_classes()) == (178 if INSTALLED else 160)"
+      },
+      {
+        "path": "examples/bootstrap5/project/test_navigation_logging.py",
+        "line": 13,
+        "quote": "from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode"
+      }
+    ],
+    "full_path_mentions_in_plans": {
+      "tests/test1/test_button_classes_templates.py": [],
+      "tests/test1/test_theme_adoption_docs.py": [],
+      "examples/bootstrap5/project/test_navigation_logging.py": []
+    },
+    "measurement_scope": "Read-only exact source lines and full plan-text membership; not product tests or a runtime/signature verification."
+  },
+  {
+    "claim": "omitted_guide_backlinks",
+    "reviewer_severity": "HIGH",
+    "static_source_quotes": [
+      {
+        "path": "docs/reference/index.md",
+        "line": 36,
+        "quote": "- [Experimental navigation](experimental_navigation.md) \u2014 named dynamic menus and complete entity trees, with reusable HTML/data results"
+      },
+      {
+        "path": "docs/reference/settings.md",
+        "line": 22,
+        "quote": "These settings belong to the opt-in [experimental navigation API](experimental_navigation.md)."
+      },
+      {
+        "path": "docs/reference/settings.md",
+        "line": 35,
+        "quote": "reuse that result. See [Experimental navigation](experimental_navigation.md) for registration, resolution"
+      },
+      {
+        "path": "docs/reference/settings.md",
+        "line": 47,
+        "quote": "[Experimental navigation](experimental_navigation.md) for operation boundaries and the experimental"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_docs.py",
+        "line": 341,
+        "quote": "def test_documented_experimental_reference_links_and_settings():"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_docs.py",
+        "line": 342,
+        "quote": "    documents = [\"index.md\", \"settings.md\", \"buttons.md\", \"theme.md\", \"javascript.md\"]"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_docs.py",
+        "line": 343,
+        "quote": "    for name in documents:"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_docs.py",
+        "line": 344,
+        "quote": "        text = (ROOT / \"docs/reference\" / name).read_text()"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_docs.py",
+        "line": 345,
+        "quote": "        assert re.search(r\"\\]\\(experimental_navigation\\.md(?:#[^)]+)?\\)\", text)"
+      }
+    ],
+    "full_path_mentions_in_plans": {
+      "docs/reference/index.md": [],
+      "docs/reference/settings.md": [],
+      "tests/test1/test_experimental_navigation_docs.py": [
+        "06.56-04-PLAN.md",
+        "06.56-06-PLAN.md"
+      ]
+    },
+    "measurement_scope": "Read-only exact source lines and full plan-text membership; not product tests or a runtime/signature verification."
+  },
+  {
+    "claim": "translation_workflow_enrollment",
+    "reviewer_severity": "MEDIUM",
+    "static_source_quotes": [
+      {
+        "path": "taskfile.yaml",
+        "line": 6,
+        "quote": "  I18N_PACKAGES: \"crud_views crud_views_workflow crud_views_polymorphic crud_views_guardian crud_views_object_detail\""
+      },
+      {
+        "path": "taskfile.yaml",
+        "line": 102,
+        "quote": "  msg-make:"
+      },
+      {
+        "path": "taskfile.yaml",
+        "line": 106,
+        "quote": "      for pkg in {{ .I18N_PACKAGES }}; do"
+      },
+      {
+        "path": "taskfile.yaml",
+        "line": 108,
+        "quote": "          (cd \"$pkg\" && PYTHONPATH=../.. python -m django makemessages -l \"$loc\" --settings=settings_i18n)"
+      },
+      {
+        "path": "settings_i18n.py",
+        "line": 11,
+        "quote": "INSTALLED_APPS = ["
+      },
+      {
+        "path": "settings_i18n.py",
+        "line": 12,
+        "quote": "    \"django.contrib.contenttypes\","
+      },
+      {
+        "path": "settings_i18n.py",
+        "line": 13,
+        "quote": "    \"django.contrib.auth\","
+      },
+      {
+        "path": "settings_i18n.py",
+        "line": 14,
+        "quote": "    \"crud_views\","
+      },
+      {
+        "path": "settings_i18n.py",
+        "line": 15,
+        "quote": "    \"crud_views_workflow\","
+      },
+      {
+        "path": "settings_i18n.py",
+        "line": 16,
+        "quote": "    \"crud_views_polymorphic\","
+      },
+      {
+        "path": "settings_i18n.py",
+        "line": 17,
+        "quote": "    \"crud_views_guardian\","
+      },
+      {
+        "path": "settings_i18n.py",
+        "line": 18,
+        "quote": "    \"crud_views_object_detail\","
+      },
+      {
+        "path": "settings_i18n.py",
+        "line": 19,
+        "quote": "]"
+      },
+      {
+        "path": "docs/development/i18n.md",
+        "line": 15,
+        "quote": "The five packages that ship message catalogs are:"
+      },
+      {
+        "path": "docs/development/i18n.md",
+        "line": 19,
+        "quote": "| `crud_views` | `src/crud_views/locale/` |"
+      },
+      {
+        "path": "docs/development/i18n.md",
+        "line": 20,
+        "quote": "| `crud_views_workflow` | `src/crud_views_workflow/locale/` |"
+      },
+      {
+        "path": "docs/development/i18n.md",
+        "line": 21,
+        "quote": "| `crud_views_polymorphic` | `src/crud_views_polymorphic/locale/` |"
+      },
+      {
+        "path": "docs/development/i18n.md",
+        "line": 22,
+        "quote": "| `crud_views_guardian` | `src/crud_views_guardian/locale/` |"
+      },
+      {
+        "path": "docs/development/i18n.md",
+        "line": 23,
+        "quote": "| `crud_views_object_detail` | `src/crud_views_object_detail/locale/` |"
+      },
+      {
+        "path": "docs/development/i18n.md",
+        "line": 58,
+        "quote": "**1. Extract new strings** using the repo-root taskfile tasks, which loop over all five packages"
+      },
+      {
+        "path": "docs/development/i18n.md",
+        "line": 62,
+        "quote": "task msg-make       # all packages: crud_views, crud_views_workflow, crud_views_polymorphic,"
+      },
+      {
+        "path": "docs/development/i18n.md",
+        "line": 63,
+        "quote": "                     # crud_views_guardian, crud_views_object_detail"
+      },
+      {
+        "path": "docs/development/i18n.md",
+        "line": 79,
+        "quote": "> commands against the packages \u2014 it lists all five packages in `INSTALLED_APPS` so"
+      }
+    ],
+    "full_path_mentions_in_plans": {
+      "taskfile.yaml": [],
+      "settings_i18n.py": [],
+      "docs/development/i18n.md": []
+    },
+    "measurement_scope": "Read-only exact source lines and full plan-text membership; not product tests or a runtime/signature verification."
+  },
+  {
+    "claim": "shared_section_slot",
+    "reviewer_severity": "MEDIUM",
+    "static_source_quotes": [
+      {
+        "path": "src/crud_views/templates/crud_views/experimental/navigation/navbar.html",
+        "line": 4,
+        "quote": "      {% if node.url %}<a href=\"{{ node.url }}\" class=\"{% cv_button_class 'experimental-navigation-top' 'link' %}{% if node.active or node.current_page %} {% cv_button_class 'experimental-navigation-top' 'link-active' %}{% elif node.active_ancestor %} {% cv_button_class 'experimental-navigation-top' 'link-section' %}{% endif %}\"{% if node.current_page %} aria-current=\"page\"{% elif node.active %} aria-current=\"true\"{% endif %}>{% include node_content_template %}{% if node.active and not node.current_page %}<span class=\"{% cv_button_class 'context' 'hidden-label' %}\"> {% translate 'Current item' %}</span>{% elif node.active_ancestor and not node.current_page %}<span class=\"{% cv_button_class 'context' 'hidden-label' %}\"> {% translate 'Current section' %}</span>{% endif %}</a>{% endif %}"
+      },
+      {
+        "path": "src/crud_views/templates/crud_views/experimental/navigation/navbar.html",
+        "line": 6,
+        "quote": "        <button type=\"button\" id=\"{{ node.panel_id }}-toggle\" class=\"{% cv_button_class 'experimental-navigation-top' 'toggle' %}{% if node.active or node.current_page %} {% cv_button_class 'experimental-navigation-top' 'link-active' %}{% elif node.active_ancestor %} {% cv_button_class 'experimental-navigation-top' 'link-section' %}{% endif %}\" data-{% cv_data_prefix %}-toggle=\"dropdown\" aria-expanded=\"false\" aria-controls=\"{{ node.panel_id }}\">{% if node.url %}<span class=\"{% cv_button_class 'context' 'hidden-label' %}\">{% blocktranslate with label=node.label %}Expand {{ label }}{% endblocktranslate %}</span>{% else %}{% include node_content_template %}{% if node.active_ancestor %}<span class=\"{% cv_button_class 'context' 'hidden-label' %}\"> {% translate 'Current section' %}</span>{% endif %}{% endif %}</button>"
+      },
+      {
+        "path": "src/crud_views/templates/crud_views/experimental/navigation/navbar.html",
+        "line": 9,
+        "quote": "            {% if node.url %}<a href=\"{{ node.url }}\" class=\"{% cv_button_class 'experimental-navigation-top' 'dropdown-link' %}{% if node.active or node.current_page %} {% cv_button_class 'experimental-navigation-top' 'link-active' %}{% elif node.active_ancestor %} {% cv_button_class 'experimental-navigation-top' 'link-section' %}{% endif %}\"{% if node.current_page %} aria-current=\"page\"{% elif node.active %} aria-current=\"true\"{% endif %}>{% include node_content_template %}{% if node.active and not node.current_page %}<span class=\"{% cv_button_class 'context' 'hidden-label' %}\"> {% translate 'Current item' %}</span>{% elif node.active_ancestor and not node.current_page %}<span class=\"{% cv_button_class 'context' 'hidden-label' %}\"> {% translate 'Current section' %}</span>{% endif %}</a>{% else %}<span class=\"{% cv_button_class 'experimental-navigation-top' 'group' %}{% if node.active_ancestor %} {% cv_button_class 'experimental-navigation-top' 'link-section' %}{% endif %}\">{% include node_content_template %}{% if node.active_ancestor %}<span class=\"{% cv_button_class 'context' 'hidden-label' %}\"> {% translate 'Current section' %}</span>{% endif %}</span>{% endif %}"
+      },
+      {
+        "path": "src/crud_views/apps.py",
+        "line": 17,
+        "quote": "        \"experimental-navigation-top:link-active\": \"active\","
+      },
+      {
+        "path": "src/crud_views/apps.py",
+        "line": 18,
+        "quote": "        \"experimental-navigation-top:link-section\": \"fw-medium text-decoration-underline\","
+      }
+    ],
+    "full_path_mentions_in_plans": {
+      "src/crud_views/templates/crud_views/experimental/navigation/navbar.html": [
+        "06.56-01-PLAN.md"
+      ],
+      "src/crud_views/apps.py": [
+        "06.56-01-PLAN.md",
+        "06.56-07-PLAN.md"
+      ]
+    },
+    "measurement_scope": "Read-only exact source lines and full plan-text membership; not product tests or a runtime/signature verification."
+  },
+  {
+    "claim": "existing_i18n_expectations",
+    "reviewer_severity": "MEDIUM",
+    "static_source_quotes": [
+      {
+        "path": "examples/bootstrap5/test_i18n.py",
+        "line": 372,
+        "quote": "    \"View\": (\"Ansehen\", [\"navigation_demo/views.py\"]),"
+      },
+      {
+        "path": "examples/bootstrap5/test_i18n.py",
+        "line": 417,
+        "quote": "        for path in paths:"
+      },
+      {
+        "path": "examples/bootstrap5/test_i18n.py",
+        "line": 418,
+        "quote": "            occurrences = [line for source, line in entry.occurrences if source == path]"
+      },
+      {
+        "path": "examples/bootstrap5/test_i18n.py",
+        "line": 419,
+        "quote": "            assert occurrences, (msgid, path)"
+      },
+      {
+        "path": "examples/bootstrap5/test_i18n.py",
+        "line": 420,
+        "quote": "            lines = (LOCALE_DIR.parent / path).read_text().splitlines()"
+      },
+      {
+        "path": "examples/bootstrap5/test_i18n.py",
+        "line": 421,
+        "quote": "            source_text = re.sub(r\"%\\(([^)]+)\\)s\", r\"{{ \\1 }}\", msgid) if path.endswith(\".html\") else f'_(\"{msgid}\")'"
+      },
+      {
+        "path": "examples/bootstrap5/test_i18n.py",
+        "line": 422,
+        "quote": "            assert all(source_text in lines[int(line) - 1] for line in occurrences)"
+      },
+      {
+        "path": "examples/bootstrap5/test_i18n.py",
+        "line": 473,
+        "quote": "    assert owner_header.xpath(\".//nav//a/text()\") == [\"Ansehen\", \"Bearbeiten\", \"Pr\u00fcfen\"]"
+      }
+    ],
+    "full_path_mentions_in_plans": {
+      "examples/bootstrap5/test_i18n.py": [
+        "06.56-06-PLAN.md",
+        "06.56-07-PLAN.md"
+      ]
+    },
+    "measurement_scope": "Read-only exact source lines and full plan-text membership; not product tests or a runtime/signature verification."
+  },
+  {
+    "claim": "current_unreleased_entry",
+    "reviewer_severity": "MEDIUM",
+    "static_source_quotes": [
+      {
+        "path": "CHANGELOG.md",
+        "line": 3,
+        "quote": "## Unreleased"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "line": 736,
+        "quote": "- **Experimental navigation** (#423): opt-in `crud_views.experimental.navigation` ships in 1.0.0 with named"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "line": 748,
+        "quote": "  See the [API and policy](docs/reference/experimental_navigation.md),"
+      }
+    ],
+    "full_path_mentions_in_plans": {
+      "CHANGELOG.md": [
+        "06.56-06-PLAN.md"
+      ]
+    },
+    "measurement_scope": "Read-only exact source lines and full plan-text membership; not product tests or a runtime/signature verification."
+  },
+  {
+    "claim": "developer_package_inventory",
+    "reviewer_severity": "LOW",
+    "static_source_quotes": [
+      {
+        "path": "CLAUDE.md",
+        "line": 7,
+        "quote": "`django-crud-views` is a reusable Django package that provides CRUD (Create, Read, Update, Delete) class-based views grouped into **ViewSets**. Views within a ViewSet are aware of their siblings and can link to each other while respecting Django's permission system. The package ships as five separate Django apps in a single distribution:"
+      },
+      {
+        "path": "CLAUDE.md",
+        "line": 8,
+        "quote": ""
+      },
+      {
+        "path": "CLAUDE.md",
+        "line": 9,
+        "quote": "- `crud_views` \u2014 core package (Bootstrap 5 theme)"
+      },
+      {
+        "path": "CLAUDE.md",
+        "line": 10,
+        "quote": "- `crud_views_object_detail` \u2014 rich property-grid detail view (`ObjectDetailView`)"
+      },
+      {
+        "path": "CLAUDE.md",
+        "line": 11,
+        "quote": "- `crud_views_workflow` \u2014 django-fsm state machine integration"
+      },
+      {
+        "path": "CLAUDE.md",
+        "line": 12,
+        "quote": "- `crud_views_polymorphic` \u2014 django-polymorphic model support"
+      },
+      {
+        "path": "CLAUDE.md",
+        "line": 13,
+        "quote": "- `crud_views_guardian` \u2014 django-guardian per-object permission support"
+      },
+      {
+        "path": "scripts/check_dist.py",
+        "line": 31,
+        "quote": "# Top-level entries allowed in the wheel: the five packages plus the .dist-info directory."
+      },
+      {
+        "path": "mkdocs.yml",
+        "line": 3,
+        "quote": "# Navigation is owned by docs/.pages and docs/reference/.pages (awesome-pages)."
+      }
+    ],
+    "full_path_mentions_in_plans": {
+      "CLAUDE.md": [
+        "06.56-01-PLAN.md",
+        "06.56-02-PLAN.md",
+        "06.56-03-PLAN.md",
+        "06.56-04-PLAN.md",
+        "06.56-05-PLAN.md",
+        "06.56-06-PLAN.md",
+        "06.56-07-PLAN.md"
+      ],
+      "scripts/check_dist.py": [
+        "06.56-01-PLAN.md",
+        "06.56-06-PLAN.md",
+        "06.56-07-PLAN.md"
+      ],
+      "mkdocs.yml": []
+    },
+    "measurement_scope": "Read-only exact source lines and full plan-text membership; not product tests or a runtime/signature verification."
+  },
+  {
+    "claim": "quality_gates",
+    "reviewer_severity": "LOW",
+    "static_source_quotes": [
+      {
+        "path": ".planning/PROJECT.md",
+        "line": 189,
+        "quote": "- **Quality gates**: `pytest tests -n auto`, vitest, `mkdocs build --strict`, `ruff check`, `ruff format --check`"
+      }
+    ],
+    "full_path_mentions_in_plans": {
+      ".planning/PROJECT.md": [
+        "06.56-01-PLAN.md",
+        "06.56-02-PLAN.md",
+        "06.56-03-PLAN.md",
+        "06.56-04-PLAN.md",
+        "06.56-05-PLAN.md",
+        "06.56-06-PLAN.md",
+        "06.56-07-PLAN.md"
+      ]
+    },
+    "measurement_scope": "Read-only exact source lines and full plan-text membership; not product tests or a runtime/signature verification."
+  },
+  {
+    "claim": "help_presentation",
+    "static_source_quotes": [
+      {
+        "path": "src/crud_views/lib/views/detail.py",
+        "line": 12,
+        "quote": "    cv_context_actions = crud_views_settings.detail_context_actions"
+      },
+      {
+        "path": "src/crud_views/lib/views/detail.py",
+        "line": 14,
+        "quote": "    cv_header_template: str | None = \"crud_views/snippets/header/detail.html\""
+      },
+      {
+        "path": "src/crud_views/lib/views/detail.py",
+        "line": 16,
+        "quote": "    cv_action_label_template: str | None = \"crud_views/snippets/action/detail.html\""
+      },
+      {
+        "path": "src/crud_views/lib/views/detail.py",
+        "line": 17,
+        "quote": "    cv_action_short_label_template: str | None = \"crud_views/snippets/action_short/detail.html\""
+      },
+      {
+        "path": "src/crud_views/lib/views/detail.py",
+        "line": 19,
+        "quote": "    cv_icon_action = \"detail\""
+      },
+      {
+        "path": "examples/bootstrap5/project/settings.py",
+        "line": 166,
+        "quote": "# form buttons (save, delete, cancel, filter apply / reset) show icon and text; merged per location, so the"
+      },
+      {
+        "path": "examples/bootstrap5/project/settings.py",
+        "line": 167,
+        "quote": "# toolbar, row and card buttons keep their package floors"
+      },
+      {
+        "path": "examples/bootstrap5/project/settings.py",
+        "line": 168,
+        "quote": "CRUD_VIEWS_LABEL_MODE_DEFAULTS = {\"form\": \"both\"}"
+      },
+      {
+        "path": "src/crud_views/lib/icons.py",
+        "line": 22,
+        "quote": "DEFAULT_ICONS: dict[str, str] = {"
+      },
+      {
+        "path": "src/crud_views/lib/icons.py",
+        "line": 25,
+        "quote": "    \"detail\": \"far:eye\","
+      },
+      {
+        "path": "src/crud_views/lib/icons.py",
+        "line": 62,
+        "quote": "}"
+      }
+    ],
+    "measurement_scope": "Targeted read-only confirmation of Gemini citations; no product execution."
+  },
+  {
+    "claim": "native_template_scan",
+    "static_source_quotes": [
+      {
+        "path": "tests/test1/test_alerts.py",
+        "line": 23,
+        "quote": "CORE_TEMPLATES = ROOT / \"src\" / \"crud_views\" / \"templates\""
+      },
+      {
+        "path": "tests/test1/test_alerts.py",
+        "line": 30,
+        "quote": "        \"crud_views/experimental/navigation/navbar.html\","
+      },
+      {
+        "path": "tests/test1/test_alerts.py",
+        "line": 378,
+        "quote": "def _assert_core_bootstrap_data_attributes(root: Path) -> None:"
+      },
+      {
+        "path": "tests/test1/test_alerts.py",
+        "line": 382,
+        "quote": "        for path in root.rglob(\"*.html\")"
+      },
+      {
+        "path": "tests/test1/test_alerts.py",
+        "line": 390,
+        "quote": "def test_stock_bootstrap_data_attributes_are_dropdown_only():"
+      },
+      {
+        "path": "tests/test1/test_alerts.py",
+        "line": 392,
+        "quote": "    _assert_core_bootstrap_data_attributes(CORE_TEMPLATES)"
+      }
+    ],
+    "measurement_scope": "Targeted read-only confirmation of Gemini citations; no product execution."
+  },
+  {
+    "claim": "source_panel_inventory",
+    "static_source_quotes": [
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 608,
+        "quote": "def test_export_source_selection_is_explicit_and_app_relative():"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 610,
+        "quote": "    expected = ("
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 621,
+        "quote": "    )"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 624,
+        "quote": "            (\"list\", \"detail\", \"update\", \"review\")"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 626,
+        "quote": "            else (\"detail\", \"update\", \"review\")"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 629,
+        "quote": "            assert viewset.get_view_class(key).example_source_files == expected"
+      }
+    ],
+    "measurement_scope": "Targeted read-only confirmation of Gemini citations; no product execution."
+  },
+  {
+    "claim": "modal_hide_completion",
+    "static_source_quotes": [
+      {
+        "path": "src/crud_views/static/crud_views/js/modal.js",
+        "line": 105,
+        "quote": "function cvModalObserveHidden(session, adapter) {"
+      },
+      {
+        "path": "src/crud_views/static/crud_views/js/modal.js",
+        "line": 109,
+        "quote": "    const unsubscribe = adapter.onHidden(session.modal, function () {"
+      },
+      {
+        "path": "src/crud_views/static/crud_views/js/modal.js",
+        "line": 113,
+        "quote": "        cvModalRestore(target, session.modal);"
+      }
+    ],
+    "measurement_scope": "Targeted read-only confirmation of Gemini citations; no product execution."
+  }
+]

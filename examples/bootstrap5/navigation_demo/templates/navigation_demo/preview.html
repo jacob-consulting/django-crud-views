@@ -1,0 +1,17 @@
+{% load i18n crud_views %}
+{% cv_heading level=2 size=4 %}{% translate "Preview" %}{% endcv_heading %}
+{% for page in preview_pages %}
+    <section>
+        <h3 class="{% cv_button_class "heading" "size-5" %}">{{ page.page.title }}</h3>
+        <dl>
+            {% for question in page.preview_questions %}
+                <dt>{{ question.question.label }}</dt>
+                <dd>{% if question.answer.strip %}{{ question.answer|linebreaksbr }}{% else %}{% translate "Not answered" %}{% endif %}</dd>
+            {% empty %}
+                <div>{% translate "No readable questions on this page." %}</div>
+            {% endfor %}
+        </dl>
+    </section>
+{% empty %}
+    <p>{% translate "No readable pages are available for this questionnaire." %}</p>
+{% endfor %}

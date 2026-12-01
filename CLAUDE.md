@@ -4,13 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-`django-crud-views` is a reusable Django package that provides CRUD (Create, Read, Update, Delete) class-based views grouped into **ViewSets**. Views within a ViewSet are aware of their siblings and can link to each other while respecting Django's permission system. The package ships as five separate Django apps in a single distribution:
+`django-crud-views` is a reusable Django package that provides CRUD (Create, Read, Update, Delete) class-based views grouped into **ViewSets**. Views within a ViewSet are aware of their siblings and can link to each other while respecting Django's permission system. The package ships as six separate Django apps in a single distribution:
 
 - `crud_views` — core package (Bootstrap 5 theme)
 - `crud_views_object_detail` — rich property-grid detail view (`ObjectDetailView`)
 - `crud_views_workflow` — django-fsm state machine integration
 - `crud_views_polymorphic` — django-polymorphic model support
 - `crud_views_guardian` — django-guardian per-object permission support
+- `crud_views_experimental` — opt-in experimental navigation; explicitly add it to `INSTALLED_APPS` to enable integration
 
 ## Decision Rule: Developer Maintainability
 

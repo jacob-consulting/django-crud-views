@@ -1,0 +1,46 @@
+[
+  {
+    "id": "R17",
+    "severity": "MEDIUM",
+    "plans": [
+      "06.56-04",
+      "06.56-06"
+    ],
+    "required_property": "The current guide section linked by the demo describes the delivered owner sections, context editing and per-instance Help.",
+    "evidence": "The moved guide currently describes real detail/update/review routes and owner View/Edit/Review links at docs/reference/experimental_navigation.md:464-473. The existing DocRef targets questionnaire-answer-example (features.py:881-885). Task 04.2 (plan line 154) assigns guide relocation, imports, paths, activation and links but no example-narrative update; 06.1 (line 113) synchronizes the separate maintained superpowers draft, while the actual guide is only read_first in plan 06. The linked narrative can therefore remain about the prior example.",
+    "reviewers": [
+      "fable-review"
+    ],
+    "classification": "current executable documentation gap",
+    "fix_hint": "Assign the linked guide\u2019s example narrative to an existing documentation task and check it against the delivered four owner sections, context Edit and Help. Task 06.1 is one suitable owner, but not mandatory."
+  },
+  {
+    "id": "R18",
+    "severity": "HIGH",
+    "plans": [
+      "06.56-02"
+    ],
+    "required_property": "The migration task explicitly covers affected example static/template assertions and verifies the migrated runtime contracts before dependent plans consume them.",
+    "evidence": "Task 02.1 at line 126 expressly says \u201cUpdate example import assertions only\u201d, although 01.1 has already moved the actual runtime asset/template paths. test_render_tree_placement_controls_and_bare_update_link asserts old CSS/tree.js URLs at navigation_demo/tests.py:273-279 and is selected by 02.1\u2019s update selector. Additional old paths remain in project/tests.py:851-852, navigation_demo/tests.py:534-536,682-685,893, and the static finder check at tests/test1/test_experimental_navigation_rendering.py:277. The finder, identity string monkeypatch at test_experimental_navigation_identity.py:305, and several migrated runtime/preservation modules are outside 02.1\u2019s focused commands. The first general migration sentence does not remove its explicit example-only restriction.",
+    "reviewers": [
+      "grok-review",
+      "fable-review"
+    ],
+    "classification": "judgment-class correctness/verification contradiction; Grok HIGH materially corroborated by Fable MEDIUM N2 and independently inspected current source. Counts under the consensus gate.",
+    "fix_hint": "Remove the import-only limitation; assign retargeting the existing static/template assertions with the imports and run the relevant migrated navigation/example coverage at 02.1. Broader focused module runs are one option; preserve assertions rather than weakening them."
+  },
+  {
+    "id": "R19",
+    "severity": "LOW",
+    "plans": [
+      "06.56-01"
+    ],
+    "required_property": "The task that rewires the actual example startup has a completion check against that example configuration.",
+    "evidence": "Task 01.1 at line 216 changes real example settings, global menu, navigation, views and shell consumers and promises startup is coherent immediately. Its sole automated check at line 225 is the newly installed-package tracer using minimal omitted/enabled Django settings, not the actual project.settings. The first actual example startup check is owned by plan 02.",
+    "reviewers": [
+      "fable-review"
+    ],
+    "classification": "task-boundary validation quality gap, optional according to reviewer but actionable LOW under this convergence contract",
+    "fix_hint": "Add a bounded source-mode manage.py check using the existing example environment at 01.1, or record an explicit PLAN disposition explaining why the immediate next-plan startup gate is sufficient."
+  }
+]

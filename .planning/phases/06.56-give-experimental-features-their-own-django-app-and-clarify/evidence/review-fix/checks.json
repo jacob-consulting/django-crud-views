@@ -1,0 +1,121 @@
+{
+  "captured": "2026-12-01T18:22:31.101Z",
+  "revision": "4a697a5698554a455714fa020297ba1622f41eab",
+  "checkout": "/home/alex/projects/alex/django-crud-views",
+  "isolation": "none: orchestrator automatic fallback; all gates ran in the pinned main checkout",
+  "findingCommits": {
+    "WR-01": "ee9344ff9abc956dbf3cdc1f050ae67d8509c63c",
+    "WR-02": "4a697a5698554a455714fa020297ba1622f41eab"
+  },
+  "browserReceipt": "browser.json",
+  "historicalChecks": "../07/final-checks.json",
+  "preservedScope": {
+    "unchangedPriorSourceHashes": 79,
+    "changedPaths": [
+      "examples/bootstrap5/locale/de/LC_MESSAGES/django.mo",
+      "examples/bootstrap5/locale/de/LC_MESSAGES/django.po",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/help.html",
+      "examples/bootstrap5/navigation_demo/tests.py",
+      "examples/bootstrap5/navigation_demo/views.py",
+      "examples/bootstrap5/test_i18n.py",
+      "tests/browser/experimental-navigation.cjs"
+    ],
+    "notRerun": [
+      "21220-test complete core suite",
+      "584-test complete JS suite",
+      "installed wheel/sdist and unchanged Django compatibility matrix"
+    ],
+    "reason": "Only example copy/catalogues, their regression expectations and one browser FAQ literal changed. Earlier broad evidence remains historical; all affected example suites and the complete real browser run were refreshed."
+  },
+  "focusedRedGreen": [
+    {
+      "finding": "WR-01",
+      "cwd": "examples/bootstrap5",
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py test_i18n.py -k 'owner_sections_preserve_header_and_context_actions or experimental_sections_and_help_translations or navigation_demo_catalog_entries' -n 6 -q",
+      "red": {
+        "exitCode": 1,
+        "summary": "10 failed, 4 passed in 6.21s",
+        "reason": "Existing Detail paragraph rendered in all three English/German sections; new German messages absent."
+      },
+      "green": {
+        "exitCode": 0,
+        "summary": "14 passed in 3.83s"
+      }
+    },
+    {
+      "finding": "WR-02",
+      "cwd": "examples/bootstrap5",
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py test_i18n.py -k 'help_instances or experimental_sections_and_help_translations or navigation_demo_catalog_entries' -n 6 -q",
+      "red": {
+        "exitCode": 1,
+        "extraArgs": [
+          "--tb=line"
+        ],
+        "summary": "9 failed, 3 passed in 3.46s",
+        "reason": "Unconditional old FAQ rendered for readers/editors and direct/modal targets; new translation absent."
+      },
+      "green": {
+        "exitCode": 0,
+        "summary": "12 passed in 3.27s"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "affected-examples",
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py project/tests.py project/test_navigation_logging.py test_i18n.py -n 6 -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5",
+      "started": "2026-12-01T18:20:26.606Z",
+      "exitCode": 0,
+      "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 23%]\n........................................................................ [ 47%]\n...u......u............uuuuuuuuuu.u.....u.uuu.u.uuuuuu..uu......u..uuuu. [ 61%]\n.uuu.uuuuuuuuuuuu.uuuuuuuuuuuuuuuu..uuuuuuuuuuu.u.u..u.u.uu............. [ 68%]\n....................u...u............................................... [ 92%]\n........................                                                 [100%]\n=============================== warnings summary ===============================\nproject/tests.py::HomePageTest::test_every_feature_landing_page_renders\nproject/tests.py::BreadcrumbAdoptionTest::test_every_feature_landing_page_shows_breadcrumb\nproject/tests.py::ExampleAboutTest::test_every_feature_page_shows_about\nproject/tests.py::NavGroupsTest::test_feature_page_marks_its_group_active\nproject/tests.py::DocRefsPanelTest::test_every_feature_page_lists_its_doc_refs\n  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/views/generic/list.py:91: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'workflow.models.Campaign'> QuerySet.\n    return self.paginator_class(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n303 passed, 5 warnings, 81 subtests passed in 19.82s\n"
+    },
+    {
+      "id": "docs-inventory",
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_docs.py tests/test1/test_experimental_navigation_inventory.py -n 6 -q",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-12-01T18:20:26.607Z",
+      "exitCode": 0,
+      "output": "bringing up nodes...\nbringing up nodes...\n\n...............................................                          [100%]\n47 passed in 4.30s\n"
+    },
+    {
+      "id": "browser-self-tests",
+      "command": "node --test tests/browser/experimental-navigation.test.cjs",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-12-01T18:20:26.607Z",
+      "exitCode": 0,
+      "output": "✔ rejects a passing report with no executed smoke case (2.531844ms)\n✔ all selection requires responsive and failure scenarios for every UI consideration (0.484296ms)\n✔ rejects invalid selection and missing option values (0.317266ms)\n✔ startup failure and timeout stop only the owned child and remove its directory (212.291394ms)\n✔ missing runtime and missing assets produce nonpassing evidence without spawning a server (132.531763ms)\n✔ evidence rejects missing or contradictory smoke, source, asset, screenshot and cleanup receipts (4185.081255ms)\n✔ source receipts include tracked and nonignored untracked app files within bounded roots (30.192533ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 4665.87709\n"
+    },
+    {
+      "id": "browser",
+      "command": "CV_NAVIGATION_PYTHON=\"$PWD/.nox/examples-3-12-django-6-0/bin/python\" CV_NAVIGATION_PLAYWRIGHT=\"/home/alex/.npm/_npx/705bc6b22212b352/node_modules/playwright\" CV_NAVIGATION_CHROMIUM=\"/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome\" node tests/browser/experimental-navigation.cjs --case all --output \"$(mktemp -d /tmp/cv-0656-browser-XXXXXX)/report.json\"",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-12-01T18:20:26.607Z",
+      "exitCode": 0,
+      "output": "{\"status\":\"passed\",\"cases\":31,\"durationSeconds\":53.835,\"output\":\"/tmp/cv-0656-browser-6W2LKX/report.json\"}\n"
+    },
+    {
+      "id": "syntax-lint-format",
+      "command": ".nox/examples-3-12-django-6-0/bin/python -c 'import ast; from pathlib import Path; paths=[\"examples/bootstrap5/navigation_demo/views.py\",\"examples/bootstrap5/navigation_demo/tests.py\",\"examples/bootstrap5/test_i18n.py\"]; [ast.parse(Path(p).read_text(), filename=p) for p in paths]; print(\"3 Python files parsed\")' && node --check tests/browser/experimental-navigation.cjs && .venv/bin/python -m ruff check examples/bootstrap5/navigation_demo/views.py examples/bootstrap5/navigation_demo/tests.py examples/bootstrap5/test_i18n.py && .venv/bin/python -m ruff format --check examples/bootstrap5/navigation_demo/views.py examples/bootstrap5/navigation_demo/tests.py examples/bootstrap5/test_i18n.py",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-12-01T18:21:31.115Z",
+      "exitCode": 0,
+      "output": "3 Python files parsed\nAll checks passed!\n3 files already formatted\n"
+    },
+    {
+      "id": "catalog-preservation",
+      "command": ".nox/examples-3-12-django-6-0/bin/python -c 'import subprocess; from pathlib import Path; import polib; p=\"examples/bootstrap5/locale/de/LC_MESSAGES/django.po\"; before=polib.pofile(subprocess.check_output([\"git\",\"show\",f\"6ed28855:{p}\"],text=True)); after=polib.pofile(p); translations={(e.msgctxt,e.msgid):(e.msgstr,e.msgstr_plural) for e in after}; assert all(translations[(e.msgctxt,e.msgid)]==(e.msgstr,e.msgstr_plural) for e in before); assert after.to_binary()==Path(p).with_suffix(\".mo\").read_bytes(); print(f\"Preserved {len(before)} existing German entries; four new translated messages; PO/MO byte parity\")'",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-12-01T18:21:31.115Z",
+      "exitCode": 0,
+      "output": "Preserved 456 existing German entries; four new translated messages; PO/MO byte parity\n"
+    },
+    {
+      "id": "changed-source-scope",
+      "command": ".nox/examples-3-12-django-6-0/bin/python -c 'from pathlib import Path; import hashlib,json,subprocess; p=Path(\".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/evidence/07/final-checks.json\"); expected=json.loads(p.read_text())[\"sourceHashes\"]; changed=sorted(name for name,value in expected.items() if not Path(name).exists() or hashlib.sha256(Path(name).read_bytes()).hexdigest()!=value); owned=sorted(subprocess.check_output([\"git\",\"diff\",\"--name-only\",\"6ed28855..HEAD\"],text=True).splitlines()); assert changed==owned and len(changed)==7; assert all(name.startswith(\"examples/\") or name==\"tests/browser/experimental-navigation.cjs\" for name in changed); print(json.dumps({\"changedPaths\":changed,\"unchangedPriorSourceHashes\":len(expected)-len(changed)},indent=2))' && git diff --check 6ed28855..HEAD -- examples/bootstrap5/navigation_demo/views.py examples/bootstrap5/navigation_demo/tests.py examples/bootstrap5/navigation_demo/templates/navigation_demo/help.html examples/bootstrap5/test_i18n.py examples/bootstrap5/locale/de/LC_MESSAGES/django.po examples/bootstrap5/locale/de/LC_MESSAGES/django.mo tests/browser/experimental-navigation.cjs",
+      "cwd": "/home/alex/projects/alex/django-crud-views",
+      "started": "2026-12-01T18:21:31.115Z",
+      "exitCode": 0,
+      "output": "{\n  \"changedPaths\": [\n    \"examples/bootstrap5/locale/de/LC_MESSAGES/django.mo\",\n    \"examples/bootstrap5/locale/de/LC_MESSAGES/django.po\",\n    \"examples/bootstrap5/navigation_demo/templates/navigation_demo/help.html\",\n    \"examples/bootstrap5/navigation_demo/tests.py\",\n    \"examples/bootstrap5/navigation_demo/views.py\",\n    \"examples/bootstrap5/test_i18n.py\",\n    \"tests/browser/experimental-navigation.cjs\"\n  ],\n  \"unchangedPriorSourceHashes\": 79\n}\n"
+    }
+  ]
+}

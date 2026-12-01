@@ -1,0 +1,1733 @@
+bringing up nodes...
+bringing up nodes...
+
+.....FFFFFF.FFFFFFF..FFFF....FFFF                                        [100%]
+=================================== FAILURES ===================================
+__________ test_actions_exact_routes_and_owner_context[review-owner] ___________
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x730b21c950a0>, kind = 'owner'
+key = 'review'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+        (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+        assert header.xpath(".//nav//a/@href") == [
+>           reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
+            for action in ("detail", "preview", "workflow", "history")
+        ]
+
+navigation_demo/tests.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <URLResolver 'project.urls' (None:None) '^/'>
+lookup_view = 'questionnaire_answer-preview', _prefix = '/', args = ()
+kwargs = {'pk': 1}
+
+    def _reverse_with_prefix(self, lookup_view, _prefix, *args, **kwargs):
+        if args and kwargs:
+            raise ValueError("Don't mix *args and **kwargs in call to reverse()!")
+    
+        if not self._populated:
+            self._populate()
+    
+        possibilities = self.reverse_dict.getlist(lookup_view)
+    
+        for possibility, pattern, defaults, converters in possibilities:
+            for result, params in possibility:
+                if args:
+                    if len(args) != len(params):
+                        continue
+                    candidate_subs = dict(zip(params, args))
+                else:
+                    if set(kwargs).symmetric_difference(params).difference(defaults):
+                        continue
+                    matches = True
+                    for k, v in defaults.items():
+                        if k in params:
+                            continue
+                        if kwargs.get(k, v) != v:
+                            matches = False
+                            break
+                    if not matches:
+                        continue
+                    candidate_subs = kwargs
+                # Convert the candidate subs to text using Converter.to_url().
+                text_candidate_subs = {}
+                match = True
+                for k, v in candidate_subs.items():
+                    if k in converters:
+                        try:
+                            text_candidate_subs[k] = converters[k].to_url(v)
+                        except ValueError:
+                            match = False
+                            break
+                    else:
+                        text_candidate_subs[k] = str(v)
+                if not match:
+                    continue
+                # WSGI provides decoded URLs, without %xx escapes, and the URL
+                # resolver operates on such URLs. First substitute arguments
+                # without quoting to build a decoded URL and look for a match.
+                # Then, if we have a match, redo the substitution with quoted
+                # arguments in order to return a properly encoded URL.
+                candidate_pat = _prefix.replace("%", "%%") + result
+                if re.search(
+                    "^%s%s" % (re.escape(_prefix), pattern),
+                    candidate_pat % text_candidate_subs,
+                ):
+                    # safe characters from `pchar` definition of RFC 3986
+                    url = quote(
+                        candidate_pat % text_candidate_subs,
+                        safe=RFC3986_SUBDELIMS + "/~:@",
+                    )
+                    # Don't allow construction of scheme relative urls.
+                    return escape_leading_slashes(url)
+        # lookup_view can be URL name or callable, but callables are not
+        # friendly in error messages.
+        m = getattr(lookup_view, "__module__", None)
+        n = getattr(lookup_view, "__name__", None)
+        if m is not None and n is not None:
+            lookup_view_s = "%s.%s" % (m, n)
+        else:
+            lookup_view_s = lookup_view
+    
+        patterns = [pattern for (_, pattern, _, _) in possibilities]
+        if patterns:
+            if args:
+                arg_msg = "arguments '%s'" % (args,)
+            elif kwargs:
+                arg_msg = "keyword arguments '%s'" % kwargs
+            else:
+                arg_msg = "no arguments"
+            msg = "Reverse for '%s' with %s not found. %d pattern(s) tried: %s" % (
+                lookup_view_s,
+                arg_msg,
+                len(patterns),
+                patterns,
+            )
+        else:
+            msg = (
+                "Reverse for '%(view)s' not found. '%(view)s' is not "
+                "a valid view function or pattern name." % {"view": lookup_view_s}
+            )
+>       raise NoReverseMatch(msg)
+E       django.urls.exceptions.NoReverseMatch: Reverse for 'questionnaire_answer-preview' not found. 'questionnaire_answer-preview' is not a valid view function or pattern name.
+
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/resolvers.py:842: NoReverseMatch
+----------------------------- Captured stderr call -----------------------------
+{"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 4}, "name": "questionnaire", "operation": "build", "queries": 4}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 4}, "name": "questionnaire", "operation": "build", "queries": 4}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+__________ test_actions_exact_routes_and_owner_context[detail-owner] ___________
+[gw0] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x71ece4196240>, kind = 'owner'
+key = 'detail'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+        (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+        assert header.xpath(".//nav//a/@href") == [
+>           reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
+            for action in ("detail", "preview", "workflow", "history")
+        ]
+
+navigation_demo/tests.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <URLResolver 'project.urls' (None:None) '^/'>
+lookup_view = 'questionnaire_answer-preview', _prefix = '/', args = ()
+kwargs = {'pk': 1}
+
+    def _reverse_with_prefix(self, lookup_view, _prefix, *args, **kwargs):
+        if args and kwargs:
+            raise ValueError("Don't mix *args and **kwargs in call to reverse()!")
+    
+        if not self._populated:
+            self._populate()
+    
+        possibilities = self.reverse_dict.getlist(lookup_view)
+    
+        for possibility, pattern, defaults, converters in possibilities:
+            for result, params in possibility:
+                if args:
+                    if len(args) != len(params):
+                        continue
+                    candidate_subs = dict(zip(params, args))
+                else:
+                    if set(kwargs).symmetric_difference(params).difference(defaults):
+                        continue
+                    matches = True
+                    for k, v in defaults.items():
+                        if k in params:
+                            continue
+                        if kwargs.get(k, v) != v:
+                            matches = False
+                            break
+                    if not matches:
+                        continue
+                    candidate_subs = kwargs
+                # Convert the candidate subs to text using Converter.to_url().
+                text_candidate_subs = {}
+                match = True
+                for k, v in candidate_subs.items():
+                    if k in converters:
+                        try:
+                            text_candidate_subs[k] = converters[k].to_url(v)
+                        except ValueError:
+                            match = False
+                            break
+                    else:
+                        text_candidate_subs[k] = str(v)
+                if not match:
+                    continue
+                # WSGI provides decoded URLs, without %xx escapes, and the URL
+                # resolver operates on such URLs. First substitute arguments
+                # without quoting to build a decoded URL and look for a match.
+                # Then, if we have a match, redo the substitution with quoted
+                # arguments in order to return a properly encoded URL.
+                candidate_pat = _prefix.replace("%", "%%") + result
+                if re.search(
+                    "^%s%s" % (re.escape(_prefix), pattern),
+                    candidate_pat % text_candidate_subs,
+                ):
+                    # safe characters from `pchar` definition of RFC 3986
+                    url = quote(
+                        candidate_pat % text_candidate_subs,
+                        safe=RFC3986_SUBDELIMS + "/~:@",
+                    )
+                    # Don't allow construction of scheme relative urls.
+                    return escape_leading_slashes(url)
+        # lookup_view can be URL name or callable, but callables are not
+        # friendly in error messages.
+        m = getattr(lookup_view, "__module__", None)
+        n = getattr(lookup_view, "__name__", None)
+        if m is not None and n is not None:
+            lookup_view_s = "%s.%s" % (m, n)
+        else:
+            lookup_view_s = lookup_view
+    
+        patterns = [pattern for (_, pattern, _, _) in possibilities]
+        if patterns:
+            if args:
+                arg_msg = "arguments '%s'" % (args,)
+            elif kwargs:
+                arg_msg = "keyword arguments '%s'" % kwargs
+            else:
+                arg_msg = "no arguments"
+            msg = "Reverse for '%s' with %s not found. %d pattern(s) tried: %s" % (
+                lookup_view_s,
+                arg_msg,
+                len(patterns),
+                patterns,
+            )
+        else:
+            msg = (
+                "Reverse for '%(view)s' not found. '%(view)s' is not "
+                "a valid view function or pattern name." % {"view": lookup_view_s}
+            )
+>       raise NoReverseMatch(msg)
+E       django.urls.exceptions.NoReverseMatch: Reverse for 'questionnaire_answer-preview' not found. 'questionnaire_answer-preview' is not a valid view function or pattern name.
+
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/resolvers.py:842: NoReverseMatch
+----------------------------- Captured stderr call -----------------------------
+{"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 4}, "name": "questionnaire", "operation": "build", "queries": 4}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 4}, "name": "questionnaire", "operation": "build", "queries": 4}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+___________ test_actions_exact_routes_and_owner_context[review-page] ___________
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x730b2274a930>, kind = 'page'
+key = 'review'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+        (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+        assert header.xpath(".//nav//a/@href") == [
+>           reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
+            for action in ("detail", "preview", "workflow", "history")
+        ]
+
+navigation_demo/tests.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <URLResolver 'project.urls' (None:None) '^/'>
+lookup_view = 'questionnaire_answer-preview', _prefix = '/', args = ()
+kwargs = {'pk': 1}
+
+    def _reverse_with_prefix(self, lookup_view, _prefix, *args, **kwargs):
+        if args and kwargs:
+            raise ValueError("Don't mix *args and **kwargs in call to reverse()!")
+    
+        if not self._populated:
+            self._populate()
+    
+        possibilities = self.reverse_dict.getlist(lookup_view)
+    
+        for possibility, pattern, defaults, converters in possibilities:
+            for result, params in possibility:
+                if args:
+                    if len(args) != len(params):
+                        continue
+                    candidate_subs = dict(zip(params, args))
+                else:
+                    if set(kwargs).symmetric_difference(params).difference(defaults):
+                        continue
+                    matches = True
+                    for k, v in defaults.items():
+                        if k in params:
+                            continue
+                        if kwargs.get(k, v) != v:
+                            matches = False
+                            break
+                    if not matches:
+                        continue
+                    candidate_subs = kwargs
+                # Convert the candidate subs to text using Converter.to_url().
+                text_candidate_subs = {}
+                match = True
+                for k, v in candidate_subs.items():
+                    if k in converters:
+                        try:
+                            text_candidate_subs[k] = converters[k].to_url(v)
+                        except ValueError:
+                            match = False
+                            break
+                    else:
+                        text_candidate_subs[k] = str(v)
+                if not match:
+                    continue
+                # WSGI provides decoded URLs, without %xx escapes, and the URL
+                # resolver operates on such URLs. First substitute arguments
+                # without quoting to build a decoded URL and look for a match.
+                # Then, if we have a match, redo the substitution with quoted
+                # arguments in order to return a properly encoded URL.
+                candidate_pat = _prefix.replace("%", "%%") + result
+                if re.search(
+                    "^%s%s" % (re.escape(_prefix), pattern),
+                    candidate_pat % text_candidate_subs,
+                ):
+                    # safe characters from `pchar` definition of RFC 3986
+                    url = quote(
+                        candidate_pat % text_candidate_subs,
+                        safe=RFC3986_SUBDELIMS + "/~:@",
+                    )
+                    # Don't allow construction of scheme relative urls.
+                    return escape_leading_slashes(url)
+        # lookup_view can be URL name or callable, but callables are not
+        # friendly in error messages.
+        m = getattr(lookup_view, "__module__", None)
+        n = getattr(lookup_view, "__name__", None)
+        if m is not None and n is not None:
+            lookup_view_s = "%s.%s" % (m, n)
+        else:
+            lookup_view_s = lookup_view
+    
+        patterns = [pattern for (_, pattern, _, _) in possibilities]
+        if patterns:
+            if args:
+                arg_msg = "arguments '%s'" % (args,)
+            elif kwargs:
+                arg_msg = "keyword arguments '%s'" % kwargs
+            else:
+                arg_msg = "no arguments"
+            msg = "Reverse for '%s' with %s not found. %d pattern(s) tried: %s" % (
+                lookup_view_s,
+                arg_msg,
+                len(patterns),
+                patterns,
+            )
+        else:
+            msg = (
+                "Reverse for '%(view)s' not found. '%(view)s' is not "
+                "a valid view function or pattern name." % {"view": lookup_view_s}
+            )
+>       raise NoReverseMatch(msg)
+E       django.urls.exceptions.NoReverseMatch: Reverse for 'questionnaire_answer-preview' not found. 'questionnaire_answer-preview' is not a valid view function or pattern name.
+
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/resolvers.py:842: NoReverseMatch
+----------------------------- Captured stderr call -----------------------------
+{"databases": {}, "name": "main", "operation": "build", "queries": 0}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "build", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+___ test_owner_sections_preserve_header_and_context_actions[False-workflow] ____
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x730b22584da0>, key = 'workflow'
+readonly = False
+
+    @pytest.mark.parametrize("key", ["preview", "workflow", "history"])
+    @pytest.mark.parametrize("readonly", [False, True])
+    def test_owner_sections_preserve_header_and_context_actions(client, key, readonly):
+        views = page_views()
+>       assert views.cv_questionnaire_answer.is_view_registered(key), f"Owner {key} section must be registered"
+E       AssertionError: Owner workflow section must be registered
+E       assert False
+E        +  where False = is_view_registered('workflow')
+E        +    where is_view_registered = ViewSet(questionnaire_answer).is_view_registered
+E        +      where ViewSet(questionnaire_answer) = <module 'navigation_demo.views' from '/home/alex/projects/alex/django-crud-views/examples/bootstrap5/navigation_demo/views.py'>.cv_questionnaire_answer
+
+navigation_demo/tests.py:322: AssertionError
+_________ test_actions_exact_routes_and_owner_context[review-question] _________
+[gw4] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x74c5b8606b10>, kind = 'question'
+key = 'review'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+        (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+        assert header.xpath(".//nav//a/@href") == [
+>           reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
+            for action in ("detail", "preview", "workflow", "history")
+        ]
+
+navigation_demo/tests.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <URLResolver 'project.urls' (None:None) '^/'>
+lookup_view = 'questionnaire_answer-preview', _prefix = '/', args = ()
+kwargs = {'pk': 1}
+
+    def _reverse_with_prefix(self, lookup_view, _prefix, *args, **kwargs):
+        if args and kwargs:
+            raise ValueError("Don't mix *args and **kwargs in call to reverse()!")
+    
+        if not self._populated:
+            self._populate()
+    
+        possibilities = self.reverse_dict.getlist(lookup_view)
+    
+        for possibility, pattern, defaults, converters in possibilities:
+            for result, params in possibility:
+                if args:
+                    if len(args) != len(params):
+                        continue
+                    candidate_subs = dict(zip(params, args))
+                else:
+                    if set(kwargs).symmetric_difference(params).difference(defaults):
+                        continue
+                    matches = True
+                    for k, v in defaults.items():
+                        if k in params:
+                            continue
+                        if kwargs.get(k, v) != v:
+                            matches = False
+                            break
+                    if not matches:
+                        continue
+                    candidate_subs = kwargs
+                # Convert the candidate subs to text using Converter.to_url().
+                text_candidate_subs = {}
+                match = True
+                for k, v in candidate_subs.items():
+                    if k in converters:
+                        try:
+                            text_candidate_subs[k] = converters[k].to_url(v)
+                        except ValueError:
+                            match = False
+                            break
+                    else:
+                        text_candidate_subs[k] = str(v)
+                if not match:
+                    continue
+                # WSGI provides decoded URLs, without %xx escapes, and the URL
+                # resolver operates on such URLs. First substitute arguments
+                # without quoting to build a decoded URL and look for a match.
+                # Then, if we have a match, redo the substitution with quoted
+                # arguments in order to return a properly encoded URL.
+                candidate_pat = _prefix.replace("%", "%%") + result
+                if re.search(
+                    "^%s%s" % (re.escape(_prefix), pattern),
+                    candidate_pat % text_candidate_subs,
+                ):
+                    # safe characters from `pchar` definition of RFC 3986
+                    url = quote(
+                        candidate_pat % text_candidate_subs,
+                        safe=RFC3986_SUBDELIMS + "/~:@",
+                    )
+                    # Don't allow construction of scheme relative urls.
+                    return escape_leading_slashes(url)
+        # lookup_view can be URL name or callable, but callables are not
+        # friendly in error messages.
+        m = getattr(lookup_view, "__module__", None)
+        n = getattr(lookup_view, "__name__", None)
+        if m is not None and n is not None:
+            lookup_view_s = "%s.%s" % (m, n)
+        else:
+            lookup_view_s = lookup_view
+    
+        patterns = [pattern for (_, pattern, _, _) in possibilities]
+        if patterns:
+            if args:
+                arg_msg = "arguments '%s'" % (args,)
+            elif kwargs:
+                arg_msg = "keyword arguments '%s'" % kwargs
+            else:
+                arg_msg = "no arguments"
+            msg = "Reverse for '%s' with %s not found. %d pattern(s) tried: %s" % (
+                lookup_view_s,
+                arg_msg,
+                len(patterns),
+                patterns,
+            )
+        else:
+            msg = (
+                "Reverse for '%(view)s' not found. '%(view)s' is not "
+                "a valid view function or pattern name." % {"view": lookup_view_s}
+            )
+>       raise NoReverseMatch(msg)
+E       django.urls.exceptions.NoReverseMatch: Reverse for 'questionnaire_answer-preview' not found. 'questionnaire_answer-preview' is not a valid view function or pattern name.
+
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/resolvers.py:842: NoReverseMatch
+----------------------------- Captured stderr call -----------------------------
+{"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+____ test_owner_sections_preserve_header_and_context_actions[True-preview] _____
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x730b226a49e0>, key = 'preview'
+readonly = True
+
+    @pytest.mark.parametrize("key", ["preview", "workflow", "history"])
+    @pytest.mark.parametrize("readonly", [False, True])
+    def test_owner_sections_preserve_header_and_context_actions(client, key, readonly):
+        views = page_views()
+>       assert views.cv_questionnaire_answer.is_view_registered(key), f"Owner {key} section must be registered"
+E       AssertionError: Owner preview section must be registered
+E       assert False
+E        +  where False = is_view_registered('preview')
+E        +    where is_view_registered = ViewSet(questionnaire_answer).is_view_registered
+E        +      where ViewSet(questionnaire_answer) = <module 'navigation_demo.views' from '/home/alex/projects/alex/django-crud-views/examples/bootstrap5/navigation_demo/views.py'>.cv_questionnaire_answer
+
+navigation_demo/tests.py:322: AssertionError
+____ test_owner_sections_preserve_header_and_context_actions[True-workflow] ____
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x730b226a5910>, key = 'workflow'
+readonly = True
+
+    @pytest.mark.parametrize("key", ["preview", "workflow", "history"])
+    @pytest.mark.parametrize("readonly", [False, True])
+    def test_owner_sections_preserve_header_and_context_actions(client, key, readonly):
+        views = page_views()
+>       assert views.cv_questionnaire_answer.is_view_registered(key), f"Owner {key} section must be registered"
+E       AssertionError: Owner workflow section must be registered
+E       assert False
+E        +  where False = is_view_registered('workflow')
+E        +    where is_view_registered = ViewSet(questionnaire_answer).is_view_registered
+E        +      where ViewSet(questionnaire_answer) = <module 'navigation_demo.views' from '/home/alex/projects/alex/django-crud-views/examples/bootstrap5/navigation_demo/views.py'>.cv_questionnaire_answer
+
+navigation_demo/tests.py:322: AssertionError
+_____________ test_preview_saved_answers_independent_of_completion _____________
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x730b226a6630>
+
+    def test_preview_saved_answers_independent_of_completion(client):
+        views = page_views()
+>       assert views.cv_questionnaire_answer.is_view_registered("preview"), "Saved answers need a Preview section"
+E       AssertionError: Saved answers need a Preview section
+E       assert False
+E        +  where False = is_view_registered('preview')
+E        +    where is_view_registered = ViewSet(questionnaire_answer).is_view_registered
+E        +      where ViewSet(questionnaire_answer) = <module 'navigation_demo.views' from '/home/alex/projects/alex/django-crud-views/examples/bootstrap5/navigation_demo/views.py'>.cv_questionnaire_answer
+
+navigation_demo/tests.py:355: AssertionError
+____ test_owner_sections_preserve_header_and_context_actions[True-history] _____
+[gw4] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x74c5b8d337a0>, key = 'history'
+readonly = True
+
+    @pytest.mark.parametrize("key", ["preview", "workflow", "history"])
+    @pytest.mark.parametrize("readonly", [False, True])
+    def test_owner_sections_preserve_header_and_context_actions(client, key, readonly):
+        views = page_views()
+>       assert views.cv_questionnaire_answer.is_view_registered(key), f"Owner {key} section must be registered"
+E       AssertionError: Owner history section must be registered
+E       assert False
+E        +  where False = is_view_registered('history')
+E        +    where is_view_registered = ViewSet(questionnaire_answer).is_view_registered
+E        +      where ViewSet(questionnaire_answer) = <module 'navigation_demo.views' from '/home/alex/projects/alex/django-crud-views/examples/bootstrap5/navigation_demo/views.py'>.cv_questionnaire_answer
+
+navigation_demo/tests.py:322: AssertionError
+___________ test_actions_exact_routes_and_owner_context[detail-page] ___________
+[gw0] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x71ece4197f50>, kind = 'page'
+key = 'detail'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+        (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+        assert header.xpath(".//nav//a/@href") == [
+>           reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
+            for action in ("detail", "preview", "workflow", "history")
+        ]
+
+navigation_demo/tests.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <URLResolver 'project.urls' (None:None) '^/'>
+lookup_view = 'questionnaire_answer-preview', _prefix = '/', args = ()
+kwargs = {'pk': 1}
+
+    def _reverse_with_prefix(self, lookup_view, _prefix, *args, **kwargs):
+        if args and kwargs:
+            raise ValueError("Don't mix *args and **kwargs in call to reverse()!")
+    
+        if not self._populated:
+            self._populate()
+    
+        possibilities = self.reverse_dict.getlist(lookup_view)
+    
+        for possibility, pattern, defaults, converters in possibilities:
+            for result, params in possibility:
+                if args:
+                    if len(args) != len(params):
+                        continue
+                    candidate_subs = dict(zip(params, args))
+                else:
+                    if set(kwargs).symmetric_difference(params).difference(defaults):
+                        continue
+                    matches = True
+                    for k, v in defaults.items():
+                        if k in params:
+                            continue
+                        if kwargs.get(k, v) != v:
+                            matches = False
+                            break
+                    if not matches:
+                        continue
+                    candidate_subs = kwargs
+                # Convert the candidate subs to text using Converter.to_url().
+                text_candidate_subs = {}
+                match = True
+                for k, v in candidate_subs.items():
+                    if k in converters:
+                        try:
+                            text_candidate_subs[k] = converters[k].to_url(v)
+                        except ValueError:
+                            match = False
+                            break
+                    else:
+                        text_candidate_subs[k] = str(v)
+                if not match:
+                    continue
+                # WSGI provides decoded URLs, without %xx escapes, and the URL
+                # resolver operates on such URLs. First substitute arguments
+                # without quoting to build a decoded URL and look for a match.
+                # Then, if we have a match, redo the substitution with quoted
+                # arguments in order to return a properly encoded URL.
+                candidate_pat = _prefix.replace("%", "%%") + result
+                if re.search(
+                    "^%s%s" % (re.escape(_prefix), pattern),
+                    candidate_pat % text_candidate_subs,
+                ):
+                    # safe characters from `pchar` definition of RFC 3986
+                    url = quote(
+                        candidate_pat % text_candidate_subs,
+                        safe=RFC3986_SUBDELIMS + "/~:@",
+                    )
+                    # Don't allow construction of scheme relative urls.
+                    return escape_leading_slashes(url)
+        # lookup_view can be URL name or callable, but callables are not
+        # friendly in error messages.
+        m = getattr(lookup_view, "__module__", None)
+        n = getattr(lookup_view, "__name__", None)
+        if m is not None and n is not None:
+            lookup_view_s = "%s.%s" % (m, n)
+        else:
+            lookup_view_s = lookup_view
+    
+        patterns = [pattern for (_, pattern, _, _) in possibilities]
+        if patterns:
+            if args:
+                arg_msg = "arguments '%s'" % (args,)
+            elif kwargs:
+                arg_msg = "keyword arguments '%s'" % kwargs
+            else:
+                arg_msg = "no arguments"
+            msg = "Reverse for '%s' with %s not found. %d pattern(s) tried: %s" % (
+                lookup_view_s,
+                arg_msg,
+                len(patterns),
+                patterns,
+            )
+        else:
+            msg = (
+                "Reverse for '%(view)s' not found. '%(view)s' is not "
+                "a valid view function or pattern name." % {"view": lookup_view_s}
+            )
+>       raise NoReverseMatch(msg)
+E       django.urls.exceptions.NoReverseMatch: Reverse for 'questionnaire_answer-preview' not found. 'questionnaire_answer-preview' is not a valid view function or pattern name.
+
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/resolvers.py:842: NoReverseMatch
+----------------------------- Captured stderr call -----------------------------
+{"databases": {}, "name": "main", "operation": "build", "queries": 0}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "build", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+___________ test_shared_owner_header_omits_denied_edit_on_descendant ___________
+[gw5] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x7f9c638511f0>
+
+    def test_shared_owner_header_omits_denied_edit_on_descendant(client):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models, actions=("view",)))
+        _, _, kwargs = page_target(views, data, "question")
+        response = client.get(reverse("question_answer-detail", kwargs=kwargs))
+        assert response.status_code == 200
+        (header,) = html.fromstring(response.content).xpath('//header[@class="navigation-demo-owner"]')
+        assert data.root.title in header.text_content()
+        assert header.xpath(".//nav//a/@href") == [
+>           reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk})
+            for key in ("detail", "preview", "workflow", "history")
+        ]
+
+navigation_demo/tests.py:312: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <URLResolver 'project.urls' (None:None) '^/'>
+lookup_view = 'questionnaire_answer-preview', _prefix = '/', args = ()
+kwargs = {'pk': 1}
+
+    def _reverse_with_prefix(self, lookup_view, _prefix, *args, **kwargs):
+        if args and kwargs:
+            raise ValueError("Don't mix *args and **kwargs in call to reverse()!")
+    
+        if not self._populated:
+            self._populate()
+    
+        possibilities = self.reverse_dict.getlist(lookup_view)
+    
+        for possibility, pattern, defaults, converters in possibilities:
+            for result, params in possibility:
+                if args:
+                    if len(args) != len(params):
+                        continue
+                    candidate_subs = dict(zip(params, args))
+                else:
+                    if set(kwargs).symmetric_difference(params).difference(defaults):
+                        continue
+                    matches = True
+                    for k, v in defaults.items():
+                        if k in params:
+                            continue
+                        if kwargs.get(k, v) != v:
+                            matches = False
+                            break
+                    if not matches:
+                        continue
+                    candidate_subs = kwargs
+                # Convert the candidate subs to text using Converter.to_url().
+                text_candidate_subs = {}
+                match = True
+                for k, v in candidate_subs.items():
+                    if k in converters:
+                        try:
+                            text_candidate_subs[k] = converters[k].to_url(v)
+                        except ValueError:
+                            match = False
+                            break
+                    else:
+                        text_candidate_subs[k] = str(v)
+                if not match:
+                    continue
+                # WSGI provides decoded URLs, without %xx escapes, and the URL
+                # resolver operates on such URLs. First substitute arguments
+                # without quoting to build a decoded URL and look for a match.
+                # Then, if we have a match, redo the substitution with quoted
+                # arguments in order to return a properly encoded URL.
+                candidate_pat = _prefix.replace("%", "%%") + result
+                if re.search(
+                    "^%s%s" % (re.escape(_prefix), pattern),
+                    candidate_pat % text_candidate_subs,
+                ):
+                    # safe characters from `pchar` definition of RFC 3986
+                    url = quote(
+                        candidate_pat % text_candidate_subs,
+                        safe=RFC3986_SUBDELIMS + "/~:@",
+                    )
+                    # Don't allow construction of scheme relative urls.
+                    return escape_leading_slashes(url)
+        # lookup_view can be URL name or callable, but callables are not
+        # friendly in error messages.
+        m = getattr(lookup_view, "__module__", None)
+        n = getattr(lookup_view, "__name__", None)
+        if m is not None and n is not None:
+            lookup_view_s = "%s.%s" % (m, n)
+        else:
+            lookup_view_s = lookup_view
+    
+        patterns = [pattern for (_, pattern, _, _) in possibilities]
+        if patterns:
+            if args:
+                arg_msg = "arguments '%s'" % (args,)
+            elif kwargs:
+                arg_msg = "keyword arguments '%s'" % kwargs
+            else:
+                arg_msg = "no arguments"
+            msg = "Reverse for '%s' with %s not found. %d pattern(s) tried: %s" % (
+                lookup_view_s,
+                arg_msg,
+                len(patterns),
+                patterns,
+            )
+        else:
+            msg = (
+                "Reverse for '%(view)s' not found. '%(view)s' is not "
+                "a valid view function or pattern name." % {"view": lookup_view_s}
+            )
+>       raise NoReverseMatch(msg)
+E       django.urls.exceptions.NoReverseMatch: Reverse for 'questionnaire_answer-preview' not found. 'questionnaire_answer-preview' is not a valid view function or pattern name.
+
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/resolvers.py:842: NoReverseMatch
+----------------------------- Captured stderr call -----------------------------
+{"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+____ test_owner_sections_preserve_header_and_context_actions[False-history] ____
+[gw0] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x71ece4aca2a0>, key = 'history'
+readonly = False
+
+    @pytest.mark.parametrize("key", ["preview", "workflow", "history"])
+    @pytest.mark.parametrize("readonly", [False, True])
+    def test_owner_sections_preserve_header_and_context_actions(client, key, readonly):
+        views = page_views()
+>       assert views.cv_questionnaire_answer.is_view_registered(key), f"Owner {key} section must be registered"
+E       AssertionError: Owner history section must be registered
+E       assert False
+E        +  where False = is_view_registered('history')
+E        +    where is_view_registered = ViewSet(questionnaire_answer).is_view_registered
+E        +      where ViewSet(questionnaire_answer) = <module 'navigation_demo.views' from '/home/alex/projects/alex/django-crud-views/examples/bootstrap5/navigation_demo/views.py'>.cv_questionnaire_answer
+
+navigation_demo/tests.py:322: AssertionError
+____ test_owner_sections_preserve_header_and_context_actions[False-preview] ____
+[gw5] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x7f9c639be930>, key = 'preview'
+readonly = False
+
+    @pytest.mark.parametrize("key", ["preview", "workflow", "history"])
+    @pytest.mark.parametrize("readonly", [False, True])
+    def test_owner_sections_preserve_header_and_context_actions(client, key, readonly):
+        views = page_views()
+>       assert views.cv_questionnaire_answer.is_view_registered(key), f"Owner {key} section must be registered"
+E       AssertionError: Owner preview section must be registered
+E       assert False
+E        +  where False = is_view_registered('preview')
+E        +    where is_view_registered = ViewSet(questionnaire_answer).is_view_registered
+E        +      where ViewSet(questionnaire_answer) = <module 'navigation_demo.views' from '/home/alex/projects/alex/django-crud-views/examples/bootstrap5/navigation_demo/views.py'>.cv_questionnaire_answer
+
+navigation_demo/tests.py:322: AssertionError
+__________ test_export_source_selection_is_explicit_and_app_relative ___________
+[gw4] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+    def test_export_source_selection_is_explicit_and_app_relative():
+        views = page_views()
+        expected = (
+            "models.py",
+            "views.py",
+            "forms.py",
+            "navigation.py",
+            "templates/navigation_demo/node_content.html",
+            "templates/navigation_demo/base.html",
+            "templates/navigation_demo/crud_base.html",
+            "templates/navigation_demo/answer_list.html",
+            "templates/navigation_demo/preview.html",
+            "templates/navigation_demo/workflow.html",
+            "templates/navigation_demo/history.html",
+            "static/navigation_demo/export.js",
+            "static/navigation_demo/navigation.css",
+        )
+        for viewset in (views.cv_questionnaire_answer, views.cv_page_answer, views.cv_question_answer):
+            keys = (
+                ("list", "detail", "update", "review", "preview", "workflow", "history")
+                if viewset is views.cv_questionnaire_answer
+                else ("detail", "update", "review")
+            )
+>           assert set(viewset.get_all_views()) == set(keys)
+E           AssertionError: assert {'detail', 'l...ew', 'update'} == {'detail', 'h...'update', ...}
+E             
+E             Extra items in the left set:
+E             'manage'
+E             Extra items in the right set:
+E             'history'
+E             'preview'
+E             'workflow'
+E             Use -v to get more diff
+
+navigation_demo/tests.py:696: AssertionError
+___________ test_actions_exact_routes_and_owner_context[update-page] ___________
+[gw3] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x74b2b7dc7d40>, kind = 'page'
+key = 'update'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+        (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+        assert header.xpath(".//nav//a/@href") == [
+>           reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
+            for action in ("detail", "preview", "workflow", "history")
+        ]
+
+navigation_demo/tests.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <URLResolver 'project.urls' (None:None) '^/'>
+lookup_view = 'questionnaire_answer-preview', _prefix = '/', args = ()
+kwargs = {'pk': 1}
+
+    def _reverse_with_prefix(self, lookup_view, _prefix, *args, **kwargs):
+        if args and kwargs:
+            raise ValueError("Don't mix *args and **kwargs in call to reverse()!")
+    
+        if not self._populated:
+            self._populate()
+    
+        possibilities = self.reverse_dict.getlist(lookup_view)
+    
+        for possibility, pattern, defaults, converters in possibilities:
+            for result, params in possibility:
+                if args:
+                    if len(args) != len(params):
+                        continue
+                    candidate_subs = dict(zip(params, args))
+                else:
+                    if set(kwargs).symmetric_difference(params).difference(defaults):
+                        continue
+                    matches = True
+                    for k, v in defaults.items():
+                        if k in params:
+                            continue
+                        if kwargs.get(k, v) != v:
+                            matches = False
+                            break
+                    if not matches:
+                        continue
+                    candidate_subs = kwargs
+                # Convert the candidate subs to text using Converter.to_url().
+                text_candidate_subs = {}
+                match = True
+                for k, v in candidate_subs.items():
+                    if k in converters:
+                        try:
+                            text_candidate_subs[k] = converters[k].to_url(v)
+                        except ValueError:
+                            match = False
+                            break
+                    else:
+                        text_candidate_subs[k] = str(v)
+                if not match:
+                    continue
+                # WSGI provides decoded URLs, without %xx escapes, and the URL
+                # resolver operates on such URLs. First substitute arguments
+                # without quoting to build a decoded URL and look for a match.
+                # Then, if we have a match, redo the substitution with quoted
+                # arguments in order to return a properly encoded URL.
+                candidate_pat = _prefix.replace("%", "%%") + result
+                if re.search(
+                    "^%s%s" % (re.escape(_prefix), pattern),
+                    candidate_pat % text_candidate_subs,
+                ):
+                    # safe characters from `pchar` definition of RFC 3986
+                    url = quote(
+                        candidate_pat % text_candidate_subs,
+                        safe=RFC3986_SUBDELIMS + "/~:@",
+                    )
+                    # Don't allow construction of scheme relative urls.
+                    return escape_leading_slashes(url)
+        # lookup_view can be URL name or callable, but callables are not
+        # friendly in error messages.
+        m = getattr(lookup_view, "__module__", None)
+        n = getattr(lookup_view, "__name__", None)
+        if m is not None and n is not None:
+            lookup_view_s = "%s.%s" % (m, n)
+        else:
+            lookup_view_s = lookup_view
+    
+        patterns = [pattern for (_, pattern, _, _) in possibilities]
+        if patterns:
+            if args:
+                arg_msg = "arguments '%s'" % (args,)
+            elif kwargs:
+                arg_msg = "keyword arguments '%s'" % kwargs
+            else:
+                arg_msg = "no arguments"
+            msg = "Reverse for '%s' with %s not found. %d pattern(s) tried: %s" % (
+                lookup_view_s,
+                arg_msg,
+                len(patterns),
+                patterns,
+            )
+        else:
+            msg = (
+                "Reverse for '%(view)s' not found. '%(view)s' is not "
+                "a valid view function or pattern name." % {"view": lookup_view_s}
+            )
+>       raise NoReverseMatch(msg)
+E       django.urls.exceptions.NoReverseMatch: Reverse for 'questionnaire_answer-preview' not found. 'questionnaire_answer-preview' is not a valid view function or pattern name.
+
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/resolvers.py:842: NoReverseMatch
+----------------------------- Captured stderr call -----------------------------
+{"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 3}, "name": "questionnaire", "operation": "build", "queries": 3}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 3}, "name": "questionnaire", "operation": "build", "queries": 3}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+_________ test_actions_exact_routes_and_owner_context[detail-question] _________
+[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x73a09f2a1160>, kind = 'question'
+key = 'detail'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+        (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+        assert header.xpath(".//nav//a/@href") == [
+>           reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
+            for action in ("detail", "preview", "workflow", "history")
+        ]
+
+navigation_demo/tests.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <URLResolver 'project.urls' (None:None) '^/'>
+lookup_view = 'questionnaire_answer-preview', _prefix = '/', args = ()
+kwargs = {'pk': 1}
+
+    def _reverse_with_prefix(self, lookup_view, _prefix, *args, **kwargs):
+        if args and kwargs:
+            raise ValueError("Don't mix *args and **kwargs in call to reverse()!")
+    
+        if not self._populated:
+            self._populate()
+    
+        possibilities = self.reverse_dict.getlist(lookup_view)
+    
+        for possibility, pattern, defaults, converters in possibilities:
+            for result, params in possibility:
+                if args:
+                    if len(args) != len(params):
+                        continue
+                    candidate_subs = dict(zip(params, args))
+                else:
+                    if set(kwargs).symmetric_difference(params).difference(defaults):
+                        continue
+                    matches = True
+                    for k, v in defaults.items():
+                        if k in params:
+                            continue
+                        if kwargs.get(k, v) != v:
+                            matches = False
+                            break
+                    if not matches:
+                        continue
+                    candidate_subs = kwargs
+                # Convert the candidate subs to text using Converter.to_url().
+                text_candidate_subs = {}
+                match = True
+                for k, v in candidate_subs.items():
+                    if k in converters:
+                        try:
+                            text_candidate_subs[k] = converters[k].to_url(v)
+                        except ValueError:
+                            match = False
+                            break
+                    else:
+                        text_candidate_subs[k] = str(v)
+                if not match:
+                    continue
+                # WSGI provides decoded URLs, without %xx escapes, and the URL
+                # resolver operates on such URLs. First substitute arguments
+                # without quoting to build a decoded URL and look for a match.
+                # Then, if we have a match, redo the substitution with quoted
+                # arguments in order to return a properly encoded URL.
+                candidate_pat = _prefix.replace("%", "%%") + result
+                if re.search(
+                    "^%s%s" % (re.escape(_prefix), pattern),
+                    candidate_pat % text_candidate_subs,
+                ):
+                    # safe characters from `pchar` definition of RFC 3986
+                    url = quote(
+                        candidate_pat % text_candidate_subs,
+                        safe=RFC3986_SUBDELIMS + "/~:@",
+                    )
+                    # Don't allow construction of scheme relative urls.
+                    return escape_leading_slashes(url)
+        # lookup_view can be URL name or callable, but callables are not
+        # friendly in error messages.
+        m = getattr(lookup_view, "__module__", None)
+        n = getattr(lookup_view, "__name__", None)
+        if m is not None and n is not None:
+            lookup_view_s = "%s.%s" % (m, n)
+        else:
+            lookup_view_s = lookup_view
+    
+        patterns = [pattern for (_, pattern, _, _) in possibilities]
+        if patterns:
+            if args:
+                arg_msg = "arguments '%s'" % (args,)
+            elif kwargs:
+                arg_msg = "keyword arguments '%s'" % kwargs
+            else:
+                arg_msg = "no arguments"
+            msg = "Reverse for '%s' with %s not found. %d pattern(s) tried: %s" % (
+                lookup_view_s,
+                arg_msg,
+                len(patterns),
+                patterns,
+            )
+        else:
+            msg = (
+                "Reverse for '%(view)s' not found. '%(view)s' is not "
+                "a valid view function or pattern name." % {"view": lookup_view_s}
+            )
+>       raise NoReverseMatch(msg)
+E       django.urls.exceptions.NoReverseMatch: Reverse for 'questionnaire_answer-preview' not found. 'questionnaire_answer-preview' is not a valid view function or pattern name.
+
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/resolvers.py:842: NoReverseMatch
+----------------------------- Captured stderr call -----------------------------
+{"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+_ test_navigation_source_panels_render_actual_selected_files[questionnaire_answer-history] _
+[gw4] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x74c5b80c81d0>
+route = 'questionnaire_answer-history'
+
+    @pytest.mark.parametrize("route", [
+        "questionnaire_answer-list", "question_answer-update", "questionnaire_answer-preview",
+        "questionnaire_answer-workflow", "questionnaire_answer-history",
+    ])
+    def test_navigation_source_panels_render_actual_selected_files(client, route):
+        from project.features import FEATURES
+    
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        kwargs = page_target(views, data, "question")[2] if route == "question_answer-update" else {}
+        if route in {"questionnaire_answer-preview", "questionnaire_answer-workflow", "questionnaire_answer-history"}:
+>           assert views.cv_questionnaire_answer.is_view_registered(route.split("-")[-1])
+E           AssertionError: assert False
+E            +  where False = is_view_registered('history')
+E            +    where is_view_registered = ViewSet(questionnaire_answer).is_view_registered
+E            +      where ViewSet(questionnaire_answer) = <module 'navigation_demo.views' from '/home/alex/projects/alex/django-crud-views/examples/bootstrap5/navigation_demo/views.py'>.cv_questionnaire_answer
+
+navigation_demo/tests.py:777: AssertionError
+_ test_navigation_source_panels_render_actual_selected_files[questionnaire_answer-preview] _
+[gw0] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x71ece4ac9790>
+route = 'questionnaire_answer-preview'
+
+    @pytest.mark.parametrize("route", [
+        "questionnaire_answer-list", "question_answer-update", "questionnaire_answer-preview",
+        "questionnaire_answer-workflow", "questionnaire_answer-history",
+    ])
+    def test_navigation_source_panels_render_actual_selected_files(client, route):
+        from project.features import FEATURES
+    
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        kwargs = page_target(views, data, "question")[2] if route == "question_answer-update" else {}
+        if route in {"questionnaire_answer-preview", "questionnaire_answer-workflow", "questionnaire_answer-history"}:
+>           assert views.cv_questionnaire_answer.is_view_registered(route.split("-")[-1])
+E           AssertionError: assert False
+E            +  where False = is_view_registered('preview')
+E            +    where is_view_registered = ViewSet(questionnaire_answer).is_view_registered
+E            +      where ViewSet(questionnaire_answer) = <module 'navigation_demo.views' from '/home/alex/projects/alex/django-crud-views/examples/bootstrap5/navigation_demo/views.py'>.cv_questionnaire_answer
+
+navigation_demo/tests.py:777: AssertionError
+_ test_navigation_source_panels_render_actual_selected_files[questionnaire_answer-workflow] _
+[gw5] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x7f9c639b10d0>
+route = 'questionnaire_answer-workflow'
+
+    @pytest.mark.parametrize("route", [
+        "questionnaire_answer-list", "question_answer-update", "questionnaire_answer-preview",
+        "questionnaire_answer-workflow", "questionnaire_answer-history",
+    ])
+    def test_navigation_source_panels_render_actual_selected_files(client, route):
+        from project.features import FEATURES
+    
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        kwargs = page_target(views, data, "question")[2] if route == "question_answer-update" else {}
+        if route in {"questionnaire_answer-preview", "questionnaire_answer-workflow", "questionnaire_answer-history"}:
+>           assert views.cv_questionnaire_answer.is_view_registered(route.split("-")[-1])
+E           AssertionError: assert False
+E            +  where False = is_view_registered('workflow')
+E            +    where is_view_registered = ViewSet(questionnaire_answer).is_view_registered
+E            +      where ViewSet(questionnaire_answer) = <module 'navigation_demo.views' from '/home/alex/projects/alex/django-crud-views/examples/bootstrap5/navigation_demo/views.py'>.cv_questionnaire_answer
+
+navigation_demo/tests.py:777: AssertionError
+_________ test_actions_exact_routes_and_owner_context[update-question] _________
+[gw3] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x74b2bc4f56d0>, kind = 'question'
+key = 'update'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+        (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+        assert header.xpath(".//nav//a/@href") == [
+>           reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
+            for action in ("detail", "preview", "workflow", "history")
+        ]
+
+navigation_demo/tests.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <URLResolver 'project.urls' (None:None) '^/'>
+lookup_view = 'questionnaire_answer-preview', _prefix = '/', args = ()
+kwargs = {'pk': 1}
+
+    def _reverse_with_prefix(self, lookup_view, _prefix, *args, **kwargs):
+        if args and kwargs:
+            raise ValueError("Don't mix *args and **kwargs in call to reverse()!")
+    
+        if not self._populated:
+            self._populate()
+    
+        possibilities = self.reverse_dict.getlist(lookup_view)
+    
+        for possibility, pattern, defaults, converters in possibilities:
+            for result, params in possibility:
+                if args:
+                    if len(args) != len(params):
+                        continue
+                    candidate_subs = dict(zip(params, args))
+                else:
+                    if set(kwargs).symmetric_difference(params).difference(defaults):
+                        continue
+                    matches = True
+                    for k, v in defaults.items():
+                        if k in params:
+                            continue
+                        if kwargs.get(k, v) != v:
+                            matches = False
+                            break
+                    if not matches:
+                        continue
+                    candidate_subs = kwargs
+                # Convert the candidate subs to text using Converter.to_url().
+                text_candidate_subs = {}
+                match = True
+                for k, v in candidate_subs.items():
+                    if k in converters:
+                        try:
+                            text_candidate_subs[k] = converters[k].to_url(v)
+                        except ValueError:
+                            match = False
+                            break
+                    else:
+                        text_candidate_subs[k] = str(v)
+                if not match:
+                    continue
+                # WSGI provides decoded URLs, without %xx escapes, and the URL
+                # resolver operates on such URLs. First substitute arguments
+                # without quoting to build a decoded URL and look for a match.
+                # Then, if we have a match, redo the substitution with quoted
+                # arguments in order to return a properly encoded URL.
+                candidate_pat = _prefix.replace("%", "%%") + result
+                if re.search(
+                    "^%s%s" % (re.escape(_prefix), pattern),
+                    candidate_pat % text_candidate_subs,
+                ):
+                    # safe characters from `pchar` definition of RFC 3986
+                    url = quote(
+                        candidate_pat % text_candidate_subs,
+                        safe=RFC3986_SUBDELIMS + "/~:@",
+                    )
+                    # Don't allow construction of scheme relative urls.
+                    return escape_leading_slashes(url)
+        # lookup_view can be URL name or callable, but callables are not
+        # friendly in error messages.
+        m = getattr(lookup_view, "__module__", None)
+        n = getattr(lookup_view, "__name__", None)
+        if m is not None and n is not None:
+            lookup_view_s = "%s.%s" % (m, n)
+        else:
+            lookup_view_s = lookup_view
+    
+        patterns = [pattern for (_, pattern, _, _) in possibilities]
+        if patterns:
+            if args:
+                arg_msg = "arguments '%s'" % (args,)
+            elif kwargs:
+                arg_msg = "keyword arguments '%s'" % kwargs
+            else:
+                arg_msg = "no arguments"
+            msg = "Reverse for '%s' with %s not found. %d pattern(s) tried: %s" % (
+                lookup_view_s,
+                arg_msg,
+                len(patterns),
+                patterns,
+            )
+        else:
+            msg = (
+                "Reverse for '%(view)s' not found. '%(view)s' is not "
+                "a valid view function or pattern name." % {"view": lookup_view_s}
+            )
+>       raise NoReverseMatch(msg)
+E       django.urls.exceptions.NoReverseMatch: Reverse for 'questionnaire_answer-preview' not found. 'questionnaire_answer-preview' is not a valid view function or pattern name.
+
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/resolvers.py:842: NoReverseMatch
+----------------------------- Captured stderr call -----------------------------
+{"databases": {}, "name": "main", "operation": "build", "queries": 0}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "build", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+__________ test_actions_exact_routes_and_owner_context[update-owner] ___________
+[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x73a09f2a07d0>, kind = 'owner'
+key = 'update'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+        (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+        assert header.xpath(".//nav//a/@href") == [
+>           reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
+            for action in ("detail", "preview", "workflow", "history")
+        ]
+
+navigation_demo/tests.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <URLResolver 'project.urls' (None:None) '^/'>
+lookup_view = 'questionnaire_answer-preview', _prefix = '/', args = ()
+kwargs = {'pk': 1}
+
+    def _reverse_with_prefix(self, lookup_view, _prefix, *args, **kwargs):
+        if args and kwargs:
+            raise ValueError("Don't mix *args and **kwargs in call to reverse()!")
+    
+        if not self._populated:
+            self._populate()
+    
+        possibilities = self.reverse_dict.getlist(lookup_view)
+    
+        for possibility, pattern, defaults, converters in possibilities:
+            for result, params in possibility:
+                if args:
+                    if len(args) != len(params):
+                        continue
+                    candidate_subs = dict(zip(params, args))
+                else:
+                    if set(kwargs).symmetric_difference(params).difference(defaults):
+                        continue
+                    matches = True
+                    for k, v in defaults.items():
+                        if k in params:
+                            continue
+                        if kwargs.get(k, v) != v:
+                            matches = False
+                            break
+                    if not matches:
+                        continue
+                    candidate_subs = kwargs
+                # Convert the candidate subs to text using Converter.to_url().
+                text_candidate_subs = {}
+                match = True
+                for k, v in candidate_subs.items():
+                    if k in converters:
+                        try:
+                            text_candidate_subs[k] = converters[k].to_url(v)
+                        except ValueError:
+                            match = False
+                            break
+                    else:
+                        text_candidate_subs[k] = str(v)
+                if not match:
+                    continue
+                # WSGI provides decoded URLs, without %xx escapes, and the URL
+                # resolver operates on such URLs. First substitute arguments
+                # without quoting to build a decoded URL and look for a match.
+                # Then, if we have a match, redo the substitution with quoted
+                # arguments in order to return a properly encoded URL.
+                candidate_pat = _prefix.replace("%", "%%") + result
+                if re.search(
+                    "^%s%s" % (re.escape(_prefix), pattern),
+                    candidate_pat % text_candidate_subs,
+                ):
+                    # safe characters from `pchar` definition of RFC 3986
+                    url = quote(
+                        candidate_pat % text_candidate_subs,
+                        safe=RFC3986_SUBDELIMS + "/~:@",
+                    )
+                    # Don't allow construction of scheme relative urls.
+                    return escape_leading_slashes(url)
+        # lookup_view can be URL name or callable, but callables are not
+        # friendly in error messages.
+        m = getattr(lookup_view, "__module__", None)
+        n = getattr(lookup_view, "__name__", None)
+        if m is not None and n is not None:
+            lookup_view_s = "%s.%s" % (m, n)
+        else:
+            lookup_view_s = lookup_view
+    
+        patterns = [pattern for (_, pattern, _, _) in possibilities]
+        if patterns:
+            if args:
+                arg_msg = "arguments '%s'" % (args,)
+            elif kwargs:
+                arg_msg = "keyword arguments '%s'" % kwargs
+            else:
+                arg_msg = "no arguments"
+            msg = "Reverse for '%s' with %s not found. %d pattern(s) tried: %s" % (
+                lookup_view_s,
+                arg_msg,
+                len(patterns),
+                patterns,
+            )
+        else:
+            msg = (
+                "Reverse for '%(view)s' not found. '%(view)s' is not "
+                "a valid view function or pattern name." % {"view": lookup_view_s}
+            )
+>       raise NoReverseMatch(msg)
+E       django.urls.exceptions.NoReverseMatch: Reverse for 'questionnaire_answer-preview' not found. 'questionnaire_answer-preview' is not a valid view function or pattern name.
+
+../../.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/urls/resolvers.py:842: NoReverseMatch
+----------------------------- Captured stderr call -----------------------------
+{"databases": {}, "name": "main", "operation": "build", "queries": 0}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "build", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+=========================== short test summary info ============================
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[review-owner]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[detail-owner]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[review-page]
+FAILED navigation_demo/tests.py::test_owner_sections_preserve_header_and_context_actions[False-workflow]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[review-question]
+FAILED navigation_demo/tests.py::test_owner_sections_preserve_header_and_context_actions[True-preview]
+FAILED navigation_demo/tests.py::test_owner_sections_preserve_header_and_context_actions[True-workflow]
+FAILED navigation_demo/tests.py::test_preview_saved_answers_independent_of_completion
+FAILED navigation_demo/tests.py::test_owner_sections_preserve_header_and_context_actions[True-history]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[detail-page]
+FAILED navigation_demo/tests.py::test_shared_owner_header_omits_denied_edit_on_descendant
+FAILED navigation_demo/tests.py::test_owner_sections_preserve_header_and_context_actions[False-history]
+FAILED navigation_demo/tests.py::test_owner_sections_preserve_header_and_context_actions[False-preview]
+FAILED navigation_demo/tests.py::test_export_source_selection_is_explicit_and_app_relative
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[update-page]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[detail-question]
+FAILED navigation_demo/tests.py::test_navigation_source_panels_render_actual_selected_files[questionnaire_answer-history]
+FAILED navigation_demo/tests.py::test_navigation_source_panels_render_actual_selected_files[questionnaire_answer-preview]
+FAILED navigation_demo/tests.py::test_navigation_source_panels_render_actual_selected_files[questionnaire_answer-workflow]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[update-question]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[update-owner]
+21 failed, 12 passed in 4.12s

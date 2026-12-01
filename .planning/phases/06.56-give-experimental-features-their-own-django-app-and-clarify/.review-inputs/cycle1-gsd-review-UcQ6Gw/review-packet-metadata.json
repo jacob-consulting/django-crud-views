@@ -1,0 +1,27 @@
+{
+  "prompt_sha256": "04623c2a43f20bf627ee498676c7bcf4300e1e697f62aa81383d2485aa9a0d2c",
+  "prompt_bytes": 326823,
+  "input_commit": "282045cab1c1db2c242bc4be6b46762418724fff",
+  "config_default_reviewers": [
+    "fable-review",
+    "grok-review",
+    "gemini-review"
+  ],
+  "parallel_lanes": true,
+  "executing_runtime": "codex",
+  "dispatcher": "gsd-tools.cjs query review-lane invoke using base --slug plus pinned --model and --as identity",
+  "prompt_inputs": [
+    "AGENTS.md",
+    ".planning/PROJECT.md (first 80 lines)",
+    ".planning/REQUIREMENTS.md",
+    "ROADMAP phase section",
+    "CONTEXT",
+    "ISSUE-425",
+    "RESEARCH",
+    "PATTERNS",
+    "VALIDATION",
+    "all seven complete PLAN.md files"
+  ],
+  "product_tests_run": false,
+  "raw_input_preservation": "Prompt is kept only in the temporary run directory while reviewing; complete source inputs are committed and this hash records the packet. Raw reviewer output and source-grounding quotes are durable evidence."
+}

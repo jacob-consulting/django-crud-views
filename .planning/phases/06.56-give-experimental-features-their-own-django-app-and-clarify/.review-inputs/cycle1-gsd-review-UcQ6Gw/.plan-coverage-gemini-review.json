@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "missing_ids": [],
+  "total": 7,
+  "exact_plan_sections": [
+    "06.56-01",
+    "06.56-02",
+    "06.56-03",
+    "06.56-04",
+    "06.56-05",
+    "06.56-06",
+    "06.56-07"
+  ],
+  "leading_discount_marker": false
+}

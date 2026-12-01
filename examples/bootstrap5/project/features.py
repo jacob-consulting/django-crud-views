@@ -44,6 +44,7 @@ GROUPS: list[FeatureGroup] = [
     FeatureGroup(key="forms", title=pgettext_lazy("feature group", "Forms"), icon="fa-solid fa-pen-to-square"),
     FeatureGroup(key="ui", title=pgettext_lazy("feature group", "UI"), icon="fa-solid fa-palette"),
     FeatureGroup(key="extensions", title=pgettext_lazy("feature group", "Extensions"), icon="fa-solid fa-puzzle-piece"),
+    FeatureGroup(key="experimental", title=pgettext_lazy("feature group", "Experimental"), icon="fa-solid fa-flask"),
 ]
 
 
@@ -858,13 +859,15 @@ FEATURES: list[Feature] = [
     ),
     Feature(
         app="navigation_demo",
-        group="ui",
+        group="experimental",
         title="Experimental Navigation",
         description="A global menu and a prepared questionnaire answer tree share destinations and access checks.",
         about=(
             "Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility. "
             "A prepared QuestionnaireAnswer owns pages and question answers. Its complete tree stays with you on "
-            "detail, update and review pages; unanswered questions link to update and completed questions to detail. "
+            "Detail, Preview, Workflow and History owner sections; Preview reads saved answers grouped by page. "
+            "Edit targets the current object, while page and question Help opens contextual shared guidance. "
+            "Unanswered questions link to update and completed questions to detail. "
             "Alice can edit answers, while Bob has read access. The global Main navigation uses the same resolver "
             "with catalogue-owned targets. Link visibility does not guarantee destination request access. "
             "Tree disclosure needs no network request; the existing top menu and shell still depend on Bootstrap."
@@ -880,7 +883,7 @@ FEATURES: list[Feature] = [
         icon="fa-solid fa-sitemap",
         docs=(
             DocRef(
-                page="reference/experimental_navigation.md",
+                page="experimental/navigation.md",
                 label="Experimental navigation: questionnaire answer example",
                 anchor="questionnaire-answer-example",
             ),

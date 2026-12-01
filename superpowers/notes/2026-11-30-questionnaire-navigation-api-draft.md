@@ -1,11 +1,11 @@
 # Questionnaire navigation: usage draft for the stage 5 discussion
 
-Status: **usage sketch synchronized with the implemented experimental API (phase 06.55, plan 11)**.
+Status: **usage sketch synchronized with the implemented experimental API (phase 06.56)**.
 The maintainer requested this example while discussing the stage 5 navigation issue. Keep it with the eventual
 issue and GSD handover. After reading it, the maintainer approved supplying the target object and its ancestors
 explicitly on each node. The planner settled the names below within that approved behavior. This update records
 the implementation without changing the historical decisions or making these experimental names stable.
-The maintained public contract is [Experimental navigation](../../docs/reference/experimental_navigation.md).
+The maintained public contract is [Experimental navigation](../../docs/experimental/navigation.md).
 
 Included in [issue #423 and its GSD handover](https://github.com/jacob-consulting/django-crud-views/issues/423).
 
@@ -19,6 +19,39 @@ Related: [navigation exploration](2026-11-02-navigation-concept-exploration.md),
 [stage 5 design and handover](../specs/2026-11-30-experimental-navigation-design.md),
 [current link-access API](../../docs/reference/link_access.md), and
 [current ViewSet Navigation](../../docs/reference/navbar.md).
+
+Enable the bundled `crud_views_experimental` app explicitly in `INSTALLED_APPS` alongside `crud_views`.
+No additional dependency extra is needed. The example is listed under **Experimental**.
+
+## Questionnaire answer example
+
+The standard [owner NavBar](../../docs/reference/navbar.md) stays anchored to the same
+`QuestionnaireAnswer` on owner, page and question routes. Its ordered sections are:
+
+1. **Detail** — the root answer's detail page.
+2. **Preview** — a read-only question-and-answer readout of saved answers grouped
+   by page, in questionnaire/page order. Blank answers say **Not answered**.
+   Preview remains useful before completion; saved text is independent of the
+   question's completion flag.
+3. **Workflow** — an explicitly illustrative page, without real transitions.
+4. **History** — an illustrative page whose changes are labelled as samples,
+   without persisted audit history.
+
+Each section opens a destination for that same owner. **Edit** belongs to the
+current object's context toolbar: on a question page it edits that question,
+not the owning answer. On a question edit page the tree identifies the question
+and none of the four owner sections is selected. Read-only users see only
+permitted navigation and actions. The actual custom **Review** routes remain
+separate examples; Review is not an owner section.
+
+Each `PageAnswer` and `QuestionAnswer` has its own nested, read-only **Help** URL.
+Its context-toolbar button opens a [modal](../../docs/reference/modals.md) headed
+**Help for ‹page title or question label›**. Both instance types share one FAQ
+body. Modal and direct Help requests enforce the target's view permission and
+the complete parent chain; wrong-parent or unauthorized requests disclose
+neither the object nor its heading. A direct Help URL renders a readable full
+page. Opening and closing Help from an edit page preserves the edit URL and
+unsaved answer; the edit view remains a regular form.
 
 ## Illustrative application model
 
@@ -60,7 +93,7 @@ changes from update to detail. `known_ancestors` follows the existing link-acces
 # navigation_demo/navigation.py -- application code after Django setup
 from django.db.models import Prefetch
 
-from crud_views.experimental.navigation import Navigation, NavNode
+from crud_views_experimental.navigation import Navigation, NavNode
 
 from .models import PageAnswer, QuestionAnswer
 
@@ -148,7 +181,7 @@ questionnaire_navigation = Navigation(
     viewset="questionnaire_answer",  # Scope owner, following the NavBar precedent.
     items=build_questionnaire_tree,
     hide_denied_branches=False,
-    template="crud_views/experimental/navigation/tree.html",
+    template="crud_views_experimental/navigation/tree.html",
     node_content_template="navigation_demo/node_content.html",
 )
 ```
@@ -179,7 +212,7 @@ The implemented attachment follows the existing `NavBar` owner rule, while allow
 
 ```python
 # navigation_demo/views.py -- representative integration
-from crud_views.experimental.navigation import CrudViewNavigationMixin
+from crud_views_experimental.navigation import CrudViewNavigationMixin
 from crud_views.lib.views import DetailViewPermissionRequired, UpdateViewPermissionRequired
 
 from .forms import QuestionAnswerForm
@@ -239,7 +272,7 @@ collection of CRUD action buttons in this API.
 An explicit Python call illustrates the shared resolver beneath the declarative navigation:
 
 ```python
-from crud_views.experimental.navigation import NavigationContext
+from crud_views_experimental.navigation import NavigationContext
 
 context = NavigationContext(request=request, root=questionnaire_answer, view=view)
 tree = questionnaire_navigation.resolve(context)
@@ -310,7 +343,7 @@ The metadata payload has ordinary text/numeric/boolean/list/mapping values, not 
 or JavaScript renderer decides whether to use badges, icons, progress text or another presentation.
 
 The maintainer also approved experimental template paths for both stock renderers and styling slots in the existing
-class registry (NAV-D24). Stock paths live under `crud_views/experimental/navigation/`; themes override those paths
+class registry (NAV-D24). Stock paths live under `crud_views_experimental/navigation/`; themes override those paths
 normally. Class keys visibly identify the experiment and renderer, for example `experimental-navigation-tree:link`
 and `experimental-navigation-top:link`. Registered defaults, theme registrations and project overrides retain their
 usual precedence. The finite implemented inventory and context are documented in the

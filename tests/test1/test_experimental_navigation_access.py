@@ -18,11 +18,11 @@ from django.urls import NoReverseMatch, get_script_prefix, include, path, resolv
 from django.utils.safestring import mark_safe
 from lxml import html
 
-from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode
 from crud_views.lib import link_access
 from crud_views.lib.resource import ResourceViewMixin
 from crud_views.lib.views import CardListView, DetailView, DetailViewPermissionRequired, ListView
 from crud_views.lib.viewset import ParentViewSet, ViewSet
+from crud_views_experimental.navigation import Navigation, NavigationContext, NavNode
 from crud_views_guardian.lib.views import GuardianDetailViewPermissionRequired, GuardianListViewPermissionRequired
 from crud_views_guardian.lib.viewset import GuardianViewSet
 from tests.test1.app.models import Author, Book, BookNote, Publisher, PublisherProxy
@@ -360,7 +360,7 @@ def test_state_denied_target_has_no_fallback_or_reversal(routes, monkeypatch):
 def test_safe_labels_are_plain_and_export_is_independent(routes):
     label = mark_safe("<b>Publisher</b>")
     node = NavNode(id="entry", label=label, viewset=routes.publisher, key="detail", obj=Publisher(pk=3))
-    result = Navigation(items=[node], template="crud_views/experimental/navigation/tree.html").resolve(context())
+    result = Navigation(items=[node], template="crud_views_experimental/navigation/tree.html").resolve(context())
     assert type(result.nodes[0].label) is str
     assert "&lt;b&gt;Publisher&lt;/b&gt;" in result.render()
     data = result.to_data()

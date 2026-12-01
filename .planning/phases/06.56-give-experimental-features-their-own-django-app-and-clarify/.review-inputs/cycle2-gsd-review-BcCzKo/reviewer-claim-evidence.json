@@ -1,0 +1,922 @@
+[
+  {
+    "claim": "guide_example_narrative",
+    "static_source_quotes": [
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 458,
+        "quote": "## Questionnaire answer example"
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 459,
+        "quote": ""
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 460,
+        "quote": "!!! example \"Try it live\""
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 461,
+        "quote": "    [Try the questionnaire answer navigation](https://django-crud-views-demo.onrender.com/experimental-navigation/questionnaire_answer/)."
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 462,
+        "quote": "    Alice can edit answers; Bob has read access. See the [demo accounts](../getting_started/demo.md)."
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 463,
+        "quote": ""
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 464,
+        "quote": "`examples/bootstrap5/navigation_demo/` contains separate definitions and concrete"
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 465,
+        "quote": "QuestionnaireAnswer \u2192 PageAnswer \u2192 QuestionAnswer instances, real detail/update/review routes, forms, migration"
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 466,
+        "quote": "and repeatable seed. Its provider joins definitions and prefetches all questions once. Answered questions link"
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 467,
+        "quote": "to detail, unanswered questions to update. Empty pages/owners are incomplete by application choice. Metadata"
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 468,
+        "quote": "`answered`, `total`, `completed` and root `page_count` describe selected source rows before access filtering;"
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 469,
+        "quote": "`page_count` distinguishes truly absent pages from pages whose destinations were denied without another query."
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 470,
+        "quote": ""
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 471,
+        "quote": "The questionnaire-only template places a shared root-instance header above a left tree and the ordinary"
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 472,
+        "quote": "Bootstrap content card on the right. It reuses `CrudViewNavBarMixin` for the root identity and permission-aware"
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 473,
+        "quote": "View/Edit/Review links, so the owner stays the same on page/question routes. Progress uses the already-resolved"
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 474,
+        "quote": "tree metadata. On narrow screens a Bootstrap toggle reveals the navigation; without JavaScript it stays"
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 475,
+        "quote": "expanded. Small unboxed chevrons retain 40px targets and visible keyboard focus. These layout and color rules"
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 476,
+        "quote": "belong to the example stylesheet; the shared CRUD shell and stock library renderer stay unchanged."
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 477,
+        "quote": ""
+      },
+      {
+        "path": "docs/reference/experimental_navigation.md",
+        "line": 478,
+        "quote": "The global named `main` menu uses"
+      },
+      {
+        "path": "examples/bootstrap5/project/features.py",
+        "line": 877,
+        "quote": "        url_name=\"questionnaire_answer-list\","
+      },
+      {
+        "path": "examples/bootstrap5/project/features.py",
+        "line": 878,
+        "quote": "        navigation_viewset=\"questionnaire_answer\","
+      },
+      {
+        "path": "examples/bootstrap5/project/features.py",
+        "line": 879,
+        "quote": "        navigation_key=\"list\","
+      },
+      {
+        "path": "examples/bootstrap5/project/features.py",
+        "line": 880,
+        "quote": "        icon=\"fa-solid fa-sitemap\","
+      },
+      {
+        "path": "examples/bootstrap5/project/features.py",
+        "line": 881,
+        "quote": "        docs=("
+      },
+      {
+        "path": "examples/bootstrap5/project/features.py",
+        "line": 882,
+        "quote": "            DocRef("
+      },
+      {
+        "path": "examples/bootstrap5/project/features.py",
+        "line": 883,
+        "quote": "                page=\"reference/experimental_navigation.md\","
+      },
+      {
+        "path": "examples/bootstrap5/project/features.py",
+        "line": 884,
+        "quote": "                label=\"Experimental navigation: questionnaire answer example\","
+      },
+      {
+        "path": "examples/bootstrap5/project/features.py",
+        "line": 885,
+        "quote": "                anchor=\"questionnaire-answer-example\","
+      },
+      {
+        "path": "examples/bootstrap5/project/features.py",
+        "line": 886,
+        "quote": "            ),"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 148,
+        "quote": "  @docs/reference/javascript.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 149,
+        "quote": "  @docs/reference/experimental_navigation.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 150,
+        "quote": "  @examples/bootstrap5/project/features.py"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 151,
+        "quote": "  @.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-CONTEXT.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 152,
+        "quote": "  @.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-PATTERNS.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 153,
+        "quote": "  </read_first>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 154,
+        "quote": "  <action>Implement D-03/D-02/P56-03 by moving the entire current guide to docs/experimental/navigation.md, adding a top-level Experimental index and .pages, enrolling experimental in docs/.pages and removing the Reference entry. Do not retain a forwarding old guide. Keep executable recipe markers and anchors, update imports/template/static paths and embedded enabled INSTALLED_APPS recipes, fix relative links for the new depth and explain one-wheel Django activation plus minor-release migration/patch compatibility. Retain explicit navigation execution, caller-owned result reuse, application-owned query scope, child-access limits and count-only diagnostics. Include reciprocal links from the new section/guide to the existing running demo route and stable navbar/modal references. Update all docs-test module imports, guide path/read extraction and fresh-process recipe setups to actually run new-location recipes; retain logger identifier assertions. Add a precise top-level Experimental section/reciprocal DocRef assertion. Update the three exact reference consumers (buttons, theme, JavaScript) in this same task: app-owned defaults tables including the new top section value, template/static roots, imports, relative guide links, executable asset recipes and override guidance. Update test_documented_template_class_and_dom_inventories to inspect CrudViewsExperimentalConfig and new app roots, keeping its exact equality checks. Migration/release and stability reconciliation belong to plan 06; strict site-wide build runs there."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 155,
+        "quote": ""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 156,
+        "quote": "Addresses review concerns R1/R2: migrate the current reference index and settings guide links to ../experimental/navigation.md with their existing supported anchors. Update the existing five-page backlink assertions in test_experimental_navigation_docs.py and documentation expectations in test_theme_adoption_docs.py, including its import/default ownership and Experimental guide path. Reconcile buttons/theme/settings prose and exact test phrases to distinguish core-only 142 defaults, core+workflow 160, core+experimental 160, and both installed 178; identify CrudViewsExperimentalConfig as the experimental contributor. Preserve the stable core/workflow subsets and existing theme/project precedence. Plan 02 already migrated that test module's runtime setup; run its full file here after the reference tables/prose are current. Add no new documentation redirect or compatibility alias.</action>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 157,
+        "quote": "  <acceptance_criteria>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 158,
+        "quote": "  - Generated docs navigation can reach Experimental and its guide; the old guide placement is removed."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 159,
+        "quote": "  - Current recipes use the new app/import/override locations and explicitly opt in."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 160,
+        "quote": "  - Both directions of demo/guide navigation resolve the intended route/anchor."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 161,
+        "quote": "  - R1/R2: Every current reference backlink resolves to the new guide and exact defaults prose/tests state which optional apps are enabled."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 162,
+        "quote": "  </acceptance_criteria>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 7,
+        "quote": "files_modified:"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 8,
+        "quote": "  - README.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 9,
+        "quote": "  - CHANGELOG.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 10,
+        "quote": "  - docs/migrating-1.0.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 11,
+        "quote": "  - superpowers/notes/2026-11-30-questionnaire-navigation-api-draft.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 12,
+        "quote": "  - tests/test1/test_experimental_navigation_docs.py"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 13,
+        "quote": "  - examples/bootstrap5/locale/de/LC_MESSAGES/django.po"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 14,
+        "quote": "  - examples/bootstrap5/locale/de/LC_MESSAGES/django.mo"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 15,
+        "quote": "  - examples/bootstrap5/test_i18n.py"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 16,
+        "quote": "  - tests/test1/test_experimental_navigation_inventory.py"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 17,
+        "quote": "  - docs/development/stability.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 18,
+        "quote": "  - scripts/check_navigation_dist.py"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 19,
+        "quote": "  - scripts/check_dist.py"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 20,
+        "quote": "  - CLAUDE.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 21,
+        "quote": "  - mkdocs.yml"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 22,
+        "quote": "autonomous: true"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 108,
+        "quote": "  @docs/reference/theme.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 109,
+        "quote": "  @docs/reference/javascript.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 110,
+        "quote": "  @.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-CONTEXT.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 111,
+        "quote": "  @.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-PATTERNS.md"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 112,
+        "quote": "  </read_first>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 113,
+        "quote": "  <action>Implement D-01/D-02/D-03/P56-03 in current adoption and release guidance: same existing wheel, no extra dependencies, explicit INSTALLED_APPS activation, one supported crud_views_experimental.navigation import and new app-owned template/static override paths. Pair the new Breaking changelog entry with a concrete before/after migration section; explain restarting Django processes and refreshing collected static assets. Keep the existing logger identifier explicitly distinguished from the moved Python import namespace. Retain the policy that minor releases may change experimental APIs with migration notes and patch releases preserve compatibility; do not bump versions or claim downstream deployed configurations were inspected. Synchronize the maintained questionnaire usage draft with four owner sections, real saved Preview, context Edit, instance Help and current paths. Update the recipe/doc tests to assert activation plus migration/Breaking pairing and reciprocal current documentation links. Historical planning/evidence archives and old strings in explicit before/after migration examples remain historical data, not supported alias paths."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 114,
+        "quote": ""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 115,
+        "quote": "Addresses review concern R7: amend the existing Unreleased #423 Added entry as well as adding this phase's Breaking entry. Replace its old supported import and removed guide link with the new import and Experimental guide; Unreleased adoption text is current guidance, so the historical-text allowance above does not apply to it. Preserve released history and explicit before/after migration examples. Extend existing documentation assertions to inspect that current Unreleased section and reject contradictory supported-path instructions."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 116,
+        "quote": ""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 117,
+        "quote": "Addresses review concern R8: update CLAUDE.md's package overview to six bundled apps and describe explicit crud_views_experimental activation; AGENTS.md is its symlink, so edit the target only once. Update mkdocs.yml's navigation-owner comment to include docs/experimental/.pages. The allowlist's package-count comment is already reconciled in 01.1. Keep these changes limited to factual maintained inventories.</action>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 118,
+        "quote": "  <acceptance_criteria>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 119,
+        "quote": "  - A consumer can identify every required app/import/override change from the migration guide."
+      }
+    ]
+  },
+  {
+    "claim": "migration_boundary_coverage",
+    "static_source_quotes": [
+      {
+        "path": "tests/test1/test_experimental_navigation_identity.py",
+        "line": 300,
+        "quote": "        NavNode(id=\"descendant\", label=\"Descendant\", url=url + \"child/\"),"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_identity.py",
+        "line": 301,
+        "quote": "        node_for(world.book, world.book_obj, (world.publisher,)),"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_identity.py",
+        "line": 302,
+        "quote": "        node_for(world.owner, id=\"section\"),"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_identity.py",
+        "line": 303,
+        "quote": "    ]"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_identity.py",
+        "line": 304,
+        "quote": "    forbidden = Mock(side_effect=AssertionError(\"Resolved current path without resolver metadata\"))"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_identity.py",
+        "line": 305,
+        "quote": "    monkeypatch.setattr(\"crud_views.experimental.navigation._routes.resolve\", forbidden)"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_identity.py",
+        "line": 306,
+        "quote": "    with CaptureQueriesContext(connection) as queries:"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_identity.py",
+        "line": 307,
+        "quote": "        tree = resolved(nodes, ctx)"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_identity.py",
+        "line": 308,
+        "quote": "    assert [flags(node) for node in tree] == ["
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_identity.py",
+        "line": 309,
+        "quote": "        (False, False, False),"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 272,
+        "quote": "    rendered = render_tag(resolve(deep_items(), template=TREE))"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 273,
+        "quote": "    assert assets.render(Context({})) == before"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 274,
+        "quote": "    assert \"experimental/navigation\" not in before"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 275,
+        "quote": "    assert not document(rendered).xpath(\".//script | .//style | .//link\")"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 276,
+        "quote": "    for name in (\"tree.js\", \"navigation.css\"):"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 277,
+        "quote": "        assert finders.find(f\"crud_views/experimental/navigation/{name}\")"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 278,
+        "quote": ""
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 279,
+        "quote": ""
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 280,
+        "quote": "def test_tree_initial_root_and_current_path_markers():"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 281,
+        "quote": "    result = resolve(deep_items(), template=TREE)"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 488,
+        "quote": "        bc.reset_button_classes_cache()"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 489,
+        "quote": ""
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 490,
+        "quote": "    def test_exact_finite_installed_app_defaults(self):"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 491,
+        "quote": "        defaults = getattr(CrudViewsConfig, \"crud_views_button_class_defaults\", {})"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 492,
+        "quote": "        assert set(defaults) == set(CLASS_KEYS)"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 493,
+        "quote": "        assert len(CLASS_KEYS) == 18"
+      },
+      {
+        "path": "tests/test1/test_experimental_navigation_rendering.py",
+        "line": 494,
+        "quote": "        assert not any(key.startswith(\"experimental-navigation-\") for key in bc.DEFAULT_BUTTON_CLASSES)"
+      },
+      {
+        "path": "examples/bootstrap5/project/tests.py",
+        "line": 847,
+        "quote": "        self.assertEqual(shell.xpath('.//a[normalize-space(.)=\"Log In\"]/@href'), [reverse(\"login\")])"
+      },
+      {
+        "path": "examples/bootstrap5/project/tests.py",
+        "line": 848,
+        "quote": "        self.assertTrue(shell.xpath('.//form[@action=$url][@method=\"post\"]', url=reverse(\"set_language\")))"
+      },
+      {
+        "path": "examples/bootstrap5/project/tests.py",
+        "line": 849,
+        "quote": "        self.assertFalse(shell.xpath(\".//form[@action=$url]\", url=reverse(\"logout\")))"
+      },
+      {
+        "path": "examples/bootstrap5/project/tests.py",
+        "line": 850,
+        "quote": "        self.assertEqual("
+      },
+      {
+        "path": "examples/bootstrap5/project/tests.py",
+        "line": 851,
+        "quote": "            document.xpath('//link[@href=\"/static/crud_views/experimental/navigation/navigation.css\"]/@href'),"
+      },
+      {
+        "path": "examples/bootstrap5/project/tests.py",
+        "line": 852,
+        "quote": "            [\"/static/crud_views/experimental/navigation/navigation.css\"],"
+      },
+      {
+        "path": "examples/bootstrap5/project/tests.py",
+        "line": 853,
+        "quote": "        )"
+      },
+      {
+        "path": "examples/bootstrap5/project/tests.py",
+        "line": 854,
+        "quote": "        self.assertFalse(document.xpath('//script[contains(@src,\"experimental/navigation/tree.js\")]'))"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 530,
+        "quote": "        assert reverse(\"question_answer-update\", kwargs=kwargs) not in json.dumps(payload)"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 531,
+        "quote": "    for template in (\"tree\", \"navbar\"):"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 532,
+        "quote": "        if template == \"navbar\":"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 533,
+        "quote": "            with pytest.warns(RuntimeWarning, match=\"exceeds one dropdown level\"):"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 534,
+        "quote": "                result.render(template=f\"crud_views/experimental/navigation/{template}.html\")"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 535,
+        "quote": "        else:"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 536,
+        "quote": "            result.render(template=f\"crud_views/experimental/navigation/{template}.html\")"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 537,
+        "quote": "        assert result.to_data() == payload"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 679,
+        "quote": "        assert main_provider.call_count == tree_provider.call_count == 1"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 680,
+        "quote": "        unused.assert_not_called()"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 681,
+        "quote": "        assert payload[0][\"id\"] == f\"questionnaire-answer:{data.root.pk}\""
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 682,
+        "quote": "        assert document.xpath('//link[@href=\"/static/crud_views/experimental/navigation/navigation.css\"]/@href') == ["
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 683,
+        "quote": "            \"/static/crud_views/experimental/navigation/navigation.css\""
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 684,
+        "quote": "        ]"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 685,
+        "quote": "        assert len(document.xpath('//script[@src=\"/static/crud_views/experimental/navigation/tree.js\"]')) == 1"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 686,
+        "quote": "        assert len(document.xpath('//script[@src=\"/static/navigation_demo/export.js\"]')) == 1"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 687,
+        "quote": "        view = response.context[\"view\"]"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 890,
+        "quote": "                targets.question.get_router_name(\"detail\" if answer.is_answered else \"update\"),"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 891,
+        "quote": "                kwargs={\"questionnaire_answer_pk\": data.root.pk, \"page_answer_pk\": data.first.pk, \"pk\": answer.pk},"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 892,
+        "quote": "            )"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 893,
+        "quote": "        assert result.template == \"crud_views/experimental/navigation/tree.html\""
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 894,
+        "quote": "        assert result.node_content_template == \"navigation_demo/node_content.html\""
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 895,
+        "quote": "        assert navigation.questionnaire_navigation.viewset == \"questionnaire_answer\""
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 896,
+        "quote": ""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 126,
+        "quote": "  <action>Update the explicitly listed existing test imports, monkeypatch targets, template locations and embedded subprocess source strings to the new app, per D-02/P56-03. Enable the app in core integration conftest and in subprocess cases that exercise enabled integration; preserve declaration-only pre-settings cases and the explicit omission tests from 01.2. Replace path-pinned AppConfig/class-default ownership in test_button_classes and the experimental native-attribute allowlist in test_alerts with the precise new owner/path, preserving their mutation tests and separate stable inventories. Enroll the new German catalogue in test_i18n; navigation message and source-occurrence checks now read the app catalogue, and still validate all shipped catalogues. Update example import assertions only; four-section assertions belong to plan 03. Preserve numerical query assertions, disabled-provider/collector tests, supplied-ancestor and Guardian access semantics, theme/project override order and deep top projection. This is a finite reference migration, not a rewrite or a broad test exclusion. Inventory/docs tests are owned by plans 04/06 and are not disabled to make this task green. Update example tests' imports before invoking their focused checks."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 127,
+        "quote": ""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 128,
+        "quote": "Addresses review concern R1: migrate project/test_navigation_logging.py imports while retaining the logger identifier. In test_button_classes_templates.py, replace the exact old AppConfig/path mask with CrudViewsExperimentalConfig at crud_views_experimental/apps.py, retarget all bounded mask fixtures, and use that app's mapping in the shipped-default union; preserve the all-app source scan. In test_theme_adoption_docs.py, update the module and subprocess imports and extend test_workflow_optional_registration_recipe across workflow omitted/enabled and experimental omitted/enabled: effective counts are core 142, core+workflow 160, core+experimental 160, both 178; experimental keys resolve only when enabled. Runtime cases are verified here; the file's documentation expectations and full-file check are assigned to 04.2 together with the docs they read, preventing an intermediate check against unrevised text."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 129,
+        "quote": ""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 130,
+        "quote": "Addresses review concern R13: extend the real native-attribute scan in test_alerts.py to both src/crud_views/templates and src/crud_views_experimental/templates. Preserve one precise relocated navbar allowance rather than permitting an entire directory or retaining a second old allowance. Add a mutation test exercising a copy of the actual shipped experimental template root: native data attributes in tree/children/other paths must fail, while only the exact navbar dropdown is allowed. Existing core scan coverage and unknown-path failures remain enforced.</action>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 131,
+        "quote": "  <acceptance_criteria>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 132,
+        "quote": "  - Pre-settings declarations remain inert and direct/dotted/unused registry cases still exercise actual implementations."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 133,
+        "quote": "  - Stable class/native-attribute guards reject real mutations after the owner move."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 134,
+        "quote": "  - No permission, cost, preservation or translation assertion is weakened to accommodate relocation."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 135,
+        "quote": "  - R1/R13: All three omitted consumers have explicit ownership and focused checks; actual new-app templates remain scanned and forbidden-path mutations fail."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 136,
+        "quote": "  </acceptance_criteria>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 137,
+        "quote": "  <verify>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 138,
+        "quote": "    <automated>PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation.py::test_registered_destination_tracer -q</automated>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 139,
+        "quote": "    <fails_when>non-zero exit or zero collected/passed tests</fails_when>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 140,
+        "quote": "    <automated>PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_registry.py tests/test1/test_button_classes.py tests/test1/test_button_classes_templates.py tests/test1/test_alerts.py tests/test1/test_i18n.py -n 6 -q</automated>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 141,
+        "quote": "    <fails_when>non-zero exit, zero collected/passed tests or weakened/missing mutation cases</fails_when>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 142,
+        "quote": "    <automated>bash -eu -c 'cd examples/bootstrap5"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 143,
+        "quote": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py -k \"owner or actions or request_gate or update\" -n 6 -q'</automated>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 144,
+        "quote": "    <fails_when>non-zero exit or zero collected/passed tests</fails_when>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 145,
+        "quote": "    <automated>PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_theme_adoption_docs.py -k workflow_optional_registration_recipe -n 6 -q</automated>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 146,
+        "quote": "    <fails_when>non-zero exit, zero collected/passed tests, wrong default count or an experimental key resolving with the app omitted</fails_when>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 147,
+        "quote": "    <automated>bash -eu -c 'cd examples/bootstrap5"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 148,
+        "quote": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest project/test_navigation_logging.py -n 6 -q'</automated>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 149,
+        "quote": "    <fails_when>non-zero exit or zero collected/passed tests</fails_when>"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 273,
+        "quote": "    assert \"/static/crud_views/experimental/navigation/navigation.css\" in styles"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 274,
+        "quote": "    assert \"/static/navigation_demo/navigation.css\" in styles"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 275,
+        "quote": "    scripts = document.xpath(\"//script[@src]/@src\")"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 276,
+        "quote": "    assert scripts.index(\"/static/crud_views/js/viewset.js\") < scripts.index("
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 277,
+        "quote": "        \"/static/crud_views/experimental/navigation/tree.js\""
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 278,
+        "quote": "    )"
+      },
+      {
+        "path": "examples/bootstrap5/navigation_demo/tests.py",
+        "line": 279,
+        "quote": "    assert document.xpath('//script[@src=\"/static/crud_views/experimental/navigation/tree.js\"][@defer]')"
+      }
+    ]
+  },
+  {
+    "claim": "move_boundary_startup",
+    "static_source_quotes": [
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 211,
+        "quote": "  <behavior>Fresh independent omitted/enabled Django processes use installed module/template/static origins. Omission renders a stable core response and has no experimental check/default registration; enablement registers the existing check, rejects a bad declaration and renders/exports a real Navigation. An omitted or stale package member, source import, old affected path, bad declaration accepted, or failed child process makes the acceptance script exit nonzero.</behavior>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 212,
+        "quote": "  <action>Implement D-01, D-02 and P56-03 as the bounded direct relocation listed below. Move all seven operational/declaration modules, four templates, two static assets and the tag module to their exact destination paths; remove old origins and the old experimental initializer. Create an inert new app initializer and CrudViewsExperimentalConfig. Transfer the entire finite crud_views_button_class_defaults mapping and check_navigations registration from CrudViewsConfig.ready; leave core's ordinary checks import. Keep stable settings/registry/authorization machinery and the diagnostic logger string unchanged. Update Navigation defaults, _TOP_TEMPLATE and recursive template includes together; keep the descriptive template-library load name, JS APIs, DOM markers, check IDs and raw call-time settings. Update the ownership comment in core settings without adding fields. Add the new app to Hatch packages and coverage sources; update both independent archive manifests to require relocated members and reject old moved members. No new dependency or experimental extra."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 213,
+        "quote": ""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 214,
+        "quote": "Create scripts/check_experimental_install.py before the move and demonstrate its assertions fail on the old tree. It is the runnable tracer and owns a TemporaryDirectory for every invocation: call uv build --offline --out-dir on an empty unique directory, require exactly one newly built wheel and sdist, and run both existing archive inspectors on that directory. Use the already populated executing nox environment for dependencies; install only this project wheel with uv pip install --no-deps --no-index --target into an owned site-packages directory. Launch child interpreters with -I -S, cwd outside the checkout, PYTHONPATH removed, adding only that installation and the donor environment's dependency site-packages explicitly; preserve stdlib paths but never process editable .pth files. Assert each package module, loaded template origin and static finder path is inside the fresh installation, and assert checkout/src paths and editable loaders are absent. Run omitted and enabled Django setups in distinct children before importing experiment APIs. Omitted setup renders a real HTTP response using the installed stable crud_views/modal/shell.html through Django's template response machinery, checks no experiment import/registration/default keys, and still confirms installed files exist on disk. Enabled setup loads the relocated tag, every template/static asset, tests a representative invalid configured navigation produces its expected existing check ID, then renders and exports one ordinary destination via Navigation with real Django template discovery. Prove old affected imports, template and asset lookups fail. Keep explicit success markers CORE_OMITTED_OK and EXPERIMENTAL_ENABLED_OK; fail on missing markers/origin mismatch/subprocess failure. No developer database or installed environment is mutated."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 215,
+        "quote": ""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 216,
+        "quote": "In the same tracer transaction, explicitly enable the new app in the actual example project and update the listed example settings/global menu/navigation/view/shell consumers to their new imports and asset/template locations. This is required to keep example startup coherent immediately after removal of old imports. Preserve the logger name and the exact existing layout/result lifecycle. The later consumer plan migrates test and provenance references only."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 217,
+        "quote": ""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 218,
+        "quote": "Addresses review concern R12: read the tracked relocation sources before this task; inspect src/crud_views_experimental/navigation/__init__.py only after creating the destination. Update the distribution allowlist's five-package comment to six bundled apps as part of the existing manifest change (R8).</action>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 219,
+        "quote": "  <acceptance_criteria>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 220,
+        "quote": "  - All explicit move pairs are complete with no forwarding files; core ready no longer owns experimental registration/defaults."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 221,
+        "quote": "  - The installed tracer passes only using the new wheel's package/template/static files and separate app-omitted/app-enabled processes."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 222,
+        "quote": "  - Existing resolver, identity, diagnostics, permission engine and explicit result reuse are preserved."
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 223,
+        "quote": "  </acceptance_criteria>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 224,
+        "quote": "  <verify>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 225,
+        "quote": "    <automated>.nox/tests-3-12-django-6-0/bin/python scripts/check_experimental_install.py</automated>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 226,
+        "quote": "    <fails_when>non-zero exit, either success marker absent, stale/zero/multiple wheel selection, or any loaded module/template/static origin outside the fresh installed site-packages</fails_when>"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 227,
+        "quote": "  </verify>"
+      }
+    ]
+  }
+]

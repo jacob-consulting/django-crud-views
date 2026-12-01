@@ -10,11 +10,14 @@ from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
+from urllib.parse import urlsplit
 
 import pytest
 from django.contrib.auth import get_user_model
 from django.contrib.contenttypes.models import ContentType
+from django.core.exceptions import PermissionDenied
 from django.db import connection
+from django.template.loader import render_to_string
 from django.test import override_settings
 from django.test.utils import CaptureQueriesContext
 from django.urls import clear_url_caches, resolve, reverse
@@ -22,11 +25,12 @@ from django.utils.safestring import mark_safe
 from lxml import html
 from project.seeding import grant_model_perms
 
-from crud_views.experimental.navigation import NavigationContext
+from crud_views.lib import button_classes as bc
 from crud_views.lib import check as check_module
 from crud_views.lib import link_access
 from crud_views.lib.views import DetailViewPermissionRequired, UpdateViewPermissionRequired
 from crud_views.lib.viewset import _REGISTRY, _REGISTRY_LOCK, ParentViewSet, ViewSet
+from crud_views_experimental.navigation import NavigationContext
 
 pytestmark = pytest.mark.django_db
 
@@ -80,6 +84,302 @@ def cancel_href(response):
     return links[0]
 
 
+@pytest.mark.parametrize("modal", [False, True])
+@pytest.mark.parametrize("readonly", [False, True])
+def test_help_instances(client, modal, readonly):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",) if readonly else ("view", "change")))
+    assert views.cv_page_answer.is_view_registered("help"), "Each page needs a registered Help sibling"
+    assert views.cv_question_answer.is_view_registered("help"), "Each question needs a registered Help sibling"
+    targets = [page_target(views, data, "page"), page_target(views, data, "question")]
+    viewset, _, kwargs = targets[-1]
+    targets.append((viewset, data.questions[1], {**kwargs, "pk": data.questions[1].pk}))
+    bodies = []
+    urls = []
+    for viewset, obj, kwargs in targets:
+        url = reverse(viewset.get_router_name("help"), kwargs=kwargs)
+        urls.append(url)
+        match = resolve(url)
+        assert match.func.view_class is viewset.get_view_class("help")
+        assert match.kwargs == {key: str(value) for key, value in kwargs.items()}
+        response = client.get(url, headers={"X-CV-Modal": "true"} if modal else {})
+        assert response.status_code == 200
+        assert response["Content-Type"] == "text/html; charset=utf-8"
+        assert "x-cv-modal" in response.get("Vary", "").lower()
+        assert response.context["object"] == obj
+        assert not response.context_data.get("object_detail_groups")
+        document = html.fromstring(response.content)
+        heading = f"Help for {obj.page.title if viewset is views.cv_page_answer else obj.question.label}"
+        headings = document.xpath("//*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5]")
+        assert heading in [node.text_content().strip() for node in headings]
+        (faq,) = document.xpath('//*[@class="navigation-demo-help"]')
+        bodies.append(faq.text_content().strip())
+        assert "Can I finish this later?" in bodies[-1]
+        assert faq.xpath("./p")[0].text_content() == (
+            "Your saved answers remain available in Preview. If you are currently editing an answer, "
+            "close Help and save before leaving."
+        )
+        assert not faq.xpath(".//form | .//input | .//textarea")
+        if modal:
+            assert document.xpath('//*[contains(@class,"modal-title")]')[0].text_content().strip() == heading
+            assert not document.xpath('//header[@class="navigation-demo-owner"]')
+        else:
+            assert_owner_context(response, data)
+            tree_element(response)
+            (owner,) = document.xpath('//header[@class="navigation-demo-owner"]')
+            assert owner.xpath(".//nav//a/@href") == [
+                reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk})
+                for key in ("detail", "preview", "workflow", "history")
+            ]
+            assert not owner.xpath(".//nav//a[@aria-current]")
+    assert len(set(urls)) == 3
+    assert len(set(bodies)) == 1
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("key", ["detail", "update", "review"])
+def test_help_presentation(client, caplog, kind, key):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    viewset, _, kwargs = page_target(views, data, kind)
+    assert viewset.is_view_registered("help"), "The current object needs an explicit Help action"
+    help_url = reverse(viewset.get_router_name("help"), kwargs=kwargs)
+    with override_settings(CRUD_VIEWS_STRICT=True):
+        response = client.get(reverse(viewset.get_router_name(key), kwargs=kwargs))
+    assert response.status_code == 200
+    document = html.fromstring(response.content)
+    actions = document.xpath('//div[contains(@class,"card-header")]//a')
+    (help_link,) = [link for link in actions if urlsplit(link.get("href")).path == help_url]
+    assert help_link.text_content().strip() == "Help"
+    assert help_link.get("aria-label", "Help") == "Help"
+    assert help_link.get("data-cv-modal") is not None
+    assert not help_link.xpath(".//i | .//svg")
+    assert not [record for record in caplog.records if record.levelno >= 30 and "icon" in record.message.lower()]
+    detail_url = reverse(viewset.get_router_name("detail"), kwargs=kwargs)
+    (detail_link,) = [link for link in actions if urlsplit(link.get("href")).path == detail_url]
+    assert detail_link.xpath(".//i | .//svg"), "Existing context actions keep the icon-only example floor"
+    assert not detail_link.get("data-cv-modal")
+    assert viewset.get_view_class("update").cv_modal is False
+    if key == "update":
+        assert document.xpath("//form[@method='post']")
+        response = client.get(reverse(viewset.get_router_name(key), kwargs=kwargs), headers={"X-CV-Modal": "true"})
+        assert response.status_code == 200
+        assert html.fromstring(response.content).xpath("//form[@method='post']")
+        assert_owner_context(response, data)
+
+
+@pytest.mark.parametrize("modal", [False, True])
+@pytest.mark.parametrize(
+    "kind, denied",
+    [(kind, denied) for kind in ("page", "question") for denied in ("target", "owner")] + [("question", "page")],
+)
+def test_help_permissions_each_model_grant(client, kind, denied, modal):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    models.QuestionAnswer.objects.filter(pk=data.questions[0].pk).update(answer="Private saved answer")
+    viewset, _, kwargs = page_target(views, data, kind)
+    target_model = models.PageAnswer if kind == "page" else models.QuestionAnswer
+    denied_model = {"target": target_model, "owner": models.QuestionnaireAnswer, "page": models.PageAnswer}[denied]
+    actor = get_user_model().objects.create_user(username="help-partial-grants")
+    for model in (models.QuestionnaireAnswer, models.PageAnswer, models.QuestionAnswer):
+        if model is not denied_model:
+            grant_model_perms(actor, model, actions=("view",))
+    client.force_login(actor)
+    response = client.get(
+        reverse(viewset.get_router_name("help"), kwargs=kwargs), headers={"X-CV-Modal": "true"} if modal else {}
+    )
+    assert response.status_code == 403
+    assert_help_undisclosed(response, data)
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("modal", [False, True])
+@pytest.mark.parametrize("actor_kind, status", [("anonymous", 302), ("inactive", 302), ("no-grants", 403)])
+def test_help_permissions_actor_admission(client, kind, modal, actor_kind, status):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    models.QuestionAnswer.objects.filter(pk=data.questions[0].pk).update(answer="Private saved answer")
+    if actor_kind != "anonymous":
+        actor = (
+            actor_for(models) if actor_kind == "inactive" else get_user_model().objects.create_user(username="denied")
+        )
+        if actor_kind == "inactive":
+            actor.is_active = False
+            actor.save(update_fields=["is_active"])
+        client.force_login(actor)
+    viewset, _, kwargs = page_target(views, data, kind)
+    response = client.get(
+        reverse(viewset.get_router_name("help"), kwargs=kwargs), headers={"X-CV-Modal": "true"} if modal else {}
+    )
+    assert response.status_code == status
+    if status == 302:
+        assert response["Location"].startswith("/login/")
+    assert_help_undisclosed(response, data)
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("modal", [False, True])
+def test_help_permissions_authenticated_inactive_actor(rf, monkeypatch, kind, modal):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    actor = actor_for(models)
+    actor.is_active = False
+    # ModelBackend rejects inactive sessions; exercise the guard with an authenticated inactive actor too.
+    viewset, _, kwargs = page_target(views, data, kind)
+    target = viewset.get_view_class("help")
+    render = Mock(side_effect=AssertionError("Inactive actors must not reach instance rendering"))
+    monkeypatch.setattr(target, "get_context_data", render)
+    request = rf.get(
+        reverse(viewset.get_router_name("help"), kwargs=kwargs), headers={"X-CV-Modal": "true"} if modal else {}
+    )
+    request.user = actor
+    with pytest.raises(PermissionDenied):
+        target.as_view()(request, **kwargs)
+    render.assert_not_called()
+
+
+def assert_help_undisclosed(response, data):
+    body = response.content.decode()
+    for protected in (
+        data.root.title,
+        data.first.page.title,
+        data.questions[0].question.label,
+        "Help for",
+        "Can I finish this later?",
+        "Private saved answer",
+    ):
+        assert protected not in body
+
+
+@pytest.mark.parametrize("modal", [False, True])
+@pytest.mark.parametrize(
+    "kind, coordinate",
+    [(kind, coordinate) for kind in ("page", "question") for coordinate in ("target", "owner", "wrong-owner")]
+    + [("question", coordinate) for coordinate in ("page", "wrong-page", "other-owner-page")],
+)
+def test_help_permissions_nested_coordinates(client, kind, coordinate, modal):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    data.questions[0].answer = "Private saved answer"
+    data.questions[0].save(update_fields=["answer"])
+    client.force_login(actor_for(models, actions=("view",)))
+    viewset, _, kwargs = page_target(views, data, kind)
+    if coordinate == "target":
+        kwargs["pk"] = 999999
+    elif coordinate == "owner":
+        kwargs["questionnaire_answer_pk"] = 999999
+    elif coordinate == "wrong-owner":
+        kwargs["questionnaire_answer_pk"] = data.other.pk
+    elif coordinate == "page":
+        kwargs["page_answer_pk"] = 999999
+    elif coordinate == "wrong-page":
+        kwargs["page_answer_pk"] = data.later.pk
+    else:
+        kwargs["page_answer_pk"] = models.PageAnswer.objects.get(questionnaire_answer=data.other).pk
+    response = client.get(
+        reverse(viewset.get_router_name("help"), kwargs=kwargs), headers={"X-CV-Modal": "true"} if modal else {}
+    )
+    assert response.status_code == 404
+    assert_help_undisclosed(response, data)
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("modal", [False, True])
+def test_help_permissions_local_view_gate(client, monkeypatch, kind, modal):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    models.QuestionAnswer.objects.filter(pk=data.questions[0].pk).update(answer="Private saved answer")
+    client.force_login(actor_for(models))
+    viewset, _, kwargs = page_target(views, data, kind)
+    target = viewset.get_view_class("help")
+    monkeypatch.setattr(target, "has_permission", lambda self: False)
+    render = Mock(side_effect=AssertionError("Denied Help must not render protected instance content"))
+    monkeypatch.setattr(target, "get_context_data", render)
+    response = client.get(
+        reverse(viewset.get_router_name("help"), kwargs=kwargs), headers={"X-CV-Modal": "true"} if modal else {}
+    )
+    assert response.status_code == 403
+    render.assert_not_called()
+    assert_help_undisclosed(response, data)
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("modal", [False, True])
+def test_help_permissions_readonly_and_no_writes(client, kind, modal):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    data.questions[0].answer = "Private saved answer"
+    data.questions[0].save(update_fields=["answer"])
+    client.force_login(actor_for(models, actions=("view",)))
+    viewset, _, kwargs = page_target(views, data, kind)
+    help_url = reverse(viewset.get_router_name("help"), kwargs=kwargs)
+    update_url = reverse(viewset.get_router_name("update"), kwargs=kwargs)
+    snapshot = {model: list(model.objects.order_by("pk").values()) for model in all_demo_models(models)}
+    headers = {"X-CV-Modal": "true"} if modal else {}
+    assert client.get(help_url, headers=headers).status_code == 200
+    response = client.get(reverse(viewset.get_router_name("detail"), kwargs=kwargs))
+    assert response.status_code == 200
+    actions = html.fromstring(response.content).xpath('//div[contains(@class,"card-header")]//a')
+    (help_link,) = [link for link in actions if urlsplit(link.get("href")).path == help_url]
+    assert help_link.text_content().strip() == "Help"
+    assert update_url not in [urlsplit(link.get("href")).path for link in actions]
+    assert client.get(update_url).status_code == 403
+    payload = {"answer": "Forbidden change", "is_answered": "on", "title": "Forbidden title"}
+    assert client.post(help_url, payload, headers=headers).status_code == 405
+    assert client.post(update_url, payload).status_code == 403
+    assert snapshot == {model: list(model.objects.order_by("pk").values()) for model in all_demo_models(models)}
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("modal", [False, True])
+def test_help_render_hostile_instance_headings(client, kind, modal):
+    from django.utils.html import escape
+
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    viewset, obj, kwargs = page_target(views, data, kind)
+    hostile = '<img src=x onerror="alert(1)"> & <script>private()</script>'
+    if kind == "page":
+        obj.page.title = hostile
+        obj.page.save(update_fields=["title"])
+        other = data.later
+        other_label = other.page.title
+    else:
+        obj.question.label = hostile
+        obj.question.save(update_fields=["label"])
+        other = data.questions[1]
+        other_label = other.question.label
+    client.force_login(actor_for(models, actions=("view",)))
+    bodies = []
+    for current, label in ((obj, hostile), (other, other_label)):
+        response = client.get(
+            reverse(viewset.get_router_name("help"), kwargs={**kwargs, "pk": current.pk}),
+            headers={"X-CV-Modal": "true"} if modal else {},
+        )
+        assert response.status_code == 200
+        document = html.fromstring(response.content)
+        selector = '//*[contains(@class,"modal-title")]' if modal else '//div[contains(@class,"card-header")]//h1'
+        (heading,) = document.xpath(selector)
+        assert heading.text_content().strip() == f"Help for {label}"
+        assert not heading.xpath(".//img | .//script")
+        if current == obj:
+            assert str(escape(hostile)) in response.content.decode()
+            assert hostile not in response.content.decode()
+        bodies.append(document.xpath('//*[@class="navigation-demo-help"]')[0].text_content())
+    assert bodies[0] == bodies[1]
+
+
 @pytest.mark.parametrize("kind", ["owner", "page", "question"])
 @pytest.mark.parametrize("key", ["detail", "update", "review"])
 def test_actions_exact_routes_and_owner_context(client, kind, key):
@@ -105,8 +405,22 @@ def test_actions_exact_routes_and_owner_context(client, kind, key):
     assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
     assert header.xpath(".//nav//a/@href") == [
         reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
-        for action in ("detail", "update", "review")
+        for action in ("detail", "preview", "workflow", "history")
     ]
+    assert [link.text_content().strip() for link in header.xpath(".//nav//a")] == [
+        "Detail",
+        "Preview",
+        "Workflow",
+        "History",
+    ]
+    assert not header.xpath(".//nav//a//i | .//nav//a//svg")
+    assert header.xpath('.//nav//a[@aria-current="true"]/@href') == (
+        [urls["detail"]] if kind == "owner" and key == "detail" else []
+    )
+    if key == "detail":
+        assert urls["update"] in [
+            urlsplit(url).path for url in document.xpath('//div[contains(@class,"card-header")]//a/@href')
+        ]
     result = view.cv_resolve_navigation("questionnaire")
     selected = [node for node in walk_nodes(result.nodes) if node.active]
     assert [node.id for node in selected] == [f"{viewset.name.replace('_', '-')}:{obj.pk}"]
@@ -270,13 +584,13 @@ def test_render_tree_placement_controls_and_bare_update_link(client):
     assert "3 of 4 answered" in tree.text_content()
     assert "Completed" in tree.text_content() and "In progress" in tree.text_content()
     styles = document.xpath('//link[@rel="stylesheet"]/@href')
-    assert "/static/crud_views/experimental/navigation/navigation.css" in styles
+    assert "/static/crud_views_experimental/navigation/navigation.css" in styles
     assert "/static/navigation_demo/navigation.css" in styles
     scripts = document.xpath("//script[@src]/@src")
     assert scripts.index("/static/crud_views/js/viewset.js") < scripts.index(
-        "/static/crud_views/experimental/navigation/tree.js"
+        "/static/crud_views_experimental/navigation/tree.js"
     )
-    assert document.xpath('//script[@src="/static/crud_views/experimental/navigation/tree.js"][@defer]')
+    assert document.xpath('//script[@src="/static/crud_views_experimental/navigation/tree.js"][@defer]')
     _, question, kwargs = page_target(views, data, "question")
     link = tree.xpath(f'.//li[@data-cv-experimental-node="question-answer:{question.pk}"]/a/@href')
     assert link == [reverse("question_answer-update", kwargs=kwargs)]
@@ -300,8 +614,351 @@ def test_shared_owner_header_omits_denied_edit_on_descendant(client):
     (header,) = html.fromstring(response.content).xpath('//header[@class="navigation-demo-owner"]')
     assert data.root.title in header.text_content()
     assert header.xpath(".//nav//a/@href") == [
-        reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk}) for key in ("detail", "review")
+        reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk})
+        for key in ("detail", "preview", "workflow", "history")
     ]
+    assert not html.fromstring(response.content).xpath(
+        '//div[contains(@class,"card-header")]//a[contains(@href,"/update/")]'
+    )
+
+
+@pytest.mark.parametrize(
+    "key, paragraph",
+    [
+        ("preview", "Read saved answers together, including unanswered questions."),
+        ("workflow", "Explore an illustrative questionnaire workflow."),
+        ("history", "Read sample changes illustrating a questionnaire history."),
+    ],
+)
+@pytest.mark.parametrize("readonly", [False, True])
+def test_owner_sections_preserve_header_and_context_actions(client, key, paragraph, readonly):
+    views = page_views()
+    assert views.cv_questionnaire_answer.is_view_registered(key), f"Owner {key} section must be registered"
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",) if readonly else ("view", "change")))
+    url = reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk})
+    response = client.get(url)
+    assert response.status_code == 200
+    assert_owner_context(response, data)
+    document = html.fromstring(response.content)
+    (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+    assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+    assert [link.text_content().strip() for link in header.xpath(".//nav//a")] == [
+        "Detail",
+        "Preview",
+        "Workflow",
+        "History",
+    ]
+    assert header.xpath('.//nav//a[@aria-current="true"]/@href') == [url]
+    assert not header.xpath(".//nav//a//i | .//nav//a//svg")
+    (card_header,) = document.cssselect(".navigation-demo-content > .card-header")
+    assert paragraph in card_header.text_content()
+    assert response.context["view"].cv_paragraph == paragraph
+    (content,) = document.xpath('//div[contains(@class,"card-body")]')
+    assert content.xpath("./h2/text()") == [key.title()]
+    assert not content.xpath(".//form | .//input | .//button")
+    actions = [urlsplit(url).path for url in document.xpath('//div[contains(@class,"card-header")]//a/@href')]
+    assert (reverse("questionnaire_answer-update", kwargs={"pk": data.root.pk}) in actions) is not readonly
+    if key == "workflow":
+        assert "illustrative" in content.text_content().lower()
+    if key == "history":
+        assert all("sample" in item.text_content().lower() for item in content.xpath(".//li"))
+        assert content.xpath(".//li")
+
+
+@pytest.mark.parametrize("key", ["preview", "workflow", "history"])
+def test_owner_section_heading_contract(client, key):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",)))
+    response = client.get(reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk}))
+    assert response.status_code == 200
+    document = html.fromstring(response.content)
+    (panel,) = document.cssselect(".navigation-demo-content > .card-header h1")
+    assert panel.get("class").split() == ["h3", "mb-0"]
+    (content,) = document.cssselect(".navigation-demo-content > .card-body")
+    (section,) = content.xpath("./h2")
+    assert section.text_content() == key.title()
+    assert section.get("class") == "h4"
+    if key == "preview":
+        pages = content.xpath("./section/h3")
+        assert [page.text_content() for page in pages] == ["First page", "Later page", "Empty page"]
+        assert all(page.get("class") == "h5" for page in pages)
+
+
+@pytest.mark.parametrize(
+    "project_values, expected",
+    [
+        ({}, ("theme-section", "theme-page")),
+        ({"heading:size-4": "project-section", "heading:size-5": "project-page"}, ("project-section", "project-page")),
+        ({"heading:size-4": None, "heading:size-5": None}, ("", "")),
+        ({"heading:size-4": "", "heading:size-5": ""}, ("", "")),
+        (
+            {"heading:size-4": 'section" onclick="alert(1)', "heading:size-5": 'page" onmouseover="alert(2)'},
+            ('section" onclick="alert(1)', 'page" onmouseover="alert(2)'),
+        ),
+    ],
+    ids=["theme", "project", "none", "empty", "escaped"],
+)
+def test_preview_heading_registry_and_escaping(client, project_values, expected):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    title = '<img src=x onerror="alert(3)"> & page'
+    models.PageDefinition.objects.filter(pk=data.first.page_id).update(title=title)
+    client.force_login(actor_for(models, actions=("view",)))
+    snapshot = dict(bc._THEME_BUTTON_CLASSES)
+    bc.reset_button_classes_cache()
+    try:
+        bc.register_button_classes({"heading:size-4": "theme-section", "heading:size-5": "theme-page"})
+        with override_settings(CRUD_VIEWS_BUTTON_CLASSES=project_values):
+            response = client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk}))
+            content = preview_content(response)
+            (section,) = content.xpath("./h2")
+            pages = content.xpath("./section/h3")
+            assert section.get("class", "") == expected[0]
+            assert len(pages) == 3
+            assert all(page.get("class", "") == expected[1] for page in pages)
+            assert pages[0].text_content() == title
+            for heading in [section, *pages]:
+                assert set(heading.attrib) <= {"class"}
+                assert not heading.xpath("./*")
+    finally:
+        bc._THEME_BUTTON_CLASSES.clear()
+        bc._THEME_BUTTON_CLASSES.update(snapshot)
+        bc.reset_button_classes_cache()
+
+
+def test_preview_saved_answers_independent_of_completion(client):
+    views = page_views()
+    assert views.cv_questionnaire_answer.is_view_registered("preview"), "Saved answers need a Preview section"
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    models.QuestionAnswer.objects.filter(pk=data.questions[0].pk).update(answer="A saved draft")
+    models.QuestionAnswer.objects.filter(pk=data.questions[1].pk).update(answer="   \n\t")
+    client.force_login(actor_for(models, actions=("view",)))
+    response = client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk}))
+    assert response.status_code == 200
+    (content,) = html.fromstring(response.content).xpath('//div[contains(@class,"card-body")]')
+    assert content.xpath(".//h3/text()") == ["First page", "Later page", "Empty page"]
+    assert content.xpath(".//dt/text()") == ["Answered first", "Answered tie", "Unanswered", "Later answer"]
+    assert [answer.text_content().strip() for answer in content.xpath(".//dd")] == [
+        "Not answered",
+        "Yes",
+        "A saved draft",
+        "Yes",
+    ]
+    assert "No readable questions on this page." in content.text_content()
+
+
+def preview_content(response):
+    assert response.status_code == 200
+    (content,) = html.fromstring(response.content).xpath('//div[contains(@class,"card-body")]')
+    return content
+
+
+def test_preview_saved_answers_order_escape_isolation_and_no_writes(client):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    # Equal definition positions must use answer PKs, not insertion/prefetch accidents.
+    models.PageDefinition.objects.filter(pk=data.later.page_id).update(position=10)
+    page_title = '<script>alert("page")</script>'
+    question_label = '<img src=x onerror="question()">'
+    saved_answer = "  <script>answer()</script>\nSecond line & more  "
+    models.PageDefinition.objects.filter(pk=data.first.page_id).update(title=page_title)
+    models.QuestionDefinition.objects.filter(pk=data.questions[0].question_id).update(label=question_label)
+    models.QuestionAnswer.objects.filter(pk=data.questions[0].pk).update(answer=saved_answer, is_answered=False)
+    other_definition = models.PageDefinition.objects.create(title="Private other-owner page")
+    other_question = models.QuestionDefinition.objects.create(
+        page=other_definition, label="Private other-owner question"
+    )
+    other_page = models.PageAnswer.objects.create(questionnaire_answer=data.other, page=other_definition)
+    models.QuestionAnswer.objects.create(
+        page_answer=other_page, question=other_question, answer="Private other-owner saved answer"
+    )
+    before = {model: list(model.objects.order_by("pk").values()) for model in all_demo_models(models)}
+    client.force_login(actor_for(models, actions=("view",)))
+    response = client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk}))
+    content = preview_content(response)
+    assert content.xpath(".//h3/text()") == ["Later page", page_title, "Empty page"]
+    assert content.xpath(".//dt/text()") == ["Later answer", "Answered first", "Answered tie", question_label]
+    assert not content.xpath(".//script | .//img | .//form | .//input")
+    (saved,) = content.xpath(".//dd[br]")
+    assert len(saved.xpath("./br")) == 1
+    assert saved.text_content() == saved_answer.replace("\n", "")
+    assert content.xpath(".//section[2]//dt[last()]/text()") == [question_label]
+    for denied in (data.other.title, other_definition.title, other_question.label, "Private other-owner saved answer"):
+        assert denied not in response.content.decode()
+    assert {model: list(model.objects.order_by("pk").values()) for model in all_demo_models(models)} == before
+
+
+@pytest.mark.parametrize("answer", ["", " \n\t ", "  Saved text  "])
+@pytest.mark.parametrize("answered", [False, True])
+def test_preview_saved_answers_blankness_ignores_flags(client, answer, answered):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    models.QuestionAnswer.objects.filter(pk=data.questions[0].pk).update(answer=answer, is_answered=answered)
+    client.force_login(actor_for(models, actions=("view",)))
+    content = preview_content(client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk})))
+    (shown,) = content.xpath('.//dt[normalize-space(.)="Unanswered"]/following-sibling::dd[1]')
+    assert shown.text_content() == (answer if answer.strip() else "Not answered")
+
+
+def test_preview_saved_answers_no_pages(client):
+    page_views()
+    models, _ = demo_modules()
+    root = models.QuestionnaireAnswer.objects.create(title="No pages")
+    client.force_login(actor_for(models, actions=("view",)))
+    content = preview_content(client.get(reverse("questionnaire_answer-preview", kwargs={"pk": root.pk})))
+    assert not content.xpath(".//h3 | .//dt | .//dd")
+    assert "No readable pages are available for this questionnaire." in content.text_content()
+
+
+@pytest.mark.parametrize("missing", ["page", "question"])
+def test_preview_permissions_model_grants_filter_readout(client, missing):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    actor = get_user_model().objects.create_user(username="partial-preview")
+    grant_model_perms(actor, models.QuestionnaireAnswer, actions=("view",))
+    permitted = models.QuestionAnswer if missing == "page" else models.PageAnswer
+    grant_model_perms(actor, permitted, actions=("view",))
+    client.force_login(actor)
+    response = client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk}))
+    content = preview_content(response)
+    assert not content.xpath(".//dt | .//dd")
+    for answer in data.questions:
+        assert answer.question.label not in content.text_content()
+    if missing == "page":
+        assert not content.xpath(".//h3")
+        assert "No readable pages are available for this questionnaire." in content.text_content()
+        assert not response.context["preview_pages"]
+    else:
+        assert content.xpath(".//h3/text()") == ["First page", "Later page", "Empty page"]
+        assert content.text_content().count("No readable questions on this page.") == 3
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+@pytest.mark.parametrize("hook", ["cv_has_access", "cv_action_enabled"])
+def test_preview_permissions_per_target_denial(client, monkeypatch, kind, hook):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    denied = data.first if kind == "page" else data.questions[1]
+    target = views.cv_page_answer if kind == "page" else views.cv_question_answer
+    monkeypatch.setattr(
+        target.get_view_class("detail"),
+        hook,
+        classmethod(lambda cls, user, obj=None: obj is not None and obj.pk != denied.pk),
+    )
+    # Unique answer values make leakage assertions independent of other allowed rows.
+    for answer in data.questions:
+        models.QuestionAnswer.objects.filter(pk=answer.pk).update(answer=f"Saved answer {answer.pk} secret")
+    client.force_login(actor_for(models))
+    response = client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk}))
+    content = preview_content(response)
+    denied_questions = data.questions[:3] if kind == "page" else [denied]
+    for answer in denied_questions:
+        assert answer.question.label not in content.text_content()
+        assert f"Saved answer {answer.pk} secret" not in response.content.decode()
+    if kind == "page":
+        assert data.first.page.title not in content.text_content()
+        assert [page.pk for page in response.context["preview_pages"]] == [data.later.pk, data.empty.pk]
+    assert "Later answer" in content.text_content()
+
+
+@pytest.mark.parametrize("actor_kind, status", [("anonymous", 302), ("inactive", 302), ("no-grants", 403)])
+def test_preview_permissions_request_gate(client, monkeypatch, actor_kind, status):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    if actor_kind != "anonymous":
+        actor = (
+            actor_for(models) if actor_kind == "inactive" else get_user_model().objects.create_user(username="denied")
+        )
+        if actor_kind == "inactive":
+            actor.is_active = False
+            actor.save(update_fields=["is_active"])
+        client.force_login(actor)
+    projection = Mock(side_effect=AssertionError("Denied requests must not project child content"))
+    monkeypatch.setattr(views.QuestionnaireAnswerPreviewView, "get_context_data", projection)
+    response = client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk}))
+    assert response.status_code == status
+    projection.assert_not_called()
+    for title in (data.root.title, data.first.page.title, data.questions[0].question.label):
+        assert title not in response.content.decode()
+
+
+def test_preview_permissions_root_gate_and_post_remain_authoritative(client, monkeypatch):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    url = reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk})
+    before = list(models.QuestionAnswer.objects.order_by("pk").values())
+    assert client.post(url, {"answer": "Unexpected write", "is_answered": "on"}).status_code == 405
+    assert list(models.QuestionAnswer.objects.order_by("pk").values()) == before
+    assert client.get(reverse("questionnaire_answer-preview", kwargs={"pk": 999999})).status_code == 404
+    monkeypatch.setattr(views.QuestionnaireAnswerPreviewView, "has_permission", lambda self: False)
+    checker = Mock(side_effect=AssertionError("Child link eligibility cannot admit the root request"))
+    monkeypatch.setattr(views, "check_link_access", checker)
+    assert client.get(url).status_code == 403
+    checker.assert_not_called()
+
+
+@pytest.mark.parametrize("page_count", [0, 1, 8])
+def test_preview_projection_two_queries_and_loaded_ancestors(rf, monkeypatch, page_count):
+    views = page_views()
+    models, _ = demo_modules()
+    root = models.QuestionnaireAnswer.objects.create(title="Projection costs")
+    for index in range(page_count):
+        definition = models.PageDefinition.objects.create(title=f"Page {index}", position=index)
+        page = models.PageAnswer.objects.create(questionnaire_answer=root, page=definition)
+        for position in range(3):
+            question = models.QuestionDefinition.objects.create(
+                page=definition, label=f"Question {position}", position=position
+            )
+            models.QuestionAnswer.objects.create(page_answer=page, question=question, answer="Saved")
+    actor = actor_for(models, actions=("view",))
+    actor.get_all_permissions()
+    request = rf.get(reverse("questionnaire_answer-preview", kwargs={"pk": root.pk}))
+    request.user = actor
+    view = views.QuestionnaireAnswerPreviewView()
+    view.setup(request, pk=str(root.pk))
+    view.object = root
+    checker = Mock(wraps=link_access.check_link_access)
+    monkeypatch.setattr(views, "check_link_access", checker)
+    # Isolate the explicit projection from request admission, navbar and tree rendering.
+    with CaptureQueriesContext(connection) as projection_queries:
+        context = view.get_context_data()
+        pages = context["preview_pages"]
+        values = [
+            (page.page.title, [(answer.question.label, answer.answer) for answer in page.preview_questions])
+            for page in pages
+        ]
+    assert len(projection_queries) == (2 if page_count else 1)
+    assert len(values) == page_count
+    assert checker.call_count == page_count * 4
+    for call in checker.call_args_list:
+        obj = call.kwargs["obj"]
+        known = call.kwargs["known_ancestors"]
+        assert known[-1] is root
+        if call.args[0] is views.cv_page_answer.get_view_class("detail"):
+            assert known == (root,)
+            assert obj.questionnaire_answer_id == root.pk
+        else:
+            assert call.args[0] is views.cv_question_answer.get_view_class("detail")
+            assert len(known) == 2
+            assert any(known[0] is page for page in pages)
+            assert obj.page_answer_id == known[0].pk
+    with CaptureQueriesContext(connection) as rendering_queries:
+        rendered = render_to_string("navigation_demo/preview.html", context)
+    assert len(rendering_queries) == 0
+    assert rendered.count("<dt>") == page_count * 3
 
 
 @pytest.mark.parametrize("count", [0, 1, 3])
@@ -392,7 +1049,7 @@ def test_render_empty_result_and_no_matching_entity(client, monkeypatch):
     response = client.get(url)
     assert response.status_code == 200
     assert not html.fromstring(response.content).xpath('//*[@data-cv-experimental-navigation="tree"]')
-    from crud_views.experimental.navigation import NavNode
+    from crud_views_experimental.navigation import NavNode
 
     monkeypatch.setattr(
         views.QuestionnaireNavigationMixin,
@@ -531,9 +1188,9 @@ def test_export_reuse_same_result_on_real_page(client, monkeypatch, readonly):
     for template in ("tree", "navbar"):
         if template == "navbar":
             with pytest.warns(RuntimeWarning, match="exceeds one dropdown level"):
-                result.render(template=f"crud_views/experimental/navigation/{template}.html")
+                result.render(template=f"crud_views_experimental/navigation/{template}.html")
         else:
-            result.render(template=f"crud_views/experimental/navigation/{template}.html")
+            result.render(template=f"crud_views_experimental/navigation/{template}.html")
         assert result.to_data() == payload
     assert provider.call_count == 1 and hook.call_count == (3 if readonly else 4)
 
@@ -616,15 +1273,20 @@ def test_export_source_selection_is_explicit_and_app_relative():
         "templates/navigation_demo/base.html",
         "templates/navigation_demo/crud_base.html",
         "templates/navigation_demo/answer_list.html",
+        "templates/navigation_demo/preview.html",
+        "templates/navigation_demo/workflow.html",
+        "templates/navigation_demo/history.html",
+        "templates/navigation_demo/help.html",
         "static/navigation_demo/export.js",
         "static/navigation_demo/navigation.css",
     )
     for viewset in (views.cv_questionnaire_answer, views.cv_page_answer, views.cv_question_answer):
         keys = (
-            ("list", "detail", "update", "review")
+            ("list", "detail", "update", "review", "preview", "workflow", "history")
             if viewset is views.cv_questionnaire_answer
-            else ("detail", "update", "review")
+            else ("detail", "update", "review", "help")
         )
+        assert set(viewset.get_all_views()) - {"manage"} == set(keys)
         for key in keys:
             assert viewset.get_view_class(key).example_source_files == expected
     for name in expected:
@@ -636,7 +1298,7 @@ def test_export_source_selection_is_explicit_and_app_relative():
 def test_navigation_main_and_questionnaire_resolve_independently_on_real_descendant(client, monkeypatch):
     from project.navigation import main_navigation
 
-    from crud_views.experimental.navigation import Navigation, resolve_navigation
+    from crud_views_experimental.navigation import Navigation, resolve_navigation
 
     views = page_views()
     models, navigation = demo_modules()
@@ -679,10 +1341,10 @@ def test_navigation_main_and_questionnaire_resolve_independently_on_real_descend
         assert main_provider.call_count == tree_provider.call_count == 1
         unused.assert_not_called()
         assert payload[0]["id"] == f"questionnaire-answer:{data.root.pk}"
-        assert document.xpath('//link[@href="/static/crud_views/experimental/navigation/navigation.css"]/@href') == [
-            "/static/crud_views/experimental/navigation/navigation.css"
+        assert document.xpath('//link[@href="/static/crud_views_experimental/navigation/navigation.css"]/@href') == [
+            "/static/crud_views_experimental/navigation/navigation.css"
         ]
-        assert len(document.xpath('//script[@src="/static/crud_views/experimental/navigation/tree.js"]')) == 1
+        assert len(document.xpath('//script[@src="/static/crud_views_experimental/navigation/tree.js"]')) == 1
         assert len(document.xpath('//script[@src="/static/navigation_demo/export.js"]')) == 1
         view = response.context["view"]
         resolve_navigation("main", NavigationContext(request=view.request, view=view))
@@ -692,7 +1354,18 @@ def test_navigation_main_and_questionnaire_resolve_independently_on_real_descend
         unused.assert_not_called()
 
 
-@pytest.mark.parametrize("route", ["questionnaire_answer-list", "question_answer-update"])
+@pytest.mark.parametrize(
+    "route",
+    [
+        "questionnaire_answer-list",
+        "question_answer-update",
+        "questionnaire_answer-preview",
+        "questionnaire_answer-workflow",
+        "questionnaire_answer-history",
+        "page_answer-help",
+        "question_answer-help",
+    ],
+)
 def test_navigation_source_panels_render_actual_selected_files(client, route):
     from project.features import FEATURES
 
@@ -701,6 +1374,13 @@ def test_navigation_source_panels_render_actual_selected_files(client, route):
     data = prepared_answers(models)
     client.force_login(actor_for(models))
     kwargs = page_target(views, data, "question")[2] if route == "question_answer-update" else {}
+    if route in {"page_answer-help", "question_answer-help"}:
+        kind = "page" if route == "page_answer-help" else "question"
+        viewset, _, kwargs = page_target(views, data, kind)
+        assert viewset.is_view_registered("help")
+    if route in {"questionnaire_answer-preview", "questionnaire_answer-workflow", "questionnaire_answer-history"}:
+        assert views.cv_questionnaire_answer.is_view_registered(route.split("-")[-1])
+        kwargs = {"pk": data.root.pk}
     response = client.get(reverse(route, kwargs=kwargs))
     assert response.status_code == 200
     document = html.fromstring(response.content)
@@ -890,7 +1570,7 @@ def test_provider_prepared_answers_resolve_real_destinations(rf):
                 targets.question.get_router_name("detail" if answer.is_answered else "update"),
                 kwargs={"questionnaire_answer_pk": data.root.pk, "page_answer_pk": data.first.pk, "pk": answer.pk},
             )
-        assert result.template == "crud_views/experimental/navigation/tree.html"
+        assert result.template == "crud_views_experimental/navigation/tree.html"
         assert result.node_content_template == "navigation_demo/node_content.html"
         assert navigation.questionnaire_navigation.viewset == "questionnaire_answer"
 

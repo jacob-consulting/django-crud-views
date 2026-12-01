@@ -680,7 +680,7 @@ class NavigationCatalogueTest(TestCase):
         from django.test import RequestFactory
         from django.urls import resolve
 
-        from crud_views.experimental.navigation import NavigationContext
+        from crud_views_experimental.navigation import NavigationContext
 
         request = RequestFactory().get(reverse(name, kwargs=kwargs))
         request.user = actor
@@ -696,13 +696,13 @@ class NavigationCatalogueTest(TestCase):
         self.assertEqual(len(entries), 1, "The single feature catalogue must enroll navigation_demo")
         feature = entries[0]
         self.assertEqual(feature.url_name, "questionnaire_answer-list")
-        self.assertEqual(feature.group, "ui")
+        self.assertEqual(feature.group, "experimental")
         self.assertIn("Experimental", feature.title)
         self.assertEqual(
             feature.docs,
             (
                 DocRef(
-                    page="reference/experimental_navigation.md",
+                    page="experimental/navigation.md",
                     label="Experimental navigation: questionnaire answer example",
                     anchor="questionnaire-answer-example",
                 ),
@@ -726,6 +726,7 @@ class NavigationCatalogueTest(TestCase):
                 if f.app != "navigation_demo"
             ]
             for group, features in groups
+            if group.key != "experimental"
         }
         self.assertEqual(actual, PREEXISTING_NAVIGATION)
         self.assertEqual(sum(map(len, actual.values())), 27)
@@ -754,17 +755,17 @@ class NavigationCatalogueTest(TestCase):
         with patch.object(link_access, "check_link_access", wraps=link_access.check_link_access) as checker:
             result = main_navigation.resolve(context, name="main")
         self.assertEqual(result.label, "Main navigation")
-        self.assertEqual([node.id for node in result.nodes], list(PREEXISTING_NAVIGATION))
+        self.assertEqual([node.id for node in result.nodes], [*PREEXISTING_NAVIGATION, "experimental"])
         for group in result.nodes:
             baseline = [node for node in group.children if node.id != "questionnaire_answer-list"]
             self.assertEqual(
                 [(n.url, n.label) for n in baseline],
-                [(reverse(name), label) for name, label, _, _ in PREEXISTING_NAVIGATION[group.id]],
+                [(reverse(name), label) for name, label, _, _ in PREEXISTING_NAVIGATION.get(group.id, [])],
             )
         expected = [
             (viewset, key) for rows in PREEXISTING_NAVIGATION.values() for _, _, viewset, key in rows if viewset
         ]
-        expected.insert(expected.index(("campaign", "list")), ("questionnaire_answer", "list"))
+        expected.append(("questionnaire_answer", "list"))
         self.assertEqual(
             [(call.args[0].cv_viewset.name, call.args[0].cv_key) for call in checker.call_args_list], expected
         )
@@ -848,8 +849,8 @@ class NavigationShellTest(TestCase):
         self.assertTrue(shell.xpath('.//form[@action=$url][@method="post"]', url=reverse("set_language")))
         self.assertFalse(shell.xpath(".//form[@action=$url]", url=reverse("logout")))
         self.assertEqual(
-            document.xpath('//link[@href="/static/crud_views/experimental/navigation/navigation.css"]/@href'),
-            ["/static/crud_views/experimental/navigation/navigation.css"],
+            document.xpath('//link[@href="/static/crud_views_experimental/navigation/navigation.css"]/@href'),
+            ["/static/crud_views_experimental/navigation/navigation.css"],
         )
         self.assertFalse(document.xpath('//script[contains(@src,"experimental/navigation/tree.js")]'))
         self.assertTrue(document.xpath('//script[contains(@src,"bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js")]'))
@@ -887,7 +888,7 @@ class FeatureGroupsTest(SimpleTestCase):
         from project.features import GROUPS, feature_groups
 
         keys = [group.key for group in GROUPS]
-        self.assertEqual(keys, ["basics", "forms", "ui", "extensions"])
+        self.assertEqual(keys, ["basics", "forms", "ui", "extensions", "experimental"])
         for feature in FEATURES:
             self.assertIn(feature.group, keys, feature.app)
         for group, features in feature_groups():
@@ -918,9 +919,9 @@ class FeatureGroupsTest(SimpleTestCase):
                     "disabled_actions",
                     "theming",
                     "navbar_demo",
-                    "navigation_demo",
                 ],
                 "extensions": ["workflow", "polymorphic_demo", "guardian_demo", "object_detail"],
+                "experimental": ["navigation_demo"],
             },
         )
 
@@ -981,13 +982,13 @@ class NavGroupsTest(TestCase):
     def setUpTestData(cls):
         cls.admin = get_user_model().objects.create_superuser(username="nav-admin", password="pw")
 
-    def test_four_group_dropdowns_on_home_and_feature_page(self):
+    def test_five_group_dropdowns_on_home_and_feature_page(self):
         self.client.force_login(self.admin)
         nav = navbar_html(self.client.get(reverse("home")))
-        self.assertEqual(nav_group_ids(nav), ["basics", "forms", "ui", "extensions"])
+        self.assertEqual(nav_group_ids(nav), ["basics", "forms", "ui", "extensions", "experimental"])
         self.client.force_login(self.admin)
         nav = navbar_html(self.client.get(reverse("author-list")))
-        self.assertEqual(nav_group_ids(nav), ["basics", "forms", "ui", "extensions"])
+        self.assertEqual(nav_group_ids(nav), ["basics", "forms", "ui", "extensions", "experimental"])
 
     def test_group_toggles_are_buttons(self):
         # a real <button>, not <a role="button">: keyboard accessible without extra handlers (Sonar Web:S6819)
@@ -995,12 +996,29 @@ class NavGroupsTest(TestCase):
 
         self.client.force_login(self.admin)
         nav = navbar_html(self.client.get(reverse("home")))
-        for key in ("basics", "forms", "ui", "extensions"):
+        for key in ("basics", "forms", "ui", "extensions", "experimental"):
             toggles = html.fromstring(nav).xpath(
                 '//li[@data-cv-experimental-node=$key]/button[@type="button"][@data-bs-toggle="dropdown"]', key=key
             )
             self.assertEqual(len(toggles), 1)
         self.assertNotIn('role="button"', nav)
+
+    def test_experimental_group_closed_toggle_and_open_dropdown_share_active_style(self):
+        from lxml import html
+
+        self.client.force_login(self.admin)
+        nav = html.fromstring(navbar_html(self.client.get(reverse("questionnaire_answer-list"))))
+        (group,) = nav.xpath('//li[@data-cv-experimental-node="experimental"]')
+        (toggle,) = group.xpath("./button")
+        self.assertIn("active", toggle.get("class").split())
+        self.assertNotIn("text-decoration-underline", toggle.get("class").split())
+        self.assertEqual(toggle.get("aria-expanded"), "false")
+        self.assertIsNone(toggle.get("aria-current"))
+        self.assertIn("Current section", toggle.text_content())
+        (link,) = group.xpath("./ul/li/a")
+        self.assertEqual(link.get("href"), "/experimental-navigation/questionnaire_answer/")
+        self.assertTrue({"dropdown-item", "active"} <= set(link.get("class").split()))
+        self.assertEqual(link.get("aria-current"), "page")
 
     def test_nav_links_every_feature(self):
         self.client.force_login(self.admin)
@@ -1058,7 +1076,9 @@ class NavGroupsTest(TestCase):
         result = get_feature_groups({})
         self.assertIsNone(result["active_group"])
         self.assertIsNone(result["active_app"])
-        self.assertEqual([group.key for group, _ in result["groups"]], ["basics", "forms", "ui", "extensions"])
+        self.assertEqual(
+            [group.key for group, _ in result["groups"]], ["basics", "forms", "ui", "extensions", "experimental"]
+        )
 
     def test_no_badges_rendered(self):
         for url in (reverse("home"), reverse("chore-list")):
@@ -1074,7 +1094,7 @@ class NavGroupsTest(TestCase):
         with mock.patch("project.features.GROUPS", [*GROUPS, empty]):
             nav = navbar_html(self.client.get(reverse("home")))
         self.assertNotIn('data-cv-experimental-node="empty"', nav)
-        self.assertEqual(len(nav_group_ids(nav)), 4)
+        self.assertEqual(len(nav_group_ids(nav)), 5)
 
 
 class HomeGroupsTest(TestCase):

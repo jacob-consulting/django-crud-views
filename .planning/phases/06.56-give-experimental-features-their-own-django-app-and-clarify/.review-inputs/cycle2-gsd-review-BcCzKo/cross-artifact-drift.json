@@ -1,0 +1,460 @@
+{
+  "phase_status_seam": {
+    "verdict": "uncheckable",
+    "reason": "phase_not_in_roadmap",
+    "phase": "06.56",
+    "stateStatus": "Ready to plan Phase 06.56",
+    "roadmapStatus": null,
+    "stateRank": null,
+    "roadmapRank": null,
+    "authority": "STATE.md"
+  },
+  "axes": [
+    {
+      "fact_class": "success criteria / must-have truths",
+      "authority": ".planning/ROADMAP.md",
+      "result": "no contradiction",
+      "evidence": "Current plan truth quotes plus unchanged authoritative passages below cover AC1\u2013AC6; no contradiction. See current_plan_truths."
+    },
+    {
+      "fact_class": "requirement IDs",
+      "authority": ".planning/ROADMAP.md",
+      "result": "no contradiction",
+      "evidence": "Roadmap: None assigned; use approved issue acceptance criteria. All seven plans: requirements: []. AC/D/P56 references are local issue/decision references, not invented global IDs."
+    },
+    {
+      "fact_class": "glossary/domain terms",
+      "authority": "06.56-CONTEXT.md Decisions",
+      "result": "no contradiction",
+      "evidence": "Compared Experimental app versus Django activation; Detail/Preview/Workflow/History and owner/current-object separation; read-only saved Q&A; per-instance Help and shared FAQ; Bootstrap containing-section active text and exact-page aria-current; direct no-alias migration. Each matches implementing tasks 01.1, 03.1-03.2, 04.1-04.2, 05.1-05.2, 06.1, 07.1."
+    }
+  ],
+  "skips": [
+    "Phase status seam returned uncheckable / phase_not_in_roadmap despite roadmap.get-phase resolving the decimal phase. No manual replacement verdict or completion claim.",
+    "Different wording or added truths are not drift. Roadmap historical scope text predating P56-01 is not one of the eligible contradiction pairs; settled CONTEXT and PLAN tasks agree."
+  ],
+  "findings": [],
+  "exact_compared_passages": {
+    "roadmap": [
+      {
+        "path": ".planning/ROADMAP.md",
+        "line": 2658,
+        "quote": "**Requirements**: None assigned; use the approved issue acceptance criteria."
+      },
+      {
+        "path": ".planning/ROADMAP.md",
+        "line": 2663,
+        "quote": "1. A built-wheel installation runs core without the experimental app and registers no experimental checks or theme defaults; enabling the app supplies working navigation checks, templates and assets in the example."
+      },
+      {
+        "path": ".planning/ROADMAP.md",
+        "line": 2664,
+        "quote": "2. The example demo and documentation guide are reachable under top-level Experimental sections, with updated links and explicit opt-in/stability guidance."
+      },
+      {
+        "path": ".planning/ROADMAP.md",
+        "line": 2665,
+        "quote": "3. A nested question edit page retains containing-menu indication, selected tree question and all four permission-appropriate NavBar destinations for the same questionnaire owner; read-only users gain no Edit access."
+      },
+      {
+        "path": ".planning/ROADMAP.md",
+        "line": 2666,
+        "quote": "4. Detail, Preview, Workflow and History open their intended sections. Preview groups actual answers in questionnaire/page order and marks unanswered questions; Workflow and History are clearly illustrative. Edit is a context action with no duplicate NavBar entry, and none of the four sections is selected on a question edit page."
+      },
+      {
+        "path": ".planning/ROADMAP.md",
+        "line": 2667,
+        "quote": "5. Help for two different questions and a page targets each instance's nested URL, displays its title/label with the shared FAQ, and enforces view permissions and the complete parent chain for modal and direct requests."
+      },
+      {
+        "path": ".planning/ROADMAP.md",
+        "line": 2668,
+        "quote": "6. Opening and closing Help from an edit page preserves its URL and unsaved answer; direct Help requests render a readable full page."
+      }
+    ],
+    "plan_truths": [
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 70,
+        "quote": "    - \"D-02 / R3: Maintainers can regenerate all six bundled apps' catalogues through the existing extraction/compilation workflow and its current documentation.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 71,
+        "quote": "    - \"AC1 / D-01: A freshly built wheel contains the bundled experimental app; enabling it is an INSTALLED_APPS choice, with no extra distribution or dependencies.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 72,
+        "quote": "    - \"AC1 / D-02: A fresh core-only process renders stable core content and registers no experimental checks or class defaults; an enabled process resolves, renders and exports navigation through installed files.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 73,
+        "quote": "    - \"P56-03 (D-P56-03): Only the new Python/template/static locations remain; declarations stay settings-safe and navigation-specific German messages belong to the enabled app.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 39,
+        "quote": "    - \"R1/R13: All tracked import/default-owner consumers and actual moved-template security scans migrate with focused checks; the browser smoke executes against the moved app before later UI additions.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 40,
+        "quote": "    - \"D-02: Existing core tests and the Bootstrap example explicitly opt into the new app where they use navigation.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 41,
+        "quote": "    - \"P56-03: Live consumers use the new import/template/static paths while logger identifiers and historical evidence remain unchanged.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 42,
+        "quote": "    - \"Existing stable class-key, native-attribute, navigation permission, identity, diagnostics and no-work guards retain their behavioral strength.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md",
+        "line": 22,
+        "quote": "    - \"D-04 / R14/R15: Four label-only owner destinations and distinct section headings preserve the standard owner header; every new section participates in the exact source-panel inventory and rendering checks.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md",
+        "line": 23,
+        "quote": "    - \"D-04/D-06 / AC3\u20134: Detail, Preview, Workflow and History target the same QuestionnaireAnswer in order on owner and descendant pages; Edit targets the current object only in its context toolbar.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md",
+        "line": 24,
+        "quote": "    - \"D-05/P56-02 (D-P56-02) / AC4: Preview shows actual saved question/answer text grouped by ordered page with Not answered for blank values, independently of completion flags.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md",
+        "line": 25,
+        "quote": "    - \"Preview discloses only rows within the owner and allowed by existing page/question detail-read decisions; read-only users see permitted navigation without Edit.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md",
+        "line": 26,
+        "quote": "    - \"Question edit keeps the question selected in the tree and no owner section active; root detail selects Detail; Workflow and History clearly label illustrative/sample content.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 35,
+        "quote": "    - \"P56-01 / R4: Shared section styling is verified for both the closed containing toggle and its top/dropdown link and grouping consumers, without false page-current semantics.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 36,
+        "quote": "    - \"R1/R2: All current reference backlinks use the Experimental guide and published effective class counts distinguish the two optional apps.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 37,
+        "quote": "    - \"D-03 / AC2: The demo is under a top-level Experimental example group and the guide under a top-level Experimental documentation section, with reciprocal working links.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 38,
+        "quote": "    - \"P56-01 (D-P56-01) / AC3: A closed containing Experimental menu uses Bootstrap active text without underline, preserves hidden section indication, and never claims aria-current=page merely for containment.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 39,
+        "quote": "    - \"D-02/P56-03: Current guide setup explicitly enables the app, describes its experimental minor/patch policy and uses new supported imports and overrides.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+        "line": 20,
+        "quote": "    - \"R14: Both Help siblings and their shared partial participate in the exact source-panel inventory and rendering checks.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+        "line": 21,
+        "quote": "    - \"D-07 / R11: Each nested Help link renders an explicit translated Help action/short label using the existing target-level label mode under the icon-only example defaults.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+        "line": 22,
+        "quote": "    - \"D-07 / AC5: Every PageAnswer and QuestionAnswer has its own nested read-only Help sibling and context button with Help for its exact page title/question label.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+        "line": 23,
+        "quote": "    - \"AC5: Direct and modal Help apply the same complete ancestor and target view gates; wrong-owner/page coordinates or missing permissions disclose no instance heading or content.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+        "line": 24,
+        "quote": "    - \"AC6: Direct Help is a readable full page; only Help targets opt into modal handling and existing update forms remain ordinary forms.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+        "line": 25,
+        "quote": "    - \"Help remains outside the four owner NavBar sections and shares one escaped FAQ body across all instances.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 31,
+        "quote": "    - \"R6/R7/R8: Existing line-exact German expectations, current Unreleased adoption notes and maintained six-app/docs-navigation inventories match the final implementation.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 32,
+        "quote": "    - \"P56-03 / D-01/D-02: Current adoption/release guidance names the single supported app/import/template/static locations and pairs Breaking with migrating-1.0; the minor/patch compatibility policy is retained.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 33,
+        "quote": "    - \"D-03/D-05/D-07: German catalogue, section/readout and Help text render correctly using compiled tracked catalogues.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 34,
+        "quote": "    - \"AC1/P56-03: Exact inventories and independent archive manifests enumerate the final app-owned surface and reject missing, stale or unclassified members without broad exemptions.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+        "line": 22,
+        "quote": "    - \"R9/R10: Final lint, format and committed/working-tree whitespace gates cover the complete phase-owned scope and preserve unrelated user changes.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+        "line": 23,
+        "quote": "    - \"R5/R16: The producing browser task executes the real all-case suite and observes completed modal hide/focus lifecycle; terminal acceptance reuses only a matching-source receipt.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+        "line": 24,
+        "quote": "    - \"D-07 / AC6: Real Help open/close preserves the exact edit URL, unsaved answer, checkbox state and focus without submitting the form or changing saved state.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+        "line": 25,
+        "quote": "    - \"D-04/D-06/P56-01 / AC3: Browser evidence shows the closed Experimental menu active without underline, selected question tree, four same-owner links with no active owner item on edit, and no Edit for readonly users.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+        "line": 26,
+        "quote": "    - \"AC4/AC5: Browser users can inspect actual saved Preview, illustrative sections and correctly titled Help for two questions and a page; direct Help is a readable page.\""
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+        "line": 27,
+        "quote": "    - \"AC1\u2013AC6: Final current-source multicore, frontend, docs, compatible-Django and fresh installed-wheel checks have honest recorded results, source identities and limits.\""
+      }
+    ],
+    "plan_requirement_fields": [
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+        "line": 31,
+        "quote": "requirements: []"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+        "line": 14,
+        "quote": "requirements: []"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md",
+        "line": 14,
+        "quote": "requirements: []"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+        "line": 12,
+        "quote": "requirements: []"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+        "line": 62,
+        "quote": "requirements: []"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+        "line": 27,
+        "quote": "requirements: []"
+      },
+      {
+        "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+        "line": 23,
+        "quote": "requirements: []"
+      }
+    ]
+  },
+  "cycle": 2,
+  "baseline_reference": "../cycle1-gsd-review-UcQ6Gw/cross-artifact-drift.json",
+  "comparison_note": "ROADMAP and CONTEXT unchanged since cycle1; revised must-have truths add review-specific preservation/verification contracts and do not deny existing approved facts. Plans remain requirements: []. Current quoted passages below replace old plan locations.",
+  "current_plan_truths": [
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+      "line": 70,
+      "quote": "    - \"D-02 / R3: Maintainers can regenerate all six bundled apps' catalogues through the existing extraction/compilation workflow and its current documentation.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+      "line": 71,
+      "quote": "    - \"AC1 / D-01: A freshly built wheel contains the bundled experimental app; enabling it is an INSTALLED_APPS choice, with no extra distribution or dependencies.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+      "line": 72,
+      "quote": "    - \"AC1 / D-02: A fresh core-only process renders stable core content and registers no experimental checks or class defaults; an enabled process resolves, renders and exports navigation through installed files.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md",
+      "line": 73,
+      "quote": "    - \"P56-03 (D-P56-03): Only the new Python/template/static locations remain; declarations stay settings-safe and navigation-specific German messages belong to the enabled app.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+      "line": 39,
+      "quote": "    - \"R1/R13: All tracked import/default-owner consumers and actual moved-template security scans migrate with focused checks; the browser smoke executes against the moved app before later UI additions.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+      "line": 40,
+      "quote": "    - \"D-02: Existing core tests and the Bootstrap example explicitly opt into the new app where they use navigation.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+      "line": 41,
+      "quote": "    - \"P56-03: Live consumers use the new import/template/static paths while logger identifiers and historical evidence remain unchanged.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md",
+      "line": 42,
+      "quote": "    - \"Existing stable class-key, native-attribute, navigation permission, identity, diagnostics and no-work guards retain their behavioral strength.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md",
+      "line": 22,
+      "quote": "    - \"D-04 / R14/R15: Four label-only owner destinations and distinct section headings preserve the standard owner header; every new section participates in the exact source-panel inventory and rendering checks.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md",
+      "line": 23,
+      "quote": "    - \"D-04/D-06 / AC3\u20134: Detail, Preview, Workflow and History target the same QuestionnaireAnswer in order on owner and descendant pages; Edit targets the current object only in its context toolbar.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md",
+      "line": 24,
+      "quote": "    - \"D-05/P56-02 (D-P56-02) / AC4: Preview shows actual saved question/answer text grouped by ordered page with Not answered for blank values, independently of completion flags.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md",
+      "line": 25,
+      "quote": "    - \"Preview discloses only rows within the owner and allowed by existing page/question detail-read decisions; read-only users see permitted navigation without Edit.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md",
+      "line": 26,
+      "quote": "    - \"Question edit keeps the question selected in the tree and no owner section active; root detail selects Detail; Workflow and History clearly label illustrative/sample content.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+      "line": 35,
+      "quote": "    - \"P56-01 / R4: Shared section styling is verified for both the closed containing toggle and its top/dropdown link and grouping consumers, without false page-current semantics.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+      "line": 36,
+      "quote": "    - \"R1/R2: All current reference backlinks use the Experimental guide and published effective class counts distinguish the two optional apps.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+      "line": 37,
+      "quote": "    - \"D-03 / AC2: The demo is under a top-level Experimental example group and the guide under a top-level Experimental documentation section, with reciprocal working links.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+      "line": 38,
+      "quote": "    - \"P56-01 (D-P56-01) / AC3: A closed containing Experimental menu uses Bootstrap active text without underline, preserves hidden section indication, and never claims aria-current=page merely for containment.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md",
+      "line": 39,
+      "quote": "    - \"D-02/P56-03: Current guide setup explicitly enables the app, describes its experimental minor/patch policy and uses new supported imports and overrides.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+      "line": 20,
+      "quote": "    - \"R14: Both Help siblings and their shared partial participate in the exact source-panel inventory and rendering checks.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+      "line": 21,
+      "quote": "    - \"D-07 / R11: Each nested Help link renders an explicit translated Help action/short label using the existing target-level label mode under the icon-only example defaults.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+      "line": 22,
+      "quote": "    - \"D-07 / AC5: Every PageAnswer and QuestionAnswer has its own nested read-only Help sibling and context button with Help for its exact page title/question label.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+      "line": 23,
+      "quote": "    - \"AC5: Direct and modal Help apply the same complete ancestor and target view gates; wrong-owner/page coordinates or missing permissions disclose no instance heading or content.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+      "line": 24,
+      "quote": "    - \"AC6: Direct Help is a readable full page; only Help targets opt into modal handling and existing update forms remain ordinary forms.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md",
+      "line": 25,
+      "quote": "    - \"Help remains outside the four owner NavBar sections and shares one escaped FAQ body across all instances.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+      "line": 31,
+      "quote": "    - \"R6/R7/R8: Existing line-exact German expectations, current Unreleased adoption notes and maintained six-app/docs-navigation inventories match the final implementation.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+      "line": 32,
+      "quote": "    - \"P56-03 / D-01/D-02: Current adoption/release guidance names the single supported app/import/template/static locations and pairs Breaking with migrating-1.0; the minor/patch compatibility policy is retained.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+      "line": 33,
+      "quote": "    - \"D-03/D-05/D-07: German catalogue, section/readout and Help text render correctly using compiled tracked catalogues.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md",
+      "line": 34,
+      "quote": "    - \"AC1/P56-03: Exact inventories and independent archive manifests enumerate the final app-owned surface and reject missing, stale or unclassified members without broad exemptions.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+      "line": 22,
+      "quote": "    - \"R9/R10: Final lint, format and committed/working-tree whitespace gates cover the complete phase-owned scope and preserve unrelated user changes.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+      "line": 23,
+      "quote": "    - \"R5/R16: The producing browser task executes the real all-case suite and observes completed modal hide/focus lifecycle; terminal acceptance reuses only a matching-source receipt.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+      "line": 24,
+      "quote": "    - \"D-07 / AC6: Real Help open/close preserves the exact edit URL, unsaved answer, checkbox state and focus without submitting the form or changing saved state.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+      "line": 25,
+      "quote": "    - \"D-04/D-06/P56-01 / AC3: Browser evidence shows the closed Experimental menu active without underline, selected question tree, four same-owner links with no active owner item on edit, and no Edit for readonly users.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+      "line": 26,
+      "quote": "    - \"AC4/AC5: Browser users can inspect actual saved Preview, illustrative sections and correctly titled Help for two questions and a page; direct Help is a readable page.\""
+    },
+    {
+      "path": ".planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md",
+      "line": 27,
+      "quote": "    - \"AC1\u2013AC6: Final current-source multicore, frontend, docs, compatible-Django and fresh installed-wheel checks have honest recorded results, source identities and limits.\""
+    }
+  ]
+}

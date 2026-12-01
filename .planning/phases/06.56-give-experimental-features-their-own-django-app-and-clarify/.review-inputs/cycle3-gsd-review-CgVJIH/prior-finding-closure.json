@@ -1,0 +1,133 @@
+[
+  {
+    "id": "R17",
+    "prior_severity": "MEDIUM",
+    "required_property": "The current guide section linked by the demo describes the delivered owner sections, context editing and per-instance Help.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-04-PLAN.md",
+        "line": 159,
+        "quote": "Addresses review concern R17: rewrite the moved guide's Questionnaire answer example section at the existing questionnaire-answer-example anchor to teach D-04\u2013D-07, not just the new package paths. Describe the standard owner NavBar's ordered Detail, Preview, Workflow and History destinations and their shared QuestionnaireAnswer identity; Preview reads saved answers grouped by page, marks blanks and remains useful before completion, while Workflow/History are illustrative. Explain that Edit targets the current object in its context toolbar; on a question edit page the tree identifies that question and no owner section is selected. Describe PageAnswer/QuestionAnswer instance Help URLs, the shared FAQ, contextual heading, guarded modal/direct rendering and unsaved-answer preservation. Retain the actual custom Review routes only as separate examples, never as an owner section. Add test_documented_questionnaire_example_narrative in the existing documentation module: isolate the guide section between this heading and Supported bounds, verify the four ordered section labels and the distinct context Edit/instance Help contracts there, and retain the anchor/DocRef checks. This is a bounded documentation assertion, not a new runtime harness; 06.1 rechecks it against the delivered example and maintained draft after plans 03/05.</action>"
+      },
+      {
+        "plan": "06.56-06-PLAN.md",
+        "line": 123,
+        "quote": "Addresses review concern R17: 04.2 owns the moved guide's Questionnaire answer example narrative and its test_documented_questionnaire_example_narrative guard. At this final documentation boundary, read the delivered owner-section and Help classes/templates plus their existing example assertions, and reconcile this task's maintained draft to the same Detail/Preview/Workflow/History, current-object Edit and instance Help contract. Extend the existing narrative guard to inspect the draft's corresponding example explanation as well as the guide; require their four owner destinations and distinct context actions to agree with D-04\u2013D-07 and the delivered source. The full navigation-doc command includes this guard. This task does not reassign the guide write from 04.2 or reopen the approved UI choices.</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "grok-review": {
+        "report": "gsd-review-grok-review.md",
+        "evidence": [
+          {
+            "line": 94,
+            "quote": "| R17 | Closed | 04.2 rewrites the linked `questionnaire-answer-example` section and adds `test_documented_questionnaire_example_narrative` to the full docs command. 06.1 extends that guard to the maintained draft and delivered source. |"
+          }
+        ]
+      },
+      "fable-review": {
+        "report": "gsd-review-fable-review.md",
+        "evidence": [
+          {
+            "line": 141,
+            "quote": "| R17 | MEDIUM | **Closed** | 04.2 (`06.56-04-PLAN.md:159`) rewrites the linked section and adds `test_documented_questionnaire_example_narrative`, run by its full-file command. 06.1 (`06.56-06-PLAN.md:123`) reconciles the draft against delivered source and extends the same guard. Truths and acceptance criteria are updated in both plans. |"
+          }
+        ]
+      },
+      "gemini-review": {
+        "report": "gsd-review-gemini-review.md",
+        "evidence": [
+          {
+            "line": 153,
+            "quote": "| **R17** | MEDIUM | `06.56-04`, `06.56-06` | **CLOSED** | Task `04.2` (`06.56-04-PLAN.md:88,159,165,169-170`) explicitly rewrites `## Questionnaire answer example` in `docs/experimental/navigation.md` (moved from `docs/reference/experimental_navigation.md:458-488`, targeted by `examples/bootstrap5/project/features.py:881-885`) to cover `Detail \u00b7 Preview \u00b7 Workflow \u00b7 History`, context-toolbar `Edit`, and per-instance `PageAnswer`/`QuestionAnswer` `Help`, and adds `test_documented_questionnaire_example_narrative` (isolating lines between `## Questionnaire answer example` and `## Supported bounds`) in `tests/test1/test_experimental_navigation_docs.py`. Task `06.1` (`06.56-06-PLAN.md:108-111,123,128,132`) reads the delivered `navigation_demo` views/templates/tests, synchronizes `superpowers/notes/2026-11-30-questionnaire-navigation-api-draft.md`, and extends that same guard to verify consistency across both narratives and the delivered source. |"
+          }
+        ]
+      }
+    },
+    "status": "Closed at plan level; fresh signoff by all three configured reviewers"
+  },
+  {
+    "id": "R18",
+    "prior_severity": "HIGH",
+    "required_property": "The migration task explicitly covers affected example static/template assertions and verifies the migrated runtime contracts before dependent plans consume them.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-02-PLAN.md",
+        "line": 129,
+        "quote": "Addresses review concern R18: explicitly retarget the existing CSS/tree.js URL, deferred script, template render/default and shared-owner-header assertions in navigation_demo/tests.py; retarget the global-shell asset assertions in project/tests.py and static finder lookups in test_experimental_navigation_rendering.py. Update the string-valued _identity monkeypatch in test_experimental_navigation_identity.py as well as direct imports. Preserve asset multiplicity, opt-in absence, template origin, owner identity and header/control assertions. Run every migrated core navigation module here, including access, checks, costs, identity, preservation and rendering; run the full navigation_demo module plus the existing NavigationShellTest and NavigationCatalogueTest classes before dependent plans consume the moved app. Keep numerical query and permission expectations unchanged; repair stale paths rather than weakening checks."
+      }
+    ],
+    "reviewer_signoff": {
+      "grok-review": {
+        "report": "gsd-review-grok-review.md",
+        "evidence": [
+          {
+            "line": 95,
+            "quote": "| R18 | Closed | 02.1 drops the import-only limit, names the stale CSS, script, template, header, finder, and `_routes.resolve` assertions, and runs the seven navigation modules plus the full demo module and both shell/catalogue classes. |"
+          }
+        ]
+      },
+      "fable-review": {
+        "report": "gsd-review-fable-review.md",
+        "evidence": [
+          {
+            "line": 142,
+            "quote": "| R18 | HIGH | **Closed** | 02.1 (`06.56-02-PLAN.md:129`) no longer says \"import assertions only\" and names the CSS, script, template, header, finder and dotted-monkeypatch retargets. Its commands run all seven core navigation modules and the full `navigation_demo/tests.py` plus the two shell and catalogue classes. Every line cited in the finding is inside a selected command. |"
+          }
+        ]
+      },
+      "gemini-review": {
+        "report": "gsd-review-gemini-review.md",
+        "evidence": [
+          {
+            "line": 154,
+            "quote": "| **R18** | HIGH | `06.56-02` | **CLOSED** | Task `02.1` (`06.56-02-PLAN.md:127-129,139,142-151`) removes the `\"Update example import assertions only\"` restriction, explicitly assigns retargeting CSS/`tree.js`/template/header assertions in `examples/bootstrap5/navigation_demo/tests.py:273-279,534-536,682-685,893`, shell asset assertions in `examples/bootstrap5/project/tests.py:851-854`, static finder checks in `tests/test1/test_experimental_navigation_rendering.py:277`, and the string monkeypatch in `tests/test1/test_experimental_navigation_identity.py:305` without weakening numerical query/permission checks, and runs all seven core navigation modules plus `navigation_demo/tests.py`, `NavigationShellTest`, and `NavigationCatalogueTest` at Wave 2. |"
+          }
+        ]
+      }
+    },
+    "status": "Closed at plan level; fresh signoff by all three configured reviewers"
+  },
+  {
+    "id": "R19",
+    "prior_severity": "LOW",
+    "required_property": "The task that rewires the actual example startup has a completion check against that example configuration.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-01-PLAN.md",
+        "line": 220,
+        "quote": "Addresses review concern R19: after rewiring these runtime consumers, run the existing example manage.py check with its actual project.settings and source checkout using the populated example nox interpreter. Treat an import, app-registry, URLconf or Django system-check error as a failure of this task and repair the move before completion. This read-only startup check complements the isolated installed-wheel tracer; it neither migrates nor seeds the developer database."
+      }
+    ],
+    "reviewer_signoff": {
+      "grok-review": {
+        "report": "gsd-review-grok-review.md",
+        "evidence": [
+          {
+            "line": 96,
+            "quote": "| R19 | Closed | 01.1 runs source-mode `manage.py check` with `project.settings` and the example interpreter after rewiring the real consumers. |"
+          }
+        ]
+      },
+      "fable-review": {
+        "report": "gsd-review-fable-review.md",
+        "evidence": [
+          {
+            "line": 143,
+            "quote": "| R19 | LOW | **Closed** | 01.1 (`06.56-01-PLAN.md:220`) adds a second automated check, `manage.py check` with `project.settings` and the example interpreter, with its own `fails_when`, truth and acceptance criterion. Its coverage limit for the dotted menu module is noted under 06.56-01 as INFO. |"
+          }
+        ]
+      },
+      "gemini-review": {
+        "report": "gsd-review-gemini-review.md",
+        "evidence": [
+          {
+            "line": 155,
+            "quote": "| **R19** | LOW | `06.56-01` | **CLOSED** | Task `01.1` (`06.56-01-PLAN.md:187,220,227,232-234`) adds `@examples/bootstrap5/manage.py` (`manage.py:10`) to `read_first` and adds a mandatory source-mode `manage.py check` verification command using `DJANGO_SETTINGS_MODULE=project.settings` and `.nox/examples-3-12-django-6-0/bin/python` alongside `scripts/check_experimental_install.py`, proving the rewired example starts cleanly before Plan 01 completes. |"
+          }
+        ]
+      }
+    },
+    "status": "Closed at plan level; fresh signoff by all three configured reviewers"
+  }
+]

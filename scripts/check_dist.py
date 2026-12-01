@@ -28,14 +28,28 @@ SDIST_ALLOWED = {
     ".gitignore",
 }
 
-# Top-level entries allowed in the wheel: the five packages plus the .dist-info directory.
+# Top-level entries allowed in the wheel: the six bundled apps plus the .dist-info directory.
 WHEEL_PACKAGES = {
     "crud_views",
+    "crud_views_experimental",
     "crud_views_workflow",
     "crud_views_polymorphic",
     "crud_views_guardian",
     "crud_views_object_detail",
 }
+
+
+def obsolete_navigation_member(name: str) -> bool:
+    return (
+        name.startswith(
+            (
+                "crud_views/experimental/",
+                "crud_views/templates/crud_views/experimental/",
+                "crud_views/static/crud_views/experimental/",
+            )
+        )
+        or name == "crud_views/templatetags/crud_views_experimental_navigation.py"
+    )
 
 
 def sdist_violations(path: Path) -> list[str]:
@@ -46,7 +60,9 @@ def sdist_violations(path: Path) -> list[str]:
         parts = name.split("/", 2)
         if len(parts) < 2 or not parts[1]:
             continue  # the "<name>-<version>/" root itself
-        if parts[1] not in SDIST_ALLOWED:
+        if parts[1] not in SDIST_ALLOWED or (
+            parts[1] == "src" and len(parts) == 3 and obsolete_navigation_member(parts[2])
+        ):
             bad.append(name)
     return bad
 
@@ -57,7 +73,7 @@ def wheel_violations(path: Path) -> list[str]:
     bad = []
     for name in names:
         top = name.split("/", 1)[0]
-        if top not in WHEEL_PACKAGES and not top.endswith(".dist-info"):
+        if (top not in WHEEL_PACKAGES and not top.endswith(".dist-info")) or obsolete_navigation_member(name):
             bad.append(name)
     return bad
 

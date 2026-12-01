@@ -10,7 +10,9 @@ from django.test import override_settings
 from django.test.utils import CaptureQueriesContext
 from guardian.shortcuts import clear_ct_cache
 
-from crud_views.experimental.navigation import (
+from crud_views.lib.breadcrumb import CrudViewBreadcrumbMixin
+from crud_views.lib.link_access import LinkAccess, check_link_access
+from crud_views_experimental.navigation import (
     CrudViewNavigationMixin,
     Navigation,
     NavNode,
@@ -18,8 +20,6 @@ from crud_views.experimental.navigation import (
     _render,
     _resolver,
 )
-from crud_views.lib.breadcrumb import CrudViewBreadcrumbMixin
-from crud_views.lib.link_access import LinkAccess, check_link_access
 from tests.test1.app.models import Publisher
 from tests.test1.test_navbar import get_owner, navbar_routes, owner_routes
 
@@ -63,7 +63,11 @@ def test_unused_experiment_preserves_complete_response_and_work(monkeypatch, sta
                     assert b"Preserved owner" in response.content
                     assert response.context["cv_breadcrumb"].items
                     assert (b"cv-navbar " in response.content) is stable_navbar
-                    for marker in (b"experimental-navigation", b"experimental/navigation", b"<!-- navigation"):
+                    for marker in (
+                        b"experimental-navigation",
+                        b"crud_views_experimental/navigation",
+                        b"<!-- navigation",
+                    ):
                         assert marker not in response.content
                     view = response.context["view"]
                     assert check_link_access(ns.view, view.request.user, obj=view.object) is LinkAccess.ALLOWED

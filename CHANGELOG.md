@@ -6,6 +6,14 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Breaking
 
+- **Experimental navigation app move** (#425): enable `"crud_views_experimental"` in `INSTALLED_APPS` and
+  import from `crud_views_experimental.navigation`. Templates and static assets now belong under
+  `crud_views_experimental/navigation/`. This is a direct pre-1.0 move with no compatibility aliases;
+  the app ships in the same wheel without new dependencies or an experimental extra. Restart Django
+  processes and refresh collected static assets after updating imports and overrides. The logger identifier
+  remains `crud_views.experimental.navigation`; it is not a Python import path. See the
+  [before/after migration](docs/migrating-1.0.md#experimental-navigation-app-move).
+
 - **Link access hooks** (#407, #412 stage 3a, #413 stage 3b, #419 stage 4): package link consumers use the shared private check,
   with the bounded parent-only Guardian Cancel exception described below.
   `cv_has_access(user, obj)` receives only the target's own object or `None`; `cv_action_enabled(user, obj)`
@@ -733,7 +741,7 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Added
 
-- **Experimental navigation** (#423): opt-in `crud_views.experimental.navigation` ships in 1.0.0 with named
+- **Experimental navigation** (#423): opt-in `crud_views_experimental.navigation` ships in 1.0.0 with named
   static/dynamic menus, owner-rooted complete entity trees, explicit CRUD targets, scoped active selection,
   retained metadata and reusable HTML/data results. Applications own queries and destination choices;
   the shared link checker and independent destination request gates retain their contracts. The example's
@@ -745,7 +753,7 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   does not classify the non-Python surfaces. Experimental breaking changes may ship in minor releases with
   changelog and migration guidance; patch releases preserve compatibility. Stable promotion requires a
   separate explicit maintainer decision. Stable NavBar and `check_link_access` promises remain unchanged.
-  See the [API and policy](docs/reference/experimental_navigation.md),
+  See the [API and policy](docs/experimental/navigation.md),
   [opt-in adoption guide](docs/migrating-1.0.md#experimental-navigation-adoption) and
   [stability inventory](docs/development/stability.md). No version bump or automatic stable graduation.
 

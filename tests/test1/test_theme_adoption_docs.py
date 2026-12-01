@@ -11,10 +11,10 @@ from django.template import Context, Template
 from django.test import RequestFactory, override_settings
 from lxml import html
 
-from crud_views.apps import CrudViewsConfig
 from crud_views.lib import button_classes as bc
 from crud_views.lib.crispy import Column2, Column4, Column6, Column12
 from crud_views.lib.view.label_mode import default_label_mode, register_label_mode_defaults
+from crud_views_experimental.apps import CrudViewsExperimentalConfig
 from tests.test1.test_crispy_columns import render_column
 from tests.test1.test_form_frame import THEME_FRAME, _theme_templates
 from tests.test1.test_heading_docs import recipe
@@ -36,14 +36,16 @@ def test_experimental_class_reference_is_explicit_and_complete():
     assert heading in text
     section = text.split(heading, 1)[1].split("\n### ", 1)[0]
     documented = dict(re.findall(r"^\| `(experimental-navigation-[^`]+)` \| `([^`]+)` \|$", section, re.M))
-    assert documented == CrudViewsConfig.crud_views_button_class_defaults
+    assert documented == CrudViewsExperimentalConfig.crud_views_button_class_defaults
     assert len(documented) == 18
     for phrase in (
-        "160 effective default keys without workflow",
-        "178 effective default keys with workflow",
+        "core-only has **142 effective default keys**",
+        "core + workflow has **160 effective default keys**",
+        "core + experimental has **160 effective default keys**",
+        "core + workflow + experimental has **178 effective default keys**",
         "feature use remains opt-in",
-        "installed by `CrudViewsConfig`",
-        "experimental_navigation.md",
+        "installed by `CrudViewsExperimentalConfig`",
+        "../experimental/navigation.md",
         "minor releases",
         "patch releases preserve compatibility",
         "promotion requires a separate maintainer decision",
@@ -62,7 +64,7 @@ def test_experimental_settings_reference_uses_live_lookup_and_explicit_classific
         setting = section.split(f"### {name} (experimental)\n", 1)[1].split("\n### ", 1)[0]
         assert "**Experimental.**" in setting
         assert "call-time" in setting
-        assert "experimental_navigation.md" in setting
+        assert "../experimental/navigation.md" in setting
     for phrase in (
         "raw Django settings",
         "not captured at startup",
@@ -78,6 +80,19 @@ def test_experimental_settings_reference_uses_live_lookup_and_explicit_classific
         "`DEBUG=False`",
     ):
         assert phrase in section
+
+
+@pytest.mark.parametrize("name", ["buttons", "theme", "settings"])
+def test_documented_optional_app_default_counts(name):
+    text = " ".join((ROOT / f"docs/reference/{name}.md").read_text().replace("**", "").lower().split())
+    for apps, count in (
+        ("core-only", 142),
+        ("core + workflow", 160),
+        ("core + experimental", 160),
+        ("core + workflow + experimental", 178),
+    ):
+        assert f"{apps} has {count} effective default keys" in text
+    assert "crudviewsexperimentalconfig" in text
 
 
 @pytest.fixture(autouse=True)
@@ -387,8 +402,14 @@ def test_workflow_presentation_docs():
     assert len(CrudViewsWorkflowConfig.crud_views_button_class_defaults) == 18
     assert len(bc._get_default_button_classes()) == 178
     assert "stable core + workflow subset of 160 keys" in section
-    assert "160 effective default keys without workflow" in section
-    assert "178 effective default keys with workflow" in section
+    normalized = " ".join(section.split())
+    for phrase in (
+        "Core-only has 142 effective default keys",
+        "core + workflow has 160 effective default keys",
+        "core + experimental has 160 effective default keys",
+        "core + workflow + experimental has 178 effective default keys",
+    ):
+        assert phrase in normalized
     precedence = text.split("### Precedence\n", 1)[1].split("\n## ", 1)[0]
     assert "core defaults + installed-app defaults + theme registrations + CRUD_VIEWS_BUTTON_CLASSES" in precedence
     assert "collisions with core or another app's defaults are rejected" in precedence
@@ -405,7 +426,8 @@ def test_workflow_presentation_docs():
 
 
 @pytest.mark.parametrize("installed", [False, True])
-def test_workflow_optional_registration_recipe(installed):
+@pytest.mark.parametrize("experimental_installed", [False, True])
+def test_workflow_optional_registration_recipe(installed, experimental_installed):
     published = recipe(THEME, "### Optional workflow classes", "python")
     # A fresh setup executes the actual published ready method during app discovery, before requests.
     source = """
@@ -422,6 +444,8 @@ sys.modules[theme.__name__] = theme
 providers = ["workflow_docs_probe.ThemeConfig"]
 if INSTALLED:
     providers.append("crud_views_workflow")
+if EXPERIMENTAL_INSTALLED:
+    providers.append("crud_views_experimental")
 settings.configure(
     SECRET_KEY="docs-probe",
     INSTALLED_APPS=["django.contrib.auth", "django.contrib.contenttypes", "crud_views", *providers],
@@ -435,21 +459,26 @@ class ThemeConfig(AppConfig):
 theme.ThemeConfig = ThemeConfig
 django.setup()
 from crud_views.lib import button_classes as bc
-from crud_views.apps import CrudViewsConfig
+from crud_views_experimental.apps import CrudViewsExperimentalConfig
 from crud_views_workflow.apps import CrudViewsWorkflowConfig
 assert len(bc.DEFAULT_BUTTON_CLASSES) == 142
 assert len(CrudViewsWorkflowConfig.crud_views_button_class_defaults) == 18
-assert len(CrudViewsConfig.crud_views_button_class_defaults) == 18
-assert len(bc._get_default_button_classes()) == (178 if INSTALLED else 160)
-assert bc.get_button_class("experimental-navigation-tree", "toggle") == "btn btn-outline-secondary"
-bc.register_button_classes({"experimental-navigation-tree:toggle": "theme-toggle"})
-assert bc.get_button_class("experimental-navigation-tree", "toggle") == "theme-toggle"
-for value in ("project-toggle", "", None):
-    with override_settings(CRUD_VIEWS_BUTTON_CLASSES={"experimental-navigation-tree:toggle": value}):
-        assert bc.get_button_class("experimental-navigation-tree", "toggle") == (value or "")
-assert bc.get_button_class("experimental-navigation-tree", "toggle") == "theme-toggle"
-assert bc.get_button_class("experimental-navigation-top", "link") == "nav-link"
-assert bc.get_button_class("experimental-navigation-top", "dropdown-link") == "dropdown-item"
+assert len(CrudViewsExperimentalConfig.crud_views_button_class_defaults) == 18
+assert len(bc._get_default_button_classes()) == 142 + 18 * INSTALLED + 18 * EXPERIMENTAL_INSTALLED
+if EXPERIMENTAL_INSTALLED:
+    assert bc.get_button_class("experimental-navigation-tree", "toggle") == "btn btn-outline-secondary"
+    bc.register_button_classes({"experimental-navigation-tree:toggle": "theme-toggle"})
+    assert bc.get_button_class("experimental-navigation-tree", "toggle") == "theme-toggle"
+    for value in ("project-toggle", "", None):
+        with override_settings(CRUD_VIEWS_BUTTON_CLASSES={"experimental-navigation-tree:toggle": value}):
+            assert bc.get_button_class("experimental-navigation-tree", "toggle") == (value or "")
+    assert bc.get_button_class("experimental-navigation-tree", "toggle") == "theme-toggle"
+    assert bc.get_button_class("experimental-navigation-top", "link") == "nav-link"
+    assert bc.get_button_class("experimental-navigation-top", "dropdown-link") == "dropdown-item"
+else:
+    for key in CrudViewsExperimentalConfig.crud_views_button_class_defaults:
+        assert key not in bc._get_default_button_classes()
+        assert bc.get_button_class(*key.split(":")) == ""
 assert bc.get_button_class("form", "actions") == "d-flex flex-wrap gap-2"
 assert not bc.button_class_check_messages()
 registered = {key for key in bc._THEME_BUTTON_CLASSES if key.startswith("workflow:")}
@@ -484,7 +513,12 @@ for layer in ("settings", "theme"):
             bc.reset_button_classes_cache()
 """
     result = subprocess.run(
-        [sys.executable, "-c", f"INSTALLED = {installed!r}\nPUBLISHED = {published!r}\n" + source],
+        [
+            sys.executable,
+            "-c",
+            f"INSTALLED = {installed!r}\nEXPERIMENTAL_INSTALLED = {experimental_installed!r}\n"
+            f"PUBLISHED = {published!r}\n" + source,
+        ],
         capture_output=True,
         text=True,
         timeout=30,

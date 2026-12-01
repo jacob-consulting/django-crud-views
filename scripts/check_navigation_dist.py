@@ -14,6 +14,8 @@ from pathlib import Path
 REQUIRED_MEMBERS = {
     "crud_views_experimental/__init__.py",
     "crud_views_experimental/apps.py",
+    "crud_views_experimental/locale/de/LC_MESSAGES/django.po",
+    "crud_views_experimental/locale/de/LC_MESSAGES/django.mo",
     "crud_views_experimental/templatetags/__init__.py",
     "crud_views_experimental/navigation/__init__.py",
     "crud_views_experimental/navigation/_diagnostics.py",

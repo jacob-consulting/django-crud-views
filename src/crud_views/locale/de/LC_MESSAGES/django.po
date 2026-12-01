@@ -1659,32 +1659,3 @@ msgid "%(counter)s record will be skipped"
 msgid_plural "%(counter)s records will be skipped"
 msgstr[0] "%(counter)s Eintrag wird übersprungen"
 msgstr[1] "%(counter)s Einträge werden übersprungen"
-
-#: experimental/navigation/_resolver.py:170
-#, python-format
-msgid "Navigation for %(object)s"
-msgstr "Navigation für %(object)s"
-
-#: experimental/navigation/_render.py:33 experimental/navigation/_render.py:37
-#: templates/crud_views/experimental/navigation/navbar.html:6
-#, python-format
-msgid "Expand %(label)s"
-msgstr "%(label)s aufklappen"
-
-#: experimental/navigation/_render.py:34 experimental/navigation/_render.py:38
-#, python-format
-msgid "Collapse %(label)s"
-msgstr "%(label)s zuklappen"
-
-#: templates/crud_views/experimental/navigation/children.html:3
-#: templates/crud_views/experimental/navigation/navbar.html:4
-#: templates/crud_views/experimental/navigation/navbar.html:9
-msgid "Current item"
-msgstr "Aktueller Eintrag"
-
-#: templates/crud_views/experimental/navigation/children.html:3
-#: templates/crud_views/experimental/navigation/navbar.html:4
-#: templates/crud_views/experimental/navigation/navbar.html:6
-#: templates/crud_views/experimental/navigation/navbar.html:9
-msgid "Current section"
-msgstr "Aktueller Bereich"

@@ -5,16 +5,16 @@ current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
 current_plan: 15
 status: verifying
-stopped_at: Phase 06.55 visual UAT requests split layout, shared root header and lighter disclosures; three previews await selection
-last_updated: "2026-12-01T06:25:00Z"
+stopped_at: Phase 06.55 option A implemented and verified; final visual UAT pending, A/B/C archived
+last_updated: "2026-12-01T06:46:17Z"
 last_activity: 2026-12-01
-last_activity_desc: Recorded visual UAT issue G-06.55-1 and built three interactive layout previews on port 9000
-state_head: c7aab28940cd6d0ee1cfac16ad6bd3fe231e6e62
+last_activity_desc: Implemented selected layout A, verified the example and preserved A/B/C with a restart launcher
+state_head: bbf9537d
 progress:
   total_phases: 62
   completed_phases: 60
-  total_plans: 339
-  completed_plans: 339
+  total_plans: 340
+  completed_plans: 340
 milestone_name: milestone
 ---
 
@@ -32,13 +32,13 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 
 ## Current Position
 
-Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — LAYOUT PREVIEW FEEDBACK
-Current Plan: 15
-Total Plans in Phase: 15
-Status: All original plans executed — user requests visual changes under G-06.55-1; preview direction pending
-Last activity: 2026-12-01 — Three interactive split-layout sketches served on port 9000; production templates unchanged
+Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — IMPLEMENTED LAYOUT UAT
+Current Plan: 16
+Total Plans in Phase: 16
+Status: 16/16 plans executed — option A implemented; final visual acceptance and verification refresh pending
+Last activity: 2026-12-01 — Option A implemented and checked; full A/B/C blueprint archive retained in the phase folder
 
-Next: Compare .planning/sketches/001-navigation-split-layout on http://localhost:9000/. The user requests a shared QuestionnaireAnswer instance header above a left-tree/right-content custom layout and lighter expand icons. Variants A (simple sidebar), B (two cards), and C (resizable workspace) are interactive throwaway previews; no winner is selected and production templates are unchanged. Record the chosen direction before implementing the UAT gap. The original 15 plans/35 tasks and 78 verified truths retain their prior evidence; phase completion, shipping and issue closure remain pending. Four older external Tabler harness checks remain limited by missing companion tblib. Port 9000 now serves the preview at the user's explicit request; the old screenshot gallery remains at /gallery.html.
+Next: Review implemented A at http://localhost:9000/experimental-navigation/questionnaire_answer/101/detail/ (alice/alice). The shared QuestionnaireAnswer header spans a left tree and ordinary Bootstrap content card; chevrons are light and unboxed. All original plans plus gap plan 16 are executed. Final checks: 746 examples +350 subtests, 45 locale, 41 guards, 25 browser scenarios. Complete A/B/C blueprints (including B) and restart launcher are preserved at the phase's previews/navigation-split-layout/ and served at /blueprints/. Final visual UAT and fresh whole-phase verification remain pending; old verification fingerprints are historical. The live server uses a disposable database and leaves port 8080 untouched. No ship/push/merge or phase completion.
 
 ### Phase 06.55 plan 12 — 2026-11-30
 
@@ -2992,6 +2992,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-01T06:25:00Z
-Stopped at: Phase 06.55 visual UAT requests split layout, shared root header and lighter disclosures; three previews await selection
+Last session: 2026-12-01T06:47:17Z
+Stopped at: Phase 06.55 option A implemented and verified; final visual UAT pending, A/B/C archived
 Resume file: None

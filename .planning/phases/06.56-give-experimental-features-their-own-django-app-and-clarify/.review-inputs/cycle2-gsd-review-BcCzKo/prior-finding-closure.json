@@ -1,0 +1,421 @@
+[
+  {
+    "id": "R1",
+    "prior_severity": "HIGH",
+    "required_property": "Every live consumer of the moved import/default ownership has an assigned migration task, and current default-count documentation agrees with app activation.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-02-PLAN.md",
+        "line": 128,
+        "quote": "Addresses review concern R1: migrate project/test_navigation_logging.py imports while retaining the logger identifier. In test_button_classes_templates.py, replace the exact old AppConfig/path mask with CrudViewsExperimentalConfig at crud_views_experimental/apps.py, retarget all bounded mask fixtures, and use that app's mapping in the shipped-default union; preserve the all-app source scan. In test_theme_adoption_docs.py, update the module and subprocess imports and extend test_workflow_optional_registration_recipe across workflow omitted/enabled and experimental omitted/enabled: effective counts are core 142, core+workflow 160, core+experimental 160, both 178; experimental keys resolve only when enabled. Runtime cases are verified here; the file's documentation expectations and full-file check are assigned to 04.2 together with the docs they read, preventing an intermediate check against unrevised text."
+      },
+      {
+        "plan": "06.56-04-PLAN.md",
+        "line": 156,
+        "quote": "Addresses review concerns R1/R2: migrate the current reference index and settings guide links to ../experimental/navigation.md with their existing supported anchors. Update the existing five-page backlink assertions in test_experimental_navigation_docs.py and documentation expectations in test_theme_adoption_docs.py, including its import/default ownership and Experimental guide path. Reconcile buttons/theme/settings prose and exact test phrases to distinguish core-only 142 defaults, core+workflow 160, core+experimental 160, and both installed 178; identify CrudViewsExperimentalConfig as the experimental contributor. Preserve the stable core/workflow subsets and existing theme/project precedence. Plan 02 already migrated that test module's runtime setup; run its full file here after the reference tables/prose are current. Add no new documentation redirect or compatibility alias.</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R1 | HIGH | **CLOSED** | `PHASE/06.56-02-PLAN.md:128` assigns all three files with a four-way count matrix (142/160/160/178); `PHASE/06.56-04-PLAN.md:156` owns the count prose. A fresh sweep for `crud_views.experimental`, `crud_views/experimental` and `CrudViewsConfig.crud_views_button_class_defaults` found no consumer without an owner. `tests/test1/test_coverage_config.py:24-27` needs no edit, only the planned source-list addition. Signoff: ownership is complete; the remaining weakness is verification breadth (N2). |"
+      ],
+      "grok-review": [
+        "| R1 | CLOSED | `06.56-02-PLAN.md:126` assigns `test_button_classes_templates.py`, `test_theme_adoption_docs.py`, and `project/test_navigation_logging.py`, with focused verifies at `:143` and the logging command. `06.56-04-PLAN.md:154` reconciles 142/160/160/178 with `CrudViewsExperimentalConfig`. Counts match `apps.py:12-29` (18) plus the existing 142/18 split in `test_theme_adoption_docs.py:440-443`. |"
+      ],
+      "gemini-review": [
+        "| **R1** | HIGH | **CLOSED** (Signed off) | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md:27-29,103,128,140,145,148` assigns `tests/test1/test_button_classes_templates.py`, `tests/test1/test_theme_adoption_docs.py` (runtime setup/counts), and `examples/bootstrap5/project/test_navigation_logging.py` with focused pytest checks. `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md:18-23,138,156,166` assigns the `142` / `160` / `160` / `178` optional-app count prose in `docs/reference/{buttons,theme,settings}.md` and runs the full `tests/test1/test_theme_adoption_docs.py` module. | Confirmed against `tests/test1/test_button_classes_templates.py:17,64-66,126-173,201-205`, `tests/test1/test_theme_adoption_docs.py:14,39-46,386-391,427-444`, `docs/reference/buttons.md:329-335,365-367`, `docs/reference/theme.md:281`, and `examples/bootstrap5/project/test_navigation_logging.py:13,15`. Splitting runtime migration (`02.1`, wave 2) from prose assertions (`04.2`, wave 3) avoids an intermediate failure against unedited docs while ensuring full-module verification in `04.2` and `07.2`. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R2",
+    "prior_severity": "HIGH",
+    "required_property": "Every current reference backlink to the removed guide resolves through the supported Experimental documentation location.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-04-PLAN.md",
+        "line": 156,
+        "quote": "Addresses review concerns R1/R2: migrate the current reference index and settings guide links to ../experimental/navigation.md with their existing supported anchors. Update the existing five-page backlink assertions in test_experimental_navigation_docs.py and documentation expectations in test_theme_adoption_docs.py, including its import/default ownership and Experimental guide path. Reconcile buttons/theme/settings prose and exact test phrases to distinguish core-only 142 defaults, core+workflow 160, core+experimental 160, and both installed 178; identify CrudViewsExperimentalConfig as the experimental contributor. Preserve the stable core/workflow subsets and existing theme/project precedence. Plan 02 already migrated that test module's runtime setup; run its full file here after the reference tables/prose are current. Add no new documentation redirect or compatibility alias.</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R2 | HIGH | **CLOSED** | Every hit for `experimental_navigation.md` is assigned. `buttons.md:335`, `index.md:36`, `javascript.md:34`, `settings.md:22,35,47`, `theme.md:232` and `reference/.pages:27` go to 04.2 (`PHASE/06.56-04-PLAN.md:154-156`). `features.py:883` and `project/tests.py:705` go to 04.1. `migrating-1.0.md:15,36`, `CHANGELOG.md:748` and the draft go to 06.1; `stability.md:155` and `test_experimental_navigation_inventory.py:163` go to 06.3. The strict MkDocs build (`PHASE/06.56-06-PLAN.md:185`) backstops any miss. |"
+      ],
+      "grok-review": [
+        "| R2 | CLOSED | `06.56-04-PLAN.md:154` owns `docs/reference/index.md` and `settings.md` and retargets the five-page assertion in `test_experimental_navigation_docs.py:341-346`. |"
+      ],
+      "gemini-review": [
+        "| **R2** | HIGH | **CLOSED** (Signed off) | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md:21-22,138,140-141,156,164-167` adds `docs/reference/index.md` and `docs/reference/settings.md` to Task `04.2`, retargets all five reference backlinks to `../experimental/navigation.md` (preserving anchors), updates exact link assertions in `tests/test1/test_experimental_navigation_docs.py` and `tests/test1/test_theme_adoption_docs.py`, and executes both test files. | Confirmed against `docs/reference/index.md:36`, `docs/reference/settings.md:22,35,47`, `docs/reference/buttons.md:335`, `docs/reference/theme.md:232`, `docs/reference/javascript.md:34`, `tests/test1/test_experimental_navigation_docs.py:341-346`, and `tests/test1/test_theme_adoption_docs.py:46,65`. No other current `docs/reference/*.md` file links to `experimental_navigation.md`. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R3",
+    "prior_severity": "MEDIUM",
+    "required_property": "The maintained translation extraction/compilation workflow and its documentation include every shipped catalogue after the app move.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-01-PLAN.md",
+        "line": 251,
+        "quote": "Addresses review concern R3: enroll crud_views_experimental in taskfile.yaml I18N_PACKAGES and settings_i18n.py INSTALLED_APPS so the maintained msg-make/msg-comp commands include its catalogue; update docs/development/i18n.md package lists and extraction/compilation instructions. Keep existing commands and gettext/polib fallback boundaries, with no translation framework or unrelated catalogue rewrite. Add test_translation_workflow_enrolls_experimental_app to test_experimental_app.py: compare the shipped on-disk package catalogues against extraction packages, management settings and documented catalogue ownership, including the new app. This check reads configuration without running extraction or altering catalogues; actual new PO/MO compilation/parity and German rendering remain required above.</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R3 | MED | CLOSED | `PHASE/06.56-01-PLAN.md:251` enrolls `taskfile.yaml:6`, `settings_i18n.py:11-19` and `docs/development/i18n.md`, with a named enrollment test in the 01.2 command. |"
+      ],
+      "grok-review": [
+        "| R3 | CLOSED | `06.56-01-PLAN.md` task 01.2 enrolls `taskfile.yaml:6`, `settings_i18n.py:11-19`, and `docs/development/i18n.md:15-23` and adds `test_translation_workflow_enrolls_experimental_app`. |"
+      ],
+      "gemini-review": [
+        "| **R3** | MEDIUM | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md:42-44,70,121,233,251,256,259` enrolls `crud_views_experimental` in `taskfile.yaml`, `settings_i18n.py`, and `docs/development/i18n.md`, and adds `test_translation_workflow_enrolls_experimental_app` in `tests/test1/test_experimental_app.py`. | Confirmed against `taskfile.yaml:6,102-115`, `settings_i18n.py:11-19`, and `docs/development/i18n.md:15-24,58-64,78-80,181,208`. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R4",
+    "prior_severity": "MEDIUM",
+    "required_property": "The effects of changing the shared top-navigation section class are explicitly covered for both the closed containing toggle and its other rendered consumers.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-04-PLAN.md",
+        "line": 119,
+        "quote": "Addresses review concern R4: the existing link-section slot is shared by top links, containing toggles, dropdown links and unlinked group spans. Add focused top-renderer assertions for all these existing consumers, preserving exact-page aria-current semantics and hidden section text. An active containing dropdown link intentionally receives Bootstrap's dropdown-item active appearance when the menu is open; this follows the selected shared-slot treatment, without a new class key or resolver change. 07.1 observes the closed toggle and opened dropdown in the real browser; include both in end-of-phase visual review.</action>"
+      },
+      {
+        "plan": "06.56-07-PLAN.md",
+        "line": 107,
+        "quote": "Addresses review concern R4: within menu-section-active also open the containing dropdown and observe the existing active dropdown entries/group spans, checking their intended Bootstrap shared-slot appearance, readability and no false aria-current=page. Capture both closed/open states; retain the selected standard navbar rather than creating another class slot."
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R4 | MED | CLOSED | `PHASE/06.56-04-PLAN.md:119` and `PHASE/06.56-07-PLAN.md:107` cover all four consumers of the slot (`navbar.html:4,6,9`). The existing example helpers already accept `active` (`examples/bootstrap5/project/tests.py:960-976`). |"
+      ],
+      "grok-review": [
+        "| R4 | CLOSED | `navbar.html:4-9` shares `link-section`. `06.56-04-PLAN.md` task 04.1 covers top, toggle, dropdown, and group consumers. `06.56-07-PLAN.md` task 07.1 observes closed and open menus. `active` on the existing `nav-link dropdown-toggle` (`apps.py:19`) is the approved slot. |"
+      ],
+      "gemini-review": [
+        "| **R4** | MEDIUM | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-04-PLAN.md:35,119,124,130` adds server assertions across all four `experimental-navigation-top:link-section` consumers (top links, toggles, dropdown links, group spans). `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md:107,116,123,182` inspects both closed and open dropdown states in `menu-section-active` and `<human-check>`. | Confirmed against `src/crud_views/templates/crud_views/experimental/navigation/navbar.html:4,6,9`, `src/crud_views/experimental/navigation/_identity.py:67-68`, and Bootstrap 5.3.3 `.dropdown-item.active` (`#fff` on `#0d6efd`, contrast ratio `4.50:1`, satisfying `tests/browser/experimental-navigation.cjs:140`). |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R5",
+    "prior_severity": "MEDIUM",
+    "required_property": "The migrated browser server and new browser scenarios receive a real execution check at the producing task boundary before they are described as working.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-02-PLAN.md",
+        "line": 168,
+        "quote": "Addresses review concern R5: execute the existing real smoke case at this producing boundary after migrating runner/server paths. It must start the owned Django server, log in normally, load moved assets, validate current source receipts and clean up its database/process. Preserve the old owner-row expectation here because plan 03 has not yet changed it; 07.1 explicitly reconciles that inherited expectation before the final all-case run. Record the unique smoke report path in this plan's SUMMARY; unit evidence tests alone do not prove server startup.</action>"
+      },
+      {
+        "plan": "06.56-07-PLAN.md",
+        "line": 111,
+        "quote": "Addresses review concern R5: reconcile the inherited runner assertion that expects three owner links to the four final owner destinations while preserving custom Review-route coverage. Run the existing all-case real browser command in this task after implementing the scenarios and their validator. Record the unique report path, command/runtime details, source hashes and screenshots in 07-SUMMARY and pass that receipt to 07.2. A missing scenario, bad server import or failed actual interaction must be fixed here before completion; unit validator success and syntax checking are insufficient.</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R5 | MED | CLOSED | Real smoke run at `PHASE/06.56-02-PLAN.md:179`; real all-case run at `PHASE/06.56-07-PLAN.md:123`. The smoke path has no three-link assertion (that sits in `actions`, `tests/browser/experimental-navigation.cjs:311-312`), so it is runnable at wave 2. |"
+      ],
+      "grok-review": [
+        "| R5 | CLOSED | `06.56-02-PLAN.md` task 02.2 runs existing `--case smoke` after the path move. `06.56-07-PLAN.md` task 07.1 runs `--case all` and reconciles `experimental-navigation.cjs:311-312`. Smoke returns before that assertion (`experimental-navigation.cjs:185-212`). |"
+      ],
+      "gemini-review": [
+        "| **R5** | MEDIUM | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md:168,172,179-180` runs `--case smoke` at Task `02.2`. `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md:23,111,116,123-124,142` reconciles the inherited 3-link assertion and runs `--case all` at Task `07.1`, with `07.2` reusing only a hash-matched receipt. | Confirmed against `tests/browser/experimental-navigation.cjs:185-272` (`smoke` exits at line `272` before the `['detail', 'update', 'review']` loop at lines `298-312`), so `--case smoke` is compatible with Wave 2 state prior to Plan 03. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R6",
+    "prior_severity": "MEDIUM",
+    "required_property": "Existing German navigation expectations and exact PO source-line occurrences are reconciled with the changed views and four owner sections.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-06-PLAN.md",
+        "line": 147,
+        "quote": "Addresses review concern R6: reconcile existing German navigation assertions, not only new tests. In test_i18n.py remove or retarget the obsolete View requirement for navigation_demo/views.py, update the old three-owner-label expectation to Detail/Preview/Workflow/History translations, and keep Review required only for remaining custom Review routes. Resynchronize every affected PO occurrence filename AND exact line number against the final views/templates/features source after plans 03\u201305, preserving the existing line-exact source checks rather than relaxing them. Add translated Help action/short labels and new section headings from R11/R15 to the same catalogue. The existing navigation-selected test command must include test_navigation_demo_catalog_entries and test_navigation_demo_pages_render_german as well as the new test.</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R6 | MED | CLOSED | `PHASE/06.56-06-PLAN.md:147` names the `View` entry, the three-label assertion and the line-exact resync (`examples/bootstrap5/test_i18n.py:372,417-422,473`). |"
+      ],
+      "grok-review": [
+        "| R6 | CLOSED | `06.56-06-PLAN.md` task 06.2 retargets `test_i18n.py:372` and `:473`, resyncs occurrence lines at `:417-422`, and selects `test_navigation_demo_catalog_entries` and `test_navigation_demo_pages_render_german`. |"
+      ],
+      "gemini-review": [
+        "| **R6** | MEDIUM | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md:31,147,152,155-157` removes/retargets the obsolete `\"View\"` requirement on `navigation_demo/views.py`, updates the German owner-row expectation to the four sections, adds R11/R15 strings, and resynchronizes exact PO filenames and line numbers without relaxing line-exact checks. | Confirmed against `examples/bootstrap5/test_i18n.py:371-372,417-422,473`. The `-k \"experimental_sections_and_help_translations or navigation\"` selector executes `test_navigation_demo_catalog_entries`, `test_navigation_demo_pages_render_german`, and the new test together. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R7",
+    "prior_severity": "MEDIUM",
+    "required_property": "Current unreleased release notes expose the new supported import and guide rather than leaving contradictory adoption instructions.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-06-PLAN.md",
+        "line": 115,
+        "quote": "Addresses review concern R7: amend the existing Unreleased #423 Added entry as well as adding this phase's Breaking entry. Replace its old supported import and removed guide link with the new import and Experimental guide; Unreleased adoption text is current guidance, so the historical-text allowance above does not apply to it. Preserve released history and explicit before/after migration examples. Extend existing documentation assertions to inspect that current Unreleased section and reject contradictory supported-path instructions."
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R7 | MED | CLOSED | `PHASE/06.56-06-PLAN.md:115` targets the Unreleased entry; `CHANGELOG.md:736,748` sit between `## Unreleased` (line 3) and `## 0.30.0` (line 1119). |"
+      ],
+      "grok-review": [
+        "| R7 | CLOSED | `06.56-06-PLAN.md` task 06.1 amends the Unreleased `#423` entry at `CHANGELOG.md:736-748` and excludes it from the historical-text allowance. |"
+      ],
+      "gemini-review": [
+        "| **R7** | MEDIUM | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md:31,98,115,122,125` explicitly amends the `Unreleased` `#423` `### Added` entry in `CHANGELOG.md` alongside adding the `#425` `### Breaking` entry and `docs/migrating-1.0.md` section, and verifies via `tests/test1/test_experimental_navigation_docs.py`. | Confirmed against `CHANGELOG.md:3,736-750` and `tests/test1/test_experimental_navigation_docs.py:398-418`. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R8",
+    "prior_severity": "LOW",
+    "required_property": "Maintained developer package and documentation-navigation inventories reflect the new bundled app and docs section.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-01-PLAN.md",
+        "line": 218,
+        "quote": "Addresses review concern R12: read the tracked relocation sources before this task; inspect src/crud_views_experimental/navigation/__init__.py only after creating the destination. Update the distribution allowlist's five-package comment to six bundled apps as part of the existing manifest change (R8).</action>"
+      },
+      {
+        "plan": "06.56-06-PLAN.md",
+        "line": 117,
+        "quote": "Addresses review concern R8: update CLAUDE.md's package overview to six bundled apps and describe explicit crud_views_experimental activation; AGENTS.md is its symlink, so edit the target only once. Update mkdocs.yml's navigation-owner comment to include docs/experimental/.pages. The allowlist's package-count comment is already reconciled in 01.1. Keep these changes limited to factual maintained inventories.</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R8 | LOW | CLOSED | `PHASE/06.56-01-PLAN.md:218` (allowlist comment) and `PHASE/06.56-06-PLAN.md:117` (`CLAUDE.md`, `mkdocs.yml`). `AGENTS.md -> CLAUDE.md` is a symlink, confirmed. |"
+      ],
+      "grok-review": [
+        "| R8 | CLOSED | `06.56-01-PLAN.md` task 01.1 updates `scripts/check_dist.py:31`. `06.56-06-PLAN.md` task 06.1 updates `CLAUDE.md:7-13` once (`AGENTS.md` is a symlink) and `mkdocs.yml:3-4`. |"
+      ],
+      "gemini-review": [
+        "| **R8** | LOW | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md:28,179,218` updates `scripts/check_dist.py`'s package-count comment; `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-06-PLAN.md:20-21,98,117,122` updates `CLAUDE.md` (editing the `AGENTS.md` symlink target once) and `mkdocs.yml`. | Confirmed against `scripts/check_dist.py:31`, `CLAUDE.md:7-13`, and `mkdocs.yml:3-4`. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R9",
+    "prior_severity": "MEDIUM",
+    "required_property": "The final verification includes the project's declared Ruff format gate and checks all phase-modified Python files.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-07-PLAN.md",
+        "line": 146,
+        "quote": "Addresses review concern R9: the two Ruff commands below use the complete union of Python files owned by this phase's plans, including conftest, literal/native-attribute guards, theme-adoption/logging tests and settings_i18n.py. Run both lint and format --check without automatic fixing, so unrelated user edits are never reformatted. New phase Python files added during justified execution deviations must be included in this same bounded scope before accepting the check."
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R9 | MED | CLOSED | I recounted the union of Python files across all seven plans: 44, and each appears in both Ruff commands (`PHASE/06.56-07-PLAN.md:176,178`). |"
+      ],
+      "grok-review": [
+        "| R9 | CLOSED | `06.56-07-PLAN.md` task 07.2 runs `ruff check` and `ruff format --check` over the same 44 phase-owned Python paths, including `conftest.py`, `test_alerts.py`, `test_button_classes.py`, and `settings_i18n.py`. |"
+      ],
+      "gemini-review": [
+        "| **R9** | MEDIUM | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md:22,146,153,176-179` runs both `ruff check` and `ruff format --check` across all 44 phase-modified Python files. | Verified exact set equality between the 44 `.py` paths across all seven plans' `files_modified` lists and both Ruff commands at `06.56-07-PLAN.md:176,178`. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R10",
+    "prior_severity": "LOW",
+    "required_property": "Whitespace verification covers the phase-owned final working-tree changes as well as already committed changes.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-07-PLAN.md",
+        "line": 148,
+        "quote": "Addresses review concern R10: after writing final evidence, stage only this task's ACCEPTANCE.md and VALIDATION.md so the new untracked acceptance file participates in Git whitespace checking. Run the committed-range check and the HEAD-to-working-tree check below, both restricted to phase-owned paths; the second includes staged and unstaged owned changes. Preserve unrelated dirty files and do not stage them. If a checked file already contains user-owned changes, report their baseline separately rather than silently editing it. Implementation task changes must be committed before recording final evidence; recheck owned whitespace if final receipt text changes.</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R10 | LOW | CLOSED | `PHASE/06.56-07-PLAN.md:148,180,183`; the base hash resolves to `376c3635\u2026`. |"
+      ],
+      "grok-review": [
+        "| R10 | CLOSED | Task 07.2 stages only `ACCEPTANCE.md` and `VALIDATION.md`, then checks `376c363\u2026HEAD` and `git diff --check HEAD` on phase-owned paths. |"
+      ],
+      "gemini-review": [
+        "| **R10** | LOW | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md:22,148,153,180,183-184` stages only `06.56-ACCEPTANCE.md` and `06.56-VALIDATION.md` and runs both `git diff --check 376c363557f1b11fd0f874c1b45ac07cfd4f6ae9..HEAD -- ...` and `git diff --check HEAD -- ...` scoped to all 104 phase-owned paths. | Verified commit `376c363557f1b11fd0f874c1b45ac07cfd4f6ae9` exists in git history and the 104-path union in `06.56-07-PLAN.md:180,183` equals `files_modified \u222a files_deleted` across Plans `01`\u2013`07`. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R11",
+    "prior_severity": "HIGH",
+    "required_property": "Each instance Help action is identifiable as Help in the existing context toolbar and has a valid presentation under the configured label mode.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-05-PLAN.md",
+        "line": 103,
+        "quote": "Addresses review concern R11: on both Help classes explicitly set cv_action_label_template_code and cv_action_short_label_template_code to translated Help and cv_context_action_label_mode=\"label\". This existing target-level option makes the context button visibly Help despite the example's icon-only floor, with no new icon key, blank-icon fallback or toolbar infrastructure change. Leave the inherited action icon unused in this label-only context presentation. Add a request/render assertion under the actual example defaults and strict icon settings that each authorized Help anchor has the Help visible/accessibility name, targets the correct nested URL and does not inherit Detail's caption; unrelated context buttons and the four-item owner row retain their existing modes."
+      },
+      {
+        "plan": "06.56-06-PLAN.md",
+        "line": 147,
+        "quote": "Addresses review concern R6: reconcile existing German navigation assertions, not only new tests. In test_i18n.py remove or retarget the obsolete View requirement for navigation_demo/views.py, update the old three-owner-label expectation to Detail/Preview/Workflow/History translations, and keep Review required only for remaining custom Review routes. Resynchronize every affected PO occurrence filename AND exact line number against the final views/templates/features source after plans 03\u201305, preserving the existing line-exact source checks rather than relaxing them. Add translated Help action/short labels and new section headings from R11/R15 to the same catalogue. The existing navigation-selected test command must include test_navigation_demo_catalog_entries and test_navigation_demo_pages_render_german as well as the new test.</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R11 | HIGH | **CLOSED** | `PHASE/06.56-05-PLAN.md:103`. I traced the mechanism: `cv_get_action_label_mode` falls to `target_default` when no map names the key (`src/crud_views/lib/view/base.py:507-517`), and that value is the target's `cv_context_action_label_mode` (`base.py:675,879`). The example sets no context map (`examples/bootstrap5/project/settings.py:158-170`), so `\"label\"` on the Help classes wins over the icon floor. `test_help_presentation` is in the 05.1 selector (`:113`). |"
+      ],
+      "grok-review": [
+        "| R11 | CLOSED | `cv_context_action_label_mode` exists (`base.py:155-159`). Label mode skips icon-only failure (`button_data.py:159-161,198-199`; `action.html:8`). `06.56-05-PLAN.md` task 05.1 sets Help labels and `\"label\"`, and `test_help_presentation` renders under the example floor (`settings.py:166-168`). |"
+      ],
+      "gemini-review": [
+        "| **R11** | HIGH | **CLOSED** (Signed off) | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md:21,71,103,105,110,113-115` configures translated `cv_action_label_template_code` / `cv_action_short_label_template_code` (`Help`) and `cv_context_action_label_mode = \"label\"` on `PageAnswerHelpView` and `QuestionAnswerHelpView`, plus `test_help_presentation` under strict icon-only defaults. | Confirmed against `src/crud_views/lib/view/base.py:159,517,675,879`, `src/crud_views/lib/view/buttons.py:437-445`, `src/crud_views/lib/views/detail.py:16-19`, and `examples/bootstrap5/project/settings.py:168`. `cv_context_action_label_mode = \"label\"` is the exact existing `#269` target-level override, preventing `Detail` caption/icon inheritance and avoiding `viewset.W292` warnings. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R12",
+    "prior_severity": "LOW",
+    "required_property": "Task read_first prerequisites exist before the task starts, or are explicitly identified as outputs to read after creation.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-01-PLAN.md",
+        "line": 218,
+        "quote": "Addresses review concern R12: read the tracked relocation sources before this task; inspect src/crud_views_experimental/navigation/__init__.py only after creating the destination. Update the distribution allowlist's five-package comment to six bundled apps as part of the existing manifest change (R8).</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R12 | LOW | CLOSED | 01.1 `read_first` lists the tracked old sources; the destination is read after creation (`PHASE/06.56-01-PLAN.md:218`). |"
+      ],
+      "grok-review": [
+        "| R12 | CLOSED | `06.56-01-PLAN.md` task 01.1 `read_first` lists the existing move source and inspects the destination after creation. |"
+      ],
+      "gemini-review": [
+        "| **R12** | LOW | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-01-PLAN.md:180-210,218` removes `src/crud_views_experimental/navigation/__init__.py` from `<read_first>`, reading existing sources before relocation and inspecting the destination after creation. | Verified topologically across all 15 tasks in Plans `01`\u2013`07`: every `<read_first>` path exists prior to task start. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R13",
+    "prior_severity": "MEDIUM",
+    "required_property": "The native-attribute guard continues scanning actual moved experimental templates, not only an updated allowance fixture.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-02-PLAN.md",
+        "line": 130,
+        "quote": "Addresses review concern R13: extend the real native-attribute scan in test_alerts.py to both src/crud_views/templates and src/crud_views_experimental/templates. Preserve one precise relocated navbar allowance rather than permitting an entire directory or retaining a second old allowance. Add a mutation test exercising a copy of the actual shipped experimental template root: native data attributes in tree/children/other paths must fail, while only the exact navbar dropdown is allowed. Existing core scan coverage and unknown-path failures remain enforced.</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R13 | MED | CLOSED | `PHASE/06.56-02-PLAN.md:130` scans both roots and adds a mutation on the real root (`tests/test1/test_alerts.py:23,390-392`). |"
+      ],
+      "grok-review": [
+        "| R13 | CLOSED | `test_alerts.py:23,390-392` scans only `src/crud_views/templates`. Task 02.1 adds `src/crud_views_experimental/templates` and a negative copy of that root. |"
+      ],
+      "gemini-review": [
+        "| **R13** | MEDIUM | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-02-PLAN.md:39,130,135,140` extends `tests/test1/test_alerts.py` to scan both `src/crud_views/templates` and `src/crud_views_experimental/templates`, retains only the single relocated navbar allowance, and adds a negative mutation test over a copy of the shipped experimental template root. | Confirmed against `tests/test1/test_alerts.py:23,25-32,378-431`. Both roots contain allowed native dropdown templates (`actions_menu*.html`/`language_selector.html` in core; `navbar.html` in experimental), satisfying `assert matches` at `test_alerts.py:385` for both roots. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R14",
+    "prior_severity": "MEDIUM",
+    "required_property": "The exact example source-panel inventory and its registered-view coverage are synchronized and verified when new section/Help templates and routes are added.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-03-PLAN.md",
+        "line": 111,
+        "quote": "Addresses review concern R14: update test_export_source_selection_is_explicit_and_app_relative to the exact thirteen-file EXAMPLE_SOURCE_FILES tuple after adding these three partials, and extend its registered owner-key set to list/detail/update/review/preview/workflow/history while retaining current child keys. Extend the existing source-panel rendering coverage to all three new sections; each declared source must resolve under navigation_demo and render through the existing viewer. These assertions are verified in this producing task, not left for final suites.</action>"
+      },
+      {
+        "plan": "06.56-05-PLAN.md",
+        "line": 105,
+        "quote": "Addresses review concern R14: expand test_export_source_selection_is_explicit_and_app_relative from the thirteen-file result of 03.1 to the exact fourteen-file tuple including help.html. Extend page/question registered-view coverage with help and retain all owner section keys; include direct Help pages in existing source-panel rendering assertions. Add a specifically named test_help_presentation for the label-mode contract so the focused check below executes it.</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R14 | MED | CLOSED | `PHASE/06.56-03-PLAN.md:111` (13 files) and `PHASE/06.56-05-PLAN.md:105` (14 files); both selectors include `source`. |"
+      ],
+      "grok-review": [
+        "| R14 | CLOSED | Current tuple is 10 files (`views.py:19-30`; `tests.py:608-626`). Tasks 03.1 and 05.1 set 13 then 14 and select `source`. |"
+      ],
+      "gemini-review": [
+        "| **R14** | MEDIUM | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md:22,111,116,120` updates `EXAMPLE_SOURCE_FILES` (13 files), registered owner keys, and source-panel rendering tests with `or source` in `-k`. `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-05-PLAN.md:20,105,110,114` updates `EXAMPLE_SOURCE_FILES` (14 files), child `help` keys, and direct Help source-panel checks with `or source` in `-k`. | Confirmed against `examples/bootstrap5/navigation_demo/tests.py:608-634,695-718`. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R15",
+    "prior_severity": "MEDIUM",
+    "required_property": "The four owner destinations preserve the established label-only NavBar presentation and make their section content identifiable while retaining the shared owner header.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-03-PLAN.md",
+        "line": 109,
+        "quote": "Addresses review concern R15: retain icon=\"\" explicitly on each of the four NavItem declarations so the standard owner NavBar remains label-only. Give each new Preview/Workflow/History content partial a distinct translated visible section heading through the existing content mechanism; keep the shared QuestionnaireAnswer owner header and normal root Detail header intact. Assert the exact labels/order, absence of inherited detail-eye icons in the owner row, and distinct section headings."
+      },
+      {
+        "plan": "06.56-06-PLAN.md",
+        "line": 147,
+        "quote": "Addresses review concern R6: reconcile existing German navigation assertions, not only new tests. In test_i18n.py remove or retarget the obsolete View requirement for navigation_demo/views.py, update the old three-owner-label expectation to Detail/Preview/Workflow/History translations, and keep Review required only for remaining custom Review routes. Resynchronize every affected PO occurrence filename AND exact line number against the final views/templates/features source after plans 03\u201305, preserving the existing line-exact source checks rather than relaxing them. Add translated Help action/short labels and new section headings from R11/R15 to the same catalogue. The existing navigation-selected test command must include test_navigation_demo_catalog_entries and test_navigation_demo_pages_render_german as well as the new test.</action>"
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R15 | MED | CLOSED | `PHASE/06.56-03-PLAN.md:109` keeps `icon=\"\"` (the fallback at `src/crud_views/lib/navbar.py:114-116` is thereby avoided). |"
+      ],
+      "grok-review": [
+        "| R15 | CLOSED | `icon=\"\"` is preserved because fallback is only `icon is None` (`navbar.py:114-116`). Task 03.1 keeps `icon=\"\"` and distinct content headings. |"
+      ],
+      "gemini-review": [
+        "| **R15** | MEDIUM | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-03-PLAN.md:22,109,116,120` preserves `icon=\"\"` on all four `NavItem`s and assigns distinct translated section headings for Preview/Workflow/History while keeping the shared owner header and root Detail header. | Confirmed against `examples/bootstrap5/navigation_demo/views.py:52-54`, `src/crud_views/lib/navbar.py:114-116`, and `src/crud_views/lib/views/detail.py:14,19`. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  },
+  {
+    "id": "R16",
+    "prior_severity": "MEDIUM",
+    "required_property": "The Help focus-return assertion observes completion of the asynchronous modal hide lifecycle.",
+    "plan_incorporation_evidence": [
+      {
+        "plan": "06.56-07-PLAN.md",
+        "line": 109,
+        "quote": "Addresses review concern R16: register the existing Bootstrap hidden.bs.modal completion observation before closing Help, wait until the modal is actually hidden, then wait for the existing adapter's focus restoration to the opener before asserting focus, draft, checkbox and URL. Use event/DOM conditions with a bounded timeout, never a fixed sleep or an adapter change."
+      }
+    ],
+    "reviewer_signoff": {
+      "fable-review": [
+        "| R16 | MED | CLOSED | `PHASE/06.56-07-PLAN.md:109`; focus is restored only inside `adapter.onHidden` (`src/crud_views/static/crud_views/js/modal.js:106-116`). |"
+      ],
+      "grok-review": [
+        "| R16 | CLOSED | Focus returns inside `adapter.onHidden` (`modal.js:109-113`), which listens for `hidden.${prefix}.modal` (`adapters.js:37,55`). The example prefix is `bs`. Task 07.1 waits for `hidden.bs.modal` and restored focus before draft/URL asserts. |"
+      ],
+      "gemini-review": [
+        "| **R16** | MEDIUM | **CLOSED** | `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-07-PLAN.md:23,109,116,123` registers a `hidden.bs.modal` completion listener before closing Help and waits on bounded event/DOM conditions for completed hide and focus return before asserting focus, draft, checkbox, and URL. | Confirmed against `src/crud_views/static/crud_views/js/modal.js:109-114`, where `cvModalRestore(target, session.modal)` runs inside `adapter.onHidden`. |"
+      ]
+    },
+    "status": "closed at plan level; fresh independent signoff by all three configured reviewers"
+  }
+]

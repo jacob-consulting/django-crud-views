@@ -1,0 +1,14 @@
+{
+  "prompt_sha256": "e60db5b99525c4a0517915fef304f3f787f109b2d33bd09c1a70ec25fa057c9d",
+  "prompt_bytes": 330019,
+  "reviewers": [
+    "fable-review",
+    "grok-review",
+    "gemini-review"
+  ],
+  "parallel_lanes": true,
+  "executing_runtime": "codex",
+  "timeouts": "normal configured; no inherited cycle1 deadline watcher",
+  "scope": "all seven complete revised plans, validation, phase context/research/patterns/issue, relevant requirements and prior actionable findings for independent closure review",
+  "product_tests_run": false
+}

@@ -469,7 +469,7 @@ def test_documented_direct_app_migration_and_current_adoption():
         "tree.html",
         "children.html",
         "node_content.html",
-        "tree.css",
+        "navigation.css",
         "tree.js",
         "collectstatic",
     ):

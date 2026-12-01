@@ -57,7 +57,7 @@ Core-only projects may continue to omit the app. Installing the distribution pla
 
 Move overrides for `navbar.html`, `tree.html`, `children.html` and `node_content.html` to the new template
 directory. Update any explicit `Navigation.template`, `node_content_template`, `{% include %}` and template-loader
-paths. Update `{% static %}` includes for `tree.css` and `tree.js` to the new static directory. The tag load name
+paths. Update `{% static %}` includes for `navigation.css` and `tree.js` to the new static directory. The tag load name
 `crud_views_experimental_navigation`, settings, class-slot keys and JavaScript API remain unchanged.
 The logger identifier **`crud_views.experimental.navigation` remains unchanged**; keep that string in `LOGGING`.
 It is a logger name, not a supported Python import namespace.

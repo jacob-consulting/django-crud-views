@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01T08:53:59.221126Z",
+  "trigger": "PR #424 CI Ruff format failure in Markdown Python code blocks",
+  "ci_run": "https://github.com/jacob-consulting/django-crud-views/actions/runs/46610777084",
+  "baseline": "59378433e064f47eb2ec0e8802a01cf0ada66e42",
+  "changed_product_files": [],
+  "changed_document": "docs/reference/experimental_navigation.md",
+  "sha256": "b3d0ff5f2779f0f0cc1b5163b0b0d76228d30ed0234e0b07542fdb37b564db05",
+  "scope_proof": {
+    "python_code_blocks": 12,
+    "all_python_asts_identical": true,
+    "non_python_markdown_bytes_identical": true
+  },
+  "checks": [
+    {
+      "command": "uv tool run --from ruff==0.17.4 ruff format --check .",
+      "result": "852 files already formatted",
+      "exit_code": 0
+    },
+    {
+      "command": "uv tool run --from ruff==0.17.4 ruff check .",
+      "result": "All checks passed",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .venv/bin/pytest tests/test1/test_experimental_navigation_docs.py -n 4 --no-cov -q",
+      "result": "14 passed in 2.04s",
+      "exit_code": 0
+    }
+  ]
+}

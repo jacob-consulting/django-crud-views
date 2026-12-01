@@ -47,9 +47,13 @@ menu = Navigation(
     label="Support",
     items=[
         NavNode(id="help", label="Help", url="/help/"),
-        NavNode(id="guides", label="Guides", children=[
-            NavNode(id="manual", label="Manual", url="https://example.com/manual/"),
-        ]),
+        NavNode(
+            id="guides",
+            label="Guides",
+            children=[
+                NavNode(id="manual", label="Manual", url="https://example.com/manual/"),
+            ],
+        ),
     ],
 )
 result = menu.resolve(NavigationContext(request=request), name="support")
@@ -123,13 +127,15 @@ def manager_customers(context):
         account_manager_id=context.request.user.pk,
     ).order_by("name", "pk")[:5]
     return [
-        NavNode(id=f"customer:{customer.pk}", viewset="customer", key="detail", obj=customer)
-        for customer in customers
+        NavNode(id=f"customer:{customer.pk}", viewset="customer", key="detail", obj=customer) for customer in customers
     ]
 
-main = Navigation(items=[
-    NavNode(id="customers", label="My customers", children=manager_customers),
-])
+
+main = Navigation(
+    items=[
+        NavNode(id="customers", label="My customers", children=manager_customers),
+    ]
+)
 # Navigation(items=manager_customers) uses the identical whole-tree provider contract.
 ```
 
@@ -147,14 +153,16 @@ Labels/icons and metadata strings lose upstream HTML-safe trust. Rendering escap
 ```python
 events = []
 
+
 def metadata(context, node):
     events.append("hook")
     return {"completed": True, "caption": "<ready>"}
 
+
 def children(context):
     events.append("children")
-    return [NavNode(id="answer", label="Answer", url="/answer/",
-                    completed=False, metadata_hook=metadata)]
+    return [NavNode(id="answer", label="Answer", url="/answer/", completed=False, metadata_hook=metadata)]
+
 
 dynamic = Navigation(items=[NavNode(id="answers", label="Answers", children=children)])
 tree = dynamic.resolve(NavigationContext(request=request), name="answers")
@@ -202,19 +210,34 @@ from crud_views.experimental.navigation import Navigation, NavNode
 
 CALLS = []
 
+
 def user_metadata(context, node):
     CALLS.append("hook")
     return {"source": "direct"}
 
+
 def users(context):
     from django.contrib.auth.models import User
-    CALLS.append("provider")
-    return [NavNode(id="users", label=str(User._meta.verbose_name_plural),
-                    viewset="users", key="list", metadata_hook=user_metadata)]
 
-CRUD_VIEWS_NAVS = {"main": Navigation(items=[
-    NavNode(id="directory", label="Directory", children=users),
-])}
+    CALLS.append("provider")
+    return [
+        NavNode(
+            id="users",
+            label=str(User._meta.verbose_name_plural),
+            viewset="users",
+            key="list",
+            metadata_hook=user_metadata,
+        )
+    ]
+
+
+CRUD_VIEWS_NAVS = {
+    "main": Navigation(
+        items=[
+            NavNode(id="directory", label="Directory", children=users),
+        ]
+    )
+}
 # Remaining project settings follow this declaration.
 CRUD_VIEWS_MANAGE_GROUP = "navigation-docs-final-setting"
 ```
@@ -240,10 +263,11 @@ from crud_views.experimental.navigation import Navigation, NavNode
 
 CALLS = []
 
+
 def users(context):
     CALLS.append("provider")
-    return [NavNode(id="users", label=str(User._meta.verbose_name_plural),
-                    viewset="users", key="list")]
+    return [NavNode(id="users", label=str(User._meta.verbose_name_plural), viewset="users", key="list")]
+
 
 main = Navigation(items=users)
 ```
@@ -254,6 +278,7 @@ An app/theme can instead register its default in `AppConfig.ready()`:
 def ready(self):
     from crud_views.experimental.navigation import register_navigation
     from .navigation import main
+
     register_navigation("main", main)
 ```
 
@@ -270,6 +295,7 @@ from crud_views.experimental.navigation import CrudViewNavigationMixin
 from crud_views.lib.views import DetailViewPermissionRequired
 from .navigation import questionnaire_navigation
 from .viewsets import cv_question_answer
+
 
 class QuestionDetail(CrudViewNavigationMixin, DetailViewPermissionRequired):
     cv_viewset = cv_question_answer
@@ -336,10 +362,12 @@ view.setup(request, pk=car.pk)
 view.object = car
 replica = copy(vehicle_base)
 replica._state.db = "replica"  # Identity input only; no replica query is made.
-identity_menu = Navigation(items=[
-    NavNode(id="same-row", viewset=vehicle_viewset, key="detail", obj=vehicle_base),
-    NavNode(id="other-alias", viewset=vehicle_viewset, key="detail", obj=replica),
-])
+identity_menu = Navigation(
+    items=[
+        NavNode(id="same-row", viewset=vehicle_viewset, key="detail", obj=vehicle_base),
+        NavNode(id="other-alias", viewset=vehicle_viewset, key="detail", obj=replica),
+    ]
+)
 identity_result = identity_menu.resolve(NavigationContext(request=request, view=view))
 assert identity_result.nodes[0].active and not identity_result.nodes[0].current_page
 assert not identity_result.nodes[1].active
@@ -365,10 +393,12 @@ from django.urls import reverse
 request = RequestFactory().get(reverse(help_url_name))
 request.user = user
 request.resolver_match = None
-ordinary = Navigation(items=[
-    NavNode(id="named", label="Help", url_name=help_url_name),
-    NavNode(id="literal", label="Help", url=request.path_info),
-]).resolve(NavigationContext(request=request))
+ordinary = Navigation(
+    items=[
+        NavNode(id="named", label="Help", url_name=help_url_name),
+        NavNode(id="literal", label="Help", url=request.path_info),
+    ]
+).resolve(NavigationContext(request=request))
 assert not ordinary.nodes[0].active and not ordinary.nodes[0].current_page
 assert ordinary.nodes[1].active and ordinary.nodes[1].current_page
 ```

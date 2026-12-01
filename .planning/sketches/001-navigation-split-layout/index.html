@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation layout options · Phase 06.55</title>
+<link rel="stylesheet" href="../themes/default.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--color-text); background: #e9edf2; font: 15px/1.5 var(--font-sans); }
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: #0a58ca; }
+button, a, input, textarea, summary { outline-offset: 3px; }
+:focus-visible { outline: 2px solid #0a58ca; }
+button { transition: background .12s, color .12s; }
+[hidden] { display: none !important; }
+.preview-bar { background: white; border-bottom: 1px solid #ccd3db; padding: 18px 24px 16px; }
+.preview-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; max-width: 1440px; margin: auto; }
+.preview-title { font-weight: 650; font-size: 15px; }
+.preview-title small { font-weight: 400; color: #637082; margin-left: 8px; }
+.preview-links { display: flex; gap: 16px; font-size: 13px; }
+.variant-tabs { display: flex; gap: 8px; flex-wrap: wrap; max-width: 1440px; margin: 14px auto 0; }
+.variant-tabs button { background: #fff; border: 1px solid #ccd3db; padding: 9px 14px; border-radius: 6px; color: #455264; }
+.variant-tabs button:hover { background: #f1f5fa; }
+.variant-tabs button[aria-pressed="true"] { background: #24354b; border-color: #24354b; color: white; }
+.recommend { font-size: 11px; opacity: .8; margin-left: 6px; }
+.variant-note { max-width: 1440px; margin: 10px auto 0; color: #586574; font-size: 13px; }
+.preview-area { padding: 24px 16px 76px; }
+.viewport { max-width: 1440px; margin: auto; background: var(--color-surface); border: 1px solid #d5dce3; border-radius: 7px; overflow: clip; container-type: inline-size; box-shadow: 0 4px 18px #25354a0a; }
+.app-nav { min-height: 56px; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #212529; color: #adb5bd; }
+.nav-start, .nav-end { display: flex; gap: 22px; align-items: center; }
+.brand { color: #f8f9fa; text-decoration: none; font-size: 18px; white-space: nowrap; }
+.nav-labels { display: flex; gap: 20px; font-size: 14px; }
+.lang { border: 1px solid #58616a; padding: 4px 10px; border-radius: 4px; font-size: 13px; }
+.logout { color: #54b788; border: 1px solid #2f815b; padding: 5px 10px; border-radius: 4px; font-size: 13px; }
+.app { background: white; }
+.shell { padding: 22px 30px 28px; }
+.breadcrumb { display: flex; gap: 9px; flex-wrap: wrap; color: #69727a; font-size: 13px; margin-bottom: 18px; }
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.owner-header { padding: 4px 0 24px; border-bottom: 1px solid var(--color-border); margin-bottom: 24px; display: flex; gap: 24px; justify-content: space-between; align-items: center; }
+.eyebrow { color: #69727a; font-size: 11px; font-weight: 650; letter-spacing: .085em; text-transform: uppercase; margin-bottom: 4px; }
+.owner-header h1 { margin: 0; font-size: 28px; font-weight: 550; line-height: 1.3; }
+.owner-meta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; color: #63707a; margin-top: 9px; font-size: 13px; }
+.status { display: inline-flex; gap: 6px; align-items: center; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #bb8b23; }
+.progress { width: 90px; height: 4px; background: #e9ecef; border-radius: 3px; overflow: hidden; }
+.progress span { display: block; width: 50%; height: 100%; background: #4387ed; }
+.owner-actions { display: flex; gap: 0; border: 1px solid #cdd4db; border-radius: 5px; overflow: hidden; flex-shrink: 0; }
+.owner-actions button { background: white; border: 0; border-right: 1px solid #dce1e6; padding: 7px 13px; color: #465361; font-size: 13px; }
+.owner-actions button:last-child { border-right: 0; }
+.owner-actions button:hover, .owner-actions button[aria-pressed="true"] { background: #edf3fa; color: #0959c9; }
+.split { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 510px; gap: 28px; align-items: start; }
+.tree-pane { padding-right: 20px; border-right: 1px solid var(--color-border); min-height: 510px; min-width: 0; }
+.tree-heading { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 14px; }
+.tree-heading h2 { font-size: 12px; color: #68737e; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+.text-button { border: 0; background: transparent; color: #5b6b7b; font-size: 12px; padding: 4px; border-radius: 3px; }
+.text-button:hover { color: #0a58ca; background: #eef3f8; }
+.tree { list-style: none; margin: 0; padding: 0; }
+.tree ul { list-style: none; padding: 0; margin: 3px 0 8px 16px; }
+.tree-row { display: grid; grid-template-columns: 32px minmax(0,1fr); align-items: start; gap: 0; border-radius: 4px; margin-bottom: 2px; position: relative; }
+.disclosure { width: 32px; height: 36px; border: 0; padding: 0; display: grid; place-items: center; color: #737e88; background: transparent; border-radius: 4px; }
+.disclosure:hover { color: #273849; background: #e8edf2; }
+.chevron { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.5; transition: transform .12s; }
+.disclosure[aria-expanded="true"] .chevron { transform: rotate(90deg); }
+.tree-link { display: block; grid-column: 2; padding: 8px 8px 8px 2px; color: #495565; text-decoration: none; border-radius: 4px; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; min-height: 36px; }
+.tree-link:hover { color: #0a58ca; background: #f0f4f8; }
+.tree-label { display: block; }
+.tree-link small { display: block; font-size: 11px; color: #6b747f; margin-top: 3px; font-weight: 400; }
+.tree-row.branch .tree-link { font-weight: 550; }
+.tree-row.current { background: var(--color-selected); }
+.tree-row.current::before { content: ""; position: absolute; inset: 5px auto 5px 0; width: 3px; background: #0d6efd; border-radius: 2px; }
+.tree-row.current .tree-link { color: #064daf; font-weight: 600; }
+.tree-row.ancestor > .tree-link .tree-label { color: #273c54; }
+.tree-row.leaf .tree-link { position: relative; }
+.completion { position: absolute; left: -20px; top: 12px; color: #54856d; width: 12px; height: 12px; }
+.tree-footer { font-size: 11px; color: #7a838d; margin: 24px 10px 0; line-height: 1.6; }
+.content-pane { min-width: 0; }
+.context-trail { color: #69747e; font-size: 12px; margin-bottom: 16px; }
+.context-trail span { margin: 0 8px; color: #9aa2aa; }
+.content-card { border: 1px solid var(--color-border); border-radius: 6px; overflow: clip; background: white; }
+.content-header { padding: 22px 24px 20px; border-bottom: 1px solid #e6eaee; display: flex; gap: 20px; align-items: start; justify-content: space-between; background: #fdfdfd; }
+.content-header h2 { margin: 4px 0 6px; font-size: 23px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+.content-subtitle { margin: 0; color: #6c757d; font-size: 13px; }
+.mode-switch { display: flex; border: 1px solid #b6c8e3; border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+.mode-switch button { border: 0; padding: 6px 11px; font-size: 12px; background: white; color: #0a58ca; }
+.mode-switch button[aria-pressed="true"] { background: #0d6efd; color: white; }
+.content-body { padding: 24px; }
+.field { margin-bottom: 24px; }
+.field label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+textarea, input[type="text"] { border: 1px solid #cbd2d9; border-radius: 5px; width: 100%; padding: 11px 12px; color: #26333f; background: white; }
+textarea { min-height: 142px; resize: vertical; }
+textarea:focus, input[type="text"]:focus { border-color: #86b7fe; box-shadow: 0 0 0 3px #0d6efd1a; }
+.help { font-size: 12px; color: #6c757d; margin: 7px 0 0; }
+.check-row { display: flex; align-items: start; gap: 10px; font-size: 14px; }
+.check-row input { margin: 4px 0 0; accent-color: #0d6efd; width: 16px; height: 16px; }
+.check-row small { display: block; color: #6c757d; font-size: 12px; margin-top: 2px; }
+.form-actions { display: flex; align-items: center; gap: 10px; margin-top: 28px; padding-top: 22px; border-top: 1px solid #edf0f3; }
+.btn { display: inline-block; border: 1px solid #c8d0d8; background: white; color: #4b5966; padding: 8px 16px; border-radius: 5px; font-size: 14px; }
+.btn:hover { background: #f1f4f7; }
+.btn.primary { color: white; border-color: #0d6efd; background: #0d6efd; }
+.btn.primary:hover { background: #0b5ed7; }
+.next-link { margin-left: auto; color: #0a58ca; background: transparent; border: 0; padding: 8px 0 8px 8px; font-size: 13px; }
+.next-link:hover { text-decoration: underline; }
+.property-list { margin: 0; }
+.property-list div { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 13px 0; border-bottom: 1px solid #edf0f3; }
+.property-list dt { color: #68747f; font-size: 13px; }
+.property-list dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.question-list { display: grid; gap: 8px; margin-top: 24px; }
+.question-list button { border: 1px solid #e0e5ea; background: white; border-radius: 5px; padding: 12px 14px; text-align: left; color: #34495d; display: flex; justify-content: space-between; gap: 12px; }
+.question-list button:hover { background: #f2f6fb; border-color: #b6c8e3; }
+.question-list small { color: #6c757d; }
+.notice { margin-top: 20px; padding: 12px 0; color: #76808a; font-size: 12px; }
+.mobile-tree-toggle { display: none; }
+.divider { display: none; }
+/* B: the shared owner header sits above two distinct cards. */
+.app[data-variant="b"] { background: #f5f6f8; }
+.app[data-variant="b"] .owner-header { border: 1px solid #dee2e6; background: white; padding: 20px 24px; border-radius: 6px; margin-bottom: 20px; }
+.app[data-variant="b"] .split { grid-template-columns: 312px minmax(0, 1fr); gap: 20px; }
+.app[data-variant="b"] .tree-pane { padding: 18px 12px; min-height: auto; background: white; border: 1px solid #dee2e6; border-radius: 6px; }
+.app[data-variant="b"] .tree-heading { border-bottom: 1px solid #edf0f3; margin-bottom: 12px; }
+.app[data-variant="b"] .tree-row.current { background: #0d6efd; }
+.app[data-variant="b"] .tree-row.current::before { display: none; }
+.app[data-variant="b"] .tree-row.current .tree-link, .app[data-variant="b"] .tree-row.current small { color: white; }
+.app[data-variant="b"] .tree-row.current .tree-link:hover { background: transparent; }
+.app[data-variant="b"] .context-trail { display: none; }
+/* C: one workspace with a shared header and adjustable scrollable panes. */
+.app[data-variant="c"] .owner-header { margin-bottom: 0; padding-bottom: 22px; }
+.app[data-variant="c"] .split { --tree-width: 300px; grid-template-columns: var(--tree-width) 8px minmax(0,1fr); gap: 0; height: 610px; min-height: 0; border-bottom: 1px solid #dee2e6; }
+.app[data-variant="c"] .tree-pane { height: 100%; min-height: 0; overflow-y: auto; padding: 22px 14px 22px 0; border: 0; }
+.app[data-variant="c"] .divider { display: block; cursor: col-resize; width: 8px; height: 100%; border: 0; background: linear-gradient(90deg, transparent 3px, #e0e5ea 3px, #e0e5ea 4px, transparent 4px); padding: 0; touch-action: none; }
+.app[data-variant="c"] .divider:hover, .app[data-variant="c"] .divider:focus-visible { background: #d7e6fb; }
+.app[data-variant="c"] .content-pane { height: 100%; overflow-y: auto; padding: 22px 4px 22px 28px; }
+.app[data-variant="c"] .content-card { border: 0; border-radius: 0; }
+.app[data-variant="c"] .content-header { padding: 0 0 20px; background: white; }
+.app[data-variant="c"] .content-body { padding: 24px 0; }
+.toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); background: #213b2d; color: white; padding: 11px 18px; border-radius: 6px; box-shadow: 0 4px 20px #0002; z-index: 20; font-size: 14px; max-width: calc(100vw - 32px); }
+.tools { position: fixed; bottom: 14px; right: 16px; display: flex; align-items: center; gap: 5px; background: #24354bf5; color: white; border-radius: 7px; padding: 6px; box-shadow: 0 3px 12px #0002; z-index: 10; }
+.tools button { color: #cdd6e2; background: transparent; border: 0; border-radius: 4px; padding: 6px 10px; font-size: 12px; }
+.tools button:hover, .tools button[aria-pressed="true"] { background: #fff2; color: white; }
+.tools .sep { border-left: 1px solid #ffffff30; height: 22px; margin: 0 3px; }
+.inspect-tip { position: fixed; background: #1d2735; color: white; padding: 6px 10px; border-radius: 4px; font: 11px/1.5 monospace; pointer-events: none; z-index: 30; }
+body.inspect .app :is(button, a, h1, h2, textarea):hover { outline: 1px dashed #d2497d; }
+@container (max-width: 1000px) {
+  .nav-labels { display: none; }
+  .shell { padding: 20px; }
+  .split { grid-template-columns: 250px minmax(0,1fr); gap: 20px; }
+  .app[data-variant="b"] .split { grid-template-columns: 260px minmax(0,1fr); }
+  .content-header { padding: 18px; flex-wrap: wrap; gap: 10px; }
+  .content-body { padding: 18px; }
+  .form-actions { flex-wrap: wrap; }
+  .next-link { margin-left: 0; }
+}
+@container (max-width: 650px) {
+  .app-nav { padding: 12px 16px; gap: 8px; }
+  .brand { font-size: 16px; }
+  .nav-end { gap: 8px; }
+  .nav-end .user, .logout { display: none; }
+  .lang { font-size: 11px; padding: 3px 6px; }
+  .shell { padding: 16px; }
+  .owner-header, .app[data-variant="b"] .owner-header { display: block; padding: 0 0 18px; background: transparent; border: 0; border-bottom: 1px solid #dee2e6; border-radius: 0; margin-bottom: 16px; }
+  .owner-header h1 { font-size: 25px; }
+  .owner-actions { display: inline-flex; margin-top: 16px; }
+  .owner-meta { gap: 8px; }
+  .progress { width: 65px; }
+  .split, .app[data-variant="b"] .split, .app[data-variant="c"] .split { display: block; height: auto; min-height: 0; border: 0; }
+  .tree-pane, .app[data-variant="b"] .tree-pane, .app[data-variant="c"] .tree-pane { display: none; min-height: 0; height: auto; max-height: 420px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 5px; padding: 14px 8px; margin-bottom: 18px; }
+  .app.mobile-open .tree-pane { display: block; }
+  .mobile-tree-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; background: #f5f7fa; border: 1px solid #dae1e8; border-radius: 5px; padding: 12px; margin-bottom: 14px; color: #354c64; font-size: 13px; text-align: left; }
+  .mobile-tree-toggle span { display: block; font-size: 11px; color: #6a7683; margin-top: 2px; }
+  .app[data-variant="c"] .divider { display: none; }
+  .app[data-variant="c"] .content-pane { padding: 0; height: auto; overflow: visible; }
+  .content-header h2 { font-size: 21px; }
+  .property-list div { display: block; }
+  .property-list dd { margin-top: 5px; }
+}
+@media (pointer: coarse) { .disclosure { min-height: 40px; } .tree-link { min-height: 40px; } }
+@media (max-width: 600px) { .preview-bar { padding: 14px; } .preview-title small { display: block; margin: 3px 0 0; } .preview-area { padding: 12px 6px 90px; } .tools { left: 10px; right: 10px; justify-content: center; flex-wrap: wrap; } .tools button { padding: 6px 8px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="preview-bar">
+  <div class="preview-top"><div class="preview-title">Navigation layout options <small>Phase 06.55 · interactive preview</small></div><div class="preview-links"><a href="/gallery.html">Previous screenshots</a><button class="text-button" id="reset">Reset preview</button></div></div>
+  <nav class="variant-tabs" aria-label="Layout options"><button data-variant="a" aria-pressed="true">A · Simple sidebar <span class="recommend">Suggested</span></button><button data-variant="b" aria-pressed="false">B · Two cards</button><button data-variant="c" aria-pressed="false">C · Resizable workspace</button></nav>
+  <p class="variant-note" id="variant-note">Shared root header, a quiet tree on the left, and the existing content card on the right. The simplest custom-template option.</p>
+</header>
+<main class="preview-area"><div class="viewport" id="viewport">
+  <div class="app" id="app" data-variant="a">
+    <div class="app-nav"><div class="nav-start"><a href="#root" class="brand" data-select="root">django-crud-views</a><div class="nav-labels" aria-hidden="true"><span>Basics</span><span>Forms</span><span>UI</span><span>Extensions</span></div></div><div class="nav-end"><span class="lang">English</span><span class="user">alice</span><span class="logout">Log Out</span></div></div>
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#root" data-select="root">Home</a><span>/</span><a href="#root" data-select="root">Questionnaire answers</a><span>/</span><span id="breadcrumb-owner">Getting started</span></nav>
+      <header class="owner-header" aria-label="Questionnaire answer">
+        <div><div class="eyebrow">Questionnaire answer</div><h1 id="owner-title">Getting started</h1><div class="owner-meta"><span class="status" id="owner-status">In progress</span><span id="owner-count">2 of 4 answered</span><span class="progress" aria-hidden="true"><span id="owner-progress"></span></span></div></div>
+        <nav class="owner-actions" aria-label="Root questionnaire actions"><button data-root-mode="view" aria-pressed="false">View</button><button data-root-mode="edit" aria-pressed="false">Edit</button><button data-root-mode="review" aria-pressed="false">Review</button></nav>
+      </header>
+      <button class="mobile-tree-toggle" id="mobile-tree-toggle" aria-expanded="false" aria-controls="tree-pane"><div>Questionnaire navigation<span id="mobile-current">What do you enjoy?</span></div><svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4 3 3 3-3"/></svg></button>
+      <div class="split" id="split">
+        <aside class="tree-pane" id="tree-pane" aria-label="Questionnaire structure"><div class="tree-heading"><h2>Structure</h2><button class="text-button" id="expand-all">Collapse all</button></div><ul class="tree" id="tree"></ul><p class="tree-footer">Select a page or question.<br>The questionnaire header stays in place.</p></aside>
+        <div class="divider" id="divider" role="separator" aria-label="Resize navigation pane" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="460" aria-valuenow="300" tabindex="0" title="Drag or use Left/Right arrow keys"></div>
+        <section class="content-pane" aria-label="Selected item"><div class="context-trail" id="context-trail"></div><article class="content-card"><header class="content-header"><div><div class="eyebrow" id="content-kind">Question answer</div><h2 id="content-title">What do you enjoy?</h2><p class="content-subtitle" id="content-subtitle">Update your answer in About you.</p></div><nav class="mode-switch" aria-label="Selected item actions"><button data-mode="view" aria-pressed="false">View</button><button data-mode="edit" aria-pressed="true">Edit</button></nav></header><div class="content-body" id="content-body"></div></article><p class="notice">Experimental navigation · APIs may change in minor releases.</p></section>
+      </div>
+    </div>
+  </div>
+</div></main>
+<div class="tools" aria-label="Preview tools"><button data-width="1440" aria-pressed="true">Desktop</button><button data-width="768" aria-pressed="false">Tablet</button><button data-width="375" aria-pressed="false">Phone</button><span class="sep"></span><button id="long-labels" aria-pressed="false">Long labels</button><button id="inspect" aria-pressed="false">Inspect spacing</button></div>
+<div class="toast" id="toast" role="status" hidden></div><div class="inspect-tip" id="inspect-tip" hidden></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const data = {
+  root: {id:'root',label:'Getting started',kind:'Questionnaire answer',children:['about','plans']},
+  about: {id:'about',label:'About you',kind:'Page answer',parent:'root',children:['name','enjoy']},
+  name: {id:'name',label:'What is your name?',kind:'Question answer',parent:'about',answer:'Alex',done:true},
+  enjoy: {id:'enjoy',label:'What do you enjoy?',kind:'Question answer',parent:'about',answer:'',done:false},
+  plans: {id:'plans',label:'Your plans',kind:'Page answer',parent:'root',children:['learn','next']},
+  learn: {id:'learn',label:'What would you like to learn?',kind:'Question answer',parent:'plans',answer:'Build useful things with Django.',done:true},
+  next: {id:'next',label:'What is your next step?',kind:'Question answer',parent:'plans',answer:'',done:false}
+};
+const initial = JSON.stringify(data);
+const state = {selected:'enjoy',mode:'edit',variant:'a',open:new Set(['root','about','plans']),long:false};
+const notes = {
+  a:'Shared root header, a quiet tree on the left, and the existing content card on the right. The simplest custom-template option.',
+  b:'The same shared root header above two separate cards. Stronger boundaries and a filled current row keep navigation and editing distinct.',
+  c:'A shared root header above independently scrolling panes. Drag the divider to adjust the tree width; this option adds resize behavior.'
+};
+const questionIds = ['name','enjoy','learn','next'];
+const chevron = '<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg>';
+const tick = '<svg class="completion" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6 2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+function label(id) { return state.long && id==='learn' ? 'What would you like to learn about building accessible applications with Django?' : data[id].label; }
+function descendants(id) { return data[id].children ? data[id].children.flatMap(descendants) : [id]; }
+function count(id) { const ids=descendants(id); return [ids.filter(key=>data[key].done).length, ids.length]; }
+function ancestors(id) { const result=[]; while(data[id].parent) {id=data[id].parent;result.push(id);} return result; }
+function renderTree() {
+  const activeAncestors=ancestors(state.selected);
+  function node(id) {
+    const item=data[id], branch=!!item.children, current=id===state.selected;
+    const metadata=branch ? `${count(id)[0]} of ${count(id)[1]} answered` : item.done ? 'Completed' : 'In progress';
+    return `<li><div class="tree-row ${branch?'branch':'leaf'} ${current?'current':''} ${activeAncestors.includes(id)?'ancestor':''}">${branch?`<button class="disclosure" data-toggle="${id}" aria-expanded="${state.open.has(id)}" aria-controls="children-${id}" aria-label="${state.open.has(id)?'Collapse':'Expand'} ${esc(item.label)}">${chevron}</button>`:''}<a class="tree-link" href="#${id}" data-select="${id}" ${current?'aria-current="location"':''}>${!branch&&item.done?tick:''}<span class="tree-label">${esc(label(id))}</span><small>${metadata}</small></a></div>${branch?`<ul id="children-${id}" ${state.open.has(id)?'':'hidden'}>${item.children.map(node).join('')}</ul>`:''}</li>`;
+  }
+  $('#tree').innerHTML=node('root');
+  $('#expand-all').textContent=state.open.size===3?'Collapse all':'Expand all';
+  const [done,total]=count('root');
+  $('#owner-title').textContent=data.root.label;
+  $('#breadcrumb-owner').textContent=data.root.label;
+  $('#owner-count').textContent=`${done} of ${total} answered`;
+  $('#owner-status').textContent=done===total?'Completed':'In progress';
+  $('#owner-progress').style.width=`${done/total*100}%`;
+  $('#mobile-current').textContent=label(state.selected);
+}
+function buttonsList(ids) { return '<div class="question-list">'+ids.map(id=>`<button data-select="${id}"><span>${esc(label(id))}</span><small>${data[id].children?count(id).join(' / '):data[id].done?'Completed':'In progress'} →</small></button>`).join('')+'</div>'; }
+function renderContent() {
+  const item=data[state.selected], isQuestion=!item.children;
+  $('#content-kind').textContent=item.kind;
+  $('#content-title').textContent=item.id==='root'?({view:'Questionnaire overview',edit:'Edit questionnaire',review:'Review answers'}[state.mode]):label(item.id);
+  $('#content-subtitle').textContent=state.mode==='review'?'Review the answers in this questionnaire.':isQuestion?`${state.mode==='edit'?'Update':'View'} your answer in ${data[item.parent].label}.`:'The selected '+item.kind.toLowerCase()+'.';
+  $('#context-trail').textContent=ancestors(item.id).reverse().map(id=>data[id].label).join('  /  ') || 'Questionnaire overview';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode)));
+  document.querySelectorAll('[data-root-mode]').forEach(b=>b.setAttribute('aria-pressed',String(item.id==='root'&&b.dataset.rootMode===state.mode)));
+  let html='';
+  if(isQuestion && state.mode==='edit') {
+    html=`<form id="answer-form"><div class="field"><label for="answer">Answer</label><textarea id="answer" name="answer" placeholder="Write your answer…">${esc(item.answer)}</textarea><p class="help">Your answer is saved with this questionnaire.</p></div><label class="check-row"><input id="is-answered" name="is_answered" type="checkbox" ${item.done?'checked':''}><span>Answered<small>Mark this question as complete.</small></span></label><div class="form-actions"><button class="btn primary" type="submit">Save answer</button><button class="btn" type="button" data-cancel>Cancel</button><button class="next-link" type="button" data-next>Next question →</button></div></form>`;
+  } else if(isQuestion) {
+    html=`<dl class="property-list"><div><dt>Answer</dt><dd>${item.answer?esc(item.answer):'No answer yet.'}</dd></div><div><dt>Status</dt><dd>${item.done?'Completed':'In progress'}</dd></div><div><dt>Page</dt><dd>${esc(data[item.parent].label)}</dd></div></dl><div class="form-actions"><button class="btn primary" data-mode="edit">Edit answer</button><button class="next-link" data-next>Next question →</button></div>`;
+  } else if(item.id==='root' && state.mode==='edit') {
+    html=`<form id="root-form"><div class="field"><label for="root-title-input">Title</label><input id="root-title-input" type="text" required value="${esc(item.label)}"><p class="help">The shared header always refers to this questionnaire answer.</p></div><div class="form-actions"><button class="btn primary" type="submit">Save title</button><button class="btn" type="button" data-cancel>Cancel</button></div></form>`;
+  } else {
+    const [done,total]=count(item.id);
+    html=`<dl class="property-list"><div><dt>Progress</dt><dd>${done} of ${total} questions answered</dd></div><div><dt>Questionnaire</dt><dd>${esc(data.root.label)}</dd></div></dl>`;
+    if(item.id==='root' && state.mode==='review') html+=`<div class="question-list">${questionIds.map(id=>`<button data-select="${id}"><span>${esc(label(id))}<small style="display:block;margin-top:5px">${esc(data[id].answer||'No answer yet.')}</small></span><small>${data[id].done?'Completed':'In progress'}</small></button>`).join('')}</div>`;
+    else html+=buttonsList(item.children);
+    if(state.mode==='edit') html+='<p class="help">This page groups its questions. Select a question to edit its answer.</p>';
+  }
+  $('#content-body').innerHTML=html;
+}
+function select(id,mode) {
+  if(!data[id]) return;
+  state.selected=id; state.mode=mode||(!data[id].children&&!data[id].done?'edit':'view');
+  ancestors(id).forEach(key=>state.open.add(key));
+  renderTree();renderContent();
+  $('#app').classList.remove('mobile-open');$('#mobile-tree-toggle').setAttribute('aria-expanded','false');
+}
+let toastTimer;
+function toast(message) { clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,3200); }
+document.addEventListener('click',e=>{
+  const target=e.target.closest('button,a');if(!target)return;
+  if(target.dataset.select) {e.preventDefault();select(target.dataset.select);}
+  if(target.dataset.toggle) {const id=target.dataset.toggle;state.open.has(id)?state.open.delete(id):state.open.add(id);renderTree();document.querySelector(`[data-toggle="${id}"]`).focus({preventScroll:true});}
+  if(target.dataset.variant) {state.variant=target.dataset.variant;$('#app').dataset.variant=state.variant;$('#variant-note').textContent=notes[state.variant];document.querySelectorAll('[data-variant]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.variant===state.variant));});}
+  if(target.dataset.rootMode)select('root',target.dataset.rootMode);
+  if(target.dataset.mode) {state.mode=target.dataset.mode;renderContent();}
+  if(target.hasAttribute('data-cancel')) {state.mode='view';renderContent();toast('Unsaved edits discarded.');}
+  if(target.hasAttribute('data-next')) {const i=questionIds.indexOf(state.selected);select(questionIds[(i+1)%questionIds.length]);}
+  if(target.dataset.width) {$('#viewport').style.maxWidth=target.dataset.width+'px';document.querySelectorAll('[data-width]').forEach(b=>b.setAttribute('aria-pressed',String(b===target)));}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='answer-form') {data[state.selected].answer=$('#answer').value;data[state.selected].done=$('#is-answered').checked;state.mode='view';renderTree();renderContent();toast('Answer saved in this preview.');}
+  if(e.target.id==='root-form') {const title=$('#root-title-input').value.trim();if(!title){$('#root-title-input').setCustomValidity('Enter a title.');$('#root-title-input').reportValidity();return;}data.root.label=title;state.mode='view';renderTree();renderContent();toast('Questionnaire title updated in this preview.');}
+});
+document.addEventListener('input',e=>{if(e.target.id==='root-title-input')e.target.setCustomValidity('');});
+$('#expand-all').addEventListener('click',()=>{state.open=state.open.size===3?new Set():new Set(['root','about','plans']);renderTree();});
+$('#mobile-tree-toggle').addEventListener('click',()=>{const open=$('#app').classList.toggle('mobile-open');$('#mobile-tree-toggle').setAttribute('aria-expanded',String(open));});
+$('#long-labels').addEventListener('click',()=>{state.long=!state.long;$('#long-labels').setAttribute('aria-pressed',String(state.long));renderTree();renderContent();});
+$('#reset').addEventListener('click',()=>{Object.assign(data,JSON.parse(initial));state.open=new Set(['root','about','plans']);state.long=false;$('#long-labels').setAttribute('aria-pressed','false');select('enjoy','edit');toast('Preview reset.');});
+const divider=$('#divider');let dragging=false;
+function setWidth(value) {const max=Math.min(460,$('#split').clientWidth-330);const width=Math.max(220,Math.min(max,value));$('#split').style.setProperty('--tree-width',width+'px');divider.setAttribute('aria-valuenow',String(Math.round(width)));}
+divider.addEventListener('pointerdown',e=>{dragging=true;divider.setPointerCapture(e.pointerId);e.preventDefault();});
+divider.addEventListener('pointermove',e=>{if(dragging)setWidth(e.clientX-$('#split').getBoundingClientRect().left);});
+divider.addEventListener('pointerup',()=>dragging=false);divider.addEventListener('pointercancel',()=>dragging=false);
+divider.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const now=Number(divider.getAttribute('aria-valuenow'));setWidth(e.key==='Home'?220:e.key==='End'?460:now+(e.key==='ArrowRight'?16:-16));});
+$('#inspect').addEventListener('click',()=>{const active=document.body.classList.toggle('inspect');$('#inspect').setAttribute('aria-pressed',String(active));$('#inspect-tip').hidden=true;});
+document.addEventListener('mousemove',e=>{const el=e.target.closest('.app button,.app a,.app h1,.app h2,.app textarea');if(!document.body.classList.contains('inspect')||!el){$('#inspect-tip').hidden=true;return;}const css=getComputedStyle(el),rect=el.getBoundingClientRect();const tip=$('#inspect-tip');tip.textContent=`${Math.round(rect.width)} × ${Math.round(rect.height)} · font ${css.fontSize} · padding ${css.padding}`;tip.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-340))+'px';tip.style.top=Math.min(e.clientY+18,innerHeight-60)+'px';tip.hidden=false;});
+renderTree();renderContent();
+</script>
+</body></html>

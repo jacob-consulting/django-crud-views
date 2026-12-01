@@ -5,10 +5,10 @@ current_phase: "06.55"
 current_phase_name: Add experimental navigation with dynamic menus and entity trees - stage 5
 current_plan: 15
 status: verifying
-stopped_at: Phase 06.55 automated verification passed 78/78; awaiting planned visual UAT HV-01
-last_updated: "2026-11-30T22:46:40Z"
-last_activity: 2026-11-30
-last_activity_desc: Phase 06.55 implementation and audits complete; clean review; one planned human visual checkpoint remains
+stopped_at: Phase 06.55 visual UAT requests split layout, shared root header and lighter disclosures; three previews await selection
+last_updated: "2026-12-01T06:25:00Z"
+last_activity: 2026-12-01
+last_activity_desc: Recorded visual UAT issue G-06.55-1 and built three interactive layout previews on port 9000
 state_head: c7aab28940cd6d0ee1cfac16ad6bd3fe231e6e62
 progress:
   total_phases: 62
@@ -32,13 +32,13 @@ See: .planning/PROJECT.md (updated 2026-11-29)
 
 ## Current Position
 
-Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — AWAITING VISUAL UAT
+Phase: 06.55 (Add experimental navigation with dynamic menus and entity trees - stage 5) — LAYOUT PREVIEW FEEDBACK
 Current Plan: 15
 Total Plans in Phase: 15
-Status: All plans executed — automated verification 78/78; human_needed for HV-01
-Last activity: 2026-11-30 — Phase 06.55 audits and review fixes complete; final verification and visual UAT recorded
+Status: All original plans executed — user requests visual changes under G-06.55-1; preview direction pending
+Last activity: 2026-12-01 — Three interactive split-layout sketches served on port 9000; production templates unchanged
 
-Next: Run $gsd-verify-work 06.55 for the single plan 10.2 visual checkpoint saved in 06.55-UAT.md. All 15 plans and 35 tasks are executed; all 78 truths verified; code review is clean, security has zero open threats, and UI review is 23/24 with only optional copy polish. Fresh post-fix checks pass 561 core and 134 example tests plus 81 subtests on each Django 4.2/5.2/6.0 lane, 25 browser cases, and fresh package/install checks. Prior full-suite evidence retains its original provenance. Four older external Tabler harness checks remain limited by missing companion tblib. Phase completion, shipping and issue closure remain pending. Current Plan 15 is the completed execution counter. Port 9000 was stopped and verified clear.
+Next: Compare .planning/sketches/001-navigation-split-layout on http://localhost:9000/. The user requests a shared QuestionnaireAnswer instance header above a left-tree/right-content custom layout and lighter expand icons. Variants A (simple sidebar), B (two cards), and C (resizable workspace) are interactive throwaway previews; no winner is selected and production templates are unchanged. Record the chosen direction before implementing the UAT gap. The original 15 plans/35 tasks and 78 verified truths retain their prior evidence; phase completion, shipping and issue closure remain pending. Four older external Tabler harness checks remain limited by missing companion tblib. Port 9000 now serves the preview at the user's explicit request; the old screenshot gallery remains at /gallery.html.
 
 ### Phase 06.55 plan 12 — 2026-11-30
 
@@ -2992,6 +2992,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-30T22:46:40Z
-Stopped at: Phase 06.55 automated verification passed 78/78; awaiting planned visual UAT HV-01
+Last session: 2026-12-01T06:25:00Z
+Stopped at: Phase 06.55 visual UAT requests split layout, shared root header and lighter disclosures; three previews await selection
 Resume file: None

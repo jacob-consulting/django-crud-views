@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "06.56"
 current_phase_name: Give experimental features their own Django app and clarify questionnaire navigation
 current_plan: 7
-status: executing
-stopped_at: Completed 06.56-06-PLAN.md
-last_updated: "2026-12-01T17:30:04.796Z"
+status: verifying
+stopped_at: Completed 06.56-07-PLAN.md
+last_updated: "2026-12-01T17:57:34.431Z"
 last_activity: 2026-12-01
-last_activity_desc: Phase 06.56 plan 06 complete; plan 07 next
-state_head: 127a0970b38a7a8f42dd2777f689f7a99541a3e4
+last_activity_desc: Phase 06.56 plans executed; independent verification and maintainer review next
+state_head: 40ad2324427763baa5aed7f19c3e71e422c74b0c
 progress:
   total_phases: 63
   completed_phases: 61
   total_plans: 347
-  completed_plans: 346
+  completed_plans: 347
 milestone_name: milestone
 ---
 
@@ -32,15 +32,21 @@ See: .planning/PROJECT.md (updated 2026-12-01)
 
 ## Current Position
 
-Phase: 06.56 (Give experimental features their own Django app and clarify questionnaire navigation) — EXECUTING
+Phase: 06.56 (Give experimental features their own Django app and clarify questionnaire navigation) — VERIFYING
 Current Plan: 7
 Total Plans in Phase: 7
-Status: Ready to execute
-Last activity: 2026-12-01 — Phase 06.56 plan 06 complete; plan 07 next
+Status: Ready for verification
+Last activity: 2026-12-01 — Phase 06.56 plans executed; independent verification and maintainer review next
 
-Next: Execute wave 6 plan 06.56-07; plans 01/02/03/04/05/06 are complete (6/7 plans). Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07 (Theme-surface stability policy). Phase 06.56 is executing; Phase 07 has not started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The example implements the standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. At the maintainer’s request, port 9000 was stopped and the normal example SQLite database was migrated and seeded on 2026-12-01. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder (served at /blueprints/ when the saved preview is started). Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. Shipped as PR #424 against main: https://github.com/jacob-consulting/django-crud-views/pull/424. CI and merge are pending; no issue closure has occurred.
+Next: Run independent verification/review and the consolidated maintainer visual checks for Phase 06.56; all seven plans have execution summaries (7/7). Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07 (Theme-surface stability policy). Phase 06.56 is awaiting verification; Phase 07 has not started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The example implements the standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. At the maintainer’s request, port 9000 was stopped and the normal example SQLite database was migrated and seeded on 2026-12-01. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder (served at /blueprints/ when the saved preview is started). Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. Shipped as PR #424 against main: https://github.com/jacob-consulting/django-crud-views/pull/424. CI and merge are pending; no issue closure has occurred.
 
 Progress: [█████████░] 97%
+
+### Phase 06.56 plan 07 — 2026-12-01
+
+- All 31 real-browser cases pass with 37 screenshots and 88 source hashes, including exact draft/URL/checkbox preservation, zero POSTs, unchanged saved state and completed-hide focus restoration. Four owner sections, Preview, closed/open menu state, three instance Helps and real view-only navigation have explicit negative-validated evidence.
+- Final checks pass: core 21,220; examples 852 + 350 subtests; frontend 584; browser evidence 7; focused Django 4.2/5.2 252 each; fresh installed wheel and both archives; migrations; strict docs; all 44 changed Python lint/format checks; scoped committed/staged whitespace. The interrupted first core run is unclaimed; the completed retry is retained. Existing Campaign/Vitest warnings are deferred. Maintainer visual/screen-reader review remains pending.
+- Task commits `ab03d3e9`, `0b7019e9`, `cf8524d4`; immediate SUMMARY/evidence `40ad2324` precedes tracking. ROADMAP accepted 7/7 In Progress with complete=false; its stale decimal-phase table row was aligned. STATE advanced once to ready-for-verification, with one metric and three decisions. The unscoped percentage is unchanged; original state.json bytes are preserved. No phase completion or shipping action occurred.
 
 ### Phase 06.56 plan 06 — 2026-12-01
 
@@ -2444,6 +2450,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.56 P04 | 8min | 2 tasks | 16 files |
 | Phase 06.56 P05 | 7min | 2 tasks | 3 files |
 | Phase 06.56 P06 | 12min | 3 tasks | 12 files |
+| Phase 06.56 P07 | 22min | 2 tasks | 10 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2940,6 +2947,9 @@ Recent decisions affecting current work:
 - [Phase 06.56]: Retain the logger identifier separately from the directly moved Python import namespace.
 - [Phase 06.56]: Use existing polib and bounded source inspection without installing gettext or changing dependencies.
 - [Phase 06.56]: Preserve the already-correct independent archive inspectors and extend their exact mutation evidence.
+- [Phase 06.56]: Measure persisted answers through read-only access to the owned temporary database without adding an HTTP endpoint.
+- [Phase 06.56]: Preserve the successful browser receipt across documentation-only acceptance work after validating every source and screenshot hash.
+- [Phase 06.56]: Keep automated acceptance separate from maintainer visual and screen-reader judgment.
 
 ### Pending Todos
 
@@ -3052,6 +3062,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-01T17:29:55.569Z
-Stopped at: Completed 06.56-06-PLAN.md
+Last session: 2026-12-01T17:57:25.180Z
+Stopped at: Completed 06.56-07-PLAN.md
 Resume file: None

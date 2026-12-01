@@ -1,0 +1,14 @@
+:root {
+  --color-bg: #f5f6f8;
+  --color-surface: #fff;
+  --color-border: #dee2e6;
+  --color-text: #212529;
+  --color-text-muted: #606971;
+  --color-primary: #0d6efd;
+  --color-primary-hover: #0b5ed7;
+  --color-selected: #eaf2ff;
+  --color-success: #198754;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+}

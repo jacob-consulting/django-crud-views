@@ -16,4 +16,4 @@ This is a user-requested throwaway preview; no production template changes are i
 
 | # | Name | Design Question | Winner | Tags |
 |---|------|-----------------|--------|------|
-| 001 | Navigation split layout | Which two-pane treatment best supports a shared root header and lightweight tree? | Pending | navigation, owner-header, layout |
+| 001 | Navigation split layout | Which two-pane treatment best supports a shared root header and lightweight tree? | A (B and C preserved) | navigation, owner-header, layout |

@@ -2,7 +2,7 @@
 sketch: 001
 name: navigation-split-layout
 question: "Which two-pane treatment best supports a shared root header and lightweight tree?"
-winner: null
+winner: A
 tags: [navigation, owner-header, layout]
 ---
 
@@ -30,7 +30,9 @@ User-requested throwaway HTML preview for phase 06.55 visual UAT. Production sou
 - **C: Resizable workspace** — adjustable left pane and independent pane scrolling.
   Adds a resize interaction; useful when users spend longer in a large tree.
 
-The recommendation is the assistant's proposal, not an accepted decision. Winner remains pending.
+The user selected A on 2026-12-01 and explicitly requested preservation of B.
+All three options are archived with a standalone launcher under the phase
+`previews/navigation-split-layout/` directory.
 
 ## Preview checks
 

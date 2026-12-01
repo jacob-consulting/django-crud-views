@@ -39,11 +39,13 @@ def test_experimental_class_reference_is_explicit_and_complete():
     assert documented == CrudViewsExperimentalConfig.crud_views_button_class_defaults
     assert len(documented) == 18
     for phrase in (
-        "160 effective default keys without workflow",
-        "178 effective default keys with workflow",
+        "core-only has **142 effective default keys**",
+        "core + workflow has **160 effective default keys**",
+        "core + experimental has **160 effective default keys**",
+        "core + workflow + experimental has **178 effective default keys**",
         "feature use remains opt-in",
         "installed by `CrudViewsExperimentalConfig`",
-        "experimental_navigation.md",
+        "../experimental/navigation.md",
         "minor releases",
         "patch releases preserve compatibility",
         "promotion requires a separate maintainer decision",
@@ -62,7 +64,7 @@ def test_experimental_settings_reference_uses_live_lookup_and_explicit_classific
         setting = section.split(f"### {name} (experimental)\n", 1)[1].split("\n### ", 1)[0]
         assert "**Experimental.**" in setting
         assert "call-time" in setting
-        assert "experimental_navigation.md" in setting
+        assert "../experimental/navigation.md" in setting
     for phrase in (
         "raw Django settings",
         "not captured at startup",
@@ -78,6 +80,19 @@ def test_experimental_settings_reference_uses_live_lookup_and_explicit_classific
         "`DEBUG=False`",
     ):
         assert phrase in section
+
+
+@pytest.mark.parametrize("name", ["buttons", "theme", "settings"])
+def test_documented_optional_app_default_counts(name):
+    text = " ".join((ROOT / f"docs/reference/{name}.md").read_text().replace("**", "").lower().split())
+    for apps, count in (
+        ("core-only", 142),
+        ("core + workflow", 160),
+        ("core + experimental", 160),
+        ("core + workflow + experimental", 178),
+    ):
+        assert f"{apps} has {count} effective default keys" in text
+    assert "crudviewsexperimentalconfig" in text
 
 
 @pytest.fixture(autouse=True)
@@ -387,8 +402,14 @@ def test_workflow_presentation_docs():
     assert len(CrudViewsWorkflowConfig.crud_views_button_class_defaults) == 18
     assert len(bc._get_default_button_classes()) == 178
     assert "stable core + workflow subset of 160 keys" in section
-    assert "160 effective default keys without workflow" in section
-    assert "178 effective default keys with workflow" in section
+    normalized = " ".join(section.split())
+    for phrase in (
+        "Core-only has 142 effective default keys",
+        "core + workflow has 160 effective default keys",
+        "core + experimental has 160 effective default keys",
+        "core + workflow + experimental has 178 effective default keys",
+    ):
+        assert phrase in normalized
     precedence = text.split("### Precedence\n", 1)[1].split("\n## ", 1)[0]
     assert "core defaults + installed-app defaults + theme registrations + CRUD_VIEWS_BUTTON_CLASSES" in precedence
     assert "collisions with core or another app's defaults are rejected" in precedence

@@ -24,7 +24,6 @@ nav:
         - formsets.md
         - Conditional groups & formsets: conditional.md
     - Actions & navigation:
-        - Experimental navigation: experimental_navigation.md
         - action_enabled.md
         - inaccessible_actions.md
         - action_view.md

@@ -1,18 +1,44 @@
 # Experimental navigation
 
-Build named site menus and entity trees with `crud_views.experimental.navigation`.
+Build named site menus and entity trees with `crud_views_experimental.navigation`.
 Applications select the data, order, destinations and metadata; the package checks explicit CRUD links and
 produces one complete result for HTML and data consumers. This is opt-in and ships experimentally in 1.0.0.
-The existing [ViewSet Navigation](navbar.md), [public link checker](link_access.md) and destination request
+The existing [ViewSet Navigation](../reference/navbar.md), [public link checker](../reference/link_access.md) and destination request
 authorization keep their own contracts.
+
+## Enable the app
+
+Install the ordinary `django-crud-views` distribution: the same wheel contains
+`crud_views_experimental`. No separate package or dependency extra is needed.
+Add the app to `INSTALLED_APPS` to enable its checks, defaults, template tags,
+templates and static assets:
+
+<!-- recipe: activation -->
+```python
+INSTALLED_APPS = [
+    "django.contrib.contenttypes",
+    "django.contrib.auth",
+    "crud_views",
+    "crud_views_experimental",
+]
+```
+
+Append other apps your project needs. Omitting `crud_views_experimental` leaves
+core running without experimental checks or defaults. Enabling the app does not
+resolve menus or include their assets: both remain explicit per-page choices.
+Use `crud_views_experimental.navigation` imports and
+`crud_views_experimental/navigation/` template/static override paths. These
+direct replacement paths have no compatibility aliases. See the
+[Experimental overview](index.md) for the minor-release migration and patch
+compatibility policy.
 
 ## Declarations and results
 
-All constructors below use keyword arguments. Public imports come from `crud_views.experimental.navigation`.
+All constructors below use keyword arguments. Public imports come from `crud_views_experimental.navigation`.
 
 | Record | Fields and defaults |
 | --- | --- |
-| `Navigation` | Required `items`; `viewset=None`, `hide_denied_branches=False`, `template="crud_views/experimental/navigation/navbar.html"`, `node_content_template="crud_views/experimental/navigation/node_content.html"`, `label=None` |
+| `Navigation` | Required `items`; `viewset=None`, `hide_denied_branches=False`, `template="crud_views_experimental/navigation/navbar.html"`, `node_content_template="crud_views_experimental/navigation/node_content.html"`, `label=None` |
 | `NavNode` | Required `id`; `label=None`, `icon=None`, `viewset=None`, `key=None`, `obj=None`, `known_ancestors=()`, `url_name=None`, `url_args=()`, `url_kwargs=None`, `url=None`, `permission=None`, `children=()`, `metadata_hook=None`, arbitrary `**node_attrs` |
 | `NavigationContext` | Required real `request`; `view=None`, `root=None`, `known_ancestors=()` |
 | `ResolvedNavigation` | `name`, `label`, `nodes`, `template`, `node_content_template`, `diagnostics` |
@@ -41,7 +67,7 @@ The caller supplies `request`, including its real `user`. This recipe resolves o
 
 <!-- recipe: static-menu -->
 ```python
-from crud_views.experimental.navigation import Navigation, NavigationContext, NavNode
+from crud_views_experimental.navigation import Navigation, NavigationContext, NavNode
 
 menu = Navigation(
     label="Support",
@@ -100,7 +126,7 @@ a route, and unrelated request kwargs are not used as a fallback.
 **An allowed link does not authorize a request.** It does not prove queryset visibility, parent membership,
 middleware admission or request success. Destination views keep their normal request gates. The anonymous
 Guardian top-level-list exception remains: a visible list link can still lead to login. See the complete
-[checker limits](link_access.md#limits-and-custom-callers), including parent-only cases and reached database gates.
+[checker limits](../reference/link_access.md#limits-and-custom-callers), including parent-only cases and reached database gates.
 
 By default, a denied parent with retained children becomes a URL-free group; denied leaves and empty groups
 disappear. `hide_denied_branches=True` prunes the entire denied branch without running child providers or hooks.
@@ -185,7 +211,7 @@ value is imported; unused names do no import/provider/access/hook work. Restorin
 <!-- recipe: name-override -->
 ```python
 from django.test import override_settings
-from crud_views.experimental.navigation import get_navigation, register_navigation
+from crud_views_experimental.navigation import get_navigation, register_navigation
 
 register_navigation("support", menu)
 replacement = Navigation(items=[NavNode(id="contact", label="Contact", url="/contact/")])
@@ -206,7 +232,8 @@ own permission-enforcing destination. `CALLS` is only instrumentation to illustr
 
 <!-- recipe: direct-settings -->
 ```python
-from crud_views.experimental.navigation import Navigation, NavNode
+INSTALLED_APPS = ["django.contrib.contenttypes", "django.contrib.auth", "crud_views", "crud_views_experimental"]
+from crud_views_experimental.navigation import Navigation, NavNode
 
 CALLS = []
 
@@ -246,6 +273,7 @@ Alternatively put only dotted paths in settings:
 
 <!-- recipe: dotted-settings -->
 ```python
+INSTALLED_APPS = ["django.contrib.contenttypes", "django.contrib.auth", "crud_views", "crud_views_experimental"]
 CRUD_VIEWS_NAVS = {
     "main": "site_navigation.main",
     "unused": "unused_navigation.main",
@@ -259,7 +287,7 @@ The lazily requested app module may import models once setup has completed:
 ```python
 # site_navigation.py
 from django.contrib.auth.models import User
-from crud_views.experimental.navigation import Navigation, NavNode
+from crud_views_experimental.navigation import Navigation, NavNode
 
 CALLS = []
 
@@ -276,7 +304,7 @@ An app/theme can instead register its default in `AppConfig.ready()`:
 
 ```python
 def ready(self):
-    from crud_views.experimental.navigation import register_navigation
+    from crud_views_experimental.navigation import register_navigation
     from .navigation import main
 
     register_navigation("main", main)
@@ -291,7 +319,7 @@ fresh provider is preferable to a consumed iterable for repeatable builds.
 Use the mixin before the concrete view class:
 
 ```python
-from crud_views.experimental.navigation import CrudViewNavigationMixin
+from crud_views_experimental.navigation import CrudViewNavigationMixin
 from crud_views.lib.views import DetailViewPermissionRequired
 from .navigation import questionnaire_navigation
 from .viewsets import cv_question_answer
@@ -458,33 +486,73 @@ not constant total-query or HTTP-request guarantees. Application hooks and templ
 ## Questionnaire answer example
 
 !!! example "Try it live"
-    [Try the questionnaire answer navigation](https://django-crud-views-demo.onrender.com/experimental-navigation/questionnaire_answer/).
+    Open **Experimental → Experimental Navigation** in the example catalogue, or
+    [try the questionnaire answer navigation](https://django-crud-views-demo.onrender.com/experimental-navigation/questionnaire_answer/).
     Alice can edit answers; Bob has read access. See the [demo accounts](../getting_started/demo.md).
 
+The standard [owner NavBar](../reference/navbar.md) stays anchored to the same
+`QuestionnaireAnswer` on owner, page and question routes. Its ordered sections are:
+
+1. **Detail** — the root answer's detail page.
+2. **Preview** — a read-only question-and-answer readout of saved answers grouped
+   by page, in questionnaire/page order. Blank answers say **Not answered**.
+   Preview remains useful before completion; saved text is independent of the
+   question's completion flag.
+3. **Workflow** — an explicitly illustrative page, without real transitions.
+4. **History** — an illustrative page whose changes are labelled as samples,
+   without persisted audit history.
+
+Each section opens a destination for that same owner. **Edit** belongs to the
+current object's context toolbar: on a question page it edits that question,
+not the owning answer. On a question edit page the tree identifies the question
+and none of the four owner sections is selected. Read-only users see only
+permitted navigation and actions. The actual custom **Review** routes remain
+separate examples; Review is not an owner section.
+
+Each `PageAnswer` and `QuestionAnswer` has its own nested, read-only **Help** URL.
+Its context-toolbar button opens a [modal](../reference/modals.md) headed
+**Help for ‹page title or question label›**. Both instance types share one FAQ
+body. Modal and direct Help requests enforce the target's view permission and
+the complete parent chain; wrong-parent or unauthorized requests disclose
+neither the object nor its heading. A direct Help URL renders a readable full
+page. Opening and closing Help from an edit page preserves the edit URL and
+unsaved answer; the edit view remains a regular form.
+
 `examples/bootstrap5/navigation_demo/` contains separate definitions and concrete
-QuestionnaireAnswer → PageAnswer → QuestionAnswer instances, real detail/update/review routes, forms, migration
-and repeatable seed. Its provider joins definitions and prefetches all questions once. Answered questions link
-to detail, unanswered questions to update. Empty pages/owners are incomplete by application choice. Metadata
-`answered`, `total`, `completed` and root `page_count` describe selected source rows before access filtering;
-`page_count` distinguishes truly absent pages from pages whose destinations were denied without another query.
+QuestionnaireAnswer → PageAnswer → QuestionAnswer instances, real detail/update
+and separate Review routes, forms, migration and repeatable seed. Its provider
+joins definitions and prefetches all questions once. Answered questions link to
+detail, unanswered questions to update. Empty pages/owners are incomplete by
+application choice. Metadata `answered`, `total`, `completed` and root
+`page_count` describe selected source rows before access filtering; `page_count`
+distinguishes truly absent pages from pages whose destinations were denied
+without another query.
 
-The questionnaire-only template places a shared root-instance header above a left tree and the ordinary
-Bootstrap content card on the right. It reuses `CrudViewNavBarMixin` for the root identity and permission-aware
-View/Edit/Review links, so the owner stays the same on page/question routes. Progress uses the already-resolved
-tree metadata. On narrow screens a Bootstrap toggle reveals the navigation; without JavaScript it stays
-expanded. Small unboxed chevrons retain 40px targets and visible keyboard focus. These layout and color rules
-belong to the example stylesheet; the shared CRUD shell and stock library renderer stay unchanged.
+The questionnaire-only template places a shared root-instance header above a
+left tree and the ordinary Bootstrap content card on the right. Progress uses
+the already-resolved tree metadata. On narrow screens a Bootstrap toggle reveals
+the navigation; without JavaScript it stays expanded. Small unboxed chevrons
+retain 40px targets and visible keyboard focus. These layout and color rules
+belong to the example stylesheet; the shared CRUD shell and stock library
+renderer keep their existing responsibilities.
 
-The global named `main` menu uses
-the existing feature catalogue, preserving grouped destinations and the ordinary navbar shell, language and
-CSRF-protected authentication controls. One saved questionnaire result supplies HTML and passive `json_script`
-data; the optional export panel reads text without fetch or `innerHTML`. Other CRUD actions remain on the page.
-This example is independent of the existing formsets questionnaire demo.
+The global named `main` menu uses the single feature catalogue. Its top-level
+Experimental group uses Bootstrap active text without an underline while
+containing the current page, including when its dropdown is closed. Containment
+keeps hidden **Current section** text without claiming `aria-current="page"`;
+the shared section class also gives containing dropdown links Bootstrap's
+`dropdown-item active` appearance when opened. Language and CSRF-protected
+authentication controls stay in the ordinary navbar shell.
 
-The questionnaire-answer overview uses the standard `ListViewTableMixin` and `Table`
-with ID/title columns, sortable headers, pagination and ordinary row actions. The
-title link retains a target access check; denied detail destinations remain plain
-text. Selecting an answer opens the shared-header split layout described above.
+One saved questionnaire result supplies HTML and passive `json_script` data;
+the optional export panel reads text without fetch or `innerHTML`. This example
+is independent of the existing formsets questionnaire demo.
+
+The questionnaire-answer overview uses the standard `ListViewTableMixin` and
+`Table` with ID/title columns, sortable headers, pagination and ordinary row
+actions. The title link retains a target access check; denied detail
+destinations remain plain text. Selecting an answer opens the shared-header
+split layout described above.
 
 ## Supported bounds
 
@@ -509,15 +577,15 @@ alone cannot classify settings, tags or theme surfaces; the exception explicitly
 | Python integration | `register_navigation`, `get_navigation`, `resolve_navigation`, `CrudViewNavigationMixin`, `cv_navigations`, `cv_get_navigation_context`, `cv_resolve_navigation` |
 | Settings | Raw call-time `CRUD_VIEWS_NAVS` and `CRUD_VIEWS_NAVIGATION_DIAGNOSTICS` |
 | Template tags | `resolve_navigation` and `render_navigation` in `crud_views_experimental_navigation` |
-| Templates and contexts | Four `crud_views/experimental/navigation/*.html` paths and the documented [render context](theme.md#templates-and-render-context) |
-| Class slots | Exactly 18 `experimental-navigation-top:*` / `experimental-navigation-tree:*` keys in the [finite table](theme.md#finite-class-slots) |
-| Static assets | `crud_views/experimental/navigation/tree.js` and `crud_views/experimental/navigation/navigation.css` |
-| JavaScript API and DOM markers | `cv.experimentalNavigation.init` and the [five experimental markers](javascript.md#experimental-navigation) |
+| Templates and contexts | Four `crud_views_experimental/navigation/*.html` paths and the documented [render context](../reference/theme.md#templates-and-render-context) |
+| Class slots | Exactly 18 `experimental-navigation-top:*` / `experimental-navigation-tree:*` keys in the [finite table](../reference/theme.md#finite-class-slots) |
+| Static assets | `crud_views_experimental/navigation/tree.js` and `crud_views_experimental/navigation/navigation.css` |
+| JavaScript API and DOM markers | `cv.experimentalNavigation.init` and the [five experimental markers](../reference/javascript.md#experimental-navigation) |
 | System-check IDs | `experimental_navigation.E001` through `experimental_navigation.E005` |
 
 The [stability inventory](../development/stability.md) governs classification alongside this explicit exception;
-the [settings](settings.md#experimental-navigation-settings), [buttons](buttons.md#experimental-navigation-defaults),
-[theme](theme.md#experimental-navigation-overrides) and [JavaScript](javascript.md#experimental-navigation)
+the [settings](../reference/settings.md#experimental-navigation-settings), [buttons](../reference/buttons.md#experimental-navigation-defaults),
+[theme](../reference/theme.md#experimental-navigation-overrides) and [JavaScript](../reference/javascript.md#experimental-navigation)
 references identify their experimental entries separately. Stable `NavBar`, `check_link_access`, shared adapters
 and request gates retain their own promises. See [adoption and migration](../migrating-1.0.md#experimental-navigation-adoption).
 This reference describes the implemented contract; it does not certify every runtime/theme combination.

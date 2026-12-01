@@ -31,17 +31,18 @@ needed only on pages with formsets and by jQuery-based extensions, see [jQuery](
 
 ## Experimental navigation
 
-The [experimental navigation API](experimental_navigation.md) adds two **opt-in** static assets outside the
+The [experimental navigation API](../experimental/navigation.md) adds two **opt-in** static assets outside the
 stable core script list. Neither is automatically included by `cv_js`/`cv_css`; a participating application
-includes them explicitly (or deliberately registers its own bundle):
+enables `crud_views_experimental` in `INSTALLED_APPS` and includes them explicitly
+(or deliberately registers its own bundle):
 
 <!-- recipe: navigation-assets -->
 ```django
 {% load static crud_views %}
 {% cv_css %}
-<link rel="stylesheet" href="{% static 'crud_views/experimental/navigation/navigation.css' %}">
+<link rel="stylesheet" href="{% static 'crud_views_experimental/navigation/navigation.css' %}">
 {% cv_js %}
-<script src="{% static 'crud_views/experimental/navigation/tree.js' %}"></script>
+<script src="{% static 'crud_views_experimental/navigation/tree.js' %}"></script>
 ```
 
 Keep CSS in the head and scripts in the base template's normal script area. Render `cv_config` and load the

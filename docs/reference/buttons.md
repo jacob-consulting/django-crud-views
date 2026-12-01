@@ -326,13 +326,15 @@ an alternate framework's grid.
 
 ### Experimental navigation defaults
 
-These 18 keys are **experimental**, installed by `CrudViewsConfig` whenever `crud_views` is installed;
+These 18 keys are **experimental**, installed by `CrudViewsExperimentalConfig` only when
+`crud_views_experimental` is enabled in `INSTALLED_APPS`;
 feature use remains opt-in. They are separate from the stable 142-key core table and 18-key workflow inventory.
-The installed registry has **160 effective default keys without workflow** and
-**178 effective default keys with workflow**, before contributions from other extensions.
+The optional apps contribute independently: core-only has **142 effective default keys**,
+core + workflow has **160 effective default keys**, core + experimental has **160 effective default keys**,
+and core + workflow + experimental has **178 effective default keys**, before other extension contributions.
 Registration does not grant these slots stable status: minor releases may change them with changelog and
 migration guidance, patch releases preserve compatibility, and stable promotion requires a separate maintainer decision.
-See [Experimental navigation](experimental_navigation.md) for the API and compatibility policy.
+See [Experimental navigation](../experimental/navigation.md) for the API and compatibility policy.
 
 | Key | Complete default classes |
 |---|---|
@@ -342,7 +344,7 @@ See [Experimental navigation](experimental_navigation.md) for the API and compat
 | `experimental-navigation-top:link` | `nav-link` |
 | `experimental-navigation-top:dropdown-link` | `dropdown-item` |
 | `experimental-navigation-top:link-active` | `active` |
-| `experimental-navigation-top:link-section` | `fw-medium text-decoration-underline` |
+| `experimental-navigation-top:link-section` | `active` |
 | `experimental-navigation-top:toggle` | `nav-link dropdown-toggle` |
 | `experimental-navigation-top:group` | `dropdown-header` |
 | `experimental-navigation-top:dropdown` | `dropdown-menu` |
@@ -362,9 +364,11 @@ Each slot follows defaults → theme registration → project `CRUD_VIEWS_BUTTON
 ### Optional workflow defaults
 
 The 142-key table above is the stable core inventory. Installing `crud_views_workflow` adds these eighteen
-app-owned defaults, making a stable core + workflow subset of 160 keys. The installed registry also includes
-18 experimental navigation keys from `CrudViewsConfig`: 160 effective default keys without workflow and
-178 effective default keys with workflow. Other installed extensions may add more.
+app-owned defaults, making a stable core + workflow subset of 160 keys. Core-only has
+142 effective default keys; core + workflow has 160 effective default keys. Only enabling
+`crud_views_experimental` adds its 18 keys from `CrudViewsExperimentalConfig`:
+core + experimental has 160 effective default keys, and core + workflow + experimental has
+178 effective default keys. Other installed extensions may add more.
 
 | Key | Complete default classes |
 |---|---|

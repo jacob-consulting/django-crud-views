@@ -19,7 +19,11 @@ named exactly as shown — there is no `CRUD_VIEWS = {...}` dict.
 
 ## Experimental navigation settings
 
-These settings belong to the opt-in [experimental navigation API](experimental_navigation.md).
+These settings belong to the opt-in [experimental navigation API](../experimental/navigation.md).
+Enable `crud_views_experimental` in `INSTALLED_APPS`; the same distribution includes it.
+Its `CrudViewsExperimentalConfig` contributes 18 experimental class defaults independently of workflow:
+core-only has 142 effective default keys, core + workflow has 160 effective default keys,
+core + experimental has 160 effective default keys, and core + workflow + experimental has 178 effective default keys.
 They use raw Django settings at call-time and are not captured at startup by `CrudViewsSettings`.
 They are separate from the stable settings table above.
 
@@ -32,7 +36,7 @@ this mapping fall back to `register_navigation()` registrations. An invalid mapp
 entry that does not resolve to a `Navigation` raises a configuration error.
 
 Declaring a name does not build it. Explicit resolution builds a fresh result, and callers may deliberately
-reuse that result. See [Experimental navigation](experimental_navigation.md) for registration, resolution
+reuse that result. See [Experimental navigation](../experimental/navigation.md) for registration, resolution
 and the experimental compatibility policy.
 
 ### CRUD_VIEWS_NAVIGATION_DIAGNOSTICS (experimental)
@@ -44,7 +48,7 @@ Explicit modes override this default. Other values raise a configuration error.
 `"off"` installs no collector. `"log"` logs named build/render/export counts, `"comment"` adds a diagnostic
 HTML comment when rendering nonempty output, and `"both"` enables both channels. Diagnostics count database
 executions without retaining SQL or parameters; exported node data does not include them. See
-[Experimental navigation](experimental_navigation.md) for operation boundaries and the experimental
+[Experimental navigation](../experimental/navigation.md) for operation boundaries and the experimental
 compatibility policy.
 
 ## Manage diagnostics

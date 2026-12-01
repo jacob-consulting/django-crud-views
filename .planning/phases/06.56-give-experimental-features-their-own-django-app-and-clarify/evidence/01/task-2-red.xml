@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="7" time="2.166" timestamp="2026-12-01T16:25:14.073497+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_experimental_app" name="test_enabled_german_render[navbar]" time="0.611" /><testcase classname="tests.test1.test_experimental_app" name="test_core_omitted" time="0.768" /><testcase classname="tests.test1.test_experimental_app" name="test_declarations_before_settings" time="0.068" /><testcase classname="tests.test1.test_experimental_app" name="test_enabled_discovery" time="0.676" /><testcase classname="tests.test1.test_experimental_app" name="test_enabled_german_render[tree]" time="0.564" /><testcase classname="tests.test1.test_experimental_app" name="test_navigation_catalogue_ownership" time="0.002"><failure message="AssertionError: Navigation needs an app-owned German catalogue&#10;assert False&#10; +  where False = is_file()&#10; +    where is_file = (PosixPath('/home/alex/projects/alex/django-crud-views/src/crud_views_experimental/locale/de/LC_MESSAGES') / 'django.po').is_file">def test_navigation_catalogue_ownership():
+        experimental = ROOT / "src/crud_views_experimental/locale/de/LC_MESSAGES"
+        core = ROOT / "src/crud_views/locale/de/LC_MESSAGES"
+&gt;       assert (experimental / "django.po").is_file(), "Navigation needs an app-owned German catalogue"
+E       AssertionError: Navigation needs an app-owned German catalogue
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = (PosixPath('/home/alex/projects/alex/django-crud-views/src/crud_views_experimental/locale/de/LC_MESSAGES') / 'django.po').is_file
+
+tests/test1/test_experimental_app.py:146: AssertionError</failure></testcase><testcase classname="tests.test1.test_experimental_app" name="test_translation_workflow_enrolls_experimental_app" time="0.003"><failure message="AssertionError: The bundled experimental catalogue must ship&#10;assert 'crud_views_experimental' in {'crud_views', 'crud_views_guardian', 'crud_views_object_detail', 'crud_views_polymorphic', 'crud_views_workflow'}">def test_translation_workflow_enrolls_experimental_app():
+        shipped = {path.parents[3].name for path in (ROOT / "src").glob("*/locale/de/LC_MESSAGES/django.po")}
+&gt;       assert "crud_views_experimental" in shipped, "The bundled experimental catalogue must ship"
+E       AssertionError: The bundled experimental catalogue must ship
+E       assert 'crud_views_experimental' in {'crud_views', 'crud_views_guardian', 'crud_views_object_detail', 'crud_views_polymorphic', 'crud_views_workflow'}
+
+tests/test1/test_experimental_app.py:197: AssertionError</failure></testcase></testsuite></testsuites>

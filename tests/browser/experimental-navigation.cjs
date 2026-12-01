@@ -763,7 +763,7 @@ async function acceptanceCases(env, add, visit) {
     const nav = async () => ({ownerHrefs: await page.locator('.navigation-demo-owner nav a').evaluateAll(nodes => nodes.map(a => a.getAttribute('href'))),
         expectedOwnerHrefs: ownerHrefs, ownerActive: await page.locator('.navigation-demo-owner nav .active').count()});
     const opener = url => page.locator(`.navigation-demo-content .card-header a[data-cv-modal="true"][href="${url}"]`);
-    const faq = 'Can I finish this later? Save your current edit, then reopen the question from the tree when you are ready to continue. Where can I see all my answers together? Open Preview on the questionnaire to read your saved answers together, including questions you have not answered yet.';
+    const faq = 'Can I finish this later? Your saved answers remain available in Preview. If you are currently editing an answer, close Help and save before leaving. Where can I see all my answers together? Open Preview on the questionnaire to read your saved answers together, including questions you have not answered yet.';
     const faqText = () => page.locator('#cv-modal .navigation-demo-help').evaluate(node => node.textContent.replace(/\s+/g, ' ').trim());
     async function openHelp(url) {
         await opener(url).click();

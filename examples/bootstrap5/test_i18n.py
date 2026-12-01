@@ -454,9 +454,12 @@ SECTION_MESSAGES = {
     },
     "help": {
         "Can I finish this later?": "Kann ich später weitermachen?",
-        ("Save your current edit, then reopen the question from the tree when you are ready to continue."): (
-            "Speichern Sie Ihre aktuelle Bearbeitung und öffnen Sie die Frage wieder im Baum, wenn Sie "
-            "weitermachen möchten."
+        (
+            "Your saved answers remain available in Preview. If you are currently editing an answer, "
+            "close Help and save before leaving."
+        ): (
+            "Ihre gespeicherten Antworten bleiben in der Vorschau verfügbar. Wenn Sie gerade eine Antwort "
+            "bearbeiten, schließen Sie die Hilfe und speichern Sie, bevor Sie die Seite verlassen."
         ),
         "Where can I see all my answers together?": "Wo kann ich alle meine Antworten zusammen sehen?",
         (

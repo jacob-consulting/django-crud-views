@@ -84,11 +84,12 @@ def cancel_href(response):
 
 
 @pytest.mark.parametrize("modal", [False, True])
-def test_help_instances(client, modal):
+@pytest.mark.parametrize("readonly", [False, True])
+def test_help_instances(client, modal, readonly):
     views = page_views()
     models, _ = demo_modules()
     data = prepared_answers(models)
-    client.force_login(actor_for(models))
+    client.force_login(actor_for(models, actions=("view",) if readonly else ("view", "change")))
     assert views.cv_page_answer.is_view_registered("help"), "Each page needs a registered Help sibling"
     assert views.cv_question_answer.is_view_registered("help"), "Each question needs a registered Help sibling"
     targets = [page_target(views, data, "page"), page_target(views, data, "question")]
@@ -115,7 +116,10 @@ def test_help_instances(client, modal):
         (faq,) = document.xpath('//*[@class="navigation-demo-help"]')
         bodies.append(faq.text_content().strip())
         assert "Can I finish this later?" in bodies[-1]
-        assert "Save" in bodies[-1] and "Preview" in bodies[-1]
+        assert faq.xpath("./p")[0].text_content() == (
+            "Your saved answers remain available in Preview. If you are currently editing an answer, "
+            "close Help and save before leaving."
+        )
         assert not faq.xpath(".//form | .//input | .//textarea")
         if modal:
             assert document.xpath('//*[contains(@class,"modal-title")]')[0].text_content().strip() == heading

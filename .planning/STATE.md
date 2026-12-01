@@ -1,25 +1,25 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 7
-current_phase_name: Theme-surface stability policy
+current_phase: "06.56"
+current_phase_name: Give experimental features their own Django app and clarify questionnaire navigation
 current_plan: Not started
 status: planning
-stopped_at: Phase 06.55 shipped; SonarQube cleanup issue 426 required before Phase 7
-last_updated: "2026-12-01T10:13:26.928065Z"
+stopped_at: Phase 06.56 context gathered
+last_updated: "2026-12-01T12:29:14.224Z"
 last_activity: 2026-12-01
-last_activity_desc: "Recorded SonarQube cleanup #426 as prerequisite for Phase 07"
-state_head: c53656b665891abe9ed367d5d36800d3c340fef2
+last_activity_desc: "Captured Phase 06.56 context: active menu text, question-and-answer Preview and direct experimental path migration"
+state_head: 2c5560320c161cda403b1ae2ed8706975ff80b8e
 progress:
-  total_phases: 62
+  total_phases: 63
   completed_phases: 61
   total_plans: 340
   completed_plans: 340
-  percent: 98
+  percent: 97
 milestone_name: milestone
 ---
 
-Total Phases: 62
+Total Phases: 63
 Completed Phases: 61
 
 # Project State
@@ -29,19 +29,19 @@ Completed Phases: 61
 See: .planning/PROJECT.md (updated 2026-12-01)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before Phase 07
+**Current focus:** Phase 06.56 — experimental app and questionnaire navigation (#425); consolidated SonarQube cleanup (#426) remains required before Phase 07
 
 ## Current Position
 
-Phase: 7 — Theme-surface stability policy
+Phase: 06.56 — Give experimental features their own Django app and clarify questionnaire navigation (#425)
 Current Plan: Not started
 Total Plans in Phase: 0
-Status: Awaiting pre-phase SonarQube cleanup (#426)
-Last activity: 2026-12-01 — Recorded SonarQube cleanup #426 as prerequisite for Phase 07
+Status: Ready to plan Phase 06.56
+Last activity: 2026-12-01 — Captured Phase 06.56 context: active menu text, question-and-answer Preview and direct experimental path migration
 
-Next: Address all SonarQube findings together in [issue #426](https://github.com/jacob-consulting/django-crud-views/issues/426), then proceed to Phase 07 (Theme-surface stability policy). Complete the cleanup before starting Phase 07; no next-phase execution has started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The example implements the standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. At the maintainer’s request, port 9000 was stopped and the normal example SQLite database was migrated and seeded on 2026-12-01. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder (served at /blueprints/ when the saved preview is started). Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. Shipped as PR #424 against main: https://github.com/jacob-consulting/django-crud-views/pull/424. CI and merge are pending; no issue closure has occurred.
+Next: $gsd-plan-phase 06.56 — follow the settled D-01–D-07 handover and all six acceptance criteria in issue #425. Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07 (Theme-surface stability policy). No Phase 06.56 or Phase 07 execution has started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The example implements the standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. At the maintainer’s request, port 9000 was stopped and the normal example SQLite database was migrated and seeded on 2026-12-01. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder (served at /blueprints/ when the saved preview is started). Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. Shipped as PR #424 against main: https://github.com/jacob-consulting/django-crud-views/pull/424. CI and merge are pending; no issue closure has occurred.
 
-Progress: 61/62 phases complete; 340/340 authored plans complete.
+Progress: [█████████░] 97%
 
 ### Phase 06.55 plan 12 — 2026-11-30
 
@@ -2993,6 +2993,7 @@ None yet.
 - Phase 06.53 inserted after Phase 06.52: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418); settled issue handover, reviewed baseline 8abd1e8b, PR target feature/link-access-check-design. Land before the feature branch merges to main and before Phase 7. (URGENT)
 - Phase 06.54 inserted after Phase 06.53: Make generated breadcrumb links respect target access - stage 4 (#419); settled issue handover, denied title-only items and guard ancestor reuse. Start implementation on main after stages 1–3 and #418 land; complete before Phase 7. (URGENT)
 - Phase 06.55 inserted after Phase 06.54: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423); NAV-D01–NAV-D24 and all 12 acceptance criteria preserved. Follow shipped stages 1–4; deliver shared resolver then declarations/providers/renderers together, with example main-menu adoption and explicit experimental classification before Phase 7. (URGENT)
+- Phase 06.56 inserted after Phase 06.55: Give experimental features their own Django app and clarify questionnaire navigation (#425); settled D-01–D-07 handover and all six acceptance criteria preserved. Before Phase 7; separate SonarQube cleanup #426 remains required before Phase 7. (URGENT)
 
 ## Deferred Items
 
@@ -3002,6 +3003,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-01T08:42:20.505653Z
-Stopped at: Phase 06.55 shipped; complete consolidated SonarQube cleanup #426 before Phase 07
-Resume file: None
+Last session: 2026-12-01T12:28:13.634Z
+Stopped at: Phase 06.56 context gathered
+Resume file: .planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-CONTEXT.md

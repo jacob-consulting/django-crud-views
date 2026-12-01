@@ -2655,6 +2655,7 @@ Plans:
 **Goal**: Theme authors can see exactly which names they may rely on at 1.0.0, and a test stops any public theme name
 from shipping undocumented or being documented without existing.
 **Source**: plan 4 · branch `docs/stability-theme-surface`
+**Entry prerequisite (2026-12-01):** Complete [consolidated SonarQube cleanup #426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07. Address all project findings together, including the main-branch backlog and PR #424 findings, with a verified fix or justified non-actionable disposition for every item and a passing applicable quality gate. This is separate follow-up work after Phase 06.55.
 **Additional ordering:** Phases 06.30, 06.31, 06.40, 06.40.1 and 06.41 must settle before this freeze; inventory their final conditional-field, developer-diagnostic, object-navbar and bulk-action contracts, including the navbar class keys and owner-heading theme guidance from #384 and the bulk class keys from #387.
 Phase 06.42 must also settle before this freeze; include the theme data-prefix registration, template tag and JavaScript configuration contract from #391.
 Phase 06.44 must also settle before this freeze; include the six CSS tokens with Bootstrap fallback behavior from #394.

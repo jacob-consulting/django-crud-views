@@ -17,6 +17,36 @@ named exactly as shown — there is no `CRUD_VIEWS = {...}` dict.
 | CRUD_VIEWS_BREADCRUMB_PREFIX | List of dicts with `title`, `url_name`, optional `args`/`kwargs` prepended to every breadcrumb (see [Breadcrumb](breadcrumb.md)); malformed entries fail system check `crud_views.E102`. | `list` | `[]` |
 | CRUD_VIEWS_STRICT | Strict mode: misconfigurations that are otherwise logged and skipped raise instead (an unregistered key in a button tag, an icon-only button without an icon). pytest-django runs tests with `DEBUG=False`, so set it to `True` in your test settings to make such mistakes fail the tests. | `bool` | `DEBUG` |
 
+## Experimental navigation settings
+
+These settings belong to the opt-in [experimental navigation API](experimental_navigation.md).
+They use raw Django settings at call-time and are not captured at startup by `CrudViewsSettings`.
+They are separate from the stable settings table above.
+
+### CRUD_VIEWS_NAVS (experimental)
+
+**Experimental.** A mapping of navigation names to `Navigation` declarations or a dotted import path to a
+declaration, defaulting to `{}` when absent. At call-time, a project entry is a whole-name replacement for
+the corresponding app/theme registration; nodes and declaration fields are not merged. Names absent from
+this mapping fall back to `register_navigation()` registrations. An invalid mapping, unresolved name or
+entry that does not resolve to a `Navigation` raises a configuration error.
+
+Declaring a name does not build it. Explicit resolution builds a fresh result, and callers may deliberately
+reuse that result. See [Experimental navigation](experimental_navigation.md) for registration, resolution
+and the experimental compatibility policy.
+
+### CRUD_VIEWS_NAVIGATION_DIAGNOSTICS (experimental)
+
+**Experimental.** Selects navigation query-count diagnostics at call-time: `"off"`, `"log"`, `"comment"`
+or `"both"`. When absent or `None`, the mode is `"log"` with `DEBUG=True` and `"off"` with `DEBUG=False`.
+Explicit modes override this default. Other values raise a configuration error.
+
+`"off"` installs no collector. `"log"` logs named build/render/export counts, `"comment"` adds a diagnostic
+HTML comment when rendering nonempty output, and `"both"` enables both channels. Diagnostics count database
+executions without retaining SQL or parameters; exported node data does not include them. See
+[Experimental navigation](experimental_navigation.md) for operation boundaries and the experimental
+compatibility policy.
+
 ## Manage diagnostics
 
 Core and Guardian manage pages are developer diagnostics. Both the manage action and direct URL require an

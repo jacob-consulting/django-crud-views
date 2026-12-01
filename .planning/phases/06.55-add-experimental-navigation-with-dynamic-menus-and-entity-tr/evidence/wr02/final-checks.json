@@ -1,0 +1,21 @@
+{
+  "revision": "c1d6b901ebfb543faae3d6014426f50b16b80876",
+  "finding": "WR-02",
+  "fix": "Synchronize18 experimental slots and160/178 installed totals; keep142 stable core and18 workflow counts. Assert separate navbar-link/dropdown-item defaults.",
+  "files": {
+    "docs/reference/buttons.md": "196cea686d0a6ccd22cb3c455aee052477e9d7b599a81ca907ba7aedb94651a3",
+    "tests/test1/test_button_classes.py": "6397a66b5143407a8eb1f185b330d47c5c612081bea3dcae61b3032f95b7fa11",
+    "tests/test1/test_theme_adoption_docs.py": "4fba80f56ab85231f1d56132fced444a14faf92d15b702cbef7347961cd31194"
+  },
+  "red": "Reviewer reproduced3 failing tests; exact command and failure captured in06.55-REVIEW.md.",
+  "green": {
+    "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .venv/bin/pytest tests/test1/test_button_classes.py tests/test1/test_theme_adoption_docs.py -n 4 --no-cov -q",
+    "result": "330 passed in2.93s"
+  },
+  "other_checks": [
+    "Ruff check passed",
+    "Ruff format --check passed",
+    "git diff --check passed"
+  ],
+  "scope": "Docs/test-only correction; runtime package, browser source and preview unchanged."
+}

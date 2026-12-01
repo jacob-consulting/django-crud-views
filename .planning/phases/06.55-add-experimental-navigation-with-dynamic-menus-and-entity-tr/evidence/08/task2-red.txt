@@ -1,0 +1,32 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________ test_render_tree_placement_controls_and_bare_update_link ___________
+
+client = <django.test.client.Client object at 0x768c64eeab40>
+
+    def test_render_tree_placement_controls_and_bare_update_link(client):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+        assert response.status_code == 200
+>       tree = tree_element(response)
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+navigation_demo/tests.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <TemplateResponse status_code=200, "text/html; charset=utf-8">
+
+    def tree_element(response):
+        trees = html.fromstring(response.content).xpath('//nav[@data-cv-experimental-navigation="tree"]')
+>       assert len(trees) == 1, "Object pages must render one complete scoped answer tree"
+E       AssertionError: Object pages must render one complete scoped answer tree
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+navigation_demo/tests.py:212: AssertionError
+=========================== short test summary info ============================
+FAILED navigation_demo/tests.py::test_render_tree_placement_controls_and_bare_update_link
+1 failed in 1.13s

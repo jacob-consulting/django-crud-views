@@ -1,0 +1,14 @@
+✔ rejects a passing report with no executed smoke case (1.452036ms)
+✔ all selection requires responsive and failure scenarios for every UI consideration (1.234907ms)
+✔ rejects invalid selection and missing option values (0.278232ms)
+✔ startup failure and timeout stop only the owned child and remove its directory (211.367581ms)
+✔ missing runtime and missing assets produce nonpassing evidence without spawning a server (109.103871ms)
+✔ evidence rejects missing or contradictory smoke, source, asset, screenshot and cleanup receipts (78.881115ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1770.858929

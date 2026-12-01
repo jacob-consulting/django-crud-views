@@ -1,0 +1,7 @@
+{% load i18n %}
+<p class="small text-break">{% translate "Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility." %}</p>
+{% include "crud_views/view_list_table.content.html" %}
+{% if not table.rows %}
+    <p class="text-break">{% translate "No questionnaire answers are available. Return to the examples home page." %}</p>
+    <a href="{% url 'home' %}">{% translate "Examples home" %}</a>
+{% endif %}

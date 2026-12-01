@@ -68,6 +68,13 @@ def ensure_developer_read_access(user) -> None:
         "flash_messages": ("Notice",),
         "disabled_actions": ("Ticket",),
         "delete_demo": ("Project", "Task", "Milestone"),
+        "navigation_demo": (
+            "PageDefinition",
+            "QuestionDefinition",
+            "QuestionnaireAnswer",
+            "PageAnswer",
+            "QuestionAnswer",
+        ),
     }
     models = [apps.get_model(app, name) for app, names in model_names.items() for name in names]
     resource_perm = Permission.objects.get(content_type__app_label="resources", codename="view_s3file")

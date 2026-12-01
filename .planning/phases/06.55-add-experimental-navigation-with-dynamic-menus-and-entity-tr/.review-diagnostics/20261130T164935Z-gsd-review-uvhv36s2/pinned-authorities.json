@@ -1,0 +1,14 @@
+{
+  "superpowers/specs/2026-11-30-experimental-navigation-design.md": {
+    "revision": "c9f978edfa85f15b51e42be3b2bf113711d41b8c",
+    "bytes": 35870,
+    "sha256": "97e9eaa8a2a46cd6e61fa9c43117fa29f4e1028c06b39e372830437df6c53437",
+    "working_tree_sha256": "97e9eaa8a2a46cd6e61fa9c43117fa29f4e1028c06b39e372830437df6c53437"
+  },
+  "superpowers/notes/2026-11-30-questionnaire-navigation-api-draft.md": {
+    "revision": "c9f978edfa85f15b51e42be3b2bf113711d41b8c",
+    "bytes": 16326,
+    "sha256": "94ff8d3ebbdeefb62fa95742981825a8fc17495fff9910c9a45efa5f804b544d",
+    "working_tree_sha256": "94ff8d3ebbdeefb62fa95742981825a8fc17495fff9910c9a45efa5f804b544d"
+  }
+}

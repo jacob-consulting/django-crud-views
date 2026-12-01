@@ -1,0 +1,32 @@
+{
+  "source": "config_default",
+  "selected": [
+    "fable-review",
+    "gemini-review",
+    "grok-review"
+  ],
+  "warnings": [],
+  "infos": [],
+  "errors": [],
+  "resolvedInstances": [
+    {
+      "identity": "fable-review",
+      "kind": "instance",
+      "cli": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "identity": "gemini-review",
+      "kind": "instance",
+      "cli": "opencode",
+      "model": "openrouter/google/gemini-4-carbon"
+    },
+    {
+      "identity": "grok-review",
+      "kind": "instance",
+      "cli": "opencode",
+      "model": "openrouter/x-ai/grok-4.7"
+    }
+  ],
+  "sharedAdapterCaveat": true
+}

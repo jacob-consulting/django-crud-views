@@ -301,7 +301,8 @@ registry strings lets a theme own their appearance; the default-state JS uses da
 Keep textual labels and focus/help behavior when restyling. The one Show defaults switch hides default rows in
 Views and Presentation only after successful JS setup; without JavaScript all rows are readable. See the
 [theme registration recipe](theme.md#manage-class-registration) and [external asset contract](javascript.md#manage-defaults).
-The exact inventories are 142 core / 160 with workflow, including all twenty manage keys.
+The stable inventories are 142 core keys and 18 optional workflow keys (160 together), including all twenty
+manage keys. Installed totals also include the separate [experimental navigation defaults](#experimental-navigation-defaults).
 
 ### Numbered column classes
 
@@ -323,10 +324,47 @@ retain their own markup and any classes they deliberately emit. Plain crispy `Co
 the rest of a theme's grid remain the active template pack's responsibility; these keys alone do not implement
 an alternate framework's grid.
 
+### Experimental navigation defaults
+
+These 18 keys are **experimental**, installed by `CrudViewsConfig` whenever `crud_views` is installed;
+feature use remains opt-in. They are separate from the stable 142-key core table and 18-key workflow inventory.
+The installed registry has **160 effective default keys without workflow** and
+**178 effective default keys with workflow**, before contributions from other extensions.
+Registration does not grant these slots stable status: minor releases may change them with changelog and
+migration guidance, patch releases preserve compatibility, and stable promotion requires a separate maintainer decision.
+See [Experimental navigation](experimental_navigation.md) for the API and compatibility policy.
+
+| Key | Complete default classes |
+|---|---|
+| `experimental-navigation-top:wrapper` | `cv-experimental-navigation-top` |
+| `experimental-navigation-top:list` | `navbar-nav` |
+| `experimental-navigation-top:item` | `nav-item dropdown` |
+| `experimental-navigation-top:link` | `nav-link` |
+| `experimental-navigation-top:dropdown-link` | `dropdown-item` |
+| `experimental-navigation-top:link-active` | `active` |
+| `experimental-navigation-top:link-section` | `fw-medium text-decoration-underline` |
+| `experimental-navigation-top:toggle` | `nav-link dropdown-toggle` |
+| `experimental-navigation-top:group` | `dropdown-header` |
+| `experimental-navigation-top:dropdown` | `dropdown-menu` |
+| `experimental-navigation-tree:wrapper` | `cv-experimental-navigation-tree mb-3` |
+| `experimental-navigation-tree:list` | `list-unstyled` |
+| `experimental-navigation-tree:item` | `position-relative` |
+| `experimental-navigation-tree:link` | `text-decoration-none` |
+| `experimental-navigation-tree:link-active` | `bg-primary text-white` |
+| `experimental-navigation-tree:link-section` | `fw-medium text-decoration-underline` |
+| `experimental-navigation-tree:toggle` | `btn btn-outline-secondary` |
+| `experimental-navigation-tree:group` | `fw-medium` |
+
+Each slot follows defaults → theme registration → project `CRUD_VIEWS_BUTTON_CLASSES` precedence.
+`None` or `""` suppresses that slot's classes. Only these exact keys are recognized; an arbitrary
+`experimental-navigation-` prefix or a label-mode suffix does not bypass unknown-key checks.
+
 ### Optional workflow defaults
 
-The 142-key table above is core-only. Installing `crud_views_workflow` adds these eighteen app-owned defaults,
-for 160 effective default keys with only that contribution. Other installed extensions may add more.
+The 142-key table above is the stable core inventory. Installing `crud_views_workflow` adds these eighteen
+app-owned defaults, making a stable core + workflow subset of 160 keys. The installed registry also includes
+18 experimental navigation keys from `CrudViewsConfig`: 160 effective default keys without workflow and
+178 effective default keys with workflow. Other installed extensions may add more.
 
 | Key | Complete default classes |
 |---|---|

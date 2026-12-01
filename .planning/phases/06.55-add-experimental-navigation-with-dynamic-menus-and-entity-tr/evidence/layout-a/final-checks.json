@@ -1,0 +1,3783 @@
+{
+  "product_revision": "f8e9052269561b985cf01cfa2910d75fcf9e3e2f",
+  "red": "11 expected failures: shared owner header and split structure missing",
+  "examples": {
+    "command": "cd examples/bootstrap5 && PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest -n 6 --no-cov -q",
+    "passed": 746,
+    "subtests": 350,
+    "warnings": "6 existing unordered Campaign pagination warnings"
+  },
+  "locale_final": {
+    "command": "cd examples/bootstrap5 && PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest test_i18n.py -n 4 --no-cov -q",
+    "passed": 45
+  },
+  "guards": {
+    "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_inventory.py tests/test1/test_experimental_navigation_docs.py tests/test1/test_experimental_navigation_preservation.py -n 4 --no-cov -q",
+    "passed": 41
+  },
+  "browser": {
+    "command": "node tests/browser/experimental-navigation.cjs --case all --output /tmp/cv-0655-layout-a/report.json",
+    "passed": 25,
+    "ui_mappings": 25,
+    "duration_seconds": 26.037,
+    "report_path": "/tmp/cv-0655-layout-a/report.json",
+    "report_sha256": "12e59ed91b5966b7de1673b61aef49929cf4825e27961339a1cf8f802e40779b",
+    "runtime": {
+      "node": "v24.21.0",
+      "python": "3.12.3",
+      "django": "6.0.10",
+      "pythonPath": "/home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python",
+      "packagePath": "/home/alex/projects/alex/django-crud-views/src/crud_views/__init__.py",
+      "settingsPath": "/home/alex/projects/alex/django-crud-views/examples/bootstrap5/project/settings.py",
+      "playwright": "1.64.1",
+      "playwrightPath": "/home/alex/.npm/_npx/e41f203b7505f1fb/node_modules/playwright",
+      "chromiumPath": "/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+      "chromium": "159.0.8154.6"
+    },
+    "source_hashes": {
+      "examples/bootstrap5/navigation_demo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/navigation_demo/forms.py": "fe5bd8e61a731d68c05aa2ab6181581321bef84f3adf2550573f580a743b7268",
+      "examples/bootstrap5/navigation_demo/migrations/0001_initial.py": "97a539822150488785b1aa94768e66c139f24424eec2b1e78494ba6171e25109",
+      "examples/bootstrap5/navigation_demo/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/navigation_demo/models.py": "2972d231aed2ed46207a5c293c9fe28a095573c9e240a6a2caadba6e25b41301",
+      "examples/bootstrap5/navigation_demo/navigation.py": "66bd2fb7946ee878c59ddeacc6be42c65fae5589b48af8269744b8adb0426b53",
+      "examples/bootstrap5/navigation_demo/seed.py": "6657d80566fcd79bc3910a7c4f1cfe542d56b2013400f7da40b29a508b5a7b8f",
+      "examples/bootstrap5/navigation_demo/static/navigation_demo/export.js": "0e8993462569bf4d99519ebdd81fdddbe0e3243693fee67bab289e3ac07296a0",
+      "examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css": "8cb7cba0b09f6695a0d894e96c62003aa763ad1683782bc051246030a9f68725",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/answer_list.html": "95154d298534042ce55c289e49366899f22bab91b2dfb392aa1aaec6876af8d0",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/base.html": "19f04ed4e93952b05d89d8e17347702cfb217d341ca87ae92cafa2866d76d716",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html": "1d89850f3955446809c516a6ce2042e16f35a9f578a7e4138ca4bfca12767c83",
+      "examples/bootstrap5/navigation_demo/templates/navigation_demo/node_content.html": "beec019632a4c8ac8c244532877079d8be88fedd4191273660da6f75a62418dc",
+      "examples/bootstrap5/navigation_demo/tests.py": "21c4ec39f7d3246779e29f9cb52aff1960632c07c31a550e025633d273d578d9",
+      "examples/bootstrap5/navigation_demo/urls.py": "32213d0487d1ee6823275cad70848f51be25f68ac51cc87e6acfb7e7db84eb71",
+      "examples/bootstrap5/navigation_demo/views.py": "c766a09a4b4ff1e757ffd320a7cc93cbea9ad4514a3d31b7c22cee93be83e990",
+      "examples/bootstrap5/project/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/project/asgi.py": "286cb3a5058263bde12c2f108cb9538445890c92cee460b2c66231b376b8f14a",
+      "examples/bootstrap5/project/boot.py": "7037a2e0244420908ff6985e94654ba36bd0d95a438fb02eabaa62597f87a147",
+      "examples/bootstrap5/project/context_processors.py": "b26b70cae5cfcd6ecaf05a750afca44481a257a7e803b03cf376fd5da86a48d5",
+      "examples/bootstrap5/project/features.py": "be579b8ac80620e9fb5f9eddb6cf5cebde68486632f79d37f1c3130ed71a17bd",
+      "examples/bootstrap5/project/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/project/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/project/management/commands/seed.py": "63ce8b1e174ef8f53113511fc410538351871e9f02646f255a49411319f9a3fc",
+      "examples/bootstrap5/project/navigation.py": "8192d0b1de37ddf57d5909655194f7104bea80c24dcc45c3ea9b6347ebe2d556",
+      "examples/bootstrap5/project/ratelimit.py": "0c97b31c723685d0ba2566370552775212f86d974ae3e45cae3048537d7d56f6",
+      "examples/bootstrap5/project/seeding.py": "172e206ede9091b7d9d19273263c9298b7c16dc9808a175b7b8de304ce9e7603",
+      "examples/bootstrap5/project/settings.py": "6245b767adc6bea421958fbb6ac5d5d537d18777a1559e3f7af360b89e774dbb",
+      "examples/bootstrap5/project/settings_demo.py": "2cb0dabab3ace8c01dbe6bde32c3abb3032833c3db42562a84d0cf7ff10c39e1",
+      "examples/bootstrap5/project/templates/project/429.html": "27007ab7f92d5474ea7f6044f8d98112272d3f1d6f85450db4c2b2f0b243f168",
+      "examples/bootstrap5/project/templates/project/base.html": "c5e93ffd7b3263f07a8412f75ca15d7b6d5fb2d8c0eae5755574924a27c7efba",
+      "examples/bootstrap5/project/templates/project/crud_views.html": "0552ec161944f826f16f53960e6157010086cc265a15a8ae23acf0d7ab62398d",
+      "examples/bootstrap5/project/templates/project/example_about.html": "c420845242cf5a4338446e28dd347a0b079aaad8626e5b00c0b860aa661b47e8",
+      "examples/bootstrap5/project/templates/project/footer.html": "8af78a26702344c03f56d80b72fcabecc5d9e0531a803390adc5b5ff2160b192",
+      "examples/bootstrap5/project/templates/project/home.html": "6459b20f2912598ae753f878dcb150edd06520969d3fcdac47ab5f5f70bd76ac",
+      "examples/bootstrap5/project/templates/project/nav.html": "9dab01619f167df9b506cd4886a19baf36d0cad4801394769835fafc05b71619",
+      "examples/bootstrap5/project/templates/project/snippet_panels.html": "71119fe784ca1cf15d67c7aabcb73615ca658c877e9daf246dc897bb5a19ef03",
+      "examples/bootstrap5/project/templates/registration/login.html": "8b3945cef8bedf6f86fed0a73127842d30c60864538e170dc31d7baaeae9992b",
+      "examples/bootstrap5/project/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/bootstrap5/project/templatetags/example_tags.py": "2e822a9470320905876f87a01f210cab77749dc879cb981b1e89558aefd940e0",
+      "examples/bootstrap5/project/test_boot.py": "a3fc55ab63abf5f316ca78e562ccf63e8e8d980e0bb55956c6afb4e049d20d1a",
+      "examples/bootstrap5/project/test_demo.py": "c0b24f7b7dc54a431771487eb2229b562f38ddd9e2c22e7e864ae90d0fa924a9",
+      "examples/bootstrap5/project/test_developer.py": "88e5a426ab598fb54be66e5ac610dcc8b33205064711ab83dbbadc2ac400773e",
+      "examples/bootstrap5/project/test_navigation_logging.py": "0a6d8fb0139b46406dc5e2c692ff032fa44224b61c7241763ef6ffdf4d43224f",
+      "examples/bootstrap5/project/test_ratelimit.py": "36294b6581e3ff2a9e0cec956192bbbf390d7d827217c1b21a17bbac82dde4eb",
+      "examples/bootstrap5/project/testing.py": "939a1b53ed4a6283ec74c2ee61d92fe81a15f661053cc1437d7a0ab2ef60d3ed",
+      "examples/bootstrap5/project/tests.py": "9cab553dc8a035e945970ae1fb5b07be218e234b0e6cc1fd20fc1cb74a1cd0b0",
+      "examples/bootstrap5/project/urls.py": "c144084c8e0336f629b653bb65337c65af8035e8e0dfa4cdff3422dbe7c4b2b8",
+      "examples/bootstrap5/project/urls_demo.py": "7b3afb438b8b54a83a415e5c54936b891e26de7beac9be69b2791c53973b3535",
+      "examples/bootstrap5/project/views.py": "04a7c3caa5aa4f2fdc0e56adb64df69fe315961e03c7b569b450b2cb61c7f23b",
+      "examples/bootstrap5/project/wsgi.py": "e3b10db172b3a40bc9ca05a08c50db794ab8a4f3685ad5b88c8321a074211460",
+      "src/crud_views/experimental/__init__.py": "e3454d652109ca12b523d84c05b1583c9c6b8f4272cb5a8e81cf1b8b3c2aab57",
+      "src/crud_views/experimental/navigation/__init__.py": "3c1d821c2d5e5e1a89f18cc70287e8f67c0627571a857cc7fe069e62067b24ef",
+      "src/crud_views/experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+      "src/crud_views/experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+      "src/crud_views/experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+      "src/crud_views/experimental/navigation/_render.py": "413fe395eb4a979dcd3fb8dc3358fcde0a03df5791926ea84d31a5af1ffc2237",
+      "src/crud_views/experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
+      "src/crud_views/experimental/navigation/_routes.py": "70fdde0ab1477208652e7aaf3235dd99452b8820da326385f3a52d7724965138",
+      "src/crud_views/static/crud_views/experimental/navigation/navigation.css": "6fc380de86b1629d2d884c1ffda198862d58a3ce3833c20b6d538d47f33add54",
+      "src/crud_views/static/crud_views/experimental/navigation/tree.js": "9b80a89f9382be8355efed3c52061884cfb15cd4fff87b071af41f85e0af4619",
+      "src/crud_views/templates/crud_views/experimental/navigation/children.html": "23e3d08d4898ff59bb9161ee75f1d768b4333bbc950868bf6afa713fcb8f9a22",
+      "src/crud_views/templates/crud_views/experimental/navigation/navbar.html": "033478dfd9733c21e7504be743f65a03a3e8ea577a107e1bc49f4864887fe2bf",
+      "src/crud_views/templates/crud_views/experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+      "src/crud_views/templates/crud_views/experimental/navigation/tree.html": "ca8736902020845e9b333d707346b64ffe864395bda5b34671fd6cc76f9c4e71",
+      "tests/browser/experimental-navigation.cjs": "542a519dd60bdc96e3dbdf0bd1b936d522b2c104de869bac5a9bf8f4b5e10835",
+      "tests/browser/experimental_navigation_server.py": "4376798758e0ba52940f7e1fe382e33c1587369f077870636d1c4b6f5dc3c900",
+      "tests/browser/experimental-navigation.test.cjs": "f6c54fedafc95caa1d4061b40e2ce17c10090c67ac18c1dd4ec526c47a84e45e"
+    },
+    "source_matches_committed_revision": true,
+    "actions": {
+      "actions": [
+        {
+          "entity": "owner",
+          "action": "detail",
+          "current": "page",
+          "open": 1,
+          "layout": {
+            "header": {
+              "x": 82,
+              "y": 321.1875,
+              "right": 1198,
+              "bottom": 446.1875,
+              "width": 1116
+            },
+            "tree": {
+              "x": 82,
+              "y": 470.1875,
+              "right": 362,
+              "bottom": 723.1875,
+              "width": 280
+            },
+            "content": {
+              "x": 386,
+              "y": 470.1875,
+              "right": 1198,
+              "bottom": 715.1875,
+              "width": 812
+            }
+          },
+          "contrast": [
+            {
+              "text": "Basics",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Forms",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "UI\n Current section",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Extensions",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Getting started\nIn progress\n2 of 4 answered",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "2 of 4 answered",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "About you\nIn progress\n1 of 2 answered",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Your plans\nIn progress\n1 of 2 answered",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            }
+          ],
+          "metadata": [
+            {
+              "text": "In progress",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "2 of 4 answered",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            }
+          ]
+        },
+        {
+          "entity": "owner",
+          "action": "update",
+          "current": "true",
+          "open": 1,
+          "layout": {
+            "header": {
+              "x": 82,
+              "y": 321.1875,
+              "right": 1198,
+              "bottom": 446.1875,
+              "width": 1116
+            },
+            "tree": {
+              "x": 82,
+              "y": 470.1875,
+              "right": 362,
+              "bottom": 723.1875,
+              "width": 280
+            },
+            "content": {
+              "x": 386,
+              "y": 470.1875,
+              "right": 1198,
+              "bottom": 741.1875,
+              "width": 812
+            }
+          },
+          "contrast": [
+            {
+              "text": "Basics",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Forms",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "UI\n Current section",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Extensions",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Getting started\nIn progress\n2 of 4 answered\n Current item",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "2 of 4 answered",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "About you\nIn progress\n1 of 2 answered",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Your plans\nIn progress\n1 of 2 answered",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            }
+          ],
+          "metadata": [
+            {
+              "text": "In progress",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "2 of 4 answered",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            }
+          ]
+        },
+        {
+          "entity": "owner",
+          "action": "review",
+          "current": "true",
+          "open": 1,
+          "layout": {
+            "header": {
+              "x": 82,
+              "y": 321.1875,
+              "right": 1198,
+              "bottom": 446.1875,
+              "width": 1116
+            },
+            "tree": {
+              "x": 82,
+              "y": 470.1875,
+              "right": 362,
+              "bottom": 723.1875,
+              "width": 280
+            },
+            "content": {
+              "x": 386,
+              "y": 470.1875,
+              "right": 1198,
+              "bottom": 715.1875,
+              "width": 812
+            }
+          },
+          "contrast": [
+            {
+              "text": "Basics",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Forms",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "UI\n Current section",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Extensions",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Getting started\nIn progress\n2 of 4 answered\n Current item",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "2 of 4 answered",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "About you\nIn progress\n1 of 2 answered",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Your plans\nIn progress\n1 of 2 answered",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            }
+          ],
+          "metadata": [
+            {
+              "text": "In progress",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "2 of 4 answered",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            }
+          ]
+        },
+        {
+          "entity": "page",
+          "action": "detail",
+          "current": "page",
+          "open": 2,
+          "layout": {
+            "header": {
+              "x": 82,
+              "y": 321.1875,
+              "right": 1198,
+              "bottom": 446.1875,
+              "width": 1116
+            },
+            "tree": {
+              "x": 82,
+              "y": 470.1875,
+              "right": 362,
+              "bottom": 839.1875,
+              "width": 280
+            },
+            "content": {
+              "x": 386,
+              "y": 470.1875,
+              "right": 1198,
+              "bottom": 771.1875,
+              "width": 812
+            }
+          },
+          "contrast": [
+            {
+              "text": "Basics",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Forms",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "UI\n Current section",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Extensions",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Getting started\nIn progress\n2 of 4 answered\n Current section",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "2 of 4 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "About you\nIn progress\n1 of 2 answered",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "What is your name?\nCompleted",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "Completed",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "What do you enjoy?\nIn progress",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Your plans\nIn progress\n1 of 2 answered",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            }
+          ],
+          "metadata": [
+            {
+              "text": "In progress",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "2 of 4 answered",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "In progress",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "Completed",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            }
+          ]
+        },
+        {
+          "entity": "page",
+          "action": "update",
+          "current": "true",
+          "open": 2,
+          "layout": {
+            "header": {
+              "x": 82,
+              "y": 321.1875,
+              "right": 1198,
+              "bottom": 446.1875,
+              "width": 1116
+            },
+            "tree": {
+              "x": 82,
+              "y": 470.1875,
+              "right": 362,
+              "bottom": 839.1875,
+              "width": 280
+            },
+            "content": {
+              "x": 386,
+              "y": 470.1875,
+              "right": 1198,
+              "bottom": 655.1875,
+              "width": 812
+            }
+          },
+          "contrast": [
+            {
+              "text": "Basics",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Forms",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "UI\n Current section",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Extensions",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Getting started\nIn progress\n2 of 4 answered\n Current section",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "2 of 4 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "About you\nIn progress\n1 of 2 answered\n Current item",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "What is your name?\nCompleted",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "Completed",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "What do you enjoy?\nIn progress",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Your plans\nIn progress\n1 of 2 answered",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            }
+          ],
+          "metadata": [
+            {
+              "text": "In progress",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "2 of 4 answered",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "In progress",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "Completed",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            }
+          ]
+        },
+        {
+          "entity": "page",
+          "action": "review",
+          "current": "true",
+          "open": 2,
+          "layout": {
+            "header": {
+              "x": 82,
+              "y": 321.1875,
+              "right": 1198,
+              "bottom": 446.1875,
+              "width": 1116
+            },
+            "tree": {
+              "x": 82,
+              "y": 470.1875,
+              "right": 362,
+              "bottom": 839.1875,
+              "width": 280
+            },
+            "content": {
+              "x": 386,
+              "y": 470.1875,
+              "right": 1198,
+              "bottom": 771.1875,
+              "width": 812
+            }
+          },
+          "contrast": [
+            {
+              "text": "Basics",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Forms",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "UI\n Current section",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Extensions",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Getting started\nIn progress\n2 of 4 answered\n Current section",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "2 of 4 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "About you\nIn progress\n1 of 2 answered\n Current item",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "What is your name?\nCompleted",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "Completed",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "What do you enjoy?\nIn progress",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Your plans\nIn progress\n1 of 2 answered",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            }
+          ],
+          "metadata": [
+            {
+              "text": "In progress",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "2 of 4 answered",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "In progress",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "Completed",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            }
+          ]
+        },
+        {
+          "entity": "question",
+          "action": "detail",
+          "current": "true",
+          "open": 2,
+          "layout": {
+            "header": {
+              "x": 82,
+              "y": 321.1875,
+              "right": 1198,
+              "bottom": 446.1875,
+              "width": 1116
+            },
+            "tree": {
+              "x": 82,
+              "y": 470.1875,
+              "right": 362,
+              "bottom": 839.1875,
+              "width": 280
+            },
+            "content": {
+              "x": 386,
+              "y": 470.1875,
+              "right": 1198,
+              "bottom": 811.1875,
+              "width": 812
+            }
+          },
+          "contrast": [
+            {
+              "text": "Basics",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Forms",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "UI\n Current section",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Extensions",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Getting started\nIn progress\n2 of 4 answered\n Current section",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "2 of 4 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "About you\nIn progress\n1 of 2 answered\n Current section",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "What is your name?\nCompleted",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "Completed",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "What do you enjoy?\nIn progress\n\n Current item",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Your plans\nIn progress\n1 of 2 answered",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            }
+          ],
+          "metadata": [
+            {
+              "text": "In progress",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "2 of 4 answered",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "Completed",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            }
+          ]
+        },
+        {
+          "entity": "question",
+          "action": "update",
+          "current": "page",
+          "open": 2,
+          "layout": {
+            "header": {
+              "x": 82,
+              "y": 321.1875,
+              "right": 1198,
+              "bottom": 446.1875,
+              "width": 1116
+            },
+            "tree": {
+              "x": 82,
+              "y": 470.1875,
+              "right": 362,
+              "bottom": 839.1875,
+              "width": 280
+            },
+            "content": {
+              "x": 386,
+              "y": 470.1875,
+              "right": 1198,
+              "bottom": 997.1875,
+              "width": 812
+            }
+          },
+          "contrast": [
+            {
+              "text": "Basics",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Forms",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "UI\n Current section",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Extensions",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Getting started\nIn progress\n2 of 4 answered\n Current section",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "2 of 4 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "About you\nIn progress\n1 of 2 answered\n Current section",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "What is your name?\nCompleted",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "Completed",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "What do you enjoy?\nIn progress",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Your plans\nIn progress\n1 of 2 answered",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            }
+          ],
+          "metadata": [
+            {
+              "text": "In progress",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "2 of 4 answered",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "Completed",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            }
+          ]
+        },
+        {
+          "entity": "question",
+          "action": "review",
+          "current": "true",
+          "open": 2,
+          "layout": {
+            "header": {
+              "x": 82,
+              "y": 321.1875,
+              "right": 1198,
+              "bottom": 446.1875,
+              "width": 1116
+            },
+            "tree": {
+              "x": 82,
+              "y": 470.1875,
+              "right": 362,
+              "bottom": 839.1875,
+              "width": 280
+            },
+            "content": {
+              "x": 386,
+              "y": 470.1875,
+              "right": 1198,
+              "bottom": 811.1875,
+              "width": 812
+            }
+          },
+          "contrast": [
+            {
+              "text": "Basics",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Forms",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "UI\n Current section",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "Extensions",
+              "foreground": [
+                155.1,
+                156.9,
+                158.7
+              ],
+              "background": [
+                33,
+                37,
+                41
+              ],
+              "ratio": 5.663852700651824
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Getting started\nIn progress\n2 of 4 answered\n Current section",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "2 of 4 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "About you\nIn progress\n1 of 2 answered\n Current section",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "What is your name?\nCompleted",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "Completed",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "What do you enjoy?\nIn progress\n\n Current item",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                8,
+                66,
+                152
+              ],
+              "background": [
+                231,
+                241,
+                255
+              ],
+              "ratio": 8.213918230612176
+            },
+            {
+              "text": "\u203a",
+              "foreground": [
+                33,
+                37,
+                41
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 15.426285095510265
+            },
+            {
+              "text": "Your plans\nIn progress\n1 of 2 answered",
+              "foreground": [
+                13,
+                110,
+                253
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 4.500782787406787
+            },
+            {
+              "text": "In progress",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            },
+            {
+              "text": "1 of 2 answered",
+              "foreground": [
+                88.5,
+                91.5,
+                94.5
+              ],
+              "background": [
+                255,
+                255,
+                255
+              ],
+              "ratio": 6.781063018653904
+            }
+          ],
+          "metadata": [
+            {
+              "text": "In progress",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "2 of 4 answered",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": true,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "underline"
+            },
+            {
+              "text": "Completed",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": true,
+              "section": false,
+              "color": "rgb(8, 66, 152)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "In progress",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            },
+            {
+              "text": "1 of 2 answered",
+              "current": false,
+              "section": false,
+              "color": "rgba(33, 37, 41, 0.75)",
+              "decorations": [
+                "none",
+                "none",
+                "none",
+                "none",
+                "none",
+                "none"
+              ],
+              "captionDecoration": "none"
+            }
+          ]
+        }
+      ],
+      "sameOwner": true,
+      "sectionDistinct": true,
+      "mobile": {
+        "toggle": true,
+        "closeAfterNavigation": true,
+        "reflow": true,
+        "desktopRestored": true
+      }
+    },
+    "cleanup": {
+      "pid": 3686146,
+      "stopped": true,
+      "directory": "/tmp/cv-manage-WMGoAX",
+      "databaseRemoved": true
+    }
+  },
+  "runner_tests": {
+    "command": "node --test tests/browser/experimental-navigation.test.cjs",
+    "passed": 6
+  },
+  "hygiene": [
+    "scoped Ruff check",
+    "scoped Ruff format --check",
+    "node --check export.js",
+    "git diff --check"
+  ],
+  "archive": "serve.py launched from /tmp on an ephemeral port; HTML/CSS and three PNGs matched saved bytes; A/B/C switching and B selection verified in Chromium at /blueprints/",
+  "live": "127.0.0.1:9000 uses an owned disposable database; alice login, root header, mobile collapse, and no-JS mobile fallback with all 7 links verified",
+  "screenshots": {
+    "desktop.png": "4684f63ab7d529058a62f9ac32d0880324b089d376168d6050f1a5d9e4e17a4e",
+    "mobile.png": "6824cfd0292a6e1e8235aca8ed99c448a3894f69e31d8906c8c4d7974c90e1ba"
+  },
+  "logs": {
+    "red.txt": "e5d0d6aba1a5f490172bce1824bf9374c9bd5730bd51924a4afe15a530932de0",
+    "examples.txt": "3f11d16de68845256db4499f9a15e4f21fcca29078e7d9782c21b2fa56c1c487",
+    "i18n.txt": "62138dfd9981c13913b2aa1dd068a9056a11a5035f93186d4fe7825a876017ec",
+    "guards.txt": "d71ccdb1f14b4b7b417339f0d8c651aaa83315d595d504f5b2bd8ba23d01ec77",
+    "runner-tests.txt": "8255559cb9aa69e2bca36ade3d4b38a31911fce2a8780a349cbb9cee34e52d23"
+  },
+  "limits": [
+    "Maintainer visual acceptance remains pending.",
+    "Library source is unchanged; no repeat of the prior full core or package matrix.",
+    "Six existing Campaign ordering warnings.",
+    "Full example suite preceded final metadata-only CSS spacing and PO reference cleanup; final browser and locale checks cover those edits."
+  ]
+}

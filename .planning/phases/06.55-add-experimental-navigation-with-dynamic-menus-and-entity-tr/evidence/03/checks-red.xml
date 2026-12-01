@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.168" timestamp="2026-11-30T17:50:27.513230+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_experimental_navigation_checks" name="test_settings_check_reads_invalid_override_and_restores_live_mapping" time="0.002"><failure message="AssertionError: assert [] == ['experimenta...igation.E001']&#10;  &#10;  Right contains one more item: 'experimental_navigation.E001'&#10;  Use -v to get more diff">def test_settings_check_reads_invalid_override_and_restores_live_mapping():
+        assert nav_checks() == []
+        with override_settings(CRUD_VIEWS_NAVS=[]):
+            errors = nav_checks()
+&gt;           assert [error.id for error in errors] == ["experimental_navigation.E001"]
+E           AssertionError: assert [] == ['experimenta...igation.E001']
+E             
+E             Right contains one more item: 'experimental_navigation.E001'
+E             Use -v to get more diff
+
+tests/test1/test_experimental_navigation_checks.py:55: AssertionError</failure></testcase></testsuite></testsuites>

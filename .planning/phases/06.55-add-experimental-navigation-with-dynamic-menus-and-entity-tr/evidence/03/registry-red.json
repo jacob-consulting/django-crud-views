@@ -1,0 +1,13 @@
+{
+  "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_registry.py::test_registry_named_override_and_restore -q --junitxml=.planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/03/registry-red.xml",
+  "exitCode": 1,
+  "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\" time=\"0.112\" timestamp=\"2026-11-30T17:42:49.103481+00:00\" hostname=\"weaver-dev\"><testcase classname=\"tests.test1.test_experimental_navigation_registry\" name=\"test_registry_named_override_and_restore\" time=\"0.002\"><failure message=\"AssertionError: Named declarations need a registration API&#10;assert False&#10; +  where False = callable(None)&#10; +    where None = getattr(api, 'register_navigation', None)\">def test_registry_named_override_and_restore():\n&gt;       assert callable(getattr(api, \"register_navigation\", None)), \"Named declarations need a registration API\"\nE       AssertionError: Named declarations need a registration API\nE       assert False\nE        +  where False = callable(None)\nE        +    where None = getattr(api, 'register_navigation', None)\n\ntests/test1/test_experimental_navigation_registry.py:19: AssertionError</failure></testcase></testsuite></testsuites>",
+  "targetTest": "test_registry_named_override_and_restore",
+  "targetFile": "tests/test1/test_experimental_navigation_registry.py",
+  "expected": "Named navigation registration supports override and restore",
+  "actual": "Public registration callable missing; planned entry assertion failed",
+  "semanticAssessment": "The test executed its explicit public registration availability assertion. No import, setup, collection or fixture failure occurred.",
+  "reportPath": ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/03/registry-red.xml",
+  "runStartedAt": "2026-11-30T17:42:49.103481+00:00",
+  "reportModifiedAt": "2026-11-30T17:42:49.214529+00:00"
+}

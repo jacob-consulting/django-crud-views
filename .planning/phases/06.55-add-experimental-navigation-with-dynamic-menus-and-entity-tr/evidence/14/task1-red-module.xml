@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="93" time="8.871" timestamp="2026-11-30T19:32:22.887852+00:00" hostname="weaver-dev"><testcase classname="project.test_developer.DeveloperSeedTest" name="test_developer_cannot_run_bulk_actions" time="3.532" /><testcase classname="project.test_developer.DeveloperSeedTest" name="test_seed_creates_regular_developer" time="5.790"><failure message="AssertionError: Items in the second set but not the first:&#10;'navigation_demo.view_questiondefinition'&#10;'navigation_demo.view_questionnaireanswer'&#10;'navigation_demo.view_questionanswer'&#10;'navigation_demo.view_pageanswer'&#10;'navigation_demo.view_pagedefinition'">self = &lt;project.test_developer.DeveloperSeedTest testMethod=test_seed_creates_regular_developer&gt;
+
+    def test_seed_creates_regular_developer(self):
+        output = StringIO()
+        call_command("seed", stdout=output)
+        self.assertTrue(get_user_model().objects.filter(username="developer").exists())
+        call_command("seed", stdout=output)
+        developer = get_user_model().objects.get(username="developer")
+        self.assertTrue(developer.is_active)
+        self.assertFalse(developer.is_staff)
+        self.assertFalse(developer.is_superuser)
+        self.assertTrue(self.client.login(username="developer", password="developer"))
+        self.assertEqual(developer.groups.get().name, crud_views_settings.manage_group)
+        self.assertFalse(
+            Group.objects.get(name=crud_views_settings.manage_group).user_set.exclude(pk=developer.pk).exists()
+        )
+        self.assertIn("developer/developer", output.getvalue())
+        perms = developer.get_all_permissions()
+        expected = """
+            library.view_author library.view_book library.view_contract
+            nested.view_company nested.view_department nested.view_employee nested.view_office
+            formsets.view_questionnaire formsets.view_question formsets.view_choice
+            formsets.view_checklist formsets.view_checklistitem workflow.view_campaign
+            polymorphic_demo.view_vehicle polymorphic_demo.view_car polymorphic_demo.view_truck
+            polymorphic_demo.view_motorcycle guardian_demo.view_document guardian_demo.view_note
+            object_detail.view_supplier object_detail.view_warehouse object_detail.view_tag object_detail.view_product
+            breadcrumbs.view_workspace breadcrumbs.view_board conditional.view_registration conditional.view_event
+            conditional.view_session conditional.view_speaker conditional.view_customer
+            formsets_conditional.view_conference formsets_conditional.view_session formsets_conditional.view_speaker
+            custom_form.view_contact context_buttons.view_ticket action_menus.view_chore action_menus.view_step
+            bulk_selection.view_document
+            label_modes.view_gadget flash_messages.view_notice disabled_actions.view_ticket
+            delete_demo.view_project delete_demo.view_task delete_demo.view_milestone resources.view_s3file
+            navigation_demo.view_pagedefinition navigation_demo.view_questiondefinition
+            navigation_demo.view_questionnaireanswer navigation_demo.view_pageanswer navigation_demo.view_questionanswer
+        """
+&gt;       self.assertEqual(perms, set(expected.split()))
+E       AssertionError: Items in the second set but not the first:
+E       'navigation_demo.view_questiondefinition'
+E       'navigation_demo.view_questionnaireanswer'
+E       'navigation_demo.view_questionanswer'
+E       'navigation_demo.view_pageanswer'
+E       'navigation_demo.view_pagedefinition'
+
+project/test_developer.py:49: AssertionError</failure></testcase><testcase classname="project.test_developer.DeveloperSeedTest" name="test_conflicting_model_permissions_are_preserved_and_named" time="0.744" /><testcase classname="project.test_developer.DeveloperSeedTest" name="test_seed_late_object_conflict_rolls_back_earlier_feature_changes" time="3.128" /><testcase classname="project.test_developer.DeveloperSeedTest" name="test_custom_group_preserves_members_and_legitimate_reads" time="2.419" /><testcase classname="project.test_developer.DeveloperSeedTest" name="test_navigation_reads_survive_repeated_shared_setup_and_feature_seed" time="4.063"><failure message="AssertionError: Items in the second set but not the first:&#10;'navigation_demo.view_pageanswer'&#10;'navigation_demo.view_questiondefinition'&#10;'navigation_demo.view_pagedefinition'&#10;'navigation_demo.view_questionanswer'&#10;'navigation_demo.view_questionnaireanswer'">self = &lt;project.test_developer.DeveloperSeedTest testMethod=test_navigation_reads_survive_repeated_shared_setup_and_feature_seed&gt;
+
+    def test_navigation_reads_survive_repeated_shared_setup_and_feature_seed(self):
+        from navigation_demo.seed import seed
+    
+        seed()
+        developer = get_user_model().objects.get(username="developer")
+        self.assertFalse(developer.user_permissions.exists())
+        expected = {
+            "navigation_demo.view_pagedefinition",
+            "navigation_demo.view_questiondefinition",
+            "navigation_demo.view_questionnaireanswer",
+            "navigation_demo.view_pageanswer",
+            "navigation_demo.view_questionanswer",
+        }
+        for repeat in range(2):
+            with self.subTest(repeat=repeat):
+                developer = seeding.ensure_demo_users()["developer"]
+                seeding.ensure_developer_read_access(developer)
+                before = set(get_user_model().objects.get(pk=developer.pk).get_all_permissions())
+&gt;               self.assertEqual({perm for perm in before if perm.startswith("navigation_demo.")}, expected)
+E               AssertionError: Items in the second set but not the first:
+E               'navigation_demo.view_pageanswer'
+E               'navigation_demo.view_questiondefinition'
+E               'navigation_demo.view_pagedefinition'
+E               'navigation_demo.view_questionanswer'
+E               'navigation_demo.view_questionnaireanswer'
+
+project/test_developer.py:71: AssertionError</failure><failure message="AssertionError: Items in the second set but not the first:&#10;'navigation_demo.view_pageanswer'&#10;'navigation_demo.view_questiondefinition'&#10;'navigation_demo.view_pagedefinition'&#10;'navigation_demo.view_questionanswer'&#10;'navigation_demo.view_questionnaireanswer'">self = &lt;project.test_developer.DeveloperSeedTest testMethod=test_navigation_reads_survive_repeated_shared_setup_and_feature_seed&gt;
+
+    def test_navigation_reads_survive_repeated_shared_setup_and_feature_seed(self):
+        from navigation_demo.seed import seed
+    
+        seed()
+        developer = get_user_model().objects.get(username="developer")
+        self.assertFalse(developer.user_permissions.exists())
+        expected = {
+            "navigation_demo.view_pagedefinition",
+            "navigation_demo.view_questiondefinition",
+            "navigation_demo.view_questionnaireanswer",
+            "navigation_demo.view_pageanswer",
+            "navigation_demo.view_questionanswer",
+        }
+        for repeat in range(2):
+            with self.subTest(repeat=repeat):
+                developer = seeding.ensure_demo_users()["developer"]
+                seeding.ensure_developer_read_access(developer)
+                before = set(get_user_model().objects.get(pk=developer.pk).get_all_permissions())
+&gt;               self.assertEqual({perm for perm in before if perm.startswith("navigation_demo.")}, expected)
+E               AssertionError: Items in the second set but not the first:
+E               'navigation_demo.view_pageanswer'
+E               'navigation_demo.view_questiondefinition'
+E               'navigation_demo.view_pagedefinition'
+E               'navigation_demo.view_questionanswer'
+E               'navigation_demo.view_questionnaireanswer'
+
+project/test_developer.py:71: AssertionError</failure></testcase><testcase classname="project.test_developer.DeveloperSeedTest" name="test_prefetched_relations_do_not_hide_later_conflicts" time="0.766" /><testcase classname="project.test_developer.DeveloperSeedTest" name="test_rejects_customized_identity_without_resetting_password" time="3.936" /><testcase classname="project.test_developer.DeveloperSeedTest" name="test_seed_model_conflict_preserves_private_credentials_and_memberships" time="1.777" /><testcase classname="project.test_developer.DeveloperSeedTest" name="test_inspection_uses_fresh_relations_and_leaves_permission_caches_empty" time="0.026" /><testcase classname="project.test_developer.DeveloperSeedTest" name="test_navigation_write_conflicts_are_preserved_without_new_grants" time="0.255" /><testcase classname="project.test_developer.DeveloperAccessTest" name="test_application_writes_denied_without_effects" time="2.570" /><testcase classname="project.test_developer.DeveloperSeedTest" name="test_seed_group_object_conflict_leaves_no_new_public_account" time="1.703" /><testcase classname="project.test_developer.DeveloperAccessTest" name="test_ordinary_reads_and_production_diagnostics" time="2.894" /><testcase classname="project.test_developer.DeveloperAccessTest" name="test_resource_reads_and_mutations_denied" time="2.768" /></testsuite></testsuites>

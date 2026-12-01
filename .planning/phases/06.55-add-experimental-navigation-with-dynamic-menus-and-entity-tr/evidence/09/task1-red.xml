@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.150" timestamp="2026-11-30T19:43:58.132403+00:00" hostname="weaver-dev"><testcase classname="project.tests.NavigationCatalogueTest" name="test_navigation_catalogue_enrolls_exact_documentation_and_landing" time="1.038"><failure message="AssertionError: 0 != 1 : The single feature catalogue must enroll navigation_demo">self = &lt;project.tests.NavigationCatalogueTest testMethod=test_navigation_catalogue_enrolls_exact_documentation_and_landing&gt;
+
+    def test_navigation_catalogue_enrolls_exact_documentation_and_landing(self):
+        from project.features import DocRef
+    
+        entries = [feature for feature in FEATURES if feature.app == "navigation_demo"]
+&gt;       self.assertEqual(len(entries), 1, "The single feature catalogue must enroll navigation_demo")
+E       AssertionError: 0 != 1 : The single feature catalogue must enroll navigation_demo
+
+project/tests.py:695: AssertionError</failure></testcase></testsuite></testsuites>

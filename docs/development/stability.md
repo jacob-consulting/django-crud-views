@@ -143,6 +143,279 @@ variant — plus the `PolymorphicContentTypeForm` used by the create-select flow
 `GuardianViewSet`, `GuardianManageView`, and the `Guardian*PermissionRequired` view variants
 (list, card list, detail, create, update, delete, action).
 
+## Experimental navigation
+
+This opt-in experiment ships alongside the stable APIs above. Only the explicit entries
+below are excluded from the stable contract: there is no blanket prefix exemption.
+A **minor release** may change these experimental APIs with changelog and migration guidance.
+A **patch release** preserves compatibility. Stable status requires **explicit promotion** by
+the maintainer. Internal underscore modules are listed for delivery completeness; listing
+one does not make its private helpers public.
+
+The [experimental navigation reference](../reference/experimental_navigation.md) defines
+constructor defaults, validation, supported values, callable signatures, ownership and result
+semantics for this inventory. The settings-reference statement above excludes exactly
+`CRUD_VIEWS_NAVS` and `CRUD_VIEWS_NAVIGATION_DIAGNOSTICS` from its stable promise.
+The declaration fields, methods, tags, template contexts, class slots and browser API below
+are experimental even when documented in another reference page.
+
+### Declaration lifecycle {#navigation-import-lifecycle}
+
+Public imports and declaration construction work **before Django settings** are configured,
+including inside a settings module. Both **direct and dotted** declarations are supported.
+Explicit lookup happens **after setup**; CRUD resolution happens **after URL registration**.
+This does not make application model imports setup-safe. Providers and lazy values are
+retained without execution until an explicit resolution. Registration and unused attachment
+do not invoke providers, access checks or metadata hooks. Fresh resolution recomputes;
+callers explicitly retain a result for repeated render/export. These lifecycle guarantees are
+part of the experimental contract, with executable fresh-process proofs in the registry and
+documentation suites.
+
+### Finite surface inventory
+
+Names in `field` rows are constructor/result members; `NavNode.node_attrs` denotes the
+arbitrary metadata keyword collection, not a fixed metadata schema. `parameter` rows qualify
+Python method/function arguments; tag parameters are separate. Cooperative mixin
+`checks()` and `get_context_data(**kwargs)` retain the ordinary superclass protocol.
+The context rows include inherited caller `request`, local `cv_navigations`, the renderer's
+four supplied values and the recursive include's `node`, `depth`, `panel_id` and
+`initial_open`. Display fields are presentation copies; `expand` and `collapse` are
+keys inside the serialized `toggle_labels` JSON, while `heading` belongs only to the
+flattened top-menu projection. Export is a list of the exact `ResolvedNode` fields,
+recursively, with independent JSON-compatible metadata copies; it excludes diagnostics.
+Paths below are repository paths: remove `src/crud_views/templates/` for template
+loader names and `src/crud_views/static/` for static asset names.
+
+<!-- navigation-inventory:start -->
+
+| Kind | Exact entry | Classification |
+| --- | --- | --- |
+| module | `src/crud_views/experimental/__init__.py` | Experimental |
+| module | `src/crud_views/experimental/navigation/__init__.py` | Experimental |
+| module | `src/crud_views/experimental/navigation/_diagnostics.py` | Experimental |
+| module | `src/crud_views/experimental/navigation/_identity.py` | Experimental |
+| module | `src/crud_views/experimental/navigation/_integration.py` | Experimental |
+| module | `src/crud_views/experimental/navigation/_render.py` | Experimental |
+| module | `src/crud_views/experimental/navigation/_resolver.py` | Experimental |
+| module | `src/crud_views/experimental/navigation/_routes.py` | Experimental |
+| template | `src/crud_views/templates/crud_views/experimental/navigation/children.html` | Experimental |
+| template | `src/crud_views/templates/crud_views/experimental/navigation/navbar.html` | Experimental |
+| template | `src/crud_views/templates/crud_views/experimental/navigation/node_content.html` | Experimental |
+| template | `src/crud_views/templates/crud_views/experimental/navigation/tree.html` | Experimental |
+| asset | `src/crud_views/static/crud_views/experimental/navigation/navigation.css` | Experimental |
+| asset | `src/crud_views/static/crud_views/experimental/navigation/tree.js` | Experimental |
+| example-file | `examples/bootstrap5/navigation_demo/__init__.py` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/forms.py` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/migrations/0001_initial.py` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/migrations/__init__.py` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/models.py` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/navigation.py` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/seed.py` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/static/navigation_demo/export.js` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/templates/navigation_demo/answer_list.html` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/templates/navigation_demo/base.html` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/templates/navigation_demo/node_content.html` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/tests.py` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/urls.py` | Example only |
+| example-file | `examples/bootstrap5/navigation_demo/views.py` | Example only |
+| export | `CrudViewNavigationMixin` | Experimental |
+| export | `NavNode` | Experimental |
+| export | `Navigation` | Experimental |
+| export | `NavigationContext` | Experimental |
+| export | `ResolvedNavigation` | Experimental |
+| export | `ResolvedNode` | Experimental |
+| export | `get_navigation` | Experimental |
+| export | `register_navigation` | Experimental |
+| export | `resolve_navigation` | Experimental |
+| setting | `CRUD_VIEWS_NAVIGATION_DIAGNOSTICS` | Experimental |
+| setting | `CRUD_VIEWS_NAVS` | Experimental |
+| check | `experimental_navigation.E001` | Experimental |
+| check | `experimental_navigation.E002` | Experimental |
+| check | `experimental_navigation.E003` | Experimental |
+| check | `experimental_navigation.E004` | Experimental |
+| check | `experimental_navigation.E005` | Experimental |
+| field | `CrudViewNavigationMixin.cv_navigations` | Experimental |
+| field | `NavNode.children` | Experimental |
+| field | `NavNode.icon` | Experimental |
+| field | `NavNode.id` | Experimental |
+| field | `NavNode.key` | Experimental |
+| field | `NavNode.known_ancestors` | Experimental |
+| field | `NavNode.label` | Experimental |
+| field | `NavNode.metadata_hook` | Experimental |
+| field | `NavNode.node_attrs` | Experimental |
+| field | `NavNode.obj` | Experimental |
+| field | `NavNode.permission` | Experimental |
+| field | `NavNode.url` | Experimental |
+| field | `NavNode.url_args` | Experimental |
+| field | `NavNode.url_kwargs` | Experimental |
+| field | `NavNode.url_name` | Experimental |
+| field | `NavNode.viewset` | Experimental |
+| field | `Navigation.hide_denied_branches` | Experimental |
+| field | `Navigation.items` | Experimental |
+| field | `Navigation.label` | Experimental |
+| field | `Navigation.node_content_template` | Experimental |
+| field | `Navigation.template` | Experimental |
+| field | `Navigation.viewset` | Experimental |
+| field | `NavigationContext.known_ancestors` | Experimental |
+| field | `NavigationContext.request` | Experimental |
+| field | `NavigationContext.root` | Experimental |
+| field | `NavigationContext.view` | Experimental |
+| field | `ResolvedNavigation.diagnostics` | Experimental |
+| field | `ResolvedNavigation.label` | Experimental |
+| field | `ResolvedNavigation.name` | Experimental |
+| field | `ResolvedNavigation.node_content_template` | Experimental |
+| field | `ResolvedNavigation.nodes` | Experimental |
+| field | `ResolvedNavigation.template` | Experimental |
+| field | `ResolvedNode.active` | Experimental |
+| field | `ResolvedNode.active_ancestor` | Experimental |
+| field | `ResolvedNode.children` | Experimental |
+| field | `ResolvedNode.current_page` | Experimental |
+| field | `ResolvedNode.icon` | Experimental |
+| field | `ResolvedNode.id` | Experimental |
+| field | `ResolvedNode.label` | Experimental |
+| field | `ResolvedNode.metadata` | Experimental |
+| field | `ResolvedNode.url` | Experimental |
+| method | `CrudViewNavigationMixin.checks` | Experimental |
+| method | `CrudViewNavigationMixin.cv_get_navigation_context` | Experimental |
+| method | `CrudViewNavigationMixin.cv_resolve_navigation` | Experimental |
+| method | `CrudViewNavigationMixin.get_context_data` | Experimental |
+| method | `Navigation.resolve` | Experimental |
+| method | `ResolvedNavigation.render` | Experimental |
+| method | `ResolvedNavigation.to_data` | Experimental |
+| parameter | `CrudViewNavigationMixin.cv_get_navigation_context.name` | Experimental |
+| parameter | `CrudViewNavigationMixin.cv_resolve_navigation.name` | Experimental |
+| parameter | `Navigation.resolve.context` | Experimental |
+| parameter | `Navigation.resolve.name` | Experimental |
+| parameter | `ResolvedNavigation.render.context` | Experimental |
+| parameter | `ResolvedNavigation.render.instance_id` | Experimental |
+| parameter | `ResolvedNavigation.render.template` | Experimental |
+| parameter | `get_navigation.name` | Experimental |
+| parameter | `register_navigation.name` | Experimental |
+| parameter | `register_navigation.navigation` | Experimental |
+| parameter | `resolve_navigation.context` | Experimental |
+| parameter | `resolve_navigation.name` | Experimental |
+| tag | `render_navigation` | Experimental |
+| tag | `resolve_navigation` | Experimental |
+| tag-parameter | `render_navigation.instance_id` | Experimental |
+| tag-parameter | `render_navigation.result` | Experimental |
+| tag-parameter | `render_navigation.template` | Experimental |
+| tag-parameter | `resolve_navigation.name` | Experimental |
+| tag-parameter | `resolve_navigation.root` | Experimental |
+| tag-parameter | `resolve_navigation.view` | Experimental |
+| tag-library | `src/crud_views/templatetags/crud_views_experimental_navigation.py` | Experimental |
+| display-field | `active` | Experimental |
+| display-field | `active_ancestor` | Experimental |
+| display-field | `children` | Experimental |
+| display-field | `collapse` | Experimental |
+| display-field | `collapse_label` | Experimental |
+| display-field | `current_page` | Experimental |
+| display-field | `depth` | Experimental |
+| display-field | `expand` | Experimental |
+| display-field | `expand_label` | Experimental |
+| display-field | `heading` | Experimental |
+| display-field | `icon` | Experimental |
+| display-field | `id` | Experimental |
+| display-field | `initial_open` | Experimental |
+| display-field | `label` | Experimental |
+| display-field | `metadata` | Experimental |
+| display-field | `panel_id` | Experimental |
+| display-field | `toggle_labels` | Experimental |
+| display-field | `url` | Experimental |
+| context | `cv_navigations` | Experimental |
+| context | `depth` | Experimental |
+| context | `initial_open` | Experimental |
+| context | `navigation` | Experimental |
+| context | `node` | Experimental |
+| context | `node_content_template` | Experimental |
+| context | `nodes` | Experimental |
+| context | `panel_id` | Experimental |
+| context | `render_id` | Experimental |
+| context | `request` | Experimental |
+| diagnostic-field | `databases` | Experimental |
+| diagnostic-field | `name` | Experimental |
+| diagnostic-field | `operation` | Experimental |
+| diagnostic-field | `original_build_queries` | Experimental |
+| diagnostic-field | `queries` | Experimental |
+| class-key | `experimental-navigation-top:dropdown` | Experimental |
+| class-key | `experimental-navigation-top:group` | Experimental |
+| class-key | `experimental-navigation-top:item` | Experimental |
+| class-key | `experimental-navigation-top:link` | Experimental |
+| class-key | `experimental-navigation-top:dropdown-link` | Experimental |
+| class-key | `experimental-navigation-top:link-active` | Experimental |
+| class-key | `experimental-navigation-top:link-section` | Experimental |
+| class-key | `experimental-navigation-top:list` | Experimental |
+| class-key | `experimental-navigation-top:toggle` | Experimental |
+| class-key | `experimental-navigation-top:wrapper` | Experimental |
+| class-key | `experimental-navigation-tree:group` | Experimental |
+| class-key | `experimental-navigation-tree:item` | Experimental |
+| class-key | `experimental-navigation-tree:link` | Experimental |
+| class-key | `experimental-navigation-tree:link-active` | Experimental |
+| class-key | `experimental-navigation-tree:link-section` | Experimental |
+| class-key | `experimental-navigation-tree:list` | Experimental |
+| class-key | `experimental-navigation-tree:toggle` | Experimental |
+| class-key | `experimental-navigation-tree:wrapper` | Experimental |
+| dom | `data-cv-experimental-initial-open` | Experimental |
+| dom | `data-cv-experimental-navigation` | Experimental |
+| dom | `data-cv-experimental-node` | Experimental |
+| dom | `data-cv-experimental-panel` | Experimental |
+| dom | `data-cv-experimental-toggle` | Experimental |
+| javascript | `cv.experimentalNavigation.init` | Experimental |
+
+<!-- navigation-inventory:end -->
+
+### Diagnostics, browser and stable boundaries
+
+The developer depth warning is a `RuntimeWarning` when the stock navbar projects more
+than one dropdown level into headings and links. The retained/exported tree keeps its depth.
+The logger is exactly `crud_views.experimental.navigation`, at INFO, with JSON records
+containing `name`, `operation`, `queries`, and per-alias `databases` counts. Operations
+are `build`, `render`, and `export`; only the latest record per operation is retained in
+`ResolvedNavigation.diagnostics`. Render comments additionally carry
+`original_build_queries` (null when unmeasured). No SQL or parameters are logged.
+Absent/None diagnostics select log with DEBUG and off otherwise; explicit modes are off,
+log, comment, both. Checks E001–E005 cover declaration/registry, target, owner, template,
+and diagnostics configuration respectively, without evaluating providers.
+
+The initializer is `cv.experimentalNavigation.init(root=document)`. Its five DOM markers
+are listed individually above. Assets are opt-in. The complete tree is already rendered;
+disclosure changes visibility and makes no requests. The existing `cv.adapters.collapse`
+contract, shared assets, configured JavaScript namespace, data-prefix machinery and class
+registry stay stable. These 18 class slots use that existing registry and its normal
+unknown-key checks and default → theme → project precedence; no new registry exists.
+Stable NavBar, breadcrumbs, link checker, request authorization and non-opt-in output are
+not reclassified by this experiment.
+
+### Example-only surfaces and Phase 7 handoff
+
+The five example models are `PageDefinition`, `QuestionDefinition`,
+`QuestionnaireAnswer`, `PageAnswer` and `QuestionAnswer`; their migration, forms,
+seed, routes, views and files listed above belong to the demonstration, not the package API.
+The questionnaire entry/list and nine owner/page/question detail/update/review routes use
+ordinary scoped request gates. The provider owns ordering and source totals `answered`,
+`total`, `completed` and `page_count`; these are application metadata, not library
+fields. In particular `page_count` describes source pages before access filtering.
+The demo's `export.js` consumes one retained result through `json_script` and textContent.
+Its `navigation.css` and `base.html` wrapper scope heading/source-panel wrapping to the
+demo, preserving the shared shell. Both are explicitly in the source-panel selection.
+
+The integration in `examples/bootstrap5/project/navigation.py`, `features.py`,
+`templatetags/example_tags.py`, `templates/project/nav.html`,
+`templates/project/base.html`, `settings.py`, `urls.py` and `seeding.py` is likewise
+example-only: the feature catalogue supplies named `main`, the shell resolves it explicitly,
+five developer view permissions are enrolled, and a dedicated INFO console handler makes
+diagnostics observable without changing library logging policy. Existing core and example
+German PO/MO catalogues contain the delivered navigation labels; translation tests restore
+the caller's language. These catalogue additions do not create a new locale API.
+
+Phase 7 must retain this explicit tier when extending the broader stability guard. The
+bounded guard in `tests/test1/test_experimental_navigation_inventory.py` compares AST,
+file, template and browser discovery with the exact rows above in both directions. It also
+mutates real discovery inputs to reject unknown additions and rejects removed/stale rows.
+It does not claim that Phase 7's repository-wide public-surface freeze is finished. New
+surfaces require classification and policy review, never a generic prefix allowlist.
+
 ## Deprecation policy (post-1.0)
 
 - Public-API breaking changes happen only in **major** releases.

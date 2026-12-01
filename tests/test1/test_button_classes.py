@@ -12,6 +12,7 @@ from django.core.exceptions import ImproperlyConfigured
 from django.template import Context, Template
 from django.test import override_settings
 
+from crud_views.apps import CrudViewsConfig
 from crud_views.lib import button_classes as bc
 from crud_views.lib.button_classes import (
     DEFAULT_BUTTON_CLASSES,
@@ -140,6 +141,52 @@ EXPECTED_KEYS = {
     "heading-page:icon-inline",
     "heading-modal:icon-inline",
 }
+
+EXPERIMENTAL_KEYS = {
+    "experimental-navigation-top:wrapper",
+    "experimental-navigation-top:list",
+    "experimental-navigation-top:item",
+    "experimental-navigation-top:link",
+    "experimental-navigation-top:dropdown-link",
+    "experimental-navigation-top:link-active",
+    "experimental-navigation-top:link-section",
+    "experimental-navigation-top:toggle",
+    "experimental-navigation-top:group",
+    "experimental-navigation-top:dropdown",
+    "experimental-navigation-tree:wrapper",
+    "experimental-navigation-tree:list",
+    "experimental-navigation-tree:item",
+    "experimental-navigation-tree:link",
+    "experimental-navigation-tree:link-active",
+    "experimental-navigation-tree:link-section",
+    "experimental-navigation-tree:toggle",
+    "experimental-navigation-tree:group",
+}
+
+
+def test_experimental_defaults_are_a_separate_finite_inventory():
+    assert len(EXPERIMENTAL_KEYS) == 18
+    assert set(CrudViewsConfig.crud_views_button_class_defaults) == EXPERIMENTAL_KEYS
+    assert EXPECTED_KEYS.isdisjoint(EXPERIMENTAL_KEYS)
+    assert set(DEFAULT_BUTTON_CLASSES) == EXPECTED_KEYS
+
+
+@pytest.mark.parametrize("source", ["theme", "settings"])
+@pytest.mark.parametrize(
+    "key,valid",
+    [
+        *((key, True) for key in sorted(EXPERIMENTAL_KEYS)),
+        ("experimental-navigation-top:unknown", False),
+        ("experimental-navigation-tree:toggle:icon", False),
+        ("experimental-navigation-other:link", False),
+    ],
+)
+def test_experimental_class_keys_do_not_allow_arbitrary_prefixes(source, key, valid):
+    values = {key: "custom"}
+    with override_settings(CRUD_VIEWS_BUTTON_CLASSES=values if source == "settings" else {}):
+        if source == "theme":
+            register_button_classes(values)
+        assert [message.id for message in button_class_check_messages()] == ([] if valid else ["crud_views.W362"])
 
 
 @pytest.fixture(autouse=True)
@@ -313,20 +360,23 @@ def test_core_manage_card_resolves_registry_classes(client, cv_author, user_auth
 
 
 def test_workflow_app_defaults_lifecycle(monkeypatch):
-    from crud_views.apps import CrudViewsConfig
     from crud_views_workflow.apps import CrudViewsWorkflowConfig
 
     core = dict(DEFAULT_BUTTON_CLASSES)
     workflow = dict(CrudViewsWorkflowConfig.crud_views_button_class_defaults)
+    experimental = dict(CrudViewsConfig.crud_views_button_class_defaults)
+    installed_core = core | experimental
     assert len(core) == 142
     assert len(workflow) == 18
+    assert len(experimental) == 18
+    assert len(installed_core) == 160
     transitions = {key: value for key, value in workflow.items() if key.startswith("workflow:transition-")}
     assert transitions == {
         f"workflow:transition-{variant}": f"btn btn-{variant}"
         for variant in ("primary", "secondary", "success", "danger", "warning", "info", "light", "dark")
     }
-    assert bc._get_default_button_classes() == core | workflow
-    assert len(get_button_classes()) == 160
+    assert bc._get_default_button_classes() == installed_core | workflow
+    assert len(get_button_classes()) == 178
     register_button_classes({"workflow:badge-purple": "theme-purple"})
     seen = []
     original_ready = CrudViewsConfig.ready
@@ -343,15 +393,16 @@ def test_workflow_app_defaults_lifecycle(monkeypatch):
         for _ in range(2):
             assert "workflow:badge-info" in get_button_classes()
             with override_settings(INSTALLED_APPS=installed):
-                assert bc._get_default_button_classes() == core
+                assert bc._get_default_button_classes() == installed_core
+                assert len(bc._get_default_button_classes()) == 160
                 assert get_button_class("workflow", "badge-purple") == "theme-purple"
                 assert get_button_class("workflow", "badge-light") == "project-light"
                 assert "workflow:badge-info" not in get_button_classes()
                 assert not set(transitions) & get_button_classes().keys()
-            assert bc._get_default_button_classes() == core | workflow
+            assert bc._get_default_button_classes() == installed_core | workflow
             assert transitions.items() <= get_button_classes().items()
             assert get_button_class("workflow", "badge-info") == workflow["workflow:badge-info"]
-    assert seen == [core, core]
+    assert seen == [installed_core, installed_core]
     # Restoration before any setting_changed signal also invalidates a warmed resolved map.
     apps.set_installed_apps(installed)
     try:
@@ -365,6 +416,7 @@ def test_workflow_app_defaults_lifecycle(monkeypatch):
         assert bc._heading_class("group", "icon-inline") == "me-2"
     assert core == DEFAULT_BUTTON_CLASSES
     assert CrudViewsWorkflowConfig.crud_views_button_class_defaults == workflow
+    assert CrudViewsConfig.crud_views_button_class_defaults == experimental
 
 
 @pytest.mark.parametrize("source", ["theme", "settings"])
@@ -398,6 +450,11 @@ def test_workflow_transition_key_checks(source, slot):
     [
         ([{"form:submit": "collision"}], "provider0", "form:submit"),
         ([{"custom:slot": "first"}, {"custom:slot": "second"}], "provider1", "custom:slot"),
+        (
+            [CrudViewsConfig.crud_views_button_class_defaults, {"experimental-navigation-tree:toggle": "collision"}],
+            "provider1",
+            "experimental-navigation-tree:toggle",
+        ),
         ([None], "provider0", "mapping"),
         ([[]], "provider0", "mapping"),
         ([{42: "class"}], "provider0", "42"),
@@ -434,8 +491,8 @@ def test_app_default_values_keep_e361(monkeypatch):
     assert [message.id for message in button_class_check_messages()] == ["crud_views.E361"]
 
 
-@pytest.mark.parametrize("workflow_first", [False, True])
-def test_workflow_app_defaults_fresh_setup(workflow_first):
+@pytest.mark.parametrize("workflow_installed,workflow_first", [(False, False), (True, False), (True, True)])
+def test_workflow_app_defaults_fresh_setup(workflow_installed, workflow_first):
     # Isolate model registration and ready ordering from the already-populated pytest registry.
     source = """
 import sys
@@ -452,11 +509,15 @@ class ThemeConfig(AppConfig):
     name = "badge_theme_probe"
     path = "."
     def ready(self):
-        assert len(bc._get_default_button_classes()) == 160
-        bc.register_button_classes({"workflow:badge-info": "theme-info"})
+        assert len(bc._get_default_button_classes()) == (178 if WORKFLOW_INSTALLED else 160)
+        bc.register_button_classes({"experimental-navigation-tree:toggle": "theme-toggle"})
+        if WORKFLOW_INSTALLED:
+            bc.register_button_classes({"workflow:badge-info": "theme-info"})
         seen.append(bc.get_button_class("workflow", "badge-info"))
 theme.ThemeConfig = ThemeConfig
-providers = ["crud_views_workflow", "badge_theme_probe.ThemeConfig"]
+providers = ["badge_theme_probe.ThemeConfig"]
+if WORKFLOW_INSTALLED:
+    providers.insert(0, "crud_views_workflow")
 if not WORKFLOW_FIRST:
     providers.reverse()
 settings.configure(
@@ -468,13 +529,26 @@ from crud_views.lib import button_classes as bc
 assert len(bc.DEFAULT_BUTTON_CLASSES) == 142
 assert bc.get_button_classes() == {**bc.DEFAULT_BUTTON_CLASSES, "workflow:badge-light": "project-light"}
 django.setup()
-assert seen == ["theme-info"]
-assert len(bc._get_default_button_classes()) == 160
-assert bc.get_button_class("workflow", "badge-info") == "theme-info"
+from crud_views.apps import CrudViewsConfig
+from crud_views_workflow.apps import CrudViewsWorkflowConfig
+assert len(CrudViewsConfig.crud_views_button_class_defaults) == 18
+assert len(CrudViewsWorkflowConfig.crud_views_button_class_defaults) == 18
+defaults = bc.DEFAULT_BUTTON_CLASSES | CrudViewsConfig.crud_views_button_class_defaults
+if WORKFLOW_INSTALLED:
+    defaults |= CrudViewsWorkflowConfig.crud_views_button_class_defaults
+assert bc._get_default_button_classes() == defaults
+assert seen == (["theme-info"] if WORKFLOW_INSTALLED else [""])
+assert len(defaults) == (178 if WORKFLOW_INSTALLED else 160)
+assert bc.get_button_class("experimental-navigation-tree", "toggle") == "theme-toggle"
+assert bc.get_button_class("workflow", "badge-info") == ("theme-info" if WORKFLOW_INSTALLED else "")
 assert bc.get_button_class("workflow", "badge-light") == "project-light"
 """
     result = subprocess.run(
-        [sys.executable, "-c", f"WORKFLOW_FIRST = {workflow_first!r}\n" + source],
+        [
+            sys.executable,
+            "-c",
+            f"WORKFLOW_FIRST = {workflow_first!r}\nWORKFLOW_INSTALLED = {workflow_installed!r}\n" + source,
+        ],
         capture_output=True,
         text=True,
         timeout=30,

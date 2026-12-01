@@ -688,7 +688,7 @@
           "codex": "high",
           "opencode": "high"
         },
-        "parallel_lanes": false
+        "parallel_lanes": true
       }
     }
   },

@@ -27,6 +27,7 @@ BOOTSTRAP_DATA_ALLOWED = frozenset(
         "crud_views/tags/actions_menu.html",
         "crud_views/tags/actions_menu_toggle.html",
         "crud_views/snippets/language_selector.html",
+        "crud_views/experimental/navigation/navbar.html",
     }
 )
 
@@ -387,7 +388,7 @@ def _assert_core_bootstrap_data_attributes(root: Path) -> None:
 
 
 def test_stock_bootstrap_data_attributes_are_dropdown_only():
-    """ALRT-04: core crud_views templates keep data-bs-* only in the dropdowns named in theme.md; the alert has none."""
+    """ALRT-04: only the named dropdown templates, including the experimental navbar, use native data attributes."""
     _assert_core_bootstrap_data_attributes(CORE_TEMPLATES)
 
 
@@ -404,4 +405,27 @@ def test_core_bootstrap_data_attribute_guard_rejects_forbidden_path(tmp_path, pr
 
     (tmp_path / "crud_views" / "tags" / "alert.html").write_text(f'<button data-{prefix}-dismiss="alert"></button>')
     with pytest.raises(AssertionError, match=re.escape("crud_views/tags/alert.html")):
+        _assert_core_bootstrap_data_attributes(tmp_path)
+
+
+@pytest.mark.parametrize("prefix", ["bs", "{% cv_data_prefix %}"])
+@pytest.mark.parametrize(
+    "forbidden",
+    [
+        "crud_views/experimental/navigation/tree.html",
+        "crud_views/experimental/navigation/children.html",
+        "crud_views/experimental/navigation/other.html",
+        "other/experimental/navigation/navbar.html",
+    ],
+)
+def test_experimental_dropdown_allowance_is_an_exact_path(tmp_path, prefix, forbidden):
+    navbar = tmp_path / "crud_views/experimental/navigation/navbar.html"
+    navbar.parent.mkdir(parents=True)
+    navbar.write_text(f'<button data-{prefix}-toggle="dropdown"></button>')
+    _assert_core_bootstrap_data_attributes(tmp_path)
+
+    other = tmp_path / forbidden
+    other.parent.mkdir(parents=True, exist_ok=True)
+    other.write_text(f'<button data-{prefix}-toggle="collapse"></button>')
+    with pytest.raises(AssertionError, match=re.escape(forbidden)):
         _assert_core_bootstrap_data_attributes(tmp_path)

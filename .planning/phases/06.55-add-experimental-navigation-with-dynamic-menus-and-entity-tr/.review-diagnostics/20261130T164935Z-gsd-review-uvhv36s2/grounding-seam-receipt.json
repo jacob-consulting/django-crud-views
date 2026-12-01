@@ -1,0 +1,58 @@
+[
+  {
+    "args": [
+      "runtime-identity",
+      "--raw"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"packageName\":\"@opengsd/gsd-core\",\"version\":\"1.21.0\"}\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "drift-guard",
+      "authority",
+      "--raw"
+    ],
+    "exit_code": 0,
+    "stdout": "intel",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "drift-guard",
+      "phase-status",
+      "--phase",
+      "06.55"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"verdict\": \"uncheckable\",\n  \"reason\": \"phase_not_in_roadmap\",\n  \"phase\": \"06.55\",\n  \"stateStatus\": \"Ready to execute\",\n  \"roadmapStatus\": null,\n  \"stateRank\": 1,\n  \"roadmapRank\": null,\n  \"authority\": \"STATE.md\"\n}",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "drift-guard",
+      "severity",
+      "--status",
+      "UNCHECKABLE",
+      "--authority",
+      "intel"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"severity\": \"INFO\",\n  \"hardBlock\": false\n}",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "drift-guard",
+      "severity",
+      "--status",
+      "VERIFIED",
+      "--authority",
+      "intel"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"severity\": \"none\",\n  \"hardBlock\": false\n}",
+    "stderr": ""
+  }
+]

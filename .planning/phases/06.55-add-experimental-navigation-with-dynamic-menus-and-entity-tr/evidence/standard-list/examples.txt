@@ -1,0 +1,31 @@
+bringing up nodes...
+bringing up nodes...
+
+..........u...u...................uuu.uuu........................uu..... [  8%]
+.u.u.uu.uu.uu....uuu..uuu.uuuuu.u..u....uuuu..uu.u.uuuuuuu.uuu..uuuu.uuu [ 12%]
+uuuuu.uu.uu.................u...uu...uu.uuuuu..uuuuu.uuuu.u.uuuuuu...... [ 16%]
+............uuuuuuuuuuuuu.uuu..u.uuuuuuuuuu...............uu..uu.uu..... [ 22%]
+......u..u...u.......................................................... [ 31%]
+....uuuu..............................................uuuuuuuuuuuu.uuuu. [ 38%]
+.uu.....uu........................u.u.u.uuuuu.u..............uu......... [ 45%]
+.u...u.u.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu..uu.........u.... [ 48%]
+....uu.uu..........u.uuu.uu....u...uu.u....uu..u..u.uu.uuu.uu.uuu.uu.uuu [ 54%]
+uuuuuuuuuuuuu..u....uu.u....u...........uu..uu..u.uuuu.uu............uuu [ 59%]
+........................................................................ [ 68%]
+........................................................................ [ 78%]
+........................................................................ [ 88%]
+..............................uuuu.......u.uuuuu.uuuuuuuuuuu.uuuuuuu.... [ 94%]
+.....................uu.uu..uuuuuuuuu.uuuuuu.....uuuuuuuuuuuuuuuuuuuuuuu [ 98%]
+u...uu...........                                                        [100%]
+=============================== warnings summary ===============================
+project/tests.py::HomePageTest::test_every_feature_landing_page_renders
+project/tests.py::DocRefsPanelTest::test_every_feature_page_lists_its_doc_refs
+workflow/tests.py::CampaignWorkflowTest::test_list_renders_with_snippets
+project/tests.py::ExampleAboutTest::test_every_feature_page_shows_about
+project/tests.py::BreadcrumbAdoptionTest::test_every_feature_landing_page_shows_breadcrumb
+project/tests.py::NavGroupsTest::test_feature_page_marks_its_group_active
+  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/views/generic/list.py:91: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'workflow.models.Campaign'> QuerySet.
+    return self.paginator_class(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+747 passed, 6 warnings, 350 subtests passed in 74.87s (0:01:14)

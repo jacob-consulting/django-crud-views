@@ -1,0 +1,29 @@
+{
+  "current_high": 0,
+  "current_actionable": 0,
+  "high_content": "None.",
+  "actionable_content": "None.",
+  "lane_descriptions": {
+    "fable-review": "Completed substantive source-cited review; no leading evidence-quality discount marker.",
+    "grok-review": "Completed substantive source-cited review; no leading evidence-quality discount marker.",
+    "gemini-review": "Confirmed outer timeout: ETIMEDOUT; no assistant text; stop reason=tool-calls, output tokens=47. Diagnostic stub only; no consensus weight."
+  },
+  "execution_note": "Fable and Grok are the two substantive reviewers. Gemini\u2019s adapter returned `ok: true, stubbed: true` after the configured outer timeout; wrapper success is not a review. Its stderr records `[spawn error: ETIMEDOUT]`; the stub states no assistant text, stop reason `tool-calls`, 47 output tokens and an outer-timeout kill at high effort. This cycle therefore has a confirmed timeout. Earlier early exits or permission diagnostics are not attributed to this run, and no permission-rejection cause is inferred. Completed Fable/Grok reports are preserved in full.",
+  "consensus_gate": {
+    "substantive_reviewers": 2,
+    "eligible_reviewers": [
+      "fable-review",
+      "grok-review"
+    ],
+    "new_highs": 0,
+    "suppressed_highs": 0,
+    "failed_stub_weight": 0
+  },
+  "decisions": {
+    "C7-R27": "closed at plan level with independent source evidence and reviewer sign-off",
+    "C7-R28": "closed at plan level with independent source evidence and reviewer sign-off",
+    "Fable LOW notes": "existing discriminating coverage and normalization qualifier; no uncovered obligation",
+    "Grok LOW notes": "common denial policy, finite trees/global IDs, focus sequencing, assigned ownership and execution prerequisites already explicit",
+    "django_db suggestion": "implementation convention for already-required real-render test; no omitted scenario"
+  }
+}

@@ -1,0 +1,22 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_default_debug_navigation_counts_reach_configured_console _________
+
+settings = <pytest_django.fixtures.Settings object at 0x749ab90071a0>
+
+    def test_default_debug_navigation_counts_reach_configured_console(settings):
+        settings.DEBUG = True
+        if hasattr(settings, "CRUD_VIEWS_NAVIGATION_DIAGNOSTICS"):
+            del settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS
+        with configured_stream() as output:
+            consume_navigation()
+>       assert [json.loads(line) for line in output.getvalue().splitlines()] == expected_counts()
+E       AssertionError: assert [] == [{'name': 'ex...tabases': {}}]
+E         
+E         Right contains 3 more items, first extra item: {'name': 'example-counts\nsecond-line', 'operation': 'build', 'queries': 0, 'databases': {}}
+E         Use -v to get more diff
+
+project/test_navigation_logging.py:64: AssertionError
+=========================== short test summary info ============================
+FAILED project/test_navigation_logging.py::test_default_debug_navigation_counts_reach_configured_console
+1 failed in 0.17s

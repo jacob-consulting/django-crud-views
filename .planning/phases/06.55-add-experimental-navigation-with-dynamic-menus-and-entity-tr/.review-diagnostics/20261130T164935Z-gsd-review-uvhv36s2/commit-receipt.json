@@ -1,0 +1,16 @@
+{
+  "report_commit": "591f383667125cb2217f3bc6fa7f95beb3bac891",
+  "reviewed_head": "548f7e60c9fa973a31881dda1c89b5d5a3d4740f",
+  "plan_revision": "3330d2b733877f1dfdeaecf7922bee1ae00bc8ad",
+  "current_high": 0,
+  "current_actionable": 0,
+  "writer_owned_conflicts": 0,
+  "evidence_files": {
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-REVIEWS.md": "434865ec78c9103c89d6cd38618fe4f6333eaabadbf4b44bb2454c04ebd7e8f3",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-REVIEW-GROUNDING-C8.md": "6de83758d2b646210821222a738a6e2d961f4e9a8e4ecf61c1753a9ca4168418",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-REVIEW-GROUNDING-C8.json": "f8e0b5d3e459e74428a261bca5b304e896336b454bbd0a6336128a3bccbe8cd9"
+  },
+  "validation": "artifact-verification.json",
+  "whitespace_validation": "Generated appendix excerpt trailing whitespace removed; staged git diff --check required before commit.",
+  "support_commit_method": "Scoped git add -f and git commit after verifying exact staged ownership. GSD helper refused ignored diagnostic paths with reason staging_failed; no ignore or config change made."
+}

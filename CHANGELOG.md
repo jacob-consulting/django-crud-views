@@ -533,6 +533,11 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Fixed
 
+- **Experimental navigation dropdowns** (#423): dropdown links now use Bootstrap's own item styling,
+  keeping their text readable inside a dark navbar. The separate `experimental-navigation-top:dropdown-link`
+  class slot allows themes to customize those entries independently of top-level links. Top menus retain
+  standard Bootstrap positioning and sizing; each dropdown opens beneath its own item.
+
 - **Guardian create supplied parents** (#418): concrete-compatible supplied parents now keep their row identity,
   including under proxy declarations. A Folder that also fits the child model checks its own PK; pass
   `folder.parent` explicitly for the containing row. Single-FK resolution is limited to declared-model
@@ -727,6 +732,22 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   does (#231).
 
 ### Added
+
+- **Experimental navigation** (#423): opt-in `crud_views.experimental.navigation` ships in 1.0.0 with named
+  static/dynamic menus, owner-rooted complete entity trees, explicit CRUD targets, scoped active selection,
+  retained metadata and reusable HTML/data results. Applications own queries and destination choices;
+  the shared link checker and independent destination request gates retain their contracts. The example's
+  catalogue-driven `main` menu and QuestionnaireAnswer tree adopt it together, preserving ordinary shell,
+  language and authentication controls. Both stock renderers have experimental template/context/class
+  overrides, opt-in JavaScript/CSS assets and count-only diagnostics.
+  The exception covers Python declarations/results/mixin, settings, template tags, templates, contexts,
+  class slots, static assets/JavaScript API/DOM markers and system-check IDs; a Python namespace alone
+  does not classify the non-Python surfaces. Experimental breaking changes may ship in minor releases with
+  changelog and migration guidance; patch releases preserve compatibility. Stable promotion requires a
+  separate explicit maintainer decision. Stable NavBar and `check_link_access` promises remain unchanged.
+  See the [API and policy](docs/reference/experimental_navigation.md),
+  [opt-in adoption guide](docs/migrating-1.0.md#experimental-navigation-adoption) and
+  [stability inventory](docs/development/stability.md). No version bump or automatic stable graduation.
 
 - **Public link access** ([#414](https://github.com/jacob-consulting/django-crud-views/issues/414)):
   stable `check_link_access` and `LinkAccess` decide a link's permission and state from a target class,

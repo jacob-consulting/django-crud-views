@@ -14,6 +14,7 @@ from django.urls import reverse
 from django.utils import translation
 from lxml import html
 
+from crud_views.apps import CrudViewsConfig
 from crud_views.lib.button_classes import DEFAULT_BUTTON_CLASSES, FORM_KINDS, VARIANT_LOCATIONS
 from crud_views.lib.view.button_data import LOCATIONS, cv_button_data
 from crud_views.lib.view.label_mode import LABEL_MODES
@@ -58,14 +59,19 @@ EXEMPT_TOKENS = {"btn-close"}
 EXEMPT_FILES = {"crud_views/lib/button_classes.py"}
 
 
-def _mask_workflow_defaults(source, rel):
+def _mask_app_defaults(source, rel):
     """Allow only declared default values; token counts cannot enforce their source location."""
-    if rel != "crud_views_workflow/apps.py":
+    if rel == "crud_views/apps.py":
+        class_name = "CrudViewsConfig"
+        expected = {"experimental-navigation-tree:toggle": "btn btn-outline-secondary"}
+    elif rel == "crud_views_workflow/apps.py":
+        class_name = "CrudViewsWorkflowConfig"
+        expected = {
+            f"workflow:transition-{variant}": f"btn btn-{variant}"
+            for variant in ("primary", "secondary", "success", "danger", "warning", "info", "light", "dark")
+        }
+    else:
         return source
-    expected = {
-        f"workflow:transition-{variant}": f"btn btn-{variant}"
-        for variant in ("primary", "secondary", "success", "danger", "warning", "info", "light", "dark")
-    }
     try:
         tree = ast.parse(source)
     except SyntaxError:
@@ -73,7 +79,7 @@ def _mask_workflow_defaults(source, rel):
     # AST columns are UTF-8 byte offsets; preserve all newlines and unrelated source bytes.
     lines = source.encode().splitlines(keepends=True)
     for cls in tree.body:
-        if not isinstance(cls, ast.ClassDef) or cls.name != "CrudViewsWorkflowConfig":
+        if not isinstance(cls, ast.ClassDef) or cls.name != class_name:
             continue
         for declaration in cls.body:
             if not (
@@ -111,10 +117,59 @@ def _mask_workflow_defaults(source, rel):
 )
 def test_workflow_literal_allowance_is_bounded(rel, body, extra, offending):
     source = f"class CrudViewsWorkflowConfig:\n    crud_views_button_class_defaults: dict = {{{body}}}\n{extra}\n"
-    masked = _mask_workflow_defaults(source, rel)
+    masked = _mask_app_defaults(source, rel)
     assert bool(TOKEN.findall(masked)) is offending
     assert masked.count("\n") == source.count("\n")
-    assert TOKEN.findall(_mask_workflow_defaults(source.replace(": dict =", "="), rel))
+    assert TOKEN.findall(_mask_app_defaults(source.replace(": dict =", "="), rel))
+
+
+@pytest.mark.parametrize(
+    "rel,cls,body,extra,offending",
+    [
+        (
+            "crud_views/apps.py",
+            "CrudViewsConfig",
+            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
+            "",
+            False,
+        ),
+        (
+            "crud_views/apps.py",
+            "CrudViewsConfig",
+            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
+            'other = "btn"',
+            True,
+        ),
+        ("crud_views/apps.py", "CrudViewsConfig", '"experimental-navigation-tree:toggle": "btn btn-danger"', "", True),
+        (
+            "crud_views/apps.py",
+            "CrudViewsConfig",
+            '"experimental-navigation-tree:unknown": "btn btn-outline-secondary"',
+            "",
+            True,
+        ),
+        (
+            "other/apps.py",
+            "CrudViewsConfig",
+            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
+            "",
+            True,
+        ),
+        (
+            "crud_views/apps.py",
+            "OtherConfig",
+            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
+            "",
+            True,
+        ),
+    ],
+)
+def test_experimental_literal_allowance_is_bounded(rel, cls, body, extra, offending):
+    source = f"class {cls}:\n    crud_views_button_class_defaults: dict = {{{body}}}\n{extra}\n"
+    masked = _mask_app_defaults(source, rel)
+    assert bool(TOKEN.findall(masked)) is offending
+    assert masked.count("\n") == source.count("\n")
+    assert TOKEN.findall(_mask_app_defaults(source.replace(": dict =", "="), rel))
 
 
 def _shipped_files():
@@ -133,22 +188,35 @@ def test_no_button_class_literal_in_shipped_templates_python_or_js():
         scanned[path.suffix.lstrip(".")] += 1
         if rel in EXEMPT_FILES:
             continue
-        for token in TOKEN.findall(_mask_workflow_defaults(path.read_text(), rel)):
+        for token in TOKEN.findall(_mask_app_defaults(path.read_text(), rel)):
             if token not in EXEMPT_TOKENS:
                 offenders.add((rel, token))
     assert all(scanned.values()), scanned
     assert sorted(offenders) == []
 
 
-def test_every_literal_slot_in_templates_is_a_default_key():
-    pairs = []
-    for path in SRC.glob("*/templates/**/*.html"):
-        for m in LITERAL.finditer(path.read_text()):
-            pairs.append(f"{m.group(2)}:{m.group(4)}")
-    assert len(pairs) >= 20, pairs
+def _assert_literal_slots_are_default(sources):
+    pairs = [f"{m.group(2)}:{m.group(4)}" for source in sources for m in LITERAL.finditer(source)]
     # The scan covers all distributed apps, independently of which apps are installed.
-    shipped_defaults = DEFAULT_BUTTON_CLASSES | CrudViewsWorkflowConfig.crud_views_button_class_defaults
+    shipped_defaults = (
+        DEFAULT_BUTTON_CLASSES
+        | CrudViewsWorkflowConfig.crud_views_button_class_defaults
+        | CrudViewsConfig.crud_views_button_class_defaults
+    )
     assert sorted(set(pairs) - set(shipped_defaults)) == []
+    return pairs
+
+
+def test_every_literal_slot_in_templates_is_a_default_key():
+    pairs = _assert_literal_slots_are_default(path.read_text() for path in SRC.glob("*/templates/**/*.html"))
+    assert len(pairs) >= 20, pairs
+
+
+@pytest.mark.parametrize("location", ["form", "experimental-navigation-top", "experimental-navigation-tree"])
+def test_literal_slot_guard_rejects_unknown_template_slot(location):
+    _assert_literal_slots_are_default(["{% cv_button_class 'experimental-navigation-tree' 'toggle' %}"])
+    with pytest.raises(AssertionError, match=re.escape(f"{location}:unknown")):
+        _assert_literal_slots_are_default(["{% cv_button_class '" + location + "' 'unknown' %}"])
 
 
 def _render_formset_controls():

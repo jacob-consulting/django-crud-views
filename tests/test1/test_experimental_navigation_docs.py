@@ -1,0 +1,443 @@
+"""Execute the published navigation recipes, including cold settings startup."""
+
+import json
+import os
+import re
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+from types import ModuleType
+
+import pytest
+from django.contrib.auth.models import AnonymousUser, User
+from django.template import Context, Template
+from django.test import RequestFactory, override_settings
+from django.urls import resolve, reverse
+from lxml import html
+
+from crud_views.experimental import navigation as api
+from crud_views.lib.views import DetailView, UpdateView
+from crud_views.lib.viewset import ViewSet
+from tests.test1.app.models import Car, Vehicle
+from tests.test1.test_ancestor_authorization import isolated_routes
+
+ROOT = Path(__file__).resolve().parents[2]
+REFERENCE = ROOT / "docs/reference/experimental_navigation.md"
+
+
+def recipe(name, language="python", path=REFERENCE):
+    match = re.search(rf"<!-- recipe: {re.escape(name)} -->\n```{language}\n(.*?)\n```", path.read_text(), re.DOTALL)
+    assert match, f"Missing published recipe: {name}"
+    return match[1]
+
+
+def execute(name, **context):
+    namespace = {"Navigation": api.Navigation, "NavNode": api.NavNode, "NavigationContext": api.NavigationContext}
+    namespace.update(context)
+    exec(compile(recipe(name), f"{REFERENCE}#{name}", "exec"), namespace)
+    return namespace
+
+
+@pytest.fixture(autouse=True)
+def navigation_settings(monkeypatch):
+    from crud_views.experimental.navigation import _integration
+
+    monkeypatch.setattr(_integration, "_REGISTRY", {})
+    with override_settings(CRUD_VIEWS_NAVS={}, CRUD_VIEWS_NAVIGATION_DIAGNOSTICS="off"):
+        yield
+
+
+@pytest.fixture
+def request_with_user():
+    request = RequestFactory().get("/help/")
+    request.user = AnonymousUser()
+    return request
+
+
+def test_documented_static_template_and_metadata_recipes(request_with_user):
+    values = execute("static-menu", request=request_with_user)
+    rendered = Template(recipe("saved-result", "django")).render(Context(values))
+    document = html.fromstring(rendered)
+    assert document.xpath('//a[@href="/help/"][@aria-current="page"]')
+    assert document.xpath('//a[@href="https://example.com/manual/"]')
+    exported = json.loads(document.xpath('//script[@id="support-navigation-data"]')[0].text)
+    assert exported == values["payload"] == values["result"].to_data()
+    assert set(exported[0]) == {
+        "id",
+        "label",
+        "icon",
+        "url",
+        "active",
+        "active_ancestor",
+        "current_page",
+        "metadata",
+        "children",
+    }
+    dynamic = execute("dynamic-metadata", request=request_with_user)
+    assert dynamic["events"] == ["children", "hook"]
+    payload = dynamic["data"]
+    payload[0]["children"][0]["metadata"]["completed"] = False
+    assert dynamic["tree"].to_data()[0]["children"][0]["metadata"]["completed"] is True
+    dynamic["dynamic"].resolve(api.NavigationContext(request=request_with_user))
+    assert dynamic["events"] == ["children", "hook", "children", "hook"]
+
+
+def test_documented_whole_name_override_and_local_attachment(request_with_user):
+    values = execute("static-menu", request=request_with_user)
+    execute("name-override", menu=values["menu"])
+
+    class Attached(api.CrudViewNavigationMixin):
+        cv_navigations = {"local": values["menu"], "global": "support"}
+
+    view = Attached()
+    view.request = request_with_user
+    with override_settings(CRUD_VIEWS_NAVS={"support": api.Navigation(items=[]), "local": api.Navigation(items=[])}):
+        assert view.cv_get_navigation_context("local").request is request_with_user
+        assert view.cv_resolve_navigation("local").nodes[0].id == "help"
+        assert view.cv_resolve_navigation("global").nodes == []
+        rendered = Template(
+            '{% load crud_views_experimental_navigation %}{% resolve_navigation "local" as menu %}'
+            '{% render_navigation menu %}{{ menu.to_data|json_script:"local-data" }}'
+        ).render(Context({"request": request_with_user, "view": view}))
+        assert 'href="/help/"' in rendered and 'id="local-data"' in rendered
+    assert api.get_navigation("support") is values["menu"]
+
+
+@pytest.mark.django_db
+def test_documented_saved_base_subclass_identity_recipe(django_assert_num_queries):
+    def build(suffix):
+        viewset = ViewSet(name=f"docvehicle{suffix}", model=Vehicle)
+        for base in (DetailView, UpdateView):
+            type(f"Doc{base.__name__}", (base,), {"cv_viewset": viewset})
+        _ = viewset.permissions
+        return viewset, [viewset]
+
+    with isolated_routes(build) as viewset:
+        car = Car.objects.create(name="Documentation car")
+        vehicle_base = Vehicle.objects.non_polymorphic().get(pk=car.pk)
+        user = User(is_superuser=True, is_active=True)
+        with django_assert_num_queries(0):
+            values = execute("saved-identity", vehicle_viewset=viewset, car=car, vehicle_base=vehicle_base, user=user)
+        same, other = values["identity_result"].nodes
+        assert same.active and not other.active
+        assert same.url == other.url == reverse(viewset.get_router_name("detail"), kwargs={"pk": car.pk})
+        assert resolve(same.url).func.view_class is viewset.get_view_class("detail")
+        assert vehicle_base._state.db == "default"
+
+
+@pytest.mark.parametrize("remove_match", [False, True])
+@pytest.mark.django_db
+def test_documented_missing_resolver_recipe(remove_match, django_assert_num_queries):
+    # A real ordinary Django route from the test URLconf, not a fabricated resolver result.
+    from django.http import HttpResponse
+    from django.urls import path
+
+    routes = ModuleType("documented_ordinary_routes")
+    routes.urlpatterns = [path("help/", lambda request: HttpResponse(), name="docs-help")]
+    with override_settings(ROOT_URLCONF=routes):
+        with django_assert_num_queries(0):
+            values = execute("missing-resolver", help_url_name="docs-help", user=AnonymousUser())
+            if remove_match:
+                del values["request"].resolver_match
+                repeated = api.Navigation(
+                    items=[
+                        api.NavNode(id="named", label="Help", url_name="docs-help"),
+                        api.NavNode(id="literal", label="Help", url="/help/"),
+                    ]
+                ).resolve(api.NavigationContext(request=values["request"]))
+                assert not repeated.nodes[0].active and repeated.nodes[1].current_page
+        assert values["ordinary"].nodes[0].url == "/help/"
+
+
+@pytest.mark.parametrize("kind", ["direct", "dotted"])
+def test_documented_settings_startup_recipes(tmp_path, kind):
+    """The actual published settings bodies run before late settings and django.setup."""
+    settings_code = recipe(f"{kind}-settings") + textwrap.dedent("""
+        SECRET_KEY = 'documentation-test'
+        INSTALLED_APPS = ['django.contrib.contenttypes', 'django.contrib.auth', 'crud_views']
+        ROOT_URLCONF = 'docs_urls'
+        TEMPLATES = [{'BACKEND': 'django.template.backends.django.DjangoTemplates', 'APP_DIRS': True}]
+        CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = 'off'
+    """)
+    (tmp_path / "docs_settings.py").write_text(settings_code)
+    (tmp_path / "site_navigation.py").write_text(recipe("dotted-declaration"))
+    (tmp_path / "unused_navigation.py").write_text("raise AssertionError('unused dotted import')\n")
+    (tmp_path / "docs_urls.py").write_text(
+        textwrap.dedent("""
+        from django.contrib.auth.models import User
+        from crud_views.lib.viewset import ViewSet
+        from crud_views.lib.views import ListView
+        users = ViewSet(name='users', model=User)
+        class Users(ListView):
+            cv_viewset = users
+        urlpatterns = users.urlpatterns
+    """)
+    )
+    code = textwrap.dedent(f"""
+        import sys
+        from pathlib import Path
+        import crud_views
+        assert Path(crud_views.__file__).resolve() == Path({str(ROOT / "src/crud_views/__init__.py")!r})
+        from django.conf import settings
+        from crud_views.experimental.navigation import (
+            Navigation, NavNode, NavigationContext, ResolvedNode, ResolvedNavigation,
+            get_navigation, register_navigation, resolve_navigation, CrudViewNavigationMixin,
+        )
+        assert not settings.configured
+        assert 'crud_views.experimental.navigation._resolver' not in sys.modules
+        import django
+        django.setup()
+        import docs_settings
+        from crud_views.lib.settings import crud_views_settings
+        assert crud_views_settings.manage_group == 'navigation-docs-final-setting'
+        assert 'site_navigation' not in sys.modules and 'unused_navigation' not in sys.modules
+        assert getattr(docs_settings, 'CALLS', []) == []
+        from django.urls import get_resolver, reverse
+        get_resolver().url_patterns
+        from django.contrib.auth.models import AnonymousUser
+        from django.test import RequestFactory
+        request = RequestFactory().get('/')
+        request.user = AnonymousUser()
+        declaration = get_navigation('main')
+        assert getattr(docs_settings, 'CALLS', []) == []
+        if {kind!r} == 'dotted':
+            import site_navigation
+            assert site_navigation.CALLS == []
+        data = resolve_navigation('main', NavigationContext(request=request)).to_data()
+        if {kind!r} == 'direct':
+            assert data[0]['id'] == 'directory' and data[0]['url'] is None
+            node = data[0]['children'][0]
+            assert node['metadata'] == {{'source': 'direct'}}
+            assert docs_settings.CALLS == ['provider', 'hook']
+        else:
+            node = data[0]
+            assert site_navigation.CALLS == ['provider']
+        assert (node['id'], node['url']) == ('users', reverse('users-list'))
+        assert node['url'] == '/users/'
+        assert 'unused_navigation' not in sys.modules
+        print('DOCUMENTED-STARTUP-OK')
+    """)
+    env = {
+        **os.environ,
+        "DJANGO_SETTINGS_MODULE": "docs_settings",
+        "PYTHONPATH": os.pathsep.join((str(ROOT / "src"), str(tmp_path))),
+    }
+    child = subprocess.run(
+        [sys.executable, "-c", code], env=env, cwd=tmp_path, capture_output=True, text=True, timeout=20
+    )
+    assert child.returncode == 0, child.stdout + child.stderr
+    assert "DOCUMENTED-STARTUP-OK" in child.stdout
+
+
+def test_documented_logging_matches_example_configuration():
+    import ast
+
+    config = execute("logging")["LOGGING"]
+    module = ast.parse((ROOT / "examples/bootstrap5/project/settings.py").read_text())
+    example = next(
+        node.value
+        for node in module.body
+        if isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == "LOGGING" for target in node.targets)
+    )
+    assert config == ast.literal_eval(example)
+
+
+@pytest.mark.parametrize("renderer", ["navbar", "tree"])
+def test_documented_renderer_content_and_class_overrides(renderer, request_with_user, monkeypatch):
+    from django.http import HttpResponse
+    from django.urls import path
+
+    from crud_views.lib import button_classes
+    from tests.test1.test_experimental_navigation_rendering import templates
+
+    monkeypatch.setattr(button_classes, "_THEME_BUTTON_CLASSES", {})
+    routes = ModuleType("documented_render_routes")
+    routes.urlpatterns = [path("help/", lambda request: HttpResponse(), name="docs-help")]
+    stock_path = f"crud_views/experimental/navigation/{renderer}.html"
+    key = f"experimental-navigation-{'top' if renderer == 'navbar' else 'tree'}:link"
+    theme_doc = ROOT / "docs/reference/theme.md"
+    with override_settings(ROOT_URLCONF=routes, CRUD_VIEWS_BUTTON_CLASSES={}):
+        tree = api.Navigation(
+            items=[api.NavNode(id="help", label="<Help>", url_name="docs-help", completed=True)],
+            template=stock_path,
+        ).resolve(api.NavigationContext(request=request_with_user))
+        original = tree.to_data()
+        default = html.fromstring(tree.render())
+        assert default.xpath('//a[@href="/help/"]')
+        assert resolve(default.xpath("//a/@href")[0]).url_name == "docs-help"
+        # Execute the actual theme recipe, then exercise the same documented mechanism for top.
+        exec(compile(recipe("navigation-classes", path=theme_doc), str(theme_doc), "exec"), {})
+        if renderer == "navbar":
+            button_classes.register_button_classes({key: "theme-tree-link"})
+        assert html.fromstring(tree.render()).xpath('//a[@class="theme-tree-link"]')
+        with override_settings(CRUD_VIEWS_BUTTON_CLASSES={key: "project-tree-link"}):
+            assert html.fromstring(tree.render()).xpath('//a[@class="project-tree-link"]')
+        assert html.fromstring(tree.render()).xpath('//a[@class="theme-tree-link"]')
+        tree.node_content_template = "myapp/navigation_content.html"
+        with templates({tree.node_content_template: recipe("navigation-content", "django", theme_doc)}):
+            rendered = html.fromstring(tree.render())
+            assert rendered.xpath('//a[@href="/help/"]/span')[0].text == "<Help>"
+            assert rendered.xpath('//a/span[text()="Completed"]')
+            assert not rendered.xpath("//help")
+        # Same-name normal loader override for each stock path, retaining caller/render context.
+        custom = (
+            '<section data-doc-custom="{{ render_id }}">{{ marker }} {{ navigation.label }}'
+            '{% for node in nodes %}<a href="{{ node.url }}">{{ node.label }}</a>{% endfor %}</section>'
+        )
+        with templates({stock_path: custom}):
+            rendered = html.fromstring(tree.render(context={"marker": "Caller"}))
+            assert rendered.get("data-doc-custom").startswith("cv-navigation-")
+            assert "Caller" in rendered.text_content()
+            assert rendered.xpath('//a[@href="/help/"]')[0].text == "<Help>"
+        with templates({"myapp/custom_navigation.html": custom}):
+            rendered = tree.render(template="myapp/custom_navigation.html", context={"marker": "Custom path"})
+            assert "Custom path" in rendered
+        assert tree.to_data() == original
+
+
+def test_documented_template_class_and_dom_inventories():
+    from crud_views.apps import CrudViewsConfig
+
+    theme = (ROOT / "docs/reference/theme.md").read_text().split("## Experimental navigation overrides", 1)[1]
+    theme = theme.split("## INSTALLED_APPS ordering", 1)[0]
+    buttons = (ROOT / "docs/reference/buttons.md").read_text().split("### Experimental navigation defaults", 1)[1]
+    buttons = buttons.split("### Optional workflow defaults", 1)[0]
+    expected = CrudViewsConfig.crud_views_button_class_defaults
+    pattern = r"\| `(experimental-navigation-[^`]+)` \| `([^`]+)` \|"
+    assert dict(re.findall(pattern, theme)) == expected
+    assert dict(re.findall(pattern, buttons)) == expected
+    paths = re.findall(r"`(crud_views/experimental/navigation/[a-z_]+\.html)`", theme)
+    assert set(paths) == {
+        f"crud_views/experimental/navigation/{name}.html" for name in ("navbar", "tree", "children", "node_content")
+    }
+    for path in paths:
+        assert (ROOT / "src/crud_views/templates" / path).is_file()
+    javascript = (ROOT / "docs/reference/javascript.md").read_text().split("## Experimental navigation", 1)[1]
+    javascript = javascript.split("## Manage defaults", 1)[0]
+    documented = set(re.findall(r"\| `(data-cv-experimental-[a-z-]+)` \|", javascript))
+    templates_source = "\n".join((ROOT / "src/crud_views/templates" / path).read_text() for path in paths)
+    assert documented == set(re.findall(r"data-cv-experimental-[a-z-]+", templates_source))
+    assets = recipe("navigation-assets", "django", ROOT / "docs/reference/javascript.md")
+    for path in re.findall(r"static '(crud_views/experimental/navigation/[^']+)'", assets):
+        assert (ROOT / "src/crud_views/static" / path).is_file()
+    source = (ROOT / "src/crud_views/static/crud_views/experimental/navigation/tree.js").read_text()
+    assert "cv.experimentalNavigation =" in source and "init(root = document)" in source
+    for document in (javascript, theme):
+        for requirement in (
+            "data-js-namespace",
+            "Collapse",
+            "bootstrap",
+            "cv.adapters.collapse.toggle",
+            "controls hidden",
+            "tree-template and script override",
+            "unchanged",
+        ):
+            assert requirement in document
+    assert "globalThis[namespace]?.Collapse" in source
+
+
+def test_documented_experimental_reference_links_and_settings():
+    documents = ["index.md", "settings.md", "buttons.md", "theme.md", "javascript.md"]
+    for name in documents:
+        text = (ROOT / "docs/reference" / name).read_text()
+        assert re.search(r"\]\(experimental_navigation\.md(?:#[^)]+)?\)", text)
+    assert "Experimental navigation: experimental_navigation.md" in (ROOT / "docs/reference/.pages").read_text()
+    assert "docs/reference/.pages" in (ROOT / "mkdocs.yml").read_text()
+    settings_doc = (ROOT / "docs/reference/settings.md").read_text().split("## Experimental navigation settings")[1]
+    settings_doc = settings_doc.split("## Manage diagnostics")[0]
+    assert "call-time" in settings_doc and "whole-name" in settings_doc
+    for setting in ("CRUD_VIEWS_NAVS", "CRUD_VIEWS_NAVIGATION_DIAGNOSTICS"):
+        assert setting in settings_doc and setting in REFERENCE.read_text()
+
+    # Resolve links introduced by these sections, including exact heading anchors.
+    for file, text in (
+        (REFERENCE, REFERENCE.read_text()),
+        (
+            ROOT / "docs/reference/theme.md",
+            (ROOT / "docs/reference/theme.md")
+            .read_text()
+            .split("## Experimental navigation overrides")[1]
+            .split("## INSTALLED_APPS ordering")[0],
+        ),
+        (
+            ROOT / "docs/reference/javascript.md",
+            (ROOT / "docs/reference/javascript.md")
+            .read_text()
+            .split("## Experimental navigation")[1]
+            .split("## Manage defaults")[0],
+        ),
+    ):
+        for link in re.findall(r"\]\(([^)]+\.md(?:#[^)]+)?)\)", text):
+            path, _, anchor = link.partition("#")
+            target = (file.parent / path).resolve()
+            assert target.is_file(), link
+            if anchor:
+                headings = re.findall(r"^#{1,6}\s+(.+)$", target.read_text(), re.MULTILINE)
+                slugs = {re.sub(r"[^\w\s-]", "", heading).strip().lower().replace(" ", "-") for heading in headings}
+                assert anchor in slugs, link
+
+
+def test_documented_compatibility_covers_each_public_surface():
+    reference = REFERENCE.read_text().split("## Experimental compatibility")[1]
+    for symbol in api.__all__:
+        assert f"`{symbol}`" in reference
+    for kind in (
+        "Settings",
+        "Template tags",
+        "Templates and contexts",
+        "Class slots",
+        "Static assets",
+        "JavaScript API and DOM markers",
+        "System-check IDs",
+    ):
+        assert f"| {kind} |" in reference
+    texts = (
+        reference,
+        (ROOT / "CHANGELOG.md").read_text().split("- **Experimental navigation** (#423):")[1].split("\n- ")[0],
+        (ROOT / "docs/migrating-1.0.md")
+        .read_text()
+        .split("## Experimental navigation adoption")[1]
+        .split("## Link access hooks")[0],
+    )
+    for text in texts:
+        normalized = " ".join(text.lower().split())
+        for phrase in (
+            "minor releases",
+            "changelog and migration guidance",
+            "patch releases preserve compatibility",
+            "separate explicit maintainer decision",
+            "1.0.0",
+            "opt-in",
+        ):
+            assert phrase in normalized
+        for surface in ("python", "settings", "tags", "templates", "contexts", "class", "javascript", "system-check"):
+            assert surface in normalized
+        assert "stability" in normalized and "navbar" in normalized and "check_link_access" in normalized
+
+
+def test_documented_opt_in_keeps_unused_declarations_and_assets_inert(request_with_user, asset_registry):
+    calls = []
+
+    def unused(context):
+        calls.append("unused")
+        raise AssertionError("An unused attached name must not build")
+
+    class Parent:
+        def get_context_data(self, **kwargs):
+            return kwargs
+
+    class Attached(api.CrudViewNavigationMixin, Parent):
+        cv_navigations = {"unused": api.Navigation(items=unused)}
+
+    view = Attached()
+    view.request = request_with_user
+    context = view.get_context_data(request=request_with_user)
+    assert context["cv_navigations"] is view.cv_navigations and calls == []
+    assets = Template("{% load crud_views %}{% cv_css %}{% cv_js %}")
+    before = assets.render(Context(context))
+    assert "experimental/navigation" not in before
+    result = execute("static-menu", request=request_with_user)["result"]
+    assert result.render() and assets.render(Context(context)) == before
+    assert calls == []

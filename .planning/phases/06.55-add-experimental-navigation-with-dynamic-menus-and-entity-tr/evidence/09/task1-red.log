@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ NavigationCatalogueTest.test_navigation_catalogue_enrolls_exact_documentation_and_landing _
+
+self = <project.tests.NavigationCatalogueTest testMethod=test_navigation_catalogue_enrolls_exact_documentation_and_landing>
+
+    def test_navigation_catalogue_enrolls_exact_documentation_and_landing(self):
+        from project.features import DocRef
+    
+        entries = [feature for feature in FEATURES if feature.app == "navigation_demo"]
+>       self.assertEqual(len(entries), 1, "The single feature catalogue must enroll navigation_demo")
+E       AssertionError: 0 != 1 : The single feature catalogue must enroll navigation_demo
+
+project/tests.py:695: AssertionError
+=========================== short test summary info ============================
+FAILED project/tests.py::NavigationCatalogueTest::test_navigation_catalogue_enrolls_exact_documentation_and_landing
+1 failed in 1.15s

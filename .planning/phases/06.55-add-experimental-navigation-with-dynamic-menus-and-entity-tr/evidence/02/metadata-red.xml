@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.187" timestamp="2026-11-30T17:27:57.461449+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_experimental_navigation" name="test_provider_tree_metadata_snapshot_and_fresh_resolution" time="0.004"><failure message="AssertionError: assert {} == {'progress': ...anged': True}}&#10;  &#10;  Right contains 1 more item:&#10;  {'progress': {'nested': ['&lt;b&gt;original&lt;/b&gt;'], 'unchanged': True}}&#10;  Use -v to get more diff">def test_provider_tree_metadata_snapshot_and_fresh_resolution():
+        api = navigation_api()
+        calls = []
+        data = {"nested": [mark_safe("&lt;b&gt;original&lt;/b&gt;")], "unchanged": True}
+        hook_data = {"count": 4}
+    
+        def hook(context, node):
+            calls.append(("hook", node.id))
+            return {"progress": hook_data, "caption": mark_safe("&lt;i&gt;hook&lt;/i&gt;")}
+    
+        leaf = api.NavNode(id="leaf", label="Leaf", url="/leaf/", metadata_hook=hook, progress=data, nullable=None)
+    
+        def children(context):
+            calls.append("children")
+            yield leaf
+            calls.append("children exhausted")
+    
+        def provider(context):
+            calls.append("provider")
+            yield api.NavNode(id="root", label="Root", children=children, progress=data)
+            yield api.NavNode(id="last", label="Last", url="/last/")
+            calls.append("provider exhausted")
+    
+        navigation = api.Navigation(items=provider, template="crud_views/experimental/navigation/tree.html")
+        result = navigation.resolve(context_for_tree())
+        assert [node.id for node in result.nodes] == ["root", "last"]
+        root = result.nodes[0]
+&gt;       assert root.metadata == {"progress": data}
+E       AssertionError: assert {} == {'progress': ...anged': True}}
+E         
+E         Right contains 1 more item:
+E         {'progress': {'nested': ['&lt;b&gt;original&lt;/b&gt;'], 'unchanged': True}}
+E         Use -v to get more diff
+
+tests/test1/test_experimental_navigation.py:149: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,13 @@
+{
+  "command": "bash -eu -c 'cd examples/bootstrap5\\nPYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest project/tests.py::NavigationShellTest::test_navigation_shell_resolves_main_once_and_preserves_controls -q --junitxml=../../.planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/09/task2-red.xml'",
+  "exitCode": 1,
+  "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\" time=\"0.989\" timestamp=\"2026-11-30T19:47:26.478600+00:00\" hostname=\"weaver-dev\"><testcase classname=\"project.tests.NavigationShellTest\" name=\"test_navigation_shell_resolves_main_once_and_preserves_controls\" time=\"0.853\"><failure message=\"AssertionError: 0 != 1 : The actual application shell must render named main\">self = &lt;project.tests.NavigationShellTest testMethod=test_navigation_shell_resolves_main_once_and_preserves_controls&gt;\n\n    def test_navigation_shell_resolves_main_once_and_preserves_controls(self):\n        from dataclasses import replace\n        from unittest.mock import Mock\n    \n        from lxml import html\n    \n        from project.navigation import main_navigation\n    \n        provider = Mock(wraps=main_navigation.items)\n        with override_settings(CRUD_VIEWS_NAVS={\"main\": replace(main_navigation, items=provider)}):\n            response = self.client.get(reverse(\"home\"))\n        self.assertEqual(response.status_code, 200)\n        document = html.fromstring(response.content)\n        mains = document.xpath('//nav[@data-cv-experimental-navigation=\"top\"]')\n&gt;       self.assertEqual(len(mains), 1, \"The actual application shell must render named main\")\nE       AssertionError: 0 != 1 : The actual application shell must render named main\n\nproject/tests.py:837: AssertionError</failure></testcase></testsuite></testsuites>",
+  "targetTest": "test_navigation_shell_resolves_main_once_and_preserves_controls",
+  "targetFile": "examples/bootstrap5/project/tests.py",
+  "expected": "The real home response renders one named experimental main navigation",
+  "actual": "AssertionError: 0 != 1; shell still renders legacy catalogue loop",
+  "reportPath": ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/09/task2-red.xml",
+  "runStartedAt": "2026-11-30T19:47:25.799169+00:00",
+  "reportModifiedAt": "2026-11-30T19:47:27.466965+00:00",
+  "semanticAssessment": "Successful home GET; named-main landmark count failed on the intended missing shell migration, not setup or imports."
+}

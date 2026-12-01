@@ -1,4 +1,6 @@
 import gettext as gettext_mod
+import json
+import re
 from io import StringIO
 from pathlib import Path
 
@@ -7,6 +9,16 @@ from django.test import Client
 
 LOCALE_DIR = Path(__file__).resolve().parent / "locale"
 LOCALES = ["de"]
+
+
+@pytest.fixture(autouse=True)
+def restore_active_language():
+    # LocaleMiddleware activates the client language but does not restore it after a request.
+    # Keep real client/session behavior inside each test without leaking it to later modules.
+    from django.utils import translation
+
+    with translation.override(translation.get_language()):
+        yield
 
 
 @pytest.mark.django_db
@@ -82,6 +94,7 @@ EXAMPLE_APPS = [
     "flash_messages",
     "disabled_actions",
     "theming",
+    "navigation_demo",
 ]
 
 
@@ -307,6 +320,7 @@ def test_example_table_columns_mark_headers_for_translation():
 @pytest.mark.django_db
 def test_demo_chrome_renders_german(client, settings):
     # demo banner, home-page user hint, footer and the rate-limit page
+    from django.contrib.auth.models import AnonymousUser
     from django.template.loader import render_to_string
     from django.test import RequestFactory
     from django.utils import translation
@@ -318,9 +332,247 @@ def test_demo_chrome_renders_german(client, settings):
     assert "Live-Demo" in html
     assert "Doku" in html
 
+    request = RequestFactory().get("/")
+    request.user = AnonymousUser()
+    assert getattr(request, "resolver_match", None) is None
     with translation.override("de"):
-        html = render_to_string("project/429.html", request=RequestFactory().get("/"))
+        html = render_to_string("project/429.html", request=request)
     assert "Zu viele Änderungen" in html
+    assert getattr(request, "resolver_match", None) is None
+
+
+def test_navigation_demo_models_are_in_translation_guard():
+    models = {model.__name__ for model in _example_models() if model._meta.app_label == "navigation_demo"}
+    assert models == {"PageDefinition", "QuestionDefinition", "QuestionnaireAnswer", "PageAnswer", "QuestionAnswer"}
+
+
+NAVIGATION_MESSAGES = {
+    "Main navigation": ("Hauptnavigation", ["project/navigation.py"]),
+    "title": ("Titel", ["navigation_demo/models.py"]),
+    "position": ("Position", ["navigation_demo/models.py"]),
+    "page": ("Seite", ["navigation_demo/models.py"]),
+    "label": ("Bezeichnung", ["navigation_demo/models.py"]),
+    "question": ("Frage", ["navigation_demo/models.py"]),
+    "answer": ("Antwort", ["navigation_demo/models.py"]),
+    "answered": ("beantwortet", ["navigation_demo/models.py"]),
+    "page definition": ("Seitendefinition", ["navigation_demo/models.py"]),
+    "page definitions": ("Seitendefinitionen", ["navigation_demo/models.py"]),
+    "question definition": ("Fragendefinition", ["navigation_demo/models.py"]),
+    "question definitions": ("Fragendefinitionen", ["navigation_demo/models.py"]),
+    "questionnaire answer": ("Fragebogenantwort", ["navigation_demo/models.py"]),
+    "questionnaire answers": ("Fragebogenantworten", ["navigation_demo/models.py"]),
+    "page answer": ("Seitenantwort", ["navigation_demo/models.py"]),
+    "page answers": ("Seitenantworten", ["navigation_demo/models.py"]),
+    "question answer": ("Fragenantwort", ["navigation_demo/models.py"]),
+    "question answers": ("Fragenantworten", ["navigation_demo/models.py"]),
+    "Questionnaire answer": ("Fragebogenantwort", ["navigation_demo/views.py"]),
+    "Page answer": ("Seitenantwort", ["navigation_demo/views.py"]),
+    "Question answer": ("Fragenantwort", ["navigation_demo/views.py"]),
+    "Review": ("Prüfen", ["navigation_demo/views.py"]),
+    "View": ("Ansehen", ["navigation_demo/views.py"]),
+    "Questionnaire navigation": ("Fragebogennavigation", ["navigation_demo/templates/navigation_demo/crud_base.html"]),
+    "Completed": ("Abgeschlossen", ["navigation_demo/templates/navigation_demo/node_content.html"]),
+    "In progress": ("In Bearbeitung", ["navigation_demo/templates/navigation_demo/node_content.html"]),
+    "%(answered)s of %(total)s answered": (
+        "%(answered)s von %(total)s beantwortet",
+        ["navigation_demo/templates/navigation_demo/node_content.html"],
+    ),
+    "Exported navigation nodes:": (
+        "Exportierte Navigationseinträge:",
+        ["navigation_demo/templates/navigation_demo/crud_base.html"],
+    ),
+    "This questionnaire has no pages yet.": (
+        "Dieser Fragebogen hat noch keine Seiten.",
+        ["navigation_demo/templates/navigation_demo/crud_base.html"],
+    ),
+    "Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility.": (
+        "Experimentelle Navigation. APIs können sich in Minor-Releases ändern; Patch-Releases bleiben kompatibel.",
+        [
+            "navigation_demo/templates/navigation_demo/crud_base.html",
+            "navigation_demo/templates/navigation_demo/answer_list.html",
+        ],
+    ),
+    "No questionnaire answers are available. Return to the examples home page.": (
+        "Keine Fragebogenantworten vorhanden. Zurück zur Startseite der Beispiele.",
+        ["navigation_demo/templates/navigation_demo/answer_list.html"],
+    ),
+    "Examples home": ("Startseite der Beispiele", ["navigation_demo/templates/navigation_demo/answer_list.html"]),
+}
+
+
+def test_navigation_demo_catalog_entries():
+    import polib
+
+    directory = LOCALE_DIR / "de" / "LC_MESSAGES"
+    catalog = polib.pofile(str(directory / "django.po"))
+    with (directory / "django.mo").open("rb") as stream:
+        compiled = gettext_mod.GNUTranslations(stream)
+    for msgid, (german, paths) in NAVIGATION_MESSAGES.items():
+        entry = catalog.find(msgid)
+        assert entry is not None, f"missing German navigation entry: {msgid}"
+        assert not entry.obsolete and entry.translated() and "fuzzy" not in entry.flags
+        assert entry.msgstr == german
+        assert sorted(re.findall(r"%\([^)]+\)s", entry.msgstr)) == sorted(re.findall(r"%\([^)]+\)s", msgid))
+        assert compiled._catalog[msgid] == german
+        for path in paths:
+            occurrences = [line for source, line in entry.occurrences if source == path]
+            assert occurrences, (msgid, path)
+            lines = (LOCALE_DIR.parent / path).read_text().splitlines()
+            source_text = re.sub(r"%\(([^)]+)\)s", r"{{ \1 }}", msgid) if path.endswith(".html") else f'_("{msgid}")'
+            assert all(source_text in lines[int(line) - 1] for line in occurrences)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("kind", ["owner", "page", "question"])
+@pytest.mark.parametrize("key", ["detail", "update", "review"])
+def test_navigation_demo_pages_render_german(client, django_user_model, kind, key):
+    from django.urls import reverse
+    from lxml import html
+    from navigation_demo.models import (
+        PageAnswer,
+        PageDefinition,
+        QuestionAnswer,
+        QuestionDefinition,
+        QuestionnaireAnswer,
+    )
+
+    owner = QuestionnaireAnswer.objects.create(title='Prepared answers & <b title="unsafe">scope</b>')
+    page = PageAnswer.objects.create(
+        questionnaire_answer=owner, page=PageDefinition.objects.create(title="Page <em>one</em>")
+    )
+    question = QuestionAnswer.objects.create(
+        page_answer=page, question=QuestionDefinition.objects.create(page=page.page, label="Unanswered question")
+    )
+    QuestionAnswer.objects.create(
+        page_answer=page,
+        question=QuestionDefinition.objects.create(page=page.page, label="Completed question"),
+        is_answered=True,
+    )
+    actor = django_user_model.objects.create_superuser("navigation-admin-de", password="p")
+    client.force_login(actor)
+    targets = {
+        "owner": ("questionnaire_answer", {"pk": owner.pk}),
+        "page": ("page_answer", {"questionnaire_answer_pk": owner.pk, "pk": page.pk}),
+        "question": (
+            "question_answer",
+            {"questionnaire_answer_pk": owner.pk, "page_answer_pk": page.pk, "pk": question.pk},
+        ),
+    }
+    viewset, kwargs = targets[kind]
+    response = client.get(reverse(f"{viewset}-{key}", kwargs=kwargs), HTTP_ACCEPT_LANGUAGE="de")
+    assert response.status_code == 200
+    assert response.wsgi_request.user == actor
+    assert response.wsgi_request.resolver_match.view_name == f"{viewset}-{key}"
+    document = html.fromstring(response.content)
+    (main,) = document.xpath('//nav[@data-cv-experimental-navigation="top"]')
+    (tree,) = document.xpath('//nav[@data-cv-experimental-navigation="tree"]')
+    (owner_header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+    assert owner.title in owner_header.text_content()
+    assert "Fragebogenantwort" in owner_header.text_content()
+    assert "1 von 2 beantwortet" in owner_header.text_content()
+    assert owner_header.xpath(".//nav//a/text()") == ["Ansehen", "Bearbeiten", "Prüfen"]
+    assert not owner_header.xpath(".//b | .//*[@title='unsafe']")
+    assert "Fragebogennavigation" in document.xpath("//button[@data-navigation-demo-toggle]")[0].text_content()
+    assert main.get("aria-label") == "Hauptnavigation"
+    assert tree.get("aria-label") == f"Navigation für {owner.title}"
+    assert "Aktueller Bereich" in main.text_content()
+    assert tree.text_content().count("1 von 2 beantwortet") == 2
+    assert "Abgeschlossen" in tree.text_content() and "In Bearbeitung" in tree.text_content()
+    assert not tree.xpath(".//b | .//em | .//*[@title='unsafe']")
+    assert owner.title in tree.text_content() and page.page.title in tree.text_content()
+    selected = tree.xpath(".//a[@aria-current]")
+    assert len(selected) == 1
+    is_current_page = key == ("update" if kind == "question" else "detail")
+    assert selected[0].get("aria-current") == ("page" if is_current_page else "true")
+    assert ("Aktueller Eintrag" in selected[0].text_content()) is not is_current_page
+    if kind != "owner":
+        assert "Aktueller Bereich" in tree.text_content()
+    for button, label in zip(tree.xpath(".//button"), [owner.title, page.page.title], strict=True):
+        assert button.get("aria-label") == f"{label} zuklappen"
+        assert json.loads(button.get("data-cv-experimental-toggle")) == {
+            "expand": f"{label} aufklappen",
+            "collapse": f"{label} zuklappen",
+        }
+    paragraphs = " ".join(document.xpath("//main//p//text()"))
+    assert (
+        NAVIGATION_MESSAGES[
+            "Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility."
+        ][0]
+        in paragraphs
+    )
+    assert "Exportierte Navigationseinträge:" in paragraphs
+    assert document.xpath('//form[@action=$url]//input[@name="language"]/@value', url=reverse("set_language")) == [
+        "en",
+        "de",
+    ]
+    (logout,) = document.xpath("//form[@action=$url]", url=reverse("logout"))
+    assert logout.get("method") == "post" and "Abmelden" in logout.text_content()
+    assert logout.xpath('.//input[@name="csrfmiddlewaretoken"]/@value')
+
+
+@pytest.mark.django_db
+def test_navigation_demo_entry_and_recovery_render_german(client, django_user_model):
+    from django.urls import reverse
+    from lxml import html
+    from navigation_demo.models import QuestionnaireAnswer
+
+    client.force_login(django_user_model.objects.create_superuser("navigation-empty-de", password="p"))
+    listing = reverse("questionnaire_answer-list")
+
+    def page(url):
+        response = client.get(url, HTTP_ACCEPT_LANGUAGE="de")
+        assert response.status_code == 200
+        return html.fromstring(response.content)
+
+    empty = page(listing)
+    assert "Keine Fragebogenantworten vorhanden. Zurück zur Startseite der Beispiele." in " ".join(
+        empty.xpath("//main//p//text()")
+    )
+    assert empty.xpath('//main//a[@href=$home][normalize-space(.)="Startseite der Beispiele"]', home=reverse("home"))
+    owner = QuestionnaireAnswer.objects.create(title="Prepared answers stay English")
+    detail = reverse("questionnaire_answer-detail", kwargs={"pk": owner.pk})
+    populated = page(listing)
+    assert populated.xpath(
+        "//main//table/tbody//a[@href=$url][normalize-space(.)=$title]", url=detail, title=owner.title
+    )
+    assert "Titel" in populated.xpath("//main//table/thead")[0].text_content()
+    no_pages = page(detail)
+    assert "Dieser Fragebogen hat noch keine Seiten." in " ".join(no_pages.xpath("//main//p//text()"))
+    (tree,) = no_pages.xpath('//nav[@data-cv-experimental-navigation="tree"]')
+    assert owner.title in tree.text_content() and "0 von 0 beantwortet" in tree.text_content()
+    assert not tree.xpath(".//button")
+
+
+@pytest.mark.django_db
+def test_demo_early_429_navigation_without_resolver_match(monkeypatch):
+    from unittest.mock import Mock
+
+    from django.contrib.auth.models import AnonymousUser
+    from django.test import RequestFactory
+    from django.urls import reverse
+    from django.utils import translation
+    from lxml import html
+    from project.ratelimit import WriteRateLimitMiddleware
+
+    path = reverse("login")
+    request = RequestFactory().post(path, {"username": "limited"})
+    request.user = AnonymousUser()
+    request.resolver_match = None
+    downstream = Mock(side_effect=AssertionError("Limited requests must not reach the downstream handler"))
+    middleware = WriteRateLimitMiddleware(downstream)
+    limited = Mock(return_value=True)
+    monkeypatch.setattr(middleware, "_limited", limited)
+    with translation.override("de"):
+        response = middleware(request)
+    downstream.assert_not_called()
+    limited.assert_called_once_with(request)
+    assert response.status_code == 429
+    assert request.path == path and request.resolver_match is None
+    assert "Zu viele Änderungen" in response.content.decode()
+    (main,) = html.fromstring(response.content).xpath('//nav[@data-cv-experimental-navigation="top"]')
+    assert main.get("aria-label") == "Hauptnavigation"
+    assert main.xpath(".//a"), "The real anonymous main declaration must retain its allowed destinations"
+    assert not main.xpath('.//*[@aria-current] | .//*[contains(concat(" ", @class, " "), " active ")]')
 
 
 @pytest.mark.django_db

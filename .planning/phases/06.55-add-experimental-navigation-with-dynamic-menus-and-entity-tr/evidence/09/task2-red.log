@@ -1,0 +1,27 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ NavigationShellTest.test_navigation_shell_resolves_main_once_and_preserves_controls _
+
+self = <project.tests.NavigationShellTest testMethod=test_navigation_shell_resolves_main_once_and_preserves_controls>
+
+    def test_navigation_shell_resolves_main_once_and_preserves_controls(self):
+        from dataclasses import replace
+        from unittest.mock import Mock
+    
+        from lxml import html
+    
+        from project.navigation import main_navigation
+    
+        provider = Mock(wraps=main_navigation.items)
+        with override_settings(CRUD_VIEWS_NAVS={"main": replace(main_navigation, items=provider)}):
+            response = self.client.get(reverse("home"))
+        self.assertEqual(response.status_code, 200)
+        document = html.fromstring(response.content)
+        mains = document.xpath('//nav[@data-cv-experimental-navigation="top"]')
+>       self.assertEqual(len(mains), 1, "The actual application shell must render named main")
+E       AssertionError: 0 != 1 : The actual application shell must render named main
+
+project/tests.py:837: AssertionError
+=========================== short test summary info ============================
+FAILED project/tests.py::NavigationShellTest::test_navigation_shell_resolves_main_once_and_preserves_controls
+1 failed in 0.98s

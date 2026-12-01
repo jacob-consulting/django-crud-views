@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.849" timestamp="2026-11-30T19:15:17.874149+00:00" hostname="weaver-dev"><testcase classname="navigation_demo.tests" name="test_actions_exact_routes_and_owner_context[detail-owner]" time="0.634"><failure message="AssertionError: Prepared answers must have real registered request views&#10;assert None is not None">client = &lt;django.test.client.Client object at 0x770e539c83b0&gt;, kind = 'owner'
+key = 'detail'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+&gt;       views = page_views()
+                ^^^^^^^^^^^^
+
+navigation_demo/tests.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def page_views():
+        try:
+            views = importlib.import_module("navigation_demo.views")
+        except ModuleNotFoundError as exc:
+            if exc.name != "navigation_demo.views":
+                raise
+            views = None
+&gt;       assert views is not None, "Prepared answers must have real registered request views"
+E       AssertionError: Prepared answers must have real registered request views
+E       assert None is not None
+
+navigation_demo/tests.py:38: AssertionError</failure></testcase></testsuite></testsuites>

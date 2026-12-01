@@ -1,0 +1,61 @@
+{
+  "phase": "06.55",
+  "audited": "2026-11-30T21:28:57.034Z",
+  "workflow": "gsd-validate-phase / verify:post",
+  "product_revision": "56014bc079f02e0bd8663c76dfb8dcb136d6091a",
+  "plans": 15,
+  "tasks": 35,
+  "acceptance_criteria": 12,
+  "coverage_gaps_found": 0,
+  "tests_created": [],
+  "implementation_modified": false,
+  "receipts": {
+    "corroboration": {
+      "command": "python3 - <<'PY'\nimport hashlib, importlib.util, json, re, subprocess, tarfile, zipfile\nfrom pathlib import Path\np=Path('.planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr')\nd=json.loads((p/'evidence/12/final-checks.json').read_text())\nsha=lambda value: hashlib.sha256(value).hexdigest()\nfor label, receipt in d['receipts'].items():\n    assert sha(receipt['output'].encode()) == receipt['sha256'], (label, 'embedded output')\n    assert sha(Path(receipt['log']).read_bytes()) == receipt['sha256'], (label, 'retained console')\nfor label in d['required_passes']:\n    assert d['receipts'][label]['exitCode'] == 0, label\nrev=d['product_revision']\nsubprocess.run(['git', 'merge-base', '--is-ancestor', rev, 'HEAD'], check=True)\nchanged=subprocess.check_output(['git', 'diff', '--name-only', rev, 'HEAD'], text=True).splitlines()\nassert all(path.startswith('.planning/') for path in changed), changed\nsubprocess.run(['git', 'diff', '--exit-code', rev, '--', 'src', 'tests', 'examples', 'docs', 'scripts', 'noxfile.py', 'pyproject.toml', 'package.json', 'package-lock.json', 'mkdocs.yml', 'CHANGELOG.md', 'superpowers'], check=True)\nb=d['browser']\nreport=Path(b['path'])\nassert sha(report.read_bytes()) == b['sha256']\nfor path, digest in b['sourceHashes'].items():\n    assert sha(Path(path).read_bytes()) == digest, path\nfor screenshot in b['screenshots']:\n    assert sha((report.parent/screenshot['path']).read_bytes()) == screenshot['sha256'], screenshot['path']\nspec=importlib.util.spec_from_file_location('navigation_dist', 'scripts/check_navigation_dist.py')\nmodule=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(module)\nartifacts={\n    '/tmp/cv-0655-dist/django_crud_views-0.30.0-py3-none-any.whl': 'dbf426d7f573c54b4531a2f605733d5a27072ed01971ee493b7fb74db1ffcb6e',\n    '/tmp/cv-0655-dist/django_crud_views-0.30.0.tar.gz': 'c16a475881c71581896d799b8b373193e77eddc3c44b25565314a4a59b6309d7',\n}\nfor path, digest in artifacts.items():\n    path=Path(path)\n    assert sha(path.read_bytes()) == digest, path\n    if path.suffix == '.whl':\n        with zipfile.ZipFile(path) as archive:\n            for member in module.REQUIRED_MEMBERS:\n                assert archive.read(member) == (Path('src')/member).read_bytes(), member\n    else:\n        with tarfile.open(path) as archive:\n            members={m.name.split('/', 1)[-1]: m for m in archive.getmembers() if m.isfile()}\n            for member in module.REQUIRED_MEMBERS:\n                assert archive.extractfile(members['src/'+member]).read() == (Path('src')/member).read_bytes(), member\nplans=sorted(p.glob('*-PLAN.md'))\nsummaries=sorted(p.glob('*-SUMMARY.md'))\ntask_ids=[]\nfor plan in plans:\n    task_ids.extend(re.findall(r'<name>(\\d+\\.\\d+):', plan.read_text()))\nassert len(plans) == len(summaries) == 15\nassert len(task_ids) == len(set(task_ids)) == 35, task_ids\nfor summary in summaries:\n    subprocess.run(['git', 'ls-files', '--error-unmatch', str(summary)], check=True, stdout=subprocess.DEVNULL)\nprint(json.dumps({\n    'status': 'passed',\n    'product_revision': rev,\n    'unchanged_product_test_doc_inputs': True,\n    'planning_only_commits_after_product_revision': True,\n    'verified_embedded_and_retained_receipt_hashes': len(d['receipts']),\n    'required_terminal_exit_codes_zero': len(d['required_passes']),\n    'browser_report_hash': b['sha256'],\n    'current_browser_source_hashes': len(b['sourceHashes']),\n    'screenshot_hashes': len(b['screenshots']),\n    'archives': [{'path': path, 'sha256': digest, 'source_identical_members': len(module.REQUIRED_MEMBERS)} for path,digest in artifacts.items()],\n    'plans': len(plans), 'committed_summaries': len(summaries), 'tasks': len(task_ids),\n    'task_ids': task_ids,\n}, indent=2))\nPY",
+      "cwd": "repository root",
+      "started": "2026-11-30T21:28:37.127Z",
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"passed\",\n  \"product_revision\": \"56014bc079f02e0bd8663c76dfb8dcb136d6091a\",\n  \"unchanged_product_test_doc_inputs\": true,\n  \"planning_only_commits_after_product_revision\": true,\n  \"verified_embedded_and_retained_receipt_hashes\": 18,\n  \"required_terminal_exit_codes_zero\": 10,\n  \"browser_report_hash\": \"7b8bbf5d97e56bfe9dfb24d3f12a8d747d68f730ad6ca4beeff17825fac215d9\",\n  \"current_browser_source_hashes\": 68,\n  \"screenshot_hashes\": 16,\n  \"archives\": [\n    {\n      \"path\": \"/tmp/cv-0655-dist/django_crud_views-0.30.0-py3-none-any.whl\",\n      \"sha256\": \"dbf426d7f573c54b4531a2f605733d5a27072ed01971ee493b7fb74db1ffcb6e\",\n      \"source_identical_members\": 15\n    },\n    {\n      \"path\": \"/tmp/cv-0655-dist/django_crud_views-0.30.0.tar.gz\",\n      \"sha256\": \"c16a475881c71581896d799b8b373193e77eddc3c44b25565314a4a59b6309d7\",\n      \"source_identical_members\": 15\n    }\n  ],\n  \"plans\": 15,\n  \"committed_summaries\": 15,\n  \"tasks\": 35,\n  \"task_ids\": [\n    \"01.1\",\n    \"01.2\",\n    \"02.1\",\n    \"02.2\",\n    \"03.1\",\n    \"03.2\",\n    \"03.3\",\n    \"04.1\",\n    \"04.2\",\n    \"04.3\",\n    \"05.1\",\n    \"05.2\",\n    \"06.1\",\n    \"06.2\",\n    \"07.1\",\n    \"07.2\",\n    \"07.3\",\n    \"08.1\",\n    \"08.2\",\n    \"08.3\",\n    \"09.1\",\n    \"09.2\",\n    \"10.1\",\n    \"10.2\",\n    \"11.1\",\n    \"11.2\",\n    \"11.3\",\n    \"12.1\",\n    \"12.2\",\n    \"13.1\",\n    \"13.2\",\n    \"14.1\",\n    \"14.2\",\n    \"15.1\",\n    \"15.2\"\n  ]\n}\n"
+    },
+    "core": {
+      "command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_identity.py tests/test1/test_experimental_navigation_registry.py tests/test1/test_experimental_navigation_access.py tests/test1/test_experimental_navigation_costs.py tests/test1/test_experimental_navigation_docs.py tests/test1/test_experimental_navigation_inventory.py tests/test1/test_experimental_navigation_preservation.py -n 6 -q",
+      "cwd": "repository root",
+      "started": "2026-11-30T21:27:07.000Z",
+      "exit_code": 0,
+      "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 29%]\n........................................................................ [ 59%]\n........................................................................ [ 88%]\n...........................                                              [100%]\n243 passed in 4.25s\n"
+    },
+    "examples": {
+      "command": "PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py test_i18n.py project/test_navigation_logging.py project/test_developer.py test_doc_links.py -n 6 -q",
+      "cwd": "examples/bootstrap5",
+      "started": "2026-11-30T21:27:25.447Z",
+      "exit_code": 0,
+      "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 27%]\n.........u.............................................................. [ 55%]\n........................................................................ [ 82%]\n....u..............u.uuuuuu................uuu....uuuu..uuuuuu..uuuuuuuu [ 99%]\nu.uu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.                      [100%]\n261 passed, 78 subtests passed in 27.35s\n"
+    },
+    "browser_harness": {
+      "command": "node --test tests/browser/experimental-navigation.test.cjs",
+      "cwd": "repository root",
+      "started": "2026-11-30T21:27:13.204Z",
+      "exit_code": 0,
+      "output": "✔ rejects a passing report with no executed smoke case (1.452668ms)\n✔ all selection requires responsive and failure scenarios for every UI consideration (1.452918ms)\n✔ rejects invalid selection and missing option values (0.314012ms)\n✔ startup failure and timeout stop only the owned child and remove its directory (211.061817ms)\n✔ missing runtime and missing assets produce nonpassing evidence without spawning a server (118.951297ms)\n✔ evidence rejects missing or contradictory smoke, source, asset, screenshot and cleanup receipts (78.589356ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1774.045701\n"
+    },
+    "browser_report": {
+      "command": "node -e 'const fs=require(\"node:fs\"); const runner=require(\"./tests/browser/experimental-navigation.cjs\"); const file=\"/tmp/cv-0655-browser-final/report.json\"; const report=JSON.parse(fs.readFileSync(file)); runner.validateEvidence(report, \"all\", file); console.log(\"PASS: retained real-browser evidence validates all 25 cases and 25 UI mappings against current source and screenshot hashes\")'",
+      "cwd": "repository root",
+      "started": "2026-11-30T21:28:09.766Z",
+      "exit_code": 0,
+      "output": "PASS: retained real-browser evidence validates all 25 cases and 25 UI mappings against current source and screenshot hashes\n"
+    },
+    "archives": {
+      "command": ".nox/tests-3-12-django-6-0/bin/python scripts/check_dist.py /tmp/cv-0655-dist && .nox/tests-3-12-django-6-0/bin/python scripts/check_navigation_dist.py /tmp/cv-0655-dist",
+      "cwd": "repository root",
+      "started": "2026-11-30T21:28:09.838Z",
+      "exit_code": 0,
+      "output": "ok   django_crud_views-0.30.0.tar.gz\nok   django_crud_views-0.30.0-py3-none-any.whl\nok   django_crud_views-0.30.0.tar.gz: all 15 experimental navigation members\nok   django_crud_views-0.30.0-py3-none-any.whl: all 15 experimental navigation members\n"
+    }
+  },
+  "limits": [
+    "Prior terminal full-suite results are corroborated retained execution evidence, not fresh audit reruns.",
+    "Fresh Python selections use six workers; browser harness has six tests. No full core/examples/browser matrix was repeated.",
+    "Maintainer visual/screen-reader acceptance, other browsers/themes, all CI Python versions, and a full installed-wheel matrix remain unclaimed."
+  ]
+}

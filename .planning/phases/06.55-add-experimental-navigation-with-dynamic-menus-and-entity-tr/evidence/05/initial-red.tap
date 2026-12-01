@@ -1,0 +1,27 @@
+TAP version 13
+1..1
+not ok 1 - tests/js/experimental-navigation.test.js # time=18.71ms {
+    1..1
+    not ok 1 - experimental tree navigation # time=17.67ms {
+        1..11
+        not ok 1 - initializes root and current path synchronously without adapter calls # time=16.95ms
+            ---
+            error:
+                name: "AssertionError"
+                message: "expected true to be false // Object.is equality"
+            at: "/home/alex/projects/alex/django-crud-views/tests/js/experimental-navigation.test.js:90:46"
+            actual: "true"
+            expected: "false"
+            ...
+        ok 2 - accepts open and close and preserves state during a refused transition # SKIP
+        ok 3 - reinitializes without resetting choices or adding duplicate listeners # SKIP
+        ok 4 - waits for DOMContentLoaded when loaded before markup # SKIP
+        ok 5 - keeps readable markup without adapter # SKIP
+        ok 6 - keeps readable markup without toggle # SKIP
+        ok 7 - keeps readable markup without library # SKIP
+        ok 8 - keeps readable markup without Collapse # SKIP
+        ok 9 - uses the configured namespace independently of the HTML data prefix # SKIP
+        ok 10 - does not enhance top navigation or controls outside experimental trees # SKIP
+        ok 11 - never invokes network APIs during initialization or disclosure # SKIP
+    }
+}

@@ -1,0 +1,352 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFFFFFF                                                              [100%]
+=================================== FAILURES ===================================
+__________ test_actions_exact_routes_and_owner_context[review-owner] ___________
+[gw3] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x7180d5756870>, kind = 'owner'
+key = 'review'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+>       (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        ^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 1, got 0)
+
+navigation_demo/tests.py:104: ValueError
+_________ test_actions_exact_routes_and_owner_context[detail-question] _________
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x7148c14fbef0>, kind = 'question'
+key = 'detail'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+>       (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        ^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 1, got 0)
+
+navigation_demo/tests.py:104: ValueError
+___________ test_actions_exact_routes_and_owner_context[update-page] ___________
+[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x79180d957440>, kind = 'page'
+key = 'update'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+>       (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        ^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 1, got 0)
+
+navigation_demo/tests.py:104: ValueError
+__________ test_actions_exact_routes_and_owner_context[detail-owner] ___________
+[gw0] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x78e3e5ee1d60>, kind = 'owner'
+key = 'detail'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+>       (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        ^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 1, got 0)
+
+navigation_demo/tests.py:104: ValueError
+___________ test_actions_exact_routes_and_owner_context[review-page] ___________
+[gw3] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x7180d4b5e030>, kind = 'page'
+key = 'review'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+>       (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        ^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 1, got 0)
+
+navigation_demo/tests.py:104: ValueError
+__________ test_actions_exact_routes_and_owner_context[update-owner] ___________
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x7148c09478c0>, kind = 'owner'
+key = 'update'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+>       (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        ^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 1, got 0)
+
+navigation_demo/tests.py:104: ValueError
+_________ test_actions_exact_routes_and_owner_context[update-question] _________
+[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x79180df913a0>, kind = 'question'
+key = 'update'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+>       (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        ^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 1, got 0)
+
+navigation_demo/tests.py:104: ValueError
+___________ test_actions_exact_routes_and_owner_context[detail-page] ___________
+[gw0] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x78e3e65fd970>, kind = 'page'
+key = 'detail'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+>       (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        ^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 1, got 0)
+
+navigation_demo/tests.py:104: ValueError
+_________ test_actions_exact_routes_and_owner_context[review-question] _________
+[gw3] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x7180d4b87320>, kind = 'question'
+key = 'review'
+
+    @pytest.mark.parametrize("kind", ["owner", "page", "question"])
+    @pytest.mark.parametrize("key", ["detail", "update", "review"])
+    def test_actions_exact_routes_and_owner_context(client, kind, key):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        viewset, obj, kwargs = page_target(views, data, kind)
+        urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+        assert len(set(urls.values())) == 3
+        assert urls["review"].endswith("/review/")
+        match = resolve(urls[key])
+        assert match.func.view_class is viewset.get_view_class(key)
+        assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+        response = client.get(urls[key])
+        assert response.status_code == 200
+        view = assert_owner_context(response, data)
+        assert type(view) is viewset.get_view_class(key)
+        assert view.cv_key == key
+        assert response.context["object"] == obj
+        document = html.fromstring(response.content)
+>       (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        ^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 1, got 0)
+
+navigation_demo/tests.py:104: ValueError
+___________ test_render_tree_placement_controls_and_bare_update_link ___________
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x7148c09202f0>
+
+    def test_render_tree_placement_controls_and_bare_update_link(client):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+        assert response.status_code == 200
+        tree = tree_element(response)
+        document = html.fromstring(response.content)
+        assert tree.attrib["aria-label"] == f"Navigation for {data.root.title}"
+        assert len(tree.xpath(".//li[@data-cv-experimental-node]")) == 8
+        assert len(tree.xpath('.//button[@hidden][@aria-expanded="true"]')) == 3
+        assert not tree.xpath(".//ul[@hidden]")
+        assert len(document.xpath("//h1")) == 1
+        ordered = list(document.iter())
+        scoped = document.xpath('//nav[@data-cv-experimental-navigation="tree"]')[0]
+        breadcrumb = document.xpath('//nav[@aria-label="breadcrumb"]')[0]
+        shell = document.xpath('//main/div[@class="navigation-demo"]')[0]
+>       header = shell.xpath('./header[@class="navigation-demo-owner"]')[0]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+navigation_demo/tests.py:263: IndexError
+___________ test_shared_owner_header_omits_denied_edit_on_descendant ___________
+[gw2] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x79180cdfd790>
+
+    def test_shared_owner_header_omits_denied_edit_on_descendant(client):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models, actions=("view",)))
+        _, _, kwargs = page_target(views, data, "question")
+        response = client.get(reverse("question_answer-detail", kwargs=kwargs))
+        assert response.status_code == 200
+>       (header,) = html.fromstring(response.content).xpath('//header[@class="navigation-demo-owner"]')
+        ^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 1, got 0)
+
+navigation_demo/tests.py:300: ValueError
+=========================== short test summary info ============================
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[review-owner]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[detail-question]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[update-page]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[detail-owner]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[review-page]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[update-owner]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[update-question]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[detail-page]
+FAILED navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[review-question]
+FAILED navigation_demo/tests.py::test_render_tree_placement_controls_and_bare_update_link
+FAILED navigation_demo/tests.py::test_shared_owner_header_omits_denied_edit_on_descendant
+11 failed in 2.55s

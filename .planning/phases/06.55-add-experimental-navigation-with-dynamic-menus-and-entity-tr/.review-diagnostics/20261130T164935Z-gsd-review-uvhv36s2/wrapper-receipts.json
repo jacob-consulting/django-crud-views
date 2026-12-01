@@ -1,0 +1,23 @@
+[
+  {
+    "identity": "fable-review",
+    "wrapper_exit": 0,
+    "ended_at": "2026-11-30T16:27:17.250824+00:00",
+    "output_written_at": "2026-11-30T16:27:17.236621+00:00",
+    "duration_to_output_seconds": 494.642
+  },
+  {
+    "identity": "gemini-review",
+    "wrapper_exit": 0,
+    "ended_at": "2026-11-30T16:49:03.584361+00:00",
+    "output_written_at": "2026-11-30T16:49:03.569335+00:00",
+    "duration_to_output_seconds": 1800.974
+  },
+  {
+    "identity": "grok-review",
+    "wrapper_exit": 0,
+    "ended_at": "2026-11-30T16:27:34.397758+00:00",
+    "output_written_at": "2026-11-30T16:27:34.384306+00:00",
+    "duration_to_output_seconds": 511.789
+  }
+]

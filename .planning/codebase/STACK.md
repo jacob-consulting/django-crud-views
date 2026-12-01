@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: df9816987f645e30ac3448563fa03105c10e046c
-last_mapped_at: 2026-11-29
+last_mapped_commit: 8dfba08128014a8a22dd371c4682e612c79c54b9
+last_mapped_at: 2026-12-01
 ---
 # Technology Stack
 
-**Analysis Date:** 2026-11-29
+**Analysis Date:** 2026-12-01
 
 ## Languages
 
@@ -31,10 +31,12 @@ last_mapped_at: 2026-11-29
 - Django >=4.2 - web framework, ORM, authentication, generic class-based views, templates, management commands, and system checks (`pyproject.toml`, `src/crud_views/`).
 - Pydantic >=2.2.1 - configuration, ViewSet models, and typed report/state models (`src/crud_views/lib/settings.py`, `src/crud_views/lib/viewset/`).
 - django-crispy-forms >=2.0 with crispy-bootstrap5 >=2023.10 - form layout and Bootstrap 5 rendering (`src/crud_views/lib/crispy/`).
+- Experimental navigation uses settings-safe Python dataclasses and existing Django routing, access checks, templates, and static assets; it introduces no additional runtime dependency (`src/crud_views/experimental/navigation/__init__.py`, `src/crud_views/experimental/navigation/_resolver.py`).
 
 **Testing:**
 - pytest with pytest-django, pytest-cov, pytest-mock, pytest-random-order, and pytest-xdist (`pyproject.toml`, `noxfile.py`).
 - Vitest ^5.1.0 with jsdom ^31.0.0 and jQuery ~3.7.1 for JavaScript tests (`package.json`, `vitest.config.js`, `vitest.integration.config.js`).
+- Browser navigation coverage has its own harness under `tests/browser/experimental-navigation.cjs`; npm scripts run the separate Vitest unit/integration suites (`package.json`).
 
 **Build/Dev:**
 - Hatchling - wheel/sdist build backend and explicit package allowlist (`pyproject.toml`).
@@ -70,16 +72,24 @@ last_mapped_at: 2026-11-29
 - Configure Django settings before importing package configuration; `CRUD_VIEWS_EXTENDS` selects the host base template and crispy template-pack settings select Bootstrap 5 (`src/crud_views/lib/settings.py`, `tests/test1/conftest.py`).
 - Demo environment variables include `DJANGO_SETTINGS_MODULE`, `SECRET_KEY`, `RENDER_EXTERNAL_HOSTNAME`, `PYTHON_VERSION`, and `PORT` (`render.yaml`, `examples/bootstrap5/project/settings_demo.py`).
 - `dev/.env` and `dev/.env.example` exist for the opt-in local Cloudflare tunnel task; contents are excluded (`taskfile.yaml`).
+- Import and construct experimental `Navigation`/`NavNode` declarations before Django setup if needed; operational work is deferred to resolution (`src/crud_views/experimental/navigation/__init__.py`).
+- Configure optional named navigation with `CRUD_VIEWS_NAVS`, explicit registration, and/or `CrudViewNavigationMixin`. The raw mapping is read at lookup/check time, outside the startup settings singleton (`src/crud_views/experimental/navigation/_integration.py`, `src/crud_views/lib/settings.py`).
+- `CRUD_VIEWS_NAVIGATION_DIAGNOSTICS` is also read at invocation; absent/None selects logging under DEBUG and off otherwise; explicit modes are off/log/comment/both (`src/crud_views/experimental/navigation/_diagnostics.py`).
 
 **Build:**
 - `pyproject.toml` defines dependencies, Hatchling package/sdist allowlists, Ruff, pytest, coverage, and bump-my-version.
 - `noxfile.py` defines supported Python/Django sessions and installed-distribution checks.
 - `taskfile.yaml`, `mkdocs.yml`, `vitest.config.js`, and `vitest.integration.config.js` define developer/build entry points.
+- The nox package session checks both general distribution boundaries and experimental navigation delivery (`noxfile.py`, `scripts/check_dist.py`, `scripts/check_navigation_dist.py`).
+- JavaScript is delivered as static files; the private `package.json` supplies tests rather than a frontend compilation pipeline. Navigation assets live in `src/crud_views/static/crud_views/experimental/navigation/`.
+- Navigation reference enrollment uses `docs/.pages` and `docs/reference/.pages`; configuration and examples are documented in `docs/reference/experimental_navigation.md`.
 
 ## Platform Requirements
 
 **Development:**
 - Python 3.12+ and `uv`; Node.js 20+ and npm for JavaScript tests; Task is used for documented workflows (`CLAUDE.md`, `taskfile.yaml`).
+- Tests configure two in-memory SQLite database aliases; no database server is required for the supplied test project (`tests/test1/conftest.py`).
+- The example app uses local SQLite at `examples/bootstrap5/db.sqlite3`; migrate before running its `seed` management command (`examples/bootstrap5/project/settings.py`, `examples/bootstrap5/project/management/commands/seed.py`, `render.yaml`).
 
 **Production:**
 - The package ships five Django apps in one distribution; the host supplies Django settings, database, templates, and static storage (`pyproject.toml`, `src/crud_views/lib/settings.py`).
@@ -87,4 +97,4 @@ last_mapped_at: 2026-11-29
 
 ---
 
-*Stack analysis: 2026-11-29*
+*Stack analysis: 2026-12-01*

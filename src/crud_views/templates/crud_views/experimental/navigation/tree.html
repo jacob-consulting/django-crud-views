@@ -1,0 +1,5 @@
+{% load crud_views %}{% autoescape on %}{% if nodes %}<nav id="{{ render_id }}" aria-label="{{ navigation.label|force_escape }}" class="{% cv_button_class 'experimental-navigation-tree' 'wrapper' %}" data-cv-experimental-navigation="tree">
+  <ul class="{% cv_button_class 'experimental-navigation-tree' 'list' %}">
+    {% for node in nodes %}{% include "crud_views/experimental/navigation/children.html" with depth=node.depth panel_id=node.panel_id initial_open=node.initial_open %}{% endfor %}
+  </ul>
+</nav>{% endif %}{% endautoescape %}

@@ -8,6 +8,7 @@ import { vi } from "vitest";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const JS_DIRS = new Map([
     ["crud_views", path.resolve(ROOT, "src/crud_views/static/crud_views/js")],
+    ["experimental_navigation", path.resolve(ROOT, "src/crud_views/static/crud_views/experimental/navigation")],
     ["crud_views_object_detail", path.resolve(ROOT, "src/crud_views_object_detail/static/crud_views_object_detail/js")],
 ]);
 

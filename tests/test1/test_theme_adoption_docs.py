@@ -11,6 +11,7 @@ from django.template import Context, Template
 from django.test import RequestFactory, override_settings
 from lxml import html
 
+from crud_views.apps import CrudViewsConfig
 from crud_views.lib import button_classes as bc
 from crud_views.lib.crispy import Column2, Column4, Column6, Column12
 from crud_views.lib.view.label_mode import default_label_mode, register_label_mode_defaults
@@ -27,6 +28,56 @@ THEME = ROOT / "docs/reference/theme.md"
 MIGRATION = ROOT / "docs/migrating-1.0.md"
 WORKFLOW = ROOT / "docs/reference/workflow_view.md"
 BUTTONS = ROOT / "docs/reference/buttons.md"
+
+
+def test_experimental_class_reference_is_explicit_and_complete():
+    text = BUTTONS.read_text()
+    heading = "### Experimental navigation defaults\n"
+    assert heading in text
+    section = text.split(heading, 1)[1].split("\n### ", 1)[0]
+    documented = dict(re.findall(r"^\| `(experimental-navigation-[^`]+)` \| `([^`]+)` \|$", section, re.M))
+    assert documented == CrudViewsConfig.crud_views_button_class_defaults
+    assert len(documented) == 18
+    for phrase in (
+        "160 effective default keys without workflow",
+        "178 effective default keys with workflow",
+        "feature use remains opt-in",
+        "installed by `CrudViewsConfig`",
+        "experimental_navigation.md",
+        "minor releases",
+        "patch releases preserve compatibility",
+        "promotion requires a separate maintainer decision",
+    ):
+        assert phrase in section
+
+
+def test_experimental_settings_reference_uses_live_lookup_and_explicit_classification():
+    text = (ROOT / "docs/reference/settings.md").read_text()
+    heading = "## Experimental navigation settings\n"
+    assert heading in text
+    section = text.split(heading, 1)[1].split("\n## ", 1)[0]
+    basic = text.split("## Basic settings\n", 1)[1].split("\n## ", 1)[0]
+    for name in ("CRUD_VIEWS_NAVS", "CRUD_VIEWS_NAVIGATION_DIAGNOSTICS"):
+        assert name not in basic
+        setting = section.split(f"### {name} (experimental)\n", 1)[1].split("\n### ", 1)[0]
+        assert "**Experimental.**" in setting
+        assert "call-time" in setting
+        assert "experimental_navigation.md" in setting
+    for phrase in (
+        "raw Django settings",
+        "not captured at startup",
+        "whole-name replacement",
+        "`Navigation`",
+        "dotted import path",
+        '`"off"`',
+        '`"log"`',
+        '`"comment"`',
+        '`"both"`',
+        "absent or `None`",
+        "`DEBUG=True`",
+        "`DEBUG=False`",
+    ):
+        assert phrase in section
 
 
 @pytest.fixture(autouse=True)
@@ -333,8 +384,11 @@ def test_workflow_presentation_docs():
     assert bulk_defaults == {key: value for key, value in bc.DEFAULT_BUTTON_CLASSES.items() if key.startswith("bulk:")}
     assert len(bulk_defaults) == 11
     assert len(bc.DEFAULT_BUTTON_CLASSES) == 142
-    assert len(bc._get_default_button_classes()) == 160
-    assert "160 effective default keys" in section
+    assert len(CrudViewsWorkflowConfig.crud_views_button_class_defaults) == 18
+    assert len(bc._get_default_button_classes()) == 178
+    assert "stable core + workflow subset of 160 keys" in section
+    assert "160 effective default keys without workflow" in section
+    assert "178 effective default keys with workflow" in section
     precedence = text.split("### Precedence\n", 1)[1].split("\n## ", 1)[0]
     assert "core defaults + installed-app defaults + theme registrations + CRUD_VIEWS_BUTTON_CLASSES" in precedence
     assert "collisions with core or another app's defaults are rejected" in precedence
@@ -381,6 +435,21 @@ class ThemeConfig(AppConfig):
 theme.ThemeConfig = ThemeConfig
 django.setup()
 from crud_views.lib import button_classes as bc
+from crud_views.apps import CrudViewsConfig
+from crud_views_workflow.apps import CrudViewsWorkflowConfig
+assert len(bc.DEFAULT_BUTTON_CLASSES) == 142
+assert len(CrudViewsWorkflowConfig.crud_views_button_class_defaults) == 18
+assert len(CrudViewsConfig.crud_views_button_class_defaults) == 18
+assert len(bc._get_default_button_classes()) == (178 if INSTALLED else 160)
+assert bc.get_button_class("experimental-navigation-tree", "toggle") == "btn btn-outline-secondary"
+bc.register_button_classes({"experimental-navigation-tree:toggle": "theme-toggle"})
+assert bc.get_button_class("experimental-navigation-tree", "toggle") == "theme-toggle"
+for value in ("project-toggle", "", None):
+    with override_settings(CRUD_VIEWS_BUTTON_CLASSES={"experimental-navigation-tree:toggle": value}):
+        assert bc.get_button_class("experimental-navigation-tree", "toggle") == (value or "")
+assert bc.get_button_class("experimental-navigation-tree", "toggle") == "theme-toggle"
+assert bc.get_button_class("experimental-navigation-top", "link") == "nav-link"
+assert bc.get_button_class("experimental-navigation-top", "dropdown-link") == "dropdown-item"
 assert bc.get_button_class("form", "actions") == "d-flex flex-wrap gap-2"
 assert not bc.button_class_check_messages()
 registered = {key for key in bc._THEME_BUTTON_CLASSES if key.startswith("workflow:")}

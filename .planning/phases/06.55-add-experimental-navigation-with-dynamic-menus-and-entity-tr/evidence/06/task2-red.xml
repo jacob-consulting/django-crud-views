@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.530" timestamp="2026-11-30T18:52:05.205679+00:00" hostname="weaver-dev"><testcase classname="tests.test1.test_experimental_navigation_costs" name="test_render_diagnostics_count_custom_template_separately" time="0.327"><failure message="assert 0 == 1&#10; +  where 0 = len([])">settings = &lt;pytest_django.fixtures.Settings object at 0x75ddd8f0b1d0&gt;
+
+    @pytest.mark.django_db
+    def test_render_diagnostics_count_custom_template_separately(settings):
+        settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = "comment"
+        result = declaration().resolve(context(), name="custom")
+        with templates({"query.html": "&lt;p&gt;{{ fetch }}&lt;/p&gt;"}):
+            markup = result.render(template="query.html", context={"fetch": lambda: query(value="Custom output")})
+&gt;       summary = comment_record(markup)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test1/test_experimental_navigation_costs.py:247: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+markup = '&lt;p&gt;Custom output&lt;/p&gt;'
+
+    def comment_record(markup):
+        comments = html.fragment_fromstring(markup, create_parent="div").xpath(".//comment()")
+&gt;       assert len(comments) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/test1/test_experimental_navigation_costs.py:236: AssertionError</failure></testcase></testsuite></testsuites>

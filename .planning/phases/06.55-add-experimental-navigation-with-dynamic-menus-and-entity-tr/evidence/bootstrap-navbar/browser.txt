@@ -1,0 +1,1 @@
+{"status":"passed","cases":25,"durationSeconds":29.067,"output":"/tmp/cv-0655-bootstrap-nav/report.json"}

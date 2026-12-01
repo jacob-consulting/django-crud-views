@@ -5,6 +5,39 @@ the route from **0.29.x** to 1.0.0. The [CHANGELOG](https://github.com/jacob-con
 stays the complete record, ordered by release and issue; this page orders the same changes by what you have to
 touch.
 
+## Experimental navigation adoption
+
+Issue #423 ships **opt-in experimental navigation in 1.0.0**. Existing projects need no navigation migration;
+the stable `NavBar`, `check_link_access` and destination request gates keep their contracts. The example project
+deliberately adopts named `main` from its feature catalogue and a separate QuestionnaireAnswer → PageAnswer →
+QuestionAnswer tree. Its navbar shell, language/authentication controls and existing formsets demo remain.
+
+To adopt the [experimental API](reference/experimental_navigation.md):
+
+1. Define static nodes or a synchronous finite provider. Own tenant/role selection, ordering and aggregates;
+   supply exact registered GET targets, objects and nearest-first ancestors. A visible link does not guarantee
+   queryset membership or request success.
+2. Register a name or attach a direct declaration using `CrudViewNavigationMixin.cv_navigations`. Use string
+   ViewSet names and import-safe callables in settings; defer model imports and operations until Django setup
+   (and CRUD resolution until URL registration). `CRUD_VIEWS_NAVS` replaces whole names at call time.
+3. Explicitly resolve each wanted navigation once; reuse its result for rendering and `to_data()`/`json_script`.
+   Attachments alone do no provider work and repeated resolution is fresh.
+4. Choose the top/tree template and content override; review the finite experimental
+   [class/context contract](reference/theme.md#experimental-navigation-overrides). Include the experimental
+   [CSS/JavaScript assets](reference/javascript.md#experimental-navigation) only where wanted. The stock tree
+   needs both the existing collapse adapter and a Bootstrap-compatible Collapse in the configured namespace;
+   other libraries use the tree-template/script override route, with readable fallback.
+5. Configure `CRUD_VIEWS_NAVIGATION_DIAGNOSTICS` and application logging if needed. Measure provider, permission,
+   hook and rendering costs separately; no constant total-query guarantee is made.
+
+The experimental compatibility exception covers **Python declarations/results/mixin, settings, template tags,
+templates, contexts, class slots, static CSS/JavaScript assets, JavaScript API/DOM markers and system-check IDs**.
+The Python namespace alone does not classify settings or theme surfaces. Review the explicit
+[stability inventory](development/stability.md) and [experimental surface table](reference/experimental_navigation.md#experimental-compatibility)
+when maintaining overrides. Experimental breaking API changes may occur in minor releases, with changelog and
+migration guidance. Patch releases preserve compatibility. Promotion to stable requires a separate explicit
+maintainer decision; shipping in 1.0.0 or adding a recognized class key is not automatic graduation.
+
 ## Link access hooks
 
 Issue #407 narrows the object passed to the two public hooks before 1.0 freezes their contracts. Issue #412

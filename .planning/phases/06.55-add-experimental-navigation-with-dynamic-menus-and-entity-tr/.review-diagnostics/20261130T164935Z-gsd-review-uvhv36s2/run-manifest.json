@@ -1,0 +1,41 @@
+{
+  "phase": "06.55",
+  "cycle": 8,
+  "head": "548f7e60c9fa973a31881dda1c89b5d5a3d4740f",
+  "prompt_bytes": 398863,
+  "prompt_estimated_tokens": 99539,
+  "prompt_sha256": "c1a6eee6170fa9d87f6033c032ddbc1b70ce5c8d883aa4f12865163454708a6d",
+  "source_hashes": {
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-01-PLAN.md": "342b7eaa28264e2a9672e6967f1942b718bf40fcc8ee2a5ea8035ddd890af0b9",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-02-PLAN.md": "6c90a65cf10c27d4dfe7385dd7666b6230568492969c7528ee0b6ad57cede467",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-03-PLAN.md": "0a9bcd1dc16fc4106e76c30c9d873756165a3ef78eec5b800d0d9faea28b8e56",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-04-PLAN.md": "57f38a7e8067d3bad7bc4b71e95ed7314b6e519f5debcada7b988302e43f7322",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-05-PLAN.md": "bf3bc4bd932b273d68625578972b325ace5626b93f079514c5a84164074132c2",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-06-PLAN.md": "99c128710c037ecb4371def90a91692f04d891537d18b532bb485d713d09cffe",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-07-PLAN.md": "4e46c2785bc16f4bca454a5850769c33f82fac7639f42cfff6c98b9bd617ec72",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-08-PLAN.md": "0be15e4e2e3ce0a4d6ffc604a5ad9916f88dd30ea2633fdcedd149fa196e4bbc",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-09-PLAN.md": "671d12210b9a977b187782e31d9bdfb6bd1c85bc0d85523680c25f8cf86690ce",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-10-PLAN.md": "4c656dde10d4856afb7fd20da3ecf06770b1e6650707afd0053d30b60e41a7ab",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-11-PLAN.md": "fa92bf89ae8487a2a990cbf5c8bdeb3a2a47050fa2044df374a36bbc1b73793b",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-12-PLAN.md": "eaf2c8f1e9b18584e918f3d5a3c5b998a805eddc8eba73e2ae7c5d307eb5b767",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-13-PLAN.md": "47903b1f1abb29173bb5aa4ea2e339bddc7d830980cb07ab58a410f29e67b9d1",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-14-PLAN.md": "baa710d6bdda46aed8d9addb2a8cbe89bbe27e9313e8f91f2ab971469bcc141e",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-15-PLAN.md": "0e8bf98416f68f2bc770772678ecab21ad9a35de64144407dc27fea4a2aa2d62",
+    ".planning/PROJECT.md": "f056324a1c25d4b7e347e93273b1b4366eaf9483e4eed54a476b49da0a7d48a4",
+    ".planning/ROADMAP.md": "9c92f4a924221dba0adac7a288676b28dc54954f53a8ba580e3795be1073e69e",
+    ".planning/REQUIREMENTS.md": "4a0c18999e6a03c0450569ca2839fe6821e175e0215aa5509a13442ff1c183b4",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-CONTEXT.md": "2329a169265eb5d7fc04a711bbe742e00d2054c065591fd72ea4d01a758ba9e8",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-RESEARCH.md": "88bb17dd01d2f5e7d0b0ab33d3acdd47f75465357b9f5eeb1bf996654dbd0c4f",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-ISSUE-423.md": "78afcd69fc4d04753480a8a5c32423a57d602513288897972f010f4f63a69abe",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-UI-SPEC.md": "47eed86e0b4a6904520815505fad5deabb4c8ae83b56a6bbe4e1ed940f61fb6c",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-PATTERNS.md": "1e12a201fa1fbc8a96ac3a9d7068f9db89179ba757997bbaa940648aebe9dfe6",
+    ".planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/06.55-SOURCE-AUDIT.md": "4365bbbf8e2fc48b4efda3384ab4c48a6e0fc2cacfe71fd4250e1539844e8e97",
+    "CLAUDE.md": "59d2319a8e8aa20e878d6e6e6300976cc2dbb2a3cb24054b36483671810a4a70"
+  },
+  "selected": [
+    "fable-review",
+    "gemini-review",
+    "grok-review"
+  ],
+  "started_at": "2026-11-30T16:18:54.045500+00:00"
+}

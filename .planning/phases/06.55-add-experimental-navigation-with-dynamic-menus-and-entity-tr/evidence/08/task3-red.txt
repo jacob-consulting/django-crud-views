@@ -1,0 +1,51 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_export_reuse_same_result_on_real_page[False] _______________
+
+client = <django.test.client.Client object at 0x7b5da5296d80>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b5da5296e70>
+readonly = False
+
+    @pytest.mark.parametrize("readonly", [False, True])
+    def test_export_reuse_same_result_on_real_page(client, monkeypatch, readonly):
+        views = page_views()
+        models, navigation = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models, actions=("view",) if readonly else ("view", "change")))
+        provider = Mock(wraps=navigation.build_questionnaire_tree)
+        hook = Mock(wraps=navigation.question_metadata)
+        monkeypatch.setattr(navigation, "question_metadata", hook)
+        monkeypatch.setattr(views.QuestionnaireNavigationMixin, "cv_navigations", {
+            "questionnaire": replace(navigation.questionnaire_navigation, items=provider)
+        })
+        saved = []
+        original = views.QuestionnaireNavigationMixin.cv_resolve_navigation
+    
+        def remember(view, name):
+            result = original(view, name)
+            saved.append(result)
+            return result
+    
+        monkeypatch.setattr(views.QuestionnaireNavigationMixin, "cv_resolve_navigation", remember)
+        response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+        assert response.status_code == 200
+>       document, _, payload = exported_page(response)
+                               ^^^^^^^^^^^^^^^^^^^^^^^
+
+navigation_demo/tests.py:428: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = <TemplateResponse status_code=200, "text/html; charset=utf-8">
+
+    def exported_page(response):
+        document = html.fromstring(response.content)
+        payloads = document.xpath('//script[@id="navigation-demo-questionnaire-data"][@type="application/json"]')
+>       assert len(payloads) == 1, "The actual page must embed its saved tree with json_script"
+E       AssertionError: The actual page must embed its saved tree with json_script
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+navigation_demo/tests.py:401: AssertionError
+=========================== short test summary info ============================
+FAILED navigation_demo/tests.py::test_export_reuse_same_result_on_real_page[False]
+1 failed in 1.07s

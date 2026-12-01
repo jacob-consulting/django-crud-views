@@ -1,0 +1,88 @@
+/* Opt-in tree styles. Top navigation uses the host Bootstrap navbar unchanged. */
+[data-cv-experimental-navigation="tree"] {
+    min-width: 0;
+    max-inline-size: 100%;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+[data-cv-experimental-navigation="tree"] :is(ul, li, a, button, span, small) {
+    min-width: 0;
+}
+
+[data-cv-experimental-navigation="tree"] :is(a, button, .dropdown-header, .badge) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+[data-cv-experimental-navigation="tree"] :is(small, .small) {
+    font-size: .875rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+[data-cv-experimental-navigation="tree"] i[aria-hidden="true"] {
+    margin-inline-end: .25rem;
+}
+
+[data-cv-experimental-navigation="tree"] :is(a, button):focus-visible {
+    outline: 2px solid var(--bs-emphasis-color, currentColor);
+    outline-offset: 2px;
+}
+
+[data-cv-experimental-navigation="tree"] ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+[data-cv-experimental-navigation="tree"] li {
+    display: grid;
+    /* Leaves and readable fallback rows retain the same disclosure gutter. */
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: .5rem;
+    align-items: start;
+}
+
+[data-cv-experimental-navigation="tree"] li > :is(a, span) {
+    grid-column: 2;
+    grid-row: 1;
+    min-block-size: 2.5rem;
+    padding: .5rem 1rem;
+}
+
+[data-cv-experimental-navigation="tree"] li > span {
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+[data-cv-experimental-navigation="tree"] [data-cv-experimental-toggle] {
+    grid-column: 1;
+    grid-row: 1;
+    min-inline-size: 2.5rem;
+    min-block-size: 2.5rem;
+    padding: .5rem;
+}
+
+[data-cv-experimental-navigation="tree"] [data-cv-experimental-toggle] > span {
+    display: inline-block;
+}
+
+[data-cv-experimental-navigation="tree"] [data-cv-experimental-toggle][aria-expanded="true"] > span {
+    transform: rotate(90deg);
+}
+
+[data-cv-experimental-navigation="tree"] [data-cv-experimental-panel] {
+    grid-column: 1 / -1;
+    margin-inline-start: 1rem;
+}
+
+/* Three nested 16px indents at most; deeper lists keep their semantic nesting. */
+@media (max-width: 575.98px) {
+    [data-cv-experimental-navigation="tree"] ul ul ul ul ul[data-cv-experimental-panel] {
+        margin-inline-start: 0;
+    }
+}

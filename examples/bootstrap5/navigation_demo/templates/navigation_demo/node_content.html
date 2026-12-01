@@ -1,0 +1,3 @@
+{% load i18n %}{% autoescape on %}<span class="navigation-demo-caption{% if node.active_ancestor and not node.active and not node.current_page %} text-decoration-underline{% endif %}">{{ node.label }}</span>
+{% if node.metadata.completed != None %}<span class="small navigation-demo-metadata">{% if node.metadata.completed %}{% translate "Completed" %}{% else %}{% translate "In progress" %}{% endif %}</span>{% endif %}
+{% if node.metadata.answered != None and node.metadata.total != None %}<span class="small navigation-demo-metadata">{% blocktranslate with answered=node.metadata.answered total=node.metadata.total %}{{ answered }} of {{ total }} answered{% endblocktranslate %}</span>{% endif %}{% endautoescape %}

@@ -1,0 +1,133 @@
+{
+  "revision": "3300e51462421dc5c6dc91d07587ac1c392555ee",
+  "artifacts": {
+    "django_crud_views-0.30.0-py3-none-any.whl": {
+      "path": "/tmp/cv-0655-dist-bootstrap-regeneration/django_crud_views-0.30.0-py3-none-any.whl",
+      "sha256": "4474e854db5943a80c2759daceeb5a001e8b6103c6cef5155886f4a85588a885",
+      "current_source_identical_members": 16
+    },
+    "django_crud_views-0.30.0.tar.gz": {
+      "path": "/tmp/cv-0655-dist-bootstrap-regeneration/django_crud_views-0.30.0.tar.gz",
+      "sha256": "f8b353f2186a770e01f5f8e01f91ab105f2f49da19c98e0d593ab145e72c0340",
+      "current_source_identical_members": 16
+    }
+  },
+  "compared_members": [
+    "crud_views/apps.py",
+    "crud_views/experimental/__init__.py",
+    "crud_views/experimental/navigation/__init__.py",
+    "crud_views/experimental/navigation/_diagnostics.py",
+    "crud_views/experimental/navigation/_identity.py",
+    "crud_views/experimental/navigation/_integration.py",
+    "crud_views/experimental/navigation/_render.py",
+    "crud_views/experimental/navigation/_resolver.py",
+    "crud_views/experimental/navigation/_routes.py",
+    "crud_views/static/crud_views/experimental/navigation/navigation.css",
+    "crud_views/static/crud_views/experimental/navigation/tree.js",
+    "crud_views/templates/crud_views/experimental/navigation/children.html",
+    "crud_views/templates/crud_views/experimental/navigation/navbar.html",
+    "crud_views/templates/crud_views/experimental/navigation/node_content.html",
+    "crud_views/templates/crud_views/experimental/navigation/tree.html",
+    "crud_views/templatetags/crud_views_experimental_navigation.py"
+  ],
+  "installed_source_identical_members": 16,
+  "product_revision": "94ba8ace25c8fac70358dc6516a238232a7511d7",
+  "previous_generation": {
+    "revision": "91dec69bf1be969e11800ad2cebb1c5d931a7df1",
+    "artifacts": {
+      "django_crud_views-0.30.0-py3-none-any.whl": {
+        "path": "/tmp/cv-0655-dist-regeneration/django_crud_views-0.30.0-py3-none-any.whl",
+        "sha256": "cefeb6697f2cc70a49cc89ab6bdc25c4c1341e7180a20a71403057e1fd13e056",
+        "current_source_identical_members": 16
+      },
+      "django_crud_views-0.30.0.tar.gz": {
+        "path": "/tmp/cv-0655-dist-regeneration/django_crud_views-0.30.0.tar.gz",
+        "sha256": "e126cba1e4e9c939356ff34bf95050096681276981eec04fbd8284a6761ff3f2",
+        "current_source_identical_members": 16
+      }
+    },
+    "compared_members": [
+      "crud_views/apps.py",
+      "crud_views/experimental/__init__.py",
+      "crud_views/experimental/navigation/__init__.py",
+      "crud_views/experimental/navigation/_diagnostics.py",
+      "crud_views/experimental/navigation/_identity.py",
+      "crud_views/experimental/navigation/_integration.py",
+      "crud_views/experimental/navigation/_render.py",
+      "crud_views/experimental/navigation/_resolver.py",
+      "crud_views/experimental/navigation/_routes.py",
+      "crud_views/static/crud_views/experimental/navigation/navigation.css",
+      "crud_views/static/crud_views/experimental/navigation/tree.js",
+      "crud_views/templates/crud_views/experimental/navigation/children.html",
+      "crud_views/templates/crud_views/experimental/navigation/navbar.html",
+      "crud_views/templates/crud_views/experimental/navigation/node_content.html",
+      "crud_views/templates/crud_views/experimental/navigation/tree.html",
+      "crud_views/templatetags/crud_views_experimental_navigation.py"
+    ],
+    "installed_source_identical_members": 16,
+    "sequence": "verify:post validation then security, before UI and code review",
+    "commands": [
+      {
+        "command": "uv build --offline --out-dir /tmp/cv-0655-dist-regeneration",
+        "exit_code": 0
+      },
+      {
+        "command": "uv pip install --offline --no-deps --target /tmp/cv-0655-installed-regeneration /tmp/cv-0655-dist-regeneration/django_crud_views-0.30.0-py3-none-any.whl",
+        "exit_code": 0
+      },
+      {
+        "command": ".nox/tests-3-12-django-6-0/bin/python scripts/check_dist.py /tmp/cv-0655-dist-regeneration",
+        "exit_code": 0
+      },
+      {
+        "command": ".nox/tests-3-12-django-6-0/bin/python scripts/check_navigation_dist.py /tmp/cv-0655-dist-regeneration",
+        "exit_code": 0
+      },
+      {
+        "command": "PYTHONPATH=/tmp/cv-0655-installed-regeneration .nox/tests-3-12-django-6-0/bin/python -c <existing /tmp/cv-0655-review-wheel-smoke.py with installed target replaced; assert 18 AppConfig slots and separately rendered dropdown class>",
+        "exit_code": 0,
+        "result": "Django 6.0.10; settings-safe import; mounted named route; render/export; all package modules/template from installed target; top:link=nav-link; top:dropdown-link=dropdown-item; no combined class."
+      }
+    ],
+    "browser_validation": {
+      "report": "/tmp/cv-0655-top-nav-fixed/report.json",
+      "sha256": "d2340f4c40a83795a5db9fa016cf58a7c75d537df1f07a37950f02e3e22efc59",
+      "current_validator_pass": true,
+      "cases": 25,
+      "ui_mappings": 25,
+      "source_hashes": 68,
+      "images": 27,
+      "durable_manifest_extra_appconfig_hash_matches": true,
+      "durable_total_source_hashes": 69
+    },
+    "limits": [
+      "No broad unchanged test suites rerun.",
+      "Old distribution hashes remain historical; these archives include the current AppConfig and navbar template.",
+      "Live port 9000, port 8080 and the preview database were not touched."
+    ]
+  },
+  "build_command": "uv build --offline --out-dir /tmp/cv-0655-dist-bootstrap-regeneration",
+  "install_command": "uv pip install --offline --no-deps --target /tmp/cv-0655-installed-bootstrap-regeneration /tmp/cv-0655-dist-bootstrap-regeneration/django_crud_views-0.30.0-py3-none-any.whl",
+  "archive_guards": "check_dist.py and check_navigation_dist.py both exit 0",
+  "installed_smoke": "Existing isolated-wheel script with target replaced; mounted route/import/render/export pass. 18 distinct slots and tree-only CSS asserted.",
+  "browser_validation": {
+    "report": "/tmp/cv-0655-bootstrap-nav/report.json",
+    "sha256": "17fa021256cfb1fef9eb2976a78e72a5d9a48ccd87f664bc99c97f550a0a8d51",
+    "current_validator_pass": true,
+    "cases": 25,
+    "ui_mappings": 25,
+    "source_hashes": 68,
+    "images": 27,
+    "durable_source_hashes_including_appconfig": 69,
+    "all_match": true
+  },
+  "uat_owner": {
+    "passed": true,
+    "checks": 3,
+    "blockers": 0
+  },
+  "limits": [
+    "Previous broad suites retained at original provenance; only packaging and evidence checks rerun.",
+    "Live port 9000, 8080 and databases untouched."
+  ]
+}

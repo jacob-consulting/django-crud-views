@@ -1,0 +1,13 @@
+{
+  "command": "cd examples/bootstrap5 && PYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py::test_actions_exact_routes_and_owner_context[detail-owner] -q --junitxml=/home/alex/projects/alex/django-crud-views/.planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/08/task1-red.xml",
+  "exitCode": 1,
+  "output": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\" time=\"0.849\" timestamp=\"2026-11-30T19:15:17.874149+00:00\" hostname=\"weaver-dev\"><testcase classname=\"navigation_demo.tests\" name=\"test_actions_exact_routes_and_owner_context[detail-owner]\" time=\"0.634\"><failure message=\"AssertionError: Prepared answers must have real registered request views&#10;assert None is not None\">client = &lt;django.test.client.Client object at 0x770e539c83b0&gt;, kind = 'owner'\nkey = 'detail'\n\n    @pytest.mark.parametrize(\"kind\", [\"owner\", \"page\", \"question\"])\n    @pytest.mark.parametrize(\"key\", [\"detail\", \"update\", \"review\"])\n    def test_actions_exact_routes_and_owner_context(client, kind, key):\n&gt;       views = page_views()\n                ^^^^^^^^^^^^\n\nnavigation_demo/tests.py:83: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def page_views():\n        try:\n            views = importlib.import_module(\"navigation_demo.views\")\n        except ModuleNotFoundError as exc:\n            if exc.name != \"navigation_demo.views\":\n                raise\n            views = None\n&gt;       assert views is not None, \"Prepared answers must have real registered request views\"\nE       AssertionError: Prepared answers must have real registered request views\nE       assert None is not None\n\nnavigation_demo/tests.py:38: AssertionError</failure></testcase></testsuite></testsuites>",
+  "targetTest": "test_actions_exact_routes_and_owner_context[detail-owner]",
+  "targetFile": "examples/bootstrap5/navigation_demo/tests.py",
+  "expected": "Registered answer pages render and retain scoped owner identity",
+  "actual": "Missing production views assertion",
+  "reportPath": "/home/alex/projects/alex/django-crud-views/.planning/phases/06.55-add-experimental-navigation-with-dynamic-menus-and-entity-tr/evidence/08/task1-red.xml",
+  "runStartedAt": "2026-11-30T19:15:17.235743+00:00",
+  "reportModifiedAt": "2026-11-30T19:15:18.721793+00:00",
+  "semanticAssessment": "Named test executes and fails at explicit production-view availability assertion; no fixture/import/collection failure."
+}

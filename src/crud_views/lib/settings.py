@@ -21,6 +21,16 @@ def from_settings(name, default=None) -> Any:
     return getattr(settings, name, default)
 
 
+# Experimental CRUD_VIEWS_NAVS is deliberately not a field of this startup
+# singleton. navigation._integration reads its raw mapping at every lookup/check,
+# like the call-time label-mode floor below. Direct Navigation values may be built
+# inside a settings module; public navigation imports must not import this module
+# and capture settings before that module has finished executing.
+# CRUD_VIEWS_NAVIGATION_DIAGNOSTICS follows the same call-time convention in
+# navigation._diagnostics: absent/None selects log under DEBUG, otherwise off;
+# explicit off/log/comment/both is independent of DEBUG. No singleton field.
+
+
 class CrudViewsSettings(BaseModel):
     MANAGE_VIEWS_ENABLED_VALUES: ClassVar[tuple[str, ...]] = ("no", "yes", "debug_only")
     INACCESSIBLE_ACTIONS_VALUES: ClassVar[tuple[str, ...]] = ("hide", "disable")

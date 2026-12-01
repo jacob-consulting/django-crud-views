@@ -1,0 +1,1193 @@
+"""Application-owned answer selection, real destination checks and measured data costs."""
+
+import importlib
+import json
+import re
+import subprocess
+from collections import Counter
+from contextlib import contextmanager
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+import pytest
+from django.contrib.auth import get_user_model
+from django.contrib.contenttypes.models import ContentType
+from django.db import connection
+from django.test import override_settings
+from django.test.utils import CaptureQueriesContext
+from django.urls import clear_url_caches, resolve, reverse
+from django.utils.safestring import mark_safe
+from lxml import html
+from project.seeding import grant_model_perms
+
+from crud_views.experimental.navigation import NavigationContext
+from crud_views.lib import check as check_module
+from crud_views.lib import link_access
+from crud_views.lib.views import DetailViewPermissionRequired, UpdateViewPermissionRequired
+from crud_views.lib.viewset import _REGISTRY, _REGISTRY_LOCK, ParentViewSet, ViewSet
+
+pytestmark = pytest.mark.django_db
+
+
+def page_views():
+    try:
+        views = importlib.import_module("navigation_demo.views")
+    except ModuleNotFoundError as exc:
+        if exc.name != "navigation_demo.views":
+            raise
+        views = None
+    assert views is not None, "Prepared answers must have real registered request views"
+    return views
+
+
+def page_target(views, data, kind):
+    if kind == "owner":
+        return views.cv_questionnaire_answer, data.root, {"pk": data.root.pk}
+    kwargs = {"questionnaire_answer_pk": data.root.pk, "pk": data.first.pk}
+    if kind == "page":
+        return views.cv_page_answer, data.first, kwargs
+    kwargs.update(page_answer_pk=data.first.pk, pk=data.questions[0].pk)
+    return views.cv_question_answer, data.questions[0], kwargs
+
+
+def walk_nodes(nodes):
+    for node in nodes:
+        yield node
+        yield from walk_nodes(node.children)
+
+
+def assert_owner_context(response, data):
+    view = response.context["view"]
+    context = view.cv_get_navigation_context("questionnaire")
+    assert context.root == data.root
+    assert context.known_ancestors == ()
+    if view.cv_viewset.name == "questionnaire_answer":
+        assert context.root is view.object
+    else:
+        from crud_views.lib.ancestors import _resolved_ancestor
+
+        assert context.root is _resolved_ancestor(view, "questionnaire_answer")
+        if view.cv_viewset.name == "question_answer":
+            assert _resolved_ancestor(view, "page_answer") == data.first
+    return view
+
+
+def cancel_href(response):
+    links = html.fromstring(response.content).xpath('//form//a[normalize-space(.)="Cancel"]/@href')
+    assert len(links) == 1, "The actual crispy form must render one native Cancel link"
+    return links[0]
+
+
+@pytest.mark.parametrize("kind", ["owner", "page", "question"])
+@pytest.mark.parametrize("key", ["detail", "update", "review"])
+def test_actions_exact_routes_and_owner_context(client, kind, key):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    viewset, obj, kwargs = page_target(views, data, kind)
+    urls = {key: reverse(viewset.get_router_name(key), kwargs=kwargs) for key in ("detail", "update", "review")}
+    assert len(set(urls.values())) == 3
+    assert urls["review"].endswith("/review/")
+    match = resolve(urls[key])
+    assert match.func.view_class is viewset.get_view_class(key)
+    assert match.kwargs == {name: str(value) for name, value in kwargs.items()}
+    response = client.get(urls[key])
+    assert response.status_code == 200
+    view = assert_owner_context(response, data)
+    assert type(view) is viewset.get_view_class(key)
+    assert view.cv_key == key
+    assert response.context["object"] == obj
+    document = html.fromstring(response.content)
+    (header,) = document.xpath('//header[@class="navigation-demo-owner"]')
+    assert header.xpath('.//*[contains(@class,"cv-navbar-identity")]/text()') == [data.root.title]
+    assert header.xpath(".//nav//a/@href") == [
+        reverse(f"questionnaire_answer-{action}", kwargs={"pk": data.root.pk})
+        for action in ("detail", "update", "review")
+    ]
+    result = view.cv_resolve_navigation("questionnaire")
+    selected = [node for node in walk_nodes(result.nodes) if node.active]
+    assert [node.id for node in selected] == [f"{viewset.name.replace('_', '-')}:{obj.pk}"]
+    assert selected[0].current_page is (key == ("update" if kind == "question" else "detail"))
+    assert [node.id for node in walk_nodes(result.nodes) if node.active_ancestor] == (
+        []
+        if kind == "owner"
+        else [f"questionnaire-answer:{data.root.pk}"] + ([f"page-answer:{data.first.pk}"] if kind == "question" else [])
+    )
+    assert not viewset.is_view_registered("delete")
+    if kind != "owner":
+        assert not viewset.is_view_registered("list")
+
+
+@pytest.mark.parametrize("kind", ["page", "question"])
+def test_update_bare_get_cancel_and_scalar_post(client, kind):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    viewset, obj, kwargs = page_target(views, data, kind)
+    update = reverse(viewset.get_router_name("update"), kwargs=kwargs)
+    detail = reverse(viewset.get_router_name("detail"), kwargs=kwargs)
+    assert "?" not in update
+    response = client.get(update)
+    assert response.status_code == 200
+    assert_owner_context(response, data)
+    assert cancel_href(response) == detail
+    fields = set(response.context["form"].fields)
+    assert fields == ({"answer", "is_answered"} if kind == "question" else set())
+    before = (
+        data.first.questionnaire_answer_id,
+        data.first.page_id,
+        data.questions[0].page_answer_id,
+        data.questions[0].question_id,
+    )
+    response = client.post(
+        update,
+        {
+            "answer": "Saved answer",
+            "is_answered": "on",
+            "page": 999999,
+            "questionnaire_answer": data.other.pk,
+            "page_answer": data.later.pk,
+            "question": data.questions[1].question_id,
+        },
+    )
+    assert response.status_code == 302
+    assert response["Location"] == detail
+    response = client.get(response["Location"])
+    assert response.status_code == 200
+    assert response.context["object"] == obj
+    view = assert_owner_context(response, data)
+    data.first.refresh_from_db()
+    data.questions[0].refresh_from_db()
+    assert before == (
+        data.first.questionnaire_answer_id,
+        data.first.page_id,
+        data.questions[0].page_answer_id,
+        data.questions[0].question_id,
+    )
+    if kind == "question":
+        assert data.questions[0].answer == "Saved answer"
+        assert data.questions[0].is_answered is True
+        node = next(
+            node
+            for node in walk_nodes(view.cv_resolve_navigation("questionnaire").nodes)
+            if node.id == f"question-answer:{obj.pk}"
+        )
+        assert node.url == detail
+
+
+@pytest.mark.parametrize("kind", ["owner", "page", "question"])
+@pytest.mark.parametrize("key", ["detail", "update", "review"])
+def test_request_gate_authentication_denied_and_missing(client, kind, key):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    viewset, _, kwargs = page_target(views, data, kind)
+    url = reverse(viewset.get_router_name(key), kwargs=kwargs)
+    response = client.get(url)
+    assert response.status_code == 302 and response["Location"].startswith("/login/")
+    client.force_login(get_user_model().objects.create_user(username="no-grants"))
+    assert client.get(url).status_code == 403
+    client.force_login(actor_for(models))
+    assert client.get(reverse(viewset.get_router_name(key), kwargs={**kwargs, "pk": 999999})).status_code == 404
+    if kind != "owner":
+        wrong = reverse(viewset.get_router_name(key), kwargs={**kwargs, "questionnaire_answer_pk": data.other.pk})
+        assert client.get(wrong).status_code == 404
+        if key == "update":
+            assert client.post(wrong, {"answer": "Forbidden", "is_answered": "on"}).status_code == 404
+    if kind == "question":
+        wrong = reverse(viewset.get_router_name(key), kwargs={**kwargs, "page_answer_pk": data.later.pk})
+        assert client.get(wrong).status_code == 404
+
+
+def test_request_gate_read_only_update_does_not_write(client):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",)))
+    viewset, answer, kwargs = page_target(views, data, "question")
+    update = reverse(viewset.get_router_name("update"), kwargs=kwargs)
+    assert client.get(update).status_code == 403
+    assert client.post(update, {"answer": "Forbidden", "is_answered": "on"}).status_code == 403
+    answer.refresh_from_db()
+    assert answer.answer == "" and answer.is_answered is False
+
+
+@pytest.mark.parametrize("missing_ancestor", ["owner", "page"])
+@pytest.mark.parametrize("key", ["detail", "update", "review"])
+def test_request_gate_requires_each_ancestor_permission(client, missing_ancestor, key):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    actor = get_user_model().objects.create_user(username="child-only")
+    grant_model_perms(actor, models.QuestionAnswer, actions=("view", "change"))
+    permitted_ancestor = models.PageAnswer if missing_ancestor == "owner" else models.QuestionnaireAnswer
+    grant_model_perms(actor, permitted_ancestor, actions=("view", "change"))
+    client.force_login(actor)
+    viewset, answer, kwargs = page_target(views, data, "question")
+    url = reverse(viewset.get_router_name(key), kwargs=kwargs)
+    assert client.get(url).status_code == 403
+    if key == "update":
+        assert client.post(url, {"answer": "Forbidden", "is_answered": "on"}).status_code == 403
+        answer.refresh_from_db()
+        assert answer.answer == "" and answer.is_answered is False
+
+
+def tree_element(response):
+    trees = html.fromstring(response.content).xpath('//nav[@data-cv-experimental-navigation="tree"]')
+    assert len(trees) == 1, "Object pages must render one complete scoped answer tree"
+    return trees[0]
+
+
+def test_render_tree_placement_controls_and_bare_update_link(client):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    assert response.status_code == 200
+    tree = tree_element(response)
+    document = html.fromstring(response.content)
+    assert tree.attrib["aria-label"] == f"Navigation for {data.root.title}"
+    assert len(tree.xpath(".//li[@data-cv-experimental-node]")) == 8
+    assert len(tree.xpath('.//button[@hidden][@aria-expanded="true"]')) == 3
+    assert not tree.xpath(".//ul[@hidden]")
+    assert len(document.xpath("//h1")) == 1
+    ordered = list(document.iter())
+    scoped = document.xpath('//nav[@data-cv-experimental-navigation="tree"]')[0]
+    breadcrumb = document.xpath('//nav[@aria-label="breadcrumb"]')[0]
+    shell = document.xpath('//main/div[@class="navigation-demo"]')[0]
+    header = shell.xpath('./header[@class="navigation-demo-owner"]')[0]
+    split = shell.xpath('./div[@class="navigation-demo-split"]')[0]
+    card = split.xpath('./div[contains(concat(" ",normalize-space(@class)," ")," card ")]')[0]
+    assert scoped in split.xpath("./aside//nav")
+    assert ordered.index(breadcrumb) < ordered.index(header) < ordered.index(split)
+    assert ordered.index(breadcrumb) < ordered.index(scoped) < ordered.index(card)
+    assert card.xpath('.//a[contains(@href,"/update/")]')
+    assert "3 of 4 answered" in tree.text_content()
+    assert "Completed" in tree.text_content() and "In progress" in tree.text_content()
+    styles = document.xpath('//link[@rel="stylesheet"]/@href')
+    assert "/static/crud_views/experimental/navigation/navigation.css" in styles
+    assert "/static/navigation_demo/navigation.css" in styles
+    scripts = document.xpath("//script[@src]/@src")
+    assert scripts.index("/static/crud_views/js/viewset.js") < scripts.index(
+        "/static/crud_views/experimental/navigation/tree.js"
+    )
+    assert document.xpath('//script[@src="/static/crud_views/experimental/navigation/tree.js"][@defer]')
+    _, question, kwargs = page_target(views, data, "question")
+    link = tree.xpath(f'.//li[@data-cv-experimental-node="question-answer:{question.pk}"]/a/@href')
+    assert link == [reverse("question_answer-update", kwargs=kwargs)]
+    assert "?" not in link[0]
+    form = client.get(link[0])
+    assert form.status_code == 200
+    assert form.context["object"] == question
+    assert_owner_context(form, data)
+    assert cancel_href(form) == reverse("question_answer-detail", kwargs=kwargs)
+    assert tree_element(form).xpath('.//a[@aria-current="page"]/@href') == link
+
+
+def test_shared_owner_header_omits_denied_edit_on_descendant(client):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",)))
+    _, _, kwargs = page_target(views, data, "question")
+    response = client.get(reverse("question_answer-detail", kwargs=kwargs))
+    assert response.status_code == 200
+    (header,) = html.fromstring(response.content).xpath('//header[@class="navigation-demo-owner"]')
+    assert data.root.title in header.text_content()
+    assert header.xpath(".//nav//a/@href") == [
+        reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk}) for key in ("detail", "review")
+    ]
+
+
+@pytest.mark.parametrize("count", [0, 1, 3])
+def test_render_empty_one_many_answer_entry(client, count):
+    page_views()
+    models, _ = demo_modules()
+    client.force_login(actor_for(models))
+    roots = [models.QuestionnaireAnswer.objects.create(title=f"Prepared {i}") for i in range(count)]
+    response = client.get(reverse("questionnaire_answer-list"))
+    assert response.status_code == 200
+    document = html.fromstring(response.content)
+    assert not document.xpath('//*[@data-cv-experimental-navigation="tree"]')
+    assert "cv_navigations" not in response.context
+    assert len(document.xpath("//main//table")) == 1
+    if not count:
+        assert "No questionnaire answers are available. Return to the examples home page." in document.text_content()
+        assert document.xpath('//a[normalize-space(.)="Examples home"]/@href') == [reverse("home")]
+    else:
+        links = document.xpath("//main//table/tbody/tr/td[2]/a/@href")
+        assert links == [reverse("questionnaire_answer-detail", kwargs={"pk": root.pk}) for root in roots]
+
+
+def test_answer_list_sorts_titles_and_hides_denied_row_actions(client):
+    page_views()
+    models, _ = demo_modules()
+    client.force_login(actor_for(models, actions=("view",)))
+    models.QuestionnaireAnswer.objects.create(title="Zulu")
+    models.QuestionnaireAnswer.objects.create(title="Alpha")
+    response = client.get(reverse("questionnaire_answer-list"), {"sort": "title"})
+    assert response.status_code == 200
+    document = html.fromstring(response.content)
+    assert document.xpath("//main//table/tbody/tr/td[2]/a/text()") == ["Alpha", "Zulu"]
+    assert document.xpath('//main//table/tbody//a[contains(@href,"/detail/")]')
+    assert not document.xpath('//main//table/tbody//a[contains(@href,"/update/")]')
+
+
+def test_render_no_pages_owner_leaf_and_explanation(client):
+    page_views()
+    models, _ = demo_modules()
+    root = models.QuestionnaireAnswer.objects.create(title="Empty questionnaire")
+    client.force_login(actor_for(models))
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": root.pk}))
+    tree = tree_element(response)
+    assert len(tree.xpath(".//li")) == 1
+    assert not tree.xpath(".//button")
+    assert "This questionnaire has no pages yet." in response.content.decode()
+    assert "Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility." in (
+        html.fromstring(response.content).text_content()
+    )
+
+
+@pytest.mark.parametrize("prune", [False, True])
+def test_render_denied_parent_group_or_prune(client, monkeypatch, prune):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    monkeypatch.setattr(views.PageAnswerDetailView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: False))
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {"questionnaire": replace(navigation.questionnaire_navigation, hide_denied_branches=prune)},
+    )
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    tree = tree_element(response)
+    assert not tree.xpath('.//a[contains(@href,"/page_answer/") and not(contains(@href,"/question_answer/"))]')
+    first = tree.xpath(f'.//li[@data-cv-experimental-node="page-answer:{data.first.pk}"]')
+    if prune:
+        assert not first
+        assert len(tree.xpath(".//li")) == 1
+    else:
+        assert len(first) == 1 and not first[0].xpath("./a")
+        assert len(first[0].xpath(".//a")) == 3
+        assert not tree.xpath(f'.//li[@data-cv-experimental-node="page-answer:{data.empty.pk}"]')
+
+
+def test_render_empty_result_and_no_matching_entity(client, monkeypatch):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    url = reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk})
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {"questionnaire": replace(navigation.questionnaire_navigation, items=[])},
+    )
+    response = client.get(url)
+    assert response.status_code == 200
+    assert not html.fromstring(response.content).xpath('//*[@data-cv-experimental-navigation="tree"]')
+    from crud_views.experimental.navigation import NavNode
+
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {
+            "questionnaire": replace(
+                navigation.questionnaire_navigation, items=[NavNode(id="home", label="Home", url="/")]
+            )
+        },
+    )
+    tree = tree_element(client.get(url))
+    assert not tree.xpath(".//*[@aria-current]")
+
+
+def test_render_metadata_and_labels_escape_upstream_safe_strings(client, monkeypatch):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    attack = '<img src=x onerror="alert(1)">'
+
+    def supplied(context):
+        nodes = navigation.build_questionnaire_tree(context)
+        nodes[0].label = mark_safe(attack)
+        nodes[0].node_attrs["answered"] = mark_safe(attack)
+        return nodes
+
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {"questionnaire": replace(navigation.questionnaire_navigation, items=supplied)},
+    )
+    tree = tree_element(client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk})))
+    assert not tree.xpath(".//img")
+    assert tree.text_content().count(attack) == 2
+    assert f"{attack} of 4 answered" in tree.text_content()
+
+
+def test_render_denied_empty_pages_do_not_claim_no_source_pages(client, monkeypatch):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    models.QuestionAnswer.objects.all().delete()
+    client.force_login(actor_for(models))
+    monkeypatch.setattr(views.PageAnswerDetailView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: False))
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    tree = tree_element(response)
+    assert len(tree.xpath(".//li")) == 1
+    # The source panel legitimately displays this conditional's literal copy.
+    assert not html.fromstring(response.content).xpath(
+        '//main//p[normalize-space(.)="This questionnaire has no pages yet."]'
+    )
+    assert "0 of 0 answered" in tree.text_content()
+
+
+def test_render_collection_entry_respects_destination_state(client, monkeypatch):
+    views = page_views()
+    models, _ = demo_modules()
+    root = models.QuestionnaireAnswer.objects.create(title="Readable title")
+    client.force_login(actor_for(models))
+    monkeypatch.setattr(
+        views.QuestionnaireAnswerDetailView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: False)
+    )
+    response = client.get(reverse("questionnaire_answer-list"))
+    assert response.status_code == 200 and root.title in response.content.decode()
+    document = html.fromstring(response.content)
+    assert document.xpath("//main//table/tbody/tr/td[2]/text()") == [root.title]
+    assert not document.xpath(
+        "//main//a[@href=$url]", url=reverse("questionnaire_answer-detail", kwargs={"pk": root.pk})
+    )
+
+
+def exported_page(response):
+    document = html.fromstring(response.content)
+    payloads = document.xpath('//script[@id="navigation-demo-questionnaire-data"][@type="application/json"]')
+    assert len(payloads) == 1, "The actual page must embed its saved tree with json_script"
+    return document, payloads[0], json.loads(payloads[0].text)
+
+
+@pytest.mark.parametrize("readonly", [False, True])
+def test_export_reuse_same_result_on_real_page(client, monkeypatch, readonly):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",) if readonly else ("view", "change")))
+    provider = Mock(wraps=navigation.build_questionnaire_tree)
+    hook = Mock(wraps=navigation.question_metadata)
+    monkeypatch.setattr(navigation, "question_metadata", hook)
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {"questionnaire": replace(navigation.questionnaire_navigation, items=provider)},
+    )
+    saved = []
+    original = views.QuestionnaireNavigationMixin.cv_resolve_navigation
+
+    def remember(view, name):
+        result = original(view, name)
+        saved.append(result)
+        return result
+
+    monkeypatch.setattr(views.QuestionnaireNavigationMixin, "cv_resolve_navigation", remember)
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    assert response.status_code == 200
+    document, _, payload = exported_page(response)
+    assert len(saved) == 1
+    result = saved[0]
+    assert payload == result.to_data()
+    assert provider.call_count == 1
+    assert hook.call_count == (3 if readonly else 4)
+
+    def verify_hierarchy(items, container):
+        rows = container.xpath("./li")
+        assert [row.attrib["data-cv-experimental-node"] for row in rows] == [node["id"] for node in items]
+        for node, row in zip(items, rows, strict=True):
+            assert set(node) == {
+                "id",
+                "label",
+                "icon",
+                "url",
+                "active",
+                "active_ancestor",
+                "current_page",
+                "metadata",
+                "children",
+            }
+            assert row.xpath("./a/@href") == ([node["url"]] if node["url"] else [])
+            if node["children"]:
+                verify_hierarchy(node["children"], row.xpath("./ul")[0])
+
+    verify_hierarchy(payload, tree_element(response).xpath("./ul")[0])
+    assert len(document.xpath('//*[@id="navigation-demo-questionnaire-data"]')) == 1
+    if readonly:
+        _, _, kwargs = page_target(views, data, "question")
+        assert reverse("question_answer-update", kwargs=kwargs) not in json.dumps(payload)
+    for template in ("tree", "navbar"):
+        if template == "navbar":
+            with pytest.warns(RuntimeWarning, match="exceeds one dropdown level"):
+                result.render(template=f"crud_views/experimental/navigation/{template}.html")
+        else:
+            result.render(template=f"crud_views/experimental/navigation/{template}.html")
+        assert result.to_data() == payload
+    assert provider.call_count == 1 and hook.call_count == (3 if readonly else 4)
+
+
+def test_export_json_script_keeps_hostile_label_and_metadata_passive(client, monkeypatch):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    attack = '</script><img src=x onerror="alert(1)">&'
+
+    def supplied(context):
+        nodes = navigation.build_questionnaire_tree(context)
+        nodes[0].label = mark_safe(attack)
+        nodes[0].node_attrs["note"] = mark_safe(attack)
+        return nodes
+
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {"questionnaire": replace(navigation.questionnaire_navigation, items=supplied)},
+    )
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    document, script, payload = exported_page(response)
+    assert payload[0]["label"] == attack and payload[0]["metadata"]["note"] == attack
+    assert "<" not in script.text and "&" not in script.text
+    assert not document.xpath("//img[@onerror]")
+
+
+def test_export_script_consumes_real_page_and_empty_data_with_text_content(client):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    document, _, _ = exported_page(response)
+    assert document.xpath('//script[@defer][@src="/static/navigation_demo/export.js"]')
+    example_dir = Path(__file__).parent
+    source = example_dir / "static/navigation_demo/export.js"
+    assert source.is_file(), "The project-owned export consumer must exist"
+    runner = """
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const {JSDOM} = require('jsdom');
+const dom = new JSDOM(fs.readFileSync(0, 'utf8'), {runScripts: 'outside-only'});
+const window = dom.window;
+window.fetch = () => { throw new Error('Export must not fetch'); };
+Object.defineProperty(window.Element.prototype, 'innerHTML', {set() { throw new Error('Use textContent'); }});
+const source = fs.readFileSync(process.argv[1], 'utf8');
+window.eval(source);
+window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
+const count = window.document.querySelector('[data-navigation-demo-count]');
+assert.equal(count.textContent, '8');
+assert.equal(count.closest('[data-navigation-demo-export]').hidden, false);
+window.document.getElementById('navigation-demo-questionnaire-data').textContent = '[]';
+window.eval(source);
+window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
+assert.equal(count.textContent, '0');
+dom.window.close();
+"""
+    run = subprocess.run(
+        ["node", "-e", runner, str(source)],
+        input=response.content.decode(),
+        text=True,
+        capture_output=True,
+        timeout=30,
+        cwd=example_dir.parents[2],
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+
+
+def test_export_source_selection_is_explicit_and_app_relative():
+    views = page_views()
+    expected = (
+        "models.py",
+        "views.py",
+        "forms.py",
+        "navigation.py",
+        "templates/navigation_demo/node_content.html",
+        "templates/navigation_demo/base.html",
+        "templates/navigation_demo/crud_base.html",
+        "templates/navigation_demo/answer_list.html",
+        "static/navigation_demo/export.js",
+        "static/navigation_demo/navigation.css",
+    )
+    for viewset in (views.cv_questionnaire_answer, views.cv_page_answer, views.cv_question_answer):
+        keys = (
+            ("list", "detail", "update", "review")
+            if viewset is views.cv_questionnaire_answer
+            else ("detail", "update", "review")
+        )
+        for key in keys:
+            assert viewset.get_view_class(key).example_source_files == expected
+    for name in expected:
+        path = Path(name)
+        assert not path.is_absolute() and ".." not in path.parts
+        assert (Path(__file__).parent / path).is_file()
+
+
+def test_navigation_main_and_questionnaire_resolve_independently_on_real_descendant(client, monkeypatch):
+    from project.navigation import main_navigation
+
+    from crud_views.experimental.navigation import Navigation, resolve_navigation
+
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    actor = actor_for(models)
+    client.force_login(actor)
+    main_provider = Mock(wraps=main_navigation.items)
+    tree_provider = Mock(wraps=navigation.build_questionnaire_tree)
+    unused = Mock(side_effect=AssertionError("Unused attached/global navigation must not build"))
+    monkeypatch.setattr(
+        views.QuestionnaireNavigationMixin,
+        "cv_navigations",
+        {
+            "questionnaire": replace(navigation.questionnaire_navigation, items=tree_provider),
+            "unused": Navigation(items=unused),
+        },
+    )
+    _, _, kwargs = page_target(views, data, "question")
+    with override_settings(
+        CRUD_VIEWS_NAVS={
+            "main": replace(main_navigation, items=main_provider),
+            "unused": Navigation(items=unused),
+        }
+    ):
+        response = client.get(reverse("question_answer-update", kwargs=kwargs))
+        assert response.status_code == 200
+        document, _, payload = exported_page(response)
+        main = document.xpath('//nav[@data-cv-experimental-navigation="top"]')
+        assert len(main) == 1, "The scoped questionnaire page must also render named main"
+        tree = tree_element(response)
+        assert main[0].get("aria-label") == "Main navigation"
+        assert tree.get("aria-label") == f"Navigation for {data.root.title}"
+        assert main[0].get("id") != tree.get("id")
+        ids = document.xpath("//*[@id]/@id")
+        assert len(ids) == len(set(ids))
+        assert main[0].xpath('.//li[@data-cv-experimental-node="questionnaire_answer-list"]/a/@href') == [
+            reverse("questionnaire_answer-list")
+        ]
+        assert tree.xpath('.//a[@aria-current="page"]/@href') == [reverse("question_answer-update", kwargs=kwargs)]
+        assert main_provider.call_count == tree_provider.call_count == 1
+        unused.assert_not_called()
+        assert payload[0]["id"] == f"questionnaire-answer:{data.root.pk}"
+        assert document.xpath('//link[@href="/static/crud_views/experimental/navigation/navigation.css"]/@href') == [
+            "/static/crud_views/experimental/navigation/navigation.css"
+        ]
+        assert len(document.xpath('//script[@src="/static/crud_views/experimental/navigation/tree.js"]')) == 1
+        assert len(document.xpath('//script[@src="/static/navigation_demo/export.js"]')) == 1
+        view = response.context["view"]
+        resolve_navigation("main", NavigationContext(request=view.request, view=view))
+        assert main_provider.call_count == 2 and tree_provider.call_count == 1
+        view.cv_resolve_navigation("questionnaire")
+        assert main_provider.call_count == tree_provider.call_count == 2
+        unused.assert_not_called()
+
+
+@pytest.mark.parametrize("route", ["questionnaire_answer-list", "question_answer-update"])
+def test_navigation_source_panels_render_actual_selected_files(client, route):
+    from project.features import FEATURES
+
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    kwargs = page_target(views, data, "question")[2] if route == "question_answer-update" else {}
+    response = client.get(reverse(route, kwargs=kwargs))
+    assert response.status_code == 200
+    document = html.fromstring(response.content)
+    feature = next(feature for feature in FEATURES if feature.app == "navigation_demo")
+    assert document.xpath('//*[@id="example-about"]')
+    panels = document.xpath('//*[@id="snippet-panels"]')
+    assert len(panels) == 1, "Catalogue enrollment must expose the actual selected source panels"
+    shown = panels[0].xpath('.//div[contains(concat(" ",normalize-space(@class)," ")," accordion-collapse ")]')
+    assert [panel.get("id") for panel in shown] == [
+        "snippet-navigation_demo-" + name.replace(".", "-").replace("/", "-") for name in views.EXAMPLE_SOURCE_FILES
+    ]
+    for panel, name in zip(shown, views.EXAMPLE_SOURCE_FILES, strict=True):
+        assert panel.xpath(".//pre")[0].text_content().strip() == (Path(__file__).parent / name).read_text().strip()
+    assert panels[0].xpath(".//a[@href=$url]", url=feature.docs[0].url)
+
+
+def test_navigation_full_catalogue_seed_twice_preserves_existing_scenarios():
+    from io import StringIO
+
+    from django.apps import apps
+    from django.core.management import call_command
+    from formsets.models import Questionnaire
+    from project.features import FEATURES
+
+    models, _ = demo_modules()
+    first = StringIO()
+    call_command("seed", stdout=first)
+    assert first.getvalue().count("seeded navigation_demo\n") == 1
+    assert models.QuestionnaireAnswer.objects.count() == 3
+    assert Questionnaire.objects.exists()
+    root = models.QuestionnaireAnswer.objects.first()
+    root.title = "User edited answer title"
+    root.save(update_fields=["title"])
+    answer = models.QuestionAnswer.objects.first()
+    answer.answer = "User edited response"
+    answer.save(update_fields=["answer"])
+    feature_apps = {feature.app for feature in FEATURES}
+    seeded_models = [
+        model for model in apps.get_models() if model._meta.app_label in feature_apps and model._meta.managed
+    ]
+
+    def snapshot():
+        return {model._meta.label: list(model.objects.order_by("pk").values()) for model in seeded_models}
+
+    before = snapshot()
+    second = StringIO()
+    call_command("seed", stdout=second)
+    assert second.getvalue().splitlines() == first.getvalue().splitlines()
+    assert snapshot() == before
+    developer = get_user_model().objects.get(username="developer")
+    assert all(
+        developer.has_perm(f"navigation_demo.view_{model._meta.model_name}") for model in all_demo_models(models)
+    )
+    assert not any(
+        developer.has_perm(f"navigation_demo.{action}_{model._meta.model_name}")
+        for model in all_demo_models(models)
+        for action in ("add", "change", "delete")
+    )
+
+
+def demo_modules():
+    """Keep the initial missing app an explicit feature assertion, not a collection error."""
+    try:
+        models = importlib.import_module("navigation_demo.models")
+        navigation = importlib.import_module("navigation_demo.navigation")
+    except ModuleNotFoundError as exc:
+        if exc.name not in {"navigation_demo.models", "navigation_demo.navigation"}:
+            raise
+        models = navigation = None
+    assert models is not None and navigation is not None, "The prepared-answer navigation provider must exist"
+    return models, navigation
+
+
+def prepared_answers(models):
+    root = models.QuestionnaireAnswer.objects.create(title="Prepared answers")
+    later_definition = models.PageDefinition.objects.create(title="Later page", position=20)
+    first_definition = models.PageDefinition.objects.create(title="First page", position=10)
+    empty_definition = models.PageDefinition.objects.create(title="Empty page", position=30)
+    later = models.PageAnswer.objects.create(questionnaire_answer=root, page=later_definition)
+    first = models.PageAnswer.objects.create(questionnaire_answer=root, page=first_definition)
+    empty = models.PageAnswer.objects.create(questionnaire_answer=root, page=empty_definition)
+    questions = []
+    for page, label, position, answered in (
+        (first, "Unanswered", 20, False),
+        (first, "Answered first", 10, True),
+        (first, "Answered tie", 10, True),
+        (later, "Later answer", 10, True),
+    ):
+        definition = models.QuestionDefinition.objects.create(page=page.page, label=label, position=position)
+        questions.append(
+            models.QuestionAnswer.objects.create(
+                page_answer=page, question=definition, is_answered=answered, answer="Yes" if answered else ""
+            )
+        )
+    other = models.QuestionnaireAnswer.objects.create(title="Other owner's answers")
+    other_page = models.PageAnswer.objects.create(questionnaire_answer=other, page=first_definition)
+    models.QuestionAnswer.objects.create(page_answer=other_page, question=questions[0].question)
+    return SimpleNamespace(root=root, first=first, later=later, empty=empty, questions=questions, other=other)
+
+
+@contextmanager
+def registered_targets(models):
+    """Use the production checker and routing with isolated example registrations."""
+    import project.urls  # noqa: F401 -- establish normal registrations before the snapshot
+
+    with _REGISTRY_LOCK:
+        snapshot = dict(_REGISTRY)
+        for name in ("questionnaire_answer", "page_answer", "question_answer"):
+            _REGISTRY.pop(name, None)
+    vocabulary = dict(check_module._VOCAB_CACHE)
+    try:
+        owner = ViewSet(model=models.QuestionnaireAnswer, name="questionnaire_answer")
+        page = ViewSet(
+            model=models.PageAnswer,
+            name="page_answer",
+            parent=ParentViewSet(name=owner.name, attribute="questionnaire_answer"),
+        )
+        question = ViewSet(
+            model=models.QuestionAnswer,
+            name="question_answer",
+            parent=ParentViewSet(name=page.name, attribute="page_answer"),
+        )
+        for viewset in (owner, page, question):
+            type(f"{viewset.name}Detail", (DetailViewPermissionRequired,), {"cv_viewset": viewset})
+            type(f"{viewset.name}Update", (UpdateViewPermissionRequired,), {"cv_viewset": viewset})
+        urls = SimpleNamespace(urlpatterns=[pattern for vs in (owner, page, question) for pattern in vs.urlpatterns])
+        # Django's resolver cache requires a hashable URLconf.
+        from types import ModuleType
+
+        module = ModuleType("navigation_demo_test_urls")
+        module.urlpatterns = urls.urlpatterns
+        with override_settings(ROOT_URLCONF=module):
+            clear_url_caches()
+            yield SimpleNamespace(owner=owner, page=page, question=question)
+    finally:
+        with _REGISTRY_LOCK:
+            _REGISTRY.clear()
+            _REGISTRY.update(snapshot)
+        check_module._VOCAB_CACHE.clear()
+        check_module._VOCAB_CACHE.update(vocabulary)
+        ContentType.objects.clear_cache()
+        clear_url_caches()
+
+
+def actor_for(models, actions=("view", "change")):
+    actor = get_user_model().objects.create_user(username="navigation-actor")
+    for model in (models.QuestionnaireAnswer, models.PageAnswer, models.QuestionAnswer):
+        grant_model_perms(actor, model, actions=actions)
+    return actor
+
+
+def navigation_context(rf, actor, root):
+    request = rf.get("/elsewhere/")
+    request.user = actor
+    return NavigationContext(request=request, root=root)
+
+
+def test_provider_prepared_answers_resolve_real_destinations(rf):
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    context = navigation_context(rf, actor_for(models), data.root)
+    with registered_targets(models) as targets:
+        result = navigation.questionnaire_navigation.resolve(context, name="questionnaire")
+        root = result.nodes[0]
+        assert root.id == f"questionnaire-answer:{data.root.pk}"
+        assert root.label == data.root.title
+        assert root.url == reverse(targets.owner.get_router_name("detail"), kwargs={"pk": data.root.pk})
+        assert root.metadata == {"page_count": 3, "answered": 3, "total": 4, "completed": False}
+        assert [page.label for page in root.children] == ["First page", "Later page", "Empty page"]
+        assert [page.metadata for page in root.children] == [
+            {"answered": 2, "total": 3, "completed": False},
+            {"answered": 1, "total": 1, "completed": True},
+            {"answered": 0, "total": 0, "completed": False},
+        ]
+        for node, page in zip(root.children, (data.first, data.later, data.empty), strict=True):
+            assert node.url == reverse(
+                targets.page.get_router_name("detail"), kwargs={"questionnaire_answer_pk": data.root.pk, "pk": page.pk}
+            )
+        first_questions = root.children[0].children
+        assert [node.label for node in first_questions] == ["Answered first", "Answered tie", "Unanswered"]
+        for node, answer in zip(
+            first_questions, (data.questions[1], data.questions[2], data.questions[0]), strict=True
+        ):
+            assert node.id == f"question-answer:{answer.pk}"
+            assert node.metadata == {"completed": answer.is_answered}
+            assert node.url == reverse(
+                targets.question.get_router_name("detail" if answer.is_answered else "update"),
+                kwargs={"questionnaire_answer_pk": data.root.pk, "page_answer_pk": data.first.pk, "pk": answer.pk},
+            )
+        assert result.template == "crud_views/experimental/navigation/tree.html"
+        assert result.node_content_template == "navigation_demo/node_content.html"
+        assert navigation.questionnaire_navigation.viewset == "questionnaire_answer"
+
+
+@pytest.mark.parametrize("page_count", [0, 1, 7])
+def test_provider_batches_data_and_reuses_loaded_root(rf, page_count):
+    models, navigation = demo_modules()
+    root = models.QuestionnaireAnswer.objects.create(title="Batch root")
+    for number in range(page_count):
+        definition = models.PageDefinition.objects.create(title=f"Page {number}", position=number)
+        page = models.PageAnswer.objects.create(questionnaire_answer=root, page=definition)
+        for position in range(4):
+            question = models.QuestionDefinition.objects.create(
+                page=definition, label=f"Q {position}", position=position
+            )
+            models.QuestionAnswer.objects.create(page_answer=page, question=question)
+    context = navigation_context(rf, None, root)
+    with CaptureQueriesContext(connection) as queries:
+        nodes = navigation.build_questionnaire_tree(context)
+    assert len(queries) == (2 if page_count else 1)
+    assert all(query["sql"].lstrip().upper().startswith("SELECT") for query in queries)
+    assert nodes[0].obj is root
+    assert len(nodes[0].children) == page_count
+    assert nodes[0].node_attrs == {"page_count": page_count, "answered": 0, "total": page_count * 4, "completed": False}
+    for page in nodes[0].children:
+        assert page.known_ancestors == (root,)
+        for question in page.children:
+            assert question.known_ancestors[0] is page.obj
+            assert question.known_ancestors[1] is root
+
+
+def test_metadata_hook_overrides_default_without_queries(rf):
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    context = navigation_context(rf, None, data.root)
+    nodes = navigation.build_questionnaire_tree(context)
+    completed = nodes[0].children[0].children[0]
+    assert completed.node_attrs == {"completed": False}
+    with CaptureQueriesContext(connection) as queries:
+        metadata = navigation.question_metadata(context, completed)
+    assert metadata == {"completed": True}
+    assert len(queries) == 0
+
+
+def test_provider_denied_question_does_not_recalculate_source_totals(rf):
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    context = navigation_context(rf, actor_for(models, actions=("view",)), data.root)
+    with registered_targets(models):
+        result = navigation.questionnaire_navigation.resolve(context)
+    root = result.nodes[0]
+    assert root.metadata == {"page_count": 3, "answered": 3, "total": 4, "completed": False}
+    assert root.children[0].metadata == {"answered": 2, "total": 3, "completed": False}
+    assert [node.label for node in root.children[0].children] == ["Answered first", "Answered tie"]
+    assert all(node.id != f"question-answer:{data.questions[0].pk}" for node in root.children[0].children)
+
+
+def seed_function():
+    try:
+        module = importlib.import_module("navigation_demo.seed")
+    except ModuleNotFoundError as exc:
+        if exc.name != "navigation_demo.seed":
+            raise
+        module = None
+    assert module is not None, "The reproducible prepared-answer seed must exist"
+    return module.seed
+
+
+def answer_models(models):
+    return (models.QuestionnaireAnswer, models.PageAnswer, models.QuestionAnswer)
+
+
+def all_demo_models(models):
+    return (models.PageDefinition, models.QuestionDefinition, *answer_models(models))
+
+
+def test_seed_idempotent_relationships_and_scalar_edits():
+    seed = seed_function()
+    models, _ = demo_modules()
+    seed()
+    roots = models.QuestionnaireAnswer.objects.order_by("pk")
+    assert roots.count() == 3
+    prepared, other, empty = roots
+    assert prepared.page_answers.count() == 2
+    assert other.page_answers.count() == 1
+    assert empty.page_answers.count() == 0
+    answers = models.QuestionAnswer.objects.filter(page_answer__questionnaire_answer=prepared)
+    assert answers.count() == 4
+    assert set(answers.values_list("is_answered", flat=True)) == {False, True}
+    assert all(answer.question.page_id == answer.page_answer.page_id for answer in models.QuestionAnswer.objects.all())
+    # Re-seeding is safe after an ordinary user edits a title or response.
+    prepared.title = "Edited title"
+    prepared.save(update_fields=["title"])
+    answer = answers.filter(is_answered=False).first()
+    answer.answer = "My own response"
+    answer.is_answered = True
+    answer.save(update_fields=["answer", "is_answered"])
+    before = {model._meta.label: list(model.objects.order_by("pk").values()) for model in all_demo_models(models)}
+    seed()
+    after = {model._meta.label: list(model.objects.order_by("pk").values()) for model in all_demo_models(models)}
+    assert after == before
+
+
+def test_seed_grants_only_explicit_answer_permissions():
+    models, _ = demo_modules()
+    seed_function()()
+    for username, actions in (("alice", ("view", "change")), ("bob", ("view",)), ("charlie", ()), ("developer", ())):
+        user = get_user_model().objects.get(username=username)
+        expected = {
+            f"navigation_demo.{action}_{model._meta.model_name}"
+            for action in actions
+            for model in answer_models(models)
+        }
+        assert {
+            permission for permission in user.get_all_permissions() if permission.startswith("navigation_demo.")
+        } == expected
+        assert not user.is_staff and not user.is_superuser
+    seed_function()()
+    bob = get_user_model().objects.get(username="bob")
+    assert not bob.has_perm("navigation_demo.change_questionanswer")
+
+
+def test_migration_is_applied_and_matches_all_model_tables():
+    from django.db.migrations.loader import MigrationLoader
+    from django.db.migrations.recorder import MigrationRecorder
+
+    models, _ = demo_modules()
+    key = ("navigation_demo", "0001_initial")
+    assert key in MigrationLoader(connection).disk_migrations
+    assert key in MigrationRecorder(connection).applied_migrations()
+    tables = connection.introspection.table_names()
+    for model in all_demo_models(models):
+        assert model._meta.db_table in tables
+    data = prepared_answers(models)
+    assert models.QuestionAnswer.objects.filter(page_answer__questionnaire_answer=data.root).count() == 4
+
+
+def test_migration_answer_uniqueness_and_cascade():
+    from django.db import IntegrityError, transaction
+
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    with pytest.raises(IntegrityError), transaction.atomic():
+        models.PageAnswer.objects.create(questionnaire_answer=data.root, page=data.first.page)
+    with pytest.raises(IntegrityError), transaction.atomic():
+        models.QuestionAnswer.objects.create(page_answer=data.first, question=data.questions[0].question)
+    data.root.delete()
+    assert models.PageAnswer.objects.count() == 1
+    assert models.QuestionAnswer.objects.count() == 1
+    assert models.PageDefinition.objects.count() == 3
+    assert models.QuestionDefinition.objects.count() == 4
+
+
+def sql_category(sql):
+    """Attribute the outer SELECT, separately from joined definitions and auth work."""
+    outer = re.search(r'\bfrom "([^"]+)"', sql.lower())
+    table = outer.group(1) if outer else None
+    if table and table.startswith("navigation_demo_"):
+        return "answer_data"
+    return {
+        "auth_permission": "permission",
+        "django_content_type": "content_type",
+        "auth_user": "actor",
+        "auth_group": "group",
+    }.get(table, "other")
+
+
+@pytest.mark.parametrize("warm", [False, True], ids=["cold", "warm"])
+@pytest.mark.parametrize("page_count, questions_per_page", [(0, 0), (1, 0), (1, 1), (3, 8), (12, 12)])
+def test_cost_provider_checker_and_hook_boundaries(rf, monkeypatch, request, warm, page_count, questions_per_page):
+    models, navigation = demo_modules()
+    owner = models.QuestionnaireAnswer.objects.create(title="Measured owner")
+    for number in range(page_count):
+        # Duplicate positions also prove the PK tie-break remains deterministic.
+        definition = models.PageDefinition.objects.create(title=f"Page {number}", position=number // 2)
+        page = models.PageAnswer.objects.create(questionnaire_answer=owner, page=definition)
+        for position in range(questions_per_page):
+            question = models.QuestionDefinition.objects.create(
+                page=definition, label=f"Question {position}", position=position // 2
+            )
+            models.QuestionAnswer.objects.create(page_answer=page, question=question, is_answered=position % 2 == 0)
+    actor = actor_for(models)
+    # The application's already-loaded owner is an explicit boundary: one lookup
+    # here, never charged to the provider or hidden inside URL reversal.
+    with CaptureQueriesContext(connection) as root_queries:
+        root = models.QuestionnaireAnswer.objects.get(pk=owner.pk)
+    assert len(root_queries) == 1
+    context = navigation_context(rf, actor, root)
+    provider_queries, hook_queries, supplied_nodes = [], [], []
+    original_hook = navigation.question_metadata
+
+    def measured_hook(context, node):
+        with CaptureQueriesContext(connection) as queries:
+            result = original_hook(context, node)
+        hook_queries.append(list(queries))
+        return result
+
+    def measured_provider(context):
+        with CaptureQueriesContext(connection) as queries:
+            nodes = navigation.build_questionnaire_tree(context)
+        provider_queries.extend(queries)
+        supplied_nodes.extend(nodes)
+        return nodes
+
+    with registered_targets(models):
+        check_module._VOCAB_CACHE.clear()
+        ContentType.objects.clear_cache()
+        if warm:
+            navigation.questionnaire_navigation.resolve(context)
+        monkeypatch.setattr(navigation, "question_metadata", measured_hook)
+        checker = Mock(wraps=link_access.check_link_access)
+        monkeypatch.setattr(link_access, "check_link_access", checker)
+        declaration = replace(navigation.questionnaire_navigation, items=measured_provider)
+        with CaptureQueriesContext(connection) as resolution_queries:
+            result = declaration.resolve(context)
+        with CaptureQueriesContext(connection) as export_queries:
+            first_export = result.to_data()
+            assert result.to_data() == first_export
+
+    data_queries = [query for query in resolution_queries if sql_category(query["sql"]) == "answer_data"]
+    categories = dict(Counter(sql_category(query["sql"]) for query in resolution_queries))
+    assert len(provider_queries) == (2 if page_count else 1)
+    assert data_queries == provider_queries  # No additional relationship read in checking/reversal.
+    assert all(query["sql"].lstrip().upper().startswith("SELECT") for query in provider_queries)
+    assert all(
+        "COUNT(" not in query["sql"].upper() and "LIMIT 1" not in query["sql"].upper() for query in provider_queries
+    )
+    assert len(hook_queries) == page_count * questions_per_page
+    assert all(queries == [] for queries in hook_queries)
+    assert len(export_queries) == 0
+    assert categories.get("other", 0) == 0, list(resolution_queries)
+    if warm:
+        assert len(resolution_queries) == len(provider_queries)
+    else:
+        assert categories.get("permission", 0) > 0
+    source_root = supplied_nodes[0]
+    assert source_root.obj is root
+    source_nodes = [source_root]
+    for page in source_root.children:
+        source_nodes.append(page)
+        source_nodes.extend(page.children)
+    assert checker.call_count == len(source_nodes) == 1 + page_count + page_count * questions_per_page
+    for call, node in zip(checker.call_args_list, source_nodes, strict=True):
+        assert call.kwargs["obj"] is node.obj
+        assert len(call.kwargs["known_ancestors"]) == len(node.known_ancestors)
+        assert all(
+            actual is expected
+            for actual, expected in zip(call.kwargs["known_ancestors"], node.known_ancestors, strict=True)
+        )
+    assert [page.label for page in result.nodes[0].children] == [f"Page {number}" for number in range(page_count)]
+    for page in result.nodes[0].children:
+        assert [node.label for node in page.children] == [
+            f"Question {position}" for position in range(questions_per_page)
+        ]
+    request.node.user_properties.append(
+        (
+            "query_costs",
+            json.dumps(
+                {
+                    "pages": page_count,
+                    "questions_per_page": questions_per_page,
+                    "warm": warm,
+                    "prior_owner_lookup": len(root_queries),
+                    "provider": len(provider_queries),
+                    "hook": sum(map(len, hook_queries)),
+                    "resolver_relationship_reads": len(data_queries) - len(provider_queries),
+                    "export": len(export_queries),
+                    "resolution_categories": categories,
+                    "resolution_total": len(resolution_queries),
+                },
+                sort_keys=True,
+            ),
+        )
+    )
+
+
+def test_provider_fresh_completion_changes_destination_and_preserves_id(rf):
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    context = navigation_context(rf, actor_for(models), data.root)
+    answer = data.questions[0]
+    with registered_targets(models) as targets:
+        original = navigation.questionnaire_navigation.resolve(context)
+        original_question = original.nodes[0].children[0].children[2]
+        assert original_question.url.endswith("/update/")
+        models.QuestionAnswer.objects.filter(pk=answer.pk).update(is_answered=True, answer="A new answer")
+        with CaptureQueriesContext(connection) as queries:
+            fresh = navigation.questionnaire_navigation.resolve(context)
+        fresh_question = fresh.nodes[0].children[0].children[2]
+        assert fresh_question.url == reverse(
+            targets.question.get_router_name("detail"),
+            kwargs={"questionnaire_answer_pk": data.root.pk, "page_answer_pk": data.first.pk, "pk": answer.pk},
+        )
+    assert len(queries) == 2
+    assert fresh_question.id == original_question.id == f"question-answer:{answer.pk}"
+    assert fresh_question.metadata == {"completed": True}
+    assert fresh.nodes[0].metadata == {"page_count": 3, "answered": 4, "total": 4, "completed": True}
+    assert original.nodes[0].metadata == {"page_count": 3, "answered": 3, "total": 4, "completed": False}
+    assert original_question.metadata == {"completed": False}
+    assert original_question.url.endswith("/update/")

@@ -1,0 +1,14 @@
+{
+  "plan_hashes": 15,
+  "prompt_source_hashes": 25,
+  "exact_plan_quotes": 1320,
+  "current_source_quotes": 401,
+  "adjudication_quotes": 187,
+  "reference_counts": {
+    "UNCHECKABLE": 220,
+    "SKIPPED": 1131,
+    "VERIFIED": 191
+  },
+  "report_checked": true,
+  "all_assertions_passed": true
+}

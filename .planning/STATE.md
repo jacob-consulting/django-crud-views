@@ -5,40 +5,169 @@ current_phase: 7
 current_phase_name: Theme-surface stability policy
 current_plan: Not started
 status: planning
-stopped_at: Phase 06.54 complete, ready to plan Phase 7
-last_updated: "2026-11-29T21:52:29.941Z"
-last_activity: 2026-11-29
-last_activity_desc: "Phase 06.54 shipped as PR #422"
-state_head: 879f87e6e70dc7eb715e247033e35f5f9df258de
+stopped_at: Phase 06.55 shipped; SonarQube cleanup issue 426 required before Phase 7
+last_updated: "2026-12-01T10:13:26.928065Z"
+last_activity: 2026-12-01
+last_activity_desc: "Recorded SonarQube cleanup #426 as prerequisite for Phase 07"
+state_head: c53656b665891abe9ed367d5d36800d3c340fef2
 progress:
-  total_phases: 61
-  completed_phases: 60
-  total_plans: 324
-  completed_plans: 324
+  total_phases: 62
+  completed_phases: 61
+  total_plans: 340
+  completed_plans: 340
+  percent: 98
 milestone_name: milestone
 ---
 
-Total Phases: 61
-Completed Phases: 60
+Total Phases: 62
+Completed Phases: 61
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-11-29)
+See: .planning/PROJECT.md (updated 2026-12-01)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 7 — Theme-surface stability policy (after Phase 06.54 shipping)
+**Current focus:** Consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before Phase 07
 
 ## Current Position
 
 Phase: 7 — Theme-surface stability policy
 Current Plan: Not started
-Total Plans in Phase: 0 (not planned)
-Status: Ready to plan
-Last activity: 2026-11-29 -- Phase 06.54 shipped as PR #422
+Total Plans in Phase: 0
+Status: Awaiting pre-phase SonarQube cleanup (#426)
+Last activity: 2026-12-01 — Recorded SonarQube cleanup #426 as prerequisite for Phase 07
 
-Next: Ship completed Phase 06.54 as authorized, refresh codebase maps, then plan Phase 7. Phase 06.54 is verified 20/20 with a clean deep review; no new phase is started automatically.
+Next: Address all SonarQube findings together in [issue #426](https://github.com/jacob-consulting/django-crud-views/issues/426), then proceed to Phase 07 (Theme-surface stability policy). Complete the cleanup before starting Phase 07; no next-phase execution has started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The example implements the standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. At the maintainer’s request, port 9000 was stopped and the normal example SQLite database was migrated and seeded on 2026-12-01. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder (served at /blueprints/ when the saved preview is started). Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. Shipped as PR #424 against main: https://github.com/jacob-consulting/django-crud-views/pull/424. CI and merge are pending; no issue closure has occurred.
+
+Progress: 61/62 phases complete; 340/340 authored plans complete.
+
+### Phase 06.55 plan 12 — 2026-11-30
+
+- The stability document explicitly classifies 171 entries across 19 categories, including the settings-safe/direct/dotted import lifecycle and example-only page_count/wrapping/source assets. The bounded AST/file/template/browser guard rejects missing/stale rows and real unclassified additions. Stable pages retain complete response bytes and SQL with no mixin, inert attributes and unused attachments; providers/checks/hooks/collectors remain idle.
+- The standalone stdlib manifest requires all 15 package Python/template/static members in every wheel and sdist. Synthetic omissions, absent/corrupt archives and recurring nox wiring pass. Fresh offline archives pass the existing allowlist and new membership guard; all required members match source bytes. An isolated installation of our own wheel proves actual package/template/render/export origins without dependency upgrades.
+- Final gates pass **21,141 core in 494.53s**, **745 examples +350 subtests in 137.37s**, **1,081 each on cached Django4.2/5.2**, **138 recorder-enabled**, **158 local preservation/inventory/cost**, **584 JS +3 integration**, and **25 browser cases +25 UI mappings**. Broad Python runs use six workers. Strict docs, scoped Ruff/66-file format, source preservation and task/product/worktree whitespace pass. Actual commands/runtime/source/artifact hashes are in 06.55-ACCEPTANCE.md and evidence/12/final-checks.json.
+- Task commits `2470f660`, `83bb45f2`, `c9073118`, `56014bc0`; acceptance `b7ab0a7c`; immediate SUMMARY `c7aab289` precedes tracking. Both RED reports pass machine/semantic validation. No authored gate is skipped, no new runtime source/dependency change occurs, and no new product stub remains. Existing Campaign/Vite/jsdom messages, optional WINDOWS mismatch and verbatim prior raw-report whitespace remain explicit limits. Full CI Python/installed-wheel matrices, other browsers and maintainer/screen-reader judgments are not claimed.
+- ROADMAP accepted **15/15 In Progress** before STATE reached ready-for-verification with counter15. One metric and three decisions retained; totals **60/62 phases**, **339/339 authored plans**. Unscoped percentage is unchanged. The SDK's state.json updated_at and next deltas are restored only after comparison, preserving pretracking user bytes. The phase remains pending review/verification; no phase.complete, ship, push, PR, merge or issue closure occurred.
+
+### Phase 06.55 plan 10 — 2026-11-30
+
+- The actual example browser harness binds source/settings before setup, migrates an owned temporary database, uses real CSRF-protected login and validates cached assets. Startup/timeout failures prove process/directory cleanup; evidence rejects missing cases, mappings, identities, screenshots and unexpected errors.
+- All 25 browser scenarios and UI considerations pass, including nine real detail/update/review pages, Bootstrap keyboard/transitions, same-owner/current identity, main/tree coexistence, denied branches, alternate prefix, overrides, no-JS/failed-adapter fallbacks and zero-request disclosure. German layouts measure 1280/1280, 320/320 and 640/640 page/viewport widths with 200% root text in the last case. Experimental sizing/indent fixes and demo-only heading/source-path wrapping resolve measured overflow; the inherited shared shell is unchanged.
+- Exact commands pass six harness tests and both smoke receipts; terminal full matrix passes in 23.005s. Affected checks pass **23 JS**, **214 rendering**, and **179 example tests plus 81 subtests**, broad Python selections with six workers. Scoped Ruff/format, syntax and diff checks pass. Six expected browser errors are labelled; none are unexpected. Maintainer visual judgment, screen-reader and other-browser certification are not claimed.
+- Task commits `3a5259bb`, `99c57e14`, `499f878a`, `24d8ff4f`; final evidence `f536939b`; immediate SUMMARY `57d2e0be` precedes tracking. Both RED reports passed machine and semantic validation. No dependency installation, skipped authored verification, stable request-gate change or production database mutation occurred. Existing warnings and the optional WINDOWS header mismatch remain documented.
+- ROADMAP accepted **14/15 In Progress** before STATE advanced once to execution counter 15. Wave 9 is complete; final acceptance plan 12 is next. One metric and three decisions retained; totals **60/62 phases**, **338/339 authored plans**. Unscoped percentage is unchanged; only the SDK state.json updated_at delta was restored after comparison, preserving user dirt byte-for-byte. No phase completion or shipping action occurred.
+
+### Phase 06.55 plan 15 — 2026-11-30
+
+- Both existing German catalogues now cover owner/main navigation, disclosure/current-state text and questionnaire model/entry/recovery/completion/experimental copy. Five core and 27 example entries added; four shared example entries gain source occurrences. All prior translations, flags and references are preserved; compiled bytes match source PO files.
+- All five models join existing translation guards. Actual authenticated owner/page/question detail, update and review requests verify translated main/tree landmarks, escaped labels, state suffixes, counts, disclosure JSON, language and CSRF logout controls. Explicit anonymous direct rendering and real early rate-limit middleware keep absent/None route metadata, render the German 429 shell/main and select no named route without calling downstream.
+- Final exact commands pass **22 in 2.37s** and **45 in 8.34s**. Affected library rendering passes **236 in 5.26s**; example i18n/navigation/project passes **179 plus 81 subtests in 16.80s**, six workers. A deterministic two-test order exposed and confirmed the owned locale-test language-restoration fix. Scoped Ruff/format, catalogue preservation/byte and diff checks pass. Five existing Campaign warnings remain documented.
+- Task commits `2e9c6bfb`, `86c0bccf`, `0391dca7`, `266e837a`; isolation/evidence `c1340457`; immediate SUMMARY `8c475b4f` precedes tracking. Both RED reports passed machine and semantic validation. Optional WINDOWS append hit the already-recorded header mismatch and made no change. No skipped verification, new dependency or production access/locale policy change occurred.
+- ROADMAP accepted **13/15 In Progress** before STATE advanced once to execution counter14. Wave8 is complete; browser plan10 is next, then final acceptance plan12. One metric and three decisions retained; totals **60/62 phases**, **337/339 authored plans**. Unscoped percentage is unchanged; only the SDK state.json updated_at delta was restored after comparison, preserving user dirt byte-for-byte. No phase completion or shipping action occurred.
+
+### Phase 06.55 plan 11 — 2026-11-30
+
+- The complete experimental reference publishes implemented records, target/owner/metadata/identity rules, raw settings timing, explicit result reuse and measured costs. Actual direct/dotted settings bodies pass fresh-process startup and later registered CRUD resolution/export. Saved Vehicle/Car identity and negative alias cases measure zero SQL; absent/None resolver recipes distinguish named and literal states.
+- Both renderer override paths, full context, finite 17-key inventory, assets and five DOM markers are documented. The stock Collapse prerequisite, readable custom-adapter fallback and template/script override route are explicit. Real reversed demo backlinks, synchronized questionnaire draft and opt-in release/migration guidance preserve stable contracts and historic decisions.
+- Final exact docs checks pass **14 in 2.12s**; unchanged reciprocal demo guard passes **118 in 2.84s**; affected docs/rendering checks pass **398 in 3.37s**, six workers. Strict docs build passes in **1.49s**; actual generated sidebar destination, scoped Ruff/format and committed/worktree diff checks pass. No src changes or dependencies.
+- Task commits `e221a49a`, `9f796329`, `127509f0`; immediate SUMMARY `16c57800` precedes tracking. Parent-approved .pages enrollment preserves the existing awesome-pages owner. Optional WINDOWS append hit the already-recorded header mismatch and made no change. TDD is not applicable to this documentation plan; browser, translation and final inventory/runtime acceptance remain later plans.
+- ROADMAP accepted **12/15 In Progress** before STATE advanced once to execution counter13. Plan15 is next. One metric and three decisions retained; totals **60/62 phases**, **336/339 authored plans**. Unscoped percentage is unchanged; only the SDK state.json updated_at delta was restored after comparison, preserving user dirt byte-for-byte. No phase completion or shipping action occurred.
+
+### Phase 06.55 plan 09 — 2026-11-30
+
+- One feature catalogue owns the explicit CRUD targets and menu variants. Named main retains all 27 previous destinations/captions/icons in order subject to shared access, plus the experimental questionnaire entry with its final docs reference. The compatibility tag delegates to the same projection; ordinary routes and collection sections preserve distinct active rules.
+- The actual shell explicitly resolves/renders main, preserving brand, xl collapse, language and CSRF-protected authentication controls. One global stylesheet coexists with scoped tree/export scripts. Actual descendant pages independently build main and questionnaire, retain unique IDs/current states, and render every selected source file. Full seed twice preserves all managed feature-model snapshots and edited answers, with formsets and developer permissions intact.
+- Exact commands pass **10 in 3.14s** and **81 in 13.23s**. Full project/demo pass **134 plus 81 subtests in 12.60s**; affected project/developer/logging/navigation/queryset/formsets/navbar pass **268 plus 209 subtests in 39.04s**, six workers. Django and scoped Ruff/format/diff checks pass; stable src is unchanged. Five existing Campaign warnings remain documented.
+- Task commits `63ddb102`, `6fa5491d`, `8b234d53`, `ea7e812b`; immediate SUMMARY `0f39a10f` precedes tracking. Both RED reports passed machine and semantic validation. Parent-approved integration deviations remove the duplicate scoped CSS link and update three dependent queryset test-helper references. Plan11.1 owns the staged docs heading/backlink and unchanged reciprocal guard; browser/final acceptance remain later plans.
+- ROADMAP accepted **11/15 In Progress** before STATE advanced once to execution counter12. Wave7 is complete; plans11/15 are next. One metric and three decisions retained; totals **60/62 phases**, **335/339 authored plans**. Unscoped percentage is unchanged; only the SDK state.json updated_at delta is restored after comparison, preserving user dirt byte-for-byte. No phase completion or shipping action occurred.
+
+### Phase 06.55 plan 14 — 2026-11-30
+
+- The shared developer allowlist adds exactly five navigation view permissions. Full-set assertions, repeated shared setup/feature seeding and 45 new write-conflict subcases preserve existing credentials, groups, object grants and rollback coverage. Feature seeds still grant no developer permissions.
+- The example owns one INFO navigation_console handler with propagation disabled and existing loggers retained. Real static-node build/render/export reaches its actual stream; absent/None and all explicit modes under both DEBUG values, count-only JSON, no duplicate propagation and stream restoration pass. Library diagnostics and stable source remain unchanged.
+- Final exact commands pass **15 plus 78 subtests in 9.01s** and **15 in 1.23s**. Affected examples pass **152 plus 156 subtests in 17.05s**; library diagnostics pass **73 in 3.90s**, six workers. Django, scoped Ruff/format and diff checks pass. Five existing Campaign warnings remain documented.
+- Task commits `79e52e7e`, `001e132c`, `13259c26`, `33eb0832`; affected evidence `d5b5d7c1`; immediate SUMMARY `50b6ff18` precedes tracking. Both RED reports passed machine and semantic validation; a supported single-target JUnit rerun resolved the subtest report mismatch. Pytest handler capture is excluded by configured application handler names.
+- ROADMAP accepted **10/15 In Progress** before STATE advanced once to execution counter11. Wave6 is complete; plan09 is next. One metric and three decisions retained; totals **60/62 phases**, **334/339 authored plans**. Unscoped percentage remains unchanged; only the SDK state.json updated_at delta is restored after comparison, preserving user dirt byte-for-byte. No phase completion or shipping action occurred.
+
+### Phase 06.55 plan 08 — 2026-11-30
+
+- Real owner/page/question detail, update and explicitly registered review routes preserve the same guard-resolved owner and cross-action identity. Child bare update GETs render exact scoped detail Cancel links; POSTs redirect to detail, persist question scalars and preserve relationships. Per-ancestor permissions, denied writes, mismatched coordinates and missing rows retain ordinary request responses.
+- The complete tree appears after breadcrumbs and before the existing card. Application metadata, entry/recovery and opt-in assets preserve ordinary headings/actions. Parent-approved source page_count uses already-loaded rows and prevents denied empty pages from producing false no-pages copy, without extra SQL. One saved result supplies HTML and json_script; real Node/jsdom consumption uses textContent, with no fetch or innerHTML.
+- Final exact commands pass **29 in 2.52s**, **14 in 2.69s**, **8 in 2.57s**. All **64 example tests pass in 4.70s**. Affected examples pass **195 plus 122 subtests in 20.58s**, before six additional ancestor cases that now pass in the final receipts. Django checks, scoped Ruff/format, Node syntax and diff checks pass. Existing Campaign warnings and WINDOWS header mismatch remain documented; stable source/schema are unchanged.
+- Task commits `a929016a`, `6b0d3c75`, `dadf695e`, `963761ad`, `25f7c95d`, `c05cb29d`; acceptance evidence `283d3a9e`; immediate SUMMARY `3cc433eb` precedes tracking. All three RED reports pass machine/semantic validation. Source-panel rendering/catalogue integration, main co-display, translations and browser acceptance remain assigned to later plans.
+- ROADMAP accepted **9/15 In Progress** before STATE advanced once to execution counter10. One metric and three decisions retained after removing duplicate SDK additions from yielded tracking commands. Totals **60/62 phases**, **333/339 authored plans**; unscoped percentage unchanged. Only the SDK state.json updated_at delta is restored after comparison, preserving user dirt byte-for-byte. No phase completion or shipping action occurred.
+
+### Phase 06.55 plan 13 — 2026-11-30
+
+- Stable core142/workflow18 inventories remain explicit and separate from the exact 17 installed experimental keys. Lifecycle, fresh import and both workflow configurations verify 159/177 effective defaults, theme/project precedence and negative cases. Literal masks cover only approved AppConfig value spans; unknown slots, stray literals and default collisions remain rejected.
+- Only the exact experimental navbar path joins the native data-attribute allowlist. Literal bs and theme-prefix mutations still reject unrelated templates and native tree toggles. Canonical buttons/settings references explicitly classify experimental keys and raw call-time settings, with minor/patch/promotion policy and links for plan11 completion.
+- Final exact commands pass **413 in 3.98s** and **91 in 2.10s**, six workers. Scoped Ruff/format and diff checks pass. Production source is unchanged. Both RED reports passed machine and semantic validation; no plan verification was skipped.
+- Task commits `19d0dfda`, `d2dfab23`, `9b34d0fa`, `d2c079d7`; immediate SUMMARY `676f2cf5` precedes tracking. ROADMAP accepted **8/15 In Progress** before STATE advanced once to execution counter9. One metric and three decisions retained; totals **60/62 phases**, **332/339 authored plans**. Only the SDK state.json updated_at delta was restored after comparison, preserving user dirt byte-for-byte. Full phase/browser/example/installed-distribution and strict documentation acceptance remain later plans; no phase completion or shipping action occurred.
+
+### Phase 06.55 plan 06 — 2026-11-30
+
+- Raw call-time diagnostics support DEBUG-dependent absent/None and explicit off/log/comment/both. Off constructs no collector; synchronous scopes count configured connections without retaining SQL/parameters. Latest build/render/export records stay outside node export; safe render comments label original build costs separately, and empty output stays exactly empty in every mode. E005 is metadata-only and public imports remain settings-safe.
+- Final exact commands pass **73 in 2.24s** and **140 in 3.51s**. All navigation, public/private link access and matrix, navbar/costs, breadcrumb access/costs and Guardian checker/cost/content-type regressions pass **2,403 in 28.79s**, six workers. Scoped Ruff/format and diff checks pass; stable access/ancestor/navbar/Guardian source is unchanged.
+- Guardian first builds measure **6 cold / 4 warm** queries, including two deliberate metadata hooks; a fresh resolution repeats decisions/hooks with only those **2 hook queries**. Saved render/export and reversal-only domain work measure zero. A queryset provider uses one SELECT while hook cost grows per node; no constant total-query promise. Actual anonymous login redirects and object403 gates remain authoritative.
+- Task commits `01d343dc`, `98e16c73`, `fee20d22`, `77b6c572`; regression evidence `40508c70`; immediate SUMMARY `a41ba13c` precedes tracking. Both intended RED reports pass machine/semantic validation. One test-isolation spy leak was corrected without a production workaround. No skipped/unrun plan tests or new dependencies remain.
+- ROADMAP accepted **7/15 In Progress** before STATE advanced once to execution counter8. Plan13 is next. One metric and three decisions retained; totals **60/62 phases**, **331/339 authored plans**. Unscoped percentage remains unchanged; only the SDK state.json timestamp delta is restored after comparison, preserving user dirt byte-for-byte. Full phase/browser/example/installed-distribution acceptance remains later plans; no phase completion or shipping action occurred.
+
+### Phase 06.55 plan 05 — 2026-11-30
+
+- Opt-in `cv.experimentalNavigation.init(root=document)` initializes complete trees synchronously, then uses only the unchanged collapse adapter for accepted interactive changes. Missing dependencies leave readable lists; wrapper-scoped targets and exactly the five plan04 markers remain. Localized JSON names, refused transitions, focus return and isolated failure recovery are covered; queued library callbacks cannot hide recovered links.
+- Scoped CSS supplies wrapping, logical narrow-screen indentation, natural tree height, 40px controls, visible focus and viewport-bounded dropdowns. The existing children template already supplies the required escaped translated ARIA contract. No global asset registration or stable adapter/source change occurred.
+- Final JS plus isolated Node harness: **23 passed in 11.36s**. Exact renderer selection: **108 passed in 2.29s**. All navigation/asset regressions: **454 passed in 3.39s**, six workers. Scoped Ruff/format, Node syntax and diff checks pass. Browser layout, native activation and real Bootstrap transitions remain plan10 acceptance.
+- Task commits `7f8219bd`, `e08f2047`, `33d9e954`, `35ddb484`, `60718443`; immediate SUMMARY `574772d7` precedes tracking. Both intended RED assertions passed machine/semantic validation; a supported JUnit rerun replaced an incompatible multiline TAP evidence record before implementation. No production tests remain skipped or unrun.
+- ROADMAP accepted **6/15 In Progress** before STATE advanced once to execution counter7. Wave5 plans06/13 are next; totals **60/62 phases**, **330/339 authored plans**. One metric and three decisions retained. Unscoped percentage remains unchanged; only SDK state.json timestamp deltas were restored, preserving user edits byte-for-byte. No phase completion or shipping action occurred.
+
+### Phase 06.55 plan 07 — 2026-11-30
+
+- Independent PageDefinition/QuestionDefinition and QuestionnaireAnswer → PageAnswer → QuestionAnswer models, actual initial migration, atomic repeatable seed and the complete application-owned builder are implemented. Ordered joins/prefetch keep source selection at the supplied owner; explicit object/ancestor coordinates feed the unchanged public checker. Hook values override defaults, source totals survive permission filtering, and fresh completion changes destinations without changing IDs.
+- Seed repetition preserves edited titles/answers and relationships. Alice receives view/change and Bob view on answer models; developer grants remain with plan14's shared allowlist. Plan08 owns actual pages and the declared content template; plan09 owns catalogue enrollment; plan15 owns i18n guard/catalogue completion.
+- All **21 new tests** pass within **158 affected examples plus 122 subtests in 19.43s**, six workers. Migration check reports no changes; scoped Ruff/format and diff checks pass. Ten cold/warm cost cases through 12 pages/144 questions measure provider **two SELECTs**, **one with no pages**, zero hook/export/reversal-only data queries and one separately measured prior owner lookup. Five existing Campaign pagination warnings are recorded in deferred-items.
+- Task commits `c093cdd7`, `3c6514b4`, `c9a5c0de`, `5ba5a7bf`, `53aae516`; affected evidence `48b3f251`; immediate SUMMARY `d2979794` precedes tracking. Both RED reports pass machine/semantic validation. Task3 adds acceptance tests that passed against task1 without further production changes. No stable source, dependency or developer database mutation occurred.
+- ROADMAP accepted **5/15 In Progress** before STATE advanced once to execution counter6; Wave4 is complete and Wave5 plans05/06/13 are next. One metric and three decisions retained; totals **60/62 phases**, **329/339 authored plans**. The unscoped percentage remains unset. Only SDK-derived state.json timestamp changes are restored against the pretracking snapshot; unrelated user dirt remains intact. No phase completion or shipping action occurred.
+
+### Phase 06.55 plan 04 — 2026-11-30
+
+- Shared render_result produces escaped top-menu projections and complete nested trees without repeating resolution. Deep dropdown display preserves every retained own/descendant link and emits the exact warning without changing export. Unique render/panel IDs, caller/request context, current-page/entity/section semantics, denied groups/pruning and empty output are covered.
+- All 17 experimental slots live in installed-app defaults with observed default/theme/project precedence; stable core keys, typo checks and navbar output retain their contracts. Plan05 handoff: tree controls start hidden, panels visible, aria-expanded=true, initial-open markers supply enhancement state, and data-cv-experimental-toggle contains escaped JSON with translated expand/collapse names.
+- Final renderer module: **212 passed in 2.08s**. Affected navigation, class checks, navbar/costs and breadcrumb access: **1,537 passed in 6.07s**, six workers. Scoped Ruff/format and diff checks pass. Stable checker/ancestor/navbar/class-registry source is unchanged. Browser/CSS/JS, broader guards, translations and full acceptance remain assigned to later plans.
+- Task RED/GREEN commits `455e8f7c`, `fc4ea09e`, `a6f6616a`, `1dd74b6e`, `bd9eb5b5`, `d7026f88`; preservation evidence `79de7193`; immediate SUMMARY `7d49552d`. All three RED reports pass machine and semantic validation. The parent approved the minimal plan01 tracer adjustment to assert escaped label and required Current item suffix separately.
+- ROADMAP accepted **4/15 In Progress** before STATE advanced once to plan5; the actual next wave task remains plan07. One metric and three decisions recorded; totals **60/62 phases**, **328/339 authored plans**. The unscoped percentage remains unset. The SDK changed only state.json's timestamp; comparison and restoration preserve the pretracking user file byte-for-byte.
+- Optional WINDOWS append encountered an existing header/separator mismatch against its fenced JSON. The ledger is untouched; the phase deferred-items file records the tooling issue. No package install, phase completion or shipping action occurred.
+
+### Phase 06.55 plan 03 — 2026-11-30
+
+- Named registration reads raw project overrides per lookup and imports only requested dotted declarations. Fresh-interpreter public imports and actual settings-module startup preserve the final stable-setting sentinel. Direct declarations, forward targets, live override restoration and tenant/manager top-five selection pass.
+- Explicit view/template resolution reuses exact owner and higher ancestor objects on owner detail and descendant detail/update/custom pages, with zero navigation SQL. Multiple local/global names coexist; repeated resolution is fresh and saved result render/export adds no provider/hook work. Metadata-only E001–E004 checks retain cooperative super checks and defer targets until URL readiness without evaluating providers, lazy labels, QuerySets or unused dotted declarations.
+- Final navigation/import selection passes **261 in 4.91s**; exact attachment selection **8 in 3.15s**, checks **53 in 2.99s**, and existing public/private checker, link matrix and navbar/cost selection **1,746 in 21.01s**, all broad runs with six workers. Scoped Ruff/format and diff checks pass; stable checker/ancestor/navbar/request paths remain unchanged.
+- Task commits `c8709de3`, `e412cc60`, `7354efdd`, `d7f98b21`, `5a1d7a63`, `a009160e`; immediate SUMMARY commit `043306d7` precedes tracking. All three actual RED reports pass machine/semantic validation. Evidence is under phase `evidence/03/`. Full stock templates, diagnostics, example and final full phase acceptance remain with later plans.
+- ROADMAP accepted **3/15 In Progress** before STATE advanced once to plan4. One metric and three decisions recorded; totals are **60/62 phases**, **327/339 authored plans**. The unscoped percentage remains unset. Only the SDK-derived state.json timestamp delta is restored against the immediate pretracking snapshot; existing user changes remain intact. No install, phase completion or shipping action occurred.
+
+### Phase 06.55 plan 02 — 2026-11-30
+
+- Complete provider/child traversal, denied-parent grouping/pruning, empty-group removal, retained-only metadata hooks and strict detached JSON snapshots are implemented. Current entities and collection sections use declared ViewSet/model/PK/alias plus complete ordered ancestry; Resource type/PK matching stays query-free. Saved Vehicle/Car representation equivalence, unsaved/UUID exclusions and missing/None resolver metadata are covered.
+- Final navigation selection passes **127 in 2.80s**, exact identity command **44 in 3.36s**, and existing public/private checker, link matrix, navbar/costs and ancestor Resource selection **1,785 in 23.34s**, all broad runs with six workers. Scoped Ruff/format and diff checks pass; stable checker/ancestor/navbar/request paths remain unchanged.
+- Task commits `6f2aaa7d`, `584bfbf1`, `64b0952f`, `c326cab5`; immediate SUMMARY commit `c563c92b` precedes tracking. Both RED reports passed machine/semantic validation before GREEN. Evidence is under phase `evidence/02/`. Later plans retain integration, renderers, diagnostics, example and full phase acceptance responsibilities.
+- ROADMAP accepted **2/15 In Progress** before STATE advanced once to plan3. One metric and three decisions recorded; totals are **60/62 phases**, **326/339 authored plans**. The unscoped percentage remains unset. Only the SDK-derived state.json timestamp delta was restored after key comparison; existing user changes remain intact. No install, phase completion or shipping action occurred.
+
+### Phase 06.55 plan 01 — 2026-11-30
+
+- Settings-safe declarations, a shared resolver, exact CRUD/ordinary routing, the render tag/tree tracer and copied data export are implemented. Each selected CRUD node delegates once to the unchanged public checker. Custom keys/card fallback, explicit coordinates, three ancestors/Resource leaves/proxy parents, denial before reversal and safe ordinary URLs are covered; request gates stay authoritative.
+- Final new-module checks pass **62 in 2.56s** and the existing public/private checker, link matrix, navbar and navbar-cost selection passes **1,746 in 22.71s**, both with six workers. Fresh-process import before settings, scoped Ruff and diff checks pass. Full core, browser, examples, recorder-enabled, other runtimes and installed-distribution lanes remain unclaimed for this plan.
+- Task commits `55180f24`, `55ec47c9`, `1e5ef63f`, `0a622c46`; immediate SUMMARY commit `6e43e5e3` precedes tracking. Both meaningful RED reports passed machine/semantic validation before GREEN. Raw evidence lives in phase `evidence/01/`. Planned metadata/entity identity, registry, full stock renderers and diagnostics remain assigned to later plans.
+- ROADMAP accepted **1/15 In Progress**; the stale dotted row and Wave 2 readiness are reconciled. STATE advanced once to plan2, recorded one metric and two decisions; totals are **60/62 phases**, **325/339 authored plans**, with the unscoped percentage left unset. Only the SDK-derived state.json timestamp change is restored against the immediate pretracking snapshot. User configuration and unrelated dirt remain intact. No install, phase completion, ship, push, PR, merge or issue closure occurred.
+
+### Phase 06.55 plan convergence — 2026-11-30
+
+- Fifteen plans / 35 tasks in 10 waves cover issue #423's 12 acceptance criteria, NAV-D01–NAV-D24, all five discussion decisions and 25 UI obligations. The approved full-DOM tree, root/active-path expansion, experimental JavaScript path and top-menu choices remain intact.
+- Converged after eight external review cycles: zero current HIGH concerns, zero actionable non-HIGH concerns and zero open plan-revision conflicts. Final plan revision `3330d2b7`; final review `591f3836`, grounding/diagnostics `903f0ea9`. Prior findings are incorporated or carry explicit dispositions.
+- Fable and Grok each completed source-cited review of all 15 plans in cycle 8. Gemini supplied no review after its confirmed 1,800-second outer timeout and has no consensus weight. All three lanes launched concurrently; future selected-runtime reviews retain parallel dispatch and the increased OpenCode timeout.
+- Independent plan checking reports zero blockers/warnings. Fresh final checks confirm five-decision coverage, approved UI contract, 45 explicit verification failure conditions, unchanged reviewed plan hashes and exact adjudication evidence. The command-path probe is not applicable to these Python commands; incomplete intel leaves semantic/signature claims uncheckable rather than proven. No product tests, builds or implementation ran.
+- Phase remains planned at 0/15; totals remain 60/62 completed phases and 324/339 completed plans. Unrelated dirty files are preserved. The next step is phase execution, not phase completion or shipping.
 
 ### Phase 06.54 completion — 2026-11-29
 
@@ -1962,7 +2091,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 313
+- Total plans completed: 329
 
 - Total plans completed: 186
 - Average duration: -
@@ -2028,6 +2157,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.52 | 3 | - | - |
 | 06.53 | 3 | - | - |
 | 06.54 | 3 | - | - |
+| 06.55 | 16 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -2264,6 +2394,21 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.54 P01 | 12min | 2 tasks | 4 files |
 | Phase 06.54 P02 | 8min | 3 tasks | 2 files |
 | Phase 06.54 P03 | 15min | 2 tasks | 6 files |
+| Phase 06.55 P01 | 12min | 2 tasks | 8 files |
+| Phase 06.55 P02 | 12min | 2 tasks | 5 files |
+| Phase 06.55 P03 | 18min | 3 tasks | 7 files |
+| Phase 06.55 P04 | 13min | 3 tasks | 10 files |
+| Phase 06.55 P07 | 7min | 3 tasks | 8 files |
+| Phase 06.55 P05 | 11min | 2 tasks | 6 files |
+| Phase 06.55 P06 | 11min | 2 tasks | 8 files |
+| Phase 06.55 P13 | 7min | 2 tasks | 6 files |
+| Phase 06.55 P08 | 12min | 3 tasks | 10 files |
+| Phase 06.55 P14 | 5min | 2 tasks | 4 files |
+| Phase 06.55 P09 | 10min | 2 tasks | 10 files |
+| Phase 06.55 P11 | 12min | 3 tasks | 10 files |
+| Phase 06.55 P15 | 9min | 2 tasks | 6 files |
+| Phase 06.55 P10 | 27min | 2 tasks | 10 files |
+| Phase 06.55 P12 | 19min | 2 tasks | 9 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2275,6 +2420,12 @@ The following dated checkpoints and accumulated decisions preserve execution his
 ## Accumulated Context
 
 ### Decisions
+
+- [Phase 06.55 final]: Keep named menus and entity trees opt-in and experimental; the shared access-aware result serves HTML and data without hidden rebuilds.
+- [Phase 06.55 final]: Use the original Bootstrap 5.3 top navbar; scope custom styling to the questionnaire tree and preserve shared owner header/list overview.
+- [Phase 06.55 final]: Retain 18 finite experimental class slots separately from the stable142 core/18 workflow keys; installed totals160/178.
+- [Phase 06.55 final]: Explicitly log count-only navigation build/render/export diagnostics in the example; totals exclude earlier request work.
+- [Phase 06.55 final]: Keep all A/B/C blueprints and their stdlib restart launcher in the phase archive, including B.
 
 - [Phase 06.51] Shared target-aligned link checks now enforce declared parent and known higher gates; nested Guardian create admits the actor and immediate parent before overrides. Preserve request authorization, bounded actual-Cancel parent lookup and the documented parent-only ordinary-link/Cancel distinction. Retire obsolete adapters only after their last caller moves; keep historical evidence immutable and current measurements source-bound.
 
@@ -2696,6 +2847,50 @@ Recent decisions affecting current work:
 - [Phase 06.54]: Attribute first-build domain reads separately from permission/content-type work; keep fresh decision builds separate from the existing memoized accessor.
 - [Phase 06.54]: Document the existing builder replacement versus super boundary and eager context lifecycle without adding another check or customization API.
 - [Phase 06.54]: Bind all final source gates to one unchanged input manifest and retain separate JUnit files; reuse passing receipts for later planning-only work.
+- [Phase 06.55]: Keep navigation declaration imports and construction settings-safe; operational helpers load only on explicit use.
+- [Phase 06.55]: Resolve each CRUD destination once through the public checker, then reverse using only explicit nonconflicting coordinates; ordinary URLs match exact routes or local paths.
+- [Phase 06.55]: Snapshot retained metadata after shallow hook overrides; reject non-JSON data without evaluating application objects.
+- [Phase 06.55]: Match saved ORM identities by declared concrete model, PK, alias and complete scope; Resource identity uses concrete Python type and PK, without queries.
+- [Phase 06.55]: Read current ancestors only from the real view guard; provider-root context and URLs never fill missing current scope.
+- [Phase 06.55]: Read raw CRUD_VIEWS_NAVS per lookup/check; import only the requested dotted value and never cache selected declarations.
+- [Phase 06.55]: Keep view attachment inert and resolve owner/higher objects from the real view guard, with explicit result reuse.
+- [Phase 06.55]: Inspect only static list/tuple trees and callable signatures; dynamic iterables and dotted settings remain runtime responsibilities.
+- [Phase 06.55]: Keep rendering as a safe presentation copy; flatten only the stock top template and never mutate resolved/exported hierarchy.
+- [Phase 06.55]: Encode render-instance and node IDs injectively; keep all tree panels visible and disclosure buttons hidden before enhancement.
+- [Phase 06.55]: Use exactly 17 installed-app class keys and the existing registry precedence; do not widen stable key or typo grammar.
+- [Phase 06.55]: Keep all relation loading in the example provider: ordered page joins and one question Prefetch; supplied owner/ancestor objects drive checks and reversal.
+- [Phase 06.55]: Use deterministic definition/owner seed IDs and unique answer relationships; defaults preserve edited titles, answers and completion on repeat seeds.
+- [Phase 06.55]: Grant only Alice view/change and Bob view on answer models; developer reads remain the shared allowlist responsibility in plan14.
+- [Phase 06.55]: Keep initialization synchronous and animation-free; only interactive changes call the unchanged collapse adapter.
+- [Phase 06.55]: After failure, hide controls and hold panels visibly open despite any already-queued library transition completion.
+- [Phase 06.55]: Keep assets explicitly opt-in and retain exactly the five plan04 experimental DOM hooks.
+- [Phase 06.55]: Keep latest build/render/export records in a bounded result.diagnostics mapping, outside to_data().
+- [Phase 06.55]: Read raw diagnostic settings per operation; absent/None follows DEBUG and off never constructs a collector.
+- [Phase 06.55]: Log count-only JSON at INFO; render comments label original_build_queries separately, with null for an unmeasured build.
+- [Phase 06.55]: Keep stable 142 core and 18 workflow inventories separate from the 18 installed experimental keys; effective totals are 160 without workflow and 178 with workflow (updated after the dropdown-link correction).
+- [Phase 06.55]: Allow only the experimental navbar exact template path and exact AppConfig default-value spans; keep unrelated literals, slots and native tree toggles rejected.
+- [Phase 06.55]: Document raw call-time navigation settings in a separately classified experimental section; plan11 supplies the full reference and final stability policy.
+- [Phase 06.55]: Keep page relationships immutable: PageAnswer has no scalar edit fields, so its explicit form fields are empty; child Cancel and save destinations are detail.
+- [Phase 06.55]: Supply source page_count from already-loaded provider rows so denied empty pages cannot trigger false no-pages copy, without additional SQL.
+- [Phase 06.55]: Resolve once in the existing cv_navbar insertion block; reuse that result for HTML and json_script, with app-relative source files and external textContent consumption.
+- [Phase 06.55]: Keep all five navigation model reads in the shared explicit developer allowlist; feature seeds never grant developer permissions.
+- [Phase 06.55]: Configure one application-owned navigation_console StreamHandler at INFO with propagation disabled and existing loggers retained.
+- [Phase 06.55]: Observe named application handlers directly and restore their streams in finally; exclude pytest capture handlers.
+- [Phase 06.55]: Keep explicit CRUD target pairs and variant records in the feature catalogue; navigation_groups projects menu entries without changing home/source metadata.
+- [Phase 06.55]: Resolve named main explicitly in the existing shell, using its one application-owned example-main render instance; load navigation CSS once globally and keep tree/export scripts scoped.
+- [Phase 06.55]: Preserve shared access and section semantics in real menu tests; keep the exact new documentation reference for dependent plan11.1 to complete.
+- [Phase 06.55]: Execute actual documented settings bodies in fresh interpreters through setup and resolution, with explicit checkout source paths.
+- [Phase 06.55]: Keep generated documentation navigation in its existing awesome-pages .pages owner rather than duplicate the tree in mkdocs.yml.
+- [Phase 06.55]: Document experimental policy for every surface while preserving stable NavBar, link checker, adapters and request contracts.
+- [Phase 06.55]: Extend existing German catalogues by finite inspected source entries; preserve all prior translations and compile with cached polib.
+- [Phase 06.55]: Test translated accessible names and metadata on real authenticated pages, preserving English seed and teaching content.
+- [Phase 06.55]: Keep request users explicit and route metadata absent on early-429 fixtures; restore each locale test’s incoming active language.
+- [Phase 06.55]: Bind the actual example settings and source package before setup; use real CSRF-protected login and a migrated runner-owned loopback database.
+- [Phase 06.55]: Keep evidence fail-closed: exact scenarios and UI mappings, runtime/source identities, cached asset hashes, expected-error labels, screenshots and cleanup are mandatory.
+- [Phase 06.55]: Fix measured intrinsic-width and indentation defects inside experimental CSS; keep translated card/source-path wrapping local to the questionnaire example.
+- [Phase 06.55]: Keep the experimental inventory finite and explicit; discover additions and require deliberate classification rather than exempting an arbitrary prefix.
+- [Phase 06.55]: Inspect archives with a Django-independent explicit manifest and run it after the existing nox allowlist check against the same fresh build.
+- [Phase 06.55]: Separate source-suite, archive, installed-wheel-smoke and browser evidence; leave phase completion and human judgments to the orchestrator.
 
 ### Pending Todos
 
@@ -2797,6 +2992,7 @@ None yet.
 - Phase 06.52 inserted after Phase 06.51: Publish check_link_access as the documented way to decide a link - stage 3c (#414); approved D-53/D-54, baseline 1d538046 after merged PR #415. Before Phase 7 and the 1.0 freeze; PR target feature/link-access-check-design. (URGENT)
 - Phase 06.53 inserted after Phase 06.52: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418); settled issue handover, reviewed baseline 8abd1e8b, PR target feature/link-access-check-design. Land before the feature branch merges to main and before Phase 7. (URGENT)
 - Phase 06.54 inserted after Phase 06.53: Make generated breadcrumb links respect target access - stage 4 (#419); settled issue handover, denied title-only items and guard ancestor reuse. Start implementation on main after stages 1–3 and #418 land; complete before Phase 7. (URGENT)
+- Phase 06.55 inserted after Phase 06.54: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423); NAV-D01–NAV-D24 and all 12 acceptance criteria preserved. Follow shipped stages 1–4; deliver shared resolver then declarations/providers/renderers together, with example main-menu adoption and explicit experimental classification before Phase 7. (URGENT)
 
 ## Deferred Items
 
@@ -2806,6 +3002,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-11-29T21:50:51Z
-Stopped at: Phase 06.54 complete; shipping authorized, then Phase 7 ready to plan
+Last session: 2026-12-01T08:42:20.505653Z
+Stopped at: Phase 06.55 shipped; complete consolidated SonarQube cleanup #426 before Phase 07
 Resume file: None

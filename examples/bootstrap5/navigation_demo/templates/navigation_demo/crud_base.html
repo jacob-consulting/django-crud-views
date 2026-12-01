@@ -1,0 +1,64 @@
+{% extends "project/base.html" %}
+{% load static i18n crud_views example_tags crud_views_experimental_navigation %}
+
+{% block content %}
+    <link rel="stylesheet" href="{% static 'navigation_demo/navigation.css' %}">
+    <div class="navigation-demo">
+        {% example_about %}
+        {% block cv_breadcrumb %}{% cv_breadcrumb %}{% endblock %}
+        {% resolve_navigation 'questionnaire' as tree %}
+
+        <header class="navigation-demo-owner">
+            <div>
+                <div class="small text-body-secondary">{% translate "Questionnaire answer" %}</div>
+                {% cv_navbar_identity %}
+                {% if tree.nodes.0.metadata.answered != None and tree.nodes.0.metadata.total != None %}
+                    <div class="small text-body-secondary">
+                        {% if tree.nodes.0.metadata.completed %}{% translate "Completed" %}{% else %}{% translate "In progress" %}{% endif %}
+                        · {% blocktranslate with answered=tree.nodes.0.metadata.answered total=tree.nodes.0.metadata.total %}{{ answered }} of {{ total }} answered{% endblocktranslate %}
+                    </div>
+                {% endif %}
+            </div>
+            {% block cv_navbar %}{% cv_navbar_items %}{% endblock %}
+        </header>
+
+        <button type="button" class="btn btn-outline-secondary navigation-demo-mobile-toggle" hidden
+                data-navigation-demo-toggle data-bs-toggle="collapse" data-bs-target="#navigation-demo-sidebar"
+                aria-controls="navigation-demo-sidebar" aria-expanded="false">
+            {% translate "Questionnaire navigation" %}
+        </button>
+        <div class="navigation-demo-split">
+            <aside class="navigation-demo-sidebar" id="navigation-demo-sidebar">
+                {% render_navigation tree %}
+                {% if tree.nodes.0.metadata.page_count == 0 %}
+                    <p>{% translate "This questionnaire has no pages yet." %}</p>
+                {% endif %}
+            </aside>
+            <div class="card navigation-demo-content">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        {% cv_heading_icon view.cv_get_header_icon location="page" as title_icon %}
+                        {% cv_heading "header" level=1 size=3 class="mb-0" icon_class=title_icon.host_class %}
+                            {{ title_icon.inline_html }}
+                            {% block cv_header %}{% cv_header %}{% endblock %}
+                        {% endcv_heading %}
+                        {% block cv_context %}{% cv_context_actions object %}{% endblock %}
+                    </div>
+                    {% block cv_paragraph %}{% cv_paragraph %}{% endblock %}
+                </div>
+                <div class="card-body">
+                    {% block cv_filter %}{% endblock %}
+                    {% block cv_content %}{% endblock %}
+                </div>
+            </div>
+        </div>
+        {{ tree.to_data|json_script:"navigation-demo-questionnaire-data" }}
+        <p class="small text-break mt-3" data-navigation-demo-export="navigation-demo-questionnaire-data" hidden>
+            {% translate "Exported navigation nodes:" %} <span data-navigation-demo-count></span>
+        </p>
+        <p class="small text-break">{% translate "Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility." %}</p>
+        {% snippet_panels %}
+    </div>
+    <script defer src="{% static 'crud_views/experimental/navigation/tree.js' %}"></script>
+    <script defer src="{% static 'navigation_demo/export.js' %}"></script>
+{% endblock content %}

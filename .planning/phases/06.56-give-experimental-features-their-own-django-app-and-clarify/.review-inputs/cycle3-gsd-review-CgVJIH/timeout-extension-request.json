@@ -1,0 +1,105 @@
+{
+  "user_request": "Give Gemini an extra 10 minutes beyond the configured 30-minute cap",
+  "scope": "cycle3 active Gemini lane only",
+  "pid": 501198,
+  "runner_pid": 501129,
+  "child_start_utc_seconds": "2026-12-01 14:45:21 UTC",
+  "configured_timeout_seconds": 1800,
+  "original_deadline_utc_approx": "2026-12-01 15:15:21 UTC",
+  "requested_deadline_utc_approx": "2026-12-01 15:25:21 UTC",
+  "applied": false,
+  "reason": "No supported active timeout extension. Config is resolved once; active invocation is cp.spawnSync with native timeout and SIGKILL. Editing configuration or runtime source cannot safely alter the already armed timeout. Current reviewer preserved without restart or process manipulation.",
+  "timing_precision": "Process start is observed to whole seconds; timeout arming may differ by a subsecond interval.",
+  "source_evidence": [
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1617,
+      "quote": "    const REVIEW_LANE_USAGE = 'Usage: review-lane <plan|invoke|sections|flags|availability|dispatch-step|explicit-from-argv> [--selected a,b] [--run-dir D] [--repo-root R]';"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1618,
+      "quote": "    if (!['plan', 'invoke', 'sections', 'flags', 'availability', 'dispatch-step', 'explicit-from-argv'].includes(sub)) {"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1619,
+      "quote": "      error(REVIEW_LANE_USAGE);"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1620,
+      "quote": "      return;"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1632,
+      "quote": "    // reads exactly like \"nothing configured\" and drops every model override without an error."
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1633,
+      "quote": "    let resolved = {};"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1634,
+      "quote": "    try { resolved = (cfgLoader.loadConfigResolved(cwd) || {}).config || {}; } catch { resolved = {}; }"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1635,
+      "quote": "    const configGet = (key) => {"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1636,
+      "quote": "      let cur = resolved;"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1637,
+      "quote": "      for (const part of String(key).split('.')) {"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1671,
+      "quote": "        const { command: spawnBinary, args: spawnArgv, windowsVerbatimArguments } = projectSpawnInvocation(binary, argv);"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1672,
+      "quote": "        const r = cp.spawnSync(spawnBinary, spawnArgv, {"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1673,
+      "quote": "          input: opts.input,"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1674,
+      "quote": "          encoding: 'utf8',"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1675,
+      "quote": "          timeout: opts.timeoutMs,"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1676,
+      "quote": "          killSignal: 'SIGKILL',"
+    },
+    {
+      "path": "/home/alex/.codex/gsd-core/bin/gsd-tools.cjs",
+      "line": 1677,
+      "quote": "          maxBuffer: 64 * 1024 * 1024,"
+    }
+  ],
+  "original_lane_completed_normally": true,
+  "completion_observed_at": "2026-12-01T15:06:02.544992+00:00",
+  "completion_artifact_mtime": "2026-12-01T15:05:15.874448+00:00",
+  "continuation_required": false,
+  "continuation_started": false
+}

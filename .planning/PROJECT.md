@@ -18,6 +18,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Opt-in named menus and owner-rooted entity trees share explicit target access checks, retained HTML/data results, finite experimental theme slots and measured count-only diagnostics. The example uses a standard Bootstrap navbar and the accepted questionnaire split layout/list, with reusable A/B/C blueprints — Phase 06.55; canonical 82/82, UAT three checks, review findings resolved and security 34/34.
+
 - ✓ Generated non-active breadcrumb destinations respect target permission/state checks, retain denied titles without URLs and reuse guarded ancestor instances — Phase 06.54 (#419), stage 4. Three plans/seven tasks complete; 20/20 verified, AC1–AC5 and six decisions honored. Review found and closed a disabled-anonymous Guardian regression with a bounded default-hook correction. Current core20,499 and examples637+300 subtests pass; shipping to main follows separately.
 
 - ✓ Guardian create preserves concrete-compatible supplied-parent identity, and the public link checker requires exact own-ViewSet target registration — Phase 06.53 (#418). Three plans/seven tasks complete; 12/12 must-haves and AC1–AC6 verified, clean deep review, seven mitigations closed. Final core 20,441 and examples 637 plus 300 subtests pass. Integration targets `feature/link-access-check-design` before its merge to main and Phase 7.
@@ -195,6 +197,9 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Keep experimental navigation opt-in with explicit declarations, one access-aware retained tree, and 18 classified theme slots | Avoid hidden work and preserve stable rendering paths while allowing bounded experimental evolution | Validated Phase 06.55; 82/82 must-haves, no required gaps |
+| Showcase the original Bootstrap 5.3 navbar and use an example-specific shared-owner split layout | Keep the example familiar and maintainable; preserve B for later exploration | Maintainer choice implemented; 25 browser cases pass, blueprints archived |
+| Enable count-only navigation diagnostics explicitly in the examples | Make build/render/export costs observable without logging SQL or claiming whole-request totals | 15 logging checks and live records verified |
 | Check exact registered breadcrumb destinations with target-owned objects and guard-first ancestor reuse | Keep generated navigation consistent with permission/state policy without extra guarded ancestor reads; preserve prefixes, active data and request authority | Validated Phase 06.54; 20/20, identity/SQL/request regressions pass |
 | Deny explicitly disabled Guardian anonymous identities in the default object hook after global fallback | Prevent newly reached breadcrumb checks from crashing public hosts while preserving configured grants and genuine errors | CR-01 fixed and independently reviewed; 16 boundary cases pass |
 | Normalize the declared Guardian parent model, preserve the supplied instance, and use child FK fallback only for child-only inputs | Keep row identity and zero ancestor lookups while respecting configured content-type grants | Validated Phase 06.53; concrete/proxy and cold self-FK regressions pass |
@@ -302,4 +307,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-11-29 after Phase 06.54 completion*
+*Last updated: 2026-12-01 after Phase 06.55 completion*

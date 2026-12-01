@@ -2608,7 +2608,7 @@ Plans:
 **Diagnostics and compatibility:** Measure attributable provider, resolution and render/export queries per navigation, excluding prior work. Diagnostics default to log under DEBUG and off otherwise, with explicit off/log/comment/both modes and counts rather than SQL. Inventory every experimental Python/settings/tag/template/context/class-key surface, including guard-test classification. Minor releases may change experimental APIs with changelog/migration guidance; patches preserve compatibility. Existing stable APIs and non-opt-in golden output remain intact.
 **Acceptance:** Preserve all 12 issue criteria, especially cross-action entity identity without equal-PK scope collisions, unused-declaration zero work, actual main-menu adoption alongside the scoped tree, measured provider versus permission/hook costs, Guardian/state ordering, both denied-branch modes, metadata precedence and explicit result reuse, namespaced/nested URLs and missing-coordinate errors, accessible renderers and override precedence, all diagnostics modes and disabled-path cost, experimental stability classification, and focused/full multicore/frontend/docs/lint verification.
 **Out of scope:** Lazy child loading, AJAX endpoints or bundled JS tree, automatic tree/decision/cross-request caches, relation traversal or model-to-ViewSet inference, questionnaire business engine, badge schema, per-node action collections, built-in groups/non_empty options, request-gate changes and migration of stable package renderers. Exact API spellings and plan decomposition remain delegated planning details; keep the usage draft synchronized.
-**Plans:** 16/16 plans complete / 37 tasks in 11 waves. The original 15 plans converged after 8 review cycles and passed automated verification. User visual UAT selected option A; gap plan 16 implements the shared-header split layout and preserves A/B/C blueprints. Final maintainer visual acceptance and refreshed phase verification remain pending; the phase is not yet complete.
+**Plans:** 16/16 plans complete / 37 tasks in 11 waves (2026-12-01). Canonical verification passed 82/82; UAT passed three checks (one maintainer pass and two verified defect resolutions), with no blockers. The accepted example has a shared-root split layout, standard list overview, original Bootstrap 5.3 navbar and enabled query logging. A/B/C blueprints remain preserved, including B. Code review findings are resolved; security 34/34 closed; UI 23/24 with optional copy polish only.
 
 Plans:
 **Wave 1**
@@ -2643,11 +2643,11 @@ Plans:
 **Wave 9** *(complete)*
 - [x] 06.55-10-PLAN.md — Prove the real example's responsive, keyboard and zero-network disclosure behavior
 
-**Wave 10** *(complete; phase review/verification pending)*
+**Wave 10** *(complete)*
 - [x] 06.55-12-PLAN.md — Guard the complete experimental surface and certify preserved stable output and packaged delivery
 
 
-**Wave 11** *(UAT gap implemented; final visual review pending)*
+**Wave 11** *(complete; UAT gaps verified)*
 - [x] 06.55-16-PLAN.md — Implement selected split layout A and preserve all interactive blueprints
 
 ### Phase 7: Theme-surface stability policy

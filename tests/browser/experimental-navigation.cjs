@@ -51,6 +51,9 @@ function uiMappings() {
         'E3.long-text': layout, 'E4.overflow': layout, 'E4.long-text': layout,
         'E5.loading': ['entry'], 'E5.error': ['destinations'], 'E5.overflow': ['entry', 'empty-entry'],
         'E5.long-text': ['entry', 'empty-entry'],
+        'AC3.menu': ['menu-section-active'], 'AC3.owner': ['owner-sections'],
+        'AC4.preview': ['preview-readout'], 'AC5.instances': ['help-instances'],
+        'AC6.draft': ['help-draft-preservation'], 'AC3.readonly': ['readonly-owner-navigation'],
     };
 }
 function requiredCases(selection) {
@@ -92,17 +95,99 @@ function validateEvidence(report, selection, output) {
                 assert(item.criteria[criterion].every(key => Object.hasOwn(item.facts, key)), `Unknown criterion fact: ${criterion}/${id}`);
             }
         }
-        for (const id of ['layout-1280', 'layout-320', 'layout-reflow', 'keyboard', 'entry', 'empty-entry']) {
+        for (const id of ['layout-1280', 'layout-320', 'layout-reflow', 'keyboard', 'entry', 'empty-entry',
+            'menu-section-active', 'menu-section-open', 'preview-readout', 'help-draft-preservation']) {
             assert(report.screenshots.some(item => item.case === id), `Missing screenshot: ${id}`);
         }
         assert(report.cases.find(item => item.id === 'layout-reflow').facts.reflow.includes('200%'));
+        validateAcceptance(report);
     }
+}
+function validateAcceptance(report) {
+    const facts = id => report.cases.find(item => item.id === id).facts;
+    const text = value => assert(typeof value === 'string' && value.trim().length > 0);
+    const nav = value => {
+        assert.equal(value.ownerHrefs.length, 4);
+        value.ownerHrefs.forEach(text);
+        assert.equal(new Set(value.ownerHrefs).size, 4);
+        assert.deepEqual(value.ownerHrefs, value.expectedOwnerHrefs);
+        assert.equal(value.ownerActive, 0);
+    };
+    const menu = facts('menu-section-active');
+    nav(menu); assert.equal(menu.treeCurrent, 'page');
+    assert.deepEqual(menu.states.map(state => state.width), [1280, 375]);
+    for (const {closed, open} of menu.states) {
+        assert.equal(closed.active, true); text(closed.color);
+        assert.equal(closed.color, closed.expectedColor);
+        assert.equal(closed.decoration, 'none'); assert.equal(closed.current, null);
+        assert.equal(closed.sectionText, 'Current section'); assert.equal(closed.expanded, 'false');
+        assert.equal(open.expanded, 'true'); assert(open.entries.length > 0);
+        for (const entry of open.entries) {
+            assert.equal(entry.active, true); assert.equal(entry.decoration, 'none'); assert.equal(entry.current, null);
+            assert.equal(entry.color, 'rgb(255, 255, 255)'); assert.equal(entry.background, 'rgb(13, 110, 253)');
+            assert(entry.ratio >= 4.5);
+        }
+    }
+    assert(menu.groups.length > 0);
+    for (const group of menu.groups) {
+        assert.equal(group.active, true); assert.equal(group.current, null); assert.equal(group.decoration, 'none');
+        text(group.color); assert.equal(group.color, group.expectedColor); assert(group.ratio >= 4.5);
+    }
+    const sections = facts('owner-sections').sections;
+    assert.deepEqual(sections.map(item => item.key), ['detail', 'preview', 'workflow', 'history']);
+    for (const item of sections) {
+        text(item.url); text(item.owner); text(item.heading);
+        assert.equal(item.url, item.expectedURL); assert.equal(item.owner, item.expectedOwner);
+        assert.deepEqual(item.activeHrefs, [item.url]);
+        assert.equal(item.illustrative, ['workflow', 'history'].includes(item.key));
+        if (item.key !== 'detail') assert.equal(item.heading, item.key[0].toUpperCase() + item.key.slice(1));
+    }
+    const preview = facts('preview-readout');
+    assert(preview.pages.length > 0); assert.deepEqual(preview.pages, preview.expectedPages);
+    const answers = [];
+    for (const page of preview.pages) {
+        text(page.title); assert(page.questions.length > 0);
+        for (const question of page.questions) {text(question.label); text(question.answer); answers.push(question.answer);}
+    }
+    assert(answers.includes('Not answered') && answers.some(value => value !== 'Not answered'));
+    const help = facts('help-instances');
+    assert.equal(help.instances.length, 3); assert.equal(new Set(help.instances.map(item => item.url)).size, 3);
+    assert.equal(new Set(help.instances.map(item => item.heading)).size, 3);
+    for (const item of [...help.instances, help.direct]) {
+        text(item.url); text(item.heading); text(item.faq);
+        assert.equal(item.url, item.expectedURL); assert.equal(item.heading, item.expectedHeading);
+        assert(item.heading.startsWith('Help for ')); assert.equal(item.faq, item.expectedFAQ);
+        assert.equal(item.faq, help.instances[0].faq);
+    }
+    for (const item of help.instances) {text(item.returnURL); assert.equal(item.returnURL, item.expectedReturnURL);}
+    assert.equal(help.direct.fullPage, true);
+    const rounds = facts('help-draft-preservation').rounds;
+    assert.deepEqual(rounds.map(item => item.width), [1280, 375]);
+    assert.deepEqual(rounds.map(item => item.close), ['button', 'Escape']);
+    for (const item of rounds) {
+        text(item.expectedURL); text(item.draft); text(item.helpURL); assert(item.draft.includes('\n'));
+        assert.deepEqual(item.after, item.before);
+        assert.equal(item.before.url, item.expectedURL); assert.equal(item.before.answer, item.draft);
+        assert.equal(typeof item.savedBefore.answer, 'string'); assert.equal(typeof item.savedBefore.checked, 'boolean');
+        assert.equal(item.before.checked, !item.savedBefore.checked); assert.notEqual(item.draft, item.savedBefore.answer);
+        assert.deepEqual(item.savedAfter, item.savedBefore);
+        assert.equal(item.hidden, true); assert.equal(item.focusReturned, true);
+        assert(item.requests.length > 0);
+        assert(item.requests.some(request => request.url === item.helpURL && request.method === 'GET' && request.modal === 'true'));
+        for (const request of item.requests) {text(request.url); assert.equal(request.method, 'GET'); assert.equal(request.modal, 'true');}
+    }
+    const readonly = facts('readonly-owner-navigation');
+    nav(readonly); assert.deepEqual(readonly.editHrefs, []); text(readonly.helpURL); text(readonly.helpHeading);
+    assert.equal(readonly.helpURL, readonly.expectedHelpURL); assert.equal(readonly.helpHeading, readonly.expectedHelpHeading);
+    assert.equal(readonly.authenticatedUser, 'readonly'); assert.equal(readonly.helpVisible, true);
+    assert.deepEqual(readonly.sections, readonly.ownerHrefs);
 }
 function sourceHashes(sourceRoot = root) {
     const files = cp.execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z', '--',
         'src/crud_views_experimental', 'examples/bootstrap5/navigation_demo', 'examples/bootstrap5/project',
         'tests/browser/experimental-navigation.cjs', 'tests/browser/experimental_navigation_server.py',
-        'tests/browser/experimental-navigation.test.cjs'], {cwd: sourceRoot, encoding: 'utf8'}).split('\0').filter(Boolean);
+        'tests/browser/experimental-navigation.test.cjs', 'src/crud_views/static/crud_views/js',
+        'src/crud_views/templates/crud_views/modal'], {cwd: sourceRoot, encoding: 'utf8'}).split('\0').filter(Boolean);
     return Object.fromEntries([...new Set(files)].sort().map(file => [file, sha(fs.readFileSync(path.join(sourceRoot, file)))]));
 }
 async function login(page, base, user = 'browser') {
@@ -138,7 +223,7 @@ async function contrast(page) {
         };
         const luminance = rgb => rgb.map(value => value / 255).map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4)
             .reduce((sum, value, i) => sum + value * [.2126, .7152, .0722][i], 0);
-        return [...document.querySelectorAll('[data-cv-experimental-navigation] a, [data-cv-experimental-navigation] button, [data-cv-experimental-navigation] .small')]
+        return [...document.querySelectorAll('[data-cv-experimental-navigation] a, [data-cv-experimental-navigation] button, [data-cv-experimental-navigation] .small, [data-cv-experimental-navigation] .dropdown-header')]
             .filter(el => el.getClientRects().length && el.textContent.trim()).map(el => {
                 const bg = background(el), fg = blend(rgba(getComputedStyle(el).color), bg), a = luminance(bg), b = luminance(fg);
                 return {text: el.textContent.trim().slice(0, 60), foreground: fg, background: bg,
@@ -318,7 +403,7 @@ async function runCases(env, selection) {
             assert(await page.locator('h1').count());
             assert.equal(await page.locator('.navigation-demo-owner .cv-navbar-identity').textContent(), data[0].label);
             assert.deepEqual(await page.locator('.navigation-demo-owner nav a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
-                ['detail', 'update', 'review'].map(key => ready.urls.owner[key]));
+                ['detail', 'preview', 'workflow', 'history'].map(key => ready.urls.owner[key]));
             const layout = await page.evaluate(() => {
                 const bounds = selector => {
                     const r = document.querySelector(selector).getBoundingClientRect();
@@ -356,6 +441,7 @@ async function runCases(env, selection) {
     await page.setViewportSize({width: 1280, height: 900});
     assert(await page.locator(TREE).isVisible(), 'A collapsed phone pane must reappear on desktop');
     add('actions', {actions, sameOwner: true, sectionDistinct: true, mobile: {toggle: true, closeAfterNavigation: true, reflow: true, desktopRestored: true}});
+    await acceptanceCases(env, add, visit);
 
     async function keyboard(scenario) {
         await visit(scenario);
@@ -670,6 +756,138 @@ async function runCases(env, selection) {
     assert(new URL(page.url()).searchParams.has('next'));
     add('destinations', {denied: 403, missing: 404, anonymousLogin: true, backReload: true});
 }
+async function acceptanceCases(env, add, visit) {
+    const {page, ready, capture, requests, base} = env;
+    const ownerKeys = ['detail', 'preview', 'workflow', 'history'];
+    const ownerHrefs = ownerKeys.map(key => ready.urls.owner[key]);
+    const nav = async () => ({ownerHrefs: await page.locator('.navigation-demo-owner nav a').evaluateAll(nodes => nodes.map(a => a.getAttribute('href'))),
+        expectedOwnerHrefs: ownerHrefs, ownerActive: await page.locator('.navigation-demo-owner nav .active').count()});
+    const opener = url => page.locator(`.navigation-demo-content .card-header a[data-cv-modal="true"][href="${url}"]`);
+    const faq = 'Can I finish this later? Save your current edit, then reopen the question from the tree when you are ready to continue. Where can I see all my answers together? Open Preview on the questionnaire to read your saved answers together, including questions you have not answered yet.';
+    const faqText = () => page.locator('#cv-modal .navigation-demo-help').evaluate(node => node.textContent.replace(/\s+/g, ' ').trim());
+    async function openHelp(url) {
+        await opener(url).click();
+        await page.locator('#cv-modal.show').waitFor({state: 'visible'});
+        await page.waitForFunction(() => document.getElementById('cv-modal').contains(document.activeElement));
+        return {url: await page.locator('#cv-modal').getAttribute('data-cv-url'), expectedURL: url,
+            heading: (await page.locator('#cv-modal .modal-title').innerText()).trim(), faq: await faqText(), expectedFAQ: faq};
+    }
+    async function closeHelp(url, method = 'button') {
+        // Register before dismissal. The adapter restores focus on completed hide.
+        await page.evaluate(() => {
+            window.navigationHelpHidden = false;
+            document.getElementById('cv-modal').addEventListener('hidden.bs.modal', () => {window.navigationHelpHidden = true;}, {once: true});
+        });
+        if (method === 'Escape') await page.keyboard.press('Escape');
+        else await page.locator('#cv-modal [data-cv-modal-dismiss]').first().click();
+        await page.waitForFunction(() => window.navigationHelpHidden && getComputedStyle(document.getElementById('cv-modal')).display === 'none');
+        await page.waitForFunction(url => document.activeElement?.matches(`[data-cv-modal="true"][href="${url}"]`), url);
+        return {hidden: await page.locator('#cv-modal').isHidden(), focusReturned: await opener(url).evaluate(node => node === document.activeElement)};
+    }
+    await visit();
+    const states = [];
+    for (const width of [1280, 375]) {
+        await page.setViewportSize({width, height: 900});
+        if (width < 1200) {await page.locator('.navbar-toggler').click(); await page.locator('#navbarCollapse.show').waitFor();}
+        const toggle = page.locator(`${TOP} button`).filter({hasText: 'Experimental'});
+        const closed = await toggle.evaluate(node => ({active: node.classList.contains('active'), color: getComputedStyle(node).color,
+            expectedColor: getComputedStyle(node.closest('.navbar')).getPropertyValue('--bs-navbar-active-color').trim(),
+            decoration: getComputedStyle(node).textDecorationLine, sectionText: node.querySelector('.visually-hidden').textContent.trim(),
+            current: node.getAttribute('aria-current'), expanded: node.getAttribute('aria-expanded')}));
+        // Normalize Bootstrap's CSS token through the browser's own color parser.
+        closed.expectedColor = await page.evaluate(color => {const node = document.createElement('span'); node.style.color = color;
+            document.body.append(node); const resolved = getComputedStyle(node).color; node.remove(); return resolved;}, closed.expectedColor);
+        await capture(width === 1280 ? 'menu-section-active' : 'menu-section-mobile');
+        await toggle.click();
+        const entries = await page.locator(`${TOP} .dropdown-menu.show .active`).evaluateAll(nodes => nodes.map(node => ({
+            active: node.classList.contains('active'), decoration: getComputedStyle(node).textDecorationLine,
+            current: node.getAttribute('aria-current'), color: getComputedStyle(node).color, background: getComputedStyle(node).backgroundColor,
+        })));
+        const colors = await contrast(page);
+        for (const entry of entries) entry.ratio = Math.min(...colors.map(item => item.ratio));
+        states.push({width, closed, open: {expanded: await toggle.getAttribute('aria-expanded'), entries}});
+        await capture(width === 1280 ? 'menu-section-open' : 'menu-section-mobile-open');
+        await page.keyboard.press('Escape');
+    }
+    const menuFacts = {...await nav(), states,
+        treeCurrent: await page.locator(`${TREE} [data-cv-experimental-node="question-answer:${ready.ids.question}"] > a`).getAttribute('aria-current')};
+    await page.setViewportSize({width: 1280, height: 900});
+    await visit('section-group');
+    await page.locator(`${TOP} button`).click();
+    menuFacts.groups = await page.locator(`${TOP} .dropdown-header.active`).evaluateAll(nodes => nodes.map(node => {
+        const clone = node.cloneNode(true); clone.classList.remove('active'); node.parentElement.append(clone);
+        const expectedColor = getComputedStyle(clone).color; clone.remove();
+        return {active: node.classList.contains('active'), color: getComputedStyle(node).color, expectedColor,
+            decoration: getComputedStyle(node).textDecorationLine, current: node.getAttribute('aria-current')};
+    }));
+    const groupContrast = await contrast(page);
+    for (const group of menuFacts.groups) group.ratio = Math.min(...groupContrast.map(item => item.ratio));
+    await capture('menu-section-groups');
+    add('menu-section-active', menuFacts);
+    await visit();
+    const sections = [];
+    for (const key of ownerKeys) {
+        const expectedOwner = await page.locator('.navigation-demo-owner .cv-navbar-identity').textContent();
+        await page.locator(`.navigation-demo-owner nav a[href="${ready.urls.owner[key]}"]`).click();
+        await page.waitForURL(base + ready.urls.owner[key]);
+        const text = await page.locator('.navigation-demo-content > .card-body').innerText();
+        sections.push({key, url: new URL(page.url()).pathname, expectedURL: ready.urls.owner[key],
+            activeHrefs: await page.locator('.navigation-demo-owner nav a.active').evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))),
+            owner: await page.locator('.navigation-demo-owner .cv-navbar-identity').textContent(), expectedOwner,
+            heading: (await page.locator(key === 'detail' ? 'h1' : '.navigation-demo-content .card-body h2').first().innerText()).trim(),
+            illustrative: /illustrative workflow|sample changes illustrate a history/.test(text)});
+        if (key === 'preview') {
+            const pages = await page.locator('.navigation-demo-content .card-body section').evaluateAll(nodes => nodes.map(node => ({
+                title: node.querySelector('h3').textContent.trim(), questions: [...node.querySelectorAll('dt')].map(dt => ({
+                    label: dt.textContent.trim(), answer: dt.nextElementSibling.textContent.trim()}))})));
+            add('preview-readout', {pages, expectedPages: ready.preview}); await capture('preview-readout');
+        }
+    }
+    add('owner-sections', {sections});
+    const instances = [];
+    for (const entity of ['question', 'secondQuestion', 'page']) {
+        await visit('stock', ready.urls[entity].update);
+        const expectedReturnURL = page.url(), result = await openHelp(ready.urls[entity].help);
+        await closeHelp(ready.urls[entity].help);
+        instances.push({...result, expectedHeading: ready.headings[entity], returnURL: page.url(), expectedReturnURL});
+    }
+    await visit('stock', ready.urls.page.help);
+    const direct = {url: new URL(page.url()).pathname, expectedURL: ready.urls.page.help,
+        heading: (await page.locator('h1').innerText()).trim(), expectedHeading: ready.headings.page,
+        faq: await page.locator('.navigation-demo-content .navigation-demo-help').evaluate(node => node.textContent.replace(/\s+/g, ' ').trim()),
+        expectedFAQ: faq, fullPage: await page.locator('html body main h1').isVisible()};
+    add('help-instances', {instances, direct});
+    const savedState = () => JSON.parse(cp.execFileSync(ready.runtime.pythonPath, ['-c',
+        'import json,sqlite3,sys; c=sqlite3.connect("file:"+sys.argv[1]+"/db.sqlite3?mode=ro",uri=True); r=c.execute("SELECT answer,is_answered FROM navigation_demo_questionanswer WHERE id=?",(sys.argv[2],)).fetchone(); print(json.dumps({"answer":r[0],"checked":bool(r[1])}))',
+        ready.database, String(ready.ids.question)], {encoding: 'utf8'}));
+    const formState = async () => ({url: page.url(), answer: await page.locator('[name="answer"]').inputValue(),
+        checked: await page.locator('[name="is_answered"]').isChecked()});
+    const rounds = [];
+    for (const [width, close] of [[1280, 'button'], [375, 'Escape']]) {
+        await page.setViewportSize({width, height: 900}); await visit();
+        const savedBefore = savedState(), draft = `Unsaved browser draft ${width}\nKeep this second line <&>`;
+        await page.locator('[name="answer"]').fill(draft);
+        await page.locator('[name="is_answered"]').setChecked(!savedBefore.checked);
+        const before = await formState(), start = requests.length;
+        await openHelp(ready.urls.question.help);
+        await capture(width === 1280 ? 'help-draft-preservation' : 'help-draft-mobile');
+        const lifecycle = await closeHelp(ready.urls.question.help, close);
+        rounds.push({width, close, before, after: await formState(), expectedURL: base + ready.urls.question.update, draft,
+            savedBefore, savedAfter: savedState(), helpURL: base + ready.urls.question.help, requests: requests.slice(start), ...lifecycle});
+    }
+    add('help-draft-preservation', {rounds});
+    await page.setViewportSize({width: 1280, height: 900});
+    await login(page, base, 'readonly'); await visit('stock', ready.urls.question.detail);
+    const readonly = {...await nav(), editHrefs: await page.locator('.navigation-demo-content .card-header a')
+        .evaluateAll(nodes => nodes.filter(node => /\/update\/$/.test(node.getAttribute('href'))).map(node => node.getAttribute('href'))),
+        helpURL: await opener(ready.urls.question.help).getAttribute('href'), expectedHelpURL: ready.urls.question.help,
+        helpVisible: await opener(ready.urls.question.help).isVisible(), authenticatedUser: 'readonly', sections: []};
+    const helpResult = await openHelp(ready.urls.question.help); await closeHelp(ready.urls.question.help);
+    readonly.helpHeading = helpResult.heading; readonly.expectedHelpHeading = ready.headings.question;
+    for (const key of ownerKeys) {await visit('stock', ready.urls.owner[key]); readonly.sections.push(new URL(page.url()).pathname);}
+    add('readonly-owner-navigation', readonly);
+    await login(page, base); await visit();
+}
 async function main(argv = process.argv.slice(2)) {
     const opts = options(argv), started = Date.now();
     fs.mkdirSync(path.dirname(path.resolve(opts.output)), {recursive: true});
@@ -693,7 +911,7 @@ async function main(argv = process.argv.slice(2)) {
         ctx = await makeContext(browser, loaded, report, base);
         const pending = [], requests = [], page = await ctx.newPage();
         const env = {page, ctx, browser, base, ready: server.ready, report, requests, loaded, expectedError: null};
-        page.on('request', request => requests.push({url: request.url(), type: request.resourceType(), method: request.method()}));
+        page.on('request', request => requests.push({url: request.url(), type: request.resourceType(), method: request.method(), modal: request.headers()['x-cv-modal'] ?? null}));
         page.on('requestfailed', request => report.failures.push(`Request failed: ${request.url()} ${request.failure()?.errorText}`));
         page.on('pageerror', error => report.failures.push(`Page error: ${error.message}`));
         page.on('dialog', async dialog => {report.failures.push(`Unexpected dialog: ${dialog.message()}`); await dialog.dismiss();});

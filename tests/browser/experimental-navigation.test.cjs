@@ -108,7 +108,7 @@ test('evidence rejects missing or contradictory smoke, source, asset, screenshot
             facts: id === 'smoke' ? baseline.cases[0].facts : {witness: true, reflow: '200% unit fixture'},
             criteria: Object.fromEntries(Object.entries(all.ui).filter(([, ids]) => ids.includes(id))
                 .map(([criterion]) => [criterion, [id === 'smoke' ? 'login' : 'witness']]))}));
-        const newFacts = acceptanceFacts();
+        const newFacts = JSON.parse(JSON.stringify(acceptanceFacts()));
         for (const [id, facts] of Object.entries(newFacts)) {
             const item = all.cases.find(item => item.id === id);
             assert(item, `Missing required acceptance case: ${id}`);
@@ -165,7 +165,8 @@ function acceptanceFacts() {
         returnURL: `/question/${index}/edit/`, expectedReturnURL: `/question/${index}/edit/`});
     const before = {url: '/edit/', answer: 'Unsaved\nsecond line', checked: true};
     return {
-        'menu-section-active': {...nav, treeCurrent: 'page', states: [1280, 375].map(width => ({width,
+        'menu-section-active': {...nav, treeCurrent: 'page', groups: [{active: true, color: 'rgb(108, 117, 125)',
+            expectedColor: 'rgb(108, 117, 125)', current: null, decoration: 'none', ratio: 4.6}], states: [1280, 375].map(width => ({width,
             closed: {active: true, color: 'rgb(255, 255, 255)', expectedColor: 'rgb(255, 255, 255)',
                 decoration: 'none', sectionText: 'Current section', current: null, expanded: 'false'},
             open: {expanded: 'true', entries: [{active: true, decoration: 'none', current: null,

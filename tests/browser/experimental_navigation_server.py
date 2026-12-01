@@ -39,6 +39,7 @@ settings.CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = "off"
 django.setup()
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
 from django.contrib.staticfiles.handlers import StaticFilesHandler
 from django.core.management import call_command
 from django.core.wsgi import get_wsgi_application
@@ -63,12 +64,20 @@ get_user_model().objects.create_user(username="ungranted", password="browser-onl
 seed()
 first_page = PageAnswer.objects.filter(questionnaire_answer_id=101).order_by("page__position").first()
 question = QuestionAnswer.objects.get(page_answer=first_page, is_answered=False)
+second_question = QuestionAnswer.objects.filter(page_answer=first_page).exclude(pk=question.pk).get()
+readonly = get_user_model().objects.create_user(username="readonly", password="browser-only-password")
+readonly.user_permissions.add(
+    *Permission.objects.filter(
+        content_type__app_label="navigation_demo",
+        codename__in=["view_questionnaireanswer", "view_pageanswer", "view_questionanswer"],
+    )
+)
 
 
 def action_urls(name, kwargs):
-    return {
-        key: reverse(f"{name}-{key}", kwargs=kwargs, urlconf="project.urls") for key in ("detail", "update", "review")
-    }
+    keys = ["detail", "update", "review"]
+    keys.extend(["preview", "workflow", "history"] if name == "questionnaire_answer" else ["help"])
+    return {key: reverse(f"{name}-{key}", kwargs=kwargs, urlconf="project.urls") for key in keys}
 
 
 urls = {
@@ -79,6 +88,9 @@ urls = {
     "page": action_urls("page_answer", {"questionnaire_answer_pk": 101, "pk": first_page.pk}),
     "question": action_urls(
         "question_answer", {"questionnaire_answer_pk": 101, "page_answer_pk": first_page.pk, "pk": question.pk}
+    ),
+    "secondQuestion": action_urls(
+        "question_answer", {"questionnaire_answer_pk": 101, "page_answer_pk": first_page.pk, "pk": second_question.pk}
     ),
 }
 urlpatterns = [path("favicon.ico", lambda request: HttpResponse(status=204)), path("", include("project.urls"))]
@@ -190,7 +202,31 @@ class FixtureMiddleware:
         if scenario == "stock" or not request.user.is_authenticated or request.META.get("REMOTE_ADDR") != "127.0.0.1":
             return self.get_response(request)
         with ExitStack() as stack:
-            if scenario == "missing-adapter":
+            if scenario == "section-group":
+                main = Navigation(
+                    items=[
+                        NavNode(
+                            id="containing-menu",
+                            label="Containing menu",
+                            children=[
+                                NavNode(
+                                    id="containing-group",
+                                    label="Containing group",
+                                    children=[
+                                        NavNode(
+                                            id="collection",
+                                            label="Questionnaires",
+                                            viewset="questionnaire_answer",
+                                            key="list",
+                                        )
+                                    ],
+                                )
+                            ],
+                        )
+                    ]
+                )
+                stack.enter_context(override_settings(CRUD_VIEWS_NAVS={"main": main}))
+            elif scenario == "missing-adapter":
                 # Remove the prerequisite before the real deferred enhancer executes.
                 template = (
                     ROOT / "examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html"
@@ -309,6 +345,25 @@ with make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application())) as 
                 "pid": os.getpid(),
                 "urls": urls,
                 "ids": {"owner": 101, "page": first_page.pk, "question": question.pk},
+                "headings": {
+                    "page": f"Help for {first_page.page.title}",
+                    "question": f"Help for {question.question.label}",
+                    "secondQuestion": f"Help for {second_question.question.label}",
+                },
+                "preview": [
+                    {
+                        "title": page.page.title,
+                        "questions": [
+                            {"label": answer.question.label, "answer": answer.answer or "Not answered"}
+                            for answer in page.question_answers.select_related("question").order_by(
+                                "question__position", "pk"
+                            )
+                        ],
+                    }
+                    for page in PageAnswer.objects.filter(questionnaire_answer_id=101)
+                    .select_related("page")
+                    .order_by("page__position", "pk")
+                ],
                 "runtime": {
                     "python": platform.python_version(),
                     "django": django.get_version(),

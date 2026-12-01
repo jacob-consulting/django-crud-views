@@ -1,0 +1,10 @@
+{
+  "command": ".nox/tests-3-12-django-6-0/bin/python scripts/check_experimental_install.py",
+  "exitCode": 1,
+  "output": "test_installed_app (__main__.InstalledAppAcceptance.test_installed_app) ... FAIL\n\n======================================================================\nFAIL: test_installed_app (__main__.InstalledAppAcceptance.test_installed_app)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/alex/projects/alex/django-crud-views/scripts/check_experimental_install.py\", line 154, in test_installed_app\n    self.assertTrue(\nAssertionError: False is not true : Experimental app absent from wheel\n\n----------------------------------------------------------------------\nRan 1 test in 1.731s\n\nFAILED (failures=1)\n",
+  "targetTest": "__main__.InstalledAppAcceptance.test_installed_app",
+  "targetFile": "scripts/check_experimental_install.py",
+  "expected": "Fresh wheel contains crud_views_experimental/apps.py and both omitted/enabled probes pass.",
+  "actual": "The new AppConfig is absent from the freshly built wheel.",
+  "semanticAssessment": "The named unittest executed and failed on the planned wheel membership assertion before any child imports; build succeeded. No setup, collection or dependency error."
+}

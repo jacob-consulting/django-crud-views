@@ -2666,7 +2666,7 @@ Plans:
 4. Detail, Preview, Workflow and History open their intended sections. Preview groups actual answers in questionnaire/page order and marks unanswered questions; Workflow and History are clearly illustrative. Edit is a context action with no duplicate NavBar entry, and none of the four sections is selected on a question edit page.
 5. Help for two different questions and a page targets each instance's nested URL, displays its title/label with the shared FAQ, and enforces view permissions and the complete parent chain for modal and direct requests.
 6. Opening and closing Help from an edit page preserves its URL and unsaved answer; direct Help requests render a readable full page.
-**Plans:** 4/7 plans executed / 15 tasks in 6 waves
+**Plans:** 5/7 plans executed / 15 tasks in 6 waves
 
 Plans:
 **Wave 1**
@@ -2680,7 +2680,7 @@ Plans:
 - [x] 06.56-04-PLAN.md — Experimental catalogue, guide and Bootstrap containing-menu style (wave 3)
 
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 06.56-05-PLAN.md — Instance Help through existing guarded modal targets (wave 4)
+- [x] 06.56-05-PLAN.md — Instance Help through existing guarded modal targets (wave 4)
 
 **Wave 5** *(blocked on Wave 4 completion)*
 - [ ] 06.56-06-PLAN.md — Migration guidance, exact inventory and translated example (wave 5)

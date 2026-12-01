@@ -1,132 +1,205 @@
 ---
-last_mapped_commit: df9816987f645e30ac3448563fa03105c10e046c
-last_mapped_at: 2026-11-29
+last_mapped_commit: 8dfba08128014a8a22dd371c4682e612c79c54b9
+last_mapped_at: 2026-12-01
 ---
 # Testing Patterns
 
-**Analysis Date:** 2026-11-29
+**Analysis Date:** 2026-12-01
 
 ## Test Framework
 
 **Runner:**
-- pytest with pytest-django, pytest-xdist, pytest-cov, pytest-mock, and pytest-random-order (`pyproject.toml` test extra). These dependencies have no version pins in that manifest; do not infer runtime versions from the extras list.
-- Configuration: `pyproject.toml` uses `--strict-markers`; `tests/test1/conftest.py` configures Django in `pytest_configure()`.
+- Python: pytest, pytest-django, pytest-xdist, pytest-cov, pytest-mock, pytest-random-order; test extra versions are unpinned (`pyproject.toml`).
+- Config: `pyproject.toml` enables `--strict-markers`; `tests/test1/conftest.py` configures Django programmatically.
+- JS: Vitest `^5.1.0`, jsdom `^31.0.0`, jQuery `~3.7.1`; Node requirement `>=20` (`package.json`).
+- JS unit config: `vitest.config.js`; Python-rendered integration config: `vitest.integration.config.js`.
+- Browser-runner contract tests use Node's `node:test` (`tests/browser/experimental-navigation.test.cjs`).
 
 **Assertion Library:**
-- Prefer plain `assert`, `pytest.raises(..., match=...)`, `caplog`, `override_settings`, and `monkeypatch`.
-- Parse rendered HTML with `lxml`/`cssselect` helpers such as `Table` in `tests/lib/helper/boostrap5.py`; use `tests/lib/helper/golden.py` for normalized markup.
-- Use `django_assert_num_queries` or `CaptureQueriesContext` for SQL contracts, comparing relative cost where absolute counts are implementation detail.
+- Python plain `assert`, `pytest.raises`, pytest-django query assertions, and lxml selectors (`tests/test1/test_crud.py`, `tests/test1/test_experimental_navigation_docs.py`).
+- Vitest `expect`/`vi` for DOM tests; `node:assert/strict` for browser runners (`tests/js/experimental-navigation.test.js`, `tests/browser/experimental-navigation.cjs`).
 
-**Run commands:**
+**Run Commands:**
 ```bash
-pytest tests -n auto                         # broad local suite, multicore
-pytest tests -n 4                            # bounded workers on shared resources
-pytest tests/test1/test_crud.py -v           # focused file
-pytest tests/test1/test_crud.py::test_name -v # focused test
-pytest tests -n auto --cov                   # coverage; fail_under=88
-task test                                   # nox sessions; removes .nox afterwards
-nox -s "tests-3.12(django='6.0')"             # installed distribution, recorder off and on
-npm test                                    # JavaScript unit tests
-npm run test:watch                          # JavaScript watch mode
-npm run test:integration                    # JavaScript/Python integration
+pytest tests -n auto                             # Broad Python suite
+pytest tests -n 4                                # Bounded parallel run
+pytest tests/test1/test_crud.py                   # Small focused selection
+pytest tests/test1/test_crud.py::test_create_author -v
+pytest tests -n auto --cov --cov-report=term-missing
+nox -s "tests-3.12(django='5.2')"                 # Installed package; recorder off/on
+npm test                                        # Vitest unit tests
+npm run test:watch                              # Watch mode
+npm run test:integration                        # Python/DOM integration
+node --test tests/browser/experimental-navigation.test.cjs
+node tests/browser/experimental-navigation.cjs --case all --output /tmp/cv-navigation/report.json
 ```
-Use `-n auto` on dedicated machines and a bounded `-n N` when resources are shared. This is the developer's explicit preference in `CLAUDE.md`. Use serial execution only for a concrete isolation/order/debugging constraint or a tiny selection; explain the reason. Do not interrupt an active verification merely to change worker count. Python watch mode is not configured (`pyproject.toml`); JavaScript watch mode is defined in `package.json`.
-
-**Checkout-source versus installed-package lanes:**
-- `taskfile.yaml` installs the project non-editably. After source edits, a bare `pytest` can therefore import an installed copy. For cached checks, explicitly use checkout `PYTHONPATH` and verify `crud_views.__file__` before interpreting results (`noxfile.py`, `.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-REVIEW-VERIFICATION.md`).
-- A cached source check can use `PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests -n 6 -q` from the repository root when that environment exists. This uses its dependencies but imports checkout code; it does not verify a fresh installation.
-- The complete core `noxfile.py::tests` session installs the distribution, clears `PYTHONPATH`, and asserts the imported package resides under `purelib`/`platlib`, outside checkout `src/`. It then runs all `tests` with recorder off and coverage, followed by recorder on with `--no-cov`. Preserve the import-origin assertion when changing this lane.
-- `noxfile.py::examples` installs package extras and runs from `examples/bootstrap5/`; its `pytest.ini` uses `DJANGO_SETTINGS_MODULE=project.settings`. Pass `-n N` through nox positional arguments when running broad examples checks on shared resources. This session does not contain the core lane's explicit origin assertion.
-
-## Supported Matrix and Verification Evidence
-
-- `noxfile.py` declares Python 3.12/3.13/3.14/3.15 against Django 4.2/5.2/6.0, skipping Django 4.2 on Python 3.14+.
-- The phase 06.54 post-review audit records 20,499 core tests passing, 637 example tests plus 300 subtests passing, and a separate 156-test recorder-enabled breadcrumb selection. Runs use six workers, cached Python 3.12.3/Django 6.0.10 environments, and explicit checkout-source imports. Examples report six workflow queryset ordering warnings (`.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/06.54-REVIEW-VERIFICATION.md`).
-- Exact commands, source identity, hashes, and results are in `.planning/phases/06.54-make-generated-breadcrumb-links-respect-target-access-stage/evidence/post-review/audit.json` and its `full.json`, `examples.json`, `focused.json`, `recorder.json`, and `mkdocs.json` receipts. This evidence establishes the recorded source runtime, not a local full-matrix pass, installed-distribution acceptance, full recorder-enabled suite, or browser/standalone JavaScript validation.
-
-**CI responsibilities:**
-- `.github/workflows/tests.yml` runs the Python matrix's nox core and examples sessions and uploads session-specific coverage XML. `noxfile.py` defines separate crispy-floor sessions; `manage_report_floor` is an opt-in manual gate and is not invoked by this workflow.
-- `.github/workflows/lint.yml` runs Ruff format/check and `nox -s package`; `scripts/check_dist.py` checks wheel/sdist allowlists.
-- `.github/workflows/js.yml` runs `npm ci --ignore-scripts` and `npm test` on Node 22. It does not run the separate integration command.
-- `.github/workflows/docs.yml` runs `mkdocs build --strict`; `.github/workflows/readme-examples.yml` exercises README setup/server startup on Linux, macOS, and Windows.
+- Definitions: `noxfile.py`, `package.json`, `taskfile.yaml`. Prefer multicore pytest for broad runs; serial execution suits tiny selections or concrete debugging constraints (`CLAUDE.md`).
+- Browser runners require Python/browser runtime and audited asset prerequisites; they preflight rather than install them (`tests/browser/experimental-navigation.cjs`).
+- This mapping refresh inspects code/configuration only; it does not run tests or claim fresh passing verification.
 
 ## Test File Organization
 
-- Core tests are separate from source under `tests/test1/`, mostly flat and topic-focused. Test apps and fixtures live in `tests/test1/app/`, `tests/test1/od_app/`, `tests/test1/project/`, and `tests/test1/conftest.py`.
-- Shared helpers are in `tests/lib/helper/` (`user.py`, `forms.py`, `guardian.py`, `icons.py`, `golden.py`). Browser/server checks are in `tests/browser/`; example tests are under `examples/bootstrap5/`.
-- Name files `test_<topic>.py` and functions `test_<behavior>`; split a feature by contract (for example `test_bulk_source.py`, `test_bulk_scope.py`, `test_bulk_flow.py`, `test_bulk_return.py`).
-- JavaScript unit tests are `tests/js/**/*.test.js`, integration tests are `tests/js-integration/**/*.test.js`, and shared setup/helpers are under `tests/js/helpers/`.
+**Location:**
+- Python feature tests live separately from `src/`, under `tests/test1/`; shared helpers under `tests/lib/helper/`.
+- Object-detail tests/fixtures live in `tests/test1/od/`; example application tests live under `examples/bootstrap5/`.
+- JS unit tests: `tests/js/`; Python/DOM integration tests: `tests/js-integration/`; HTTP/browser runners and servers: `tests/browser/`.
+
+**Naming:**
+- Use `test_<feature>.py`, `test_<behavior>()`, `*.test.js`, and `*.test.cjs` (`tests/test1/test_experimental_navigation_preservation.py`, `tests/js/experimental-navigation.test.js`).
+
+**Structure:**
+```text
+tests/
+  conftest.py                         # Optional cross-subtree access recorder
+  lib/helper/                         # Permission and normalized-golden helpers
+  test1/
+    conftest.py                       # Django settings/shared fixtures
+    app/                              # Models, views, templates, migrations
+    project/                          # Test URL configuration
+    test_experimental_navigation*.py  # Feature contract slices
+    golden/                           # Committed rendered HTML references
+    od/                               # Object-detail tests
+    od_app/                           # Object-detail Django models
+  js/helpers/                         # Actual static-script loader/setup
+  js-integration/                     # Python-rendered DOM tests
+  browser/                            # HTTP/browser and runner contracts
+```
 
 ## Test Structure
 
-Module-level functions are the default; classes group related contracts. Database tests use `@pytest.mark.django_db`, real Django clients, and boundary assertions.
-
+**Suite Organization:**
 ```python
+# tests/test1/test_crud.py
 @pytest.mark.django_db
-def test_detail_author(client_user_author_view, author_douglas_adams):
-    response = client_user_author_view.get(f"/author/{author_douglas_adams.pk}/detail/")
+def test_create_author(client_user_author_add: Client, cv_author):
+    response = client_user_author_add.get("/author/create/")
     assert response.status_code == 200
-    assert "Douglas" in response.content.decode("utf-8")
+    response = client_user_author_add.post(
+        "/author/create/", {"first_name": "Isaac", "last_name": "Asimov", "pseudonym": ""}
+    )
+    assert response.status_code == 302
+    assert response.url == "/author/"
+    assert Author.objects.filter(first_name="Isaac", last_name="Asimov").exists()
 ```
 
-Use `@pytest.mark.parametrize` for modes, permissions, types, and malformed inputs. Assert exact bytes for compatibility contracts, parsed DOM for structure/accessibility, and state for lifecycle behavior (`tests/test1/test_crud.py`, `tests/test1/test_access_trace_contract.py`).
-
-## Fixtures and Factories
-
-- `tests/test1/conftest.py` configures in-memory SQLite `default` and `shard` databases, optional apps, middleware, templates, and `CRUD_VIEWS_STRICT=True`.
-- Stable fixture names are `cv_<model>`, `user_<model>_<permission>`, `client_user_<model>_<permission>`, and model data fixtures such as `author_douglas_adams`.
-- Grant permissions with `user_viewset_permission(user, viewset, "view")` from `tests/lib/helper/user.py`.
-- Snapshot/restore module-global registries and theme registrations with fixtures and `monkeypatch` teardown; examples include `asset_registry` and label-mode isolation fixtures in `tests/test1/conftest.py`.
-- Use `override_settings` for scoped Django configuration and never rely on test order.
-
-**Test data pattern:** Build a small real model chain and actor fixture as in `tests/test1/test_breadcrumb_access.py::breadcrumb_world`; use `SimpleNamespace` to expose related objects and generated view classes. Dynamic route fixtures use `tests/test1/test_ancestor_authorization.py::isolated_routes` to bound registrations and URL configuration.
-
-**Request recorder isolation:** `tests/conftest.py::record_access_requests` is autouse. With `CV_ACCESS_RECORD_REQUESTS=1`, it creates a real `AccessRecorder`, enters `recording(recorder)`, and clears it in `finally`; otherwise it yields `None`. The examples root does not load this sibling conftest, so setting the variable there does not establish recorder coverage. Keep the explicit core recorder gate separate from examples (`examples/bootstrap5/pytest.ini`, `noxfile.py`).
+**Patterns:**
+- Exercise GET, POST, redirect, and persistent model state with real Django clients (`tests/test1/test_crud.py`).
+- Mark database access explicitly; use `databases=["default", "shard"]` for multi-database contracts (`tests/test1/test_experimental_navigation_costs.py`).
+- Parameterize configuration/permission/renderer alternatives (`tests/test1/test_experimental_navigation_docs.py`, `tests/test1/test_experimental_navigation_checks.py`).
+- Test settings include in-memory default/shard SQLite databases, real auth backends, middleware, templates, and integration apps (`tests/test1/conftest.py`).
+- Restore registries, settings, URL routing, warning sets, and themes with yield fixtures/context managers/monkeypatch (`tests/test1/conftest.py`, `tests/test1/test_experimental_navigation_checks.py`).
+- Root fixture `record_access_requests` wraps every test only when `CV_ACCESS_RECORD_REQUESTS=1`, clearing the recorder on exit (`tests/conftest.py`).
 
 ## Mocking
 
-Use pytest `monkeypatch` primarily, `override_settings` for settings, and `mocker`/`unittest.mock` where call assertions or decorators are clearer. Mock external boundaries and deterministic clocks, not the ViewSet/request path under test. Examples: resolver overrides in `tests/test1/test_card_label_modes.py` and clock patching in `examples/bootstrap5/project/test_ratelimit.py`.
+**Framework:** pytest `monkeypatch`, `unittest.mock.Mock`, pytest-mock dependency, and Vitest `vi` (`pyproject.toml`, `tests/test1/test_experimental_navigation_preservation.py`, `tests/js/experimental-navigation.test.js`).
 
-Wrap real functions to observe inputs without replacing their behavior, as in `tests/test1/test_breadcrumb_costs.py::_input_spies`:
-
+**Patterns:**
 ```python
-checks = Mock(wraps=_link_access)
-monkeypatch.setattr(breadcrumb_module, "_link_access", checks)
+# tests/test1/test_experimental_navigation_checks.py
+@pytest.fixture(autouse=True)
+def isolated_registry(monkeypatch):
+    monkeypatch.setattr(_integration, "_REGISTRY", {})
+    with override_settings(CRUD_VIEWS_NAVS={}):
+        yield
+```
+```javascript
+// tests/js/experimental-navigation.test.js
+afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    delete window.cv;
+});
 ```
 
-Scope identity spies to generated breadcrumb calls and the registered target under test; navbar/action rendering can call the same shared helper. Keep real permissions, scoped querysets, labels, and destination requests when proving access behavior (`tests/test1/test_breadcrumb_access.py`, `tests/test1/test_breadcrumb_costs.py`).
+**What to Mock:**
+- Mock browser adapters/globals, provider spies, and forbidden work to prove inert paths (`tests/js/experimental-navigation.test.js`, `tests/test1/test_experimental_navigation_preservation.py`).
+- Patch registries/settings locally; do not leak dynamically registered entries across tests (`tests/test1/test_experimental_navigation_checks.py`).
 
-## HTML, Golden, and Security Assertions
+**What NOT to Mock:**
+- Keep real database state, routes, Django/Guardian access decisions, templates, and distribution imports when those are the contract (`tests/test1/test_experimental_navigation_access.py`, `tests/test1/test_experimental_navigation_docs.py`, `noxfile.py`).
+- JS tests load shipped static files through `tests/js/helpers/load.js`; do not test a reimplementation.
 
-- Use DOM parsers for structure, attributes, accessible names, and hostile-input escaping; retain byte-exact captures for public compatibility (`tests/test1/test_breadcrumb.py`, `tests/test1/test_access_trace_contract.py`).
-- Golden files belong under `tests/test1/golden/` and are checked via `tests/lib/helper/golden.py`. Regenerate intentionally with `CV_UPDATE_GOLDEN=1` and review changes. The helper tests environment-value truthiness, so even a string value of `0` enables rewriting; leave the variable unset during verification.
-- Assert hostile labels/URLs do not create markup or active attributes (`tests/test1/test_navbar_templates.py`, table-header tests).
+## Fixtures and Factories
+
+**Test Data:**
+```python
+# tests/test1/conftest.py
+@pytest.fixture
+def cv_author():
+    from tests.test1.app.views import cv_author as ret
+    return ret
+```
+- Reuse named ViewSet, model, permission-specific user, and logged-in client fixtures (`tests/test1/conftest.py`).
+- Models include UUID authors, integer publishers, nested books, polymorphic vehicles, and workflow campaigns (`tests/test1/app/models.py`).
+- Specialized tests build temporary route modules/ViewSets and clean up afterward; navigation recipes reuse `isolated_routes` from `tests/test1/test_ancestor_authorization.py`.
+
+**Location:**
+- Shared fixtures: `tests/test1/conftest.py`, `tests/test1/od/conftest.py`; helpers: `tests/lib/helper/`.
+- HTML goldens: `tests/test1/golden/`; `tests/lib/helper/golden.py` normalizes whitespace and compares references. `CV_UPDATE_GOLDEN` intentionally rewrites files; review the resulting diffs.
+- JS fixtures are inline DOM builders (`tests/js/experimental-navigation.test.js`). Shared setup stubs jQuery/navigation globals; the loader proxies location and evaluates actual static scripts (`tests/js/helpers/setup.js`, `tests/js/helpers/load.js`).
 
 ## Coverage
 
-- Coverage in `pyproject.toml` includes all five `src/crud_views*` packages, maps installed package paths back to `src/`, shows missing lines, skips empty files, and fails below 88%. Nox writes one XML report per Python/Django session.
+**Requirements:** Python coverage has `fail_under = 88`, reports missing lines, and measures all five packages (`pyproject.toml`). No JS threshold is configured in `vitest.config.js`.
 
-**View coverage:** `pytest tests -n auto --cov --cov-report=term-missing` uses the configured coverage policy in `pyproject.toml`; request `--cov-report=html` to produce a browsable report.
+**View Coverage:**
+```bash
+pytest tests -n auto --cov --cov-report=term-missing
+```
+- Nox writes per-Python/Django XML filenames; installed `site-packages` coverage maps back to `src/` (`noxfile.py`, `pyproject.toml`).
+- Codecov waits for four matrix uploads; project status is configured informational and migrations are ignored (`codecov.yml`, `.github/workflows/tests.yml`).
 
 ## Test Types
 
-- Unit/contract tests cover resolvers, checks, helpers, and rendering in `tests/test1/test_*.py`.
-- Integration tests use real Django models, permissions, templates, optional integrations, and in-memory databases in `tests/test1/`.
-- Browser/example checks use `tests/browser/` servers/scripts and the `noxfile.py::examples` session under `examples/bootstrap5/`.
-- JavaScript unit tests use Vitest/jsdom (`vitest.config.js`); run `npm test` or `npm run test:watch`. JavaScript integration tests use `vitest.integration.config.js` and the Python bridge in `tests/js-integration/python.js`; run `npm run test:integration`. Node >=20 is declared in `package.json`.
+**Unit Tests:**
+- Declaration validation, detached exports, registry behavior, identity, configuration checks, and diagnostics have separate slices in `tests/test1/test_experimental_navigation*.py`.
+- JS DOM tests cover disclosure state, refused transitions, repeated initialization, namespaces, and readable fallback without dependencies (`tests/js/experimental-navigation.test.js`).
+
+**Integration Tests:**
+- Django client tests cover permissions, nested ownership, form transactions, workflow, Guardian, polymorphic resources, and rendered semantics (`tests/test1/test_crud.py`, `tests/test1/test_transactions.py`, `tests/test1/test_experimental_navigation_access.py`).
+- Preservation tests compare complete response bytes and SQL with unused attachments/settings while forbidding resolver/renderer/collector execution (`tests/test1/test_experimental_navigation_preservation.py`).
+- Query-budget tests use `django_assert_num_queries`, `CaptureQueriesContext`, and both database aliases; disabled diagnostics must never install collectors (`tests/test1/test_experimental_navigation_costs.py`).
+- Published recipes are extracted from marked fences, compiled/executed, rendered, and tested in cold-start subprocesses (`tests/test1/test_experimental_navigation_docs.py`, `docs/reference/experimental_navigation.md`). Parameterization defines 14 executable documentation cases; this mapping does not run them.
+- JS integration tests render Python fixtures before asserting DOM behavior (`tests/js-integration/python.js`, `vitest.integration.config.js`).
+
+**E2E Tests:**
+- Standalone browser scripts use real HTTP and owned temporary servers. Navigation cases include keyboard access, responsive layout, missing/failed adapters, no JS, permissions, and reduced motion (`tests/browser/experimental-navigation.cjs`, `tests/browser/experimental_navigation_server.py`).
+- Reports validate screenshots, source hashes, runtime provenance, asset receipts, required cases, and owned-process/database cleanup (`tests/browser/experimental-navigation.cjs`).
+- Node contract tests exercise startup failures and invalid evidence; synthetic records validate the runner, not browser behavior (`tests/browser/experimental-navigation.test.cjs`).
+- Standard JS CI runs `npm test` only; standalone browser suites are separate (`.github/workflows/js.yml`).
 
 ## Common Patterns
 
-**Async Testing:** Python request tests use Django `Client` synchronously (`tests/test1/test_crud.py`). JavaScript tests use async setup, `await`, and `vi.waitFor` where needed (`tests/js/modal.test.js`).
+**Async Testing:**
+```javascript
+// tests/js/experimental-navigation.test.js
+it("accepts open and close and preserves state during a refused transition", async () => {
+    await loadScript("tree", "experimental_navigation");
+    const button = control(tree, "other"), target = panel(tree, "other");
+    button.click();
+    expect(toggle).toHaveBeenLastCalledWith(target);
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    // The full test also checks refused transitions and closing.
+});
+```
 
-**Error Testing:** Use `pytest.raises` with stable message fragments, inspect Django check IDs/messages, and assert denied HTTP status/redirect plus unchanged database state (`tests/test1/test_breadcrumb_access.py`, `tests/test1/test_delete.py`). For a denied breadcrumb destination, assert host HTTP 200 and the real target's denial separately, then inspect built items, resolved URLs, and DOM anchors. Missing Guardian anonymous backing identity and reached project-hook exceptions have separate contracts in `tests/test1/test_breadcrumb_access.py`.
+**Error Testing:**
+- Use `pytest.raises` for invalid declarations and `run_checks(tags=["experimental_navigation"])` for stable check identifiers (`tests/test1/test_experimental_navigation.py`, `tests/test1/test_experimental_navigation_checks.py`).
+- Assert forbidden providers/hooks/imports/collectors never run (`tests/test1/test_experimental_navigation_preservation.py`, `tests/test1/test_experimental_navigation_costs.py`).
+- Capture structured diagnostics with `caplog`, checking SQL/parameter text is absent (`tests/test1/test_experimental_navigation_costs.py`).
 
-**Query budgets:** Capture baseline and feature-enabled queries and compare relative counts/categories; avoid absolute counts unless explicitly contractual (`tests/test1/test_bulk_source.py`, `tests/test1/test_navbar_costs.py`).
+## CI and Compatibility Gates
 
-**Scoped identity and first-build SQL:** `tests/test1/test_breadcrumb_costs.py` wraps `cv_breadcrumb_get` before the real client request and asserts no `_cv_breadcrumb_cache` exists, so it measures the initial build. Categorize SQL by the outer `FROM` table; keep permission/content-type queries separate from model-row budgets. Guarded builds assert zero Book/Publisher/Note reads; direct builders assert one scoped Book read and one Publisher read, including the parent predicate. Identity assertions use `is` for target class, actor, own object, ancestors, and label objects. Repeated `cv_breadcrumb()` asserts the same trail, zero SQL, and no additional label/access calls.
-
-**Recorder parity:** Rerun the same breadcrumb access/cost assertions with `CV_ACCESS_RECORD_REQUESTS=1`; retain their budgets rather than weakening them for observation (`tests/conftest.py`, `tests/test1/test_breadcrumb_access.py`, `tests/test1/test_breadcrumb_costs.py`). The trace runner replaces request handlers for its diagnostic path, so trace output alone does not prove actual page/context rendering (`src/crud_views/lib/access_trace_runner.py`).
+- Tests CI runs Python 3.12/3.13/3.14/3.15 against Django 4.2/5.2/6.0; Django 4.2 with Python 3.14/3.15 is explicitly skipped (`.github/workflows/tests.yml`, `noxfile.py`).
+- Full nox sessions verify installed distribution origins and run all tests twice, recorder off/on; the second run disables coverage (`noxfile.py`).
+- Crispy floor sessions pin django-crispy-forms 2.0/crispy-bootstrap5 2023.10 on Python 3.12 with Django 4.2/6.0. Tests CI explicitly selects tests/examples sessions and does not invoke those floors (`noxfile.py`, `.github/workflows/tests.yml`).
+- The Pydantic 2.2.1 manage-report floor is manual (`default=False`), requires `CV_MANAGE_SCHEMA_EXPORT_DIR`, and uses four workers (`noxfile.py`).
+- Lint CI checks formatting/lint and runs package builds plus general/navigation-specific distribution audits (`.github/workflows/lint.yml`, `scripts/check_dist.py`, `scripts/check_navigation_dist.py`, `noxfile.py`).
+- JS CI uses Node 22, `npm ci --ignore-scripts`, and unit tests (`.github/workflows/js.yml`).
+- README smoke CI exercises example setup on Linux/macOS/Windows (`.github/workflows/readme-examples.yml`).
+- Keep local targeted checks distinct from installed-package matrix and browser evidence; each verifies a different boundary (`noxfile.py`, `tests/browser/experimental-navigation.cjs`).
 
 ---
 
-*Testing analysis: 2026-11-29*
+*Testing analysis: 2026-12-01*

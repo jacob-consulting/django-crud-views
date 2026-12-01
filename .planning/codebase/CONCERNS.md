@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: df9816987f645e30ac3448563fa03105c10e046c
-last_mapped_at: 2026-11-29
+last_mapped_commit: 8dfba08128014a8a22dd371c4682e612c79c54b9
+last_mapped_at: 2026-12-01
 ---
-<!-- refreshed: 2026-11-29 -->
+<!-- refreshed: 2026-12-01 -->
 # Codebase Concerns
 
-**Analysis Date:** 2026-11-29
+**Analysis Date:** 2026-12-01
 
 ## Tech Debt
 
@@ -33,6 +33,12 @@ last_mapped_at: 2026-11-29
 - Impact: runtime settings changes/test overrides do not uniformly refresh captured state. Per-request theme switching is outside the startup-only contract.
 - Fix approach: register at startup, preserve validation before assignment and snapshot copying, and restore registry state in tests. Do not broaden semantics without a concrete application need.
 
+**Experimental navigation has a separate settings lifetime:**
+- Issue: experimental navigation deliberately reads raw settings on lookup or operation, while core settings and theme registries retain their startup contracts.
+- Files: `src/crud_views/experimental/navigation/_integration.py`, `src/crud_views/experimental/navigation/_diagnostics.py`, `src/crud_views/lib/settings.py`, `docs/reference/experimental_navigation.md`.
+- Impact: runtime overrides cannot be assumed to refresh every subsystem uniformly. Navigation defaults also persist in a module registry; re-registering a different declaration under an existing name raises.
+- Fix approach: retain explicit startup registration and restore registry state in tests. Preserve call-time `CRUD_VIEWS_NAVS` and diagnostics behavior without generalizing it to unrelated settings.
+
 ## Known Bugs
 
 **Invalid polymorphic content-type selection:**
@@ -42,6 +48,12 @@ last_mapped_at: 2026-11-29
 - Workaround: use selector-generated URLs. When fixing, convert invalid selections to a deliberate 404 or form error and name the resolved model.
 
 ## Security Considerations
+
+**Experimental navigation providers own selection and ordinary-URL authorization:**
+- Risk: providers can select data outside an application's tenant or visibility scope. Ordinary URLs without explicit `permission` have no inferred CRUD authorization; source aggregates can include rows whose destinations are removed.
+- Files: `src/crud_views/experimental/navigation/_resolver.py`, `src/crud_views/experimental/navigation/_routes.py`, `docs/reference/experimental_navigation.md`, `examples/bootstrap5/navigation_demo/navigation.py`.
+- Current mitigation: explicit registered CRUD destinations use the public checker. Denied leaves disappear; denied parents become URL-free groups or pruned branches. Literal URLs reject unsafe schemes, protocol-relative paths, backslashes and control characters. Labels and JSON metadata lose upstream HTML-safe trust. Export and HTML consume the same filtered result. System checks inspect declaration shape without executing providers, consuming custom iterables or importing dotted declarations.
+- Recommendations: scope provider queries before building nodes and choose safe aggregate semantics in the application. Keep destination gates authoritative; the documented anonymous Guardian list-link exception can still lead to login. Use `json_script` and `textContent` for passive JSON consumers. A saved result is a detached snapshot: explicitly resolve again when current permissions must be reflected. These are documented extension boundaries, not established package leaks.
 
 **Link eligibility differs from destination authorization:**
 - Risk: applications can mistake a visible/hidden link for proof of endpoint authorization.
@@ -71,6 +83,12 @@ last_mapped_at: 2026-11-29
 
 ## Performance Bottlenecks
 
+**Every explicit experimental resolution builds a complete tree:**
+- Problem: providers, label coercion, access checks and retained-node metadata execute again on another resolution; application hooks can add per-node queries.
+- Files: `src/crud_views/experimental/navigation/_resolver.py`, `src/crud_views/experimental/navigation/_diagnostics.py`, `tests/test1/test_experimental_navigation_costs.py`, `tests/test1/test_experimental_navigation_access.py`, `docs/reference/experimental_navigation.md`.
+- Cause: resolution intentionally has no implicit request/cross-request cache or deferred child loading. Diagnostics count synchronous work inside each operation; earlier owner reads are outside scope and nested measurements overlap. Async/cross-thread attribution is unsupported.
+- Improvement path: batch joins/prefetches in application providers and explicitly reuse one resolved result for rendering/export. Do not equate fixture query counts with HTTP latency or all-page query budgets. Saved stock-result consumers avoid re-running providers, access and hooks; custom templates can query during render.
+
 **Delete preview limit bounds display after inspection:**
 - Problem: a small preview cap does not bound cascade collection work.
 - Files: `src/crud_views/lib/views/delete.py`, `src/crud_views/lib/deletion.py`, `tests/test1/test_delete_preview_limit.py`.
@@ -84,6 +102,18 @@ last_mapped_at: 2026-11-29
 - Improvement path: preserve exact fixture/category budgets and profile actual pages before broader prefetching. Use the memoized `cv_breadcrumb()` accessor for repeated consumption; guarded breadcrumb construction reuses ancestor instances without additional ancestor-row reads, while a direct builder retains its scoped label lookups. Do not turn grant reuse into permission/state decision caching or equate zero ancestor reads with zero permission SQL.
 
 ## Fragile Areas
+
+**Experimental navigation identity, scope and startup boundaries:**
+- Files: `src/crud_views/experimental/navigation/_identity.py`, `src/crud_views/experimental/navigation/_routes.py`, `src/crud_views/experimental/navigation/_integration.py`, `src/crud_views/experimental/navigation/__init__.py`.
+- Why fragile: entity activity, containing-section activity and exact destination pages are distinct. Identity uses saved PK, declared model, database alias and complete ordered ancestry. Registration/construction must remain safe before Django settings and app setup.
+- Safe modification: retain explicit route coordinates, no relationship discovery, no missing-scope wildcard and no current-path resolve fallback. Keep operational imports local and unused attachments inert. Respect experimental compatibility across settings, tags, templates, class slots, assets and check IDs, not just Python imports. Minor experimental breaking changes require changelog and migration guidance; patch compatibility remains promised.
+- Test coverage: `tests/test1/test_experimental_navigation_identity.py`, `tests/test1/test_experimental_navigation_registry.py`, `tests/test1/test_experimental_navigation_preservation.py`, `tests/test1/test_experimental_navigation_inventory.py`, `tests/test1/test_experimental_navigation_checks.py`, `tests/test1/test_experimental_navigation_docs.py`. Unsupported inheritance-PK translation and identical independent mount scopes are explicit limits in `docs/reference/experimental_navigation.md`.
+
+**Native deletion adaptation and trusted preview extensions:**
+- Files: `src/crud_views/lib/deletion.py`, `src/crud_views/lib/views/delete.py`, `tests/test1/test_polymorphic.py`, `tests/test1/test_delete_preview_limit.py`.
+- Why fragile: `_DeleteCollector.collect()` adapts Django's internal collector across supported Django releases. Preview inspection, trusted boundary contributions, native protection and custom deletion side effects have distinct semantics.
+- Safe modification: preserve upstream batching/dependencies and compare collector behavior when changing Django support. Keep custom callback failures distinct from native pre-write blockers; a callback failure must not report a completed deletion as blocked. Preview completeness depends on extension declarations.
+- Test coverage: deletion and polymorphic tests exercise preview limits, custom overrides and protection provenance; they do not establish arbitrary external callback rollback or stronger database-concurrency guarantees.
 
 **Ancestor resolution and link/request composition:**
 - Files: `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/ancestor_db.py`, `src/crud_views/lib/ancestor_policy.py`, `src/crud_views/lib/link_access.py`, `src/crud_views_guardian/lib/ancestors.py`, `src/crud_views_guardian/lib/mixins.py`.
@@ -135,6 +165,12 @@ last_mapped_at: 2026-11-29
 
 ## Scaling Limits
 
+**Finite synchronous navigation trees:**
+- Current capacity: complete recursive tree construction and export, with duplicate-ID and cycle validation but no published node-count budget.
+- Files: `src/crud_views/experimental/navigation/_resolver.py`, `docs/reference/experimental_navigation.md`.
+- Limit: applications must supply finite synchronous iterables. Consumed generators are not rewound; async providers, automatic tree caches and deferred child loading are unsupported. No maximum supported recursion depth is promised.
+- Scaling path: bound selection in providers and return fresh iterables. The example's 12-page/144-question fixture is evidence for its provider batching, not a package-wide capacity limit.
+
 **Resource materialization and lookup:**
 - Current capacity: `cv_get_items()` returns a full plain list; default `cv_get_item()` scans it.
 - Files: `src/crud_views/lib/resource.py`.
@@ -142,6 +178,12 @@ last_mapped_at: 2026-11-29
 - Scaling path: override source-native key lookup. Add pagination only for a demonstrated large-collection requirement.
 
 ## Dependencies at Risk
+
+**Django collector internals:**
+- Risk: deletion adapts internal Django collector behavior rather than relying solely on public APIs.
+- Files: `src/crud_views/lib/deletion.py`, `noxfile.py`.
+- Impact: Django internal changes can affect native batching, restricted-object closure and custom-callback provenance even when public deletion APIs remain unchanged.
+- Migration plan: compare collector behavior and retain deletion regression coverage when changing the supported Django matrix. No broken supported version is established by this map.
 
 **Wide declared compatibility surface:**
 - Risk: Python >=3.12, Django >=4.2 and Pydantic >=2.2.1 require explicit lower-bound and runtime-matrix maintenance.
@@ -151,7 +193,7 @@ last_mapped_at: 2026-11-29
 
 ## Missing Critical Features
 
-None independently confirmed. Partial ancestry and absent membership/rendering-view checks in `docs/reference/link_access.md`, parent-only link/Cancel semantics in `docs/reference/guardian.md`, Resource behavior in `src/crud_views/lib/resource.py`, and bulk database/PK bounds in `docs/reference/bulk_actions.md` are accepted contracts, not requests to broaden scope.
+None independently confirmed. Partial ancestry and absent membership/rendering-view checks in `docs/reference/link_access.md`, parent-only link/Cancel semantics in `docs/reference/guardian.md`, Resource behavior in `src/crud_views/lib/resource.py`, bulk database/PK bounds in `docs/reference/bulk_actions.md`, and supported experimental-navigation bounds in `docs/reference/experimental_navigation.md` are accepted contracts, not requests to broaden scope.
 
 ## Test Coverage Gaps
 
@@ -162,15 +204,15 @@ None independently confirmed. Partial ancestry and absent membership/rendering-v
 - Priority: Medium; bind the intended response when fixing the path.
 
 **Database-specific concurrency:**
-- What's not tested: PostgreSQL-specific bulk locking/concurrent updates and general workflow concurrency guarantees.
-- Files: `src/crud_views/lib/bulk/__init__.py`, `src/crud_views_workflow/lib/execution.py`, `tests/test1/test_workflow_execution.py`, `docs/reference/bulk_actions.md`.
+- What's not tested: PostgreSQL-specific bulk locking/concurrent updates and general workflow concurrency guarantees. The shared test configuration uses SQLite for default and shard aliases.
+- Files: `tests/test1/conftest.py`, `src/crud_views/lib/bulk/__init__.py`, `src/crud_views_workflow/lib/execution.py`, `tests/test1/test_workflow_execution.py`, `docs/reference/bulk_actions.md`.
 - Risk: transactions and fresh revalidation alone do not establish stronger row-lock/concurrent-transition guarantees. This is an evidence boundary.
 - Priority: Low; add database-specific evidence for applications requiring stronger guarantees.
 
 **Downstream browser and assistive-technology certification:**
-- What's not tested: universal native CoreUI/Tabler behavior, arbitrary copied themes, all engines and assistive-technology combinations.
-- Files: `tests/browser/`, `tests/js/adapters.test.js`, `docs/reference/theme.md`.
-- Risk: source/template/jsdom checks have bounded scope; downstream runtime certification is not established. No defect or failed phase criterion is inferred.
+- What's not tested: universal native CoreUI/Tabler behavior, arbitrary copied themes, all engines and assistive-technology combinations. The experimental navigation harness records Chromium evidence with controlled example fixtures.
+- Files: `tests/browser/experimental-navigation.cjs`, `tests/browser/experimental_navigation_server.py`, `tests/js/experimental-navigation.test.js`, `tests/js/adapters.test.js`, `docs/reference/theme.md`.
+- Risk: source/template/jsdom checks and the harness's responsive, keyboard, reduced-motion and failure-case coverage have bounded scope; downstream runtime certification is not established. No defect or failed phase criterion is inferred.
 - Priority: Low; consumer-specific validation lane.
 
 **Current mapping is source inspection, not a fresh runtime matrix:**
@@ -181,4 +223,4 @@ None independently confirmed. Partial ancestry and absent membership/rendering-v
 
 ---
 
-*Concerns audit: 2026-11-29*
+*Concerns audit: 2026-12-01*

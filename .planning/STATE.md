@@ -3,17 +3,17 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.56"
 current_phase_name: Give experimental features their own Django app and clarify questionnaire navigation
-current_plan: 7
-status: verifying
-stopped_at: Phase 06.56 verified 22/22; three maintainer UAT checks pending
-last_updated: "2026-12-01T18:37:11Z"
+current_plan: 8
+status: planning
+stopped_at: Phase 06.56 UAT complete; heading gap plan 08 verified and ready for execution
+last_updated: "2026-12-01T19:10:55Z"
 last_activity: 2026-12-01
-last_activity_desc: Phase 06.56 automated verification and review fixes complete; three maintainer UAT checks pending
-state_head: 904b2aee910337ed820c54c5eda6eb559a875371
+last_activity_desc: Phase 06.56 UAT 2 passed, 1 diagnosed heading issue; plan 08 checked with zero findings
+state_head: 3234b38e7dfcfece168687f5c40534a4c4f28215
 progress:
   total_phases: 63
   completed_phases: 61
-  total_plans: 347
+  total_plans: 348
   completed_plans: 347
 milestone_name: milestone
 ---
@@ -32,15 +32,22 @@ See: .planning/PROJECT.md (updated 2026-12-01)
 
 ## Current Position
 
-Phase: 06.56 (Give experimental features their own Django app and clarify questionnaire navigation) — AWAITING HUMAN VERIFICATION
-Current Plan: 7
-Total Plans in Phase: 7
-Status: Awaiting three maintainer UAT checks
-Last activity: 2026-12-01 — Phase 06.56 verified 22/22; both review warnings fixed; three maintainer checks saved to UAT
+Phase: 06.56 (Give experimental features their own Django app and clarify questionnaire navigation) — GAP FIX READY
+Current Plan: 8
+Total Plans in Phase: 8
+Status: Ready to execute verified UAT gap plan 08
+Last activity: 2026-12-01 — UAT complete: 2 passed, 1 heading issue; diagnosis and plan review complete
 
-Next: $gsd-verify-work 06.56 — run the three persisted maintainer checks in 06.56-UAT.md. All seven plans are executed (7/7), all 22 must-haves verified, 15/15 authored threats closed, and both code-review warnings fixed. Phase status remains human_needed; do not advance before UAT. Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07 (Theme-surface stability policy). Phase 06.56 is awaiting human verification; Phase 07 has not started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The example implements the standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. At the maintainer’s request, port 9000 was stopped and the normal example SQLite database was migrated and seeded on 2026-12-01. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder (served at /blueprints/ when the saved preview is started). Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. Shipped as PR #424 against main: https://github.com/jacob-consulting/django-crud-views/pull/424. CI and merge are pending; no issue closure has occurred.
+Next: $gsd-execute-phase 06.56 --gaps-only — execute 06.56-08-PLAN.md for G-06.56-2. Seven of eight plans are executed; plan 08 fixes Preview/Workflow/History heading sizing through existing theme slots and verifies the preserved semantic outline. UAT Tests 1 and 3 passed, including acceptance of the stated inherited unnamed-dialog limitation. Test 2 requires correction and a focused visual recheck. The existing automated report remains human_needed and must be refreshed after implementation; do not advance or ship on the unresolved gap. Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07. Phase 07 has not started.
 
 Progress: [█████████░] 97%
+
+### Phase 06.56 UAT and heading gap plan — 2026-12-01
+
+- Maintainer UAT: two passed, one issue, zero pending/blocked/skipped. Responsive/menu layout and Help behavior are accepted; the known unnamed-dialog limitation was included in Test 3's pass.
+- G-06.56-2 rejects the inverted section-heading scale. Diagnosis confirms bare h2/h3 bypass existing sizing slots; nested h3 must retain its semantic level rather than becoming header+1 through cv_heading.
+- Plan 08 contains two bounded tasks: consume size-4/size-5 slots in the three section templates with focused rendering regressions, then extend existing browser measurements and capture fresh evidence. No shared heading API or layout change.
+- Independent plan review passes with zero findings after clarifying fast iterative checks versus one final browser acceptance run. Structure and frontmatter checks pass. No product implementation or new runtime acceptance is claimed by this planning close-out.
 
 ### Phase 06.56 verification and review close-out — 2026-12-01
 

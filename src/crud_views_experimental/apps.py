@@ -15,7 +15,7 @@ class CrudViewsExperimentalConfig(AppConfig):
         "experimental-navigation-top:link": "nav-link",
         "experimental-navigation-top:dropdown-link": "dropdown-item",
         "experimental-navigation-top:link-active": "active",
-        "experimental-navigation-top:link-section": "fw-medium text-decoration-underline",
+        "experimental-navigation-top:link-section": "active",
         "experimental-navigation-top:toggle": "nav-link dropdown-toggle",
         "experimental-navigation-top:group": "dropdown-header",
         "experimental-navigation-top:dropdown": "dropdown-menu",

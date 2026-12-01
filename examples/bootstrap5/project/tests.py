@@ -1016,7 +1016,7 @@ class NavGroupsTest(TestCase):
         self.assertIsNone(toggle.get("aria-current"))
         self.assertIn("Current section", toggle.text_content())
         (link,) = group.xpath("./ul/li/a")
-        self.assertEqual(link.get("href"), "/experimental-navigation/")
+        self.assertEqual(link.get("href"), "/experimental-navigation/questionnaire_answer/")
         self.assertTrue({"dropdown-item", "active"} <= set(link.get("class").split()))
         self.assertEqual(link.get("aria-current"), "page")
 

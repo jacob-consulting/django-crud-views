@@ -5,11 +5,11 @@ current_phase: "06.56"
 current_phase_name: Give experimental features their own Django app and clarify questionnaire navigation
 current_plan: 7
 status: verifying
-stopped_at: Completed 06.56-07-PLAN.md
-last_updated: "2026-12-01T17:57:34.431Z"
+stopped_at: Phase 06.56 verified 22/22; three maintainer UAT checks pending
+last_updated: "2026-12-01T18:37:11Z"
 last_activity: 2026-12-01
-last_activity_desc: Phase 06.56 plans executed; independent verification and maintainer review next
-state_head: 40ad2324427763baa5aed7f19c3e71e422c74b0c
+last_activity_desc: Phase 06.56 automated verification and review fixes complete; three maintainer UAT checks pending
+state_head: 904b2aee910337ed820c54c5eda6eb559a875371
 progress:
   total_phases: 63
   completed_phases: 61
@@ -32,15 +32,22 @@ See: .planning/PROJECT.md (updated 2026-12-01)
 
 ## Current Position
 
-Phase: 06.56 (Give experimental features their own Django app and clarify questionnaire navigation) — VERIFYING
+Phase: 06.56 (Give experimental features their own Django app and clarify questionnaire navigation) — AWAITING HUMAN VERIFICATION
 Current Plan: 7
 Total Plans in Phase: 7
-Status: Ready for verification
-Last activity: 2026-12-01 — Phase 06.56 plans executed; independent verification and maintainer review next
+Status: Awaiting three maintainer UAT checks
+Last activity: 2026-12-01 — Phase 06.56 verified 22/22; both review warnings fixed; three maintainer checks saved to UAT
 
-Next: Run independent verification/review and the consolidated maintainer visual checks for Phase 06.56; all seven plans have execution summaries (7/7). Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07 (Theme-surface stability policy). Phase 06.56 is awaiting verification; Phase 07 has not started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The example implements the standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. At the maintainer’s request, port 9000 was stopped and the normal example SQLite database was migrated and seeded on 2026-12-01. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder (served at /blueprints/ when the saved preview is started). Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. Shipped as PR #424 against main: https://github.com/jacob-consulting/django-crud-views/pull/424. CI and merge are pending; no issue closure has occurred.
+Next: $gsd-verify-work 06.56 — run the three persisted maintainer checks in 06.56-UAT.md. All seven plans are executed (7/7), all 22 must-haves verified, 15/15 authored threats closed, and both code-review warnings fixed. Phase status remains human_needed; do not advance before UAT. Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07 (Theme-surface stability policy). Phase 06.56 is awaiting human verification; Phase 07 has not started. Phase 06.55 is complete: 16 plans, 37 tasks, canonical 82/82 and 3 UAT checks with no blockers (one maintainer pass, two verified defect resolutions). The example implements the standard Bootstrap navbar, shared owner header, split layout, list overview and query logging. At the maintainer’s request, port 9000 was stopped and the normal example SQLite database was migrated and seeded on 2026-12-01. A/B/C blueprints and restart instructions remain in the phase previews/navigation-split-layout/ folder (served at /blueprints/ when the saved preview is started). Final evidence retains source-matched targeted/browser/package checks and historical broad-suite provenance. Shipped as PR #424 against main: https://github.com/jacob-consulting/django-crud-views/pull/424. CI and merge are pending; no issue closure has occurred.
 
 Progress: [█████████░] 97%
+
+### Phase 06.56 verification and review close-out — 2026-12-01
+
+- Verification reports **human_needed**, **22/22 must-haves**, ten locked decisions honored and no behavior-unverified truths. Three pending UAT checks cover responsive/menu layout, Preview/illustrative text clarity, and per-instance keyboard/screen-reader Help; the inherited unnamed modal dialog is an explicit human-review limitation.
+- Validation covers all 15 tasks. ASVS level 1 records 15/15 authored threats closed. UI audit scored 20/24. Code review found two bounded copy warnings; both are fixed (`ee9344ff`, `4a697a56`) with zero open review dispositions.
+- Post-fix checks pass 303 examples + 81 subtests, 47 docs/inventory, seven browser validators and 31 current-source browser cases. Earlier full core (21,220), example (852 + 350 subtests), frontend (584), compatibility (252 each) and package/docs/lint evidence remains recorded with its source scope; no redundant broad rerun is claimed. Current browser receipt is evidence/review-fix/browser.json.
+- Verification and UAT are persisted. Phase completion, next-phase execution and shipping have not run. Existing user edits remain preserved.
 
 ### Phase 06.56 plan 07 — 2026-12-01
 

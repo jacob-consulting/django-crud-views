@@ -25,6 +25,7 @@ from django.utils.safestring import mark_safe
 from lxml import html
 from project.seeding import grant_model_perms
 
+from crud_views.lib import button_classes as bc
 from crud_views.lib import check as check_module
 from crud_views.lib import link_access
 from crud_views.lib.views import DetailViewPermissionRequired, UpdateViewPermissionRequired
@@ -664,6 +665,70 @@ def test_owner_sections_preserve_header_and_context_actions(client, key, paragra
     if key == "history":
         assert all("sample" in item.text_content().lower() for item in content.xpath(".//li"))
         assert content.xpath(".//li")
+
+
+@pytest.mark.parametrize("key", ["preview", "workflow", "history"])
+def test_owner_section_heading_contract(client, key):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",)))
+    response = client.get(reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk}))
+    assert response.status_code == 200
+    document = html.fromstring(response.content)
+    (panel,) = document.cssselect(".navigation-demo-content > .card-header h1")
+    assert panel.get("class").split() == ["h3", "mb-0"]
+    (content,) = document.cssselect(".navigation-demo-content > .card-body")
+    (section,) = content.xpath("./h2")
+    assert section.text_content() == key.title()
+    assert section.get("class") == "h4"
+    if key == "preview":
+        pages = content.xpath("./section/h3")
+        assert [page.text_content() for page in pages] == ["First page", "Later page", "Empty page"]
+        assert all(page.get("class") == "h5" for page in pages)
+
+
+@pytest.mark.parametrize(
+    "project_values, expected",
+    [
+        ({}, ("theme-section", "theme-page")),
+        ({"heading:size-4": "project-section", "heading:size-5": "project-page"}, ("project-section", "project-page")),
+        ({"heading:size-4": None, "heading:size-5": None}, ("", "")),
+        ({"heading:size-4": "", "heading:size-5": ""}, ("", "")),
+        (
+            {"heading:size-4": 'section" onclick="alert(1)', "heading:size-5": 'page" onmouseover="alert(2)'},
+            ('section" onclick="alert(1)', 'page" onmouseover="alert(2)'),
+        ),
+    ],
+    ids=["theme", "project", "none", "empty", "escaped"],
+)
+def test_preview_heading_registry_and_escaping(client, project_values, expected):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    title = '<img src=x onerror="alert(3)"> & page'
+    models.PageDefinition.objects.filter(pk=data.first.page_id).update(title=title)
+    client.force_login(actor_for(models, actions=("view",)))
+    snapshot = dict(bc._THEME_BUTTON_CLASSES)
+    bc.reset_button_classes_cache()
+    try:
+        bc.register_button_classes({"heading:size-4": "theme-section", "heading:size-5": "theme-page"})
+        with override_settings(CRUD_VIEWS_BUTTON_CLASSES=project_values):
+            response = client.get(reverse("questionnaire_answer-preview", kwargs={"pk": data.root.pk}))
+            content = preview_content(response)
+            (section,) = content.xpath("./h2")
+            pages = content.xpath("./section/h3")
+            assert section.get("class", "") == expected[0]
+            assert len(pages) == 3
+            assert all(page.get("class", "") == expected[1] for page in pages)
+            assert pages[0].text_content() == title
+            for heading in [section, *pages]:
+                assert set(heading.attrib) <= {"class"}
+                assert not heading.xpath("./*")
+    finally:
+        bc._THEME_BUTTON_CLASSES.clear()
+        bc._THEME_BUTTON_CLASSES.update(snapshot)
+        bc.reset_button_classes_cache()
 
 
 def test_preview_saved_answers_independent_of_completion(client):

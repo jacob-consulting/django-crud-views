@@ -443,7 +443,21 @@ def test_tree_escape_upstream_safety_after_result_reuse():
 CLASS_KEYS = [
     f"experimental-navigation-{renderer}:{slot}"
     for renderer, slots in (
-        ("top", ("wrapper", "list", "item", "link", "link-active", "link-section", "toggle", "group", "dropdown")),
+        (
+            "top",
+            (
+                "wrapper",
+                "list",
+                "item",
+                "link",
+                "dropdown-link",
+                "link-active",
+                "link-section",
+                "toggle",
+                "group",
+                "dropdown",
+            ),
+        ),
         ("tree", ("wrapper", "list", "item", "link", "link-active", "link-section", "toggle", "group")),
     )
     for slot in slots
@@ -476,7 +490,7 @@ class TestExperimentalNavigationClasses:
     def test_exact_finite_installed_app_defaults(self):
         defaults = getattr(CrudViewsConfig, "crud_views_button_class_defaults", {})
         assert set(defaults) == set(CLASS_KEYS)
-        assert len(CLASS_KEYS) == 17
+        assert len(CLASS_KEYS) == 18
         assert not any(key.startswith("experimental-navigation-") for key in bc.DEFAULT_BUTTON_CLASSES)
         assert check_button_classes() == []
 

@@ -480,7 +480,7 @@ alone cannot classify settings, tags or theme surfaces; the exception explicitly
 | Settings | Raw call-time `CRUD_VIEWS_NAVS` and `CRUD_VIEWS_NAVIGATION_DIAGNOSTICS` |
 | Template tags | `resolve_navigation` and `render_navigation` in `crud_views_experimental_navigation` |
 | Templates and contexts | Four `crud_views/experimental/navigation/*.html` paths and the documented [render context](theme.md#templates-and-render-context) |
-| Class slots | Exactly 17 `experimental-navigation-top:*` / `experimental-navigation-tree:*` keys in the [finite table](theme.md#finite-class-slots) |
+| Class slots | Exactly 18 `experimental-navigation-top:*` / `experimental-navigation-tree:*` keys in the [finite table](theme.md#finite-class-slots) |
 | Static assets | `crud_views/experimental/navigation/tree.js` and `crud_views/experimental/navigation/navigation.css` |
 | JavaScript API and DOM markers | `cv.experimentalNavigation.init` and the [five experimental markers](javascript.md#experimental-navigation) |
 | System-check IDs | `experimental_navigation.E001` through `experimental_navigation.E005` |

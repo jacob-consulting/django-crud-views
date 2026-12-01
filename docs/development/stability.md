@@ -342,6 +342,7 @@ loader names and `src/crud_views/static/` for static asset names.
 | class-key | `experimental-navigation-top:group` | Experimental |
 | class-key | `experimental-navigation-top:item` | Experimental |
 | class-key | `experimental-navigation-top:link` | Experimental |
+| class-key | `experimental-navigation-top:dropdown-link` | Experimental |
 | class-key | `experimental-navigation-top:link-active` | Experimental |
 | class-key | `experimental-navigation-top:link-section` | Experimental |
 | class-key | `experimental-navigation-top:list` | Experimental |
@@ -381,7 +382,7 @@ The initializer is `cv.experimentalNavigation.init(root=document)`. Its five DOM
 are listed individually above. Assets are opt-in. The complete tree is already rendered;
 disclosure changes visibility and makes no requests. The existing `cv.adapters.collapse`
 contract, shared assets, configured JavaScript namespace, data-prefix machinery and class
-registry stay stable. These 17 class slots use that existing registry and its normal
+registry stay stable. These 18 class slots use that existing registry and its normal
 unknown-key checks and default → theme → project precedence; no new registry exists.
 Stable NavBar, breadcrumbs, link checker, request authorization and non-opt-in output are
 not reclassified by this experiment.

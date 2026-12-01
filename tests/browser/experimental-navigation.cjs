@@ -211,8 +211,36 @@ async function smoke(env) {
     await capture('smoke');
     const alignment = await treeAlignment(page);
     const metadata = await metadataPresentation(page);
+    // Exercise the real catalogue: the deep fixture makes every destination active,
+    // which cannot reveal navbar text colors leaking into ordinary dropdown links.
+    const topMenus = [], viewport = page.viewportSize();
+    for (const width of [1280, 375]) {
+        await page.setViewportSize({width, height: 900});
+        if (width < 1200) {
+            await page.locator('.navbar-toggler').click();
+            await page.locator('#navbarCollapse.show').waitFor();
+        }
+        const menus = page.locator(`${TOP} button[data-bs-toggle="dropdown"]`);
+        assert(await menus.count() > 1, 'Real catalogue must exercise multiple menu groups');
+        for (const menu of await menus.all()) {
+            await menu.click();
+            assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+            const links = page.locator(`${TOP} .dropdown-menu.show a`);
+            assert(await links.count() > 0);
+            const normal = await contrast(page);
+            await links.first().hover();
+            const hovered = await contrast(page);
+            await links.first().focus();
+            const focused = await contrast(page);
+            topMenus.push({width, label: await menu.innerText(), normal, hovered, focused});
+            await capture(`top-menu-${width}-${topMenus.length}`);
+            await page.keyboard.press('Escape');
+            assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+        }
+    }
+    await page.setViewportSize(viewport);
     return {login: true, sameOwner: true, currentEntity: true, hiddenDescendants, disclosureRequests: requests.length - before,
-        owner: data[0].id, questionURL: page.url(), exportedNodes: json.length, alignment, metadata};
+        owner: data[0].id, questionURL: page.url(), exportedNodes: json.length, alignment, metadata, topMenus};
 }
 async function runCases(env, selection) {
     const {page, ctx, ready, report, capture, requests, base} = env;

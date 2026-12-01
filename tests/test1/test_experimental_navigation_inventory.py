@@ -219,7 +219,7 @@ def test_inventory_detects_unclassified_real_additions(tmp_path, mutation):
 def test_inventory_boundary_is_finite_and_retains_known_contracts():
     found = discover()
     assert len(found["export"]) == 9
-    assert len(found["class-key"]) == 17
+    assert len(found["class-key"]) == 18
     assert len(found["template"]) == 4
     assert found["javascript"] == {"cv.experimentalNavigation.init"}
     assert found["setting"] == {"CRUD_VIEWS_NAVS", "CRUD_VIEWS_NAVIGATION_DIAGNOSTICS"}

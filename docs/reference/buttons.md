@@ -339,7 +339,8 @@ See [Experimental navigation](experimental_navigation.md) for the API and compat
 | `experimental-navigation-top:wrapper` | `cv-experimental-navigation-top` |
 | `experimental-navigation-top:list` | `navbar-nav` |
 | `experimental-navigation-top:item` | `nav-item dropdown` |
-| `experimental-navigation-top:link` | `nav-link dropdown-item` |
+| `experimental-navigation-top:link` | `nav-link` |
+| `experimental-navigation-top:dropdown-link` | `dropdown-item` |
 | `experimental-navigation-top:link-active` | `active` |
 | `experimental-navigation-top:link-section` | `fw-medium text-decoration-underline` |
 | `experimental-navigation-top:toggle` | `nav-link dropdown-toggle` |

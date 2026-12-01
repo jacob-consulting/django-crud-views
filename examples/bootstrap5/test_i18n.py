@@ -625,7 +625,8 @@ def test_experimental_sections_and_help_translations(client, django_user_model, 
     url = reverse(f"{viewset}-{key}", kwargs=kwargs)
     response = client.get(url, HTTP_ACCEPT_LANGUAGE="de", **({"HTTP_X_CV_MODAL": "true"} if modal else {}))
     assert response.status_code == 200
-    document = html.fromstring(response.content)
+    # Modal fragments have no HTML meta charset; decode using the HTTP response charset.
+    document = html.fromstring(response.content.decode(response.charset))
     content = document.cssselect(".navigation-demo-help")[0] if key == "help" else document.cssselect(".card-body")[0]
     text = content.text_content()
     if key == "preview":

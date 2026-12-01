@@ -52,9 +52,11 @@ from navigation_demo.seed import seed
 from navigation_demo.views import QuestionnaireAnswerListView, QuestionnaireNavigationMixin
 
 import crud_views
-from crud_views.experimental.navigation import Navigation, NavNode
+import crud_views_experimental
+from crud_views_experimental.navigation import Navigation, NavNode
 
 assert Path(crud_views.__file__).resolve() == ROOT / "src/crud_views/__init__.py"
+assert Path(crud_views_experimental.__file__).resolve() == ROOT / "src/crud_views_experimental/__init__.py"
 call_command("migrate", verbosity=0, interactive=False)
 get_user_model().objects.create_superuser(username="browser", password="browser-only-password", email="")
 get_user_model().objects.create_user(username="ungranted", password="browser-only-password")
@@ -193,7 +195,7 @@ class FixtureMiddleware:
                 template = (
                     ROOT / "examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html"
                 ).read_text()
-                marker = "<script defer src=\"{% static 'crud_views/experimental/navigation/tree.js' %}\"></script>"
+                marker = "<script defer src=\"{% static 'crud_views_experimental/navigation/tree.js' %}\"></script>"
                 assert template.count(marker) == 1
                 stack.enter_context(
                     fixture_templates(
@@ -238,9 +240,9 @@ class FixtureMiddleware:
                         "django.template.loaders.locmem.Loader",
                         {
                             "browser/tree.html": "<div data-browser-structure>"
-                            '{% include "crud_views/experimental/navigation/tree.html" %}</div>',
+                            '{% include "crud_views_experimental/navigation/tree.html" %}</div>',
                             "browser/navbar.html": "<div data-browser-top>"
-                            '{% include "crud_views/experimental/navigation/navbar.html" %}</div>',
+                            '{% include "crud_views_experimental/navigation/navbar.html" %}</div>',
                             "browser/content.html": "<span data-browser-content>"
                             "{{ node.label }} — custom content</span>",
                         },
@@ -312,6 +314,7 @@ with make_server("127.0.0.1", 0, StaticFilesHandler(get_wsgi_application())) as 
                     "django": django.get_version(),
                     "pythonPath": sys.executable,
                     "packagePath": str(Path(crud_views.__file__).resolve()),
+                    "experimentalPackagePath": str(Path(crud_views_experimental.__file__).resolve()),
                     "settingsPath": str(settings_path),
                 },
             }

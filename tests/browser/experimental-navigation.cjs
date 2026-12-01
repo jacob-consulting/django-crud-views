@@ -14,6 +14,10 @@ const TOP = '[data-cv-experimental-navigation="top"]';
 const PANEL = '[data-cv-experimental-panel]';
 const TOGGLE = '[data-cv-experimental-toggle]';
 const sha = data => crypto.createHash('sha256').update(data).digest('hex');
+const experimentalAssets = Object.fromEntries(['tree.js', 'navigation.css'].map(name => [
+    `/static/crud_views_experimental/navigation/${name}`,
+    `src/crud_views_experimental/static/crud_views_experimental/navigation/${name}`,
+]));
 const cached = (dir, suffix) => fs.existsSync(dir) ? fs.readdirSync(dir).sort().reverse().map(name => path.join(dir, name, suffix)) : [];
 
 function options(argv) {
@@ -63,12 +67,17 @@ function validateEvidence(report, selection, output) {
     assert(report.cleanup?.stopped && report.cleanup.databaseRemoved, 'Owned cleanup incomplete');
     assert.equal(report.runtime.settingsPath, path.join(root, 'examples/bootstrap5/project/settings.py'));
     assert.equal(report.runtime.packagePath, path.join(root, 'src/crud_views/__init__.py'));
+    assert.equal(report.runtime.experimentalPackagePath, path.join(root, 'src/crud_views_experimental/__init__.py'));
     for (const key of ['python', 'django', 'playwright', 'chromium', 'node']) assert(report.runtime[key], `Missing runtime ${key}`);
     for (const spec of declarations()) assert(report.network.some(item => item.url === spec.url && item.status === 200 && item.sha256), `Missing asset: ${spec.url}`);
     const smoke = report.cases.find(item => item.id === 'smoke');
     assert(smoke.facts.login && smoke.facts.sameOwner && smoke.facts.currentEntity && smoke.facts.hiddenDescendants > 0);
     assert.equal(smoke.facts.disclosureRequests, 0);
-    assert(report.network.some(item => item.url.endsWith('/experimental/navigation/tree.js') && item.sha256), 'Missing packaged enhancer');
+    for (const [url, source] of Object.entries(experimentalAssets)) {
+        const expected = sha(fs.readFileSync(path.join(root, source)));
+        assert(report.network.some(item => new URL(item.url, 'http://localhost').pathname === url
+            && item.status === 200 && item.sha256 === expected), `Missing or changed packaged asset: ${url}`);
+    }
     for (const item of report.screenshots) {
         assert.equal(sha(fs.readFileSync(path.resolve(path.dirname(output), item.path))), item.sha256, 'Screenshot changed');
     }
@@ -89,12 +98,12 @@ function validateEvidence(report, selection, output) {
         assert(report.cases.find(item => item.id === 'layout-reflow').facts.reflow.includes('200%'));
     }
 }
-function sourceHashes() {
-    const files = cp.execFileSync('git', ['ls-files', 'src/crud_views/experimental', 'src/crud_views/static/crud_views/experimental',
-        'src/crud_views/templates/crud_views/experimental', 'examples/bootstrap5/navigation_demo', 'examples/bootstrap5/project'], {cwd: root, encoding: 'utf8'}).trim().split('\n');
-    files.push('tests/browser/experimental-navigation.cjs', 'tests/browser/experimental_navigation_server.py', 'tests/browser/experimental-navigation.test.cjs',
-        'examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css');
-    return Object.fromEntries([...new Set(files)].map(file => [file, sha(fs.readFileSync(path.join(root, file)))]));
+function sourceHashes(sourceRoot = root) {
+    const files = cp.execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z', '--',
+        'src/crud_views_experimental', 'examples/bootstrap5/navigation_demo', 'examples/bootstrap5/project',
+        'tests/browser/experimental-navigation.cjs', 'tests/browser/experimental_navigation_server.py',
+        'tests/browser/experimental-navigation.test.cjs'], {cwd: sourceRoot, encoding: 'utf8'}).split('\0').filter(Boolean);
+    return Object.fromEntries([...new Set(files)].sort().map(file => [file, sha(fs.readFileSync(path.join(sourceRoot, file)))]));
 }
 async function login(page, base, user = 'browser') {
     const response = await page.goto(base + '/login/');
@@ -697,9 +706,10 @@ async function main(argv = process.argv.slice(2)) {
         page.on('response', response => pending.push((async () => {
             const url = response.url(), item = {url, status: response.status(), type: response.request().resourceType(), expected: env.expectedError};
             if (loaded.has(url)) {item.sha256 = sha(await response.body()); assert.equal(item.sha256, loaded.get(url).sha256);}
-            if (url.endsWith('/experimental/navigation/tree.js')) {
+            const source = experimentalAssets[new URL(url).pathname];
+            if (source) {
                 item.sha256 = sha(await response.body());
-                assert.equal(item.sha256, sha(fs.readFileSync(path.join(root, 'src/crud_views/static/crud_views/experimental/navigation/tree.js'))));
+                assert.equal(item.sha256, sha(fs.readFileSync(path.join(root, source))));
             }
             report.network.push(item);
             assert(response.status() < 400 || item.expected === `http-${response.status()}`, `Unexpected HTTP ${response.status()}: ${url}`);

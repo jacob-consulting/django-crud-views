@@ -26,7 +26,7 @@ describe("test runtime boundary", () => {
             "package.json", "vitest.config.js", "vitest.integration.config.js",
             "tests/js", "tests/js-integration", "tests/test1/golden/alerts",
             "src/crud_views/static/crud_views/js", "docs/reference/javascript.md",
-            "src/crud_views/static/crud_views/experimental/navigation",
+            "src/crud_views_experimental/static/crud_views_experimental/navigation",
             "src/crud_views/static/crud_views/css/manage.css", "src/crud_views/static/crud_views/css/formset.css",
             "docs/reference/theme.md",
             "src/crud_views_object_detail/static/crud_views_object_detail/js",
@@ -73,7 +73,7 @@ describe("test runtime boundary", () => {
         expect(fs.existsSync(path.join(directory,
             "src/crud_views_object_detail/static/crud_views_object_detail/js/tabs.js"))).toBe(true);
         expect(fs.existsSync(path.join(directory,
-            "src/crud_views/static/crud_views/experimental/navigation/tree.js"))).toBe(true);
+            "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js"))).toBe(true);
         for (const name of requiredFiles) expect(expectedFiles).toContain(name);
         const { result, report } = run("vitest.config.js", "ordinary", ["--exclude", harness]);
         const failures = report.testResults.flatMap(file => file.assertionResults)

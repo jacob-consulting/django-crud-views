@@ -72,9 +72,13 @@ test('evidence rejects missing or contradictory smoke, source, asset, screenshot
         status: 'passed', cases: [{id: 'smoke', passed: true, facts: {login: true, sameOwner: true,
             currentEntity: true, hiddenDescendants: 2, disclosureRequests: 0}}], failures: [],
         cleanup: {stopped: true, databaseRemoved: true}, runtime: {settingsPath: path.join(root, 'examples/bootstrap5/project/settings.py'),
-            packagePath: path.join(root, 'src/crud_views/__init__.py'), python: 'test', django: 'test', playwright: 'test', chromium: 'test', node: 'test'},
+            packagePath: path.join(root, 'src/crud_views/__init__.py'),
+            experimentalPackagePath: path.join(root, 'src/crud_views_experimental/__init__.py'),
+            python: 'test', django: 'test', playwright: 'test', chromium: 'test', node: 'test'},
         network: [...runner.declarations().map(spec => ({url: spec.url, status: 200, sha256: '1'.repeat(64)})),
-            {url: '/experimental/navigation/tree.js', sha256: '1'.repeat(64)}],
+            ...['tree.js', 'navigation.css'].map(name => ({url: `/static/crud_views_experimental/navigation/${name}`,
+                status: 200, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root,
+                    `src/crud_views_experimental/static/crud_views_experimental/navigation/${name}`))).digest('hex')}))],
         screenshots: [{case: 'smoke', path: 'unit-fixture.png', sha256: crypto.createHash('sha256').update(fs.readFileSync(image)).digest('hex')}],
         sourceHashes: runner.sourceHashes(),
     };
@@ -86,6 +90,11 @@ test('evidence rejects missing or contradictory smoke, source, asset, screenshot
             r => {r.cases[0].facts.login = false;}, r => {r.cases[0].facts.sameOwner = false;},
             r => {r.failures.push('unexpected error');}, r => {r.cleanup.stopped = false;},
             r => {r.cleanup.databaseRemoved = false;}, r => {r.runtime.settingsPath = '/installed/project/settings.py';},
+            r => {r.runtime.experimentalPackagePath = '/installed/crud_views_experimental/__init__.py';},
+            r => {delete r.runtime.experimentalPackagePath;},
+            r => {r.network.at(-1).sha256 = '0'.repeat(64);}, r => {r.network.at(-2).sha256 = '0'.repeat(64);},
+            r => {r.network.at(-1).status = 404;},
+            r => {r.network.at(-2).url = '/static/wrong-owner/tree.js';},
             r => {r.network.shift();}, r => {r.network.pop();}, r => {r.screenshots = [];},
             r => {r.screenshots[0].sha256 = '0'.repeat(64);}, r => {r.sourceHashes = {};},
         ]) {
@@ -112,5 +121,24 @@ test('evidence rejects missing or contradictory smoke, source, asset, screenshot
             const mutated = structuredClone(all); change(mutated);
             assert.throws(() => runner.validateEvidence(mutated, 'all', output));
         }
+    } finally {fs.rmSync(directory, {recursive: true, force: true});}
+});
+
+test('source receipts include tracked and nonignored untracked app files within bounded roots', () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-navigation-source-'));
+    try {
+        cp.execFileSync('git', ['init', '-q'], {cwd: directory});
+        fs.mkdirSync(path.join(directory, 'src/crud_views_experimental'), {recursive: true});
+        const tracked = 'src/crud_views_experimental/__init__.py';
+        const fresh = 'src/crud_views_experimental/new_module.py';
+        const ignored = 'src/crud_views_experimental/runtime.py';
+        fs.writeFileSync(path.join(directory, '.gitignore'), 'runtime.py\n');
+        for (const file of [tracked, fresh, ignored, 'unrelated.py']) fs.writeFileSync(path.join(directory, file), file);
+        cp.execFileSync('git', ['add', tracked], {cwd: directory});
+        const first = runner.sourceHashes(directory);
+        assert.deepEqual(Object.keys(first).sort(), [tracked, fresh].sort());
+        fs.appendFileSync(path.join(directory, fresh), '\nchanged');
+        assert.notEqual(runner.sourceHashes(directory)[fresh], first[fresh]);
+        assert.equal(runner.sourceHashes(directory)[tracked], first[tracked]);
     } finally {fs.rmSync(directory, {recursive: true, force: true});}
 });

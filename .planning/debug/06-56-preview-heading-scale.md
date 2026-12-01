@@ -1,9 +1,13 @@
 ---
-status: diagnosed
+status: resolved
 trigger: 'heading of preview starts with h2, the heading of the content panel is <h1 class="h3 mb-0">. therefore h2 looks way too big in the preview. check the django-crud-view heading compliance story'
 created: 2026-12-01T18:55:30Z
-updated: 2026-12-01T18:58:03Z
+updated: 2026-12-01T19:38:54Z
 ---
+
+## Resolution — plan 06.56-08
+
+The three section templates now consume registry size-4 headings and Preview page headings retain semantic h3 with registry size-5. Fresh current-source browser measurements are 28/24/20px desktop and 23.05/21.525/20px mobile in both languages; focused rendering, registry, i18n and evidence tests pass. Code review has no findings and UI F5 is resolved. The original implementation defect is fixed; maintainer visual acceptance remains UAT Test 2. The diagnosis below is historical.
 
 ## Current Focus
 

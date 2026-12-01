@@ -1,0 +1,40 @@
+{
+  "phase": "06.56",
+  "plan": "08",
+  "checked": "2026-12-01T19:38:54Z",
+  "revision": "56a186dbef7acf43c0a5c40e24567c4b19fb9b31",
+  "postWave": {
+    "mode": "single sequential plan; no merge or later source change",
+    "build": ".venv/bin/python -m py_compile examples/bootstrap5/navigation_demo/tests.py",
+    "buildExit": 0,
+    "tests": "Reuse successful final-source plan08 checks; source hashes and full browser report independently revalidated, no redundant broad rerun."
+  },
+  "regression": {
+    "status": "passed-for-affected-scope",
+    "priorPhaseContracts": [
+      "06.5 heading semantics and registry",
+      "06.55 navigation/example preservation"
+    ],
+    "passed": {
+      "headingRegistry": 360,
+      "navigationAndI18n": 229,
+      "nodeValidator": 7,
+      "browserCases": 31
+    },
+    "sourceReceipt": "heading-scale.json",
+    "unchangedBroadScope": "Original full core, JS, package and compatibility evidence remains historical; not rerun for three example template changes."
+  },
+  "browser": {
+    "reportPath": "/tmp/cv-0656-heading-usn1ig/report.json",
+    "sha256": "ab8f76b26b1b90f755703d49761f858899b04df77efe3be223f488414d365c29",
+    "sourceHashes": 88,
+    "parentValidateEvidence": "passed"
+  },
+  "gates": {
+    "schemaDrift": "no drift, block false",
+    "uiSafety": "block false, degraded no-task-commit-rows; independent UI audit and fresh browser report provide explicit evidence",
+    "codebaseDrift": "nonblocking map-staleness advisory from original app move; refresh after shipping per repository instruction"
+  },
+  "parentArtifacts": "This is same-phase gap G-06.56-2. No unrelated Phase06 UAT/debug artifact is linked or modified.",
+  "manual": "Only Test2 pending; Tests1/3 preserved."
+}

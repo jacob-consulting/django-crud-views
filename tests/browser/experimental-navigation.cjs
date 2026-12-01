@@ -142,6 +142,31 @@ function validateAcceptance(report) {
         assert.equal(item.illustrative, ['workflow', 'history'].includes(item.key));
         if (item.key !== 'detail') assert.equal(item.heading, item.key[0].toUpperCase() + item.key.slice(1));
     }
+    const headingScale = facts('owner-sections').headingScale;
+    const combinations = ['preview', 'workflow', 'history'].flatMap(key => ['en', 'de'].flatMap(language =>
+        [1280, 375].map(width => `heading-${key}-${language}-${width}`)));
+    assert.deepEqual(headingScale.map(item => `heading-${item.key}-${item.language}-${item.width}`).sort(),
+        [...combinations].sort(), 'Missing or duplicate heading combination');
+    const heading = (item, tag) => {
+        assert.equal(item.tag, tag, 'Heading outline changed');
+        assert(Number.isFinite(item.fontSize) && item.fontSize > 0, 'Invalid computed heading size');
+    };
+    for (const item of headingScale) {
+        const screenshot = `heading-${item.key}-${item.language}-${item.width}`;
+        assert.equal(item.screenshot, screenshot);
+        assert(report.screenshots.some(shot => shot.case === screenshot), `Missing screenshot: ${screenshot}`);
+        assert.equal(item.panel.length, 1, 'Expected one panel title');
+        assert.equal(item.section.length, 1, 'Expected one section title');
+        heading(item.panel[0], 'H1'); heading(item.section[0], 'H2');
+        assert(item.panel[0].fontSize > item.section[0].fontSize, 'Panel must be larger than section');
+        assert(Array.isArray(item.pages));
+        if (item.key === 'preview') assert(item.pages.length > 0, 'Missing Preview page headings');
+        else assert.equal(item.pages.length, 0);
+        for (const page of item.pages) {
+            heading(page, 'H3');
+            assert(item.section[0].fontSize > page.fontSize, 'Section must be larger than every page');
+        }
+    }
     const preview = facts('preview-readout');
     assert(preview.pages.length > 0); assert.deepEqual(preview.pages, preview.expectedPages);
     const answers = [];
@@ -843,7 +868,35 @@ async function acceptanceCases(env, add, visit) {
             add('preview-readout', {pages, expectedPages: ready.preview}); await capture('preview-readout');
         }
     }
-    add('owner-sections', {sections});
+    const headingScale = [], priorViewport = page.viewportSize();
+    for (const key of ['preview', 'workflow', 'history']) {
+        for (const language of ['en', 'de']) {
+            await page.context().addCookies([{name: 'django_language', value: language, url: base}]);
+            for (const width of [1280, 375]) {
+                await page.setViewportSize({width, height: 900});
+                await visit('stock', ready.urls.owner[key]);
+                await page.evaluate(() => document.fonts.ready);
+                const measured = await page.evaluate(() => {
+                    const headings = selector => [...document.querySelectorAll(selector)].map(node => ({
+                        tag: node.tagName, fontSize: Number.parseFloat(getComputedStyle(node).fontSize),
+                    }));
+                    return {width: window.innerWidth, language: document.documentElement.lang,
+                        panel: headings('.navigation-demo-content > .card-header h1'),
+                        section: headings('.navigation-demo-content > .card-body > h2'),
+                        pages: headings('.navigation-demo-content > .card-body > section h3')};
+                });
+                assert.equal(measured.width, width); assert.equal(measured.language, language);
+                const screenshot = `heading-${key}-${language}-${width}`;
+                // Bring the content into the viewport; mobile teaching copy precedes the card.
+                await page.locator('.navigation-demo-content').scrollIntoViewIfNeeded();
+                await capture(screenshot);
+                headingScale.push({key, ...measured, screenshot});
+            }
+        }
+    }
+    await page.context().addCookies([{name: 'django_language', value: 'en', url: base}]);
+    await page.setViewportSize(priorViewport);
+    add('owner-sections', {sections, headingScale});
     const instances = [];
     for (const entity of ['question', 'secondQuestion', 'page']) {
         await visit('stock', ready.urls[entity].update);

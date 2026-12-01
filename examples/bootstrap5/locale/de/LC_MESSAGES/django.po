@@ -22,9 +22,8 @@ msgstr ""
 #: delete_demo/models.py:26 delete_demo/models.py:44
 #: disabled_actions/models.py:6 formsets/models.py:7
 #: formsets_conditional/models.py:26 guardian_demo/models.py:7
-#: library/models.py:26
-#: navigation_demo/models.py:8
-#: navigation_demo/models.py:35
+#: library/models.py:26 navigation_demo/models.py:8
+#: navigation_demo/models.py:35 navigation_demo/views.py:70
 msgid "title"
 msgstr "Titel"
 
@@ -60,7 +59,7 @@ msgstr "Schritte"
 msgid "Details"
 msgstr "Details"
 
-#: action_menus/views.py:73 card_view/views.py:37 navigation_demo/views.py:52
+#: action_menus/views.py:73 card_view/views.py:37 navigation_demo/views.py:53
 msgid "Edit"
 msgstr "Bearbeiten"
 
@@ -1785,8 +1784,8 @@ msgstr "Fragenantwort"
 msgid "question answers"
 msgstr "Fragenantworten"
 
-#: navigation_demo/views.py:83
 #: navigation_demo/templates/navigation_demo/crud_base.html:13
+#: navigation_demo/views.py:83
 msgid "Questionnaire answer"
 msgstr "Fragebogenantwort"
 
@@ -1798,7 +1797,7 @@ msgstr "Seitenantwort"
 msgid "Question answer"
 msgstr "Fragenantwort"
 
-#: navigation_demo/views.py:53 navigation_demo/views.py:97
+#: navigation_demo/views.py:54 navigation_demo/views.py:97
 #: navigation_demo/views.py:98 navigation_demo/views.py:119
 #: navigation_demo/views.py:120 navigation_demo/views.py:143
 #: navigation_demo/views.py:144
@@ -1824,8 +1823,8 @@ msgstr "Exportierte Navigationseinträge:"
 msgid "This questionnaire has no pages yet."
 msgstr "Dieser Fragebogen hat noch keine Seiten."
 
-#: navigation_demo/templates/navigation_demo/answer_list.html:2
 #: navigation_demo/templates/navigation_demo/crud_base.html:59
+#: navigation_demo/templates/navigation_demo/answer_list.html:2
 msgid ""
 "Experimental navigation. APIs may change in minor releases; patch releases "
 "preserve compatibility."
@@ -1833,21 +1832,17 @@ msgstr ""
 "Experimentelle Navigation. APIs können sich in Minor-Releases ändern; Patch-"
 "Releases bleiben kompatibel."
 
-#: navigation_demo/templates/navigation_demo/answer_list.html:8
-msgid "Explore experimental navigation"
-msgstr "Experimentelle Navigation erkunden"
-
-#: navigation_demo/templates/navigation_demo/answer_list.html:13
+#: navigation_demo/templates/navigation_demo/answer_list.html:5
 msgid ""
 "No questionnaire answers are available. Return to the examples home page."
 msgstr ""
 "Keine Fragebogenantworten vorhanden. Zurück zur Startseite der Beispiele."
 
-#: navigation_demo/templates/navigation_demo/answer_list.html:14
+#: navigation_demo/templates/navigation_demo/answer_list.html:6
 msgid "Examples home"
 msgstr "Startseite der Beispiele"
 
-#: navigation_demo/views.py:51
+#: navigation_demo/views.py:52
 msgid "View"
 msgstr "Ansehen"
 

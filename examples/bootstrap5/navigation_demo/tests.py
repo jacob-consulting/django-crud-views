@@ -315,12 +315,27 @@ def test_render_empty_one_many_answer_entry(client, count):
     document = html.fromstring(response.content)
     assert not document.xpath('//*[@data-cv-experimental-navigation="tree"]')
     assert "cv_navigations" not in response.context
+    assert len(document.xpath("//main//table")) == 1
     if not count:
         assert "No questionnaire answers are available. Return to the examples home page." in document.text_content()
         assert document.xpath('//a[normalize-space(.)="Examples home"]/@href') == [reverse("home")]
     else:
-        links = document.xpath('//a[normalize-space(.)="Explore experimental navigation"]/@href')
+        links = document.xpath("//main//table/tbody/tr/td[2]/a/@href")
         assert links == [reverse("questionnaire_answer-detail", kwargs={"pk": root.pk}) for root in roots]
+
+
+def test_answer_list_sorts_titles_and_hides_denied_row_actions(client):
+    page_views()
+    models, _ = demo_modules()
+    client.force_login(actor_for(models, actions=("view",)))
+    models.QuestionnaireAnswer.objects.create(title="Zulu")
+    models.QuestionnaireAnswer.objects.create(title="Alpha")
+    response = client.get(reverse("questionnaire_answer-list"), {"sort": "title"})
+    assert response.status_code == 200
+    document = html.fromstring(response.content)
+    assert document.xpath("//main//table/tbody/tr/td[2]/a/text()") == ["Alpha", "Zulu"]
+    assert document.xpath('//main//table/tbody//a[contains(@href,"/detail/")]')
+    assert not document.xpath('//main//table/tbody//a[contains(@href,"/update/")]')
 
 
 def test_render_no_pages_owner_leaf_and_explanation(client):
@@ -443,7 +458,11 @@ def test_render_collection_entry_respects_destination_state(client, monkeypatch)
     )
     response = client.get(reverse("questionnaire_answer-list"))
     assert response.status_code == 200 and root.title in response.content.decode()
-    assert not html.fromstring(response.content).xpath('//a[normalize-space(.)="Explore experimental navigation"]')
+    document = html.fromstring(response.content)
+    assert document.xpath("//main//table/tbody/tr/td[2]/text()") == [root.title]
+    assert not document.xpath(
+        "//main//a[@href=$url]", url=reverse("questionnaire_answer-detail", kwargs={"pk": root.pk})
+    )
 
 
 def exported_page(response):

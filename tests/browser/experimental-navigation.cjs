@@ -548,7 +548,7 @@ async function runCases(env, selection) {
             await ctx.addCookies([{name: 'django_language', value: 'de', url: base}]);
             await visit(scenario === 'entry' ? 'stock' : 'empty-entry', ready.urls.entry);
             if (reflow) await page.evaluate(() => {document.documentElement.style.fontSize = '200%';});
-            const link = scenario === 'entry' ? page.getByRole('link', {name: 'Experimentelle Navigation erkunden'}).first()
+            const link = scenario === 'entry' ? page.locator('main table tbody tr td:nth-child(2) a').first()
                 : page.getByRole('link', {name: 'Startseite der Beispiele', exact: true});
             assert(await link.isVisible());
             const dims = await page.evaluate(() => ({viewport: innerWidth, width: document.documentElement.scrollWidth}));

@@ -450,6 +450,11 @@ CSRF-protected authentication controls. One saved questionnaire result supplies 
 data; the optional export panel reads text without fetch or `innerHTML`. Other CRUD actions remain on the page.
 This example is independent of the existing formsets questionnaire demo.
 
+The questionnaire-answer overview uses the standard `ListViewTableMixin` and `Table`
+with ID/title columns, sortable headers, pagination and ordinary row actions. The
+title link retains a target access check; denied detail destinations remain plain
+text. Selecting an answer opens the shared-header split layout described above.
+
 ## Supported bounds
 
 Use synchronous finite trees, explicit registered GET targets and supplied route coordinates. POST-only

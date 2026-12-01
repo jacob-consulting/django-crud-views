@@ -1,6 +1,6 @@
 """Ordinary guarded CRUD pages explicitly opt into the prepared-answer tree."""
 
-from django.urls import reverse
+import django_tables2 as tables
 from django.utils.translation import gettext_lazy as _
 from project.views import BreadcrumbMixin
 
@@ -8,7 +8,8 @@ from crud_views.experimental.navigation import CrudViewNavigationMixin
 from crud_views.lib.crispy import CrispyViewMixin
 from crud_views.lib.link_access import LinkAccess, check_link_access
 from crud_views.lib.navbar import CrudViewNavBarMixin, NavBar, NavItem
-from crud_views.lib.views import ListViewPermissionRequired, UpdateViewPermissionRequired
+from crud_views.lib.table import Table
+from crud_views.lib.views import ListViewPermissionRequired, ListViewTableMixin, UpdateViewPermissionRequired
 from crud_views.lib.viewset import AncestorPolicy, ParentViewSet, ViewSet
 from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired
 from navigation_demo.forms import PageAnswerForm, QuestionAnswerForm, QuestionnaireAnswerForm
@@ -57,25 +58,24 @@ class QuestionnaireNavigationMixin(CrudViewNavBarMixin, CrudViewNavigationMixin)
     example_source_files = EXAMPLE_SOURCE_FILES
 
 
-class QuestionnaireAnswerListView(BreadcrumbMixin, ListViewPermissionRequired):
+def questionnaire_detail_url(record, table):
+    target = table.view.cv_viewset.get_view_class("detail")
+    if check_link_access(target, user=table.view.request.user, obj=record) is LinkAccess.ALLOWED:
+        return table.view.cv_get_url("detail", obj=record)
+    return None
+
+
+class QuestionnaireAnswerTable(Table):
+    id = tables.Column(attrs=Table.ca.ID)
+    title = tables.Column(verbose_name=_("title"), linkify=questionnaire_detail_url)
+
+
+class QuestionnaireAnswerListView(BreadcrumbMixin, ListViewTableMixin, ListViewPermissionRequired):
     cv_viewset = cv_questionnaire_answer
+    table_class = QuestionnaireAnswerTable
     cv_extends_template = "navigation_demo/base.html"
     cv_content_template = "navigation_demo/answer_list.html"
     example_source_files = EXAMPLE_SOURCE_FILES
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        target = self.cv_viewset.get_view_class("detail")
-        context["answer_entries"] = [
-            {
-                "answer": answer,
-                "url": reverse(self.cv_viewset.get_router_name("detail"), kwargs={"pk": answer.pk})
-                if check_link_access(target, user=self.request.user, obj=answer) is LinkAccess.ALLOWED
-                else None,
-            }
-            for answer in context["object_list"]
-        ]
-        return context
 
 
 class QuestionnaireAnswerDetailView(QuestionnaireNavigationMixin, BreadcrumbMixin, ObjectDetailViewPermissionRequired):

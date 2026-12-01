@@ -392,10 +392,6 @@ NAVIGATION_MESSAGES = {
             "navigation_demo/templates/navigation_demo/answer_list.html",
         ],
     ),
-    "Explore experimental navigation": (
-        "Experimentelle Navigation erkunden",
-        ["navigation_demo/templates/navigation_demo/answer_list.html"],
-    ),
     "No questionnaire answers are available. Return to the examples home page.": (
         "Keine Fragebogenantworten vorhanden. Zurück zur Startseite der Beispiele.",
         ["navigation_demo/templates/navigation_demo/answer_list.html"],
@@ -536,7 +532,10 @@ def test_navigation_demo_entry_and_recovery_render_german(client, django_user_mo
     owner = QuestionnaireAnswer.objects.create(title="Prepared answers stay English")
     detail = reverse("questionnaire_answer-detail", kwargs={"pk": owner.pk})
     populated = page(listing)
-    assert populated.xpath('//main//a[@href=$url][normalize-space(.)="Experimentelle Navigation erkunden"]', url=detail)
+    assert populated.xpath(
+        "//main//table/tbody//a[@href=$url][normalize-space(.)=$title]", url=detail, title=owner.title
+    )
+    assert "Titel" in populated.xpath("//main//table/thead")[0].text_content()
     no_pages = page(detail)
     assert "Dieser Fragebogen hat noch keine Seiten." in " ".join(no_pages.xpath("//main//p//text()"))
     (tree,) = no_pages.xpath('//nav[@data-cv-experimental-navigation="tree"]')

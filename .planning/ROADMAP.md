@@ -82,7 +82,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.53: Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) (INSERTED)** (completed 2026-11-29)
 - [x] **Phase 06.54: Make generated breadcrumb links respect target access - stage 4 (#419) (INSERTED)** - complete: 3/3 plans, 20/20 verified; clean review after CR-01 correction. (completed 2026-11-29)
 - [x] **Phase 06.55: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) (INSERTED)** (completed 2026-12-01)
-- [ ] **Phase 06.56: Give experimental features their own Django app and clarify questionnaire navigation (#425) (INSERTED)**
+- [x] **Phase 06.56: Give experimental features their own Django app and clarify questionnaire navigation (#425) (INSERTED)** (completed 2026-12-01)
 - [ ] **Phase 7: Theme-surface stability policy** - plan 4: `stability.md` freezes the theme surface; a guard test checks it in both directions
 
 ## Backlog decisions
@@ -2666,7 +2666,7 @@ Plans:
 4. Detail, Preview, Workflow and History open their intended sections. Preview groups actual answers in questionnaire/page order and marks unanswered questions; Workflow and History are clearly illustrative. Edit is a context action with no duplicate NavBar entry, and none of the four sections is selected on a question edit page.
 5. Help for two different questions and a page targets each instance's nested URL, displays its title/label with the shared FAQ, and enforces view permissions and the complete parent chain for modal and direct requests.
 6. Opening and closing Help from an edit page preserves its URL and unsaved answer; direct Help requests render a readable full page.
-**Plans:** 8/8 plans executed / 17 tasks in 7 waves. Heading gap corrected; verification 24/24 technical truths. UAT: 2 passed, 1 focused visual recheck pending.
+**Plans:** 8/8 plans complete / 17 tasks in 7 waves. Heading gap corrected; verification passed 24/24 technical truths; UAT passed 3/3 (2026-12-01).
 
 Plans:
 **Wave 1**
@@ -2688,7 +2688,7 @@ Plans:
 **Wave 6** *(blocked on Wave 5 completion)*
 - [x] 06.56-07-PLAN.md — Real-browser draft preservation and integrated acceptance (wave 6)
 
-**Wave 7** *(UAT gap closure executed; visual recheck pending)*
+**Wave 7** *(UAT gap closure complete; visual recheck passed)*
 - [x] 06.56-08-PLAN.md — Restore theme-configurable section/page heading sizes and prove the visual hierarchy
 
 ### Phase 7: Theme-surface stability policy
@@ -2846,5 +2846,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 3/3 | Complete | 2026-11-29 |
 | 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 3/3 | Complete | 2026-11-29 |
 | 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 16/16 | In Progress | - |
-| 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 8/8 | Human verification | - |
+| 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 8/8 | Complete | 2026-12-01 |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

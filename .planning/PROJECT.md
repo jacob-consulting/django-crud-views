@@ -3,7 +3,7 @@
 ## What This Is
 
 `django-crud-views` is a reusable Django package: CRUD class-based views grouped into ViewSets, Bootstrap 5 theme,
-plus four extension apps (object detail, workflow, polymorphic, guardian). This milestone lands the five ranked findings
+plus five extension apps (object detail, workflow, polymorphic, guardian, and opt-in experimental navigation). This milestone lands the five ranked findings
 of the icons/buttons/theming concept review (`superpowers/notes/2026-10-24-icons-buttons-theme-concept-review.md`)
 before 1.0.0, following the phase plan in `superpowers/plans/2026-10-24-concept-review-followups.md`. The audience is
 package users and theme authors (e.g. a Tabler theme) who need a theme surface that is consistent, overridable and
@@ -17,6 +17,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 ## Requirements
 
 ### Validated
+
+- ✓ Experimental navigation lives in the optional `crud_views_experimental` app within the same distribution, with discoverable docs/example sections, owner navigation, saved-answer Preview, guarded per-instance Help and theme-configurable heading hierarchy — Phase 06.56 (#425); 8/8 plans, 24/24 technical truths and 3/3 human UAT checks passed. Shipping remains separate.
 
 - ✓ Opt-in named menus and owner-rooted entity trees share explicit target access checks, retained HTML/data results, finite experimental theme slots and measured count-only diagnostics. The example uses a standard Bootstrap navbar and the accepted questionnaire split layout/list, with reusable A/B/C blueprints — Phase 06.55; canonical 82/82, UAT three checks, review findings resolved and security 34/34.
 
@@ -197,6 +199,9 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Bundle experimental navigation in one explicitly enabled Django app and retain its experimental compatibility policy | Keep core-only startup inert and package ownership clear without a second release process | Validated Phase 06.56; installed-wheel omission/activation and classified inventory pass |
+| Keep owner sections and instance Help on existing ViewSet, permission and modal contracts | Preserve saved-answer isolation and unsaved edits with a small example-specific composition | Validated Phase 06.56; browser checks and maintainer UAT pass |
+| Separate heading semantics from visual size through existing registry slots | Restore a descending panel/section/page scale while retaining nested h3 semantics and theme overrides | Validated Phase 06.56 gap plan 08; desktop/mobile English/German evidence and visual recheck pass |
 | Keep experimental navigation opt-in with explicit declarations, one access-aware retained tree, and 18 classified theme slots | Avoid hidden work and preserve stable rendering paths while allowing bounded experimental evolution | Validated Phase 06.55; 82/82 must-haves, no required gaps |
 | Showcase the original Bootstrap 5.3 navbar and use an example-specific shared-owner split layout | Keep the example familiar and maintainable; preserve B for later exploration | Maintainer choice implemented; 25 browser cases pass, blueprints archived |
 | Enable count-only navigation diagnostics explicitly in the examples | Make build/render/export costs observable without logging SQL or claiming whole-request totals | 15 logging checks and live records verified |
@@ -307,4 +312,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-01 after Phase 06.55 completion*
+*Last updated: 2026-12-01 after Phase 06.56 completion*

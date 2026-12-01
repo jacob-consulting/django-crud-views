@@ -1,25 +1,26 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.56"
-current_phase_name: Give experimental features their own Django app and clarify questionnaire navigation
-current_plan: 8
-status: verifying
-stopped_at: Phase 06.56 gap plan 08 complete; automated verification passed, UAT Test 2 pending
-last_updated: "2026-12-01T19:51:15Z"
+current_phase: 7
+current_phase_name: Theme-surface stability policy
+current_plan: Not started
+status: planning
+stopped_at: Phase 06.56 complete and ready to ship; #426 remains prerequisite before Phase 7
+last_updated: "2026-12-01T19:58:56Z"
 last_activity: 2026-12-01
-last_activity_desc: Phase 06.56 heading gap implemented and verified; visual recheck pending
-state_head: b3c20787ece55b0ed61965cbdb36189f6187ff0b
+last_activity_desc: Phase 06.56 UAT 3/3 and canonical verification passed; completion recorded
+state_head: 59abdcb38dea6edaba1f0cfa949fab2e9ba85b22
 progress:
   total_phases: 63
-  completed_phases: 61
+  completed_phases: 62
   total_plans: 348
   completed_plans: 348
+  percent: 98
 milestone_name: milestone
 ---
 
 Total Phases: 63
-Completed Phases: 61
+Completed Phases: 62
 
 # Project State
 
@@ -28,19 +29,27 @@ Completed Phases: 61
 See: .planning/PROJECT.md (updated 2026-12-01)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.56 — Give experimental features their own Django app and clarify questionnaire navigation
+**Current focus:** Phase 06.56 ready to ship; consolidated SonarQube cleanup #426 before Phase 7
 
 ## Current Position
 
-Phase: 06.56 (Give experimental features their own Django app and clarify questionnaire navigation) — HUMAN VERIFICATION
-Current Plan: 8
-Total Plans in Phase: 8
-Status: All 8 plans executed; human verification required
-Last activity: 2026-12-01 — Heading gap corrected; 24/24 technical truths verified, only UAT Test 2 pending
+Phase: 7 — Theme-surface stability policy
+Current Plan: Not started
+Total Plans in Phase: TBD
+Status: Phase 7 not started; consolidated SonarQube cleanup #426 required first
+Last activity: 2026-12-01 — Phase 06.56 complete: 3/3 human UAT and 24/24 technical verification passed
 
-Next: $gsd-verify-work 06.56 — recheck only UAT Test 2: corrected Preview, Workflow and History heading hierarchy at desktop/mobile widths in English and German. Tests 1 and 3 remain passed, including acceptance of the inherited unnamed-dialog limitation. All 8 plans are executed; G-06.56-2 is technically resolved and the fresh verification status is human_needed. Complete visual acceptance before phase completion or shipping. Complete Phase 06.56 and consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07. Phase 07 has not started.
+Next: $gsd-ship 06.56 — prepare the verified phase for review and integration. Run $gsd-map-codebase after shipping per repository guidance. Complete consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07. Phase 07 has not started; no push, merge or shipping action was performed by this UAT completion.
 
-Progress: [█████████░] 97%
+Progress: [█████████░] 98% of phases complete (62/63); 348/348 existing plans executed
+
+### Phase 06.56 UAT acceptance and completion — 2026-12-01
+
+- Maintainer passed the corrected heading check after opening the external Preview URL. UAT is complete: 3 passed, 0 issues, 0 pending/blocked/skipped; original issue history and accepted Help limitation remain recorded.
+- Canonical verification was promoted through the required UAT-only predicate; the full UAT-plus-verification predicate passes with no blockers and a fresh covered-input fingerprint. Phase completion records all 8 plans / 17 tasks, 24/24 technical truths and ten honored decisions.
+- Existing validation/security/UI audits are current and not rerun. Security has zero open threats; no new tests or product changes were needed for this human acceptance.
+- Completion-scan warnings are resolved as reference interpretation: all phase-relative evidence files exist, the installed probe command and interpreter exist separately, and src/crud_views/experimental/__init__.py is an explicitly intended deletion. There are no LEARNINGS files or stale handoffs to graduate or remove.
+- Phase 06.56 is ready for shipping. Phase 7 is not started and still requires consolidated SonarQube cleanup #426. Existing workspace edits remain preserved; no publication, merge or push occurred.
 
 ### Phase 06.56 plan 08 and gap verification — 2026-12-01
 
@@ -2148,7 +2157,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 329
+- Total plans completed: 337
 
 - Total plans completed: 186
 - Average duration: -
@@ -2215,6 +2224,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.53 | 3 | - | - |
 | 06.54 | 3 | - | - |
 | 06.55 | 16 | - | - |
+| 06.56 | 8 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -2982,6 +2992,8 @@ None yet.
 
 ### Blockers/Concerns
 
+- Phase 7: consolidated SonarQube cleanup #426 remains required before planning/execution. Phase 06.56 is complete and ready for shipping; refresh codebase maps after the ship run.
+
 - Phase 7 implementation prerequisites are verified: stage 3c (#414, Phase 06.52) and both #418 corrections (Phase 06.53). Integrate Phase 06.53 into `feature/link-access-check-design` before its merge to `main`; carry supplied-parent priority, exact registered targets and retained Guardian/Cancel limits into stability review. Stage issues close only on the feature branch merge.
 
 - Phase 06.37 review (open, maintainer triage): WR-01 text output for `user == {}` prints `None (pk None, inactive)` (fix changes text bytes); WR-02 `TraceUser` accepts partial/null actors, looser than manage.md:478; WR-03 `isolated_routes` (tests/test1/test_ancestor_authorization.py) restores an emptied ViewSet registry — root cause of the xdist flake `test_published_command_examples` (pre-existing at 7daae93f; one-import fix proposed). `manage_report_floor` is not run in CI (IN-05).
@@ -3087,6 +3099,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-01T19:50:27.603Z
-Stopped at: Completed 06.56-08; verification human_needed, only UAT Test 2 pending
+Last session: 2026-12-01T19:58:56Z
+Stopped at: Phase 06.56 complete and ready to ship; Phase 7 awaits #426 prerequisite
 Resume file: None

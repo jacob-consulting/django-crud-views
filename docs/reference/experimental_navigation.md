@@ -390,7 +390,8 @@ and `databases` counts by alias. An absent build record means unmeasured, not ze
 the current render count from `original_build_queries` (null when unmeasured). Empty retained results render
 exactly `""` in every mode: no landmark and no diagnostic comment; requested logging remains available.
 Logs/comments contain counts, never SQL or parameters. The library installs no handler. Log delivery follows
-application logging configuration; the working example configures both logger and console handler at INFO:
+application logging configuration; the working example explicitly enables `log` mode and configures both
+logger and console handler at INFO, including when its DEBUG setting is disabled:
 
 <!-- recipe: logging -->
 ```python

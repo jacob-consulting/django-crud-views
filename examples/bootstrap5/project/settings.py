@@ -15,6 +15,8 @@ SECRET_KEY = "django-insecure-example-project-do-not-use-in-production"
 DEBUG = True  # NOSONAR S4507: local example only; settings_demo.py sets DEBUG = False
 
 # Navigation emits count-only INFO records; the example owns their console output.
+# Enable this explicitly for the examples, including runs with DEBUG disabled.
+CRUD_VIEWS_NAVIGATION_DIAGNOSTICS = "log"
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,

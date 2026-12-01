@@ -1,0 +1,40 @@
+{
+  "plan": "06.56-05",
+  "source_head": "27fa18e19b12c7ac6d36e4a1e2b46c92bf967fee",
+  "checks": [
+    {
+      "command": "bash -eu -c 'cd examples/bootstrap5\nPYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py -k \"help_instances or help_render or help_presentation or source\" -n 6 -q'",
+      "exit_code": 0,
+      "result": "22 passed in 4.05s"
+    },
+    {
+      "command": "bash -eu -c 'cd examples/bootstrap5\nPYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py -k \"help\" -n 6 -q'",
+      "exit_code": 0,
+      "result": "66 passed in 4.46s"
+    },
+    {
+      "command": "bash -eu -c 'cd examples/bootstrap5\nPYTHONPATH=../../src:../.. CV_ACCESS_RECORD_REQUESTS=0 ../../.nox/examples-3-12-django-6-0/bin/python -m pytest navigation_demo/tests.py -n 6 -q'",
+      "exit_code": 0,
+      "result": "167 passed in 10.92s"
+    },
+    {
+      "command": ".venv/bin/ruff check examples/bootstrap5/navigation_demo/views.py examples/bootstrap5/navigation_demo/tests.py",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    {
+      "command": ".venv/bin/ruff format --check examples/bootstrap5/navigation_demo/views.py examples/bootstrap5/navigation_demo/tests.py",
+      "exit_code": 0,
+      "result": "2 files already formatted"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "limits": [
+    "No browser draft-preservation or installed-wheel acceptance claimed; plan 07 owns those checks.",
+    "Optional xgettext extraction probe could not run because the executable is absent; catalogue acceptance remains with plan 06.",
+    "Task 05.2 inherited security behavior was already green; no artificial RED failure was introduced."
+  ]
+}

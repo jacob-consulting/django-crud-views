@@ -17,7 +17,7 @@ test('rejects a passing report with no executed smoke case', () => {
 
 test('all selection requires responsive and failure scenarios for every UI consideration', () => {
     assert(runner.requiredCases('all').includes('layout-320'), 'Full acceptance must include actual 320px layout');
-    assert.equal(Object.keys(runner.uiMappings()).length, 25);
+    assert.equal(Object.keys(runner.uiMappings()).length, 31);
     for (const cases of Object.values(runner.uiMappings())) {
         assert(cases.length && cases.every(id => runner.requiredCases('all').includes(id)));
     }
@@ -108,21 +108,86 @@ test('evidence rejects missing or contradictory smoke, source, asset, screenshot
             facts: id === 'smoke' ? baseline.cases[0].facts : {witness: true, reflow: '200% unit fixture'},
             criteria: Object.fromEntries(Object.entries(all.ui).filter(([, ids]) => ids.includes(id))
                 .map(([criterion]) => [criterion, [id === 'smoke' ? 'login' : 'witness']]))}));
-        all.screenshots = ['smoke', 'layout-1280', 'layout-320', 'layout-reflow', 'keyboard', 'entry', 'empty-entry']
+        const newFacts = acceptanceFacts();
+        for (const [id, facts] of Object.entries(newFacts)) {
+            const item = all.cases.find(item => item.id === id);
+            assert(item, `Missing required acceptance case: ${id}`);
+            item.facts = facts;
+            for (const criterion of Object.keys(item.criteria)) item.criteria[criterion] = Object.keys(facts);
+        }
+        all.screenshots = ['smoke', 'layout-1280', 'layout-320', 'layout-reflow', 'keyboard', 'entry', 'empty-entry',
+            'menu-section-active', 'menu-section-open', 'preview-readout', 'help-draft-preservation']
             .map(id => ({...baseline.screenshots[0], case: id}));
         runner.validateEvidence(all, 'all', output);
+        // Every required fact is necessary, including nested before/after observations.
+        const leaves = value => Object.entries(value).flatMap(([key, child]) =>
+            child !== null && typeof child === 'object' && Object.keys(child).length
+                ? leaves(child).map(tail => [key, ...tail]) : [[key]]);
+        for (const [id, facts] of Object.entries(newFacts)) {
+            for (const keys of leaves(facts)) {
+                const mutated = structuredClone(all);
+                let target = mutated.cases.find(item => item.id === id).facts;
+                for (const key of keys.slice(0, -1)) target = target[key];
+                delete target[keys.at(-1)];
+                assert.throws(() => runner.validateEvidence(mutated, 'all', output), `${id}/${keys.join('.')}`);
+            }
+            const generic = structuredClone(all);
+            generic.cases.find(item => item.id === id).facts = {witness: true};
+            assert.throws(() => runner.validateEvidence(generic, 'all', output), id);
+        }
         for (const change of [
             r => {delete r.ui['E3.error'];},
             r => {r.ui['E3.error'] = ['smoke'];},
             r => {delete r.cases.find(item => item.id === 'layout-320').criteria['E4.long-text'];},
             r => {r.cases.find(item => item.id === 'layout-320').criteria['E4.long-text'] = ['unobserved'];},
             r => {r.screenshots = r.screenshots.filter(item => item.case !== 'keyboard');},
+            ...['menu-section-active', 'menu-section-open', 'preview-readout', 'help-draft-preservation']
+                .map(id => r => {r.screenshots = r.screenshots.filter(item => item.case !== id);}),
+            r => {r.cases.find(item => item.id === 'help-draft-preservation').facts.rounds[0].after.answer = 'lost';},
+            r => {r.cases.find(item => item.id === 'help-draft-preservation').facts.rounds[0].requests.push({method: 'POST', url: '/edit/'});},
+            r => {r.cases.find(item => item.id === 'help-draft-preservation').facts.rounds[0].savedAfter.checked = true;},
+            r => {r.cases.find(item => item.id === 'menu-section-active').facts.states[0].closed.decoration = 'underline';},
+            r => {r.cases.find(item => item.id === 'owner-sections').facts.sections[0].url = '/wrong-owner/';},
+            r => {r.cases.find(item => item.id === 'help-instances').facts.instances[1].heading = 'Wrong instance';},
         ]) {
             const mutated = structuredClone(all); change(mutated);
             assert.throws(() => runner.validateEvidence(mutated, 'all', output));
         }
     } finally {fs.rmSync(directory, {recursive: true, force: true});}
 });
+
+function acceptanceFacts() {
+    const ownerHrefs = ['detail', 'preview', 'workflow', 'history'].map(key => `/owner/101/${key}/`);
+    const nav = {ownerHrefs, expectedOwnerHrefs: ownerHrefs, ownerActive: 0};
+    const help = index => ({url: `/owner/101/page/1/question/${index}/help/`,
+        expectedURL: `/owner/101/page/1/question/${index}/help/`, heading: `Help for Question ${index}`,
+        expectedHeading: `Help for Question ${index}`, faq: 'Illustrative FAQ', expectedFAQ: 'Illustrative FAQ',
+        returnURL: `/question/${index}/edit/`, expectedReturnURL: `/question/${index}/edit/`});
+    const before = {url: '/edit/', answer: 'Unsaved\nsecond line', checked: true};
+    return {
+        'menu-section-active': {...nav, treeCurrent: 'page', states: [1280, 375].map(width => ({width,
+            closed: {active: true, color: 'rgb(255, 255, 255)', expectedColor: 'rgb(255, 255, 255)',
+                decoration: 'none', sectionText: 'Current section', current: null, expanded: 'false'},
+            open: {expanded: 'true', entries: [{active: true, decoration: 'none', current: null,
+                color: 'rgb(255, 255, 255)', background: 'rgb(13, 110, 253)', ratio: 4.5}]}}))},
+        'owner-sections': {sections: ['detail', 'preview', 'workflow', 'history'].map((key, index) => ({key,
+            url: ownerHrefs[index], expectedURL: ownerHrefs[index], activeHrefs: [ownerHrefs[index]],
+            owner: 'Example owner', expectedOwner: 'Example owner',
+            heading: key[0].toUpperCase() + key.slice(1), illustrative: ['workflow', 'history'].includes(key)}))},
+        'preview-readout': {pages: [{title: 'First', questions: [{label: 'One', answer: 'Saved'}, {label: 'Two', answer: 'Not answered'}]}],
+            expectedPages: [{title: 'First', questions: [{label: 'One', answer: 'Saved'}, {label: 'Two', answer: 'Not answered'}]}]},
+        'help-instances': {instances: [help(1), help(2), {...help(3), url: '/owner/101/page/1/help/', expectedURL: '/owner/101/page/1/help/'}],
+            direct: {url: '/owner/101/page/1/help/', expectedURL: '/owner/101/page/1/help/', heading: 'Help for Page',
+                expectedHeading: 'Help for Page', faq: 'Illustrative FAQ', expectedFAQ: 'Illustrative FAQ', fullPage: true}},
+        'help-draft-preservation': {rounds: [1280, 375].map((width, index) => ({width, close: index ? 'Escape' : 'button',
+            before, after: before, expectedURL: '/edit/', draft: before.answer,
+            savedBefore: {answer: '', checked: false}, savedAfter: {answer: '', checked: false},
+            helpURL: '/help/', requests: [{url: '/help/', method: 'GET', modal: 'true'}], hidden: true, focusReturned: true}))},
+        'readonly-owner-navigation': {...nav, editHrefs: [], helpURL: '/help/', expectedHelpURL: '/help/',
+            helpHeading: 'Help for Question', expectedHelpHeading: 'Help for Question', authenticatedUser: 'readonly',
+            sections: ownerHrefs, helpVisible: true},
+    };
+}
 
 test('source receipts include tracked and nonignored untracked app files within bounded roots', () => {
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-navigation-source-'));

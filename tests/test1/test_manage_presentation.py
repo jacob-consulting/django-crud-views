@@ -239,3 +239,48 @@ def test_empty_context_buttons_visible_state(client, cv_author, django_user_mode
     response = client.get("/author/manage/")
     card = html.fromstring(response.content).get_element_by_id("cv-manage-presentation")
     assert "No context buttons configured." in card.text_content()
+
+
+@pytest.mark.django_db
+def test_scroll_regions_and_defaults_switch_keep_native_accessibility(
+    client, cv_author, django_user_model, monkeypatch
+):
+    actor = django_user_model.objects.create_user(username="presentation-accessibility")
+    actor.groups.add(Group.objects.get_or_create(name=crud_views_settings.manage_group)[0])
+    client.force_login(actor)
+    matrix = {
+        "columns": [{"key": "view", "codename": "view_author"}],
+        "actor": {"label": actor.username, "cells": []},
+        "groups": [],
+        "show_users": True,
+        "users": [{"id": 1, "label": "Direct holder", "cells": []}],
+        "users_overflow": [{"id": 2, "label": "Overflow holder", "cells": []}],
+        "superusers": {"count": 0, "names": []},
+    }
+    monkeypatch.setattr(ManageView, "get_manage_permissions", lambda *args: matrix)
+    response = client.get("/author/manage/")
+    assert response.status_code == 200
+    document = html.fromstring(response.content)
+    regions = document.cssselect('[role="region"]')
+    names = {region.get("aria-label") for region in regions}
+    assert {"Permissions", "Users", "More users", "ViewSet", "URL names", "Ancestor policy"} <= names
+    for item in response.context["manage_views"]:
+        assert f"View configuration: {item['key']}" in names
+    for section in response.context["manage_presentation"]["sections"]:
+        assert f"Presentation: {section['label']}" in names
+    for region in regions:
+        assert "table-responsive" in region.get("class").split()
+        assert region.get("tabindex") == "0"
+        assert region.get("aria-label")
+        assert len(region.xpath("./table")) == 1
+    (control,) = document.cssselect("input[data-cv-show-defaults]")
+    assert control.get("type") == "checkbox"
+    assert control.get("role") == "switch"
+    assert "checked" not in control.attrib
+    assert "aria-checked" not in control.attrib
+    label = control.getparent()
+    assert label.tag == "label"
+    assert "Show defaults" in label.text_content()
+    assert "hidden" in label.attrib
+    for target in control.get("aria-controls").split():
+        assert document.get_element_by_id(target) is not None

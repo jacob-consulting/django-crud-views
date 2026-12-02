@@ -6,6 +6,15 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Breaking
 
+- **Experimental navigation tree styles** (#430): ordinary group appearance now belongs to
+  `experimental-navigation-tree:group`, whose default is `fw-medium text-decoration-underline`.
+  The list default is `list-unstyled mb-0`, and the toggle default is `btn btn-outline-secondary p-2`;
+  these preserve stock list spacing and button padding as visual CSS defaults yield to earlier theme classes.
+  Existing overrides replace complete slot values: omit stock underline/padding utilities when the theme
+  controls those properties. The independent `link-section` ancestor styling remains. Review the
+  [stock tree override migration](docs/migrating-1.0.md#stock-experimental-tree-style-overrides) and refresh
+  collected static assets. The existing experimental compatibility policy still applies.
+
 - **Experimental navigation app move** (#425): enable `"crud_views_experimental"` in `INSTALLED_APPS` and
   import from `crud_views_experimental.navigation`. Templates and static assets now belong under
   `crud_views_experimental/navigation/`. This is a direct pre-1.0 move with no compatibility aliases;

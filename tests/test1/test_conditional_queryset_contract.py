@@ -56,8 +56,9 @@ def test_category_requires_direct_attribute(name):
 
 
 def test_membership_unknown_and_callable_category():
+    conditions = source()
     with pytest.raises(ImproperlyConfigured, match="undeclared"):
-        source().when("missing")
+        conditions.when("missing")
     obj = SimpleNamespace(category=lambda: pytest.fail("must not invoke category"))
     assert source(allow_unmatched=True).category_for(obj) is None
 
@@ -117,8 +118,11 @@ def test_rejects_non_native_selection_without_queries(mutation, django_assert_nu
         field = type("CustomChoices", (forms.ModelChoiceField,), {"choices": property(lambda self: [])})(
             queryset=Publisher.objects.all()
         )
-    with django_assert_num_queries(0), pytest.raises(ImproperlyConfigured, match="native"):
-        source().when("active").validate_field(field)
+    with django_assert_num_queries(0):
+        conditions = source()
+        toggle = conditions.when("active")
+        with pytest.raises(ImproperlyConfigured, match="native"):
+            toggle.validate_field(field)
 
 
 @pytest.mark.django_db
@@ -140,8 +144,10 @@ def test_native_identity_metadata(model, key, accepted, django_assert_num_querie
         if accepted:
             source().when("active").validate_field(field)
         else:
+            conditions = source()
+            toggle = conditions.when("active")
             with pytest.raises(ImproperlyConfigured, match=r"unique.*scalar"):
-                source().when("active").validate_field(field)
+                toggle.validate_field(field)
 
 
 @pytest.mark.parametrize("change", ["keys", "conditional_key", "allow_unmatched"])
@@ -184,8 +190,9 @@ def test_equivalent_sources_and_missing_runtime_fields(django_assert_num_queries
             choice = forms.ModelChoiceField(queryset=Publisher.objects.all())
             cv_conditional_groups = groups
 
+        form = Broken(data={})
         with pytest.raises(ImproperlyConfigured, match="missing"):
-            Broken(data={}).full_clean()
+            form.full_clean()
 
 
 @pytest.mark.django_db
@@ -405,8 +412,10 @@ def test_native_pk_families_from_metadata(kind, accepted):
     if accepted:
         source().when("active").validate_field(field)
     else:
+        conditions = source()
+        toggle = conditions.when("active")
         with pytest.raises(ImproperlyConfigured, match="scalar"):
-            source().when("active").validate_field(field)
+            toggle.validate_field(field)
 
 
 @isolate_apps()
@@ -422,5 +431,9 @@ def test_composite_identity_is_rejected_when_supported():
         class Meta:
             app_label = "queryset_contract"
 
+    conditions = source()
+    toggle = conditions.when("active")
+    queryset = Option.objects.all()
+    field = forms.ModelChoiceField(queryset=queryset)
     with pytest.raises(ImproperlyConfigured, match="scalar"):
-        source().when("active").validate_field(forms.ModelChoiceField(queryset=Option.objects.all()))
+        toggle.validate_field(field)

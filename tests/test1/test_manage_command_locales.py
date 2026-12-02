@@ -38,10 +38,13 @@ def test_command_msgids_and_placeholders_in_compiled_catalog(monkeypatch):
             # manage_report constructs empty lazy wrappers only to identify their exact types.
             # Empty msgid is gettext's metadata header, not emitted human copy.
             if msgid == "":
-                assert plural == "" and context in (None, "")
+                assert plural == ""
+                assert context in (None, "")
                 continue
             entry = po.find(msgid, msgctxt=context)
-            assert entry is not None and entry.translated() and not entry.fuzzy, msgid
+            assert entry is not None, msgid
+            assert entry.translated(), msgid
+            assert not entry.fuzzy, msgid
             assert entry.msgid_plural == plural
             key = f"{context}\x04{msgid}" if context else msgid
             if not plural:
@@ -102,7 +105,8 @@ def test_real_localized_full_selected_actor_hidden_and_policy(localized_command,
     for language in ("en", "de"):
         with translation.override(language):
             code, output = invoke(*args, "--as-json", "--force-color")
-            assert code == 0 and "\x1b" not in output
+            assert code == 0
+            assert "\x1b" not in output
             document = documents[language] = json.loads(output)
             permissions = document["data"]["permissions"]["data"]
             assert permissions["holder_visibility"] == ("shown" if shown else "hidden")
@@ -201,10 +205,13 @@ def test_localized_catalogue_schema_help_and_input_errors(localized_command):
     for language in ("en", "de"):
         with translation.override(language):
             code, text = invoke("--list", "--no-color")
-            assert code == 0 and ("Katalog" if language == "de" else "Catalogue") in text
+            assert code == 0
+            assert ("Katalog" if language == "de" else "Catalogue") in text
             for args in (("--list", "--as-json"), ("--schema",)):
                 code, output = invoke(*args, "--force-color")
-                assert code == 0 and "\x1b" not in output and json.loads(output)
+                assert code == 0
+                assert "\x1b" not in output
+                assert json.loads(output)
             for args, word in (
                 ((), "Wählen Sie"),
                 (("locale_core", "missing"), "Unbekannte Ansicht"),

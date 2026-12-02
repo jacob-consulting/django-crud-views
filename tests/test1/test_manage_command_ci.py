@@ -63,7 +63,8 @@ def assert_floor_contract(configurations, namespace, calls, export_directory):
     assert calls[0][1:] == (("django~=5.2.0", ".[polymorphic,workflow,ordered,test]", "pydantic==2.2.1"), {})
     _, probe, probe_options = calls[1]
     _, suite, suite_options = calls[2]
-    assert probe[:2] == ("python", "-c") and len(probe) == 3
+    assert probe[:2] == ("python", "-c")
+    assert len(probe) == 3
     assert probe_options == {"env": {"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": "0"}}
     assert set(namespace["MANAGE_REPORT_TESTS"]) == EXPECTED_TESTS
     assert suite == ("pytest", *namespace["MANAGE_REPORT_TESTS"], "-n", "4", "-q")

@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 6
+current_plan: 7
 status: executing
-stopped_at: Completed 06.59-05-PLAN.md
-last_updated: "2026-12-02T19:25:35.529Z"
+stopped_at: Completed 06.59-06-PLAN.md
+last_updated: "2026-12-02T19:33:09.109Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 3f26bbeeae3c95e4b2325d937dc7fe07c1c17ebb
+state_head: bb5a2ff07107a497cbd0e84595df0a9ceda3c4de
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 357
+  completed_plans: 358
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 6
+Current Plan: 7
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 357/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 358/388 plans executed
+
+### Phase 06.59 plan 06 — 2026-12-02
+
+- Both object-detail complexity keys have current fixed-local evidence. Cohesive mapping-check and choice-label stages preserve validation order, exact selection, lazy text, missing owners, display exceptions, group identity and query costs; remote status remains pending.
+- Final focused checks pass 196 + 267 tests; task 1 originally passed 87 cases and its current receipt uses task 2 overlapping coverage with prior evidence retained. Exact nested-file commands failed at existing settings initialization; equivalent directory collection ran all required modules. Both validators and scoped Ruff/format/whitespace checks pass.
+- Task commits d2d33880 and 36613258; immediate SUMMARY commit bb5a2ff0 precedes tracking. ROADMAP accepted 6/36 In Progress; STATE advanced once to plan 7. Shared AC-02/03/04 remain blocked by sibling plans; original user-owned state.json bytes are preserved.
+- Known stale ROADMAP table and STATE body count aligned with the accepted count through bounded tracking correction and the canonical locked STATE writer. No unscoped update-progress retry, remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 05 — 2026-12-02
 
@@ -2575,6 +2582,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P03 | 5min | 3 tasks | 12 files |
 | Phase 06.59 P04 | 6min | 3 tasks | 6 files |
 | Phase 06.59 P05 | 12min | 3 tasks | 9 files |
+| Phase 06.59 P06 | 4min | 2 tasks | 4 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3089,6 +3097,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Separate cohesive permission stages while retaining captured request context, exact hook signatures and database/permission/state ordering.
 - [Phase 06.59]: Preserve six intentional provider/actor/checker parameters individually; user-owned grants must not become view-local caches.
 - [Phase 06.59]: Keep translated actor constants discoverable with gettext_noop and translate at the original call sites.
+- [Phase 06.59]: Extract only declared-model mapping validation and scalar choice-label selection; preserve static check order, terminal-owner semantics, lazy resolution and query costs.
 
 ### Pending Todos
 
@@ -3206,6 +3215,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T19:25:11.344Z
-Stopped at: Completed 06.59-05-PLAN.md
+Last session: 2026-12-02T19:32:20.542Z
+Stopped at: Completed 06.59-06-PLAN.md
 Resume file: None

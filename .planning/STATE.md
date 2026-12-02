@@ -1,25 +1,24 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 7
-current_phase_name: Theme-surface stability policy
+current_phase: "06.57"
+current_phase_name: Document and demonstrate an explicit navigation root on a flat question detail page
 current_plan: Not started
-status: planning
-stopped_at: "Phase 06.56 PR #427 open; maps refreshed; awaiting CI and maintainer merge"
-last_updated: "2026-12-01T20:11:32Z"
-last_activity: 2026-12-01
-last_activity_desc: "Phase 06.56 shipped as PR #427; awaiting CI and maintainer merge"
-state_head: c633eabdf2a51a2d9fcc2597e078ff7c2bdb50f3
+status: Ready for planning
+stopped_at: Phase 06.57 context gathered
+last_updated: "2026-12-02T07:22:37.319Z"
+last_activity: 2026-12-02
+last_activity_desc: Phase 06.57 context gathered; three presentation decisions confirmed
+state_head: da0fb723b78c774531297e54f9e3b1acd8735fe1
 progress:
-  total_phases: 63
+  total_phases: 64
   completed_phases: 62
   total_plans: 348
   completed_plans: 348
-  percent: 98
 milestone_name: milestone
 ---
 
-Total Phases: 63
+Total Phases: 64
 Completed Phases: 62
 
 # Project State
@@ -29,19 +28,19 @@ Completed Phases: 62
 See: .planning/PROJECT.md (updated 2026-12-01)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.56 PR #427 review; consolidated SonarQube cleanup #426 before Phase 7
+**Current focus:** Phase 06.57: issue #428 explicit navigation root demo and documentation
 
 ## Current Position
 
-Phase: 7 — Theme-surface stability policy
+Phase: 06.57 — Document and demonstrate an explicit navigation root on a flat question detail page (#428)
 Current Plan: Not started
 Total Plans in Phase: TBD
-Status: Phase 7 not started; consolidated SonarQube cleanup #426 required first
-Last activity: 2026-12-01 -- Phase 06.56 shipped as PR #427; awaiting CI and maintainer merge
+Status: Ready for planning
+Last activity: 2026-12-02 -- Phase 06.57 context gathered; three presentation decisions confirmed
 
-Next: Review [PR #427](https://github.com/jacob-consulting/django-crud-views/pull/427) and merge after applicable CI passes. All seven codebase maps were refreshed after shipping. Consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) remains required before Phase 07, which has not started.
+Next: $gsd-plan-phase 06.57. Consolidated SonarQube cleanup #426 remains required before Phase 7.
 
-Progress: [█████████░] 98% of phases complete (62/63); 348/348 existing plans executed
+Progress: [█████████░] 97% of phases complete (62/64); 348/348 existing plans executed
 
 ### Phase 06.56 UAT acceptance and completion — 2026-12-01
 
@@ -3090,6 +3089,7 @@ None yet.
 - Phase 06.54 inserted after Phase 06.53: Make generated breadcrumb links respect target access - stage 4 (#419); settled issue handover, denied title-only items and guard ancestor reuse. Start implementation on main after stages 1–3 and #418 land; complete before Phase 7. (URGENT)
 - Phase 06.55 inserted after Phase 06.54: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423); NAV-D01–NAV-D24 and all 12 acceptance criteria preserved. Follow shipped stages 1–4; deliver shared resolver then declarations/providers/renderers together, with example main-menu adoption and explicit experimental classification before Phase 7. (URGENT)
 - Phase 06.56 inserted after Phase 06.55: Give experimental features their own Django app and clarify questionnaire navigation (#425); settled D-01–D-07 handover and all six acceptance criteria preserved. Before Phase 7; separate SonarQube cleanup #426 remains required before Phase 7. (URGENT)
+- Phase 06.57 inserted after Phase 06.56: Document and demonstrate an explicit navigation root on a flat question detail page (#428); preserve Tabler findings 47–48, existing demo access boundaries and request-level regression acceptance. Before Phase 7; separate SonarQube cleanup #426 remains required. (URGENT)
 
 ## Deferred Items
 
@@ -3099,6 +3099,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-01T20:11:32Z
-Stopped at: Phase 06.56 PR #427 open, maps refreshed; Phase 7 awaits #426 prerequisite
-Resume file: None
+Last session: 2026-12-02T07:21:52.954Z
+Stopped at: Phase 06.57 context gathered
+Resume file: .planning/phases/06.57-document-and-demonstrate-an-explicit-navigation-root-on-a-fl/06.57-CONTEXT.md

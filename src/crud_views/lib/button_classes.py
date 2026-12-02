@@ -15,6 +15,10 @@ from django.core.signals import setting_changed
 from django.dispatch import receiver
 from django.utils.translation import gettext, gettext_noop
 
+_CONTEXT_BUTTON_CLASSES = "btn btn-outline-primary btn-lg"
+_LIST_BUTTON_CLASSES = "btn btn-outline-primary btn-xs"
+_ICON_HOST_TEMPLATE = "{name_class}"
+
 DEFAULT_BUTTON_CLASSES: dict[str, str | None] = {
     "heading:size-1": "h1",
     "heading:size-2": "h2",
@@ -22,18 +26,18 @@ DEFAULT_BUTTON_CLASSES: dict[str, str | None] = {
     "heading:size-4": "h4",
     "heading:size-5": "h5",
     "heading:size-6": "h6",
-    "heading:icon-host": "{name_class}",
+    "heading:icon-host": _ICON_HOST_TEMPLATE,
     "heading:icon-inline": "me-2",
     "heading-page:icon-inline": "",
     "heading-modal:icon-inline": "",
-    "context:primary": "btn btn-outline-primary btn-lg",
-    "context:secondary": "btn btn-outline-primary btn-lg",
-    "context:tertiary": "btn btn-outline-primary btn-lg",
-    "context:danger": "btn btn-outline-primary btn-lg",
-    "list:primary": "btn btn-outline-primary btn-xs",
-    "list:secondary": "btn btn-outline-primary btn-xs",
-    "list:tertiary": "btn btn-outline-primary btn-xs",
-    "list:danger": "btn btn-outline-primary btn-xs",
+    "context:primary": _CONTEXT_BUTTON_CLASSES,
+    "context:secondary": _CONTEXT_BUTTON_CLASSES,
+    "context:tertiary": _CONTEXT_BUTTON_CLASSES,
+    "context:danger": _CONTEXT_BUTTON_CLASSES,
+    "list:primary": _LIST_BUTTON_CLASSES,
+    "list:secondary": _LIST_BUTTON_CLASSES,
+    "list:tertiary": _LIST_BUTTON_CLASSES,
+    "list:danger": _LIST_BUTTON_CLASSES,
     "card:primary": "btn btn-primary btn-sm",
     "card:secondary": "btn btn-secondary btn-sm",
     "card:tertiary": "btn btn-outline-secondary btn-sm",
@@ -59,8 +63,8 @@ DEFAULT_BUTTON_CLASSES: dict[str, str | None] = {
     "context:container-label": gettext_noop("Actions"),
     "list:container-label": gettext_noop("Actions"),
     "card:container-label": None,
-    "context:menu-toggle": "btn btn-outline-primary btn-lg",
-    "list:menu-toggle": "btn btn-outline-primary btn-xs",
+    "context:menu-toggle": _CONTEXT_BUTTON_CLASSES,
+    "list:menu-toggle": _LIST_BUTTON_CLASSES,
     "card:menu-toggle": "btn btn-secondary btn-sm",
     "context:menu-wrapper": "btn-group",
     "list:menu-wrapper": "btn-group",
@@ -147,11 +151,11 @@ DEFAULT_BUTTON_CLASSES: dict[str, str | None] = {
     "pagination:hidden-label": "visually-hidden",
     # the class a host-placed icon (#258) adds to its button: {name_class} is the icon library's name class; a theme
     # that needs a base class next to it writes e.g. "icon {name_class}", None switches the icon off there
-    "context:icon-host": "{name_class}",
-    "list:icon-host": "{name_class}",
-    "card:icon-host": "{name_class}",
-    "menu:icon-host": "{name_class}",
-    "form:icon-host": "{name_class}",
+    "context:icon-host": _ICON_HOST_TEMPLATE,
+    "list:icon-host": _ICON_HOST_TEMPLATE,
+    "card:icon-host": _ICON_HOST_TEMPLATE,
+    "menu:icon-host": _ICON_HOST_TEMPLATE,
+    "form:icon-host": _ICON_HOST_TEMPLATE,
     "language:toggle": "btn btn-outline-secondary",
     "object-detail:property-detail": "btn btn-link p-0 ms-1 align-baseline text-muted",
     "manage:badge-model": "badge bg-secondary",
@@ -210,17 +214,22 @@ def _get_default_button_classes() -> dict[str, str | None]:
     if _default_button_classes_cache is None:
         defaults = dict(DEFAULT_BUTTON_CLASSES)
         for config in apps.get_app_configs():
-            declaration = getattr(config, "crud_views_button_class_defaults", {})
-            if not isinstance(declaration, Mapping):
-                raise ImproperlyConfigured(f"{config.name}.crud_views_button_class_defaults must be a mapping.")
-            for key, value in declaration.items():
-                if not isinstance(key, str):
-                    raise ImproperlyConfigured(f"{config.name}: button class default key {key!r} must be a str.")
-                if key in defaults:
-                    raise ImproperlyConfigured(f"{config.name}: duplicate button class default key {key!r}.")
-                defaults[key] = value
+            _add_app_button_class_defaults(defaults, config)
         _default_button_classes_cache = defaults
     return _default_button_classes_cache
+
+
+def _add_app_button_class_defaults(defaults, config) -> None:
+    """Validate and append one active app's declaration, retaining insertion and first-error order."""
+    declaration = getattr(config, "crud_views_button_class_defaults", {})
+    if not isinstance(declaration, Mapping):
+        raise ImproperlyConfigured(f"{config.name}.crud_views_button_class_defaults must be a mapping.")
+    for key, value in declaration.items():
+        if not isinstance(key, str):
+            raise ImproperlyConfigured(f"{config.name}: button class default key {key!r} must be a str.")
+        if key in defaults:
+            raise ImproperlyConfigured(f"{config.name}: duplicate button class default key {key!r}.")
+        defaults[key] = value
 
 
 @receiver(setting_changed)
@@ -384,45 +393,57 @@ def button_class_check_messages() -> list[CheckMessage]:
             )
 
     for key, value in get_button_classes().items():
-        if value is not None and not isinstance(value, str):
-            messages.append(
-                Error(
-                    f"Button class {key!r} = {value!r} is not a str.",
-                    hint="Use a str of CSS classes, or None / '' for no classes.",
-                    id="crud_views.E361",
-                )
-            )
-        elif isinstance(key, str) and isinstance(value, str) and key.endswith(":icon-host"):
-            try:
-                value.format(name_class="x")
-            except Exception as exc:
-                messages.append(
-                    Error(
-                        f"Button class {key!r} = {value!r} is not a valid format string: {exc}",
-                        hint="The only placeholder is {name_class}, e.g. 'icon {name_class}'.",
-                        id="crud_views.E363",
-                    )
-                )
-        elif (
-            isinstance(key, str) and key.endswith(":container-single") and value and value not in CONTAINER_SINGLE_MODES
-        ):
-            messages.append(
-                Error(
-                    f"Button class {key!r} = {value!r} is not a container mode.",
-                    hint=f"Use one of {list(CONTAINER_SINGLE_MODES)}.",
-                    id="crud_views.E364",
-                )
-            )
-        elif key == CANCEL_TAG_KEY and isinstance(value, str) and value not in FORM_TAGS:
-            # a non-str value is E361 above; "" is no default here, it is invalid (D-02)
-            messages.append(
-                Error(
-                    f"Button class {key!r} = {value!r} is not a form button tag.",
-                    hint="Use 'button', 'a' (a native link for an enabled cancel with a destination) or None.",
-                    id="crud_views.E365",
-                )
-            )
+        messages.extend(_button_class_value_messages(key, value))
+    messages.extend(_button_class_key_messages(defaults))
+    return messages
 
+
+def _button_class_value_messages(key, value) -> list[CheckMessage]:
+    """Validate one effective slot; type errors take precedence over structural-value checks."""
+    messages: list[CheckMessage] = []
+    if value is not None and not isinstance(value, str):
+        messages.append(
+            Error(
+                f"Button class {key!r} = {value!r} is not a str.",
+                hint="Use a str of CSS classes, or None / '' for no classes.",
+                id="crud_views.E361",
+            )
+        )
+    elif isinstance(key, str) and isinstance(value, str) and key.endswith(":icon-host"):
+        try:
+            value.format(name_class="x")
+        except Exception as exc:
+            messages.append(
+                Error(
+                    f"Button class {key!r} = {value!r} is not a valid format string: {exc}",
+                    hint="The only placeholder is {name_class}, e.g. 'icon {name_class}'.",
+                    id="crud_views.E363",
+                )
+            )
+    elif isinstance(key, str) and key.endswith(":container-single") and value and value not in CONTAINER_SINGLE_MODES:
+        messages.append(
+            Error(
+                f"Button class {key!r} = {value!r} is not a container mode.",
+                hint=f"Use one of {list(CONTAINER_SINGLE_MODES)}.",
+                id="crud_views.E364",
+            )
+        )
+    elif key == CANCEL_TAG_KEY and isinstance(value, str) and value not in FORM_TAGS:
+        # a non-str value is E361 above; "" is no default here, it is invalid (D-02)
+        messages.append(
+            Error(
+                f"Button class {key!r} = {value!r} is not a form button tag.",
+                hint="Use 'button', 'a' (a native link for an enabled cancel with a destination) or None.",
+                id="crud_views.E365",
+            )
+        )
+
+    return messages
+
+
+def _button_class_key_messages(defaults) -> list[CheckMessage]:
+    """Warn about theme/project keys after all effective values have been checked."""
+    messages: list[CheckMessage] = []
     from .view.label_mode import LABEL_MODES
 
     for key in (*_THEME_BUTTON_CLASSES, *_settings_layer()):

@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 7ffbf8196b70d0f3f6ef072dafa7fe7d1dabd48c
+last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
 last_mapped_at: 2026-12-02
 ---
 # External Integrations
@@ -21,12 +21,15 @@ last_mapped_at: 2026-12-02
 - Host supplies Bootstrap-compatible components through `cv.adapters`; namespace comes from cv-config, defaulting to bootstrap in `src/crud_views/static/crud_views/js/adapters.js`.
 - Asset bundles accept static paths/external URLs with optional integrity/crossorigin metadata; register from app startup with `register_assets` in `src/crud_views/lib/assets.py`.
 - Optional django-pipeline integration uses `cv_sources` and `CRUD_VIEWS_ASSETS_BUNDLED`; pipeline delivers local assets and tags retain external entries (`src/crud_views/lib/pipeline.py`, `src/crud_views/lib/assets.py`).
+- Documentation loads Mermaid 11.4.1 from jsDelivr and initializes diagrams with `docs/js/mermaid-init.js`; this is a documentation browser asset, configured in `mkdocs.yml`.
 
 **Experimental navigation:**
 - Explicitly install `crud_views_experimental` to register checks and template integration (`src/crud_views_experimental/apps.py`).
 - `CRUD_VIEWS_NAVS` selects direct declarations/dotted imports at lookup time; apps can call `register_navigation` (`src/crud_views_experimental/navigation/_integration.py`).
 - Example main declaration: `examples/bootstrap5/project/navigation.py`, configured in `examples/bootstrap5/project/settings.py`; richer models/navigation in `examples/bootstrap5/navigation_demo/navigation.py`.
 - Resolution uses local host querysets/permissions with no separate service (`src/crud_views_experimental/navigation/_resolver.py`).
+- Load the opt-in tree stylesheet explicitly as shown in `examples/bootstrap5/project/templates/project/base.html`; appearance defaults use zero-specificity `:where(...)`, with Bootstrap utility class defaults exposed by `src/crud_views_experimental/apps.py`. Theme/project class slots can replace visual defaults without a new asset service (`src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`).
+- The real-browser acceptance harness serves source-bound package assets and replays audited cached example CDN assets; `styles-stock`/`styles-theme` test earlier theme CSS against the stock tree template (`tests/browser/experimental-navigation.cjs`, `tests/browser/templates/experimental_navigation/styles.html`). These fixture requests do not introduce a production integration.
 
 **Deployment/control plane:**
 - Render REST API deploys release commits and restarts the public demo daily (`.github/workflows/demo.yml`).

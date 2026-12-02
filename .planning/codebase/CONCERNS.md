@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 7ffbf8196b70d0f3f6ef072dafa7fe7d1dabd48c
+last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
 last_mapped_at: 2026-12-02
 ---
 <!-- refreshed: 2026-12-02 -->
@@ -13,12 +13,12 @@ last_mapped_at: 2026-12-02
 - Issue: consolidated SonarQube cleanup #426 is a separate required prerequisite before Phase 07, including the main-branch backlog and PR #424 findings.
 - Files: `.planning/ROADMAP.md`.
 - Impact: Phase 07 must not start until each item has a verified fix or justified non-actionable disposition and the applicable quality gate passes. This map does not independently enumerate or recertify remote scanner findings.
-- Fix approach: handle #426 as its own bounded cleanup; do not treat completed Phase 06.56 app ownership or accepted heading/Help behavior as unresolved work.
+- Fix approach: handle #426 as its own bounded cleanup; keep it separate from the completed tree-style override work in `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css` and from accepted app ownership, heading and Help behavior.
 
 **Frontend test configuration loader notice:**
 - Issue: `vitest.config.js` uses ESM syntax while Vite loads this unchanged configuration as CommonJS and warns about its future default native loader.
-- Files: `vitest.config.js`, `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/deferred-items.md`.
-- Impact: a future loader change can require configuration migration. The phase evidence records 584 passing frontend tests across 14 files; the notice is not a failing frontend gate.
+- Files: `vitest.config.js`, `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/deferred-items.md`, `.planning/phases/06.58-make-stock-experimental-navigation-tree-styles-easier-for-th/06.58-REGRESSION.md`.
+- Impact: a future loader change can require configuration migration. The Phase 06.58 regression record confirms 584 passing frontend tests across 14 files; the notice is not a failing frontend gate.
 - Fix approach: migrate the config module format when updating the runner. Existing jsdom document-navigation notices are environment diagnostics, not established product failures.
 
 **Placeholder reporting command:**
@@ -126,6 +126,12 @@ last_mapped_at: 2026-12-02
 - Improvement path: preserve exact fixture/category budgets and profile actual pages before broader prefetching. Use the memoized `cv_breadcrumb()` accessor for repeated consumption; guarded breadcrumb construction reuses ancestor instances without additional ancestor-row reads, while a direct builder retains its scoped label lookups. Do not turn grant reuse into permission/state decision caching or equate zero ancestor reads with zero permission SQL.
 
 ## Fragile Areas
+
+**Stock tree visual defaults, Bootstrap utilities and theme ownership:**
+- Files: `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`, `src/crud_views_experimental/apps.py`, `docs/reference/theme.md`, `docs/reference/buttons.md`, `docs/migrating-1.0.md`, `tests/browser/experimental-navigation.cjs`, `tests/browser/experimental-navigation.test.cjs`.
+- Why fragile: visual defaults use whole-selector `:where(...)` so earlier ordinary theme classes win, while structural grid placement, wrapping, focus visibility and the narrow-depth clamp retain protected selectors. Bootstrap utilities also contribute defaults: the list slot includes `mb-0`, the toggle slot includes `p-2`, and the ordinary group slot includes `fw-medium text-decoration-underline`. The ancestor `link-section` slot independently owns its underline.
+- Safe modification: preserve the structural/visual split and existing class slots. Replace the complete toggle/group class string when taking ownership; omit conflicting stock utilities and coordinate toggle size with the row gutter. Do not remove the ancestor underline merely to test an ordinary group. Keep the bounded existing-class approach rather than adding settings, variables, templates or resolver behavior without a demonstrated requirement; `superpowers/notes/2026-12-02-tabler-navigation-findings.md` records that maintainability decision and the separately deferred/declined downstream requests.
+- Test coverage: `.planning/phases/06.58-make-stock-experimental-navigation-tree-styles-easier-for-th/06.58-UI-REVIEW.md` records 24/24 with zero findings, isolated stock/earlier-theme Chromium measurements at 1280px and 320px, stock baseline equality, keyboard operation and retained narrow/deep/fallback coverage. `.planning/phases/06.58-make-stock-experimental-navigation-tree-styles-easier-for-th/06.58-SECURITY.md` closes all five threats; `.planning/phases/06.58-make-stock-experimental-navigation-tree-styles-easier-for-th/06.58-VERIFICATION.md` passes 9/9. No unresolved tree-style override defect is established; arbitrary downstream palettes and assistive technologies remain outside that evidence.
 
 **Explicit-root flat navigation and saved-result consumption:**
 - Files: `examples/bootstrap5/navigation_demo/views.py`, `examples/bootstrap5/navigation_demo/navigation.py`, `examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html`, `examples/bootstrap5/navigation_demo/tests.py`, `docs/experimental/navigation.md`.
@@ -265,8 +271,8 @@ None independently confirmed. Partial ancestry and absent membership/rendering-v
 
 **Current mapping is source inspection, not a fresh runtime matrix:**
 - What's not tested: this audit does not establish a new nox matrix, rebuilt wheel, recorder-enabled run, or universal browser/assistive-technology run.
-- Files: `noxfile.py`, `.github/workflows/tests.yml`, `.github/workflows/js.yml`, `tests/browser/`.
-- Risk: source evidence and historical CI receipts should not be represented as a fresh release certification for every supported Python/Django/browser combination.
+- Files: `noxfile.py`, `.github/workflows/tests.yml`, `.github/workflows/js.yml`, `tests/browser/`, `.planning/phases/06.58-make-stock-experimental-navigation-tree-styles-easier-for-th/06.58-REGRESSION.md`.
+- Risk: source evidence and recorded CI receipts should not be represented as a fresh release certification for every supported Python/Django/browser combination. The Phase 06.58 regression record preserves the initial full-core result (21,220 passed, three stale-expectation failures), corrected complete affected-file rerun (127 passed), and independent final integration selection (419 passed). It likewise distinguishes the initial example dependency-resolution failure from its successful isolated rerun. These are resolved invocations, not open product defects or evidence of a clean full-suite rerun. Focused/full browser captures use separate paths and both reports validate; borrowed development runtimes are not new package dependencies.
 - Priority: Low; keep verification claims tied to the exact revision, environment, and lane that produced them.
 
 ---

@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 7ffbf8196b70d0f3f6ef072dafa7fe7d1dabd48c
+last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
 last_mapped_at: 2026-12-02
 ---
 # Technology Stack
@@ -34,12 +34,14 @@ last_mapped_at: 2026-12-02
 - Django >=4.2.0: generic class-based views, ORM, forms, templates, auth, sessions, messages, staticfiles and system checks; `pyproject.toml`, `src/crud_views/lib/views/`, `src/crud_views/checks.py`.
 - Pydantic >=2.2.1: typed ViewSet/configuration models and validation; `src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/settings.py`.
 - Bootstrap 5: default template/UI conventions in `src/crud_views/templates/crud_views/` and `src/crud_views/static/crud_views/js/adapters.js`. Example loads 5.3.3 in `examples/bootstrap5/project/templates/project/base.html`.
+- Experimental tree CSS uses `:where(...)` for visual defaults so ordinary theme classes can override them even when loaded earlier; structural grid placement, wrapping and focus rules remain explicit in `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`. Its class slots supply Bootstrap utilities such as `mb-0`, `p-2` and group underline in `src/crud_views_experimental/apps.py`.
 
 **Testing:**
 - pytest, pytest-django, pytest-xdist, pytest-cov, pytest-mock and pytest-random-order: unpinned test-extra declarations in `pyproject.toml`.
 - nox: Python/Django matrix, installed-distribution checks, crispy dependency floors, examples and packaging checks in `noxfile.py`.
 - Vitest ^5.1.0, jsdom ^31.0.0, jQuery ~3.7.1: development test harness in `package.json`, `vitest.config.js`, `vitest.integration.config.js`.
 - Browser verification scripts: `tests/browser/`; separate from the npm Vitest scripts in `package.json`.
+- Experimental navigation acceptance uses real HTTP, a cached Playwright/Chromium runtime and audited cached example assets; `tests/browser/experimental-navigation.cjs` supports `--case smoke|styles|all`. Both `styles` and `all` require measured style/geometry evidence and source hashes; the harness is not a production dependency (`tests/browser/experimental-navigation.cjs`, `tests/browser/experimental_navigation_server.py`).
 
 **Build/Dev:**
 - Hatchling: PEP 517 build backend; `pyproject.toml` explicitly lists six wheel packages and an sdist allowlist.
@@ -78,12 +80,15 @@ last_mapped_at: 2026-12-02
 - Explicitly enable `crud_views_experimental` in `INSTALLED_APPS`; `CRUD_VIEWS_NAVS` selects declarations and its tags render navigation (`src/crud_views_experimental/apps.py`, `src/crud_views_experimental/navigation/_integration.py`).
 - Navigation mappings/diagnostics and label-mode defaults use call-time settings reads; do not assume every setting belongs to the startup singleton (`src/crud_views/lib/settings.py`).
 - Theme customization uses template overrides, registered defaults and app ordering; `CRUD_VIEWS_THEME` is ignored and checked with W110 (`src/crud_views/lib/settings.py`).
+- Replace experimental tree appearance through `experimental-navigation-tree:*` class slots; setting/project values replace a slot's class string rather than append. Consult `docs/experimental/navigation.md` and `src/crud_views_experimental/apps.py` for the supported slots; retain structural data attributes when overriding templates.
+- Keep integrations bounded and understandable to the developer; prefer opt-in extensions and preserve established paths unless a demonstrated need justifies change (`CLAUDE.md`).
 
 **Build:**
 - Package metadata/extras, wheel/sdist inclusion, Ruff, coverage and versioning: `pyproject.toml`.
 - JS suites: `vitest.config.js`, `vitest.integration.config.js`, `package-lock.json`.
 - Packaging validators: `scripts/check_dist.py`, `scripts/check_navigation_dist.py`, invoked by `noxfile.py`.
 - Documentation: `mkdocs.yml`, `.readthedocs.yaml`, `docs/requirements.in`, `docs/requirements.txt`.
+- MkDocs enables Mermaid fences through pymdownx.superfences and loads Mermaid 11.4.1 from jsDelivr plus `docs/js/mermaid-init.js` (`mkdocs.yml`).
 - Localization: `settings_i18n.py`, German package catalogs under `locale/de/LC_MESSAGES/`, and tasks in `taskfile.yaml`.
 
 ## Platform Requirements

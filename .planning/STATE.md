@@ -3,19 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: Not started
+current_plan: 2
 status: executing
-stopped_at: "Phase 06.59 planned: 36 plans, 86 tasks, 7 waves; independent verification passed; ready to execute, Phase 7 blocked"
-last_updated: "2026-12-02T17:54:58.338Z"
+stopped_at: Completed 06.59-01-PLAN.md
+last_updated: "2026-12-02T18:29:28.301Z"
 last_activity: 2026-12-02
-last_activity_desc: "Planned Phase 06.59 for #426; research complete and independent plan verification passed"
-state_head: 497a97f0d747fdad5424cfa39e509421baf0b58f
+last_activity_desc: Completed Phase 06.59 plan 01; plan 02 ready
+state_head: c34b9b83a72f833a623084dc047aa5d92c67f92b
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 352
-  percent: 97
+  completed_plans: 353
 milestone_name: milestone
 ---
 
@@ -29,19 +28,26 @@ Completed Phases: 64
 See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.59 planned: 36 plans in 7 waves; complete SonarQube cleanup #426 before Phase 7
+**Current focus:** Phase 06.59 — Resolve all SonarQube findings before Phase 07 (#426)
 
 ## Current Position
 
-Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
+Current Plan: 2
 Total Plans in Phase: 36
 Status: Ready to execute
-Last activity: 2026-12-02 -- Planned Phase 06.59 for #426; research complete and independent plan verification passed
+Last activity: 2026-12-02 — Completed Phase 06.59 plan 01; plan 02 ready
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 352/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 353/388 plans executed
+
+### Phase 06.59 plan 01 — 2026-12-02
+
+- Immutable main and retained-PR inventory captured before product edits. Warning contexts and route validation are clarified with preserved behavior; nine keys have six local fixes and three individually evidenced non-actionable recommendations. Remote states remain pending.
+- Fresh verification: 82 evidence-validator tests, 324 navigation rendering/access tests, and 130 navigation checks/cost/preservation tests pass. Normal hooks, both local evidence checks and scoped lint/format checks pass.
+- Task commits a0741a3e and a918e8cd; immediate SUMMARY commit c34b9b83. Tracer feedback passed before expansion. No remote writes, publication, merge, issue closure or Phase 7 work occurred.
+- ROADMAP accepted 1/36 In Progress; STATE advanced once to plan 2. Stale table/body progress was reconciled with the canonical locked writer after the unscoped update-progress query declined. All five shared requirements remain pending sibling plans; original user-owned state.json bytes are preserved.
 
 ### Phase 06.59 planning — 2026-12-02
 
@@ -2536,6 +2542,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.56 P08 | 6min | 2 tasks | 9 files |
 | Phase 06.57 P01 | 9min | 2 tasks | 5 files |
 | Phase 06.57 P02 | 9min | 2 tasks | 7 files |
+| Phase 06.59 P01 | 16min | 2 tasks | 7 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3041,6 +3048,8 @@ Recent decisions affecting current work:
 - [Phase 06.57]: Reuse the saved filtered root label and URL for the flat owner heading while retaining the existing identity styling class.
 - [Phase 06.57]: Keep the detail-only explanatory comparison in the card body, checked against the registered flat target with empty ancestors.
 - [Phase 06.57]: Keep root scope, real current-view identity and caller-owned source grants distinct in the published recipe; reuse the saved filtered result.
+- [Phase 06.59]: Plan 01 preserves three evidenced analyzer limitations with per-key reasons; remote disposition remains pending.
+- [Phase 06.59]: Existing refresh output is validated without replacement; new live captures require a distinct path, and superseded verification retains provenance.
 
 ### Pending Todos
 
@@ -3158,6 +3167,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T12:35:07.380Z
-Stopped at: Phase 06.59 planned: 36 plans, 86 tasks, 7 waves; independent verification passed; ready to execute, Phase 7 blocked
+Last session: 2026-12-02T18:26:51.789Z
+Stopped at: Completed 06.59-01-PLAN.md
 Resume file: None

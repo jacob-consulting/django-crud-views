@@ -466,7 +466,7 @@ assert len(CrudViewsWorkflowConfig.crud_views_button_class_defaults) == 18
 assert len(CrudViewsExperimentalConfig.crud_views_button_class_defaults) == 18
 assert len(bc._get_default_button_classes()) == 142 + 18 * INSTALLED + 18 * EXPERIMENTAL_INSTALLED
 if EXPERIMENTAL_INSTALLED:
-    assert bc.get_button_class("experimental-navigation-tree", "toggle") == "btn btn-outline-secondary"
+    assert bc.get_button_class("experimental-navigation-tree", "toggle") == "btn btn-outline-secondary p-2"
     bc.register_button_classes({"experimental-navigation-tree:toggle": "theme-toggle"})
     assert bc.get_button_class("experimental-navigation-tree", "toggle") == "theme-toggle"
     for value in ("project-toggle", "", None):

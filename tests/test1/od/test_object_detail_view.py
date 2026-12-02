@@ -543,7 +543,8 @@ class TestModelDisplayCompatibility:
             response = client_user_vehicle_view.get(f"/mapped/{obj.pk}/")
             assert response.status_code == 200
             html = response.content.decode()
-            assert title in html and absent not in html
+            assert title in html
+            assert absent not in html
             group = response.context["object_detail_groups"][0]
             assert [(p.path, p.value) for p in group.properties] == [("name", obj.name), (field, value)]
             assert mapped_detail.cv_property_display is declaration

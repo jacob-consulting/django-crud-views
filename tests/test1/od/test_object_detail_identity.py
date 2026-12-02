@@ -62,7 +62,8 @@ def test_standalone_tab_has_label_without_missing_control():
     (panel,) = doc.cssselect('[role="tabpanel"]')
     assert panel.get("aria-labelledby") is None
     assert panel.get("aria-label") == '<Title " &>'
-    assert "active" in panel.classes and "show" in panel.classes
+    assert "active" in panel.classes
+    assert "show" in panel.classes
 
 
 @pytest.mark.parametrize("layout", ["tabs-vertical", "accordion"])
@@ -288,22 +289,26 @@ def test_duplicate_component_detected_across_outer_render(outer):
     engine = _identity_engine(
         {"outer": outer, "piece": _STABLE_TAG, "base": '{% include "piece" %}{% block second %}{% endblock %}'}
     )
+    template = engine.get_template("outer")
+    context = Context({"groups": [ResolvedGroup("One", id="bio")]})
     with pytest.raises(ImproperlyConfigured, match="stable"):
-        engine.get_template("outer").render(Context({"groups": [ResolvedGroup("One", id="bio")]}))
+        template.render(context)
 
 
 @pytest.mark.parametrize("token", [False, 0, "", " ", "with.dot", 'x" onclick="bad'])
 def test_direct_resolved_group_ids_are_validated(token):
+    groups = [ResolvedGroup("Title", id=token)]
     with pytest.raises(ImproperlyConfigured, match="group id"):
-        render([ResolvedGroup("Title", id=token)])
+        render(groups)
 
 
 def test_duplicate_group_identity_rejected_before_scope_is_reserved():
     from crud_views_object_detail.lib.presentation import _project_component
 
     scope = set()
+    groups = [ResolvedGroup("One", id="bio"), ResolvedGroup("Two", id="bio")]
     with pytest.raises(ImproperlyConfigured, match="bio"):
-        _project_component([ResolvedGroup("One", id="bio"), ResolvedGroup("Two", id="bio")], "stable", scope)
+        _project_component(groups, "stable", scope)
     assert scope == set()
     _project_component([ResolvedGroup("One", id="bio")], "stable", scope)
 
@@ -361,14 +366,18 @@ def test_nested_property_template_shares_explicitly_transported_scope():
         "django.template.loaders.app_directories.Loader",
     ]
     prop = ResolvedProperty("name", "Name", "Value", template="nested-identity.html")
-    with override_settings(TEMPLATES=templates), pytest.raises(ImproperlyConfigured, match="stable"):
-        Template(_STABLE_TAG).render(Context({"groups": [ResolvedGroup("One", properties=[prop], id="bio")]}))
+    with override_settings(TEMPLATES=templates):
+        template = Template(_STABLE_TAG)
+        context = Context({"groups": [ResolvedGroup("One", properties=[prop], id="bio")]})
+        with pytest.raises(ImproperlyConfigured, match="stable"):
+            template.render(context)
 
 
 def test_failed_render_releases_registry_for_next_render():
     context = Context({"groups": [ResolvedGroup("One", id="bio")]})
+    template = Template(_STABLE_TAG * 2)
     with pytest.raises(ImproperlyConfigured, match="stable"):
-        Template(_STABLE_TAG * 2).render(context)
+        template.render(context)
     assert 'id="cvod-c6-stable-root"' in Template(_STABLE_TAG).render(context)
 
 

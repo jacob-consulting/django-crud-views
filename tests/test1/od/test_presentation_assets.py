@@ -51,8 +51,9 @@ def test_presentation_assets_app_registry_repopulation(asset_registry, settings)
 )
 def test_presentation_assets_conflicting_bundle_is_not_swallowed(asset_registry, bundle):
     asset_registry.register_assets(KEY, **bundle)
+    config = apps.get_app_config("cvod")
     with pytest.raises(ImproperlyConfigured, match="already registered"):
-        apps.get_app_config("cvod").ready()
+        config.ready()
     assert len(get_registered()) == 1
 
 

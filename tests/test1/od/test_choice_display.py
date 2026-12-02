@@ -394,7 +394,8 @@ def test_choice_display_ordinary_boolean_and_date_keep_formatting():
     day = resolve_property(obj, x("day"))
     assert boolean.choice_label is day.choice_label is None
     assert boolean.value is True
-    assert 'class="' in render_value(boolean) and "text-success" in render_value(boolean)
+    assert 'class="' in render_value(boolean)
+    assert "text-success" in render_value(boolean)
     assert day.value == date(2026, 11, 6)
     assert render_value(day).strip() == date_format(obj.day, "DATE_FORMAT")
 

@@ -68,6 +68,10 @@ jobs:
               live) exit 0 ;;
               build_failed|update_failed|pre_deploy_failed|canceled|deactivated)
                 echo "::error::deploy ended as $status"; exit 1 ;;
+              created|queued|build_in_progress|pre_deploy_in_progress|update_in_progress)
+                ;; # keep polling supported pending states
+              *)
+                echo "::error::unexpected deploy status: $status"; exit 1 ;;
             esac
             sleep 10
           done

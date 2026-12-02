@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-02T18:50:46.528847+00:00",
+  "captured_at": "2026-12-02T18:52:12.911344+00:00",
   "findings": [
     {
       "aliases": [],
@@ -10,7 +10,7 @@
       "evidence_refs": [
         "tests/js/modal.test.js"
       ],
-      "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+      "implementation_revision": "1a724e652335935233323569a86ac7c9c881d745",
       "key": "AaFYmNAfRlAgGeVmrvyP",
       "owner_task": "06.59-03-02",
       "rationale": "Delegated dismiss uses modal?.contains(dismiss) while preserving the contains method receiver, false result for no modal, required membership, preventDefault and current modal adapter hide. A missing shell remains a no-op.",
@@ -37,7 +37,7 @@
       "evidence_refs": [
         "tests/js/formset.test.js#blanks ORDER for delete-marked rows (checkbox DELETE input)"
       ],
-      "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+      "implementation_revision": "1a724e652335935233323569a86ac7c9c881d745",
       "key": "AaGg4c2N97lfKRte-SlX",
       "owner_task": "06.59-03-02",
       "rationale": "XFormset.reorder now computes deleted in a separate statement with an explicit del guard. Missing delete controls remain false; checkbox checked state and hidden value === 1 remain distinct. PK/ORDER assertions, native empty-field evaluation and DOM-order writes are unchanged.",
@@ -64,7 +64,7 @@
       "evidence_refs": [
         "tests/js/formset.test.js#initializes same-prefix forms repeatedly through automatic page and modal events"
       ],
-      "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+      "implementation_revision": "1a724e652335935233323569a86ac7c9c881d745",
       "key": "AaGg4c2N97lfKRte-SlY",
       "owner_task": "06.59-03-02",
       "rationale": "CrudViewsFormset constructor intentionally returns controllers.get(form) for an already initialized owning form. The WeakMap provides stable controller identity and once-only click/submit listeners across repeated automatic page/modal initialization. Removing the object return would create an uninitialized second object or duplicate listeners and change the public constructor contract. Proposed remote treatment: accept this exact idempotent-constructor exception with owning-form tests; no generic constructor rule exemption or remote completion is claimed.",
@@ -91,7 +91,7 @@
       "evidence_refs": [
         "tests/js/formset.test.js#blocks disabled, inactive and non-button override actions including synthetic clicks"
       ],
-      "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+      "implementation_revision": "1a724e652335935233323569a86ac7c9c881d745",
       "key": "AaGg4c2N97lfKRte-SlZ",
       "owner_task": "06.59-03-02",
       "rationale": "The click handler uses button?.form !== this.form for its initial ownership guard. this.form is an existing required owning form, so a null closest result still returns before event consumption. Keep defaultPrevented, capability/visibility checks and row action dispatch after ownership validation.",
@@ -118,7 +118,7 @@
       "evidence_refs": [
         "tests/js/modal.test.js#falls back before injection for missing/malformed lifecycle hooks"
       ],
-      "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+      "implementation_revision": "1a724e652335935233323569a86ac7c9c881d745",
       "key": "AaGgz70li2Rr1YBi69iS",
       "owner_task": "06.59-03-02",
       "rationale": "cvModalObserveHidden explicitly throws Error for a missing onHidden custom-adapter protocol method. cvModalOpen catches that exact object, releases the current session, logs it and navigates to the full-page URL before injection. Changing to TypeError changes the observable constructor/prototype and consumer diagnostics; this cleanup promises to preserve exception-class contracts. Proposed remote treatment: accept this individual stable adapter-error contract with malformed-hook fallback tests, pending authorized Sonar action.",
@@ -145,7 +145,7 @@
       "evidence_refs": [
         "tests/js/modal.test.js#falls back before injection for missing/malformed lifecycle hooks"
       ],
-      "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+      "implementation_revision": "1a724e652335935233323569a86ac7c9c881d745",
       "key": "AaGgz70li2Rr1YBi69iT",
       "owner_task": "06.59-03-02",
       "rationale": "cvModalObserveHidden explicitly throws Error when the adapter returns a non-function unsubscribe value. This is the second distinct protocol error; its message and Error constructor propagate through cvModalOpen failure cleanup/logging/full-page fallback. Keep its exact class rather than introducing a public observable type change solely for style. Proposed remote treatment: accept this individual unsubscribe-error contract with malformed-hook fallback tests, pending authorized Sonar action.",
@@ -165,6 +165,250 @@
     }
   ],
   "owner_task": "06.59-03-02",
+  "prior_evidence": [
+    {
+      "captured_at": "2026-12-02T18:50:46.528847+00:00",
+      "findings": [
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+          "canonical_key": "AaFYmNAfRlAgGeVmrvyP",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/js/modal.test.js"
+          ],
+          "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+          "key": "AaFYmNAfRlAgGeVmrvyP",
+          "owner_task": "06.59-03-02",
+          "rationale": "Delegated dismiss uses modal?.contains(dismiss) while preserving the contains method receiver, false result for no modal, required membership, preventDefault and current modal adapter hide. A missing shell remains a no-op.",
+          "remote_status": "pending",
+          "rule": "javascript:S6582",
+          "scope": "main",
+          "source": {
+            "path": "src/crud_views/static/crud_views/js/modal.js",
+            "range": {
+              "endLine": 221,
+              "endOffset": 40,
+              "startLine": 221,
+              "startOffset": 8
+            },
+            "sha256": "7244b08b91c1a8534c4cf57d5b8d85b43f54ae8fa3a5f43efe1594c7a1b8a772"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+          "canonical_key": "AaGg4c2N97lfKRte-SlX",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/js/formset.test.js#blanks ORDER for delete-marked rows (checkbox DELETE input)"
+          ],
+          "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+          "key": "AaGg4c2N97lfKRte-SlX",
+          "owner_task": "06.59-03-02",
+          "rationale": "XFormset.reorder now computes deleted in a separate statement with an explicit del guard. Missing delete controls remain false; checkbox checked state and hidden value === 1 remain distinct. PK/ORDER assertions, native empty-field evaluation and DOM-order writes are unchanged.",
+          "remote_status": "pending",
+          "rule": "javascript:S3358",
+          "scope": "main",
+          "source": {
+            "path": "src/crud_views/static/crud_views/js/formset.js",
+            "range": {
+              "endLine": 279,
+              "endOffset": 90,
+              "startLine": 279,
+              "startOffset": 33
+            },
+            "sha256": "8fa3c4cd3417fb6b2432599eb93878a40087e933e1948fe7818a843656c329e0"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+          "canonical_key": "AaGg4c2N97lfKRte-SlY",
+          "classification": "nonactionable-local",
+          "evidence_refs": [
+            "tests/js/formset.test.js#initializes same-prefix forms repeatedly through automatic page and modal events"
+          ],
+          "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+          "key": "AaGg4c2N97lfKRte-SlY",
+          "owner_task": "06.59-03-02",
+          "rationale": "CrudViewsFormset constructor intentionally returns controllers.get(form) for an already initialized owning form. The WeakMap provides stable controller identity and once-only click/submit listeners across repeated automatic page/modal initialization. Removing the object return would create an uninitialized second object or duplicate listeners and change the public constructor contract. Proposed remote treatment: accept this exact idempotent-constructor exception with owning-form tests; no generic constructor rule exemption or remote completion is claimed.",
+          "remote_status": "pending",
+          "rule": "javascript:S6635",
+          "scope": "main",
+          "source": {
+            "path": "src/crud_views/static/crud_views/js/formset.js",
+            "range": {
+              "endLine": 511,
+              "endOffset": 64,
+              "startLine": 511,
+              "startOffset": 35
+            },
+            "sha256": "8fa3c4cd3417fb6b2432599eb93878a40087e933e1948fe7818a843656c329e0"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+          "canonical_key": "AaGg4c2N97lfKRte-SlZ",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/js/formset.test.js#blocks disabled, inactive and non-button override actions including synthetic clicks"
+          ],
+          "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+          "key": "AaGg4c2N97lfKRte-SlZ",
+          "owner_task": "06.59-03-02",
+          "rationale": "The click handler uses button?.form !== this.form for its initial ownership guard. this.form is an existing required owning form, so a null closest result still returns before event consumption. Keep defaultPrevented, capability/visibility checks and row action dispatch after ownership validation.",
+          "remote_status": "pending",
+          "rule": "javascript:S6582",
+          "scope": "main",
+          "source": {
+            "path": "src/crud_views/static/crud_views/js/formset.js",
+            "range": {
+              "endLine": 516,
+              "endOffset": 52,
+              "startLine": 516,
+              "startOffset": 16
+            },
+            "sha256": "8fa3c4cd3417fb6b2432599eb93878a40087e933e1948fe7818a843656c329e0"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+          "canonical_key": "AaGgz70li2Rr1YBi69iS",
+          "classification": "nonactionable-local",
+          "evidence_refs": [
+            "tests/js/modal.test.js#falls back before injection for missing/malformed lifecycle hooks"
+          ],
+          "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+          "key": "AaGgz70li2Rr1YBi69iS",
+          "owner_task": "06.59-03-02",
+          "rationale": "cvModalObserveHidden explicitly throws Error for a missing onHidden custom-adapter protocol method. cvModalOpen catches that exact object, releases the current session, logs it and navigates to the full-page URL before injection. Changing to TypeError changes the observable constructor/prototype and consumer diagnostics; this cleanup promises to preserve exception-class contracts. Proposed remote treatment: accept this individual stable adapter-error contract with malformed-hook fallback tests, pending authorized Sonar action.",
+          "remote_status": "pending",
+          "rule": "javascript:S7786",
+          "scope": "main",
+          "source": {
+            "path": "src/crud_views/static/crud_views/js/modal.js",
+            "range": {
+              "endLine": 107,
+              "endOffset": 23,
+              "startLine": 107,
+              "startOffset": 18
+            },
+            "sha256": "7244b08b91c1a8534c4cf57d5b8d85b43f54ae8fa3a5f43efe1594c7a1b8a772"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+          "canonical_key": "AaGgz70li2Rr1YBi69iT",
+          "classification": "nonactionable-local",
+          "evidence_refs": [
+            "tests/js/modal.test.js#falls back before injection for missing/malformed lifecycle hooks"
+          ],
+          "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+          "key": "AaGgz70li2Rr1YBi69iT",
+          "owner_task": "06.59-03-02",
+          "rationale": "cvModalObserveHidden explicitly throws Error when the adapter returns a non-function unsubscribe value. This is the second distinct protocol error; its message and Error constructor propagate through cvModalOpen failure cleanup/logging/full-page fallback. Keep its exact class rather than introducing a public observable type change solely for style. Proposed remote treatment: accept this individual unsubscribe-error contract with malformed-hook fallback tests, pending authorized Sonar action.",
+          "remote_status": "pending",
+          "rule": "javascript:S7786",
+          "scope": "main",
+          "source": {
+            "path": "src/crud_views/static/crud_views/js/modal.js",
+            "range": {
+              "endLine": 116,
+              "endOffset": 23,
+              "startLine": 116,
+              "startOffset": 18
+            },
+            "sha256": "7244b08b91c1a8534c4cf57d5b8d85b43f54ae8fa3a5f43efe1594c7a1b8a772"
+          }
+        }
+      ],
+      "owner_task": "06.59-03-02",
+      "project": "jacob-consulting_django-crud-views",
+      "revision_note": "implementation_revision is HEAD during verification; source/input hashes bind the tested working-tree bytes subsequently committed atomically. Local labels do not establish remote closure.",
+      "verification": [
+        {
+          "argv": [
+            "npm",
+            "test",
+            "--",
+            "tests/js/formset.test.js",
+            "tests/js/modal.test.js"
+          ],
+          "count": 126,
+          "cwd": ".",
+          "environment": {},
+          "exit_code": 0,
+          "finished_at": "2026-12-02T18:50:46.528806+00:00",
+          "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+          "input_hashes": {
+            "docs/reference/javascript.md": "ae552579d516c2ea103d4def81c030a11d687eb5169036630ab8c9bedb3a2028",
+            "docs/reference/theme.md": "7477b33a9190939f6f97504ddf9d6ad4ecf94e19031ea0a6fa6ff3b3119e401d",
+            "package-lock.json": "aba033d067d60e33ab912e946471ef3c72f76f020dcfb4cbd6ab224b0cd0da39",
+            "package.json": "07daa4860e87e73ac3ad459848eaadc218281036f8d4a7e958aab6c49999b440",
+            "src/crud_views/static/crud_views/css/formset.css": "e216fdbfe50dc9424184290922d8e03fd532e6d8dc472ef100bfe879258c4e27",
+            "src/crud_views/static/crud_views/css/manage.css": "8b617bf32db046ad6f6daa379dd7c79a4b5b0efe2f05b2521c6b691f6d19670c",
+            "src/crud_views/static/crud_views/js/adapters.js": "cb950bc3fe6f7d818dcfdd2182e538e1f3a9f9193f62686c7e334f857cd4702c",
+            "src/crud_views/static/crud_views/js/bulk.js": "36a939572058f06f727cd6a71852371928f072bb8628b84da69f390443229bee",
+            "src/crud_views/static/crud_views/js/formset.js": "8fa3c4cd3417fb6b2432599eb93878a40087e933e1948fe7818a843656c329e0",
+            "src/crud_views/static/crud_views/js/list.filter.js": "86600d74a66dcd586a6eb749369b858a19e365b21f9ff17646b79457805810a3",
+            "src/crud_views/static/crud_views/js/manage.js": "c790b4176e86fed8ab8ce1ca12b497208990133cf804afe65b93d737335a9fe9",
+            "src/crud_views/static/crud_views/js/modal.js": "7244b08b91c1a8534c4cf57d5b8d85b43f54ae8fa3a5f43efe1594c7a1b8a772",
+            "src/crud_views/static/crud_views/js/toggle.js": "adbf2ca6c22708171a8ee76169930be17b73f395d489e8dd54d4580d67904e9a",
+            "src/crud_views/static/crud_views/js/tooltip.js": "aca0ae0d43eca7358cc8cb2f47b0cd59c4f9747f6235ab1dbde73abeb89b4b7d",
+            "src/crud_views/static/crud_views/js/viewset.js": "5da6f8ce18c9109585ffea74c3b79733597aa47fd97fa6a614481c18b17fd9a1",
+            "src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css": "4a675a48aea2e91c66623e30c4f392db88290908b6f6fbad4ba6a3470910b235",
+            "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js": "64e7fa559c188f377bbf130662cb348ecd96f007fa4fe195db6a88eeb164d199",
+            "src/crud_views_object_detail/static/crud_views_object_detail/js/tabs.js": "0566681a04048d8a32b3951dade373f7940d793c010c070fa51930231ee17602",
+            "tests/js-integration/formset.test.js": "f4b134b0a4cee66b3bc52a28a9cfa6c242e56a77648408f0912d568bc896e543",
+            "tests/js-integration/js-config.test.js": "21e78f918d37552b8b644c54a0f1f4d4599b594df8ea8ac568958764f626a860",
+            "tests/js-integration/python.js": "aa4ad6c18aa7c67dbdc73a9f7cc3f5a070e8e393254ce2603363e10ccbcdde7e",
+            "tests/js/adapters.test.js": "500b90ebb4220d63317fa6e493aac64fc8385d1b65c2b539e5cdef5494a027c9",
+            "tests/js/bulk.test.js": "329196214bf29c6a061df739e269350458a40cbc74ff3a75cc7ba57403ae6f77",
+            "tests/js/css-tokens.test.js": "768a374257be147eda3061fed914453b5ca3e90131e357d0b60c5b15c8ded962",
+            "tests/js/experimental-navigation.test.js": "df3b7bf9824738f095d97037c055c2c0602ecee2fbbaa2f4b1b25bbdd5a9a541",
+            "tests/js/formset.test.js": "fd7fff94c2551a59ff258983949fb6a8ef3b00b698c480a72b5828fd2ffaeec1",
+            "tests/js/harness.test.js": "09635449b8673a5f6c7f26ec50752eaa369c09843d329364c509f59d5b5ea54b",
+            "tests/js/helpers/dom.js": "0f50ef8fbfde27f4a48c7bed488fbf927ecc31401b36e18414c6df2dc8a4bdc5",
+            "tests/js/helpers/errors.js": "39ed15fa5e3b76bae27da876ce9c981e50e4ba96d6a7b32cdbffdfd8df754ccf",
+            "tests/js/helpers/load.js": "48f2ec9affcfe18bc2b7103c1ef41e737d1baa4ae3df8ced68a9c9ed06322291",
+            "tests/js/helpers/setup.js": "d35b5e0268afae0a932ba9ea4d625844c965551f596b28ada5e59254f02e1d69",
+            "tests/js/list.filter.test.js": "dcb91c34d24e4213cf6cf3dc2422d36c4897f6190173b9d78c1416399a189fdf",
+            "tests/js/manage.test.js": "d634845dc78cbd0bb1717267dd1ff34b59d5a9e5625d09c71a63f93e08a8483e",
+            "tests/js/modal.test.js": "719285681ecd70fc215dbf133ded68e0f79e1823e394babb89e7a348ae08e760",
+            "tests/js/object-detail-tabs.test.js": "afab12c6833d59c4575a551c7c96c3337fa006278330c30642f8b664d2d5641b",
+            "tests/js/runtime-contract.test.js": "3f28ebaafae2bd8e4044c0138610695dcde241174740287d92064a087c905109",
+            "tests/js/toggle.test.js": "c554bcd6f3c745412f9ff7b833777cb84204e9ba0cbdacc31ff4f34b7929ac25",
+            "tests/js/tooltip.test.js": "dd17877b5a5a322c75f27b9805d45ae27e0cd014159102a8dcc681fb4dee3533",
+            "tests/js/viewset.test.js": "bd7d199889f88b6ebcabcbf91fc9e3781f4f80ab9561e1c0fdf9bd0394921d69",
+            "tests/test1/golden/alerts/dismissible.html": "33d99c72fcc8484a49d6fc082d67d4d2eea8be1877d2ba8607532cabc55b90e9",
+            "vitest.config.js": "b8a37f064ee7c4302b3e56a2cdefad1a3d8bbd78de5bc711d20c7aab0df76339",
+            "vitest.integration.config.js": "b2c1ffab7fcf4420f51bb7750eeab0f858afe588ceb11c98aec6edfc42d33516"
+          },
+          "log": {
+            "output": "\n> django-crud-views-js-tests@1.0.0 test\n> vitest run tests/js/formset.test.js tests/js/modal.test.js\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.js:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.0 /home/alex/projects/alex/django-crud-views\n\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\n\n Test Files  2 passed (2)\n      Tests  126 passed (126)\n   Start at  18:50:41\n   Duration  4.42s (tests 81%, environment 15%, transform 3%, setup 2%)\n\n",
+            "sha256": "096e5f8f749fa69f42be998a506128d71a29b4795f8173b62a2700917c0dafde"
+          },
+          "started_at": "2026-12-02T18:50:41.637782+00:00",
+          "versions": {
+            "jsdom": "31.0.0",
+            "node": "v24.21.0",
+            "npm": "11.19.0",
+            "vitest": "5.1.0"
+          }
+        }
+      ]
+    }
+  ],
   "project": "jacob-consulting_django-crud-views",
   "revision_note": "implementation_revision is HEAD during verification; source/input hashes bind the tested working-tree bytes subsequently committed atomically. Local labels do not establish remote closure.",
   "verification": [
@@ -180,8 +424,8 @@
       "cwd": ".",
       "environment": {},
       "exit_code": 0,
-      "finished_at": "2026-12-02T18:50:46.528806+00:00",
-      "implementation_revision": "e5d42b107f4330b79323b40f722bcb6b39c384ac",
+      "finished_at": "2026-12-02T18:52:12.911302+00:00",
+      "implementation_revision": "1a724e652335935233323569a86ac7c9c881d745",
       "input_hashes": {
         "docs/reference/javascript.md": "ae552579d516c2ea103d4def81c030a11d687eb5169036630ab8c9bedb3a2028",
         "docs/reference/theme.md": "7477b33a9190939f6f97504ddf9d6ad4ecf94e19031ea0a6fa6ff3b3119e401d",
@@ -195,12 +439,12 @@
         "src/crud_views/static/crud_views/js/list.filter.js": "86600d74a66dcd586a6eb749369b858a19e365b21f9ff17646b79457805810a3",
         "src/crud_views/static/crud_views/js/manage.js": "c790b4176e86fed8ab8ce1ca12b497208990133cf804afe65b93d737335a9fe9",
         "src/crud_views/static/crud_views/js/modal.js": "7244b08b91c1a8534c4cf57d5b8d85b43f54ae8fa3a5f43efe1594c7a1b8a772",
-        "src/crud_views/static/crud_views/js/toggle.js": "adbf2ca6c22708171a8ee76169930be17b73f395d489e8dd54d4580d67904e9a",
+        "src/crud_views/static/crud_views/js/toggle.js": "05ba5c7ced5cd5a2dec04a03037e00c3c11cf1d068efb8db78cec2d13c22de15",
         "src/crud_views/static/crud_views/js/tooltip.js": "aca0ae0d43eca7358cc8cb2f47b0cd59c4f9747f6235ab1dbde73abeb89b4b7d",
         "src/crud_views/static/crud_views/js/viewset.js": "5da6f8ce18c9109585ffea74c3b79733597aa47fd97fa6a614481c18b17fd9a1",
         "src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css": "4a675a48aea2e91c66623e30c4f392db88290908b6f6fbad4ba6a3470910b235",
         "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js": "64e7fa559c188f377bbf130662cb348ecd96f007fa4fe195db6a88eeb164d199",
-        "src/crud_views_object_detail/static/crud_views_object_detail/js/tabs.js": "0566681a04048d8a32b3951dade373f7940d793c010c070fa51930231ee17602",
+        "src/crud_views_object_detail/static/crud_views_object_detail/js/tabs.js": "ef3493bf35242ac77b26388d24c114abddd793b76a3cf0df82e9499d061864c7",
         "tests/js-integration/formset.test.js": "f4b134b0a4cee66b3bc52a28a9cfa6c242e56a77648408f0912d568bc896e543",
         "tests/js-integration/js-config.test.js": "21e78f918d37552b8b644c54a0f1f4d4599b594df8ea8ac568958764f626a860",
         "tests/js-integration/python.js": "aa4ad6c18aa7c67dbdc73a9f7cc3f5a070e8e393254ce2603363e10ccbcdde7e",
@@ -227,10 +471,10 @@
         "vitest.integration.config.js": "b2c1ffab7fcf4420f51bb7750eeab0f858afe588ceb11c98aec6edfc42d33516"
       },
       "log": {
-        "output": "\n> django-crud-views-js-tests@1.0.0 test\n> vitest run tests/js/formset.test.js tests/js/modal.test.js\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.js:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.0 /home/alex/projects/alex/django-crud-views\n\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\n\n Test Files  2 passed (2)\n      Tests  126 passed (126)\n   Start at  18:50:41\n   Duration  4.42s (tests 81%, environment 15%, transform 3%, setup 2%)\n\n",
-        "sha256": "096e5f8f749fa69f42be998a506128d71a29b4795f8173b62a2700917c0dafde"
+        "output": "\n> django-crud-views-js-tests@1.0.0 test\n> vitest run tests/js/formset.test.js tests/js/modal.test.js\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.js:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.0 /home/alex/projects/alex/django-crud-views\n\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\n\n Test Files  2 passed (2)\n      Tests  126 passed (126)\n   Start at  18:52:08\n   Duration  4.37s (tests 83%, environment 14%, setup 2%)\n\n",
+        "sha256": "da2b6916a8863a3574e3980bba4836f358eff774b03f867be85f373a3429d804"
       },
-      "started_at": "2026-12-02T18:50:41.637782+00:00",
+      "started_at": "2026-12-02T18:52:08.072506+00:00",
       "versions": {
         "jsdom": "31.0.0",
         "node": "v24.21.0",

@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 9
+current_plan: 10
 status: executing
 stopped_at: Completed 06.59-08-PLAN.md
-last_updated: "2026-12-02T20:01:25.733Z"
+last_updated: "2026-12-02T20:11:47.115Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 751038a70087ff1fc70011b49b0ed15807850925
+state_head: 91a6e9736ec52f009db3ccf0f5917247dcc5ab6d
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 360
+  completed_plans: 361
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 9
+Current Plan: 10
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 360/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 361/388 plans executed
+
+### Phase 06.59 plan 09 — 2026-12-02
+
+- All 19 settings/check/class/icon keys have current individual local evidence: fourteen fixed-local and five independent-default technical recommendations. Strict guards, diagnostic order, metadata-only work, cache/registry precedence, suppression, complete-slot replacement and literal gettext extraction remain preserved; remote treatment is pending.
+- Final exact focused commands pass 1220 + 427 tests; extra settings/conditional/theme and ancestor checks pass 244 + 152. Both validators, ordered default-table/literal-gettext parity, scoped Ruff/format/whitespace and normal hooks pass. Own earlier evidence was refreshed after covered source changes with provenance retained; sibling records were not rewritten.
+- Task commits 2195b29d and 95016009; immediate SUMMARY 91a6e973 precedes tracking. ROADMAP accepted 9/36 In Progress; STATE advanced once to plan 10 and 361/388. Shared AC-02/03/04 remain blocked by sibling plans; original user-owned state.json bytes are preserved.
+- Known stale ROADMAP table and STATE body count aligned through bounded correction and canonical locked writer, without repeating unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 08 — 2026-12-02
 
@@ -2599,6 +2606,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P06 | 4min | 2 tasks | 4 files |
 | Phase 06.59 P07 | 10min | 3 tasks | 11 files |
 | Phase 06.59 P08 | 10min | 3 tasks | 10 files |
+| Phase 06.59 P09 | 6min | 2 tasks | 6 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 

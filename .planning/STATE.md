@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 5
+current_plan: 6
 status: executing
-stopped_at: Completed 06.59-04-PLAN.md
-last_updated: "2026-12-02T19:06:57.159Z"
+stopped_at: Completed 06.59-05-PLAN.md
+last_updated: "2026-12-02T19:25:35.529Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 5b20ae0326e9bfffb1854492fa6ca5c22a3eaf3a
+state_head: 3f26bbeeae3c95e4b2325d937dc7fe07c1c17ebb
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 356
+  completed_plans: 357
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 5
+Current Plan: 6
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 356/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 357/388 plans executed
+
+### Phase 06.59 plan 05 — 2026-12-02
+
+- All 24 assigned permission-boundary keys have current individual local evidence: eighteen equivalent cleanups and six signature/adapter exceptions. Ancestor lookup/grant interleaving, actor admission, user-owned checker lifetime, database/content-type identity, query costs, parent state and manage/export contracts are preserved; remote treatment remains pending.
+- Seven final focused commands pass 469 + 640 + 173 + 13 + 247 + 649 + 535 tests (2,726 invocation-level passes), all three local validators and scoped Ruff/format/whitespace checks. Own task 1/2 receipts were refreshed after later covered-input changes with prior provenance retained; no sibling evidence was rewritten.
+- Task commits 1ff729c4, 23ff1b27 and 65d8c244; immediate SUMMARY commit 3f26bbee precedes shared tracking. ROADMAP accepted 5/36 In Progress; STATE advanced once to plan 6. Shared AC-02/03/04 remain blocked by sibling plans. Original user-owned state.json bytes are preserved.
+- Known stale ROADMAP table and STATE body count were aligned through the canonical locked writer and accepted count, without repeating unscoped update-progress or duplicate tracking commands. No remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 04 — 2026-12-02
 
@@ -2567,6 +2574,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P02 | 7min | 2 tasks | 5 files |
 | Phase 06.59 P03 | 5min | 3 tasks | 12 files |
 | Phase 06.59 P04 | 6min | 3 tasks | 6 files |
+| Phase 06.59 P05 | 12min | 3 tasks | 9 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3078,6 +3086,9 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Expand resolver label/icon branches in place; preserve traversal permission/provider order and fixed dataset namespace nullish fallback.
 - [Phase 06.59]: Preserve snapshot subscription dispatch, cached formset constructor identity, exact modal Error classes and bounded stateful toggle callbacks; use fixed-field dataset and equivalent guarded statements without changing native state, ordering or browser floor.
 - [Phase 06.59]: Preserve the audited crispy producer-only HTML boundary, individually named icon controls, keyboard-scroll regions and native checkbox/workflow semantics; all 26 local exceptions require later authorized remote dispositions.
+- [Phase 06.59]: Separate cohesive permission stages while retaining captured request context, exact hook signatures and database/permission/state ordering.
+- [Phase 06.59]: Preserve six intentional provider/actor/checker parameters individually; user-owned grants must not become view-local caches.
+- [Phase 06.59]: Keep translated actor constants discoverable with gettext_noop and translate at the original call sites.
 
 ### Pending Todos
 
@@ -3195,6 +3206,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T19:06:04.319Z
-Stopped at: Completed 06.59-04-PLAN.md
+Last session: 2026-12-02T19:25:11.344Z
+Stopped at: Completed 06.59-05-PLAN.md
 Resume file: None

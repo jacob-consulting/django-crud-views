@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 27
+current_plan: 28
 status: executing
-stopped_at: Completed 06.59-26-PLAN.md
-last_updated: "2026-12-02T23:26:08.884Z"
+stopped_at: Completed 06.59-27-PLAN.md
+last_updated: "2026-12-02T23:33:51.492Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 83ac5bfcaa86187d01d4f04583fed5efd77799ed
+state_head: 55db69d1af7abc2c11f758260daf6f48c01ed42b
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 378
+  completed_plans: 379
 milestone_name: milestone
 ---
 
@@ -33,14 +33,20 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 27
+Current Plan: 28
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 378/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 379/388 plans executed
+
+### Phase 06.59 plan 27 — 2026-12-02
+
+- All 42 assigned navigation/breadcrumb keys have current individual fixed-local evidence: 32 ordered conjunction splits and ten exception setup extractions. Every operand/message/scenario, lazy fixture, registration/identity contract, explicit coordinate, opt-in installation, escaping, inactive denial, request parity and permission/query/exception order is preserved; remote treatment remains pending.
+- Exact focused selections pass 163 and 244 tests (407 total, no skips); both validators pass 13 and 29 keys, all eight complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed; prior catalogue repair remains intact.
+- Task commits f7715e82 and 85fbf514; immediate SUMMARY 55db69d1 precedes tracking. ROADMAP accepted 27/36; STATE advanced once to plan 28 and 379/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 26 — 2026-12-02
 
@@ -2732,6 +2738,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P24 | 6min | 3 tasks | 15 files |
 | Phase 06.59 P25 | 8min | 3 tasks | 15 files |
 | Phase 06.59 P26 | 4min | 2 tasks | 9 files |
+| Phase 06.59 P27 | 4min | 2 tasks | 10 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3277,6 +3284,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Load shipped routes through the existing cv_guardian_publisher fixture before ct_routes snapshots the registry, preserving registrations across first-request teardown.
 - [Phase 06.59]: Preserve the actual-first permission-row snapshot and the vocabulary regression test's explicit nested cache restoration with individual technical reasons.
 - [Phase 06.59]: Preserve six conditional public-link fixture lookups separating ordinary configuration cases from transaction/default-plus-shard cases and keeping router setup order.
+- [Phase 06.59]: Preserve declaration construction followed by context creation before each exact throwing navigation resolver operation; retain existing outer settings and query contexts.
 
 ### Pending Todos
 
@@ -3394,6 +3402,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T23:25:44.630Z
-Stopped at: Completed 06.59-26-PLAN.md
+Last session: 2026-12-02T23:33:26.528Z
+Stopped at: Completed 06.59-27-PLAN.md
 Resume file: None

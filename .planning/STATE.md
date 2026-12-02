@@ -2,19 +2,19 @@
 gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.57"
-current_phase_name: "Document and demonstrate an explicit navigation root on a flat question detail page (#428)"
+current_phase_name: "Document and demonstrate an explicit navigation root on a flat question detail page (#428"
 current_plan: 2
-status: executing
-stopped_at: Completed 06.57-01-PLAN.md
-last_updated: "2026-12-02T08:17:55.069Z"
+status: verifying
+stopped_at: Completed 06.57-02-PLAN.md
+last_updated: "2026-12-02T08:34:57.534Z"
 last_activity: 2026-12-02
-last_activity_desc: Phase 06.57 plan 01 complete; plan 02 ready
-state_head: 420d700483cf2189bdf005a52cabc32507c0ffe2
+last_activity_desc: Phase 06.57 plans 01 and 02 complete; verification and UAT pending
+state_head: 6a1365f65b8d1ac5c4087a24488644fefb54e431
 progress:
   total_phases: 64
   completed_phases: 62
   total_plans: 350
-  completed_plans: 349
+  completed_plans: 350
 milestone_name: milestone
 ---
 
@@ -32,15 +32,24 @@ See: .planning/PROJECT.md (updated 2026-12-01)
 
 ## Current Position
 
-Phase: 06.57 (Document and demonstrate an explicit navigation root on a flat question detail page (#428)) — EXECUTING
+Phase: 06.57 (Document and demonstrate an explicit navigation root on a flat question detail page (#428)) — VERIFYING
 Current Plan: 2
 Total Plans in Phase: 2
-Status: Ready to execute
-Last activity: 2026-12-02 — Phase 06.57 plan 01 complete; plan 02 ready
+Status: Ready for verification; human UAT pending
+Last activity: 2026-12-02 — Phase 06.57 plans 01 and 02 complete; verification and UAT pending
 
-Next: $gsd-execute-phase 06.57. Consolidated SonarQube cleanup #426 remains required before Phase 7.
+Next: Phase 06.57 verification and consolidated UAT. Consolidated SonarQube cleanup #426 remains required before Phase 7.
 
-Progress: [█████████░] 97% of phases complete (62/64); 349/350 plans executed
+Progress: [█████████░] 97% of phases complete (62/64); 350/350 plans executed
+
+### Phase 06.57 plan 02 — 2026-12-02
+
+- Nested answered detail now offers the checked Open flat detail section below its properties, separate from Edit/Help. The same-record link uses the actual registered target and empty ancestors; denied targets and Help/Review/update/flat detail omit the section.
+- The guide teaches explicit root, real view, route family and source authorization before comparison steps. Current and historical owner-section narratives, source panels, experimental opt-in and compatibility remain covered.
+- Fresh final checks: 585 public-contract tests, 199 demo/catalogue tests including plan 01's tracer, 63 docs/identity tests; clean Django system checks. Four local Chromium captures show authorized nested/flat routes at desktop and narrow widths, one current question and no page-width overflow.
+- Task commits 956d4e31, 3914648c, 8b4e9cab; immediate SUMMARY commit 6a1365f6. RED was machine-validated before GREEN; normal hooks passed.
+- ROADMAP accepted 2/2 In Progress, complete=false. Last-plan state transition recorded verification readiness. The unscoped update-progress query declined; the canonical locked writer reconciled body position/progress while preserving 64 phases / 62 complete / 350 plans / 350 executed and the original state.json bytes.
+- Maintainer recipe and desktop/narrow visual acceptance remain pending consolidated UAT; question-only presentation has client/DOM coverage, without a claimed browser or human sign-off. WINDOWS append still fails on its pre-existing header/separator mismatch. No phase completion, ship, push, merge or Phase 7 execution occurred.
 
 ### Phase 06.57 plan 01 — 2026-12-02
 
@@ -2492,6 +2501,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.56 P07 | 22min | 2 tasks | 10 files |
 | Phase 06.56 P08 | 6min | 2 tasks | 9 files |
 | Phase 06.57 P01 | 9min | 2 tasks | 5 files |
+| Phase 06.57 P02 | 9min | 2 tasks | 7 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2995,6 +3005,8 @@ Recent decisions affecting current work:
 - [Phase 06.56]: Certify the default theme with computed descending sizes while retaining supported theme overrides and suppression.
 - [Phase 06.57]: Preserve ordinary question admission and gate the explicit owner-wide tree on both source model grants.
 - [Phase 06.57]: Reuse the saved filtered root label and URL for the flat owner heading while retaining the existing identity styling class.
+- [Phase 06.57]: Keep the detail-only explanatory comparison in the card body, checked against the registered flat target with empty ancestors.
+- [Phase 06.57]: Keep root scope, real current-view identity and caller-owned source grants distinct in the published recipe; reuse the saved filtered result.
 
 ### Pending Todos
 
@@ -3110,6 +3122,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T08:17:47.313Z
-Stopped at: Completed 06.57-01-PLAN.md
+Last session: 2026-12-02T08:33:35.704Z
+Stopped at: Completed 06.57-02-PLAN.md
 Resume file: None

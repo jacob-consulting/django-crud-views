@@ -2706,14 +2706,14 @@ Plans:
 3. Demo client GET regressions verify both routes, exactly one current question, sibling hrefs and followed sibling pages, questionnaire isolation and preserved nested unanswered-question update links.
 4. A question-only reader sees question detail without owner link, tree, counts or exported data; an unauthorized direct request receives ordinary permission denial, and rendered trees retain node-level destination checks.
 5. Demo regressions (`pytest navigation_demo/tests.py -n 4` from `examples/bootstrap5`), affected catalogue/docs checks and `python manage.py check` pass; existing nested behavior and experimental public contracts remain passing.
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans executed
 
 Plans:
 **Wave 1**
 - [x] 06.57-01-PLAN.md — Guarded flat detail, route continuity and request regressions
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 06.57-02-PLAN.md — Checked comparison entry, catalogue guidance and recipe documentation
+- [x] 06.57-02-PLAN.md — Checked comparison entry, catalogue guidance and recipe documentation
 
 ### Phase 7: Theme-surface stability policy
 

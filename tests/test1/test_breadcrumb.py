@@ -106,7 +106,8 @@ def breadcrumb_actor(db):
     user.user_permissions.add(*Permission.objects.filter(codename__in=("view_publisher", "view_book", "view_booknote")))
     user.get_all_permissions()
     # Permission vocabulary reads are separate from the two scoped label reads.
-    assert cv_publisher_bc.permissions["view"] and cv_book_bc.permissions["view"]
+    assert cv_publisher_bc.permissions["view"]
+    assert cv_book_bc.permissions["view"]
     return user
 
 
@@ -627,7 +628,8 @@ def assert_breadcrumb_classes(classes):
         )
     )
     tree = lxml_html.fromstring(render_breadcrumb_tag({"cv_breadcrumb": breadcrumb}))
-    assert tree.tag == "nav" and tree.attrib == {"aria-label": "breadcrumb"}
+    assert tree.tag == "nav"
+    assert tree.attrib == {"aria-label": "breadcrumb"}
     ol = tree.find("ol")
     assert ol.attrib == {"class": classes["breadcrumb:list"]}
     items = ol.findall("li")

@@ -867,14 +867,16 @@ FEATURES: list[Feature] = [
             "A prepared QuestionnaireAnswer owns pages and question answers. Its complete tree stays with you on "
             "Detail, Preview, Workflow and History owner sections; Preview reads saved answers grouped by page. "
             "Edit targets the current object, while page and question Help opens contextual shared guidance. "
-            "Unanswered questions link to update and completed questions to detail. "
+            "On nested routes, unanswered questions link to update and completed questions to detail. "
+            "Open an answered question, then Open flat detail to see the same answer using only its primary key. "
             "Alice can edit answers, while Bob has read access. The global Main navigation uses the same resolver "
             "with catalogue-owned targets. Link visibility does not guarantee destination request access. "
             "Tree disclosure needs no network request; the existing top menu and shell still depend on Bootstrap."
         ),
         look_at=(
             "navigation.py for the batched application-owned provider, explicit objects and ancestors, and metadata; "
-            "forms.py and views.py for real destinations; templates/navigation_demo/crud_base.html and "
+            "forms.py and views.py for real destinations and the checked Open flat detail link; "
+            "templates/navigation_demo/crud_base.html and "
             "static/navigation_demo/export.js reuse one result for HTML and passive JSON export."
         ),
         url_name="questionnaire_answer-list",

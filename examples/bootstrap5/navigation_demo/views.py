@@ -2,6 +2,7 @@
 
 import django_tables2 as tables
 from django.db.models import Prefetch
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from project.views import BreadcrumbMixin
 
@@ -11,7 +12,7 @@ from crud_views.lib.navbar import CrudViewNavBarMixin, NavBar, NavItem
 from crud_views.lib.table import Table
 from crud_views.lib.views import ListViewPermissionRequired, ListViewTableMixin, UpdateViewPermissionRequired
 from crud_views.lib.viewset import AncestorPolicy, ParentViewSet, ViewSet
-from crud_views_experimental.navigation import CrudViewNavigationMixin
+from crud_views_experimental.navigation import CrudViewNavigationMixin, NavigationContext
 from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired
 from navigation_demo.forms import PageAnswerForm, QuestionAnswerForm, QuestionnaireAnswerForm
 from navigation_demo.models import PageAnswer, QuestionAnswer, QuestionnaireAnswer
@@ -47,6 +48,7 @@ cv_question_answer = ViewSet(
     parent=ParentViewSet(name="page_answer", attribute="page_answer"),
     ancestor_policy=AncestorPolicy(cascade=True),
 )
+cv_flat_question_answer = ViewSet(model=QuestionAnswer, name="flat_question_answer")
 
 
 class QuestionnaireNavigationMixin(CrudViewNavBarMixin, CrudViewNavigationMixin):
@@ -217,6 +219,40 @@ class QuestionAnswerDetailView(QuestionnaireNavigationMixin, BreadcrumbMixin, Ob
         {"title": _("Question answer"), "properties": ["id", "question", "answer", "is_answered", "page_answer"]}
     ]
     cv_context_actions = [*ObjectDetailViewPermissionRequired.cv_context_actions, "help"]
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if self.cv_key == "detail":
+            target = cv_flat_question_answer.get_view_class("detail")
+            if (
+                check_link_access(target, user=self.request.user, obj=self.object, known_ancestors=())
+                is LinkAccess.ALLOWED
+            ):
+                context["open_flat_detail_url"] = reverse(
+                    cv_flat_question_answer.get_router_name("detail"), kwargs={"pk": self.object.pk}
+                )
+        return context
+
+
+class FlatQuestionAnswerDetailView(BreadcrumbMixin, ObjectDetailViewPermissionRequired):
+    cv_viewset = cv_flat_question_answer
+    cv_extends_template = "navigation_demo/crud_base.html"
+    example_source_files = EXAMPLE_SOURCE_FILES
+    cv_property_display = [{"title": _("Question answer"), "properties": ["id", "question", "answer", "is_answered"]}]
+
+    def get_queryset(self):
+        return super().get_queryset().select_related("question", "page_answer__questionnaire_answer")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["navigation_demo_flat"] = True
+        # A question grant admits this detail; both source grants admit the owner-wide tree.
+        if self.request.user.has_perms(("navigation_demo.view_questionnaireanswer", "navigation_demo.view_pageanswer")):
+            root = self.object.page_answer.questionnaire_answer
+            context["tree"] = questionnaire_navigation.resolve(
+                NavigationContext(request=self.request, view=self, root=root), name="questionnaire"
+            )
+        return context
 
 
 class QuestionAnswerUpdateView(

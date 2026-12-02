@@ -5,43 +5,75 @@ current_phase: 7
 current_phase_name: Theme-surface stability policy
 current_plan: Not started
 status: planning
-stopped_at: "Phase 06.56 PR #427 open; maps refreshed; awaiting CI and maintainer merge"
-last_updated: "2026-12-01T20:11:32Z"
-last_activity: 2026-12-01
-last_activity_desc: "Phase 06.56 shipped as PR #427; awaiting CI and maintainer merge"
-state_head: c633eabdf2a51a2d9fcc2597e078ff7c2bdb50f3
+stopped_at: "Phase 06.57 complete; shipping next, #426 required before Phase 7"
+last_updated: "2026-12-02T09:27:35.163Z"
+last_activity: 2026-12-02
+last_activity_desc: "Phase 06.57 shipped as PR #429; awaiting review and CI"
+state_head: dbe6d72617f143cf7700f1e22e42e429f775ab2b
 progress:
-  total_phases: 63
-  completed_phases: 62
-  total_plans: 348
-  completed_plans: 348
+  total_phases: 64
+  completed_phases: 63
+  total_plans: 350
+  completed_plans: 350
   percent: 98
 milestone_name: milestone
 ---
 
-Total Phases: 63
-Completed Phases: 62
+Total Phases: 64
+Completed Phases: 63
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-01)
+See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.56 PR #427 review; consolidated SonarQube cleanup #426 before Phase 7
+**Current focus:** Phase 06.57 ready to ship; consolidated SonarQube cleanup #426 required before Phase 7
 
 ## Current Position
 
 Phase: 7 — Theme-surface stability policy
 Current Plan: Not started
-Total Plans in Phase: TBD
-Status: Phase 7 not started; consolidated SonarQube cleanup #426 required first
-Last activity: 2026-12-01 -- Phase 06.56 shipped as PR #427; awaiting CI and maintainer merge
+Total Plans in Phase: 0
+Status: Ready to plan
+Last activity: 2026-12-02 — Phase 06.57 shipped as PR #429; awaiting review and CI
 
-Next: Review [PR #427](https://github.com/jacob-consulting/django-crud-views/pull/427) and merge after applicable CI passes. All seven codebase maps were refreshed after shipping. Consolidated SonarQube cleanup [#426](https://github.com/jacob-consulting/django-crud-views/issues/426) remains required before Phase 07, which has not started.
+Next: $gsd-ship 06.57. Consolidated SonarQube cleanup #426 remains required before Phase 7.
 
-Progress: [█████████░] 98% of phases complete (62/63); 348/348 existing plans executed
+Progress: [█████████░] 98% of phases complete (63/64); 350/350 plans executed
+
+### Phase 06.57 UAT acceptance and completion — 2026-12-02
+
+- Maintainer passed both acceptance checks: responsive nested/flat/question-only presentation and the recipe/comparison walkthrough. Flat owner NavBar omission was clarified as intentional. UAT is complete: 2 passed, 0 issues, 0 pending/blocked/skipped.
+- The UAT-only predicate authorized canonical verification promotion; the full UAT-plus-verification gate passes with no blockers and a current covered-input fingerprint. Both plans and four tasks are complete. Existing review, validation and security evidence remains current, with zero open threats.
+- Five nonblocking UI recommendations remain documented; their optional backlog disposition is separate from phase acceptance. No product changes or repeated regression runs were needed for this acceptance.
+- Completion-scan warning is a phase-relative path interpretation: evidence/01/task1-red.json exists. No learning files or stale handoffs require processing. Phase 06.57 is ready to ship; consolidated SonarQube cleanup #426 remains required before Phase 7.
+
+### Phase 06.57 verification close-out — 2026-12-02
+
+- Both plans / four tasks complete. Final core regression passes 21,221 tests; examples pass 879 tests and 350 subtests. The initial collection invocation and stale translation references were corrected; final receipts retain the full history.
+- Deep review covers twelve product files with zero findings; validation covers four tasks; security closes eight unique authored threats. Bounded spacing and catalogue fixes are committed. Existing translation messages are preserved.
+- Verification is human_needed: 8/9 truths verified, all nine decisions honored, no implementation blockers and a current covered-input fingerprint. Two persisted UAT checks cover desktop/narrow presentation (including question-only) and recipe/comparison clarity.
+- UI audit inspected six captures; its pre-fix score is 17/24 with zero blockers. Newly exposed note spacing is fixed; five nonblocking recommendations remain documented. Codebase drift is advisory; refresh follows a future ship.
+- Phase remains pending human UAT. No phase completion, ship, push, merge, issue closure or next-phase execution. Existing user dirt is preserved.
+
+### Phase 06.57 plan 02 — 2026-12-02
+
+- Nested answered detail now offers the checked Open flat detail section below its properties, separate from Edit/Help. The same-record link uses the actual registered target and empty ancestors; denied targets and Help/Review/update/flat detail omit the section.
+- The guide teaches explicit root, real view, route family and source authorization before comparison steps. Current and historical owner-section narratives, source panels, experimental opt-in and compatibility remain covered.
+- Fresh final checks: 585 public-contract tests, 199 demo/catalogue tests including plan 01's tracer, 63 docs/identity tests; clean Django system checks. Four local Chromium captures show authorized nested/flat routes at desktop and narrow widths, one current question and no page-width overflow.
+- Task commits 956d4e31, 3914648c, 8b4e9cab; immediate SUMMARY commit 6a1365f6. RED was machine-validated before GREEN; normal hooks passed.
+- ROADMAP accepted 2/2 In Progress, complete=false. Last-plan state transition recorded verification readiness. The unscoped update-progress query declined; the canonical locked writer reconciled body position/progress while preserving 64 phases / 62 complete / 350 plans / 350 executed and the original state.json bytes.
+- Maintainer recipe and desktop/narrow visual acceptance remain pending consolidated UAT; question-only presentation has client/DOM coverage, without a claimed browser or human sign-off. WINDOWS append still fails on its pre-existing header/separator mismatch. No phase completion, ship, push, merge or Phase 7 execution occurred.
+
+### Phase 06.57 plan 01 — 2026-12-02
+
+- Independent flat question detail now supplies the authorized explicit root to the existing questionnaire declaration; one saved result feeds heading, tree and passive export. Both owner/page source grants precede provider work; question-only readers see only question detail.
+- Real sibling GETs preserve nested/flat routes and one current question, owner isolation, nested unanswered update, destination filtering and source-panel contents. Complete demo/catalogue: 194 passed; system checks clean; normal hooks passed.
+- Task commits ab4f8821, f1221571, b44ff0ba; immediate SUMMARY commit 420d7004. Tracer RED was machine-validated and its post-commit repeat passed before test-only expansion.
+- ROADMAP accepted 1/2 In Progress, complete=false. State advanced once to plan 2; historical totals remain 64 phases / 62 complete / 350 plans / 349 complete. The unscoped update-progress query declined; body progress was reconciled through the canonical locked writer. Original state.json user bytes are preserved.
+- D-07 desktop/narrow visual acceptance remains pending phase UAT. WINDOWS append failed on its pre-existing header/separator mismatch; no unrelated ledger repair was made. Plan 02, phase completion, ship, push and merge remain unexecuted.
 
 ### Phase 06.56 UAT acceptance and completion — 2026-12-01
 
@@ -2157,7 +2189,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 337
+- Total plans completed: 339
 
 - Total plans completed: 186
 - Average duration: -
@@ -2225,6 +2257,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.54 | 3 | - | - |
 | 06.55 | 16 | - | - |
 | 06.56 | 8 | - | - |
+| 06.57 | 2 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -2484,6 +2517,8 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.56 P06 | 12min | 3 tasks | 12 files |
 | Phase 06.56 P07 | 22min | 2 tasks | 10 files |
 | Phase 06.56 P08 | 6min | 2 tasks | 9 files |
+| Phase 06.57 P01 | 9min | 2 tasks | 5 files |
+| Phase 06.57 P02 | 9min | 2 tasks | 7 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2985,6 +3020,10 @@ Recent decisions affecting current work:
 - [Phase 06.56]: Keep automated acceptance separate from maintainer visual and screen-reader judgment.
 - [Phase 06.56]: Preserve nested h3 semantics while consuming the existing size-5 registry slot; direct sections use cv_heading size-4.
 - [Phase 06.56]: Certify the default theme with computed descending sizes while retaining supported theme overrides and suppression.
+- [Phase 06.57]: Preserve ordinary question admission and gate the explicit owner-wide tree on both source model grants.
+- [Phase 06.57]: Reuse the saved filtered root label and URL for the flat owner heading while retaining the existing identity styling class.
+- [Phase 06.57]: Keep the detail-only explanatory comparison in the card body, checked against the registered flat target with empty ancestors.
+- [Phase 06.57]: Keep root scope, real current-view identity and caller-owned source grants distinct in the published recipe; reuse the saved filtered result.
 
 ### Pending Todos
 
@@ -3090,6 +3129,7 @@ None yet.
 - Phase 06.54 inserted after Phase 06.53: Make generated breadcrumb links respect target access - stage 4 (#419); settled issue handover, denied title-only items and guard ancestor reuse. Start implementation on main after stages 1–3 and #418 land; complete before Phase 7. (URGENT)
 - Phase 06.55 inserted after Phase 06.54: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423); NAV-D01–NAV-D24 and all 12 acceptance criteria preserved. Follow shipped stages 1–4; deliver shared resolver then declarations/providers/renderers together, with example main-menu adoption and explicit experimental classification before Phase 7. (URGENT)
 - Phase 06.56 inserted after Phase 06.55: Give experimental features their own Django app and clarify questionnaire navigation (#425); settled D-01–D-07 handover and all six acceptance criteria preserved. Before Phase 7; separate SonarQube cleanup #426 remains required before Phase 7. (URGENT)
+- Phase 06.57 inserted after Phase 06.56: Document and demonstrate an explicit navigation root on a flat question detail page (#428); preserve Tabler findings 47–48, existing demo access boundaries and request-level regression acceptance. Before Phase 7; separate SonarQube cleanup #426 remains required. (URGENT)
 
 ## Deferred Items
 
@@ -3099,6 +3139,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-01T20:11:32Z
-Stopped at: Phase 06.56 PR #427 open, maps refreshed; Phase 7 awaits #426 prerequisite
+Last session: 2026-12-02T09:27:35.163Z
+Stopped at: Phase 06.57 complete; shipping next, #426 required before Phase 7
 Resume file: None

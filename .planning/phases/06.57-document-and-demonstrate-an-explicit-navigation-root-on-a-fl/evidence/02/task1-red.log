@@ -1,0 +1,144 @@
+bringing up nodes...
+bringing up nodes...
+
+..FFF.                                                                   [100%]
+=================================== FAILURES ===================================
+________________ test_flat_comparison_checks_actual_destination ________________
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x7d05a688e8d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05a688dd00>
+
+    def test_flat_comparison_checks_actual_destination(client, monkeypatch):
+        views = page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        _, _, kwargs = page_target(views, data, "question")
+        kwargs["pk"] = data.questions[1].pk
+        monkeypatch.setattr(views.FlatQuestionAnswerDetailView, "cv_action_enabled", classmethod(lambda cls, user, obj: False))
+        checker = Mock(wraps=views.check_link_access)
+        monkeypatch.setattr(views, "check_link_access", checker)
+        response = client.get(reverse("question_answer-detail", kwargs=kwargs))
+        assert response.status_code == 200
+>       checker.assert_called_once_with(
+            views.cv_flat_question_answer.get_view_class("detail"),
+            user=response.context["view"].request.user,
+            obj=data.questions[1],
+            known_ancestors=(),
+        )
+E       AssertionError: Expected 'mock' to be called once. Called 0 times.
+
+navigation_demo/tests.py:1194: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+_ NavigationCatalogueTest.test_navigation_catalogue_enrolls_exact_documentation_and_landing _
+[gw1] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+self = <project.tests.NavigationCatalogueTest testMethod=test_navigation_catalogue_enrolls_exact_documentation_and_landing>
+
+    def test_navigation_catalogue_enrolls_exact_documentation_and_landing(self):
+        from project.features import DocRef
+    
+        entries = [feature for feature in FEATURES if feature.app == "navigation_demo"]
+        self.assertEqual(len(entries), 1, "The single feature catalogue must enroll navigation_demo")
+        feature = entries[0]
+        self.assertEqual(feature.url_name, "questionnaire_answer-list")
+        self.assertEqual(feature.group, "experimental")
+        self.assertIn("Experimental", feature.title)
+        self.assertEqual(
+            feature.docs,
+            (
+                DocRef(
+                    page="experimental/navigation.md",
+                    label="Experimental navigation: questionnaire answer example",
+                    anchor="questionnaire-answer-example",
+                ),
+            ),
+        )
+        for text in ("minor releases", "patch releases", "navigation.py"):
+            self.assertIn(text, feature.about + feature.look_at)
+        for text in ("answered question", "Open flat detail", "primary key", "nested"):
+>           self.assertIn(text, feature.about + feature.look_at)
+E           AssertionError: 'Open flat detail' not found in 'Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility. A prepared QuestionnaireAnswer owns pages and question answers. Its complete tree stays with you on Detail, Preview, Workflow and History owner sections; Preview reads saved answers grouped by page. Edit targets the current object, while page and question Help opens contextual shared guidance. Unanswered questions link to update and completed questions to detail. Alice can edit answers, while Bob has read access. The global Main navigation uses the same resolver with catalogue-owned targets. Link visibility does not guarantee destination request access. Tree disclosure needs no network request; the existing top menu and shell still depend on Bootstrap.navigation.py for the batched application-owned provider, explicit objects and ancestors, and metadata; forms.py and views.py for real destinations; templates/navigation_demo/crud_base.html and static/navigation_demo/export.js reuse one result for HTML and passive JSON export.'
+
+project/tests.py:714: AssertionError
+_____________________ test_flat_comparison_catalogue_flow ______________________
+[gw0] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+
+client = <django.test.client.Client object at 0x7a5f1c93ad20>
+
+    def test_flat_comparison_catalogue_flow(client):
+        from project.features import FEATURES
+    
+        page_views()
+        models, _ = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models))
+        feature = next(feature for feature in FEATURES if feature.app == "navigation_demo")
+        landing = client.get(reverse(feature.url_name))
+        assert landing.status_code == 200
+        owner_url = reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk})
+        assert html.fromstring(landing.content).xpath("//a[@href=$url]", url=owner_url)
+        owner = client.get(owner_url)
+        assert owner.status_code == 200
+        nested_url = reverse(
+            "question_answer-detail",
+            kwargs={
+                "questionnaire_answer_pk": data.root.pk,
+                "page_answer_pk": data.questions[1].page_answer_id,
+                "pk": data.questions[1].pk,
+            },
+        )
+        assert tree_element(owner).xpath(".//a[@href=$url]", url=nested_url)
+        nested = client.get(nested_url)
+        assert nested.status_code == 200
+        document = html.fromstring(nested.content)
+        sections = document.xpath('//section[@class="navigation-demo-comparison"]')
+>       assert len(sections) == 1, "Nested detail must expose an explanatory flat comparison section"
+E       AssertionError: Nested detail must expose an explanatory flat comparison section
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+navigation_demo/tests.py:1159: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {}, "name": "main", "operation": "build", "queries": 0}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 4}, "name": "questionnaire", "operation": "build", "queries": 4}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+{"databases": {}, "name": "main", "operation": "build", "queries": 0}
+{"databases": {}, "name": "main", "operation": "render", "queries": 0}
+{"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+{"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+{"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+------------------------------ Captured log call -------------------------------
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 46}, "name": "main", "operation": "build", "queries": 46}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "build", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 4}, "name": "questionnaire", "operation": "build", "queries": 4}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "build", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "main", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {"default": 2}, "name": "questionnaire", "operation": "build", "queries": 2}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "render", "queries": 0}
+INFO     crud_views.experimental.navigation:_diagnostics.py:48 {"databases": {}, "name": "questionnaire", "operation": "export", "queries": 0}
+=========================== short test summary info ============================
+FAILED navigation_demo/tests.py::test_flat_comparison_checks_actual_destination
+FAILED project/tests.py::NavigationCatalogueTest::test_navigation_catalogue_enrolls_exact_documentation_and_landing
+FAILED navigation_demo/tests.py::test_flat_comparison_catalogue_flow - Assert...
+3 failed, 3 passed in 2.38s

@@ -83,6 +83,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.54: Make generated breadcrumb links respect target access - stage 4 (#419) (INSERTED)** - complete: 3/3 plans, 20/20 verified; clean review after CR-01 correction. (completed 2026-11-29)
 - [x] **Phase 06.55: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) (INSERTED)** (completed 2026-12-01)
 - [x] **Phase 06.56: Give experimental features their own Django app and clarify questionnaire navigation (#425) (INSERTED)** (completed 2026-12-01)
+- [x] **Phase 06.57: Document and demonstrate an explicit navigation root on a flat question detail page (#428) (INSERTED)** (completed 2026-12-02)
 - [ ] **Phase 7: Theme-surface stability policy** - plan 4: `stability.md` freezes the theme surface; a guard test checks it in both directions
 
 ## Backlog decisions
@@ -2691,6 +2692,29 @@ Plans:
 **Wave 7** *(UAT gap closure complete; visual recheck passed)*
 - [x] 06.56-08-PLAN.md — Restore theme-configurable section/page heading sizes and prove the visual hierarchy
 
+### Phase 06.57: Document and demonstrate an explicit navigation root on a flat question detail page (#428) (INSERTED)
+
+**Goal:** Document and demonstrate the existing explicit-root/current-view navigation recipe so nested and flat question detail pages show the same questionnaire, highlight the current question and preserve their route family for sibling links.
+**Source:** [Issue #428](https://github.com/jacob-consulting/django-crud-views/issues/428), combining Tabler findings 47–48. The complete handover, code examples and acceptance criteria are preserved in `06.57-ISSUE-428.md`.
+**Requirements**: None assigned; use the issue acceptance criteria.
+**Depends on:** Phase 06.56
+**Ordering:** Complete before Phase 7; consolidated SonarQube cleanup #426 remains a separate prerequisite for Phase 7.
+**Scope:** Extend the existing Bootstrap navigation demo with one permission-required `flat_question_answer` detail route over the existing model, an access-checked Open flat detail link, a shared route-aware provider and one explicitly resolved tree per authorized flat page. Require questionnaire/page view permissions before exposing owner-wide data; question-only readers receive question detail alone. Preserve nested attachments, owner NavBar, identity/ancestry checks and unanswered-question update links. Document caller responsibility for source data and the direct declaration recipe. No package API changes, new app/models/migrations or duplicate package-suite regression.
+**Success Criteria**:
+1. Experimental navigation docs explain explicit root plus real current view, route/ancestor selection, source-data authorization and how to try the example.
+2. The existing catalogue leads to an answered nested question and Open flat detail; both routes render the correct questionnaire tree, with the owner bar retained on nested pages.
+3. Demo client GET regressions verify both routes, exactly one current question, sibling hrefs and followed sibling pages, questionnaire isolation and preserved nested unanswered-question update links.
+4. A question-only reader sees question detail without owner link, tree, counts or exported data; an unauthorized direct request receives ordinary permission denial, and rendered trees retain node-level destination checks.
+5. Demo regressions (`pytest navigation_demo/tests.py -n 4` from `examples/bootstrap5`), affected catalogue/docs checks and `python manage.py check` pass; existing nested behavior and experimental public contracts remain passing.
+**Plans:** 2/2 plans complete
+
+Plans:
+**Wave 1**
+- [x] 06.57-01-PLAN.md — Guarded flat detail, route continuity and request regressions
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 06.57-02-PLAN.md — Checked comparison entry, catalogue guidance and recipe documentation
+
 ### Phase 7: Theme-surface stability policy
 
 **Goal**: Theme authors can see exactly which names they may rely on at 1.0.0, and a test stops any public theme name
@@ -2847,4 +2871,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 3/3 | Complete | 2026-11-29 |
 | 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 16/16 | In Progress | - |
 | 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 8/8 | Complete | 2026-12-01 |
+| 06.57. Explicit navigation root on a flat question detail page (#428) | 2/2 | Complete | 2026-12-02 |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

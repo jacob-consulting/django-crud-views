@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 12
+current_plan: 13
 status: executing
-stopped_at: Completed 06.59-11-PLAN.md
-last_updated: "2026-12-02T20:32:22.669Z"
+stopped_at: Completed 06.59-12-PLAN.md
+last_updated: "2026-12-02T20:47:36.085Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: ff0903938bbffeb2a61544d8bdbd6642ea1cb9ea
+state_head: 6d8f4d3984224f83aebda6a84cff218ce24a77e4
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 363
+  completed_plans: 364
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 12
+Current Plan: 13
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 363/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 364/388 plans executed
+
+### Phase 06.59 plan 12 — 2026-12-02
+
+- All twenty-one seed/source-panel/CSS/navigation/logging/i18n keys have current individual fixed-local evidence. Deterministic data and grants, conflict rollback/order, app-relative path validation and escaping, cascade/media behavior, route/permission boundaries, localized literal text and runtime costs remain preserved; remote treatment is pending.
+- Final focused checks pass 40 + 105 + 261 tests and 95 + 118 subtests; real browser all 33 and runner 9 pass. Both validators, complete-module assertion AST parity, CSS declaration/media parity, scoped Ruff/format/whitespace and normal hooks pass. Own earlier evidence refreshed with provenance; no sibling record changed.
+- Parent-authorized bounded prerequisite repairs 26 shifted catalogue source references while preserving msgids/msgstr/context/order and compiled .mo bytes; unchanged failed assertion turns green. Task commits 96e1723d, 9bca00c5, a514d39f and evidence refresh d871f556; immediate SUMMARY 6d8f4d39 precedes tracking. ROADMAP accepted 12/36; STATE advanced once to plan 13 and 364/388.
+- Shared AC-02/03/04 remain blocked by siblings; original user-owned state.json bytes preserved. Known stale table/body counts aligned through bounded correction and canonical locked writer. Older formset catalogue refs and existing Campaign ordering warnings remain deferred. Existing optional Tabler external-demo fallback is ledger52 waived; no new goal-blocking stub. No remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 11 — 2026-12-02
 
@@ -2623,6 +2630,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P09 | 6min | 2 tasks | 6 files |
 | Phase 06.59 P10 | 6min | 2 tasks | 7 files |
 | Phase 06.59 P11 | 4min | 2 tasks | 7 files |
+| Phase 06.59 P12 | 11min | 3 tasks | 11 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3143,6 +3151,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Plan09 preserves five independently meaningful CSS defaults with per-key reasons; only coherent location, format, diagnostic and migration concepts share constants. Literal gettext extraction and complete-slot replacement remain intact.
 - [Phase 06.59]: Keep navbar authorization before presentation and context/form defaults lazy; separate only cohesive local stages while preserving exact leaf output, static-inspection skip boundaries and literal gettext calls.
 - [Phase 06.59]: Keep nullable price_tier clearing to None; share only complete source selections, identical paragraphs, the Supplier icon and documentation page identities inside their owning example modules, preserving literal lazy gettext and independent recipes.
+- [Phase 06.59]: Extract only cohesive note-grant and source-selection stages; preserve strict localization source-line assertions and repair shifted catalogue metadata in a separately authorized bounded prerequisite.
 
 ### Pending Todos
 
@@ -3260,6 +3269,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T20:32:02.740Z
-Stopped at: Completed 06.59-11-PLAN.md
+Last session: 2026-12-02T20:47:15.982Z
+Stopped at: Completed 06.59-12-PLAN.md
 Resume file: None

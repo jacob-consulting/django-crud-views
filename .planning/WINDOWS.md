@@ -1,10 +1,10 @@
 ---
 schema_version: 1
 open_count: 0
-waived_count: 9
+waived_count: 10
 fixed_count: 42
-total_count: 51
-last_updated: 2026-12-02T19:07:12.775Z
+total_count: 52
+last_updated: 2026-12-02T20:46:43.404Z
 ---
 
 # Broken Windows Ledger
@@ -66,6 +66,7 @@ last_updated: 2026-12-02T19:07:12.775Z
 | 49 | 06.58 | deviation | tests/test1/test_button_classes_templates.py |  | Wave 1 full regression exposed three stale experimental toggle expectations across two test files; synchronized exact p-2 default and all 127 tests in both files passed (f5ec9a80). | fixed |  | 2026-12-02T12:37:00.818Z | 2026-12-02T12:37:00.974Z |
 | 50 | 06.58 | deviation | tests/browser/experimental-navigation.cjs |  | Focused/full reports shared screenshot paths and could invalidate one another; separated screenshots by selection, reran N/S/B, and cross-validated both saved reports (fefc52a6). | fixed |  | 2026-12-02T12:37:01.126Z | 2026-12-02T12:37:01.282Z |
 | 51 | 06.59 | deviation | .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json |  | Plan 04 task 2 nested conftest startup ordering: exact explicit-module invocation fails before Django initialization; equivalent directory collection selects and passes all 187 required cases. | fixed |  | 2026-12-02T19:07:07.446Z | 2026-12-02T19:07:12.775Z |
+| 52 | 06.59 | stub | examples/bootstrap5/locale/de/LC_MESSAGES/django.po | 1507 | Pre-existing catalogue msgid The Tabler theme demo is coming soon. was preserved unchanged by metadata-only source-reference repair; no plan-12 implementation placeholder. | waived | Existing intentional fallback for unset independent TABLER_DEMO_URL in untouched theming view/template; external-demo setup is outside plan12 and no new implementation placeholder or broken local behavior was introduced. | 2026-12-02T20:45:29.751Z | 2026-12-02T20:46:43.404Z |
 
 ````json
 [
@@ -691,6 +692,19 @@ last_updated: 2026-12-02T19:07:12.775Z
     "reason": "",
     "recorded_at": "2026-12-02T19:07:07.446Z",
     "resolved_at": "2026-12-02T19:07:12.775Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 52,
+    "kind": "stub",
+    "phase": "06.59",
+    "file": "examples/bootstrap5/locale/de/LC_MESSAGES/django.po",
+    "line": 1507,
+    "description": "Pre-existing catalogue msgid The Tabler theme demo is coming soon. was preserved unchanged by metadata-only source-reference repair; no plan-12 implementation placeholder.",
+    "status": "waived",
+    "reason": "Existing intentional fallback for unset independent TABLER_DEMO_URL in untouched theming view/template; external-demo setup is outside plan12 and no new implementation placeholder or broken local behavior was introduced.",
+    "recorded_at": "2026-12-02T20:45:29.751Z",
+    "resolved_at": "2026-12-02T20:46:43.404Z",
     "milestone": "v1.0"
   }
 ]

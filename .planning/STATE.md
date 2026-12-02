@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 3
+current_plan: 4
 status: executing
-stopped_at: Completed 06.59-02-PLAN.md
-last_updated: "2026-12-02T18:45:09.120Z"
+stopped_at: Completed 06.59-03-PLAN.md
+last_updated: "2026-12-02T18:55:18.129Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 39afb88453d0d3714909ed880872915f1f9a965e
+state_head: fac457cf179412393944d31701cc0a2caf618ef4
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 354
+  completed_plans: 355
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 3
+Current Plan: 4
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 354/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 355/388 plans executed
+
+### Phase 06.59 plan 03 — 2026-12-02
+
+- All 21 assigned browser-runtime keys have current local evidence: fifteen equivalent cleanups and six individually justified contract exceptions. Snapshot subscriptions, controller identity, exact modal Error classes, lazy providers, native conditional/reset/focus ordering and prefixed tab ownership are preserved. Remote status remains pending.
+- Final exact checks pass: 188 adapter/runtime, 126 formset/modal and 141 toggle/tab tests, all three per-key validators and seven node syntax checks. Runtime-covered task 1/2 receipts were refreshed after later edits with prior provenance retained. No assertion, scenario, golden or compatibility floor was weakened.
+- Task commits e5d42b10, 1a724e65 and 0e86dca2; immediate SUMMARY commit fac457cf precedes shared tracking. ROADMAP accepted 3/36 In Progress; STATE advanced once to plan 4. Shared AC-02/03/04 remain blocked by sibling plans. Original user-owned state.json bytes are preserved.
+- The known stale ROADMAP table and STATE body count were aligned through the canonical locked writer and accepted count, without repeating the unscoped update-progress query. Existing Vite/jsdom advisories remain bounded; sibling evidence refresh is deferred to final serialized reconciliation. No remote writes, shipping or Phase 7 work occurred.
 
 ### Phase 06.59 plan 02 — 2026-12-02
 
@@ -2551,6 +2558,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.57 P02 | 9min | 2 tasks | 7 files |
 | Phase 06.59 P01 | 16min | 2 tasks | 7 files |
 | Phase 06.59 P02 | 7min | 2 tasks | 5 files |
+| Phase 06.59 P03 | 5min | 3 tasks | 12 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3060,6 +3068,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Existing refresh output is validated without replacement; new live captures require a distinct path, and superseded verification retains provenance.
 - [Phase 06.59]: Preserve NavNode keyword declarations, ORM/Resource identity domains and metadata-only check traversal with individual per-key technical exceptions.
 - [Phase 06.59]: Expand resolver label/icon branches in place; preserve traversal permission/provider order and fixed dataset namespace nullish fallback.
+- [Phase 06.59]: Preserve snapshot subscription dispatch, cached formset constructor identity, exact modal Error classes and bounded stateful toggle callbacks; use fixed-field dataset and equivalent guarded statements without changing native state, ordering or browser floor.
 
 ### Pending Todos
 
@@ -3177,6 +3186,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T18:43:35.151Z
-Stopped at: Completed 06.59-02-PLAN.md
+Last session: 2026-12-02T18:54:44.921Z
+Stopped at: Completed 06.59-03-PLAN.md
 Resume file: None

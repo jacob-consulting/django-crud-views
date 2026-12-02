@@ -874,7 +874,8 @@ def test_cv_get_context_respects_cv_create_has_access_override(
         access.return_value = allowed
         assert view.cv_get_context(key="create", obj=None, user=fresh)["cv_access"] is allowed
         access.assert_called_once_with(fresh, view, parent)
-        assert access.call_args.args[1] is view and access.call_args.args[2] is parent
+        assert access.call_args.args[1] is view
+        assert access.call_args.args[2] is parent
 
 
 # ── ParentContextButton targeting an object-gated parent view ─────────────────
@@ -1138,7 +1139,8 @@ def test_guardian_manage_shared_cards_avoid_legacy_queries(client_guardian_devel
     assert len(doc.xpath("//*[@id='cv-manage-permissions']")) == 1, "Guardian uses the shared Permissions card"
     assert len(doc.xpath("//*[@id='cv-manage-guardian']")) == 1
     card = doc.get_element_by_id("cv-manage-guardian")
-    assert "card" in card.get("class").split() and not card.xpath("ancestor-or-self::*[@role='alert']")
+    assert "card" in card.get("class").split()
+    assert not card.xpath("ancestor-or-self::*[@role='alert']")
     assert "GuardianViewSet.get_objects_for_user()" in card.text_content()
     assert "global model permissions are not accepted" in card.text_content()
     assert "active superuser" in card.text_content()
@@ -1149,7 +1151,8 @@ def test_guardian_manage_shared_cards_avoid_legacy_queries(client_guardian_devel
     for key, policy in (("create", "not applicable"), ("detail", "strict")):
         badge = doc.get_element_by_id("cv-view-" + key).xpath("./summary/*[@data-cv-guardian-policy]")[0]
         assert badge.text_content().strip() == policy
-        assert badge.get("title") and "data-cv-tooltip" in badge.attrib
+        assert badge.get("title")
+        assert "data-cv-tooltip" in badge.attrib
     cls = cv_guardian_author.get_view_class("manage")
 
     def forbidden(self):

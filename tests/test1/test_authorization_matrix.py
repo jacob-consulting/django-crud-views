@@ -621,7 +621,8 @@ def test_inactive_actor_matrix(mx, client, monkeypatch, world, family, actor, op
     _assert_no_editor_data(mx, response)
     assert mx.hooks["delete_get_object"] == 0
     content = response.content.decode()
-    assert "Pan Books" not in content and "Gollancz" not in content
+    assert "Pan Books" not in content
+    assert "Gollancz" not in content
     if family != "core":
         assert list(vs.get_objects_for_user(user, "view")) == []
 
@@ -1124,7 +1125,8 @@ def test_interleaved_actors_and_policies_on_one_viewset(mx, monkeypatch, world):
         glob_user.save()
         response = c_glob.get(_u(mx.g.vs, "detail", world.a.pk))
         assert response.status_code == 403
-        assert response.wsgi_request.user.pk == glob_user.pk and response.wsgi_request.user.is_active is False
+        assert response.wsgi_request.user.pk == glob_user.pk
+        assert response.wsgi_request.user.is_active is False
         assert c_glob.get(list_url).status_code == 403
         assert c_obj.get(_u(mx.g.vs, "update", world.a.pk)).status_code == 200
     assert mx.hooks["update"] == 1

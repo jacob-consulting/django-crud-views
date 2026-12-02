@@ -103,7 +103,7 @@ def native(settings):
         "django.template.loaders.app_directories.Loader",
     ]
     settings.TEMPLATES = templates
-    yield
+    return None
 
 
 @pytest.mark.django_db
@@ -465,7 +465,8 @@ def test_list_override_enumerates_only_permitted_rows(native, tp, client, world)
     assert sorted(re.findall(r'data-mx-row="(\d+)"', content)) == sorted([str(world.a.pk), str(escaped.pk)])
     assert "Gollancz" not in content
     assert _context_pks(response, Publisher) == {world.a.pk, escaped.pk}  # the denied row never reaches context
-    assert "&lt;i&gt;Esc Pub&lt;/i&gt;" in content and "<i>Esc Pub</i>" not in content  # literal escaping kept
+    assert "&lt;i&gt;Esc Pub&lt;/i&gt;" in content
+    assert "<i>Esc Pub</i>" not in content  # literal escaping kept
     assert "MX-ACTION" in content  # row actions render through the overridden leaf
 
 
@@ -522,7 +523,8 @@ def test_card_override_consumes_resolved_rows_and_actions(native, tp, client, wo
     assert response.status_code == 200
     content = response.content.decode()
     assert re.findall(r'data-mx-card="(\d+)"', content) == [str(world.a.pk)]
-    assert "MX-CARD Pan Books" in content and "Gollancz" not in content
+    assert "MX-CARD Pan Books" in content
+    assert "Gollancz" not in content
     assert _context_pks(response, Publisher) == {world.a.pk}
     create_url = _create_url(tp, world)
     assert (f'href="{create_url}">Add book</a>' in content) is create_grant
@@ -752,7 +754,8 @@ def test_guardian_legacy_include_and_lazy_keys_are_preserved(
     assert "global model permissions are not accepted" in legacy.text_content()
     assert counts == dict.fromkeys(counts, 1)
     matrix = doc.get_element_by_id("cv-manage-permissions")
-    assert "legacy object readers" in matrix.text_content() and "1 object" in matrix.text_content()
+    assert "legacy object readers" in matrix.text_content()
+    assert "1 object" in matrix.text_content()
     assert len(doc.xpath("//*[@id='cv-manage-permissions']")) == 1
     assert not doc.xpath("//*[@id='cv-manage-guardian']")
 
@@ -846,7 +849,8 @@ def test_formset_override_serves_authorized_editor_and_fragments(native, tp, cli
     data = top.json()
     assert set(data) == {"html", "rows"}
     assert data["rows"] == [f"books-{world.a.pk}-0-1"]
-    assert "MX-FORMSET" in data["html"] and f'name="{data["rows"][0]}-title"' in data["html"]
+    assert "MX-FORMSET" in data["html"]
+    assert f'name="{data["rows"][0]}-title"' in data["html"]
 
     nested = client.get(
         update_url,
@@ -856,7 +860,8 @@ def test_formset_override_serves_authorized_editor_and_fragments(native, tp, cli
     data = nested.json()
     assert set(data) == {"html", "rows"}
     (row,) = data["rows"]
-    assert row.startswith("books-notes-") and f'name="{row}-note"' in data["html"]
+    assert row.startswith("books-notes-")
+    assert f'name="{row}-note"' in data["html"]
     assert "MX-FORMSET" in data["html"]
 
 
@@ -910,7 +915,8 @@ def test_partial_native_template_context_shape(
 
     def provider(self, boundaries, *, using):
         assert using == "default"
-        assert len(boundaries) == 1 and boundaries[0].kind == "model_delete"
+        assert len(boundaries) == 1
+        assert boundaries[0].kind == "model_delete"
         return [DeletePreviewContribution(boundaries[0], deleted=(provider_book,), protected=(provider_blocker,))]
 
     monkeypatch.setattr(Publisher, "delete", delete)
@@ -971,7 +977,8 @@ def test_partial_native_template_context_shape(
         assert context["has_protected_objects"] is True
         content = response.content.decode()
         assert "This preview is incomplete." in content
-        assert "MX-ALERT" in content and "<form" not in content
+        assert "MX-ALERT" in content
+        assert "<form" not in content
         assert ("Business veto" in content) is business
         if details:
             assert context["related_summary"] == {"book": 2}
@@ -1034,7 +1041,8 @@ def test_partial_delete_request_gates_precede_inspector(native, tp, client, worl
             assert response.status_code == 405
             assert "DELETE" not in response["Allow"]
             response = client.options(url)
-            assert response.status_code == 200 and "DELETE" not in response["Allow"]
+            assert response.status_code == 200
+            assert "DELETE" not in response["Allow"]
         else:
             status = 302 if actor == "anonymous" else 404 if actor == "wrong-parent" else 403
             for method in ("get", "post"):

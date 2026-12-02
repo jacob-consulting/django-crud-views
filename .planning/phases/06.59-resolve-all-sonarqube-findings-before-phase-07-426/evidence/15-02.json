@@ -1,0 +1,192 @@
+{
+  "captured_at": "2026-12-02T21:23:09.022883+00:00",
+  "findings": [
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Keep supported matrices, floors, skip conditions, installation order, env values, both recorder modes and noneditable installed-origin assertions.",
+      "canonical_key": "AaIo6XszsnnA0eTivz8_",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "noxfile.py",
+        "scripts/check_experimental_install.py"
+      ],
+      "implementation_revision": "89662312246aebe59cce1dbd57543bcc9f9c4c7d",
+      "key": "AaIo6XszsnnA0eTivz8_",
+      "owner_task": "06.59-15-02",
+      "rationale": "The three repeated project-extra specifiers all select the same core test dependencies for ordinary tests, manage Pydantic floor and crispy floor. CORE_TEST_EXTRAS names precisely that dependency set. Expanded constant AST parity proves every existing statement including decorators, versions, floor pins, skips, runner arguments, recorder modes and origin assertions unchanged. All 28 sessions remain listed. No install or full matrix is claimed by listing sessions.",
+      "remote_status": "pending",
+      "rule": "python:S1192",
+      "scope": "main",
+      "source": {
+        "path": "noxfile.py",
+        "range": {
+          "endLine": 29,
+          "endOffset": 80,
+          "startLine": 29,
+          "startOffset": 42
+        },
+        "sha256": "900f273863cd094d1b9743c175596d7429fe3c844dcd05aee2e2a03d6a2ac8e3"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIzhd1SLkqs3J1LAzYe",
+          "key": "AaIzNdJJ33m-YJFN6aqG",
+          "scope": "pr:427"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Same wheel membership assertion and message; same noneditable isolated imports, enabled/omitted integration checks, artifact validation, subprocess timeout/errors and cleanup.",
+      "canonical_key": "AaIzhd1SLkqs3J1LAzYe",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "scripts/check_experimental_install.py",
+        "scripts/check_experimental_install.py"
+      ],
+      "implementation_revision": "89662312246aebe59cce1dbd57543bcc9f9c4c7d",
+      "key": "AaIzhd1SLkqs3J1LAzYe",
+      "owner_task": "06.59-15-02",
+      "rationale": "Use native assertIn for the same str membership in the wheel namelist, preserving exact member, message and evaluation order. The real check builds wheel and sdist offline, checks both archive inventories, installs only that wheel into a temporary target, and runs two -I -S processes outside the checkout with editable loaders forbidden and each package/template/static origin constrained to that target. CORE_OMITTED_OK and EXPERIMENTAL_ENABLED_OK pass; temporary artifacts are removed.",
+      "remote_status": "pending",
+      "rule": "python:S5906",
+      "scope": "main",
+      "source": {
+        "path": "scripts/check_experimental_install.py",
+        "range": {
+          "endLine": 156,
+          "endOffset": 17,
+          "startLine": 154,
+          "startOffset": 16
+        },
+        "sha256": "f6f46a1feb345a72b8b0716a90f1c5af06797ee8a07929d9e7a09bc056ee3cc4"
+      }
+    }
+  ],
+  "owner_task": "06.59-15-02",
+  "parity_probe_source": "import ast\nimport copy\nimport datetime\nimport hashlib\nimport json\nimport pathlib\nimport subprocess\n\nphase = pathlib.Path('.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426')\nold = ast.parse(subprocess.check_output(['git', 'show', 'HEAD:noxfile.py'], text=True))\nnew = ast.parse(pathlib.Path('noxfile.py').read_text())\nconstant = next(n for n in new.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'CORE_TEST_EXTRAS' for t in n.targets))\nnew.body.remove(constant)\nclass Expand(ast.NodeTransformer):\n    def visit_Name(self, node):\n        return copy.deepcopy(constant.value) if node.id == 'CORE_TEST_EXTRAS' else node\nassert ast.dump(old) == ast.dump(Expand().visit(new))\noriginal = subprocess.check_output(['.venv/bin/nox', '--list-sessions'], text=True)\nrecord_path = phase / 'evidence/15-02.json'\nrecord = json.loads(record_path.read_text())\noutput = '1 whole-module AST parity check passed: expand CORE_TEST_EXTRAS and remove its declaration; every prior nox statement is identical. 28 session declarations preserved.\\n'\nprint(output, end='')\nrecord['verification'].append(dict(argv=['python3','/tmp/cv0659-15-parity.py'], count=1, cwd='.', exit_code=0, finished_at=datetime.datetime.now(datetime.UTC).isoformat(), implementation_revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(), input_hashes=record['verification'][0]['input_hashes'], versions=record['verification'][0]['versions'], log={'output':output,'sha256':hashlib.sha256(output.encode()).hexdigest()}))\nrecord['parity_probe_source'] = pathlib.Path(__file__).read_text()\nrecord_path.write_text(json.dumps(record,indent=2,sort_keys=True)+'\\n')\n",
+  "project": "jacob-consulting_django-crud-views",
+  "revision_note": "Verification HEAD plus current source/input hashes bind the bytes committed with this evidence; remote remains pending.",
+  "verification": [
+    {
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "scripts/check_experimental_install.py"
+      ],
+      "count": 1,
+      "cwd": ".",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T21:23:05.227095+00:00",
+      "implementation_revision": "89662312246aebe59cce1dbd57543bcc9f9c4c7d",
+      "input_hashes": {
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "53c5bf443ae466ab8b39ee01c4b3194790bee7ad71e2546432168acec65d2aa7",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "c5e468ac5e76d833d0f9e9103dc61fea582c62b562610b8ec305c0ba0ce0ccdf",
+        "noxfile.py": "900f273863cd094d1b9743c175596d7429fe3c844dcd05aee2e2a03d6a2ac8e3",
+        "pyproject.toml": "cc3210d2a123dc70449b77d03d363fda54720549be63e3921cf82131b49d164c",
+        "scripts/check_dist.py": "3896c4ca5883a3a4e7bfd31243d0bec9d487d47bcf1dd27756fa3c0696337bde",
+        "scripts/check_experimental_install.py": "f6f46a1feb345a72b8b0716a90f1c5af06797ee8a07929d9e7a09bc056ee3cc4",
+        "scripts/check_navigation_dist.py": "bab3f33630a74c9180801f2225b0d5e0c98130e9a0102cd1a7e762f9b1f31d6d"
+      },
+      "log": {
+        "output": "ok   django_crud_views-0.30.0.tar.gz\nok   django_crud_views-0.30.0-py3-none-any.whl\nok   django_crud_views-0.30.0.tar.gz: all 19 experimental navigation members\nok   django_crud_views-0.30.0-py3-none-any.whl: all 19 experimental navigation members\nCORE_OMITTED_OK\nEXPERIMENTAL_ENABLED_OK\ntest_installed_app (__main__.InstalledAppAcceptance.test_installed_app) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 3.166s\n\nOK\n",
+        "sha256": "39df2bcb85c466f2f310e60d8f2a347cf7f00a17e42b95a3acdd7c35a6c382f6"
+      },
+      "versions": {
+        "django": "6.0.10",
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    },
+    {
+      "argv": [
+        ".venv/bin/nox",
+        "--list-sessions"
+      ],
+      "count": 28,
+      "cwd": ".",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T21:23:05.346975+00:00",
+      "implementation_revision": "89662312246aebe59cce1dbd57543bcc9f9c4c7d",
+      "input_hashes": {
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "53c5bf443ae466ab8b39ee01c4b3194790bee7ad71e2546432168acec65d2aa7",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "c5e468ac5e76d833d0f9e9103dc61fea582c62b562610b8ec305c0ba0ce0ccdf",
+        "noxfile.py": "900f273863cd094d1b9743c175596d7429fe3c844dcd05aee2e2a03d6a2ac8e3",
+        "pyproject.toml": "cc3210d2a123dc70449b77d03d363fda54720549be63e3921cf82131b49d164c",
+        "scripts/check_dist.py": "3896c4ca5883a3a4e7bfd31243d0bec9d487d47bcf1dd27756fa3c0696337bde",
+        "scripts/check_experimental_install.py": "f6f46a1feb345a72b8b0716a90f1c5af06797ee8a07929d9e7a09bc056ee3cc4",
+        "scripts/check_navigation_dist.py": "bab3f33630a74c9180801f2225b0d5e0c98130e9a0102cd1a7e762f9b1f31d6d"
+      },
+      "log": {
+        "output": "Sessions defined in /home/alex/projects/alex/django-crud-views/noxfile.py:\n\n* tests-3.12(django='4.2')\n* tests-3.12(django='5.2')\n* tests-3.12(django='6.0')\n* tests-3.13(django='4.2')\n* tests-3.13(django='5.2')\n* tests-3.13(django='6.0')\n* tests-3.14(django='4.2')\n* tests-3.14(django='5.2')\n* tests-3.14(django='6.0')\n* tests-3.15(django='4.2')\n* tests-3.15(django='5.2')\n* tests-3.15(django='6.0')\n- manage_report_floor -> Prove report behavior at Pydantic 2.2.1; independently check the exported corpus afterwards.\n* crispy_floor-3.12(django='4.2') -> The form-button leaf feature suite at the declared crispy floors, on the oldest and newest Django series.\n* crispy_floor-3.12(django='6.0') -> The form-button leaf feature suite at the declared crispy floors, on the oldest and newest Django series.\n* examples-3.12(django='4.2')\n* examples-3.12(django='5.2')\n* examples-3.12(django='6.0')\n* examples-3.13(django='4.2')\n* examples-3.13(django='5.2')\n* examples-3.13(django='6.0')\n* examples-3.14(django='4.2')\n* examples-3.14(django='5.2')\n* examples-3.14(django='6.0')\n* examples-3.15(django='4.2')\n* examples-3.15(django='5.2')\n* examples-3.15(django='6.0')\n* package -> Build the wheel and sdist and check that nothing outside the allowlist ships (scripts/check_dist.py).\n\nsessions marked with * are selected, sessions marked with - are skipped.\n",
+        "sha256": "bf4e62b1c2c5d6fa804cfac9fca80ee1642f61973eb56f1100b49f6d0ff6896a"
+      },
+      "versions": {
+        "django": "6.0.10",
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    },
+    {
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py",
+        "-q"
+      ],
+      "count": 82,
+      "cwd": ".",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T21:23:09.021688+00:00",
+      "implementation_revision": "89662312246aebe59cce1dbd57543bcc9f9c4c7d",
+      "input_hashes": {
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "53c5bf443ae466ab8b39ee01c4b3194790bee7ad71e2546432168acec65d2aa7",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "c5e468ac5e76d833d0f9e9103dc61fea582c62b562610b8ec305c0ba0ce0ccdf",
+        "noxfile.py": "900f273863cd094d1b9743c175596d7429fe3c844dcd05aee2e2a03d6a2ac8e3",
+        "pyproject.toml": "cc3210d2a123dc70449b77d03d363fda54720549be63e3921cf82131b49d164c",
+        "scripts/check_dist.py": "3896c4ca5883a3a4e7bfd31243d0bec9d487d47bcf1dd27756fa3c0696337bde",
+        "scripts/check_experimental_install.py": "f6f46a1feb345a72b8b0716a90f1c5af06797ee8a07929d9e7a09bc056ee3cc4",
+        "scripts/check_navigation_dist.py": "bab3f33630a74c9180801f2225b0d5e0c98130e9a0102cd1a7e762f9b1f31d6d"
+      },
+      "log": {
+        "output": "........................................................................ [ 87%]\n..........                                                               [100%]\n82 passed in 3.36s\n",
+        "sha256": "e98269f2972808f764849d55e42ef914f5b7680217128096ddccc1320798dab9"
+      },
+      "versions": {
+        "django": "6.0.10",
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "/tmp/cv0659-15-parity.py"
+      ],
+      "count": 1,
+      "cwd": ".",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T21:23:09.253795+00:00",
+      "implementation_revision": "89662312246aebe59cce1dbd57543bcc9f9c4c7d",
+      "input_hashes": {
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "53c5bf443ae466ab8b39ee01c4b3194790bee7ad71e2546432168acec65d2aa7",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "c5e468ac5e76d833d0f9e9103dc61fea582c62b562610b8ec305c0ba0ce0ccdf",
+        "noxfile.py": "900f273863cd094d1b9743c175596d7429fe3c844dcd05aee2e2a03d6a2ac8e3",
+        "pyproject.toml": "cc3210d2a123dc70449b77d03d363fda54720549be63e3921cf82131b49d164c",
+        "scripts/check_dist.py": "3896c4ca5883a3a4e7bfd31243d0bec9d487d47bcf1dd27756fa3c0696337bde",
+        "scripts/check_experimental_install.py": "f6f46a1feb345a72b8b0716a90f1c5af06797ee8a07929d9e7a09bc056ee3cc4",
+        "scripts/check_navigation_dist.py": "bab3f33630a74c9180801f2225b0d5e0c98130e9a0102cd1a7e762f9b1f31d6d"
+      },
+      "log": {
+        "output": "1 whole-module AST parity check passed: expand CORE_TEST_EXTRAS and remove its declaration; every prior nox statement is identical. 28 session declarations preserved.\n",
+        "sha256": "42636119f02fc2aa00cca98a479e508e0212a6ab5fb76d36e90278498a3dffc3"
+      },
+      "versions": {
+        "django": "6.0.10",
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    }
+  ]
+}

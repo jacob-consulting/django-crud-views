@@ -1,6 +1,7 @@
 import nox
 
 DJANGO_VERSIONS = ["4.2", "5.2", "6.0"]
+CORE_TEST_EXTRAS = ".[polymorphic,workflow,ordered,test]"
 
 # Both complete suites must exercise the freshly installed distribution. Cached
 # local checks use checkout PYTHONPATH explicitly; CI must catch packaging defects.
@@ -26,7 +27,7 @@ def tests(session, django):
 
     session.install(f"django~={django}.0")
     # CI has no libxml2/libxslt headers when a new lxml release lacks a wheel.
-    session.install("--only-binary=lxml", ".[polymorphic,workflow,ordered,test]")
+    session.install("--only-binary=lxml", CORE_TEST_EXTRAS)
 
     import_env = {"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": "0"}
     session.run("python", "-c", _INSTALLED_PROJECT_ORIGIN, env=import_env)
@@ -94,7 +95,7 @@ def manage_report_floor(session):
     directory = os.environ.get("CV_MANAGE_SCHEMA_EXPORT_DIR")
     if not directory:
         session.error("Create a fresh directory and set CV_MANAGE_SCHEMA_EXPORT_DIR before running this session")
-    session.install("django~=5.2.0", ".[polymorphic,workflow,ordered,test]", "pydantic==2.2.1")
+    session.install("django~=5.2.0", CORE_TEST_EXTRAS, "pydantic==2.2.1")
     import_env = {"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": "0"}
     session.run("python", "-c", _MANAGE_FLOOR_VERSIONS + _INSTALLED_PROJECT_ORIGIN, env=import_env)
     session.run(
@@ -201,7 +202,7 @@ def crispy_floor(session, django):
     import json
 
     pins = [f"{name}=={version}" for name, version in CRISPY_FLOOR.items()]
-    session.install(f"django~={django}.0", ".[polymorphic,workflow,ordered,test]", *pins)
+    session.install(f"django~={django}.0", CORE_TEST_EXTRAS, *pins)
     session.run("python", "-I", "-c", _FLOOR_VERSIONS, json.dumps(CRISPY_FLOOR), django)
     session.run("python", "-I", "-c", _FORMAT_HTML_AUDIT)
     session.run("pytest", *CRISPY_FLOOR_TESTS, *CRISPY_FLOOR_DESELECT, "-n", "auto", *session.posargs)

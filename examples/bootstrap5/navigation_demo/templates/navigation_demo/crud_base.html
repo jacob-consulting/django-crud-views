@@ -61,6 +61,12 @@
                 <div class="card-body">
                     {% block cv_filter %}{% endblock %}
                     {% block cv_content %}{% endblock %}
+                    {% if open_flat_detail_url %}
+                        <section class="navigation-demo-comparison">
+                            <p>{% translate "Compare the nested and flat routes: open the same answer using only its primary key." %}</p>
+                            <p><a href="{{ open_flat_detail_url }}">{% translate "Open flat detail" %}</a></p>
+                        </section>
+                    {% endif %}
                 </div>
             </div>
         {% if tree %}

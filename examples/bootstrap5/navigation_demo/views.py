@@ -2,6 +2,7 @@
 
 import django_tables2 as tables
 from django.db.models import Prefetch
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from project.views import BreadcrumbMixin
 
@@ -218,6 +219,19 @@ class QuestionAnswerDetailView(QuestionnaireNavigationMixin, BreadcrumbMixin, Ob
         {"title": _("Question answer"), "properties": ["id", "question", "answer", "is_answered", "page_answer"]}
     ]
     cv_context_actions = [*ObjectDetailViewPermissionRequired.cv_context_actions, "help"]
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if self.cv_key == "detail":
+            target = cv_flat_question_answer.get_view_class("detail")
+            if (
+                check_link_access(target, user=self.request.user, obj=self.object, known_ancestors=())
+                is LinkAccess.ALLOWED
+            ):
+                context["open_flat_detail_url"] = reverse(
+                    cv_flat_question_answer.get_router_name("detail"), kwargs={"pk": self.object.pk}
+                )
+        return context
 
 
 class FlatQuestionAnswerDetailView(BreadcrumbMixin, ObjectDetailViewPermissionRequired):

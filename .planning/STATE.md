@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 15
+current_plan: 16
 status: executing
-stopped_at: Completed 06.59-14-PLAN.md
-last_updated: "2026-12-02T21:17:43.379Z"
+stopped_at: Completed 06.59-15-PLAN.md
+last_updated: "2026-12-02T21:25:28.842Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 3f8e91c24095416ed096a2dcfe0dcaf196c910a3
+state_head: c9cd65afe63c9d02be069fe09589e6270226f9d8
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 366
+  completed_plans: 367
 milestone_name: milestone
 ---
 
@@ -33,14 +33,20 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 15
+Current Plan: 16
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 366/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 367/388 plans executed
+
+### Phase 06.59 plan 15 — 2026-12-02
+
+- All three deployment/nox/package keys have current individual fixed-local evidence. Five documented pending states continue, unsupported responses fail immediately, and existing live/error/timeout behavior remains preserved. Nox dependency selection and isolated noneditable package verification retain their contracts; remote status remains pending.
+- Focused checks pass18 polling scenarios,1 real installed-wheel unittest with both isolated modes,82 evidence-helper cases,28 nox session declarations and whole-module nox AST parity. Both local validators, scoped Ruff/format/whitespace and normal hooks pass. No deployment, network write or new dependency occurred.
+- Task commits89662312 and0a15dce3; immediate SUMMARYc9cd65af precedes tracking. ROADMAP accepted15/36; STATE advanced once to plan16 and367/388. Shared AC-02/03/04 remain blocked by siblings; original state.json bytes preserved. Known stale table/body counts receive bounded canonical correction, without unscoped update-progress.
 
 ### Phase 06.59 plan 14 — 2026-12-02
 
@@ -2647,6 +2653,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P12 | 11min | 3 tasks | 11 files |
 | Phase 06.59 P13 | 8min | 2 tasks | 4 files |
 | Phase 06.59 P14 | 15min | 2 tasks | 8 files |
+| Phase 06.59 P15 | 6min | 2 tasks | 6 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3173,6 +3180,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Preserve the Tabler1.6.1 CDN URL; compute exact-byte SRI and prove browser acceptance plus modified-byte rejection.
 - [Phase 06.59]: Trace and key/value tables represent data; use scoped column/row headers and preserve bulk control ordering with explicit branches.
 - [Phase 06.59]: Keep screenshot bytes in content-addressed local files; committed JSON retains measurements, paths, hashes and original receipt identities, with storage-only equivalence proof.
+- [Phase 06.59]: Deployment polling continues the five documented pending statuses and rejects unsupported responses; preserve live, known failures, timeout and package/nox contracts.
 
 ### Pending Todos
 
@@ -3290,6 +3298,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T21:17:06.796Z
-Stopped at: Completed 06.59-14-PLAN.md
+Last session: 2026-12-02T21:25:02.312Z
+Stopped at: Completed 06.59-15-PLAN.md
 Resume file: None

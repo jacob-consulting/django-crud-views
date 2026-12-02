@@ -67,12 +67,15 @@ def test_protected_recipe_marker_contract():
         assert hashes[name] != hashlib.sha256(body[:-1].encode("utf-8")).hexdigest()
         marker = f"<!-- protected-delete-recipe: {name} -->"
         for replacement in ("", marker + "\n" + marker, marker + "\n", marker + "\nprose"):
+            replaced = source.replace(marker, replacement)
             with pytest.raises(AssertionError):
-                protected_recipes(source.replace(marker, replacement))
+                protected_recipes(replaced)
+        wrong_fence = source.replace(marker + "\n```django", marker + "\n```html")
         with pytest.raises(AssertionError):
-            protected_recipes(source.replace(marker + "\n```django", marker + "\n```html"))
+            protected_recipes(wrong_fence)
+        changed_body = source.replace(body, body + "\n", 1)
         with pytest.raises(AssertionError, match="bytes changed"):
-            protected_recipes(source.replace(body, body + "\n", 1), hashes)
+            protected_recipes(changed_body, hashes)
 
 
 def _recipe(heading, pattern=FENCE, count=1):
@@ -302,7 +305,8 @@ def test_protected_migration_recipe(recipes, modal, mode):
         assert ("protected_objects" in response.context) is (mode != "preview-off")
         bodies = doc.cssselect('[data-protected-delete-recipe="body"]')
         if mode in ("hidden", "preview-off"):
-            assert not bodies and GENERIC in markup
+            assert not bodies
+            assert GENERIC in markup
             assert "Visible" not in markup
         else:
             assert len(bodies) == 1
@@ -312,7 +316,8 @@ def test_protected_migration_recipe(recipes, modal, mode):
             assert not body.cssselect("b, script")
             assert not body.cssselect("a")
             assert response.context["protected_objects"] == [{"obj": linked, "url": None}, {"obj": plain, "url": None}]
-    assert r.events == [] and r.Document.objects.filter(pk=r.target.pk).exists()
+    assert r.events == []
+    assert r.Document.objects.filter(pk=r.target.pk).exists()
     assert r.Blocker.objects.count() == 2
 
 
@@ -336,7 +341,8 @@ def test_protected_migration_stock_restoration(recipes):
                     assert engines["django"].get_template(path).template.source == source
     assert rendered[0] == rendered[1] == rendered[2]
     assert protected_recipes(expected_hashes=r.hashes)[1] == r.hashes
-    assert r.events == [] and r.Blocker.objects.count() == 2
+    assert r.events == []
+    assert r.Blocker.objects.count() == 2
 
 
 @pytest.mark.parametrize("custom", [False, True])
@@ -442,16 +448,19 @@ def test_delete_preview_truncation_recipe(
             assert sum(len(node.xpath("./li")) for node in lists) == expected_count + len(summary)
             assert all(node.xpath("./li") for node in lists)
             for entry in context["protected_objects"]:
-                assert set(entry) == {"obj", "url"} and entry["url"] is None
+                assert set(entry) == {"obj", "url"}
+                assert entry["url"] is None
             links = preview[0].cssselect("li a") if preview else []
             assert len(links) == (max(0, expected_count - len(context["protected_objects"])) if blocked else 0)
             for link in links:
                 assert set(link.attrib) == {"href"}
                 assert resolve(link.get("href")).func.view_class is r.detail
                 destination = r.client.get(link.get("href"))
-                assert destination.status_code == 200 and destination.context["object"] == first
+                assert destination.status_code == 200
+                assert destination.context["object"] == first
             assert not doc.cssselect(".cv-related-objects b, .cv-related-objects script")
-    assert r.events == [] and r.Document.objects.filter(pk=r.target.pk).exists()
+    assert r.events == []
+    assert r.Document.objects.filter(pk=r.target.pk).exists()
 
 
 @pytest.mark.parametrize("heading,summary", [(OVERRIDE, {"preview note": 1}), (EFFECT, {"attachment": 1})])
@@ -468,7 +477,8 @@ def test_published_providers_and_copied_templates_execute(recipes, heading, summ
     assert ("related_summary" in response.context) is details
     markup = response.content.decode()
     assert markup.count(NOTICE) == 1
-    assert "secret note" not in markup and "Secret attachment" not in markup
+    assert "secret note" not in markup
+    assert "Secret attachment" not in markup
     doc = html.fromstring(markup)
     assert len(doc.cssselect('input[name="confirm"]')) == 1
     assert len(doc.cssselect('button[type="submit"]')) == 1
@@ -479,10 +489,13 @@ def test_published_providers_and_copied_templates_execute(recipes, heading, summ
     invalid = r.client.post(r.url, {})
     assert invalid.status_code == 200
     assert invalid.context["form"].errors
-    assert r.events == [] and r.Document.objects.filter(pk=r.target.pk).exists()
+    assert r.events == []
+    assert r.Document.objects.filter(pk=r.target.pk).exists()
     success = r.client.post(r.url, {"confirm": "on"})
     assert success.status_code == 302
-    assert not r.Document.objects.exists() and not r.PreviewNote.objects.exists() and not r.Attachment.objects.exists()
+    assert not r.Document.objects.exists()
+    assert not r.PreviewNote.objects.exists()
+    assert not r.Attachment.objects.exists()
     assert r.events == [("model", "default"), ("handler", "default"), ("signal", "default")]
 
 
@@ -515,14 +528,16 @@ def test_copied_templates_preserve_independent_notices_and_gates(recipes, detail
         assert response.status_code == 200
         markup = response.content.decode()
         assert markup.count(NOTICE) == 1
-        assert "Never disclose blocker" not in markup and "secret note" not in markup
+        assert "Never disclose blocker" not in markup
+        assert "secret note" not in markup
         assert not html.fromstring(markup).cssselect("form")
         assert ("Business veto" in markup) is (block == "business")
         assert (GENERIC in markup) is (block != "business")
         assert response.context["has_protected_objects"] is (block != "business")
         if details:
             assert response.context["protected_objects"] == []
-    assert r.events == [] and r.Document.objects.filter(pk=r.target.pk).exists()
+    assert r.events == []
+    assert r.Document.objects.filter(pk=r.target.pk).exists()
 
 
 @pytest.mark.parametrize("invalid", ["duplicate", "stale", "unsaved", "ownerless", "wrong-owner"])
@@ -560,7 +575,8 @@ def test_published_provider_invalid_records_fail_before_write(recipes, invalid):
     r.install(view)
     with pytest.raises(ValueError, match=r"boundary|boundar|saved"):
         r.client.get(r.url)
-    assert r.events == [] and r.Document.objects.filter(pk=r.target.pk).exists()
+    assert r.events == []
+    assert r.Document.objects.filter(pk=r.target.pk).exists()
 
 
 @pytest.mark.parametrize("details", [False, True])
@@ -584,7 +600,8 @@ def test_documented_provider_added_same_name_relation(recipes, details, blocked,
     view.cv_show_related_objects = details
     r.install(view)
     initial = r.client.get(r.url)
-    assert initial.status_code == 200 and initial.context["delete_preview_incomplete"] is False
+    assert initial.status_code == 200
+    assert initial.context["delete_preview_incomplete"] is False
     assert NOTICE not in initial.content.decode()
 
     def added_effect(*args):
@@ -625,7 +642,8 @@ def test_documented_provider_added_same_name_relation(recipes, details, blocked,
             markup = response.content.decode()
             assert markup.count(NOTICE) == 1
             assert "Never disclose new-relation blocker" not in markup
-            assert "Secret attachment" not in markup and "secret note" not in markup
+            assert "Secret attachment" not in markup
+            assert "secret note" not in markup
             assert (GENERIC in markup) is blocked
             assert len(html.fromstring(markup).cssselect('input[name="confirm"]')) == (0 if blocked else 1)
             if details:
@@ -634,7 +652,8 @@ def test_documented_provider_added_same_name_relation(recipes, details, blocked,
                 assert "partial counts" in markup
             else:
                 assert "related_summary" not in response.context
-        assert r.events == [] and r.Document.objects.filter(pk=r.target.pk).exists()
+        assert r.events == []
+        assert r.Document.objects.filter(pk=r.target.pk).exists()
         assert AdditionalAttachment.objects.count() == (0 if empty else 1)
     finally:
         with connection.schema_editor() as editor:
@@ -652,7 +671,8 @@ def test_published_provider_boundary_attestation_and_public_imports(recipes):
     assert all(isinstance(boundary, DeletePreviewBoundary) for boundary in inspection.boundaries)
     model_boundary = next(boundary for boundary in inspection.boundaries if boundary.kind == "model_delete")
     copied_model_boundary = DeletePreviewBoundary("model_delete", r.Document, None, "default", (r.target.pk,))
-    assert copied_model_boundary == model_boundary and copied_model_boundary.field_model is None
+    assert copied_model_boundary == model_boundary
+    assert copied_model_boundary.field_model is None
     assert merge_delete_preview(
         inspection, [DeletePreviewContribution(copied_model_boundary, complete=True)], using="default"
     ).boundaries == tuple(boundary for boundary in inspection.boundaries if boundary.kind != "model_delete")
@@ -663,7 +683,8 @@ def test_published_provider_boundary_attestation_and_public_imports(recipes):
         contributions.extend(view.cv_get_delete_preview(inspection.boundaries, using="default"))
     assert all(isinstance(record, DeletePreviewContribution) for record in contributions)
     merged = merge_delete_preview(inspection, contributions, using="default")
-    assert merged.complete and merged.related.summary == {"preview note": 1, "attachment": 1}
+    assert merged.complete
+    assert merged.related.summary == {"preview note": 1, "attachment": 1}
     assert r.events == []
 
 
@@ -684,14 +705,18 @@ def test_copied_templates_render_attested_counts_and_authorized_labels(recipes, 
         r.Blocker.objects.create(document=r.target, title="<b>Authorized blocker</b>")
     r.install(view)
     response = r.client.get(r.url)
-    assert response.status_code == 200 and response.context["delete_preview_incomplete"] is False
+    assert response.status_code == 200
+    assert response.context["delete_preview_incomplete"] is False
     markup = response.content.decode()
-    assert NOTICE not in markup and "partial counts" not in markup
+    assert NOTICE not in markup
+    assert "partial counts" not in markup
     assert "The following related objects will also be deleted:" in markup
-    assert "&lt;script&gt;secret note&lt;/script&gt;" in markup and "<script>secret note" not in markup
+    assert "&lt;script&gt;secret note&lt;/script&gt;" in markup
+    assert "<script>secret note" not in markup
     if blocked:
         assert "Deletion is blocked by protected relationships:" in markup
-        assert "&lt;b&gt;Authorized blocker&lt;/b&gt;" in markup and GENERIC not in markup
+        assert "&lt;b&gt;Authorized blocker&lt;/b&gt;" in markup
+        assert GENERIC not in markup
     assert bool(html.fromstring(markup).cssselect("form")) is (not blocked)
     assert r.events == []
 
@@ -722,7 +747,8 @@ def test_documented_signature_and_atomic_adapters_execute(recipes):
     count, _ = execute_deletion(adapter, using="default")
     assert count == 2  # Document + Attachment; PreviewNote is deleted inside the custom method
     assert r.events == [("model", "default"), ("handler", "default")]
-    assert not r.Document.objects.exists() and not r.PreviewNote.objects.exists()
+    assert not r.Document.objects.exists()
+    assert not r.PreviewNote.objects.exists()
 
     # The published atomic override really enters the pinned alias, without re-running selection.
     exec(compile(atomic, str(MIGRATION), "exec"), namespace)
@@ -749,7 +775,8 @@ def test_documented_delete_diagnostics_reject_before_invocation(recipes, monkeyp
             pytest.fail("legacy preview must not execute")
 
     ids = {message.id for check in Legacy.checks() for message in check.messages()}
-    assert "viewset.E263" in ids and "`viewset.E263`" in table
+    assert "viewset.E263" in ids
+    assert "`viewset.E263`" in table
     view = Legacy()
     view.object = r.target
     with pytest.raises(ImproperlyConfigured, match=r"cv_get_delete_preview.*cv_filter_related_objects"):
@@ -760,7 +787,8 @@ def test_documented_delete_diagnostics_reject_before_invocation(recipes, monkeyp
 
     monkeypatch.setattr(r.Document, "delete", incompatible)
     ids = {message.id for check in Legacy.checks() for message in check.messages()}
-    assert "viewset.E264" in ids and "`viewset.E264`" in table
+    assert "viewset.E264" in ids
+    assert "`viewset.E264`" in table
     with pytest.raises(ImproperlyConfigured, match=r"inspectable signature.*using"):
         execute_deletion(r.target, using="default")
     assert r.events == []
@@ -805,7 +833,8 @@ def test_delete_breaking_entries_have_matching_migration_contracts():
         passage = passages[0]
         for term in ("`obj`/`url`", "`obj`", "`url`", "`None`", "filtered", "has_protected_objects", "whole-form"):
             assert term in passage
-        assert "always" in passage and "eligible detail" not in passage
+        assert "always" in passage
+        assert "eligible detail" not in passage
         assert "now holds only the\n  protected objects" not in passage
     for term in (
         "CRUD_VIEWS_DELETE_PREVIEW_LIMIT",
@@ -840,7 +869,8 @@ def test_delete_breaking_entries_have_matching_migration_contracts():
         "guardian-permission-keys": ("ValueError", "KeyError", "non-string"),
         "guardian-configured-content-type-permissions": ("app.view_vehicle", "MixedContentTypeError", "child_only_car"),
     }.items():
-        assert anchor in anchors and f"docs/migrating-1.0.md#{anchor}" in breaking
+        assert anchor in anchors
+        assert f"docs/migrating-1.0.md#{anchor}" in breaking
         heading = (
             "### "
             + {
@@ -910,7 +940,8 @@ def test_protected_public_surface_inventory():
     ):
         assert term in exercise
     assert "Follow `Earthsea" not in exercise
-    assert "destination eligibility" not in linking and "private adapter" not in linking
+    assert "destination eligibility" not in linking
+    assert "private adapter" not in linking
     cost = _section(reference, "#### Collection cost and overrides")
     for term in (
         "complete inspection",

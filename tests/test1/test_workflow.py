@@ -174,7 +174,8 @@ def test_workflow_history_presentation(client_user_campaign_change, campaign_new
     assert wrapper.tag == "div"
     assert wrapper.get("class") == "table-responsive"
     (table,) = list(wrapper)
-    assert table.tag == "table" and table.get("class") == "table"
+    assert table.tag == "table"
+    assert table.get("class") == "table"
     assert wrapper.getnext() is frame
     assert heading.getparent() is wrapper.getparent() is frame.getparent()
     assert len(table.cssselect("thead th[scope=col]")) == 6

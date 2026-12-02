@@ -240,7 +240,8 @@ def test_delete_preview_selection_only_selected_labels(preview_view, monkeypatch
     content = render_to_string("crud_views/snippets/delete/related_objects.html", context)
     assert filtered == [related]
     assert labels == [first]
-    assert "First" in content and "Omitted" not in content
+    assert "First" in content
+    assert "Omitted" not in content
     assert content.count(SHORTENED) == 1
 
 

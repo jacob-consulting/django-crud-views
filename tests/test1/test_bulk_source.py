@@ -877,7 +877,8 @@ def test_card_selection_and_form_structure(client_user_bulk_publisher_change, bu
         assert cell.get("class") == get_button_class("bulk", "card-cell")
         assert cell.getparent().get("class") == BulkPublisherCardView.cv_card_container_class
         assert len(cell.cssselect("[data-cv-bulk-item]")) == 1
-        assert box.getnext() is not None and "card" in box.getnext().get("class").split()
+        assert box.getnext() is not None
+        assert "card" in box.getnext().get("class").split()
     form = page.cssselect("form[data-cv-bulk]")[0]
     assert len(form.cssselect("[data-cv-bulk-all]")) == 1
     assert form.cssselect("[data-cv-bulk-enhanced][hidden]")

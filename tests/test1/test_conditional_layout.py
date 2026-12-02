@@ -345,7 +345,8 @@ def test_value_toggle_render_metadata(legend, prefix):
     assert group.tag == ("fieldset" if legend else "div")
     if legend:
         title = group.xpath("./legend")[0]
-        assert title.text_content() == legend and title.get("class") == "choice-legend"
+        assert title.text_content() == legend
+        assert title.get("class") == "choice-legend"
     assert "cv-data-toggle-values" not in legacy.attrib
     assert legacy.get("cv-data-toggle-field") == form.add_prefix("active")
     assert not doc.cssselect("script")

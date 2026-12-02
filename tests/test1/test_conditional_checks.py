@@ -403,7 +403,8 @@ def test_unsupported_nonblank_text_errors_and_skips_unknown_fields(monkeypatch):
     messages = _run_check_with(monkeypatch, _NonNullableClearGroupForm)
     errors = [m for m in messages if m.id == "crud_views.E312"]
     assert len(errors) == 1, messages
-    assert "name" in errors[0].msg and "with_contact" in errors[0].msg, messages
+    assert "name" in errors[0].msg, messages
+    assert "with_contact" in errors[0].msg, messages
     assert not any(m.id == "crud_views.W320" for m in messages)
 
 
@@ -565,7 +566,8 @@ def test_value_group_checks_unsupported_without_queries(monkeypatch, django_asse
 
     with django_assert_num_queries(0):
         errors = _run_check_with(monkeypatch, Unsupported)
-    assert len(errors) == 1 and errors[0].id == "crud_views.E313", errors
+    assert len(errors) == 1, errors
+    assert errors[0].id == "crud_views.E313", errors
     assert "kind" in errors[0].msg
 
 
@@ -613,7 +615,8 @@ def test_choice_clear_plain_form_requires_explicit_value(monkeypatch):
     ChoiceForm.cv_conditional_groups[0].empty_values["value"] = ""
     assert _run_check_with(monkeypatch, ChoiceForm) == []
     form = ChoiceForm(data={"value": "forged"})
-    assert form.is_valid() and form.cleaned_data["value"] == ""
+    assert form.is_valid()
+    assert form.cleaned_data["value"] == ""
 
 
 def test_value_group_checks_model_callable_choices_are_not_evaluated(monkeypatch):

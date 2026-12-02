@@ -29,6 +29,13 @@ test('rejects invalid selection and missing option values', () => {
     }
 });
 
+test('styles selection accepts exactly the two focused cases without changing smoke/all selection', () => {
+    assert.deepEqual(runner.options(['--case', 'styles', '--output', '/tmp/styles.json']), {case: 'styles', output: '/tmp/styles.json'});
+    assert.deepEqual(runner.requiredCases('styles'), ['styles-stock', 'styles-theme']);
+    assert.deepEqual(runner.requiredCases('smoke'), ['smoke']);
+    assert(runner.requiredCases('all').includes('layout-320'));
+});
+
 test('startup failure and timeout stop only the owned child and remove its directory', async () => {
     for (const [script, timeout, message] of [
         ['process.stderr.write("injected startup failure"); process.exit(2)', 3000, /startup failed/],
@@ -62,13 +69,9 @@ test('missing runtime and missing assets produce nonpassing evidence without spa
     } finally {fs.rmSync(directory, {recursive: true, force: true});}
 });
 
-test('evidence rejects missing or contradictory smoke, source, asset, screenshot and cleanup receipts', () => {
-    // Synthetic records only exercise the validator; the CLI always captures a real browser.
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-navigation-evidence-'));
-    const output = path.join(directory, 'report.json'), image = path.join(directory, 'unit-fixture.png');
-    fs.writeFileSync(image, 'validator fixture bytes');
+function smokeEvidence(image) {
     const root = path.resolve(__dirname, '../..');
-    const baseline = {
+    return {
         status: 'passed', cases: [{id: 'smoke', passed: true, facts: {login: true, sameOwner: true,
             currentEntity: true, hiddenDescendants: 2, disclosureRequests: 0}}], failures: [],
         cleanup: {stopped: true, databaseRemoved: true}, runtime: {settingsPath: path.join(root, 'examples/bootstrap5/project/settings.py'),
@@ -82,6 +85,14 @@ test('evidence rejects missing or contradictory smoke, source, asset, screenshot
         screenshots: [{case: 'smoke', path: 'unit-fixture.png', sha256: crypto.createHash('sha256').update(fs.readFileSync(image)).digest('hex')}],
         sourceHashes: runner.sourceHashes(),
     };
+}
+
+test('evidence rejects missing or contradictory smoke, source, asset, screenshot and cleanup receipts', () => {
+    // Synthetic records only exercise the validator; the CLI always captures a real browser.
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-navigation-evidence-'));
+    const output = path.join(directory, 'report.json'), image = path.join(directory, 'unit-fixture.png');
+    fs.writeFileSync(image, 'validator fixture bytes');
+    const baseline = smokeEvidence(image);
     try {
         runner.validateEvidence(baseline, 'smoke', output);
         for (const change of [
@@ -187,6 +198,64 @@ test('evidence rejects missing or contradictory smoke, source, asset, screenshot
         for (const [reason, change] of headingChanges) {
             const mutated = structuredClone(all); change(mutated);
             assert.throws(() => runner.validateEvidence(mutated, 'all', output), reason);
+        }
+    } finally {fs.rmSync(directory, {recursive: true, force: true});}
+});
+
+function styleFacts(themed) {
+    const typography = {fontSize: themed ? '14px' : '16px', fontWeight: '400', lineHeight: themed ? '17.5px' : '24px'};
+    const row = {...typography, padding: themed ? '4px 8px' : '8px 16px', minBlockSize: themed ? '32px' : '40px', labelEdge: 50};
+    return {login: true, session: true, anonymousFixture: false, anonymousPath: '/login/',
+        fixture: themed ? 'styles-theme' : 'styles-stock', stylesheetOrder: ['bootstrap', 'theme', 'stock'],
+        ordinarySelectors: true, ordinaryPriority: true, demoStyles: false,
+        measurements: [1280, 320].map(viewport => ({viewport, rootFontSize: '16px',
+            wrapper: {...typography, fontWeight: themed ? '300' : '400'},
+            group: {...row, fontWeight: themed ? '400' : '500', decoration: themed ? 'none' : 'underline'},
+            link: {...row, decoration: 'none'}, ancestor: {decoration: 'underline', fontWeight: '500', sectionText: 'Current section'},
+            toggle: {padding: themed ? '2px' : '8px', minInlineSize: themed ? '28px' : '40px', minBlockSize: themed ? '28px' : '40px',
+                width: themed ? 28 : 40, height: themed ? 28 : 42},
+            listMarginBottom: '0px', panelIndent: '16px',
+            grid: {gutter: themed ? 28 : 40, gap: themed ? '4px' : '8px', align: themed ? 'center' : 'start', display: 'grid'},
+            alignment: [{leaf: false, x: 50, parentX: null, indent: null}, {leaf: false, x: 66, parentX: 50, indent: 16},
+                {leaf: true, x: 82, parentX: 66, indent: 16}, {leaf: true, x: 50, parentX: null, indent: null}],
+            pageWidth: viewport, longLabel: {height: 80, lineHeight: typography.lineHeight, clientWidth: 100, scrollWidth: 100,
+                whiteSpace: 'normal', overflowWrap: 'anywhere'}, unsafeElements: 0})),
+        keyboard: {tabPresses: 1, activeElement: true, focus: {width: '2px', style: 'solid', color: 'rgb(33, 37, 41)', offset: '2px'},
+            states: [{key: 'initial', visible: true, expanded: 'true'}, {key: 'Space', visible: false, expanded: 'false'},
+                {key: 'Enter', visible: true, expanded: 'true'}], disclosureRequests: 0}};
+}
+
+test('focused styles evidence rejects missing cases, wrong measurements and missing provenance without requiring smoke', () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-navigation-styles-'));
+    const output = path.join(directory, 'report.json'), image = path.join(directory, 'unit-fixture.png');
+    fs.writeFileSync(image, 'synthetic style validator bytes');
+    const baseline = smokeEvidence(image);
+    baseline.cases = runner.requiredCases('styles').map(id => ({id, passed: true, facts: styleFacts(id === 'styles-theme')}));
+    baseline.screenshots = runner.requiredCases('styles').flatMap(id => [1280, 320].map(width => ({
+        ...baseline.screenshots[0], case: `${id}-${width}`,
+    })));
+    try {
+        runner.validateEvidence(baseline, 'styles', output);
+        assert(!baseline.cases.some(item => item.id === 'smoke'));
+        const stock = r => r.cases[0].facts, theme = r => r.cases[1].facts;
+        for (const [reason, change] of [
+            ['missing stock', r => {r.cases.shift();}], ['missing theme', r => {r.cases.pop();}],
+            ['duplicate style case', r => {r.cases.push(r.cases[0]);}],
+            ['nonpassing style case', r => {r.cases[0].passed = false;}],
+            ['stock padding', r => {stock(r).measurements[0].group.padding = '4px 8px';}],
+            ['theme underline', r => {theme(r).measurements[1].group.decoration = 'underline';}],
+            ['wrong stylesheet order', r => {theme(r).stylesheetOrder.reverse();}],
+            ['no native focus', r => {theme(r).keyboard.activeElement = false;}],
+            ['lost session', r => {theme(r).session = false;}],
+            ['anonymous bypass', r => {theme(r).anonymousFixture = true;}],
+            ['changed asset', r => {r.network.at(-1).sha256 = '0'.repeat(64);}],
+            ['missing asset', r => {r.network.pop();}],
+            ['changed fixture source', r => {r.sourceHashes['tests/browser/templates/experimental_navigation/styles.html'] = '0'.repeat(64);}],
+            ['missing fixture source', r => {delete r.sourceHashes['tests/browser/templates/experimental_navigation/styles.html'];}],
+            ...baseline.screenshots.map(shot => [`missing ${shot.case}`, r => {r.screenshots = r.screenshots.filter(item => item.case !== shot.case);}]),
+        ]) {
+            const mutated = structuredClone(baseline); change(mutated);
+            assert.throws(() => runner.validateEvidence(mutated, 'styles', output), reason);
         }
     } finally {fs.rmSync(directory, {recursive: true, force: true});}
 });

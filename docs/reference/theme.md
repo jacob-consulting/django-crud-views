@@ -297,13 +297,13 @@ enforcement (`crud_views.W362`). See the canonical [button inventory](buttons.md
 | `experimental-navigation-top:group` | `dropdown-header` |
 | `experimental-navigation-top:dropdown` | `dropdown-menu` |
 | `experimental-navigation-tree:wrapper` | `cv-experimental-navigation-tree mb-3` |
-| `experimental-navigation-tree:list` | `list-unstyled` |
+| `experimental-navigation-tree:list` | `list-unstyled mb-0` |
 | `experimental-navigation-tree:item` | `position-relative` |
 | `experimental-navigation-tree:link` | `text-decoration-none` |
 | `experimental-navigation-tree:link-active` | `bg-primary text-white` |
 | `experimental-navigation-tree:link-section` | `fw-medium text-decoration-underline` |
-| `experimental-navigation-tree:toggle` | `btn btn-outline-secondary` |
-| `experimental-navigation-tree:group` | `fw-medium` |
+| `experimental-navigation-tree:toggle` | `btn btn-outline-secondary p-2` |
+| `experimental-navigation-tree:group` | `fw-medium text-decoration-underline` |
 
 Top-level links and dropdown entries have separate slots so a dark navbar does not
 override text colors inside its light dropdown menus.
@@ -331,6 +331,39 @@ register_button_classes({"experimental-navigation-tree:link": "theme-tree-link"}
 Projects can then set `CRUD_VIEWS_BUTTON_CLASSES = {"experimental-navigation-tree:link": "project-tree-link"}`.
 This changes presentation only. The stock templates also reuse stable `context:hidden-label` for accessible
 current-item/section text; that existing key keeps its stable contract.
+
+For compact stock trees, replace the **whole slot value**, including stock Bootstrap utility tokens.
+Appending a class while retaining `text-decoration-underline` or `p-2` keeps those utilities in force.
+Ordinary theme classes can override the stock visual defaults even when the theme stylesheet loads before
+`navigation.css`; the stock visual selectors use whole-selector `:where(...)`.
+
+```python
+register_button_classes(
+    {
+        "experimental-navigation-tree:wrapper": "compact-tree",
+        "experimental-navigation-tree:link": "compact-tree-row",
+        "experimental-navigation-tree:group": "compact-tree-row",
+        "experimental-navigation-tree:item": "compact-tree-item",
+        "experimental-navigation-tree:toggle": "btn btn-outline-secondary compact-tree-toggle",
+    }
+)
+```
+
+Load these ordinary class rules in the theme stylesheet, before the stock tree CSS:
+
+```css
+.compact-tree { font-size: .875rem; font-weight: 300; line-height: 1.25; }
+.compact-tree-row { min-block-size: 2rem; padding: .25rem .5rem; text-decoration: none; font-weight: 400; }
+.compact-tree-item { grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: .25rem; align-items: center; }
+.compact-tree-toggle { min-inline-size: 1.75rem; min-block-size: 1.75rem; padding: .125rem; font-size: .875rem; line-height: 1.25; }
+```
+
+The item and toggle slots coordinate the gutter and button dimensions. These measurements are examples,
+not density settings. Stock classes retain the 2.5rem minimum toggle target, 8px button padding and zero
+root-list bottom margin; `mb-0` leaves nested indentation intact. The group slot owns ordinary group weight
+and underline. The independent `link-section` slot still decorates current ancestors and retains their
+accessible “Current section” text. Colors and hover presentation remain theme choices. Grid placement,
+wrapping, visible focus and disclosure behavior remain stock responsibilities.
 
 ### Stock renderer and browser boundaries
 

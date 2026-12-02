@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 11
+current_plan: 12
 status: executing
-stopped_at: Completed 06.59-10-PLAN.md
-last_updated: "2026-12-02T20:23:34.005Z"
+stopped_at: Completed 06.59-11-PLAN.md
+last_updated: "2026-12-02T20:32:22.669Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 4fb1bf0c197397f75afed6bc9bfa81d19265b247
+state_head: ff0903938bbffeb2a61544d8bdbd6642ea1cb9ea
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 362
+  completed_plans: 363
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 11
+Current Plan: 12
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 362/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 363/388 plans executed
+
+### Phase 06.59 plan 11 — 2026-12-02
+
+- All fifteen example model/form/catalogue keys have current individual local evidence: fourteen fixed-local and one nullable-choice intentional-contract recommendation. Clearing to None, independent copyable recipes, source-panel paths, literal lazy translations, free-solid Supplier icon, exact labels/anchors, route/permission boundaries and runtime costs remain preserved; remote treatment is pending.
+- Final exact focused commands pass 66 + 100 tests and 70 + 94 subtests. Both validators, scoped Ruff/format/whitespace and expanded-constant AST parity for all five changed modules pass. Own earlier evidence was refreshed with prior provenance; no sibling record changed. Existing unchanged Campaign ordering warnings are deferred.
+- Task commits 36115c43 and 452c0a91; immediate SUMMARY ff090393 precedes tracking. ROADMAP accepted 11/36 In Progress; STATE advanced once to plan 12 and 363/388. Shared AC-02/03/04 remain blocked by sibling plans; original user-owned state.json bytes are preserved.
+- Known stale ROADMAP table and STATE body count aligned through bounded correction and canonical locked writer, without repeating unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 10 — 2026-12-02
 
@@ -2615,6 +2622,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P08 | 10min | 3 tasks | 10 files |
 | Phase 06.59 P09 | 6min | 2 tasks | 6 files |
 | Phase 06.59 P10 | 6min | 2 tasks | 7 files |
+| Phase 06.59 P11 | 4min | 2 tasks | 7 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3134,6 +3142,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Keep explicit native empty-value and callback provenance policies intact; isolate cohesive validation stages and preserve ASCII fragment grammar.
 - [Phase 06.59]: Plan09 preserves five independently meaningful CSS defaults with per-key reasons; only coherent location, format, diagnostic and migration concepts share constants. Literal gettext extraction and complete-slot replacement remain intact.
 - [Phase 06.59]: Keep navbar authorization before presentation and context/form defaults lazy; separate only cohesive local stages while preserving exact leaf output, static-inspection skip boundaries and literal gettext calls.
+- [Phase 06.59]: Keep nullable price_tier clearing to None; share only complete source selections, identical paragraphs, the Supplier icon and documentation page identities inside their owning example modules, preserving literal lazy gettext and independent recipes.
 
 ### Pending Todos
 
@@ -3251,6 +3260,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T20:23:14.760Z
-Stopped at: Completed 06.59-10-PLAN.md
+Last session: 2026-12-02T20:32:02.740Z
+Stopped at: Completed 06.59-11-PLAN.md
 Resume file: None

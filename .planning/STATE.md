@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 7
+current_plan: 8
 status: executing
-stopped_at: Completed 06.59-06-PLAN.md
-last_updated: "2026-12-02T19:33:09.109Z"
+stopped_at: Completed 06.59-07-PLAN.md
+last_updated: "2026-12-02T19:47:34.829Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: bb5a2ff07107a497cbd0e84595df0a9ceda3c4de
+state_head: 7170f76f49a92bd1d549a09ead1d49cdb2907ef5
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 358
+  completed_plans: 359
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 7
+Current Plan: 8
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 358/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 359/388 plans executed
+
+### Phase 06.59 plan 07 — 2026-12-02
+
+- All 26 manage/report/trace keys have current individual local evidence: 21 fixed-local and five bounded technical exceptions. Both generic declarations preserve all 26 real floor exports byte-for-byte, including schema. Actor/permission/dispatch/rollback order, output, localization, extension helpers and query costs remain preserved; remote treatment is pending.
+- Final focused commands pass 258 + 127 + 460 + 369 tests, with 493 installed-floor passes at Pydantic 2.2.1 and independent published/runtime schema checks (10 accepted, 15 rejected each). All three validators and scoped Ruff/format/whitespace checks pass; in-plan receipts refreshed after covered input changes with historical provenance retained.
+- Prerequisite literal Guardian gettext regression fixed in 3700e483 after observed failed floor; 85 locale checks pass. Plan and permitted-file index amended before correction; plan 05 finding ownership remains intact and its old source hashes await final reconciliation. Tasks b542929e, d60af07d, 360175d7 plus evidence correction d4e783e5; immediate SUMMARY 7170f76f precedes tracking.
+- ROADMAP accepted 7/36 In Progress; STATE advanced once to plan 8 and 359/388. Shared AC-02/03/04 remain blocked by sibling plans. Original user-owned state.json bytes preserved; known stale table/body counts aligned through bounded correction and canonical locked writer. No remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 06 — 2026-12-02
 
@@ -2583,6 +2590,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P04 | 6min | 3 tasks | 6 files |
 | Phase 06.59 P05 | 12min | 3 tasks | 9 files |
 | Phase 06.59 P06 | 4min | 2 tasks | 4 files |
+| Phase 06.59 P07 | 10min | 3 tasks | 11 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3098,6 +3106,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Preserve six intentional provider/actor/checker parameters individually; user-owned grants must not become view-local caches.
 - [Phase 06.59]: Keep translated actor constants discoverable with gettext_noop and translate at the original call sites.
 - [Phase 06.59]: Extract only declared-model mapping validation and scalar choice-label selection; preserve static check order, terminal-owner semantics, lazy resolution and query costs.
+- [Phase 06.59]: Modernize both manage report generics using actual Pydantic 2.2.1 corpus/schema parity; retain the locked registry snapshot, literal gettext extraction and two bounded compatibility/security pipelines with individual reasons.
 
 ### Pending Todos
 
@@ -3215,6 +3224,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T19:32:20.542Z
-Stopped at: Completed 06.59-06-PLAN.md
+Last session: 2026-12-02T19:46:45.460Z
+Stopped at: Completed 06.59-07-PLAN.md
 Resume file: None

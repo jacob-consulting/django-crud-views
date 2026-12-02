@@ -133,7 +133,8 @@ def test_resource_manage_localized_render(client, localized_resource, classes):
         overrides = {} if classes is None else {"manage:badge-resource": classes}
         with translation.override(language), override_settings(CRUD_VIEWS_BUTTON_CLASSES=overrides):
             response = client.get(env.path)
-        assert response.status_code == 200 and not env.state.reads
+        assert response.status_code == 200
+        assert not env.state.reads
         root = html.fromstring(response.content)
         identity = root.get_element_by_id("cv-manage-viewset")
         assert labels["Resource"] in identity.text_content()
@@ -159,11 +160,13 @@ def test_resource_manage_localized_render(client, localized_resource, classes):
         assert labels[LEGEND] in card.text_content()
         if env.mapping == "mapped":
             matrix = response.context["manage_permissions"]
-            assert len(matrix["users"]) == 20 and len(matrix["users_overflow"]) == 1
+            assert len(matrix["users"]) == 20
+            assert len(matrix["users_overflow"]) == 1
             class_lists = []
             for site in ("actor", "groups", "users", "users-overflow"):
                 badges = card.cssselect(f"[data-manage-{site}] [data-permission=view] span")
-                assert badges and all(badge.text == labels["resource"] for badge in badges)
+                assert badges
+                assert all(badge.text == labels["resource"] for badge in badges)
                 class_lists.extend(badge.get("class") for badge in badges)
             assert set(class_lists) == {"badge bg-info text-dark" if classes is None else classes}
             badges_by_language[language] = class_lists
@@ -221,7 +224,8 @@ def test_resource_manage_localized_trace_parity(client, localized_resource, mode
                 trace = row["trace"]
                 assert trace is not None
                 code, stdout, stderr = invoke(row["path"], env.actor.username, "--as-json", "--no-color")
-                assert stderr == "" and json.loads(stdout) == trace
+                assert stderr == ""
+                assert json.loads(stdout) == trace
                 expected = "denied" if row["key"] == "manage" else "error" if broken else "allowed"
                 assert trace["outcome"] == expected
                 assert trace["version"] == 1
@@ -238,7 +242,8 @@ def test_resource_manage_localized_trace_parity(client, localized_resource, mode
                     "en": {"allowed": "Allowed", "denied": "Denied", "error": "Error"},
                     "de": {"allowed": "Erlaubt", "denied": "Verweigert", "error": "Fehler"},
                 }[language][expected]
-                assert outcome_label in panel and outcome_label in text
+                assert outcome_label in panel
+                assert outcome_label in text
                 notice = (
                     "Andere Middleware und URL-Dekoratoren werden nicht nachverfolgt"
                     if language == "de"
@@ -246,14 +251,17 @@ def test_resource_manage_localized_trace_parity(client, localized_resource, mode
                 )
                 assert notice in trace["untraced"]
                 for notice in trace["untraced"]:
-                    assert notice in panel and notice in text
+                    assert notice in panel
+                    assert notice in text
                 for step in trace["steps"]:
                     for field in ("message", "provider", "permission"):
                         if step.get(field):
-                            assert step[field] in panel and step[field] in text
+                            assert step[field] in panel
+                            assert step[field] in text
                     if step.get("exception"):
                         for value in step["exception"].values():
-                            assert value in panel and value in text
+                            assert value in panel
+                            assert value in text
                 if expected == "error":
                     assert "&lt;script&gt;external error &amp; detail&lt;/script&gt;" in response.content.decode()
                 documents[language].append(trace)

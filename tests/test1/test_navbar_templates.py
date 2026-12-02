@@ -425,10 +425,10 @@ def test_configuration_errors_propagate_without_retry_or_placeholder(name):
     with navbar_routes(owner_routes) as ns:
         ns.bar.items[0].key = "unregistered"
         _, data = view_context(ns)
+        source = {"identity-tag": IDENTITY, "items-tag": ITEMS}.get(
+            name, '{% include "crud_views/tags/' + name + '.html" %}'
+        )
         with pytest.raises(ImproperlyConfigured, match="unregistered destination"):
-            source = {"identity-tag": IDENTITY, "items-tag": ITEMS}.get(
-                name, '{% include "crud_views/tags/' + name + '.html" %}'
-            )
             render(source, data)
 
 

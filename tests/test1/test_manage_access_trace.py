@@ -90,7 +90,9 @@ def test_invalid_query_feedback_without_trace(client, host, developer, enabled, 
     monkeypatch.setattr("crud_views.lib.views.manage.trace_access", forbidden, raising=False)
     response = submit(client, host, developer, **params)
     result = response.context["manage_access_trace"]
-    assert result["error"] and result["trace"] is None and result["rows"] == []
+    assert result["error"]
+    assert result["trace"] is None
+    assert result["rows"] == []
     assert response.context["manage_permissions"]["actor"]["id"] == developer.pk
     assert "<script>unknown</script>" not in response.content.decode()
 
@@ -177,7 +179,8 @@ def test_target_ancestor_is_actor_gate_but_host_ancestor_is_viewer_gate(
         assert response.status_code == 200
         assert response.context["manage_access_trace"]["trace"]["outcome"] == "allowed"
         card = html.fromstring(response.content).cssselect("#cv-manage-access-trace")[0].text_content()
-        assert "secret book" not in card and "secret parent" not in card
+        assert "secret book" not in card
+        assert "secret parent" not in card
         hosting = _url(child, "manage", **{child.parent.get_pk_name(): publisher.pk})
         params = {"cv_access_mode": "path", "cv_access_user": actor.username, "cv_access_path": target}
         assert client.get(hosting, params).status_code == 403
@@ -206,9 +209,13 @@ def test_both_forms_share_username_first_selection(client, host, developer, djan
     data = response.context["manage_access_trace"]
     assert data["user_input"] == identifier
     if selector in {"unknown", "invalid_pk"}:
-        assert data["error"] and data["actor"] is None and not data["rows"] and data["trace"] is None
+        assert data["error"]
+        assert data["actor"] is None
+        assert not data["rows"]
+        assert data["trace"] is None
     else:
-        assert data["actor"]["pk"] == str(actor.pk) and not data["error"]
+        assert data["actor"]["pk"] == str(actor.pk)
+        assert not data["error"]
         if mode == "viewset":
             assert response.context["manage_permissions"]["actor"]["id"] == actor.pk
             assert [row["key"] for row in data["rows"]] == list(host.get_all_views())
@@ -260,15 +267,19 @@ def test_route_inventory_and_own_pk_boundaries(host, developer, object_pk):
     for key in ("detail", "update", "delete"):
         row = rows[key]
         if object_pk is None:
-            assert row["instruction"] == "needs an object pk" and row["trace"] is None
+            assert row["instruction"] == "needs an object pk"
+            assert row["trace"] is None
         elif object_pk == "invalid":
-            assert row["instruction"] == "use the path field" and row["trace"] is None
+            assert row["instruction"] == "use the path field"
+            assert row["trace"] is None
         else:
             assert row["path"] == reverse(host.get_router_name(key), kwargs={host.pk_name: pk})
-            assert row["trace"] and not row["instruction"]
+            assert row["trace"]
+            assert not row["instruction"]
     for key in ("list", "create", "manage"):
         assert rows[key]["path"] == reverse(host.get_router_name(key))
-        assert rows[key]["trace"] and not rows[key]["instruction"]
+        assert rows[key]["trace"]
+        assert not rows[key]["instruction"]
 
 
 def test_nested_parent_coordinates_and_extra_routes(client, developer, enabled):
@@ -332,7 +343,8 @@ def test_nested_parent_coordinates_and_extra_routes(client, developer, enabled):
         assert rows["detail"]["path"] == _url(leaf, "detail", **coords, note_id=note.pk)
         assert rows["list"]["path"] == _url(leaf, "list", **coords)
         for key in ("redirect_child", "polymorphic", "custom"):
-            assert rows[key]["instruction"] == "use the path field" and rows[key]["trace"] is None
+            assert rows[key]["instruction"] == "use the path field"
+            assert rows[key]["trace"] is None
         assert rows["post_only"]["trace"]
         assert any(step["result"] == "not_evaluated" for step in rows["post_only"]["trace"]["steps"])
         assert (
@@ -365,7 +377,8 @@ def test_selected_guardian_row_reuses_strict_counts_once(
     response = submit(client, cv_guardian_author, developer, cv_access_mode="viewset", cv_access_user=actor.username)
     assert calls == [developer.pk, actor.pk]
     cell = next(c for c in response.context["manage_permissions"]["actor"]["cells"] if c["key"] == "view")
-    assert cell["model"] is True and cell["object_count"] == 1
+    assert cell["model"] is True
+    assert cell["object_count"] == 1
 
 
 TRACE_CLASSES = {
@@ -414,34 +427,42 @@ def test_enabled_card_form_help_disclosure_and_csp_contract(client, host, develo
     assert card.getprevious().get("id") == "cv-manage-permissions"
     assert card.getnext().get("id") == "cv-manage-views"
     forms = card.cssselect("form")
-    assert len(forms) == 2 and all(form.get("method").lower() == "get" for form in forms)
+    assert len(forms) == 2
+    assert all(form.get("method").lower() == "get" for form in forms)
     assert [form.cssselect('input[name="cv_access_mode"]')[0].get("value") for form in forms] == ["viewset", "path"]
     assert all(form.cssselect('input[name="cv_access_user"][required]') for form in forms)
     assert all(form.cssselect('button[type="submit"].project-submit') for form in forms)
     assert not card.cssselect("select, datalist, input[type=checkbox], input[type=radio]")
     inputs = card.cssselect("input:not([type=hidden])")
     ids = [node.get("id") for node in inputs]
-    assert len(ids) == len(set(ids)) and all(ids)
+    assert len(ids) == len(set(ids))
+    assert all(ids)
     assert all(len(card.cssselect(f'label[for="{identity}"]')) == 1 for identity in ids)
     assert len(doc.cssselect("[id]")) == len({el.get("id") for el in doc.cssselect("[id]")})
     link = card.cssselect("a[data-cv-manage-help]")[0]
     assert link.get("href") == "https://docs.example/manage/#access-check"
-    assert link.get("target") == "_blank" and link.get("rel") == "noopener"
-    assert link.get("aria-label") == "Documentation: Access check" and "new tab" in link.get("title")
-    assert link.get("class") == "project-help" and link.text_content().strip() == "?"
-    assert card.cssselect("details > summary") and not card.cssselect(
-        "details[open], summary a, summary input, summary button"
-    )
+    assert link.get("target") == "_blank"
+    assert link.get("rel") == "noopener"
+    assert link.get("aria-label") == "Documentation: Access check"
+    assert "new tab" in link.get("title")
+    assert link.get("class") == "project-help"
+    assert link.text_content().strip() == "?"
+    assert card.cssselect("details > summary")
+    assert not card.cssselect("details[open], summary a, summary input, summary button")
     assert card.cssselect("summary .project-allowed")
     for node in doc.iter():
         assert not any(name.lower().startswith("on") or name.lower() == "style" for name in node.attrib)
         if node.tag == "script":
-            assert node.get("src") and not (node.text or "").strip()
+            assert node.get("src")
+            assert not (node.text or "").strip()
     for region in doc.cssselect(".table-responsive"):
-        assert region.get("role") == "region" and region.get("tabindex") == "0" and region.get("aria-label")
+        assert region.get("role") == "region"
+        assert region.get("tabindex") == "0"
+        assert region.get("aria-label")
     assert all(th.get("scope") for th in doc.cssselect("th"))
     css = Path("src/crud_views/static/crud_views/css/manage.css").read_text()
-    assert "[data-cv-manage] #cv-manage-access-trace" in css and "overflow-wrap: anywhere" in css
+    assert "[data-cv-manage] #cv-manage-access-trace" in css
+    assert "overflow-wrap: anywhere" in css
 
 
 def test_partial_renders_provenance_counts_and_zero_counts():
@@ -482,7 +503,9 @@ def test_malformed_path_is_form_feedback(client, host, developer, enabled):
     )
     assert response.status_code == 200
     data = response.context["manage_access_trace"]
-    assert data["error"] and data["trace"] is None and data["actor"] is None
+    assert data["error"]
+    assert data["trace"] is None
+    assert data["actor"] is None
     assert data["path_input"] == "http://["
 
 

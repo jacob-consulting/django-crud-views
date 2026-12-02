@@ -66,8 +66,10 @@ def test_check_objects_materialized_once_messages_silenced_and_escaped(client, c
         {"id": "local.E003", "severity": "Error", "message": "second", "hint": None},
     ]
     markup = response.content.decode()
-    assert "&lt;script&gt;" in markup and "&lt;hint&gt;" in markup
-    assert "<script>" not in markup and "local.W002" not in markup
+    assert "&lt;script&gt;" in markup
+    assert "&lt;hint&gt;" in markup
+    assert "<script>" not in markup
+    assert "local.W002" not in markup
     doc = html.fromstring(markup)
     issues = doc.get_element_by_id("cv-manage-checks-issues")
     assert "col-lg-8" in issues.getparent().getparent().get("class", "")
@@ -114,7 +116,8 @@ def test_scoped_sibling_failure_keeps_manage_admission_and_endpoint_errors(malfo
         code = "viewset.E268" if malformed == "action" else "viewset.E269"
         assert [m["id"] for m in response.context["manage_checks"]["messages"]] == [code]
         markup = response.content.decode()
-        assert code in markup and 'id="cv-manage-checks-issues"' in markup
+        assert code in markup
+        assert 'id="cv-manage-checks-issues"' in markup
         expected = {
             "action": "Requirement unavailable; review system checks",
             "own": "undeclared: missing",
@@ -125,11 +128,13 @@ def test_scoped_sibling_failure_keeps_manage_admission_and_endpoint_errors(malfo
         summary = doc.get_element_by_id("cv-view-tested").find("summary")
         hidden = doc.get_element_by_id(summary.get("aria-describedby")).text_content()
         if malformed != "action":
-            assert "missing" in hidden and summary.xpath('.//*[@title[contains(.,"missing")]]')
+            assert "missing" in hidden
+            assert summary.xpath('.//*[@title[contains(.,"missing")]]')
         else:
             assert "app.change_book" in hidden
+        tested_url = reverse(child.get_router_name("tested"), kwargs={**kwargs, child.pk_name: book.pk})
         with pytest.raises((ImproperlyConfigured, AssertionError)):
-            client.post(reverse(child.get_router_name("tested"), kwargs={**kwargs, child.pk_name: book.pk}))
+            client.post(tested_url)
         with override_settings(SILENCED_SYSTEM_CHECKS=[code]):
             silenced = client.get(url)
         assert silenced.context["manage_checks"]["messages"] == []
@@ -152,7 +157,8 @@ def test_icon_findings_without_obj_scope_and_exclude_global_registries(cv_author
         monkeypatch.setattr(checks, "icon_check_messages", lambda: [Error("GLOBAL ICON", id="global.E999")])
         data = ManageView().get_manage_checks(cv_author, developer)
         warnings = [m for m in data["messages"] if m["id"] == "crud_views.W353"]
-        assert len(warnings) == 1 and "targetprefix" in warnings[0]["message"]
+        assert len(warnings) == 1
+        assert "targetprefix" in warnings[0]["message"]
         assert all("otherprefix" not in m["message"] and "GLOBAL ICON" not in m["message"] for m in data["messages"])
         scoped = checks.collect_viewset_icon_checks([cv_author, other])
         assert all(m.obj is None for m in scoped)
@@ -237,8 +243,9 @@ def test_guardian_composition_scoped_silencing_and_core_count(developer):
         with override_settings(SILENCED_SYSTEM_CHECKS=["crud_views_guardian.E001"]):
             assert manage.get_manage_checks(child, developer) == {"count": data["count"], "messages": []}
         # Diagnostics do not make an invalid composition requestable.
+        tested = child.get_view_class("tested")()
         with pytest.raises(ImproperlyConfigured, match="GuardianObjectPermissionMixin"):
-            child.get_view_class("tested")().has_permission()
+            tested.has_permission()
 
 
 def test_core_collectors_do_not_import_optional_guardian():

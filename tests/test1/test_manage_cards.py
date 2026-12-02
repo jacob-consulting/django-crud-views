@@ -31,18 +31,21 @@ def test_manage_accessible_layout_and_csp(request, viewset_fixture, client, deve
     doc = html_parser.fromstring(response.content)
     root = doc.cssselect("[data-cv-manage]")[0]
     wrappers = root.cssselect(".table-responsive")
-    assert wrappers and all(el.get("aria-label") and el.get("tabindex") == "0" for el in wrappers)
+    assert wrappers
+    assert all(el.get("aria-label") and el.get("tabindex") == "0" for el in wrappers)
     assert all(el.get("role") == "region" for el in wrappers)
     assert all(th.get("scope") in {"col", "row", "colgroup", "rowgroup"} for th in root.cssselect("th"))
     for el in doc.iter():
         assert not any(name.lower().startswith("on") or name.lower() == "style" for name in el.attrib)
         assert not any(value.strip().lower().startswith("javascript:") for value in el.attrib.values())
         if el.tag == "script":
-            assert el.get("src") and not (el.text or "").strip()
+            assert el.get("src")
+            assert not (el.text or "").strip()
     assert not root.cssselect("details[open], summary a, summary button, summary input, summary select")
     assert not root.cssselect("tr[data-cv-config-row][hidden]")
     controls = root.cssselect("[data-cv-show-defaults]")
-    assert len(controls) == 1 and controls[0].getparent().get("hidden") is not None
+    assert len(controls) == 1
+    assert controls[0].getparent().get("hidden") is not None
     assert controls[0].get("aria-controls") == "cv-manage-views cv-manage-presentation"
     assert "Show defaults" in controls[0].getparent().text_content()
     allowed = {
@@ -63,9 +66,11 @@ def test_manage_accessible_layout_and_csp(request, viewset_fixture, client, deve
     for link in help_links:
         assert link.get("href").startswith("https://docs.example/manage/#")
         assert link.get("href").split("#")[1] in allowed
-        assert link.get("target") == "_blank" and link.get("rel") == "noopener"
+        assert link.get("target") == "_blank"
+        assert link.get("rel") == "noopener"
         assert link.get("aria-label").startswith("Documentation: ")
-        assert "new tab" in link.get("title", "") and link.text_content().strip() == "?"
+        assert "new tab" in link.get("title", "")
+        assert link.text_content().strip() == "?"
     main, side = root.cssselect(":scope > div")
     assert [el.get("id") for el in main if el.get("id")] == [
         "cv-manage-permissions",
@@ -79,7 +84,8 @@ def test_manage_accessible_layout_and_csp(request, viewset_fixture, client, deve
         *(["cv-manage-guardian"] if viewset_fixture == "cv_guardian_author" else []),
     ]
     presentation = root.cssselect("#cv-manage-presentation")[0]
-    assert presentation.cssselect(":scope > summary") and presentation.cssselect(":scope > a[data-cv-manage-help]")
+    assert presentation.cssselect(":scope > summary")
+    assert presentation.cssselect(":scope > a[data-cv-manage-help]")
     for summary in root.cssselect("#cv-manage-views summary"):
         description = doc.get_element_by_id(summary.get("aria-describedby"))
         assert description.text_content().strip()
@@ -159,9 +165,11 @@ def test_core_permission_card_real_request(client, cv_author, developer, monkeyp
     assert re.search(r'data-permission="view".*?class="badge[^\"]*">model</span>', actor, re.S)
     assert "<script>developer</script>" not in html
     assert "&lt;script&gt;developer&lt;/script&gt;" in html
-    assert '#permissions"' in html and 'rel="noopener"' in html
+    assert '#permissions"' in html
+    assert 'rel="noopener"' in html
     assert 'class="row g-3"' in html
-    assert 'class="col-12 col-lg-8"' in html and 'class="col-12 col-lg-4"' in html
+    assert 'class="col-12 col-lg-8"' in html
+    assert 'class="col-12 col-lg-4"' in html
     assert all(TableWrappers(html).tables)
 
 
@@ -183,7 +191,8 @@ def test_builders_use_supplied_viewset_without_request(cv_author, cv_publisher, 
     assert callable(getattr(view, "get_manage_permissions", None)), "Explicit builder must exist"
     data = view.get_manage_permissions(cv_publisher, developer)
     assert [c["permission"] for c in data["columns"]] == list(cv_publisher.permissions.values())
-    assert calls and all(cls is cv_publisher.get_view_class("manage") for cls, _ in calls)
+    assert calls
+    assert all(cls is cv_publisher.get_view_class("manage") for cls, _ in calls)
     assert all(kw["model"] is cv_publisher.model for _, kw in calls)
     assert data["actor"] == view.get_manage_actor_row(cv_publisher, developer)
     assert {row["key"] for row in view.get_manage_views(cv_publisher, developer)} == set(cv_publisher.get_all_views())

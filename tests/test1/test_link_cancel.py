@@ -106,14 +106,18 @@ def test_core_cancel_custom_parent_and_request_bound_owner(key, monkeypatch):
         assert page.cv_get_cancel_url(request=override) == page.cv_get_url(key, obj=world.note)
         assert len(owners) == 1
         owner = owners[0]
-        assert owner is not page and type(owner) is type(page)
-        assert owner.object is world.note and owner._cv_ancestor_state is page._cv_ancestor_state
-        assert page.request.user is actor and page.request is not override
+        assert owner is not page
+        assert type(owner) is type(page)
+        assert owner.object is world.note
+        assert owner._cv_ancestor_state is page._cv_ancestor_state
+        assert page.request.user is actor
+        assert page.request is not override
         own_obj = world.note if target.cv_object else None
         step.assert_called_once_with(override.user, own_obj, annotated, rendering_view=owner)
         assert step.call_args.kwargs["rendering_view"] is owner
         assert gates[-1] == (ns.book.vs.name, annotated, override.user)
-        assert gates[-1][1] is annotated and gates[-1][2] is override.user
+        assert gates[-1][1] is annotated
+        assert gates[-1][2] is override.user
         own.assert_called_once_with(override.user, own_obj)
         state.assert_called_once_with(override.user, world.note if target.cv_object else annotated)
         assert state.call_args.args[1] is (world.note if target.cv_object else annotated)
@@ -328,10 +332,14 @@ def test_guardian_cancel_explicit_actor_and_request(key, explicit_allowed, monke
         assert page.cv_get_cancel_url(user=actor, request=request) == (destination if explicit_allowed else None)
         assert len(owners) == 1
         owner = owners[0]
-        assert owner is not page and type(owner) is type(page)
-        assert owner.object is world.note and owner._cv_ancestor_state is page._cv_ancestor_state
-        assert owner.request is request and page.request is original_request
-        assert page.request.user is permitted and request.user is request_actor
+        assert owner is not page
+        assert type(owner) is type(page)
+        assert owner.object is world.note
+        assert owner._cv_ancestor_state is page._cv_ancestor_state
+        assert owner.request is request
+        assert page.request is original_request
+        assert page.request.user is permitted
+        assert request.user is request_actor
         if explicit_allowed:
             action_obj = world.note if target.cv_object else parent
             state.assert_called_once_with(actor, action_obj)
@@ -340,7 +348,8 @@ def test_guardian_cancel_explicit_actor_and_request(key, explicit_allowed, monke
             state.assert_not_called()
         if key == "create" and explicit_allowed:
             create.assert_called_once_with(actor, owner, parent)
-            assert create.call_args.args[1] is owner and create.call_args.args[2] is parent
+            assert create.call_args.args[1] is owner
+            assert create.call_args.args[2] is parent
         else:
             create.assert_not_called()
 

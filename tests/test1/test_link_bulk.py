@@ -159,6 +159,8 @@ def test_bulk_configuration_errors_escape_real_rendering(error, monkeypatch):
             match = "outside the built-in Read/Write families"
         state = Mock(return_value=True)
         monkeypatch.setattr(ns.note.Bulk, "cv_action_enabled", state)
+        client = _client(actor)
+        url = page.cv_get_url(page.cv_key)
         with pytest.raises(ImproperlyConfigured, match=match):
-            _client(actor).get(page.cv_get_url(page.cv_key))
+            client.get(url)
         state.assert_not_called()

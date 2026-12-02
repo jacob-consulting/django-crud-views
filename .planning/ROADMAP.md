@@ -84,7 +84,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.55: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) (INSERTED)** (completed 2026-12-01)
 - [x] **Phase 06.56: Give experimental features their own Django app and clarify questionnaire navigation (#425) (INSERTED)** (completed 2026-12-01)
 - [x] **Phase 06.57: Document and demonstrate an explicit navigation root on a flat question detail page (#428) (INSERTED)** (completed 2026-12-02)
-- [ ] **Phase 06.58: Make stock experimental navigation tree styles easier for themes to override (#430) (INSERTED)**
+- [x] **Phase 06.58: Make stock experimental navigation tree styles easier for themes to override (#430) (INSERTED)** (completed 2026-12-02)
 - [ ] **Phase 7: Theme-surface stability policy** - plan 4: `stability.md` freezes the theme surface; a guard test checks it in both directions
 
 ## Backlog decisions
@@ -2729,13 +2729,13 @@ Plans:
 2. A small theme stylesheet loaded before the stock tree CSS gives a link and an ordinary group compact spacing and the group plain text decoration through assigned classes, without repeating the stock DOM selector or using `!important`.
 3. Keyboard navigation reaches the disclosure button with a visible focus indicator and operates disclosure; row alignment holds in stock and themed configurations, with existing narrow-screen and disclosure coverage retained.
 4. The theme and button class references document the updated group default; custom tree templates and resolved navigation data remain outside this change.
-**Plans:** 2/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 **Wave 1**
 - [x] 06.58-01-PLAN.md
 
-**Wave 2** *(blocked on Wave 1 completion)*
+**Wave 2**
 - [x] 06.58-02-PLAN.md
 
 ### Phase 7: Theme-surface stability policy
@@ -2896,5 +2896,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 16/16 | In Progress | - |
 | 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 8/8 | Complete | 2026-12-01 |
 | 06.57. Explicit navigation root on a flat question detail page (#428) | 2/2 | Complete | 2026-12-02 |
-| 06.58. Make stock experimental navigation tree styles easier for themes to override (#430) | 2/2 | In Progress | - |
+| 06.58. Make stock experimental navigation tree styles easier for themes to override (#430) | 2/2 | Complete | 2026-12-02 |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

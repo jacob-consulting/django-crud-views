@@ -1,26 +1,26 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.58"
-current_phase_name: Make stock experimental navigation tree styles easier for themes to override
-current_plan: 2
-status: executing
-stopped_at: Completed 06.58-02; both plans ready for phase verification
-last_updated: "2026-12-02T12:35:16.478Z"
+current_phase: 7
+current_phase_name: Theme-surface stability policy
+current_plan: Not started
+status: planning
+stopped_at: "Phase 06.58 complete and ready to ship; resolve #426 before Phase 7"
+last_updated: "2026-12-02T13:08:27.121Z"
 last_activity: 2026-12-02
-last_activity_desc: Phase 06.58 both plans complete; phase verification in progress
-state_head: ca2658aba0f546cbb83ade6d0c0d5e4ae4df37e0
+last_activity_desc: "Phase 06.58 verified complete; shipping and #426 remain separate"
+state_head: 46909dfbcf8993c84ddf14709fc76ecedda48420
 progress:
   total_phases: 65
-  completed_phases: 63
+  completed_phases: 64
   total_plans: 352
   completed_plans: 352
-  percent: 97
+  percent: 98
 milestone_name: milestone
 ---
 
 Total Phases: 65
-Completed Phases: 63
+Completed Phases: 64
 
 # Project State
 
@@ -29,19 +29,27 @@ Completed Phases: 63
 See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.58 — Make stock experimental navigation tree styles easier for themes to override
+**Current focus:** Phase 06.58 complete; resolve consolidated SonarQube cleanup #426 before Phase 7
 
 ## Current Position
 
-Phase: 06.58 (Make stock experimental navigation tree styles easier for themes to override) — EXECUTING
-Current Plan: 2
-Total Plans in Phase: 2
-Status: Verifying Phase 06.58
-Last activity: 2026-12-02 — Phase 06.58 both plans complete; phase verification in progress
+Phase: 7 — Theme-surface stability policy
+Current Plan: Not started
+Total Plans in Phase: 0
+Status: Ready to plan
+Last activity: 2026-12-02 — Phase 06.58 verified complete; shipping and #426 remain separate
 
-Next: $gsd-execute-phase 06.58. Consolidated SonarQube cleanup #426 remains required before Phase 7.
+Next: $gsd-ship 06.58. Resolve consolidated SonarQube cleanup #426 before planning Phase 7.
 
-Progress: [█████████░] 97% of phases complete (63/65); 352/352 plans executed
+Progress: [█████████░] 98% of phases complete (64/65); 352/352 plans executed
+
+### Phase 06.58 verification and completion — 2026-12-02
+
+- Both plans and all four tasks are complete. All 9 must-haves, issue #430 AC-01–03, roadmap criteria and unchanged D-01–03 are verified; no human-verification items remain. Canonical verification.status is passed with a current 119-file fingerprint.
+- Existing class slots now own group/list/toggle defaults and ordinary earlier theme classes override visual CSS. Stock Bootstrap geometry and native disclosure behavior match the original baseline. The theme/button references and paired Breaking/migration guidance are synchronized.
+- Independent deep review found zero issues; UI audit scored 24/24; validation has no gaps; all five planned security threats are closed. Final focused Python 419, Node 9, JavaScript 584 and integration 3 pass. Browser modes pass 2/33 cases. Full core initial 21,220 passes plus three stale expectations were followed by the corrected complete-file rerun; examples initial 878 passes and 350 subtests plus one missing-jsdom failure were followed by a passing environment-corrected rerun. Full invocation history is in 06.58-REGRESSION.md.
+- Two completion-scan warnings misclassify inline command strings and screenshots/{selection}/{case}.png as literal files. Actual scripts and all referenced report captures exist and validate; no acceptance debt is inferred from those parser warnings. Resolved deviations are recorded in WINDOWS.md as 49 and 50; no new window remains open.
+- Phase 06.58 is ready to ship. No push, merge, issue close or Phase 7 work was performed. Codebase-map refresh remains required after ship; consolidated SonarQube cleanup #426 remains a separate prerequisite before Phase 7.
 
 ### Phase 06.57 UAT acceptance and completion — 2026-12-02
 
@@ -2189,7 +2197,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 339
+- Total plans completed: 341
 
 - Total plans completed: 186
 - Average duration: -
@@ -2258,6 +2266,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.55 | 16 | - | - |
 | 06.56 | 8 | - | - |
 | 06.57 | 2 | - | - |
+| 06.58 | 2 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -3141,5 +3150,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-12-02T12:35:07.380Z
-Stopped at: Completed 06.58-02; both plans ready for phase verification
+Stopped at: Phase 06.58 complete and ready to ship; resolve #426 before Phase 7
 Resume file: None

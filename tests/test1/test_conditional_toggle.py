@@ -59,7 +59,8 @@ def test_value_toggle_contract(value, widget):
 
     initial = ChoiceForm(initial={"kind": value}, prefix="rows-0")
     assert toggle.is_on(initial)
-    assert initial._errors is None and not hasattr(initial, "cleaned_data")
+    assert initial._errors is None
+    assert not hasattr(initial, "cleaned_data")
     bound = ChoiceForm(data={"rows-0-kind": str(value)}, prefix="rows-0")
     assert toggle.is_on(bound)
     assert bound._errors is None
@@ -80,10 +81,12 @@ def test_value_toggle_native_integer_blank_option(widget, value):
     toggle.validate_field(ChoiceForm.base_fields["kind"], native)
     empty = ChoiceForm(data={"kind": ""})
     assert not toggle.is_on(empty)
-    assert empty.is_valid() and empty.cleaned_data["kind"] is None
+    assert empty.is_valid()
+    assert empty.cleaned_data["kind"] is None
     assert not toggle.is_on(empty)
     filled = ChoiceForm(data={"kind": str(value)})
-    assert filled.is_valid() and filled.cleaned_data["kind"] == value
+    assert filled.is_valid()
+    assert filled.cleaned_data["kind"] == value
     assert toggle.is_on(filled)
     for invalid in ("", None):
         with pytest.raises(ImproperlyConfigured):
@@ -119,8 +122,9 @@ def test_value_toggle_builtin_coercion(coerce):
     ],
 )
 def test_value_toggle_rejects_unsupported_field(field):
+    toggle = ValueToggle("kind", values=[1])
     with pytest.raises(ImproperlyConfigured, match="ValueToggle"):
-        ValueToggle("kind", values=[1]).validate_field(field)
+        toggle.validate_field(field)
 
 
 @pytest.mark.django_db
@@ -128,8 +132,10 @@ def test_value_toggle_rejects_relation_without_query(django_assert_num_queries):
     from tests.test1.app.models import Profile
 
     field = forms.ModelChoiceField(queryset=Profile.objects.none())
-    with django_assert_num_queries(0), pytest.raises(ImproperlyConfigured, match="standard ChoiceField"):
-        ValueToggle("kind", values=[1]).validate_field(field)
+    with django_assert_num_queries(0):
+        toggle = ValueToggle("kind", values=[1])
+        with pytest.raises(ImproperlyConfigured, match="standard ChoiceField"):
+            toggle.validate_field(field)
 
 
 @pytest.mark.parametrize("data", [{}, {"kind": ""}, {"kind": "invalid"}])
@@ -175,22 +181,27 @@ def test_value_toggle_disabled_controller(initial, expected):
     form = ChoiceForm(data={"kind": "b" if initial == "a" else "a"}, initial={"kind": initial})
     toggle = ValueToggle("kind", values=["a"])
     assert toggle.is_on(form) is expected
-    assert form.is_valid() and form.cleaned_data["kind"] == initial
+    assert form.is_valid()
+    assert form.cleaned_data["kind"] == initial
     assert toggle.is_on(form) is expected
 
 
 def test_value_toggle_missing_field_is_configuration_error():
+    toggle = ValueToggle("absent", values=["a"])
+    form = forms.Form()
     with pytest.raises(ImproperlyConfigured, match="missing"):
-        ValueToggle("absent", values=["a"]).is_on(forms.Form())
+        toggle.is_on(form)
 
 
 def test_value_toggle_rejects_noncanonical_native_integer_key():
     field = models.IntegerField(choices=[("invalid", "Invalid")]).formfield()
+    toggle = ValueToggle("kind", values=["invalid"])
     with pytest.raises(ImproperlyConfigured, match="canonical"):
-        ValueToggle("kind", values=["invalid"]).validate_field(field)
+        toggle.validate_field(field)
 
 
 def test_value_toggle_rejects_empty_value_colliding_with_match():
     field = forms.TypedChoiceField(choices=[(0, "Zero"), (1, "One")], coerce=int, empty_value=0, required=False)
+    toggle = ValueToggle("kind", values=[0])
     with pytest.raises(ImproperlyConfigured, match="empty"):
-        ValueToggle("kind", values=[0]).validate_field(field)
+        toggle.validate_field(field)

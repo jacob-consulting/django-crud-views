@@ -77,7 +77,8 @@ def test_published_compact_checkbox_recipe():
         document = html.fromstring(markup)
         headings = document.cssselect(".cv-formset-compact-headings")
         assert len(headings) == 1
-        assert "Active" in headings[0].text_content() and "Flag" in headings[0].text_content()
+        assert "Active" in headings[0].text_content()
+        assert "Flag" in headings[0].text_content()
         controls = document.cssselect('.cv-formset-compact-fields input[type="checkbox"]')
         assert len(controls) == 4
         for control in controls:
@@ -98,7 +99,8 @@ def test_published_compact_checkbox_recipe():
         assert trees.all_valid()
         trees.save()
         record.refresh_from_db()
-        assert record.active is checked and record.flag is True
+        assert record.active is checked
+        assert record.flag is True
         assert ConditionalPersistenceRecord.objects.filter(parent=parent).count() == 1
 
     prefix = initial.instance.prefix
@@ -189,8 +191,10 @@ def test_published_compact_recipe_renders_and_saves_nested_rows(
     assert result.status_code == 302
     book.refresh_from_db()
     note.refresh_from_db()
-    assert book.title == "Published recipe book" and book.publisher_id == publisher.pk
-    assert note.note == "Published recipe note" and note.book_id == book.pk
+    assert book.title == "Published recipe book"
+    assert book.publisher_id == publisher.pk
+    assert note.note == "Published recipe note"
+    assert note.book_id == book.pk
     assert Book.objects.filter(publisher=publisher).count() == 1
     assert BookNote.objects.filter(book=book).count() == 1
 
@@ -237,11 +241,13 @@ def test_published_compact_widget_recipe_preserves_option_attributes(monkeypatch
         assert select.get("name").startswith("books-")
         assert select.get("data-owner") == "recipe"
         option = select.xpath("./option[@value='beans']")
-        assert len(option) == 1 and option[0].get("data-beans") == "1"
+        assert len(option) == 1
+        assert option[0].get("data-beans") == "1"
         assert option[0].text == "Beans <roasted> & fresh"
         assert not option[0].getchildren()
         labels = document.xpath(".//label[@for=$id]", id=select.get("id"))
-        assert len(labels) == 1 and "cv-formset-compact-label" in labels[0].get("class")
+        assert len(labels) == 1
+        assert "cv-formset-compact-label" in labels[0].get("class")
     assert b"Beans &lt;roasted&gt; &amp; fresh" in response.content
     assert b"Choose &lt;carefully&gt; &amp; enjoy" in response.content
     assert len(document.cssselect(".cv-formset-compact-headings")) == 1

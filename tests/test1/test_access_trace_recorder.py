@@ -98,7 +98,9 @@ def test_capture_is_lazy_private_and_cleared():
     assert recorder._login_responses[id(owner)] is response
     assert not recorder.steps
     recorder.clear()
-    assert not recorder._owners and not recorder._filters and not recorder._login_responses
+    assert not recorder._owners
+    assert not recorder._filters
+    assert not recorder._login_responses
 
 
 def test_import_before_settings_and_flag_enabled_collection():

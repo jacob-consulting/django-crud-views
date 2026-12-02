@@ -1,10 +1,10 @@
 ---
 schema_version: 1
 open_count: 0
-waived_count: 13
+waived_count: 14
 fixed_count: 42
-total_count: 55
-last_updated: 2026-12-02T21:11:36.037Z
+total_count: 56
+last_updated: 2026-12-02T21:49:55.352Z
 ---
 
 # Broken Windows Ledger
@@ -70,6 +70,7 @@ last_updated: 2026-12-02T21:11:36.037Z
 | 53 | 06.59 | stub | superpowers/specs/2026-11-14-manage-page-mockup.html | 190 | Preserved historical create-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap. | waived | Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior. | 2026-12-02T21:11:15.875Z | 2026-12-02T21:11:35.744Z |
 | 54 | 06.59 | stub | superpowers/specs/2026-11-14-manage-page-mockup.html | 201 | Preserved historical update-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap. | waived | Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior. | 2026-12-02T21:11:16.020Z | 2026-12-02T21:11:35.886Z |
 | 55 | 06.59 | stub | superpowers/specs/2026-11-14-manage-page-mockup.html | 212 | Preserved historical delete-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap. | waived | Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior. | 2026-12-02T21:11:16.161Z | 2026-12-02T21:11:36.037Z |
+| 56 | 06.59 | skipped-test | tests/test1/test_access_trace_user_fields.py | 51 | UUID username precedence collision with this model integer PK is inapplicable; existing bare return now reports an explicit pytest.skip. | waived | Intentional existing nonapplicability: a UUID username cannot equal this dynamic model integer primary key; the integer collision case still executes and passes. Plan17 explicitly requires preserved typed-actor skips; this only makes the original bare-return case visible. | 2026-12-02T21:49:42.273Z | 2026-12-02T21:49:55.352Z |
 
 ````json
 [
@@ -747,6 +748,19 @@ last_updated: 2026-12-02T21:11:36.037Z
     "reason": "Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior.",
     "recorded_at": "2026-12-02T21:11:16.161Z",
     "resolved_at": "2026-12-02T21:11:36.037Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 56,
+    "kind": "skipped-test",
+    "phase": "06.59",
+    "file": "tests/test1/test_access_trace_user_fields.py",
+    "line": 51,
+    "description": "UUID username precedence collision with this model integer PK is inapplicable; existing bare return now reports an explicit pytest.skip.",
+    "status": "waived",
+    "reason": "Intentional existing nonapplicability: a UUID username cannot equal this dynamic model integer primary key; the integer collision case still executes and passes. Plan17 explicitly requires preserved typed-actor skips; this only makes the original bare-return case visible.",
+    "recorded_at": "2026-12-02T21:49:42.273Z",
+    "resolved_at": "2026-12-02T21:49:55.352Z",
     "milestone": "v1.0"
   }
 ]

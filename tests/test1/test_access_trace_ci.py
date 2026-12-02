@@ -50,7 +50,8 @@ def assert_suite_contract(calls, *, python, django, posargs):
     _, probe, probe_options = calls[2]
     _, normal, normal_options = calls[3]
     _, recorded, recorded_options = calls[4]
-    assert probe[:2] == ("python", "-c") and len(probe) == 3
+    assert probe[:2] == ("python", "-c")
+    assert len(probe) == 3
     assert probe_options == {"env": {"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": "0"}}
     assert normal_options == probe_options
     assert recorded_options == {"env": {"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": "1"}}

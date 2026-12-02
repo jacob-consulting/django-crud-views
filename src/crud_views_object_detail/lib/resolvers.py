@@ -192,6 +192,18 @@ def _resolve_detail(config: PropertyConfig, help_text, view):
     return help_text if help_text != "" else None
 
 
+def _resolve_choice_label(owner, terminal_field, config: PropertyConfig):
+    """Select the display label of a scalar model field without walking its value again."""
+    if getattr(terminal_field, "is_relation", False) or not getattr(terminal_field, "choices", None):
+        return None
+    if owner is None:
+        # Missing scalar relations stay empty even when their raw walk returns [].
+        return ""
+    if config.choices_display:
+        return getattr(owner, f"get_{terminal_field.name}_display")()
+    return None
+
+
 def resolve_property(instance: models.Model, config: PropertyConfig, view=None) -> ResolvedProperty:
     """Resolve a PropertyConfig against a model instance.
 
@@ -220,17 +232,8 @@ def resolve_property(instance: models.Model, config: PropertyConfig, view=None) 
         value = view_method(instance) if used_view_fallback else None
 
     choice_label = None
-    if (
-        not is_many
-        and not used_view_fallback
-        and not getattr(terminal_field, "is_relation", False)
-        and getattr(terminal_field, "choices", None)
-    ):
-        if owner is None:
-            # Missing scalar relations stay empty even when their raw walk returns [].
-            choice_label = ""
-        elif config.choices_display:
-            choice_label = getattr(owner, f"get_{terminal_field.name}_display")()
+    if not is_many and not used_view_fallback:
+        choice_label = _resolve_choice_label(owner, terminal_field, config)
 
     # Resolve link URL
     link_url = _resolve_link_url(value, config.link, is_many)

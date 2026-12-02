@@ -301,6 +301,29 @@ def test_layout_lazy_value_renders_active_language():
     assert (el.get("value"), el.text_content()) == ("Save", "Save")
 
 
+@pytest.mark.parametrize("value", LITERALS, ids=repr)
+@pytest.mark.parametrize("safe", [False, True])
+def test_floor_bridge_hostile_literals_keep_only_trusted_layout_html(value, safe):
+    from crispy_forms.layout import HTML
+    from django.utils.safestring import mark_safe
+
+    from crud_views.lib.crispy.actions import _ThemedFormActions
+
+    raw = mark_safe(value) if safe else value
+    group = _ThemedFormActions(HTML('<span data-authored="yes">Authored layout</span>'), Submit("save", raw))
+    markup = group.render(
+        _EmptyForm(), Context({"request": SimpleNamespace(user="LEAKED-USER")}), template_pack="bootstrap5"
+    )
+    doc = _fragment(markup)
+    (authored,) = doc.cssselect('span[data-authored="yes"]')
+    assert authored.text_content() == "Authored layout"
+    (control,) = doc.cssselect("button")
+    assert control.get("value") == value
+    assert control.text_content() == value
+    assert not doc.cssselect("img, b, script")
+    assert "LEAKED-USER" not in markup
+
+
 def test_legacy_helper_inputs_stay_inputs_without_warnings(caplog):
     caplog.set_level(logging.DEBUG)
     with warnings.catch_warnings(record=True) as caught:

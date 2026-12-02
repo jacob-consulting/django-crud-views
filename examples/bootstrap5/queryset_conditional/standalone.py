@@ -19,6 +19,8 @@ from crud_views.lib.viewset import ViewSet
 from queryset_conditional.conditions import REMOTE_CONDITION, VISIT_CONDITION
 from queryset_conditional.models import Service, ServiceRequest
 
+EXAMPLE_SOURCE_FILES = ("models.py", "conditions.py", "standalone.py")
+
 cv_service_request = ViewSet(
     model=ServiceRequest, name="service_request", prefix="service-request", icon_header="fa-solid fa-toolbox"
 )
@@ -52,7 +54,7 @@ class RequestTable(Table):
 
 
 class RequestListView(BreadcrumbMixin, ListViewTableMixin, ListViewPermissionRequired):
-    example_source_files = ("models.py", "conditions.py", "standalone.py")
+    example_source_files = EXAMPLE_SOURCE_FILES
     cv_viewset = cv_service_request
     table_class = RequestTable
 
@@ -61,14 +63,14 @@ class RequestListView(BreadcrumbMixin, ListViewTableMixin, ListViewPermissionReq
 
 
 class RequestCreateView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, CreateViewPermissionRequired):
-    example_source_files = ("models.py", "conditions.py", "standalone.py")
+    example_source_files = EXAMPLE_SOURCE_FILES
     cv_viewset = cv_service_request
     form_class = RequestForm
     cv_message_template_code = _("Created service request “{{ object }}”")
 
 
 class RequestUpdateView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, UpdateViewPermissionRequired):
-    example_source_files = ("models.py", "conditions.py", "standalone.py")
+    example_source_files = EXAMPLE_SOURCE_FILES
     cv_viewset = cv_service_request
     form_class = RequestForm
     cv_message_template_code = _("Updated service request “{{ object }}”")

@@ -1129,6 +1129,86 @@ def exported_page(response):
     return document, payloads[0], json.loads(payloads[0].text)
 
 
+def test_flat_question_detail_reuses_explicit_tree(client, monkeypatch):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",)))
+    assert "flat_question_answer" in _REGISTRY, "The flat question detail must have a registered ViewSet"
+    provider = Mock(wraps=navigation.build_questionnaire_tree)
+    monkeypatch.setattr(views, "questionnaire_navigation", replace(navigation.questionnaire_navigation, items=provider))
+    url = reverse("flat_question_answer-detail", kwargs={"pk": data.questions[1].pk})
+    response = client.get(url)
+    assert response.status_code == 200
+    assert response.context["object"] == data.questions[1]
+    assert response.resolver_match.kwargs == {"pk": str(data.questions[1].pk)}
+    view = response.context["view"]
+    assert not isinstance(view, views.QuestionnaireNavigationMixin)
+    assert provider.call_count == 1
+    (context,) = provider.call_args.args
+    assert context.request is view.request and context.view is view
+    assert context.root is view.object.page_answer.questionnaire_answer
+    assert context.root == data.root
+    result = response.context["tree"]
+    document, _, payload = exported_page(response)
+    assert payload == result.to_data()
+    assert payload[0]["id"] == f"questionnaire-answer:{data.root.pk}"
+    tree = tree_element(response)
+    assert tree.xpath('.//a[@aria-current="page"]/@href') == [url]
+    (owner,) = document.xpath('//header[@class="navigation-demo-owner"]')
+    assert data.root.title in owner.text_content()
+    assert owner.xpath(".//a/@href") == [reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk})]
+    assert not owner.xpath(".//nav")
+    assert "3 of 4 answered" in owner.text_content()
+    assert document.xpath('//div[@class="navigation-demo-split"]/aside//nav')
+    assert document.xpath('//div[@class="navigation-demo-split"]/div[contains(@class,"card")]')
+
+
+def test_flat_question_only_reader_has_no_owner_output(client, monkeypatch):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    actor = get_user_model().objects.create_user(username="question-only")
+    grant_model_perms(actor, models.QuestionAnswer, actions=("view",))
+    client.force_login(actor)
+    assert "flat_question_answer" in _REGISTRY, "The flat question detail must have a registered ViewSet"
+    provider = Mock(wraps=navigation.build_questionnaire_tree)
+    monkeypatch.setattr(views, "questionnaire_navigation", replace(navigation.questionnaire_navigation, items=provider))
+    response = client.get(reverse("flat_question_answer-detail", kwargs={"pk": data.questions[1].pk}))
+    assert response.status_code == 200
+    provider.assert_not_called()
+    assert not response.context.get("tree")
+    document = html.fromstring(response.content)
+    for panel in document.xpath('//*[@id="snippet-panels"]'):
+        panel.drop_tree()
+    assert not document.xpath('//header[@class="navigation-demo-owner"]')
+    assert not document.xpath('//*[@id="navigation-demo-sidebar"] | //*[@class="navigation-demo-split"]')
+    assert not document.xpath('//*[@data-navigation-demo-toggle] | //*[@data-cv-experimental-navigation="tree"]')
+    assert not document.xpath('//*[@id="navigation-demo-questionnaire-data"] | //*[@data-navigation-demo-export]')
+    assert not document.xpath(
+        "//main//a[@href=$url]", url=reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk})
+    )
+    live_text = document.xpath("//main")[0].text_content()
+    assert data.root.title not in live_text and data.first.page.title not in live_text
+    assert "3 of 4 answered" not in live_text
+    (card,) = document.xpath('//div[contains(@class,"navigation-demo-content")]')
+    assert data.questions[1].question.label in card.text_content() and "Yes" in card.text_content()
+    assert "Page answer" not in card.text_content()
+
+
+def test_flat_question_no_grants_denied(client, monkeypatch):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(get_user_model().objects.create_user(username="flat-no-grants"))
+    assert "flat_question_answer" in _REGISTRY, "The flat question detail must have a registered ViewSet"
+    provider = Mock(wraps=navigation.build_questionnaire_tree)
+    monkeypatch.setattr(views, "questionnaire_navigation", replace(navigation.questionnaire_navigation, items=provider))
+    response = client.get(reverse("flat_question_answer-detail", kwargs={"pk": data.questions[1].pk}))
+    assert response.status_code == 403
+    provider.assert_not_called()
+
+
 @pytest.mark.parametrize("readonly", [False, True])
 def test_export_reuse_same_result_on_real_page(client, monkeypatch, readonly):
     views = page_views()

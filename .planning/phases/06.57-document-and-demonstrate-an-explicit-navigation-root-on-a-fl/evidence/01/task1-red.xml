@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="1.975" timestamp="2026-12-02T08:09:24.910357+00:00" hostname="weaver-dev"><testcase classname="navigation_demo.tests" name="test_flat_question_detail_reuses_explicit_tree" time="0.595"><failure message="AssertionError: The flat question detail must have a registered ViewSet&#10;assert 'flat_question_answer' in OrderedDict({'questionnaire_answer': ViewSet(questionnaire_answer), 'page_answer': ViewSet(page_answer), 'question_answer': ViewSet(question_answer)})">client = &lt;django.test.client.Client object at 0x7b9cf06ff380&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7b9cf06fcfb0&gt;
+
+    def test_flat_question_detail_reuses_explicit_tree(client, monkeypatch):
+        views = page_views()
+        models, navigation = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(actor_for(models, actions=("view",)))
+&gt;       assert "flat_question_answer" in _REGISTRY, "The flat question detail must have a registered ViewSet"
+E       AssertionError: The flat question detail must have a registered ViewSet
+E       assert 'flat_question_answer' in OrderedDict({'questionnaire_answer': ViewSet(questionnaire_answer), 'page_answer': ViewSet(page_answer), 'question_answer': ViewSet(question_answer)})
+
+navigation_demo/tests.py:1137: AssertionError</failure></testcase><testcase classname="navigation_demo.tests" name="test_flat_question_no_grants_denied" time="0.610"><failure message="AssertionError: The flat question detail must have a registered ViewSet&#10;assert 'flat_question_answer' in OrderedDict({'questionnaire_answer': ViewSet(questionnaire_answer), 'page_answer': ViewSet(page_answer), 'question_answer': ViewSet(question_answer)})">client = &lt;django.test.client.Client object at 0x76df452fbb60&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x76df45fe9310&gt;
+
+    def test_flat_question_no_grants_denied(client, monkeypatch):
+        views = page_views()
+        models, navigation = demo_modules()
+        data = prepared_answers(models)
+        client.force_login(get_user_model().objects.create_user(username="flat-no-grants"))
+&gt;       assert "flat_question_answer" in _REGISTRY, "The flat question detail must have a registered ViewSet"
+E       AssertionError: The flat question detail must have a registered ViewSet
+E       assert 'flat_question_answer' in OrderedDict({'questionnaire_answer': ViewSet(questionnaire_answer), 'page_answer': ViewSet(page_answer), 'question_answer': ViewSet(question_answer)})
+
+navigation_demo/tests.py:1202: AssertionError</failure></testcase><testcase classname="navigation_demo.tests" name="test_flat_question_only_reader_has_no_owner_output" time="0.615"><failure message="AssertionError: The flat question detail must have a registered ViewSet&#10;assert 'flat_question_answer' in OrderedDict({'questionnaire_answer': ViewSet(questionnaire_answer), 'page_answer': ViewSet(page_answer), 'question_answer': ViewSet(question_answer)})">client = &lt;django.test.client.Client object at 0x788f2e9490a0&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x788f2e2b6ff0&gt;
+
+    def test_flat_question_only_reader_has_no_owner_output(client, monkeypatch):
+        views = page_views()
+        models, navigation = demo_modules()
+        data = prepared_answers(models)
+        actor = get_user_model().objects.create_user(username="question-only")
+        grant_model_perms(actor, models.QuestionAnswer, actions=("view",))
+        client.force_login(actor)
+&gt;       assert "flat_question_answer" in _REGISTRY, "The flat question detail must have a registered ViewSet"
+E       AssertionError: The flat question detail must have a registered ViewSet
+E       assert 'flat_question_answer' in OrderedDict({'questionnaire_answer': ViewSet(questionnaire_answer), 'page_answer': ViewSet(page_answer), 'question_answer': ViewSet(question_answer)})
+
+navigation_demo/tests.py:1174: AssertionError</failure></testcase></testsuite></testsuites>

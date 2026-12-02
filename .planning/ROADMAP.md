@@ -83,7 +83,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.54: Make generated breadcrumb links respect target access - stage 4 (#419) (INSERTED)** - complete: 3/3 plans, 20/20 verified; clean review after CR-01 correction. (completed 2026-11-29)
 - [x] **Phase 06.55: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) (INSERTED)** (completed 2026-12-01)
 - [x] **Phase 06.56: Give experimental features their own Django app and clarify questionnaire navigation (#425) (INSERTED)** (completed 2026-12-01)
-- [ ] **Phase 06.57: Document and demonstrate an explicit navigation root on a flat question detail page (#428) (INSERTED)**
+- [x] **Phase 06.57: Document and demonstrate an explicit navigation root on a flat question detail page (#428) (INSERTED)** (completed 2026-12-02)
 - [ ] **Phase 7: Theme-surface stability policy** - plan 4: `stability.md` freezes the theme surface; a guard test checks it in both directions
 
 ## Backlog decisions
@@ -2706,7 +2706,7 @@ Plans:
 3. Demo client GET regressions verify both routes, exactly one current question, sibling hrefs and followed sibling pages, questionnaire isolation and preserved nested unanswered-question update links.
 4. A question-only reader sees question detail without owner link, tree, counts or exported data; an unauthorized direct request receives ordinary permission denial, and rendered trees retain node-level destination checks.
 5. Demo regressions (`pytest navigation_demo/tests.py -n 4` from `examples/bootstrap5`), affected catalogue/docs checks and `python manage.py check` pass; existing nested behavior and experimental public contracts remain passing.
-**Plans:** 2/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 **Wave 1**
@@ -2871,5 +2871,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 3/3 | Complete | 2026-11-29 |
 | 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 16/16 | In Progress | - |
 | 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 8/8 | Complete | 2026-12-01 |
-| 06.57. Explicit navigation root on a flat question detail page (#428) | 1/2 | In Progress | - |
+| 06.57. Explicit navigation root on a flat question detail page (#428) | 2/2 | Complete | 2026-12-02 |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

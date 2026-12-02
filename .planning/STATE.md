@@ -1,46 +1,54 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.57"
-current_phase_name: "Document and demonstrate an explicit navigation root on a flat question detail page (#428)"
-current_plan: 2
-status: verifying
-stopped_at: Phase 06.57 verified; two human UAT checks pending
-last_updated: "2026-12-02T09:10:43.814Z"
+current_phase: 7
+current_phase_name: Theme-surface stability policy
+current_plan: Not started
+status: planning
+stopped_at: "Phase 06.57 complete; shipping next, #426 required before Phase 7"
+last_updated: "2026-12-02T09:27:35.163Z"
 last_activity: 2026-12-02
-last_activity_desc: Phase 06.57 executed and technically verified; 2 human UAT checks pending
-state_head: 688a2b2fc8d50a1a410f9eab6a0107c164784df9
+last_activity_desc: Phase 06.57 complete; both human UAT checks passed
+state_head: dbe6d72617f143cf7700f1e22e42e429f775ab2b
 progress:
   total_phases: 64
-  completed_phases: 62
+  completed_phases: 63
   total_plans: 350
   completed_plans: 350
+  percent: 98
 milestone_name: milestone
 ---
 
 Total Phases: 64
-Completed Phases: 62
+Completed Phases: 63
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-01)
+See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.57 — Document and demonstrate an explicit navigation root on a flat question detail page (#428)
+**Current focus:** Phase 06.57 ready to ship; consolidated SonarQube cleanup #426 required before Phase 7
 
 ## Current Position
 
-Phase: 06.57 (Document and demonstrate an explicit navigation root on a flat question detail page (#428)) — AWAITING HUMAN UAT
-Current Plan: 2
-Total Plans in Phase: 2
-Status: Technical verification complete; two human UAT checks pending
-Last activity: 2026-12-02 — Phase 06.57 executed and technically verified; 2 human UAT checks pending
+Phase: 7 — Theme-surface stability policy
+Current Plan: Not started
+Total Plans in Phase: 0
+Status: Ready to plan
+Last activity: 2026-12-02 — Phase 06.57 complete; both human UAT checks passed
 
-Next: $gsd-verify-work 06.57. Consolidated SonarQube cleanup #426 remains required before Phase 7.
+Next: $gsd-ship 06.57. Consolidated SonarQube cleanup #426 remains required before Phase 7.
 
-Progress: [█████████░] 97% of phases complete (62/64); 350/350 plans executed
+Progress: [█████████░] 98% of phases complete (63/64); 350/350 plans executed
+
+### Phase 06.57 UAT acceptance and completion — 2026-12-02
+
+- Maintainer passed both acceptance checks: responsive nested/flat/question-only presentation and the recipe/comparison walkthrough. Flat owner NavBar omission was clarified as intentional. UAT is complete: 2 passed, 0 issues, 0 pending/blocked/skipped.
+- The UAT-only predicate authorized canonical verification promotion; the full UAT-plus-verification gate passes with no blockers and a current covered-input fingerprint. Both plans and four tasks are complete. Existing review, validation and security evidence remains current, with zero open threats.
+- Five nonblocking UI recommendations remain documented; their optional backlog disposition is separate from phase acceptance. No product changes or repeated regression runs were needed for this acceptance.
+- Completion-scan warning is a phase-relative path interpretation: evidence/01/task1-red.json exists. No learning files or stale handoffs require processing. Phase 06.57 is ready to ship; consolidated SonarQube cleanup #426 remains required before Phase 7.
 
 ### Phase 06.57 verification close-out — 2026-12-02
 
@@ -2181,7 +2189,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 337
+- Total plans completed: 339
 
 - Total plans completed: 186
 - Average duration: -
@@ -2249,6 +2257,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.54 | 3 | - | - |
 | 06.55 | 16 | - | - |
 | 06.56 | 8 | - | - |
+| 06.57 | 2 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -3130,6 +3139,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T09:10:35.820Z
-Stopped at: Phase 06.57 verified; two human UAT checks pending
-Resume file: .planning/phases/06.57-document-and-demonstrate-an-explicit-navigation-root-on-a-fl/06.57-UAT.md
+Last session: 2026-12-02T09:27:35.163Z
+Stopped at: Phase 06.57 complete; shipping next, #426 required before Phase 7
+Resume file: None

@@ -1,0 +1,247 @@
+{
+  "captured_at": "2026-12-02T20:55:00.892720+00:00",
+  "findings": [
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve Bash -euo pipefail, quoted literal file tests, short-circuit failure order, record parsing without eval, Node/npm identity and original lock/package/engine checks before exec, selected Node PATH and exact argument forwarding. No package install, current full historical-runtime acceptance claim or historical receipt rewrite.",
+      "canonical_key": "AaGgptkHIc4SKMlUenXP",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        ".planning/phases/06-form-button-leaf/06-js-verify.sh#[ -f \"$RECORD\" ]",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py#temporary CLI verification regression suite"
+      ],
+      "implementation_revision": "db41817e57d415489f20daabb2e489194e50d950",
+      "key": "AaGgptkHIc4SKMlUenXP",
+      "owner_task": "06.59-13-02",
+      "rationale": "[ -f \"$RECORD\" ] performs only regular-file existence: first gate before Python parses the record. The operand is double-quoted and cannot undergo word splitting or pathname expansion; it is neither a pattern comparison nor a compound expression inside test. Bash single-bracket test has defined safe semantics for these operands. The outer &&/|| guards fail closed under set -euo pipefail. The $# value is a shell-generated nonnegative decimal integer, not user-controlled arithmetic text. The exact source predicates and guard lines were executed against temporary existing/missing/file/directory/symlink/space/glob/newline/empty path cases, and the unchanged source tail forwards zero/one/multiple hostile-looking literal arguments exactly under the selected Node executable. Retain the proven historical executable rather than substitute syntax without a demonstrated defect. Original source commit 9a623430d8b7f48bd41d909153d44ab10551358f; current source bytes equal that commit. Runtime record and lock proof remain unchanged, not re-certified for the later dependency lock.",
+      "remote_status": "pending",
+      "rule": "shell:S7688",
+      "scope": "main",
+      "source": {
+        "path": ".planning/phases/06-form-button-leaf/06-js-verify.sh",
+        "range": {
+          "endLine": 24,
+          "endOffset": 1,
+          "startLine": 24,
+          "startOffset": 0
+        },
+        "sha256": "09d9235a7cd37b5bd27d796898334c313fe5747726f979b7355f2a3f48b74aae"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve Bash -euo pipefail, quoted literal file tests, short-circuit failure order, record parsing without eval, Node/npm identity and original lock/package/engine checks before exec, selected Node PATH and exact argument forwarding. No package install, current full historical-runtime acceptance claim or historical receipt rewrite.",
+      "canonical_key": "AaGgptkHIc4SKMlUenXQ",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        ".planning/phases/06-form-button-leaf/06-js-verify.sh#[ -r \"$RECORD\" ]",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py#temporary CLI verification regression suite"
+      ],
+      "implementation_revision": "db41817e57d415489f20daabb2e489194e50d950",
+      "key": "AaGgptkHIc4SKMlUenXQ",
+      "owner_task": "06.59-13-02",
+      "rationale": "[ -r \"$RECORD\" ] performs only readability: second predicate short-circuited after record file existence, before parsing. The operand is double-quoted and cannot undergo word splitting or pathname expansion; it is neither a pattern comparison nor a compound expression inside test. Bash single-bracket test has defined safe semantics for these operands. The outer &&/|| guards fail closed under set -euo pipefail. The $# value is a shell-generated nonnegative decimal integer, not user-controlled arithmetic text. The exact source predicates and guard lines were executed against temporary existing/missing/file/directory/symlink/space/glob/newline/empty path cases, and the unchanged source tail forwards zero/one/multiple hostile-looking literal arguments exactly under the selected Node executable. Retain the proven historical executable rather than substitute syntax without a demonstrated defect. Original source commit 9a623430d8b7f48bd41d909153d44ab10551358f; current source bytes equal that commit. Runtime record and lock proof remain unchanged, not re-certified for the later dependency lock.",
+      "remote_status": "pending",
+      "rule": "shell:S7688",
+      "scope": "main",
+      "source": {
+        "path": ".planning/phases/06-form-button-leaf/06-js-verify.sh",
+        "range": {
+          "endLine": 24,
+          "endOffset": 21,
+          "startLine": 24,
+          "startOffset": 20
+        },
+        "sha256": "09d9235a7cd37b5bd27d796898334c313fe5747726f979b7355f2a3f48b74aae"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve Bash -euo pipefail, quoted literal file tests, short-circuit failure order, record parsing without eval, Node/npm identity and original lock/package/engine checks before exec, selected Node PATH and exact argument forwarding. No package install, current full historical-runtime acceptance claim or historical receipt rewrite.",
+      "canonical_key": "AaGgptkHIc4SKMlUenXR",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        ".planning/phases/06-form-button-leaf/06-js-verify.sh#[ -f \"$NODE_BIN\" ]",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py#temporary CLI verification regression suite"
+      ],
+      "implementation_revision": "db41817e57d415489f20daabb2e489194e50d950",
+      "key": "AaGgptkHIc4SKMlUenXR",
+      "owner_task": "06.59-13-02",
+      "rationale": "[ -f \"$NODE_BIN\" ] performs only regular-file existence: first Node gate after parsed absolute single-line path validation, before invocation. The operand is double-quoted and cannot undergo word splitting or pathname expansion; it is neither a pattern comparison nor a compound expression inside test. Bash single-bracket test has defined safe semantics for these operands. The outer &&/|| guards fail closed under set -euo pipefail. The $# value is a shell-generated nonnegative decimal integer, not user-controlled arithmetic text. The exact source predicates and guard lines were executed against temporary existing/missing/file/directory/symlink/space/glob/newline/empty path cases, and the unchanged source tail forwards zero/one/multiple hostile-looking literal arguments exactly under the selected Node executable. Retain the proven historical executable rather than substitute syntax without a demonstrated defect. Original source commit 9a623430d8b7f48bd41d909153d44ab10551358f; current source bytes equal that commit. Runtime record and lock proof remain unchanged, not re-certified for the later dependency lock.",
+      "remote_status": "pending",
+      "rule": "shell:S7688",
+      "scope": "main",
+      "source": {
+        "path": ".planning/phases/06-form-button-leaf/06-js-verify.sh",
+        "range": {
+          "endLine": 45,
+          "endOffset": 1,
+          "startLine": 45,
+          "startOffset": 0
+        },
+        "sha256": "09d9235a7cd37b5bd27d796898334c313fe5747726f979b7355f2a3f48b74aae"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve Bash -euo pipefail, quoted literal file tests, short-circuit failure order, record parsing without eval, Node/npm identity and original lock/package/engine checks before exec, selected Node PATH and exact argument forwarding. No package install, current full historical-runtime acceptance claim or historical receipt rewrite.",
+      "canonical_key": "AaGgptkIIc4SKMlUenXS",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        ".planning/phases/06-form-button-leaf/06-js-verify.sh#[ -x \"$NODE_BIN\" ]",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py#temporary CLI verification regression suite"
+      ],
+      "implementation_revision": "db41817e57d415489f20daabb2e489194e50d950",
+      "key": "AaGgptkIIc4SKMlUenXS",
+      "owner_task": "06.59-13-02",
+      "rationale": "[ -x \"$NODE_BIN\" ] performs only executability: second Node predicate short-circuited after file existence, before invocation. The operand is double-quoted and cannot undergo word splitting or pathname expansion; it is neither a pattern comparison nor a compound expression inside test. Bash single-bracket test has defined safe semantics for these operands. The outer &&/|| guards fail closed under set -euo pipefail. The $# value is a shell-generated nonnegative decimal integer, not user-controlled arithmetic text. The exact source predicates and guard lines were executed against temporary existing/missing/file/directory/symlink/space/glob/newline/empty path cases, and the unchanged source tail forwards zero/one/multiple hostile-looking literal arguments exactly under the selected Node executable. Retain the proven historical executable rather than substitute syntax without a demonstrated defect. Original source commit 9a623430d8b7f48bd41d909153d44ab10551358f; current source bytes equal that commit. Runtime record and lock proof remain unchanged, not re-certified for the later dependency lock.",
+      "remote_status": "pending",
+      "rule": "shell:S7688",
+      "scope": "main",
+      "source": {
+        "path": ".planning/phases/06-form-button-leaf/06-js-verify.sh",
+        "range": {
+          "endLine": 45,
+          "endOffset": 23,
+          "startLine": 45,
+          "startOffset": 22
+        },
+        "sha256": "09d9235a7cd37b5bd27d796898334c313fe5747726f979b7355f2a3f48b74aae"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve Bash -euo pipefail, quoted literal file tests, short-circuit failure order, record parsing without eval, Node/npm identity and original lock/package/engine checks before exec, selected Node PATH and exact argument forwarding. No package install, current full historical-runtime acceptance claim or historical receipt rewrite.",
+      "canonical_key": "AaGgptkIIc4SKMlUenXT",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        ".planning/phases/06-form-button-leaf/06-js-verify.sh#[ -f \"$NPM_CLI\" ]",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py#temporary CLI verification regression suite"
+      ],
+      "implementation_revision": "db41817e57d415489f20daabb2e489194e50d950",
+      "key": "AaGgptkIIc4SKMlUenXT",
+      "owner_task": "06.59-13-02",
+      "rationale": "[ -f \"$NPM_CLI\" ] performs only regular-file existence: first npm gate after parsed absolute single-line path validation, before JS identity/lock checks. The operand is double-quoted and cannot undergo word splitting or pathname expansion; it is neither a pattern comparison nor a compound expression inside test. Bash single-bracket test has defined safe semantics for these operands. The outer &&/|| guards fail closed under set -euo pipefail. The $# value is a shell-generated nonnegative decimal integer, not user-controlled arithmetic text. The exact source predicates and guard lines were executed against temporary existing/missing/file/directory/symlink/space/glob/newline/empty path cases, and the unchanged source tail forwards zero/one/multiple hostile-looking literal arguments exactly under the selected Node executable. Retain the proven historical executable rather than substitute syntax without a demonstrated defect. Original source commit 9a623430d8b7f48bd41d909153d44ab10551358f; current source bytes equal that commit. Runtime record and lock proof remain unchanged, not re-certified for the later dependency lock.",
+      "remote_status": "pending",
+      "rule": "shell:S7688",
+      "scope": "main",
+      "source": {
+        "path": ".planning/phases/06-form-button-leaf/06-js-verify.sh",
+        "range": {
+          "endLine": 46,
+          "endOffset": 1,
+          "startLine": 46,
+          "startOffset": 0
+        },
+        "sha256": "09d9235a7cd37b5bd27d796898334c313fe5747726f979b7355f2a3f48b74aae"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve Bash -euo pipefail, quoted literal file tests, short-circuit failure order, record parsing without eval, Node/npm identity and original lock/package/engine checks before exec, selected Node PATH and exact argument forwarding. No package install, current full historical-runtime acceptance claim or historical receipt rewrite.",
+      "canonical_key": "AaGgptkIIc4SKMlUenXU",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        ".planning/phases/06-form-button-leaf/06-js-verify.sh#[ -r \"$NPM_CLI\" ]",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py#temporary CLI verification regression suite"
+      ],
+      "implementation_revision": "db41817e57d415489f20daabb2e489194e50d950",
+      "key": "AaGgptkIIc4SKMlUenXU",
+      "owner_task": "06.59-13-02",
+      "rationale": "[ -r \"$NPM_CLI\" ] performs only readability: second npm predicate short-circuited after file existence, before JS identity/lock checks. The operand is double-quoted and cannot undergo word splitting or pathname expansion; it is neither a pattern comparison nor a compound expression inside test. Bash single-bracket test has defined safe semantics for these operands. The outer &&/|| guards fail closed under set -euo pipefail. The $# value is a shell-generated nonnegative decimal integer, not user-controlled arithmetic text. The exact source predicates and guard lines were executed against temporary existing/missing/file/directory/symlink/space/glob/newline/empty path cases, and the unchanged source tail forwards zero/one/multiple hostile-looking literal arguments exactly under the selected Node executable. Retain the proven historical executable rather than substitute syntax without a demonstrated defect. Original source commit 9a623430d8b7f48bd41d909153d44ab10551358f; current source bytes equal that commit. Runtime record and lock proof remain unchanged, not re-certified for the later dependency lock.",
+      "remote_status": "pending",
+      "rule": "shell:S7688",
+      "scope": "main",
+      "source": {
+        "path": ".planning/phases/06-form-button-leaf/06-js-verify.sh",
+        "range": {
+          "endLine": 46,
+          "endOffset": 22,
+          "startLine": 46,
+          "startOffset": 21
+        },
+        "sha256": "09d9235a7cd37b5bd27d796898334c313fe5747726f979b7355f2a3f48b74aae"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve Bash -euo pipefail, quoted literal file tests, short-circuit failure order, record parsing without eval, Node/npm identity and original lock/package/engine checks before exec, selected Node PATH and exact argument forwarding. No package install, current full historical-runtime acceptance claim or historical receipt rewrite.",
+      "canonical_key": "AaGgptkIIc4SKMlUenXV",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        ".planning/phases/06-form-button-leaf/06-js-verify.sh#[ \"$#\" -gt 0 ]",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py#temporary CLI verification regression suite"
+      ],
+      "implementation_revision": "db41817e57d415489f20daabb2e489194e50d950",
+      "key": "AaGgptkIIc4SKMlUenXV",
+      "owner_task": "06.59-13-02",
+      "rationale": "[ \"$#\" -gt 0 ] performs only numeric argument count: final branch after all runtime/lock proofs: preserve no-argument suite vs test paths forwarded after --. The operand is double-quoted and cannot undergo word splitting or pathname expansion; it is neither a pattern comparison nor a compound expression inside test. Bash single-bracket test has defined safe semantics for these operands. The outer &&/|| guards fail closed under set -euo pipefail. The $# value is a shell-generated nonnegative decimal integer, not user-controlled arithmetic text. The exact source predicates and guard lines were executed against temporary existing/missing/file/directory/symlink/space/glob/newline/empty path cases, and the unchanged source tail forwards zero/one/multiple hostile-looking literal arguments exactly under the selected Node executable. Retain the proven historical executable rather than substitute syntax without a demonstrated defect. Original source commit 9a623430d8b7f48bd41d909153d44ab10551358f; current source bytes equal that commit. Runtime record and lock proof remain unchanged, not re-certified for the later dependency lock.",
+      "remote_status": "pending",
+      "rule": "shell:S7688",
+      "scope": "main",
+      "source": {
+        "path": ".planning/phases/06-form-button-leaf/06-js-verify.sh",
+        "range": {
+          "endLine": 134,
+          "endOffset": 4,
+          "startLine": 134,
+          "startOffset": 3
+        },
+        "sha256": "09d9235a7cd37b5bd27d796898334c313fe5747726f979b7355f2a3f48b74aae"
+      }
+    }
+  ],
+  "owner_task": "06.59-13-02",
+  "project": "jacob-consulting_django-crud-views",
+  "revision_note": "HEAD at verification plus current source/input hashes bind the tested bytes committed with this record; remote status pending.",
+  "verification": [
+    {
+      "additional_checks": [
+        {
+          "argv": [
+            "bash",
+            "-n",
+            ".planning/phases/06-form-button-leaf/06-js-verify.sh"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-c",
+        "import json, os, pathlib, re, subprocess, sys, tempfile\nsource = pathlib.Path(\".planning/phases/06-form-button-leaf/06-js-verify.sh\").read_text()\nguards = [line for line in source.splitlines() if line.startswith(\"[ -f \")]\nassert len(guards) == 3\npredicates = re.findall(r'\\[ -(?:f|r|x) \"\\$(?:RECORD|NODE_BIN|NPM_CLI)\" \\]', \"\\n\".join(guards))\nassert len(predicates) == 6\nassert 'if [ \"$#\" -gt 0 ]; then' in source\ncount = 0\nwith tempfile.TemporaryDirectory(prefix=\"cv0659-shell-\") as temp:\n    root = pathlib.Path(temp)\n    regular = root / \"normal file\"; regular.write_text(\"data\")\n    executable = root / \"executable\"; executable.write_text(\"#!/bin/sh\\n\"); executable.chmod(0o700)\n    strange = root / \"- glob[*] newline\\n.txt\"; strange.write_text(\"data\")\n    link = root / \"symlink\"; link.symlink_to(regular)\n    broken = root / \"broken\"; broken.symlink_to(root / \"absent\")\n    # Each value stays one quoted pathname; no expansion, glob or option injection.\n    values = [str(regular), str(executable), str(strange), str(link), str(broken), str(root), str(root / \"absent\"), \"\"]\n    for expression in predicates:\n        flag, variable = re.search(r'-(f|r|x) \"\\$(\\w+)\"', expression).groups()\n        for value in values:\n            expected = os.path.isfile(value) if flag == \"f\" else os.access(value, os.R_OK if flag == \"r\" else os.X_OK)\n            result = subprocess.run([\"bash\", \"-c\", \"set -u; \" + expression], env={**os.environ, variable: value}, capture_output=True, text=True)\n            assert result.returncode == (0 if expected else 1), (expression, repr(value), result.stderr)\n            count += 1\n    for line in guards:\n        variable = re.search(r'\"\\$(\\w+)\"', line).group(1)\n        access = os.X_OK if \" -x \" in line else os.R_OK\n        for value in values:\n            result = subprocess.run([\"bash\", \"-c\", \"set -eu; fail() { exit 42; }; \" + line], env={**os.environ, variable: value}, capture_output=True, text=True)\n            expected = 0 if os.path.isfile(value) and os.access(value, access) else 42\n            assert result.returncode == expected, (line, repr(value), result.stderr)\n            count += 1\n    node = \"/home/alex/.nvm/versions/node/v24.21.0/bin/node\"\n    cli = root / \"npm fixture.js\"\n    cli.write_text(\"console.log(JSON.stringify({args: process.argv.slice(2), cwd:process.cwd(), node:process.execPath}));\")\n    # Execute the unchanged source tail with a temporary CLI: no npm, package install or real test invocation.\n    tail = source[source.index('cd -- \"$REPO_ROOT\"'):]\n    for args in ([], [\"one.test.js\"], [\"space name.test.js\", \"--literal\", \"glob[*]\\nline.test.js\"]):\n        result = subprocess.run([\"bash\", \"-c\", \"set -euo pipefail; \" + tail, \"fixture\", *args], env={**os.environ, \"REPO_ROOT\":temp, \"NODE_BIN\":node, \"NPM_CLI\":str(cli)}, capture_output=True, text=True)\n        assert result.returncode == 0, result.stderr\n        data = json.loads(result.stdout)\n        assert data[\"args\"] == [\"--prefix\", \".\", \"test\"] + ([\"--\", *args] if args else [])\n        assert data[\"cwd\"] == temp\n        assert pathlib.Path(data[\"node\"]).resolve() == pathlib.Path(node).resolve()\n        count += 1\nprint(f\"SHELL_CASES={count}: six exact quoted unary predicates, three fail-closed compound guards, numeric argument branch and exact exec forwarding passed with temporary fixtures.\")\ntest = \".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py\"\nresult = subprocess.run([sys.executable, \"-m\", \"pytest\", test, \"-q\"], capture_output=True, text=True)\nprint(result.stdout + result.stderr, end=\"\")\nassert result.returncode == 0\nassert \"16 passed\" in result.stdout\n"
+      ],
+      "case_counts": {
+        "drift_pytest": 16,
+        "shell_predicate_and_forwarding_cases": 75
+      },
+      "count": 91,
+      "cwd": ".",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T20:55:00.861333+00:00",
+      "implementation_revision": "db41817e57d415489f20daabb2e489194e50d950",
+      "input_hashes": {
+        ".planning/phases/06-form-button-leaf/06-js-verify.sh": "09d9235a7cd37b5bd27d796898334c313fe5747726f979b7355f2a3f48b74aae",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py": "41c43be6a2403c7f6e5294c771d0d341949ab61c9529674333416a6bbeaaad2e",
+        "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d"
+      },
+      "log": {
+        "output": "SHELL_CASES=75: six exact quoted unary predicates, three fail-closed compound guards, numeric argument branch and exact exec forwarding passed with temporary fixtures.\n................                                                         [100%]\n16 passed in 0.58s\n",
+        "sha256": "31a79db9946b082616b4e3ed7b496e9c2680397cd4d1b8b3707978ab3e13d069"
+      },
+      "versions": {
+        "bash": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+        "node": "v24.21.0",
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    }
+  ]
+}

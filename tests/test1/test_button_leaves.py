@@ -455,7 +455,8 @@ def test_card_post_action_is_a_button(client_full, author_douglas_adams, monkeyp
     assert not row.cssselect("a[href='#']")
     form = row.cssselect(f"form#{buttons[0].get('data-cv-target')}")[0]
     token = form.cssselect("input[name=csrfmiddlewaretoken]")
-    assert len(token) == 1 and token[0].get("value")
+    assert len(token) == 1
+    assert token[0].get("value")
     children = list(row)
     assert children.index(form) < children.index(buttons[0])
     assert all(b.get("cv-key") for b in row.cssselect("a, button"))
@@ -680,7 +681,8 @@ def test_element_menu_toggle_unchanged(client_full, author_douglas_adams, monkey
 def test_host_filter_toggle_closed():
     button = _filter_toggle(False)
     classes = button.get("class").split()
-    assert "icon-funnel" in classes and "icon-x" not in classes
+    assert "icon-funnel" in classes
+    assert "icon-x" not in classes
     assert button.get("data-cv-filter-icon-open") == "icon-funnel"
     assert button.get("data-cv-filter-icon-close") == "icon-x"
     assert not button.cssselect("[data-cv-filter-icon]")
@@ -691,7 +693,8 @@ def test_host_filter_toggle_closed():
 @host_icons
 def test_host_filter_toggle_open():
     classes = _filter_toggle(True).get("class").split()
-    assert "icon-x" in classes and "icon-funnel" not in classes
+    assert "icon-x" in classes
+    assert "icon-funnel" not in classes
 
 
 @host_icons

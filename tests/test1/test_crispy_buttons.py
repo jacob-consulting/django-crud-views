@@ -108,7 +108,8 @@ def test_filter_buttons(client_user_publisher_view, cv_publisher):
     """The stock filter actions are layout leaf buttons (06-05) with their table classes and original ids."""
     html = client_user_publisher_view.get(url(cv_publisher, "list")).content.decode()
     apply_ = button(html, id="filter-button")
-    assert 'class="btn btn-primary"' in apply_ and 'type="submit"' in apply_
+    assert 'class="btn btn-primary"' in apply_
+    assert 'type="submit"' in apply_
     reset = button(html, id="filter-button-reset")
     assert 'class="btn btn-secondary"' in reset
     assert 'type="reset"' in reset
@@ -201,7 +202,8 @@ def test_endpoint_layout_controls_are_buttons(client_user_author_add, cv_author)
     # label mode, the form floor: no icon, no hidden text, no generated title
     for el in (submit, cancel):
         assert not el.cssselect("i, svg, span.visually-hidden")
-        assert el.get("title") is None and el.get("data-cv-tooltip") is None
+        assert el.get("title") is None
+        assert el.get("data-cv-tooltip") is None
 
 
 def test_standalone_layout_submit_is_one_button():
@@ -258,7 +260,8 @@ def test_form_floor_selects_the_body(mode):
         assert (el.get("title"), el.get("data-cv-tooltip")) == ("Save", "form")
     else:
         assert not hidden
-        assert el.get("title") is None and el.get("data-cv-tooltip") is None
+        assert el.get("title") is None
+        assert el.get("data-cv-tooltip") is None
 
 
 LITERALS = [
@@ -354,8 +357,9 @@ def test_legacy_helper_inputs_stay_inputs_without_warnings(caplog):
 @pytest.mark.parametrize("slot", ["formset:control", "form:unknown", "form:", "context:primary", "form:hidden-label"])
 def test_layout_render_rejects_non_form_slots(slot):
     control = Submit("go", "Go", slot=slot)  # constructing never rejects (legacy helper.inputs keep any slot)
+    helper = _helper(control)
     with pytest.raises(ValueError, match="slot"):
-        _render(_helper(control))
+        _render(helper)
 
 
 def test_layout_render_does_not_touch_the_context_or_adapter():
@@ -409,7 +413,7 @@ def custom_templates(settings):
         "django.template.loaders.app_directories.Loader",
     ]
     settings.TEMPLATES = templates
-    yield
+    return None
 
 
 def _custom_fields(markup: str) -> list[str]:
@@ -466,7 +470,8 @@ def test_custom_template_gets_only_normalized_fields(custom_templates):
     context = Context({"input": "OUTER-INPUT", "cv_label": "OUTER"})
     context.push({"form": _EmptyForm(), "helper": _helper(control)})
     fields = _custom_fields(CRISPY.render(context))
-    assert fields[5] == "Back" and fields[10] == "input="
+    assert fields[5] == "Back"
+    assert fields[10] == "input="
 
 
 NAMES = [
@@ -535,7 +540,8 @@ def test_reserved_attributes_resolve_to_one(mode, order):
     assert el.get("data-cv-cancel-url") == "/hyphen/"
     assert el.get("data-x") == "h"
     assert el.get("aria-label") == "Back to list"
-    assert el.get("formnovalidate") is not None and el.get("hidden") is None
+    assert el.get("formnovalidate") is not None
+    assert el.get("hidden") is None
     if mode == "icon":
         assert (el.get("title"), el.get("data-cv-tooltip")) == ("Back", "form")
     else:
@@ -585,7 +591,8 @@ def test_hostile_literals_never_create_nodes_or_attributes(text, safe, mode):
     assert el.get("value") == text
     # the label span; "both" and "icon" put the kind's icon element in front of it
     assert el.cssselect("span")[0].text_content() == text
-    assert el.get("data-note") == text and el.get("aria-label") == text
+    assert el.get("data-note") == text
+    assert el.get("aria-label") == text
     expected = {"type", "name", "value", "id", "class", "data-note", "aria-label"}
     if mode != "icon":
         assert el.get("title") == text  # the caller's title stays an ordinary attribute
@@ -633,10 +640,13 @@ def test_interleaved_renders_of_one_shared_adapter_are_independent():
     for context, mode in ((first, "label"), (second, "icon"), (first, "label"), (second, "icon")):
         with override_settings(CRUD_VIEWS_LABEL_MODE_DEFAULTS={"form": mode}):
             out.append(CRISPY.render(context))
-    assert out[0] == out[2] and out[1] == out[3] and out[0] != out[1]
+    assert out[0] == out[2]
+    assert out[1] == out[3]
+    assert out[0] != out[1]
     (label,) = _buttons(out[0])
     (icon,) = _buttons(out[1])
-    assert label.get("title") is None and icon.get("title") == "Go"
+    assert label.get("title") is None
+    assert icon.get("title") == "Go"
     for el in (label, icon):
         assert (el.get("name"), el.get("value"), el.get("id"), el.get("class"), el.get("data-x")) == (
             "search-the-site",
@@ -767,7 +777,8 @@ def _modes(markup: str) -> dict[str, tuple[str, str]]:
     for tag, pairs in seen.items():
         submit = {m for w, m in pairs if w == "s"}
         cancel = {m for w, m in pairs if w == "c"}
-        assert len(submit) == 1 and len(cancel) == 1, (tag, pairs)
+        assert len(submit) == 1, (tag, pairs)
+        assert len(cancel) == 1, (tag, pairs)
         result[tag] = (submit.pop(), cancel.pop())
     return result
 
@@ -1045,7 +1056,8 @@ def test_formset_render_failure_leaves_the_caller_context_unchanged(owners):
 def test_formset_transport_key_is_private(owners):
     from crud_views.lib.crispy.buttons import _CV_PAGE_OWNER
 
-    assert _CV_PAGE_OWNER.startswith("_") and not _CV_PAGE_OWNER.startswith("cv_")
+    assert _CV_PAGE_OWNER.startswith("_")
+    assert not _CV_PAGE_OWNER.startswith("cv_")
     markup = _render_formsets(owners, _xformset(_row(owners, "row", None, None)), view=owners.P)
     assert _CV_PAGE_OWNER not in markup
 
@@ -1144,7 +1156,8 @@ def test_explicit_icon_keyword(mode):
         (named,) = _buttons(_render(_helper(Button("go", "Go", icon="workflow"))))
     assert _icon_classes(rocket) == ["fa-solid fa-rocket"]
     assert _icon_classes(named) == [WORKFLOW_ICON]
-    assert rocket.get("icon") is None and named.get("icon") is None
+    assert rocket.get("icon") is None
+    assert named.get("icon") is None
 
 
 @pytest.mark.parametrize("value", [None, ""])
@@ -1177,7 +1190,8 @@ def test_explicit_none_or_empty_icon_suppresses_the_kind_default(kind, value):
 def test_icon_keyword_is_configuration_not_an_attribute():
     ours = Submit("go", "Go", icon="fas:rocket", data_x="1")
     theirs_attrs = str(ours.flat_attrs)
-    assert "icon" not in theirs_attrs and 'data-x="1"' in theirs_attrs
+    assert "icon" not in theirs_attrs
+    assert 'data-x="1"' in theirs_attrs
     # a legacy helper input keeps its extra attributes and never serializes icon=
     markup = _render(_helper(inputs=[Submit("go", "Go", icon="fas:rocket", data_x="1")]))
     (el,) = _fragment(markup).cssselect("input[name=go]")
@@ -1245,8 +1259,10 @@ def test_package_forms_render_their_semantic_icons(request, page, mode, author_d
             assert hidden == [text]
             assert (el.get("title"), el.get("data-cv-tooltip")) == (text, "form")
         else:
-            assert not hidden and [s.text for s in el.cssselect("span")] == [text]
-            assert el.get("title") is None and el.get("data-cv-tooltip") is None
+            assert not hidden
+            assert [s.text for s in el.cssselect("span")] == [text]
+            assert el.get("title") is None
+            assert el.get("data-cv-tooltip") is None
 
 
 @pytest.mark.django_db
@@ -1430,7 +1446,8 @@ def test_form_instances_do_not_share_icons_or_language():
         ["fa-solid fa-xmark"],
     )
     assert seen == [(rocket, xmark), (floppy, xmark), (rocket, xmark), (floppy, xmark), (bolt, xmark), (floppy, xmark)]
-    assert PlainForm.submit_icon == "save" and RocketForm.submit_icon == "fas:rocket"
+    assert PlainForm.submit_icon == "save"
+    assert RocketForm.submit_icon == "fas:rocket"
 
 
 # --- the filter helper lifecycle (06-05): real {% crispy form helper %} renders ----------------------------------
@@ -1506,7 +1523,8 @@ def test_filter_class_layout_is_cloned_per_instance_and_actions_appear_once():
     first = _new_filter_helper(helper_cls)
     second = _new_filter_helper(helper_cls, form=form)
     assert second.form is form
-    assert first.layout is not class_layout and second.layout is not class_layout
+    assert first.layout is not class_layout
+    assert second.layout is not class_layout
     assert first.layout is not second.layout
 
     expected = _fields("name", "city") + DEFAULT_ACTIONS + HIDDEN_SORT
@@ -1564,7 +1582,8 @@ def test_filter_layout_replacement_is_respected_with_one_action_group(when):
         assert _controls_of(out) == _fields("city", "name") + DEFAULT_ACTIONS + HIDDEN_SORT
         assert len(_action_groups(out)) == 1
         assert _controls_of(_filter_render(_CityForm(), other)) == _fields("name") + DEFAULT_ACTIONS + HIDDEN_SORT
-    assert len(replacement.fields) == 1 and replacement.fields[0].fields == ["city", "name"]
+    assert len(replacement.fields) == 1
+    assert replacement.fields[0].fields == ["city", "name"]
     assert helper.layout is not replacement
     assert helper.form is form
 
@@ -1652,11 +1671,13 @@ def test_filter_action_hook_none_empty_and_equal_labels():
 
     omitted = _new_filter_helper(_filter_helper_class(layout=Layout("name", "city"), actions=None))
     out = _filter_render(form, omitted)
-    assert _controls_of(out) == fields + HIDDEN_SORT and _action_groups(out) == []
+    assert _controls_of(out) == fields + HIDDEN_SORT
+    assert _action_groups(out) == []
 
     empty = _new_filter_helper(_filter_helper_class(layout=Layout("name", "city"), actions=FormActions))
     out = _filter_render(form, empty)
-    assert _controls_of(out) == fields + HIDDEN_SORT and len(_action_groups(out)) == 1
+    assert _controls_of(out) == fields + HIDDEN_SORT
+    assert len(_action_groups(out)) == 1
 
     def same_label_actions():
         return FormActions(
@@ -1761,11 +1782,14 @@ def test_filter_custom_layout_class_keeps_its_behavior_while_isolated():
     helper.layout = caller
     for _ in range(2):
         out = _filter_render(_CityForm(), helper)
-        assert out.count("<p>marked</p>") == 1 and out.count("<em>note</em>") == 1
+        assert out.count("<p>marked</p>") == 1
+        assert out.count("<em>note</em>") == 1
         assert _controls_of(out) == _fields("city") + DEFAULT_ACTIONS + HIDDEN_SORT
         assert len(_action_groups(out)) == 1
-    assert isinstance(helper.layout, MarkedLayout) and helper.layout is not caller
-    assert type(caller) is MarkedLayout and len(caller.fields) == 2
+    assert isinstance(helper.layout, MarkedLayout)
+    assert helper.layout is not caller
+    assert type(caller) is MarkedLayout
+    assert len(caller.fields) == 2
     assert bool(MarkedLayout()) is False  # the user's class keeps crispy's len-based truthiness
 
 
@@ -1784,13 +1808,15 @@ def test_filter_layout_that_cannot_be_deep_copied_names_the_helper(when):
     locked = Layout(LockedHTML("<em>note</em>"), "city")
     match = r"FilterHelper\.layout must be deep-copyable \(each helper renders its own copy\)"
     if when == "class":
+        helper_class = _filter_helper_class(layout=locked)
         with pytest.raises(TypeError, match=match) as exc_info:
-            _new_filter_helper(_filter_helper_class(layout=locked))
+            _new_filter_helper(helper_class)
     else:
         helper = _new_filter_helper(_filter_helper_class(layout=Layout("name")))
         helper.layout = locked
+        form = _CityForm()
         with pytest.raises(TypeError, match=match) as exc_info:
-            _filter_render(_CityForm(), helper)
+            _filter_render(form, helper)
     assert isinstance(exc_info.value.__cause__, TypeError)
     assert len(locked.fields) == 2  # the caller's layout is untouched
 
@@ -1836,10 +1862,12 @@ def _copied_buttons(out: str, mode: str) -> list[tuple]:
         assert span.text == label
         if mode == "icon":
             assert span.get("class") == "visually-hidden"
-            assert el.get("title") == label and el.get("data-cv-tooltip") == "form"
+            assert el.get("title") == label
+            assert el.get("data-cv-tooltip") == "form"
         else:
             assert span.get("class") is None
-            assert el.get("title") is None and el.get("data-cv-tooltip") is None
+            assert el.get("title") is None
+            assert el.get("data-cv-tooltip") is None
         seen.append((el.get("id"), el.get("class")))
     return seen
 
@@ -1882,7 +1910,9 @@ def test_copied_filter_layout_keeps_kind_icons(where, mode, strict, caplog):
     assert (submit_id, reset_id) == ("submit-id-submit", "reset-id-reset")
     assert "x-go" in submit_class.split()
     # the source layout is never rendered or mutated: each helper renders its own copy of its buttons
-    assert source.fields[0] == "name" and source.fields[1] is source_actions and len(source.fields) == 2
+    assert source.fields[0] == "name"
+    assert source.fields[1] is source_actions
+    assert len(source.fields) == 2
     assert source_actions.fields == source_buttons
     copies = [current.layout.fields[1].fields for current in (helper, other)]
     assert all(len(buttons) == 2 for buttons in copies)
@@ -1903,7 +1933,8 @@ def test_copied_adapter_keeps_icon_contract(kind):
         assert copied is not original
         for mode in ("label", "both", "icon"):
             data = cv_button_data({**copied._cv_button_context(), "cv_label_mode": mode}, "form")
-            assert type(data["cv_icon"]) is str and data["cv_icon"] == KIND_ICON_NAMES[kind]
+            assert type(data["cv_icon"]) is str
+            assert data["cv_icon"] == KIND_ICON_NAMES[kind]
     copied = copy.deepcopy(original)
     for mode in ("both", "icon"):
         with override_settings(CRUD_VIEWS_LABEL_MODE_DEFAULTS={"form": mode}, CRUD_VIEWS_STRICT=True):
@@ -1927,7 +1958,8 @@ def test_copied_adapter_preserves_explicit_icon(control, expected, fa):
     """D-16: an explicit icon= (a choice, or None / "" for no icon) survives copying and is never the kind default."""
     for copied in (copy.copy(control), copy.deepcopy(control)):
         raw = copied._cv_button_context()["cv_icon"]
-        assert raw == expected and type(raw) is type(expected)
+        assert raw == expected
+        assert type(raw) is type(expected)
         with override_settings(CRUD_VIEWS_LABEL_MODE_DEFAULTS={"form": "both"}, CRUD_VIEWS_STRICT=True):
             (el,) = _buttons(_render(_helper(copied)))
         assert _icon_classes(el) == fa
@@ -2008,7 +2040,8 @@ def test_explicit_none_inherits_and_table_none_selects_button():
         assert _links(_render(_helper(Button("reset", "Back", tag=None, data_cv_cancel_url="/b/"))))
     with override_settings(CRUD_VIEWS_BUTTON_CLASSES={"form:cancel-tag": None}):
         markup = _render(_helper(Button("reset", "Back", data_cv_cancel_url="/b/")))
-    assert not _links(markup) and len(_buttons(markup)) == 1
+    assert not _links(markup)
+    assert len(_buttons(markup)) == 1
 
 
 INVALID_TAGS = ["", " a", "a ", "A", "Button", "BUTTON", "link", "anchor", 0, 1, True, False, ["a"], {"a": 1}, b"a"]
@@ -2087,8 +2120,11 @@ def test_selected_invalid_configuration_raises_in_strict_mode(value, state):
     if state == "disabled":
         extras["disabled"] = True
     config = override_settings(CRUD_VIEWS_BUTTON_CLASSES={"form:cancel-tag": value}, CRUD_VIEWS_STRICT=True)
-    with config, pytest.raises(ValueError, match="form:cancel-tag"):
-        _render(_helper(Button("reset", "Back", **extras)))
+    with config:
+        control = Button("reset", "Back", **extras)
+        helper = _helper(control)
+        with pytest.raises(ValueError, match="form:cancel-tag"):
+            _render(helper)
 
 
 @pytest.mark.parametrize("value", INVALID_CONFIG, ids=repr)
@@ -2103,7 +2139,8 @@ def test_selected_invalid_configuration_warns_and_renders_a_button_when_lenient(
     (el,) = _buttons(markup)
     assert el.get("type") == "button"
     (message,) = _tag_warnings(caplog)
-    assert "form:cancel-tag" in message and repr(value) in message
+    assert "form:cancel-tag" in message
+    assert repr(value) in message
 
 
 @pytest.mark.parametrize("explicit", ["button", "a"])
@@ -2129,7 +2166,8 @@ def test_missing_or_empty_destination_keeps_the_button(extras):
         with override_settings(CRUD_VIEWS_BUTTON_CLASSES=LINK):
             markup = _render(_helper(control))
         assert markup == expected
-        assert not _links(markup) and "href" not in markup
+        assert not _links(markup)
+        assert "href" not in markup
 
 
 @pytest.mark.parametrize("order", ["underscore-first", "hyphen-first"])
@@ -2221,7 +2259,8 @@ def test_tag_choice_is_resolved_per_render():
             for control in (shared, copied):
                 seen.append(len(_links(_render(_helper(control)))))
     assert seen == [0, 0, 1, 1, 0, 0, 1, 1]
-    assert shared._cv_tag is None and copied._cv_tag is None
+    assert shared._cv_tag is None
+    assert copied._cv_tag is None
 
 
 # --- cancel link attributes (Phase 6.1, D-05, D-07, D-15): one destination, no button-only attributes -------------
@@ -2303,7 +2342,8 @@ def test_cancel_link_with_conflicting_extras_renders_one_authoritative_href(mode
     assert link.get("href") == "/back/?a=1&b=2"
     assert (link.get("id"), link.get("class")) == ("button-id-reset", "btn btn-secondary")
     assert (link.get("target"), link.get("rel"), link.get("data-x")) == ("_blank", "noopener", "1")
-    assert "/evil/" not in markup.lower() and "/marker/" not in markup
+    assert "/evil/" not in markup.lower()
+    assert "/marker/" not in markup
 
 
 @pytest.mark.parametrize("spelling", ["lower", "upper"])
@@ -2396,11 +2436,14 @@ def test_cancel_link_hostile_literals_never_create_nodes_or_attributes(text, saf
     (link,) = doc.cssselect("a")
     assert not doc.cssselect("img, b, script, button")
     names = _raw_names(_start_tag(markup, "a"))
-    assert len(names) == len(set(names)) and names.count("href") == 1
+    assert len(names) == len(set(names))
+    assert names.count("href") == 1
     # decoded once: the parsed values equal the original text exactly (no double escaping, nothing evaluated)
     assert link.get("href") == destination
     assert link.cssselect("span")[-1].text_content() == text
-    assert link.get("target") == text and link.get("data-note") == text and link.get("aria-label") == text
+    assert link.get("target") == text
+    assert link.get("data-note") == text
+    assert link.get("aria-label") == text
     expected = {"href", "id", "class", "target", "data-note", "aria-label"}
     if mode != "icon":
         assert link.get("title") == text
@@ -2462,7 +2505,7 @@ def tagged_templates(settings):
         "django.template.loaders.app_directories.Loader",
     ]
     settings.TEMPLATES = templates
-    yield
+    return None
 
 
 def test_old_custom_template_renders_its_fields_under_a_configured_link(custom_templates):
@@ -2472,7 +2515,8 @@ def test_old_custom_template_renders_its_fields_under_a_configured_link(custom_t
     expected = _custom_fields(_render(_helper(control), input="OUTER-INPUT", outer="OUTER"))
     with override_settings(CRUD_VIEWS_BUTTON_CLASSES=LINK):
         markup = _render(_helper(control), input="OUTER-INPUT", outer="OUTER")
-    assert _custom_name(markup) == "explicit" and not _links(markup)
+    assert _custom_name(markup) == "explicit"
+    assert not _links(markup)
     assert _custom_fields(markup) == expected
     assert expected[:10] == [
         "form",
@@ -2593,7 +2637,8 @@ def _link_modes(markup: str) -> dict[str, tuple[str, str]]:
     for tag, pairs in seen.items():
         submit = {m for w, m in pairs if w == "s"}
         cancel = {m for w, m in pairs if w == "c"}
-        assert len(submit) == 1 and len(cancel) == 1, (tag, pairs)
+        assert len(submit) == 1, (tag, pairs)
+        assert len(cancel) == 1, (tag, pairs)
         result[tag] = (submit.pop(), cancel.pop())
     return result
 
@@ -2682,8 +2727,10 @@ def test_filter_helper_copies_render_independent_cancel_tags():
             assert [link.get("href") for link in links] == ["/list/"]
             assert ("button", "button", "back", "Back") not in controls
         else:
-            assert links == [] and ("button", "button", "back", "Back") in controls
-    assert out[0] == out[3] and out[1] == out[2]
+            assert links == []
+            assert ("button", "button", "back", "Back") in controls
+    assert out[0] == out[3]
+    assert out[1] == out[2]
     assert helper_cls.layout is layout
 
 

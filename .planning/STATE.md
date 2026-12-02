@@ -8,7 +8,7 @@ status: planning
 stopped_at: "Phase 06.57 complete; shipping next, #426 required before Phase 7"
 last_updated: "2026-12-02T09:27:35.163Z"
 last_activity: 2026-12-02
-last_activity_desc: Phase 06.57 complete; both human UAT checks passed
+last_activity_desc: "Phase 06.57 shipped as PR #429; awaiting review and CI"
 state_head: dbe6d72617f143cf7700f1e22e42e429f775ab2b
 progress:
   total_phases: 64
@@ -37,7 +37,7 @@ Phase: 7 — Theme-surface stability policy
 Current Plan: Not started
 Total Plans in Phase: 0
 Status: Ready to plan
-Last activity: 2026-12-02 — Phase 06.57 complete; both human UAT checks passed
+Last activity: 2026-12-02 — Phase 06.57 shipped as PR #429; awaiting review and CI
 
 Next: $gsd-ship 06.57. Consolidated SonarQube cleanup #426 remains required before Phase 7.
 

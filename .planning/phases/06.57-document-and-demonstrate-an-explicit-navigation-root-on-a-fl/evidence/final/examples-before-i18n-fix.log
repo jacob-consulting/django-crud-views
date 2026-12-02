@@ -1,0 +1,42 @@
+bringing up nodes...
+bringing up nodes...
+
+....................uuuuuuuuuu.uu.uuuu.uuuuuu...uu....uu...u.uuuuuuuuuu. [  4%]
+uuu..uuuuu.uuuuu.uuuuu......u.u.....uuuu.uuuuuu......uuuuuuu............ [  7%]
+..................uu.uuuuuuuu.uu.......uuuu.uuuu.uuu.................... [ 13%]
+....................uu.uu............................................... [ 21%]
+......................................................u...u.uu..uu...... [ 28%]
+.......uu.uu.....................................uu.uu.uu.......uuuuuu.u [ 35%]
+uu..uuuuuuuuuuu..........................................uuu..uuuuuu.... [ 40%]
+..uuu......uuuuuu...........uu.u.u..uu..u.u..u...............u.uuuuuuuu. [ 45%]
+uuuuuuu.uuuuuuu.uuuuuuuuu.uuuuuuuuuuuuuu.........................u...... [ 49%]
+..u........uuuuuuuuu.uuuuu.uuuuuu.uuuuu.....uuuuuuuuuuuuuuuuuuuuuuuu.... [ 52%]
+...........uuuuuuuuuuuuuuuuuuuuuuuu...uu...........uu.uu......uuuu...... [ 56%]
+.uuu...uu..uu.......uuuu.uu.u.u......uu..u.uuuuuuuu.....uuu.uuuu........ [ 60%]
+........................................................................ [ 69%]
+.....uuuuuuuu.u.uuuuuu..............u.u................................. [ 75%]
+........................................................................ [ 83%]
+........................................................................ [ 91%]
+...........................F.uu.u.....................uu................ [ 99%]
+.....                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________ test_navigation_demo_catalog_entries _____________________
+[gw3] linux -- Python 3.12.3 /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/bin/python
+test_i18n.py:507: in test_navigation_demo_catalog_entries
+    assert all(source_text in lines[int(line) - 1] for line in occurrences)
+E   assert False
+E    +  where False = all(<generator object test_navigation_demo_catalog_entries.<locals>.<genexpr> at 0x7dd8a9e8ec50>)
+=============================== warnings summary ===============================
+project/tests.py::ExampleAboutTest::test_every_feature_page_shows_about
+project/tests.py::BreadcrumbAdoptionTest::test_every_feature_landing_page_shows_breadcrumb
+project/tests.py::DocRefsPanelTest::test_every_feature_page_lists_its_doc_refs
+project/tests.py::NavGroupsTest::test_feature_page_marks_its_group_active
+workflow/tests.py::CampaignWorkflowTest::test_list_renders_with_snippets
+project/tests.py::HomePageTest::test_every_feature_landing_page_renders
+  /home/alex/projects/alex/django-crud-views/.nox/examples-3-12-django-6-0/lib/python3.12/site-packages/django/views/generic/list.py:91: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'workflow.models.Campaign'> QuerySet.
+    return self.paginator_class(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_i18n.py::test_navigation_demo_catalog_entries - assert False
+1 failed, 878 passed, 6 warnings, 350 subtests passed in 131.63s (0:02:11)

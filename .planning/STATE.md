@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 25
+current_plan: 26
 status: executing
-stopped_at: Completed 06.59-24-PLAN.md
-last_updated: "2026-12-02T23:05:02.287Z"
+stopped_at: Completed 06.59-25-PLAN.md
+last_updated: "2026-12-02T23:17:41.048Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 27f600ef95a90578572a44b2d4f951976878525b
+state_head: 69f0b6115299b7e7e2c4b09eaacb17fcccef3ce0
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 376
+  completed_plans: 377
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 25
+Current Plan: 26
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 376/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 377/388 plans executed
+
+### Phase 06.59 plan 25 — 2026-12-02
+
+- All 49 assigned Guardian/authorization keys have current individual local evidence: 41 ordered conjunction splits, six exception setup extractions, one setup-only fixture return and one specific recommendation retaining an actual-first database snapshot. Every operand/message/scenario, lazy fixture, inactive denial, content-type/database identity, per-object grants, strict fallback and link/request parity is preserved; remote treatment remains pending.
+- Exact focused selections pass 974, 289 and 289 tests plus two ordered registry regression scenarios (1554 total, no skips); three validators pass 20, nine and 20 keys, all twelve complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed.
+- Original and remediated task3 selections reproduced 13 failures and four setup errors; an isolated trace proved ct_routes deleted first-request shipped registrations. Existing cv_guardian_publisher dependency before snapshot fixes this authorized bounded fixture defect. Original/current logs and trace hashes preserved; WINDOWS57 fixed.
+- Task commits 11d65924, 81afd9a4 and 683f5600; immediate SUMMARY 69f0b611 precedes tracking. ROADMAP accepted 25/36; STATE advanced once to plan 26 and 377/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 24 — 2026-12-02
 
@@ -2717,6 +2724,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P22 | 10min | 3 tasks | 15 files |
 | Phase 06.59 P23 | 4min | 2 tasks | 8 files |
 | Phase 06.59 P24 | 6min | 3 tasks | 15 files |
+| Phase 06.59 P25 | 8min | 3 tasks | 15 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3258,6 +3266,8 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Preserve both already-actual-first database snapshot equalities; individual false-positive recommendations retain query order and no-write contracts.
 - [Phase 06.59]: Preserve both optional-tracer diagnostic handlers and their exact actionable failure messages, verified through the enabled tracer.
 - [Phase 06.59]: Preserve two already-actual-first tuple comparisons; individual recommendations explain snapshot and node geometry semantics.
+- [Phase 06.59]: Preserve the actual-first User/Group permission-row snapshot equality; its individual recommendation explains observation and expected-value roles.
+- [Phase 06.59]: Load shipped routes through the existing cv_guardian_publisher fixture before ct_routes snapshots the registry, preserving registrations across first-request teardown.
 
 ### Pending Todos
 
@@ -3375,6 +3385,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T23:04:38.519Z
-Stopped at: Completed 06.59-24-PLAN.md
+Last session: 2026-12-02T23:17:16.036Z
+Stopped at: Completed 06.59-25-PLAN.md
 Resume file: None

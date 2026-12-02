@@ -107,6 +107,60 @@ def icon_host_keys(icon: str | None, location: str) -> tuple[str, bool]:
     return get_icon_host_class(location, icon), False
 
 
+def _resolved_label_mode(ctx, location):
+    """Validate the selected mode and evaluate its location floor only when needed."""
+    label_mode = ctx.get("cv_label_mode")
+    if not label_mode:
+        label_mode = default_label_mode(location)
+    elif not is_label_mode(label_mode):
+        label_mode = _invalid_label_mode(
+            f"cv_label_mode must be one of {sorted(LABEL_MODES)}",
+            location,
+            label_mode,
+            lambda: default_label_mode(location),
+        )
+    return label_mode
+
+
+def _action_labels(ctx, location, kind):
+    """Resolve visible/short labels and their icon-only fallback before rendering."""
+    card = location == "card"
+    if card:
+        label = (
+            ctx.get("cv_label") or ctx.get("cv_action_short_label") or ctx.get("cv_action_label") or ctx.get("cv_key")
+        ) or ""
+        short_label = label
+    else:
+        label = ctx.get("cv_action_label", "") or ""
+        short_label = ctx.get("cv_action_short_label") or ctx.get("cv_action_label") or ""
+    # a mode the view stamped for the key wins (#216); unset (falsey), the location's floor from
+    # default_label_mode: CRUD_VIEWS_LABEL_MODE_DEFAULTS over the package defaults (card both, context / list icon).
+    # A malformed stamp raises in strict mode, else it logs once and uses that floor
+    label_mode = _resolved_label_mode(ctx, location)
+    if not label:
+        label_mode = "icon"
+    if kind == "action" and label_mode == "icon" and not ctx.get("cv_icon_action"):
+        # an icon-only button without an icon renders nothing visible: fail in strict mode, else show the label (#264)
+        where = f"{location} action {ctx.get('cv_action_key') or ctx.get('cv_key', '')!r}"
+        if is_strict():
+            raise ValueError(
+                f"{where} renders icon-only but has no icon; give it an icon (cv_icon_action, or icon_header of the"
+                " ViewSet a parent, child or sibling button points to), or a label mode of 'label' or 'both'"
+                " (ContextButton.label_mode or a label-mode map)"
+            )
+        if label:
+            label_mode = "label"
+            logger.warning("%s has no icon; rendered with its label instead", where)
+        else:
+            logger.warning("%s has neither an icon nor a label and renders empty", where)
+    if not card and label_mode != "icon":
+        # the visible text of a labelled toolbar or row button is the short label; icon mode keeps the full
+        # label as the hidden text, with the short label reserved for its tooltip
+        label = short_label
+
+    return label, short_label, label_mode
+
+
 def cv_button_data(ctx: dict, location: str, kind: str = "action") -> dict:
     """Turn a resolved action dict into a flat leaf contract dict. Never mutates ctx.
 
@@ -135,47 +189,7 @@ def cv_button_data(ctx: dict, location: str, kind: str = "action") -> dict:
     is_post = ctx.get("cv_list_action_method") == "post"
     tag = "button" if disabled or (is_post and not ctx.get("cv_modal")) else "a"
 
-    if card:
-        label = (
-            ctx.get("cv_label") or ctx.get("cv_action_short_label") or ctx.get("cv_action_label") or ctx.get("cv_key")
-        ) or ""
-        short_label = label
-    else:
-        label = ctx.get("cv_action_label", "") or ""
-        short_label = ctx.get("cv_action_short_label") or ctx.get("cv_action_label") or ""
-    # a mode the view stamped for the key wins (#216); unset (falsey), the location's floor from
-    # default_label_mode: CRUD_VIEWS_LABEL_MODE_DEFAULTS over the package defaults (card both, context / list icon).
-    # A malformed stamp raises in strict mode, else it logs once and uses that floor
-    label_mode = ctx.get("cv_label_mode")
-    if not label_mode:
-        label_mode = default_label_mode(location)
-    elif not is_label_mode(label_mode):
-        label_mode = _invalid_label_mode(
-            f"cv_label_mode must be one of {sorted(LABEL_MODES)}",
-            location,
-            label_mode,
-            lambda: default_label_mode(location),
-        )
-    if not label:
-        label_mode = "icon"
-    if kind == "action" and label_mode == "icon" and not ctx.get("cv_icon_action"):
-        # an icon-only button without an icon renders nothing visible: fail in strict mode, else show the label (#264)
-        where = f"{location} action {ctx.get('cv_action_key') or ctx.get('cv_key', '')!r}"
-        if is_strict():
-            raise ValueError(
-                f"{where} renders icon-only but has no icon; give it an icon (cv_icon_action, or icon_header of the"
-                " ViewSet a parent, child or sibling button points to), or a label mode of 'label' or 'both'"
-                " (ContextButton.label_mode or a label-mode map)"
-            )
-        if label:
-            label_mode = "label"
-            logger.warning("%s has no icon; rendered with its label instead", where)
-        else:
-            logger.warning("%s has neither an icon nor a label and renders empty", where)
-    if not card and label_mode != "icon":
-        # the visible text of a labelled toolbar or row button is the short label; icon mode keeps the full
-        # label as the hidden text, with the short label reserved for its tooltip
-        label = short_label
+    label, short_label, label_mode = _action_labels(ctx, location, kind)
 
     data = {
         "cv_location": location,
@@ -294,42 +308,8 @@ def _anchor_attrs(attrs: dict, generated: frozenset) -> dict:
     return {name: value for name, value in attrs.items() if str(name).lower() not in drop}
 
 
-def _form_button_data(ctx: dict) -> dict:
-    """The FORM_LEAF_KEYS contract of one form button. Never mutates ctx.
-
-    Input keys: ``cv_key`` (a FORM_KINDS member), ``cv_type`` (submit / button / reset), ``cv_name``, ``cv_value``,
-    optional ``cv_label`` (default: the value's text), ``cv_id`` (the generated id), ``cv_css_id``,
-    ``cv_css_class``, ``cv_attrs`` (the extra attributes), ``cv_label_mode``, ``cv_icon`` and ``cv_tag`` (the
-    explicit tag intent; None or absent inherits ``form:cancel-tag``).
-    """
-    key = ctx.get("cv_key")
-    if not isinstance(key, str) or key not in FORM_KINDS:
-        raise ValueError(f"form button cv_key must be one of {sorted(FORM_KINDS)}, got {key!r}")
-    button_type = ctx.get("cv_type")
-    if not isinstance(button_type, str) or button_type not in FORM_TYPES:
-        raise ValueError(f"form button cv_type must be one of {sorted(FORM_TYPES)}, got {button_type!r}")
-    selected_tag = _selected_form_tag(ctx, key, button_type)
-
-    label_mode = ctx.get("cv_label_mode")
-    if not label_mode:
-        label_mode = default_label_mode("form")
-    elif not is_label_mode(label_mode):
-        label_mode = _invalid_label_mode(
-            f"cv_label_mode must be one of {sorted(LABEL_MODES)}",
-            "form",
-            label_mode,
-            lambda: default_label_mode("form"),
-        )
-
-    name = _literal(ctx.get("cv_name"))
-    value = _literal(ctx.get("cv_value"))
-    label = _literal(ctx["cv_label"]) if "cv_label" in ctx else value
-
-    # the leaf contract: a nonblank str or None. Anything else (a non-str, a blank string) is "no icon" everywhere:
-    # availability, diagnostics, host classes and the leaf; an accepted string is kept exactly, never stripped
-    icon = ctx.get("cv_icon")
-    if not isinstance(icon, str) or not icon.strip():
-        icon = None
+def _form_icon_label_mode(label_mode, icon, label, key):
+    """Apply the form-specific usable-icon fallback without invoking its renderer."""
     if label_mode == "icon" and not _icon_available(icon):
         # an icon-only form button without a usable icon renders nothing visible (D-16): fail in strict mode, else
         # show the literal label, on every render. Decided without rendering: the leaf's one cv_icon call stays the
@@ -348,13 +328,23 @@ def _form_button_data(ctx: dict) -> dict:
         else:
             logger.warning("%s has neither an available icon (%r) nor a label and renders empty", where, icon)
 
+    return label_mode
+
+
+def _form_button_attributes(ctx, key, selected_tag, label_mode):
+    """Resolve reserved fields, effective tag and HTML attributes in their original order."""
     # reserved attributes resolve once: type, name and value come from the button itself
     attrs = _form_attrs(ctx.get("cv_attrs"))
     for reserved in ("type", "name", "value"):
         attrs.pop(reserved, None)
     extra_id = _attr_text(attrs.pop("id", None))
     css_id = ctx.get("cv_css_id")
-    button_id = _literal(css_id) if css_id else extra_id if extra_id is not None else _literal(ctx.get("cv_id"))
+    if css_id:
+        button_id = _literal(css_id)
+    elif extra_id is not None:
+        button_id = extra_id
+    else:
+        button_id = _literal(ctx.get("cv_id"))
     classes = [_literal(c) for c in (ctx.get("cv_css_class"), _attr_text(attrs.pop("class", None))) if c]
     cancel_url = _attr_text(attrs.pop("data-cv-cancel-url", None)) if key == "cancel" else None
     # the effective tag (D-06, D-08, D-10, D-14): a link needs the selected "a", a nonempty destination and no emitted
@@ -369,6 +359,40 @@ def _form_button_data(ctx: dict) -> dict:
         generated = {"id", "class", "title", "data-cv-tooltip"} if label_mode == "icon" else {"id", "class"}
         attrs = _anchor_attrs(attrs, frozenset(generated))
     flat_attrs = flatatt({k: v if isinstance(v, bool) or v is None else _literal(v) for k, v in attrs.items()})
+
+    return button_id, classes, cancel_url, tag, flat_attrs
+
+
+def _form_button_data(ctx: dict) -> dict:
+    """The FORM_LEAF_KEYS contract of one form button. Never mutates ctx.
+
+    Input keys: ``cv_key`` (a FORM_KINDS member), ``cv_type`` (submit / button / reset), ``cv_name``, ``cv_value``,
+    optional ``cv_label`` (default: the value's text), ``cv_id`` (the generated id), ``cv_css_id``,
+    ``cv_css_class``, ``cv_attrs`` (the extra attributes), ``cv_label_mode``, ``cv_icon`` and ``cv_tag`` (the
+    explicit tag intent; None or absent inherits ``form:cancel-tag``).
+    """
+    key = ctx.get("cv_key")
+    if not isinstance(key, str) or key not in FORM_KINDS:
+        raise ValueError(f"form button cv_key must be one of {sorted(FORM_KINDS)}, got {key!r}")
+    button_type = ctx.get("cv_type")
+    if not isinstance(button_type, str) or button_type not in FORM_TYPES:
+        raise ValueError(f"form button cv_type must be one of {sorted(FORM_TYPES)}, got {button_type!r}")
+    selected_tag = _selected_form_tag(ctx, key, button_type)
+
+    label_mode = _resolved_label_mode(ctx, "form")
+
+    name = _literal(ctx.get("cv_name"))
+    value = _literal(ctx.get("cv_value"))
+    label = _literal(ctx["cv_label"]) if "cv_label" in ctx else value
+
+    # the leaf contract: a nonblank str or None. Anything else (a non-str, a blank string) is "no icon" everywhere:
+    # availability, diagnostics, host classes and the leaf; an accepted string is kept exactly, never stripped
+    icon = ctx.get("cv_icon")
+    if not isinstance(icon, str) or not icon.strip():
+        icon = None
+    label_mode = _form_icon_label_mode(label_mode, icon, label, key)
+
+    button_id, classes, cancel_url, tag, flat_attrs = _form_button_attributes(ctx, key, selected_tag, label_mode)
 
     if label_mode == "label":
         icon_class, icon_inline = "", True

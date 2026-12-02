@@ -240,7 +240,8 @@ def test_public_manage_settings_do_not_bypass_selected_ancestors(routes, world, 
         assert _client(stranger).get(_leaf_manage(chain, world.penguin.pk, world.book.pk)).status_code == 403
         assert _gate_events(manage_events) == []  # the local gate is never reached on ancestor denial
         anonymous = _client(None).get(_leaf_manage(chain, world.penguin.pk, world.book.pk))
-        assert anonymous.status_code == 302 and "/accounts/login/" in anonymous["Location"]
+        assert anonymous.status_code == 302
+        assert "/accounts/login/" in anonymous["Location"]
         assert _client(reader).get(_leaf_manage(chain, world.penguin.pk, world.book.pk)).status_code == 200
         # Top-level manage also requires membership, independently of ancestor grants.
         assert _client(stranger).get(_top_manage(chain)).status_code == 403
@@ -308,7 +309,8 @@ def test_all_none_manage_keeps_local_gate_and_relationships(routes, world, mode,
     url = _leaf_manage(chain, world.penguin.pk, world.book.pk)
     mode("group")
     anonymous = _client(None).get(url)
-    assert anonymous.status_code == 302 and "/accounts/login/" in anonymous["Location"]
+    assert anonymous.status_code == 302
+    assert "/accounts/login/" in anonymous["Location"]
     assert _querysets(manage_events) == []  # the manage gate's own early rule, before any lookup
     stranger = _actor(f"am_none_stranger_{kind}")
     assert _client(stranger).get(url).status_code == 403
@@ -327,7 +329,8 @@ def test_top_level_manage_requires_membership(routes, world, mode, manage_events
     chain = routes.chains[(kind, "protected")]
     mode("group")
     anonymous = _client(None).get(_top_manage(chain))
-    assert anonymous.status_code == 302 and "/accounts/login/" in anonymous["Location"]
+    assert anonymous.status_code == 302
+    assert "/accounts/login/" in anonymous["Location"]
     assert _client(_actor(f"am_top_stranger_{kind}")).get(_top_manage(chain)).status_code == 403
     assert _client(_actor(f"am_top_member_{kind}", member=True)).get(_top_manage(chain)).status_code == 200
     assert _querysets(manage_events) == []  # no ancestor work at top level
@@ -455,7 +458,8 @@ def test_top_level_manage_reports_request_scope_not_applicable(routes, world, mo
     }
     rows = _policy_table(response)
     assert rows["provider"] == (provider, True)
-    assert "cascade" not in rows and "read" not in rows
+    assert "cascade" not in rows
+    assert "read" not in rows
     assert "not applicable: top-level ViewSet" in _flat(response)
 
 

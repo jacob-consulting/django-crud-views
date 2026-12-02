@@ -72,7 +72,8 @@ def test_rendered_public_surface_matches_documentation(request, fixture, client,
         assert set(access["actor"]) == {"pk", "username", "active", "anonymous"}
         assert access["actor"]["pk"] == str(developer.pk)
         if mode == "path":
-            assert not access["rows"] and access["trace"]["outcome"] == "no_such_route"
+            assert not access["rows"]
+            assert access["trace"]["outcome"] == "no_such_route"
         else:
             row_section = text.split("### Access trace rows\n", 1)[1].split("\n### ", 1)[0]
             documented_rows = set(re.findall(r"^\| `(\w+)` \|", row_section, re.M))
@@ -174,7 +175,8 @@ def test_guardian_selected_actor_preserves_strict_inherited_contract(
     assert matrix["actor"]["id"] == actor.pk
     assert {k: v for k, v in matrix.items() if k != "actor"} == {k: v for k, v in initial.items() if k != "actor"}
     cell = next(cell for cell in matrix["actor"]["cells"] if cell["key"] == "view")
-    assert cell["model"] is True and cell["object_count"] == 1
+    assert cell["model"] is True
+    assert cell["object_count"] == 1
     assert response.wsgi_request.user.pk == developer.pk
 
 
@@ -193,7 +195,8 @@ def test_shared_trace_partial_theme_recipe(request, fixture, client, developer, 
     assert response.status_code == 200
     trace = html.fromstring(response.content).cssselect(".theme-access-trace")
     assert len(trace) == 1
-    assert "/missing/" in trace[0].text_content() and "no_such_route" in trace[0].text_content()
+    assert "/missing/" in trace[0].text_content()
+    assert "no_such_route" in trace[0].text_content()
 
 
 @pytest.mark.django_db

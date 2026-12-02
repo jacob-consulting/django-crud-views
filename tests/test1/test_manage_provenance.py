@@ -146,7 +146,8 @@ def test_constructor_snapshot_precedes_validators_and_stays_private(cls, explici
     expected = frozenset({"model", "name", *kwargs})
     assert getattr(viewset, "_manage_constructor_fields", None) == expected
     assert isinstance(viewset._manage_constructor_fields, frozenset)
-    assert viewset.prefix == viewset.name and viewset.pk is not None
+    assert viewset.prefix == viewset.name
+    assert viewset.pk is not None
     assert "_manage_constructor_fields" not in viewset.model_dump()
     assert "_manage_constructor_fields" not in inspect.signature(cls).parameters
     assert {"model", "name", "prefix"} <= inspect.signature(cls).parameters.keys()

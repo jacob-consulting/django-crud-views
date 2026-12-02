@@ -1,0 +1,4527 @@
+{
+  "phase": "06.59",
+  "status": "planning-only",
+  "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+  "baseline_analysis": {
+    "key": "48e05cea-a166-4393-bf0d-22a47a335b04",
+    "date": "2026-12-02T15:14:08+0000",
+    "events": [
+      {
+        "key": "AaI3VkRPmioLXJkf2eai",
+        "category": "VERSION",
+        "name": "not provided"
+      }
+    ],
+    "projectVersion": "not provided",
+    "manualNewCodePeriodBaseline": false,
+    "revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c"
+  },
+  "counts": {
+    "main": 1139,
+    "files": 227,
+    "rules": 47,
+    "groups": 30
+  },
+  "scope": "All 30 research slices; baseline counts do not exclude later findings. Source-path owners derive keys from immutable snapshot plus complete implementation refresh.",
+  "artifacts_created_by_planning": [
+    "06.59-EXECUTION-CONTRACT.md",
+    "06.59-PLAN-INDEX.json",
+    "06.59-COVERAGE.md",
+    "06.59-VALIDATION.md"
+  ],
+  "plans": [
+    {
+      "id": "06.59-01",
+      "title": "Prove the nine-finding navigation remediation and evidence path",
+      "wave": 1,
+      "depends_on": [],
+      "requirements": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-01-01",
+          "name": "Run the warning-test repair through inventory, tests and per-key evidence",
+          "finding_files": [
+            "tests/test1/test_experimental_navigation_rendering.py"
+          ],
+          "baseline_count": 3,
+          "research_slices": [
+            "01-navigation-tracer"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-01.json",
+          "files_modified": [
+            "tests/test1/test_experimental_navigation_rendering.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/implementation-baseline.json",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": ".nox/tests-3-12-django-6-0/bin/python -m pytest .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py -q",
+              "fail": "validator tests exit nonzero, collect zero tests, or accept any specified invalid fixture; this tiny isolated module is deliberately serial."
+            },
+            {
+              "cmd": "python3 .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py refresh --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/implementation-baseline.json",
+              "fail": "GET collection fails, any page/key is missing or duplicated, correspondence is unresolved, or analysis identity changes during capture."
+            },
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_rendering.py tests/test1/test_experimental_navigation_access.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, loses the flattening warning, or changes rendered order/list containment."
+            }
+          ]
+        },
+        {
+          "id": "06.59-01-02",
+          "name": "Finish the six navigation source findings without changing supported routes",
+          "finding_files": [
+            "src/crud_views_experimental/navigation/_render.py",
+            "src/crud_views_experimental/navigation/_routes.py",
+            "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html"
+          ],
+          "baseline_count": 6,
+          "research_slices": [
+            "01-navigation-tracer"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-02.json",
+          "files_modified": [
+            "src/crud_views_experimental/navigation/_render.py",
+            "src/crud_views_experimental/navigation/_routes.py",
+            "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html",
+            "tests/test1/test_experimental_navigation_rendering.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_rendering.py tests/test1/test_experimental_navigation_access.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-02",
+      "title": "Resolve experimental navigation declaration and disclosure findings",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-02-01",
+          "name": "Preserve declaration, identity and integration contracts",
+          "finding_files": [
+            "src/crud_views_experimental/navigation/__init__.py",
+            "src/crud_views_experimental/navigation/_identity.py",
+            "src/crud_views_experimental/navigation/_integration.py"
+          ],
+          "baseline_count": 5,
+          "research_slices": [
+            "12-navigation-contracts"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-01.json",
+          "files_modified": [
+            "src/crud_views_experimental/navigation/__init__.py",
+            "src/crud_views_experimental/navigation/_identity.py",
+            "src/crud_views_experimental/navigation/_integration.py",
+            "tests/test1/test_experimental_navigation_identity.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_identity.py tests/test1/test_experimental_navigation_checks.py tests/test1/test_experimental_navigation_preservation.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-02-02",
+          "name": "Retain resolver permission order and native tree disclosure",
+          "finding_files": [
+            "src/crud_views_experimental/navigation/_resolver.py",
+            "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js"
+          ],
+          "baseline_count": 4,
+          "research_slices": [
+            "12-navigation-contracts"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-02.json",
+          "files_modified": [
+            "src/crud_views_experimental/navigation/_resolver.py",
+            "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js",
+            "tests/test1/test_experimental_navigation_costs.py",
+            "tests/js/experimental-navigation.test.js",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_access.py tests/test1/test_experimental_navigation_costs.py tests/test1/test_experimental_navigation_preservation.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests or changes authorization ordering/costs."
+            },
+            {
+              "cmd": "npm test -- tests/js/experimental-navigation.test.js",
+              "fail": "Vitest exits nonzero, runs zero tests or disclosure/keyboard/data-prefix behavior changes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-03",
+      "title": "Resolve shipped browser-runtime findings",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-03-01",
+          "name": "Preserve adapter, tooltip and viewset data contracts",
+          "finding_files": [
+            "src/crud_views/static/crud_views/js/adapters.js",
+            "src/crud_views/static/crud_views/js/tooltip.js",
+            "src/crud_views/static/crud_views/js/viewset.js"
+          ],
+          "baseline_count": 10,
+          "research_slices": [
+            "13-shipped-javascript"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-01.json",
+          "files_modified": [
+            "src/crud_views/static/crud_views/js/adapters.js",
+            "src/crud_views/static/crud_views/js/tooltip.js",
+            "src/crud_views/static/crud_views/js/viewset.js",
+            "tests/js/runtime-contract.test.js",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "npm test -- tests/js/adapters.test.js tests/js/tooltip.test.js tests/js/viewset.test.js tests/js/runtime-contract.test.js",
+              "fail": "Vitest exits nonzero, collects zero tests or adapter/provider/prefix/lifecycle assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-03-02",
+          "name": "Preserve formset and modal lifecycle boundaries",
+          "finding_files": [
+            "src/crud_views/static/crud_views/js/formset.js",
+            "src/crud_views/static/crud_views/js/modal.js"
+          ],
+          "baseline_count": 6,
+          "research_slices": [
+            "13-shipped-javascript"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-02.json",
+          "files_modified": [
+            "src/crud_views/static/crud_views/js/formset.js",
+            "src/crud_views/static/crud_views/js/modal.js",
+            "tests/js/formset.test.js",
+            "tests/js/modal.test.js",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "npm test -- tests/js/formset.test.js tests/js/modal.test.js",
+              "fail": "Vitest exits nonzero, collects zero tests or fragment/modal lifecycle behavior changes."
+            }
+          ]
+        },
+        {
+          "id": "06.59-03-03",
+          "name": "Preserve conditional sorting and object-detail tab behavior",
+          "finding_files": [
+            "src/crud_views/static/crud_views/js/toggle.js",
+            "src/crud_views_object_detail/static/crud_views_object_detail/js/tabs.js"
+          ],
+          "baseline_count": 5,
+          "research_slices": [
+            "13-shipped-javascript"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-03.json",
+          "files_modified": [
+            "src/crud_views/static/crud_views/js/toggle.js",
+            "src/crud_views_object_detail/static/crud_views_object_detail/js/tabs.js",
+            "tests/js/toggle.test.js",
+            "tests/js/object-detail-tabs.test.js",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-03.json"
+          ],
+          "commands": [
+            {
+              "cmd": "npm test -- tests/js/toggle.test.js tests/js/object-detail-tabs.test.js",
+              "fail": "Vitest exits nonzero, collects zero tests or reset/order/native-control/tab assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-04",
+      "title": "Resolve shipped template and escaping findings",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-04-01",
+          "name": "Prove the crispy bridge's trusted HTML boundary",
+          "finding_files": [
+            "src/crud_views/templates/crud_views/crispy/bootstrap5_formactions.html"
+          ],
+          "baseline_count": 1,
+          "research_slices": [
+            "14-shipped-templates"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-01.json",
+          "files_modified": [
+            "src/crud_views/templates/crud_views/crispy/bootstrap5_formactions.html",
+            "tests/test1/test_crispy_buttons.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/crispy_floor-3-12-django-4-2/bin/python -m pytest tests/test1/test_crispy_buttons.py tests/test1/test_theme_action_groups.py -k 'hostile_literals or hostile_group or layout_values' -n 4 -q",
+              "fail": "pytest exits nonzero, collects no hostile/literal cases or escapes trusted layout output incorrectly."
+            }
+          ]
+        },
+        {
+          "id": "06.59-04-02",
+          "name": "Preserve accessible labels on formset, order and property controls",
+          "finding_files": [
+            "src/crud_views/templates/crud_views/formsets/control.html",
+            "src/crud_views/templates/crud_views/snippets/card_order.html",
+            "src/crud_views_object_detail/templates/crud_views_object_detail/layouts/card-rows/property.html"
+          ],
+          "baseline_count": 7,
+          "research_slices": [
+            "14-shipped-templates"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json",
+          "files_modified": [
+            "src/crud_views/templates/crud_views/formsets/control.html",
+            "src/crud_views/templates/crud_views/snippets/card_order.html",
+            "src/crud_views_object_detail/templates/crud_views_object_detail/layouts/card-rows/property.html",
+            "tests/test1/test_formsets_controls.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_formsets_controls.py tests/test1/test_card_order.py tests/test1/od/test_object_detail_view.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-04-03",
+          "name": "Preserve manage and workflow native-control semantics",
+          "finding_files": [
+            "src/crud_views/templates/crud_views/view_manage.html",
+            "src/crud_views_workflow/templates/crud_views_workflow/widgets/transitions.html"
+          ],
+          "baseline_count": 18,
+          "research_slices": [
+            "14-shipped-templates"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-03.json",
+          "files_modified": [
+            "src/crud_views/templates/crud_views/view_manage.html",
+            "src/crud_views_workflow/templates/crud_views_workflow/widgets/transitions.html",
+            "tests/test1/test_manage_presentation.py",
+            "tests/test1/test_workflow_buttons.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-03.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_manage_presentation.py tests/test1/test_workflow_buttons.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-05",
+      "title": "Resolve permission-boundary findings with preserved query and write order",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-05-01",
+          "name": "Retain ancestor and link-access admission order",
+          "finding_files": [
+            "src/crud_views/lib/ancestors.py",
+            "src/crud_views/lib/link_access.py"
+          ],
+          "baseline_count": 4,
+          "research_slices": [
+            "15-permission-boundaries"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-01.json",
+          "files_modified": [
+            "src/crud_views/lib/ancestors.py",
+            "src/crud_views/lib/link_access.py",
+            "tests/test1/test_ancestor_ordering.py",
+            "tests/test1/test_link_access.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_ancestor_ordering.py tests/test1/test_ancestor_databases.py tests/test1/test_ancestor_costs.py tests/test1/test_link_access.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-05-02",
+          "name": "Keep public ViewSet and Guardian ancestor hooks",
+          "finding_files": [
+            "src/crud_views/lib/viewset/__init__.py",
+            "src/crud_views_guardian/lib/ancestors.py"
+          ],
+          "baseline_count": 3,
+          "research_slices": [
+            "15-permission-boundaries"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-02.json",
+          "files_modified": [
+            "src/crud_views/lib/viewset/__init__.py",
+            "src/crud_views_guardian/lib/ancestors.py",
+            "tests/test1/test_ancestor_policy.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_ancestor_policy.py tests/test1/test_ancestor_guardian.py tests/test1/test_guardian_composition.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-05-03",
+          "name": "Retain Guardian grants, inactive actors and strict fallback",
+          "finding_files": [
+            "src/crud_views_guardian/lib/mixins.py",
+            "src/crud_views_guardian/lib/views.py"
+          ],
+          "baseline_count": 17,
+          "research_slices": [
+            "15-permission-boundaries"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-03.json",
+          "files_modified": [
+            "src/crud_views_guardian/lib/mixins.py",
+            "src/crud_views_guardian/lib/views.py",
+            "tests/test1/test_guardian_checker_costs.py",
+            "tests/test1/test_guardian_inactive.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-03.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian_checker_costs.py tests/test1/test_guardian_inactive.py tests/test1/test_guardian_content_types.py tests/test1/test_guardian_delete.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-06",
+      "title": "Resolve object-detail complexity without new resolution work",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-06-01",
+          "name": "Keep property configuration checks bounded",
+          "finding_files": [
+            "src/crud_views_object_detail/lib/mixins.py"
+          ],
+          "baseline_count": 1,
+          "research_slices": [
+            "16-object-detail"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/06-01.json",
+          "files_modified": [
+            "src/crud_views_object_detail/lib/mixins.py",
+            "tests/test1/od/test_object_detail_view.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/06-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/od/test_object_detail_view.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-06-02",
+          "name": "Keep value resolution and identity semantics",
+          "finding_files": [
+            "src/crud_views_object_detail/lib/resolvers.py"
+          ],
+          "baseline_count": 1,
+          "research_slices": [
+            "16-object-detail"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/06-02.json",
+          "files_modified": [
+            "src/crud_views_object_detail/lib/resolvers.py",
+            "tests/test1/od/test_object_detail_identity.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/06-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/od/test_object_detail_identity.py tests/test1/od/test_object_detail_view.py tests/test1/test_object_detail_value_docs.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-07",
+      "title": "Resolve manage diagnostics and generic-schema findings",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-07-01",
+          "name": "Verify Pydantic generic modernization and report behavior",
+          "finding_files": [
+            "src/crud_views/lib/manage_report.py"
+          ],
+          "baseline_count": 5,
+          "research_slices": [
+            "17-manage-diagnostics"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-01.json",
+          "files_modified": [
+            "src/crud_views/lib/manage_report.py",
+            "tests/test1/test_manage_report.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_manage_report.py tests/test1/test_manage_export.py tests/test1/test_manage_preservation.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-07-02",
+          "name": "Preserve access-trace runner and command safety",
+          "finding_files": [
+            "src/crud_views/lib/access_trace_runner.py",
+            "src/crud_views/management/commands/cv_access.py"
+          ],
+          "baseline_count": 6,
+          "research_slices": [
+            "17-manage-diagnostics"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-02.json",
+          "files_modified": [
+            "src/crud_views/lib/access_trace_runner.py",
+            "src/crud_views/management/commands/cv_access.py",
+            "tests/test1/test_access_trace_contract.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_access_trace_contract.py tests/test1/test_access_trace_limits.py tests/test1/test_access_trace_safety.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-07-03",
+          "name": "Preserve manage collection and command output",
+          "finding_files": [
+            "src/crud_views/lib/views/manage.py",
+            "src/crud_views/management/commands/cv_manage_view.py"
+          ],
+          "baseline_count": 15,
+          "research_slices": [
+            "17-manage-diagnostics"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-03.json",
+          "files_modified": [
+            "src/crud_views/lib/views/manage.py",
+            "src/crud_views/management/commands/cv_manage_view.py",
+            "tests/test1/test_manage_command.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-03.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_manage_command.py tests/test1/test_manage_preservation.py tests/test1/test_manage_requirements.py tests/test1/test_resource_manage_trace.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-08",
+      "title": "Resolve conditional, formset and deletion findings",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-08-01",
+          "name": "Retain conditional validation and persistence boundaries",
+          "finding_files": [
+            "src/crud_views/lib/conditional/group.py",
+            "src/crud_views/lib/conditional/queryset.py",
+            "src/crud_views/lib/conditional/toggle.py"
+          ],
+          "baseline_count": 7,
+          "research_slices": [
+            "18-data-form-boundaries"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-01.json",
+          "files_modified": [
+            "src/crud_views/lib/conditional/group.py",
+            "src/crud_views/lib/conditional/queryset.py",
+            "src/crud_views/lib/conditional/toggle.py",
+            "tests/test1/test_conditional_persistence.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_conditional_persistence.py tests/test1/test_conditional_queryset_contract.py tests/test1/test_conditional_toggle.py tests/test1/test_conditional_group.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-08-02",
+          "name": "Keep ASCII fragment indexes and formset render/save contracts",
+          "finding_files": [
+            "src/crud_views/lib/formsets/compact.py",
+            "src/crud_views/lib/formsets/formsets.py",
+            "src/crud_views/lib/formsets/render_tree.py"
+          ],
+          "baseline_count": 4,
+          "research_slices": [
+            "18-data-form-boundaries"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-02.json",
+          "files_modified": [
+            "src/crud_views/lib/formsets/compact.py",
+            "src/crud_views/lib/formsets/formsets.py",
+            "src/crud_views/lib/formsets/render_tree.py",
+            "tests/test1/test_formsets_bugs.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_formsets_bugs.py tests/test1/test_formsets_save_order.py tests/test1/test_fragment_authorization.py tests/test1/test_formsets_compact.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-08-03",
+          "name": "Keep bulk and deletion transaction/callback order",
+          "finding_files": [
+            "src/crud_views/lib/bulk/__init__.py",
+            "src/crud_views/lib/deletion.py",
+            "src/crud_views/lib/views/delete.py"
+          ],
+          "baseline_count": 6,
+          "research_slices": [
+            "18-data-form-boundaries"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-03.json",
+          "files_modified": [
+            "src/crud_views/lib/bulk/__init__.py",
+            "src/crud_views/lib/deletion.py",
+            "src/crud_views/lib/views/delete.py",
+            "tests/test1/test_delete_provenance.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-03.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_bulk_execution.py tests/test1/test_delete_provenance.py tests/test1/test_delete_databases.py tests/test1/test_transactions.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-09",
+      "title": "Resolve theme checks, settings, class and icon findings",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-09-01",
+          "name": "Keep settings and system-check validation",
+          "finding_files": [
+            "src/crud_views/checks.py",
+            "src/crud_views/lib/settings.py"
+          ],
+          "baseline_count": 5,
+          "research_slices": [
+            "19-theme-config"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/09-01.json",
+          "files_modified": [
+            "src/crud_views/checks.py",
+            "src/crud_views/lib/settings.py",
+            "tests/test1/test_button_classes_checks.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/09-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_button_classes_checks.py tests/test1/test_form_button_checks.py tests/test1/test_icons_checks.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-09-02",
+          "name": "Keep class and icon registry precedence",
+          "finding_files": [
+            "src/crud_views/lib/button_classes.py",
+            "src/crud_views/lib/icons.py"
+          ],
+          "baseline_count": 14,
+          "research_slices": [
+            "19-theme-config"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/09-02.json",
+          "files_modified": [
+            "src/crud_views/lib/button_classes.py",
+            "src/crud_views/lib/icons.py",
+            "tests/test1/test_icons_registry.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/09-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_icons_registry.py tests/test1/test_button_classes.py tests/test1/test_theme_label_modes.py tests/test1/test_form_buttons_golden.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-10",
+      "title": "Resolve navbar and button-rendering findings",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-10-01",
+          "name": "Preserve navbar grants and view configuration",
+          "finding_files": [
+            "src/crud_views/lib/navbar.py",
+            "src/crud_views/lib/view/base.py"
+          ],
+          "baseline_count": 4,
+          "research_slices": [
+            "19-theme-config"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-01.json",
+          "files_modified": [
+            "src/crud_views/lib/navbar.py",
+            "src/crud_views/lib/view/base.py",
+            "tests/test1/test_navbar_costs.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_navbar_costs.py tests/test1/test_navbar_permissions.py tests/test1/test_heading_icons.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-10-02",
+          "name": "Preserve button normalization and template-tag output",
+          "finding_files": [
+            "src/crud_views/lib/view/button_data.py",
+            "src/crud_views/lib/view/buttons.py",
+            "src/crud_views/templatetags/crud_views.py"
+          ],
+          "baseline_count": 6,
+          "research_slices": [
+            "19-theme-config"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-02.json",
+          "files_modified": [
+            "src/crud_views/lib/view/button_data.py",
+            "src/crud_views/lib/view/buttons.py",
+            "src/crud_views/templatetags/crud_views.py",
+            "tests/test1/test_button_data.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_button_data.py tests/test1/test_button_leaves.py tests/test1/test_action_menus_golden.py tests/test1/test_form_buttons_golden.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-11",
+      "title": "Resolve example model, form and catalogue findings",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-11-01",
+          "name": "Preserve nullable clearing and queryset teaching contracts",
+          "finding_files": [
+            "examples/bootstrap5/conditional/models.py",
+            "examples/bootstrap5/queryset_conditional/inlines.py",
+            "examples/bootstrap5/queryset_conditional/standalone.py"
+          ],
+          "baseline_count": 8,
+          "research_slices": [
+            "20-examples"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-01.json",
+          "files_modified": [
+            "examples/bootstrap5/conditional/models.py",
+            "examples/bootstrap5/queryset_conditional/inlines.py",
+            "examples/bootstrap5/queryset_conditional/standalone.py",
+            "examples/bootstrap5/queryset_conditional/tests.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "CV_REPO=\"$(git rev-parse --show-toplevel)\" && cd \"$CV_REPO/examples/bootstrap5\" && PYTHONPATH=\"$CV_REPO/src:.\" NODE_PATH=\"$CV_REPO/node_modules\" CV_ACCESS_RECORD_REQUESTS=0 \"$CV_REPO/.nox/examples-3-12-django-6-0/bin/python\" -m pytest conditional/tests.py queryset_conditional/tests.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, source/module provenance is wrong or declared example behavior changes."
+            }
+          ]
+        },
+        {
+          "id": "06.59-11-02",
+          "name": "Keep formset, detail and catalogue examples self-contained",
+          "finding_files": [
+            "examples/bootstrap5/formsets/views.py",
+            "examples/bootstrap5/object_detail/views.py",
+            "examples/bootstrap5/project/features.py"
+          ],
+          "baseline_count": 7,
+          "research_slices": [
+            "20-examples"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-02.json",
+          "files_modified": [
+            "examples/bootstrap5/formsets/views.py",
+            "examples/bootstrap5/object_detail/views.py",
+            "examples/bootstrap5/project/features.py",
+            "examples/bootstrap5/project/tests.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "CV_REPO=\"$(git rev-parse --show-toplevel)\" && cd \"$CV_REPO/examples/bootstrap5\" && PYTHONPATH=\"$CV_REPO/src:.\" NODE_PATH=\"$CV_REPO/node_modules\" CV_ACCESS_RECORD_REQUESTS=0 \"$CV_REPO/.nox/examples-3-12-django-6-0/bin/python\" -m pytest formsets/tests.py object_detail/tests.py project/tests.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, source/module provenance is wrong or declared example behavior changes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-12",
+      "title": "Resolve example seed, tag and navigation findings",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-12-01",
+          "name": "Keep seed and source-panel helpers bounded",
+          "finding_files": [
+            "examples/bootstrap5/guardian_demo/seed.py",
+            "examples/bootstrap5/project/templatetags/example_tags.py"
+          ],
+          "baseline_count": 4,
+          "research_slices": [
+            "20-examples"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-01.json",
+          "files_modified": [
+            "examples/bootstrap5/guardian_demo/seed.py",
+            "examples/bootstrap5/project/templatetags/example_tags.py",
+            "examples/bootstrap5/guardian_demo/tests.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "CV_REPO=\"$(git rev-parse --show-toplevel)\" && cd \"$CV_REPO/examples/bootstrap5\" && PYTHONPATH=\"$CV_REPO/src:.\" NODE_PATH=\"$CV_REPO/node_modules\" CV_ACCESS_RECORD_REQUESTS=0 \"$CV_REPO/.nox/examples-3-12-django-6-0/bin/python\" -m pytest guardian_demo/tests.py project/test_developer.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, source/module provenance is wrong or declared example behavior changes."
+            }
+          ]
+        },
+        {
+          "id": "06.59-12-02",
+          "name": "Preserve demo navigation cascade and localization",
+          "finding_files": [
+            "examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css",
+            "examples/bootstrap5/navigation_demo/tests.py",
+            "examples/bootstrap5/project/test_navigation_logging.py",
+            "examples/bootstrap5/test_i18n.py"
+          ],
+          "baseline_count": 17,
+          "research_slices": [
+            "20-examples"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-02.json",
+          "files_modified": [
+            "examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css",
+            "examples/bootstrap5/navigation_demo/tests.py",
+            "examples/bootstrap5/project/test_navigation_logging.py",
+            "examples/bootstrap5/test_i18n.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "CV_REPO=\"$(git rev-parse --show-toplevel)\" && cd \"$CV_REPO/examples/bootstrap5\" && PYTHONPATH=\"$CV_REPO/src:.\" NODE_PATH=\"$CV_REPO/node_modules\" CV_ACCESS_RECORD_REQUESTS=0 \"$CV_REPO/.nox/examples-3-12-django-6-0/bin/python\" -m pytest navigation_demo/tests.py project/test_navigation_logging.py test_i18n.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, source/module provenance is wrong or declared example behavior changes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-13",
+      "title": "Resolve developer-tool and historical-verifier findings",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-13-01",
+          "name": "Establish the drift CLI write contract using temporary fixtures",
+          "finding_files": [
+            "superpowers/prompts/acme-example-sync/drift.py"
+          ],
+          "baseline_count": 2,
+          "research_slices": [
+            "21-drift-tool"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/13-01.json",
+          "files_modified": [
+            "superpowers/prompts/acme-example-sync/drift.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/13-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": ".nox/tests-3-12-django-6-0/bin/python -m pytest .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py -q",
+              "fail": "tests exit nonzero, collect zero tests, exercise a real baseline path, or chosen write authority and external-file preservation are unproved; this small temp-file-only module is serial."
+            }
+          ]
+        },
+        {
+          "id": "06.59-13-02",
+          "name": "Account for every historical shell-style finding",
+          "finding_files": [
+            ".planning/phases/06-form-button-leaf/06-js-verify.sh"
+          ],
+          "baseline_count": 7,
+          "research_slices": [
+            "24-historical-verifier"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/13-02.json",
+          "files_modified": [
+            ".planning/phases/06-form-button-leaf/06-js-verify.sh",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/13-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "bash -n .planning/phases/06-form-button-leaf/06-js-verify.sh",
+              "fail": "Bash reports a syntax error; syntax alone is not a per-key disposition, so the subsequent evidence validator also must pass."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-14",
+      "title": "Resolve live mockup security, accessibility and browser findings",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-14-01",
+          "name": "Fix pinned stylesheet integrity and mockup control associations",
+          "finding_files": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "superpowers/specs/2026-11-14-manage-page-mockup.html"
+          ],
+          "baseline_count": 21,
+          "research_slices": [
+            "22-static-security-accessibility"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-01.json",
+          "files_modified": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "superpowers/specs/2026-11-14-manage-page-mockup.html",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "CV_MOCKUP_PLAYWRIGHT=/home/alex/.npm/_npx/e41f203b7505f1fb/node_modules/playwright CV_MOCKUP_CHROMIUM=/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome node .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs --case access-manage --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json",
+              "fail": "runner exits nonzero, either HTML case is absent, exact pinned CSS fails integrity/loading, controls lack associations, data-table headers are missing or browser observations/screenshots are absent."
+            }
+          ]
+        },
+        {
+          "id": "06.59-14-02",
+          "name": "Resolve the bulk mockup's actual conditional and ordering behavior",
+          "finding_files": [
+            "superpowers/specs/2026-11-16-bulk-actions-mockup.html"
+          ],
+          "baseline_count": 25,
+          "research_slices": [
+            "23-static-bulk-prototype"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-02.json",
+          "files_modified": [
+            "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-bulk.json",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "CV_MOCKUP_PLAYWRIGHT=/home/alex/.npm/_npx/e41f203b7505f1fb/node_modules/playwright CV_MOCKUP_CHROMIUM=/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome node .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs --case bulk --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-bulk.json",
+              "fail": "runner exits nonzero, no bulk cases execute, conditional/selection/review flow changes unexpectedly or measured browser evidence is missing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-15",
+      "title": "Resolve deployment polling and package-check findings",
+      "wave": 2,
+      "depends_on": [
+        "06.59-01"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-15-01",
+          "name": "Preserve valid queued deployments and reject invalid terminal states",
+          "finding_files": [
+            ".github/workflows/demo.yml"
+          ],
+          "baseline_count": 1,
+          "research_slices": [
+            "25-ci-package-tools"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-01.json",
+          "files_modified": [
+            ".github/workflows/demo.yml",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": ".nox/tests-3-12-django-6-0/bin/python -m pytest .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py -q",
+              "fail": "tests exit nonzero, collect zero scenarios, invoke live deployment/network writes, fail a valid pending state prematurely or accept terminal failures."
+            }
+          ]
+        },
+        {
+          "id": "06.59-15-02",
+          "name": "Preserve installed-distribution checks and nox semantics",
+          "finding_files": [
+            "noxfile.py",
+            "scripts/check_experimental_install.py"
+          ],
+          "baseline_count": 2,
+          "research_slices": [
+            "25-ci-package-tools"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-02.json",
+          "files_modified": [
+            "noxfile.py",
+            "scripts/check_experimental_install.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": ".nox/tests-3-12-django-6-0/bin/python scripts/check_experimental_install.py",
+              "fail": "the isolated wheel check exits nonzero, fails to run its unittest cases, or imports the checkout instead of the temporary non-editable install."
+            },
+            {
+              "cmd": ".venv/bin/nox --list-sessions",
+              "fail": "nox configuration fails to load or existing matrix, floor or package sessions disappear."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-16",
+      "title": "Access traces — test findings 1",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-16-01",
+          "name": "Preserve access traces assertions, batch 1",
+          "finding_files": [
+            "tests/test1/test_access_trace_ancestors.py",
+            "tests/test1/test_access_trace_ci.py",
+            "tests/test1/test_access_trace_contract.py",
+            "tests/test1/test_access_trace_docs.py"
+          ],
+          "baseline_count": 30,
+          "research_slices": [
+            "02-test-access"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-01.json",
+          "files_modified": [
+            "tests/test1/test_access_trace_ancestors.py",
+            "tests/test1/test_access_trace_ci.py",
+            "tests/test1/test_access_trace_contract.py",
+            "tests/test1/test_access_trace_docs.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_access_trace_ancestors.py tests/test1/test_access_trace_ci.py tests/test1/test_access_trace_contract.py tests/test1/test_access_trace_docs.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-16-02",
+          "name": "Preserve access traces assertions, batch 2",
+          "finding_files": [
+            "tests/test1/test_access_trace_grid.py",
+            "tests/test1/test_access_trace_guardian.py",
+            "tests/test1/test_access_trace_limits.py",
+            "tests/test1/test_access_trace_locales.py"
+          ],
+          "baseline_count": 26,
+          "research_slices": [
+            "02-test-access"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-02.json",
+          "files_modified": [
+            "tests/test1/test_access_trace_grid.py",
+            "tests/test1/test_access_trace_guardian.py",
+            "tests/test1/test_access_trace_limits.py",
+            "tests/test1/test_access_trace_locales.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_access_trace_grid.py tests/test1/test_access_trace_guardian.py tests/test1/test_access_trace_limits.py tests/test1/test_access_trace_locales.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-17",
+      "title": "Access traces — test findings 2",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-17-01",
+          "name": "Preserve access traces assertions, batch 4",
+          "finding_files": [
+            "tests/test1/test_access_trace_recorder.py",
+            "tests/test1/test_access_trace_resources.py",
+            "tests/test1/test_access_trace_safety.py",
+            "tests/test1/test_access_trace_user_fields.py"
+          ],
+          "baseline_count": 5,
+          "research_slices": [
+            "02-test-access"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-01.json",
+          "files_modified": [
+            "tests/test1/test_access_trace_recorder.py",
+            "tests/test1/test_access_trace_resources.py",
+            "tests/test1/test_access_trace_safety.py",
+            "tests/test1/test_access_trace_user_fields.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_access_trace_recorder.py tests/test1/test_access_trace_resources.py tests/test1/test_access_trace_safety.py tests/test1/test_access_trace_user_fields.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-17-02",
+          "name": "Preserve access traces assertions, batch 5",
+          "finding_files": [
+            "tests/test1/test_access_trace_validation.py"
+          ],
+          "baseline_count": 4,
+          "research_slices": [
+            "02-test-access"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-02.json",
+          "files_modified": [
+            "tests/test1/test_access_trace_validation.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_access_trace_validation.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-18",
+      "title": "Ancestor authorization — test findings 1",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-18-01",
+          "name": "Preserve ancestor authorization assertions, batch 1",
+          "finding_files": [
+            "tests/test1/test_ancestor_actors.py",
+            "tests/test1/test_ancestor_auth_databases.py",
+            "tests/test1/test_ancestor_authorization.py",
+            "tests/test1/test_ancestor_boundaries.py"
+          ],
+          "baseline_count": 19,
+          "research_slices": [
+            "03-test-ancestors"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-01.json",
+          "files_modified": [
+            "tests/test1/test_ancestor_actors.py",
+            "tests/test1/test_ancestor_auth_databases.py",
+            "tests/test1/test_ancestor_authorization.py",
+            "tests/test1/test_ancestor_boundaries.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_ancestor_actors.py tests/test1/test_ancestor_auth_databases.py tests/test1/test_ancestor_authorization.py tests/test1/test_ancestor_boundaries.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-18-02",
+          "name": "Preserve ancestor authorization assertions, batch 2",
+          "finding_files": [
+            "tests/test1/test_ancestor_costs.py",
+            "tests/test1/test_ancestor_databases.py",
+            "tests/test1/test_ancestor_docs.py",
+            "tests/test1/test_ancestor_guardian.py"
+          ],
+          "baseline_count": 36,
+          "research_slices": [
+            "03-test-ancestors"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-02.json",
+          "files_modified": [
+            "tests/test1/test_ancestor_costs.py",
+            "tests/test1/test_ancestor_databases.py",
+            "tests/test1/test_ancestor_docs.py",
+            "tests/test1/test_ancestor_guardian.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_ancestor_costs.py tests/test1/test_ancestor_databases.py tests/test1/test_ancestor_docs.py tests/test1/test_ancestor_guardian.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-19",
+      "title": "Ancestor authorization — test findings 2",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-19-01",
+          "name": "Preserve ancestor authorization assertions, batch 4",
+          "finding_files": [
+            "tests/test1/test_ancestor_helpers.py",
+            "tests/test1/test_ancestor_manage.py",
+            "tests/test1/test_ancestor_operations.py",
+            "tests/test1/test_ancestor_ordering.py"
+          ],
+          "baseline_count": 9,
+          "research_slices": [
+            "03-test-ancestors"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-01.json",
+          "files_modified": [
+            "tests/test1/test_ancestor_helpers.py",
+            "tests/test1/test_ancestor_manage.py",
+            "tests/test1/test_ancestor_operations.py",
+            "tests/test1/test_ancestor_ordering.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_ancestor_helpers.py tests/test1/test_ancestor_manage.py tests/test1/test_ancestor_operations.py tests/test1/test_ancestor_ordering.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-19-02",
+          "name": "Preserve ancestor authorization assertions, batch 5",
+          "finding_files": [
+            "tests/test1/test_ancestor_redirect.py",
+            "tests/test1/test_ancestor_resolution.py",
+            "tests/test1/test_ancestor_resources.py"
+          ],
+          "baseline_count": 26,
+          "research_slices": [
+            "03-test-ancestors"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-02.json",
+          "files_modified": [
+            "tests/test1/test_ancestor_redirect.py",
+            "tests/test1/test_ancestor_resolution.py",
+            "tests/test1/test_ancestor_resources.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_ancestor_redirect.py tests/test1/test_ancestor_resolution.py tests/test1/test_ancestor_resources.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-20",
+      "title": "Manage and Resource reports — test findings 1",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-20-01",
+          "name": "Preserve manage and resource reports assertions, batch 1",
+          "finding_files": [
+            "tests/test1/test_manage_command.py",
+            "tests/test1/test_manage_command_ci.py",
+            "tests/test1/test_manage_command_docs.py",
+            "tests/test1/test_manage_command_locales.py"
+          ],
+          "baseline_count": 75,
+          "research_slices": [
+            "04-test-manage-command"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-01.json",
+          "files_modified": [
+            "tests/test1/test_manage_command.py",
+            "tests/test1/test_manage_command_ci.py",
+            "tests/test1/test_manage_command_docs.py",
+            "tests/test1/test_manage_command_locales.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_manage_command.py tests/test1/test_manage_command_ci.py tests/test1/test_manage_command_docs.py tests/test1/test_manage_command_locales.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-20-02",
+          "name": "Preserve manage and resource reports assertions, batch 2",
+          "finding_files": [
+            "tests/test1/test_manage_access_trace.py",
+            "tests/test1/test_manage_cards.py",
+            "tests/test1/test_manage_checks.py",
+            "tests/test1/test_manage_docs.py"
+          ],
+          "baseline_count": 37,
+          "research_slices": [
+            "05-test-manage-resource-1"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-02.json",
+          "files_modified": [
+            "tests/test1/test_manage_access_trace.py",
+            "tests/test1/test_manage_cards.py",
+            "tests/test1/test_manage_checks.py",
+            "tests/test1/test_manage_docs.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_manage_access_trace.py tests/test1/test_manage_cards.py tests/test1/test_manage_checks.py tests/test1/test_manage_docs.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-20-03",
+          "name": "Preserve manage and resource reports assertions, batch 3",
+          "finding_files": [
+            "tests/test1/test_manage_export.py",
+            "tests/test1/test_manage_guardian.py",
+            "tests/test1/test_manage_presentation.py",
+            "tests/test1/test_manage_preservation.py"
+          ],
+          "baseline_count": 21,
+          "research_slices": [
+            "05-test-manage-resource-1"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-03.json",
+          "files_modified": [
+            "tests/test1/test_manage_export.py",
+            "tests/test1/test_manage_guardian.py",
+            "tests/test1/test_manage_presentation.py",
+            "tests/test1/test_manage_preservation.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-03.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_manage_export.py tests/test1/test_manage_guardian.py tests/test1/test_manage_presentation.py tests/test1/test_manage_preservation.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-21",
+      "title": "Manage and Resource reports — test findings 2",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-21-01",
+          "name": "Preserve manage and resource reports assertions, batch 4",
+          "finding_files": [
+            "tests/test1/test_manage_provenance.py",
+            "tests/test1/test_manage_release.py",
+            "tests/test1/test_manage_report.py",
+            "tests/test1/test_manage_requirements.py"
+          ],
+          "baseline_count": 14,
+          "research_slices": [
+            "05-test-manage-resource-1"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-01.json",
+          "files_modified": [
+            "tests/test1/test_manage_provenance.py",
+            "tests/test1/test_manage_release.py",
+            "tests/test1/test_manage_report.py",
+            "tests/test1/test_manage_requirements.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_manage_provenance.py tests/test1/test_manage_release.py tests/test1/test_manage_report.py tests/test1/test_manage_requirements.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-21-02",
+          "name": "Preserve manage and resource reports assertions, batch 5",
+          "finding_files": [
+            "tests/test1/test_resource_manage_locales.py",
+            "tests/test1/test_resource_manage_matrix.py",
+            "tests/test1/test_resource_manage_metadata.py",
+            "tests/test1/test_resource_manage_trace.py"
+          ],
+          "baseline_count": 35,
+          "research_slices": [
+            "05-test-manage-resource-1",
+            "05-test-manage-resource-2"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-02.json",
+          "files_modified": [
+            "tests/test1/test_resource_manage_locales.py",
+            "tests/test1/test_resource_manage_matrix.py",
+            "tests/test1/test_resource_manage_metadata.py",
+            "tests/test1/test_resource_manage_trace.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_resource_manage_locales.py tests/test1/test_resource_manage_matrix.py tests/test1/test_resource_manage_metadata.py tests/test1/test_resource_manage_trace.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-22",
+      "title": "Buttons and theme contracts — test findings 1",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-22-01",
+          "name": "Preserve buttons and theme contracts assertions, batch 1",
+          "finding_files": [
+            "tests/test1/test_button_classes_checks.py",
+            "tests/test1/test_button_classes_templates.py",
+            "tests/test1/test_button_container_list.py",
+            "tests/test1/test_button_data.py"
+          ],
+          "baseline_count": 42,
+          "research_slices": [
+            "06-test-forms-buttons-1"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-01.json",
+          "files_modified": [
+            "tests/test1/test_button_classes_checks.py",
+            "tests/test1/test_button_classes_templates.py",
+            "tests/test1/test_button_container_list.py",
+            "tests/test1/test_button_data.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_button_classes_checks.py tests/test1/test_button_classes_templates.py tests/test1/test_button_container_list.py tests/test1/test_button_data.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-22-02",
+          "name": "Preserve buttons and theme contracts assertions, batch 2",
+          "finding_files": [
+            "tests/test1/test_button_leaves.py",
+            "tests/test1/test_crispy_buttons.py",
+            "tests/test1/test_form_button_checks.py",
+            "tests/test1/test_form_button_docs.py"
+          ],
+          "baseline_count": 84,
+          "research_slices": [
+            "06-test-forms-buttons-1",
+            "06-test-forms-buttons-2"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-02.json",
+          "files_modified": [
+            "tests/test1/test_button_leaves.py",
+            "tests/test1/test_crispy_buttons.py",
+            "tests/test1/test_form_button_checks.py",
+            "tests/test1/test_form_button_docs.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_button_leaves.py tests/test1/test_crispy_buttons.py tests/test1/test_form_button_checks.py tests/test1/test_form_button_docs.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-22-03",
+          "name": "Preserve buttons and theme contracts assertions, batch 3",
+          "finding_files": [
+            "tests/test1/test_form_buttons_golden.py",
+            "tests/test1/test_icon_host_leaves.py",
+            "tests/test1/test_icons_checks.py",
+            "tests/test1/test_icons_registry.py"
+          ],
+          "baseline_count": 18,
+          "research_slices": [
+            "06-test-forms-buttons-2",
+            "06-test-forms-buttons-3"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-03.json",
+          "files_modified": [
+            "tests/test1/test_form_buttons_golden.py",
+            "tests/test1/test_icon_host_leaves.py",
+            "tests/test1/test_icons_checks.py",
+            "tests/test1/test_icons_registry.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-03.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_form_buttons_golden.py tests/test1/test_icon_host_leaves.py tests/test1/test_icons_checks.py tests/test1/test_icons_registry.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-23",
+      "title": "Buttons and theme contracts — test findings 2",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-23-01",
+          "name": "Preserve buttons and theme contracts assertions, batch 4",
+          "finding_files": [
+            "tests/test1/test_icons_templates.py",
+            "tests/test1/test_label_mode.py",
+            "tests/test1/test_label_mode_docs.py",
+            "tests/test1/test_theme_action_groups.py"
+          ],
+          "baseline_count": 49,
+          "research_slices": [
+            "06-test-forms-buttons-3"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-01.json",
+          "files_modified": [
+            "tests/test1/test_icons_templates.py",
+            "tests/test1/test_label_mode.py",
+            "tests/test1/test_label_mode_docs.py",
+            "tests/test1/test_theme_action_groups.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_icons_templates.py tests/test1/test_label_mode.py tests/test1/test_label_mode_docs.py tests/test1/test_theme_action_groups.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-23-02",
+          "name": "Preserve buttons and theme contracts assertions, batch 5",
+          "finding_files": [
+            "tests/test1/test_theme_adoption_docs.py",
+            "tests/test1/test_theme_form_requests.py",
+            "tests/test1/test_theme_label_modes.py"
+          ],
+          "baseline_count": 15,
+          "research_slices": [
+            "06-test-forms-buttons-3"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-02.json",
+          "files_modified": [
+            "tests/test1/test_theme_adoption_docs.py",
+            "tests/test1/test_theme_form_requests.py",
+            "tests/test1/test_theme_label_modes.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_theme_adoption_docs.py tests/test1/test_theme_form_requests.py tests/test1/test_theme_label_modes.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-24",
+      "title": "Conditional forms and formsets — test findings 1",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-24-01",
+          "name": "Preserve conditional forms and formsets assertions, batch 1",
+          "finding_files": [
+            "tests/test1/test_conditional_checks.py",
+            "tests/test1/test_conditional_formset.py",
+            "tests/test1/test_conditional_group.py",
+            "tests/test1/test_conditional_layout.py"
+          ],
+          "baseline_count": 10,
+          "research_slices": [
+            "07-test-conditional-formsets"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-01.json",
+          "files_modified": [
+            "tests/test1/test_conditional_checks.py",
+            "tests/test1/test_conditional_formset.py",
+            "tests/test1/test_conditional_group.py",
+            "tests/test1/test_conditional_layout.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_conditional_checks.py tests/test1/test_conditional_formset.py tests/test1/test_conditional_group.py tests/test1/test_conditional_layout.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-24-02",
+          "name": "Preserve conditional forms and formsets assertions, batch 2",
+          "finding_files": [
+            "tests/test1/test_conditional_migration_docs.py",
+            "tests/test1/test_conditional_persistence.py",
+            "tests/test1/test_conditional_queryset_contract.py",
+            "tests/test1/test_conditional_queryset_inlines.py"
+          ],
+          "baseline_count": 21,
+          "research_slices": [
+            "07-test-conditional-formsets"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-02.json",
+          "files_modified": [
+            "tests/test1/test_conditional_migration_docs.py",
+            "tests/test1/test_conditional_persistence.py",
+            "tests/test1/test_conditional_queryset_contract.py",
+            "tests/test1/test_conditional_queryset_inlines.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_conditional_migration_docs.py tests/test1/test_conditional_persistence.py tests/test1/test_conditional_queryset_contract.py tests/test1/test_conditional_queryset_inlines.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-24-03",
+          "name": "Preserve conditional forms and formsets assertions, batch 3",
+          "finding_files": [
+            "tests/test1/test_conditional_toggle.py",
+            "tests/test1/test_formsets_compact.py",
+            "tests/test1/test_formsets_compact_docs.py",
+            "tests/test1/test_formsets_validation_gate.py"
+          ],
+          "baseline_count": 39,
+          "research_slices": [
+            "07-test-conditional-formsets"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-03.json",
+          "files_modified": [
+            "tests/test1/test_conditional_toggle.py",
+            "tests/test1/test_formsets_compact.py",
+            "tests/test1/test_formsets_compact_docs.py",
+            "tests/test1/test_formsets_validation_gate.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-03.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_conditional_toggle.py tests/test1/test_formsets_compact.py tests/test1/test_formsets_compact_docs.py tests/test1/test_formsets_validation_gate.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-25",
+      "title": "Guardian and link authorization — test findings 1",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-25-01",
+          "name": "Preserve guardian and link authorization assertions, batch 1",
+          "finding_files": [
+            "tests/test1/test_authorization_matrix.py",
+            "tests/test1/test_authorization_templates.py",
+            "tests/test1/test_fragment_authorization.py",
+            "tests/test1/test_guardian.py"
+          ],
+          "baseline_count": 20,
+          "research_slices": [
+            "08-test-authorization-1"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-01.json",
+          "files_modified": [
+            "tests/test1/test_authorization_matrix.py",
+            "tests/test1/test_authorization_templates.py",
+            "tests/test1/test_fragment_authorization.py",
+            "tests/test1/test_guardian.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_authorization_matrix.py tests/test1/test_authorization_templates.py tests/test1/test_fragment_authorization.py tests/test1/test_guardian.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-25-02",
+          "name": "Preserve guardian and link authorization assertions, batch 2",
+          "finding_files": [
+            "tests/test1/test_guardian_checker.py",
+            "tests/test1/test_guardian_child_link_visibility.py",
+            "tests/test1/test_guardian_composition.py",
+            "tests/test1/test_guardian_content_type_docs.py"
+          ],
+          "baseline_count": 9,
+          "research_slices": [
+            "08-test-authorization-1"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-02.json",
+          "files_modified": [
+            "tests/test1/test_guardian_checker.py",
+            "tests/test1/test_guardian_child_link_visibility.py",
+            "tests/test1/test_guardian_composition.py",
+            "tests/test1/test_guardian_content_type_docs.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian_checker.py tests/test1/test_guardian_child_link_visibility.py tests/test1/test_guardian_composition.py tests/test1/test_guardian_content_type_docs.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-25-03",
+          "name": "Preserve guardian and link authorization assertions, batch 3",
+          "finding_files": [
+            "tests/test1/test_guardian_content_types.py",
+            "tests/test1/test_guardian_delete.py",
+            "tests/test1/test_guardian_inactive.py",
+            "tests/test1/test_guardian_parent_none.py"
+          ],
+          "baseline_count": 20,
+          "research_slices": [
+            "08-test-authorization-1"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-03.json",
+          "files_modified": [
+            "tests/test1/test_guardian_content_types.py",
+            "tests/test1/test_guardian_delete.py",
+            "tests/test1/test_guardian_inactive.py",
+            "tests/test1/test_guardian_parent_none.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-03.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian_content_types.py tests/test1/test_guardian_delete.py tests/test1/test_guardian_inactive.py tests/test1/test_guardian_parent_none.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-26",
+      "title": "Guardian and link authorization — test findings 2",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-26-01",
+          "name": "Preserve guardian and link authorization assertions, batch 4",
+          "finding_files": [
+            "tests/test1/test_guardian_policy.py",
+            "tests/test1/test_guardian_vocabulary.py",
+            "tests/test1/test_link_access.py",
+            "tests/test1/test_link_access_matrix.py"
+          ],
+          "baseline_count": 13,
+          "research_slices": [
+            "08-test-authorization-1",
+            "08-test-authorization-2"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-01.json",
+          "files_modified": [
+            "tests/test1/test_guardian_policy.py",
+            "tests/test1/test_guardian_vocabulary.py",
+            "tests/test1/test_link_access.py",
+            "tests/test1/test_link_access_matrix.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_guardian_policy.py tests/test1/test_guardian_vocabulary.py tests/test1/test_link_access.py tests/test1/test_link_access_matrix.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-26-02",
+          "name": "Preserve guardian and link authorization assertions, batch 5",
+          "finding_files": [
+            "tests/test1/test_link_bulk.py",
+            "tests/test1/test_link_cancel.py",
+            "tests/test1/test_link_consumer_costs.py",
+            "tests/test1/test_public_link_access.py"
+          ],
+          "baseline_count": 24,
+          "research_slices": [
+            "08-test-authorization-2"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-02.json",
+          "files_modified": [
+            "tests/test1/test_link_bulk.py",
+            "tests/test1/test_link_cancel.py",
+            "tests/test1/test_link_consumer_costs.py",
+            "tests/test1/test_public_link_access.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_link_bulk.py tests/test1/test_link_cancel.py tests/test1/test_link_consumer_costs.py tests/test1/test_public_link_access.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-27",
+      "title": "Navigation and breadcrumbs — test findings 1",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-27-01",
+          "name": "Preserve navigation and breadcrumbs assertions, batch 1",
+          "finding_files": [
+            "tests/test1/test_breadcrumb.py",
+            "tests/test1/test_breadcrumb_access.py",
+            "tests/test1/test_breadcrumb_costs.py",
+            "tests/test1/test_experimental_app.py"
+          ],
+          "baseline_count": 13,
+          "research_slices": [
+            "09-test-navigation"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-01.json",
+          "files_modified": [
+            "tests/test1/test_breadcrumb.py",
+            "tests/test1/test_breadcrumb_access.py",
+            "tests/test1/test_breadcrumb_costs.py",
+            "tests/test1/test_experimental_app.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_breadcrumb.py tests/test1/test_breadcrumb_access.py tests/test1/test_breadcrumb_costs.py tests/test1/test_experimental_app.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-27-02",
+          "name": "Preserve navigation and breadcrumbs assertions, batch 2",
+          "finding_files": [
+            "tests/test1/test_experimental_navigation.py",
+            "tests/test1/test_experimental_navigation_access.py",
+            "tests/test1/test_experimental_navigation_checks.py",
+            "tests/test1/test_experimental_navigation_costs.py"
+          ],
+          "baseline_count": 29,
+          "research_slices": [
+            "09-test-navigation"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-02.json",
+          "files_modified": [
+            "tests/test1/test_experimental_navigation.py",
+            "tests/test1/test_experimental_navigation_access.py",
+            "tests/test1/test_experimental_navigation_checks.py",
+            "tests/test1/test_experimental_navigation_costs.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation.py tests/test1/test_experimental_navigation_access.py tests/test1/test_experimental_navigation_checks.py tests/test1/test_experimental_navigation_costs.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-28",
+      "title": "Navigation and breadcrumbs — test findings 2",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-28-01",
+          "name": "Preserve navigation and breadcrumbs assertions, batch 4",
+          "finding_files": [
+            "tests/test1/test_experimental_navigation_docs.py",
+            "tests/test1/test_experimental_navigation_inventory.py",
+            "tests/test1/test_experimental_navigation_registry.py",
+            "tests/test1/test_navbar.py"
+          ],
+          "baseline_count": 20,
+          "research_slices": [
+            "09-test-navigation"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-01.json",
+          "files_modified": [
+            "tests/test1/test_experimental_navigation_docs.py",
+            "tests/test1/test_experimental_navigation_inventory.py",
+            "tests/test1/test_experimental_navigation_registry.py",
+            "tests/test1/test_navbar.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_navigation_docs.py tests/test1/test_experimental_navigation_inventory.py tests/test1/test_experimental_navigation_registry.py tests/test1/test_navbar.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-28-02",
+          "name": "Preserve navigation and breadcrumbs assertions, batch 5",
+          "finding_files": [
+            "tests/test1/test_navbar_checks.py",
+            "tests/test1/test_navbar_permissions.py",
+            "tests/test1/test_navbar_templates.py"
+          ],
+          "baseline_count": 3,
+          "research_slices": [
+            "09-test-navigation"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-02.json",
+          "files_modified": [
+            "tests/test1/test_navbar_checks.py",
+            "tests/test1/test_navbar_permissions.py",
+            "tests/test1/test_navbar_templates.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_navbar_checks.py tests/test1/test_navbar_permissions.py tests/test1/test_navbar_templates.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-29",
+      "title": "Deletion and workflow — test findings 1",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-29-01",
+          "name": "Preserve deletion and workflow assertions, batch 1",
+          "finding_files": [
+            "tests/test1/test_delete.py",
+            "tests/test1/test_delete_databases.py",
+            "tests/test1/test_delete_inspection.py",
+            "tests/test1/test_delete_join_identity.py"
+          ],
+          "baseline_count": 18,
+          "research_slices": [
+            "10-test-delete-workflow"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-01.json",
+          "files_modified": [
+            "tests/test1/test_delete.py",
+            "tests/test1/test_delete_databases.py",
+            "tests/test1/test_delete_inspection.py",
+            "tests/test1/test_delete_join_identity.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_delete.py tests/test1/test_delete_databases.py tests/test1/test_delete_inspection.py tests/test1/test_delete_join_identity.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-29-02",
+          "name": "Preserve deletion and workflow assertions, batch 2",
+          "finding_files": [
+            "tests/test1/test_delete_migration_docs.py",
+            "tests/test1/test_delete_preview_limit.py",
+            "tests/test1/test_workflow.py",
+            "tests/test1/test_workflow_buttons.py"
+          ],
+          "baseline_count": 35,
+          "research_slices": [
+            "10-test-delete-workflow"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-02.json",
+          "files_modified": [
+            "tests/test1/test_delete_migration_docs.py",
+            "tests/test1/test_delete_preview_limit.py",
+            "tests/test1/test_workflow.py",
+            "tests/test1/test_workflow_buttons.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_delete_migration_docs.py tests/test1/test_delete_preview_limit.py tests/test1/test_workflow.py tests/test1/test_workflow_buttons.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-29-03",
+          "name": "Preserve deletion and workflow assertions, batch 3",
+          "finding_files": [
+            "tests/test1/test_workflow_execution.py",
+            "tests/test1/test_workflow_review.py"
+          ],
+          "baseline_count": 5,
+          "research_slices": [
+            "10-test-delete-workflow"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-03.json",
+          "files_modified": [
+            "tests/test1/test_workflow_execution.py",
+            "tests/test1/test_workflow_review.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-03.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_workflow_execution.py tests/test1/test_workflow_review.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-30",
+      "title": "Remaining regression contracts — test findings 1",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-30-01",
+          "name": "Preserve remaining regression contracts assertions, batch 1",
+          "finding_files": [
+            "tests/test1/od/test_choice_display.py",
+            "tests/test1/od/test_object_detail_identity.py",
+            "tests/test1/od/test_object_detail_view.py",
+            "tests/test1/od/test_presentation_assets.py"
+          ],
+          "baseline_count": 9,
+          "research_slices": [
+            "11-test-misc-1"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json",
+          "files_modified": [
+            "tests/test1/od/test_choice_display.py",
+            "tests/test1/od/test_object_detail_identity.py",
+            "tests/test1/od/test_object_detail_view.py",
+            "tests/test1/od/test_presentation_assets.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/od/test_choice_display.py tests/test1/od/test_object_detail_identity.py tests/test1/od/test_object_detail_view.py tests/test1/od/test_presentation_assets.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-30-02",
+          "name": "Preserve remaining regression contracts assertions, batch 2",
+          "finding_files": [
+            "tests/test1/test_action_enabled.py",
+            "tests/test1/test_action_label_mode_config.py",
+            "tests/test1/test_bulk_checks.py",
+            "tests/test1/test_bulk_docs.py"
+          ],
+          "baseline_count": 9,
+          "research_slices": [
+            "11-test-misc-1"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-02.json",
+          "files_modified": [
+            "tests/test1/test_action_enabled.py",
+            "tests/test1/test_action_label_mode_config.py",
+            "tests/test1/test_bulk_checks.py",
+            "tests/test1/test_bulk_docs.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_action_enabled.py tests/test1/test_action_label_mode_config.py tests/test1/test_bulk_checks.py tests/test1/test_bulk_docs.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-30-03",
+          "name": "Preserve remaining regression contracts assertions, batch 3",
+          "finding_files": [
+            "tests/test1/test_bulk_flow.py",
+            "tests/test1/test_bulk_i18n.py",
+            "tests/test1/test_bulk_return.py",
+            "tests/test1/test_bulk_source.py"
+          ],
+          "baseline_count": 6,
+          "research_slices": [
+            "11-test-misc-1"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-03.json",
+          "files_modified": [
+            "tests/test1/test_bulk_flow.py",
+            "tests/test1/test_bulk_i18n.py",
+            "tests/test1/test_bulk_return.py",
+            "tests/test1/test_bulk_source.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-03.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_bulk_flow.py tests/test1/test_bulk_i18n.py tests/test1/test_bulk_return.py tests/test1/test_bulk_source.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-31",
+      "title": "Remaining regression contracts — test findings 2",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-31-01",
+          "name": "Preserve remaining regression contracts assertions, batch 4",
+          "finding_files": [
+            "tests/test1/test_card.py",
+            "tests/test1/test_card_action_label_mode_field.py",
+            "tests/test1/test_card_order.py",
+            "tests/test1/test_context_actions_isolation.py"
+          ],
+          "baseline_count": 4,
+          "research_slices": [
+            "11-test-misc-1",
+            "11-test-misc-2"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-01.json",
+          "files_modified": [
+            "tests/test1/test_card.py",
+            "tests/test1/test_card_action_label_mode_field.py",
+            "tests/test1/test_card_order.py",
+            "tests/test1/test_context_actions_isolation.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_card.py tests/test1/test_card_action_label_mode_field.py tests/test1/test_card_order.py tests/test1/test_context_actions_isolation.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-31-02",
+          "name": "Preserve remaining regression contracts assertions, batch 5",
+          "finding_files": [
+            "tests/test1/test_context_button_label_mode.py",
+            "tests/test1/test_core_nested_create_state.py",
+            "tests/test1/test_filter.py",
+            "tests/test1/test_form_frame.py"
+          ],
+          "baseline_count": 7,
+          "research_slices": [
+            "11-test-misc-2"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-02.json",
+          "files_modified": [
+            "tests/test1/test_context_button_label_mode.py",
+            "tests/test1/test_core_nested_create_state.py",
+            "tests/test1/test_filter.py",
+            "tests/test1/test_form_frame.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_context_button_label_mode.py tests/test1/test_core_nested_create_state.py tests/test1/test_filter.py tests/test1/test_form_frame.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-31-03",
+          "name": "Preserve remaining regression contracts assertions, batch 6",
+          "finding_files": [
+            "tests/test1/test_heading_docs.py",
+            "tests/test1/test_i18n.py",
+            "tests/test1/test_messages.py",
+            "tests/test1/test_modal.py"
+          ],
+          "baseline_count": 6,
+          "research_slices": [
+            "11-test-misc-2"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-03.json",
+          "files_modified": [
+            "tests/test1/test_heading_docs.py",
+            "tests/test1/test_i18n.py",
+            "tests/test1/test_messages.py",
+            "tests/test1/test_modal.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-03.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_heading_docs.py tests/test1/test_i18n.py tests/test1/test_messages.py tests/test1/test_modal.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-32",
+      "title": "Remaining regression contracts — test findings 3",
+      "wave": 3,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-32-01",
+          "name": "Preserve remaining regression contracts assertions, batch 7",
+          "finding_files": [
+            "tests/test1/test_object_detail_value_docs.py",
+            "tests/test1/test_polymorphic.py",
+            "tests/test1/test_presentation_migration_docs.py",
+            "tests/test1/test_snippet_context.py"
+          ],
+          "baseline_count": 14,
+          "research_slices": [
+            "11-test-misc-2"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-01.json",
+          "files_modified": [
+            "tests/test1/test_object_detail_value_docs.py",
+            "tests/test1/test_polymorphic.py",
+            "tests/test1/test_presentation_migration_docs.py",
+            "tests/test1/test_snippet_context.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-01.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_object_detail_value_docs.py tests/test1/test_polymorphic.py tests/test1/test_presentation_migration_docs.py tests/test1/test_snippet_context.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        },
+        {
+          "id": "06.59-32-02",
+          "name": "Preserve remaining regression contracts assertions, batch 8",
+          "finding_files": [
+            "tests/test1/test_table_template.py",
+            "tests/test1/test_variants.py"
+          ],
+          "baseline_count": 3,
+          "research_slices": [
+            "11-test-misc-2"
+          ],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-02.json",
+          "files_modified": [
+            "tests/test1/test_table_template.py",
+            "tests/test1/test_variants.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-02.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_table_template.py tests/test1/test_variants.py -n 4 -q",
+              "fail": "pytest exits nonzero, collects zero tests, an original scenario/expectation disappears or preserved ordering/cost/behavior assertions fail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-33",
+      "title": "Prove installed-package compatibility and dependency floors",
+      "wave": 4,
+      "depends_on": [
+        "06.59-01",
+        "06.59-02",
+        "06.59-03",
+        "06.59-04",
+        "06.59-05",
+        "06.59-06",
+        "06.59-07",
+        "06.59-08",
+        "06.59-09",
+        "06.59-10",
+        "06.59-11",
+        "06.59-12",
+        "06.59-13",
+        "06.59-14",
+        "06.59-15",
+        "06.59-16",
+        "06.59-17",
+        "06.59-18",
+        "06.59-19",
+        "06.59-20",
+        "06.59-21",
+        "06.59-22",
+        "06.59-23",
+        "06.59-24",
+        "06.59-25",
+        "06.59-26",
+        "06.59-27",
+        "06.59-28",
+        "06.59-29",
+        "06.59-30",
+        "06.59-31",
+        "06.59-32"
+      ],
+      "requirements": [
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-33-01",
+          "name": "Run the installed core matrix with both recorder modes",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "record": null,
+          "files_modified": [
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/core-matrix.json"
+          ],
+          "commands": [
+            {
+              "cmd": ".venv/bin/nox -s tests -- -n 4",
+              "fail": "nox exits nonzero, a supported matrix session fails/disappears, recorder mode is missing, test count is zero or origin points at the checkout."
+            }
+          ]
+        },
+        {
+          "id": "06.59-33-02",
+          "name": "Run the supported example matrix",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "record": null,
+          "files_modified": [
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/examples-matrix.json"
+          ],
+          "commands": [
+            {
+              "cmd": "NODE_PATH=\"$PWD/node_modules\" .venv/bin/nox -s examples -- -n 4",
+              "fail": "nox exits nonzero, a supported examples session fails or disappears, no tests run, or JavaScript subprocesses use the wrong module/runtime path."
+            }
+          ]
+        },
+        {
+          "id": "06.59-33-03",
+          "name": "Prove crispy floors and strict Pydantic exported-schema parity",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "record": null,
+          "files_modified": [
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json"
+          ],
+          "commands": [
+            {
+              "cmd": ".venv/bin/nox -s crispy_floor -- -n 4",
+              "fail": "nox exits nonzero, either existing Django floor session is absent, any required hostile/golden behavior fails or deselections have been broadened."
+            },
+            {
+              "cmd": "CV_MANAGE_SCHEMA_EXPORT_DIR=\"$(mktemp -d /tmp/cv-0659-schema.XXXXXX)\" && export CV_MANAGE_SCHEMA_EXPORT_DIR && .venv/bin/nox -s manage_report_floor -- -n 4 && python3 tests/check_manage_schema.py \"$CV_MANAGE_SCHEMA_EXPORT_DIR\"",
+              "fail": "any command exits nonzero, Pydantic is not 2.2.1, the export corpus is missing/stale, valid data is rejected, invalid data is accepted or published/runtime schema semantics diverge."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-34",
+      "title": "Complete browser/package acceptance, review and release evidence",
+      "wave": 5,
+      "depends_on": [
+        "06.59-33"
+      ],
+      "requirements": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-34-01",
+          "name": "Validate shipped JavaScript, fragments, navigation and archives",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "record": null,
+          "files_modified": [
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/browser-package.json"
+          ],
+          "commands": [
+            {
+              "cmd": "npm test",
+              "fail": "Vitest exits nonzero or executes zero tests."
+            },
+            {
+              "cmd": "CV_FRAGMENT_PYTHON=\"$PWD/.nox/tests-3-12-django-6-0/bin/python\" npm run test:integration",
+              "fail": "integration exits nonzero, runs zero cases or real fragment HTTP behavior fails."
+            },
+            {
+              "cmd": "CV_NAVIGATION_PYTHON=\"$PWD/.nox/examples-3-12-django-6-0/bin/python\" CV_NAVIGATION_PLAYWRIGHT=/home/alex/.npm/_npx/e41f203b7505f1fb/node_modules/playwright CV_NAVIGATION_CHROMIUM=/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome node --test tests/browser/experimental-navigation.test.cjs",
+              "fail": "Node exits nonzero or executes zero validator tests."
+            },
+            {
+              "cmd": "CV_NAVIGATION_PYTHON=\"$PWD/.nox/examples-3-12-django-6-0/bin/python\" CV_NAVIGATION_PLAYWRIGHT=/home/alex/.npm/_npx/e41f203b7505f1fb/node_modules/playwright CV_NAVIGATION_CHROMIUM=/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome node tests/browser/experimental-navigation.cjs --case all --output /tmp/cv-navigation-0659/report.json",
+              "fail": "browser runner exits nonzero, required cases/observations/screenshots are missing or styles/focus/native disclosure/HTTP lifecycle fail."
+            },
+            {
+              "cmd": ".venv/bin/nox -s package",
+              "fail": "package session exits nonzero, wheel/sdist is absent or either archive content check fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-34-02",
+          "name": "Review all dispositions and publish local acceptance with paired migration guidance",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "record": null,
+          "files_modified": [
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LOCAL-ACCEPTANCE.md",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/local-checks.json",
+            "CHANGELOG.md",
+            "docs/migrating-1.0.md"
+          ],
+          "commands": [
+            {
+              "cmd": "python3 .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py aggregate --stage local --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json",
+              "fail": "aggregation exits nonzero, any baseline/new key or alias is unowned/duplicated/unexplained, successful nonempty affected tests are absent or a source hash is stale."
+            },
+            {
+              "cmd": "bash -c 'set -euo pipefail\nCV_BASELINE=\"$(python3 -c '\\''import json,sys; print(json.load(open(sys.argv[1]))[\"local_head\"])'\\'' \"$1\")\"\nCV_BASELINE=\"$(git rev-parse --verify \"${CV_BASELINE}^{commit}\")\"\nCV_REVIEWED=\"$(git rev-parse --verify HEAD)\"\ngit merge-base --is-ancestor \"$CV_BASELINE\" \"$CV_REVIEWED\"\nCV_DIFF_DIR=\"$(mktemp -d /tmp/cv-0659-final-diff.XXXXXX)\"\ntrap '\\''rm -rf -- \"$CV_DIFF_DIR\"'\\'' EXIT\npython3 -c '\\''import json,sys; d=json.load(open(sys.argv[1])); paths=sorted({p for plan in d[\"plans\"] for task in plan[\"tasks\"] for p in task[\"files_modified\"]}); sys.stdout.buffer.write(b\"\".join(p.encode()+b\"\\0\" for p in paths))'\\'' \"$2\" > \"$CV_DIFF_DIR/owned\"\nmapfile -d \"\" -t CV_OWNED < \"$CV_DIFF_DIR/owned\"\ntest \"${#CV_OWNED[@]}\" -gt 0\nprintf \"implementation_baseline=%s reviewed_revision=%s\\n\" \"$CV_BASELINE\" \"$CV_REVIEWED\"\ngit diff --name-only -z --diff-filter=ACMR \"$CV_BASELINE\" \"$CV_REVIEWED\" -- \"*.py\" > \"$CV_DIFF_DIR/changed\"\ngit diff --cached --name-only -z --diff-filter=ACMR \"$CV_REVIEWED\" -- \"${CV_OWNED[@]}\" >> \"$CV_DIFF_DIR/changed\"\ngit diff --name-only -z --diff-filter=ACMR \"$CV_REVIEWED\" -- \"${CV_OWNED[@]}\" >> \"$CV_DIFF_DIR/changed\"\ngit ls-files --others -z -- \"${CV_OWNED[@]}\" >> \"$CV_DIFF_DIR/changed\"\nsort -zu \"$CV_DIFF_DIR/changed\" -o \"$CV_DIFF_DIR/changed\"\nmapfile -d \"\" -t CV_CHANGED < \"$CV_DIFF_DIR/changed\"\nCV_PYTHON=()\nfor CV_PATH in \"${CV_CHANGED[@]}\"; do\n  if [[ \"$CV_PATH\" == *.py && -f \"$CV_PATH\" ]]; then CV_PYTHON+=(\"$CV_PATH\"); fi\ndone\ntest \"${#CV_PYTHON[@]}\" -gt 0\nprintf \"python_path=%s\\n\" \"${CV_PYTHON[@]}\"\n.venv/bin/ruff format --check -- \"${CV_PYTHON[@]}\"\n.venv/bin/ruff check -- \"${CV_PYTHON[@]}\"' -- .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/implementation-baseline.json .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-PLAN-INDEX.json",
+              "fail": "The captured local_head is missing, invalid or not an ancestor of the reviewed HEAD; Git/index selection fails; no changed existing Python path is selected; Ruff format or lint returns nonzero. Selection must include committed remediation plus owned staged, working-tree and untracked final paths."
+            },
+            {
+              "cmd": "bash -c 'set -euo pipefail\nCV_BASELINE=\"$(python3 -c '\\''import json,sys; print(json.load(open(sys.argv[1]))[\"local_head\"])'\\'' \"$1\")\"\nCV_BASELINE=\"$(git rev-parse --verify \"${CV_BASELINE}^{commit}\")\"\nCV_REVIEWED=\"$(git rev-parse --verify HEAD)\"\ngit merge-base --is-ancestor \"$CV_BASELINE\" \"$CV_REVIEWED\"\nCV_DIFF_DIR=\"$(mktemp -d /tmp/cv-0659-final-diff.XXXXXX)\"\ntrap '\\''rm -rf -- \"$CV_DIFF_DIR\"'\\'' EXIT\npython3 -c '\\''import json,sys; d=json.load(open(sys.argv[1])); paths=sorted({p for plan in d[\"plans\"] for task in plan[\"tasks\"] for p in task[\"files_modified\"]}); sys.stdout.buffer.write(b\"\".join(p.encode()+b\"\\0\" for p in paths))'\\'' \"$2\" > \"$CV_DIFF_DIR/owned\"\nmapfile -d \"\" -t CV_OWNED < \"$CV_DIFF_DIR/owned\"\ntest \"${#CV_OWNED[@]}\" -gt 0\nprintf \"implementation_baseline=%s reviewed_revision=%s\\n\" \"$CV_BASELINE\" \"$CV_REVIEWED\"\ngit diff --check \"$CV_BASELINE\" \"$CV_REVIEWED\" --\ngit diff --cached --check \"$CV_REVIEWED\" -- \"${CV_OWNED[@]}\"\ngit diff --check \"$CV_REVIEWED\" -- \"${CV_OWNED[@]}\"\ngit ls-files --others -z -- \"${CV_OWNED[@]}\" > \"$CV_DIFF_DIR/untracked\"\nmapfile -d \"\" -t CV_UNTRACKED < \"$CV_DIFF_DIR/untracked\"\nfor CV_PATH in \"${CV_UNTRACKED[@]}\"; do\n  CV_CHECK_STATUS=0\n  git diff --no-index --check -- /dev/null \"$CV_PATH\" > \"$CV_DIFF_DIR/untracked-check\" 2>&1 || CV_CHECK_STATUS=$?\n  cat \"$CV_DIFF_DIR/untracked-check\"\n  test \"$CV_CHECK_STATUS\" -le 1\n  test ! -s \"$CV_DIFF_DIR/untracked-check\"\ndone' -- .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/implementation-baseline.json .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-PLAN-INDEX.json",
+              "fail": "The baseline/reviewed revision or ownership list cannot be validated, a ranged/index Git check fails, or whitespace diagnostics occur in committed, owned staged/working-tree or owned untracked final changes. For an untracked no-index comparison, status 1 only denotes a difference and is accepted solely with empty check output; any diagnostic or status above 1 fails."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-35",
+      "title": "Authorize and perform remote disposition and publication",
+      "wave": 6,
+      "depends_on": [
+        "06.59-34"
+      ],
+      "requirements": [
+        "AC-02",
+        "AC-03",
+        "AC-05"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-35-01",
+          "name": "Prepare a concrete per-key remote and publication packet",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "record": null,
+          "files_modified": [
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REMOTE-ACTIONS.md",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json"
+          ],
+          "commands": [
+            {
+              "cmd": "python3 .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py aggregate --stage local --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json",
+              "fail": "local aggregation exits nonzero or any reviewed source/test evidence changed before the remote packet was prepared."
+            }
+          ]
+        },
+        {
+          "id": "06.59-35-02",
+          "name": "Confirm scoped remote authority and publish/integrate authorization",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "record": null,
+          "files_modified": [
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/authorization.json"
+          ],
+          "commands": [
+            {
+              "cmd": "python3 .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py aggregate --stage local --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json",
+              "fail": "the packet's local evidence is incomplete or stale; approval cannot make invalid evidence valid."
+            }
+          ]
+        },
+        {
+          "id": "06.59-35-03",
+          "name": "Apply per-key dispositions and integrate the verified remediation",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "record": null,
+          "files_modified": [
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/authorization.json",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/remote-dispositions.json",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/publication.json"
+          ],
+          "commands": [
+            {
+              "cmd": "python3 .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py check --record .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/authorization.json --stage authorization",
+              "fail": "the receipt lacks actual authenticated identity, issue-level allowed actions, target project or authorization for the exact prepared packet."
+            },
+            {
+              "cmd": "python3 .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py check --record .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/remote-dispositions.json --stage remote-write",
+              "fail": "any proposed non-actionable key lacks a matching live read-back status/comment/transition receipt or unauthorized/unprepared actions appear."
+            },
+            {
+              "cmd": "python3 .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py check --record .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/publication.json --stage publication",
+              "fail": "actual publication/integration identity, expected main revision, relevant PR identity or approval/review references are absent or inconsistent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06.59-36",
+      "title": "Obtain fresh main acceptance and unblock the Phase7 prerequisite",
+      "wave": 7,
+      "depends_on": [
+        "06.59-35"
+      ],
+      "requirements": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06"
+      ],
+      "tasks": [
+        {
+          "id": "06.59-36-01",
+          "name": "Wait for completed expected-revision analysis and reconcile every key",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "record": null,
+          "files_modified": [
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json"
+          ],
+          "commands": [
+            {
+              "cmd": "python3 .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py refresh --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json --publication .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/publication.json",
+              "fail": "collection exits nonzero, pages/hotspots/tracked keys are incomplete, analysis changes during capture or applicable current PR scope is missing."
+            },
+            {
+              "cmd": "python3 .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py gate --receipt .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json --publication .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/publication.json",
+              "fail": "receipt is missing/stale, wrong project/scope/revision, analysis unfinished, gate not OK, conditions absent/failing, reliability/security not A, hotspots unreviewed or any in-scope key unexplained."
+            },
+            {
+              "cmd": "python3 .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py aggregate --stage remote --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json",
+              "fail": "any key lacks current fixed evidence or a technically justified non-actionable remote receipt, aliases collide, newly reported findings are untriaged or the gate receipt fails."
+            }
+          ]
+        },
+        {
+          "id": "06.59-36-02",
+          "name": "Link verified completion from issue426 and the Phase7 prerequisite",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "record": null,
+          "files_modified": [
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-COMPLETION.md",
+            ".planning/ROADMAP.md",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/issue-426-link.json"
+          ],
+          "commands": [
+            {
+              "cmd": "python3 .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py handoff --completion .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-COMPLETION.md --roadmap .planning/ROADMAP.md",
+              "fail": "completion/issue link is missing, the prerequisite does not point to this terminal evidence, any local/remote receipt is stale or AC-01 through AC-06 remain unproved."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ownership": [
+    {
+      "path": "tests/test1/test_experimental_navigation_rendering.py",
+      "plan": "01",
+      "task": "01-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-01.json"
+    },
+    {
+      "path": "src/crud_views_experimental/navigation/_render.py",
+      "plan": "01",
+      "task": "01-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-02.json"
+    },
+    {
+      "path": "src/crud_views_experimental/navigation/_routes.py",
+      "plan": "01",
+      "task": "01-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-02.json"
+    },
+    {
+      "path": "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html",
+      "plan": "01",
+      "task": "01-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-02.json"
+    },
+    {
+      "path": "src/crud_views_experimental/navigation/__init__.py",
+      "plan": "02",
+      "task": "02-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-01.json"
+    },
+    {
+      "path": "src/crud_views_experimental/navigation/_identity.py",
+      "plan": "02",
+      "task": "02-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-01.json"
+    },
+    {
+      "path": "src/crud_views_experimental/navigation/_integration.py",
+      "plan": "02",
+      "task": "02-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-01.json"
+    },
+    {
+      "path": "src/crud_views_experimental/navigation/_resolver.py",
+      "plan": "02",
+      "task": "02-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-02.json"
+    },
+    {
+      "path": "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js",
+      "plan": "02",
+      "task": "02-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-02.json"
+    },
+    {
+      "path": "src/crud_views/static/crud_views/js/adapters.js",
+      "plan": "03",
+      "task": "03-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-01.json"
+    },
+    {
+      "path": "src/crud_views/static/crud_views/js/tooltip.js",
+      "plan": "03",
+      "task": "03-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-01.json"
+    },
+    {
+      "path": "src/crud_views/static/crud_views/js/viewset.js",
+      "plan": "03",
+      "task": "03-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-01.json"
+    },
+    {
+      "path": "src/crud_views/static/crud_views/js/formset.js",
+      "plan": "03",
+      "task": "03-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-02.json"
+    },
+    {
+      "path": "src/crud_views/static/crud_views/js/modal.js",
+      "plan": "03",
+      "task": "03-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-02.json"
+    },
+    {
+      "path": "src/crud_views/static/crud_views/js/toggle.js",
+      "plan": "03",
+      "task": "03-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-03.json"
+    },
+    {
+      "path": "src/crud_views_object_detail/static/crud_views_object_detail/js/tabs.js",
+      "plan": "03",
+      "task": "03-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-03.json"
+    },
+    {
+      "path": "src/crud_views/templates/crud_views/crispy/bootstrap5_formactions.html",
+      "plan": "04",
+      "task": "04-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-01.json"
+    },
+    {
+      "path": "src/crud_views/templates/crud_views/formsets/control.html",
+      "plan": "04",
+      "task": "04-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json"
+    },
+    {
+      "path": "src/crud_views/templates/crud_views/snippets/card_order.html",
+      "plan": "04",
+      "task": "04-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json"
+    },
+    {
+      "path": "src/crud_views_object_detail/templates/crud_views_object_detail/layouts/card-rows/property.html",
+      "plan": "04",
+      "task": "04-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json"
+    },
+    {
+      "path": "src/crud_views/templates/crud_views/view_manage.html",
+      "plan": "04",
+      "task": "04-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-03.json"
+    },
+    {
+      "path": "src/crud_views_workflow/templates/crud_views_workflow/widgets/transitions.html",
+      "plan": "04",
+      "task": "04-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-03.json"
+    },
+    {
+      "path": "src/crud_views/lib/ancestors.py",
+      "plan": "05",
+      "task": "05-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-01.json"
+    },
+    {
+      "path": "src/crud_views/lib/link_access.py",
+      "plan": "05",
+      "task": "05-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-01.json"
+    },
+    {
+      "path": "src/crud_views/lib/viewset/__init__.py",
+      "plan": "05",
+      "task": "05-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-02.json"
+    },
+    {
+      "path": "src/crud_views_guardian/lib/ancestors.py",
+      "plan": "05",
+      "task": "05-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-02.json"
+    },
+    {
+      "path": "src/crud_views_guardian/lib/mixins.py",
+      "plan": "05",
+      "task": "05-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-03.json"
+    },
+    {
+      "path": "src/crud_views_guardian/lib/views.py",
+      "plan": "05",
+      "task": "05-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-03.json"
+    },
+    {
+      "path": "src/crud_views_object_detail/lib/mixins.py",
+      "plan": "06",
+      "task": "06-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/06-01.json"
+    },
+    {
+      "path": "src/crud_views_object_detail/lib/resolvers.py",
+      "plan": "06",
+      "task": "06-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/06-02.json"
+    },
+    {
+      "path": "src/crud_views/lib/manage_report.py",
+      "plan": "07",
+      "task": "07-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-01.json"
+    },
+    {
+      "path": "src/crud_views/lib/access_trace_runner.py",
+      "plan": "07",
+      "task": "07-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-02.json"
+    },
+    {
+      "path": "src/crud_views/management/commands/cv_access.py",
+      "plan": "07",
+      "task": "07-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-02.json"
+    },
+    {
+      "path": "src/crud_views/lib/views/manage.py",
+      "plan": "07",
+      "task": "07-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-03.json"
+    },
+    {
+      "path": "src/crud_views/management/commands/cv_manage_view.py",
+      "plan": "07",
+      "task": "07-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-03.json"
+    },
+    {
+      "path": "src/crud_views/lib/conditional/group.py",
+      "plan": "08",
+      "task": "08-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-01.json"
+    },
+    {
+      "path": "src/crud_views/lib/conditional/queryset.py",
+      "plan": "08",
+      "task": "08-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-01.json"
+    },
+    {
+      "path": "src/crud_views/lib/conditional/toggle.py",
+      "plan": "08",
+      "task": "08-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-01.json"
+    },
+    {
+      "path": "src/crud_views/lib/formsets/compact.py",
+      "plan": "08",
+      "task": "08-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-02.json"
+    },
+    {
+      "path": "src/crud_views/lib/formsets/formsets.py",
+      "plan": "08",
+      "task": "08-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-02.json"
+    },
+    {
+      "path": "src/crud_views/lib/formsets/render_tree.py",
+      "plan": "08",
+      "task": "08-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-02.json"
+    },
+    {
+      "path": "src/crud_views/lib/bulk/__init__.py",
+      "plan": "08",
+      "task": "08-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-03.json"
+    },
+    {
+      "path": "src/crud_views/lib/deletion.py",
+      "plan": "08",
+      "task": "08-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-03.json"
+    },
+    {
+      "path": "src/crud_views/lib/views/delete.py",
+      "plan": "08",
+      "task": "08-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-03.json"
+    },
+    {
+      "path": "src/crud_views/checks.py",
+      "plan": "09",
+      "task": "09-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/09-01.json"
+    },
+    {
+      "path": "src/crud_views/lib/settings.py",
+      "plan": "09",
+      "task": "09-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/09-01.json"
+    },
+    {
+      "path": "src/crud_views/lib/button_classes.py",
+      "plan": "09",
+      "task": "09-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/09-02.json"
+    },
+    {
+      "path": "src/crud_views/lib/icons.py",
+      "plan": "09",
+      "task": "09-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/09-02.json"
+    },
+    {
+      "path": "src/crud_views/lib/navbar.py",
+      "plan": "10",
+      "task": "10-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-01.json"
+    },
+    {
+      "path": "src/crud_views/lib/view/base.py",
+      "plan": "10",
+      "task": "10-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-01.json"
+    },
+    {
+      "path": "src/crud_views/lib/view/button_data.py",
+      "plan": "10",
+      "task": "10-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-02.json"
+    },
+    {
+      "path": "src/crud_views/lib/view/buttons.py",
+      "plan": "10",
+      "task": "10-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-02.json"
+    },
+    {
+      "path": "src/crud_views/templatetags/crud_views.py",
+      "plan": "10",
+      "task": "10-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-02.json"
+    },
+    {
+      "path": "examples/bootstrap5/conditional/models.py",
+      "plan": "11",
+      "task": "11-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-01.json"
+    },
+    {
+      "path": "examples/bootstrap5/queryset_conditional/inlines.py",
+      "plan": "11",
+      "task": "11-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-01.json"
+    },
+    {
+      "path": "examples/bootstrap5/queryset_conditional/standalone.py",
+      "plan": "11",
+      "task": "11-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-01.json"
+    },
+    {
+      "path": "examples/bootstrap5/formsets/views.py",
+      "plan": "11",
+      "task": "11-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-02.json"
+    },
+    {
+      "path": "examples/bootstrap5/object_detail/views.py",
+      "plan": "11",
+      "task": "11-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-02.json"
+    },
+    {
+      "path": "examples/bootstrap5/project/features.py",
+      "plan": "11",
+      "task": "11-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-02.json"
+    },
+    {
+      "path": "examples/bootstrap5/guardian_demo/seed.py",
+      "plan": "12",
+      "task": "12-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-01.json"
+    },
+    {
+      "path": "examples/bootstrap5/project/templatetags/example_tags.py",
+      "plan": "12",
+      "task": "12-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-01.json"
+    },
+    {
+      "path": "examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css",
+      "plan": "12",
+      "task": "12-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-02.json"
+    },
+    {
+      "path": "examples/bootstrap5/navigation_demo/tests.py",
+      "plan": "12",
+      "task": "12-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-02.json"
+    },
+    {
+      "path": "examples/bootstrap5/project/test_navigation_logging.py",
+      "plan": "12",
+      "task": "12-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-02.json"
+    },
+    {
+      "path": "examples/bootstrap5/test_i18n.py",
+      "plan": "12",
+      "task": "12-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-02.json"
+    },
+    {
+      "path": "superpowers/prompts/acme-example-sync/drift.py",
+      "plan": "13",
+      "task": "13-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/13-01.json"
+    },
+    {
+      "path": ".planning/phases/06-form-button-leaf/06-js-verify.sh",
+      "plan": "13",
+      "task": "13-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/13-02.json"
+    },
+    {
+      "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+      "plan": "14",
+      "task": "14-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-01.json"
+    },
+    {
+      "path": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+      "plan": "14",
+      "task": "14-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-01.json"
+    },
+    {
+      "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+      "plan": "14",
+      "task": "14-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-02.json"
+    },
+    {
+      "path": ".github/workflows/demo.yml",
+      "plan": "15",
+      "task": "15-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-01.json"
+    },
+    {
+      "path": "noxfile.py",
+      "plan": "15",
+      "task": "15-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-02.json"
+    },
+    {
+      "path": "scripts/check_experimental_install.py",
+      "plan": "15",
+      "task": "15-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-02.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_ancestors.py",
+      "plan": "16",
+      "task": "16-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-01.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_ci.py",
+      "plan": "16",
+      "task": "16-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-01.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_contract.py",
+      "plan": "16",
+      "task": "16-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-01.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_docs.py",
+      "plan": "16",
+      "task": "16-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-01.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_grid.py",
+      "plan": "16",
+      "task": "16-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-02.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_guardian.py",
+      "plan": "16",
+      "task": "16-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-02.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_limits.py",
+      "plan": "16",
+      "task": "16-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-02.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_locales.py",
+      "plan": "16",
+      "task": "16-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-02.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_recorder.py",
+      "plan": "17",
+      "task": "17-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-01.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_resources.py",
+      "plan": "17",
+      "task": "17-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-01.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_safety.py",
+      "plan": "17",
+      "task": "17-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-01.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_user_fields.py",
+      "plan": "17",
+      "task": "17-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-01.json"
+    },
+    {
+      "path": "tests/test1/test_access_trace_validation.py",
+      "plan": "17",
+      "task": "17-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-02.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_actors.py",
+      "plan": "18",
+      "task": "18-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-01.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_auth_databases.py",
+      "plan": "18",
+      "task": "18-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-01.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_authorization.py",
+      "plan": "18",
+      "task": "18-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-01.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_boundaries.py",
+      "plan": "18",
+      "task": "18-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-01.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_costs.py",
+      "plan": "18",
+      "task": "18-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-02.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_databases.py",
+      "plan": "18",
+      "task": "18-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-02.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_docs.py",
+      "plan": "18",
+      "task": "18-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-02.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_guardian.py",
+      "plan": "18",
+      "task": "18-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-02.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_helpers.py",
+      "plan": "19",
+      "task": "19-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-01.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_manage.py",
+      "plan": "19",
+      "task": "19-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-01.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_operations.py",
+      "plan": "19",
+      "task": "19-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-01.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_ordering.py",
+      "plan": "19",
+      "task": "19-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-01.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_redirect.py",
+      "plan": "19",
+      "task": "19-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-02.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_resolution.py",
+      "plan": "19",
+      "task": "19-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-02.json"
+    },
+    {
+      "path": "tests/test1/test_ancestor_resources.py",
+      "plan": "19",
+      "task": "19-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-02.json"
+    },
+    {
+      "path": "tests/test1/test_manage_command.py",
+      "plan": "20",
+      "task": "20-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-01.json"
+    },
+    {
+      "path": "tests/test1/test_manage_command_ci.py",
+      "plan": "20",
+      "task": "20-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-01.json"
+    },
+    {
+      "path": "tests/test1/test_manage_command_docs.py",
+      "plan": "20",
+      "task": "20-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-01.json"
+    },
+    {
+      "path": "tests/test1/test_manage_command_locales.py",
+      "plan": "20",
+      "task": "20-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-01.json"
+    },
+    {
+      "path": "tests/test1/test_manage_access_trace.py",
+      "plan": "20",
+      "task": "20-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-02.json"
+    },
+    {
+      "path": "tests/test1/test_manage_cards.py",
+      "plan": "20",
+      "task": "20-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-02.json"
+    },
+    {
+      "path": "tests/test1/test_manage_checks.py",
+      "plan": "20",
+      "task": "20-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-02.json"
+    },
+    {
+      "path": "tests/test1/test_manage_docs.py",
+      "plan": "20",
+      "task": "20-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-02.json"
+    },
+    {
+      "path": "tests/test1/test_manage_export.py",
+      "plan": "20",
+      "task": "20-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-03.json"
+    },
+    {
+      "path": "tests/test1/test_manage_guardian.py",
+      "plan": "20",
+      "task": "20-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-03.json"
+    },
+    {
+      "path": "tests/test1/test_manage_presentation.py",
+      "plan": "20",
+      "task": "20-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-03.json"
+    },
+    {
+      "path": "tests/test1/test_manage_preservation.py",
+      "plan": "20",
+      "task": "20-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-03.json"
+    },
+    {
+      "path": "tests/test1/test_manage_provenance.py",
+      "plan": "21",
+      "task": "21-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-01.json"
+    },
+    {
+      "path": "tests/test1/test_manage_release.py",
+      "plan": "21",
+      "task": "21-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-01.json"
+    },
+    {
+      "path": "tests/test1/test_manage_report.py",
+      "plan": "21",
+      "task": "21-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-01.json"
+    },
+    {
+      "path": "tests/test1/test_manage_requirements.py",
+      "plan": "21",
+      "task": "21-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-01.json"
+    },
+    {
+      "path": "tests/test1/test_resource_manage_locales.py",
+      "plan": "21",
+      "task": "21-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-02.json"
+    },
+    {
+      "path": "tests/test1/test_resource_manage_matrix.py",
+      "plan": "21",
+      "task": "21-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-02.json"
+    },
+    {
+      "path": "tests/test1/test_resource_manage_metadata.py",
+      "plan": "21",
+      "task": "21-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-02.json"
+    },
+    {
+      "path": "tests/test1/test_resource_manage_trace.py",
+      "plan": "21",
+      "task": "21-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-02.json"
+    },
+    {
+      "path": "tests/test1/test_button_classes_checks.py",
+      "plan": "22",
+      "task": "22-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-01.json"
+    },
+    {
+      "path": "tests/test1/test_button_classes_templates.py",
+      "plan": "22",
+      "task": "22-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-01.json"
+    },
+    {
+      "path": "tests/test1/test_button_container_list.py",
+      "plan": "22",
+      "task": "22-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-01.json"
+    },
+    {
+      "path": "tests/test1/test_button_data.py",
+      "plan": "22",
+      "task": "22-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-01.json"
+    },
+    {
+      "path": "tests/test1/test_button_leaves.py",
+      "plan": "22",
+      "task": "22-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-02.json"
+    },
+    {
+      "path": "tests/test1/test_crispy_buttons.py",
+      "plan": "22",
+      "task": "22-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-02.json"
+    },
+    {
+      "path": "tests/test1/test_form_button_checks.py",
+      "plan": "22",
+      "task": "22-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-02.json"
+    },
+    {
+      "path": "tests/test1/test_form_button_docs.py",
+      "plan": "22",
+      "task": "22-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-02.json"
+    },
+    {
+      "path": "tests/test1/test_form_buttons_golden.py",
+      "plan": "22",
+      "task": "22-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-03.json"
+    },
+    {
+      "path": "tests/test1/test_icon_host_leaves.py",
+      "plan": "22",
+      "task": "22-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-03.json"
+    },
+    {
+      "path": "tests/test1/test_icons_checks.py",
+      "plan": "22",
+      "task": "22-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-03.json"
+    },
+    {
+      "path": "tests/test1/test_icons_registry.py",
+      "plan": "22",
+      "task": "22-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-03.json"
+    },
+    {
+      "path": "tests/test1/test_icons_templates.py",
+      "plan": "23",
+      "task": "23-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-01.json"
+    },
+    {
+      "path": "tests/test1/test_label_mode.py",
+      "plan": "23",
+      "task": "23-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-01.json"
+    },
+    {
+      "path": "tests/test1/test_label_mode_docs.py",
+      "plan": "23",
+      "task": "23-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-01.json"
+    },
+    {
+      "path": "tests/test1/test_theme_action_groups.py",
+      "plan": "23",
+      "task": "23-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-01.json"
+    },
+    {
+      "path": "tests/test1/test_theme_adoption_docs.py",
+      "plan": "23",
+      "task": "23-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-02.json"
+    },
+    {
+      "path": "tests/test1/test_theme_form_requests.py",
+      "plan": "23",
+      "task": "23-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-02.json"
+    },
+    {
+      "path": "tests/test1/test_theme_label_modes.py",
+      "plan": "23",
+      "task": "23-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-02.json"
+    },
+    {
+      "path": "tests/test1/test_conditional_checks.py",
+      "plan": "24",
+      "task": "24-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-01.json"
+    },
+    {
+      "path": "tests/test1/test_conditional_formset.py",
+      "plan": "24",
+      "task": "24-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-01.json"
+    },
+    {
+      "path": "tests/test1/test_conditional_group.py",
+      "plan": "24",
+      "task": "24-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-01.json"
+    },
+    {
+      "path": "tests/test1/test_conditional_layout.py",
+      "plan": "24",
+      "task": "24-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-01.json"
+    },
+    {
+      "path": "tests/test1/test_conditional_migration_docs.py",
+      "plan": "24",
+      "task": "24-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-02.json"
+    },
+    {
+      "path": "tests/test1/test_conditional_persistence.py",
+      "plan": "24",
+      "task": "24-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-02.json"
+    },
+    {
+      "path": "tests/test1/test_conditional_queryset_contract.py",
+      "plan": "24",
+      "task": "24-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-02.json"
+    },
+    {
+      "path": "tests/test1/test_conditional_queryset_inlines.py",
+      "plan": "24",
+      "task": "24-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-02.json"
+    },
+    {
+      "path": "tests/test1/test_conditional_toggle.py",
+      "plan": "24",
+      "task": "24-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-03.json"
+    },
+    {
+      "path": "tests/test1/test_formsets_compact.py",
+      "plan": "24",
+      "task": "24-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-03.json"
+    },
+    {
+      "path": "tests/test1/test_formsets_compact_docs.py",
+      "plan": "24",
+      "task": "24-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-03.json"
+    },
+    {
+      "path": "tests/test1/test_formsets_validation_gate.py",
+      "plan": "24",
+      "task": "24-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-03.json"
+    },
+    {
+      "path": "tests/test1/test_authorization_matrix.py",
+      "plan": "25",
+      "task": "25-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-01.json"
+    },
+    {
+      "path": "tests/test1/test_authorization_templates.py",
+      "plan": "25",
+      "task": "25-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-01.json"
+    },
+    {
+      "path": "tests/test1/test_fragment_authorization.py",
+      "plan": "25",
+      "task": "25-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-01.json"
+    },
+    {
+      "path": "tests/test1/test_guardian.py",
+      "plan": "25",
+      "task": "25-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-01.json"
+    },
+    {
+      "path": "tests/test1/test_guardian_checker.py",
+      "plan": "25",
+      "task": "25-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-02.json"
+    },
+    {
+      "path": "tests/test1/test_guardian_child_link_visibility.py",
+      "plan": "25",
+      "task": "25-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-02.json"
+    },
+    {
+      "path": "tests/test1/test_guardian_composition.py",
+      "plan": "25",
+      "task": "25-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-02.json"
+    },
+    {
+      "path": "tests/test1/test_guardian_content_type_docs.py",
+      "plan": "25",
+      "task": "25-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-02.json"
+    },
+    {
+      "path": "tests/test1/test_guardian_content_types.py",
+      "plan": "25",
+      "task": "25-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-03.json"
+    },
+    {
+      "path": "tests/test1/test_guardian_delete.py",
+      "plan": "25",
+      "task": "25-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-03.json"
+    },
+    {
+      "path": "tests/test1/test_guardian_inactive.py",
+      "plan": "25",
+      "task": "25-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-03.json"
+    },
+    {
+      "path": "tests/test1/test_guardian_parent_none.py",
+      "plan": "25",
+      "task": "25-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-03.json"
+    },
+    {
+      "path": "tests/test1/test_guardian_policy.py",
+      "plan": "26",
+      "task": "26-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-01.json"
+    },
+    {
+      "path": "tests/test1/test_guardian_vocabulary.py",
+      "plan": "26",
+      "task": "26-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-01.json"
+    },
+    {
+      "path": "tests/test1/test_link_access.py",
+      "plan": "26",
+      "task": "26-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-01.json"
+    },
+    {
+      "path": "tests/test1/test_link_access_matrix.py",
+      "plan": "26",
+      "task": "26-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-01.json"
+    },
+    {
+      "path": "tests/test1/test_link_bulk.py",
+      "plan": "26",
+      "task": "26-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-02.json"
+    },
+    {
+      "path": "tests/test1/test_link_cancel.py",
+      "plan": "26",
+      "task": "26-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-02.json"
+    },
+    {
+      "path": "tests/test1/test_link_consumer_costs.py",
+      "plan": "26",
+      "task": "26-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-02.json"
+    },
+    {
+      "path": "tests/test1/test_public_link_access.py",
+      "plan": "26",
+      "task": "26-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-02.json"
+    },
+    {
+      "path": "tests/test1/test_breadcrumb.py",
+      "plan": "27",
+      "task": "27-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-01.json"
+    },
+    {
+      "path": "tests/test1/test_breadcrumb_access.py",
+      "plan": "27",
+      "task": "27-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-01.json"
+    },
+    {
+      "path": "tests/test1/test_breadcrumb_costs.py",
+      "plan": "27",
+      "task": "27-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-01.json"
+    },
+    {
+      "path": "tests/test1/test_experimental_app.py",
+      "plan": "27",
+      "task": "27-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-01.json"
+    },
+    {
+      "path": "tests/test1/test_experimental_navigation.py",
+      "plan": "27",
+      "task": "27-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-02.json"
+    },
+    {
+      "path": "tests/test1/test_experimental_navigation_access.py",
+      "plan": "27",
+      "task": "27-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-02.json"
+    },
+    {
+      "path": "tests/test1/test_experimental_navigation_checks.py",
+      "plan": "27",
+      "task": "27-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-02.json"
+    },
+    {
+      "path": "tests/test1/test_experimental_navigation_costs.py",
+      "plan": "27",
+      "task": "27-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-02.json"
+    },
+    {
+      "path": "tests/test1/test_experimental_navigation_docs.py",
+      "plan": "28",
+      "task": "28-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-01.json"
+    },
+    {
+      "path": "tests/test1/test_experimental_navigation_inventory.py",
+      "plan": "28",
+      "task": "28-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-01.json"
+    },
+    {
+      "path": "tests/test1/test_experimental_navigation_registry.py",
+      "plan": "28",
+      "task": "28-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-01.json"
+    },
+    {
+      "path": "tests/test1/test_navbar.py",
+      "plan": "28",
+      "task": "28-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-01.json"
+    },
+    {
+      "path": "tests/test1/test_navbar_checks.py",
+      "plan": "28",
+      "task": "28-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-02.json"
+    },
+    {
+      "path": "tests/test1/test_navbar_permissions.py",
+      "plan": "28",
+      "task": "28-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-02.json"
+    },
+    {
+      "path": "tests/test1/test_navbar_templates.py",
+      "plan": "28",
+      "task": "28-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-02.json"
+    },
+    {
+      "path": "tests/test1/test_delete.py",
+      "plan": "29",
+      "task": "29-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-01.json"
+    },
+    {
+      "path": "tests/test1/test_delete_databases.py",
+      "plan": "29",
+      "task": "29-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-01.json"
+    },
+    {
+      "path": "tests/test1/test_delete_inspection.py",
+      "plan": "29",
+      "task": "29-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-01.json"
+    },
+    {
+      "path": "tests/test1/test_delete_join_identity.py",
+      "plan": "29",
+      "task": "29-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-01.json"
+    },
+    {
+      "path": "tests/test1/test_delete_migration_docs.py",
+      "plan": "29",
+      "task": "29-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-02.json"
+    },
+    {
+      "path": "tests/test1/test_delete_preview_limit.py",
+      "plan": "29",
+      "task": "29-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-02.json"
+    },
+    {
+      "path": "tests/test1/test_workflow.py",
+      "plan": "29",
+      "task": "29-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-02.json"
+    },
+    {
+      "path": "tests/test1/test_workflow_buttons.py",
+      "plan": "29",
+      "task": "29-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-02.json"
+    },
+    {
+      "path": "tests/test1/test_workflow_execution.py",
+      "plan": "29",
+      "task": "29-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-03.json"
+    },
+    {
+      "path": "tests/test1/test_workflow_review.py",
+      "plan": "29",
+      "task": "29-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-03.json"
+    },
+    {
+      "path": "tests/test1/od/test_choice_display.py",
+      "plan": "30",
+      "task": "30-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json"
+    },
+    {
+      "path": "tests/test1/od/test_object_detail_identity.py",
+      "plan": "30",
+      "task": "30-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json"
+    },
+    {
+      "path": "tests/test1/od/test_object_detail_view.py",
+      "plan": "30",
+      "task": "30-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json"
+    },
+    {
+      "path": "tests/test1/od/test_presentation_assets.py",
+      "plan": "30",
+      "task": "30-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json"
+    },
+    {
+      "path": "tests/test1/test_action_enabled.py",
+      "plan": "30",
+      "task": "30-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-02.json"
+    },
+    {
+      "path": "tests/test1/test_action_label_mode_config.py",
+      "plan": "30",
+      "task": "30-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-02.json"
+    },
+    {
+      "path": "tests/test1/test_bulk_checks.py",
+      "plan": "30",
+      "task": "30-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-02.json"
+    },
+    {
+      "path": "tests/test1/test_bulk_docs.py",
+      "plan": "30",
+      "task": "30-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-02.json"
+    },
+    {
+      "path": "tests/test1/test_bulk_flow.py",
+      "plan": "30",
+      "task": "30-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-03.json"
+    },
+    {
+      "path": "tests/test1/test_bulk_i18n.py",
+      "plan": "30",
+      "task": "30-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-03.json"
+    },
+    {
+      "path": "tests/test1/test_bulk_return.py",
+      "plan": "30",
+      "task": "30-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-03.json"
+    },
+    {
+      "path": "tests/test1/test_bulk_source.py",
+      "plan": "30",
+      "task": "30-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-03.json"
+    },
+    {
+      "path": "tests/test1/test_card.py",
+      "plan": "31",
+      "task": "31-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-01.json"
+    },
+    {
+      "path": "tests/test1/test_card_action_label_mode_field.py",
+      "plan": "31",
+      "task": "31-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-01.json"
+    },
+    {
+      "path": "tests/test1/test_card_order.py",
+      "plan": "31",
+      "task": "31-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-01.json"
+    },
+    {
+      "path": "tests/test1/test_context_actions_isolation.py",
+      "plan": "31",
+      "task": "31-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-01.json"
+    },
+    {
+      "path": "tests/test1/test_context_button_label_mode.py",
+      "plan": "31",
+      "task": "31-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-02.json"
+    },
+    {
+      "path": "tests/test1/test_core_nested_create_state.py",
+      "plan": "31",
+      "task": "31-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-02.json"
+    },
+    {
+      "path": "tests/test1/test_filter.py",
+      "plan": "31",
+      "task": "31-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-02.json"
+    },
+    {
+      "path": "tests/test1/test_form_frame.py",
+      "plan": "31",
+      "task": "31-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-02.json"
+    },
+    {
+      "path": "tests/test1/test_heading_docs.py",
+      "plan": "31",
+      "task": "31-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-03.json"
+    },
+    {
+      "path": "tests/test1/test_i18n.py",
+      "plan": "31",
+      "task": "31-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-03.json"
+    },
+    {
+      "path": "tests/test1/test_messages.py",
+      "plan": "31",
+      "task": "31-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-03.json"
+    },
+    {
+      "path": "tests/test1/test_modal.py",
+      "plan": "31",
+      "task": "31-03",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-03.json"
+    },
+    {
+      "path": "tests/test1/test_object_detail_value_docs.py",
+      "plan": "32",
+      "task": "32-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-01.json"
+    },
+    {
+      "path": "tests/test1/test_polymorphic.py",
+      "plan": "32",
+      "task": "32-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-01.json"
+    },
+    {
+      "path": "tests/test1/test_presentation_migration_docs.py",
+      "plan": "32",
+      "task": "32-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-01.json"
+    },
+    {
+      "path": "tests/test1/test_snippet_context.py",
+      "plan": "32",
+      "task": "32-01",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-01.json"
+    },
+    {
+      "path": "tests/test1/test_table_template.py",
+      "plan": "32",
+      "task": "32-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-02.json"
+    },
+    {
+      "path": "tests/test1/test_variants.py",
+      "plan": "32",
+      "task": "32-02",
+      "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-02.json"
+    }
+  ],
+  "edge_probe": {
+    "explicit": [
+      {
+        "requirement_id": "AC-02",
+        "category": "empty",
+        "status": "resolved",
+        "verification": "explicit",
+        "criterion": "Reject empty/null evidence and zero-test receipts; permit actual empty scopes only with complete zero-total metadata."
+      },
+      {
+        "requirement_id": "AC-02",
+        "category": "adjacency",
+        "status": "resolved",
+        "verification": "explicit",
+        "criterion": "Reject duplicate scope/key identities, canonical owners and alias collisions; distinct issues remain separate."
+      },
+      {
+        "requirement_id": "AC-02",
+        "category": "ordering",
+        "status": "resolved",
+        "verification": "explicit",
+        "criterion": "Reordering input does not change canonical mapping, disposition or stable output order."
+      }
+    ],
+    "flagged_unclassified": [
+      {
+        "requirement_id": "AC-01",
+        "category": "unclassified",
+        "status": "unresolved",
+        "verification": null,
+        "flagged_assumption": "The deterministic probe supplied no defensible edge classification; retain for review, do not auto-dismiss or claim resolved."
+      },
+      {
+        "requirement_id": "AC-03",
+        "category": "unclassified",
+        "status": "unresolved",
+        "verification": null,
+        "flagged_assumption": "The deterministic probe supplied no defensible edge classification; retain for review, do not auto-dismiss or claim resolved."
+      },
+      {
+        "requirement_id": "AC-04",
+        "category": "unclassified",
+        "status": "unresolved",
+        "verification": null,
+        "flagged_assumption": "The deterministic probe supplied no defensible edge classification; retain for review, do not auto-dismiss or claim resolved."
+      },
+      {
+        "requirement_id": "AC-05",
+        "category": "unclassified",
+        "status": "unresolved",
+        "verification": null,
+        "flagged_assumption": "The deterministic probe supplied no defensible edge classification; retain for review, do not auto-dismiss or claim resolved."
+      },
+      {
+        "requirement_id": "AC-06",
+        "category": "unclassified",
+        "status": "unresolved",
+        "verification": null,
+        "flagged_assumption": "The deterministic probe supplied no defensible edge classification; retain for review, do not auto-dismiss or claim resolved."
+      }
+    ]
+  },
+  "prohibitions": [
+    {
+      "statement": "The cleanup must not make behavior harder for the developer to explain or maintain merely to satisfy an analyzer metric.",
+      "status": "unresolved",
+      "reason": "Flagged unverified: developer-maintainability judgment remains required during implementation review."
+    },
+    {
+      "statement": "The cleanup must not present local fixes, status changes on old analyses, or historical PR gates as completed main-branch acceptance.",
+      "status": "unresolved",
+      "reason": "Flagged unverified: completion claims require review against actual local and remote evidence."
+    }
+  ]
+}

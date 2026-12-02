@@ -85,6 +85,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.56: Give experimental features their own Django app and clarify questionnaire navigation (#425) (INSERTED)** (completed 2026-12-01)
 - [x] **Phase 06.57: Document and demonstrate an explicit navigation root on a flat question detail page (#428) (INSERTED)** (completed 2026-12-02)
 - [x] **Phase 06.58: Make stock experimental navigation tree styles easier for themes to override (#430) (INSERTED)** (completed 2026-12-02)
+- [ ] **Phase 06.59: Resolve all SonarQube findings before Phase 07 (#426) (INSERTED)**
 - [ ] **Phase 7: Theme-surface stability policy** - plan 4: `stability.md` freezes the theme surface; a guard test checks it in both directions
 
 ## Backlog decisions
@@ -2738,12 +2739,93 @@ Plans:
 **Wave 2**
 - [x] 06.58-02-PLAN.md
 
+### Phase 06.59: Resolve all SonarQube findings before Phase 07 (#426) (INSERTED)
+
+**Goal:** Account for every unresolved SonarQube finding with a verified fix or justified non-actionable disposition, and pass the applicable quality gate before Phase 7 starts.
+**Source:** [Issue #426](https://github.com/jacob-consulting/django-crud-views/issues/426). The unchanged issue handover is in `06.59-ISSUE-426.md`; refreshed findings and complete issue-key inventories are in `06.59-SONAR-FINDINGS.md` and `06.59-SONAR-SNAPSHOT.json`.
+**Requirements:** Issue #426 acceptance criteria 1–6; developer-maintainability constraint; preserve existing public contracts and add paired changelog/migration guidance for any necessary breaking change.
+**Depends on:** Phase 06.58
+**Ordering:** Required before Phase 7; keep the project-wide cleanup tracked together under #426.
+**Latest baseline (2026-12-02):** Main analysis at `6a0fe2ab4b56531f5593d83a4c823436b1981d1c` reports 1,139 unresolved findings (18 bugs, 4 vulnerabilities, 1,117 code smells), with no hotspots. Its gate fails both new-code reliability and security (C; required A). PR #424 retains 68 findings; PRs #427/#429/#431 report 13/1/0 respectively. These scopes overlap and are not additive.
+**Success Criteria**:
+
+1. Refresh and consolidate main/PR findings on the implementation baseline; retain every issue key and revision, resolve ambiguous matches, and deduplicate without losing still-relevant PR #424 findings.
+2. Record a disposition for every in-scope finding: fixed and verified, or technically justified as non-actionable in SonarQube and the issue evidence. Avoid mechanical refactors that reduce maintainability.
+3. Review any new security hotspots and resolve valid vulnerability and reliability findings, including the three experimental-navigation reports retained from PR #424.
+4. Pass affected tests, rendering/package checks and compatibility checks without weakening assertions or quality gates to hide findings.
+5. Obtain a fresh passing applicable SonarQube quality gate, including new-code reliability A and security A, with no unexplained remaining in-scope findings.
+6. Link the completion evidence from the Phase 7 entry prerequisite before its work starts.
+
+**Plans:** 36 plans
+
+Plans:
+**Wave 1**
+- [ ] 06.59-01-PLAN.md — Prove the nine-finding navigation remediation and evidence path (Wave 1)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 06.59-02-PLAN.md — Resolve experimental navigation declaration and disclosure findings (Wave 2)
+- [ ] 06.59-03-PLAN.md — Resolve shipped browser-runtime findings (Wave 2)
+- [ ] 06.59-04-PLAN.md — Resolve shipped template and escaping findings (Wave 2)
+- [ ] 06.59-05-PLAN.md — Resolve permission-boundary findings with preserved query and write order (Wave 2)
+- [ ] 06.59-06-PLAN.md — Resolve object-detail complexity without new resolution work (Wave 2)
+- [ ] 06.59-07-PLAN.md — Resolve manage diagnostics and generic-schema findings (Wave 2)
+- [ ] 06.59-08-PLAN.md — Resolve conditional, formset and deletion findings (Wave 2)
+- [ ] 06.59-09-PLAN.md — Resolve theme checks, settings, class and icon findings (Wave 2)
+- [ ] 06.59-10-PLAN.md — Resolve navbar and button-rendering findings (Wave 2)
+- [ ] 06.59-11-PLAN.md — Resolve example model, form and catalogue findings (Wave 2)
+- [ ] 06.59-12-PLAN.md — Resolve example seed, tag and navigation findings (Wave 2)
+- [ ] 06.59-13-PLAN.md — Resolve developer-tool and historical-verifier findings (Wave 2)
+- [ ] 06.59-14-PLAN.md — Resolve live mockup security, accessibility and browser findings (Wave 2)
+- [ ] 06.59-15-PLAN.md — Resolve deployment polling and package-check findings (Wave 2)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 06.59-16-PLAN.md — Access traces — test findings 1 (Wave 3)
+- [ ] 06.59-17-PLAN.md — Access traces — test findings 2 (Wave 3)
+- [ ] 06.59-18-PLAN.md — Ancestor authorization — test findings 1 (Wave 3)
+- [ ] 06.59-19-PLAN.md — Ancestor authorization — test findings 2 (Wave 3)
+- [ ] 06.59-20-PLAN.md — Manage and Resource reports — test findings 1 (Wave 3)
+- [ ] 06.59-21-PLAN.md — Manage and Resource reports — test findings 2 (Wave 3)
+- [ ] 06.59-22-PLAN.md — Buttons and theme contracts — test findings 1 (Wave 3)
+- [ ] 06.59-23-PLAN.md — Buttons and theme contracts — test findings 2 (Wave 3)
+- [ ] 06.59-24-PLAN.md — Conditional forms and formsets — test findings 1 (Wave 3)
+- [ ] 06.59-25-PLAN.md — Guardian and link authorization — test findings 1 (Wave 3)
+- [ ] 06.59-26-PLAN.md — Guardian and link authorization — test findings 2 (Wave 3)
+- [ ] 06.59-27-PLAN.md — Navigation and breadcrumbs — test findings 1 (Wave 3)
+- [ ] 06.59-28-PLAN.md — Navigation and breadcrumbs — test findings 2 (Wave 3)
+- [ ] 06.59-29-PLAN.md — Deletion and workflow — test findings 1 (Wave 3)
+- [ ] 06.59-30-PLAN.md — Remaining regression contracts — test findings 1 (Wave 3)
+- [ ] 06.59-31-PLAN.md — Remaining regression contracts — test findings 2 (Wave 3)
+- [ ] 06.59-32-PLAN.md — Remaining regression contracts — test findings 3 (Wave 3)
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 06.59-33-PLAN.md — Prove installed-package compatibility and dependency floors (Wave 4)
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [ ] 06.59-34-PLAN.md — Complete browser/package acceptance, review and release evidence (Wave 5)
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [ ] 06.59-35-PLAN.md — Authorize and perform remote disposition and publication (Wave 6)
+
+**Wave 7** *(blocked on Wave 6 completion)*
+- [ ] 06.59-36-PLAN.md — Obtain fresh main acceptance and unblock the Phase7 prerequisite (Wave 7)
+
+**Cross-cutting constraints:** <!-- gsd:generated -->
+- Existing public contracts, behavior, runtime costs and required assertions remain preserved.
+- Local disposition evidence is complete; remote closure is reserved for the final authorized gate.
+- Preserve JSON contract rejection, record order, localized output, Guardian evaluation, bounded recorder work and explicit nonapplicable typed-actor skips.
+- Preserve actor admission, database rejection, ancestor lookup/permission order, query budgets and collision identity. Keep atomic/query-capture contexts around the same calls.
+- Preserve strict command output, partial/failure statuses, wire/schema assertions, localization, Resource metadata and no-query diagnostic behavior.
+- Keep byte-identical unconfigured goldens, constructor arguments, literal-label escaping, lazily selected fixtures, class precedence and icon/label modes.
+- Keep inactive-user denial, content-type and database identities, per-object grants, strict fallback, exact link/request parity and existing fixture lifetimes.
+- Keep registration/identity contracts, explicit roots, ordered projection, escaping, opt-in installation and no added permission/query work; inherited Phase06.58 styles remain intact.
+- Keep original per-view/card/filter/modal/action/polymorphic scenarios, exact expectations, translations, public snippets and transaction/state semantics. Equal literals are not necessarily shared policy.
+
 ### Phase 7: Theme-surface stability policy
 
 **Goal**: Theme authors can see exactly which names they may rely on at 1.0.0, and a test stops any public theme name
 from shipping undocumented or being documented without existing.
 **Source**: plan 4 · branch `docs/stability-theme-surface`
-**Entry prerequisite (2026-12-01):** Complete [consolidated SonarQube cleanup #426](https://github.com/jacob-consulting/django-crud-views/issues/426) before starting Phase 07. Address all project findings together, including the main-branch backlog and PR #424 findings, with a verified fix or justified non-actionable disposition for every item and a passing applicable quality gate. This is separate follow-up work after Phase 06.55.
+**Entry prerequisite (updated 2026-12-02):** Complete Phase 06.59, [consolidated SonarQube cleanup #426](https://github.com/jacob-consulting/django-crud-views/issues/426), before starting Phase 07. Address all project findings together, including the main-branch backlog and still-relevant PR findings, with a verified fix or justified non-actionable disposition for every item and a fresh passing applicable quality gate (including new-code reliability A and security A). Link the Phase 06.59 completion evidence here before this phase starts.
 **Additional ordering:** Phases 06.30, 06.31, 06.40, 06.40.1 and 06.41 must settle before this freeze; inventory their final conditional-field, developer-diagnostic, object-navbar and bulk-action contracts, including the navbar class keys and owner-heading theme guidance from #384 and the bulk class keys from #387.
 Phase 06.42 must also settle before this freeze; include the theme data-prefix registration, template tag and JavaScript configuration contract from #391.
 Phase 06.44 must also settle before this freeze; include the six CSS tokens with Bootstrap fallback behavior from #394.
@@ -2755,7 +2837,7 @@ Phase 06.54 (#419) must also settle before this freeze; include generated breadc
 Phase 06.55 (#423) must also settle before this freeze; explicitly inventory and guard-classify its navigation Python/settings/tags/templates/contexts/class keys as experimental, preserving the minor-release migration and patch-compatibility policy without freezing them as stable.
 Phase 06.56 (#425) must also settle before this freeze; inventory the final `crud_views_experimental` app ownership, opt-in integration and moved public paths while preserving the experimental compatibility policy.
 Phase 06.58 (#430) must also settle before this freeze; inventory the stock tree's group class default and overridable visual styling while preserving the experimental compatibility policy.
-**Depends on**: Phase 6.10, Phase 4 and Phase 5 (and so, transitively, Phases 6.9, 6.8, 6.7, 6.6, 6.5, 6.4, 6.3, 6.2, 6.1, 6, 1 and 2). It merges last, before the 1.0.0
+**Depends on**: Phase 06.59, Phase 6.10, Phase 4 and Phase 5 (and so, transitively, Phases 6.9, 6.8, 6.7, 6.6, 6.5, 6.4, 6.3, 6.2, 6.1, 6, 1 and 2). It merges last, before the 1.0.0
 bump. If Phases 4/5 are dropped, it depends on Phase 6.10 only and documents the surface as it is. Include the cancel
 tag key, `Button(tag=...)` and form-leaf `cv_tag` contract introduced by #275, plus the settled request,
 protected-preview and Guardian configuration contracts from Phase 6.2, qualified by the unresolved acceptance
@@ -2897,4 +2979,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 8/8 | Complete | 2026-12-01 |
 | 06.57. Explicit navigation root on a flat question detail page (#428) | 2/2 | Complete | 2026-12-02 |
 | 06.58. Make stock experimental navigation tree styles easier for themes to override (#430) | 2/2 | Complete | 2026-12-02 |
+| 06.59. Resolve all SonarQube findings before Phase 07 (#426) | 0/36 | Planned | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

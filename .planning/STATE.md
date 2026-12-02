@@ -1,25 +1,25 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 7
-current_phase_name: Theme-surface stability policy
+current_phase: "06.59"
+current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
 current_plan: Not started
-status: planning
-stopped_at: "Phase 06.58 complete and ready to ship; resolve #426 before Phase 7"
-last_updated: "2026-12-02T13:18:12.047Z"
+status: executing
+stopped_at: "Phase 06.59 planned: 36 plans, 86 tasks, 7 waves; independent verification passed; ready to execute, Phase 7 blocked"
+last_updated: "2026-12-02T17:54:58.338Z"
 last_activity: 2026-12-02
-last_activity_desc: "Phase 06.58 shipped as PR #431"
-state_head: 61d3b6d41349d873eed38fcf5856605593d383b4
+last_activity_desc: "Planned Phase 06.59 for #426; research complete and independent plan verification passed"
+state_head: 497a97f0d747fdad5424cfa39e509421baf0b58f
 progress:
-  total_phases: 65
+  total_phases: 66
   completed_phases: 64
-  total_plans: 352
+  total_plans: 388
   completed_plans: 352
-  percent: 98
+  percent: 97
 milestone_name: milestone
 ---
 
-Total Phases: 65
+Total Phases: 66
 Completed Phases: 64
 
 # Project State
@@ -29,19 +29,27 @@ Completed Phases: 64
 See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.58 complete; resolve consolidated SonarQube cleanup #426 before Phase 7
+**Current focus:** Phase 06.59 planned: 36 plans in 7 waves; complete SonarQube cleanup #426 before Phase 7
 
 ## Current Position
 
-Phase: 7 — Theme-surface stability policy
+Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — READY TO EXECUTE
 Current Plan: Not started
-Total Plans in Phase: 0
-Status: Ready to plan
-Last activity: 2026-12-02 -- Phase 06.58 shipped as PR #431
+Total Plans in Phase: 36
+Status: Ready to execute
+Last activity: 2026-12-02 -- Planned Phase 06.59 for #426; research complete and independent plan verification passed
 
-Next: $gsd-ship 06.58. Resolve consolidated SonarQube cleanup #426 before planning Phase 7.
+Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 98% of phases complete (64/65); 352/352 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 352/388 plans executed
+
+### Phase 06.59 planning — 2026-12-02
+
+- Issue #426 and refreshed SonarQube inventory are captured: 1,139 main findings across 227 paths and 47 rules; retained PR scopes are reconciled separately. Research and pattern mapping are complete.
+- All six issue acceptance criteria are covered by 36 plans / 86 tasks / seven dependency waves. Independent plan verification passed on revision 1 with no remaining findings. The phase-local sizing resolution preserves full ownership, bounded tasks and the developer-maintainability constraint.
+- Final verification commands cover the immutable implementation baseline through reviewed HEAD plus owned staged, working-tree and untracked changes. The failure-direction probe passes for 177 commands; the command-path probe is not applicable to their syntax and does not establish runtime success.
+- The advisory post-planning checker cannot find phase-local AC-01–AC-06 in global REQUIREMENTS.md. COVERAGE.md, plan frontmatter and independent review confirm all six issue criteria are covered; no requirement was dropped.
+- Ready for `$gsd-execute-phase 06.59`. No remediation or remote writes have been performed. Execution must obtain verified per-key dispositions and fresh integrated-main quality-gate evidence before Phase 7 starts.
 
 ### Phase 06.58 verification and completion — 2026-12-02
 
@@ -3140,6 +3148,7 @@ None yet.
 - Phase 06.56 inserted after Phase 06.55: Give experimental features their own Django app and clarify questionnaire navigation (#425); settled D-01–D-07 handover and all six acceptance criteria preserved. Before Phase 7; separate SonarQube cleanup #426 remains required before Phase 7. (URGENT)
 - Phase 06.57 inserted after Phase 06.56: Document and demonstrate an explicit navigation root on a flat question detail page (#428); preserve Tabler findings 47–48, existing demo access boundaries and request-level regression acceptance. Before Phase 7; separate SonarQube cleanup #426 remains required. (URGENT)
 - Phase 06.58 inserted after Phase 06.57: Make stock experimental navigation tree styles easier for themes to override (#430); issue assigns Phase 06.58; complete before Phase 7, with SonarQube cleanup #426 still required separately (URGENT)
+- Phase 06.59 inserted after Phase 06.58: Resolve all SonarQube findings before Phase 07 (#426); refreshed main inventory 1139 findings, reliability/security gates C, required A (URGENT)
 
 ## Deferred Items
 
@@ -3150,5 +3159,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-12-02T12:35:07.380Z
-Stopped at: Phase 06.58 complete and ready to ship; resolve #426 before Phase 7
+Stopped at: Phase 06.59 planned: 36 plans, 86 tasks, 7 waves; independent verification passed; ready to execute, Phase 7 blocked
 Resume file: None

@@ -60,6 +60,11 @@ def _guardian_grant_tables(model: type[Model]) -> list[type[Model]]:
 
 
 def _request_checker(view: CrudView | None, user):
+    """Keep the ancestor adapter's view/user call shape; grants belong to the supplied user identity.
+
+    The ancestor provider passes its real view (or None for links), but the shared checker intentionally
+    outlives individual views on that user. A rendering view must not select a different grant cache.
+    """
     return _get_guardian_checker(user)
 
 

@@ -100,7 +100,8 @@ def test_pack_structure_probe():
             }
         )
     )
-    assert "Control" in empty and "Control" in nonempty
+    assert "Control" in empty
+    assert "Control" in nonempty
 
 
 def test_ordinary_group_classes():
@@ -228,7 +229,8 @@ def test_filter_group_independence():
         assert "filter-only" in wrapper.classes
         assert "ordinary-only" not in wrapper.classes
         ordinary = html.fromstring(render_group(ordinary_group()))
-        assert "ordinary-only" in ordinary.classes and "filter-only" not in ordinary.classes
+        assert "ordinary-only" in ordinary.classes
+        assert "filter-only" not in ordinary.classes
 
 
 @pytest.mark.parametrize("key", ["form:actions", "form:filter-actions"])
@@ -343,7 +345,8 @@ def test_hostile_group_classes_are_escaped(safe, factory, key):
     with override_settings(CRUD_VIEWS_BUTTON_CLASSES={key: value}):
         group = factory()
         markup = render_group(group) if factory is ordinary_group else render_filter(group)
-    assert "&quot;" in markup and "&lt;img" in markup
+    assert "&quot;" in markup
+    assert "&lt;img" in markup
     tree = html.fragment_fromstring(markup, create_parent="div")
     assert not tree.xpath(".//*[@autofocus or @onfocus or @onerror]")
     assert not tree.cssselect("img")

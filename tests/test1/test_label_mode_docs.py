@@ -153,9 +153,12 @@ def test_label_mode_configuration_table():
     }
     for knob, (merge, layer, keys) in expected.items():
         cells = _row(config, knob)
-        assert merge in cells[1] and layer in cells[2] and keys in cells[3], (knob, cells)
+        assert merge in cells[1], (knob, cells)
+        assert layer in cells[2], (knob, cells)
+        assert keys in cells[3], (knob, cells)
     for knob in list(expected)[3:5]:
-        assert "`None` inherits" in _row(config, knob)[1] and "`{}` selects an empty map" in _row(config, knob)[1]
+        assert "`None` inherits" in _row(config, knob)[1]
+        assert "`{}` selects an empty map" in _row(config, knob)[1]
     assert '`None` means the `"card"` floor' in _row(config, "`cv_card_actions_label_mode`")[1]
 
     # the public API at its exact module path, with lazy reads and the strict / non-strict distinction
@@ -207,7 +210,8 @@ def test_canonical_label_mode_resolution_sections():
 
     listing = steps("### List label-mode resolution")
     assert len(listing) == 2
-    assert "selected whole" in listing[0] and "if it names the key" in listing[0]
+    assert "selected whole" in listing[0]
+    assert "if it names the key" in listing[0]
     assert '`default_label_mode("list")`' in listing[1]
     assert "never read" in _section(text, "### List label-mode resolution")
 
@@ -225,7 +229,8 @@ def test_canonical_label_mode_resolution_sections():
         assert floor.index("project") < floor.index("theme registration") < floor.index("package default")
     card_body = _section(text, "### Card label-mode resolution")
     assert "`CardListView.cv_get_card_actions_label_mode()`" in card_body
-    assert "own instance" in _flat(card[1]) and "class-level" in _flat(card[1])
+    assert "own instance" in _flat(card[1])
+    assert "class-level" in _flat(card[1])
     for marker in ("own instance None", "inherited class", "fallback hooks", "cv_label_mode"):
         assert marker in _flat(card_body), marker
 
@@ -238,7 +243,8 @@ def test_canonical_label_mode_resolution_sections():
     rendering = _section(text, "### Rendering")
     flat_rendering = _flat(rendering)
     assert "outside this configuration" not in rendering
-    assert "filter toggle" in rendering and "follows the resolved mode of its key" in flat_rendering
+    assert "filter toggle" in rendering
+    assert "follows the resolved mode of its key" in flat_rendering
     assert "passes it to the class lookup" in flat_rendering
     assert "no [target-view default](#target-view-default)" in flat_rendering
     assert "(context_buttons.md#the-filter-toggle)" in rendering
@@ -246,7 +252,8 @@ def test_canonical_label_mode_resolution_sections():
     never = _bullets(_section(text, "## What is never folded"))
     assert any("template=" in b and "template_code=" in b for b in never)
     toggle = [b for b in never if "filter toggle" in b]
-    assert len(toggle) == 1 and "resolved label mode" in toggle[0]
+    assert len(toggle) == 1
+    assert "resolved label mode" in toggle[0]
 
     checks = _section(text, "## System checks")
     assert "error" in _row(checks, "`crud_views.E108`")[1]
@@ -288,13 +295,16 @@ def test_label_mode_reference_links_and_diagram():
     rendered = _section(CONTEXT_BUTTONS_MD.read_text(), "## How a context button is rendered")
     diagram, below = rendered.split("```mermaid", 1)[1].split("```", 1)
     assert '        M4 -- "no" --> MICON["defaults map (default icon)"]\n' in diagram
-    assert "MICON --> L1" in diagram and re.search(r"^    class .*\bMICON\b.* step$", diagram, re.MULTILINE)
+    assert "MICON --> L1" in diagram
+    assert re.search(r"^    class .*\bMICON\b.* step$", diagram, re.MULTILINE)
     label = re.search(r'MICON\["([^"]*)"\]', diagram).group(1)
-    assert "[" not in label and "]" not in label
+    assert "[" not in label
+    assert "]" not in label
     paragraph = _flat(below.strip().split("\n\n")[0])
     assert '"context" entry of CRUD_VIEWS_LABEL_MODE_DEFAULTS' in paragraph
     assert "(action_menus.md#context-label-mode-resolution)" in paragraph
-    assert "plural cv_context_actions_label_mode" in paragraph and "singular cv_context_action_label_mode" in paragraph
+    assert "plural cv_context_actions_label_mode" in paragraph
+    assert "singular cv_context_action_label_mode" in paragraph
 
     # buttons.md, leaf contract: the cv_label_mode cell links both resolutions instead of restating a fixed floor
     buttons = BUTTONS_MD.read_text()
@@ -302,7 +312,9 @@ def test_label_mode_reference_links_and_diagram():
     for anchor in ("context-label-mode-resolution", "list-label-mode-resolution"):
         assert f"(action_menus.md#{anchor})" in leaf
     assert '"icon" unless a map' not in _flat(leaf)
-    assert "always present" in leaf and "empty label forces" in leaf and "CRUD_VIEWS_STRICT" in leaf
+    assert "always present" in leaf
+    assert "empty label forces" in leaf
+    assert "CRUD_VIEWS_STRICT" in leaf
     assert "(card-list-view.md#label-mode)" in leaf
 
     # buttons.md, class table introduction: icon is the package floor, mode keys apply to resolved modes today
@@ -312,7 +324,8 @@ def test_label_mode_reference_links_and_diagram():
     flat_intro = _flat(intro)
     assert "icon as the package floor" in flat_intro
     assert "toolbar and row buttons are icon)" not in flat_intro
-    assert "#216" not in flat_intro and "today" not in flat_intro
+    assert "#216" not in flat_intro
+    assert "today" not in flat_intro
     assert "whose mode resolves to that mode" in flat_intro
 
     # card reference: the raw attribute is None, the floor is the setting's card entry, the resolver gives the mode
@@ -322,7 +335,8 @@ def test_label_mode_reference_links_and_diagram():
     assert '"card"` entry of `CRUD_VIEWS_LABEL_MODE_DEFAULTS`' in attribute[3]
     field = _row(_section(card, "## CardAction Fields"), "`label_mode`")
     assert "`cv_get_card_actions_label_mode()`" in field[3]
-    assert "cv_label_mode" in field[3] and "instance" in field[3]
+    assert "cv_label_mode" in field[3]
+    assert "instance" in field[3]
     card_mode = _section(card, "## Label mode")
     assert "cv_get_card_actions_label_mode()" in card_mode
     assert 'as_view(cv_card_actions_label_mode="label")' in card_mode
@@ -331,7 +345,8 @@ def test_label_mode_reference_links_and_diagram():
     recipe = _flat(_section(buttons, "## A theme recipe"))
     assert 'cv_card_actions_label_mode = "both" (the default)' not in recipe
     assert 'package card floor in CRUD_VIEWS_LABEL_MODE_DEFAULTS is "both"' in recipe
-    assert "is None unless a view sets it" in recipe and "cv_get_card_actions_label_mode()" in recipe
+    assert "is None unless a view sets it" in recipe
+    assert "cv_get_card_actions_label_mode()" in recipe
 
 
 def _card_release_contract(changelog: str) -> None:
@@ -353,17 +368,23 @@ def _card_release_contract(changelog: str) -> None:
     attribute = [b for b in breaking if "**Card label-mode attribute:**" in b]
     assert len(attribute) == 1
     flat = _flat(attribute[0])
-    assert "reads None by default" in flat and 'resolved string "both"' in flat
+    assert "reads None by default" in flat
+    assert 'resolved string "both"' in flat
     assert "cv_get_card_actions_label_mode()" in flat
-    assert "class-level" in flat and "cv_label_mode" in flat and "class or instance" in flat
+    assert "class-level" in flat
+    assert "cv_label_mode" in flat
+    assert "class or instance" in flat
 
     instance_fix = [b for b in _bullets(_subsection(release, "### Fixed")) if "**Instance card label modes:**" in b]
     assert len(instance_fix) == 1
-    assert "as_view" in instance_fix[0] and "per-request" in instance_fix[0]
+    assert "as_view" in instance_fix[0]
+    assert "per-request" in instance_fix[0]
 
     fixed = [b for b in _bullets(_subsection(release, "### Fixed")) if "**Malformed stamped label modes:**" in b]
     assert len(fixed) == 1
-    assert "non-strict" in fixed[0] and "one warning" in fixed[0] and "configured floor" in fixed[0]
+    assert "non-strict" in fixed[0]
+    assert "one warning" in fixed[0]
+    assert "configured floor" in fixed[0]
 
     added = _bullets(_subsection(release, "### Added"))
     names = [b for b in added if b.startswith(f"- `{SETTING}` sets")]
@@ -380,7 +401,9 @@ def _card_release_contract(changelog: str) -> None:
     flat = _flat(target[0])
     assert 'CRUD_VIEWS_LABEL_MODE_DEFAULTS["context"] (package default "icon")' in flat
     assert 'last fallback before "icon"' not in flat
-    assert "Table rows never read it" in flat and "viewset.E210" in flat and "viewset.W292" in flat
+    assert "Table rows never read it" in flat
+    assert "viewset.E210" in flat
+    assert "viewset.W292" in flat
 
 
 def test_card_migration_contract():
@@ -405,9 +428,13 @@ def test_card_migration_contract():
     attribute = [b for b in views if "**Card label-mode attribute:**" in b]
     assert len(attribute) == 1
     flat = _flat(attribute[0])
-    assert "reads None by default" in flat and 'resolved string "both"' in flat
-    assert "cv_get_card_actions_label_mode()" in flat and "Python-level change" in flat
-    assert "class-level" in flat and "cv_label_mode" in flat and "class or instance" in flat
+    assert "reads None by default" in flat
+    assert 'resolved string "both"' in flat
+    assert "cv_get_card_actions_label_mode()" in flat
+    assert "Python-level change" in flat
+    assert "class-level" in flat
+    assert "cv_label_mode" in flat
+    assert "class or instance" in flat
 
 
 def test_button_label_mode_check_reference():
@@ -419,7 +446,8 @@ def test_button_label_mode_check_reference():
         assert setting in cells[2], check_id
     e210 = _row(checks, "`viewset.E210`")
     assert e210[1] == "error"
-    assert "`None` is accepted as unset" in e210[2] and "`cv_card_actions_label_mode`" in e210[2]
+    assert "`None` is accepted as unset" in e210[2]
+    assert "`cv_card_actions_label_mode`" in e210[2]
     e211 = _row(checks, "`viewset.E211`")[2]
     assert e211.count("string or None") == 2
     menus = _row(_section(ACTION_MENUS_MD.read_text(), "## System checks"), "`viewset.E211`")[1]
@@ -433,7 +461,8 @@ def test_filter_toggle_reference_contract():
     text = CONTEXT_BUTTONS_MD.read_text()
     section = _section(text, "### The filter toggle")
     flat = _flat(section)
-    assert "no target-view default" in flat and "singular cv_context_action_label_mode does not change it" in flat
+    assert "no target-view default" in flat
+    assert "singular cv_context_action_label_mode does not change it" in flat
     assert "the steps of [Context label-mode resolution](action_menus.md#context-label-mode-resolution)" in flat
     # the resolution order is linked, not restated: no numbered steps in the compact contract
     assert not re.search(r"^\d+\. ", section, re.MULTILINE)
@@ -445,22 +474,28 @@ def test_filter_toggle_reference_contract():
     assert 'CRUD_VIEWS_CONTEXT_ACTIONS_LABEL_MODE = {"filter": "both"}' in code
     assert 'FilterContextButton(label_mode="label")' in code
     assert "from crud_views.lib.view.buttons import FilterContextButton" in code
-    assert 'FilterContextButton(key="search")' in section and '{"search": "label"}' in section
+    assert 'FilterContextButton(key="search")' in section
+    assert '{"search": "label"}' in section
     import crud_views.lib.view as view_package
     from crud_views.lib.view.buttons import FilterContextButton
 
-    assert FilterContextButton().key == "filter" and "FilterContextButton" not in view_package.__all__
+    assert FilterContextButton().key == "filter"
+    assert "FilterContextButton" not in view_package.__all__
     imports = _section(text, "## Import Paths")
     assert "from crud_views.lib.view.buttons import FilterContextButton" in imports
 
     # the captured setting map and the lazily read floor are told apart, with the existing-floor impact
-    assert "read at startup" in flat and "replaced whole" in flat and "read on each render" in flat
-    assert "already sets it" in flat and "now changes the stock toggle" in flat
+    assert "read at startup" in flat
+    assert "replaced whole" in flat
+    assert "read on each render" in flat
+    assert "already sets it" in flat
+    assert "now changes the stock toggle" in flat
 
     # three modes: icon keeps title/tooltip, both shows icon and label, label has no icon hooks
     assert "unchanged markup" in _row(section, '`"icon"` (package floor)')[1]
     both = _row(section, '`"both"`')[1]
-    assert "visible label" in both and "no `title`, no tooltip" in both
+    assert "visible label" in both
+    assert "no `title`, no tooltip" in both
     label = _row(section, '`"label"`')[1]
     for marker in ("no icon spans", "no host icon classes", "no icon-swap attributes"):
         assert marker in label, marker
@@ -494,15 +529,19 @@ def test_filter_toggle_reference_contract():
     rendered = _section(text, "## How a context button is rendered")
     node = re.search(r'CUSTOM\(\["([^"]*)"\]\)', rendered).group(1)
     assert "nothing below applies" not in node
-    assert "cv_label_mode" in node and "owns the markup" in node and "filter toggle" in node
+    assert "cv_label_mode" in node
+    assert "owns the markup" in node
+    assert "filter toggle" in node
 
     # buttons.md: the filter passes its resolved mode to the class lookup; child fallback is icon-bearing only
     buttons = _flat(BUTTONS_MD.read_text())
     assert 'passes "icon", so context:<variant>:icon' not in buttons
-    assert "and so does the filter toggle" in buttons and "context:<variant>:<mode> reaches it" in buttons
+    assert "and so does the filter toggle" in buttons
+    assert "context:<variant>:<mode> reaches it" in buttons
     host = _flat(_section(BUTTONS_MD.read_text(), "### Container element and label"))
     assert 'icon-bearing modes ("icon" and "both")' in host
-    assert 'In "label" mode it renders no icons at all' in host and 'None and "" included' in host
+    assert 'In "label" mode it renders no icons at all' in host
+    assert 'None and "" included' in host
 
 
 def test_label_mode_defaults_document_every_location():
@@ -580,10 +619,12 @@ def _mode_of(button) -> str:
     """The rendered label mode of a bundled form leaf, read from its DOM."""
     hidden = button.cssselect("span.visually-hidden")
     if hidden:
-        assert button.get("title") == hidden[0].text and button.get("data-cv-tooltip") == "form"
+        assert button.get("title") == hidden[0].text
+        assert button.get("data-cv-tooltip") == "form"
         assert len(button.cssselect("i")) == 1
         return "icon"
-    assert button.get("title") is None and button.get("data-cv-tooltip") is None
+    assert button.get("title") is None
+    assert button.get("data-cv-tooltip") is None
     return "both" if button.cssselect("i") else "label"
 
 
@@ -671,7 +712,8 @@ def test_form_label_mode_reference_contract():
 
     settings_text = SETTINGS_MD.read_text()
     row = _row(_section(settings_text, "## Action menus"), FORM_MAP)
-    assert row[2] == "`dict[str, str]`" and row[3] == "`{}`"
+    assert row[2] == "`dict[str, str]`"
+    assert row[3] == "`{}`"
     for kind in FORM_KINDS:
         assert f"`{kind}`" in row[1], kind
     for marker in ('`"form"` entry of `CRUD_VIEWS_LABEL_MODE_DEFAULTS`', '`"label"`', "Read at startup", "E106"):
@@ -685,9 +727,12 @@ def test_form_label_mode_reference_contract():
     }
     for knob, (merge, layer, keys) in expected.items():
         cells = _row(config, knob)
-        assert merge in cells[1] and layer in cells[2] and keys in cells[3], (knob, cells)
+        assert merge in cells[1], (knob, cells)
+        assert layer in cells[2], (knob, cells)
+        assert keys in cells[3], (knob, cells)
     for knob in list(expected)[1:]:
-        assert "`None` inherits" in _row(config, knob)[1] and "`{}` selects an empty map" in _row(config, knob)[1]
+        assert "`None` inherits" in _row(config, knob)[1]
+        assert "`{}` selects an empty map" in _row(config, knob)[1]
     flat = _flat(config)
     assert "(action_menus.md#form-label-mode-resolution)" in config
     for marker in (
@@ -717,8 +762,11 @@ def test_form_label_mode_reference_contract():
     for step, marker in zip(owner, ("`cv_view` of the form", "helper of the current", "of the page"), strict=True):
         assert marker in step, (marker, step)
     assert len(mode) == 2
-    assert "selected whole" in mode[0] and "if it names the kind" in mode[0] and FORM_MAP in mode[0]
-    assert '`default_label_mode("form")`' in mode[1] and '`"label"`' in mode[1]
+    assert "selected whole" in mode[0]
+    assert "if it names the kind" in mode[0]
+    assert FORM_MAP in mode[0]
+    assert '`default_label_mode("form")`' in mode[1]
+    assert '`"label"`' in mode[1]
     flat = _flat(section)
     for marker in (
         "is not None; the lookup stops there",
@@ -736,10 +784,14 @@ def test_form_label_mode_reference_contract():
     checks = _bullets(_section(menus, "### Form checks"))
     by_id = {re.match(r"- `([^`]+)`", b).group(1): _flat(b) for b in checks}
     assert set(by_id) == {"viewset.E211", "viewset.E210", "viewset.W291", "crud_views.E106", "crud_views.E108"}
-    assert "not None or a dict" in by_id["viewset.E211"] and "not a string" in by_id["viewset.E211"]
-    assert "one error per entry" in by_id["viewset.E210"] and "map order" in by_id["viewset.E210"]
-    assert "valid mode" in by_id["viewset.W291"] and "own map" in by_id["viewset.W291"]
-    assert "unknown kind is an error" in by_id["crud_views.E106"] and "construction" in by_id["crud_views.E106"]
+    assert "not None or a dict" in by_id["viewset.E211"]
+    assert "not a string" in by_id["viewset.E211"]
+    assert "one error per entry" in by_id["viewset.E210"]
+    assert "map order" in by_id["viewset.E210"]
+    assert "valid mode" in by_id["viewset.W291"]
+    assert "own map" in by_id["viewset.W291"]
+    assert "unknown kind is an error" in by_id["crud_views.E106"]
+    assert "construction" in by_id["crud_views.E106"]
     assert "Neither emits W291" in by_id["crud_views.E106"]
     body = _flat(_section(menus, "### Form checks"))
     assert "whole map one viewset.E211" in body
@@ -757,7 +809,8 @@ def test_form_label_mode_reference_contract():
     # buttons.md: the form contract, its finite slot rule and the separate key set
     buttons = BUTTONS_MD.read_text()
     forms_section = _section(buttons, "## Forms")
-    assert "\n### The form leaf contract\n" in forms_section and "\n### Literal text\n" in forms_section
+    assert "\n### The form leaf contract\n" in forms_section
+    assert "\n### Literal text\n" in forms_section
     from crud_views.lib.view.button_data import FORM_LEAF_KEYS
 
     leaf = _section(buttons, "### The form leaf contract")
@@ -874,7 +927,8 @@ def test_removed_card_alias_reference_contract():
     card = CARD_MD.read_text()
     assert "| `no_label` |" not in card
     assert "CardAction.no_label has been removed" in _flat(card)
-    assert "False" in card and "None" in card
+    assert "False" in card
+    assert "None" in card
     assert 'label_mode="icon"' in card
     assert "currently still renders icon-only" not in card
     assert "and `no_label` is not set" not in card

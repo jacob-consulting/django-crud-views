@@ -94,7 +94,8 @@ def test_card_icon_mode_has_visually_hidden_label(client_full, author_douglas_ad
     delete = next(a for a in card.cssselect("a.btn") if a.get("title"))
     assert delete.cssselect("i[aria-hidden='true']")
     hidden = delete.cssselect("span.visually-hidden")
-    assert hidden and hidden[0].text_content().strip() == delete.get("title")
+    assert hidden
+    assert hidden[0].text_content().strip() == delete.get("title")
 
 
 @pytest.mark.django_db

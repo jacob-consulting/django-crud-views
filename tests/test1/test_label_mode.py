@@ -65,7 +65,8 @@ def _records(caplog) -> list:
 
 def test_defaults_match_locations():
     assert set(LABEL_MODE_DEFAULTS) == LOCATIONS
-    assert "form" in LOCATIONS and LABEL_MODE_DEFAULTS["form"] == "label"
+    assert "form" in LOCATIONS
+    assert LABEL_MODE_DEFAULTS["form"] == "label"
     assert dict(LABEL_MODE_DEFAULTS) == PACKAGE
     assert all(is_label_mode(mode) for mode in LABEL_MODE_DEFAULTS.values())
     with pytest.raises(TypeError):

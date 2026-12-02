@@ -240,8 +240,9 @@ def test_help_permissions_authenticated_inactive_actor(rf, monkeypatch, kind, mo
         reverse(viewset.get_router_name("help"), kwargs=kwargs), headers={"X-CV-Modal": "true"} if modal else {}
     )
     request.user = actor
+    view = target.as_view()
     with pytest.raises(PermissionDenied):
-        target.as_view()(request, **kwargs)
+        view(request, **kwargs)
     render.assert_not_called()
 
 

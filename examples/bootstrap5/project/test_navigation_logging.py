@@ -92,7 +92,8 @@ def test_configured_console_respects_debug_and_explicit_modes(debug, mode, setti
     assert result.diagnostics == (
         {record["operation"]: record for record in expected_counts()} if effective != "off" else {}
     )
-    assert "SELECT" not in text and "private-" not in text
+    assert "SELECT" not in text
+    assert "private-" not in text
 
 
 def test_example_logger_preserves_other_logging_and_does_not_propagate(settings):

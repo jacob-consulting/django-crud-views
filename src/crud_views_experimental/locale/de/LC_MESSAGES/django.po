@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: navigation/_resolver.py:170
+#: navigation/_resolver.py:172
 #, python-format
 msgid "Navigation for %(object)s"
 msgstr "Navigation für %(object)s"

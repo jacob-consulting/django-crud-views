@@ -174,6 +174,23 @@
               "fail": "Vitest exits nonzero, runs zero tests or disclosure/keyboard/data-prefix behavior changes."
             }
           ]
+        },
+        {
+          "id": "06.59-02-03",
+          "name": "Post-wave experimental catalogue occurrence repair",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "record": null,
+          "files_modified": [
+            "src/crud_views_experimental/locale/de/LC_MESSAGES/django.po"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_experimental_app.py tests/test1/test_i18n.py -n 4 -q",
+              "fail": "Any original catalogue assertion fails."
+            }
+          ]
         }
       ]
     },

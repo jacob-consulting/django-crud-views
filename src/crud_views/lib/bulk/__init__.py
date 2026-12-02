@@ -69,55 +69,61 @@ class BulkSelectionMixin:
         elif isinstance(pagination, dict) and "per_page" in pagination:
             page_size = pagination["per_page"]
         for key in actions:
-            destination = viewset.get_view_class(key) if viewset.is_view_registered(key) else None
-            valid_destination = destination is not None and issubclass(destination, BulkFormViewPermissionRequired)
-            yield CheckExpression(
+            yield from cls._cv_bulk_action_checks(viewset, key, page_size)
+
+    @classmethod
+    def _cv_bulk_action_checks(cls, viewset, key, page_size):
+        """Check one destination, then its page-size and return-origin compatibility."""
+        destination = viewset.get_view_class(key) if viewset.is_view_registered(key) else None
+        valid_destination = destination is not None and issubclass(destination, BulkFormViewPermissionRequired)
+        yield CheckExpression(
+            context=cls,
+            id="E272",
+            expression=valid_destination,
+            msg=f"Bulk action {key!r} must name a registered BulkFormViewPermissionRequired in the same ViewSet",
+        )
+        if not valid_destination:
+            return
+        limit = destination.cv_bulk_max
+        if type(page_size) is int and type(limit) is int and limit > 0:
+            yield CheckWarningExpression(
                 context=cls,
-                id="E272",
-                expression=valid_destination,
-                msg=f"Bulk action {key!r} must name a registered BulkFormViewPermissionRequired in the same ViewSet",
+                id="W274",
+                expression=page_size <= limit,
+                msg=f"Page size {page_size} exceeds cv_bulk_max {limit} of bulk action {key!r}",
             )
-            if not valid_destination:
-                continue
-            limit = destination.cv_bulk_max
-            if type(page_size) is int and type(limit) is int and limit > 0:
-                yield CheckWarningExpression(
-                    context=cls,
-                    id="W274",
-                    expression=page_size <= limit,
-                    msg=f"Page size {page_size} exceeds cv_bulk_max {limit} of bulk action {key!r}",
-                )
-            if destination.cv_cancel_keys == "auto" or destination.cv_origin_keys_registered(
-                destination.cv_cancel_keys
-            ):
-                origins = effective_cancel_keys(destination)
-                accepted = cls.cv_key in origins or (
-                    cls.cv_key == "card" and "list" in origins and not viewset.is_view_registered("list")
-                )
-                yield CheckWarningExpression(
-                    context=cls,
-                    id="W275",
-                    expression=accepted,
-                    msg=f"Bulk action {key!r} does not accept origin {cls.cv_key!r}; "
-                    "Cancel and the warning redirect fall back to cv_cancel_key",
-                )
+        if destination.cv_cancel_keys == "auto" or destination.cv_origin_keys_registered(destination.cv_cancel_keys):
+            origins = effective_cancel_keys(destination)
+            accepted = cls.cv_key in origins or (
+                cls.cv_key == "card" and "list" in origins and not viewset.is_view_registered("list")
+            )
+            yield CheckWarningExpression(
+                context=cls,
+                id="W275",
+                expression=accepted,
+                msg=f"Bulk action {key!r} does not accept origin {cls.cv_key!r}; "
+                "Cancel and the warning redirect fall back to cv_cancel_key",
+            )
 
     @cached_property
     def _cv_effective_bulk_actions(self):
         if not self.cv_bulk_actions:
             return ()
-        return tuple(
-            key
-            for key in self.cv_bulk_actions
-            if _link_access(
-                destination := self.cv_viewset.get_view_class(key),
-                self.request.user,
-                None,
-                _known_link_ancestors(destination, self),
-                rendering_view=self,
-            )
-            == _LINK_ALLOWED
-        )
+        actions = []
+        for key in self.cv_bulk_actions:
+            destination = self.cv_viewset.get_view_class(key)
+            if (
+                _link_access(
+                    destination,
+                    self.request.user,
+                    None,
+                    _known_link_ancestors(destination, self),
+                    rendering_view=self,
+                )
+                == _LINK_ALLOWED
+            ):
+                actions.append(key)
+        return tuple(actions)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

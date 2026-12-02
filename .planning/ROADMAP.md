@@ -2706,11 +2706,11 @@ Plans:
 3. Demo client GET regressions verify both routes, exactly one current question, sibling hrefs and followed sibling pages, questionnaire isolation and preserved nested unanswered-question update links.
 4. A question-only reader sees question detail without owner link, tree, counts or exported data; an unauthorized direct request receives ordinary permission denial, and rendered trees retain node-level destination checks.
 5. Demo regressions (`pytest navigation_demo/tests.py -n 4` from `examples/bootstrap5`), affected catalogue/docs checks and `python manage.py check` pass; existing nested behavior and experimental public contracts remain passing.
-**Plans:** 0/2 plans executed
+**Plans:** 1/2 plans executed
 
 Plans:
 **Wave 1**
-- [ ] 06.57-01-PLAN.md — Guarded flat detail, route continuity and request regressions
+- [x] 06.57-01-PLAN.md — Guarded flat detail, route continuity and request regressions
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 06.57-02-PLAN.md — Checked comparison entry, catalogue guidance and recipe documentation
@@ -2871,5 +2871,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 3/3 | Complete | 2026-11-29 |
 | 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 16/16 | In Progress | - |
 | 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 8/8 | Complete | 2026-12-01 |
-| 06.57. Explicit navigation root on a flat question detail page (#428) | 0/TBD | Not planned | - |
+| 06.57. Explicit navigation root on a flat question detail page (#428) | 1/2 | In Progress | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

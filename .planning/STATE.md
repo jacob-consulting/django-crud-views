@@ -1,20 +1,20 @@
 ---
 gsd_state_version: "1.0"
+milestone: v1.0
 current_phase: "06.57"
 current_phase_name: "Document and demonstrate an explicit navigation root on a flat question detail page (#428)"
-current_plan: Not started
-status: Ready to execute
-stopped_at: Phase 06.57 planned and verified; ready to execute
-last_updated: "2026-12-02T07:52:59.981Z"
+current_plan: 2
+status: executing
+stopped_at: Completed 06.57-01-PLAN.md
+last_updated: "2026-12-02T08:17:55.069Z"
 last_activity: 2026-12-02
-last_activity_desc: "Phase 06.57 planned: 2 plans / 4 tasks / 2 waves; independent checker passed with zero findings"
-state_head: a229d0138c38f6b0f0bacbf31e627044f4b09f57
+last_activity_desc: Phase 06.57 plan 01 complete; plan 02 ready
+state_head: 420d700483cf2189bdf005a52cabc32507c0ffe2
 progress:
   total_phases: 64
   completed_phases: 62
   total_plans: 350
-  completed_plans: 348
-milestone: v1.0
+  completed_plans: 349
 milestone_name: milestone
 ---
 
@@ -28,19 +28,27 @@ Completed Phases: 62
 See: .planning/PROJECT.md (updated 2026-12-01)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.57: execute two verified plans for issue #428
+**Current focus:** Phase 06.57 — Document and demonstrate an explicit navigation root on a flat question detail page (#428)
 
 ## Current Position
 
-Phase: 06.57 (Document and demonstrate an explicit navigation root on a flat question detail page (#428)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 06.57 (Document and demonstrate an explicit navigation root on a flat question detail page (#428)) — EXECUTING
+Current Plan: 2
 Total Plans in Phase: 2
 Status: Ready to execute
-Last activity: 2026-12-02 -- Phase 06.57 planned: 2 plans / 4 tasks / 2 waves; independent checker passed with zero findings
+Last activity: 2026-12-02 — Phase 06.57 plan 01 complete; plan 02 ready
 
 Next: $gsd-execute-phase 06.57. Consolidated SonarQube cleanup #426 remains required before Phase 7.
 
-Progress: [█████████░] 97% of phases complete (62/64); 348/350 plans executed
+Progress: [█████████░] 97% of phases complete (62/64); 349/350 plans executed
+
+### Phase 06.57 plan 01 — 2026-12-02
+
+- Independent flat question detail now supplies the authorized explicit root to the existing questionnaire declaration; one saved result feeds heading, tree and passive export. Both owner/page source grants precede provider work; question-only readers see only question detail.
+- Real sibling GETs preserve nested/flat routes and one current question, owner isolation, nested unanswered update, destination filtering and source-panel contents. Complete demo/catalogue: 194 passed; system checks clean; normal hooks passed.
+- Task commits ab4f8821, f1221571, b44ff0ba; immediate SUMMARY commit 420d7004. Tracer RED was machine-validated and its post-commit repeat passed before test-only expansion.
+- ROADMAP accepted 1/2 In Progress, complete=false. State advanced once to plan 2; historical totals remain 64 phases / 62 complete / 350 plans / 349 complete. The unscoped update-progress query declined; body progress was reconciled through the canonical locked writer. Original state.json user bytes are preserved.
+- D-07 desktop/narrow visual acceptance remains pending phase UAT. WINDOWS append failed on its pre-existing header/separator mismatch; no unrelated ledger repair was made. Plan 02, phase completion, ship, push and merge remain unexecuted.
 
 ### Phase 06.56 UAT acceptance and completion — 2026-12-01
 
@@ -2483,6 +2491,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.56 P06 | 12min | 3 tasks | 12 files |
 | Phase 06.56 P07 | 22min | 2 tasks | 10 files |
 | Phase 06.56 P08 | 6min | 2 tasks | 9 files |
+| Phase 06.57 P01 | 9min | 2 tasks | 5 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -2984,6 +2993,8 @@ Recent decisions affecting current work:
 - [Phase 06.56]: Keep automated acceptance separate from maintainer visual and screen-reader judgment.
 - [Phase 06.56]: Preserve nested h3 semantics while consuming the existing size-5 registry slot; direct sections use cv_heading size-4.
 - [Phase 06.56]: Certify the default theme with computed descending sizes while retaining supported theme overrides and suppression.
+- [Phase 06.57]: Preserve ordinary question admission and gate the explicit owner-wide tree on both source model grants.
+- [Phase 06.57]: Reuse the saved filtered root label and URL for the flat owner heading while retaining the existing identity styling class.
 
 ### Pending Todos
 
@@ -3099,6 +3110,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T07:51:19.313Z
-Stopped at: Phase 06.57 planned and verified; ready to execute
-Resume file: .planning/phases/06.57-document-and-demonstrate-an-explicit-navigation-root-on-a-fl/06.57-01-PLAN.md
+Last session: 2026-12-02T08:17:47.313Z
+Stopped at: Completed 06.57-01-PLAN.md
+Resume file: None

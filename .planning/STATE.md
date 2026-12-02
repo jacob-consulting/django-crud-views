@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 26
+current_plan: 27
 status: executing
-stopped_at: Completed 06.59-25-PLAN.md
-last_updated: "2026-12-02T23:17:41.048Z"
+stopped_at: Completed 06.59-26-PLAN.md
+last_updated: "2026-12-02T23:26:08.884Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 69f0b6115299b7e7e2c4b09eaacb17fcccef3ce0
+state_head: 83ac5bfcaa86187d01d4f04583fed5efd77799ed
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 377
+  completed_plans: 378
 milestone_name: milestone
 ---
 
@@ -33,14 +33,20 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 26
+Current Plan: 27
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 377/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 378/388 plans executed
+
+### Phase 06.59 plan 26 — 2026-12-02
+
+- All 37 assigned Guardian/link authorization keys have current individual local evidence: 23 ordered conjunction splits, five exception setup extractions and nine specific technical recommendations preserving an actual-first database snapshot, explicit nested cache restoration and six conditional fixture lookups. Every operand/message/scenario, lazy fixture, inactive denial, content-type/database identity, per-object grants, strict fallback and link/request parity is preserved; remote treatment remains pending.
+- Exact focused selections pass 1,507 and 826 tests (2,333 total, no skips); both validators pass 13 and 24 keys, all eight complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed; test_guardian_vocabulary.py remains byte-identical.
+- Task commits 81893b69 and 1bf16599; immediate SUMMARY 83ac5bfc precedes tracking. ROADMAP accepted 26/36; STATE advanced once to plan 27 and 378/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 25 — 2026-12-02
 
@@ -2725,6 +2731,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P23 | 4min | 2 tasks | 8 files |
 | Phase 06.59 P24 | 6min | 3 tasks | 15 files |
 | Phase 06.59 P25 | 8min | 3 tasks | 15 files |
+| Phase 06.59 P26 | 4min | 2 tasks | 9 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3268,6 +3275,8 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Preserve two already-actual-first tuple comparisons; individual recommendations explain snapshot and node geometry semantics.
 - [Phase 06.59]: Preserve the actual-first User/Group permission-row snapshot equality; its individual recommendation explains observation and expected-value roles.
 - [Phase 06.59]: Load shipped routes through the existing cv_guardian_publisher fixture before ct_routes snapshots the registry, preserving registrations across first-request teardown.
+- [Phase 06.59]: Preserve the actual-first permission-row snapshot and the vocabulary regression test's explicit nested cache restoration with individual technical reasons.
+- [Phase 06.59]: Preserve six conditional public-link fixture lookups separating ordinary configuration cases from transaction/default-plus-shard cases and keeping router setup order.
 
 ### Pending Todos
 
@@ -3385,6 +3394,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T23:17:16.036Z
-Stopped at: Completed 06.59-25-PLAN.md
+Last session: 2026-12-02T23:25:44.630Z
+Stopped at: Completed 06.59-26-PLAN.md
 Resume file: None

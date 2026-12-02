@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 18
+current_plan: 19
 status: executing
-stopped_at: Completed 06.59-17-PLAN.md
-last_updated: "2026-12-02T21:53:02.568Z"
+stopped_at: Completed 06.59-18-PLAN.md
+last_updated: "2026-12-02T22:04:40.646Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: c17056a2d1e521c01eb88dca88a28b1f79fda170
+state_head: 7190675295b41c1c5d8d1b4dc28101741c649391
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 369
+  completed_plans: 370
 milestone_name: milestone
 ---
 
@@ -33,14 +33,20 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 18
+Current Plan: 19
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 369/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 370/388 plans executed
+
+### Phase 06.59 plan 18 — 2026-12-02
+
+- All 55 ancestor authorization keys have current individual local evidence: 32 ordered conjunction splits, 22 exception setup extractions and one actual-first equality recommendation. All operands/messages/scenarios, actor admission, lookup/permission order, collision identity, lazy fixtures, SQL captures and transaction/query/write contracts remain preserved; remote treatment is pending.
+- Final exact focused selections pass 456 and 212 tests. Both validators pass 19 and 36 keys, all eight complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. Own earlier task1 evidence is retained under prior_evidence; no sibling record changed.
+- Task commits a2bb3230 and 735ed2a3; immediate SUMMARY 71906752 precedes tracking. ROADMAP accepted 18/36; STATE advanced once to plan19 and370/388. Shared AC-02/AC-04 remain blocked by siblings; original state.json bytes preserved. Stale table/body counts receive bounded canonical correction without unscoped update-progress. No remote write, shipping, issue closure or Phase7 work occurred.
 
 ### Phase 06.59 plan 17 — 2026-12-02
 
@@ -2668,6 +2674,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P15 | 6min | 2 tasks | 6 files |
 | Phase 06.59 P16 | 5min | 2 tasks | 10 files |
 | Phase 06.59 P17 | 3min | 2 tasks | 8 files |
+| Phase 06.59 P18 | 6min | 2 tasks | 10 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3197,6 +3204,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Deployment polling continues the five documented pending statuses and rejects unsupported responses; preserve live, known failures, timeout and package/nox contracts.
 - [Phase 06.59]: Keep recording around both UnsafeUpdate view construction and dispatch; only dispatch belongs inside pytest.raises.
 - [Phase 06.59]: Preserve exceptional recorder unwinding and document S5778 individually; make the existing UUID versus integer-PK noncollision case an explicit skip.
+- [Phase 06.59]: Preserve actual-first database snapshot equality with individual S3415 rationale; keep extracted exception setup inside original SQL captures.
 
 ### Pending Todos
 
@@ -3314,6 +3322,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T21:52:41.343Z
-Stopped at: Completed 06.59-17-PLAN.md
+Last session: 2026-12-02T22:04:18.785Z
+Stopped at: Completed 06.59-18-PLAN.md
 Resume file: None

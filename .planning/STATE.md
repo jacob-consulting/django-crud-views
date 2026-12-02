@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 23
+current_plan: 24
 status: executing
-stopped_at: Completed 06.59-22-PLAN.md
-last_updated: "2026-12-02T22:46:06.140Z"
+stopped_at: Completed 06.59-23-PLAN.md
+last_updated: "2026-12-02T22:53:48.734Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 4beb95dfe42fbf68bb853ca2aa3cac0260f4ac79
+state_head: 29730fda1ff8070d05da816c5106e087d52e752d
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 374
+  completed_plans: 375
 milestone_name: milestone
 ---
 
@@ -33,14 +33,20 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 23
+Current Plan: 24
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 374/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 375/388 plans executed
+
+### Phase 06.59 plan 23 — 2026-12-02
+
+- All 64 assigned button/theme keys have current individual local evidence: 53 ordered conjunction splits, one branch-local exception setup extraction and ten specific technical recommendations preserving eight explicit-order/conditional fixture lookups and two already-actual-first database snapshots. Every operand/message/scenario, lazy fixture, constructor, literal-label escape, class precedence and icon/label mode is preserved; all 33 tracked golden HTML files are byte-identical. Remote treatment remains pending.
+- Exact focused selections pass 150 and 114 tests (264 total, no skips); both validators pass 49 and 15 keys, all seven complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed; test_theme_form_requests.py remains byte-identical.
+- Task commits e4d93a59 and 4d56da4e; immediate SUMMARY 29730fda precedes tracking. ROADMAP accepted 23/36; STATE advanced once to plan 24 and 375/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 22 — 2026-12-02
 
@@ -2703,6 +2709,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P20 | 6min | 3 tasks | 15 files |
 | Phase 06.59 P21 | 3min | 2 tasks | 10 files |
 | Phase 06.59 P22 | 10min | 3 tasks | 15 files |
+| Phase 06.59 P23 | 4min | 2 tasks | 8 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3240,6 +3247,8 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Preserve seven constant-set assertions that conflict with mandatory Ruff SIM300 and six already-actual-first snapshot comparisons; record individual technical recommendations.
 - [Phase 06.59]: Preserve two constructor-first exceptional pipelines and their layout/input scenarios; no unrelated prerequisite can be extracted without changing their order.
 - [Phase 06.59]: Use the existing form_map monkeypatch fixture for both global assignments and return None from two setup-only fixtures without teardown.
+- [Phase 06.59]: Preserve all eight explicitly ordered or conditional fixture lookups; individual recommendations explain actual database writes, actor grants and token-donor timing.
+- [Phase 06.59]: Preserve both already-actual-first database snapshot equalities; individual false-positive recommendations retain query order and no-write contracts.
 
 ### Pending Todos
 
@@ -3357,6 +3366,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T22:45:42.741Z
-Stopped at: Completed 06.59-22-PLAN.md
+Last session: 2026-12-02T22:53:25.638Z
+Stopped at: Completed 06.59-23-PLAN.md
 Resume file: None

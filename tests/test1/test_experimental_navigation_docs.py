@@ -339,6 +339,64 @@ def test_documented_template_class_and_dom_inventories():
     assert "globalThis[namespace]?.Collapse" in source
 
 
+def test_documented_explicit_root_recipe_and_walkthrough_order():
+    import ast
+
+    source = recipe("explicit-root-current-view")
+    module = ast.parse(source)
+    compile(module, f"{REFERENCE}#explicit-root-current-view", "exec")
+    assert "from crud_views_experimental.navigation import NavigationContext" in source
+    assert "ObjectDetailViewPermissionRequired" in source
+    assert 'select_related("question", "page_answer__questionnaire_answer")' in source
+    (guard,) = [node for node in ast.walk(module) if isinstance(node, ast.If)]
+    assert ast.unparse(guard.test.func) == "self.request.user.has_perms"
+    assert ast.literal_eval(guard.test.args[0]) == (
+        "navigation_demo.view_questionnaireanswer",
+        "navigation_demo.view_pageanswer",
+    )
+    (resolution,) = [
+        node
+        for node in ast.walk(guard)
+        if isinstance(node, ast.Call) and ast.unparse(node.func) == "questionnaire_navigation.resolve"
+    ]
+    assert ast.unparse(resolution.args[0]) == "NavigationContext(request=self.request, view=self, root=root)"
+    assert {keyword.arg: ast.literal_eval(keyword.value) for keyword in resolution.keywords} == {
+        "name": "questionnaire"
+    }
+    assert "root = self.object.page_answer.questionnaire_answer" in ast.unparse(guard)
+    saved = recipe("explicit-root-saved-result", "django")
+    assert "{% if tree %}" in saved and "{% render_navigation tree %}" in saved
+    assert '{{ tree.to_data|json_script:"questionnaire-navigation-data" }}' in saved
+    assert "resolve_navigation" not in saved
+
+    text = REFERENCE.read_text()
+    assert text.index("<!-- recipe: explicit-root-current-view -->") < text.index("## Questionnaire answer example")
+    section = text.split("## Explicit root and real current view\n", 1)[1].split("## Supported bounds", 1)[0]
+    normalized = " ".join(section.split())
+    for phrase in (
+        "root grants no permissions",
+        "real current `view` preserves route-family choice",
+        "validate the declared owner ancestry",
+        'getattr(context.view, "cv_viewset", None)',
+        "`view=None`",
+        "`(page, root)`",
+        "nearest first",
+        "Ordinary question request admission",
+        "Application source authorization",
+        "Resolver destination checks",
+        "before executing the provider",
+        "rows, titles and counts before destination filtering",
+        "no owner heading/link, relationship field, tree, progress counts or exported tree data",
+        "denied destination is not restored by the heading or export",
+        "Experimental → Experimental Navigation",
+        "**Open flat detail**",
+        "same answer using only its primary key",
+        "follow an answered sibling",
+        "omits the owner NavBar",
+    ):
+        assert phrase in normalized
+
+
 def test_documented_experimental_reference_links_and_settings():
     documents = ["index.md", "settings.md", "buttons.md", "theme.md", "javascript.md"]
     for name in documents:

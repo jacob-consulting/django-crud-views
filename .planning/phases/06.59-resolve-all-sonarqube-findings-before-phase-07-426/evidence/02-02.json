@@ -1,0 +1,316 @@
+{
+  "captured_at": "2026-12-02T18:39:19.681754+00:00",
+  "findings": [
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_UoNJrTw8iCdzw",
+          "key": "AaIwzluFAzsw14ijxAJU",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Keep destination validation/access before URL/current-identity work, deny/hide decisions before child providers, retained-child traversal before lazy label/icon and metadata hooks, exact exception identity/context, query budgets and escaped detached data. Keep native disclosure/focus/keyboard behavior, data-prefix independence and Phase06.58 CSS unchanged.",
+      "canonical_key": "AaIxhO_UoNJrTw8iCdzw",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_access.py#test_missing_immediate_parent_denies_before_state_or_reverse",
+        "tests/test1/test_experimental_navigation_access.py#test_permission_denial_precedes_state_and_denied_destination_request",
+        "tests/test1/test_experimental_navigation_access.py#test_state_denied_target_has_no_fallback_or_reversal",
+        "tests/test1/test_experimental_navigation_access.py#test_provider_checker_and_reversal_errors_propagate",
+        "tests/test1/test_experimental_navigation_costs.py#test_build_includes_lazy_iteration_access_labels_hooks_and_snapshot",
+        "tests/test1/test_experimental_navigation_costs.py#test_build_domain_provider_cost_is_separate_from_per_node_hooks",
+        "tests/test1/test_experimental_navigation_costs.py#test_diagnostics_result_consumption_orders_never_rebuild"
+      ],
+      "implementation_revision": "a1fc50b1f99bf0ad629981b8b2e365d61d5c2cd9",
+      "key": "AaIxhO_UoNJrTw8iCdzw",
+      "owner_task": "06.59-02-02",
+      "rationale": "_resolve_navigation is entered only through resolve_navigation (itself called by Navigation.resolve); it returns one retained ResolvedNavigation with no writes/cache and caller-supplied providers/context. Its one build closure owns seen IDs, active recursion stack and current_location. For each lazily provided node it validates shape/duplicates before destination validation; CRUD access precedes reverse/activity, ordinary permission checks precede retained URLs, hide_denied_branches short-circuits child providers, then stack cleanup surrounds recursive children even on exceptions. It prunes empty denied/groups before lazy labels and hooks; retained descendants propagate section state. ImproperlyConfigured gets node context, other destination/provider exceptions preserve class/identity with notes. Existing diagnostics prove provider -> permission -> children -> label -> hook -> snapshot -> exhausted and exact database/query counts. The two display choices are clarified separately in this task, but splitting the remaining traversal by its metric would spread mutable seen/stack/location/context across helpers and hide the security-relevant sequence; no independent new policy or reuse justifies that extra state plumbing. Retain the single bounded traversal and all explicit unsupported cases. Proposed remote treatment: accept this individual ordering/maintainability exception with its exact tests and current source hash, pending authorized action; no claim that the analyzer score or remote state has passed.",
+      "remote_status": "pending",
+      "rule": "python:S3776",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/_resolver.py",
+        "range": {
+          "endLine": 82,
+          "endOffset": 23,
+          "startLine": 82,
+          "startOffset": 4
+        },
+        "sha256": "187f5b094ce5b6d8f20ed43a71e344a8059feca4fab784f1e5000f48a5fabb49"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_UoNJrTw8iCdzx",
+          "key": "AaIwzluFAzsw14ijxAJV",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Keep destination validation/access before URL/current-identity work, deny/hide decisions before child providers, retained-child traversal before lazy label/icon and metadata hooks, exact exception identity/context, query budgets and escaped detached data. Keep native disclosure/focus/keyboard behavior, data-prefix independence and Phase06.58 CSS unchanged.",
+      "canonical_key": "AaIxhO_UoNJrTw8iCdzx",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_access.py#test_explicit_coordinates_no_relationship_reads",
+        "tests/test1/test_experimental_navigation_access.py#test_safe_labels_are_plain_and_export_is_independent",
+        "tests/test1/test_experimental_navigation_costs.py#test_build_includes_lazy_iteration_access_labels_hooks_and_snapshot",
+        "tests/test1/test_experimental_navigation.py#test_registered_destination_tracer",
+        "tests/test1/test_experimental_navigation_rendering.py#test_content_override_escape_and_reuse_without_callbacks"
+      ],
+      "implementation_revision": "a1fc50b1f99bf0ad629981b8b2e365d61d5c2cd9",
+      "key": "AaIxhO_UoNJrTw8iCdzx",
+      "owner_task": "06.59-02-02",
+      "rationale": "In _resolve_navigation.build, expand the nested label expression into explicit object-versus-collection branches and then explicit declared-versus-model plural selection. Preserve label=None as the only fallback trigger, target.cv_object access before object label selection, lazy model metadata fallback only when verbose_name_plural is None, and capfirst then gettext only for collection labels. Label selection still follows denied/empty pruning and child traversal; _plain still runs at ResolvedNode construction. No behavior defect or new supported case is introduced, so no artificial RED test is added.",
+      "remote_status": "pending",
+      "rule": "python:S3358",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/_resolver.py",
+        "range": {
+          "endLine": 146,
+          "endOffset": 67,
+          "startLine": 144,
+          "startOffset": 28
+        },
+        "sha256": "187f5b094ce5b6d8f20ed43a71e344a8059feca4fab784f1e5000f48a5fabb49"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_UoNJrTw8iCdzy",
+          "key": "AaIwzluFAzsw14ijxAJW",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Keep destination validation/access before URL/current-identity work, deny/hide decisions before child providers, retained-child traversal before lazy label/icon and metadata hooks, exact exception identity/context, query budgets and escaped detached data. Keep native disclosure/focus/keyboard behavior, data-prefix independence and Phase06.58 CSS unchanged.",
+      "canonical_key": "AaIxhO_UoNJrTw8iCdzy",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_access.py#test_explicit_coordinates_no_relationship_reads",
+        "tests/test1/test_experimental_navigation_costs.py#test_build_includes_lazy_iteration_access_labels_hooks_and_snapshot",
+        "tests/test1/test_experimental_navigation_preservation.py#test_unused_experiment_preserves_complete_response_and_work",
+        "tests/test1/test_experimental_navigation.py#test_registered_destination_tracer",
+        "tests/test1/test_experimental_navigation_rendering.py#test_content_override_escape_and_reuse_without_callbacks"
+      ],
+      "implementation_revision": "a1fc50b1f99bf0ad629981b8b2e365d61d5c2cd9",
+      "key": "AaIxhO_UoNJrTw8iCdzy",
+      "owner_task": "06.59-02-02",
+      "rationale": "Replace the nested icon conditional with explicit if node.icon is not None, elif vs is not None, else None branches. Keep both reads of an explicit icon, preserve empty-string icons as explicit values, read vs.icon_header only for a CRUD fallback, and keep _plain conversion at the original ResolvedNode construction point after child traversal/label selection. Named/literal/group nodes without an icon keep None. This is equivalent local cleanup; no public signature, data or cost change.",
+      "remote_status": "pending",
+      "rule": "python:S3358",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/_resolver.py",
+        "range": {
+          "endLine": 150,
+          "endOffset": 101,
+          "startLine": 150,
+          "startOffset": 59
+        },
+        "sha256": "187f5b094ce5b6d8f20ed43a71e344a8059feca4fab784f1e5000f48a5fabb49"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_xoNJrTw8iCdz3",
+          "key": "AaIwzluJAzsw14ijxAJb",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Keep destination validation/access before URL/current-identity work, deny/hide decisions before child providers, retained-child traversal before lazy label/icon and metadata hooks, exact exception identity/context, query budgets and escaped detached data. Keep native disclosure/focus/keyboard behavior, data-prefix independence and Phase06.58 CSS unchanged.",
+      "canonical_key": "AaIxhO_xoNJrTw8iCdz3",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/js/experimental-navigation.test.js#uses the configured namespace independently of the HTML data prefix",
+        "tests/js/experimental-navigation.test.js#initializes root and current path synchronously without adapter calls",
+        "tests/js/experimental-navigation.test.js#returns descendant focus to the control only for an accepted collapse",
+        "tests/js/experimental-navigation.test.js#leaves native keyboard activation, Tab order and modifier link clicks unhandled"
+      ],
+      "implementation_revision": "a1fc50b1f99bf0ad629981b8b2e365d61d5c2cd9",
+      "key": "AaIxhO_xoNJrTw8iCdz3",
+      "owner_task": "06.59-02-02",
+      "rationale": "enhance(tree) reads the fixed #cv-config data-js-namespace attribute. Replace optional getAttribute with optional dataset.jsNamespace and retain ?? bootstrap: an absent element or missing attribute still selects bootstrap, while an empty string remains an explicit namespace. This field is fixed configuration, not a dynamically prefixed component attribute, so the existing configured-namespace/different-data-prefix test proves the intended independent lookup. Leave tree/panel/button data hooks, nullish fallback, shared adapter call, first-paint state, refused-toggle focus and recovery unchanged.",
+      "remote_status": "pending",
+      "rule": "javascript:S7761",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js",
+        "range": {
+          "endLine": 40,
+          "endOffset": 97,
+          "startLine": 40,
+          "startOffset": 26
+        },
+        "sha256": "64e7fa559c188f377bbf130662cb348ecd96f007fa4fe195db6a88eeb164d199"
+      }
+    }
+  ],
+  "owner_task": "06.59-02-02",
+  "project": "jacob-consulting_django-crud-views",
+  "revision_note": "implementation_revision is checkout HEAD at verification; source/input hashes bind the tested working-tree bytes included in the following atomic task commit.",
+  "verification": [
+    {
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        "tests/test1/test_experimental_navigation_access.py",
+        "tests/test1/test_experimental_navigation_costs.py",
+        "tests/test1/test_experimental_navigation_preservation.py",
+        "-n",
+        "4",
+        "-q"
+      ],
+      "count": 172,
+      "cwd": ".",
+      "environment": {
+        "CV_ACCESS_RECORD_REQUESTS": "0",
+        "PYTHONPATH": "src:."
+      },
+      "exit_code": 0,
+      "finished_at": "2026-12-02T18:39:17.763423+00:00",
+      "implementation_revision": "a1fc50b1f99bf0ad629981b8b2e365d61d5c2cd9",
+      "input_hashes": {
+        "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
+        "src/crud_views_experimental/apps.py": "a07845767e0acb6c75c3ac40e9335184c82f6fda7eb36ef4b4496fdd42dc0e69",
+        "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
+        "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+        "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+        "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+        "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
+        "src/crud_views_experimental/navigation/_resolver.py": "187f5b094ce5b6d8f20ed43a71e344a8059feca4fab784f1e5000f48a5fabb49",
+        "src/crud_views_experimental/navigation/_routes.py": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6",
+        "src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css": "4a675a48aea2e91c66623e30c4f392db88290908b6f6fbad4ba6a3470910b235",
+        "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js": "64e7fa559c188f377bbf130662cb348ecd96f007fa4fe195db6a88eeb164d199",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html": "8d33d2194935a12d1c87116865a8b00c3b5f2bfe4cd4768d2e0e96981b2dc36f",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/navbar.html": "167dad366493c550362d8b9dbd8327973863220d0e7190327d788e79ccf90ea4",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html": "97daf0ebf7c48685544158c40244000bd3b2a1086dcbe386e7bffe00b0e7ef75",
+        "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
+        "tests/test1/conftest.py": "2837646ebd2dbc342ada2843a5cbf3e5b3621030daafd04f7e1fe93490e3b7a7",
+        "tests/test1/test_experimental_navigation_access.py": "cb0a764f4c6e9690e4adcb135949fccc84e26dae0bb97bde4200ebde9f029f5d",
+        "tests/test1/test_experimental_navigation_costs.py": "3848dd330d54e4c2a5bd1b449e7a43b1b02a4da6ae49a2959ba859668d6f1db3",
+        "tests/test1/test_experimental_navigation_preservation.py": "dd39cb00d9a2b1d3680a8cb73d8ed90fe420e2fa9e00cd833c4b9f0b5cbbaf1f"
+      },
+      "log": {
+        "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 41%]\n........................................................................ [ 83%]\n............................                                             [100%]\n172 passed in 5.23s\n",
+        "sha256": "0385f11de5a7c62b829967ee7955afc9070e885623baab9899fa114b167ca7c3"
+      },
+      "started_at": "2026-12-02T18:39:11.266820+00:00",
+      "versions": {
+        "django": "6.0.10",
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    },
+    {
+      "argv": [
+        "npm",
+        "test",
+        "--",
+        "tests/js/experimental-navigation.test.js"
+      ],
+      "count": 20,
+      "cwd": ".",
+      "environment": {},
+      "exit_code": 0,
+      "finished_at": "2026-12-02T18:39:19.568577+00:00",
+      "implementation_revision": "a1fc50b1f99bf0ad629981b8b2e365d61d5c2cd9",
+      "input_hashes": {
+        "package-lock.json": "aba033d067d60e33ab912e946471ef3c72f76f020dcfb4cbd6ab224b0cd0da39",
+        "package.json": "07daa4860e87e73ac3ad459848eaadc218281036f8d4a7e958aab6c49999b440",
+        "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
+        "src/crud_views_experimental/apps.py": "a07845767e0acb6c75c3ac40e9335184c82f6fda7eb36ef4b4496fdd42dc0e69",
+        "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
+        "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+        "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+        "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+        "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
+        "src/crud_views_experimental/navigation/_resolver.py": "187f5b094ce5b6d8f20ed43a71e344a8059feca4fab784f1e5000f48a5fabb49",
+        "src/crud_views_experimental/navigation/_routes.py": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6",
+        "src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css": "4a675a48aea2e91c66623e30c4f392db88290908b6f6fbad4ba6a3470910b235",
+        "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js": "64e7fa559c188f377bbf130662cb348ecd96f007fa4fe195db6a88eeb164d199",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html": "8d33d2194935a12d1c87116865a8b00c3b5f2bfe4cd4768d2e0e96981b2dc36f",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/navbar.html": "167dad366493c550362d8b9dbd8327973863220d0e7190327d788e79ccf90ea4",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html": "97daf0ebf7c48685544158c40244000bd3b2a1086dcbe386e7bffe00b0e7ef75",
+        "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
+        "tests/js/experimental-navigation.test.js": "df3b7bf9824738f095d97037c055c2c0602ecee2fbbaa2f4b1b25bbdd5a9a541",
+        "tests/js/helpers/load.js": "48f2ec9affcfe18bc2b7103c1ef41e737d1baa4ae3df8ced68a9c9ed06322291",
+        "tests/test1/conftest.py": "2837646ebd2dbc342ada2843a5cbf3e5b3621030daafd04f7e1fe93490e3b7a7",
+        "vitest.config.js": "b8a37f064ee7c4302b3e56a2cdefad1a3d8bbd78de5bc711d20c7aab0df76339"
+      },
+      "log": {
+        "output": "\n> django-crud-views-js-tests@1.0.0 test\n> vitest run tests/js/experimental-navigation.test.js\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.js:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.0 /home/alex/projects/alex/django-crud-views\n\n\n Test Files  1 passed (1)\n      Tests  20 passed (20)\n   Start at  18:39:18\n   Duration  1.17s (environment 66%, tests 24%, setup 7%, transform 2%, import 1%)\n\n",
+        "sha256": "51be2997461f41dff290b59c8d9e851ec3eb576f31cb53a42d3246381f6649df"
+      },
+      "started_at": "2026-12-02T18:39:17.764929+00:00",
+      "versions": {
+        "jsdom": "31.0.0",
+        "node": "v24.21.0",
+        "vitest": "5.1.0"
+      }
+    },
+    {
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        "tests/test1/test_experimental_navigation.py",
+        "tests/test1/test_experimental_navigation_rendering.py",
+        "-n",
+        "4",
+        "-q"
+      ],
+      "count": 252,
+      "cwd": ".",
+      "environment": {
+        "CV_ACCESS_RECORD_REQUESTS": "0",
+        "PYTHONPATH": "src:."
+      },
+      "exit_code": 0,
+      "finished_at": "2026-12-02T18:40:07.612000+00:00",
+      "implementation_revision": "a1fc50b1f99bf0ad629981b8b2e365d61d5c2cd9",
+      "input_hashes": {
+        "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
+        "src/crud_views_experimental/apps.py": "a07845767e0acb6c75c3ac40e9335184c82f6fda7eb36ef4b4496fdd42dc0e69",
+        "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
+        "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+        "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+        "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+        "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
+        "src/crud_views_experimental/navigation/_resolver.py": "187f5b094ce5b6d8f20ed43a71e344a8059feca4fab784f1e5000f48a5fabb49",
+        "src/crud_views_experimental/navigation/_routes.py": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6",
+        "src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css": "4a675a48aea2e91c66623e30c4f392db88290908b6f6fbad4ba6a3470910b235",
+        "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js": "64e7fa559c188f377bbf130662cb348ecd96f007fa4fe195db6a88eeb164d199",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html": "8d33d2194935a12d1c87116865a8b00c3b5f2bfe4cd4768d2e0e96981b2dc36f",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/navbar.html": "167dad366493c550362d8b9dbd8327973863220d0e7190327d788e79ccf90ea4",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html": "97daf0ebf7c48685544158c40244000bd3b2a1086dcbe386e7bffe00b0e7ef75",
+        "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
+        "tests/test1/conftest.py": "2837646ebd2dbc342ada2843a5cbf3e5b3621030daafd04f7e1fe93490e3b7a7",
+        "tests/test1/test_experimental_navigation.py": "737cb46edffb7328fec60d28c4e4d15b0b9d3cfe62d989f1b44f32422f49e050",
+        "tests/test1/test_experimental_navigation_rendering.py": "269ed33bf5fa282b6d8892a8d9931282387194f7feae6ef7fb7ad287555819b5"
+      },
+      "log": {
+        "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 28%]\n........................................................................ [ 57%]\n........................................................................ [ 85%]\n....................................                                     [100%]\n252 passed in 4.70s\n",
+        "sha256": "c4f1de9a92b0f172a1efb8dd2ee95fcded537521adb18ff7729915a53ae1367f"
+      },
+      "started_at": "2026-12-02T18:40:01.431991+00:00",
+      "versions": {
+        "django": "6.0.10",
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    }
+  ]
+}

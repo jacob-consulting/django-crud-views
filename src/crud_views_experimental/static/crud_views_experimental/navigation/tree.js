@@ -37,7 +37,7 @@ globalThis.cv = globalThis.cv || {};
 
     function enhance(tree) {
         if (failed.has(tree)) return;
-        const namespace = document.getElementById("cv-config")?.getAttribute("data-js-namespace") ?? "bootstrap";
+        const namespace = document.getElementById("cv-config")?.dataset.jsNamespace ?? "bootstrap";
         // Presence only: all UI-library calls belong to the existing shared adapter.
         if (typeof cv.adapters?.collapse?.toggle !== "function" || !globalThis[namespace]?.Collapse) {
             readable(tree);

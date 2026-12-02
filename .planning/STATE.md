@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 17
+current_plan: 18
 status: executing
-stopped_at: Completed 06.59-16-PLAN.md
-last_updated: "2026-12-02T21:46:05.394Z"
+stopped_at: Completed 06.59-17-PLAN.md
+last_updated: "2026-12-02T21:53:02.568Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 2feb5a7f72cf7c43316d0e4c20bbe53008d12db6
+state_head: c17056a2d1e521c01eb88dca88a28b1f79fda170
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 368
+  completed_plans: 369
 milestone_name: milestone
 ---
 
@@ -33,14 +33,20 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 17
+Current Plan: 18
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 368/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 369/388 plans executed
+
+### Phase 06.59 plan 17 — 2026-12-02
+
+- All nine access-trace recorder/validation keys have current individual local evidence: seven ordered conjunction splits, one explicit existing UUID nonapplicability skip and one intentional exceptional-recorder-context recommendation. Original operands, messages, scenarios, record order, transaction/query contexts and lazy fixtures remain preserved; remote treatment is pending.
+- Exact focused selections pass 61 tests with one intentional UUID skip and 14 tests; own batch1 reran after task2 and retains prior evidence. Both validators pass five and four keys, all five full-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. WINDOWS56 records the existing mathematical noncollision skip with a specific waiver.
+- Task commits 4cdabaf7 and 843ee78b; immediate SUMMARY c17056a2 precedes tracking. ROADMAP accepted 17/36; STATE advanced once to plan18 and369/388. Shared AC-02/AC-04 remain blocked by siblings; original state.json bytes preserved. Stale table/body counts receive bounded canonical correction without unscoped update-progress. No remote write, shipping, issue closure or Phase7 work occurred.
 
 ### Phase 06.59 plan 16 — 2026-12-02
 
@@ -2661,6 +2667,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P14 | 15min | 2 tasks | 8 files |
 | Phase 06.59 P15 | 6min | 2 tasks | 6 files |
 | Phase 06.59 P16 | 5min | 2 tasks | 10 files |
+| Phase 06.59 P17 | 3min | 2 tasks | 8 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3189,6 +3196,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Keep screenshot bytes in content-addressed local files; committed JSON retains measurements, paths, hashes and original receipt identities, with storage-only equivalence proof.
 - [Phase 06.59]: Deployment polling continues the five documented pending statuses and rejects unsupported responses; preserve live, known failures, timeout and package/nox contracts.
 - [Phase 06.59]: Keep recording around both UnsafeUpdate view construction and dispatch; only dispatch belongs inside pytest.raises.
+- [Phase 06.59]: Preserve exceptional recorder unwinding and document S5778 individually; make the existing UUID versus integer-PK noncollision case an explicit skip.
 
 ### Pending Todos
 
@@ -3306,6 +3314,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T21:45:44.256Z
-Stopped at: Completed 06.59-16-PLAN.md
+Last session: 2026-12-02T21:52:41.343Z
+Stopped at: Completed 06.59-17-PLAN.md
 Resume file: None

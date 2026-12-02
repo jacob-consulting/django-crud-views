@@ -42,14 +42,16 @@ def test_manage_default_rows_and_help_resolve_project_classes(client, cv_author,
     ):
         doc = html.fromstring(client.get("/author/manage/").content)
     rows = doc.cssselect("[data-cv-default-row]")
-    assert rows and all(row.get("class") == "project-default" for row in rows)
+    assert rows
+    assert all(row.get("class") == "project-default" for row in rows)
     assert not any(row.cssselect("td.text-muted") for row in rows), (
         "The registered row class owns default value styling"
     )
     assert doc.cssselect("#cv-manage-views .project-group")
     assert doc.cssselect("#cv-manage-views .project-permission")
     links = doc.cssselect("a[data-cv-manage-help]")
-    assert links and all(link.get("class") == "project-help" for link in links)
+    assert links
+    assert all(link.get("class") == "project-help" for link in links)
 
 
 SRC = Path(__file__).resolve().parents[2] / "src"
@@ -521,13 +523,17 @@ def test_form_leaf_classes_and_bodies(kind, mode):
         assert (button.get("title"), button.get("data-cv-tooltip")) == ("Go", "form")
         assert len(icons) == 1
     elif mode == "both":
-        assert not hidden and len(icons) == 1
+        assert not hidden
+        assert len(icons) == 1
         assert [s.text for s in button.cssselect("span")] == ["Go"]
-        assert button.get("title") is None and button.get("data-cv-tooltip") is None
+        assert button.get("title") is None
+        assert button.get("data-cv-tooltip") is None
     else:
-        assert not hidden and not icons
+        assert not hidden
+        assert not icons
         assert [s.text for s in button.cssselect("span")] == ["Go"]
-        assert button.get("title") is None and button.get("data-cv-tooltip") is None
+        assert button.get("title") is None
+        assert button.get("data-cv-tooltip") is None
 
 
 # --- the action-only {% cv_button %} tag never renders the form location (L-ACTION-TAG-FORM-ROUTING) -------------
@@ -626,4 +632,5 @@ def test_cv_button_tag_keeps_action_and_menu_item(tag_spies, location, strict):
     assert html.fromstring(f"<div>{action}</div>").cssselect('a[href="/author/1/detail/"]')
     assert html.fromstring(f"<div>{item}</div>").cssselect('a[href="/author/1/detail/"]')
     assert hidden == ""
-    assert "cv_button_data" in tag_spies and "render_to_string" in tag_spies
+    assert "cv_button_data" in tag_spies
+    assert "render_to_string" in tag_spies

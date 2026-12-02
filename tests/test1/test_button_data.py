@@ -268,8 +268,9 @@ def test_variant_defaults_to_secondary(location):
 
 
 def test_invalid_location():
+    ctx = base()
     with pytest.raises(ValueError):
-        cv_button_data(base(), "toolbar")
+        cv_button_data(ctx, "toolbar")
 
 
 @pytest.mark.parametrize("location", ACTION_LOCATIONS)
@@ -333,8 +334,9 @@ def test_host_without_icon():
 
 
 def test_unknown_kind_raises():
+    ctx = base()
     with pytest.raises(ValueError):
-        cv_button_data(base(), "context", kind="pill")
+        cv_button_data(ctx, "context", kind="pill")
 
 
 # #264: an icon-only action button needs an icon
@@ -343,8 +345,10 @@ def test_unknown_kind_raises():
 @pytest.mark.parametrize("location", ACTION_LOCATIONS)
 @pytest.mark.parametrize("icon", [None, ""])
 def test_icon_mode_without_icon_raises_strict(location, icon):
-    with override_settings(CRUD_VIEWS_STRICT=True), pytest.raises(ValueError, match=r"'detail'.*icon"):
-        cv_button_data(base(cv_icon_action=icon, cv_label_mode="icon"), location)
+    with override_settings(CRUD_VIEWS_STRICT=True):
+        ctx = base(cv_icon_action=icon, cv_label_mode="icon")
+        with pytest.raises(ValueError, match=r"'detail'.*icon"):
+            cv_button_data(ctx, location)
 
 
 @pytest.mark.parametrize("location", ACTION_LOCATIONS)
@@ -568,8 +572,10 @@ def test_bulk_location_rejects_action_leaf():
 def test_bulk_tag_location_rejected():
     from django.template import Context, Template
 
+    template = Template("{% load crud_views %}{% cv_button 'bulk' %}")
+    context = Context({})
     with pytest.raises(ValueError, match="dedicated bulk leaf"):
-        Template("{% load crud_views %}{% cv_button 'bulk' %}").render(Context({}))
+        template.render(context)
 
 
 def test_form_location_contract_constants():
@@ -612,8 +618,10 @@ def test_form_default_and_explicit_action_kind_are_identical(key):
 @pytest.mark.parametrize("key", sorted(FORM_TYPES))
 def test_form_rejects_a_non_action_third_kind(key, kind, strict):
     # the third argument is the rendering category, not the semantic form kind: only cv_key selects that
-    with override_settings(CRUD_VIEWS_STRICT=strict), pytest.raises(ValueError, match="kind"):
-        cv_button_data(form_ctx(key), "form", kind)
+    with override_settings(CRUD_VIEWS_STRICT=strict):
+        ctx = form_ctx(key)
+        with pytest.raises(ValueError, match="kind"):
+            cv_button_data(ctx, "form", kind)
 
 
 @pytest.mark.parametrize("strict", [True, False])
@@ -629,15 +637,19 @@ def test_action_locations_keep_both_kinds(location, kind, strict):
 @pytest.mark.parametrize("strict", [True, False])
 @pytest.mark.parametrize("location", ACTION_LOCATIONS)
 def test_action_locations_reject_unknown_kind(location, strict):
-    with override_settings(CRUD_VIEWS_STRICT=strict), pytest.raises(ValueError, match="kind"):
-        cv_button_data(base(), location, "pill")
+    with override_settings(CRUD_VIEWS_STRICT=strict):
+        ctx = base()
+        with pytest.raises(ValueError, match="kind"):
+            cv_button_data(ctx, location, "pill")
 
 
 @pytest.mark.parametrize("strict", [True, False])
 @pytest.mark.parametrize("bad", ["primary", "detail", "hidden-label", "icon-host", "", None, "Submit"])
 def test_form_rejects_unknown_cv_key(bad, strict):
-    with override_settings(CRUD_VIEWS_STRICT=strict), pytest.raises(ValueError, match="cv_key"):
-        cv_button_data(form_ctx(cv_key=bad), "form")
+    with override_settings(CRUD_VIEWS_STRICT=strict):
+        ctx = form_ctx(cv_key=bad)
+        with pytest.raises(ValueError, match="cv_key"):
+            cv_button_data(ctx, "form")
     ctx = form_ctx()
     del ctx["cv_key"]
     with pytest.raises(ValueError, match="cv_key"):
@@ -647,11 +659,14 @@ def test_form_rejects_unknown_cv_key(bad, strict):
 @pytest.mark.parametrize("strict", [True, False])
 @pytest.mark.parametrize("bad", ["image", "hidden", "", None, "Submit", "text"])
 def test_form_rejects_unknown_cv_type(bad, strict):
-    with override_settings(CRUD_VIEWS_STRICT=strict), pytest.raises(ValueError, match="cv_type"):
-        cv_button_data(form_ctx(cv_type=bad), "form")
+    with override_settings(CRUD_VIEWS_STRICT=strict):
+        ctx = form_ctx(cv_type=bad)
+        with pytest.raises(ValueError, match="cv_type"):
+            cv_button_data(ctx, "form")
     # an invalid semantic field raises whatever the third argument says
+    ctx = form_ctx(cv_type=bad)
     with pytest.raises(ValueError):
-        cv_button_data(form_ctx(cv_type=bad), "form", "menu-item")
+        cv_button_data(ctx, "form", "menu-item")
 
 
 @pytest.mark.parametrize("key", sorted(FORM_TYPES))
@@ -687,8 +702,10 @@ def test_form_default_mode_is_the_lazy_form_floor():
 
 
 def test_form_invalid_mode_stamp(caplog):
-    with override_settings(CRUD_VIEWS_STRICT=True), pytest.raises(ValueError, match="cv_label_mode"):
-        cv_button_data(form_ctx(cv_label_mode="Both"), "form")
+    with override_settings(CRUD_VIEWS_STRICT=True):
+        ctx = form_ctx(cv_label_mode="Both")
+        with pytest.raises(ValueError, match="cv_label_mode"):
+            cv_button_data(ctx, "form")
     with override_settings(CRUD_VIEWS_STRICT=False):
         assert cv_button_data(form_ctx(cv_label_mode="Both"), "form")["cv_label_mode"] == "label"
     assert any("'Both'" in r.getMessage() for r in caplog.records)
@@ -763,11 +780,16 @@ def test_form_attrs_reserved_and_aliases():
         "form",
     )
     flat = str(data["cv_flat_attrs"])
-    assert flat.count("data-x=") == 1 and 'data-x="h"' in flat
-    assert "type=" not in flat and "name=" not in flat and "value=" not in flat and "class=" not in flat
+    assert flat.count("data-x=") == 1
+    assert 'data-x="h"' in flat
+    assert "type=" not in flat
+    assert "name=" not in flat
+    assert "value=" not in flat
+    assert "class=" not in flat
     assert 'aria-label="a &quot;q&quot;"' in flat
     assert " formnovalidate" in flat
-    assert "hidden" not in flat and "none" not in flat
+    assert "hidden" not in flat
+    assert "none" not in flat
     assert data["cv_css_class"] == "extra more"
     assert data["cv_type"] == "submit"
 
@@ -795,11 +817,13 @@ def test_form_hyphen_spelling_wins_in_any_order(key):
     ):
         data = cv_button_data(form_ctx(key, cv_attrs=attrs), "form")
         flat = str(data["cv_flat_attrs"])
-        assert 'data-x="h"' in flat and flat.count("data-x=") == 1
+        assert 'data-x="h"' in flat
+        assert flat.count("data-x=") == 1
         if key == "cancel":
             assert data["cv_cancel_url"] == "/h/"
         else:
-            assert 'data-cv-cancel-url="/h/"' in flat and flat.count("data-cv-cancel-url=") == 1
+            assert 'data-cv-cancel-url="/h/"' in flat
+            assert flat.count("data-cv-cancel-url=") == 1
 
 
 def test_form_cancel_url_only_for_cancel():
@@ -822,10 +846,12 @@ def test_form_title_and_tooltip_collisions(mode):
     flat = str(data["cv_flat_attrs"])
     if mode == "icon":
         assert data["cv_title"] == "Save"
-        assert "title=" not in flat and "data-cv-tooltip" not in flat
+        assert "title=" not in flat
+        assert "data-cv-tooltip" not in flat
     else:
         assert "cv_title" not in data
-        assert 'title="T"' in flat and 'data-cv-tooltip="x"' in flat
+        assert 'title="T"' in flat
+        assert 'data-cv-tooltip="x"' in flat
 
 
 host_icons_form = override_settings(CRUD_VIEWS_ICON_LIBRARIES=HOST_LIBRARY, CRUD_VIEWS_ICONS=HOST_ICONS)
@@ -874,8 +900,9 @@ def test_form_floor_is_read_per_normalization():
 def test_form_explicit_mode_never_reads_an_invalid_strict_floor(mode):
     with override_settings(CRUD_VIEWS_LABEL_MODE_DEFAULTS={"form": "nope"}, CRUD_VIEWS_STRICT=True):
         assert cv_button_data(form_ctx(cv_label_mode=mode), "form")["cv_label_mode"] == mode
+        ctx = form_ctx()
         with pytest.raises(ValueError, match="key 'form'"):
-            cv_button_data(form_ctx(), "form")
+            cv_button_data(ctx, "form")
 
 
 def test_form_invalid_floor_non_strict_falls_back_to_label(caplog):
@@ -938,8 +965,10 @@ def test_form_icon_normalization_label_and_both_are_quiet(icon, mode, strict, ca
 @pytest.mark.parametrize("key", sorted(FORM_TYPES))
 @pytest.mark.parametrize("icon", INVALID_ICONS)
 def test_form_icon_normalization_strict_icon_mode_raises_naming_none(icon, key):
-    with override_settings(CRUD_VIEWS_STRICT=True), pytest.raises(ValueError) as info:
-        cv_button_data(_icon_ctx(icon, key, cv_label_mode="icon"), "form")
+    with override_settings(CRUD_VIEWS_STRICT=True):
+        ctx = _icon_ctx(icon, key, cv_label_mode="icon")
+        with pytest.raises(ValueError) as info:
+            cv_button_data(ctx, "form")
     message = str(info.value)
     assert f"form button {key!r} renders icon-only but its icon None is not available" in message
     assert "object at" not in message
@@ -962,9 +991,11 @@ def test_form_icon_normalization_lenient_icon_mode_logs_and_uses_the_label(icon,
         * 2
     )
     assert first == second
-    assert first["cv_label_mode"] == "label" and first["cv_icon"] is None
+    assert first["cv_label_mode"] == "label"
+    assert first["cv_icon"] is None
     assert (first["cv_icon_class"], first["cv_icon_inline"]) == ("", True)
-    assert "cv_title" not in first and first["cv_label"] == "Go"
+    assert "cv_title" not in first
+    assert first["cv_label"] == "Go"
     assert "data-cv-tooltip" not in str(first["cv_flat_attrs"])
 
 
@@ -1125,8 +1156,10 @@ SELECTED_STATES = {
 def test_form_selected_invalid_configuration_raises_in_strict_mode(value, state):
     """D-01/D-04: the selected value is validated before the missing-URL / disabled fallback."""
     config = override_settings(CRUD_VIEWS_BUTTON_CLASSES={"form:cancel-tag": value}, CRUD_VIEWS_STRICT=True)
-    with config, pytest.raises(ValueError, match="form:cancel-tag"):
-        cv_button_data(cancel_ctx(**SELECTED_STATES[state]), "form")
+    with config:
+        ctx = cancel_ctx(**SELECTED_STATES[state])
+        with pytest.raises(ValueError, match="form:cancel-tag"):
+            cv_button_data(ctx, "form")
 
 
 @pytest.mark.parametrize("state", sorted(SELECTED_STATES))
@@ -1136,7 +1169,8 @@ def test_form_selected_invalid_configuration_logs_and_selects_button(value, stat
         data = cv_button_data(cancel_ctx(**SELECTED_STATES[state]), "form")
     assert data["cv_tag"] == "button"
     (message,) = _tag_warnings(caplog)
-    assert "form:cancel-tag" in message and repr(value) in message
+    assert "form:cancel-tag" in message
+    assert repr(value) in message
 
 
 @pytest.mark.parametrize("explicit", ["button", "a"])
@@ -1283,7 +1317,8 @@ def test_form_fallback_and_default_buttons_keep_button_only_attributes(attr):
             disabled = {**attrs, "DISABLED": ""} if attr != "disabled" else attrs
             fallback = cv_button_data(cancel_ctx(cv_attrs=disabled), "form")
         assert fallback == cv_button_data(cancel_ctx(cv_attrs=disabled, cv_tag="button"), "form")
-        assert fallback["cv_tag"] == "button" and f'{name}="x"' in str(fallback["cv_flat_attrs"])
+        assert fallback["cv_tag"] == "button"
+        assert f'{name}="x"' in str(fallback["cv_flat_attrs"])
         # an ordinary submit is never filtered
         assert f'{name}="x"' in str(cv_button_data(form_ctx("submit", cv_attrs=attrs), "form")["cv_flat_attrs"])
 
@@ -1323,7 +1358,8 @@ def test_form_link_drops_case_variants_of_generated_attributes(mode):
     assert data["cv_tag"] == "a"
     assert (data["cv_id"], data["cv_css_class"]) == ("extra-id", "first more")
     names = _flat_names(data)
-    assert "id" not in names and "class" not in names
+    assert "id" not in names
+    assert "class" not in names
     if mode == "icon":
         assert data["cv_title"] == "Cancel"
         assert names == []

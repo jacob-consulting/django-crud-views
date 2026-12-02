@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Access trace mockup (v1)</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css" integrity="sha384-tT2UAGE9hxG/p5d0iGIvZ/s8El3nWWG3tfG02i8iOY5Pbf8cZZRVmcrrVs+JG5Vw" crossorigin="anonymous">
 <style>
   body { background: #f6f8fb; }
   .k { font-family: var(--tblr-font-monospace); font-size: .8rem; }
@@ -67,7 +67,7 @@
         <div class="card-header"><h3 class="card-title">Permissions</h3><div class="card-actions text-secondary small">the matrix of #366; with a user checked below, its first row shows that user instead of "you"</div></div>
         <div class="table-responsive">
           <table class="table table-vcenter card-table">
-            <thead><tr><th>Holder</th><th class="text-center">view</th><th class="text-center">add</th><th class="text-center">change</th><th class="text-center">delete</th></tr></thead>
+            <thead><tr><th scope="col">Holder</th><th scope="col" class="text-center">view</th><th scope="col" class="text-center">add</th><th scope="col" class="text-center">change</th><th scope="col" class="text-center">delete</th></tr></thead>
             <tbody>
               <tr><td><span class="text-secondary">Access for:</span> <strong>sam</strong> <span class="text-secondary">(checked below)</span></td><td class="text-center"><span class="badge bg-azure-lt">4 objects</span></td><td class="text-center"><span class="badge bg-green-lt">model</span></td><td class="text-center"><span class="badge bg-azure-lt">4 objects</span></td><td class="text-center text-secondary">—</td></tr>
               <tr><td colspan="5" class="text-secondary small">… groups and users as in #366 …</td></tr>
@@ -83,8 +83,8 @@
         <div class="card-body border-bottom">
           <div class="text-uppercase fw-bold sect text-secondary mb-2">This ViewSet</div>
           <form class="row g-2 align-items-end" method="get">
-            <div class="col-sm-4"><label class="form-label small mb-1">User (username or id)</label><input class="form-control form-control-sm k" name="cv_access_user" value="sam"></div>
-            <div class="col-sm-3"><label class="form-label small mb-1">Object pk <span class="text-secondary">(optional)</span></label><input class="form-control form-control-sm k" name="cv_access_pk" value="26"></div>
+            <div class="col-sm-4"><label for="access-input-1" class="form-label small mb-1">User (username or id)</label><input id="access-input-1" class="form-control form-control-sm k" name="cv_access_user" value="sam"></div>
+            <div class="col-sm-3"><label for="access-input-2" class="form-label small mb-1">Object pk <span class="text-secondary">(optional)</span></label><input id="access-input-2" class="form-control form-control-sm k" name="cv_access_pk" value="26"></div>
             <div class="col-auto"><button class="btn btn-sm btn-primary" type="button">Check</button></div>
           </form>
         </div>
@@ -94,7 +94,7 @@
         <div>
           <details class="cv-res">
             <summary><span class="chev">›</span> <strong class="k ms-1 vk">list</strong> <span class="badge bg-green-lt outcome">allowed</span> <span class="small ms-2">sees 4 of 25 objects</span></summary>
-            <table class="steps">
+            <table class="steps"><thead class="visually-hidden"><tr><th scope="col">Step</th><th scope="col">Result</th><th scope="col">Check and reason</th></tr></thead>
               <tr><td class="n">1</td><td class="m"><span class="badge bg-green-lt">passed</span></td><td>route <span class="k">customer-list</span> → <span class="k">sales.views.customers.CustomerListView</span></td></tr>
               <tr><td class="n">2</td><td class="m"><span class="badge bg-green-lt">passed</span></td><td>login middleware <span class="why">· authenticated</span></td></tr>
               <tr><td class="n">3</td><td class="m"><span class="badge bg-green-lt">passed</span></td><td>list filter: needs <span class="k">sales.view_customer</span> per object <span class="why">· guardian, global fallback · sees 4 of 25</span></td></tr>
@@ -102,7 +102,7 @@
           </details>
           <details class="cv-res">
             <summary><span class="chev">›</span> <strong class="k ms-1 vk">detail</strong> <span class="badge bg-green-lt outcome">allowed</span> <span class="small ms-2">object grant <span class="k">view_customer</span></span></summary>
-            <table class="steps">
+            <table class="steps"><thead class="visually-hidden"><tr><th scope="col">Step</th><th scope="col">Result</th><th scope="col">Check and reason</th></tr></thead>
               <tr><td class="n">1</td><td class="m"><span class="badge bg-green-lt">passed</span></td><td>route <span class="k">customer-detail</span> → <span class="k">sales.views.customers.CustomerDetailView</span></td></tr>
               <tr><td class="n">2</td><td class="m"><span class="badge bg-green-lt">passed</span></td><td>login middleware <span class="why">· authenticated</span></td></tr>
               <tr><td class="n">3</td><td class="m"><span class="badge bg-green-lt">passed</span></td><td>customer 26 found</td></tr>
@@ -112,15 +112,15 @@
           </details>
           <details class="cv-res">
             <summary><span class="chev">›</span> <strong class="k ms-1 vk">create</strong> <span class="badge bg-green-lt outcome">allowed</span> <span class="small ms-2">model permission <span class="k">sales.add_customer</span></span></summary>
-            <table class="steps"><tr><td class="n">…</td><td class="m"></td><td class="why">steps as above; ends with "not evaluated: database configuration is checked when the form is submitted" only on nested ViewSets</td></tr></table>
+            <table class="steps"><thead class="visually-hidden"><tr><th scope="col">Step</th><th scope="col">Result</th><th scope="col">Check and reason</th></tr></thead><tr><td class="n">…</td><td class="m"></td><td class="why">steps as above; ends with "not evaluated: database configuration is checked when the form is submitted" only on nested ViewSets</td></tr></table>
           </details>
           <details class="cv-res">
             <summary><span class="chev">›</span> <strong class="k ms-1 vk">update</strong> <span class="badge bg-green-lt outcome">allowed</span> <span class="small ms-2">object grant <span class="k">change_customer</span></span></summary>
-            <table class="steps"><tr><td class="n">…</td><td class="m"></td><td class="why">steps as for detail, with <span class="k">sales.change_customer</span></td></tr></table>
+            <table class="steps"><thead class="visually-hidden"><tr><th scope="col">Step</th><th scope="col">Result</th><th scope="col">Check and reason</th></tr></thead><tr><td class="n">…</td><td class="m"></td><td class="why">steps as for detail, with <span class="k">sales.change_customer</span></td></tr></table>
           </details>
           <details class="cv-res" open>
             <summary><span class="chev">›</span> <strong class="k ms-1 vk">delete</strong> <span class="badge bg-red-lt outcome">denied</span> <span class="small ms-2">needs <span class="k">sales.delete_customer</span> on customer 26</span></summary>
-            <table class="steps">
+            <table class="steps"><thead class="visually-hidden"><tr><th scope="col">Step</th><th scope="col">Result</th><th scope="col">Check and reason</th></tr></thead>
               <tr><td class="n">1</td><td class="m"><span class="badge bg-green-lt">passed</span></td><td>route <span class="k">customer-delete</span> → <span class="k">sales.views.customers.CustomerDeleteView</span></td></tr>
               <tr><td class="n">2</td><td class="m"><span class="badge bg-green-lt">passed</span></td><td>login middleware <span class="why">· authenticated</span></td></tr>
               <tr><td class="n">3</td><td class="m"><span class="badge bg-green-lt">passed</span></td><td>customer 26 found</td></tr>
@@ -131,7 +131,7 @@
           </details>
           <details class="cv-res">
             <summary><span class="chev">›</span> <strong class="k ms-1 vk">manage</strong> <span class="badge bg-red-lt outcome">denied</span> <span class="small ms-2">needs group <span class="k">CRUD_VIEWS_MANAGE</span></span></summary>
-            <table class="steps"><tr><td class="n">…</td><td class="m"></td><td class="why">mode <span class="k">yes</span> · active user · not a member of the group</td></tr></table>
+            <table class="steps"><thead class="visually-hidden"><tr><th scope="col">Step</th><th scope="col">Result</th><th scope="col">Check and reason</th></tr></thead><tr><td class="n">…</td><td class="m"></td><td class="why">mode <span class="k">yes</span> · active user · not a member of the group</td></tr></table>
           </details>
         </div>
         <div class="card-body border-top py-2 small text-secondary">Without an object pk, <span class="k">detail</span>, <span class="k">update</span> and <span class="k">delete</span> say "needs an object pk". A view whose URL needs more than that says "use the path field".</div>
@@ -139,15 +139,15 @@
         <div class="card-body border-top">
           <div class="text-uppercase fw-bold sect text-secondary mb-2">Any URL</div>
           <form class="row g-2 align-items-end" method="get">
-            <div class="col-sm-3"><label class="form-label small mb-1">User (username or id)</label><input class="form-control form-control-sm k" name="cv_access_user" value="sam"></div>
-            <div class="col-sm-6"><label class="form-label small mb-1">Path</label><input class="form-control form-control-sm k" name="cv_access_path" value="/customer/41/order/117/update/"></div>
+            <div class="col-sm-3"><label for="access-input-3" class="form-label small mb-1">User (username or id)</label><input id="access-input-3" class="form-control form-control-sm k" name="cv_access_user" value="sam"></div>
+            <div class="col-sm-6"><label for="access-input-4" class="form-label small mb-1">Path</label><input id="access-input-4" class="form-control form-control-sm k" name="cv_access_path" value="/customer/41/order/117/update/"></div>
             <div class="col-auto"><button class="btn btn-sm btn-primary" type="button">Check</button></div>
           </form>
         </div>
 
         <div class="card-body py-2 small border-top"><strong>sam</strong> <span class="text-secondary">(active)</span> · <span class="k">/customer/41/order/117/update/</span> · <span class="k">order-update</span> → <span class="k">sales.views.orders.OrderUpdateView</span></div>
         <div class="px-3 pb-1 small"><span class="text-uppercase fw-bold sect text-secondary">Plan</span> <span class="k ms-2">customer</span> parent: <span class="k">change</span> <span class="text-secondary">· guardian, model fallback · rule from global CRUD_VIEWS_ANCESTOR_WRITE_PERMISSIONS</span></div>
-        <table class="steps">
+        <table class="steps"><thead class="visually-hidden"><tr><th scope="col">Step</th><th scope="col">Result</th><th scope="col">Check and reason</th></tr></thead>
           <tr><td class="n">1</td><td class="m"><span class="badge bg-green-lt">passed</span></td><td>route resolved</td></tr>
           <tr><td class="n">2</td><td class="m"><span class="badge bg-green-lt">passed</span></td><td>login middleware <span class="why">· authenticated</span></td></tr>
           <tr><td class="n">3</td><td class="m"><span class="badge bg-green-lt">passed</span></td><td>ancestor structure and declarations valid</td></tr>

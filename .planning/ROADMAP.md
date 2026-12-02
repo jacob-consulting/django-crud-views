@@ -2729,11 +2729,11 @@ Plans:
 2. A small theme stylesheet loaded before the stock tree CSS gives a link and an ordinary group compact spacing and the group plain text decoration through assigned classes, without repeating the stock DOM selector or using `!important`.
 3. Keyboard navigation reaches the disclosure button with a visible focus indicator and operates disclosure; row alignment holds in stock and themed configurations, with existing narrow-screen and disclosure coverage retained.
 4. The theme and button class references document the updated group default; custom tree templates and resolved navigation data remain outside this change.
-**Plans:** 0/2 plans executed
+**Plans:** 1/2 plans executed
 
 Plans:
 **Wave 1**
-- [ ] 06.58-01-PLAN.md
+- [x] 06.58-01-PLAN.md
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 06.58-02-PLAN.md
@@ -2896,5 +2896,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 16/16 | In Progress | - |
 | 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 8/8 | Complete | 2026-12-01 |
 | 06.57. Explicit navigation root on a flat question detail page (#428) | 2/2 | Complete | 2026-12-02 |
-| 06.58. Make stock experimental navigation tree styles easier for themes to override (#430) | 0/2 | Planned | - |
+| 06.58. Make stock experimental navigation tree styles easier for themes to override (#430) | 1/2 | In Progress | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

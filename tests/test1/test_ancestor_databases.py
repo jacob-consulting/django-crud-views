@@ -387,8 +387,10 @@ def test_nested_reads_on_default_succeed(dbv, worlds, routes):
     with captured() as sql:
         detail = client.get(_url(dbv.book, "detail", **_book_kwargs(dbv.book, dbv.pub, world)))
         listing = client.get(_url(dbv.book, "list", **_book_kwargs(dbv.book, dbv.pub, world, pk=False)))
-    assert detail.status_code == 200 and detail.context["object"].title == "default child"
-    assert listing.status_code == 200 and [b.title for b in listing.context["object_list"]] == ["default child"]
+    assert detail.status_code == 200
+    assert detail.context["object"].title == "default child"
+    assert listing.status_code == 200
+    assert [b.title for b in listing.context["object_list"]] == ["default child"]
     assert _sql(sql.shard) == []
 
 
@@ -430,12 +432,16 @@ def test_explicit_default_wins_over_a_shard_router(dbv, worlds, routes):
 def test_router_selected_shard_ancestor_is_refused_before_it_is_read(dbv, worlds, routes, kind):
     routes.read[Publisher] = "shard"
     client = _superclient()
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED) as caught:
-        client.get(_url(dbv.book, kind, **_book_kwargs(dbv.book, dbv.pub, worlds["default"], pk=kind == "detail")))
-    assert dbv.book.name in str(caught.value) and f"ancestor ViewSet {dbv.pub.name!r}" in str(caught.value)
+    with captured() as sql:
+        url = _url(dbv.book, kind, **_book_kwargs(dbv.book, dbv.pub, worlds["default"], pk=kind == "detail"))
+        with pytest.raises(ImproperlyConfigured, match=REFUSED) as caught:
+            client.get(url)
+    assert dbv.book.name in str(caught.value)
+    assert f"ancestor ViewSet {dbv.pub.name!r}" in str(caught.value)
     assert "'shard'" in str(caught.value)
     assert _sql(sql.shard) == []
-    assert _sql(sql.default, "app_publisher") == [] and _sql(sql.default, "app_book") == []
+    assert _sql(sql.default, "app_publisher") == []
+    assert _sql(sql.default, "app_book") == []
 
 
 def test_filtered_list_collection_is_checked_where_it_is_consumed(dbv, worlds, routes):
@@ -443,11 +449,13 @@ def test_filtered_list_collection_is_checked_where_it_is_consumed(dbv, worlds, r
     client = _superclient()
     kwargs = {f"{dbv.pub.name}_pk": 41}
     response = client.get(_url(dbv.fbook, "list", **kwargs))
-    assert response.status_code == 200 and [b.title for b in response.context["object_list"]] == ["default child"]
+    assert response.status_code == 200
+    assert [b.title for b in response.context["object_list"]] == ["default child"]
     routes.read[Book] = "shard"
     with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
         client.get(_url(dbv.fbook, "list", **kwargs))
-    assert _sql(sql.shard) == [] and _sql(sql.default, "app_book") == []
+    assert _sql(sql.shard) == []
+    assert _sql(sql.default, "app_book") == []
 
 
 def test_explicit_shard_ancestor_queryset_is_refused(dbv, worlds, routes):
@@ -463,8 +471,10 @@ def test_router_selected_shard_child_is_refused(dbv, worlds, routes, kind):
     """The ancestor resolves on default; the child's routed read is refused before any Book SQL."""
     routes.read[Book] = "shard"
     client = _superclient()
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED) as caught:
-        client.get(_url(dbv.book, kind, **_book_kwargs(dbv.book, dbv.pub, worlds["default"], pk=kind != "list")))
+    with captured() as sql:
+        url = _url(dbv.book, kind, **_book_kwargs(dbv.book, dbv.pub, worlds["default"], pk=kind != "list"))
+        with pytest.raises(ImproperlyConfigured, match=REFUSED) as caught:
+            client.get(url)
     assert "Book queryset" in str(caught.value)
     assert _sql(sql.shard) == []
     assert _sql(sql.default, "app_book") == []
@@ -480,8 +490,10 @@ def test_explicit_child_selections(dbv, worlds, routes, style, kind):
     client = _superclient()
     shard, default = dbv.sel[style, "shard"], dbv.sel[style, "default"]
     key = kind.lower()
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
-        client.get(_url(shard.vs, key, **_book_kwargs(shard.vs, dbv.pub, worlds["default"], pk=kind == "Detail")))
+    with captured() as sql:
+        url = _url(shard.vs, key, **_book_kwargs(shard.vs, dbv.pub, worlds["default"], pk=kind == "Detail"))
+        with pytest.raises(ImproperlyConfigured, match=REFUSED):
+            client.get(url)
     assert _sql(sql.shard) == []
     with captured() as sql:
         response = client.get(
@@ -526,7 +538,8 @@ def test_prior_actor_denial_hides_a_later_invalid_route(dbv, worlds, routes, act
             client.force_login(user, backend=allow_inactive)
         response = client.get(_url(dbv.book, "detail", **_book_kwargs(dbv.book, dbv.pub, worlds["default"])))
     assert response.status_code == (302 if actor == "anonymous" else 403)
-    assert ("read", Publisher) not in routes.calls and ("read", Book) not in routes.calls
+    assert ("read", Publisher) not in routes.calls
+    assert ("read", Book) not in routes.calls
     assert _sql(sql.shard) == []
 
 
@@ -551,7 +564,8 @@ def test_top_level_routed_reads_are_unchanged(dbv, worlds, routes):
     client = _superclient()
     detail = client.get(_url(dbv.pub, "detail", pk=41))
     listing = client.get(_url(dbv.pub, "list"))
-    assert detail.status_code == 200 and detail.context["object"].name == "shard publisher"
+    assert detail.status_code == 200
+    assert detail.context["object"].name == "shard publisher"
     assert [p.name for p in listing.context["object_list"]] == ["shard publisher"]
 
 
@@ -578,9 +592,12 @@ def test_nested_delete_preview_refuses_a_shard_delete_alias_before_collection(db
     for hook in ("cv_check_delete_protection", "cv_get_delete_preview", "cv_filter_related_objects"):
         setattr(dbv.BookDelete, hook, collector)
     client = _superclient()
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED) as caught:
-        client.get(_url(dbv.book, "delete", **_book_kwargs(dbv.book, dbv.pub, worlds["default"])))
-    assert "delete" in str(caught.value) and "'shard'" in str(caught.value)
+    with captured() as sql:
+        url = _url(dbv.book, "delete", **_book_kwargs(dbv.book, dbv.pub, worlds["default"]))
+        with pytest.raises(ImproperlyConfigured, match=REFUSED) as caught:
+            client.get(url)
+    assert "delete" in str(caught.value)
+    assert "'shard'" in str(caught.value)
     assert _sql(sql.shard) == []
     assert _sql(sql.default, "app_booknote") == []
     assert ("write", Book) in routes.calls  # the existing instance-aware selector was consulted, not replaced
@@ -592,8 +609,10 @@ def test_nested_delete_preview_custom_alias(dbv, worlds, routes):
     routes.write[Book] = _hinted("shard")
     client = _superclient()
     shard, default = dbv.adel["shard"], dbv.adel["default"]
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
-        client.get(_url(shard.vs, "delete", **_book_kwargs(shard.vs, dbv.pub, worlds["default"])))
+    with captured() as sql:
+        url = _url(shard.vs, "delete", **_book_kwargs(shard.vs, dbv.pub, worlds["default"]))
+        with pytest.raises(ImproperlyConfigured, match=REFUSED):
+            client.get(url)
     assert _sql(sql.shard) == []
     with captured() as sql:
         response = client.get(_url(default.vs, "delete", **_book_kwargs(default.vs, dbv.pub, worlds["default"])))
@@ -612,7 +631,8 @@ def test_pinned_delete_alias_is_refused_when_consumed(dbv, worlds, routes, colle
     view._cv_delete_db_alias = "shard"
     with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
         view._cv_inspect_deletion()
-    assert _sql(sql.shard) == [] and _sql(sql.default) == []
+    assert _sql(sql.shard) == []
+    assert _sql(sql.default) == []
 
 
 def test_delete_preview_after_an_ancestor_denial_selects_no_alias(dbv, worlds, routes, collector, monkeypatch):
@@ -726,7 +746,8 @@ def test_nested_form_writes_on_default_succeed_and_commit_once(dbv, worlds, rout
     assert committed == [view_class]
     assert [using for name, _, using in effects if name == "on_commit"] == ["default"]
     assert {using for name, _, using in effects if name != "on_commit"} <= {"default"}
-    assert _sql(sql.shard) == [] and _shard_state() == shard_before
+    assert _sql(sql.shard) == []
+    assert _shard_state() == shard_before
     books, _genres = _default_state()
     expected = {
         "create": lambda: Book.objects.using("default").get(title="new").publisher_id == 41,
@@ -799,7 +820,8 @@ def test_custom_transaction_alias_is_validated_not_replaced(dbv, worlds, routes,
         pytest.raises(ImproperlyConfigured, match="write transaction alias selected database 'shard'"),
     ):
         client.post(_url(shard.vs, key, **kwargs), {"title": "via shard"})
-    assert effects == [] and _write_sql(sql) == []
+    assert effects == []
+    assert _write_sql(sql) == []
     response = client.post(_url(default.vs, key, **kwargs), {"title": "via default"})
     assert response.status_code == 302
     assert Book.objects.using("default").filter(title="via default").exists()
@@ -903,7 +925,8 @@ def test_write_inventory_covers_every_shipped_nested_write_family(dbv):
         wrapper, alias_source, first_hook = WRITE_INVENTORY[kind]
         for method in ("post", "cv_form_valid_process" if "cv_form_valid_process" in wrapper else "cv_action_process"):
             assert callable(getattr(view_class, method))
-        assert callable(getattr(view_class, alias_source)) and callable(getattr(view_class, first_hook))
+        assert callable(getattr(view_class, alias_source))
+        assert callable(getattr(view_class, first_hook))
 
 
 def _action_view(dbv, kind):
@@ -947,7 +970,8 @@ def _refused_action(dbv, kind, monkeypatch, effects, match=REFUSED):
     _poison_models(monkeypatch)
     with captured() as sql, pytest.raises(ImproperlyConfigured, match=match) as caught:
         _action_post(dbv, client, kind)
-    assert effects == [] and _write_sql(sql) == []
+    assert effects == []
+    assert _write_sql(sql) == []
     assert _action_state() == before
     return caught.value
 
@@ -977,7 +1001,8 @@ def test_nested_action_family_writes_on_default_and_commit_once(
     assert committed == [kind]
     assert [using for name, _, using in effects if name == "on_commit"] == ["default"]
     assert {using for name, _, using in effects if name != "on_commit"} == {"default"}
-    assert _sql(sql.shard) == [] and _action_state()[1] == shard_before
+    assert _sql(sql.shard) == []
+    assert _action_state()[1] == shard_before
     if kind == "workflow":
         assert selected == [kind]  # the workflow alias is still selected once and pinned
         assert FolderTask.objects.get(pk=81).state == "active"
@@ -1058,7 +1083,8 @@ def test_action_family_after_an_ancestor_denial_selects_no_write_route(dbv, worl
     for kind in ACTION_WRITES:
         _poison(monkeypatch, _action_view(dbv, kind), *ACTION_WRITES[kind][5])
         assert _action_post(dbv, client, kind).status_code == 403  # nested writes need the parent's change
-    assert ("write", Book) not in routes.calls and ("write", FolderTask) not in routes.calls
+    assert ("write", Book) not in routes.calls
+    assert ("write", FolderTask) not in routes.calls
     assert effects == []
 
 

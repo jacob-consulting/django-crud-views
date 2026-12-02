@@ -312,7 +312,8 @@ def test_published_mutation_restriction_keeps_the_url_parent(canonical, books):
 def test_protected_ancestry_actor_responses(canonical, books):
     urls = canonical.urls
     response = _client(None).get(urls.list(books.penguin))
-    assert response.status_code == 302 and "login" in response["Location"]
+    assert response.status_code == 302
+    assert "login" in response["Location"]
     inactive = _user("inactive", (Publisher, "view"), (Book, "view"))
     inactive.is_active = False
     inactive.save()
@@ -346,16 +347,17 @@ def test_documented_configuration_errors(canonical, books):
     policy.actions["publish"] = AncestorPermissions(nearest="change", higher="view")
     assert ancestor_errors() == [("viewset.E267", "book")]
     editor = _client(_user("err_editor", (Publisher, "view"), (Book, "view")))
+    url = canonical.urls.list(books.penguin)
     with pytest.raises(ImproperlyConfigured, match="names no registered endpoint"):
-        editor.get(canonical.urls.list(books.penguin))
+        editor.get(url)
     del policy.actions["publish"]
     # the nested custom endpoint without its entry: E268 and a runtime guard
     approve = policy.actions.pop("approve")
     assert ancestor_errors() == [("viewset.E268", "book")]
+    approver = _client(_user("err_approver", (Publisher, "change"), (Book, "change")))
+    url = canonical.urls.approve(books.penguin, books.book)
     with pytest.raises(ImproperlyConfigured, match=r"declare ancestor_policy.actions\['approve'\]"):
-        _client(_user("err_approver", (Publisher, "change"), (Book, "change"))).post(
-            canonical.urls.approve(books.penguin, books.book)
-        )
+        approver.post(url)
     policy.actions["approve"] = approve
     assert ancestor_errors() == []
     # request fields on a top-level ViewSet, and a Guardian provider on a core ViewSet, fail at construction
@@ -365,7 +367,8 @@ def test_documented_configuration_errors(canonical, books):
         ViewSet(model=Publisher, name="core_guardian", ancestor_policy=AncestorPolicy(provider="guardian"))
     with pytest.raises(ValidationError):
         AncestorPermissions(nearest="change")
-    assert "toplevel_actions" not in _REGISTRY and "core_guardian" not in _REGISTRY
+    assert "toplevel_actions" not in _REGISTRY
+    assert "core_guardian" not in _REGISTRY
 
 
 # ── Task 1: the settings example ────────────────────────────────────────────
@@ -406,7 +409,8 @@ def test_published_settings_example_is_applied_exactly():
     result = _fresh_settings(
         'CRUD_VIEWS_ANCESTOR_WRITE_PERMISSIONS={"nearest": "change"},', "import crud_views.lib.settings\n"
     )
-    assert result.returncode != 0 and "ValidationError" in result.stderr
+    assert result.returncode != 0
+    assert "ValidationError" in result.stderr
 
 
 def test_settings_table_names_the_package_defaults():
@@ -525,14 +529,16 @@ def test_published_router_refuses_the_instance_selected_nested_write(sharded, mo
     # permitted default selection: the publisher is not sharded
     response = editor.post(url(rows["plain"]), {"title": "plain edited"})
     assert response.status_code == 302
-    assert (72, "plain edited") in _titles("default") and "cv_form_valid" in hooks
+    assert (72, "plain edited") in _titles("default")
+    assert "cv_form_valid" in hooks
 
     # the same router now selects shard for this instance: refused before any hook or write
     hooks.clear()
     sharded.SHARDED_PUBLISHERS.add(41)
     before = (_titles("default"), _titles("shard"))
+    target = url(rows["default"])
     with pytest.raises(ImproperlyConfigured, match=REFUSED):
-        editor.post(url(rows["default"]), {"title": "never written"})
+        editor.post(target, {"title": "never written"})
     assert hooks == []
     assert (_titles("default"), _titles("shard")) == before
 
@@ -552,7 +558,8 @@ def test_published_router_leaves_top_level_routing_unchanged(sharded, rf):
     superuser = User.objects.create_superuser(username="top_super", password="pw")
     response = _client(superuser).post(_url(sharded.top_vs, "update", pk=71), {"title": "top edited"})
     assert response.status_code == 302
-    assert (71, "top edited") in _titles("shard") and (71, "default title") in _titles("default")
+    assert (71, "top edited") in _titles("shard")
+    assert (71, "default title") in _titles("default")
     assert rows["default"].book.title == "default title"
 
 
@@ -738,10 +745,13 @@ def test_tutorials_link_the_executed_nested_example():
         text = tutorial.read_text()
         assert f"../reference/nested.md#{anchor}" in text, tutorial.name
         flat = " ".join(text.split())
-        assert "Book reads" in flat and "Publisher `view`" in flat and "Publisher `change`" in flat, tutorial.name
+        assert "Book reads" in flat, tutorial.name
+        assert "Publisher `view`" in flat, tutorial.name
+        assert "Publisher `change`" in flat, tutorial.name
     # the canonical example demonstrates exactly those grants (executed above with local-denial controls)
     canonical = _fence(*CANONICAL)
-    assert "# Read: Publisher view" in canonical and "# Write: Publisher change" in canonical
+    assert "# Read: Publisher view" in canonical
+    assert "# Write: Publisher change" in canonical
 
 
 # ── Plan 12: the release surfaces (migration fence, paired Breaking entry) ──
@@ -816,8 +826,10 @@ def test_migrated_action_without_its_entry_fails_check_and_request(migrated, boo
     entry = policy.actions.pop("approve")
     try:
         assert errors() == [("viewset.E268", "book")]
+        client = _client(approver)
+        url = migrated.approve(books.penguin, books.book)
         with pytest.raises(ImproperlyConfigured, match=r"declare ancestor_policy.actions\['approve'\]"):
-            _client(approver).post(migrated.approve(books.penguin, books.book))
+            client.post(url)
     finally:
         policy.actions["approve"] = entry
     assert errors() == []
@@ -911,7 +923,9 @@ def test_both_release_surfaces_explain_the_nested_selector_refusal():
         ):
             assert _surface(term) in surface, term
         # the refusal is explained, never worked around
-        assert "do not" in surface and "forc" in surface and "hint" in surface
+        assert "do not" in surface
+        assert "forc" in surface
+        assert "hint" in surface
     # the behavior is proven once, by the executed router example of the linked lifecycle section
     assert "class BookShardRouter" in _fence(*DATABASE_REFUSAL)
 

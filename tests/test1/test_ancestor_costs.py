@@ -327,7 +327,8 @@ def test_top_level_requests_do_no_ancestor_work(top_level, probe, monkeypatch):
             assert measured["status"] == 200, (label, key, measured)
             # the guard returns at once (entered by CrudView.dispatch and, for permission-required views, again by
             # their dispatch, since no state is stored): no queries, no walk, no gate, only the view's own queryset
-            assert measured["guard_calls"] >= 1 and measured["guard"] == 0, (label, key, measured)
+            assert measured["guard_calls"] >= 1, (label, key, measured)
+            assert measured["guard"] == 0, (label, key, measured)
             assert measured["gates"] == []
             assert {name for _, name in measured["querysets"]} <= {vs.name}
             results[f"{label}/{key}"] = measured

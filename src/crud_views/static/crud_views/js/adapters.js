@@ -5,7 +5,7 @@ globalThis.cv = globalThis.cv || {};
 (function (cv) {
     const SIZE_CLASSES = Object.freeze({sm: "modal-sm", lg: "modal-lg", xl: "modal-xl"});
     function resolve(ns) { return (typeof ns === "function" ? ns() : ns) || null; }
-    function component(ns, name) { const n = resolve(ns); return n && n[name] ? n[name] : null; }
+    function component(ns, name) { const n = resolve(ns); return n?.[name] ? n[name] : null; }
     function missing(name) {
         return new Error(`cv.adapters: UI library JavaScript not loaded (no ${name} on the namespace); load the library's bundle or assign cv.adapters.`);
     }
@@ -34,7 +34,7 @@ globalThis.cv = globalThis.cv || {};
         state = {hideEvent: null, pendingShow: null, subscribers: new Set()};
         modalLifecycles.set(modalEl, state);
         // The library's event names carry its data prefix (bs, coreui); read once per shell.
-        const prefix = document.getElementById("cv-config")?.getAttribute("data-data-prefix") ?? "bs";
+        const prefix = document.getElementById("cv-config")?.dataset.dataPrefix ?? "bs";
         function showPending() {
             const pending = state.pendingShow;
             state.pendingShow = null;
@@ -99,12 +99,12 @@ globalThis.cv = globalThis.cv || {};
                     const config = document.getElementById("cv-config");
                     let placements;
                     try {
-                        placements = JSON.parse(config?.getAttribute("data-tooltip-placements") ?? "{}");
+                        placements = JSON.parse(config?.dataset.tooltipPlacements ?? "{}");
                     } catch {
                         placements = {};
                     }
                     if (!placements || typeof placements !== "object" || Array.isArray(placements)) placements = {};
-                    const prefix = config?.getAttribute("data-data-prefix") ?? "bs";
+                    const prefix = config?.dataset.dataPrefix ?? "bs";
                     const instance = Object.hasOwn(placements, options.location) &&
                         !el.hasAttribute(`data-${prefix}-placement`)
                         ? Tooltip.getOrCreateInstance(el, {placement: placements[options.location]})
@@ -143,7 +143,7 @@ globalThis.cv = globalThis.cv || {};
         };
     };
     cv.adapters = Object.assign(cv.bootstrapAdapters(() => {
-        const name = document.getElementById("cv-config")?.getAttribute("data-js-namespace") ?? "bootstrap";
+        const name = document.getElementById("cv-config")?.dataset.jsNamespace ?? "bootstrap";
         return globalThis[name];
     }), cv.adapters || {});
 })(globalThis.cv);

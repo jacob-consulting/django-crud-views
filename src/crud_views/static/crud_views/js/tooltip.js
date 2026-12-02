@@ -25,7 +25,7 @@
             return;
         }
         root.querySelectorAll("[data-cv-tooltip]").forEach((el) => {
-            tooltip.init(el, {location: el.getAttribute("data-cv-tooltip") || ""});
+            tooltip.init(el, {location: el.dataset.cvTooltip || ""});
         });
     }
 

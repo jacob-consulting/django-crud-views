@@ -1,0 +1,352 @@
+{
+  "captured_at": "2026-12-02T18:49:45.202496+00:00",
+  "findings": [
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+      "canonical_key": "AaFYmM_IRlAgGeVmrvyK",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/js/viewset.test.js#requestSubmits the target form and prevents the default"
+      ],
+      "implementation_revision": "f6b91d31906e098a6a66f3ab8bb3c182755973da",
+      "key": "AaFYmM_IRlAgGeVmrvyK",
+      "owner_task": "06.59-03-01",
+      "rationale": "Delegated submit-form reads dataset.cvTarget with ?? null before getElementById. The explicit null preserves the original missing-attribute DOM conversion (including an ID named null), while empty and ordinary targets are unchanged. Keep preventDefault before target lookup and requestSubmit/native fallback.",
+      "remote_status": "pending",
+      "rule": "javascript:S7761",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views/static/crud_views/js/viewset.js",
+        "range": {
+          "endLine": 21,
+          "endOffset": 74,
+          "startLine": 21,
+          "startOffset": 41
+        },
+        "sha256": "5da6f8ce18c9109585ffea74c3b79733597aa47fd97fa6a614481c18b17fd9a1"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+      "canonical_key": "AaFYmM_IRlAgGeVmrvyL",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/js/viewset.test.js#submits the enclosing form when the select changes"
+      ],
+      "implementation_revision": "f6b91d31906e098a6a66f3ab8bb3c182755973da",
+      "key": "AaFYmM_IRlAgGeVmrvyL",
+      "owner_task": "06.59-03-01",
+      "rationale": "Delegated change uses el?.form in the existing truthy guard, retaining native submit and ignoring missing matching controls or absent owning forms. It does not optional-call submit, so a present malformed form method still throws as before.",
+      "remote_status": "pending",
+      "rule": "javascript:S6582",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views/static/crud_views/js/viewset.js",
+        "range": {
+          "endLine": 34,
+          "endOffset": 21,
+          "startLine": 34,
+          "startOffset": 8
+        },
+        "sha256": "5da6f8ce18c9109585ffea74c3b79733597aa47fd97fa6a614481c18b17fd9a1"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+      "canonical_key": "AaFYmM_IRlAgGeVmrvyM",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/js/viewset.test.js#navigates to the decoded attribute value of an encoded, non-ASCII cancel url"
+      ],
+      "implementation_revision": "f6b91d31906e098a6a66f3ab8bb3c182755973da",
+      "key": "AaFYmM_IRlAgGeVmrvyM",
+      "owner_task": "06.59-03-01",
+      "rationale": "The closest selector requires data-cv-cancel-url to exist; dataset.cvCancelUrl therefore preserves empty, encoded and non-ASCII attribute text. Keep preventDefault, descendant matching, event propagation and location.href assignment at the same point.",
+      "remote_status": "pending",
+      "rule": "javascript:S7761",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views/static/crud_views/js/viewset.js",
+        "range": {
+          "endLine": 43,
+          "endOffset": 68,
+          "startLine": 43,
+          "startOffset": 31
+        },
+        "sha256": "5da6f8ce18c9109585ffea74c3b79733597aa47fd97fa6a614481c18b17fd9a1"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+      "canonical_key": "AaFYmNAVRlAgGeVmrvyN",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/js/adapters.test.js#tab %s propagates provider and component errors by identity"
+      ],
+      "implementation_revision": "f6b91d31906e098a6a66f3ab8bb3c182755973da",
+      "key": "AaFYmNAVRlAgGeVmrvyN",
+      "owner_task": "06.59-03-01",
+      "rationale": "component resolves the namespace exactly once, then uses n?.[name] in the existing truthy conditional. Retain null for falsy components and the second property read for truthy accessors; provider/component exceptions and delayed namespace availability remain observable.",
+      "remote_status": "pending",
+      "rule": "javascript:S6582",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views/static/crud_views/js/adapters.js",
+        "range": {
+          "endLine": 8,
+          "endOffset": 77,
+          "startLine": 8,
+          "startOffset": 65
+        },
+        "sha256": "cb950bc3fe6f7d818dcfdd2182e538e1f3a9f9193f62686c7e334f857cd4702c"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+      "canonical_key": "AaFZwNfChOUZlWpRpo-P",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/js/tooltip.test.js#initializes through cv.adapters.tooltip with the marker value as location"
+      ],
+      "implementation_revision": "f6b91d31906e098a6a66f3ab8bb3c182755973da",
+      "key": "AaFZwNfChOUZlWpRpo-P",
+      "owner_task": "06.59-03-01",
+      "rationale": "initTooltips uses dataset.cvTooltip for the fixed marker and preserves || empty-string normalization. Only marked descendants are scanned; empty markers retain their location, app-owned triggers remain excluded and current adapters resolve on each event.",
+      "remote_status": "pending",
+      "rule": "javascript:S7761",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views/static/crud_views/js/tooltip.js",
+        "range": {
+          "endLine": 28,
+          "endOffset": 74,
+          "startLine": 28,
+          "startOffset": 40
+        },
+        "sha256": "aca0ae0d43eca7358cc8cb2f47b0cd59c4f9747f6235ab1dbde73abeb89b4b7d"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+      "canonical_key": "AaGgz70bi2Rr1YBi69iR",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        "tests/js/adapters.test.js#queues a replacement open during hide and does not deliver the old hidden event to it"
+      ],
+      "implementation_revision": "f6b91d31906e098a6a66f3ab8bb3c182755973da",
+      "key": "AaGgz70bi2Rr1YBi69iR",
+      "owner_task": "06.59-03-01",
+      "rationale": "modalLifecycle hidden listener intentionally snapshots state.subscribers before calling arbitrary subscription callbacks. A callback can unsubscribe itself/another entry or subscribe a replacement session while dispatch is in progress; the snapshot plus has(entry) excludes removals and prevents newly added sessions consuming the old hidden event. Direct Set iteration is live and can deliver to additions or revisit delete/reinsert operations. Keep the bounded copy and pending-show reconciliation after callbacks. Proposed remote treatment: accept this individual snapshot-semantics exception with source and lifecycle tests; authorized disposition remains pending.",
+      "remote_status": "pending",
+      "rule": "javascript:S7747",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views/static/crud_views/js/adapters.js",
+        "range": {
+          "endLine": 58,
+          "endOffset": 54,
+          "startLine": 58,
+          "startOffset": 32
+        },
+        "sha256": "cb950bc3fe6f7d818dcfdd2182e538e1f3a9f9193f62686c7e334f857cd4702c"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+      "canonical_key": "AaICEJj6pW6TBiJYQc51",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/js/adapters.test.js#uses library defaults for placements JSON"
+      ],
+      "implementation_revision": "f6b91d31906e098a6a66f3ab8bb3c182755973da",
+      "key": "AaICEJj6pW6TBiJYQc51",
+      "owner_task": "06.59-03-01",
+      "rationale": "Tooltip initialization reads fixed config.dataset.tooltipPlacements with the same nullish JSON object fallback, catch, object/array validation and inherited-key rejection. Explicit dynamic data-prefix placement attributes still override even with an empty value.",
+      "remote_status": "pending",
+      "rule": "javascript:S7761",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views/static/crud_views/js/adapters.js",
+        "range": {
+          "endLine": 102,
+          "endOffset": 95,
+          "startLine": 102,
+          "startOffset": 48
+        },
+        "sha256": "cb950bc3fe6f7d818dcfdd2182e538e1f3a9f9193f62686c7e334f857cd4702c"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+      "canonical_key": "AaICEJj6pW6TBiJYQc52",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/js/adapters.test.js#provider keeps ownership and prefix-specific placement precedence"
+      ],
+      "implementation_revision": "f6b91d31906e098a6a66f3ab8bb3c182755973da",
+      "key": "AaICEJj6pW6TBiJYQc52",
+      "owner_task": "06.59-03-01",
+      "rationale": "Tooltip initialization reads fixed config.dataset.dataPrefix while retaining ?? bs, per-call lookup and hasAttribute on the dynamic placement name. Namespace and data prefix remain independent.",
+      "remote_status": "pending",
+      "rule": "javascript:S7761",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views/static/crud_views/js/adapters.js",
+        "range": {
+          "endLine": 107,
+          "endOffset": 75,
+          "startLine": 107,
+          "startOffset": 35
+        },
+        "sha256": "cb950bc3fe6f7d818dcfdd2182e538e1f3a9f9193f62686c7e334f857cd4702c"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+      "canonical_key": "AaICEJj6pW6TBiJYQc53",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/js/adapters.test.js#reads a late config and changing namespace for every component"
+      ],
+      "implementation_revision": "f6b91d31906e098a6a66f3ab8bb3c182755973da",
+      "key": "AaICEJj6pW6TBiJYQc53",
+      "owner_task": "06.59-03-01",
+      "rationale": "Default adapter provider reads fixed dataset.jsNamespace with ?? bootstrap at each component call. Missing config and missing attribute fall back, empty or unavailable selected namespaces do not; provider lookup remains lazy.",
+      "remote_status": "pending",
+      "rule": "javascript:S7761",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views/static/crud_views/js/adapters.js",
+        "range": {
+          "endLine": 146,
+          "endOffset": 92,
+          "startLine": 146,
+          "startOffset": 21
+        },
+        "sha256": "cb950bc3fe6f7d818dcfdd2182e538e1f3a9f9193f62686c7e334f857cd4702c"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve owning/nested roots, configured-prefix absence/empty values, lazy provider calls and errors, snapshot subscriptions, attached unload-before-replace, focus/reset ordering, exact exception classes, constructor identity and native in-place mutation. No browser floor or public API change.",
+      "canonical_key": "AaIEs_uCm16mPyIaiBgd",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/js/adapters.test.js#reads the prefix once per modal element"
+      ],
+      "implementation_revision": "f6b91d31906e098a6a66f3ab8bb3c182755973da",
+      "key": "AaIEs_uCm16mPyIaiBgd",
+      "owner_task": "06.59-03-01",
+      "rationale": "modalLifecycle reads fixed config.dataset.dataPrefix with ?? bs. Missing config/attribute retains the fallback and an empty registered prefix remains empty. Prefix stays captured once per shell, independent of lazy namespace lookup.",
+      "remote_status": "pending",
+      "rule": "javascript:S7761",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views/static/crud_views/js/adapters.js",
+        "range": {
+          "endLine": 37,
+          "endOffset": 93,
+          "startLine": 37,
+          "startOffset": 23
+        },
+        "sha256": "cb950bc3fe6f7d818dcfdd2182e538e1f3a9f9193f62686c7e334f857cd4702c"
+      }
+    }
+  ],
+  "owner_task": "06.59-03-01",
+  "project": "jacob-consulting_django-crud-views",
+  "revision_note": "implementation_revision is HEAD during verification; source/input hashes bind the tested working-tree bytes subsequently committed atomically. Local labels do not establish remote closure.",
+  "verification": [
+    {
+      "argv": [
+        "npm",
+        "test",
+        "--",
+        "tests/js/adapters.test.js",
+        "tests/js/tooltip.test.js",
+        "tests/js/viewset.test.js",
+        "tests/js/runtime-contract.test.js"
+      ],
+      "count": 188,
+      "cwd": ".",
+      "environment": {},
+      "exit_code": 0,
+      "finished_at": "2026-12-02T18:49:45.202454+00:00",
+      "implementation_revision": "f6b91d31906e098a6a66f3ab8bb3c182755973da",
+      "input_hashes": {
+        "docs/reference/javascript.md": "ae552579d516c2ea103d4def81c030a11d687eb5169036630ab8c9bedb3a2028",
+        "docs/reference/theme.md": "7477b33a9190939f6f97504ddf9d6ad4ecf94e19031ea0a6fa6ff3b3119e401d",
+        "package-lock.json": "aba033d067d60e33ab912e946471ef3c72f76f020dcfb4cbd6ab224b0cd0da39",
+        "package.json": "07daa4860e87e73ac3ad459848eaadc218281036f8d4a7e958aab6c49999b440",
+        "src/crud_views/static/crud_views/css/formset.css": "e216fdbfe50dc9424184290922d8e03fd532e6d8dc472ef100bfe879258c4e27",
+        "src/crud_views/static/crud_views/css/manage.css": "8b617bf32db046ad6f6daa379dd7c79a4b5b0efe2f05b2521c6b691f6d19670c",
+        "src/crud_views/static/crud_views/js/adapters.js": "cb950bc3fe6f7d818dcfdd2182e538e1f3a9f9193f62686c7e334f857cd4702c",
+        "src/crud_views/static/crud_views/js/bulk.js": "36a939572058f06f727cd6a71852371928f072bb8628b84da69f390443229bee",
+        "src/crud_views/static/crud_views/js/formset.js": "b8a48c082e12728cae16caa62b52f568ee281ac647eb8bbd9920a92b1570d025",
+        "src/crud_views/static/crud_views/js/list.filter.js": "86600d74a66dcd586a6eb749369b858a19e365b21f9ff17646b79457805810a3",
+        "src/crud_views/static/crud_views/js/manage.js": "c790b4176e86fed8ab8ce1ca12b497208990133cf804afe65b93d737335a9fe9",
+        "src/crud_views/static/crud_views/js/modal.js": "c8acbd5973f7e73f48537758394920c4923a67c6ccc10b6490742ca0e63c651e",
+        "src/crud_views/static/crud_views/js/toggle.js": "adbf2ca6c22708171a8ee76169930be17b73f395d489e8dd54d4580d67904e9a",
+        "src/crud_views/static/crud_views/js/tooltip.js": "aca0ae0d43eca7358cc8cb2f47b0cd59c4f9747f6235ab1dbde73abeb89b4b7d",
+        "src/crud_views/static/crud_views/js/viewset.js": "5da6f8ce18c9109585ffea74c3b79733597aa47fd97fa6a614481c18b17fd9a1",
+        "src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css": "4a675a48aea2e91c66623e30c4f392db88290908b6f6fbad4ba6a3470910b235",
+        "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js": "64e7fa559c188f377bbf130662cb348ecd96f007fa4fe195db6a88eeb164d199",
+        "src/crud_views_object_detail/static/crud_views_object_detail/js/tabs.js": "0566681a04048d8a32b3951dade373f7940d793c010c070fa51930231ee17602",
+        "tests/js-integration/formset.test.js": "f4b134b0a4cee66b3bc52a28a9cfa6c242e56a77648408f0912d568bc896e543",
+        "tests/js-integration/js-config.test.js": "21e78f918d37552b8b644c54a0f1f4d4599b594df8ea8ac568958764f626a860",
+        "tests/js-integration/python.js": "aa4ad6c18aa7c67dbdc73a9f7cc3f5a070e8e393254ce2603363e10ccbcdde7e",
+        "tests/js/adapters.test.js": "500b90ebb4220d63317fa6e493aac64fc8385d1b65c2b539e5cdef5494a027c9",
+        "tests/js/bulk.test.js": "329196214bf29c6a061df739e269350458a40cbc74ff3a75cc7ba57403ae6f77",
+        "tests/js/css-tokens.test.js": "768a374257be147eda3061fed914453b5ca3e90131e357d0b60c5b15c8ded962",
+        "tests/js/experimental-navigation.test.js": "df3b7bf9824738f095d97037c055c2c0602ecee2fbbaa2f4b1b25bbdd5a9a541",
+        "tests/js/formset.test.js": "3d37b1bb77f02cbb587e7c371ec21c141358dfb65ccc9666e14180fcedfa0981",
+        "tests/js/harness.test.js": "09635449b8673a5f6c7f26ec50752eaa369c09843d329364c509f59d5b5ea54b",
+        "tests/js/helpers/dom.js": "0f50ef8fbfde27f4a48c7bed488fbf927ecc31401b36e18414c6df2dc8a4bdc5",
+        "tests/js/helpers/errors.js": "39ed15fa5e3b76bae27da876ce9c981e50e4ba96d6a7b32cdbffdfd8df754ccf",
+        "tests/js/helpers/load.js": "48f2ec9affcfe18bc2b7103c1ef41e737d1baa4ae3df8ced68a9c9ed06322291",
+        "tests/js/helpers/setup.js": "d35b5e0268afae0a932ba9ea4d625844c965551f596b28ada5e59254f02e1d69",
+        "tests/js/list.filter.test.js": "dcb91c34d24e4213cf6cf3dc2422d36c4897f6190173b9d78c1416399a189fdf",
+        "tests/js/manage.test.js": "d634845dc78cbd0bb1717267dd1ff34b59d5a9e5625d09c71a63f93e08a8483e",
+        "tests/js/modal.test.js": "a0013f564e4b09b14bc087e75ab93adc20a5377952fb9e02894c4df4aaa324bb",
+        "tests/js/object-detail-tabs.test.js": "afab12c6833d59c4575a551c7c96c3337fa006278330c30642f8b664d2d5641b",
+        "tests/js/runtime-contract.test.js": "3f28ebaafae2bd8e4044c0138610695dcde241174740287d92064a087c905109",
+        "tests/js/toggle.test.js": "c554bcd6f3c745412f9ff7b833777cb84204e9ba0cbdacc31ff4f34b7929ac25",
+        "tests/js/tooltip.test.js": "dd17877b5a5a322c75f27b9805d45ae27e0cd014159102a8dcc681fb4dee3533",
+        "tests/js/viewset.test.js": "bd7d199889f88b6ebcabcbf91fc9e3781f4f80ab9561e1c0fdf9bd0394921d69",
+        "tests/test1/golden/alerts/dismissible.html": "33d99c72fcc8484a49d6fc082d67d4d2eea8be1877d2ba8607532cabc55b90e9",
+        "vitest.config.js": "b8a37f064ee7c4302b3e56a2cdefad1a3d8bbd78de5bc711d20c7aab0df76339",
+        "vitest.integration.config.js": "b2c1ffab7fcf4420f51bb7750eeab0f858afe588ceb11c98aec6edfc42d33516"
+      },
+      "log": {
+        "output": "\n> django-crud-views-js-tests@1.0.0 test\n> vitest run tests/js/adapters.test.js tests/js/tooltip.test.js tests/js/viewset.test.js tests/js/runtime-contract.test.js\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.js:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.0 /home/alex/projects/alex/django-crud-views\n\n\n Test Files  4 passed (4)\n      Tests  188 passed (188)\n   Start at  18:49:35\n   Duration  9.86s (tests 80%, environment 17%, setup 2%)\n\n",
+        "sha256": "e8e19a99220ad8b1bdb7a538e604cf0e5a58a0c1c5a79b2b8c0660149ad3c579"
+      },
+      "started_at": "2026-12-02T18:49:34.641278+00:00",
+      "versions": {
+        "jsdom": "31.0.0",
+        "node": "v24.21.0",
+        "npm": "11.19.0",
+        "vitest": "5.1.0"
+      }
+    }
+  ]
+}

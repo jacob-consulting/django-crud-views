@@ -18,7 +18,7 @@ document.addEventListener("click", function (e) {
     const el = e.target.closest("[data-cv-action='submit-form']");
     if (!el) return;
     e.preventDefault();
-    const form = document.getElementById(el.getAttribute("data-cv-target"));
+    const form = document.getElementById(el.dataset.cvTarget ?? null);
     if (!form) return;
     if (typeof form.requestSubmit === "function") {
         form.requestSubmit();
@@ -31,7 +31,7 @@ document.addEventListener("click", function (e) {
 document.addEventListener("change", function (e) {
     if (!(e.target instanceof Element)) return;
     const el = e.target.closest("[data-cv-action='submit-on-change']");
-    if (el && el.form) el.form.submit();
+    if (el?.form) el.form.submit();
 });
 
 // cancel button navigation via data-cv-cancel-url
@@ -40,7 +40,7 @@ document.addEventListener("click", function (e) {
     const el = e.target.closest("[data-cv-cancel-url]");
     if (!el) return;
     e.preventDefault();
-    globalThis.location.href = el.getAttribute("data-cv-cancel-url");
+    globalThis.location.href = el.dataset.cvCancelUrl;
 });
 
 // alert dismissal via data-cv-alert-dismiss: the nearest role="alert" frame goes to the current alert adapter

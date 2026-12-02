@@ -23,7 +23,7 @@ msgstr ""
 #: disabled_actions/models.py:6 formsets/models.py:7
 #: formsets_conditional/models.py:26 guardian_demo/models.py:7
 #: library/models.py:26 navigation_demo/models.py:8
-#: navigation_demo/models.py:35 navigation_demo/views.py:76
+#: navigation_demo/models.py:35 navigation_demo/views.py:78
 msgid "title"
 msgstr "Titel"
 
@@ -1528,8 +1528,8 @@ msgid "Draft"
 msgstr "Entwurf"
 
 #: workflow/models.py:11
-#: navigation_demo/templates/navigation_demo/crud_base.html:17
 #: navigation_demo/templates/navigation_demo/node_content.html:2
+#: navigation_demo/templates/navigation_demo/crud_base.html:26
 msgid "Completed"
 msgstr "Abgeschlossen"
 
@@ -1718,46 +1718,46 @@ msgstr "Fragenantwort"
 msgid "question answers"
 msgstr "Fragenantworten"
 
-#: navigation_demo/templates/navigation_demo/crud_base.html:13
-#: navigation_demo/views.py:89
+#: navigation_demo/views.py:91
+#: navigation_demo/templates/navigation_demo/crud_base.html:16
 msgid "Questionnaire answer"
 msgstr "Fragebogenantwort"
 
-#: navigation_demo/views.py:179
+#: navigation_demo/views.py:181
 msgid "Page answer"
 msgstr "Seitenantwort"
 
-#: navigation_demo/views.py:217
+#: navigation_demo/views.py:219 navigation_demo/views.py:241
 msgid "Question answer"
 msgstr "Fragenantwort"
 
-#: navigation_demo/views.py:103 navigation_demo/views.py:104
-#: navigation_demo/views.py:197 navigation_demo/views.py:198
-#: navigation_demo/views.py:236 navigation_demo/views.py:237
+#: navigation_demo/views.py:105 navigation_demo/views.py:106
+#: navigation_demo/views.py:199 navigation_demo/views.py:200
+#: navigation_demo/views.py:272 navigation_demo/views.py:273
 msgid "Review"
 msgstr "Prüfen"
 
-#: navigation_demo/templates/navigation_demo/crud_base.html:17
 #: navigation_demo/templates/navigation_demo/node_content.html:2
+#: navigation_demo/templates/navigation_demo/crud_base.html:26
 msgid "In progress"
 msgstr "In Bearbeitung"
 
-#: navigation_demo/templates/navigation_demo/crud_base.html:18
 #: navigation_demo/templates/navigation_demo/node_content.html:3
+#: navigation_demo/templates/navigation_demo/crud_base.html:27
 #, python-format
 msgid "%(answered)s of %(total)s answered"
 msgstr "%(answered)s von %(total)s beantwortet"
 
-#: navigation_demo/templates/navigation_demo/crud_base.html:57
+#: navigation_demo/templates/navigation_demo/crud_base.html:76
 msgid "Exported navigation nodes:"
 msgstr "Exportierte Navigationseinträge:"
 
-#: navigation_demo/templates/navigation_demo/crud_base.html:34
+#: navigation_demo/templates/navigation_demo/crud_base.html:45
 msgid "This questionnaire has no pages yet."
 msgstr "Dieser Fragebogen hat noch keine Seiten."
 
 #: navigation_demo/templates/navigation_demo/answer_list.html:2
-#: navigation_demo/templates/navigation_demo/crud_base.html:59
+#: navigation_demo/templates/navigation_demo/crud_base.html:79
 msgid ""
 "Experimental navigation. APIs may change in minor releases; patch releases "
 "preserve compatibility."
@@ -1778,42 +1778,42 @@ msgstr "Startseite der Beispiele"
 msgid "View"
 msgstr "Ansehen"
 
-#: navigation_demo/templates/navigation_demo/crud_base.html:28
+#: navigation_demo/templates/navigation_demo/crud_base.html:39
 msgid "Questionnaire navigation"
 msgstr "Fragebogennavigation"
 
-#: navigation_demo/views.py:57
+#: navigation_demo/views.py:59
 msgid "Detail"
 msgstr "Details"
 
 #: navigation_demo/templates/navigation_demo/preview.html:2
-#: navigation_demo/views.py:58 navigation_demo/views.py:111
-#: navigation_demo/views.py:112
+#: navigation_demo/views.py:113 navigation_demo/views.py:114
+#: navigation_demo/views.py:60
 msgid "Preview"
 msgstr "Vorschau"
 
 #: navigation_demo/templates/navigation_demo/workflow.html:2
-#: navigation_demo/views.py:59 navigation_demo/views.py:159
-#: navigation_demo/views.py:160
+#: navigation_demo/views.py:161 navigation_demo/views.py:162
+#: navigation_demo/views.py:61
 msgid "Workflow"
 msgstr "Ablauf"
 
 #: navigation_demo/templates/navigation_demo/history.html:2
-#: navigation_demo/views.py:60 navigation_demo/views.py:170
-#: navigation_demo/views.py:171
+#: navigation_demo/views.py:172 navigation_demo/views.py:173
+#: navigation_demo/views.py:62
 msgid "History"
 msgstr "Verlauf"
 
-#: navigation_demo/views.py:209 navigation_demo/views.py:210
-#: navigation_demo/views.py:248 navigation_demo/views.py:249
+#: navigation_demo/views.py:211 navigation_demo/views.py:212
+#: navigation_demo/views.py:284 navigation_demo/views.py:285
 msgid "Help"
 msgstr "Hilfe"
 
-#: navigation_demo/views.py:208
+#: navigation_demo/views.py:210
 msgid "Help for {{ object.page.title }}"
 msgstr "Hilfe für {{ object.page.title }}"
 
-#: navigation_demo/views.py:247
+#: navigation_demo/views.py:283
 msgid "Help for {{ object.question.label }}"
 msgstr "Hilfe für {{ object.question.label }}"
 
@@ -1890,17 +1890,17 @@ msgctxt "feature group"
 msgid "Experimental"
 msgstr "Experimentell"
 
-#: navigation_demo/views.py:113
+#: navigation_demo/views.py:115
 msgid "Read saved answers together, including unanswered questions."
 msgstr ""
 "Lesen Sie gespeicherte Antworten gemeinsam, einschließlich unbeantworteter "
 "Fragen."
 
-#: navigation_demo/views.py:161
+#: navigation_demo/views.py:163
 msgid "Explore an illustrative questionnaire workflow."
 msgstr "Erkunden Sie einen beispielhaften Fragebogenablauf."
 
-#: navigation_demo/views.py:172
+#: navigation_demo/views.py:174
 msgid "Read sample changes illustrating a questionnaire history."
 msgstr ""
 "Lesen Sie Beispieländerungen, die einen Fragebogenverlauf veranschaulichen."
@@ -1913,6 +1913,18 @@ msgstr ""
 "Ihre gespeicherten Antworten bleiben in der Vorschau verfügbar. Wenn Sie "
 "gerade eine Antwort bearbeiten, schließen Sie die Hilfe und speichern Sie, "
 "bevor Sie die Seite verlassen."
+
+#: navigation_demo/templates/navigation_demo/crud_base.html:67
+msgid "Open flat detail"
+msgstr "Flache Detailansicht öffnen"
+
+#: navigation_demo/templates/navigation_demo/crud_base.html:66
+msgid ""
+"Compare the nested and flat routes: open the same answer using only its "
+"primary key."
+msgstr ""
+"Vergleichen Sie die verschachtelte und die flache Route: Öffnen Sie dieselbe"
+" Antwort nur mit ihrem Primärschlüssel."
 
 #~ msgid ""
 #~ "Save your current edit, then reopen the question from the tree when you are "

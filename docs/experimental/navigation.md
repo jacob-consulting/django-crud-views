@@ -483,6 +483,91 @@ metadata hooks; a fresh resolution on the same actor measured only those two hoo
 destinations. Reusing the saved result for stock rendering/export measured zero. These are fixture observations,
 not constant total-query or HTTP-request guarantees. Application hooks and templates can add work per node.
 
+## Explicit root and real current view
+
+A flat question URL contains only the answer PK, but its tree can still describe the owning questionnaire.
+Call the existing declaration directly with `NavigationContext(request=self.request, view=self, root=root)`.
+The explicit `root` selects the source scope; the real current `view` preserves route-family choice and
+current-question identity. Supplying a root grants no permissions and does not make an unrelated flat ViewSet
+an attached descendant. Named resolution, mixin attachment and the `resolve_navigation` template tag still
+validate the declared owner ancestry. Do not attach the owner declaration to the flat ViewSet or replace the
+real view with a synthetic owner view to bypass that validation.
+
+For example, after defining the top-level `cv_flat_question_answer` ViewSet for `QuestionAnswer`, use an
+independent permission-required detail view. Import your existing `questionnaire_navigation` declaration from
+your application. This fragment uses the demo's shared template, whose `navigation_demo_flat` branch consumes
+the supplied `tree` and omits the nested owner NavBar:
+
+<!-- recipe: explicit-root-current-view -->
+```python
+from django.utils.translation import gettext_lazy as _
+
+from crud_views_experimental.navigation import NavigationContext
+from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired
+
+
+class FlatQuestionAnswerDetailView(ObjectDetailViewPermissionRequired):
+    cv_viewset = cv_flat_question_answer
+    cv_extends_template = "navigation_demo/crud_base.html"
+    cv_property_display = [{"title": _("Question answer"), "properties": ["id", "question", "answer", "is_answered"]}]
+
+    def get_queryset(self):
+        return super().get_queryset().select_related("question", "page_answer__questionnaire_answer")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["navigation_demo_flat"] = True
+        if self.request.user.has_perms(("navigation_demo.view_questionnaireanswer", "navigation_demo.view_pageanswer")):
+            root = self.object.page_answer.questionnaire_answer
+            context["tree"] = questionnaire_navigation.resolve(
+                NavigationContext(request=self.request, view=self, root=root), name="questionnaire"
+            )
+        return context
+```
+
+Reuse that saved result for rendering and passive export; neither operation rebuilds it. The shared demo
+template also takes the flat owner heading's label and optional link from the filtered `tree.nodes.0`.
+Do not resolve the attached name again in the flat template or reconstruct a denied destination for the heading.
+
+<!-- recipe: explicit-root-saved-result -->
+```django
+{% load crud_views_experimental_navigation %}
+{% if tree %}
+    {% render_navigation tree %}
+    {{ tree.to_data|json_script:"questionnaire-navigation-data" }}
+{% endif %}
+```
+
+The shared provider reads `current_viewset = getattr(context.view, "cv_viewset", None)` once and selects flat
+question destinations when `getattr(current_viewset, "name", None) == "flat_question_answer"`. This safely
+accepts `view=None` for existing off-page consumers, using nested targets without inventing a current view.
+Keep the same question IDs, ordering and metadata; change only the question destination and its coordinates:
+
+| Target | ViewSet and key | `known_ancestors` |
+| --- | --- | --- |
+| Flat question, answered or unanswered | `flat_question_answer`, `detail` | `()` |
+| Nested answered question | `question_answer`, `detail` | `(page, root)` |
+| Nested unanswered question | `question_answer`, `update` | `(page, root)` |
+| Page, unchanged on both routes | `page_answer`, `detail` | `(root,)` |
+| Questionnaire, unchanged on both routes | `questionnaire_answer`, `detail` | `()` |
+
+The node's `obj` is the actual destination object. Ancestors are nearest first: page, then questionnaire for a
+nested question. An explicit navigation root is not automatically a route ancestor for a flat target. There are
+no flat write routes. A nested unanswered update link still requires the editor's destination grant.
+
+Keep these three authorization boundaries distinct:
+
+1. Ordinary question request admission: the permission-required view checks the question-view grant and its
+   queryset controls which answer can be loaded. A reader without question permission receives the usual denial.
+2. Application source authorization: before executing the provider, require both questionnaire and page view
+   grants. The provider reads owner-wide rows, titles and counts before destination filtering. Applications with
+   tenant or object restrictions must also scope and authorize those source rows; a model grant alone does not
+   establish tenant membership. A question-only reader sees question detail alone, with no owner heading/link,
+   relationship field, tree, progress counts or exported tree data.
+3. Resolver destination checks: the existing `check_link_access` filters selected nodes using their explicit
+   objects and ancestors. A denied destination is not restored by the heading or export. These checks do not
+   authorize the provider's source data, and an allowed link still does not guarantee request admission.
+
 ## Questionnaire answer example
 
 !!! example "Try it live"
@@ -490,8 +575,20 @@ not constant total-query or HTTP-request guarantees. Application hooks and templ
     [try the questionnaire answer navigation](https://django-crud-views-demo.onrender.com/experimental-navigation/questionnaire_answer/).
     Alice can edit answers; Bob has read access. See the [demo accounts](../getting_started/demo.md).
 
+To compare the route families with the recipe above:
+
+1. Open Experimental → Experimental Navigation and select a questionnaire answer from the list.
+2. Select an answered question in its tree to open nested detail. The owner heading, four-section NavBar and
+   current question identify the questionnaire you entered.
+3. In the explanatory section below the question details, select **Open flat detail**. This checked link opens
+   the same answer using only its primary key; it is separate from the Edit/Help action toolbar. The section
+   appears only on nested question detail when the flat target allows access, never on Help, Review or flat detail.
+4. On each route, follow an answered sibling in the tree. Nested question links keep their owner/page coordinates;
+   flat question links stay flat. Both show the same questionnaire and exactly one current question. Page and
+   questionnaire destinations remain unchanged.
+
 The standard [owner NavBar](../reference/navbar.md) stays anchored to the same
-`QuestionnaireAnswer` on owner, page and question routes. Its ordered sections are:
+`QuestionnaireAnswer` on owner and nested page/question routes. Its ordered sections are:
 
 1. **Detail** — the root answer's detail page.
 2. **Preview** — a read-only question-and-answer readout of saved answers grouped
@@ -521,7 +618,7 @@ unsaved answer; the edit view remains a regular form.
 `examples/bootstrap5/navigation_demo/` contains separate definitions and concrete
 QuestionnaireAnswer → PageAnswer → QuestionAnswer instances, real detail/update
 and separate Review routes, forms, migration and repeatable seed. Its provider
-joins definitions and prefetches all questions once. Answered questions link to
+joins definitions and prefetches all questions once. On nested routes, answered questions link to
 detail, unanswered questions to update. Empty pages/owners are incomplete by
 application choice. Metadata `answered`, `total`, `completed` and root
 `page_count` describe selected source rows before access filtering; `page_count`
@@ -529,7 +626,9 @@ distinguishes truly absent pages from pages whose destinations were denied
 without another query.
 
 The questionnaire-only template places a shared root-instance header above a
-left tree and the ordinary Bootstrap content card on the right. Progress uses
+left tree and the ordinary Bootstrap content card on the right. Authorized flat detail keeps this shared
+heading and tree/detail presentation but omits the owner NavBar. Question-only flat detail has just the
+question card, without an empty sidebar or owner presentation. Progress uses
 the already-resolved tree metadata. On narrow screens a Bootstrap toggle reveals
 the navigation; without JavaScript it stays expanded. Small unboxed chevrons
 retain 40px targets and visible keyboard focus. These layout and color rules

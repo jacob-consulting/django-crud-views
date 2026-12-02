@@ -20,6 +20,8 @@ def build_questionnaire_tree(context):
     The prior owner lookup, access checker and other hooks have separate costs.
     """
     root = context.root
+    current_viewset = getattr(context.view, "cv_viewset", None)
+    flat = getattr(current_viewset, "name", None) == "flat_question_answer"
     pages = (
         PageAnswer.objects.filter(questionnaire_answer_id=root.pk)
         .select_related("page")
@@ -44,10 +46,10 @@ def build_questionnaire_tree(context):
             NavNode(
                 id=f"question-answer:{answer.pk}",
                 label=answer.question.label,
-                viewset="question_answer",
-                key="detail" if answer.is_answered else "update",
+                viewset="flat_question_answer" if flat else "question_answer",
+                key="detail" if flat or answer.is_answered else "update",
                 obj=answer,
-                known_ancestors=(page, root),
+                known_ancestors=() if flat else (page, root),
                 completed=False,
                 metadata_hook=question_metadata,
             )

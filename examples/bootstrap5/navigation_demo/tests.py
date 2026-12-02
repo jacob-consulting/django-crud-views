@@ -1129,6 +1129,287 @@ def exported_page(response):
     return document, payloads[0], json.loads(payloads[0].text)
 
 
+def test_flat_comparison_catalogue_flow(client):
+    from project.features import FEATURES
+
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    feature = next(feature for feature in FEATURES if feature.app == "navigation_demo")
+    landing = client.get(reverse(feature.url_name))
+    assert landing.status_code == 200
+    owner_url = reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk})
+    assert html.fromstring(landing.content).xpath("//a[@href=$url]", url=owner_url)
+    owner = client.get(owner_url)
+    assert owner.status_code == 200
+    nested_url = reverse(
+        "question_answer-detail",
+        kwargs={
+            "questionnaire_answer_pk": data.root.pk,
+            "page_answer_pk": data.questions[1].page_answer_id,
+            "pk": data.questions[1].pk,
+        },
+    )
+    assert tree_element(owner).xpath(".//a[@href=$url]", url=nested_url)
+    nested = client.get(nested_url)
+    assert nested.status_code == 200
+    document = html.fromstring(nested.content)
+    sections = document.xpath('//section[@class="navigation-demo-comparison"]')
+    assert len(sections) == 1, "Nested detail must expose an explanatory flat comparison section"
+    (section,) = sections
+    assert section.xpath('ancestor::div[contains(@class,"card-body")]')
+    assert not section.xpath('ancestor::div[contains(@class,"card-header")]')
+    assert "same answer using only its primary key" in section.text_content()
+    (link,) = section.xpath('.//a[normalize-space(.)="Open flat detail"]')
+    flat_url = reverse("flat_question_answer-detail", kwargs={"pk": data.questions[1].pk})
+    assert link.get("href") == flat_url
+    assert nested.context["open_flat_detail_url"] == flat_url
+    assert not document.xpath('//div[contains(@class,"card-header")]//a[@href=$url]', url=flat_url)
+    (heading,) = document.xpath('//header[@class="navigation-demo-owner"]')
+    assert heading.xpath(".//nav//a/@href") == [
+        reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk})
+        for key in ("detail", "preview", "workflow", "history")
+    ]
+    flat = client.get(link.get("href"))
+    assert flat.status_code == 200
+    assert flat.context["object"] == nested.context["object"] == data.questions[1]
+    assert flat.resolver_match.kwargs == {"pk": str(data.questions[1].pk)}
+    assert tree_element(flat).xpath('.//a[@aria-current="page"]/@href') == [flat_url]
+    assert not html.fromstring(flat.content).xpath('//section[@class="navigation-demo-comparison"]')
+
+
+def test_flat_comparison_checks_actual_destination(client, monkeypatch):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    _, _, kwargs = page_target(views, data, "question")
+    kwargs["pk"] = data.questions[1].pk
+    monkeypatch.setattr(
+        views.FlatQuestionAnswerDetailView, "cv_action_enabled", classmethod(lambda cls, user, obj: False)
+    )
+    checker = Mock(wraps=views.check_link_access)
+    monkeypatch.setattr(views, "check_link_access", checker)
+    response = client.get(reverse("question_answer-detail", kwargs=kwargs))
+    assert response.status_code == 200
+    checker.assert_called_once_with(
+        views.cv_flat_question_answer.get_view_class("detail"),
+        user=response.context["view"].request.user,
+        obj=data.questions[1],
+        known_ancestors=(),
+    )
+    assert not response.context.get("open_flat_detail_url")
+    document = html.fromstring(response.content)
+    assert not document.xpath('//section[@class="navigation-demo-comparison"]')
+    assert not document.xpath('//a[normalize-space(.)="Open flat detail"]')
+
+
+@pytest.mark.parametrize("key", ["help", "review", "update"])
+def test_flat_comparison_omitted_from_other_nested_operations(client, monkeypatch, key):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    _, _, kwargs = page_target(views, data, "question")
+    checker = Mock(wraps=views.check_link_access)
+    monkeypatch.setattr(views, "check_link_access", checker)
+    response = client.get(reverse(f"question_answer-{key}", kwargs=kwargs))
+    assert response.status_code == 200
+    assert not response.context.get("open_flat_detail_url")
+    assert not html.fromstring(response.content).xpath('//section[@class="navigation-demo-comparison"]')
+    checker.assert_not_called()
+
+
+def test_flat_question_detail_reuses_explicit_tree(client, monkeypatch):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",)))
+    assert "flat_question_answer" in _REGISTRY, "The flat question detail must have a registered ViewSet"
+    provider = Mock(wraps=navigation.build_questionnaire_tree)
+    monkeypatch.setattr(views, "questionnaire_navigation", replace(navigation.questionnaire_navigation, items=provider))
+    url = reverse("flat_question_answer-detail", kwargs={"pk": data.questions[1].pk})
+    response = client.get(url)
+    assert response.status_code == 200
+    assert response.context["object"] == data.questions[1]
+    assert response.resolver_match.kwargs == {"pk": str(data.questions[1].pk)}
+    view = response.context["view"]
+    assert not isinstance(view, views.QuestionnaireNavigationMixin)
+    assert provider.call_count == 1
+    (context,) = provider.call_args.args
+    assert context.request is view.request and context.view is view
+    assert context.root is view.object.page_answer.questionnaire_answer
+    assert context.root == data.root
+    result = response.context["tree"]
+    document, _, payload = exported_page(response)
+    assert payload == result.to_data()
+    assert payload[0]["id"] == f"questionnaire-answer:{data.root.pk}"
+    tree = tree_element(response)
+    assert tree.xpath('.//a[@aria-current="page"]/@href') == [url]
+    (owner,) = document.xpath('//header[@class="navigation-demo-owner"]')
+    assert data.root.title in owner.text_content()
+    assert owner.xpath(".//a/@href") == [reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk})]
+    assert not owner.xpath(".//nav")
+    assert "3 of 4 answered" in owner.text_content()
+    assert document.xpath('//div[@class="navigation-demo-split"]/aside//nav')
+    assert document.xpath('//div[@class="navigation-demo-split"]/div[contains(@class,"card")]')
+
+
+@pytest.mark.parametrize("source_grants", [(), ("owner",), ("page",)], ids=["question-only", "no-page", "no-owner"])
+def test_flat_question_only_reader_has_no_owner_output(client, monkeypatch, source_grants):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    actor = get_user_model().objects.create_user(username="question-only")
+    grant_model_perms(actor, models.QuestionAnswer, actions=("view",))
+    for grant in source_grants:
+        grant_model_perms(
+            actor, {"owner": models.QuestionnaireAnswer, "page": models.PageAnswer}[grant], actions=("view",)
+        )
+    client.force_login(actor)
+    assert "flat_question_answer" in _REGISTRY, "The flat question detail must have a registered ViewSet"
+    provider = Mock(wraps=navigation.build_questionnaire_tree)
+    monkeypatch.setattr(views, "questionnaire_navigation", replace(navigation.questionnaire_navigation, items=provider))
+    response = client.get(reverse("flat_question_answer-detail", kwargs={"pk": data.questions[1].pk}))
+    assert response.status_code == 200
+    provider.assert_not_called()
+    assert not response.context.get("tree")
+    document = html.fromstring(response.content)
+    for panel in document.xpath('//*[@id="snippet-panels"]'):
+        panel.drop_tree()
+    assert not document.xpath('//header[@class="navigation-demo-owner"]')
+    assert not document.xpath('//*[@id="navigation-demo-sidebar"] | //*[@class="navigation-demo-split"]')
+    assert not document.xpath('//*[@data-navigation-demo-toggle] | //*[@data-cv-experimental-navigation="tree"]')
+    assert not document.xpath('//*[@id="navigation-demo-questionnaire-data"] | //*[@data-navigation-demo-export]')
+    assert not document.xpath(
+        "//main//a[@href=$url]", url=reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk})
+    )
+    live_text = document.xpath("//main")[0].text_content()
+    assert data.root.title not in live_text and data.first.page.title not in live_text
+    assert "3 of 4 answered" not in live_text
+    (card,) = document.xpath('//div[contains(@class,"navigation-demo-content")]')
+    assert data.questions[1].question.label in card.text_content() and "Yes" in card.text_content()
+    assert "Page answer" not in card.text_content()
+
+
+@pytest.mark.parametrize("source_grants", [False, True], ids=["no-grants", "source-grants-only"])
+def test_flat_question_no_grants_denied(client, monkeypatch, source_grants):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    actor = get_user_model().objects.create_user(username="flat-no-grants")
+    if source_grants:
+        for model in (models.QuestionnaireAnswer, models.PageAnswer):
+            grant_model_perms(actor, model, actions=("view",))
+    client.force_login(actor)
+    assert "flat_question_answer" in _REGISTRY, "The flat question detail must have a registered ViewSet"
+    provider = Mock(wraps=navigation.build_questionnaire_tree)
+    monkeypatch.setattr(views, "questionnaire_navigation", replace(navigation.questionnaire_navigation, items=provider))
+    response = client.get(reverse("flat_question_answer-detail", kwargs={"pk": data.questions[1].pk}))
+    assert response.status_code == 403
+    provider.assert_not_called()
+
+
+@pytest.mark.parametrize("family", ["question_answer", "flat_question_answer"])
+def test_flat_question_route_family_and_owner_isolation(client, family):
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+
+    def destination(answer, key="detail"):
+        kwargs = {"pk": answer.pk}
+        if family == "question_answer":
+            kwargs.update(questionnaire_answer_pk=data.root.pk, page_answer_pk=answer.page_answer_id)
+        return reverse(f"{family}-{key}", kwargs=kwargs)
+
+    other_ids = set(
+        models.QuestionAnswer.objects.filter(page_answer__questionnaire_answer=data.other).values_list("pk", flat=True)
+    )
+    other_node_ids = {f"question-answer:{pk}" for pk in other_ids}
+    url = destination(data.questions[1])
+    for current in (data.questions[1], data.questions[2]):
+        response = client.get(url)
+        assert response.status_code == 200 and response.context["object"] == current
+        assert response.resolver_match.url_name == f"{family}-detail"
+        assert response.resolver_match.kwargs["pk"] == str(current.pk)
+        tree = tree_element(response)
+        assert tree.get("aria-label") == f"Navigation for {data.root.title}"
+        assert tree.xpath('.//a[@aria-current="page"]/@href') == [destination(current)]
+        document, _, payload = exported_page(response)
+        assert payload[0]["id"] == f"questionnaire-answer:{data.root.pk}"
+        assert payload[0]["label"] == data.root.title
+        question_nodes = [node for page in payload[0]["children"] for node in page["children"]]
+        assert {node["id"] for node in question_nodes} == {f"question-answer:{answer.pk}" for answer in data.questions}
+        assert not other_node_ids.intersection(tree.xpath(".//li/@data-cv-experimental-node"))
+        assert not other_node_ids.intersection(node["id"] for node in question_nodes)
+        assert [node["id"] for node in question_nodes if node["active"]] == [f"question-answer:{current.pk}"]
+        assert [node["url"] for node in question_nodes if node["current_page"]] == [destination(current)]
+        by_id = {node["id"]: node for node in question_nodes}
+        for answer in data.questions:
+            key = "update" if family == "question_answer" and not answer.is_answered else "detail"
+            node = by_id[f"question-answer:{answer.pk}"]
+            assert node["url"] == destination(answer, key)
+            assert tree.xpath(".//li[@data-cv-experimental-node=$id]/a/@href", id=node["id"]) == [node["url"]]
+        (owner,) = document.xpath('//header[@class="navigation-demo-owner"]')
+        assert data.root.title in owner.text_content()
+        if family == "question_answer":
+            assert_owner_context(response, data)
+            assert owner.xpath(".//nav//a/@href") == [
+                reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk})
+                for key in ("detail", "preview", "workflow", "history")
+            ]
+        else:
+            assert not owner.xpath(".//nav")
+        (url,) = tree.xpath(
+            ".//li[@data-cv-experimental-node=$id]/a/@href", id=f"question-answer:{data.questions[2].pk}"
+        )
+        assert url == destination(data.questions[2])
+
+
+@pytest.mark.parametrize("denied", ["sibling", "owner"])
+def test_flat_question_filtered_destinations_share_html_and_export(client, monkeypatch, denied):
+    views = page_views()
+    models, navigation = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models, actions=("view",)))
+    provider = Mock(wraps=navigation.build_questionnaire_tree)
+    monkeypatch.setattr(views, "questionnaire_navigation", replace(navigation.questionnaire_navigation, items=provider))
+    target = views.FlatQuestionAnswerDetailView if denied == "sibling" else views.QuestionnaireAnswerDetailView
+    denied_object = data.questions[2] if denied == "sibling" else data.root
+    monkeypatch.setattr(
+        target, "cv_action_enabled", classmethod(lambda cls, user, obj=None: obj.pk != denied_object.pk)
+    )
+    response = client.get(reverse("flat_question_answer-detail", kwargs={"pk": data.questions[1].pk}))
+    assert response.status_code == 200
+    assert provider.call_count == 1
+    document, _, payload = exported_page(response)
+    result = response.context["tree"]
+    assert payload == result.to_data()
+    tree = tree_element(response)
+    nodes = list(walk_nodes(result.nodes))
+    assert tree.xpath(".//li/@data-cv-experimental-node") == [node.id for node in nodes]
+    for node in nodes:
+        assert tree.xpath(".//li[@data-cv-experimental-node=$id]/a/@href", id=node.id) == (
+            [node.url] if node.url else []
+        )
+    assert payload[0]["metadata"] == {"page_count": 3, "answered": 3, "total": 4, "completed": False}
+    (owner,) = document.xpath('//header[@class="navigation-demo-owner"]')
+    assert data.root.title in owner.text_content() and "3 of 4 answered" in owner.text_content()
+    if denied == "sibling":
+        assert f"question-answer:{denied_object.pk}" not in [node.id for node in nodes]
+        denied_url = reverse("flat_question_answer-detail", kwargs={"pk": denied_object.pk})
+        assert not document.xpath("//main//a[@href=$url]", url=denied_url)
+        assert denied_url not in json.dumps(payload)
+        assert any(node.id == f"question-answer:{data.questions[1].pk}" for node in nodes)
+    else:
+        assert payload[0]["url"] is None
+        assert not owner.xpath(".//a")
+        assert not tree.xpath("./ul/li/a")
+        assert tree.xpath('.//li[starts-with(@data-cv-experimental-node,"question-answer:")]/a')
+
+
 @pytest.mark.parametrize("readonly", [False, True])
 def test_export_reuse_same_result_on_real_page(client, monkeypatch, readonly):
     views = page_views()
@@ -1195,7 +1476,8 @@ def test_export_reuse_same_result_on_real_page(client, monkeypatch, readonly):
     assert provider.call_count == 1 and hook.call_count == (3 if readonly else 4)
 
 
-def test_export_json_script_keeps_hostile_label_and_metadata_passive(client, monkeypatch):
+@pytest.mark.parametrize("flat", [False, True])
+def test_export_json_script_keeps_hostile_label_and_metadata_passive(client, monkeypatch, flat):
     views = page_views()
     models, navigation = demo_modules()
     data = prepared_answers(models)
@@ -1208,12 +1490,14 @@ def test_export_json_script_keeps_hostile_label_and_metadata_passive(client, mon
         nodes[0].node_attrs["note"] = mark_safe(attack)
         return nodes
 
-    monkeypatch.setattr(
-        views.QuestionnaireNavigationMixin,
-        "cv_navigations",
-        {"questionnaire": replace(navigation.questionnaire_navigation, items=supplied)},
-    )
-    response = client.get(reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk}))
+    declaration = replace(navigation.questionnaire_navigation, items=supplied)
+    if flat:
+        monkeypatch.setattr(views, "questionnaire_navigation", declaration)
+        url = reverse("flat_question_answer-detail", kwargs={"pk": data.questions[1].pk})
+    else:
+        monkeypatch.setattr(views.QuestionnaireNavigationMixin, "cv_navigations", {"questionnaire": declaration})
+        url = reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk})
+    response = client.get(url)
     document, script, payload = exported_page(response)
     assert payload[0]["label"] == attack and payload[0]["metadata"]["note"] == attack
     assert "<" not in script.text and "&" not in script.text
@@ -1280,12 +1564,12 @@ def test_export_source_selection_is_explicit_and_app_relative():
         "static/navigation_demo/export.js",
         "static/navigation_demo/navigation.css",
     )
-    for viewset in (views.cv_questionnaire_answer, views.cv_page_answer, views.cv_question_answer):
-        keys = (
-            ("list", "detail", "update", "review", "preview", "workflow", "history")
-            if viewset is views.cv_questionnaire_answer
-            else ("detail", "update", "review", "help")
-        )
+    for viewset, keys in (
+        (views.cv_questionnaire_answer, ("list", "detail", "update", "review", "preview", "workflow", "history")),
+        (views.cv_page_answer, ("detail", "update", "review", "help")),
+        (views.cv_question_answer, ("detail", "update", "review", "help")),
+        (views.cv_flat_question_answer, ("detail",)),
+    ):
         assert set(viewset.get_all_views()) - {"manage"} == set(keys)
         for key in keys:
             assert viewset.get_view_class(key).example_source_files == expected
@@ -1364,6 +1648,7 @@ def test_navigation_main_and_questionnaire_resolve_independently_on_real_descend
         "questionnaire_answer-history",
         "page_answer-help",
         "question_answer-help",
+        "flat_question_answer-detail",
     ],
 )
 def test_navigation_source_panels_render_actual_selected_files(client, route):
@@ -1374,6 +1659,8 @@ def test_navigation_source_panels_render_actual_selected_files(client, route):
     data = prepared_answers(models)
     client.force_login(actor_for(models))
     kwargs = page_target(views, data, "question")[2] if route == "question_answer-update" else {}
+    if route == "flat_question_answer-detail":
+        kwargs = {"pk": data.questions[1].pk}
     if route in {"page_answer-help", "question_answer-help"}:
         kind = "page" if route == "page_answer-help" else "question"
         viewset, _, kwargs = page_target(views, data, kind)

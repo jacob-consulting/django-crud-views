@@ -1,0 +1,79 @@
+{
+  "checkedAt": "2026-12-02T08:28:40.619Z",
+  "browser": "existing local Chromium 1255 via existing Playwright",
+  "records": [
+    {
+      "path": "/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/1/detail/",
+      "title": "Question answer",
+      "owner": "Questionnaire answer\nGetting started\nIn progress · 2 of 4 answered\nDetail\nPreview\nWorkflow\nHistory",
+      "ownerNav": true,
+      "comparison": "Compare the nested and flat routes: open the same answer using only its primary key.\n\nOpen flat detail",
+      "comparisonInBody": true,
+      "comparisonInToolbar": false,
+      "currentLinks": [
+        "/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/1/detail/"
+      ],
+      "overflow": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "screenshot": "desktop-nested.png"
+    },
+    {
+      "path": "/experimental-navigation/flat_question_answer/1/detail/",
+      "title": "Question answer",
+      "owner": "Questionnaire answer\nGetting started\nIn progress · 2 of 4 answered",
+      "ownerNav": false,
+      "comparison": null,
+      "comparisonInBody": false,
+      "comparisonInToolbar": false,
+      "currentLinks": [
+        "/experimental-navigation/flat_question_answer/1/detail/"
+      ],
+      "overflow": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "screenshot": "desktop-flat.png"
+    },
+    {
+      "path": "/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/1/detail/",
+      "title": "Question answer",
+      "owner": "Questionnaire answer\nGetting started\nIn progress · 2 of 4 answered\nDetail\nPreview\nWorkflow\nHistory",
+      "ownerNav": true,
+      "comparison": "Compare the nested and flat routes: open the same answer using only its primary key.\n\nOpen flat detail",
+      "comparisonInBody": true,
+      "comparisonInToolbar": false,
+      "currentLinks": [
+        "/experimental-navigation/questionnaire_answer/101/page_answer/1/question_answer/1/detail/"
+      ],
+      "overflow": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "narrow-nested.png"
+    },
+    {
+      "path": "/experimental-navigation/flat_question_answer/1/detail/",
+      "title": "Question answer",
+      "owner": "Questionnaire answer\nGetting started\nIn progress · 2 of 4 answered",
+      "ownerNav": false,
+      "comparison": null,
+      "comparisonInBody": false,
+      "comparisonInToolbar": false,
+      "currentLinks": [
+        "/experimental-navigation/flat_question_answer/1/detail/"
+      ],
+      "overflow": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screenshot": "narrow-flat.png"
+    }
+  ],
+  "scope": "Authorized Alice nested/flat detail, two viewports. Question-only coverage remains automated client/DOM; human visual acceptance pending."
+}

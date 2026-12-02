@@ -18,6 +18,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Explicit-root/current-view navigation recipe and guarded flat question detail preserve questionnaire scope, current identity and sibling route families; checked comparison links and source-data permissions are documented — Phase 06.57 (#428); 2/2 plans and 2/2 human UAT checks passed. Shipping remains separate.
+
 - ✓ Experimental navigation lives in the optional `crud_views_experimental` app within the same distribution, with discoverable docs/example sections, owner navigation, saved-answer Preview, guarded per-instance Help and theme-configurable heading hierarchy — Phase 06.56 (#425); 8/8 plans, 24/24 technical truths and 3/3 human UAT checks passed. Shipping remains separate.
 
 - ✓ Opt-in named menus and owner-rooted entity trees share explicit target access checks, retained HTML/data results, finite experimental theme slots and measured count-only diagnostics. The example uses a standard Bootstrap navbar and the accepted questionnaire split layout/list, with reusable A/B/C blueprints — Phase 06.55; canonical 82/82, UAT three checks, review findings resolved and security 34/34.
@@ -199,6 +201,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Resolve one saved questionnaire tree from an explicit authorized root and the real flat view; keep request, source and destination permissions separate | Demonstrates the existing API with a bounded example while preserving nested routes and avoiding a shared package change | Validated Phase 06.57; request regressions and both human UAT checks pass |
 | Bundle experimental navigation in one explicitly enabled Django app and retain its experimental compatibility policy | Keep core-only startup inert and package ownership clear without a second release process | Validated Phase 06.56; installed-wheel omission/activation and classified inventory pass |
 | Keep owner sections and instance Help on existing ViewSet, permission and modal contracts | Preserve saved-answer isolation and unsaved edits with a small example-specific composition | Validated Phase 06.56; browser checks and maintainer UAT pass |
 | Separate heading semantics from visual size through existing registry slots | Restore a descending panel/section/page scale while retaining nested h3 semantics and theme overrides | Validated Phase 06.56 gap plan 08; desktop/mobile English/German evidence and visual recheck pass |
@@ -312,4 +315,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-01 after Phase 06.56 completion*
+*Last updated: 2026-12-02 after Phase 06.57 completion*

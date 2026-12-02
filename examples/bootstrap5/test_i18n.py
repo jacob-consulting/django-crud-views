@@ -347,6 +347,15 @@ def test_navigation_demo_models_are_in_translation_guard():
 
 
 NAVIGATION_MESSAGES = {
+    "Open flat detail": (
+        "Flache Detailansicht öffnen",
+        ["navigation_demo/templates/navigation_demo/crud_base.html"],
+    ),
+    "Compare the nested and flat routes: open the same answer using only its primary key.": (
+        "Vergleichen Sie die verschachtelte und die flache Route: "
+        "Öffnen Sie dieselbe Antwort nur mit ihrem Primärschlüssel.",
+        ["navigation_demo/templates/navigation_demo/crud_base.html"],
+    ),
     "Main navigation": ("Hauptnavigation", ["project/navigation.py"]),
     "title": ("Titel", ["navigation_demo/models.py"]),
     "position": ("Position", ["navigation_demo/models.py"]),

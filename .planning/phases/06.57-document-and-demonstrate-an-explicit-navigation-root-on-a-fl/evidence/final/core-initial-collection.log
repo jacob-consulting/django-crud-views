@@ -1,0 +1,19 @@
+ImportError while loading conftest '/home/alex/projects/alex/django-crud-views/tests/test1/od/conftest.py'.
+tests/test1/od/conftest.py:5: in <module>
+    from crud_views_object_detail.templatetags import crud_views_object_detail as tags
+src/crud_views_object_detail/templatetags/crud_views_object_detail.py:5: in <module>
+    from crud_views.lib.button_classes import get_button_class
+src/crud_views/lib/button_classes.py:59: in <module>
+    "context:container-label": gettext_noop("Actions"),
+                               ^^^^^^^^^^^^^^^^^^^^^^^
+.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/utils/translation/__init__.py:92: in gettext_noop
+    return _trans.gettext_noop(message)
+           ^^^^^^^^^^^^^^^^^^^
+.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/utils/translation/__init__.py:66: in __getattr__
+    if settings.USE_I18N:
+       ^^^^^^^^^^^^^^^^^
+.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/conf/__init__.py:75: in __getattr__
+    self._setup(name)
+.nox/tests-3-12-django-6-0/lib/python3.12/site-packages/django/conf/__init__.py:55: in _setup
+    raise ImproperlyConfigured(
+E   django.core.exceptions.ImproperlyConfigured: Requested setting USE_I18N, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.

@@ -94,8 +94,7 @@ class _PermittedPks:
         colliding actor/content-type IDs. Check joins as tables, too, even though SQL executes on the outer DB.
         No query is evaluated here and through models never require a ContentType lookup.
         """
-        from guardian.models import GroupObjectPermissionBase, UserObjectPermissionBase
-        from guardian.utils import get_group_obj_perms_model, get_user_obj_perms_model
+        from crud_views_guardian.lib.ancestors import _guardian_grant_tables
 
         user_model = get_user_model()
         models = {
@@ -106,22 +105,11 @@ class _PermittedPks:
             user_model._meta.get_field("groups").remote_field.through,
             user_model._meta.get_field("user_permissions").remote_field.through,
             Group._meta.get_field("permissions").remote_field.through,
-            get_user_obj_perms_model(),
-            get_group_obj_perms_model(),
+            *_guardian_grant_tables(model),
         }
         # Guardian's per-target resolver may itself call the configured ContentType hook for direct grants.
         # Validate every enabled direct candidate from metadata first, so resolution cannot cross that boundary
         # before its auth/grant routes have been checked. The no-target resolvers above read configuration only.
-        for field in model._meta.get_fields():
-            if field.auto_created and (field.one_to_many or field.one_to_one):
-                table = field.related_model
-                if (
-                    table is not None
-                    and issubclass(table, (UserObjectPermissionBase, GroupObjectPermissionBase))
-                    and getattr(table, "enabled", True)
-                    and not table.objects.is_generic()
-                ):
-                    models.add(table)
         for table in models:
             # Guardian uses .objects, Django auth uses both default and related managers.
             for manager in (table.objects, table._default_manager, table._base_manager):
@@ -165,29 +153,30 @@ class _PermittedPks:
             return None
         if not self._routes_match(model, actor, using):
             return None
-        if len(connections.databases) > 1:
-            # Unknown backend SQL paths cannot be certified by this finite topology predicate.
-            if (
-                using != DEFAULT_DB_ALIAS
-                and self.accept_global
-                and any(
-                    backend
-                    not in {
-                        "django.contrib.auth.backends.ModelBackend",
-                        "guardian.backends.ObjectPermissionBackend",
-                    }
-                    for backend in settings.AUTHENTICATION_BACKENDS
-                )
-            ):
-                return None
-            # Identity has already been verified. Reload only that same-alias identity to discard permission
-            # and prefetch caches with unknown alias provenance; never replace request.user.
-            try:
-                actor = get_user_model()._default_manager.using(using).get(pk=actor.pk)
-            except ObjectDoesNotExist:
-                return None
-            if not getattr(actor, "is_active", True) or not self._routes_match(model, actor, using):
-                return None
+        if len(connections.databases) <= 1:
+            return actor
+        # Unknown backend SQL paths cannot be certified by this finite topology predicate.
+        if (
+            using != DEFAULT_DB_ALIAS
+            and self.accept_global
+            and any(
+                backend
+                not in {
+                    "django.contrib.auth.backends.ModelBackend",
+                    "guardian.backends.ObjectPermissionBackend",
+                }
+                for backend in settings.AUTHENTICATION_BACKENDS
+            )
+        ):
+            return None
+        # Identity has already been verified. Reload only that same-alias identity to discard permission
+        # and prefetch caches with unknown alias provenance; never replace request.user.
+        try:
+            actor = get_user_model()._default_manager.using(using).get(pk=actor.pk)
+        except ObjectDoesNotExist:
+            return None
+        if not getattr(actor, "is_active", True) or not self._routes_match(model, actor, using):
+            return None
         return actor
 
     def __call__(self, model, *, using) -> set:
@@ -196,27 +185,28 @@ class _PermittedPks:
         if not isinstance(using, str) or using not in connections:
             return set()
         key = (model, using)
-        if key not in self._cache:
-            candidates = model._default_manager.using(using).all()
-            actor = self._projection_actor(model, using=using)
-            if candidates.db != using or actor is None:
-                self._cache[key] = set()
-                return self._cache[key]
-            opts = model._meta
-            if opts.auto_created:
-                self._cache[key] = set(candidates.values_list("pk", flat=True)) if actor.is_superuser else set()
-                return self._cache[key]
+        if key in self._cache:
+            return self._cache[key]
+        candidates = model._default_manager.using(using).all()
+        actor = self._projection_actor(model, using=using)
+        if candidates.db != using or actor is None:
+            self._cache[key] = set()
+            return self._cache[key]
+        opts = model._meta
+        if opts.auto_created:
+            self._cache[key] = set(candidates.values_list("pk", flat=True)) if actor.is_superuser else set()
+            return self._cache[key]
 
-            from guardian.ctypes import get_content_type
-            from guardian.shortcuts import get_objects_for_user
+        from guardian.ctypes import get_content_type
+        from guardian.shortcuts import get_objects_for_user
 
-            ct = get_content_type(model)
-            if ct._state.db != using:
-                self._cache[key] = set()
-                return self._cache[key]
-            codename = f"view_{ct.model}"
-            qs = get_objects_for_user(actor, codename, klass=candidates, accept_global_perms=self.accept_global)
-            self._cache[key] = set(qs.values_list("pk", flat=True)) if qs.db == using else set()
+        ct = get_content_type(model)
+        if ct._state.db != using:
+            self._cache[key] = set()
+            return self._cache[key]
+        codename = f"view_{ct.model}"
+        qs = get_objects_for_user(actor, codename, klass=candidates, accept_global_perms=self.accept_global)
+        self._cache[key] = set(qs.values_list("pk", flat=True)) if qs.db == using else set()
         return self._cache[key]
 
 
@@ -478,6 +468,37 @@ class GuardianManageView(ManageView):
 
         return {"get_objects_for_user": dict(STRICT_HELPER_POLICY)}
 
+    def _manage_guardian_policy(self, view, *, export):
+        """Describe one view's local fallback without changing ancestor or strict-helper policy."""
+        applicable = self._guardian_global_fallback_applicable(view)
+        accept = bool(getattr(view, "cv_guardian_accept_global_perms", False)) if applicable else None
+        if applicable:
+            policy_code = "global_fallback" if accept else "strict"
+            effective = _("global fallback") if accept else _("strict")
+        else:
+            policy_code = "not_applicable"
+            effective = _("not applicable")
+        if issubclass(view, GuardianQuerysetMixin):
+            tooltip = _("Visible rows are filtered by this permission; an empty list is allowed.")
+        elif applicable:
+            tooltip = _("The object's permission is checked independently of ancestor policy.")
+        else:
+            tooltip = _("This view has no local Guardian object or queryset policy.")
+        policy = {
+            "applicable": applicable,
+            "accept_global_perms": accept,
+            "effective_policy": policy_code if export else effective,
+            "tooltip": tooltip,
+        }
+        if applicable:
+            policy_help = (
+                _("Model permissions are accepted alongside object grants.")
+                if accept
+                else _("Global model permissions are not accepted.")
+            )
+            policy["tooltip"] = policy_help + " " + policy["tooltip"]
+        return policy_code, effective, policy
+
     def get_manage_views(self, viewset, user):
         self._guard_manage_auth(viewset, user)
         rows = super().get_manage_views(viewset, user)
@@ -485,32 +506,13 @@ class GuardianManageView(ManageView):
         for row in rows:
             view = viewset.get_view_class(row["key"])
             labels = [label for cls, label in GUARDIAN_MIXINS if issubclass(view, cls)]
-            applicable = self._guardian_global_fallback_applicable(view)
-            accept = bool(getattr(view, "cv_guardian_accept_global_perms", False)) if applicable else None
-            policy_code = ("global_fallback" if accept else "strict") if applicable else "not_applicable"
-            effective = (_("global fallback") if accept else _("strict")) if applicable else _("not applicable")
+            policy_code, effective, policy = self._manage_guardian_policy(view, export=export)
             row["parent_only_requirement"] = (
-                viewset.parent is not None and issubclass(view, GuardianParentPermissionMixin) and not applicable
+                viewset.parent is not None
+                and issubclass(view, GuardianParentPermissionMixin)
+                and not policy["applicable"]
             )
-            row["guardian_policy"] = {
-                "applicable": applicable,
-                "accept_global_perms": accept,
-                "effective_policy": policy_code if export else effective,
-                "tooltip": (
-                    _("Visible rows are filtered by this permission; an empty list is allowed.")
-                    if issubclass(view, GuardianQuerysetMixin)
-                    else _("The object's permission is checked independently of ancestor policy.")
-                    if applicable
-                    else _("This view has no local Guardian object or queryset policy.")
-                ),
-            }
-            if applicable:
-                policy_help = (
-                    _("Model permissions are accepted alongside object grants.")
-                    if accept
-                    else _("Global model permissions are not accepted.")
-                )
-                row["guardian_policy"]["tooltip"] = policy_help + " " + row["guardian_policy"]["tooltip"]
+            row["guardian_policy"] = policy
             section = next((s for s in row["sections"] if s["key"] == "guardian"), None)
             if section is None:
                 section = {"key": "guardian", "label": _("Guardian"), "entries": [], "default_count": 0}
@@ -635,7 +637,12 @@ class GuardianManageView(ManageView):
             view_data["base"]["guardian_mixin"] = " + ".join(labels) if labels else "—"
             applicable = self._guardian_global_fallback_applicable(view_class)
             accept = bool(getattr(view_class, "cv_guardian_accept_global_perms", False)) if applicable else None
-            effective = ("global fallback" if accept else "strict") if applicable else "not applicable"
+            if not applicable:
+                effective = "not applicable"
+            elif accept:
+                effective = "global fallback"
+            else:
+                effective = "strict"
             view_data["guardian_policy"] = OrderedDict(
                 {
                     "global_fallback_applicable": applicable,

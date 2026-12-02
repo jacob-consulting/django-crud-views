@@ -296,7 +296,8 @@ def _assert_only_path_a(routes, world, ancestry, mode):
     assert sorted(ancestry.gated) == sorted(_path_pairs(routes, world.a, _mode_levels(routes, mode)))
     assert {parent for _, parent in ancestry.membership} <= {world.a[-1].pk}
     b_pairs = set(_path_pairs(routes, world.b))
-    assert b_pairs.isdisjoint(ancestry.resolved) and b_pairs.isdisjoint(ancestry.gated)
+    assert b_pairs.isdisjoint(ancestry.resolved)
+    assert b_pairs.isdisjoint(ancestry.gated)
 
 
 def _memberships(model, attr, pk):

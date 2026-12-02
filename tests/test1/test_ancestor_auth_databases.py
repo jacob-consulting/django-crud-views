@@ -437,8 +437,10 @@ def test_ancestor_gate_refuses_shard_auth_records(adb, world, routes, kind, tabl
         ancestor._default_permissions = None
         ContentType.objects.clear_cache()
     routes.read[TABLES[table]] = "shard"
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
-        client.get(_child_url(adb, kind, "detail", world))
+    with captured() as sql:
+        url = _child_url(adb, kind, "detail", world)
+        with pytest.raises(ImproperlyConfigured, match=REFUSED):
+            client.get(url)
     _assert_refused_without_auth_reads(sql)
     if vocabulary == "warm":
         assert ancestor._default_permissions is warm
@@ -494,8 +496,10 @@ def test_colliding_shard_grants_are_never_consulted(adb, world, routes, monkeypa
 def test_actor_bound_to_shard_is_refused_at_the_gate(adb, world, routes, kind):
     """The actor's own database is part of the auth records: a shard-loaded actor never authorizes a gate."""
     shard_actor = User.objects.using("shard").get(pk=_actor("aa_bound", superuser=True).pk)
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
-        _call(_child_url(adb, kind, "detail", world), shard_actor)
+    with captured() as sql:
+        url = _child_url(adb, kind, "detail", world)
+        with pytest.raises(ImproperlyConfigured, match=REFUSED):
+            _call(url, shard_actor)
     _assert_refused_without_auth_reads(sql)
 
 
@@ -510,7 +514,8 @@ def test_nearest_only_never_touches_the_unselected_higher_gate(adb, world, route
     response = client.get(_note_url(adb.notes[False].vs, adb.gchain, adb.cbook))
     assert response.status_code == 200
     assert _auth_events(events) == [("auth", "Book", "model")]
-    assert ("vocabulary", adb.gchain.name) not in events and ("provider", adb.gchain.name) not in events
+    assert ("vocabulary", adb.gchain.name) not in events
+    assert ("provider", adb.gchain.name) not in events
     assert events.index(("auth", "Book", "model")) < events.index(("vocabulary", adb.cbook.name))
 
 
@@ -518,10 +523,12 @@ def test_full_cascade_reaches_the_higher_gate_first(adb, world, routes, events):
     routes.read[UserObjectPermission] = routes.read[GroupObjectPermission] = "shard"
     client = _client(_actor("aa_full", superuser=True))
     events.clear()
+    url = _note_url(adb.notes[True].vs, adb.gchain, adb.cbook)
     with pytest.raises(ImproperlyConfigured, match=REFUSED):
-        client.get(_note_url(adb.notes[True].vs, adb.gchain, adb.cbook))
+        client.get(url)
     assert _auth_events(events) == [("auth", "Publisher", "guardian")]
-    assert ("vocabulary", adb.gchain.name) not in events and ("vocabulary", adb.cbook.name) not in events
+    assert ("vocabulary", adb.gchain.name) not in events
+    assert ("vocabulary", adb.cbook.name) not in events
 
 
 def test_outer_denial_hides_a_deeper_invalid_auth_route(adb, world, routes, events):
@@ -534,8 +541,9 @@ def test_outer_denial_hides_a_deeper_invalid_auth_route(adb, world, routes, even
     events.clear()
     assert _client(stranger).get(url).status_code == 403
     assert _auth_events(events) == [("auth", "Publisher", "model")]
+    client = _client(reader)
     with pytest.raises(ImproperlyConfigured, match=REFUSED):
-        _client(reader).get(url)
+        client.get(url)
 
 
 def test_anonymous_and_missing_ancestors_do_no_auth_route_work(adb, world, routes, events):
@@ -590,8 +598,10 @@ def test_all_none_local_guardian_gates_refuse_shard_auth_records(adb, world, rou
     assert adb.gloc.permissions  # warm vocabulary: the route check still runs
     routes.read[TABLES[table]] = "shard"
     events.clear()
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
-        client.get(_guardian_local_url(adb, name))
+    with captured() as sql:
+        url = _guardian_local_url(adb, name)
+        with pytest.raises(ImproperlyConfigured, match=REFUSED):
+            client.get(url)
     _assert_refused_without_auth_reads(sql)
     assert ("provider", adb.none.name) not in events
     assert _auth_events(events) == [("auth", "Book", "guardian")]
@@ -616,8 +626,10 @@ def test_all_none_local_guardian_gates_on_default(adb, world, routes):
 def test_local_guardian_gate_refuses_an_actor_bound_to_shard(adb, world, routes):
     shard_actor = User.objects.using("shard").get(pk=_actor("aa_lg_bound", superuser=True).pk)
     for name in ("detail", "list"):
-        with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
-            _call(_guardian_local_url(adb, name), shard_actor)
+        with captured() as sql:
+            url = _guardian_local_url(adb, name)
+            with pytest.raises(ImproperlyConfigured, match=REFUSED):
+                _call(url, shard_actor)
         _assert_refused_without_auth_reads(sql)
 
 
@@ -628,8 +640,10 @@ def test_local_guardian_wrong_copy_is_never_consulted(adb, world, routes):
     client = _client(user)
     assert client.get(_guardian_local_url(adb, "detail")).status_code == 403
     routes.read[Permission] = "shard"
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
-        client.get(_guardian_local_url(adb, "detail"))
+    with captured() as sql:
+        url = _guardian_local_url(adb, "detail")
+        with pytest.raises(ImproperlyConfigured, match=REFUSED):
+            client.get(url)
     _assert_refused_without_auth_reads(sql)
 
 
@@ -685,8 +699,10 @@ def test_nested_group_manage_gate_refuses_shard_auth_records(adb, world, routes,
     assert client.get(_manage_url(adb, adb.cloc)).status_code == 200
     routes.read[TABLES[table]] = "shard"
     events.clear()
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
-        client.get(_manage_url(adb, adb.cloc))
+    with captured() as sql:
+        url = _manage_url(adb, adb.cloc)
+        with pytest.raises(ImproperlyConfigured, match=REFUSED):
+            client.get(url)
     _assert_refused_without_auth_reads(sql)
     assert ("holders", adb.cloc.name) not in events
 
@@ -731,11 +747,14 @@ def test_nested_manage_member_reaches_context_and_rejects_auth_routing(adb, worl
     events.clear()
     assert client.get(_manage_url(adb, viewset)).status_code == 200
     auth_at = [index for index, event in enumerate(events) if event[0] == "auth"]
-    assert auth_at and ("matrix", viewset.name) in events[auth_at[0] :]
+    assert auth_at
+    assert ("matrix", viewset.name) in events[auth_at[0] :]
     routes.read[Permission] = "shard"
     events.clear()
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
-        client.get(_manage_url(adb, viewset))
+    with captured() as sql:
+        url = _manage_url(adb, viewset)
+        with pytest.raises(ImproperlyConfigured, match=REFUSED):
+            client.get(url)
     _assert_refused_without_auth_reads(sql)
     assert ("holders", viewset.name) not in events
     assert ("matrix", viewset.name) not in events
@@ -747,14 +766,17 @@ def test_guardian_manage_holders_refuse_a_shard_grant_route(adb, world, routes, 
     client = _client(_manage_member("aa_gm", superuser=True))
     routes.read[GroupObjectPermission] = "shard"
     events.clear()
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
-        client.get(_manage_url(adb, adb.gloc))
+    with captured() as sql:
+        url = _manage_url(adb, adb.gloc)
+        with pytest.raises(ImproperlyConfigured, match=REFUSED):
+            client.get(url)
     # the page's own permission rows read (default-routed) Django auth records first; no grant table is read
     grants = ('"guardian_groupobjectpermission"', '"guardian_userobjectpermission"')
     assert [q for q in _sql(sql.default) + _sql(sql.shard) if any(table in q for table in grants)] == []
     assert _foreign_sql(sql.shard) == []
     # refused in the Guardian holder query, before the core holders it extends
-    assert _auth_events(events)[-1] == ("auth", "Book", "guardian") and ("holders", adb.gloc.name) not in events
+    assert _auth_events(events)[-1] == ("auth", "Book", "guardian")
+    assert ("holders", adb.gloc.name) not in events
     view = adb.gloc.get_view_class("manage")()
     view.setup(RequestFactory().get(_manage_url(adb, adb.gloc)), **{f"{adb.none.name}_pk": 41})
     view.request.user = User.objects.get(username="aa_gm")
@@ -865,8 +887,10 @@ def test_local_core_gate_on_default_keeps_its_outcome(adb, world, routes):
 def test_local_core_gate_refuses_an_actor_bound_to_shard(adb, world, routes, events):
     shard_actor = User.objects.using("shard").get(pk=_actor("aa_cb", superuser=True).pk)
     events.clear()
-    with captured() as sql, pytest.raises(ImproperlyConfigured, match=REFUSED):
-        _call(_local_url(adb, adb.cloc, "detail"), shard_actor)
+    with captured() as sql:
+        url = _local_url(adb, adb.cloc, "detail")
+        with pytest.raises(ImproperlyConfigured, match=REFUSED):
+            _call(url, shard_actor)
     _assert_refused_without_auth_reads(sql)
     assert [event for event in events if event[0] in ("child", "state")] == []
 
@@ -886,8 +910,9 @@ def test_protected_core_child_checks_the_ancestor_then_the_local_records(adb, wo
     assert _client(parent_only).get(url).status_code == 403
     routes.read[Permission] = "shard"
     events.clear()
+    client = _client(reader)
     with pytest.raises(ImproperlyConfigured, match=REFUSED):
-        _client(reader).get(url)
+        client.get(url)
     assert _auth_events(events) == [("auth", "Publisher", "model")]
 
 

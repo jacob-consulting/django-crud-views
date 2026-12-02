@@ -1,9 +1,12 @@
 """Capability and accessibility contracts of the shipped row control template."""
 
 from html.parser import HTMLParser
+from types import SimpleNamespace
 
 import pytest
 from django.template.loader import render_to_string
+from django.utils import translation
+from lxml import html
 from pydantic import ValidationError
 
 from crud_views.lib.formsets import FormSet, FormSets
@@ -64,6 +67,14 @@ def test_stock_controls_render_real_formset_capabilities(
         assert button["cv-data-formset-form-prefix"] == form.prefix
         assert button["aria-label"] == button["title"]
         assert button["aria-label"]
+    for key, label in {
+        "cv-form-ctrl-up": "Move up",
+        "cv-form-ctrl-down": "Move down",
+        "cv-form-ctrl-add": "Add row",
+        "cv-form-ctrl-delete": "Delete row",
+    }.items():
+        if key in controls:
+            assert controls[key]["aria-label"] == label
     if not edit_only:
         assert controls["cv-form-ctrl-add"]["aria-label"] == "Add row"
     if can_delete and can_delete_extra:
@@ -76,3 +87,51 @@ def test_formset_declaration_keys_keep_existing_grammar():
     assert FormSets(formsets={"line-items": declaration}).formsets["line-items"].key == "line-items"
     with pytest.raises(ValidationError, match="Formset key must contain"):
         FormSets(formsets={"line.items:detail": declaration})
+
+
+@pytest.mark.parametrize("language", ["en", "de"])
+def test_order_icons_keep_translated_names_and_native_submit_values(language):
+    with translation.override(language):
+        markup = render_to_string(
+            "crud_views/snippets/card_order.html",
+            {
+                "view": SimpleNamespace(cv_order_fields=["name"]),
+                "cv_order_param": "order",
+                "cv_order_dir_param": "dir",
+                "cv_order_dir": "asc",
+                "cv_order_choices": [{"name": "name", "label": "Name", "selected": True}],
+            },
+        )
+        names = [translation.gettext("Ascending"), translation.gettext("Descending")]
+    document = html.fromstring(markup)
+    assert document.cssselect('label[for="cv-order-select"]')
+    assert document.cssselect("select#cv-order-select")
+    controls = document.cssselect("button")
+    assert [control.get("value") for control in controls] == ["asc", "desc"]
+    for control, name in zip(controls, names, strict=True):
+        assert control.get("type") == "submit"
+        assert control.get("name") == "dir"
+        assert control.get("aria-label") == name
+        assert control.get("title") == name
+        assert not control.text_content().strip()
+        assert control.cssselect("i, svg")
+
+
+@pytest.mark.parametrize("detail", [None, "", 'Help <em>literal</em> & "quoted"'])
+def test_property_detail_icon_name_matches_escaped_tooltip(detail):
+    from crud_views_object_detail.lib.resolvers import ResolvedProperty
+
+    prop = ResolvedProperty(path="name", label="Name", value="Example", detail=detail)
+    markup = render_to_string("crud_views_object_detail/layouts/card-rows/property.html", {"prop": prop})
+    document = html.fromstring(markup)
+    controls = document.cssselect("button")
+    assert len(controls) == (1 if detail else 0)
+    assert "Example" in document.text_content()
+    if detail:
+        (control,) = controls
+        assert control.get("type") == "button"
+        assert control.get("aria-label") == detail
+        assert control.get("title") == detail
+        assert not control.text_content().strip()
+        assert control.cssselect("i, svg")
+        assert not document.cssselect("em")

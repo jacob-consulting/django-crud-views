@@ -28,8 +28,9 @@ ALLOW_INACTIVE = "django.contrib.auth.backends.AllowAllUsersModelBackend"
 
 
 @pytest.fixture
-def ct_routes(db, monkeypatch):
+def ct_routes(db, monkeypatch, cv_guardian_publisher):
     """Restore routes, settings, registry and permission/content-type caches after disposable grants."""
+    # Load shipped routes before snapshotting; first-request URL imports must survive this fixture's teardown.
     registry = dict(_REGISTRY)
     vocabulary = dict(check_module._VOCAB_CACHE)
     permissions = [(vs, vs._default_permissions) for vs in registry.values()]
@@ -122,7 +123,8 @@ def test_configured_base_content_type_registered_access(ct_routes, client, path_
     if path_kind == "helper":
         scope = Car.objects.using("default").filter(pk__in=[granted.pk, sibling.pk]).order_by("pk")
         result = routes.viewset.get_objects_for_user(user, "view", qs=scope)
-        assert result.model is Car and result.db == scope.db
+        assert result.model is Car
+        assert result.db == scope.db
         assert _pks(result) == [granted.pk]
         assert not routes.viewset.get_objects_for_user(user, "view", qs=scope.filter(pk=sibling.pk)).exists()
         assert not routes.viewset.get_objects_for_user(user, "view", qs=scope.none()).exists()
@@ -164,7 +166,8 @@ def test_configured_content_type_actor_policy(ct_routes, client, actor, active):
     strict = [granted.pk, sibling.pk] if actor == "superuser" else [granted.pk] if actor in {"object", "group"} else []
     strict = sorted(strict) if active else []
     result = routes.viewset.get_objects_for_user(user, "view", qs=scope)
-    assert result.model is Car and result.db == scope.db
+    assert result.model is Car
+    assert result.db == scope.db
     assert _pks(result) == strict
     assert not routes.viewset.get_objects_for_user(user, "view", qs=scope.none()).exists()
     assert _pks(routes.viewset.get_objects_for_user(user, "view", qs=scope.filter(pk=sibling.pk))) == (
@@ -269,7 +272,8 @@ def test_configured_content_type_custom_permissions(ct_routes, client, codename,
     assert not routes.viewset.get_objects_for_user(user, key).exists()
     routes.viewset.assign_perm(key, user, granted)
     grant = UserObjectPermission.objects.get(user=user)
-    assert grant.permission_id == permission.pk and grant.content_type_id == base_ct.pk
+    assert grant.permission_id == permission.pk
+    assert grant.content_type_id == base_ct.pk
     assert grant.object_pk == str(granted.pk)
     assert _pks(routes.viewset.get_objects_for_user(user, key)) == [granted.pk]
     client.force_login(user)
@@ -337,11 +341,13 @@ def test_configured_content_type_explicit_mapping_mismatch(ct_routes, client, pa
     user = User.objects.create_user(username="ct_mismatch")
     assign_perm("view_vehicle", user, car)
     client.force_login(user)
-    with pytest.raises(MixedContentTypeError, match="Content type for given perms and klass differs"):
-        if path_kind == "helper":
+    if path_kind == "helper":
+        with pytest.raises(MixedContentTypeError, match="Content type for given perms and klass differs"):
             routes.viewset.get_objects_for_user(user, "view")
-        else:
-            client.get(_url(routes, "list"))
+    else:
+        url = _url(routes, "list")
+        with pytest.raises(MixedContentTypeError, match="Content type for given perms and klass differs"):
+            client.get(url)
     assert routes.viewset.permissions is configured
 
 
@@ -362,11 +368,13 @@ def test_configured_content_type_invalid_keys(ct_routes, monkeypatch, helper, ac
     monkeypatch.setattr(guardian.shortcuts, helper, shortcut)
     scope = Mock()
     scope.none.side_effect = AssertionError("queryset accessed before key validation")
-    with pytest.raises(ValueError) as error:
-        if helper == "get_objects_for_user":
+    if helper == "get_objects_for_user":
+        with pytest.raises(ValueError) as error:
             routes.viewset.get_objects_for_user(user, invalid, qs=scope)
-        else:
-            getattr(routes.viewset, helper)(invalid, user, car)
+    else:
+        operation = getattr(routes.viewset, helper)
+        with pytest.raises(ValueError) as error:
+            operation(invalid, user, car)
     assert str(error.value) == (f"Invalid permission key {invalid!r}. Valid keys: 'add', 'change', 'delete', 'view'.")
     shortcut.assert_not_called()
     assert (list(UserObjectPermission.objects.values()), list(GroupObjectPermission.objects.values())) == before
@@ -383,11 +391,13 @@ def test_configured_content_type_explicit_keys_are_exact(ct_routes, helper, inva
     viewset = ct_routes(viewset_class=ExplicitViewSet).viewset
     car = Car.objects.create(name="Exact configured key", doors=4)
     user = User.objects.create_user(username="ct_exact", is_active=False)
-    with pytest.raises(ValueError, match="Valid keys: 'réviser '"):
-        if helper == "get_objects_for_user":
+    if helper == "get_objects_for_user":
+        with pytest.raises(ValueError, match="Valid keys: 'réviser '"):
             viewset.get_objects_for_user(user, invalid)
-        else:
-            getattr(viewset, helper)(invalid, user, car)
+    else:
+        operation = getattr(viewset, helper)
+        with pytest.raises(ValueError, match="Valid keys: 'réviser '"):
+            operation(invalid, user, car)
     assert not UserObjectPermission.objects.filter(user=user).exists()
 
 
@@ -402,8 +412,10 @@ def test_configured_content_type_default_controls(ct_routes, client, monkeypatch
     assert routes.viewset.permissions["view"] == value
     assign_perm(value, user, granted)
     result = routes.viewset.get_objects_for_user(user, "view")
-    assert result.model is model and result.db == "default"
-    assert _pks(result) == [granted.pk] and isinstance(result[0], model)
+    assert result.model is model
+    assert result.db == "default"
+    assert _pks(result) == [granted.pk]
+    assert isinstance(result[0], model)
     client.force_login(user)
     assert _pks(client.get(_url(routes, "list")).context["object_list"]) == [granted.pk]
     assert client.get(_url(routes, "detail", pk=granted.pk)).status_code == 200
@@ -426,11 +438,15 @@ def test_configured_content_type_supplied_database_alias(ct_routes):
     user = User.objects.create_user(username="ct_alias", is_superuser=True)
     scope = Car.objects.using("shard").filter(doors=4)
     result = viewset.get_objects_for_user(user, "view", qs=scope)
-    assert result.model is Car and result.db == "shard"
+    assert result.model is Car
+    assert result.db == "shard"
     assert list(result) == [included]
-    assert result[0].name == "Shard included" and result[0]._state.db == "shard"
+    assert result[0].name == "Shard included"
+    assert result[0]._state.db == "shard"
     empty = viewset.get_objects_for_user(user, "view", qs=scope.none())
-    assert empty.model is Car and empty.db == "shard" and not empty.exists()
+    assert empty.model is Car
+    assert empty.db == "shard"
+    assert not empty.exists()
 
 
 @pytest.mark.parametrize("scenario", ["empty", "nonempty", "settings_change"])

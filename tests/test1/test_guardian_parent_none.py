@@ -477,7 +477,8 @@ def test_list_create_control_uses_url_parent_for_state(pn, client, monkeypatch, 
     assert ctx["cv_access"] is True
     assert ctx["cv_action_enabled"] is True
     assert create_url in response.content.decode()
-    assert pn.hook_calls and all(isinstance(obj, Publisher) for obj in pn.hook_calls)
+    assert pn.hook_calls
+    assert all(isinstance(obj, Publisher) for obj in pn.hook_calls)
 
     # authorized but state-disabled: permission field stays True, state False, button unavailable
     records.clear()
@@ -936,7 +937,8 @@ def test_child_page_inactive_actor_denied(pn, client, monkeypatch, publisher_a, 
     assert pn.BookCreate.cv_has_access(user, child) is False
     assert pn.BookCreate.cv_create_has_access(user, None, child) is False
     assert pn.BookCreate.cv_action_enabled(user, publisher_a) is True  # state is not permission
-    assert pn.hook_calls and pn.hook_calls[-1].pk == publisher_a.pk
+    assert pn.hook_calls
+    assert pn.hook_calls[-1].pk == publisher_a.pk
 
 
 # ── card actions ──────────────────────────────────────────────────────────────
@@ -1036,7 +1038,8 @@ def test_core_detail_page_state_hook_receives_page_object(
     calls = _spy_state(monkeypatch, AuthorUpdateView)
     assert client_user_author_view.get(f"/author/{author_douglas_adams.pk}/detail/").status_code == 200
     if change_grant:
-        assert calls and all(type(obj) is Author and obj.pk == author_douglas_adams.pk for obj in calls)
+        assert calls
+        assert all(type(obj) is Author and obj.pk == author_douglas_adams.pk for obj in calls)
     else:
         assert calls == []
 
@@ -1056,6 +1059,7 @@ def test_guardian_top_level_page_and_card_state_hooks_receive_row(
     assert client_guardian.get(f"/guardian_author/{author_douglas_adams.pk}/detail/").status_code == 200
     assert client_guardian.get("/guardian_author/card/").status_code == 200
     if change_grant:
-        assert calls and all(type(obj) is Author and obj.pk == author_douglas_adams.pk for obj in calls)
+        assert calls
+        assert all(type(obj) is Author and obj.pk == author_douglas_adams.pk for obj in calls)
     else:
         assert calls == []

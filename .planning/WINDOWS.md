@@ -2,9 +2,9 @@
 schema_version: 1
 open_count: 0
 waived_count: 9
-fixed_count: 41
-total_count: 50
-last_updated: 2026-12-02T12:37:01.282Z
+fixed_count: 42
+total_count: 51
+last_updated: 2026-12-02T19:07:12.775Z
 ---
 
 # Broken Windows Ledger
@@ -65,6 +65,7 @@ last_updated: 2026-12-02T12:37:01.282Z
 | 48 | 06.29 | deviation | tests/test1/test_crispy_columns.py |  | Task 3 compatibility tests were already green after Task 1; no new behavior implementation or fabricated RED was needed. | fixed |  | 2026-11-12T13:46:50.921Z | 2026-11-12T13:47:36.024Z |
 | 49 | 06.58 | deviation | tests/test1/test_button_classes_templates.py |  | Wave 1 full regression exposed three stale experimental toggle expectations across two test files; synchronized exact p-2 default and all 127 tests in both files passed (f5ec9a80). | fixed |  | 2026-12-02T12:37:00.818Z | 2026-12-02T12:37:00.974Z |
 | 50 | 06.58 | deviation | tests/browser/experimental-navigation.cjs |  | Focused/full reports shared screenshot paths and could invalidate one another; separated screenshots by selection, reran N/S/B, and cross-validated both saved reports (fefc52a6). | fixed |  | 2026-12-02T12:37:01.126Z | 2026-12-02T12:37:01.282Z |
+| 51 | 06.59 | deviation | .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json |  | Plan 04 task 2 nested conftest startup ordering: exact explicit-module invocation fails before Django initialization; equivalent directory collection selects and passes all 187 required cases. | fixed |  | 2026-12-02T19:07:07.446Z | 2026-12-02T19:07:12.775Z |
 
 ````json
 [
@@ -677,6 +678,19 @@ last_updated: 2026-12-02T12:37:01.282Z
     "reason": "",
     "recorded_at": "2026-12-02T12:37:01.126Z",
     "resolved_at": "2026-12-02T12:37:01.282Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 51,
+    "kind": "deviation",
+    "phase": "06.59",
+    "file": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json",
+    "line": null,
+    "description": "Plan 04 task 2 nested conftest startup ordering: exact explicit-module invocation fails before Django initialization; equivalent directory collection selects and passes all 187 required cases.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-02T19:07:07.446Z",
+    "resolved_at": "2026-12-02T19:07:12.775Z",
     "milestone": "v1.0"
   }
 ]

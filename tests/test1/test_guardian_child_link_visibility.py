@@ -880,7 +880,8 @@ def test_preservation_create_policy_gates_before_hook(links, world, monkeypatch,
 
     def deny_after_parent(user, rendering_view, parent_obj):
         spy.assert_called_once_with(actor, parent)
-        assert user is actor and parent_obj is parent
+        assert user is actor
+        assert parent_obj is parent
         state.assert_not_called()
         return False
 

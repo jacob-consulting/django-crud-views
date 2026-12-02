@@ -209,11 +209,13 @@ def test_client_requests_get_distinct_users_and_checkers(grant_source):
     first_response, second_response = client.get(url), client.get(url)
     assert first_response.status_code == second_response.status_code == 200
     first, second = first_response.wsgi_request.user, second_response.wsgi_request.user
-    assert isinstance(first, SimpleLazyObject) and isinstance(second, SimpleLazyObject)
+    assert isinstance(first, SimpleLazyObject)
+    assert isinstance(second, SimpleLazyObject)
     assert first.pk == second.pk == actor.pk  # Force lazy resolution before identity inspection.
     assert first is not second
     assert first._wrapped is not second._wrapped
-    assert first._wrapped is not actor and second._wrapped is not actor
+    assert first._wrapped is not actor
+    assert second._wrapped is not actor
     assert first._cv_guardian_checker is first._wrapped._cv_guardian_checker
     assert second._cv_guardian_checker is second._wrapped._cv_guardian_checker
     assert first._cv_guardian_checker is not second._cv_guardian_checker

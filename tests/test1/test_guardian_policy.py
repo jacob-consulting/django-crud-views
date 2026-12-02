@@ -754,11 +754,13 @@ def test_invalid_helper_keys_validate_before_guardian_or_permission_writes(
     scope = Mock()
     scope.none.side_effect = AssertionError("queryset accessed before key validation")
 
-    with pytest.raises(ValueError) as error:
-        if helper == "get_objects_for_user":
+    if helper == "get_objects_for_user":
+        with pytest.raises(ValueError) as error:
             pol.pub_vs.get_objects_for_user(user, perm, qs=scope)
-        else:
-            getattr(pol.pub_vs, helper)(perm, user, obj)
+    else:
+        operation = getattr(pol.pub_vs, helper)
+        with pytest.raises(ValueError) as error:
+            operation(perm, user, obj)
 
     assert str(error.value) == _key_error(perm, pol.pub_vs.permissions)
     shortcut.assert_not_called()
@@ -790,11 +792,13 @@ def test_diagnostics_list_sorted_actual_configured_keys(pol, publishers, helper,
     pol.pub_vs._default_permissions = OrderedDict(
         [("zebra", original["delete"]), ("réviser", original["view"]), ("alpha", original["change"])]
     )
-    with pytest.raises(ValueError) as error:
-        if helper == "get_objects_for_user":
+    if helper == "get_objects_for_user":
+        with pytest.raises(ValueError) as error:
             pol.pub_vs.get_objects_for_user(user, invalid)
-        else:
-            getattr(pol.pub_vs, helper)(invalid, user, obj)
+    else:
+        operation = getattr(pol.pub_vs, helper)
+        with pytest.raises(ValueError) as error:
+            operation(invalid, user, obj)
     assert str(error.value) == _key_error(invalid, pol.pub_vs.permissions)
 
 
@@ -819,7 +823,8 @@ def test_custom_unicode_key_round_trip_preserves_permission_and_queryset_types(p
     scope = Publisher.objects.filter(pk__in=[obj.pk, other.pk]).order_by("pk")
     result = pol.pub_vs.get_objects_for_user(user, "réviser", qs=scope)
     assert isinstance(result, QuerySet)
-    assert result.model is Publisher and result.db == scope.db
+    assert result.model is Publisher
+    assert result.db == scope.db
     assert list(result) == [obj]
     assert type(result[0].pk) is type(obj.pk)
     assert not pol.pub_vs.get_objects_for_user(user, "réviser", qs=scope.none()).exists()
@@ -904,7 +909,9 @@ def test_strict_helper_preserves_uuid_queryset_identities(author_douglas_adams, 
     cv_guardian_author.assign_perm("view", user, author_douglas_adams)
     scope = Author.objects.filter(pk__in=[author_douglas_adams.pk, author_terry_pratchett.pk])
     result = cv_guardian_author.get_objects_for_user(user, "view", qs=scope)
-    assert isinstance(result, QuerySet) and result.model is Author and result.db == scope.db
+    assert isinstance(result, QuerySet)
+    assert result.model is Author
+    assert result.db == scope.db
     assert list(result) == [author_douglas_adams]
     assert isinstance(result[0].pk, uuid.UUID)
     assert result[0].pk == author_douglas_adams.pk

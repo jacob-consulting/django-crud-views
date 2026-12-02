@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 22
+current_plan: 23
 status: executing
-stopped_at: Completed 06.59-21-PLAN.md
-last_updated: "2026-12-02T22:30:56.177Z"
+stopped_at: Completed 06.59-22-PLAN.md
+last_updated: "2026-12-02T22:46:06.140Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: bcbaa5323743b813d000c23110f29aa1919c2542
+state_head: 4beb95dfe42fbf68bb853ca2aa3cac0260f4ac79
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 373
+  completed_plans: 374
 milestone_name: milestone
 ---
 
@@ -33,14 +33,20 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 22
+Current Plan: 23
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 373/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 374/388 plans executed
+
+### Phase 06.59 plan 22 — 2026-12-02
+
+- All 144 assigned button/icon keys have current individual local evidence: 105 ordered conjunction splits, 20 exception setup extractions, two setup-only fixture returns and two restored global assignments; fifteen specific technical recommendations preserve conflicting set comparisons, already-actual-first snapshots and constructor-first exceptional pipelines. Every operand/message/scenario, lazy fixture, constructor, literal-label escape, class precedence and icon/label mode is preserved; all five form-button goldens are byte-identical. Remote treatment remains pending.
+- Final exact focused selections pass 1,923, 1,039 and 189 tests (3,151 total, no skips); three validators pass 42, 84 and 18 keys, all twelve complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. Own earlier receipts retained under prior_evidence; no sibling evidence changed. Draft indentation errors were caught and corrected before commit; the failed task2 log retains its original identity.
+- Task commits 39bfb357, f49d7e78 and c255b67c; immediate SUMMARY 4beb95df precedes tracking. ROADMAP accepted 22/36; STATE advanced once to plan 23 and 374/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 21 — 2026-12-02
 
@@ -2696,6 +2702,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P19 | 4min | 2 tasks | 8 files |
 | Phase 06.59 P20 | 6min | 3 tasks | 15 files |
 | Phase 06.59 P21 | 3min | 2 tasks | 10 files |
+| Phase 06.59 P22 | 10min | 3 tasks | 15 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3230,6 +3237,9 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Preserve exceptional export collection/teardown with individual S5778 rationale; isolate endpoint URL and Guardian view construction without changing later manage requests.
 - [Phase 06.59]: Preserve the narrow AttributeError compatibility diagnostic and original failure message for known Django translation proxy layouts; record an individual S8714 intentional-contract recommendation.
 - [Phase 06.59]: Compute the tested URL and Guardian view callable before the original exception contexts, preserving admission and request order.
+- [Phase 06.59]: Preserve seven constant-set assertions that conflict with mandatory Ruff SIM300 and six already-actual-first snapshot comparisons; record individual technical recommendations.
+- [Phase 06.59]: Preserve two constructor-first exceptional pipelines and their layout/input scenarios; no unrelated prerequisite can be extracted without changing their order.
+- [Phase 06.59]: Use the existing form_map monkeypatch fixture for both global assignments and return None from two setup-only fixtures without teardown.
 
 ### Pending Todos
 
@@ -3347,6 +3357,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T22:30:33.427Z
-Stopped at: Completed 06.59-21-PLAN.md
+Last session: 2026-12-02T22:45:42.741Z
+Stopped at: Completed 06.59-22-PLAN.md
 Resume file: None

@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 7ffbf8196b70d0f3f6ef072dafa7fe7d1dabd48c
+last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
 last_mapped_at: 2026-12-02
 ---
 # Testing Patterns
@@ -32,14 +32,18 @@ nox -s "examples-3.12(django='5.2')" -- -n 4    # Separate example Django projec
 task test                                    # nox, then remove .nox
 npm test                                     # JavaScript unit suite
 npm run test:watch                            # JavaScript watch mode
-npm run test:integration                      # Python-rendered HTML/JS integration
+CV_FRAGMENT_PYTHON=/path/to/python npm run test:integration # Python-rendered HTML/JS integration
 node --test tests/browser/experimental-navigation.test.cjs
 node tests/browser/experimental-navigation.cjs --case smoke --output /tmp/cv-navigation-smoke.json
+node tests/browser/experimental-navigation.cjs --case styles --output /tmp/cv-navigation/styles.json
+node tests/browser/experimental-navigation.cjs --case all --output /tmp/cv-navigation/all.json
 ```
 - Broad pytest runs should use `-n auto` or bounded `-n N`, per `CLAUDE.md`. Explain a concrete isolation/debugging reason for broad serial execution; tiny selections may avoid worker startup costs.
 - Keep core and example runs in separate processes: `tests/test1/conftest.py` calls `settings.configure()`, while `examples/bootstrap5/pytest.ini` selects a project settings module.
 - Example nox sessions invoke pytest without workers by default in `noxfile.py`; passing `-- -n 4` follows the broad local multicore preference.
 - Deliberate checkout-source runs can use `PYTHONPATH=src` at the root or `PYTHONPATH=../../src` inside `examples/bootstrap5/`; core distribution sessions explicitly clear this override in `noxfile.py`.
+- `tests/js-integration/python.js` requires an explicit usable `CV_FRAGMENT_PYTHON`; select an interpreter with the project's Django test dependencies. Missing/unusable selections fail rather than silently selecting another runtime.
+- Example export-consumer tests require Node to resolve jsdom. Install dependencies through the existing `package.json` workflow, or set `NODE_PATH` to an already installed dependency directory when borrowing dependencies across worktrees; see `.github/workflows/tests.yml` and `examples/bootstrap5/navigation_demo/tests.py`.
 
 ## Test File Organization
 
@@ -114,6 +118,7 @@ def registry(monkeypatch):
 - Spy with `Mock(wraps=...)` when the real access checker must execute; see `tests/test1/test_experimental_navigation_access.py`.
 - Use failing mocks to prove unused features do no work; `tests/test1/test_experimental_navigation_preservation.py` forbids resolver, renderer, collector and provider execution.
 - Use `override_settings` for invocation-time settings; patch directly where setting-change signals cause unwanted state changes, as documented by `pipeline_setting` in `tests/test1/conftest.py`.
+- Browser validator unit tests build synthetic evidence and mutate individual fields, recursively remove observed leaves, and require rejection of missing or contradictory data in `tests/browser/experimental-navigation.test.cjs`. Keep synthetic validator fixtures distinct from actual browser acceptance reports.
 
 **What to Mock:**
 - Explicit boundaries and failure modes: runtime adapters, named registries and forbidden work; see `tests/js/experimental-navigation.test.js`.
@@ -172,11 +177,18 @@ pytest tests -n auto --cov --cov-report=html
 - `tests/test1/test_experimental_navigation_preservation.py` compares full response bytes and SQL on stable pages with unused experimental names; CSRF randomness and permission caches are controlled.
 - Query budgets use `CaptureQueriesContext` and `django_assert_num_queries`; cold/warm permission-cache conditions are explicit in `tests/test1/test_experimental_navigation_access.py` and example navigation tests.
 - `tests/js-integration/formset.test.js` and `tests/js-integration/js-config.test.js` use the separate `vitest.integration.config.js`; default `npm test` excludes them.
+- `tests/js-integration/formset.test.js` evaluates the shipped formset JavaScript against real Django-rendered pages/fragments, serializes actual DOM FormData, and posts it before test routes/database teardown. Preserve this cross-language boundary instead of copying expected server HTML into fixtures.
 
 **E2E Tests:**
-- `tests/browser/experimental-navigation.cjs` runs standalone Playwright automation with smoke/all selections, owned server/database cleanup, screenshots, runtime/source/asset hashes and real-browser assertions.
+- `tests/browser/experimental-navigation.cjs` runs standalone Playwright automation with `smoke`, `styles` and `all` selections, owned server/database cleanup, screenshots, runtime/source/asset hashes and real-browser assertions.
 - Runtime overrides include `CV_NAVIGATION_PYTHON`, `CV_NAVIGATION_PLAYWRIGHT`, `CV_NAVIGATION_CHROMIUM` and `CV_NAVIGATION_ASSETS_DIR`; inspect requirements in `tests/browser/experimental-navigation.cjs` before running.
+- Configure these runtime overrides for the Node validator suite too when its missing-assets probe cannot use a local default interpreter. `tests/browser/experimental-navigation.test.cjs` starts runner subprocesses to test runtime and asset failures.
+- `styles` requires exactly `styles-stock` and `styles-theme`; `all` also requires both cases, while `smoke` retains its own bounded selection. See `requiredCases` in `tests/browser/experimental-navigation.cjs`.
+- Both style selections share strict acceptance for computed typography, padding, minimums, actual target geometry, grid alignment, nested indentation and wrapping at 1280px/320px. The isolated fixture loads Bootstrap, then ordinary theme classes, then stock CSS; it does not depend on demo styles. See `tests/browser/templates/experimental_navigation/styles.html` and `validateStyleFacts` in `tests/browser/experimental-navigation.cjs`.
+- Use actual Tab focus and native Space/Enter actions to prove visible focus, expanded/visible state changes and zero disclosure requests; these are required observations in `tests/browser/experimental-navigation.cjs`, alongside source hashes, served CSS/JavaScript hashes and measured duration.
+- Retain captures under `screenshots/{selection}/{case}.png` relative to the report directory. The capture helper in `tests/browser/experimental-navigation.cjs` separates focused/full receipts so later runs of another selection cannot replace their screenshot bytes. Validate co-located reports against their own capture hashes.
 - `tests/browser/experimental-navigation.test.cjs` validates evidence rejection, missing runtime/assets and process cleanup; validator success alone does not establish a passing browser run.
+- Exact style expectations describe the source-hashed Bootstrap fixture and selected Chromium runtime in `tests/browser/experimental-navigation.cjs`; they do not establish a cross-browser or supported-version matrix result. Phase execution receipts are in `.planning/phases/06.58-make-stock-experimental-navigation-tree-styles-easier-for-th/06.58-REGRESSION.md`.
 - `.github/workflows/js.yml` runs `npm test`; browser evidence and JS integration checks are separate from that workflow.
 
 ## Common Patterns

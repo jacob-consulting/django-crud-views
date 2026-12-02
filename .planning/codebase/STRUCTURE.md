@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 7ffbf8196b70d0f3f6ef072dafa7fe7d1dabd48c
+last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
 last_mapped_at: 2026-12-02
 ---
 # Codebase Structure
@@ -78,6 +78,9 @@ django-crud-views/
   - `src/crud_views_experimental/navigation/_diagnostics.py`: Operation measurements.
   - `src/crud_views_experimental/apps.py`: Installation-gated integration.
 - Add experimental templates under `src/crud_views_experimental/templates/crud_views_experimental/navigation/`, assets under `src/crud_views_experimental/static/crud_views_experimental/navigation/`.
+- `src/crud_views_experimental/apps.py` owns the 18 existing `experimental-navigation-top:*` / `experimental-navigation-tree:*` class defaults; do not put experimental inventory into stable core defaults.
+- `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css` owns zero-specificity visual defaults using whole-selector `:where(...)`, alongside protected grid-placement, wrapping, focus and disclosure rules.
+- `src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html` consumes the existing group/list/toggle slots. Group typography, Bootstrap list utilities and toggle button utilities belong to the defaults in `apps.py`.
 
 **Runnable examples:**
 - Purpose: Show complete consumer applications and provide application-level regression coverage.
@@ -92,6 +95,13 @@ django-crud-views/
 - Example templates live in `examples/bootstrap5/navigation_demo/templates/navigation_demo/`.
 - Export interaction and local styling live in `examples/bootstrap5/navigation_demo/static/navigation_demo/export.js` and `navigation.css`.
 - Keep the nested/flat comparison out of core: `flat_question_answer` is an application ViewSet over the existing QuestionAnswer model, declared alongside the nested ViewSets in `examples/bootstrap5/navigation_demo/views.py`.
+
+**Browser acceptance fixtures:**
+- Purpose: Exercise shipped markup/assets in a controlled server and browser, including deliberately earlier theme CSS.
+- Contains: Python fixture servers, Node acceptance drivers, report/config tests and fixture-only templates in `tests/browser/`.
+- Key files: `tests/browser/experimental_navigation_server.py` supplies stock/theme style scenarios; `tests/browser/templates/experimental_navigation/styles.html` loads compact theme classes before the stock navigation stylesheet.
+- `tests/browser/experimental-navigation.cjs` runs browser acceptance and produces evidence; `tests/browser/experimental-navigation.test.cjs` verifies the driver's report/config contracts.
+- Keep fixture-specific class mappings and middleware in `tests/browser/experimental_navigation_server.py`; these are not installed package theme code or a new navigation API.
 
 ## Key File Locations
 
@@ -121,6 +131,9 @@ django-crud-views/
 - `src/crud_views/lib/resource.py`: Non-ORM Resource API.
 - `src/crud_views/lib/assets.py`, `src/crud_views/lib/pipeline.py`: Asset registry and lazy pipeline sources.
 - `src/crud_views/lib/navbar.py`, `src/crud_views/lib/breadcrumb.py`: Stable navigation presentation helpers.
+- `src/crud_views/lib/button_classes.py`, `src/crud_views/lib/icons.py`: Layered theme/project class and icon configuration.
+- `src/crud_views_experimental/apps.py`: Installation-gated experimental navigation class defaults and checks.
+- `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`: Stock tree visual/structural styling boundary.
 - `src/crud_views/lib/manage_report.py`, `src/crud_views/lib/access_trace_runner.py`: Configuration and access reporting.
 
 **Testing:**
@@ -129,7 +142,10 @@ django-crud-views/
 - `tests/test1/od/`: Object-detail tests.
 - `tests/test1/golden/`: Expected HTML snapshots.
 - `tests/test1/test_experimental_navigation_checks.py`: Experimental configuration checks.
+- `tests/test1/test_experimental_navigation_rendering.py`: Stock rendering, class defaults and structural styling assertions.
 - `tests/js/experimental-navigation.test.js`: Experimental tree behavior.
+- `tests/browser/experimental-navigation.cjs`: Real browser tree acceptance, including stock versus compact-theme styles.
+- `tests/browser/templates/experimental_navigation/styles.html`: Fixture-only earlier theme stylesheet and stock asset loading.
 - `tests/js/helpers/`: JavaScript harness helpers.
 - `examples/bootstrap5/navigation_demo/tests.py`: Real example requests, source grants, flat/nested route isolation and HTML/export parity.
 - `examples/bootstrap5/project/test_navigation_logging.py`: Example navigation logging integration.
@@ -155,7 +171,7 @@ django-crud-views/
 - Primary code: Extend the nearest cohesive package in `src/crud_views/lib/`; put optional provider behavior in its owning `src/crud_views_*/` app.
 - Tests: Core behavior in `tests/test1/test_<feature>.py`; runnable application contracts in the relevant `examples/bootstrap5/<feature>/tests.py`.
 - Documentation: Stable APIs in `docs/reference/`; experimental APIs in `docs/experimental/`.
-- Maintainability constraint: Follow bounded, traceable opt-in additions required by `AGENTS.md`.
+- Maintainability constraint: Follow bounded, traceable opt-in additions required by `CLAUDE.md`.
 
 **New Component/Module:**
 - Implementation: Operation classes in `src/crud_views/lib/views/`; action/context helpers in `src/crud_views/lib/view/`.
@@ -167,6 +183,9 @@ django-crud-views/
 - Application providers: Keep selection, completion/count metadata and tenant/source scope in application `navigation.py`, following `examples/bootstrap5/navigation_demo/navigation.py`.
 - Flat example changes: Keep source grants, preloaded root and real current view in `examples/bootstrap5/navigation_demo/views.py`; verify route-family and owner isolation in `examples/bootstrap5/navigation_demo/tests.py`.
 - Browser behavior: `src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js`, tested by `tests/js/experimental-navigation.test.js`.
+- Styling: Keep complete utility-class defaults in `src/crud_views_experimental/apps.py`; keep stock visual rules inside whole-selector `:where(...)` in `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`. Preserve stock structural and interaction rules there.
+- Theme adoption guidance: Document ordinary slot replacements and CSS examples in `docs/reference/theme.md`, with the finite defaults table in `docs/reference/buttons.md`. Coordinate `item` gutter and `toggle` dimensions through their existing slots; the compact example is a recipe, not a density option.
+- Browser verification: Extend stock/theme fixture scenarios in `tests/browser/experimental_navigation_server.py`, fixture stylesheet in `tests/browser/templates/experimental_navigation/styles.html`, and acceptance in `tests/browser/experimental-navigation.cjs`; do not move fixture middleware or compact classes into production merely to exercise CSS overrides.
 
 **Utilities:**
 - Shared helpers: Add a focused module in `src/crud_views/lib/` only when ownership crosses existing packages.
@@ -193,7 +212,7 @@ django-crud-views/
 **`.planning/` and `superpowers/`:**
 - Purpose: Workflow artifacts and durable design context.
 - Generated: Mixed agent-authored and maintained documentation.
-- Committed: Tracked artifacts exist; consult `AGENTS.md` before workflow changes.
+- Committed: Tracked artifacts exist; consult `CLAUDE.md` before workflow changes.
 
 ---
 

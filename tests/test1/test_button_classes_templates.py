@@ -63,7 +63,7 @@ def _mask_app_defaults(source, rel):
     """Allow only declared default values; token counts cannot enforce their source location."""
     if rel == "crud_views_experimental/apps.py":
         class_name = "CrudViewsExperimentalConfig"
-        expected = {"experimental-navigation-tree:toggle": "btn btn-outline-secondary"}
+        expected = {"experimental-navigation-tree:toggle": "btn btn-outline-secondary p-2"}
     elif rel == "crud_views_workflow/apps.py":
         class_name = "CrudViewsWorkflowConfig"
         expected = {
@@ -129,14 +129,14 @@ def test_workflow_literal_allowance_is_bounded(rel, body, extra, offending):
         (
             "crud_views_experimental/apps.py",
             "CrudViewsExperimentalConfig",
-            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
+            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary p-2"',
             "",
             False,
         ),
         (
             "crud_views_experimental/apps.py",
             "CrudViewsExperimentalConfig",
-            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
+            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary p-2"',
             'other = "btn"',
             True,
         ),
@@ -150,21 +150,21 @@ def test_workflow_literal_allowance_is_bounded(rel, body, extra, offending):
         (
             "crud_views_experimental/apps.py",
             "CrudViewsExperimentalConfig",
-            '"experimental-navigation-tree:unknown": "btn btn-outline-secondary"',
+            '"experimental-navigation-tree:unknown": "btn btn-outline-secondary p-2"',
             "",
             True,
         ),
         (
             "other/apps.py",
             "CrudViewsExperimentalConfig",
-            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
+            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary p-2"',
             "",
             True,
         ),
         (
             "crud_views_experimental/apps.py",
             "OtherConfig",
-            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary"',
+            '"experimental-navigation-tree:toggle": "btn btn-outline-secondary p-2"',
             "",
             True,
         ),

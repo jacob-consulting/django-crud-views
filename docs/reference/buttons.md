@@ -349,17 +349,25 @@ See [Experimental navigation](../experimental/navigation.md) for the API and com
 | `experimental-navigation-top:group` | `dropdown-header` |
 | `experimental-navigation-top:dropdown` | `dropdown-menu` |
 | `experimental-navigation-tree:wrapper` | `cv-experimental-navigation-tree mb-3` |
-| `experimental-navigation-tree:list` | `list-unstyled` |
+| `experimental-navigation-tree:list` | `list-unstyled mb-0` |
 | `experimental-navigation-tree:item` | `position-relative` |
 | `experimental-navigation-tree:link` | `text-decoration-none` |
 | `experimental-navigation-tree:link-active` | `bg-primary text-white` |
 | `experimental-navigation-tree:link-section` | `fw-medium text-decoration-underline` |
-| `experimental-navigation-tree:toggle` | `btn btn-outline-secondary` |
-| `experimental-navigation-tree:group` | `fw-medium` |
+| `experimental-navigation-tree:toggle` | `btn btn-outline-secondary p-2` |
+| `experimental-navigation-tree:group` | `fw-medium text-decoration-underline` |
 
 Each slot follows defaults → theme registration → project `CRUD_VIEWS_BUTTON_CLASSES` precedence.
 `None` or `""` suppresses that slot's classes. Only these exact keys are recognized; an arbitrary
 `experimental-navigation-` prefix or a label-mode suffix does not bypass unknown-key checks.
+
+Values replace the entire slot string, including Bootstrap utility tokens. For compact/plain rows, replace
+the link and ordinary group values with `compact-tree-row`; do not append it to the stock underline utility.
+Replace the toggle value to omit `p-2` when changing its padding, and coordinate its dimensions with the item
+slot's gutter. The list's `mb-0` preserves the stock bottom margin without removing nested indentation.
+The independent `link-section` slot continues to style current ancestors. See the
+[earlier-theme class example](theme.md#finite-class-slots), which uses ordinary CSS without increased selector
+specificity or important declarations. These slots remain experimental and opt-in.
 
 ### Optional workflow defaults
 

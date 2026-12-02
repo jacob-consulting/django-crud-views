@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 7ffbf8196b70d0f3f6ef072dafa7fe7d1dabd48c
+last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
 last_mapped_at: 2026-12-02
 ---
 # Coding Conventions
@@ -37,6 +37,9 @@ last_mapped_at: 2026-12-02
 - Run `task format` or `ruff format .`; the task lives in `taskfile.yaml`.
 - `.planning/**` and `superpowers/**` are excluded from Ruff through `pyproject.toml`.
 - Follow neighboring JavaScript style: ESM in `tests/js/experimental-navigation.test.js`, CommonJS in `tests/browser/experimental-navigation.cjs`. No separate JavaScript formatter configuration is detected in `package.json`.
+- Keep experimental tree visual defaults at zero specificity with `:where(...)` so ordinary theme classes loaded earlier can override them; see `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`. Structural grid placement, wrapping and visible-focus rules retain explicit selectors.
+- Route configurable classes through `cv_button_class` slots rather than hardcoding theme classes in templates; see `src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html` and `src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html`.
+- Treat each configured class slot as a complete replacement. Tree defaults in `src/crud_views_experimental/apps.py` include `group = "fw-medium text-decoration-underline"`, `toggle = "btn btn-outline-secondary p-2"` and `list = "list-unstyled mb-0"`. Keep current-ancestor `link-section` styling independent of ordinary group styling; the replacement contract is documented in `docs/migrating-1.0.md`.
 
 **Linting:**
 - Ruff selects `E`, `F`, `I`, `UP`, `B`, `C4`, `SIM`, `RUF`; breadcrumb `›` is explicitly allowed in `pyproject.toml`.
@@ -97,6 +100,7 @@ last_mapped_at: 2026-12-02
 **Return Values:**
 - Keep declarations, resolved records, rendered HTML and exported data distinct. `Navigation.resolve()` returns `ResolvedNavigation`; `to_data()` returns independent recursive copies, and `render()` produces HTML; see `src/crud_views_experimental/navigation/__init__.py`.
 - Use explicit booleans and named exception paths for validation; see `cv_is_modal_request` in `src/crud_views/lib/view/base.py` and `get_mode` in `src/crud_views_experimental/navigation/_diagnostics.py`.
+- Keep browser observations and validation separate: `tests/browser/experimental-navigation.cjs` captures actual computed values, geometry and native keyboard state, then checks them through shared `validateStyleAcceptance`/`validateStyleFacts` functions. Use explicit expected fixture values and independent observations when agreement between two measurements could conceal a defect.
 
 ## Module Design
 

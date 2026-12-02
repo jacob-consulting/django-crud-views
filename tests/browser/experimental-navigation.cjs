@@ -23,10 +23,10 @@ const cached = (dir, suffix) => fs.existsSync(dir) ? fs.readdirSync(dir).sort().
 function options(argv) {
     const result = {case: 'all', output: '/tmp/cv-navigation/report.json'};
     for (let i = 0; i < argv.length; i += 2) {
-        assert(['--case', '--output'].includes(argv[i]) && argv[i + 1] && !argv[i + 1].startsWith('--'), 'Use --case smoke|all --output PATH');
+        assert(['--case', '--output'].includes(argv[i]) && argv[i + 1] && !argv[i + 1].startsWith('--'), 'Use --case smoke|styles|all --output PATH');
         result[argv[i].slice(2)] = argv[i + 1];
     }
-    assert(['smoke', 'all'].includes(result.case), 'Use --case smoke|all');
+    assert(['smoke', 'styles', 'all'].includes(result.case), 'Use --case smoke|styles|all');
     return result;
 }
 function declarations() {
@@ -54,9 +54,12 @@ function uiMappings() {
         'AC3.menu': ['menu-section-active'], 'AC3.owner': ['owner-sections'],
         'AC4.preview': ['preview-readout'], 'AC5.instances': ['help-instances'],
         'AC6.draft': ['help-draft-preservation'], 'AC3.readonly': ['readonly-owner-navigation'],
+        'P06.58.AC-01': ['styles-stock'], 'P06.58.AC-02': ['styles-theme'],
+        'P06.58.AC-03': ['styles-stock', 'styles-theme', 'keyboard', ...layout],
     };
 }
 function requiredCases(selection) {
+    if (selection === 'styles') return ['styles-stock', 'styles-theme'];
     return selection === 'smoke' ? ['smoke'] : [...new Set([...Object.values(uiMappings()).flat(),
         'equal-pk', 'no-match', 'overrides', 'theme', 'reduced-motion'])];
 }
@@ -73,9 +76,11 @@ function validateEvidence(report, selection, output) {
     assert.equal(report.runtime.experimentalPackagePath, path.join(root, 'src/crud_views_experimental/__init__.py'));
     for (const key of ['python', 'django', 'playwright', 'chromium', 'node']) assert(report.runtime[key], `Missing runtime ${key}`);
     for (const spec of declarations()) assert(report.network.some(item => item.url === spec.url && item.status === 200 && item.sha256), `Missing asset: ${spec.url}`);
-    const smoke = report.cases.find(item => item.id === 'smoke');
-    assert(smoke.facts.login && smoke.facts.sameOwner && smoke.facts.currentEntity && smoke.facts.hiddenDescendants > 0);
-    assert.equal(smoke.facts.disclosureRequests, 0);
+    if (selection !== 'styles') {
+        const smoke = report.cases.find(item => item.id === 'smoke');
+        assert(smoke.facts.login && smoke.facts.sameOwner && smoke.facts.currentEntity && smoke.facts.hiddenDescendants > 0);
+        assert.equal(smoke.facts.disclosureRequests, 0);
+    }
     for (const [url, source] of Object.entries(experimentalAssets)) {
         const expected = sha(fs.readFileSync(path.join(root, source)));
         assert(report.network.some(item => new URL(item.url, 'http://localhost').pathname === url
@@ -84,7 +89,11 @@ function validateEvidence(report, selection, output) {
     for (const item of report.screenshots) {
         assert.equal(sha(fs.readFileSync(path.resolve(path.dirname(output), item.path))), item.sha256, 'Screenshot changed');
     }
-    assert(report.screenshots.some(item => item.case === 'smoke'), 'Missing smoke screenshot');
+    if (selection === 'styles' || selection === 'all') {
+        assert(Number.isFinite(report.durationSeconds) && report.durationSeconds > 0, 'Missing measured duration');
+        validateStyleAcceptance(report);
+    }
+    if (selection !== 'styles') assert(report.screenshots.some(item => item.case === 'smoke'), 'Missing smoke screenshot');
     assert.deepEqual(report.sourceHashes, sourceHashes(), 'Source changed during run');
     if (selection === 'all') {
         assert.deepEqual(report.ui, uiMappings(), 'Incomplete or unrelated UI mapping');
@@ -102,6 +111,103 @@ function validateEvidence(report, selection, output) {
         assert(report.cases.find(item => item.id === 'layout-reflow').facts.reflow.includes('200%'));
         validateAcceptance(report);
     }
+}
+function validateStyleAcceptance(report) {
+    for (const id of requiredCases('styles')) {
+        const matches = report.cases.filter(item => item.id === id);
+        assert.equal(matches.length, 1, `Missing or duplicate style case: ${id}`);
+        validateStyleFacts(id, matches[0].facts);
+        for (const width of [1280, 320]) {
+            assert(report.screenshots.some(item => item.case === `${id}-${width}`), `Missing style screenshot: ${id}-${width}`);
+        }
+    }
+}
+function validateStyleFacts(id, facts) {
+    const themed = id === 'styles-theme';
+    assert.equal(facts.login, true); assert.equal(facts.session, true);
+    assert.equal(facts.anonymousFixture, false); assert.equal(facts.anonymousPath, '/login/');
+    assert.equal(facts.fixture, id);
+    assert.deepEqual(facts.stylesheetOrder, ['bootstrap', 'theme', 'stock']);
+    assert.equal(facts.ordinarySelectors, true); assert.equal(facts.ordinaryPriority, true);
+    assert.equal(facts.demoStyles, false);
+    assert.deepEqual(facts.measurements.map(item => item.viewport), [1280, 320]);
+    for (const item of facts.measurements) {
+        assert.equal(item.rootFontSize, '16px');
+        // Check the requested defect first so the old-CSS RED is unambiguous.
+        for (const row of [item.group, item.link, item.ancestor]) {
+            assert.equal(row.padding, themed ? '4px 8px' : '8px 16px', `${id}: earlier theme row padding`);
+            assert.equal(row.minBlockSize, themed ? '32px' : '40px');
+            assert.equal(row.fontSize, themed ? '14px' : '16px');
+            assert.equal(row.lineHeight, themed ? '17.5px' : '24px');
+            // The isolated shell has a 12px container inset, then gutter, gap and row padding.
+            assert.equal(row.labelEdge, themed ? 52 : 76, `${id}: fixture label position`);
+        }
+        assert.equal(item.group.decoration, themed ? 'none' : 'underline', `${id}: ordinary group decoration`);
+        assert.equal(item.group.fontWeight, themed ? '400' : '500');
+        assert.equal(item.link.fontWeight, '400'); assert.equal(item.link.decoration, 'none');
+        assert.equal(item.ancestor.decoration, 'underline'); assert.equal(item.ancestor.fontWeight, '500');
+        assert.equal(item.ancestor.sectionText, 'Current section');
+        assert.equal(item.wrapper.fontSize, themed ? '14px' : '16px');
+        assert.equal(item.wrapper.fontWeight, themed ? '300' : '400');
+        assert.equal(item.wrapper.lineHeight, themed ? '17.5px' : '24px');
+        assert.equal(item.toggle.padding, themed ? '2px' : '8px');
+        assert.equal(item.toggle.minInlineSize, themed ? '28px' : '40px');
+        assert.equal(item.toggle.minBlockSize, themed ? '28px' : '40px');
+        assert.equal(item.toggle.width, themed ? 28 : 40);
+        assert.equal(item.toggle.height, themed ? 28 : 42);
+        assert.equal(item.listMarginBottom, '0px'); assert.equal(item.panelIndent, '16px');
+        assert.equal(item.grid.gutter, themed ? 28 : 40);
+        assert.equal(item.grid.gap, themed ? '4px' : '8px');
+        assert.equal(item.grid.align, themed ? 'center' : 'start');
+        assert.equal(item.grid.display, 'grid');
+        assert(Math.abs(item.group.labelEdge - item.link.labelEdge) < 1, 'Root leaf and group labels must align');
+        assert(item.alignment.length >= 5 && item.alignment.some(row => row.leaf));
+        assert.equal(new Set(item.alignment.map(row => row.id)).size, item.alignment.length);
+        for (const [id, leaf, depth] of [['ordinary-group', false, 0], ['nested-group', false, 1],
+            ['long-link', true, 2], ['ordinary-link', true, 0], ['current-group', false, 0]]) {
+            const row = item.alignment.find(row => row.id === id);
+            assert(row, `Missing aligned fixture row: ${id}`);
+            assert.equal(row.leaf, leaf);
+            assert.equal(row.x, item.group.labelEdge + depth * 16);
+            assert.equal(row.parentX, depth ? row.x - 16 : null);
+        }
+        for (const row of item.alignment) {
+            assert(typeof row.id === 'string' && row.id.trim().length > 0);
+            assert.equal(typeof row.leaf, 'boolean');
+            assert(Number.isFinite(row.x) && row.x > 0);
+            if (row.parentX === null) {
+                assert.equal(row.indent, null);
+                assert.equal(row.x, item.group.labelEdge);
+            } else {
+                assert(Number.isFinite(row.parentX) && row.parentX > 0);
+                assert.equal(row.indent, 16);
+                assert(Math.abs(row.x - row.parentX - row.indent) < 1);
+            }
+        }
+        assert.equal(item.pageWidth, item.viewport);
+        for (const key of ['height', 'clientWidth', 'scrollWidth']) {
+            assert(Number.isFinite(item.longLabel[key]) && item.longLabel[key] > 0, `Invalid long label ${key}`);
+        }
+        assert.equal(item.longLabel.lineHeight, themed ? '17.5px' : '24px');
+        assert(item.longLabel.height > parseFloat(item.longLabel.lineHeight));
+        assert(item.longLabel.clientWidth <= item.viewport);
+        assert(item.longLabel.scrollWidth >= item.longLabel.clientWidth);
+        assert(item.longLabel.scrollWidth <= item.longLabel.clientWidth + 1);
+        assert.equal(item.longLabel.whiteSpace, 'normal'); assert.equal(item.longLabel.overflowWrap, 'anywhere');
+        assert.equal(item.unsafeElements, 0);
+    }
+    const keyboard = facts.keyboard;
+    assert(Number.isInteger(keyboard.tabPresses) && keyboard.tabPresses > 0);
+    assert.equal(keyboard.activeElement, true);
+    assert.equal(keyboard.focus.width, '2px'); assert.equal(keyboard.focus.style, 'solid');
+    assert.equal(keyboard.focus.offset, '2px');
+    assert.equal(keyboard.focus.color, 'rgb(0, 0, 0)');
+    assert.deepEqual(keyboard.states, [
+        {key: 'initial', visible: true, expanded: 'true'},
+        {key: 'Space', visible: false, expanded: 'false'},
+        {key: 'Enter', visible: true, expanded: 'true'},
+    ]);
+    assert.equal(keyboard.disclosureRequests, 0);
 }
 function validateAcceptance(report) {
     const facts = id => report.cases.find(item => item.id === id).facts;
@@ -211,7 +317,8 @@ function sourceHashes(sourceRoot = root) {
     const files = cp.execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z', '--',
         'src/crud_views_experimental', 'examples/bootstrap5/navigation_demo', 'examples/bootstrap5/project',
         'tests/browser/experimental-navigation.cjs', 'tests/browser/experimental_navigation_server.py',
-        'tests/browser/experimental-navigation.test.cjs', 'src/crud_views/static/crud_views/js',
+        'tests/browser/experimental-navigation.test.cjs', 'tests/browser/templates/experimental_navigation/styles.html',
+        'src/crud_views/static/crud_views/js',
         'src/crud_views/templates/crud_views/modal'], {cwd: sourceRoot, encoding: 'utf8'}).split('\0').filter(Boolean);
     return Object.fromEntries([...new Set(files)].sort().map(file => [file, sha(fs.readFileSync(path.join(sourceRoot, file)))]));
 }
@@ -380,6 +487,105 @@ async function smoke(env) {
     return {login: true, sameOwner: true, currentEntity: true, hiddenDescendants, disclosureRequests: requests.length - before,
         owner: data[0].id, questionURL: page.url(), exportedNodes: json.length, alignment, metadata, topMenus};
 }
+async function styleCases(env, add, visit) {
+    const {page, ctx, browser, loaded, ready, report, capture, requests, base} = env;
+    const originalViewport = page.viewportSize();
+    const waitTransitions = () => page.waitForFunction(() => !document.querySelector('[data-cv-experimental-navigation="tree"] .collapsing'));
+    for (const id of requiredCases('styles')) {
+        // A scenario cookie cannot bypass the actual view's login or source-data gates.
+        const anonymous = await makeContext(browser, loaded, report, base);
+        let anonymousFixture, anonymousPath;
+        try {
+            await anonymous.addCookies([{name: 'navigation_scenario', value: id, url: base}]);
+            const anonymousPage = await anonymous.newPage();
+            const response = await anonymousPage.goto(base + ready.urls.question.update);
+            assert.equal(response.status(), 200);
+            anonymousFixture = await anonymousPage.locator('[data-style-fixture]').count() !== 0;
+            anonymousPath = new URL(anonymousPage.url()).pathname;
+            assert.equal(response.headers()['x-navigation-fixture'], undefined);
+        } finally {await anonymous.close();}
+        await page.setViewportSize({width: 1280, height: 900});
+        const response = await visit(id);
+        assert.equal(await page.locator('[data-style-fixture]').count(), 1);
+        const order = await page.evaluate(() => {
+            const sheets = [...document.querySelectorAll('link[rel="stylesheet"], style')];
+            const theme = document.getElementById('earlier-theme');
+            return {
+                stylesheetOrder: sheets.flatMap(node => node === theme ? ['theme']
+                    : node.href?.includes('bootstrap.min.css') ? ['bootstrap']
+                    : node.href?.includes('crud_views_experimental/navigation/navigation.css') ? ['stock'] : []),
+                ordinaryPriority: [...theme.sheet.cssRules].every(rule => [...rule.style].every(name => !rule.style.getPropertyPriority(name))),
+                ordinarySelectors: [...theme.sheet.cssRules].every(rule => /^\.[\w-]+$/.test(rule.selectorText)),
+                demoStyles: sheets.some(node => node.href?.includes('/navigation_demo/')),
+            };
+        });
+        const facts = {login: true, session: (await ctx.cookies()).some(cookie => cookie.name === 'sessionid'),
+            anonymousFixture, anonymousPath, fixture: response.headers()['x-navigation-fixture'], ...order, measurements: []};
+        // Store observations before assertions, including the failing old-CSS measurements.
+        (report.styleObservations ??= {})[id] = facts;
+        const button = page.locator(`${TREE} [data-cv-experimental-node="ordinary-group"] > button`);
+        let tabPresses = 0;
+        do {await page.keyboard.press('Tab'); tabPresses++;}
+        while (!await button.evaluate(node => node === document.activeElement) && tabPresses < 30);
+        const focus = await button.evaluate(node => {
+            const style = getComputedStyle(node);
+            return {width: style.outlineWidth, style: style.outlineStyle, color: style.outlineColor, offset: style.outlineOffset};
+        });
+        const panelId = await button.getAttribute('aria-controls'), panel = page.locator(`[id="${panelId}"]`);
+        const state = async key => ({key, expanded: await button.getAttribute('aria-expanded'), visible: await panel.isVisible()});
+        const keyboard = {tabPresses, activeElement: await button.evaluate(node => node === document.activeElement), focus,
+            states: [await state('initial')]};
+        const before = requests.length;
+        for (const key of ['Space', 'Enter']) {
+            await page.keyboard.press(key); await waitTransitions(); keyboard.states.push(await state(key));
+        }
+        keyboard.disclosureRequests = requests.length - before;
+        facts.keyboard = keyboard;
+        for (const toggle of await page.locator(`${TREE} ${TOGGLE}`).all()) {
+            if (await toggle.getAttribute('aria-expanded') === 'false') {await toggle.click(); await waitTransitions();}
+        }
+        for (const width of [1280, 320]) {
+            await page.setViewportSize({width, height: 900});
+            const measured = await page.locator(TREE).evaluate(tree => {
+                const row = id => tree.querySelector(`[data-cv-experimental-node="${id}"]`);
+                const label = id => row(id).querySelector(':scope > a, :scope > span');
+                const typography = element => {
+                    const s = getComputedStyle(element);
+                    return {fontSize: s.fontSize, fontWeight: s.fontWeight, lineHeight: s.lineHeight};
+                };
+                const styledRow = element => {
+                    const s = getComputedStyle(element), box = element.getBoundingClientRect();
+                    return {...typography(element), padding: s.padding, minBlockSize: s.minBlockSize,
+                        decoration: s.textDecorationLine, labelEdge: box.left + parseFloat(s.paddingInlineStart)};
+                };
+                const button = row('ordinary-group').querySelector('button'), toggle = getComputedStyle(button);
+                const box = button.getBoundingClientRect(), grid = getComputedStyle(row('ordinary-group'));
+                const long = label('long-link'), longStyle = getComputedStyle(long);
+                return {viewport: innerWidth, rootFontSize: getComputedStyle(document.documentElement).fontSize,
+                    wrapper: typography(tree), group: styledRow(label('ordinary-group')), link: styledRow(label('ordinary-link')),
+                    ancestor: {...styledRow(label('current-group')), sectionText: label('current-group').querySelector('.visually-hidden')?.textContent.trim()},
+                    toggle: {padding: toggle.padding, minInlineSize: toggle.minInlineSize, minBlockSize: toggle.minBlockSize,
+                        width: box.width, height: box.height},
+                    listMarginBottom: getComputedStyle(tree.querySelector(':scope > ul')).marginBottom,
+                    panelIndent: getComputedStyle(row('ordinary-group').querySelector(':scope > ul')).marginInlineStart,
+                    grid: {gutter: parseFloat(grid.gridTemplateColumns), gap: grid.columnGap, align: grid.alignItems, display: grid.display},
+                    pageWidth: document.documentElement.scrollWidth,
+                    longLabel: {height: long.getBoundingClientRect().height, lineHeight: longStyle.lineHeight,
+                        clientWidth: long.clientWidth, scrollWidth: long.scrollWidth, whiteSpace: longStyle.whiteSpace, overflowWrap: longStyle.overflowWrap},
+                    unsafeElements: tree.querySelectorAll('img, script').length};
+            });
+            measured.alignment = await treeAlignment(page);
+            facts.measurements.push(measured);
+            await page.evaluate(() => scrollTo(0, 0));
+            await capture(`${id}-${width}`);
+        }
+        validateStyleFacts(id, facts);
+        add(id, facts);
+    }
+    validateStyleAcceptance(report);
+    await page.setViewportSize(originalViewport);
+    await ctx.addCookies([{name: 'navigation_scenario', value: 'stock', url: base}]);
+}
 async function runCases(env, selection) {
     const {page, ctx, ready, report, capture, requests, base} = env;
     const add = (id, facts) => {
@@ -387,15 +593,21 @@ async function runCases(env, selection) {
             .map(([criterion]) => [criterion, Object.keys(facts)]));
         report.cases.push({id, facts, criteria, passed: true});
     };
-    add('smoke', await smoke(env));
-    if (selection === 'smoke') return;
-    report.ui = uiMappings();
     async function visit(scenario = 'stock', url = ready.urls.question.update) {
         await ctx.addCookies([{name: 'navigation_scenario', value: scenario, url: base}]);
         const response = await page.goto(base + url);
         assert.equal(response.status(), 200);
         return response;
     }
+    if (selection === 'styles') {
+        await login(page, base);
+        await styleCases(env, add, visit);
+        return;
+    }
+    add('smoke', await smoke(env));
+    if (selection === 'smoke') return;
+    report.ui = uiMappings();
+    await styleCases(env, add, visit);
     const treeData = () => page.locator('#navigation-demo-questionnaire-data').evaluate(node => JSON.parse(node.textContent));
     const flatten = nodes => nodes.flatMap(node => [node, ...flatten(node.children)]);
     async function waitTransitions() {await page.waitForFunction(() => !document.querySelector('[data-cv-experimental-navigation="tree"] .collapsing'));}
@@ -986,7 +1198,8 @@ async function main(argv = process.argv.slice(2)) {
             assert(response.status() < 400 || item.expected === `http-${response.status()}`, `Unexpected HTTP ${response.status()}: ${url}`);
         })().catch(error => report.failures.push(error.message))));
         const capture = async id => {
-            const relative = `screenshots/${id}.png`, filename = path.resolve(path.dirname(opts.output), relative);
+            // Focused and full reports in one output directory must retain their own capture bytes.
+            const relative = `screenshots/${opts.case}/${id}.png`, filename = path.resolve(path.dirname(opts.output), relative);
             fs.mkdirSync(path.dirname(filename), {recursive: true});
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
             await page.screenshot({path: filename, fullPage: false});
@@ -1009,6 +1222,7 @@ async function main(argv = process.argv.slice(2)) {
         ]) {
             try {await operation();} catch (error) {report.failures.push(`${stage}: ${error.message}`); report.status = 'failed';}
         }
+        report.durationSeconds = (Date.now() - started) / 1000;
         if (report.status === 'passed') {
             try {validateEvidence(report, opts.case, opts.output);} catch (error) {report.status = 'failed'; report.error = error.stack;}
         }

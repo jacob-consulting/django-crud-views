@@ -84,6 +84,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.55: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) (INSERTED)** (completed 2026-12-01)
 - [x] **Phase 06.56: Give experimental features their own Django app and clarify questionnaire navigation (#425) (INSERTED)** (completed 2026-12-01)
 - [x] **Phase 06.57: Document and demonstrate an explicit navigation root on a flat question detail page (#428) (INSERTED)** (completed 2026-12-02)
+- [x] **Phase 06.58: Make stock experimental navigation tree styles easier for themes to override (#430) (INSERTED)** (completed 2026-12-02)
 - [ ] **Phase 7: Theme-surface stability policy** - plan 4: `stability.md` freezes the theme surface; a guard test checks it in both directions
 
 ## Backlog decisions
@@ -2715,6 +2716,28 @@ Plans:
 **Wave 2** *(blocked on Wave 1 completion)*
 - [x] 06.57-02-PLAN.md — Checked comparison entry, catalogue guidance and recipe documentation
 
+### Phase 06.58: Make stock experimental navigation tree styles easier for themes to override (#430) (INSERTED)
+
+**Goal:** Themes using the stock experimental navigation tree HTML can choose compact rows and plain group headings with ordinary CSS, even when their stylesheet loads first, while the stock Bootstrap tree keeps its existing appearance and behavior.
+**Source:** [Issue #430](https://github.com/jacob-consulting/django-crud-views/issues/430), Tabler finding 42. The complete handover, code examples and acceptance criteria are preserved in `06.58-ISSUE-430.md`.
+**Requirements**: None assigned; use the issue acceptance criteria.
+**Depends on:** Phase 06.57
+**Ordering:** Complete before Phase 7 inventories the theme surface; consolidated SonarQube cleanup #426 remains a separate prerequisite for Phase 7.
+**Scope:** Limit changes to the opt-in stock tree renderer. Move the ordinary group heading's weight and underline into the existing `experimental-navigation-tree:group` default (`fw-medium text-decoration-underline`) and remove the hard-coded `li > span` appearance rule. Wrap whole selectors for overridable visual defaults in `:where(...)`, covering type size/weight, row and toggle dimensions, padding, gutter width, gap and alignment. Split mixed rules to retain structural grid display and placement; preserve wrapping, narrow-screen indentation, focus visibility and disclosure behavior. Use existing class keys and ordinary theme CSS without adding named CSS variables. Keep the independent `link-section` styling intact and update both the theme and button class references.
+**Success Criteria**:
+1. Browser checks use real Bootstrap and the stock tree template without questionnaire demo overrides. Stock classes retain an ordinary group's underline, row padding, aligned columns and the 2.5rem toggle target; rendered button padding also matches the baseline despite Bootstrap's `.btn` cascade.
+2. A small theme stylesheet loaded before the stock tree CSS gives a link and an ordinary group compact spacing and the group plain text decoration through assigned classes, without repeating the stock DOM selector or using `!important`.
+3. Keyboard navigation reaches the disclosure button with a visible focus indicator and operates disclosure; row alignment holds in stock and themed configurations, with existing narrow-screen and disclosure coverage retained.
+4. The theme and button class references document the updated group default; custom tree templates and resolved navigation data remain outside this change.
+**Plans:** 2/2 plans complete
+
+Plans:
+**Wave 1**
+- [x] 06.58-01-PLAN.md
+
+**Wave 2**
+- [x] 06.58-02-PLAN.md
+
 ### Phase 7: Theme-surface stability policy
 
 **Goal**: Theme authors can see exactly which names they may rely on at 1.0.0, and a test stops any public theme name
@@ -2731,6 +2754,7 @@ Phase 06.53 (#418) must also settle before this freeze; include the corrected Gu
 Phase 06.54 (#419) must also settle before this freeze; include generated breadcrumb target-access checks, denied title-only items and preserved project-prefix/active-item behavior.
 Phase 06.55 (#423) must also settle before this freeze; explicitly inventory and guard-classify its navigation Python/settings/tags/templates/contexts/class keys as experimental, preserving the minor-release migration and patch-compatibility policy without freezing them as stable.
 Phase 06.56 (#425) must also settle before this freeze; inventory the final `crud_views_experimental` app ownership, opt-in integration and moved public paths while preserving the experimental compatibility policy.
+Phase 06.58 (#430) must also settle before this freeze; inventory the stock tree's group class default and overridable visual styling while preserving the experimental compatibility policy.
 **Depends on**: Phase 6.10, Phase 4 and Phase 5 (and so, transitively, Phases 6.9, 6.8, 6.7, 6.6, 6.5, 6.4, 6.3, 6.2, 6.1, 6, 1 and 2). It merges last, before the 1.0.0
 bump. If Phases 4/5 are dropped, it depends on Phase 6.10 only and documents the surface as it is. Include the cancel
 tag key, `Button(tag=...)` and form-leaf `cv_tag` contract introduced by #275, plus the settled request,
@@ -2872,4 +2896,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 16/16 | In Progress | - |
 | 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 8/8 | Complete | 2026-12-01 |
 | 06.57. Explicit navigation root on a flat question detail page (#428) | 2/2 | Complete | 2026-12-02 |
+| 06.58. Make stock experimental navigation tree styles easier for themes to override (#430) | 2/2 | Complete | 2026-12-02 |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

@@ -40,6 +40,40 @@ when maintaining overrides. Experimental breaking API changes may occur in minor
 migration guidance. Patch releases preserve compatibility. Promotion to stable requires a separate explicit
 maintainer decision; shipping in 1.0.0 or adding a recognized class key is not automatic graduation.
 
+### Stock experimental tree style overrides
+
+Issue #430 lets ordinary theme classes control the stock tree's visual defaults even when the theme
+stylesheet loads before `navigation.css`. The whole visual selectors use `:where(...)`; the ordinary
+unlinked group's weight and underline now come from its class slot rather than a `li > span` CSS rule.
+
+Three existing defaults change:
+
+| Class key | Previous value | Complete default value |
+| --- | --- | --- |
+| `experimental-navigation-tree:group` | `fw-medium` | `fw-medium text-decoration-underline` |
+| `experimental-navigation-tree:list` | `list-unstyled` | `list-unstyled mb-0` |
+| `experimental-navigation-tree:toggle` | `btn btn-outline-secondary` | `btn btn-outline-secondary p-2` |
+
+The stock Bootstrap appearance is preserved: `p-2` retains 8px toggle padding at a 16px root size,
+and `mb-0` retains zero root-list bottom margin without removing nested indentation. The toggle keeps
+its 2.5rem minimum dimensions (40px wide and 42px high when rendered at that root size). Existing overrides
+that intend to keep stock spacing should adopt the new list and toggle values.
+
+Theme registration and project `CRUD_VIEWS_BUTTON_CLASSES` replace the **whole slot value**. For compact/plain
+rows, replace both the link and ordinary group values with the theme's row class. Omit
+`text-decoration-underline` when the theme owns group decoration, and omit `p-2` from the toggle value when
+the theme owns button padding: appending a class leaves those Bootstrap utilities in force. If overriding
+list margins, choose the complete list value too; an all-side reset would also remove nested indentation.
+The separate `experimental-navigation-tree:link-section` slot still styles current ancestors independently
+and retains their accessible “Current section” text.
+
+Use the [ordinary-class compact-tree recipe](reference/theme.md#finite-class-slots) to coordinate row,
+toggle and gutter sizes without `!important`. Remove earlier DOM-specific workaround selectors where
+these classes now suffice. Grid placement, wrapping, visible focus and keyboard disclosure remain intact.
+Run the normal `collectstatic` deployment step and refresh collected static assets and their CDN/browser
+caches so the updated CSS is served. The experimental minor-release, patch-compatibility and separate
+stable-promotion policy above continues to apply.
+
 ### Experimental navigation app move
 
 Issue #425 directly moves the pre-1.0 experimental surface. Existing experimental consumers must update every

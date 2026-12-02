@@ -1,7 +1,8 @@
 ---
-last_mapped_commit: 7ffbf8196b70d0f3f6ef072dafa7fe7d1dabd48c
+last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
 last_mapped_at: 2026-12-02
 ---
+<!-- refreshed: 2026-12-02 -->
 # Architecture
 
 **Analysis Date:** 2026-12-02
@@ -49,6 +50,9 @@ Explicit experimental navigation (separate installed app)
 | Form processor | Validation hooks, atomic writes, commit callback and redirects | `src/crud_views/lib/views/mixins.py` |
 | Resource | Non-ORM record, metadata and collection/object hooks | `src/crud_views/lib/resource.py` |
 | Navigation resolver | Build retained tree from explicitly supplied destinations | `src/crud_views_experimental/navigation/_resolver.py` |
+| Experimental class defaults | Declare the finite opt-in navigation class slots | `src/crud_views_experimental/apps.py` |
+| Tree CSS | Supply overridable visual defaults and retain structural/accessibility rules | `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css` |
+| Tree enhancement | Enhance readable nested HTML with local disclosure behavior | `src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js` |
 | Example provider | Scope/order/batch questionnaire pages and answers | `examples/bootstrap5/navigation_demo/navigation.py` |
 
 ## Pattern Overview
@@ -98,11 +102,18 @@ Explicit experimental navigation (separate installed app)
 - Depends on: Explicit application providers, core link access and Django URL reverse.
 - Used by: `examples/bootstrap5/navigation_demo/` and `src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py`.
 
+**Extension adapters:**
+- Purpose: Add object permissions, FSM transitions, polymorphic creation and property layouts through focused mixins.
+- Location: `src/crud_views_guardian/`, `src/crud_views_workflow/`, `src/crud_views_polymorphic/`, `src/crud_views_object_detail/`.
+- Contains: Guardian ViewSet/permission hooks; workflow forms, transactional executor and persisted history; polymorphic select/create views; property parsing, resolving and layout templates.
+- Depends on: Core cooperative CBVs and each adapter's external library or configuration.
+- Used by: Consumer declarations, demonstrated in `examples/bootstrap5/guardian_demo/` and `examples/bootstrap5/navigation_demo/views.py`.
+
 ## Data Flow
 
 ### Primary Request Path
 
-1. A concrete class sets `cv_viewset`; the metaclass registers its `cv_key` and default model (`src/crud_views/lib/view/meta.py:14`).
+1. A concrete class sets `cv_viewset`; the metaclass registers its `cv_key` and default model (`src/crud_views/lib/view/meta.py:15`).
 2. URLconf reads `ViewSet.urlpatterns`; the ViewSet combines parent prefix, local prefix, object PK, operation path and any extra contribution (`src/crud_views/lib/viewset/__init__.py:435`).
 3. Dispatch performs the ancestor guard and cooperative permission checks (`src/crud_views/lib/view/base.py:331`, `src/crud_views/lib/view/base.py:1246`).
 4. Object lookup validates parent membership, or collection context enforces parent scope (`src/crud_views/lib/view/base.py:284`, `src/crud_views/lib/view/base.py:307`).
@@ -126,6 +137,15 @@ Explicit experimental navigation (separate installed app)
 6. The resolver evaluates destination access before reversing allowed links. Denied parents can remain as nonlinks with allowed descendants unless branch hiding is enabled (`src/crud_views_experimental/navigation/_resolver.py`).
 7. Identity activity uses ViewSet identity, saved object PK/database and full supplied ancestry; exact current-page state uses actual resolved routes. Flat and nested registrations remain separate route families (`src/crud_views_experimental/navigation/_identity.py`, `src/crud_views_experimental/navigation/_routes.py`).
 8. `ResolvedNavigation.render()` and `to_data()` reuse retained nodes; they do not rerun providers or metadata hooks (`src/crud_views_experimental/navigation/_render.py`, `src/crud_views_experimental/navigation/_resolver.py`).
+
+### Experimental Tree Presentation
+
+1. Installing `CrudViewsExperimentalConfig` makes exactly 18 navigation defaults available through the existing class registry. Theme registrations and project `CRUD_VIEWS_BUTTON_CLASSES` replace complete per-key values (`src/crud_views_experimental/apps.py`, `src/crud_views/lib/button_classes.py`).
+2. The stock recursive templates request those slots through `cv_button_class`. The `group` slot owns ordinary group weight/underline, `list` owns Bootstrap list utilities, and `toggle` owns button utilities; `link-section` independently decorates current ancestors (`src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html`, `src/crud_views_experimental/apps.py`).
+3. Explicitly load `navigation.css` for the tree. Whole-selector `:where(...)` gives visual defaults zero specificity, allowing ordinary theme classes loaded earlier to control typography, spacing, gutter dimensions and control sizing (`src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`).
+4. Keep grid placement, wrapping, visible focus, disclosure arrow rotation and the narrow-screen indentation cap in the stock structural rules. Replacing a complete class slot removes its Bootstrap utility tokens; merely appending a class leaves those utilities active (`src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`, `docs/reference/theme.md`).
+5. Explicitly load `tree.js` to enable local disclosure when its compatible collapse dependencies exist; the unenhanced template remains a readable list with controls hidden (`src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js`, `src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html`).
+6. Compact classes and the early-theme stylesheet used for acceptance belong to browser fixtures. They are examples of overriding existing slots, with no density setting or separate product renderer (`tests/browser/experimental_navigation_server.py`, `tests/browser/templates/experimental_navigation/styles.html`).
 
 **State Management:**
 - ViewSets and view registrations are process-local declaration state in `src/crud_views/lib/viewset/__init__.py`.
@@ -155,6 +175,11 @@ Explicit experimental navigation (separate installed app)
 - Examples: `src/crud_views_experimental/navigation/__init__.py`, `examples/bootstrap5/navigation_demo/navigation.py`.
 - Pattern: Resolve explicitly, then reuse the result for HTML and JSON.
 
+**Class-slot registry:**
+- Purpose: Separate component structure from complete class-string choices, using installed defaults, theme registrations and project overrides.
+- Examples: `src/crud_views/lib/button_classes.py`, `src/crud_views_experimental/apps.py`, `src/crud_views/templatetags/crud_views.py`.
+- Pattern: Use existing finite component slots; experimental keys remain owned by the explicitly installed extension. Keep visual defaults overridable without weakening interaction and accessibility rules in `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`.
+
 ## Entry Points
 
 **Django application startup:**
@@ -180,7 +205,8 @@ Explicit experimental navigation (separate installed app)
 - **Database boundary:** Nested ORM requests and writes require the default database; top-level routing follows its own hooks in `src/crud_views/lib/ancestor_db.py` and `src/crud_views/lib/view/base.py`.
 - **Source authorization:** Link permission filtering does not authorize an application provider's source queryset; perform source grants and tenant scope in application code, as in `examples/bootstrap5/navigation_demo/views.py`.
 - **Explicit coordinates:** Experimental routing does not infer relations, load destination objects or fall back to request kwargs in `src/crud_views_experimental/navigation/_routes.py`.
-- **Maintainability:** Keep additions bounded and opt-in; the developer must be able to trace/debug their behavior as required by `AGENTS.md`.
+- **Experimental assets:** Installation supplies defaults/checks; pages explicitly select navigation rendering and include its CSS/JS. Keep stock Bootstrap-compatible disclosure requirements in `src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js`; a replacement collapse adapter alone does not provide a compatible `Collapse` implementation.
+- **Maintainability:** Keep additions bounded and opt-in; the developer must be able to trace/debug their behavior as required by `CLAUDE.md`.
 
 ## Anti-Patterns
 
@@ -201,6 +227,12 @@ Explicit experimental navigation (separate installed app)
 **What happens:** Iteration forces asset collection before Django apps are ready.
 **Why it's wrong:** Extension registration is incomplete and the helper raises AppRegistryNotReady.
 **Do this instead:** Pass the lazy object through and use its before/after composition API in `src/crud_views/lib/pipeline.py`.
+
+### Applying high-specificity visual defaults to the stock tree
+
+**What happens:** A visual selector outside a whole-selector `:where(...)` can defeat ordinary theme classes loaded earlier; retaining utility tokens such as `p-2` can also defeat a desired replacement.
+**Why it's wrong:** Themes need increasingly specific CSS to change a component whose class slots already expose that visual choice.
+**Do this instead:** Keep visual defaults at zero specificity, replace the complete relevant slot, and preserve the separate structural rules in `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`; follow `docs/reference/theme.md`.
 
 ## Error Handling
 

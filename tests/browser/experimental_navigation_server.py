@@ -111,6 +111,22 @@ def fixture_templates(overrides):
 
 def nodes_for(scenario, context):
     """Only declarations vary; actual routes, resolver, renderers and gates run."""
+    if scenario in {"styles-stock", "styles-theme"}:
+        return [
+            NavNode(
+                id="ordinary-group",
+                label="Ordinary group",
+                children=[
+                    NavNode(
+                        id="nested-group",
+                        label="Nested group",
+                        children=[NavNode(id="long-link", label=LONG, url=urls["owner"]["preview"])],
+                    )
+                ],
+            ),
+            NavNode(id="ordinary-link", label="Ordinary link", url=urls["owner"]["history"]),
+            NavNode(id="current-group", label="Current branch", children=build_questionnaire_tree(context)),
+        ]
     if scenario == "provider-error":
         raise RuntimeError("Intentional navigation provider error")
     if scenario == "reversal-error":
@@ -202,7 +218,41 @@ class FixtureMiddleware:
         if scenario == "stock" or not request.user.is_authenticated or request.META.get("REMOTE_ADDR") != "127.0.0.1":
             return self.get_response(request)
         with ExitStack() as stack:
-            if scenario == "section-group":
+            if scenario in {"styles-stock", "styles-theme"}:
+                from crud_views.lib import button_classes
+
+                tree = copy.copy(questionnaire_navigation)
+                tree.items = lambda context: nodes_for(scenario, context)
+                tree.node_content_template = "crud_views_experimental/navigation/node_content.html"
+                stack.enter_context(
+                    patch.object(QuestionnaireNavigationMixin, "cv_navigations", {"questionnaire": tree})
+                )
+                stack.enter_context(
+                    patch.object(QuestionnaireNavigationMixin, "cv_extends_template", "browser/styles.html")
+                )
+                stack.enter_context(
+                    fixture_templates(
+                        {
+                            "browser/styles.html": (
+                                ROOT / "tests/browser/templates/experimental_navigation/styles.html"
+                            ).read_text()
+                        }
+                    )
+                )
+                classes = {
+                    "experimental-navigation-tree:wrapper": "compact-tree",
+                    "experimental-navigation-tree:item": "compact-tree-item",
+                    "experimental-navigation-tree:link": "compact-tree-row",
+                    "experimental-navigation-tree:group": "compact-tree-row",
+                    "experimental-navigation-tree:toggle": "btn btn-outline-secondary compact-tree-toggle",
+                }
+                stack.enter_context(
+                    patch.dict(
+                        button_classes._THEME_BUTTON_CLASSES, classes if scenario == "styles-theme" else {}, clear=True
+                    )
+                )
+                stack.enter_context(override_settings(CRUD_VIEWS_BUTTON_CLASSES={}))
+            elif scenario == "section-group":
                 main = Navigation(
                     items=[
                         NavNode(

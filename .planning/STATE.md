@@ -5,22 +5,22 @@ current_phase: 7
 current_phase_name: Theme-surface stability policy
 current_plan: Not started
 status: planning
-stopped_at: "Phase 06.57 complete; shipping next, #426 required before Phase 7"
-last_updated: "2026-12-02T09:27:35.163Z"
+stopped_at: "Phase 06.58 complete and ready to ship; resolve #426 before Phase 7"
+last_updated: "2026-12-02T13:18:12.047Z"
 last_activity: 2026-12-02
-last_activity_desc: "Phase 06.57 shipped as PR #429; awaiting review and CI"
-state_head: dbe6d72617f143cf7700f1e22e42e429f775ab2b
+last_activity_desc: "Phase 06.58 shipped as PR #431"
+state_head: 61d3b6d41349d873eed38fcf5856605593d383b4
 progress:
-  total_phases: 64
-  completed_phases: 63
-  total_plans: 350
-  completed_plans: 350
+  total_phases: 65
+  completed_phases: 64
+  total_plans: 352
+  completed_plans: 352
   percent: 98
 milestone_name: milestone
 ---
 
-Total Phases: 64
-Completed Phases: 63
+Total Phases: 65
+Completed Phases: 64
 
 # Project State
 
@@ -29,7 +29,7 @@ Completed Phases: 63
 See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.57 ready to ship; consolidated SonarQube cleanup #426 required before Phase 7
+**Current focus:** Phase 06.58 complete; resolve consolidated SonarQube cleanup #426 before Phase 7
 
 ## Current Position
 
@@ -37,11 +37,19 @@ Phase: 7 — Theme-surface stability policy
 Current Plan: Not started
 Total Plans in Phase: 0
 Status: Ready to plan
-Last activity: 2026-12-02 — Phase 06.57 shipped as PR #429; awaiting review and CI
+Last activity: 2026-12-02 -- Phase 06.58 shipped as PR #431
 
-Next: $gsd-ship 06.57. Consolidated SonarQube cleanup #426 remains required before Phase 7.
+Next: $gsd-ship 06.58. Resolve consolidated SonarQube cleanup #426 before planning Phase 7.
 
-Progress: [█████████░] 98% of phases complete (63/64); 350/350 plans executed
+Progress: [█████████░] 98% of phases complete (64/65); 352/352 plans executed
+
+### Phase 06.58 verification and completion — 2026-12-02
+
+- Both plans and all four tasks are complete. All 9 must-haves, issue #430 AC-01–03, roadmap criteria and unchanged D-01–03 are verified; no human-verification items remain. Canonical verification.status is passed with a current 119-file fingerprint.
+- Existing class slots now own group/list/toggle defaults and ordinary earlier theme classes override visual CSS. Stock Bootstrap geometry and native disclosure behavior match the original baseline. The theme/button references and paired Breaking/migration guidance are synchronized.
+- Independent deep review found zero issues; UI audit scored 24/24; validation has no gaps; all five planned security threats are closed. Final focused Python 419, Node 9, JavaScript 584 and integration 3 pass. Browser modes pass 2/33 cases. Full core initial 21,220 passes plus three stale expectations were followed by the corrected complete-file rerun; examples initial 878 passes and 350 subtests plus one missing-jsdom failure were followed by a passing environment-corrected rerun. Full invocation history is in 06.58-REGRESSION.md.
+- Two completion-scan warnings misclassify inline command strings and screenshots/{selection}/{case}.png as literal files. Actual scripts and all referenced report captures exist and validate; no acceptance debt is inferred from those parser warnings. Resolved deviations are recorded in WINDOWS.md as 49 and 50; no new window remains open.
+- Phase 06.58 is ready to ship. No push, merge, issue close or Phase 7 work was performed. Codebase-map refresh remains required after ship; consolidated SonarQube cleanup #426 remains a separate prerequisite before Phase 7.
 
 ### Phase 06.57 UAT acceptance and completion — 2026-12-02
 
@@ -2189,7 +2197,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 339
+- Total plans completed: 341
 
 - Total plans completed: 186
 - Average duration: -
@@ -2258,6 +2266,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.55 | 16 | - | - |
 | 06.56 | 8 | - | - |
 | 06.57 | 2 | - | - |
+| 06.58 | 2 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -3130,6 +3139,7 @@ None yet.
 - Phase 06.55 inserted after Phase 06.54: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423); NAV-D01–NAV-D24 and all 12 acceptance criteria preserved. Follow shipped stages 1–4; deliver shared resolver then declarations/providers/renderers together, with example main-menu adoption and explicit experimental classification before Phase 7. (URGENT)
 - Phase 06.56 inserted after Phase 06.55: Give experimental features their own Django app and clarify questionnaire navigation (#425); settled D-01–D-07 handover and all six acceptance criteria preserved. Before Phase 7; separate SonarQube cleanup #426 remains required before Phase 7. (URGENT)
 - Phase 06.57 inserted after Phase 06.56: Document and demonstrate an explicit navigation root on a flat question detail page (#428); preserve Tabler findings 47–48, existing demo access boundaries and request-level regression acceptance. Before Phase 7; separate SonarQube cleanup #426 remains required. (URGENT)
+- Phase 06.58 inserted after Phase 06.57: Make stock experimental navigation tree styles easier for themes to override (#430); issue assigns Phase 06.58; complete before Phase 7, with SonarQube cleanup #426 still required separately (URGENT)
 
 ## Deferred Items
 
@@ -3139,6 +3149,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T09:27:35.163Z
-Stopped at: Phase 06.57 complete; shipping next, #426 required before Phase 7
+Last session: 2026-12-02T12:35:07.380Z
+Stopped at: Phase 06.58 complete and ready to ship; resolve #426 before Phase 7
 Resume file: None

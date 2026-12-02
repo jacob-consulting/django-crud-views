@@ -18,6 +18,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Earlier ordinary theme classes control the opt-in stock tree's visual defaults while stock Bootstrap geometry, independent ancestor styling and keyboard disclosure remain preserved — Phase 06.58 (#430); 2/2 plans, 9/9 must-haves, clean deep review and 24/24 UI audit. Existing class slots and paired migration guidance carry the change; shipping remains separate.
+
 - ✓ Explicit-root/current-view navigation recipe and guarded flat question detail preserve questionnaire scope, current identity and sibling route families; checked comparison links and source-data permissions are documented — Phase 06.57 (#428); 2/2 plans and 2/2 human UAT checks passed. Shipping remains separate.
 
 - ✓ Experimental navigation lives in the optional `crud_views_experimental` app within the same distribution, with discoverable docs/example sections, owner navigation, saved-answer Preview, guarded per-instance Help and theme-configurable heading hierarchy — Phase 06.56 (#425); 8/8 plans, 24/24 technical truths and 3/3 human UAT checks passed. Shipping remains separate.
@@ -201,6 +203,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Keep overridable tree appearance in existing class slots and whole-selector :where() defaults, preserving structural and interaction rules | Let earlier ordinary theme classes control compact/plain presentation without new APIs or dimension settings; retain measured Bootstrap geometry through existing p-2 and mb-0 defaults | Validated Phase 06.58; original stock baseline, native keyboard behavior and strict source-bound focused/full reports pass |
 | Resolve one saved questionnaire tree from an explicit authorized root and the real flat view; keep request, source and destination permissions separate | Demonstrates the existing API with a bounded example while preserving nested routes and avoiding a shared package change | Validated Phase 06.57; request regressions and both human UAT checks pass |
 | Bundle experimental navigation in one explicitly enabled Django app and retain its experimental compatibility policy | Keep core-only startup inert and package ownership clear without a second release process | Validated Phase 06.56; installed-wheel omission/activation and classified inventory pass |
 | Keep owner sections and instance Help on existing ViewSet, permission and modal contracts | Preserve saved-answer isolation and unsaved edits with a small example-specific composition | Validated Phase 06.56; browser checks and maintainer UAT pass |
@@ -315,4 +318,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-02 after Phase 06.57 completion*
+*Last updated: 2026-12-02 after Phase 06.58 completion*

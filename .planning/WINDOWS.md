@@ -2,9 +2,9 @@
 schema_version: 1
 open_count: 0
 waived_count: 9
-fixed_count: 39
-total_count: 48
-last_updated: 2026-11-12T11:44:56.596Z
+fixed_count: 41
+total_count: 50
+last_updated: 2026-12-02T12:37:01.282Z
 ---
 
 # Broken Windows Ledger
@@ -62,8 +62,9 @@ last_updated: 2026-11-12T11:44:56.596Z
 | 45 | 06.27 | deviation | .planning/STATE.md |  | Plan 01 repaired unreadable Plan: Not started to numeric plan position; SDK advanced to Plan 02. | fixed |  | 2026-11-12T11:29:15.543Z | 2026-11-12T11:29:37.430Z |
 | 46 | 06.27 | deviation | src/crud_views/lib/conditional/group.py |  | Value-group runtime validation moved before native cleaning to reject lazy callable choices and disarm request-added optional fields; fixed in a2609d0d. | fixed |  | 2026-11-12T11:44:56.021Z | 2026-11-12T11:44:56.243Z |
 | 47 | 06.27 | deviation | src/crud_views/lib/conditional/group.py |  | Value activation now honors replacement mappings returned by inherited clean; fixed in e332bf04. | fixed |  | 2026-11-12T11:44:56.405Z | 2026-11-12T11:44:56.596Z |
-
 | 48 | 06.29 | deviation | tests/test1/test_crispy_columns.py |  | Task 3 compatibility tests were already green after Task 1; no new behavior implementation or fabricated RED was needed. | fixed |  | 2026-11-12T13:46:50.921Z | 2026-11-12T13:47:36.024Z |
+| 49 | 06.58 | deviation | tests/test1/test_button_classes_templates.py |  | Wave 1 full regression exposed three stale experimental toggle expectations across two test files; synchronized exact p-2 default and all 127 tests in both files passed (f5ec9a80). | fixed |  | 2026-12-02T12:37:00.818Z | 2026-12-02T12:37:00.974Z |
+| 50 | 06.58 | deviation | tests/browser/experimental-navigation.cjs |  | Focused/full reports shared screenshot paths and could invalidate one another; separated screenshots by selection, reran N/S/B, and cross-validated both saved reports (fefc52a6). | fixed |  | 2026-12-02T12:37:01.126Z | 2026-12-02T12:37:01.282Z |
 
 ````json
 [
@@ -650,6 +651,32 @@ last_updated: 2026-11-12T11:44:56.596Z
     "reason": "",
     "recorded_at": "2026-11-12T13:46:50.921Z",
     "resolved_at": "2026-11-12T13:47:36.024Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 49,
+    "kind": "deviation",
+    "phase": "06.58",
+    "file": "tests/test1/test_button_classes_templates.py",
+    "line": null,
+    "description": "Wave 1 full regression exposed three stale experimental toggle expectations across two test files; synchronized exact p-2 default and all 127 tests in both files passed (f5ec9a80).",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-02T12:37:00.818Z",
+    "resolved_at": "2026-12-02T12:37:00.974Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 50,
+    "kind": "deviation",
+    "phase": "06.58",
+    "file": "tests/browser/experimental-navigation.cjs",
+    "line": null,
+    "description": "Focused/full reports shared screenshot paths and could invalidate one another; separated screenshots by selection, reran N/S/B, and cross-validated both saved reports (fefc52a6).",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-02T12:37:01.126Z",
+    "resolved_at": "2026-12-02T12:37:01.282Z",
     "milestone": "v1.0"
   }
 ]

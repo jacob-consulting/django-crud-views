@@ -20,13 +20,13 @@ class CrudViewsExperimentalConfig(AppConfig):
         "experimental-navigation-top:group": "dropdown-header",
         "experimental-navigation-top:dropdown": "dropdown-menu",
         "experimental-navigation-tree:wrapper": "cv-experimental-navigation-tree mb-3",
-        "experimental-navigation-tree:list": "list-unstyled",
+        "experimental-navigation-tree:list": "list-unstyled mb-0",
         "experimental-navigation-tree:item": "position-relative",
         "experimental-navigation-tree:link": "text-decoration-none",
         "experimental-navigation-tree:link-active": "bg-primary text-white",
         "experimental-navigation-tree:link-section": "fw-medium text-decoration-underline",
-        "experimental-navigation-tree:toggle": "btn btn-outline-secondary",
-        "experimental-navigation-tree:group": "fw-medium",
+        "experimental-navigation-tree:toggle": "btn btn-outline-secondary p-2",
+        "experimental-navigation-tree:group": "fw-medium text-decoration-underline",
     }
 
     def ready(self):

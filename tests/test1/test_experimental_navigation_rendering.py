@@ -535,6 +535,58 @@ class TestExperimentalNavigationClasses:
         assert not any(key.startswith("experimental-navigation-") for key in bc.DEFAULT_BUTTON_CLASSES)
         assert check_button_classes() == []
 
+    def test_ordinary_group_default_and_replacement(self):
+        result = resolve(
+            [NavNode(id="group", label="Group", children=[NavNode(id="leaf", label="Leaf", url="/leaf/")])],
+            template=TREE,
+        )
+
+        def classes():
+            tree = document(render_tag(result))
+            return (
+                tree.xpath(".//li[@data-cv-experimental-node='group']/span/@class"),
+                tree.xpath(".//li[@data-cv-experimental-node='leaf']/a/@class"),
+            )
+
+        assert not result.nodes[0].active_ancestor
+        assert classes() == (["fw-medium text-decoration-underline"], ["text-decoration-none"])
+        keys = ["experimental-navigation-tree:group", "experimental-navigation-tree:link"]
+        bc.register_button_classes(dict.fromkeys(keys, "compact-tree-row"))
+        assert classes() == (["compact-tree-row"], ["compact-tree-row"])
+        with override_settings(CRUD_VIEWS_BUTTON_CLASSES=dict.fromkeys(keys, "project-row")):
+            assert classes() == (["project-row"], ["project-row"])
+        assert classes() == (["compact-tree-row"], ["compact-tree-row"])
+
+    def test_group_override_preserves_active_ancestor_section(self):
+        result = resolve(
+            [
+                NavNode(id="ordinary", label="Ordinary", children=[NavNode(id="leaf", label="Leaf", url="/leaf/")]),
+                NavNode(
+                    id="ancestor",
+                    label="Ancestor",
+                    children=[NavNode(id="current", label="Current", url="/elsewhere/")],
+                ),
+            ],
+            template=TREE,
+        )
+        assert not result.nodes[0].active_ancestor
+        assert result.nodes[1].active_ancestor
+        bc.register_button_classes({"experimental-navigation-tree:group": "compact-tree-row"})
+        tree = document(render_tag(result))
+        (ordinary,) = tree.xpath(".//li[@data-cv-experimental-node='ordinary']/span")
+        (ancestor,) = tree.xpath(".//li[@data-cv-experimental-node='ancestor']/span")
+        assert ordinary.get("class") == "compact-tree-row"
+        assert "Current section" not in ordinary.text_content()
+        assert ancestor.get("class") == "compact-tree-row fw-medium text-decoration-underline"
+        assert "Current section" in ancestor.text_content()
+        assert ancestor.xpath("./span[@class='visually-hidden']")
+        assert ancestor.get("aria-current") is None
+        assert tree.xpath(".//*[@aria-current='page']/@href") == ["/elsewhere/"]
+        assert tree.xpath(".//li[@data-cv-experimental-node='leaf']/a/@class") == ["text-decoration-none"]
+        assert (
+            bc.get_button_class("experimental-navigation-tree", "link-section") == "fw-medium text-decoration-underline"
+        )
+
     @pytest.mark.parametrize("key", CLASS_KEYS)
     def test_each_default_theme_and_project_slot_changes_rendered_classes(self, key):
         location, slot = key.split(":")

@@ -222,7 +222,8 @@ def test_boundary_field_owner_batching(owner_graph, monkeypatch, reverse_order, 
     merged = merge_delete_preview(
         result, [DeletePreviewContribution(boundary, complete=True) for boundary in result.boundaries], using="default"
     )
-    assert merged.complete and g.events == []
+    assert merged.complete
+    assert g.events == []
 
 
 @pytest.mark.parametrize("owner", ["First", "Second"])
@@ -257,16 +258,20 @@ def test_boundary_field_owner_request(owner_graph, monkeypatch, owner, modal, de
             assert "partial counts" in markup
         else:
             assert "related_summary" not in response.context
-    assert g.events == [] and g.Root.objects.filter(pk=root.pk).exists()
+    assert g.events == []
+    assert g.Root.objects.filter(pk=root.pk).exists()
     response = g.client.post(url, {"confirm": "on"}, headers=headers)
     if block == "none":
         assert response.status_code == (204 if modal else 302)
         assert sorted(g.events) == [("first", "default"), ("second", "default")]
-        assert not g.Root.objects.exists() and not g.First.objects.exists() and not g.Second.objects.exists()
+        assert not g.Root.objects.exists()
+        assert not g.First.objects.exists()
+        assert not g.Second.objects.exists()
     else:
         assert response.status_code == (422 if modal else 200)
         assert response.context["delete_preview_incomplete"] is True
-        assert g.events == [] and g.Root.objects.filter(pk=root.pk).exists()
+        assert g.events == []
+        assert g.Root.objects.filter(pk=root.pk).exists()
 
 
 @pytest.mark.parametrize("invalid", ["ownerless", "wrong-owner", "stale", "alias", "duplicate"])
@@ -901,7 +906,8 @@ def test_german_delete_catalog_matches_source(tmp_path):
         "This preview is shortened. Additional objects are not shown.",
     ):
         entry = source.find(msgid)
-        assert entry is not None and entry.translated()
+        assert entry is not None
+        assert entry.translated()
     regenerated = tmp_path / "django.mo"
     source.save_as_mofile(str(regenerated))
     assert regenerated.read_bytes() == (directory / "django.mo").read_bytes()

@@ -541,7 +541,8 @@ def test_native_selected_parent_links(selected_graph, database_routes, monkeypat
             assert g.events == []
         else:
             original = g.events[-2][1]
-            assert original.pk is None and original._state.db == read
+            assert original.pk is None
+            assert original._state.db == read
             assert original._state.fields_cache["parent_link"] is foreign_parent
             assert g.events[-2:] == [("hook", original, None, atomic), ("commit", original, False)]
     finally:
@@ -574,7 +575,8 @@ def test_native_selected_missing_row(selected_graph, monkeypatch, using, atomic)
     with pytest.raises(g.Root.DoesNotExist):
         view.cv_form_valid_process({})
     assert g.events == []
-    assert target.pk == 1 and target._state.db == read
+    assert target.pk == 1
+    assert target._state.db == read
     assert g.Root.objects.using(read).filter(pk=1).exists()
 
 
@@ -601,7 +603,8 @@ def test_native_selected_custom_dispatch(selected_graph, monkeypatch, using, ato
         result = execute_deletion(target, using=using)
     assert result[0] == 1
     assert [event for event in g.events if event[0] == "model"] == [("model", target, using)]
-    assert target.pk is None and target._state.db == read
+    assert target.pk is None
+    assert target._state.db == read
     assert not g.Root.objects.using(using).exists()
     assert g.Root.objects.using(read).filter(pk=1).exists()
 
@@ -651,7 +654,8 @@ def test_native_selected_read_error_propagates(selected_graph, monkeypatch, usin
     with pytest.raises(RuntimeError) as caught:
         execute_deletion(target, using=using)
     assert caught.value is error
-    assert target.pk == 1 and g.events == []
+    assert target.pk == 1
+    assert g.events == []
     assert set(g.Root.objects.using(using).values_list("pk", flat=True)) == {1, 2}
     assert set(g.Child.objects.using(using).values_list("pk", flat=True)) == {22}
 
@@ -690,7 +694,8 @@ def test_native_selected_same_alias_stale_join(selected_graph, using):
     g.Root.objects.using(using).create(pk=2, code="original")
     g.Child.objects.using(using).create(pk=22, target_id="original")
     assert execute_deletion(original, using=using) == (1, {"app.Root": 1})
-    assert original.pk is None and original.code == "original"
+    assert original.pk is None
+    assert original.code == "original"
     assert set(g.Root.objects.using(using).values_list("pk", flat=True)) == {2}
     assert set(g.Child.objects.using(using).values_list("pk", flat=True)) == {22}
 

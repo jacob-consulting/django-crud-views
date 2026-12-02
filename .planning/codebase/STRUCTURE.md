@@ -1,235 +1,200 @@
 ---
-last_mapped_commit: 1013392c16a752a5db52e84dba7a9d79768696ef
-last_mapped_at: 2026-12-01
+last_mapped_commit: 7ffbf8196b70d0f3f6ef072dafa7fe7d1dabd48c
+last_mapped_at: 2026-12-02
 ---
 # Codebase Structure
 
-**Analysis Date:** 2026-12-01
+**Analysis Date:** 2026-12-02
 
 ## Directory Layout
 
 ```text
 django-crud-views/
 ├── src/
-│   ├── crud_views/                    # Core Django app
-│   │   ├── lib/
-│   │   │   ├── viewset/               # Registry, routes and parent declarations
-│   │   │   ├── view/                  # Base view and presentation/action contracts
-│   │   │   ├── views/                 # Concrete generic views and lifecycle mixins
-│   │   │   ├── crispy/                # Form helpers, layouts and buttons
-│   │   │   ├── formsets/              # Nested editing and render trees
-│   │   │   ├── conditional/           # Conditional fields/formsets and queryset conditions
-│   │   │   ├── table/                 # django-tables2 helpers
-│   │   │   └── bulk/                  # Selection and bulk execution
-│   │   ├── management/commands/       # Inspection/access/assets CLI
-│   │   ├── templates/crud_views/      # Full pages, content partials, snippets and tags
-│   │   ├── static/crud_views/         # Stable core CSS/JS
-│   │   ├── templatetags/              # Stable CRUD and formset tags
-│   │   └── locale/                   # Translation sources and compiled messages
-│   ├── crud_views_object_detail/      # Property-grid detail adapter
-│   ├── crud_views_workflow/           # FSM integration and audit models/migrations
-│   ├── crud_views_polymorphic/        # Subtype-specific create/update/detail/delete
-│   ├── crud_views_guardian/           # Object permissions and ancestor adapter
-│   └── crud_views_experimental/       # Explicitly installed experimental Django app
-│       ├── navigation/               # Declarations/resolution/rendering/diagnostics
-│       ├── templatetags/             # Experimental navigation tag library
-│       ├── templates/crud_views_experimental/navigation/ # Navigation render templates
-│       └── static/crud_views_experimental/navigation/    # Opt-in navigation CSS/JS
+│   ├── crud_views/                  # Core Django app: registry, views, presentation
+│   ├── crud_views_object_detail/    # Property-grid detail layouts and resolvers
+│   ├── crud_views_workflow/         # FSM forms, execution, history model/migrations
+│   ├── crud_views_polymorphic/      # Polymorphic create/select/detail/update/delete
+│   ├── crud_views_guardian/         # Per-object gates and permission management
+│   └── crud_views_experimental/     # Explicitly installed experimental navigation
+├── examples/bootstrap5/             # Runnable project and focused feature apps
 ├── tests/
-│   ├── test1/                        # Django-configured Python suite and fixture apps
-│   ├── lib/helper/                   # Shared fixture/test helpers
-│   ├── js/                           # Vitest DOM/unit contracts
-│   ├── js-integration/               # JS contracts using Python-generated configuration
-│   └── browser/                      # Browser assertions, fixture servers and templates
-├── examples/bootstrap5/              # Runnable demo project and feature applications
-├── docs/                             # MkDocs tutorials, references and migration guide
-├── scripts/                          # Distribution checks, screenshots and server helpers
-├── requirements/                     # Demo/test requirement files
-├── dev/                              # Local infrastructure configuration
-├── .github/workflows/                # Automation definitions
-├── .planning/                        # GSD state, phases and codebase maps
-├── superpowers/                      # Design notes and supporting planning material
-├── pyproject.toml                    # Python metadata/build/tool configuration
-├── package.json                      # JavaScript test dependencies/scripts
-├── noxfile.py                        # Python/Django test matrix
-├── taskfile.yaml                     # Developer task entry points
-└── mkdocs.yml                        # Documentation navigation and build configuration
+│   ├── test1/                      # Django integration/unit tests and HTML goldens
+│   ├── lib/                        # Shared Python test helpers
+│   ├── js/                         # Vitest browser-module tests
+│   └── browser/                    # Browser fixtures/tests
+├── docs/                           # MkDocs tutorials, references, experimental docs
+├── scripts/                        # Distribution/install checks and support scripts
+├── requirements/                   # Dependency requirement inputs/outputs
+├── dev/                            # Development service definitions
+├── superpowers/                    # Design notes, specifications, plans and archives
+├── .planning/                      # GSD state, phase artifacts and codebase maps
+├── .github/workflows/              # CI definitions
+├── pyproject.toml                  # Python package, extras, build/lint/test configuration
+├── package.json                    # JavaScript development/test commands
+├── noxfile.py                      # Python/Django test matrix
+├── taskfile.yaml                   # Development/build/docs task commands
+└── mkdocs.yml                      # Documentation site structure
 ```
 
 ## Directory Purposes
 
-**Core package:**
-- Purpose: Supply the reusable Django CRUD framework.
-- Contains: Runtime code in `src/crud_views/lib/`, app/check initialization and distributable presentation resources.
-- Key files: `src/crud_views/apps.py`, `src/crud_views/checks.py`, `src/crud_views/lib/settings.py`.
-- Keep consuming-project business models out of `src/crud_views/`; examples belong in `examples/bootstrap5/`.
+**Core implementation:**
+- Purpose: Public ViewSet/CrudView API and shared request/presentation behavior.
+- Contains: Focused support modules plus view, ViewSet, form, table and formset packages.
+- Key files: `src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/views/mixins.py`.
+- Core view declarations belong in `src/crud_views/lib/views/`; shared view presentation helpers belong in `src/crud_views/lib/view/`.
+- Shared settings/checks live in `src/crud_views/lib/settings.py`, `src/crud_views/lib/check.py`, `src/crud_views/checks.py`.
 
-**Registry and views:**
-- Purpose: Declare endpoint families and compose their request behavior.
-- Contains: ViewSet/parent records in `src/crud_views/lib/viewset/`; shared base/action data in `src/crud_views/lib/view/`; concrete endpoints in `src/crud_views/lib/views/`.
-- Key files: `src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/view/meta.py`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/views/mixins.py`.
+**Specialized core packages:**
+- Purpose: Isolate cohesive presentation or validation features.
+- Contains: `src/crud_views/lib/crispy/`, `src/crud_views/lib/table/`, `src/crud_views/lib/formsets/`, `src/crud_views/lib/conditional/`, `src/crud_views/lib/bulk/`.
+- Key files: `src/crud_views/lib/crispy/form.py`, `src/crud_views/lib/table/table.py`, `src/crud_views/lib/formsets/mixins.py`, `src/crud_views/lib/conditional/queryset.py`.
 
-**Authorization/data support:**
-- Purpose: Centralize ancestor policy, request guards, explicit link access and data adapters.
-- Contains: Focused modules directly under `src/crud_views/lib/`.
-- Key files: `src/crud_views/lib/ancestor_policy.py`, `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/ancestor_db.py`, `src/crud_views/lib/link_access.py`, `src/crud_views/lib/resource.py`.
-- Keep Resource a leaf; do not import the viewset package or its submodules into `src/crud_views/lib/resource.py`.
+**Core templates, tags and browser behavior:**
+- Purpose: Ship theme markup and small client interactions.
+- Contains: Operation pages/content partials, snippets, formsets and modal templates; JavaScript and CSS.
+- Key files: `src/crud_views/templatetags/crud_views.py`, `src/crud_views/templatetags/crud_views_formsets.py`, `src/crud_views/static/crud_views/js/adapters.js`.
+- Place core browser modules under `src/crud_views/static/crud_views/js/` and CSS under `src/crud_views/static/crud_views/css/`.
+- Keep full-page and content-partial pairs beside their operation peers in `src/crud_views/templates/crud_views/`.
 
-**Forms, tables and conditions:**
-- Purpose: Support crispy form layouts, nested editors, conditional inputs and table/list presentation.
-- Contains: `src/crud_views/lib/crispy/`, `src/crud_views/lib/formsets/`, `src/crud_views/lib/conditional/`, `src/crud_views/lib/table/`, `src/crud_views/lib/bulk/`.
-- Key files: `src/crud_views/lib/formsets/mixins.py`, `src/crud_views/lib/formsets/render_tree.py`, `src/crud_views/lib/conditional/group.py`, `src/crud_views/lib/conditional/queryset.py`, `src/crud_views/lib/table/columns.py`.
+**Optional extension apps:**
+- Purpose: Own integration behavior without mixing provider-specific rules into core.
+- Contains: `lib/`, `apps.py`, package-specific templates and locale files where applicable.
+- Key files: `src/crud_views_guardian/lib/viewset.py`, `src/crud_views_workflow/lib/execution.py`, `src/crud_views_polymorphic/lib/create_select.py`, `src/crud_views_object_detail/lib/mixins.py`.
+- Workflow persistent history belongs to `src/crud_views_workflow/models.py` and `src/crud_views_workflow/migrations/`.
+- Property rendering/configuration belongs to `src/crud_views_object_detail/lib/resolvers.py` and `src/crud_views_object_detail/lib/config.py`.
 
-**Stable owner sections:**
-- Purpose: Compose an owner identity and explicit owner/direct-child destinations using core APIs.
-- Contains: `NavBar`, `NavItem`, `CrudViewNavBarMixin`, lazy permission filtering and active-state calculation in `src/crud_views/lib/navbar.py`.
-- Tags: `cv_navbar`, `cv_navbar_identity`, and `cv_navbar_items` in `src/crud_views/templatetags/crud_views.py`.
-- Templates: `src/crud_views/templates/crud_views/tags/navbar.html`, `navbar_identity.html`, and `navbar_items.html`.
-- Reference: `examples/bootstrap5/navigation_demo/views.py` combines these core sections with an experimental tree.
+**Experimental navigation app:**
+- Purpose: Keep opt-in navigation APIs, checks, templates and browser assets self-contained.
+- Contains: `src/crud_views_experimental/navigation/`, `templates/`, `static/`, `templatetags/`, `locale/`.
+- Key files:
+  - `src/crud_views_experimental/navigation/__init__.py`: Public records and result methods.
+  - `src/crud_views_experimental/navigation/_integration.py`: Registry, setting overrides, attachment mixin and checks.
+  - `src/crud_views_experimental/navigation/_resolver.py`: Provider traversal, link filtering and retained metadata/export.
+  - `src/crud_views_experimental/navigation/_routes.py`: Destination validation, reverse and exact route matching.
+  - `src/crud_views_experimental/navigation/_identity.py`: ViewSet/entity/ancestry activity.
+  - `src/crud_views_experimental/navigation/_render.py`: HTML projection of retained results.
+  - `src/crud_views_experimental/navigation/_diagnostics.py`: Operation measurements.
+  - `src/crud_views_experimental/apps.py`: Installation-gated integration.
+- Add experimental templates under `src/crud_views_experimental/templates/crud_views_experimental/navigation/`, assets under `src/crud_views_experimental/static/crud_views_experimental/navigation/`.
 
-**Experimental navigation:**
-- Purpose: Keep opt-in destination trees in a separate Django app distributed alongside core.
-- Activation: Add `crud_views_experimental` to `INSTALLED_APPS`; `src/crud_views_experimental/apps.py` owns check registration and experimental button-class slots. `src/crud_views/apps.py` activates core checks only.
-- Packaging: `pyproject.toml` lists all six app directories in the wheel target; package inclusion and Django app activation are separate.
-- Contains: Public records in `src/crud_views_experimental/navigation/__init__.py`; private integration, resolution, identity, routing, rendering and diagnostics modules alongside it.
-- Key files: `src/crud_views_experimental/navigation/_integration.py`, `src/crud_views_experimental/navigation/_resolver.py`, `src/crud_views_experimental/navigation/_identity.py`, `src/crud_views_experimental/navigation/_routes.py`, `src/crud_views_experimental/navigation/_render.py`, `src/crud_views_experimental/navigation/_diagnostics.py`.
-- Templates: `src/crud_views_experimental/templates/crud_views_experimental/navigation/`.
-- Assets: `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`, `src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js`.
-- Tags: `src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py`.
-- Reference/demo: `docs/reference/experimental_navigation.md`, `examples/bootstrap5/navigation_demo/`.
-- Keep providers and application queryset policy in `examples/bootstrap5/navigation_demo/navigation.py` or the consuming app, not in the resolver.
+**Runnable examples:**
+- Purpose: Show complete consumer applications and provide application-level regression coverage.
+- Contains: `examples/bootstrap5/project/` plus focused feature apps such as `library/`, `nested/`, `guardian_demo/`, `navigation_demo/`.
+- Key files: `examples/bootstrap5/manage.py`, `examples/bootstrap5/project/settings.py`, `examples/bootstrap5/project/urls.py`, `examples/bootstrap5/project/management/commands/seed.py`.
+- Shared source display, navigation and project integration belong in `examples/bootstrap5/project/`; feature-owned logic belongs in its feature app.
 
-**Extension packages:**
-- Purpose: Isolate integrations behind selected Django apps and view classes.
-- Contains: Runtime code under each package's `lib/`; package-specific templates, tags, assets or migrations where needed.
-- Key files: `src/crud_views_object_detail/lib/config.py`, `src/crud_views_object_detail/lib/resolvers.py`, `src/crud_views_object_detail/lib/presentation.py`.
-- Key files: `src/crud_views_workflow/lib/views.py`, `src/crud_views_workflow/lib/execution.py`, `src/crud_views_workflow/models.py`.
-- Key files: `src/crud_views_polymorphic/lib/create_select.py`, `src/crud_views_polymorphic/lib/utils.py`.
-- Key files: `src/crud_views_guardian/lib/viewset.py`, `src/crud_views_guardian/lib/mixins.py`, `src/crud_views_guardian/lib/ancestors.py`.
-
-**Presentation resources:**
-- Purpose: Offer Bootstrap 5 defaults with replaceable templates and explicit content boundaries.
-- Contains: Page wrappers and `view_*.content.html` in `src/crud_views/templates/crud_views/`; fragments in `snippets/`, `tags/`, `formsets/`, `modal/`, and `shared/`.
-- Key files: `src/crud_views/templates/crud_views/view_list_table.html`, `src/crud_views/templates/crud_views/modal/content.html`, `src/crud_views/templates/crud_views/shared/js.html`.
-- Extension presentation stays namespaced, such as `src/crud_views_object_detail/templates/crud_views_object_detail/layouts/`.
-
-**Demo project:**
-- Purpose: Provide runnable feature examples, documentation source and executable integration coverage.
-- Contains: Host configuration in `examples/bootstrap5/project/`; independent feature apps beside it.
-- Key files: `examples/bootstrap5/manage.py`, `examples/bootstrap5/project/settings.py`, `examples/bootstrap5/project/urls.py`, `examples/bootstrap5/project/features.py`.
-- Project main menu: `examples/bootstrap5/project/navigation.py` builds from `project/features.py`; `project/settings.py` maps `CRUD_VIEWS_NAVS`, and `project/templates/project/nav.html` resolves/renders it explicitly.
-- Navigation example: `examples/bootstrap5/navigation_demo/models.py`, `examples/bootstrap5/navigation_demo/navigation.py`, `examples/bootstrap5/navigation_demo/views.py`, `examples/bootstrap5/navigation_demo/tests.py`.
-- Questionnaire owner sections and Help endpoints: `examples/bootstrap5/navigation_demo/views.py`; shared contextual Help content is `examples/bootstrap5/navigation_demo/templates/navigation_demo/help.html`.
-- Questionnaire composition: `examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html` owns the owner header, sidebar tree, page h1, context actions and export; `base.html` wraps the ordinary list shell. `preview.html`, `workflow.html`, and `history.html` supply section content.
-- Page heading composition: `examples/bootstrap5/project/templates/project/crud_views.html` and the questionnaire shell use core `cv_heading`/`cv_heading_icon` tags; customize the shell instead of placing structural headings inside label snippets.
-- Demo seed coordination: `examples/bootstrap5/project/management/commands/seed.py`, `examples/bootstrap5/project/seeding.py`.
+**Questionnaire navigation example:**
+- Purpose: Demonstrate prepared answer trees, reusable HTML/export results, nested routes and independent flat detail.
+- Contains: `examples/bootstrap5/navigation_demo/models.py`, `forms.py`, `views.py`, `navigation.py`, `urls.py`, `seed.py`, `tests.py`.
+- Key files: `examples/bootstrap5/navigation_demo/views.py` owns the explicit flat root/current-view context and source grants; `examples/bootstrap5/navigation_demo/navigation.py` owns batched source selection and route-family destinations.
+- Example templates live in `examples/bootstrap5/navigation_demo/templates/navigation_demo/`.
+- Export interaction and local styling live in `examples/bootstrap5/navigation_demo/static/navigation_demo/export.js` and `navigation.css`.
+- Keep the nested/flat comparison out of core: `flat_question_answer` is an application ViewSet over the existing QuestionAnswer model, declared alongside the nested ViewSets in `examples/bootstrap5/navigation_demo/views.py`.
 
 ## Key File Locations
 
 **Entry Points:**
-- `src/crud_views/apps.py`: Core app initialization and check registration.
-- `src/crud_views_experimental/apps.py`: Optional navigation app startup/check registration and button defaults.
-- `src/crud_views/lib/viewset/__init__.py`: ViewSet construction, registry and generated routes.
-- `src/crud_views/lib/view/meta.py`: Class-definition registration.
-- `src/crud_views/lib/view/base.py`: Shared request lifecycle.
-- `src/crud_views/management/commands/cv_manage_view.py`: Configuration report command.
-- `src/crud_views/management/commands/cv_access.py`: Access inspection command.
-- `examples/bootstrap5/project/wsgi.py`, `examples/bootstrap5/project/asgi.py`: Example deployment entry points.
+- `src/crud_views/apps.py`: Core system-check registration.
+- `src/crud_views/lib/view/meta.py`: Class-declaration registration.
+- `src/crud_views/lib/viewset/__init__.py`: ViewSet declaration, registration and URL generation.
+- `src/crud_views/management/commands/`: Django management entry points.
+- `examples/bootstrap5/project/urls.py`: Runnable example URL assembly.
+- `examples/bootstrap5/navigation_demo/urls.py`: Explicit inclusion of owner/page/nested-question/flat-question patterns.
 
 **Configuration:**
-- `pyproject.toml`: Distribution membership, Ruff, pytest and coverage configuration.
-- `src/crud_views/lib/settings.py`: Core settings model and singleton.
-- `src/crud_views_object_detail/lib/conf.py`: Object-detail settings.
-- `src/crud_views_experimental/navigation/_integration.py`: Call-time CRUD_VIEWS_NAVS lookup.
-- `src/crud_views_experimental/navigation/_diagnostics.py`: Call-time navigation diagnostic mode.
-- `noxfile.py`, `taskfile.yaml`: Verification and development tasks.
-- `vitest.config.js`, `vitest.integration.config.js`: JavaScript test suites.
+- `pyproject.toml`: Distribution metadata, extras and Python tooling.
+- `src/crud_views/lib/settings.py`: `CRUD_VIEWS_*` settings model.
+- `src/crud_views_object_detail/lib/conf.py`: Detail presentation settings.
+- `examples/bootstrap5/project/settings.py`: Example project integration.
+- `noxfile.py`: Compatibility test sessions.
+- `vitest.config.js`, `vitest.integration.config.js`: JavaScript test configuration.
+- `render.yaml`: Example deployment definition.
+- `mkdocs.yml`: Documentation configuration.
 
 **Core Logic:**
-- `src/crud_views/lib/views/mixins.py`: Form-processing and list/table/filter mixins.
-- `src/crud_views/lib/deletion.py`, `src/crud_views/lib/views/delete.py`: Delete preview/protection and execution.
-- `src/crud_views/lib/view/action_menu.py`: Shared action-group preparation.
-- `src/crud_views/lib/view/cancel.py`: Cancel origin and list-state restoration.
-- `src/crud_views/lib/assets.py`, `src/crud_views/lib/pipeline.py`: Asset registry and lazy bundler sources.
-- `src/crud_views/lib/access_trace.py`, `src/crud_views/lib/access_trace_runner.py`: Optional request/access tracing.
-- `src/crud_views_experimental/navigation/_resolver.py`: Explicit navigation tree resolution.
+- `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/ancestor_policy.py`, `src/crud_views/lib/ancestor_db.py`: Nested authorization and database boundary.
+- `src/crud_views/lib/link_access.py`: Explicit destination access checks.
+- `src/crud_views/lib/views/mixins.py`: Form validation/write lifecycle and table/filter mixins.
+- `src/crud_views/lib/deletion.py`: Delete behavior helpers.
+- `src/crud_views/lib/resource.py`: Non-ORM Resource API.
+- `src/crud_views/lib/assets.py`, `src/crud_views/lib/pipeline.py`: Asset registry and lazy pipeline sources.
+- `src/crud_views/lib/navbar.py`, `src/crud_views/lib/breadcrumb.py`: Stable navigation presentation helpers.
+- `src/crud_views/lib/manage_report.py`, `src/crud_views/lib/access_trace_runner.py`: Configuration and access reporting.
 
 **Testing:**
-- `tests/test1/conftest.py`: In-memory Django test configuration.
-- `tests/test1/app/models.py`, `tests/test1/app/views.py`, `tests/test1/app/urls.py`: Main fixture application.
-- `tests/lib/helper/`: Shared user, form, icon and golden-data helpers.
-- `tests/test1/test_experimental_navigation.py`: Navigation declaration/resolution contracts.
-- `tests/test1/test_experimental_navigation_access.py`, `tests/test1/test_experimental_navigation_costs.py`: Authorization and query-cost coverage.
-- `tests/js/experimental-navigation.test.js`: Navigation browser-module DOM behavior.
-- `tests/browser/experimental_navigation_server.py`, `tests/browser/experimental-navigation.cjs`: Browser fixture server and browser checks.
-- `scripts/check_dist.py`, `scripts/check_navigation_dist.py`: Distribution-content checks.
-- `scripts/check_experimental_install.py`: Installed-wheel core-only versus experimental-app integration checks.
+- `tests/test1/conftest.py`: Django test project configuration and fixtures.
+- `tests/test1/app/models.py`: Shared test models.
+- `tests/test1/od/`: Object-detail tests.
+- `tests/test1/golden/`: Expected HTML snapshots.
+- `tests/test1/test_experimental_navigation_checks.py`: Experimental configuration checks.
+- `tests/js/experimental-navigation.test.js`: Experimental tree behavior.
+- `tests/js/helpers/`: JavaScript harness helpers.
+- `examples/bootstrap5/navigation_demo/tests.py`: Real example requests, source grants, flat/nested route isolation and HTML/export parity.
+- `examples/bootstrap5/project/test_navigation_logging.py`: Example navigation logging integration.
+- `scripts/check_dist.py`, `scripts/check_navigation_dist.py`, `scripts/check_experimental_install.py`: Distribution and installation checks.
 
 ## Naming Conventions
 
 **Files:**
-- Use snake_case Python modules and `test_<behavior>.py`, as in `src/crud_views/lib/link_access.py` and `tests/test1/test_experimental_navigation_access.py`.
-- Keep concrete CRUD operation modules named after the operation, such as `src/crud_views/lib/views/create.py`.
-- Mark private experimental implementation modules with a leading underscore; keep public exports in `src/crud_views_experimental/navigation/__init__.py`.
-- Use `view_<kind>.html` wrappers and `view_<kind>.content.html` content partials in `src/crud_views/templates/crud_views/`.
-- Use `*.test.js` for Vitest tests and feature-named `*.cjs` browser scripts under `tests/js/` and `tests/browser/`.
+- Use snake_case Python modules and operation names: `src/crud_views/lib/views/action_ordered.py`.
+- Keep reusable package exports in `__init__.py`; experimental private implementation modules use leading underscores in `src/crud_views_experimental/navigation/`.
+- Use `view_<operation>.html` with `view_<operation>.content.html` for shared page/modal bodies in `src/crud_views/templates/crud_views/`.
+- Name tests `test_<behavior>.py` or `<behavior>.test.js`, following `tests/test1/` and `tests/js/`.
 
 **Directories:**
-- Package integrations use `crud_views_<integration>`, such as `src/crud_views_guardian/`.
-- Experimental navigation lives under its own package and resource namespace: `src/crud_views_experimental/navigation/`, `templates/crud_views_experimental/navigation/`, and `static/crud_views_experimental/navigation/`. Core navbar templates remain under `src/crud_views/templates/crud_views/tags/`.
-- Demo applications use feature names, such as `examples/bootstrap5/navigation_demo/` and `examples/bootstrap5/conditional/`; use sibling feature directories as the placement guide.
+- Use `crud_views_<integration>` for independently installed extension apps under `src/`.
+- Namespace templates and assets with the owning Django app, e.g. `src/crud_views_experimental/static/crud_views_experimental/`.
+- Place runnable feature apps under `examples/bootstrap5/<feature>/`.
+- Place translated messages in each app's `locale/<language>/LC_MESSAGES/`, e.g. `src/crud_views_experimental/locale/de/LC_MESSAGES/`.
 
 ## Where to Add New Code
 
 **New Feature:**
-- Primary core behavior: Choose the narrow existing module/subpackage under `src/crud_views/lib/`; put concrete view subclasses under `src/crud_views/lib/views/`.
-- Tests: Add focused contracts in `tests/test1/test_<feature>.py` and reusable fixture data in `tests/test1/app/`.
-- UI resources: Add namespaced templates in `src/crud_views/templates/crud_views/` and static files in `src/crud_views/static/crud_views/`; add DOM/browser coverage under `tests/js/` or `tests/browser/` as appropriate.
-- Demonstration: Add or extend a feature app in `examples/bootstrap5/`; integrate it through `examples/bootstrap5/project/features.py` and project configuration.
-- Reference: Add the user-facing contract under `docs/reference/` and link it from `mkdocs.yml`.
+- Primary code: Extend the nearest cohesive package in `src/crud_views/lib/`; put optional provider behavior in its owning `src/crud_views_*/` app.
+- Tests: Core behavior in `tests/test1/test_<feature>.py`; runnable application contracts in the relevant `examples/bootstrap5/<feature>/tests.py`.
+- Documentation: Stable APIs in `docs/reference/`; experimental APIs in `docs/experimental/`.
+- Maintainability constraint: Follow bounded, traceable opt-in additions required by `AGENTS.md`.
 
 **New Component/Module:**
-- Core mixin: Place beside the behavior it extends in `src/crud_views/lib/view/`, `src/crud_views/lib/views/` or the relevant form/table package.
-- Integration behavior: Keep it in the appropriate `src/crud_views_<integration>/lib/` and export it through that package's existing API conventions.
-- Stable owner sections: Extend `src/crud_views/lib/navbar.py`; its rendering belongs in `src/crud_views/templates/crud_views/tags/navbar*.html` and `src/crud_views/templatetags/crud_views.py`.
-- Experimental navigation behavior: Keep public declarations/settings-safe imports in `src/crud_views_experimental/navigation/__init__.py`; put operational changes in the corresponding private module.
-- Experimental navigation UI: Keep tags in `src/crud_views_experimental/templatetags/`, templates in `src/crud_views_experimental/templates/crud_views_experimental/navigation/` and static files in `src/crud_views_experimental/static/crud_views_experimental/navigation/`; activate checks only through its AppConfig.
-- Navigation content customization: Override the content template using `examples/bootstrap5/navigation_demo/templates/navigation_demo/node_content.html` as the pattern.
-- Property display configuration/resolution: Extend `src/crud_views_object_detail/lib/config.py` or `src/crud_views_object_detail/lib/resolvers.py`; layouts belong under its namespaced template directory.
+- Implementation: Operation classes in `src/crud_views/lib/views/`; action/context helpers in `src/crud_views/lib/view/`.
+- Settings: `src/crud_views/lib/settings.py`; checks in `src/crud_views/checks.py` or the owning extension's checks integration.
+- Preserve leaf imports in `src/crud_views/lib/resource.py` and documented ViewSet initialization boundaries in `src/crud_views/lib/views/child.py`.
+
+**Experimental Navigation:**
+- Library behavior: Add to the relevant private module in `src/crud_views_experimental/navigation/`; expose intentional API through `__init__.py`.
+- Application providers: Keep selection, completion/count metadata and tenant/source scope in application `navigation.py`, following `examples/bootstrap5/navigation_demo/navigation.py`.
+- Flat example changes: Keep source grants, preloaded root and real current view in `examples/bootstrap5/navigation_demo/views.py`; verify route-family and owner isolation in `examples/bootstrap5/navigation_demo/tests.py`.
+- Browser behavior: `src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js`, tested by `tests/js/experimental-navigation.test.js`.
 
 **Utilities:**
-- Shared helpers: Use a narrowly named module under `src/crud_views/lib/`, following `icons.py`, `assets.py` and `link_access.py`.
-- Test-only helpers: Use `tests/lib/helper/`; keep browser server helpers in `tests/browser/`.
-- Build/release checks: Use `scripts/`, following `scripts/check_dist.py` and `scripts/check_navigation_dist.py`.
-- Breaking API documentation: Follow `CLAUDE.md`; a Breaking changelog entry also updates `docs/migrating-1.0.md` before 1.0.0.
+- Shared helpers: Add a focused module in `src/crud_views/lib/` only when ownership crosses existing packages.
+- Test helpers: `tests/lib/helper/` for Python; `tests/js/helpers/` for JavaScript.
+- Distribution tooling: `scripts/`, following `scripts/check_navigation_dist.py`.
 
 ## Special Directories
 
+**`src/*/migrations/`:**
+- Purpose: Database schema history, e.g. `src/crud_views_workflow/migrations/`.
+- Generated: Django-generated source, reviewed as code.
+- Committed: Yes.
+
+**`tests/test1/golden/`:**
+- Purpose: Expected rendered markup.
+- Generated: Snapshot output maintained by test helpers in `tests/lib/helper/golden.py`.
+- Committed: Yes.
+
 **`src/*/locale/`:**
-- Purpose: Translation catalog sources and compiled messages.
-- Generated: PO sources are maintained; MO files are compiled.
-- Committed: Yes; see `src/crud_views/locale/de/LC_MESSAGES/django.po` and `django.mo`.
+- Purpose: Translation catalog source and compiled catalogs.
+- Generated: Extraction/compilation output with maintained translations.
+- Committed: Yes; examples include `src/crud_views_experimental/locale/de/LC_MESSAGES/django.po` and `django.mo`.
 
-**`src/crud_views_workflow/migrations/`:**
-- Purpose: Schema history for workflow persistence.
-- Generated: Django-generated migrations are maintained source.
-- Committed: Yes; keep model changes and migrations together with `src/crud_views_workflow/models.py`.
-
-**`.planning/`:**
-- Purpose: GSD planning, codebase maps and execution records.
-- Generated: Mixed workflow-generated and maintained Markdown/JSON.
-- Committed: Planning artifacts are tracked; local config/runtime state has exclusions in `.gitignore`.
-
-**`site/`, `dist/`, `examples/bootstrap5/staticfiles/`:**
-- Purpose: Documentation output, distribution artifacts and collected static files.
-- Generated: Yes.
-- Committed: No; excluded in `.gitignore`. Edit `docs/` and `src/` sources instead.
-
-**`.venv/`, `.nox/`, `node_modules/`, `.worktrees/`:**
-- Purpose: Local environments, dependencies and isolated checkouts.
-- Generated: Yes.
-- Committed: No; excluded in `.gitignore`. They are not primary codebase-map inputs.
+**`.planning/` and `superpowers/`:**
+- Purpose: Workflow artifacts and durable design context.
+- Generated: Mixed agent-authored and maintained documentation.
+- Committed: Tracked artifacts exist; consult `AGENTS.md` before workflow changes.
 
 ---
 
-*Structure analysis: 2026-12-01*
+*Structure analysis: 2026-12-02*

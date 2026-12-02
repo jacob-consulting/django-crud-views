@@ -1,125 +1,120 @@
 ---
-last_mapped_commit: 1013392c16a752a5db52e84dba7a9d79768696ef
-last_mapped_at: 2026-12-01
+last_mapped_commit: 7ffbf8196b70d0f3f6ef072dafa7fe7d1dabd48c
+last_mapped_at: 2026-12-02
 ---
 # Coding Conventions
 
-**Analysis Date:** 2026-12-01
+**Analysis Date:** 2026-12-02
 
 ## Naming Patterns
 
 **Files:**
-- Use snake_case Python modules and feature-oriented packages: `src/crud_views/lib/view/action_menu.py`, `src/crud_views/lib/viewset/__init__.py`.
-- Keep templates/static assets in their owning app namespace: `src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html`, `src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js`.
-- Python feature tests use `test_*.py`; example Django apps also use `tests.py`: `tests/test1/test_experimental_app.py`, `examples/bootstrap5/navigation_demo/tests.py`.
-- Vitest uses `*.test.js`; Node browser-validator tests use `*.test.cjs`: `tests/js/modal.test.js`, `tests/browser/experimental-navigation.test.cjs`.
+- Use snake_case Python modules organized by responsibility: `src/crud_views/lib/views/detail.py`, `src/crud_views/lib/view/action_menu.py`.
+- Follow Django conventions for app hooks, checks, tags and commands; see `src/crud_views/checks.py` and `src/crud_views/templatetags/crud_views.py`.
+- Prefix private implementation modules with `_` when a package exposes a curated API: `src/crud_views_experimental/navigation/_resolver.py`.
+- Core tests use `test_<behavior>.py`; demo apps use `tests.py`, as in `examples/bootstrap5/navigation_demo/tests.py`.
 
 **Functions:**
-- Use snake_case and prefix package view hooks with `cv_`: `cv_form_valid` in `src/crud_views/lib/views/create.py`.
-- Prefix private implementation helpers with `_`: `_navigation_context` in `src/crud_views_experimental/navigation/_integration.py`.
-- Preserve Django lifecycle names (`get_context_data`, `has_permission`, `dispatch`): `src/crud_views/lib/view/base.py`.
-- Workflow transition methods use `wf_`: Campaign in `tests/test1/app/models.py`.
-- JavaScript uses camelCase and `window.cv`: `src/crud_views/static/crud_views/js/formset.js`.
+- Use snake_case and `cv_` for CrudView extension hooks: `cv_get_requirement` in `src/crud_views/lib/view/base.py`.
+- Prefix workflow transition methods with `wf_`, following `tests/test1/app/models.py` and `CLAUDE.md`.
+- Use a leading underscore for internal helpers, such as `_cancel_target_available` in `src/crud_views/lib/view/base.py`.
 
 **Variables:**
-- Use snake_case locals and UPPER_SNAKE_CASE registries/constants: `_REGISTRY` in `src/crud_views_experimental/navigation/_integration.py`.
-- View configuration uses `cv_`; Django-native attributes retain their spelling (`template_name`, `model`): `src/crud_views/lib/views/create.py`.
-- View keys include `list`, `detail`, `create`, `update`, `delete`; permission verbs are `view`, `add`, `change`, `delete`: `src/crud_views/lib/views/create.py`, `src/crud_views/lib/views/detail.py`.
-- Settings exposed to projects use `CRUD_VIEWS_`; typed fields omit that prefix: `src/crud_views/lib/settings.py`.
+- Use `cv_` on CrudView class configuration: `cv_viewset`, `cv_key`, `cv_path`, `cv_context_actions`, `cv_permission`; see `src/crud_views/lib/views/detail.py`.
+- Use uppercase for module constants and registries; examples include `_MODES` and `_LOGGER` in `src/crud_views_experimental/navigation/_diagnostics.py`.
+- Use `CRUD_VIEWS_*` for Django settings and snake_case settings-model fields; see `src/crud_views/lib/settings.py`.
+- Name fixtures `cv_<model>`, `user_<model>_<permission>` and `client_user_<model>_<permission>`; see `tests/test1/conftest.py`.
 
 **Types:**
-- Use PascalCase classes, `*Mixin` for cooperative mixins, and `*PermissionRequired` for permission-aware views: `src/crud_views/lib/views/create.py`.
-- Use built-in generics/unions compatible with Python 3.12: `src/crud_views/lib/view/base.py`.
-- Annotate production mutable class defaults with `ClassVar` where appropriate: `src/crud_views_experimental/apps.py`. Ruff exempts tests, examples and migrations from `RUF012` in `pyproject.toml`.
-- Use Pydantic for settings/ViewSets and dataclasses for explicit navigation records: `src/crud_views/lib/settings.py`, `src/crud_views/lib/viewset/__init__.py`, `src/crud_views_experimental/navigation/__init__.py`.
+- Use PascalCase for classes, mixins, exceptions and record types: `DetailViewPermissionRequired`, `NavigationContext`; see `src/crud_views/lib/views/detail.py` and `src/crud_views_experimental/navigation/__init__.py`.
+- Use native unions and built-in generics where useful: `str | None` in `src/crud_views/lib/views/detail.py`, `list[str]` in `tests/test1/test_form_buttons_golden.py`.
+- Declare mutable class configuration deliberately; Ruff enforces `RUF012` outside tests, examples and migrations in `pyproject.toml`.
 
 ## Code Style
 
 **Formatting:**
-- Ruff formats Python with 120-character lines, double quotes and spaces (`pyproject.toml`).
-- `task format` invokes `uv run ruff format .`; `task check` invokes `uv run ruff check --fix .` (`taskfile.yaml`).
-- `.planning/**` and `superpowers/**` are Ruff exclusions in `pyproject.toml`.
-- No separate JS formatter/linter configuration is declared in `package.json`; match adjacent JS source style.
+- Ruff formats Python with 120-character lines, double quotes and space indentation; see `pyproject.toml`.
+- Run `task format` or `ruff format .`; the task lives in `taskfile.yaml`.
+- `.planning/**` and `superpowers/**` are excluded from Ruff through `pyproject.toml`.
+- Follow neighboring JavaScript style: ESM in `tests/js/experimental-navigation.test.js`, CommonJS in `tests/browser/experimental-navigation.cjs`. No separate JavaScript formatter configuration is detected in `package.json`.
 
 **Linting:**
-- Ruff selects `E`, `F`, `I`, `UP`, `B`, `C4`, `SIM`, `RUF`; breadcrumb `›` is explicitly allowed (`pyproject.toml`).
-- Validate with `ruff format --check .` and `ruff check .`, as in `.github/workflows/lint.yml`.
-- `.pre-commit-config.yaml` installs both `ruff-check` and `ruff-format`, pinned to v0.17.1. The development range is `>=0.17,<0.18` (`pyproject.toml`).
+- Ruff selects `E`, `F`, `I`, `UP`, `B`, `C4`, `SIM`, `RUF`; breadcrumb `›` is explicitly allowed in `pyproject.toml`.
+- Run `task check` for fixes; use `ruff check .` and `ruff format --check .` for non-mutating checks, as in `.github/workflows/lint.yml`.
+- `.pre-commit-config.yaml` runs both `ruff-check` and `ruff-format`, pinned to v0.17.1.
 
 ## Import Organization
 
 **Order:**
-1. Future imports when required, then standard library.
-2. Django and third-party packages.
-3. Package absolute imports and local relative imports.
-
-Ruff's `I` rules enforce import sorting (`pyproject.toml`). See `src/crud_views/lib/views/create.py` for mixed absolute/local-relative imports.
+1. Standard library imports, with future annotations first when used; see `src/crud_views/lib/view/base.py`.
+2. Django and other third-party dependencies; see `tests/test1/test_experimental_navigation_access.py`.
+3. Package and test imports; let Ruff's `I` rules from `pyproject.toml` determine grouping and sorting.
 
 **Path Aliases:**
-- Use ordinary package imports from the `src/` layout; no custom aliases are configured (`pyproject.toml`).
-- Use `TYPE_CHECKING` for annotation-only dependencies where runtime imports couple layers: `src/crud_views/lib/view/base.py`.
-- Keep operational dependencies inside the calling function when declarations must import before settings/Django setup: `src/crud_views_experimental/navigation/__init__.py`, `src/crud_views_experimental/navigation/_integration.py`.
-- Experimental public imports belong to `crud_views_experimental.navigation`. The old core namespace is absent and checked by `scripts/check_experimental_install.py`.
+- Python import roots are the six packages under `src/`, declared in `pyproject.toml`; no application path-alias syntax is detected.
+- Both absolute shared imports and relative neighbor imports occur in `src/crud_views/lib/view/base.py`.
+- Keep imports local when Django setup timing or cycles require it. `src/crud_views_experimental/navigation/__init__.py` imports operational resolver/render modules inside methods so declaration imports need no configured settings.
+- Use `TYPE_CHECKING` for annotation-only dependencies where appropriate; see `src/crud_views/lib/view/base.py`.
 
 ## Error Handling
 
 **Patterns:**
-- Use package exceptions and `cv_raise` for package invariants: `src/crud_views/lib/exceptions.py`.
-- Use `ImproperlyConfigured` for invalid integration declarations; preserve chaining when translating lookup failures: `src/crud_views_experimental/navigation/_integration.py`.
-- `ignore_exception` catches only the supplied exception type. It reraises in strict mode (`CRUD_VIEWS_STRICT`, defaulting to `DEBUG`), otherwise logs traceback and returns the selected fallback: `src/crud_views/lib/exceptions.py`.
-- Publish startup problems through Django checks with stable identifiers: `src/crud_views/checks.py`, `src/crud_views_experimental/navigation/_integration.py`.
-- Preserve Django permission/object-lookup status semantics: `src/crud_views/lib/view/base.py`; request-level checks live in `tests/test1/test_crud.py` and `examples/bootstrap5/navigation_demo/tests.py`.
+- Raise `ImproperlyConfigured` for invalid integration contracts; see `src/crud_views_experimental/navigation/_diagnostics.py`.
+- Use named package exceptions and `cv_raise` for core configuration invariants; see `src/crud_views/lib/exceptions.py`.
+- Respect strict mode: `ignore_exception` reraises under `CRUD_VIEWS_STRICT` (defaulting to `DEBUG`), otherwise logs a warning and returns the declared fallback; see `src/crud_views/lib/exceptions.py`.
+- Keep destination gates authoritative even when links are filtered. Permission variants add explicit permissions, such as `cv_permission = "view"` in `src/crud_views/lib/views/detail.py`.
+- Use list/detail→view, create→add, update→change, delete→delete; see `CLAUDE.md` and `src/crud_views/lib/views/`.
 
 ## Logging
 
-**Framework:** Python `logging` (`src/crud_views/lib/exceptions.py`).
+**Framework:** Standard-library `logging`; see `src/crud_views/lib/exceptions.py` and `src/crud_views_experimental/navigation/_diagnostics.py`.
 
 **Patterns:**
-- Use named loggers/parameterized messages and let hosts install handlers: `src/crud_views/lib/exceptions.py`.
-- The navigation logger is explicitly `crud_views.experimental.navigation`, independent of app import namespace: `src/crud_views_experimental/navigation/_diagnostics.py`.
-- Navigation diagnostic modes are `off`, `log`, `comment`, `both`; absent/None selects log in DEBUG and off otherwise. Records contain operation counts and aliases, never SQL or query parameters: `src/crud_views_experimental/navigation/_diagnostics.py`.
-- Escape HTML comment delimiters in diagnostic output; build cost is separately labeled rather than added to render cost: `render_comment` in `src/crud_views_experimental/navigation/_diagnostics.py`.
+- Use module loggers for ordinary warnings; `ignore_exception` includes exception context with `exc_info=True` in `src/crud_views/lib/exceptions.py`.
+- Experimental navigation emits count-only INFO JSON through `crud_views.experimental.navigation`, without installing a handler; see `src/crud_views_experimental/navigation/_diagnostics.py`.
+- Read diagnostic settings at invocation and distinguish build, export and render costs; do not retain SQL or parameters. `tests/test1/test_experimental_navigation_costs.py` checks this contract.
+- Escape both JSON and HTML comment delimiters; see `render_comment` in `src/crud_views_experimental/navigation/_diagnostics.py`.
 
 ## Comments
 
 **When to Comment:**
-- Explain ownership, side effects, compatibility boundaries and unsupported cases: lazy settings imports in `src/crud_views/lib/settings.py`, synchronous-only attribution in `src/crud_views_experimental/navigation/_diagnostics.py`.
-- Keep precedence rules beside configuration fields/hooks: `cv_*label_mode` fields in `src/crud_views/lib/view/base.py`.
-- Apply the developer-maintainability constraint from `CLAUDE.md`: prefer explainable, bounded opt-in additions and account for hidden state and runtime work.
+- Explain lifecycle boundaries, query attribution, import timing and unsupported cases rather than narrating assignments; see `src/crud_views_experimental/navigation/_diagnostics.py`.
+- Explain fixture restoration and setting-change pitfalls where they affect test isolation; see `pipeline_setting` in `tests/test1/conftest.py`.
+- Document byte-level extraction boundaries when HTML compatibility is intentional; see `tests/test1/test_form_buttons_golden.py`.
 
 **JSDoc/TSDoc:**
-- No TypeScript/JSDoc convention is configured. Python uses docstrings; JS harnesses explain browser limitations in ordinary comments: `tests/js/helpers/load.js`.
+- Not applicable to this Python and JavaScript repository. Python significant APIs use docstrings in `src/crud_views_experimental/navigation/__init__.py`; JavaScript test helpers use ordinary comments in `tests/js/helpers/load.js`.
 
 ## Function Design
 
-**Size:** No numeric function-length limit is configured in `pyproject.toml`. Follow feature-oriented helper extraction in `src/crud_views_experimental/navigation/_integration.py` and the established cooperative lifecycle in `src/crud_views/lib/view/base.py`.
+**Size:** No numeric limit is configured in `pyproject.toml`. Prefer the smallest bounded implementation the developer can explain and debug, as required by `CLAUDE.md`.
 
 **Parameters:**
-- Prefer explicit keyword configuration for declaration records; `NavNode` and navigation dataclasses are keyword-only: `src/crud_views_experimental/navigation/__init__.py`.
-- Preserve context-dictionary hook contracts and call `super()` in cooperative mixins: `src/crud_views/lib/views/create.py`.
-- Respect the owning resolver's distinction between absence (`None`) and explicitly empty configuration: label-mode fields in `src/crud_views/lib/view/base.py`.
+- Use explicit keyword-only configuration for records and APIs with many options; see `NavNode`, `NavigationContext` and `Navigation.resolve` in `src/crud_views_experimental/navigation/__init__.py`.
+- Pass request/view/root/known-ancestor context explicitly with `NavigationContext` in `src/crud_views_experimental/navigation/__init__.py`.
+- Use Django CBV hooks and mixin composition for view behavior, following `DetailView(CrudView, generic.DetailView)` in `src/crud_views/lib/views/detail.py`.
 
 **Return Values:**
-- Return explicit data records across layers (`NavigationContext`, `ResolvedNode`, `ResolvedNavigation`): `src/crud_views_experimental/navigation/__init__.py`.
-- Resolve explicitly and reuse the result without rerunning providers/hooks. Export independent snapshots with `to_data()`: `src/crud_views_experimental/navigation/__init__.py`.
-- Compose check streams with generators: `CrudViewNavigationMixin.checks` in `src/crud_views_experimental/navigation/_integration.py`.
+- Keep declarations, resolved records, rendered HTML and exported data distinct. `Navigation.resolve()` returns `ResolvedNavigation`; `to_data()` returns independent recursive copies, and `render()` produces HTML; see `src/crud_views_experimental/navigation/__init__.py`.
+- Use explicit booleans and named exception paths for validation; see `cv_is_modal_request` in `src/crud_views/lib/view/base.py` and `get_mode` in `src/crud_views_experimental/navigation/_diagnostics.py`.
 
 ## Module Design
 
 **Exports:**
-- Maintain existing explicit public reexports/`__all__`: `src/crud_views/lib/views/__init__.py`.
-- Keep resolver/render/identity internals behind public declarations: `src/crud_views_experimental/navigation/__init__.py`, `src/crud_views_experimental/navigation/_resolver.py`.
-- `AppConfig.ready()` owns experimental check registration; its class owns 18 experimental class defaults. Explicitly install `crud_views_experimental` for integration: `src/crud_views_experimental/apps.py`.
-- Declaration/registration imports remain inert until actual lookup/resolution; lifecycle checks enforce this: `tests/test1/test_experimental_app.py`.
+- Maintain explicit public exports in `__all__`; see `src/crud_views/lib/views/__init__.py` and `src/crud_views_experimental/navigation/__init__.py`.
+- Keep six app responsibilities separate: core `src/crud_views/`, detail grid `src/crud_views_object_detail/`, workflow `src/crud_views_workflow/`, polymorphic `src/crud_views_polymorphic/`, guardian `src/crud_views_guardian/`, experimental `src/crud_views_experimental/`. Build ownership is declared in `pyproject.toml`.
+- Experimental navigation requires explicitly installing its app; preserve the opt-in boundary documented in `CLAUDE.md` and tested in `tests/test1/test_experimental_navigation_preservation.py`.
 
 **Barrel Files:**
-- Use package `__init__.py` facades for established consumer imports, e.g. `src/crud_views/lib/views/__init__.py`; do not expose internals solely to shorten local imports.
+- Package `__init__.py` files curate imports; expose public view classes through `src/crud_views/lib/views/__init__.py` rather than exposing every internal helper.
+- Keep declaration imports settings-safe and inert; `src/crud_views_experimental/navigation/__init__.py` defers operational imports and explicitly marks its late integration export.
 
-**Templates and release documentation:**
-- Keep app-local translated messages in the consuming app catalogue: `src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html`, `src/crud_views_experimental/locale/de/LC_MESSAGES/django.po`.
-- Scope example styling to its wrapper: `examples/bootstrap5/navigation_demo/templates/navigation_demo/base.html`, `examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css`.
-- Until 1.0, a `### Breaking` changelog entry requires corresponding `docs/migrating-1.0.md` guidance (`CLAUDE.md`). Version synchronization targets are declared in `pyproject.toml`.
+**Project constraints:**
+- Developer maintainability is a hard constraint alongside correctness. Avoid hidden state, broad abstractions and extra queries without demonstrated need; see `CLAUDE.md`.
+- Preserve proven paths unless a concrete defect or requirement justifies changes. Unused experimental attachment is tested for identical complete response bytes and SQL in `tests/test1/test_experimental_navigation_preservation.py`.
+- Before 1.0, accompany a `### Breaking` changelog entry with `docs/migrating-1.0.md`; see `CLAUDE.md`.
+- Synchronize versions through bump-my-version configuration in `pyproject.toml` for the package version, `README.md` and `docs/index.md`.
 
 ---
 
-*Convention analysis: 2026-12-01*
+*Convention analysis: 2026-12-02*

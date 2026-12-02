@@ -1,17 +1,17 @@
 ---
-last_mapped_commit: 1013392c16a752a5db52e84dba7a9d79768696ef
-last_mapped_at: 2026-12-01
+last_mapped_commit: 7ffbf8196b70d0f3f6ef072dafa7fe7d1dabd48c
+last_mapped_at: 2026-12-02
 ---
-<!-- refreshed: 2026-12-01 -->
+<!-- refreshed: 2026-12-02 -->
 # Codebase Concerns
 
-**Analysis Date:** 2026-12-01
+**Analysis Date:** 2026-12-02
 
 ## Tech Debt
 
 **Consolidated quality-gate prerequisite:**
 - Issue: consolidated SonarQube cleanup #426 is a separate required prerequisite before Phase 07, including the main-branch backlog and PR #424 findings.
-- Files: `.planning/ROADMAP.md`, `.planning/STATE.md`.
+- Files: `.planning/ROADMAP.md`.
 - Impact: Phase 07 must not start until each item has a verified fix or justified non-actionable disposition and the applicable quality gate passes. This map does not independently enumerate or recertify remote scanner findings.
 - Fix approach: handle #426 as its own bounded cleanup; do not treat completed Phase 06.56 app ownership or accepted heading/Help behavior as unresolved work.
 
@@ -20,12 +20,6 @@ last_mapped_at: 2026-12-01
 - Files: `vitest.config.js`, `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/deferred-items.md`.
 - Impact: a future loader change can require configuration migration. The phase evidence records 584 passing frontend tests across 14 files; the notice is not a failing frontend gate.
 - Fix approach: migrate the config module format when updating the runner. Existing jsdom document-navigation notices are environment diagnostics, not established product failures.
-
-**Optional workflow ledger header mismatch:**
-- Issue: the optional WINDOWS ledger table header/separator disagrees with its fenced JSON source; `gsd-tools windows append` refuses the mismatch without changing data.
-- Files: `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/deferred-items.md`.
-- Impact: optional cross-phase ledger recording is blocked; product checks are unaffected and no data-row mismatch is reported.
-- Fix approach: reconcile the ledger presentation with its source separately from package behavior.
 
 **Placeholder reporting command:**
 - Issue: `crud_views_show` advertises a report but `handle()` contains only `pass`.
@@ -59,6 +53,12 @@ last_mapped_at: 2026-12-01
 
 ## Known Bugs
 
+**Boolean detail values lack a text alternative:**
+- Symptoms: true/false values render only a decorative icon; the Answered value has no text alternative in the question-only navigation demo detail.
+- Files: `src/crud_views_object_detail/templates/crud_views_object_detail/types/default/boolean.html`, `.planning/phases/06.57-document-and-demonstrate-an-explicit-navigation-root-on-a-fl/06.57-UI-REVIEW.md`.
+- Trigger: render a true/false property through the default boolean template. The phase UI review confirms the generated icon is `aria-hidden`; this map also confirms that the template supplies no boolean text. Null renders a dash.
+- Workaround: use a bounded template override supplying translated text alongside the icon. Bind true, false and null accessibility behavior when changing the shared renderer. This is nonblocking follow-up F6, not an open Phase 06.57 acceptance criterion.
+
 **Example Campaign queryset lacks deterministic pagination ordering:**
 - Symptoms: the all-feature catalogue rendering test emits Django's `UnorderedObjectListWarning` for Campaign pagination.
 - Files: `examples/bootstrap5/workflow/models.py`, `examples/bootstrap5/workflow/views.py`, `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/deferred-items.md`.
@@ -76,7 +76,7 @@ last_mapped_at: 2026-12-01
 **Experimental navigation providers own selection and ordinary-URL authorization:**
 - Risk: providers can select data outside an application's tenant or visibility scope. Ordinary URLs without explicit `permission` have no inferred CRUD authorization; source aggregates can include rows whose destinations are removed.
 - Files: `src/crud_views_experimental/navigation/_resolver.py`, `src/crud_views_experimental/navigation/_routes.py`, `docs/experimental/navigation.md`, `examples/bootstrap5/navigation_demo/navigation.py`.
-- Current mitigation: explicit registered CRUD destinations use the public checker. Denied leaves disappear; denied parents become URL-free groups or pruned branches. Literal URLs reject unsafe schemes, protocol-relative paths, backslashes and control characters. Labels and JSON metadata lose upstream HTML-safe trust. Export and HTML consume the same filtered result. System checks inspect declaration shape without executing providers, consuming custom iterables or importing dotted declarations.
+- Current mitigation: explicit registered CRUD destinations use the public checker. Denied leaves disappear; denied parents become URL-free groups or pruned branches. Literal URLs reject unsafe schemes, protocol-relative paths, backslashes and control characters. Labels and JSON metadata lose upstream HTML-safe trust. Export and HTML consume the same filtered result. System checks inspect declaration shape without executing providers, consuming custom iterables or importing dotted declarations. The flat example in `examples/bootstrap5/navigation_demo/views.py` requires both owner-source grants before resolving its tree; a question grant alone admits only detail. Its provider selects page rows by the explicit root PK and prefetches scoped questions. Phase 06.57 security verification records zero open threats in `.planning/phases/06.57-document-and-demonstrate-an-explicit-navigation-root-on-a-fl/06.57-SECURITY.md`.
 - Recommendations: scope provider queries before building nodes and choose safe aggregate semantics in the application. Keep destination gates authoritative; the documented anonymous Guardian list-link exception can still lead to login. Use `json_script` and `textContent` for passive JSON consumers. A saved result is a detached snapshot: explicitly resolve again when current permissions must be reflected. These are documented extension boundaries, not established package leaks.
 
 **Link eligibility differs from destination authorization:**
@@ -126,6 +126,18 @@ last_mapped_at: 2026-12-01
 - Improvement path: preserve exact fixture/category budgets and profile actual pages before broader prefetching. Use the memoized `cv_breadcrumb()` accessor for repeated consumption; guarded breadcrumb construction reuses ancestor instances without additional ancestor-row reads, while a direct builder retains its scoped label lookups. Do not turn grant reuse into permission/state decision caching or equate zero ancestor reads with zero permission SQL.
 
 ## Fragile Areas
+
+**Explicit-root flat navigation and saved-result consumption:**
+- Files: `examples/bootstrap5/navigation_demo/views.py`, `examples/bootstrap5/navigation_demo/navigation.py`, `examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html`, `examples/bootstrap5/navigation_demo/tests.py`, `docs/experimental/navigation.md`.
+- Why fragile: an explicit owner root scopes the provider, while the real current view selects flat versus nested destinations and active identity. Source-data authorization, destination authorization and detail admission are separate responsibilities. Resolving again in the shared shell would repeat provider/access work.
+- Safe modification: retain eager owner loading, both source grants before resolution, the real request/view, one saved result for render/export, empty flat question ancestry and nearest-first nested ancestry. Preserve nested unanswered-question update targets and independently checked same-record Open flat detail links. Keep question-only detail free of owner heading, owner navigation, sidebar and export.
+- Test coverage: the example tests cover real nested/flat requests, missing-source grants, provider call counts, followed sibling URLs and owner isolation. `.planning/phases/06.57-document-and-demonstrate-an-explicit-navigation-root-on-a-fl/06.57-UAT.md` records complete acceptance, 2/2 passed with zero pending, blocked or reported issues. Verification frontmatter is passed; earlier pending visual/recipe prose in verification or summaries must not be interpreted as a current blocker.
+
+**Nonblocking presentation recommendations:**
+- Files: `examples/bootstrap5/navigation_demo/templates/navigation_demo/crud_base.html`, `examples/bootstrap5/project/features.py`, `examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css`, `src/crud_views_object_detail/templates/crud_views_object_detail/layouts/split-card/group.html`, `.planning/phases/06.57-document-and-demonstrate-an-explicit-navigation-root-on-a-fl/06.57-UI-REVIEW.md`.
+- Why fragile: repeated Question answer headings/paragraphs and a long introduction compete with detail content on narrow screens; selected-tree colors use hardcoded literals; a property-group end divider persists after stacking. These are source/render evidence in F1, F2, F3 and F5, not inferred dark-theme failures. The fifth remaining recommendation, F6, is the boolean text-alternative issue above.
+- Safe modification: handle these as bounded presentation follow-ups, keeping route-comparison discovery and accepted responsive structure. Use theme variables for selected-state styling, scope dividers to their intended layout and review the introduction/heading copy in the demo. F4 compatibility-note spacing is fixed with unconditional `mt-3`; do not reopen it as outstanding.
+- Test coverage: `.planning/phases/06.57-document-and-demonstrate-an-explicit-navigation-root-on-a-fl/06.57-UAT.md` accepts both visual and recipe checks. The UI review records five remaining nonblocking recommendations, with desktop/narrow Chromium evidence and explicit limits; no tablet, dark-theme or assistive-technology matrix is established.
 
 **Experimental app opt-in and distribution ownership:**
 - Files: `src/crud_views_experimental/apps.py`, `src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py`, `src/crud_views_experimental/templates/crud_views_experimental/navigation/`, `src/crud_views_experimental/static/crud_views_experimental/navigation/`, `scripts/check_navigation_dist.py`, `tests/test1/test_experimental_navigation_inventory.py`.
@@ -259,4 +271,4 @@ None independently confirmed. Partial ancestry and absent membership/rendering-v
 
 ---
 
-*Concerns audit: 2026-12-01*
+*Concerns audit: 2026-12-02*

@@ -940,6 +940,22 @@
           ]
         },
         {
+          "id": "06.59-12-03",
+          "name": "Refresh stale example catalogue source references (bounded prerequisite)",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "files_modified": [
+            "examples/bootstrap5/locale/de/LC_MESSAGES/django.po"
+          ],
+          "commands": [
+            {
+              "cmd": "CV_REPO=\"$(git rev-parse --show-toplevel)\" && cd \"$CV_REPO/examples/bootstrap5\" && PYTHONPATH=\"$CV_REPO/src:.\" NODE_PATH=\"$CV_REPO/node_modules\" CV_ACCESS_RECORD_REQUESTS=0 \"$CV_REPO/.nox/examples-3-12-django-6-0/bin/python\" -m pytest test_i18n.py::test_navigation_demo_catalog_entries -q",
+              "fail": "Original strict occurrence assertion fails, no test executes, translations/order or compiled .mo bytes change."
+            }
+          ]
+        },
+        {
           "id": "06.59-12-02",
           "name": "Preserve demo navigation cascade and localization",
           "finding_files": [

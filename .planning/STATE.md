@@ -6,10 +6,10 @@ current_phase_name: Theme-surface stability policy
 current_plan: Not started
 status: planning
 stopped_at: "Phase 06.58 complete and ready to ship; resolve #426 before Phase 7"
-last_updated: "2026-12-02T13:08:27.121Z"
+last_updated: "2026-12-02T13:18:12.047Z"
 last_activity: 2026-12-02
-last_activity_desc: "Phase 06.58 verified complete; shipping and #426 remain separate"
-state_head: 46909dfbcf8993c84ddf14709fc76ecedda48420
+last_activity_desc: "Phase 06.58 shipped as PR #431"
+state_head: 61d3b6d41349d873eed38fcf5856605593d383b4
 progress:
   total_phases: 65
   completed_phases: 64
@@ -37,7 +37,7 @@ Phase: 7 — Theme-surface stability policy
 Current Plan: Not started
 Total Plans in Phase: 0
 Status: Ready to plan
-Last activity: 2026-12-02 — Phase 06.58 verified complete; shipping and #426 remain separate
+Last activity: 2026-12-02 -- Phase 06.58 shipped as PR #431
 
 Next: $gsd-ship 06.58. Resolve consolidated SonarQube cleanup #426 before planning Phase 7.
 

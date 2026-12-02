@@ -138,7 +138,8 @@ def discover(root=ROOT):
 
 
 def documented(text):
-    assert START in text and END in text, "explicit experimental inventory is missing"
+    assert START in text, "explicit experimental inventory is missing"
+    assert END in text, "explicit experimental inventory is missing"
     rows = defaultdict(set)
     for line in text.split(START, 1)[1].split(END, 1)[0].splitlines():
         if not line.startswith("| ") or "`" not in line:

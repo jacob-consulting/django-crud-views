@@ -385,8 +385,10 @@ def test_invalid_registered_list_does_not_fall_back():
 
     with navbar_routes(build) as ns:
         owner, child, grand = section_objects(ns)
+        client = Client()
+        url = section_url(ns, ns.owner, "detail", owner, child, grand)
         with pytest.raises(ImproperlyConfigured, match="cannot handle GET"):
-            Client().get(section_url(ns, ns.owner, "detail", owner, child, grand))
+            client.get(url)
 
 
 @pytest.mark.django_db

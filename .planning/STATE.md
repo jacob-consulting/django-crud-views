@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 16
+current_plan: 17
 status: executing
-stopped_at: Completed 06.59-15-PLAN.md
-last_updated: "2026-12-02T21:25:28.842Z"
+stopped_at: Completed 06.59-16-PLAN.md
+last_updated: "2026-12-02T21:46:05.394Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: c9cd65afe63c9d02be069fe09589e6270226f9d8
+state_head: 2feb5a7f72cf7c43316d0e4c20bbe53008d12db6
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 367
+  completed_plans: 368
 milestone_name: milestone
 ---
 
@@ -33,14 +33,20 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 16
+Current Plan: 17
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 367/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 368/388 plans executed
+
+### Phase 06.59 plan 16 — 2026-12-02
+
+- All 56 access-trace keys have current individual fixed-local evidence: 55 ordered native assertion splits and one recorder-preserving exception setup extraction. Every operand, scenario, fixture/decorator, equality direction, record/query/order/translation context and nonapplicable-case semantics remain preserved; remote status stays pending.
+- Exact focused selections pass 150 and 281 tests; batch 1 reran after imported Guardian test edits. Both local validators pass 30 and 26 keys, all eight complete-module AST preservation checks pass, and scoped Ruff/format/whitespace and normal hooks pass. Own earlier evidence retained under prior_evidence; no sibling record changed.
+- Task commits 5ca7b224 and 81cc3466; immediate SUMMARY 2feb5a7f precedes tracking. ROADMAP accepted 16/36; STATE advanced once to plan 17 and 368/388. Shared AC-02/AC-04 remain blocked by siblings; original state.json bytes preserved. Stale table/body counts receive bounded canonical correction without unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 15 — 2026-12-02
 
@@ -2654,6 +2660,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P13 | 8min | 2 tasks | 4 files |
 | Phase 06.59 P14 | 15min | 2 tasks | 8 files |
 | Phase 06.59 P15 | 6min | 2 tasks | 6 files |
+| Phase 06.59 P16 | 5min | 2 tasks | 10 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3181,6 +3188,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Trace and key/value tables represent data; use scoped column/row headers and preserve bulk control ordering with explicit branches.
 - [Phase 06.59]: Keep screenshot bytes in content-addressed local files; committed JSON retains measurements, paths, hashes and original receipt identities, with storage-only equivalence proof.
 - [Phase 06.59]: Deployment polling continues the five documented pending statuses and rejects unsupported responses; preserve live, known failures, timeout and package/nox contracts.
+- [Phase 06.59]: Keep recording around both UnsafeUpdate view construction and dispatch; only dispatch belongs inside pytest.raises.
 
 ### Pending Todos
 
@@ -3298,6 +3306,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T21:25:02.312Z
-Stopped at: Completed 06.59-15-PLAN.md
+Last session: 2026-12-02T21:45:44.256Z
+Stopped at: Completed 06.59-16-PLAN.md
 Resume file: None

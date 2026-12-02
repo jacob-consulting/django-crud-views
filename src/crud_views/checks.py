@@ -138,37 +138,49 @@ def _ancestor_pair_messages(viewsets) -> list:
             chain = _walk_ancestors(viewset)
         except _AncestryError:
             continue  # E266 owns structural errors.
-        selected = _selected_gates(viewset, chain)
-        seen = set()
-        declared = {}
-        for view_class in viewset.get_all_views().values():
-            try:
-                source, pair = _requirement_source(view_class)
-            except ImproperlyConfigured:
-                continue  # E268 owns an unclassified endpoint without an actions entry.
-            for index, side in selected.items():
-                ancestor = chain[index][1]
-                if not _has_model_vocabulary(ancestor):
-                    continue
-                if ancestor.name not in declared:
-                    declared[ancestor.name] = _declared_permission_keys(ancestor.model)
-                key = getattr(pair, side)
-                if key in declared[ancestor.name] or (key, ancestor.name) in seen:
-                    continue
-                seen.add((key, ancestor.name))
-                opts = _concrete_opts(ancestor.model)
-                messages.append(
-                    Error(
-                        f"ancestor permission key {key!r} ({source}.{side}) of ViewSet {viewset.name!r} "
-                        f"is not declared on model {opts.label}",
-                        hint=(
-                            f'declare ("{key}_{opts.model_name}", "...") in {opts.object_name}.Meta.permissions, '
-                            f"or change the pair on ViewSet {viewset.name!r}"
-                        ),
-                        obj=viewset,
-                        id="viewset.E269",
-                    )
-                )
+        messages.extend(_ancestor_chain_pair_messages(viewset, chain))
+    return messages
+
+
+def _selected_ancestor_pairs(viewset, chain):
+    """Yield endpoint requirements in view and selected-ancestor order; E268 owns missing entries."""
+    selected = _selected_gates(viewset, chain)
+    for view_class in viewset.get_all_views().values():
+        try:
+            source, pair = _requirement_source(view_class)
+        except ImproperlyConfigured:
+            continue
+        for index, side in selected.items():
+            yield chain[index][1], source, pair, side
+
+
+def _ancestor_chain_pair_messages(viewset, chain) -> list:
+    """Report each undeclared key once per child, caching only that child's ancestor vocabulary."""
+    messages = []
+    seen = set()
+    declared = {}
+    for ancestor, source, pair, side in _selected_ancestor_pairs(viewset, chain):
+        if not _has_model_vocabulary(ancestor):
+            continue
+        if ancestor.name not in declared:
+            declared[ancestor.name] = _declared_permission_keys(ancestor.model)
+        key = getattr(pair, side)
+        if key in declared[ancestor.name] or (key, ancestor.name) in seen:
+            continue
+        seen.add((key, ancestor.name))
+        opts = _concrete_opts(ancestor.model)
+        messages.append(
+            Error(
+                f"ancestor permission key {key!r} ({source}.{side}) of ViewSet {viewset.name!r} "
+                f"is not declared on model {opts.label}",
+                hint=(
+                    f'declare ("{key}_{opts.model_name}", "...") in {opts.object_name}.Meta.permissions, '
+                    f"or change the pair on ViewSet {viewset.name!r}"
+                ),
+                obj=viewset,
+                id="viewset.E269",
+            )
+        )
     return messages
 
 
@@ -370,18 +382,23 @@ def _collect_group_findings(form_class, groups, declared, findings):
         tname = group.toggle.field_name()
         if tname not in declared:
             findings.missing_toggles.append((form_class.__name__, tname))
-        for name in group.fields:
-            field = form_class.base_fields.get(name)
-            if field is None or field.disabled:
-                continue
-            model_field = None
-            if model is not None:
-                with suppress(FieldDoesNotExist):
-                    model_field = model._meta.get_field(name)
-            try:
-                resolve_conditional_empty_value(field, model_field, group, name)
-            except ImproperlyConfigured:
-                findings.unsupported_clears.append((form_class.__name__, tname, name))
+        _collect_group_clear_findings(form_class, group, model, tname, findings)
+
+
+def _collect_group_clear_findings(form_class, group, model, tname, findings):
+    """Inspect native empty-value support without constructing a form or evaluating choices."""
+    for name in group.fields:
+        field = form_class.base_fields.get(name)
+        if field is None or field.disabled:
+            continue
+        model_field = None
+        if model is not None:
+            with suppress(FieldDoesNotExist):
+                model_field = model._meta.get_field(name)
+        try:
+            resolve_conditional_empty_value(field, model_field, group, name)
+        except ImproperlyConfigured:
+            findings.unsupported_clears.append((form_class.__name__, tname, name))
 
 
 def _form_toggle_names(form_class):
@@ -618,34 +635,37 @@ def collect_viewset_icon_checks(viewsets) -> list:
     """Check view attributes only; project icon-registry diagnostics remain global."""
     messages = []
 
-    def warn(owner: str, attr: str, value: str, prefix: str) -> None:
-        messages.append(
-            DjangoWarning(
-                f"{owner}.{attr} = {value!r} uses unregistered icon library prefix {prefix!r}.",
-                hint="Register the library in CRUD_VIEWS_ICON_LIBRARIES.",
-                id="crud_views.W353",
-            )
-        )
-
-    def error(owner: str, attr: str, value) -> None:
-        messages.append(Error(f"{owner}.{attr} = {value!r} is not a str.", hint=ICON_VALUE_HINT, id="crud_views.E356"))
-
     for viewset in viewsets:
         # ViewSet.icon_header is `str | None`, validated by pydantic: no E356 needed here
         prefix = unregistered_prefix(viewset.icon_header)
         if prefix is not None:
-            warn(f"ViewSet {viewset.name!r}", "icon_header", viewset.icon_header, prefix)
+            messages.append(
+                _unregistered_icon_message(f"ViewSet {viewset.name!r}", "icon_header", viewset.icon_header, prefix)
+            )
         for key, view in viewset.get_all_views().items():
             owner = f"ViewSet {viewset.name!r} view {key!r}"
             for attr in ("cv_icon_action", "cv_icon_header"):
                 value = getattr(view, attr, None)
-                if not is_icon_value(value):
-                    error(owner, attr, value)
-                    continue
-                prefix = unregistered_prefix(value)
-                if prefix is not None:
-                    warn(owner, attr, value, prefix)
+                messages.extend(_view_icon_messages(owner, attr, value))
     return messages
+
+
+def _unregistered_icon_message(owner, attr, value, prefix):
+    return DjangoWarning(
+        f"{owner}.{attr} = {value!r} uses unregistered icon library prefix {prefix!r}.",
+        hint="Register the library in CRUD_VIEWS_ICON_LIBRARIES.",
+        id="crud_views.W353",
+    )
+
+
+def _view_icon_messages(owner, attr, value) -> list:
+    """Validate the raw attribute before attempting prefix lookup."""
+    if not is_icon_value(value):
+        return [Error(f"{owner}.{attr} = {value!r} is not a str.", hint=ICON_VALUE_HINT, id="crud_views.E356")]
+    prefix = unregistered_prefix(value)
+    if prefix is not None:
+        return [_unregistered_icon_message(owner, attr, value, prefix)]
+    return []
 
 
 @register(TAG)

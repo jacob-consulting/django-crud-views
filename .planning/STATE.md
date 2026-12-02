@@ -1,25 +1,24 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 7
-current_phase_name: Theme-surface stability policy
+current_phase: "06.58"
+current_phase_name: Make stock experimental navigation tree styles easier for themes to override
 current_plan: Not started
 status: planning
-stopped_at: "Phase 06.57 complete; shipping next, #426 required before Phase 7"
-last_updated: "2026-12-02T09:27:35.163Z"
+stopped_at: Phase 06.58 context gathered
+last_updated: "2026-12-02T10:44:31.291Z"
 last_activity: 2026-12-02
-last_activity_desc: "Phase 06.57 shipped as PR #429; awaiting review and CI"
-state_head: dbe6d72617f143cf7700f1e22e42e429f775ab2b
+last_activity_desc: "Phase 06.58 context captured; issue #430 decisions unchanged"
+state_head: 1aca47d32371bd325fdd2d2375f7dc4aa516bcb0
 progress:
-  total_phases: 64
+  total_phases: 65
   completed_phases: 63
   total_plans: 350
   completed_plans: 350
-  percent: 98
 milestone_name: milestone
 ---
 
-Total Phases: 64
+Total Phases: 65
 Completed Phases: 63
 
 # Project State
@@ -29,19 +28,19 @@ Completed Phases: 63
 See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.57 ready to ship; consolidated SonarQube cleanup #426 required before Phase 7
+**Current focus:** Phase 06.58 context gathered; ready to plan stock experimental navigation tree theme overrides (#430); #426 remains required before Phase 7
 
 ## Current Position
 
-Phase: 7 — Theme-surface stability policy
+Phase: 06.58 — Make stock experimental navigation tree styles easier for themes to override (#430)
 Current Plan: Not started
 Total Plans in Phase: 0
 Status: Ready to plan
-Last activity: 2026-12-02 — Phase 06.57 shipped as PR #429; awaiting review and CI
+Last activity: 2026-12-02 — Phase 06.58 context captured; issue #430 decisions unchanged
 
-Next: $gsd-ship 06.57. Consolidated SonarQube cleanup #426 remains required before Phase 7.
+Next: $gsd-plan-phase 06.58. Consolidated SonarQube cleanup #426 remains required before Phase 7.
 
-Progress: [█████████░] 98% of phases complete (63/64); 350/350 plans executed
+Progress: [█████████░] 97% of phases complete (63/65); 350/350 plans executed
 
 ### Phase 06.57 UAT acceptance and completion — 2026-12-02
 
@@ -3130,6 +3129,7 @@ None yet.
 - Phase 06.55 inserted after Phase 06.54: Add experimental navigation with dynamic menus and entity trees - stage 5 (#423); NAV-D01–NAV-D24 and all 12 acceptance criteria preserved. Follow shipped stages 1–4; deliver shared resolver then declarations/providers/renderers together, with example main-menu adoption and explicit experimental classification before Phase 7. (URGENT)
 - Phase 06.56 inserted after Phase 06.55: Give experimental features their own Django app and clarify questionnaire navigation (#425); settled D-01–D-07 handover and all six acceptance criteria preserved. Before Phase 7; separate SonarQube cleanup #426 remains required before Phase 7. (URGENT)
 - Phase 06.57 inserted after Phase 06.56: Document and demonstrate an explicit navigation root on a flat question detail page (#428); preserve Tabler findings 47–48, existing demo access boundaries and request-level regression acceptance. Before Phase 7; separate SonarQube cleanup #426 remains required. (URGENT)
+- Phase 06.58 inserted after Phase 06.57: Make stock experimental navigation tree styles easier for themes to override (#430); issue assigns Phase 06.58; complete before Phase 7, with SonarQube cleanup #426 still required separately (URGENT)
 
 ## Deferred Items
 
@@ -3139,6 +3139,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T09:27:35.163Z
-Stopped at: Phase 06.57 complete; shipping next, #426 required before Phase 7
-Resume file: None
+Last session: 2026-12-02T10:44:23.050Z
+Stopped at: Phase 06.58 context gathered
+Resume file: .planning/phases/06.58-make-stock-experimental-navigation-tree-styles-easier-for-th/06.58-CONTEXT.md

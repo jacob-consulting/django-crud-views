@@ -215,9 +215,11 @@ def test_presentation_closed_counts_help_and_escaping(client, cv_author, django_
     assert response.status_code == 200
     doc = html.fromstring(response.content)
     card = doc.get_element_by_id("cv-manage-presentation")
-    assert card.tag == "details" and "open" not in card.attrib
+    assert card.tag == "details"
+    assert "open" not in card.attrib
     summary = card.find("summary")
-    assert summary is not None and not summary.xpath(".//a | .//button | .//input")
+    assert summary is not None
+    assert not summary.xpath(".//a | .//button | .//input")
     assert card.xpath("./a[contains(@href, '#presentation')]")
     assert "applies to all views" in summary.text_content()
     assert not card.cssselect("script")
@@ -226,7 +228,8 @@ def test_presentation_closed_counts_help_and_escaping(client, cv_author, django_
     assert len(card.cssselect("[data-cv-default-row]")) == data["default_count"]
     assert len(card.cssselect("[data-cv-config-row]")) == data["default_count"] + data["set_count"]
     assert all("hidden" not in row.attrib for row in card.cssselect("[data-cv-config-row]"))
-    assert card.cssselect("a[href$='#templates-and-actions']") and card.cssselect("a[href$='#label-modes']")
+    assert card.cssselect("a[href$='#templates-and-actions']")
+    assert card.cssselect("a[href$='#label-modes']")
     assert doc.get_element_by_id("cv-manage-views").getparent() is card.getparent()
 
 

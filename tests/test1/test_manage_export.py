@@ -79,12 +79,15 @@ def test_resource_command_is_static_below_each_parent(
     monkeypatch.setattr(ContentType.objects, "get_for_model", model_content_type)
     code, output = invoke(vs.name, "--as-json", *(["--user", actor.username] if selected_actor else []))
     report = json.loads(output)
-    assert code == 0 and report["status"] == "complete", report["errors"]
+    assert code == 0, report["errors"]
+    assert report["status"] == "complete", report["errors"]
     data = report["data"]
-    assert data["identity"]["kind"] == "resource" and data["identity"]["parent"] == (parent.name if parent else None)
+    assert data["identity"]["kind"] == "resource"
+    assert data["identity"]["parent"] == (parent.name if parent else None)
     assert data["guardian"]["status"] == "not_applicable"
     matrix = data["permissions"]["data"]
-    assert matrix["grant_kind"] == "resource" and len(matrix["columns"]) == (1 if mapping else 0)
+    assert matrix["grant_kind"] == "resource"
+    assert len(matrix["columns"]) == (1 if mapping else 0)
     if selected_actor:
         assert matrix["actor"]["row"]["cells"] == (
             [{"key": "inspect", "model": True, "object_count": None}] if mapping else []
@@ -150,7 +153,8 @@ def test_nested_command_auth_refusal_retains_independent_sections(
     type("RoutingList", (base,), {"__module__": __name__, "cv_viewset": child})
     actor = django_user_model.objects.create_user(username="routing actor")
     # Warm static permission maps before refusing reads; the guard must still run.
-    assert parent.permissions and child.permissions
+    assert parent.permissions
+    assert child.permissions
     if refusal == "manager":
         monkeypatch.setattr(table.objects, "_db", "forbidden_alias")
     else:
@@ -162,11 +166,13 @@ def test_nested_command_auth_refusal_retains_independent_sections(
         monkeypatch.setattr(router, "routers", [RefusePermission()])
     code, output = invoke(child.name, "--as-json", *(["--user", actor.username] if selected_actor else []))
     report = json.loads(output)
-    assert code == 2 and report["status"] == "partial"
+    assert code == 2
+    assert report["status"] == "partial"
     assert {error["section"] for error in report["errors"]} == {"views", "permissions"}
     for error in report["errors"]:
         assert error["exception_class"] == "ImproperlyConfigured"
-        assert "forbidden_alias" in error["message"] and "not rerouted" in error["message"]
+        assert "forbidden_alias" in error["message"]
+        assert "not rerouted" in error["message"]
     for section in ("facts", "presentation", "routes", "hierarchy", "ancestor_policy", "checks"):
         assert report["data"][section]["status"] == "ok", section
     assert report["data"]["guardian"]["status"] == ("ok" if kind == "guardian" else "not_applicable")
@@ -515,7 +521,8 @@ def test_no_actor_skips_actor_builder_and_retains_holders(catalogue, monkeypatch
     monkeypatch.setattr(ManageView, "get_manage_actor_row", lambda *args: pytest.fail("No implicit actor"))
     result = ManageView().get_manage_permissions(vs, None)
     assert result["actor"] is None
-    assert result["columns"] and result["superusers"]["count"] == 0
+    assert result["columns"]
+    assert result["superusers"]["count"] == 0
 
 
 def test_normalization_is_bounded_and_never_formats_unknown_instances():
@@ -590,11 +597,13 @@ def test_owned_button_projection_preserves_every_raw_field_in_both_locations(cat
         row = manage.get_manage_presentation(vs, None)["sections"][0]["entries"][0]
     record = row["_export"]["value"]
     assert record.kind == "native", "Shipped buttons need bounded owned projections"
-    assert record.value == expected and record.python_type.endswith("." + family)
+    assert record.value == expected
+    assert record.python_type.endswith("." + family)
     nested = export_entries(manage, view)["context_buttons"]["_export"]["value"]
     assert nested.value == [expected]
     assert [(m.path, m.python_type) for m in nested.normalizations] == [([0], record.python_type)]
-    assert record.value["variant"] is None and record.value["label_mode"] is None
+    assert record.value["variant"] is None
+    assert record.value["label_mode"] is None
 
 
 def test_parent_projection_retains_unresolved_raw_declarations(catalogue, monkeypatch):
@@ -635,7 +644,8 @@ def test_unchecked_other_values_and_descriptors_do_not_run_hooks(catalogue):
     )
     entries = export_entries(ManageView(), view)
     assert entries["unchecked"]["_export"]["value"].kind == "unsupported"
-    assert "callable" not in entries and "descriptor" not in entries
+    assert "callable" not in entries
+    assert "descriptor" not in entries
 
 
 def test_unsupported_fallback_values_never_execute_truthiness(catalogue):
@@ -710,7 +720,8 @@ def test_full_long_values_reach_json_and_text(catalogue):
     assert entries["custom_value"]["value"]["value"] == long_value
     assert entries["custom_list"]["value"]["value"] == list(range(300))
     text_code, output = invoke(vs.name)
-    assert json_code == text_code == 0 and long_value in output
+    assert json_code == text_code == 0
+    assert long_value in output
     assert "value.value[299]: 299" in output
 
 
@@ -734,7 +745,8 @@ def test_checked_invalid_value_formatter_failure_is_checks_error(catalogue):
     vs, _ = make_view(catalogue, cv_icon_header=InvalidIcon())
     code, text = invoke(vs.name, "--as-json")
     report = json.loads(text)
-    assert code == 2 and calls
+    assert code == 2
+    assert calls
     assert report["data"]["views"]["status"] == "ok"
     assert report["data"]["checks"]["status"] == "error"
     assert any(e["section"] == "checks" and e["code"] == "collection_failed" for e in report["errors"])

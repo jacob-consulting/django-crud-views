@@ -61,7 +61,8 @@ def test_direct_holder_union_uses_pk_and_actor_deduplicates(matrix_setup, django
     groups = {r["id"]: r for r in data["groups"]}
     users = {r["id"]: r for r in data["users"]}
     assert cell(data["actor"]) == {"key": "view", "model": True, "object_count": 1}
-    assert len(groups) == 1 and groups[group.pk]["member_count"] == 1
+    assert len(groups) == 1
+    assert groups[group.pk]["member_count"] == 1
     assert set(users) == {actor.pk, direct_user.pk, other.pk}
     for row in (groups[group.pk], users[direct_user.pk]):
         assert cell(row) == {"key": "view", "model": True, "object_count": 1}
@@ -76,7 +77,8 @@ def test_direct_holder_union_uses_pk_and_actor_deduplicates(matrix_setup, django
     for collection, holder in (("groups", group), ("users", direct_user)):
         row = next(r for r in renamed[collection] if r["id"] == holder.pk)
         old = groups[holder.pk] if collection == "groups" else users[holder.pk]
-        assert row["cells"] == old["cells"] and row["label"].startswith("renamed")
+        assert row["cells"] == old["cells"]
+        assert row["label"].startswith("renamed")
 
 
 def test_actor_uses_strict_helper_once_per_permission(matrix_setup, monkeypatch):
@@ -165,7 +167,8 @@ def test_object_users_fold_after_twenty(matrix_setup, django_user_model):
         user = django_user_model.objects.create_user(username=f"object holder {index:02}")
         assign_perm(vs.permissions["view"], user, first)
     data = GuardianManageView().get_manage_permissions(vs, actor)
-    assert len(data["users"]) == 20 and len(data["users_overflow"]) == 1
+    assert len(data["users"]) == 20
+    assert len(data["users_overflow"]) == 1
     assert data["users_overflow"][0]["label"] == "object holder 20"
 
 
@@ -180,7 +183,8 @@ def test_exact_permission_identity_excludes_same_codename(cv_guardian_publisher,
         [UserObjectPermission(user=actor, permission=wrong_permission, content_type=wrong_ct, object_pk=str(obj.pk))]
     )
     data = GuardianManageView().get_manage_permissions(cv_guardian_publisher, actor)
-    assert data["users"] == [] and cell(data["actor"])["object_count"] == 0
+    assert data["users"] == []
+    assert cell(data["actor"])["object_count"] == 0
 
 
 def test_hidden_user_names_never_reach_html(matrix_setup, django_user_model, monkeypatch, client):
@@ -192,5 +196,6 @@ def test_hidden_user_names_never_reach_html(matrix_setup, django_user_model, mon
     client.force_login(actor)
     response = client.get(reverse(vs.get_router_name("manage")))
     assert response.status_code == 200
-    assert b"secret direct account" not in response.content and b"secret super account" not in response.content
+    assert b"secret direct account" not in response.content
+    assert b"secret super account" not in response.content
     assert not html.fromstring(response.content).xpath("//*[@data-manage-users]")

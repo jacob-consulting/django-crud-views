@@ -376,10 +376,12 @@ def test_ancestor_querysets_receive_the_actual_child_view_and_kwargs(res, world,
     assert isinstance(leaf_view, res.NoteDetail)
     for name in (res.pub.name, res.book.name):
         (call,) = by_name[name]  # one scoped read per ancestor, no retry
-        assert call.view is leaf_view and call.request is leaf_view.request
+        assert call.view is leaf_view
+        assert call.request is leaf_view.request
         assert call.kwargs is leaf_view.kwargs  # the unchanged URL kwargs, the leaf pk included
         assert call.kwargs == {key: str(value) for key, value in kwargs.items()}
-    assert leaf_view.cv_key == "detail" and leaf_view.kwargs["pk"] == str(world.note.pk)
+    assert leaf_view.cv_key == "detail"
+    assert leaf_view.kwargs["pk"] == str(world.note.pk)
 
 
 @pytest.mark.django_db
@@ -398,7 +400,8 @@ def test_matching_numeric_keys_across_models_are_not_relationship_identity(res, 
     client = _superclient()
     twin = Book.objects.create(title="Twin", publisher=world.other)
     target = Publisher.objects.filter(pk=twin.pk).first() or Publisher.objects.create(pk=twin.pk, name="Twin pk")
-    assert target.pk == twin.pk and twin.publisher_id != target.pk
+    assert target.pk == twin.pk
+    assert twin.publisher_id != target.pk
     assert client.get(_url(res.book, "detail", **_kw(res.pub, target), pk=twin.pk)).status_code == 404
     kwargs = {**_kw(res.pub, world.penguin), **_kw(res.book, world.foreign)}
     assert client.get(_url(res.note, "detail", **kwargs, pk=world.foreign_note.pk)).status_code == 404
@@ -409,7 +412,8 @@ def test_matching_numeric_keys_across_models_are_not_relationship_identity(res, 
 def test_uuid_relationships(res, world):
     client = _superclient()
     ok = client.get(_url(res.row, "detail", **_kw(res.author, world.author), pk=world.row.pk))
-    assert ok.status_code == 200 and ok.context["object"] == world.row
+    assert ok.status_code == 200
+    assert ok.context["object"] == world.row
     assert (
         client.get(_url(res.row, "detail", **_kw(res.author, world.author), pk=world.foreign_row.pk)).status_code == 404
     )
@@ -512,11 +516,13 @@ def test_deep_mismatch_is_404_and_create_is_refused_before_any_form(res, world, 
     assert client.get(_url(res.note, "detail", **mismatched, pk=world.foreign_note.pk)).status_code == 404
     before = BookNote.objects.count()
     assert client.post(_url(res.note, "create", **mismatched), {"note": "smuggled"}).status_code == 404
-    assert BookNote.objects.count() == before and forms == []
+    assert BookNote.objects.count() == before
+    assert forms == []
     # control: the matching chain creates and attaches to its own Book
     matched = {**_kw(res.pub, world.penguin), **_kw(res.book, world.book)}
     assert client.post(_url(res.note, "create", **matched), {"note": "attached"}).status_code == 302
-    assert BookNote.objects.get(note="attached").book_id == world.book.pk and forms
+    assert BookNote.objects.get(note="attached").book_id == world.book.pk
+    assert forms
 
 
 # ── reached child objects and collections belong to the resolved parent ──────
@@ -542,7 +548,8 @@ def test_filter_omitting_child_queryset_cannot_return_a_wrong_parent_object(res,
     assert world.foreign not in states  # rejected before the state hook
     own = client.get(_url(family.vs, op, **_kw(res.pub, world.penguin), pk=world.book.pk))
     assert own.status_code == 200
-    assert states and all(obj == world.book for obj in states)
+    assert states
+    assert all(obj == world.book for obj in states)
     if op == "delete":
         assert client.post(_url(family.vs, op, **_kw(res.pub, world.penguin), pk=world.foreign.pk)).status_code == 404
         assert Book.objects.filter(pk=world.foreign.pk).exists()
@@ -636,8 +643,10 @@ def test_leaf_seam_before_the_guard_fails_closed(pre_bridge, world, queryset_cal
     from django.core.exceptions import ImproperlyConfigured
 
     kwargs = _kw(pre_bridge.pub, world.penguin) | ({"pk": world.book.pk} if key == "detail" else {})
+    client = _superclient(f"ar_prebridge_{key}")
+    url = _url(pre_bridge.book, key, **kwargs)
     with pytest.raises(ImproperlyConfigured, match="the ancestor guard has not run"):
-        _superclient(f"ar_prebridge_{key}").get(_url(pre_bridge.book, key, **kwargs))
+        client.get(url)
     assert pre_bridge.seen == []  # the pre-bridge code never received an unvalidated object or collection
     assert [call.name for call in queryset_calls if call.name == pre_bridge.pub.name] == []  # no ancestor query
 
@@ -671,7 +680,8 @@ def test_fk_create_attaches_the_resolved_parent_identity(res, world, monkeypatch
         response = client.post(_url(res.book, "create", **_kw(res.pub, world.penguin)), {"title": "Created"})
     assert response.status_code == 302
     assert Book.objects.get(title="Created").publisher_id == world.penguin.pk
-    assert seen and all(obj is resolved for obj, resolved in seen)
+    assert seen
+    assert all(obj is resolved for obj, resolved in seen)
     assert len(_publisher_reads(captured)) == 1
 
 
@@ -690,13 +700,17 @@ def test_m2m_create_uses_the_resolved_parent_and_keeps_through_defaults(res, wor
     created = Genre.objects.get(name="Essays")
     assert list(created.publishers.all()) == [world.penguin]
     ((instance, parent, resolved),) = calls
-    assert instance == created and parent is resolved and parent.pk == world.penguin.pk
+    assert instance == created
+    assert parent is resolved
+    assert parent.pk == world.penguin.pk
     # a mismatched M2M parent never reaches the form or the attachment
     calls.clear()
     response = client.post(
         _url(res.genre, "create", **_kw(res.pub, Publisher(pk=world.penguin.pk + 1000))), {"name": "X"}
     )
-    assert response.status_code == 404 and calls == [] and not Genre.objects.filter(name="X").exists()
+    assert response.status_code == 404
+    assert calls == []
+    assert not Genre.objects.filter(name="X").exists()
 
 
 @pytest.mark.django_db
@@ -719,7 +733,8 @@ def test_unprotected_immediate_parent_stays_the_structural_parent(res, world, mo
     response = editor.post(_url(res.open_note, "create", **kwargs), {"note": "structural"})
     assert response.status_code == 302
     assert BookNote.objects.get(note="structural").book_id == world.book.pk
-    assert states and all(isinstance(obj, Book) and obj.pk == world.book.pk for obj in states)
+    assert states
+    assert all(isinstance(obj, Book) and obj.pk == world.book.pk for obj in states)
 
 
 def _guarded_view(view_class, user, **kwargs):
@@ -750,7 +765,8 @@ def test_rendering_a_higher_create_reuses_the_resolved_ancestor(res, world, monk
         known = _known_link_ancestors(res.BookCreate, note_list)
         assert known == (resolved_publisher,)
         assert _link_access(res.BookCreate, user, None, known, rendering_view=None) == _LINK_ALLOWED
-    assert states == [resolved_publisher] and states[0] is resolved_publisher
+    assert states == [resolved_publisher]
+    assert states[0] is resolved_publisher
     assert captured.captured_queries == []
 
 
@@ -782,7 +798,8 @@ def test_rendering_outside_a_guarded_request_stays_bounded(res, world, monkeypat
     book_list.cv_cancel_key = "create"
     with CaptureQueriesContext(connection) as captured:
         assert book_list.cv_get_cancel_url() == _url(res.book, "create", **_kw(res.pub, world.penguin))
-    assert states == [world.penguin] and len(_publisher_reads(captured)) == 1
+    assert states == [world.penguin]
+    assert len(_publisher_reads(captured)) == 1
 
 
 @pytest.mark.django_db
@@ -801,7 +818,8 @@ def test_resolved_chain_is_request_local(res, world, monkeypatch):
     assert client.get(_url(res.book, "list", **_kw(res.pub, world.other))).status_code == 200
     first, second = seen
     assert first is not second
-    assert _state_parent(first).pk == world.penguin.pk and _state_parent(second).pk == world.other.pk
+    assert _state_parent(first).pk == world.penguin.pk
+    assert _state_parent(second).pk == world.other.pk
     # nothing is stored on the view class or the ViewSets
     assert getattr(res.BookList, "_cv_ancestor_state", None) is None
     assert all(getattr(vs, "_cv_ancestor_state", None) is None for vs in (res.pub, res.book))

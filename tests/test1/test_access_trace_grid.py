@@ -257,7 +257,8 @@ def test_manage_member_real_success(grid, settings):
     actor.groups.add(Group.objects.get_or_create(name=crud_views_settings.manage_group)[0])
     _, result = compare_get(grid.paths["manage"](), actor, 200, settings)
     gates = [s for s in result.steps if s.kind == "manage_gate"]
-    assert len(gates) == 1 and gates[0].how == "group_member"
+    assert len(gates) == 1
+    assert gates[0].how == "group_member"
 
 
 def test_mixed_ancestry_both_providers_pass(grid, settings):

@@ -51,7 +51,8 @@ def test_post_only_backend_diagnosis_is_instance_local(reject):
         assert result.outcome == ("error" if reject else "allowed")
         step = limitations(result)["method"]
         assert step.result == "not_evaluated"
-        assert "GET" in step.message and "POST" in step.message
+        assert "GET" in step.message
+        assert "POST" in step.message
         assert "handler" in step.message
         assert view.http_method_names is original
         assert original == ["post", "options"]

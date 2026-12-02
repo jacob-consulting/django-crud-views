@@ -46,7 +46,8 @@ def test_diagnostics_build_logs_count_only_at_info(caplog):
         result = declaration().resolve(context(), name="main")
     assert records(caplog) == [{"name": "main", "operation": "build", "queries": 1, "databases": {"default": 1}}]
     assert result.diagnostics["build"] == records(caplog)[0]
-    assert "SELECT" not in caplog.text and "private-query-parameter" not in caplog.text
+    assert "SELECT" not in caplog.text
+    assert "private-query-parameter" not in caplog.text
 
 
 @pytest.mark.django_db
@@ -72,7 +73,8 @@ def test_diagnostics_defaults_and_explicit_modes(debug, mode, settings, caplog):
         {record["operation"]: record for record in expected} if effective != "off" else {}
     )
     assert data[0]["label"] == "Help"
-    assert "diagnostics" not in json.dumps(data) and "<!--" not in json.dumps(data)
+    assert "diagnostics" not in json.dumps(data)
+    assert "<!--" not in json.dumps(data)
 
 
 @pytest.mark.django_db
@@ -202,7 +204,9 @@ def test_build_domain_provider_cost_is_separate_from_per_node_hooks(count, setti
         result = Navigation(items=provider).resolve(context(), name="provider-and-hooks")
     domain = sum('FROM "app_publisher"' in row["sql"] for row in capture)
     hooks = sum("hook-only" in row["sql"] for row in capture)
-    assert domain == 1 and hooks == count and len(capture) == 1 + count
+    assert domain == 1
+    assert hooks == count
+    assert len(capture) == 1 + count
     assert result.diagnostics["build"]["queries"] == 1 + count
     assert len(result.to_data()) == count
     record_property(
@@ -229,8 +233,10 @@ def test_diagnostics_malformed_modes_fail_before_provider(mode, settings):
     def forbidden(ctx):
         pytest.fail("invalid diagnostic mode executed provider")
 
+    navigation = Navigation(items=forbidden)
+    ctx = context()
     with pytest.raises(ImproperlyConfigured, match="CRUD_VIEWS_NAVIGATION_DIAGNOSTICS"):
-        Navigation(items=forbidden).resolve(context())
+        navigation.resolve(ctx)
 
 
 @pytest.mark.django_db
@@ -242,8 +248,10 @@ def test_diagnostics_exception_removes_all_wrappers(settings):
         query()
         raise ValueError("provider failed")
 
+    navigation = Navigation(items=broken)
+    ctx = context()
     with pytest.raises(ValueError, match="provider failed"):
-        Navigation(items=broken).resolve(context())
+        navigation.resolve(ctx)
     assert {connection.alias: list(connection.execute_wrappers) for connection in connections.all()} == before
     assert declaration().resolve(context()).diagnostics["build"]["queries"] == 1
 
@@ -320,7 +328,8 @@ def test_diagnostics_result_consumption_orders_never_rebuild(mode, order, settin
         value = render_tag(result) if operation == "render_tag" else getattr(result, operation)()
         if operation == "to_data":
             assert value[0]["metadata"] == {"progress": {"done": 1}}
-            assert "diagnostics" not in json.dumps(value) and "<!--" not in json.dumps(value)
+            assert "diagnostics" not in json.dumps(value)
+            assert "<!--" not in json.dumps(value)
         else:
             assert html.fragment_fromstring(value, create_parent="div").xpath(".//a/@href") == ["/help/"]
             if mode in ("comment", "both"):
@@ -338,7 +347,8 @@ def test_diagnostics_result_consumption_orders_never_rebuild(mode, order, settin
     logs = records(caplog)
     assert len(logs) == (7 if mode in ("log", "both") else 0)
     if logs:
-        assert logs[0]["operation"] == "build" and logs[0]["queries"] == 2
+        assert logs[0]["operation"] == "build"
+        assert logs[0]["queries"] == 2
         assert all(record["queries"] == 0 for record in logs[1:])
         assert [record["operation"] for record in logs[1:]] == [
             "export" if op == "to_data" else "render" for op in (*order, *order)
@@ -378,8 +388,10 @@ def test_diagnostics_names_and_labels_cannot_inject_comments_or_log_lines(settin
     assert "\n" not in document.xpath(".//comment()")[0].text
     for captured in caplog.records:
         if captured.name == LOGGER:
-            assert "\n" not in captured.getMessage() and "\r" not in captured.getMessage()
-            assert "\x00" not in captured.getMessage() and "\u2028" not in captured.getMessage()
+            assert "\n" not in captured.getMessage()
+            assert "\r" not in captured.getMessage()
+            assert "\x00" not in captured.getMessage()
+            assert "\u2028" not in captured.getMessage()
     assert [record["name"] for record in records(caplog)] == [name, name]
 
 

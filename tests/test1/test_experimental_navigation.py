@@ -208,7 +208,8 @@ def test_denied_branches_and_empty_groups_only_hook_retained_nodes(prune):
         assert [call.args[1].id for call in hook.call_args_list] == ["allowed", "denied"]
         exported = json.dumps(result.to_data())
         assert "/allowed/" in exported
-        assert "/secret/" not in exported and "/hidden/" not in exported
+        assert "/secret/" not in exported
+        assert "/hidden/" not in exported
 
 
 @pytest.mark.parametrize(
@@ -229,16 +230,20 @@ def test_denied_branches_and_empty_groups_only_hook_retained_nodes(prune):
 def test_metadata_rejects_non_json_values_without_evaluation(value):
     api = navigation_api()
     node = api.NavNode(id="invalid", label="Invalid", url="/ok/", value=value)
+    navigation = api.Navigation(items=[node])
+    context = context_for_tree()
     with pytest.raises(ImproperlyConfigured, match="metadata"):
-        api.Navigation(items=[node]).resolve(context_for_tree())
+        navigation.resolve(context)
 
 
 @pytest.mark.parametrize("hook_result", [None, [], "bad"])
 def test_metadata_hook_requires_mapping(hook_result):
     api = navigation_api()
     node = api.NavNode(id="invalid", label="Invalid", url="/ok/", metadata_hook=lambda context, node: hook_result)
+    navigation = api.Navigation(items=[node])
+    context = context_for_tree()
     with pytest.raises(ImproperlyConfigured, match="mapping"):
-        api.Navigation(items=[node]).resolve(context_for_tree())
+        navigation.resolve(context)
 
 
 def test_metadata_cycles_fail_but_shared_containers_are_snapshotted():
@@ -250,8 +255,10 @@ def test_metadata_cycles_fail_but_shared_containers_are_snapshotted():
     result.nodes[0].metadata["a"].append("new")
     assert result.nodes[0].metadata["b"] == shared
     shared.append(shared)
+    navigation = api.Navigation(items=[node])
+    context = context_for_tree()
     with pytest.raises(ImproperlyConfigured, match=r"(?i)cycl.*metadata|metadata.*cycl"):
-        api.Navigation(items=[node]).resolve(context_for_tree())
+        navigation.resolve(context)
 
 
 @pytest.mark.parametrize("cycle", [False, True])
@@ -259,8 +266,10 @@ def test_evaluated_tree_rejects_repeated_ids_and_cycles(cycle):
     api = navigation_api()
     parent = api.NavNode(id="parent", label="Parent")
     parent.children = [parent if cycle else api.NavNode(id="parent", label="Duplicate", url="/ok/")]
+    navigation = api.Navigation(items=[parent])
+    context = context_for_tree()
     with pytest.raises(ImproperlyConfigured, match=r"duplicate|cycl"):
-        api.Navigation(items=[parent]).resolve(context_for_tree())
+        navigation.resolve(context)
 
 
 def test_pruned_branch_does_not_evaluate_children_or_metadata():
@@ -289,5 +298,6 @@ def test_duplicate_id_on_removed_node_still_fails_for_full_evaluated_tree():
         api.NavNode(id="repeat", label="Denied", url="/denied/", permission="secret"),
         api.NavNode(id="repeat", label="Allowed", url="/allowed/"),
     ]
+    navigation = api.Navigation(items=nodes)
     with pytest.raises(ImproperlyConfigured, match="duplicate"):
-        api.Navigation(items=nodes).resolve(context)
+        navigation.resolve(context)

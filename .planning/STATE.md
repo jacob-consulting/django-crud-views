@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 14
+current_plan: 15
 status: executing
-stopped_at: Completed 06.59-13-PLAN.md
-last_updated: "2026-12-02T20:58:17.012Z"
+stopped_at: Completed 06.59-14-PLAN.md
+last_updated: "2026-12-02T21:17:43.379Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 7d32ac5b48771345ac64dab21491bdead6098186
+state_head: 3f8e91c24095416ed096a2dcfe0dcaf196c910a3
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 365
+  completed_plans: 366
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 14
+Current Plan: 15
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 365/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 366/388 plans executed
+
+### Phase 06.59 plan 14 — 2026-12-02
+
+- All 46 live-mockup keys have current individual fixed-local evidence. Exact pinned Tabler1.6.1 SRI/CORS, four input associations and real data-table headers are browser-verified. Bulk rendering names local stages while preserving selection/frozen order, limits, native disabled state and unconditional error-reset/render ordering; remote treatment remains pending.
+- Actual HTTP Chromium access/manage2 cases plus negative tampered-CSS rejection pass; current/original bulk1+1 cases share13 identical DOM/state checkpoint hashes. Final82 evidence-helper tests and both local validators pass. Original mockup commits/receipts are preserved; intentional original abbreviations are tracked and waived in WINDOWS53-55.
+- Task commits56d39ab5 and9d08ca60; initial immediate SUMMARYdf243de1. Follow-up6920911a stores PNG bytes under content-addressed /tmp paths and unchanged hashes; representation proof validates4 PNG references, unchanged reports/source inputs and screenshot-only runner diff without a browser rerun. Updated SUMMARY3f8e91c2 precedes tracking.
+- ROADMAP accepted14/36; STATE advanced once to plan15 and366/388. Shared AC-02/03/04 remain blocked by siblings; original state.json bytes preserved. Known stale ROADMAP table and STATE body count receive bounded canonical correction. No remote write, shipping, issue closure or Phase7 work occurred.
 
 ### Phase 06.59 plan 13 — 2026-12-02
 
@@ -2639,6 +2646,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P11 | 4min | 2 tasks | 7 files |
 | Phase 06.59 P12 | 11min | 3 tasks | 11 files |
 | Phase 06.59 P13 | 8min | 2 tasks | 4 files |
+| Phase 06.59 P14 | 15min | 2 tasks | 8 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3162,6 +3170,9 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Extract only cohesive note-grant and source-selection stages; preserve strict localization source-line assertions and repair shifted catalogue metadata in a separately authorized bounded prerequisite.
 - [Phase 06.59]: Preserve the drift CLI's explicit operator-selected output destination, including relative and symlink paths, with native filesystem authority and errors.
 - [Phase 06.59]: Retain seven safe quoted historical shell tests and original runtime/lock proof; individual technical recommendations remain remote-pending.
+- [Phase 06.59]: Preserve the Tabler1.6.1 CDN URL; compute exact-byte SRI and prove browser acceptance plus modified-byte rejection.
+- [Phase 06.59]: Trace and key/value tables represent data; use scoped column/row headers and preserve bulk control ordering with explicit branches.
+- [Phase 06.59]: Keep screenshot bytes in content-addressed local files; committed JSON retains measurements, paths, hashes and original receipt identities, with storage-only equivalence proof.
 
 ### Pending Todos
 
@@ -3279,6 +3290,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T20:57:35.796Z
-Stopped at: Completed 06.59-13-PLAN.md
+Last session: 2026-12-02T21:17:06.796Z
+Stopped at: Completed 06.59-14-PLAN.md
 Resume file: None

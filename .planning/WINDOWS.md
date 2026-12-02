@@ -1,10 +1,10 @@
 ---
 schema_version: 1
 open_count: 0
-waived_count: 10
+waived_count: 13
 fixed_count: 42
-total_count: 52
-last_updated: 2026-12-02T20:46:43.404Z
+total_count: 55
+last_updated: 2026-12-02T21:11:36.037Z
 ---
 
 # Broken Windows Ledger
@@ -67,6 +67,9 @@ last_updated: 2026-12-02T20:46:43.404Z
 | 50 | 06.58 | deviation | tests/browser/experimental-navigation.cjs |  | Focused/full reports shared screenshot paths and could invalidate one another; separated screenshots by selection, reran N/S/B, and cross-validated both saved reports (fefc52a6). | fixed |  | 2026-12-02T12:37:01.126Z | 2026-12-02T12:37:01.282Z |
 | 51 | 06.59 | deviation | .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json |  | Plan 04 task 2 nested conftest startup ordering: exact explicit-module invocation fails before Django initialization; equivalent directory collection selects and passes all 187 required cases. | fixed |  | 2026-12-02T19:07:07.446Z | 2026-12-02T19:07:12.775Z |
 | 52 | 06.59 | stub | examples/bootstrap5/locale/de/LC_MESSAGES/django.po | 1507 | Pre-existing catalogue msgid The Tabler theme demo is coming soon. was preserved unchanged by metadata-only source-reference repair; no plan-12 implementation placeholder. | waived | Existing intentional fallback for unset independent TABLER_DEMO_URL in untouched theming view/template; external-demo setup is outside plan12 and no new implementation placeholder or broken local behavior was introduced. | 2026-12-02T20:45:29.751Z | 2026-12-02T20:46:43.404Z |
+| 53 | 06.59 | stub | superpowers/specs/2026-11-14-manage-page-mockup.html | 190 | Preserved historical create-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap. | waived | Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior. | 2026-12-02T21:11:15.875Z | 2026-12-02T21:11:35.744Z |
+| 54 | 06.59 | stub | superpowers/specs/2026-11-14-manage-page-mockup.html | 201 | Preserved historical update-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap. | waived | Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior. | 2026-12-02T21:11:16.020Z | 2026-12-02T21:11:35.886Z |
+| 55 | 06.59 | stub | superpowers/specs/2026-11-14-manage-page-mockup.html | 212 | Preserved historical delete-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap. | waived | Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior. | 2026-12-02T21:11:16.161Z | 2026-12-02T21:11:36.037Z |
 
 ````json
 [
@@ -705,6 +708,45 @@ last_updated: 2026-12-02T20:46:43.404Z
     "reason": "Existing intentional fallback for unset independent TABLER_DEMO_URL in untouched theming view/template; external-demo setup is outside plan12 and no new implementation placeholder or broken local behavior was introduced.",
     "recorded_at": "2026-12-02T20:45:29.751Z",
     "resolved_at": "2026-12-02T20:46:43.404Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 53,
+    "kind": "stub",
+    "phase": "06.59",
+    "file": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+    "line": 190,
+    "description": "Preserved historical create-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap.",
+    "status": "waived",
+    "reason": "Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior.",
+    "recorded_at": "2026-12-02T21:11:15.875Z",
+    "resolved_at": "2026-12-02T21:11:35.744Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 54,
+    "kind": "stub",
+    "phase": "06.59",
+    "file": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+    "line": 201,
+    "description": "Preserved historical update-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap.",
+    "status": "waived",
+    "reason": "Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior.",
+    "recorded_at": "2026-12-02T21:11:16.020Z",
+    "resolved_at": "2026-12-02T21:11:35.886Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 55,
+    "kind": "stub",
+    "phase": "06.59",
+    "file": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+    "line": 212,
+    "description": "Preserved historical delete-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap.",
+    "status": "waived",
+    "reason": "Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior.",
+    "recorded_at": "2026-12-02T21:11:16.161Z",
+    "resolved_at": "2026-12-02T21:11:36.037Z",
     "milestone": "v1.0"
   }
 ]

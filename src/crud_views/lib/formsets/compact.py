@@ -74,6 +74,22 @@ class _CompactHeading:
     widget_type: type
 
 
+def _compact_widget_error(widget):
+    """Check the native widget shape unless the application explicitly promises compatibility."""
+    if isinstance(widget, CompactWidgetCompatible):
+        return None
+    supported = (widgets.TextInput, widgets.NumberInput, widgets.DateInput, widgets.Select, widgets.CheckboxInput)
+    if type(widget) not in supported or widget.template_name != type(widget).template_name:
+        return "unsupported compact widget or custom template"
+    if widget.input_type != type(widget).input_type:
+        return "unsupported compact widget input type"
+    if type(widget) is widgets.Select and (
+        widget.option_template_name != widgets.Select.option_template_name or widget.allow_multiple_selected
+    ):
+        return "unsupported compact widget option template or multiple selection"
+    return None
+
+
 def _compact_schema(form, declaration):
     """Read field metadata without rendering widgets or evaluating choices."""
     layout = declaration.compact_layout
@@ -87,7 +103,6 @@ def _compact_schema(form, declaration):
         if name not in roles and not field.widget.is_hidden and name not in columns:
             invalid(name, "visible field is missing from CompactLayout")
     headings = []
-    supported = (widgets.TextInput, widgets.NumberInput, widgets.DateInput, widgets.Select, widgets.CheckboxInput)
     for column in layout.columns:
         name = column.field
         if name not in form.fields:
@@ -96,15 +111,9 @@ def _compact_schema(form, declaration):
         if name in roles or field.widget.is_hidden:
             invalid(name, "hidden and identity/control fields cannot be compact columns")
         widget = field.widget
-        if not isinstance(widget, CompactWidgetCompatible):
-            if type(widget) not in supported or widget.template_name != type(widget).template_name:
-                invalid(name, "unsupported compact widget or custom template")
-            if widget.input_type != type(widget).input_type:
-                invalid(name, "unsupported compact widget input type")
-            if type(widget) is widgets.Select and (
-                widget.option_template_name != widgets.Select.option_template_name or widget.allow_multiple_selected
-            ):
-                invalid(name, "unsupported compact widget option template or multiple selection")
+        widget_error = _compact_widget_error(widget)
+        if widget_error:
+            invalid(name, widget_error)
         label = form[name].label
         if label is None or not str(label).strip():
             invalid(name, "a nonempty effective label is required")

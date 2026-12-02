@@ -453,7 +453,23 @@ class FormSets(BaseModel, arbitrary_types_allowed=True):
             chain.append(node)
         num_ = _cv_fragment_index(num, "num")
         depth = len(chain) - 1
+        tokens, child_indices, rows = self._cv_fragment_prefix_coordinates(chain, key_path, parent_prefix)
+        if re.fullmatch(rf"None|{chain[depth].pk.value}", pk or "", re.ASCII) is None:
+            raise BadRequest("pk does not match the declared formset primary key")
+        tokens.append(pk)
+        values = self._cv_fragment_ancestry(chain, tokens, root)
 
+        def canonical(value) -> str:
+            return "None" if value is None else str(value)
+
+        prefix_out = None
+        if depth:
+            prefix_out = "-".join(f"{canonical(values[j])}-{child_indices[j]}-{rows[j]}" for j in range(depth))
+        return canonical(values[-1]), num_, prefix_out
+
+    def _cv_fragment_prefix_coordinates(self, chain, key_path, parent_prefix):
+        """Parse declared parent coordinates before checking any persisted identities."""
+        depth = len(chain) - 1
         # parent prefix structure: identities, declared child indices and row indices
         tokens: list[str] = []
         child_indices: list[int] = []
@@ -476,10 +492,10 @@ class FormSets(BaseModel, arbitrary_types_allowed=True):
                 tokens.append(identity_token)
                 child_indices.append(declared)
                 rows.append(_cv_fragment_index(row, "row index"))
-        if re.fullmatch(rf"None|{chain[depth].pk.value}", pk or "", re.ASCII) is None:
-            raise BadRequest("pk does not match the declared formset primary key")
-        tokens.append(pk)
+        return tokens, child_indices, rows
 
+    def _cv_fragment_ancestry(self, chain, tokens, root):
+        """Verify the root, then each saved owner on the preceding identity."""
         # identities: the endpoint root, then persisted foreign-key ancestry
         values: list = []
         for j, token in enumerate(tokens):
@@ -505,13 +521,7 @@ class FormSets(BaseModel, arbitrary_types_allowed=True):
                     raise BadRequest("formset parent does not belong to the requested ancestry")
             values.append(value)
 
-        def canonical(value) -> str:
-            return "None" if value is None else str(value)
-
-        prefix_out = None
-        if depth:
-            prefix_out = "-".join(f"{canonical(values[j])}-{child_indices[j]}-{rows[j]}" for j in range(depth))
-        return canonical(values[-1]), num_, prefix_out
+        return values
 
     @staticmethod
     def _cv_parent_prefix_pattern(chain: list[FormSet]) -> re.Pattern:

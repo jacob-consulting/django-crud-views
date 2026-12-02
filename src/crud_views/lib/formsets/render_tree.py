@@ -254,25 +254,30 @@ class XFormSet(BaseModel, arbitrary_types_allowed=True):
             form = row.form
             raw_pk = form.data.get(form.add_prefix(pk_field.name))
             persisted = not form.instance._state.adding
-            if index < initial or raw_pk not in (None, "") or persisted:
-                try:
-                    submitted_pk = pk_field.to_python(raw_pk)
-                except (ValidationError, ValueError, TypeError):
-                    invalid_row = True
-                    continue
-                if (
-                    submitted_pk is None
-                    or submitted_pk not in authorized_ids
-                    or not persisted
-                    or submitted_pk != form.instance.pk
-                ):
-                    invalid_row = True
+            if (index < initial or raw_pk not in (None, "") or persisted) and self._cv_row_identity_invalid(
+                form, pk_field, raw_pk, persisted, authorized_ids
+            ):
+                invalid_row = True
         if invalid_row:
             self._cv_add_policy_error("cv_invalid_row", _("Invalid row."))
         if self.formset.edit_only:
             extras = self.forms[initial:]
             if any(self._cv_row_has_data(row) for row in extras):
                 self._cv_add_policy_error("cv_additions_not_allowed", _("Additions are not allowed."))
+
+    @staticmethod
+    def _cv_row_identity_invalid(form, pk_field, raw_pk, persisted, authorized_ids):
+        """Match a submitted persisted identity against the managed queryset only."""
+        try:
+            submitted_pk = pk_field.to_python(raw_pk)
+        except (ValidationError, ValueError, TypeError):
+            return True
+        return (
+            submitted_pk is None
+            or submitted_pk not in authorized_ids
+            or not persisted
+            or submitted_pk != form.instance.pk
+        )
 
     @staticmethod
     def _cv_row_has_data(row):

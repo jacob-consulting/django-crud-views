@@ -1,0 +1,314 @@
+{
+  "captured_at": "2026-12-02T18:23:12.792707+00:00",
+  "findings": [
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO-voNJrTw8iCdzp",
+          "key": "AaIwzluAAzsw14ijxAJN",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve exception/warning messages, all DOM assertions, supported explicit routes, validation/permission order, current-page state, query budgets and protected labels. No public API change.",
+      "canonical_key": "AaIxhO-voNJrTw8iCdzp",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_rendering.py#test_tree_complete_initial_dom_and_hidden_disclosure"
+      ],
+      "implementation_revision": "a0741a3e5a6b21a9cba20cc9cf887fd85c6c6eec",
+      "key": "AaIxhO-voNJrTw8iCdzp",
+      "owner_task": "06.59-01-02",
+      "rationale": "The fragment owns a single li. tree.html includes it within its root ul and children.html recurses within another ul. The real rendered DOM has the expected nav/ul/li/ul/li/ul/li/ul/li nesting; adding a container would change that valid hierarchy. Proposed Sonar treatment: false positive.",
+      "remote_status": "pending",
+      "rule": "Web:ItemTagNotWithinContainerTagCheck",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html",
+        "range": {
+          "endLine": 1,
+          "endOffset": 159,
+          "startLine": 1,
+          "startOffset": 45
+        },
+        "sha256": "8d33d2194935a12d1c87116865a8b00c3b5f2bfe4cd4768d2e0e96981b2dc36f"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_HoNJrTw8iCdzr",
+          "key": "AaIwzluCAzsw14ijxAJP",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve exception/warning messages, all DOM assertions, supported explicit routes, validation/permission order, current-page state, query budgets and protected labels. No public API change.",
+      "canonical_key": "AaIxhO_HoNJrTw8iCdzr",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_access.py#test_contradictory_declarations_rejected"
+      ],
+      "implementation_revision": "a0741a3e5a6b21a9cba20cc9cf887fd85c6c6eec",
+      "key": "AaIxhO_HoNJrTw8iCdzr",
+      "owner_task": "06.59-01-02",
+      "rationale": "destination_kind now delegates argument-container validation and ordinary-destination validation to two cohesive local checks while preserving exclusivity first, argument errors before CRUD errors, CRUD early return and ordinary object/argument/name ordering. The caller still validates before permissions, performs no query/write here and returns the same four destination kinds or ImproperlyConfigured.",
+      "remote_status": "pending",
+      "rule": "python:S3776",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/_routes.py",
+        "range": {
+          "endLine": 14,
+          "endOffset": 20,
+          "startLine": 14,
+          "startOffset": 4
+        },
+        "sha256": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_HoNJrTw8iCdzs",
+          "key": "AaIwzluCAzsw14ijxAJQ",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve exception/warning messages, all DOM assertions, supported explicit routes, validation/permission order, current-page state, query budgets and protected labels. No public API change.",
+      "canonical_key": "AaIxhO_HoNJrTw8iCdzs",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_access.py#test_contradictory_declarations_rejected"
+      ],
+      "implementation_revision": "a0741a3e5a6b21a9cba20cc9cf887fd85c6c6eec",
+      "key": "AaIxhO_HoNJrTw8iCdzs",
+      "owner_task": "06.59-01-02",
+      "rationale": "The final nested destination-kind expression is expanded to explicit named/literal/group returns after the same validation, without moving any permission or URL operation.",
+      "remote_status": "pending",
+      "rule": "python:S3358",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/_routes.py",
+        "range": {
+          "endLine": 40,
+          "endOffset": 66,
+          "startLine": 40,
+          "startOffset": 33
+        },
+        "sha256": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_HoNJrTw8iCdzt",
+          "key": "AaIwzluCAzsw14ijxAJR",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve exception/warning messages, all DOM assertions, supported explicit routes, validation/permission order, current-page state, query budgets and protected labels. No public API change.",
+      "canonical_key": "AaIxhO_HoNJrTw8iCdzt",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_access.py#test_explicit_coordinates_no_relationship_reads"
+      ],
+      "implementation_revision": "a0741a3e5a6b21a9cba20cc9cf887fd85c6c6eec",
+      "key": "AaIxhO_HoNJrTw8iCdzt",
+      "owner_task": "06.59-01-02",
+      "rationale": "crud_url delegates coordinate conflict checks to _merge_coordinates(kwargs, values). The helper mutates only the local kwargs dict in the same item order and retains the str equality compatibility check. Target extras, node extras, own object, ancestor iteration, required-coordinate checks and reverse run in their original order, with no relationship reads or writes.",
+      "remote_status": "pending",
+      "rule": "python:S3776",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/_routes.py",
+        "range": {
+          "endLine": 59,
+          "endOffset": 12,
+          "startLine": 59,
+          "startOffset": 4
+        },
+        "sha256": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_HoNJrTw8iCdzu",
+          "key": "AaIwzluCAzsw14ijxAJS",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve exception/warning messages, all DOM assertions, supported explicit routes, validation/permission order, current-page state, query budgets and protected labels. No public API change.",
+      "canonical_key": "AaIxhO_HoNJrTw8iCdzu",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_access.py#test_literal_urls_use_exact_local_path_only"
+      ],
+      "implementation_revision": "a0741a3e5a6b21a9cba20cc9cf887fd85c6c6eec",
+      "key": "AaIxhO_HoNJrTw8iCdzu",
+      "owner_task": "06.59-01-02",
+      "rationale": "_resolve_navigation calls ordinary_url only for named or literal kinds. For literal, literal_url returns a string or raises before permission evaluation; denial returns early. Named reversal and current-page matching return before the final startswith. Therefore every supported path reaching that access has a string. Existing exact named/literal, unsafe-URL and denied-permission cases pass. Proposed Sonar treatment: false positive.",
+      "remote_status": "pending",
+      "rule": "pythonbugs:S2259",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/_routes.py",
+        "range": {
+          "endLine": 124,
+          "endOffset": 35,
+          "startLine": 124,
+          "startOffset": 16
+        },
+        "sha256": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_NoNJrTw8iCdzv",
+          "key": "AaIwzluEAzsw14ijxAJT",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Preserve exception/warning messages, all DOM assertions, supported explicit routes, validation/permission order, current-page state, query budgets and protected labels. No public API change.",
+      "canonical_key": "AaIxhO_NoNJrTw8iCdzv",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_rendering.py#test_top_deep_projection_preserves_links_order_and_export"
+      ],
+      "implementation_revision": "a0741a3e5a6b21a9cba20cc9cf887fd85c6c6eec",
+      "key": "AaIxhO_NoNJrTw8iCdzv",
+      "owner_task": "06.59-01-02",
+      "rationale": "_top_projection consumes list(entries(...)) before inspecting flattened. The nested generator assigns its nonlocal flag when encountering child groups; the real rendering test observes exactly the flattening RuntimeWarning, complete link order and an unchanged export. The condition is demonstrably reachable. Proposed Sonar treatment: false positive.",
+      "remote_status": "pending",
+      "rule": "pythonbugs:S2583",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/_render.py",
+        "range": {
+          "endLine": 64,
+          "endOffset": 16,
+          "startLine": 64,
+          "startOffset": 7
+        },
+        "sha256": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0"
+      }
+    }
+  ],
+  "owner_task": "06.59-01-02",
+  "project": "jacob-consulting_django-crud-views",
+  "revision_note": "implementation_revision is checkout HEAD at verification; input/source hashes bind the tested working-tree bytes included in the following atomic task commit.",
+  "verification": [
+    {
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        "tests/test1/test_experimental_navigation_rendering.py",
+        "tests/test1/test_experimental_navigation_access.py",
+        "-n",
+        "4",
+        "-q"
+      ],
+      "count": 324,
+      "cwd": ".",
+      "environment": {
+        "CV_ACCESS_RECORD_REQUESTS": "0",
+        "PYTHONPATH": "src:."
+      },
+      "exit_code": 0,
+      "finished_at": "2026-12-02T18:23:12.791234+00:00",
+      "implementation_revision": "a0741a3e5a6b21a9cba20cc9cf887fd85c6c6eec",
+      "input_hashes": {
+        "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
+        "src/crud_views_experimental/apps.py": "a07845767e0acb6c75c3ac40e9335184c82f6fda7eb36ef4b4496fdd42dc0e69",
+        "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
+        "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+        "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+        "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+        "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
+        "src/crud_views_experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
+        "src/crud_views_experimental/navigation/_routes.py": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html": "8d33d2194935a12d1c87116865a8b00c3b5f2bfe4cd4768d2e0e96981b2dc36f",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/navbar.html": "167dad366493c550362d8b9dbd8327973863220d0e7190327d788e79ccf90ea4",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html": "97daf0ebf7c48685544158c40244000bd3b2a1086dcbe386e7bffe00b0e7ef75",
+        "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
+        "tests/test1/conftest.py": "2837646ebd2dbc342ada2843a5cbf3e5b3621030daafd04f7e1fe93490e3b7a7",
+        "tests/test1/test_experimental_navigation_access.py": "cb0a764f4c6e9690e4adcb135949fccc84e26dae0bb97bde4200ebde9f029f5d",
+        "tests/test1/test_experimental_navigation_identity.py": "92a0e749dee2c4c05e0c8477d3834fe8f855b760b8a23b7d496a49ee9f897214",
+        "tests/test1/test_experimental_navigation_rendering.py": "269ed33bf5fa282b6d8892a8d9931282387194f7feae6ef7fb7ad287555819b5"
+      },
+      "log": {
+        "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 22%]\n........................................................................ [ 44%]\n........................................................................ [ 66%]\n........................................................................ [ 88%]\n....................................                                     [100%]\n324 passed in 3.50s\n",
+        "sha256": "bf6a2def13b9860abe9ec190117c95129daca96ee1ee40e54af3613e7d75ad57"
+      },
+      "started_at": "2026-12-02T18:23:08.179707+00:00",
+      "versions": {
+        "django": "6.0.10",
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    },
+    {
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        "tests/test1/test_experimental_navigation_checks.py",
+        "tests/test1/test_experimental_navigation_costs.py",
+        "tests/test1/test_experimental_navigation_preservation.py",
+        "-n",
+        "4",
+        "-q"
+      ],
+      "count": 130,
+      "cwd": ".",
+      "environment": {
+        "CV_ACCESS_RECORD_REQUESTS": "0",
+        "PYTHONPATH": "src:."
+      },
+      "exit_code": 0,
+      "implementation_revision": "a0741a3e5a6b21a9cba20cc9cf887fd85c6c6eec",
+      "input_hashes": {
+        "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
+        "src/crud_views_experimental/apps.py": "a07845767e0acb6c75c3ac40e9335184c82f6fda7eb36ef4b4496fdd42dc0e69",
+        "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
+        "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+        "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+        "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+        "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
+        "src/crud_views_experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
+        "src/crud_views_experimental/navigation/_routes.py": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html": "8d33d2194935a12d1c87116865a8b00c3b5f2bfe4cd4768d2e0e96981b2dc36f",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/navbar.html": "167dad366493c550362d8b9dbd8327973863220d0e7190327d788e79ccf90ea4",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html": "97daf0ebf7c48685544158c40244000bd3b2a1086dcbe386e7bffe00b0e7ef75",
+        "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
+        "tests/test1/conftest.py": "2837646ebd2dbc342ada2843a5cbf3e5b3621030daafd04f7e1fe93490e3b7a7",
+        "tests/test1/test_experimental_navigation_access.py": "cb0a764f4c6e9690e4adcb135949fccc84e26dae0bb97bde4200ebde9f029f5d",
+        "tests/test1/test_experimental_navigation_checks.py": "8a65ad0e117112cecd410b5351cc6668fde9d0fb61ed59c13b05be65ec27b2eb",
+        "tests/test1/test_experimental_navigation_costs.py": "3848dd330d54e4c2a5bd1b449e7a43b1b02a4da6ae49a2959ba859668d6f1db3",
+        "tests/test1/test_experimental_navigation_identity.py": "92a0e749dee2c4c05e0c8477d3834fe8f855b760b8a23b7d496a49ee9f897214",
+        "tests/test1/test_experimental_navigation_preservation.py": "dd39cb00d9a2b1d3680a8cb73d8ed90fe420e2fa9e00cd833c4b9f0b5cbbaf1f",
+        "tests/test1/test_experimental_navigation_rendering.py": "269ed33bf5fa282b6d8892a8d9931282387194f7feae6ef7fb7ad287555819b5"
+      },
+      "log": {
+        "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 55%]\n..........................................................               [100%]\n130 passed in 2.71s\n",
+        "sha256": "f2d96acf11aa03d2036632c5faba67fc2a1af4a6f6d55fadc969a01c8c6a0225"
+      },
+      "versions": {
+        "django": "6.0.10",
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    }
+  ]
+}

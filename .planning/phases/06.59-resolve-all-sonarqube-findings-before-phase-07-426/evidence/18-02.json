@@ -1,5 +1,5 @@
 {
-  "assertion_preservation": "Complete-module AST equality against explicit per-context setup extraction, original-order assertion splitting, and the individually recorded literal equality swap. Every other AST node, scenario, fixture/decorator, context and expectation is preserved.",
+  "assertion_preservation": "Complete-module AST equality against explicit per-context setup extraction and original-order assertion splitting. Equality direction remains unchanged, including the individually documented actual-first database snapshot assertion. Every other AST node, scenario, fixture/decorator, context and expectation is preserved.",
   "captured_at": "2026-12-02T22:00:37.957870+00:00",
   "findings": [
     {

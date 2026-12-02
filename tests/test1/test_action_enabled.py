@@ -108,7 +108,8 @@ def test_disabled_guardian_child_create_request_denied(
     assert client_guardian.get(url).status_code == 403
     assert client_guardian.post(url, data={}).status_code == 403
     # the parent-change ancestor gate passed, so the state hook ran — with the resolved URL parent
-    assert seen and all(obj == publisher_a and type(obj).__name__ == "Publisher" for obj in seen)
+    assert seen
+    assert all(obj == publisher_a and type(obj).__name__ == "Publisher" for obj in seen)
 
 
 @pytest.mark.django_db
@@ -232,5 +233,6 @@ def test_guardian_child_delete_with_parent_change_and_child_delete_reaches_the_r
         [(cv_guardian_publisher, "change", publisher_a), (cv_guardian_book, "delete", book_under_publisher_a)],
     )
     assert client.get(guardian_child_delete.url).status_code == 200
-    assert guardian_child_delete.seen and all(obj == book_under_publisher_a for obj in guardian_child_delete.seen)
+    assert guardian_child_delete.seen
+    assert all(obj == book_under_publisher_a for obj in guardian_child_delete.seen)
     assert {type(obj).__name__ for obj in guardian_child_delete.seen} == {"Book"}

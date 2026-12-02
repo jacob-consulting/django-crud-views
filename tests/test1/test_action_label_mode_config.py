@@ -632,4 +632,5 @@ def test_view_map_reaches_the_endpoint(monkeypatch, client_user_author_add, user
     (cancel,) = doc.cssselect('button[name="reset"]')
     assert [s.text for s in submit.cssselect("span.visually-hidden")] == ["Create"]
     assert (submit.get("title"), submit.get("data-cv-tooltip")) == ("Create", "form")
-    assert not cancel.cssselect("span.visually-hidden") and cancel.get("title") is None
+    assert not cancel.cssselect("span.visually-hidden")
+    assert cancel.get("title") is None

@@ -676,7 +676,8 @@ def test_copied_bulk_leaf_contract(
                 assert guarded(template, {**projected, extra: sentinel}) == stock
     button = html.fragment_fromstring(stock)
     assert (button.get("type"), button.get("name"), button.get("value")) == ("submit", "cv_bulk_stage", "review")
-    assert button.get("formaction") and button.get("data-cv-bulk-action") == "archive"
+    assert button.get("formaction")
+    assert button.get("data-cv-bulk-action") == "archive"
     assert button.text_content().strip() == label
     assert not button.cssselect("img, [onerror]")
     if disabled:

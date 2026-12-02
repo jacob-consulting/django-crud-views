@@ -505,16 +505,7 @@ class CrudView(metaclass=CrudViewMetaClass):
         come through here.
         """
         if location == "context":
-            if cls.cv_context_actions_label_mode is not None and key in cls.cv_context_actions_label_mode:
-                return cls.cv_context_actions_label_mode[key]
-            if button is None:
-                button = cls._cv_find_context_button(cls.cv_context_buttons, cls.cv_viewset, key)
-            if button is not None and button.label_mode is not None:
-                return button.label_mode
-            mapping = cls.cv_get_context_actions_label_mode()
-            if key in mapping:
-                return mapping[key]
-            return target_default or default_label_mode("context")
+            return cls._cv_context_action_label_mode(key, button, target_default)
         if location == "list":
             mapping = cls.cv_get_list_actions_label_mode()
             # membership, not a dict.get default: the floor is read (and may raise or warn) only for unnamed keys
@@ -524,6 +515,20 @@ class CrudView(metaclass=CrudViewMetaClass):
         if location == "form":
             return form_label_mode(cls.cv_get_form_actions_label_mode(), key)
         raise ValueError(f"location must be 'context', 'list' or 'form', got {location!r}")
+
+    @classmethod
+    def _cv_context_action_label_mode(cls, key, button, target_default):
+        """Context-only precedence; lookup and floor evaluation stay lazy."""
+        if cls.cv_context_actions_label_mode is not None and key in cls.cv_context_actions_label_mode:
+            return cls.cv_context_actions_label_mode[key]
+        if button is None:
+            button = cls._cv_find_context_button(cls.cv_context_buttons, cls.cv_viewset, key)
+        if button is not None and button.label_mode is not None:
+            return button.label_mode
+        mapping = cls.cv_get_context_actions_label_mode()
+        if key in mapping:
+            return mapping[key]
+        return target_default or default_label_mode("context")
 
     @classmethod
     def cv_has_access(cls, user: User, obj: Model | None = None) -> bool:

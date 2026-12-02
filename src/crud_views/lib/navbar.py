@@ -78,6 +78,37 @@ def _build(view):
     owner = getattr(view, "object", None) if section is None else _resolved_ancestor(view, bar.viewset)
     if owner is None:
         raise ImproperlyConfigured(f"{type(view).__name__}: navbar owner {bar.viewset!r} is not resolved")
+    items = _build_items(view, bar, owner_viewset, owner, section)
+    if not items:
+        return None
+    return {
+        "object": owner,
+        "label": _plain(owner),
+        "icon": owner_viewset.icon_header,
+        "items": items,
+        "template": bar.template,
+    }
+
+
+def _item_labels(item, target_viewset, target, context):
+    """Resolve explicit text/icon overrides before the destination's defaults."""
+    if item.label is not None:
+        label = _plain(item.label)
+    elif item.child is not None:
+        label = _plain(target_viewset.get_meta(context)["verbose_name_plural_translate"])
+    else:
+        label = _plain(unescape(target.cv_get_action_short_label(context)))
+    if item.icon is not None:
+        icon = item.icon
+    elif item.child is None:
+        icon = target.cv_icon_action
+    else:
+        icon = target_viewset.icon_header
+    return label, icon
+
+
+def _build_items(view, bar, owner_viewset, owner, section):
+    """Authorize each destination before resolving its URL and presentation."""
     context = ViewContext(view=view, object=owner)
     items = []
     for item in bar.items:
@@ -102,32 +133,26 @@ def _build(view):
             {edge.get_pk_name(): view.kwargs[edge.get_pk_name()] for edge, _ in _walk_ancestors(owner_viewset)}
         )
         kwargs[owner_viewset.pk_name if item.child is None else target_viewset.parent.get_pk_name()] = owner.pk
-        if item.label is not None:
-            label = _plain(item.label)
-        elif item.child is not None:
-            label = _plain(target_viewset.get_meta(context)["verbose_name_plural_translate"])
-        else:
-            label = _plain(unescape(target.cv_get_action_short_label(context)))
+        label, icon = _item_labels(item, target_viewset, target, context)
         items.append(
             {
                 "label": label,
-                "icon": item.icon
-                if item.icon is not None
-                else (target.cv_icon_action if item.child is None else target_viewset.icon_header),
+                "icon": icon,
                 "url": reverse(target_viewset.get_router_name(key), kwargs=kwargs),
                 "active": (section is None and item.child is None and view.cv_key == key)
                 or (section is not None and section == item.child),
             }
         )
-    if not items:
-        return None
-    return {
-        "object": owner,
-        "label": _plain(owner),
-        "icon": owner_viewset.icon_header,
-        "items": items,
-        "template": bar.template,
-    }
+    return items
+
+
+def _item_problem(item):
+    """Local destination syntax, independent of registry readiness."""
+    if (item.key is not None and not item.key.strip()) or (item.child is not None and not item.child.strip()):
+        return "supplied destination names and keys must be nonempty"
+    if item.key is None and item.child is None:
+        return "select an owner key or direct child name"
+    return None
 
 
 class _CheckNavBar(Check):
@@ -136,8 +161,6 @@ class _CheckNavBar(Check):
     id: str = "E280"
 
     def messages(self):
-        from crud_views.checks import _url_configuration_loaded
-
         cls = self.context
         bar = cls.cv_navbar
 
@@ -163,17 +186,21 @@ class _CheckNavBar(Check):
         valid_items = []
         for index, item in enumerate(bar.items):
             scope = f"item {index} (key={item.key!r}, child={item.child!r})"
-            if (item.key is not None and not item.key.strip()) or (item.child is not None and not item.child.strip()):
-                yield error("E280", scope, "supplied destination names and keys must be nonempty")
-                continue
-            if item.key is None and item.child is None:
-                yield error("E280", scope, "select an owner key or direct child name")
+            problem = _item_problem(item)
+            if problem is not None:
+                yield error("E280", scope, problem)
                 continue
             seen, value = (owner_keys, item.key) if item.child is None else (children, item.child)
             if value in seen:
                 yield error("E283", scope, "repeated owner key or child ViewSet")
             seen.add(value)
             valid_items.append((scope, item))
+
+        yield from self._destination_messages(cls, bar, valid_items, error)
+
+    @staticmethod
+    def _destination_messages(cls, bar, valid_items, error):
+        from crud_views.checks import _url_configuration_loaded
 
         # Local declaration checks remain useful during a failed/in-progress import.
         # Never retry that import while the caller is iterating live view registries.

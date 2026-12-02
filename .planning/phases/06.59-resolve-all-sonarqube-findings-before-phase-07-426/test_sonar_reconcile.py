@@ -1,0 +1,769 @@
+"""Synthetic evidence, HTTP and filesystem cases; no live network calls."""
+
+import copy
+import importlib.util
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+SPEC = importlib.util.spec_from_file_location("sonar_reconcile", Path(__file__).with_name("sonar_reconcile.py"))
+sonar = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(sonar)
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value))
+    return {"path": path.name, "sha256": sonar.digest(path)}
+
+
+def collection(rows, field="issues"):
+    data = {field: rows, "paging": {"pageIndex": 1, "pageSize": 100, "total": len(rows)}}
+    return {
+        "total": len(rows),
+        "pages": [{"status": 200, "url": "https://sonarcloud.io/api/test", "data": data}],
+        field: rows,
+    }
+
+
+@pytest.fixture
+def evidence(tmp_path):
+    subprocess.run(["git", "init", "-q", "-b", "agent-evidence-test", str(tmp_path)], check=True)
+    for path in ("source.py", "test_source.py", "run.log"):
+        (tmp_path / path).write_text("verified content\n")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "source.py", "test_source.py", "run.log"], check=True)
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(tmp_path),
+            "-c",
+            "user.name=Evidence",
+            "-c",
+            "user.email=evidence@example.test",
+            "-c",
+            "core.hooksPath=/dev/null",
+            "commit",
+            "-qm",
+            "fixture",
+        ],
+        check=True,
+    )
+    sha = sonar.git("rev-parse", "HEAD", root=tmp_path)
+    issue = {
+        "key": "main-one",
+        "project": sonar.PROJECT,
+        "component": sonar.PROJECT + ":source.py",
+        "rule": "python:test",
+        "textRange": {"startLine": 1, "endLine": 1},
+        "status": "OPEN",
+        "hash": "hash",
+        "message": "one",
+    }
+    analysis = {"key": "analysis-one", "revision": sha, "date": "2026-12-02T18:00:00+00:00"}
+    snapshot = {"main": {"analysis": analysis, "inventory": {"issues": [issue]}}, "pull_requests": {}}
+    research = {
+        "pr424_ambiguity_resolution": {
+            "pr_key": "old",
+            "main_key": "main-one",
+            "excluded_candidate": "other",
+            "evidence": "source proof",
+        }
+    }
+    index = {
+        "plans": [{"id": "01", "tasks": [{"id": "task-one", "finding_files": ["source.py"], "record": "record.json"}]}]
+    }
+    meta = {"main": analysis, "pull_requests": {}, "raw": []}
+    capture = {
+        "project": sonar.PROJECT,
+        "local_head": sha,
+        "captured_at": "2026-12-02T18:01:00+00:00",
+        "before": meta,
+        "after": copy.deepcopy(meta),
+        "aliases": [],
+        "scopes": {
+            "main": {
+                "issues": collection([issue]),
+                "hotspots": collection([], "hotspots"),
+                "tracked": [collection([issue])],
+            }
+        },
+    }
+    verification = {
+        "argv": ["python", "-m", "pytest", "test_source.py"],
+        "cwd": ".",
+        "versions": {"python": "3.12"},
+        "exit_code": 0,
+        "count": 1,
+        "implementation_revision": sha,
+        "input_hashes": {name: sonar.digest(tmp_path / name) for name in ("source.py", "test_source.py")},
+        "log": {"path": "run.log", "sha256": sonar.digest(tmp_path / "run.log")},
+    }
+    finding = {
+        "key": "main-one",
+        "scope": "main",
+        "canonical_key": "main-one",
+        "aliases": [],
+        "owner_task": "task-one",
+        "rule": "python:test",
+        "baseline_revision": sha,
+        "source": {"path": "source.py", "range": issue["textRange"], "sha256": sonar.digest(tmp_path / "source.py")},
+        "classification": "fixed-local",
+        "rationale": "Separate verified operation",
+        "behavior_boundary": "Keep ordering",
+        "evidence_refs": ["test_source.py#test_operation"],
+        "implementation_revision": sha,
+        "remote_status": "pending",
+    }
+    record = {"project": sonar.PROJECT, "owner_task": "task-one", "findings": [finding], "verification": [verification]}
+    return tmp_path, snapshot, research, index, capture, record
+
+
+def test_local_positive_and_order_independent(evidence):
+    root, snapshot, research, index, capture, record = evidence
+    sonar.validate_capture(capture, snapshot, research, root)
+    expected = sonar.check_local(record, snapshot, capture, index, root)
+    record["verification"].reverse()
+    assert sonar.check_local(record, snapshot, capture, index, root) == expected
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "empty",
+        "null",
+        "missing-key",
+        "duplicate-key",
+        "duplicate-owner",
+        "wrong-owner",
+        "alias-collision",
+        "empty-reason",
+        "empty-boundary",
+        "missing-ref",
+        "zero-tests",
+        "failed-tests",
+        "missing-tests",
+        "stale-source",
+        "stale-test",
+        "missing-source",
+        "missing-log",
+        "remote-claimed",
+        "unknown-revision",
+        "wrong-range",
+        "extra-key",
+        "unowned-new-key",
+        "missing-command",
+        "missing-version",
+    ],
+)
+def test_local_rejects_bad_evidence(evidence, mutation):
+    root, snapshot, _, index, capture, record = evidence
+    row = record["findings"][0]
+    verify = record["verification"][0]
+    if mutation == "empty":
+        record = {}
+    elif mutation == "null":
+        record = None
+    elif mutation == "missing-key":
+        record["findings"] = []
+    elif mutation == "duplicate-key":
+        record["findings"].append(copy.deepcopy(row))
+    elif mutation == "duplicate-owner":
+        index["plans"].append(copy.deepcopy(index["plans"][0]))
+    elif mutation == "wrong-owner":
+        row["owner_task"] = "other"
+    elif mutation == "alias-collision":
+        row["aliases"] = [{"scope": "pr:424", "key": "x", "canonical_key": "other"}]
+    elif mutation == "empty-reason":
+        row["rationale"] = " "
+    elif mutation == "empty-boundary":
+        row["behavior_boundary"] = ""
+    elif mutation == "missing-ref":
+        row["evidence_refs"] = []
+    elif mutation == "zero-tests":
+        verify["count"] = 0
+    elif mutation == "failed-tests":
+        verify["exit_code"] = 1
+    elif mutation == "missing-tests":
+        del verify["input_hashes"]["test_source.py"]
+    elif mutation in {"stale-source", "stale-test"}:
+        (root / ("source.py" if mutation == "stale-source" else "test_source.py")).write_text("changed")
+    elif mutation == "missing-source":
+        del verify["input_hashes"]["source.py"]
+    elif mutation == "missing-log":
+        verify["log"]["path"] = "absent.log"
+    elif mutation == "remote-claimed":
+        row["remote_status"] = "fixed"
+    elif mutation == "unknown-revision":
+        row["implementation_revision"] = "0" * 40
+    elif mutation == "wrong-range":
+        row["source"]["range"] = {"startLine": 4}
+    elif mutation == "extra-key":
+        extra = copy.deepcopy(row)
+        extra["canonical_key"] = "extra"
+        record["findings"].append(extra)
+    elif mutation == "unowned-new-key":
+        extra = copy.deepcopy(snapshot["main"]["inventory"]["issues"][0])
+        extra.update(key="new", component=sonar.PROJECT + ":unowned.py")
+        capture["scopes"]["main"]["issues"]["issues"].append(extra)
+    elif mutation == "missing-command":
+        verify["argv"] = []
+    else:
+        verify["versions"] = {}
+    with pytest.raises((ValueError, subprocess.CalledProcessError)):
+        sonar.check_local(record, snapshot, capture, index, root)
+
+
+def test_pages_preserve_raw_order_and_all_pages():
+    rows = [{"key": str(i)} for i in range(101)]
+    calls = []
+
+    def fetch(endpoint, **params):
+        calls.append(params)
+        page = params["p"]
+        return {
+            "status": 200,
+            "url": "https://sonarcloud.io/api/issues/search",
+            "data": {
+                "paging": {"pageIndex": page, "pageSize": 100, "total": 101},
+                "issues": rows[(page - 1) * 100 : page * 100],
+            },
+        }
+
+    result = sonar.pages(fetch, "issues/search", "issues", {})
+    assert result["issues"] == rows
+    assert len(result["pages"]) == len(calls) == 2
+    sonar.validate_pages(result, "issues")
+
+
+@pytest.mark.parametrize("bad", ["partial", "duplicate", "total-change", "wrong-page"])
+def test_pages_reject_incomplete_or_changing_collection(bad):
+    def fetch(endpoint, **params):
+        page = params["p"]
+        rows = [{"key": str(i + (page - 1) * 100)} for i in range(100 if page == 1 else 1)]
+        total = 101
+        if bad == "partial":
+            rows.pop()
+        elif bad == "duplicate":
+            rows[-1] = rows[0]
+        elif bad == "total-change" and page == 2:
+            total = 102
+        elif bad == "wrong-page":
+            page = 2
+        return {"status": 200, "data": {"paging": {"pageIndex": page, "pageSize": 100, "total": total}, "issues": rows}}
+
+    with pytest.raises(ValueError):
+        sonar.pages(fetch, "issues/search", "issues", {})
+
+
+def test_zero_scope_requires_real_page_and_metadata():
+    sonar.validate_pages(collection([]), "issues")
+    with pytest.raises(StopIteration):
+        sonar.validate_pages({"total": 0, "pages": [], "issues": []}, "issues")
+
+
+@pytest.mark.parametrize(
+    "bad", ["disappearance", "analysis-change", "missing-scope", "alias-change", "duplicate-tracked"]
+)
+def test_capture_rejects_bad_snapshot(evidence, bad):
+    root, snapshot, research, _, capture, _ = evidence
+    if bad == "disappearance":
+        capture["scopes"]["main"]["tracked"] = []
+    elif bad == "analysis-change":
+        capture["after"]["main"]["key"] = "other"
+    elif bad == "missing-scope":
+        capture["scopes"] = {}
+    elif bad == "alias-change":
+        capture["aliases"] = [{"scope": "pr:424", "key": "unknown"}]
+    else:
+        capture["scopes"]["main"]["tracked"] *= 2
+    with pytest.raises(ValueError):
+        sonar.validate_capture(capture, snapshot, research, root)
+
+
+def test_resolved_pr424_preserves_rejected_candidate(evidence):
+    _, snapshot, research, _, _, _ = evidence
+    snapshot["pull_requests"]["424"] = {
+        "inventory": {"issues": [{"key": "old"}]},
+        "main_match_candidates": [{"pr_issue_key": "old", "candidate_main_keys": ["other", "main-one"]}],
+    }
+    assert sonar.correspondence(snapshot, research) == [{"scope": "pr:424", "key": "old", "canonical_key": "main-one"}]
+    snapshot["pull_requests"]["424"]["inventory"]["issues"][0]["key"] = "unresolved"
+    snapshot["pull_requests"]["424"]["main_match_candidates"][0]["pr_issue_key"] = "unresolved"
+    with pytest.raises(ValueError, match="unresolved"):
+        sonar.correspondence(snapshot, research)
+
+
+def remote_fixture(evidence):
+    root, snapshot, _, _, capture, _ = evidence
+    identity = write(root / "identity.json", {"login": "operator", "isLoggedIn": True})
+    packet = write(
+        root / "packet.json",
+        {
+            "project": sonar.PROJECT,
+            "publish": True,
+            "integrate": True,
+            "issues": [
+                {"scope": "main", "key": "main-one", "transition": "falsepositive", "comment": "specific evidence"}
+            ],
+        },
+    )
+    auth = {
+        "project": sonar.PROJECT,
+        "identity": {"authenticated": True, "login": "operator", "receipt": identity},
+        "packet": packet,
+        "approval": {
+            "actor": "maintainer",
+            "at": "2026-12-02T15:00:00Z",
+            "packet_sha256": packet["sha256"],
+            "actions": ["sonar-dispositions", "publish", "integrate"],
+        },
+        "issues": [
+            {
+                "scope": "main",
+                "key": "main-one",
+                "comment": "specific evidence",
+                "transition": "falsepositive",
+                "identity": "operator",
+                "fetched_at": "2026-12-02T15:00:00Z",
+                "raw_issue": {
+                    "key": "main-one",
+                    "project": sonar.PROJECT,
+                    "actions": ["comment"],
+                    "transitions": ["falsepositive"],
+                },
+            }
+        ],
+    }
+    authorization = write(root / "authorization.json", auth)
+    sha = capture["local_head"]
+    published = {
+        "project": sonar.PROJECT,
+        "authorization": authorization,
+        "head_sha": sha,
+        "merge_sha": sha,
+        "main_sha": sha,
+        "pull_request": 500,
+        "published_at": "2026-12-02T16:00:00Z",
+        "merged_at": "2026-12-02T17:00:00Z",
+        "github_pr": {
+            "number": 500,
+            "merged": True,
+            "head": {"sha": sha},
+            "base": {"ref": "main"},
+            "merge_commit_sha": sha,
+            "merged_at": "2026-12-02T17:00:00Z",
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/pull/500",
+        },
+        "github_main": {"sha": sha},
+        "review_refs": [{"path": "run.log", "sha256": sonar.digest(root / "run.log")}],
+    }
+    live = {
+        **snapshot["main"]["inventory"]["issues"][0],
+        "status": "RESOLVED",
+        "resolution": "FALSE-POSITIVE",
+        "comments": [{"key": "comment-1", "markdown": "specific evidence", "login": "operator"}],
+    }
+    remote = {
+        "project": sonar.PROJECT,
+        "authorization": authorization,
+        "issues": [
+            {
+                "scope": "main",
+                "key": "main-one",
+                "transition": "falsepositive",
+                "transition_receipt": {"status": 204, "key": "main-one"},
+                "at": "2026-12-02T17:30:00Z",
+                "comment_key": "comment-1",
+                "read_back": live,
+            }
+        ],
+    }
+    capture["processing"] = {
+        "status": 200,
+        "data": {
+            "queue": [],
+            "current": {"status": "SUCCESS", "analysisId": "analysis-one", "componentKey": sonar.PROJECT},
+        },
+    }
+    capture["gate"] = {
+        "status": 200,
+        "url": sonar.API + "qualitygates/project_status?analysisId=analysis-one",
+        "data": {
+            "projectStatus": {
+                "status": "OK",
+                "ignoredConditions": False,
+                "conditions": [
+                    {
+                        "metricKey": name,
+                        "status": "OK",
+                        "actualValue": value,
+                        "errorThreshold": value,
+                        "comparator": comparator,
+                    }
+                    for name, value, comparator in [
+                        ("new_reliability_rating", "1", "GT"),
+                        ("new_security_rating", "1", "GT"),
+                        ("new_security_hotspots_reviewed", "100", "LT"),
+                    ]
+                ],
+            }
+        },
+    }
+    pr_meta = {"key": "500", "commit": {"sha": sha}, "analysisDate": "2026-12-02T16:30:00Z"}
+    capture["before"]["pull_requests"]["500"] = pr_meta
+    capture["after"]["pull_requests"]["500"] = copy.deepcopy(pr_meta)
+    pr_gate = copy.deepcopy(capture["gate"])
+    pr_gate["url"] = sonar.API + "qualitygates/project_status?projectKey=" + sonar.PROJECT + "&pullRequest=500"
+    capture["scopes"]["pr:500"] = {
+        "issues": collection([]),
+        "hotspots": collection([], "hotspots"),
+        "tracked": [],
+        "gate": pr_gate,
+    }
+    return auth, published, remote
+
+
+def test_remote_modes_accept_complete_synthetic_evidence(evidence):
+    root, snapshot, research, _, capture, _ = evidence
+    auth, published, remote = remote_fixture(evidence)
+    assert sonar.check_authorization(auth, root)
+    sonar.check_publication(published, root)
+    assert sonar.check_remote_write(remote, root)
+    assert sonar.gate(capture, published, snapshot, research, root)["key"] == "analysis-one"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "identity",
+        "permission",
+        "approval",
+        "packet",
+        "missing-action",
+        "extra-action",
+        "comment",
+        "transition",
+        "readback",
+        "pr-head",
+        "main",
+        "review",
+        "publication-time",
+    ],
+)
+def test_remote_authority_and_receipts_fail_closed(evidence, bad):
+    root = evidence[0]
+    auth, published, remote = remote_fixture(evidence)
+    if bad in {"identity", "permission", "approval", "packet"}:
+        if bad == "identity":
+            auth["identity"]["authenticated"] = False
+        elif bad == "permission":
+            auth["issues"][0]["raw_issue"]["transitions"] = []
+        elif bad == "approval":
+            auth["approval"]["packet_sha256"] = "wrong"
+        else:
+            (root / "packet.json").write_text("changed")
+        with pytest.raises(ValueError):
+            sonar.check_authorization(auth, root)
+    elif bad in {"missing-action", "extra-action", "comment", "transition", "readback"}:
+        if bad == "missing-action":
+            remote["issues"] = []
+        elif bad == "extra-action":
+            remote["issues"].append({"scope": "main", "key": "unprepared"})
+        elif bad == "comment":
+            remote["issues"][0]["read_back"]["comments"] = []
+        elif bad == "transition":
+            remote["issues"][0]["transition_receipt"] = {}
+        else:
+            remote["issues"][0]["read_back"]["status"] = "OPEN"
+        with pytest.raises(ValueError):
+            sonar.check_remote_write(remote, root)
+    else:
+        if bad == "pr-head":
+            published["github_pr"]["head"]["sha"] = "0" * 40
+        elif bad == "main":
+            published["github_main"]["sha"] = "0" * 40
+        elif bad == "review":
+            published["review_refs"] = []
+        else:
+            published["published_at"] = "2026-12-01T00:00:00Z"
+        with pytest.raises(ValueError):
+            sonar.check_publication(published, root)
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "project",
+        "scope",
+        "sha",
+        "date",
+        "identity",
+        "unfinished",
+        "failed-ce",
+        "gate-error",
+        "no-conditions",
+        "failed-condition",
+        "lying-condition",
+        "no-rating",
+        "rating-C",
+        "hotspot",
+        "unbound-gate",
+    ],
+)
+def test_final_gate_rejects_invalid_receipts(evidence, bad):
+    root, snapshot, research, _, capture, _ = evidence
+    _, published, _ = remote_fixture(evidence)
+    conditions = capture["gate"]["data"]["projectStatus"]["conditions"]
+    if bad == "project":
+        capture["project"] = "other"
+    elif bad == "scope":
+        capture["scopes"] = {"pr:500": capture["scopes"]["main"]}
+    elif bad in {"sha", "date", "identity"}:
+        field, value = {
+            "sha": ("revision", "0" * 40),
+            "date": ("date", "2026-12-01T00:00:00Z"),
+            "identity": ("key", ""),
+        }[bad]
+        capture["before"]["main"][field] = value
+        capture["after"] = copy.deepcopy(capture["before"])
+    elif bad == "unfinished":
+        capture["processing"]["data"]["queue"] = [{"status": "PENDING"}]
+    elif bad == "failed-ce":
+        capture["processing"]["data"]["current"]["status"] = "FAILED"
+    elif bad == "gate-error":
+        capture["gate"]["data"]["projectStatus"]["status"] = "ERROR"
+    elif bad == "no-conditions":
+        conditions.clear()
+    elif bad == "failed-condition":
+        conditions[0]["status"] = "ERROR"
+    elif bad == "lying-condition":
+        conditions[0]["actualValue"] = "3"
+    elif bad == "no-rating":
+        conditions.pop(0)
+    elif bad == "rating-C":
+        conditions[0].update(actualValue="3", errorThreshold="3")
+    elif bad == "hotspot":
+        capture["scopes"]["main"]["hotspots"] = collection([{"key": "hotspot", "status": "TO_REVIEW"}], "hotspots")
+    else:
+        capture["gate"]["url"] = sonar.API + "qualitygates/project_status?projectKey=" + sonar.PROJECT
+    with pytest.raises(ValueError):
+        sonar.gate(capture, published, snapshot, research, root)
+
+
+def test_immutable_writer_refuses_replacement(tmp_path):
+    path = tmp_path / "implementation-baseline.json"
+    sonar.write_new(path, {"local_head": "original"})
+    before = path.read_bytes()
+    with pytest.raises(FileExistsError):
+        sonar.write_new(path, {"local_head": "later"})
+    assert path.read_bytes() == before
+
+
+def test_aggregate_requires_every_record_and_final_acceptance(evidence):
+    root, snapshot, _, index, capture, record = evidence
+    with pytest.raises(ValueError, match="missing file"):
+        sonar.aggregate(snapshot, capture, index, root, root)
+    write(root / "record.json", record)
+    with pytest.raises(FileNotFoundError):
+        sonar.aggregate(snapshot, capture, index, root, root)
+
+
+def test_cli_runs_from_any_directory_and_rejects_empty_record(tmp_path):
+    path = tmp_path / "empty.json"
+    path.write_text("null")
+    result = subprocess.run(
+        ["python3", str(Path(sonar.__file__)), "check", "--record", str(path), "--stage", "publication"],
+        cwd=tmp_path,
+        text=True,
+        capture_output=True,
+    )
+    assert result.returncode == 1
+    assert "empty/non-object evidence" in result.stderr
+
+
+@pytest.mark.parametrize("changing", [False, True])
+def test_collect_gets_recorded_keys_without_unresolved_filter_and_checks_analysis(evidence, changing):
+    root, snapshot, research, _, _, _ = evidence
+    issue = snapshot["main"]["inventory"]["issues"][0]
+    calls = []
+    metadata_calls = 0
+
+    def fetch(endpoint, **params):
+        nonlocal metadata_calls
+        calls.append((endpoint, params))
+        if endpoint == "project_analyses/search":
+            metadata_calls += 1
+            analysis = copy.deepcopy(snapshot["main"]["analysis"])
+            if changing and metadata_calls == 2:
+                analysis["key"] = "new-analysis"
+            data = {"analyses": [analysis]}
+        elif endpoint == "project_pull_requests/list":
+            data = {"pullRequests": []}
+        elif endpoint == "issues/search":
+            data = collection([issue])["pages"][0]["data"]
+        elif endpoint == "hotspots/search":
+            data = collection([], "hotspots")["pages"][0]["data"]
+        else:
+            data = {"receipt": endpoint}
+        return {"status": 200, "url": sonar.API + endpoint, "data": data}
+
+    if changing:
+        with pytest.raises(ValueError, match="analysis changed"):
+            sonar.collect(snapshot, research, fetch, root=root)
+    else:
+        capture = sonar.collect(snapshot, research, fetch, root=root)
+        sonar.validate_capture(capture, snapshot, research, root)
+        assert capture["local_head"] == sonar.git("rev-parse", "HEAD", root=root)
+    key_calls = [params for endpoint, params in calls if endpoint == "issues/search" and "issues" in params]
+    assert key_calls
+    assert all("resolved" not in params for params in key_calls)
+
+
+def final_receipts(root, verification):
+    """Independent expected matrix; each observation has a real-shaped run receipt."""
+    cases = {
+        "core-matrix.json": [
+            f"python-{py}/django-{dj}/recorder-{mode}"
+            for py, dj in [
+                ("3.12", "4.2"),
+                ("3.12", "5.2"),
+                ("3.12", "6.0"),
+                ("3.13", "4.2"),
+                ("3.13", "5.2"),
+                ("3.13", "6.0"),
+                ("3.14", "5.2"),
+                ("3.14", "6.0"),
+                ("3.15", "5.2"),
+                ("3.15", "6.0"),
+            ]
+            for mode in (0, 1)
+        ],
+        "examples-matrix.json": [
+            f"python-{py}/django-{dj}"
+            for py, dj in [
+                ("3.12", "4.2"),
+                ("3.12", "5.2"),
+                ("3.12", "6.0"),
+                ("3.13", "4.2"),
+                ("3.13", "5.2"),
+                ("3.13", "6.0"),
+                ("3.14", "5.2"),
+                ("3.14", "6.0"),
+                ("3.15", "5.2"),
+                ("3.15", "6.0"),
+            ]
+        ],
+        "dependency-floors.json": [
+            "crispy-2.0/bootstrap5-2023.10/django-4.2",
+            "crispy-2.0/bootstrap5-2023.10/django-6.0",
+            "pydantic-2.2.1",
+            "independent-schema",
+        ],
+        "browser-package.json": ["javascript", "fragments", "browser-validator", "browser-all", "wheel", "sdist"],
+        "local-checks.json": ["lint", "format", "whitespace", "review"],
+    }
+    for name, ids in cases.items():
+        entries = [
+            {
+                **copy.deepcopy(verification),
+                "id": id_,
+                "reinstalled": True,
+                "import_origin": "/environment/lib/python3.12/site-packages/crud_views/__init__.py",
+            }
+            for id_ in ids
+        ]
+        write(root / "evidence" / name, {"project": sonar.PROJECT, "verification": entries})
+
+
+def test_aggregate_is_deterministic_and_remote_handoff_requires_live_closure(evidence):
+    root, snapshot, research, index, capture, record = evidence
+    _, publication, remote = remote_fixture(evidence)
+    write(root / "record.json", record)
+    final_receipts(root, record["verification"][0])
+    first = sonar.aggregate(snapshot, capture, index, root, root)
+    record["verification"].reverse()
+    write(root / "record.json", record)
+    assert sonar.aggregate(snapshot, capture, index, root, root) == first
+    write(root / "06.59-SONAR-SNAPSHOT.json", snapshot)
+    write(root / "06.59-RESEARCH-INVENTORY.json", research)
+    write(root / "06.59-PLAN-INDEX.json", index)
+    write(root / "evidence/implementation-baseline.json", capture)
+    write(root / "evidence/publication.json", publication)
+    write(root / "evidence/remote-dispositions.json", remote)
+    write(root / "evidence/final-sonar.json", capture)
+    with pytest.raises(ValueError, match="terminal analysis"):
+        sonar.aggregate(snapshot, capture, index, root, root, "remote")
+    live = copy.deepcopy(capture)
+    closed = {**snapshot["main"]["inventory"]["issues"][0], "status": "RESOLVED", "resolution": "FIXED"}
+    live["scopes"]["main"]["issues"] = collection([])
+    live["scopes"]["main"]["tracked"] = [collection([closed])]
+    write(root / "evidence/final-sonar.json", live)
+    terminal = sonar.aggregate(snapshot, capture, index, root, root, "remote")
+    assert terminal["terminal"] is True
+    write(root / "06.59-LEDGER.json", terminal)
+    completion = root / "06.59-COMPLETION.md"
+    completion.write_text(f"06.59-LEDGER.json {terminal['analysis']['key']} {terminal['analysis']['revision']}")
+    roadmap = root / "ROADMAP.md"
+    roadmap.write_text("### Phase 7: Theme stability\nRequires [completion](06.59-COMPLETION.md)\n")
+    sonar.handoff(completion, roadmap, root, root)
+    roadmap.write_text("### Phase 7: Theme stability\nNo evidence\n")
+    with pytest.raises(ValueError, match="prerequisite"):
+        sonar.handoff(completion, roadmap, root, root)
+
+
+@pytest.mark.parametrize("bad", ["matrix-mode", "floor", "browser", "package", "review", "stale", "zero", "origin"])
+def test_final_aggregate_rejects_missing_or_stale_acceptance(evidence, bad):
+    root, snapshot, _, index, capture, record = evidence
+    write(root / "record.json", record)
+    final_receipts(root, record["verification"][0])
+    name = {
+        "matrix-mode": "core-matrix.json",
+        "floor": "dependency-floors.json",
+        "browser": "browser-package.json",
+        "package": "browser-package.json",
+        "review": "local-checks.json",
+    }.get(bad, "core-matrix.json")
+    path = root / "evidence" / name
+    data = sonar.read(path)
+    if bad == "stale":
+        data["verification"][0]["input_hashes"]["source.py"] = "stale"
+    elif bad == "zero":
+        data["verification"][0]["count"] = 0
+    elif bad == "origin":
+        data["verification"][0]["import_origin"] = "/checkout/src/crud_views/__init__.py"
+    else:
+        data["verification"].pop()
+    write(path, data)
+    with pytest.raises(ValueError):
+        sonar.aggregate(snapshot, capture, index, root, root)
+
+
+def test_unknown_new_pr_correspondence_is_not_silently_dropped(evidence):
+    _, snapshot, research, _, capture, _ = evidence
+    issue = copy.deepcopy(snapshot["main"]["inventory"]["issues"][0])
+    issue["key"] = "pr-new"
+    capture["scopes"]["pr:500"] = {"issues": collection([issue])}
+    assert sonar.capture_aliases(capture, snapshot, research) == [
+        {"scope": "pr:500", "key": "pr-new", "canonical_key": "main-one"}
+    ]
+    issue["message"] = "untriaged"
+    with pytest.raises(ValueError, match="unresolved new PR"):
+        sonar.capture_aliases(capture, snapshot, research)
+
+
+def test_input_order_cannot_choose_between_distinct_findings(evidence):
+    root, snapshot, _, index, capture, record = evidence
+    second_issue = copy.deepcopy(snapshot["main"]["inventory"]["issues"][0])
+    second_issue["key"] = "main-two"
+    second_row = copy.deepcopy(record["findings"][0])
+    second_row.update(key="main-two", canonical_key="main-two", rationale="Different reason")
+    snapshot["main"]["inventory"]["issues"].append(second_issue)
+    record["findings"].append(second_row)
+    forward = sonar.check_local(record, snapshot, capture, index, root)
+    snapshot["main"]["inventory"]["issues"].reverse()
+    record["findings"].reverse()
+    assert sonar.check_local(record, snapshot, capture, index, root) == forward
+    assert forward[1]["rationale"] == "Different reason"

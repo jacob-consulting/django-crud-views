@@ -171,7 +171,8 @@ def test_top_containing_section_uses_active_text_without_false_page_current(cons
     section.children[1].active_ancestor = True
     section.children[2].current_page = True
     with pytest.warns(RuntimeWarning, match="flattened"):
-        tree = document(render_tag(result))
+        rendered = render_tag(result)
+    tree = document(rendered)
     selectors = {
         "link": ".//li[@data-cv-experimental-node='section']/a",
         "toggle": ".//li[@data-cv-experimental-node='section']/button",
@@ -434,8 +435,9 @@ def test_instance_ids_are_safe_unique_and_do_not_change_export():
 
 @pytest.mark.parametrize("instance_id", ["", " ", 3, [], False])
 def test_instance_id_rejects_invalid_explicit_values(instance_id):
+    result = resolve([NavNode(id="one", label="One", url="/one/")])
     with pytest.raises(ImproperlyConfigured, match="instance_id"):
-        resolve([NavNode(id="one", label="One", url="/one/")]).render(instance_id=instance_id)
+        result.render(instance_id=instance_id)
 
 
 @pytest.mark.parametrize("template", [TOP, TREE])
@@ -512,7 +514,8 @@ def class_sample(key):
     result.nodes[0].children[2].active_ancestor = True
     if renderer == "top":
         with pytest.warns(RuntimeWarning, match="flattened"):
-            return document(render_tag(result))
+            rendered = render_tag(result)
+        return document(rendered)
     return document(render_tag(result))
 
 

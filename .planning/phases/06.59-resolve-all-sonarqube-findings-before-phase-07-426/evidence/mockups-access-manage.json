@@ -576,12 +576,20 @@
     "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
     "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
   },
-  "captured_at": "2026-12-02T21:03:58.599Z",
+  "captured_at": "2026-12-02T21:10:35.806Z",
   "stylesheet": {
     "url": "https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css",
     "sha256": "370a2d4e608ae518351d10528fc7dbe19b354ae5062c51b2a9cb294850d65403",
     "size": 635394,
     "transport": "Exact pinned URL fetched by curl with TLS verification; same bytes fulfilled to Chromium with CORS for deterministic SRI verification"
+  },
+  "sri_rejection": {
+    "passed": true,
+    "modifiedResponseSha256": "04beb053e9aef2f20c7405e5e4c721f2084c8239249d08389bd825c50fd3ecf1",
+    "sheetLoaded": false,
+    "console": [
+      "Failed to find a valid digest in the 'integrity' attribute for resource 'https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css' with computed SHA-384 integrity 'PgssgCF3vch1Fey4ZYeojyIAQ6lncKzQpqGr4VjXAM3eBLaS4rVVTfMQvyaBgte2'. The resource has been blocked."
+    ]
   },
   "cleanup": {
     "browserClosed": true,

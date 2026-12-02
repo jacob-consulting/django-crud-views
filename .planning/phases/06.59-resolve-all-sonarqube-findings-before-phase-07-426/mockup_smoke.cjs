@@ -90,6 +90,137 @@ async function accessManage(page, id, observe) {
     facts.stylesheet = css;
     return facts;
 }
+async function bulk(page) {
+    const checks = [];
+    const snapshots = [];
+    async function checkpoint(description) {
+        const tree = await page.locator('#app').evaluate(app => {
+            function visit(node) {
+                if (node.nodeType === Node.TEXT_NODE) return node.textContent.trim().replace(/\s+/g, ' ') || null;
+                if (node.nodeType !== Node.ELEMENT_NODE) return null;
+                return {tag: node.tagName, attrs: [...node.attributes].map(a => [a.name, a.value]).sort(),
+                    checked: node.checked, disabled: node.disabled, indeterminate: node.indeterminate,
+                    children: [...node.childNodes].map(visit).filter(value => value !== null)};
+            }
+            return visit(app);
+        });
+        checks.push(description);
+        snapshots.push({description, dom_sha256: sha(JSON.stringify(tree))});
+    }
+    const record = n => page.locator(`[data-record="${n}"]`);
+    const text = selector => page.locator(selector).textContent();
+    const reset = () => page.locator('#reset').click();
+    async function selected(n) {
+        assert.equal((await text('.count')).trim(), `${n} selected`);
+    }
+    async function review() {
+        await page.locator('#action').selectOption('delete');
+        assert.equal(await page.locator('#review').isEnabled(), true);
+        await page.locator('#review').click();
+    }
+    async function targets() {
+        return page.locator('.targets tbody tr td.name').allTextContents();
+    }
+    await selected(0);
+    await page.locator('#action').selectOption('delete');
+    assert.equal(await page.locator('#review').isDisabled(), true);
+    assert.equal(await page.locator('#prev').isDisabled(), true);
+    assert.equal(await page.locator('#action option').allTextContents().then(x => x.join('|')), 'Choose bulk action…|Delete selected');
+    await checkpoint('empty selection disables Continue; exact action choices; first-page Previous disabled');
+    await record(2).check(); await selected(1); await review();
+    assert.deepEqual(await targets(), ['Ben OkaforAuthor #002']);
+    assert.equal(await page.locator('#delete').isDisabled(), true);
+    await page.locator('#back').click(); await selected(1);
+    await checkpoint('single selection review; confirmation initially disabled; Cancel retains selection');
+    // Click order differs from original record order, including across pages.
+    await page.locator('#next').click(); await record(8).check();
+    await page.locator('#prev').click(); await record(1).check(); await selected(3);
+    await review();
+    assert.deepEqual(await targets(), ['Ada MercerAuthor #001', 'Ben OkaforAuthor #002', 'Hugo SilvaAuthor #008']);
+    assert.equal((await text('.summary')).replace(/\s+/g, ' ').trim(), '3selected authors2related books');
+    await page.locator('details > summary').click();
+    assert(await page.locator('details').getAttribute('open') !== null);
+    await page.locator('#back').click();
+    await checkpoint('multiple/cross-page selection persists; review freezes original record order and book totals; related disclosure works');
+    await page.locator('#layout').selectOption('cards'); await selected(3);
+    assert.equal(await page.locator('.record-card').count(), 6);
+    assert.equal(await record(1).isChecked(), true);
+    await page.locator('#select-page').check(); await selected(7);
+    await page.locator('#select-page').uncheck(); await selected(1);
+    await checkpoint('card/table layout preserves selection; page checkbox adds/removes only current page');
+    await page.locator('#query').fill('  Ada  ');
+    await page.locator('#filters button[type="submit"]').click();
+    await selected(0); assert.equal(await record(1).count(), 1);
+    await page.locator('#select-all').click(); await selected(1);
+    await page.locator('#clear-filter').click(); await selected(0);
+    await page.locator('#status').selectOption('Published');
+    await page.locator('#filters button[type="submit"]').click();
+    assert((await text('.filter .end')).includes('8 matching records'));
+    await checkpoint('trimmed search/status filters work, applying/resetting filters clears selection');
+    await reset(); await page.locator('#maximum').fill('2'); await page.locator('#maximum').press('Tab');
+    assert.equal(await page.locator('#select-all').isDisabled(), true);
+    await record(1).check(); await record(2).check(); await record(3).check();
+    await page.locator('#action').selectOption('delete');
+    assert.equal(await page.locator('#review').isDisabled(), true);
+    assert((await text('.notice.error')).includes('maximum is 2'));
+    await record(3).uncheck(); await review(); await page.locator('#back').click();
+    await page.locator('#maximum').fill(''); await page.locator('#maximum').press('Tab');
+    assert.equal(await page.locator('#maximum').inputValue(), '');
+    assert.equal(await page.locator('#select-all').isEnabled(), true);
+    await page.locator('#select-all').click(); await selected(24);
+    assert((await text('.selection')).includes('All 24 matching records are selected.'));
+    await page.locator('#allow-all').uncheck(); await selected(24);
+    assert.equal(await page.locator('#select-all').count(), 0);
+    await page.locator('#clear').click(); await selected(0);
+    await page.locator('#select-page').check(); await selected(6);
+    assert((await text('.selection')).includes('All 6 records on this page are selected.'));
+    await checkpoint('finite maximum disables select-all/review on overflow; boundary allowed; empty maximum unbounded; select-all independent of page/manual selection');
+    await page.locator('#enabled').uncheck();
+    assert.equal(await page.locator('[data-record],#action,#review').count(), 0);
+    await page.locator('#enabled').check(); await selected(0);
+    await checkpoint('disabled feature removes bulk controls; toggling feature clears selection');
+    for (const [scenario, message] of [['protected', 'published books are protected'], ['permission', 'no longer have permission']]) {
+        await reset(); await page.locator('#scenario').selectOption(scenario);
+        await record(4).check(); await review();
+        assert.equal((await text('h2')).trim(), 'Deletion blocked');
+        assert((await text('.notice.error')).includes(message));
+        assert.equal(await page.locator('#delete,#confirm-check').count(), 0);
+        await page.locator('#back').click(); await selected(1);
+        assert((await text('.heading .pill')).includes('24 records'));
+        await checkpoint(`${scenario} blocks whole operation, hides confirmation/delete and retains all data and selection on Back`);
+    }
+    await reset(); await record(4).check(); await review();
+    await page.locator('#scenario').selectOption('protected');
+    assert.equal((await text('h2')).trim(), 'Deletion blocked');
+    await page.locator('#scenario').selectOption('eligible');
+    assert.equal((await text('h2')).trim(), 'Review deletion');
+    await checkpoint('scenario changes during review retain confirmation screen and recompute blocking lazily');
+    await page.locator('#scenario').selectOption('changed');
+    await page.locator('#confirm-check').check(); await page.locator('#delete').click();
+    assert((await text('.notice.error')).includes('became protected after this review'));
+    assert.equal(await page.locator('#delete').count(), 0);
+    await page.locator('#scenario').selectOption('eligible');
+    assert.equal((await text('h2')).trim(), 'Review deletion');
+    assert.equal(await page.locator('#delete').isDisabled(), true);
+    await page.locator('#back').click();
+    assert((await text('.heading .pill')).includes('24 records'));
+    await checkpoint('changed-after-review rejection deletes nothing; control change clears stale finalError unconditionally and rerenders');
+    await reset(); await record(1).check(); await record(2).check(); await review();
+    await page.locator('#confirm-check').check(); assert.equal(await page.locator('#delete').isEnabled(), true);
+    await page.locator('#confirm-check').uncheck(); assert.equal(await page.locator('#delete').isDisabled(), true);
+    await page.locator('#confirm-check').check(); await page.locator('#delete').click();
+    assert((await text('.notice.success')).includes('2 authors and 2 related books deleted'));
+    assert((await text('.heading .pill')).includes('22 records'));
+    await selected(0); assert.equal(await record(1).count(), 0); assert.equal(await record(2).count(), 0);
+    await checkpoint('confirmation checkbox controls delete; successful delete removes frozen records only, updates totals and clears selection');
+    await reset(); await page.locator('#query').fill('absent'); await page.locator('#filters button[type="submit"]').click();
+    assert((await text('.empty')).includes('No authors match'));
+    assert.equal(await page.locator('#next').isDisabled(), true);
+    assert.equal(await page.locator('#select-all').count(), 0);
+    await checkpoint('empty filter result, no select-all, disabled pagination');
+    await reset(); await record(2).check(); await review(); // Leave a real review visible in the screenshot.
+    return {checks, snapshots, count: checks.length};
+}
 async function main() {
     const opts = options();
     const playwrightPath = process.env.CV_MOCKUP_PLAYWRIGHT;
@@ -111,11 +242,15 @@ async function main() {
             report.cssBytes = bytes; // Runtime only, removed before serializing.
         }
         const ids = opts.case === 'access-manage' ? ['access', 'manage'] : ['bulk'];
+        const html = Object.fromEntries(ids.map(id => [id, process.env.CV_MOCKUP_BASELINE_REVISION
+            ? cp.execFileSync('git', ['show', `${process.env.CV_MOCKUP_BASELINE_REVISION}:${files[id]}`])
+            : fs.readFileSync(path.join(root, files[id]))]));
+        if (process.env.CV_MOCKUP_BASELINE_REVISION) report.baseline_revision = process.env.CV_MOCKUP_BASELINE_REVISION;
         server = http.createServer((request, response) => {
             const id = ids.find(name => request.url === '/' + files[name]);
             if (!id) { response.writeHead(404); response.end(); return; }
             response.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'});
-            response.end(fs.readFileSync(path.join(root, files[id])));
+            response.end(html[id]);
         });
         await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
         browser = await chromium.launch({executablePath, headless: true, args: ['--no-sandbox']});
@@ -133,13 +268,26 @@ async function main() {
                 });
             }
             await page.goto(`http://127.0.0.1:${server.address().port}/${files[id]}`, {waitUntil: 'networkidle'});
-            report.source_hashes[files[id]] = sha(fs.readFileSync(path.join(root, files[id])));
-            const facts = await accessManage(page, id, {integrity, stylesheet, network: report.network});
+            report.source_hashes[files[id]] = sha(html[id]);
+            const facts = id === 'bulk' ? await bulk(page) : await accessManage(page, id, {integrity, stylesheet, network: report.network});
             assert.deepEqual(errors, [], 'Browser script/SRI errors');
             const screenshot = await page.screenshot();
             assert(screenshot.length > 1000);
             report.screenshots.push({id, sha256: sha(screenshot), png_base64: screenshot.toString('base64')});
             report.cases.push({id, passed: true, facts, errors});
+            await page.close();
+        }
+        if (stylesheet) {
+            const page = await browser.newPage();
+            const errors = [];
+            page.on('console', message => { if (/integrity/i.test(message.text())) errors.push(message.text()); });
+            await page.route(cssUrl, route => route.fulfill({status: 200, contentType: 'text/css',
+                headers: {'access-control-allow-origin': '*'}, body: Buffer.concat([report.cssBytes, Buffer.from('\n/* tamper probe */')])}));
+            await page.goto(`http://127.0.0.1:${server.address().port}/${files.access}`, {waitUntil: 'networkidle'});
+            assert.equal(await page.locator('link[rel="stylesheet"]').evaluate(link => link.sheet === null), true);
+            assert(errors.some(message => /blocked|failed/i.test(message)), 'Chromium must reject tampered stylesheet bytes');
+            report.sri_rejection = {passed: true, modifiedResponseSha256: sha(Buffer.concat([report.cssBytes, Buffer.from('\n/* tamper probe */')])),
+                sheetLoaded: false, console: errors};
             await page.close();
         }
         assert.equal(report.cases.length, ids.length);

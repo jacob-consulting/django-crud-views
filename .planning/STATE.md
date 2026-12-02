@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 8
+current_plan: 9
 status: executing
-stopped_at: Completed 06.59-07-PLAN.md
-last_updated: "2026-12-02T19:47:34.829Z"
+stopped_at: Completed 06.59-08-PLAN.md
+last_updated: "2026-12-02T20:01:25.733Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 7170f76f49a92bd1d549a09ead1d49cdb2907ef5
+state_head: 751038a70087ff1fc70011b49b0ed15807850925
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 359
+  completed_plans: 360
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 8
+Current Plan: 9
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 359/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 360/388 plans executed
+
+### Phase 06.59 plan 08 — 2026-12-02
+
+- All 17 conditional/formset/bulk/deletion keys have current individual local evidence: twelve fixed-local and five bounded technical exceptions. Native empty values, shared validation signature, ASCII indexes, upstream collector provenance and local recursive occurrence budget remain preserved; remote treatment is pending.
+- Final exact focused commands pass 350 + 311 + 423 tests; additional bulk/inspection/preview checks pass 570. All three validators and scoped Ruff/format/whitespace checks pass. Earlier in-plan receipts were refreshed after covered source changes with prior provenance retained; sibling records were not rewritten.
+- Task commits 93e663fd, d82fb7ad and 691c8a50; immediate SUMMARY 751038a7 precedes tracking. ROADMAP accepted 8/36 In Progress; STATE advanced once to plan 9 and 360/388. Shared AC-02/03/04 remain blocked by sibling plans; original user-owned state.json bytes are preserved.
+- Known stale ROADMAP table and STATE body count aligned through bounded correction and canonical locked writer, without repeating unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 07 — 2026-12-02
 
@@ -2591,6 +2598,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P05 | 12min | 3 tasks | 9 files |
 | Phase 06.59 P06 | 4min | 2 tasks | 4 files |
 | Phase 06.59 P07 | 10min | 3 tasks | 11 files |
+| Phase 06.59 P08 | 10min | 3 tasks | 10 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3107,6 +3115,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Keep translated actor constants discoverable with gettext_noop and translate at the original call sites.
 - [Phase 06.59]: Extract only declared-model mapping validation and scalar choice-label selection; preserve static check order, terminal-owner semantics, lazy resolution and query costs.
 - [Phase 06.59]: Modernize both manage report generics using actual Pydantic 2.2.1 corpus/schema parity; retain the locked registry snapshot, literal gettext extraction and two bounded compatibility/security pipelines with individual reasons.
+- [Phase 06.59]: Keep explicit native empty-value and callback provenance policies intact; isolate cohesive validation stages and preserve ASCII fragment grammar.
 
 ### Pending Todos
 
@@ -3224,6 +3233,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T19:46:45.460Z
-Stopped at: Completed 06.59-07-PLAN.md
+Last session: 2026-12-02T20:00:57.996Z
+Stopped at: Completed 06.59-08-PLAN.md
 Resume file: None

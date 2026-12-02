@@ -83,7 +83,8 @@ def test_host_disabled_button_keeps_class():
 def test_host_mixed_page_keeps_element_icons_inline():
     host = render(ACTION_LEAF, "context")
     element = render(ACTION_LEAF, "context", cv_key="create", cv_icon_action="fas:plus")
-    assert "icon-eye" in host.get("class") and not host.cssselect("i")
+    assert "icon-eye" in host.get("class")
+    assert not host.cssselect("i")
     assert element.get("class") == "btn btn-outline-primary btn-lg"
     assert element.cssselect("i")[0].get("class") == "fa-solid fa-plus"
 
@@ -185,7 +186,8 @@ def test_form_element_both_mode(kind):
     with ELEMENT_ICONS:
         button = render_form(kind, cv_label_mode="both")
     assert button.get("class").split() == base_classes(kind, "both")
-    assert button.get("title") is None and button.get("data-cv-tooltip") is None
+    assert button.get("title") is None
+    assert button.get("data-cv-tooltip") is None
     assert inner(button) == f'<i class="{fa}" aria-hidden="true"></i> <span>Go</span>'
 
 
@@ -195,7 +197,8 @@ def test_form_label_mode_suppresses_every_icon(kind):
         with override_settings(CRUD_VIEWS_ICONS=icons or HOST_ICONS):
             button = render_form(kind, cv_label_mode="label")
         assert button.get("class").split() == base_classes(kind, "label")
-        assert button.get("title") is None and button.get("data-cv-tooltip") is None
+        assert button.get("title") is None
+        assert button.get("data-cv-tooltip") is None
         assert not button.cssselect("i")
         assert inner(button) == "<span>Go</span>"
 
@@ -326,7 +329,8 @@ def test_form_unicode_and_lazy_labels_are_exact(mode):
         with override_settings(CRUD_VIEWS_ICONS=icons):
             button = render_form("submit", cv_label_mode=mode, cv_value=label, cv_label=label)
         (span,) = button.cssselect("span")
-        assert span.text == text and button.get("value") == text
+        assert span.text == text
+        assert button.get("value") == text
         assert button.get("title") == (text if mode == "icon" else None)
 
     from django.utils.translation import gettext, gettext_lazy
@@ -343,7 +347,8 @@ def test_form_empty_label_in_icon_mode():
     for icons, inline in ((HOST_ICONS, True), (FORM_HOST_ICONS, False)):
         with override_settings(CRUD_VIEWS_ICONS=icons):
             button = render_form("submit", cv_label_mode="icon", cv_value="")
-        assert button.get("title") is None and button.get("data-cv-tooltip") is None
+        assert button.get("title") is None
+        assert button.get("data-cv-tooltip") is None
         assert button.cssselect("span.visually-hidden")[0].text is None
         assert bool(button.cssselect("i")) is inline
 

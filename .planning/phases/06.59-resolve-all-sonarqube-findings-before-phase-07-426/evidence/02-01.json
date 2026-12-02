@@ -1,0 +1,240 @@
+{
+  "captured_at": "2026-12-02T18:37:46.847901+00:00",
+  "findings": [
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_AoNJrTw8iCdzq",
+          "key": "AaIwzluBAzsw14ijxAJO",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Keep public keyword-only declarations/hooks, no implicit ORM or Resource loads, complete declared ancestry and database-alias distinctions. Static checks must not run providers, hooks, labels, queries or dotted imports; preserve diagnostic IDs and ordering and unchanged stable responses.",
+      "canonical_key": "AaIxhO_AoNJrTw8iCdzq",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_checks.py#test_static_destination_and_coordinate_forms",
+        "tests/test1/test_experimental_navigation_identity.py#test_saved_reloaded_entity_active_across_actions"
+      ],
+      "implementation_revision": "4a9d1d2ad84a7aaf6f2a11d8eac1de57a4e4a79e",
+      "key": "AaIxhO_AoNJrTw8iCdzq",
+      "owner_task": "06.59-02-01",
+      "rationale": "NavNode.__init__ is the public explicit declaration surface. Its keyword-only id/label/icon, CRUD coordinates, named/literal URLs, permission, children and metadata_hook have distinct meanings; **node_attrs deliberately collects only arbitrary metadata. Moving declared parameters into **node_attrs would silently classify destination/control fields as metadata and remove signature discoverability. A new options object would break supported declarations and add indirection without a demonstrated caller need. The static destination/shape tests construct these forms and the identity tests exercise supplied object/ancestor coordinates. Retain the bounded public signature. Proposed remote treatment: accept this individual intentional-contract exception, with this rationale and test evidence; remote action remains pending.",
+      "remote_status": "pending",
+      "rule": "python:S107",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/__init__.py",
+        "range": {
+          "endLine": 31,
+          "endOffset": 21,
+          "startLine": 15,
+          "startOffset": 8
+        },
+        "sha256": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_boNJrTw8iCdz0",
+          "key": "AaIwzluHAzsw14ijxAJY",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Keep public keyword-only declarations/hooks, no implicit ORM or Resource loads, complete declared ancestry and database-alias distinctions. Static checks must not run providers, hooks, labels, queries or dotted imports; preserve diagnostic IDs and ordering and unchanged stable responses.",
+      "canonical_key": "AaIxhO_boNJrTw8iCdz0",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_checks.py#test_settings_check_reads_invalid_override_and_restores_live_mapping",
+        "tests/test1/test_experimental_navigation_preservation.py#test_unused_experiment_preserves_complete_response_and_work"
+      ],
+      "implementation_revision": "4a9d1d2ad84a7aaf6f2a11d8eac1de57a4e4a79e",
+      "key": "AaIxhO_boNJrTw8iCdz0",
+      "owner_task": "06.59-02-01",
+      "rationale": "check_navigations is registered by the optional app AppConfig as a Django system-check callable. Django invokes registered checks with app_configs and additional keyword arguments. Keep the explicit app_configs=None, **kwargs hook signature even though navigation declarations are registry/settings-scoped and do not filter by installed app subset. Removing or repurposing the argument reduces documented hook clarity and risks compatible direct keyword callers. Actual run_checks(tags=[experimental_navigation]) exercises the registered hook through nav_checks; stable response preservation proves unused declarations do no work. Proposed remote treatment: false positive for an intentionally unused framework-hook parameter; pending authorization and read-back.",
+      "remote_status": "pending",
+      "rule": "python:S1172",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/_integration.py",
+        "range": {
+          "endLine": 266,
+          "endOffset": 38,
+          "startLine": 266,
+          "startOffset": 22
+        },
+        "sha256": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_boNJrTw8iCdz1",
+          "key": "AaIwzluHAzsw14ijxAJZ",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Keep public keyword-only declarations/hooks, no implicit ORM or Resource loads, complete declared ancestry and database-alias distinctions. Static checks must not run providers, hooks, labels, queries or dotted imports; preserve diagnostic IDs and ordering and unchanged stable responses.",
+      "canonical_key": "AaIxhO_boNJrTw8iCdz1",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_checks.py#test_cooperative_attachment_checks",
+        "tests/test1/test_experimental_navigation_checks.py#test_static_target_checks_defer_without_url_readiness",
+        "tests/test1/test_experimental_navigation_checks.py#test_check_does_not_retry_failed_url_import_during_live_registry_iteration"
+      ],
+      "implementation_revision": "4a9d1d2ad84a7aaf6f2a11d8eac1de57a4e4a79e",
+      "key": "AaIxhO_boNJrTw8iCdz1",
+      "owner_task": "06.59-02-01",
+      "rationale": "_AttachedNavigationCheck.messages is entered by the cooperative CrudView checks/messages protocol. The 17-point function already has one bounded responsibility: inspect this class's attachment mapping. It rejects a malformed mapping before URL/settings reads; readiness uses load=False, each name is validated before lookup, settings override the app registry, unknown references yield E001, dotted settings remain unimported, and resolved declarations delegate to _declaration_messages with the current view for E003 ancestry checks. The output is a lazy diagnostic iterator; it performs zero queries and never retries a failed URL import. A helper for the two reference branches would need to distinguish error, intentionally deferred dotted value and resolved object through extra sentinel/result state, hiding the continue/yield ordering for only a two-point score reduction. Retain the explicit branches; cooperative tests cover valid/dotted/unknown/outside/owner-list forms and other inherited checks. Proposed remote treatment: accepted individual maintainability exception, with no blanket suppression; pending authorization.",
+      "remote_status": "pending",
+      "rule": "python:S3776",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/_integration.py",
+        "range": {
+          "endLine": 295,
+          "endOffset": 16,
+          "startLine": 295,
+          "startOffset": 8
+        },
+        "sha256": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_boNJrTw8iCdzz",
+          "key": "AaIwzluHAzsw14ijxAJX",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Keep public keyword-only declarations/hooks, no implicit ORM or Resource loads, complete declared ancestry and database-alias distinctions. Static checks must not run providers, hooks, labels, queries or dotted imports; preserve diagnostic IDs and ordering and unchanged stable responses.",
+      "canonical_key": "AaIxhO_boNJrTw8iCdzz",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_checks.py#test_checks_never_execute_providers_hooks_labels_iterables_or_queries",
+        "tests/test1/test_experimental_navigation_checks.py#test_static_tree_shape_ids_cycles_and_callable_signatures",
+        "tests/test1/test_experimental_navigation_checks.py#test_template_existence_and_shape",
+        "tests/test1/test_experimental_navigation_checks.py#test_static_target_checks_defer_without_url_readiness"
+      ],
+      "implementation_revision": "4a9d1d2ad84a7aaf6f2a11d8eac1de57a4e4a79e",
+      "key": "AaIxhO_boNJrTw8iCdzz",
+      "owner_task": "06.59-02-01",
+      "rationale": "_declaration_messages is the metadata-only generator entered by check_navigations and _AttachedNavigationCheck.messages. It checks declaration type, hide flag and templates, then validates owner/attachment only when URL registration is complete. Its nested inspect_items visits only explicit list/tuple branches: callable signatures are inspected, lazy iterables are not consumed, invalid IDs/cycles stop that branch, duplicates report before hook/destination diagnostics, and one traversal-local seen/stack pair enforces global IDs versus active-path cycles. Destination ImproperlyConfigured becomes E002 while template/owner errors retain E004/E003. No access checks, reads, writes or application providers occur. Extracting this shared-state recursive inspection into separate validator objects or passing several mutable traversal arguments would obscure that bounded static/runtime boundary and diagnostic sequence; there is no distinct reusable policy needing another abstraction. Existing shape, readiness, no-work and cooperative tests cover these exact paths with zero-query guards. Retain this individual proven traversal; proposed remote treatment is a documented accepted maintainability exception, not acceptance of the rule generally.",
+      "remote_status": "pending",
+      "rule": "python:S3776",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/_integration.py",
+        "range": {
+          "endLine": 173,
+          "endOffset": 25,
+          "startLine": 173,
+          "startOffset": 4
+        },
+        "sha256": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309"
+      }
+    },
+    {
+      "aliases": [
+        {
+          "canonical_key": "AaIxhO_ioNJrTw8iCdz2",
+          "key": "AaIwzluIAzsw14ijxAJa",
+          "scope": "pr:424"
+        }
+      ],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Keep public keyword-only declarations/hooks, no implicit ORM or Resource loads, complete declared ancestry and database-alias distinctions. Static checks must not run providers, hooks, labels, queries or dotted imports; preserve diagnostic IDs and ordering and unchanged stable responses.",
+      "canonical_key": "AaIxhO_ioNJrTw8iCdz2",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        "tests/test1/test_experimental_navigation_identity.py#test_saved_vehicle_car_same_row_matches_declared_vehicle",
+        "tests/test1/test_experimental_navigation_identity.py#test_declared_model_compatibility_and_pk_alias_negatives",
+        "tests/test1/test_experimental_navigation_identity.py#test_resource_identity_and_ancestor_negatives",
+        "tests/test1/test_experimental_navigation_identity.py#test_unsaved_source_and_resource_without_pk_do_not_match"
+      ],
+      "implementation_revision": "4a9d1d2ad84a7aaf6f2a11d8eac1de57a4e4a79e",
+      "key": "AaIxhO_ioNJrTw8iCdz2",
+      "owner_task": "06.59-02-01",
+      "rationale": "_object_identity is called only by current_location, _scope and crud_activity, which compare the returned value opaquely and never unpack a shared arity. Saved compatible ORM objects return (ViewSet identity, declared concrete model, PK, database alias); Resources return (ViewSet identity, actual Resource type, PK) because Resources have no database alias and subtype identity is intentional. Both reject missing PKs and incompatible domains; ORM additionally rejects adding rows. Padding or merging these domains invents meaningless Resource state and weakens the explanation of alias/subtype isolation. Retain the two domain-specific tuples with no queries or relationship inference. Proposed remote treatment: accept this individual intentional-domain exception; pending authorization.",
+      "remote_status": "pending",
+      "rule": "python:S8495",
+      "scope": "main",
+      "source": {
+        "path": "src/crud_views_experimental/navigation/_identity.py",
+        "range": {
+          "endLine": 15,
+          "endOffset": 20,
+          "startLine": 15,
+          "startOffset": 4
+        },
+        "sha256": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70"
+      }
+    }
+  ],
+  "owner_task": "06.59-02-01",
+  "project": "jacob-consulting_django-crud-views",
+  "revision_note": "implementation_revision is checkout HEAD at verification; source/input hashes bind the tested working-tree bytes included in the following atomic task commit.",
+  "verification": [
+    {
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        "tests/test1/test_experimental_navigation_identity.py",
+        "tests/test1/test_experimental_navigation_checks.py",
+        "tests/test1/test_experimental_navigation_preservation.py",
+        "-n",
+        "4",
+        "-q"
+      ],
+      "count": 101,
+      "cwd": ".",
+      "environment": {
+        "CV_ACCESS_RECORD_REQUESTS": "0",
+        "PYTHONPATH": "src:."
+      },
+      "exit_code": 0,
+      "finished_at": "2026-12-02T18:37:46.775111+00:00",
+      "implementation_revision": "4a9d1d2ad84a7aaf6f2a11d8eac1de57a4e4a79e",
+      "input_hashes": {
+        "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
+        "src/crud_views_experimental/apps.py": "a07845767e0acb6c75c3ac40e9335184c82f6fda7eb36ef4b4496fdd42dc0e69",
+        "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
+        "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+        "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+        "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+        "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
+        "src/crud_views_experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
+        "src/crud_views_experimental/navigation/_routes.py": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6",
+        "src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css": "4a675a48aea2e91c66623e30c4f392db88290908b6f6fbad4ba6a3470910b235",
+        "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js": "9b80a89f9382be8355efed3c52061884cfb15cd4fff87b071af41f85e0af4619",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html": "8d33d2194935a12d1c87116865a8b00c3b5f2bfe4cd4768d2e0e96981b2dc36f",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/navbar.html": "167dad366493c550362d8b9dbd8327973863220d0e7190327d788e79ccf90ea4",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+        "src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html": "97daf0ebf7c48685544158c40244000bd3b2a1086dcbe386e7bffe00b0e7ef75",
+        "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
+        "tests/test1/conftest.py": "2837646ebd2dbc342ada2843a5cbf3e5b3621030daafd04f7e1fe93490e3b7a7",
+        "tests/test1/test_experimental_navigation_checks.py": "8a65ad0e117112cecd410b5351cc6668fde9d0fb61ed59c13b05be65ec27b2eb",
+        "tests/test1/test_experimental_navigation_identity.py": "92a0e749dee2c4c05e0c8477d3834fe8f855b760b8a23b7d496a49ee9f897214",
+        "tests/test1/test_experimental_navigation_preservation.py": "dd39cb00d9a2b1d3680a8cb73d8ed90fe420e2fa9e00cd833c4b9f0b5cbbaf1f"
+      },
+      "log": {
+        "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 71%]\n.............................                                            [100%]\n101 passed in 3.33s\n",
+        "sha256": "4357b5b35856d23efbf39276f77b37122db6834a8e12728c06800e6c6f877e33"
+      },
+      "started_at": "2026-12-02T18:37:41.280333+00:00",
+      "versions": {
+        "django": "6.0.10",
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    }
+  ]
+}

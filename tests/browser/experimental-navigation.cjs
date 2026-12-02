@@ -54,6 +54,8 @@ function uiMappings() {
         'AC3.menu': ['menu-section-active'], 'AC3.owner': ['owner-sections'],
         'AC4.preview': ['preview-readout'], 'AC5.instances': ['help-instances'],
         'AC6.draft': ['help-draft-preservation'], 'AC3.readonly': ['readonly-owner-navigation'],
+        'P06.58.AC-01': ['styles-stock'], 'P06.58.AC-02': ['styles-theme'],
+        'P06.58.AC-03': ['styles-stock', 'styles-theme', 'keyboard', ...layout],
     };
 }
 function requiredCases(selection) {
@@ -87,8 +89,11 @@ function validateEvidence(report, selection, output) {
     for (const item of report.screenshots) {
         assert.equal(sha(fs.readFileSync(path.resolve(path.dirname(output), item.path))), item.sha256, 'Screenshot changed');
     }
-    if (selection === 'styles') validateStyleAcceptance(report);
-    else assert(report.screenshots.some(item => item.case === 'smoke'), 'Missing smoke screenshot');
+    if (selection === 'styles' || selection === 'all') {
+        assert(Number.isFinite(report.durationSeconds) && report.durationSeconds > 0, 'Missing measured duration');
+        validateStyleAcceptance(report);
+    }
+    if (selection !== 'styles') assert(report.screenshots.some(item => item.case === 'smoke'), 'Missing smoke screenshot');
     assert.deepEqual(report.sourceHashes, sourceHashes(), 'Source changed during run');
     if (selection === 'all') {
         assert.deepEqual(report.ui, uiMappings(), 'Incomplete or unrelated UI mapping');
@@ -129,11 +134,13 @@ function validateStyleFacts(id, facts) {
     for (const item of facts.measurements) {
         assert.equal(item.rootFontSize, '16px');
         // Check the requested defect first so the old-CSS RED is unambiguous.
-        for (const row of [item.group, item.link]) {
+        for (const row of [item.group, item.link, item.ancestor]) {
             assert.equal(row.padding, themed ? '4px 8px' : '8px 16px', `${id}: earlier theme row padding`);
             assert.equal(row.minBlockSize, themed ? '32px' : '40px');
             assert.equal(row.fontSize, themed ? '14px' : '16px');
             assert.equal(row.lineHeight, themed ? '17.5px' : '24px');
+            // The isolated shell has a 12px container inset, then gutter, gap and row padding.
+            assert.equal(row.labelEdge, themed ? 52 : 76, `${id}: fixture label position`);
         }
         assert.equal(item.group.decoration, themed ? 'none' : 'underline', `${id}: ordinary group decoration`);
         assert.equal(item.group.fontWeight, themed ? '400' : '500');
@@ -154,13 +161,37 @@ function validateStyleFacts(id, facts) {
         assert.equal(item.grid.align, themed ? 'center' : 'start');
         assert.equal(item.grid.display, 'grid');
         assert(Math.abs(item.group.labelEdge - item.link.labelEdge) < 1, 'Root leaf and group labels must align');
-        assert(item.alignment.length > 3 && item.alignment.some(row => row.leaf));
-        for (const row of item.alignment) {
-            assert(Number.isFinite(row.x));
-            if (row.parentX !== null) assert(Math.abs(row.x - row.parentX - row.indent) < 1);
+        assert(item.alignment.length >= 5 && item.alignment.some(row => row.leaf));
+        assert.equal(new Set(item.alignment.map(row => row.id)).size, item.alignment.length);
+        for (const [id, leaf, depth] of [['ordinary-group', false, 0], ['nested-group', false, 1],
+            ['long-link', true, 2], ['ordinary-link', true, 0], ['current-group', false, 0]]) {
+            const row = item.alignment.find(row => row.id === id);
+            assert(row, `Missing aligned fixture row: ${id}`);
+            assert.equal(row.leaf, leaf);
+            assert.equal(row.x, item.group.labelEdge + depth * 16);
+            assert.equal(row.parentX, depth ? row.x - 16 : null);
         }
-        assert(item.pageWidth <= item.viewport + 1);
+        for (const row of item.alignment) {
+            assert(typeof row.id === 'string' && row.id.trim().length > 0);
+            assert.equal(typeof row.leaf, 'boolean');
+            assert(Number.isFinite(row.x) && row.x > 0);
+            if (row.parentX === null) {
+                assert.equal(row.indent, null);
+                assert.equal(row.x, item.group.labelEdge);
+            } else {
+                assert(Number.isFinite(row.parentX) && row.parentX > 0);
+                assert.equal(row.indent, 16);
+                assert(Math.abs(row.x - row.parentX - row.indent) < 1);
+            }
+        }
+        assert.equal(item.pageWidth, item.viewport);
+        for (const key of ['height', 'clientWidth', 'scrollWidth']) {
+            assert(Number.isFinite(item.longLabel[key]) && item.longLabel[key] > 0, `Invalid long label ${key}`);
+        }
+        assert.equal(item.longLabel.lineHeight, themed ? '17.5px' : '24px');
         assert(item.longLabel.height > parseFloat(item.longLabel.lineHeight));
+        assert(item.longLabel.clientWidth <= item.viewport);
+        assert(item.longLabel.scrollWidth >= item.longLabel.clientWidth);
         assert(item.longLabel.scrollWidth <= item.longLabel.clientWidth + 1);
         assert.equal(item.longLabel.whiteSpace, 'normal'); assert.equal(item.longLabel.overflowWrap, 'anywhere');
         assert.equal(item.unsafeElements, 0);
@@ -170,12 +201,12 @@ function validateStyleFacts(id, facts) {
     assert.equal(keyboard.activeElement, true);
     assert.equal(keyboard.focus.width, '2px'); assert.equal(keyboard.focus.style, 'solid');
     assert.equal(keyboard.focus.offset, '2px');
-    assert(keyboard.focus.color && !['transparent', 'rgba(0, 0, 0, 0)'].includes(keyboard.focus.color));
-    assert.deepEqual(keyboard.states.map(item => item.key), ['initial', 'Space', 'Enter']);
-    assert.equal(typeof keyboard.states[0].visible, 'boolean');
-    for (const state of keyboard.states) assert.equal(state.expanded, String(state.visible));
-    assert.equal(keyboard.states[1].visible, !keyboard.states[0].visible);
-    assert.equal(keyboard.states[2].visible, keyboard.states[0].visible);
+    assert.equal(keyboard.focus.color, 'rgb(0, 0, 0)');
+    assert.deepEqual(keyboard.states, [
+        {key: 'initial', visible: true, expanded: 'true'},
+        {key: 'Space', visible: false, expanded: 'false'},
+        {key: 'Enter', visible: true, expanded: 'true'},
+    ]);
     assert.equal(keyboard.disclosureRequests, 0);
 }
 function validateAcceptance(report) {
@@ -1167,7 +1198,8 @@ async function main(argv = process.argv.slice(2)) {
             assert(response.status() < 400 || item.expected === `http-${response.status()}`, `Unexpected HTTP ${response.status()}: ${url}`);
         })().catch(error => report.failures.push(error.message))));
         const capture = async id => {
-            const relative = `screenshots/${id}.png`, filename = path.resolve(path.dirname(opts.output), relative);
+            // Focused and full reports in one output directory must retain their own capture bytes.
+            const relative = `screenshots/${opts.case}/${id}.png`, filename = path.resolve(path.dirname(opts.output), relative);
             fs.mkdirSync(path.dirname(filename), {recursive: true});
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
             await page.screenshot({path: filename, fullPage: false});
@@ -1190,6 +1222,7 @@ async function main(argv = process.argv.slice(2)) {
         ]) {
             try {await operation();} catch (error) {report.failures.push(`${stage}: ${error.message}`); report.status = 'failed';}
         }
+        report.durationSeconds = (Date.now() - started) / 1000;
         if (report.status === 'passed') {
             try {validateEvidence(report, opts.case, opts.output);} catch (error) {report.status = 'failed'; report.error = error.stack;}
         }

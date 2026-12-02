@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 13
+current_plan: 14
 status: executing
-stopped_at: Completed 06.59-12-PLAN.md
-last_updated: "2026-12-02T20:47:36.085Z"
+stopped_at: Completed 06.59-13-PLAN.md
+last_updated: "2026-12-02T20:58:17.012Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 6d8f4d3984224f83aebda6a84cff218ce24a77e4
+state_head: 7d32ac5b48771345ac64dab21491bdead6098186
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 364
+  completed_plans: 365
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 13
+Current Plan: 14
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 364/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 365/388 plans executed
+
+### Phase 06.59 plan 13 — 2026-12-02
+
+- All nine developer CLI/historical-verifier keys have current individual local evidence: one equivalent complexity cleanup and eight technical non-actionable recommendations. Explicit operator-selected baseline authority, native filesystem errors, exact report output/read order and safe quoted shell predicates/argument forwarding remain preserved; remote treatment is pending.
+- Focused checks pass 16 temporary CLI tests, 24 original/current report cases and 75 source-extracted shell predicate/guard/exec cases plus another 16 CLI tests. Both validators, Bash syntax, AST parity for every other original function, scoped Ruff/format/whitespace and normal hooks pass. No real baseline accept, historical receipt rewrite or package installation occurred.
+- Task commits db41817e and be22f556; immediate SUMMARY 7d32ac5b precedes shared tracking. ROADMAP accepted 13/36; STATE advanced once to plan 14 and 365/388. Shared AC-02/03/04 remain blocked by siblings; original user-owned state.json bytes preserved.
+- Known stale ROADMAP table and STATE body count aligned through bounded correction and canonical locked writer, without unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
 
 ### Phase 06.59 plan 12 — 2026-12-02
 
@@ -2631,6 +2638,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P10 | 6min | 2 tasks | 7 files |
 | Phase 06.59 P11 | 4min | 2 tasks | 7 files |
 | Phase 06.59 P12 | 11min | 3 tasks | 11 files |
+| Phase 06.59 P13 | 8min | 2 tasks | 4 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3152,6 +3160,8 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Keep navbar authorization before presentation and context/form defaults lazy; separate only cohesive local stages while preserving exact leaf output, static-inspection skip boundaries and literal gettext calls.
 - [Phase 06.59]: Keep nullable price_tier clearing to None; share only complete source selections, identical paragraphs, the Supplier icon and documentation page identities inside their owning example modules, preserving literal lazy gettext and independent recipes.
 - [Phase 06.59]: Extract only cohesive note-grant and source-selection stages; preserve strict localization source-line assertions and repair shifted catalogue metadata in a separately authorized bounded prerequisite.
+- [Phase 06.59]: Preserve the drift CLI's explicit operator-selected output destination, including relative and symlink paths, with native filesystem authority and errors.
+- [Phase 06.59]: Retain seven safe quoted historical shell tests and original runtime/lock proof; individual technical recommendations remain remote-pending.
 
 ### Pending Todos
 
@@ -3269,6 +3279,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T20:47:15.982Z
-Stopped at: Completed 06.59-12-PLAN.md
+Last session: 2026-12-02T20:57:35.796Z
+Stopped at: Completed 06.59-13-PLAN.md
 Resume file: None

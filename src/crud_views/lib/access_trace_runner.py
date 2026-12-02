@@ -62,6 +62,12 @@ def _plan_gates(view):
                 "exception": {"class": type(exc).__name__, "message": str(exc)},
             }
         )
+    _plan_own_gates(view, plan)
+    return plan
+
+
+def _plan_own_gates(view, plan):
+    vs = view.cv_viewset
     try:
         requirement = view.cv_get_requirement()
         kind = requirement["kind"]
@@ -103,7 +109,6 @@ def _plan_gates(view):
                 "exception": {"class": type(exc).__name__, "message": str(exc)},
             }
         )
-    return plan
 
 
 def _merge_plan(recorder, plan):
@@ -219,7 +224,11 @@ def _terminal_since(recorder, cursor=0):
 
 
 def _exception_outcome(exc):
-    return "denied" if isinstance(exc, PermissionDenied) else "not_found" if isinstance(exc, Http404) else "error"
+    if isinstance(exc, PermissionDenied):
+        return "denied"
+    if isinstance(exc, Http404):
+        return "not_found"
+    return "error"
 
 
 def _method_source(view, name, bound):
@@ -229,6 +238,14 @@ def _method_source(view, name, bound):
         if cls.__dict__.get(name) is function:
             return f"{cls.__module__}.{cls.__qualname__}.{name}"
     return f"{function.__module__}.{function.__qualname__}"
+
+
+def _observed_result(name, value):
+    if name == "has_permission" and value is False:
+        return "denied"
+    if isinstance(value, HttpResponseBase):
+        return {403: "denied", 404: "not_found"}.get(value.status_code)
+    return None
 
 
 def _observe_custom_methods(view, recorder):
@@ -244,11 +261,7 @@ def _observe_custom_methods(view, recorder):
             except Exception as exc:
                 report(cursor, _exception_outcome(exc))
                 raise
-            result = None
-            if name == "has_permission" and value is False:
-                result = "denied"
-            elif isinstance(value, HttpResponseBase):
-                result = {403: "denied", 404: "not_found"}.get(value.status_code)
+            result = _observed_result(name, value)
             if result is not None:
                 report(cursor, result)
             return value
@@ -320,6 +333,15 @@ def _classify_response(response, view, recorder):
     )
 
 
+def _login_middleware_result(response, middleware, recorder):
+    if response is None:
+        return "passed"
+    if isinstance(response, HttpResponseBase) and 300 <= response.status_code < 400:
+        recorder.capture_login_response(middleware, response)
+    result = _classify_response(response, None, recorder)
+    return "denied" if result == "login_redirect" else result
+
+
 def _run_login_middleware(request, match, recorder):
     try:
         from django.contrib.auth.middleware import LoginRequiredMiddleware
@@ -333,14 +355,7 @@ def _run_login_middleware(request, match, recorder):
         source = _method_source(middleware, "process_view", middleware.process_view)
         try:
             response = middleware.process_view(request, match.func, match.args, match.kwargs)
-            if response is None:
-                result = "passed"
-            else:
-                if isinstance(response, HttpResponseBase) and 300 <= response.status_code < 400:
-                    recorder.capture_login_response(middleware, response)
-                result = _classify_response(response, None, recorder)
-                if result == "login_redirect":
-                    result = "denied"
+            result = _login_middleware_result(response, middleware, recorder)
         except Exception as exc:
             recorder.record(middleware, "login_middleware", result=_exception_outcome(exc), source=source)
             raise
@@ -382,6 +397,24 @@ def _add_limitations(cls, recorder):
         note("write_database", _("Write database configuration is checked on submit and is not evaluated."))
 
 
+def _dispatch_trace(cls, match, request, trace, recorder):
+    view = None
+    response = _run_login_middleware(request, match, recorder)
+    if response is None:
+        view = cls(**match.func.view_initkwargs)
+        view.get = MethodType(_handler_stub, view)
+        view.setup(request, *match.args, **match.kwargs)
+        view.get = MethodType(_handler_stub, view)
+        if "post" in view.http_method_names and "get" not in view.http_method_names:
+            view.http_method_names = [*view.http_method_names, "get"]
+        view._cv_trace_stub_completed = False
+        _observe_custom_methods(view, recorder)
+        _observe_denial_response(view, recorder)
+        trace.plan = _plan_gates(view)
+        response = view.dispatch(request, *match.args, **match.kwargs)
+    return response, view
+
+
 def _run_trace(path, user):
     recorder = AccessRecorder()
     traced_class = None
@@ -414,20 +447,7 @@ def _run_trace(path, user):
                     recorder.record(recorder, "route", result="passed")
                     request = _TraceRequest(trace.path, actor)
                     request.resolver_match = match
-                    view = None
-                    response = _run_login_middleware(request, match, recorder)
-                    if response is None:
-                        view = cls(**match.func.view_initkwargs)
-                        view.get = MethodType(_handler_stub, view)
-                        view.setup(request, *match.args, **match.kwargs)
-                        view.get = MethodType(_handler_stub, view)
-                        if "post" in view.http_method_names and "get" not in view.http_method_names:
-                            view.http_method_names = [*view.http_method_names, "get"]
-                        view._cv_trace_stub_completed = False
-                        _observe_custom_methods(view, recorder)
-                        _observe_denial_response(view, recorder)
-                        trace.plan = _plan_gates(view)
-                        response = view.dispatch(request, *match.args, **match.kwargs)
+                    response, view = _dispatch_trace(cls, match, request, trace, recorder)
                     trace.outcome = _classify_response(response, view, recorder)
                 finally:
                     transaction.set_rollback(True, using="default")

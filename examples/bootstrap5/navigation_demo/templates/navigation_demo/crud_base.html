@@ -6,12 +6,21 @@
     <div class="navigation-demo">
         {% example_about %}
         {% block cv_breadcrumb %}{% cv_breadcrumb %}{% endblock %}
-        {% resolve_navigation 'questionnaire' as tree %}
+        {% if not navigation_demo_flat %}
+            {% resolve_navigation 'questionnaire' as tree %}
+        {% endif %}
 
+        {% if tree %}
         <header class="navigation-demo-owner">
             <div>
                 <div class="small text-body-secondary">{% translate "Questionnaire answer" %}</div>
-                {% cv_navbar_identity %}
+                {% if navigation_demo_flat %}
+                    <div class="{% cv_button_class 'navbar' 'identity' %}">
+                        {% if tree.nodes.0.url %}<a href="{{ tree.nodes.0.url }}">{{ tree.nodes.0.label }}</a>{% else %}{{ tree.nodes.0.label }}{% endif %}
+                    </div>
+                {% else %}
+                    {% cv_navbar_identity %}
+                {% endif %}
                 {% if tree.nodes.0.metadata.answered != None and tree.nodes.0.metadata.total != None %}
                     <div class="small text-body-secondary">
                         {% if tree.nodes.0.metadata.completed %}{% translate "Completed" %}{% else %}{% translate "In progress" %}{% endif %}
@@ -19,7 +28,9 @@
                     </div>
                 {% endif %}
             </div>
-            {% block cv_navbar %}{% cv_navbar_items %}{% endblock %}
+            {% if not navigation_demo_flat %}
+                {% block cv_navbar %}{% cv_navbar_items %}{% endblock %}
+            {% endif %}
         </header>
 
         <button type="button" class="btn btn-outline-secondary navigation-demo-mobile-toggle" hidden
@@ -34,6 +45,7 @@
                     <p>{% translate "This questionnaire has no pages yet." %}</p>
                 {% endif %}
             </aside>
+        {% endif %}
             <div class="card navigation-demo-content">
                 <div class="card-header">
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -51,11 +63,13 @@
                     {% block cv_content %}{% endblock %}
                 </div>
             </div>
+        {% if tree %}
         </div>
         {{ tree.to_data|json_script:"navigation-demo-questionnaire-data" }}
         <p class="small text-break mt-3" data-navigation-demo-export="navigation-demo-questionnaire-data" hidden>
             {% translate "Exported navigation nodes:" %} <span data-navigation-demo-count></span>
         </p>
+        {% endif %}
         <p class="small text-break">{% translate "Experimental navigation. APIs may change in minor releases; patch releases preserve compatibility." %}</p>
         {% snippet_panels %}
     </div>

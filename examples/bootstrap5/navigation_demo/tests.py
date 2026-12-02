@@ -1129,6 +1129,98 @@ def exported_page(response):
     return document, payloads[0], json.loads(payloads[0].text)
 
 
+def test_flat_comparison_catalogue_flow(client):
+    from project.features import FEATURES
+
+    page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    feature = next(feature for feature in FEATURES if feature.app == "navigation_demo")
+    landing = client.get(reverse(feature.url_name))
+    assert landing.status_code == 200
+    owner_url = reverse("questionnaire_answer-detail", kwargs={"pk": data.root.pk})
+    assert html.fromstring(landing.content).xpath("//a[@href=$url]", url=owner_url)
+    owner = client.get(owner_url)
+    assert owner.status_code == 200
+    nested_url = reverse(
+        "question_answer-detail",
+        kwargs={
+            "questionnaire_answer_pk": data.root.pk,
+            "page_answer_pk": data.questions[1].page_answer_id,
+            "pk": data.questions[1].pk,
+        },
+    )
+    assert tree_element(owner).xpath(".//a[@href=$url]", url=nested_url)
+    nested = client.get(nested_url)
+    assert nested.status_code == 200
+    document = html.fromstring(nested.content)
+    sections = document.xpath('//section[@class="navigation-demo-comparison"]')
+    assert len(sections) == 1, "Nested detail must expose an explanatory flat comparison section"
+    (section,) = sections
+    assert section.xpath('ancestor::div[contains(@class,"card-body")]')
+    assert not section.xpath('ancestor::div[contains(@class,"card-header")]')
+    assert "same answer using only its primary key" in section.text_content()
+    (link,) = section.xpath('.//a[normalize-space(.)="Open flat detail"]')
+    flat_url = reverse("flat_question_answer-detail", kwargs={"pk": data.questions[1].pk})
+    assert link.get("href") == flat_url
+    assert nested.context["open_flat_detail_url"] == flat_url
+    assert not document.xpath('//div[contains(@class,"card-header")]//a[@href=$url]', url=flat_url)
+    (heading,) = document.xpath('//header[@class="navigation-demo-owner"]')
+    assert heading.xpath(".//nav//a/@href") == [
+        reverse(f"questionnaire_answer-{key}", kwargs={"pk": data.root.pk})
+        for key in ("detail", "preview", "workflow", "history")
+    ]
+    flat = client.get(link.get("href"))
+    assert flat.status_code == 200
+    assert flat.context["object"] == nested.context["object"] == data.questions[1]
+    assert flat.resolver_match.kwargs == {"pk": str(data.questions[1].pk)}
+    assert tree_element(flat).xpath('.//a[@aria-current="page"]/@href') == [flat_url]
+    assert not html.fromstring(flat.content).xpath('//section[@class="navigation-demo-comparison"]')
+
+
+def test_flat_comparison_checks_actual_destination(client, monkeypatch):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    _, _, kwargs = page_target(views, data, "question")
+    kwargs["pk"] = data.questions[1].pk
+    monkeypatch.setattr(
+        views.FlatQuestionAnswerDetailView, "cv_action_enabled", classmethod(lambda cls, user, obj: False)
+    )
+    checker = Mock(wraps=views.check_link_access)
+    monkeypatch.setattr(views, "check_link_access", checker)
+    response = client.get(reverse("question_answer-detail", kwargs=kwargs))
+    assert response.status_code == 200
+    checker.assert_called_once_with(
+        views.cv_flat_question_answer.get_view_class("detail"),
+        user=response.context["view"].request.user,
+        obj=data.questions[1],
+        known_ancestors=(),
+    )
+    assert not response.context.get("open_flat_detail_url")
+    document = html.fromstring(response.content)
+    assert not document.xpath('//section[@class="navigation-demo-comparison"]')
+    assert not document.xpath('//a[normalize-space(.)="Open flat detail"]')
+
+
+@pytest.mark.parametrize("key", ["help", "review", "update"])
+def test_flat_comparison_omitted_from_other_nested_operations(client, monkeypatch, key):
+    views = page_views()
+    models, _ = demo_modules()
+    data = prepared_answers(models)
+    client.force_login(actor_for(models))
+    _, _, kwargs = page_target(views, data, "question")
+    checker = Mock(wraps=views.check_link_access)
+    monkeypatch.setattr(views, "check_link_access", checker)
+    response = client.get(reverse(f"question_answer-{key}", kwargs=kwargs))
+    assert response.status_code == 200
+    assert not response.context.get("open_flat_detail_url")
+    assert not html.fromstring(response.content).xpath('//section[@class="navigation-demo-comparison"]')
+    checker.assert_not_called()
+
+
 def test_flat_question_detail_reuses_explicit_tree(client, monkeypatch):
     views = page_views()
     models, navigation = demo_modules()

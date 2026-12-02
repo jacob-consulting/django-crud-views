@@ -710,6 +710,8 @@ class NavigationCatalogueTest(TestCase):
         )
         for text in ("minor releases", "patch releases", "navigation.py"):
             self.assertIn(text, feature.about + feature.look_at)
+        for text in ("answered question", "Open flat detail", "primary key", "nested"):
+            self.assertIn(text, feature.about + feature.look_at)
 
     def test_navigation_catalogue_preserves_all_27_destinations_and_explicit_targets(self):
         from django.urls import resolve

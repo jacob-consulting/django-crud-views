@@ -271,7 +271,8 @@ def test_page_owned_form_recipe(strict, monkeypatch):
     assert tree.cssselect("input[name=name]")[0].get("value") == '<img src=x onerror="bad"> & literal'
     assert len(helpers) == 1
     helper, before, fields = helpers[0]
-    assert helper.__dict__ == before and helper.layout.fields == fields
+    assert helper.__dict__ == before
+    assert helper.layout.fields == fields
     assert helper.disable_csrf is False
 
 
@@ -294,8 +295,9 @@ def test_published_renderer_rejects_or_warns_helper_configuration(strict, config
     template = Template(recipe(THEME, "### Page-owned form recipe"))
     with override_settings(CRUD_VIEWS_STRICT=strict):
         if strict or configuration == "wrapping":
+            context = _context(form)
             with pytest.raises(ImproperlyConfigured, match=r"form_tag=False|form_action"):
-                template.render(_context(form))
+                template.render(context)
         else:
             owner = assert_owned_form_markup(template.render(_context(form)))
             assert owner["attrs"]["action"] == "/save/?from=docs"
@@ -335,7 +337,8 @@ def test_copied_workflow_recipe(choices, modal, path, section):
         assert "Workflow Action" in region.cssselect("h5")[0].text_content()
         assert region.cssselect("input[name=name]")[0].get("value") == hostile
     else:
-        assert "<form" not in output and "csrfmiddlewaretoken" not in output
+        assert "<form" not in output
+        assert "csrfmiddlewaretoken" not in output
         assert not region.cssselect("h5, button, input")
         assert "There are no workflow steps available" in region.text_content()
 
@@ -579,7 +582,8 @@ def test_immediate_copied_template_migration(choices):
     if choices:
         assert_owned_form_markup(output)
     else:
-        assert "<form" not in output and "csrfmiddlewaretoken" not in output
+        assert "<form" not in output
+        assert "csrfmiddlewaretoken" not in output
 
 
 def test_immediate_standalone_migration():

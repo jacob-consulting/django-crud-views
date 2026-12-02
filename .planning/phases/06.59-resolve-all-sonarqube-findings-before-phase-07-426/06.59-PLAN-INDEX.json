@@ -542,7 +542,8 @@
           "files_modified": [
             "src/crud_views/lib/manage_report.py",
             "tests/test1/test_manage_report.py",
-            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-01.json"
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-01.json",
+            "src/crud_views_guardian/lib/mixins.py"
           ],
           "commands": [
             {
@@ -1161,7 +1162,7 @@
     },
     {
       "id": "06.59-16",
-      "title": "Access traces — test findings 1",
+      "title": "Access traces \u2014 test findings 1",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -1245,7 +1246,7 @@
     },
     {
       "id": "06.59-17",
-      "title": "Access traces — test findings 2",
+      "title": "Access traces \u2014 test findings 2",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -1323,7 +1324,7 @@
     },
     {
       "id": "06.59-18",
-      "title": "Ancestor authorization — test findings 1",
+      "title": "Ancestor authorization \u2014 test findings 1",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -1407,7 +1408,7 @@
     },
     {
       "id": "06.59-19",
-      "title": "Ancestor authorization — test findings 2",
+      "title": "Ancestor authorization \u2014 test findings 2",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -1489,7 +1490,7 @@
     },
     {
       "id": "06.59-20",
-      "title": "Manage and Resource reports — test findings 1",
+      "title": "Manage and Resource reports \u2014 test findings 1",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -1601,7 +1602,7 @@
     },
     {
       "id": "06.59-21",
-      "title": "Manage and Resource reports — test findings 2",
+      "title": "Manage and Resource reports \u2014 test findings 2",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -1686,7 +1687,7 @@
     },
     {
       "id": "06.59-22",
-      "title": "Buttons and theme contracts — test findings 1",
+      "title": "Buttons and theme contracts \u2014 test findings 1",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -1800,7 +1801,7 @@
     },
     {
       "id": "06.59-23",
-      "title": "Buttons and theme contracts — test findings 2",
+      "title": "Buttons and theme contracts \u2014 test findings 2",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -1882,7 +1883,7 @@
     },
     {
       "id": "06.59-24",
-      "title": "Conditional forms and formsets — test findings 1",
+      "title": "Conditional forms and formsets \u2014 test findings 1",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -1994,7 +1995,7 @@
     },
     {
       "id": "06.59-25",
-      "title": "Guardian and link authorization — test findings 1",
+      "title": "Guardian and link authorization \u2014 test findings 1",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -2106,7 +2107,7 @@
     },
     {
       "id": "06.59-26",
-      "title": "Guardian and link authorization — test findings 2",
+      "title": "Guardian and link authorization \u2014 test findings 2",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -2191,7 +2192,7 @@
     },
     {
       "id": "06.59-27",
-      "title": "Navigation and breadcrumbs — test findings 1",
+      "title": "Navigation and breadcrumbs \u2014 test findings 1",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -2275,7 +2276,7 @@
     },
     {
       "id": "06.59-28",
-      "title": "Navigation and breadcrumbs — test findings 2",
+      "title": "Navigation and breadcrumbs \u2014 test findings 2",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -2357,7 +2358,7 @@
     },
     {
       "id": "06.59-29",
-      "title": "Deletion and workflow — test findings 1",
+      "title": "Deletion and workflow \u2014 test findings 1",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -2465,7 +2466,7 @@
     },
     {
       "id": "06.59-30",
-      "title": "Remaining regression contracts — test findings 1",
+      "title": "Remaining regression contracts \u2014 test findings 1",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -2577,7 +2578,7 @@
     },
     {
       "id": "06.59-31",
-      "title": "Remaining regression contracts — test findings 2",
+      "title": "Remaining regression contracts \u2014 test findings 2",
       "wave": 3,
       "depends_on": [
         "06.59-01",
@@ -2690,7 +2691,7 @@
     },
     {
       "id": "06.59-32",
-      "title": "Remaining regression contracts — test findings 3",
+      "title": "Remaining regression contracts \u2014 test findings 3",
       "wave": 3,
       "depends_on": [
         "06.59-01",

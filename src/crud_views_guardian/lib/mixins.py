@@ -51,7 +51,7 @@ def _guardian_actor_response(view):
             view,
             "not_found" if behavior == "404" else "denied",
             "_guardian_actor_response",
-            _(_ANONYMOUS_POLICY_MESSAGE) % {"behavior": behavior},
+            _("anonymous policy: %(behavior)s") % {"behavior": behavior},
         )
         if behavior == "404":
             raise Http404
@@ -59,7 +59,7 @@ def _guardian_actor_response(view):
             raise PermissionDenied
         return view.handle_no_permission()  # redirect to login
     if _guardian_inactive_actor(user):
-        _record_guardian_actor(view, "denied", "_guardian_actor_response", _(_INACTIVE_ACTOR_MESSAGE))
+        _record_guardian_actor(view, "denied", "_guardian_actor_response", _("inactive actor"))
         raise PermissionDenied
     _record_guardian_actor(view, "passed", "_guardian_actor_response")
     return None
@@ -136,7 +136,7 @@ class GuardianObjectPermissionMixin:
                 self,
                 "not_found" if self.cv_guardian_anonymous_behavior == "404" else "denied",
                 _OBJECT_PERMISSION_SOURCE,
-                _(_ANONYMOUS_POLICY_MESSAGE) % {"behavior": self.cv_guardian_anonymous_behavior},
+                _("anonymous policy: %(behavior)s") % {"behavior": self.cv_guardian_anonymous_behavior},
             )
             if self.cv_guardian_anonymous_behavior == "404":
                 raise Http404
@@ -144,7 +144,7 @@ class GuardianObjectPermissionMixin:
                 raise PermissionDenied
             return False  # triggers Django's handle_no_permission() → redirect to login
         if _guardian_inactive_actor(self.request.user):
-            _record_guardian_actor(self, "denied", _OBJECT_PERMISSION_SOURCE, _(_INACTIVE_ACTOR_MESSAGE))
+            _record_guardian_actor(self, "denied", _OBJECT_PERMISSION_SOURCE, _("inactive actor"))
             raise PermissionDenied
         _record_guardian_actor(self, "passed", _OBJECT_PERMISSION_SOURCE)
         return True
@@ -280,7 +280,7 @@ class GuardianQuerysetMixin:
                 self,
                 "not_found" if self.cv_guardian_anonymous_behavior == "404" else "denied",
                 _QUERYSET_PERMISSION_SOURCE,
-                _(_ANONYMOUS_POLICY_MESSAGE) % {"behavior": self.cv_guardian_anonymous_behavior},
+                _("anonymous policy: %(behavior)s") % {"behavior": self.cv_guardian_anonymous_behavior},
             )
             if self.cv_guardian_anonymous_behavior == "404":
                 raise Http404
@@ -288,7 +288,7 @@ class GuardianQuerysetMixin:
                 raise PermissionDenied
             return False  # triggers Django's handle_no_permission() → redirect to login
         if _guardian_inactive_actor(self.request.user):
-            _record_guardian_actor(self, "denied", _QUERYSET_PERMISSION_SOURCE, _(_INACTIVE_ACTOR_MESSAGE))
+            _record_guardian_actor(self, "denied", _QUERYSET_PERMISSION_SOURCE, _("inactive actor"))
             raise PermissionDenied
         _record_guardian_actor(self, "passed", _QUERYSET_PERMISSION_SOURCE)
         return True
@@ -511,7 +511,7 @@ class GuardianParentPermissionMixin:
         if not request.user.is_authenticated:
             return self._guardian_deny_anonymous()
         if _guardian_inactive_actor(request.user):
-            _record_guardian_actor(self, "denied", _PARENT_DISPATCH_SOURCE, _(_INACTIVE_ACTOR_MESSAGE))
+            _record_guardian_actor(self, "denied", _PARENT_DISPATCH_SOURCE, _("inactive actor"))
             raise PermissionDenied  # before any None-policy, method or fragment handling (D-11)
         _record_guardian_actor(self, "passed", _PARENT_DISPATCH_SOURCE)
         return super().dispatch(request, *args, **kwargs)

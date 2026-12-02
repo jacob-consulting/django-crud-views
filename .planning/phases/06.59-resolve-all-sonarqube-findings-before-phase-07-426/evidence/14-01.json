@@ -624,6 +624,45 @@
     }
   ],
   "owner_task": "06.59-14-01",
+  "prior_browser_verification": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import os,subprocess; e=dict(os.environ,CV_MOCKUP_PLAYWRIGHT='/home/alex/.npm/_npx/e41f203b7505f1fb/node_modules/playwright',CV_MOCKUP_CHROMIUM='/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome'); subprocess.run(['node', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs', '--case', 'access-manage', '--output', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json'],env=e,check=True); subprocess.run(['.nox/tests-3-12-django-6-0/bin/python', '-m', 'pytest', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py', '-q'],env=e,check=True)"
+      ],
+      "count": 84,
+      "count_breakdown": {
+        "browser_cases": 2,
+        "original_browser_cases": 0,
+        "validator_tests": 82
+      },
+      "cwd": ".",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T21:10:42.242521+00:00",
+      "implementation_revision": "56d39ab533adc6858df7a87bcc0270828cde49f2",
+      "input_hashes": {
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json": "bfd82c5db252329b42e214ee5ab65f7d49d287c50736586870ec0ee072ed5194",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs": "522c73414345eb095fe6dce75150aa3afb6532529031946fbcce2d0f1d24a11d",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "53c5bf443ae466ab8b39ee01c4b3194790bee7ad71e2546432168acec65d2aa7",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "c5e468ac5e76d833d0f9e9103dc61fea582c62b562610b8ec305c0ba0ce0ccdf",
+        "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
+        "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
+      },
+      "log": {
+        "output": "$ node .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs --case access-manage --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json\n{\"status\":\"passed\",\"count\":2,\"failures\":[],\"output\":\".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json\"}\n$ .nox/tests-3-12-django-6-0/bin/python -m pytest .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py -q\n........................................................................ [ 87%]\n..........                                                               [100%]\n82 passed in 3.41s\n",
+        "sha256": "e4c32f995c1ba514c6bb4c80bf1e2af1797c126f7a7bc0ccda9c7d26d255e669"
+      },
+      "versions": {
+        "chromium": "159.0.8154.6",
+        "executablePath": "/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+        "node": "v24.21.0",
+        "playwright": "1.64.1",
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    }
+  ],
   "prior_evidence": {
     "captured_at": "2026-12-02T21:04:04.386627+00:00",
     "findings": [
@@ -1368,40 +1407,45 @@
     },
     "semantic_assessment": "Actual Chromium loaded the original access HTML; the first semantic assertion failed because label.control was null. The same runner now passes four label-focus checks on the repaired actual HTML. Global TDD mode is false; no manufactured RED for equivalent markup/JS cleanup."
   },
+  "representation_normalization": {
+    "original_receipt_commit": "9d08ca60f1b194943d282c6bbc4e496221496899",
+    "original_record_sha256": "dadd0275582fd5313b43b4239da5829b1a38ac64780846d1761e1c374ff77fe3",
+    "reason": "Replace raw inline PNG data with existing-byte content-addressed /tmp paths and unchanged hashes; preserve all browser observations, source hashes and original committed receipts. No HTML or behavior changed; no browser rerun required."
+  },
   "revision_note": "HEAD at verification; exact working-tree source and input hashes bind bytes subsequently committed. Remote status remains pending.",
   "verification": [
     {
       "argv": [
         "python3",
         "-c",
-        "import os,subprocess; e=dict(os.environ,CV_MOCKUP_PLAYWRIGHT='/home/alex/.npm/_npx/e41f203b7505f1fb/node_modules/playwright',CV_MOCKUP_CHROMIUM='/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome'); subprocess.run(['node', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs', '--case', 'access-manage', '--output', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json'],env=e,check=True); subprocess.run(['.nox/tests-3-12-django-6-0/bin/python', '-m', 'pytest', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py', '-q'],env=e,check=True)"
+        "import base64,hashlib,json,pathlib,subprocess\np=pathlib.Path('.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426'); rev='9d08ca60f1b194943d282c6bbc4e496221496899'\nsha=lambda b:hashlib.sha256(b).hexdigest()\ndef old(name): return subprocess.check_output(['git','show',rev+':'+str(p/name)])\ncount=0\ndef normalize(value):\n global count\n if isinstance(value,dict):\n  if 'png_base64' in value:\n   b=base64.b64decode(value.pop('png_base64'),validate=True); assert sha(b)==value['sha256']\n   target=pathlib.Path('/tmp/cv0659-plan14-screenshots')/(sha(b)+'.png'); assert target.read_bytes()==b\n   value['path']=str(target); count+=1\n  for item in value.values(): normalize(item)\n elif isinstance(value,list):\n  for item in value: normalize(item)\nfor name in ('mockups-access-manage.json','mockups-bulk.json'):\n expected=json.loads(old('evidence/'+name)); normalize(expected)\n assert expected==json.loads((p/'evidence'/name).read_text()),name\nrecord=json.loads(old('evidence/14-02.json')); normalize(record['original_browser_evidence'])\nassert record['original_browser_evidence']['cases'][0]['facts']==json.loads((p/'evidence/mockups-bulk.json').read_text())['cases'][0]['facts']\nfor name in ('14-01.json','14-02.json'):\n record=json.loads(old('evidence/'+name))\n for finding in record['findings']:\n  assert sha(pathlib.Path(finding['source']['path']).read_bytes())==finding['source']['sha256']\n for receipt in record['verification']:\n  for name,expected in receipt['input_hashes'].items():\n   if name.endswith(('mockup_smoke.cjs','mockups-access-manage.json','mockups-bulk.json')): continue\n   assert sha(pathlib.Path(name).read_bytes())==expected,name\nbefore=old('mockup_smoke.cjs').decode()\nold_line=\"            report.screenshots.push({id, sha256: sha(screenshot), png_base64: screenshot.toString('base64')});\"\nnew_lines=\"\"\"            const screenshotPath = path.join(require('node:os').tmpdir(), 'cv0659-plan14-screenshots', sha(screenshot) + '.png');\n            fs.mkdirSync(path.dirname(screenshotPath), {recursive: true});\n            fs.writeFileSync(screenshotPath, screenshot);\n            report.screenshots.push({id, sha256: sha(screenshot), path: screenshotPath});\"\"\"\nassert before.count(old_line)==1\nassert before.replace(old_line,new_lines)==(p/'mockup_smoke.cjs').read_text()\nassert count==4,count\nsubprocess.run(['node','--check',str(p/'mockup_smoke.cjs')],check=True)\nprint('PASS 4 original PNG references: exact bytes and SHA-256 retained under /tmp; 2 browser reports unchanged except serialization; original/current 13 DOM states identical; runner changes only PNG storage, all tested source/helper inputs unchanged.')\n\nsubprocess.run(['.nox/tests-3-12-django-6-0/bin/python', '-m', 'pytest', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py', '-q'],check=True)\n"
       ],
-      "count": 84,
+      "count": 86,
       "count_breakdown": {
-        "browser_cases": 2,
-        "original_browser_cases": 0,
+        "png_references_verified": 4,
         "validator_tests": 82
       },
       "cwd": ".",
       "exit_code": 0,
-      "finished_at": "2026-12-02T21:10:42.242521+00:00",
-      "implementation_revision": "56d39ab533adc6858df7a87bcc0270828cde49f2",
+      "finished_at": "2026-12-02T21:14:32.145826+00:00",
+      "implementation_revision": "df243de152177b8054fa985923d7168b75ef57c0",
       "input_hashes": {
-        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json": "bfd82c5db252329b42e214ee5ab65f7d49d287c50736586870ec0ee072ed5194",
-        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs": "522c73414345eb095fe6dce75150aa3afb6532529031946fbcce2d0f1d24a11d",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json": "436753f051a7048bc94f1852e79877a18edfa11386f9da48ba2578edac501f39",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs": "8ceb2256cd703be9ec85340c66b5e577c64d63c12b1712973e8bb030f6358842",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "53c5bf443ae466ab8b39ee01c4b3194790bee7ad71e2546432168acec65d2aa7",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "c5e468ac5e76d833d0f9e9103dc61fea582c62b562610b8ec305c0ba0ce0ccdf",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
       },
       "log": {
-        "output": "$ node .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs --case access-manage --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json\n{\"status\":\"passed\",\"count\":2,\"failures\":[],\"output\":\".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json\"}\n$ .nox/tests-3-12-django-6-0/bin/python -m pytest .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py -q\n........................................................................ [ 87%]\n..........                                                               [100%]\n82 passed in 3.41s\n",
-        "sha256": "e4c32f995c1ba514c6bb4c80bf1e2af1797c126f7a7bc0ccda9c7d26d255e669"
+        "output": "PASS 4 original PNG references: exact bytes and SHA-256 retained under /tmp; 2 browser reports unchanged except serialization; original/current 13 DOM states identical; runner changes only PNG storage, all tested source/helper inputs unchanged.\n........................................................................ [ 87%]\n..........                                                               [100%]\n82 passed in 3.62s\n",
+        "sha256": "352a8fa6ef2f52d8fa84ae1fa44a74467a92043bb263645438820b7ba9e19c7a"
       },
       "versions": {
         "chromium": "159.0.8154.6",
         "executablePath": "/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
         "node": "v24.21.0",
+        "normalization_python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
         "playwright": "1.64.1",
         "pytest": "9.2.0",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"

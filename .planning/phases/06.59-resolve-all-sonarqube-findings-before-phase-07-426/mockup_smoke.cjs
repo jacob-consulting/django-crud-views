@@ -273,7 +273,10 @@ async function main() {
             assert.deepEqual(errors, [], 'Browser script/SRI errors');
             const screenshot = await page.screenshot();
             assert(screenshot.length > 1000);
-            report.screenshots.push({id, sha256: sha(screenshot), png_base64: screenshot.toString('base64')});
+            const screenshotPath = path.join(require('node:os').tmpdir(), 'cv0659-plan14-screenshots', sha(screenshot) + '.png');
+            fs.mkdirSync(path.dirname(screenshotPath), {recursive: true});
+            fs.writeFileSync(screenshotPath, screenshot);
+            report.screenshots.push({id, sha256: sha(screenshot), path: screenshotPath});
             report.cases.push({id, passed: true, facts, errors});
             await page.close();
         }

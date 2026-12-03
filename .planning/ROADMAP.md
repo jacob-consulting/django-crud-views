@@ -2878,7 +2878,7 @@ Plans:
 5. Add Fixed/Changed changelog entries and a Removed entry for `shared/config.html`.
 **Out of scope:** New locales and example-app translations, unless a library change makes them stale.
 **Wave coordination:** Phase 06.63 also edits `noxfile.py` and `publish.yml` in separate hunks; append this session at the end and confine the workflow change to the lint job. All wave 1 phases append to `CHANGELOG.md`; preserve both sides when resolving shared-heading conflicts.
-**Plans:** 0/5 plans executed
+**Plans:** 0/6 plans executed
 
 Plans:
 **Wave 1**
@@ -2896,6 +2896,9 @@ Plans:
 
 **Wave 5** *(blocked on Wave 4 completion)*
 - [ ] 06.61-05-PLAN.md
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [ ] 06.61-06-PLAN.md
 
 ### Phase 06.62: Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) (INSERTED)
 

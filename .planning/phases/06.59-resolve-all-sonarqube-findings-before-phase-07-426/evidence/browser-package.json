@@ -23,19 +23,12 @@
       "count": 584,
       "cwd": ".",
       "env": {
-        "CV_FRAGMENT_PYTHON": null,
-        "CV_NAVIGATION_CHROMIUM": null,
-        "CV_NAVIGATION_PLAYWRIGHT": null,
-        "CV_NAVIGATION_PYTHON": null,
         "NODE_OPTIONS": null,
-        "PYTEST_ADDOPTS": null,
-        "PYTEST_PLUGINS": null,
-        "PYTHONPATH": null,
         "npm_config_script_shell": null
       },
       "exit_code": 0,
       "id": "javascript",
-      "implementation_revision": "eb3fb82d1aafa02c67985020a2c25cdbea3e6c1d",
+      "implementation_revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
       "input_hashes": {
         ".github/workflows/demo.yml": "175ae31d6830d499b42688ed3a11413b129c06b125cb11200ce4ae5b35ec5b47",
         ".planning/phases/06-form-button-leaf/06-js-verify.sh": "09d9235a7cd37b5bd27d796898334c313fe5747726f979b7355f2a3f48b74aae",
@@ -703,7 +696,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/access-trace.cjs": "7ab9385a8714dfcaba3d810de912617ca485d2e393a0555d6645393bc4109e18",
         "tests/browser/access-trace.test.cjs": "41a32ece0e0523c187a15b14c0707a354151352c9bef178375287b7e1be41b87",
         "tests/browser/access_trace_server.py": "82253def3bf53368f839d1de8c175f4b7c3969319227dbb0adf532df74687a00",
@@ -1112,8 +1105,8 @@
         "vitest.integration.config.js": "b2c1ffab7fcf4420f51bb7750eeab0f858afe588ceb11c98aec6edfc42d33516"
       },
       "log": {
-        "output": "{\"actual_argv\": [\"npm\", \"test\"], \"cwd\": \".\", \"env\": {\"CV_FRAGMENT_PYTHON\": null, \"CV_NAVIGATION_CHROMIUM\": null, \"CV_NAVIGATION_PLAYWRIGHT\": null, \"CV_NAVIGATION_PYTHON\": null, \"NODE_OPTIONS\": null, \"PYTEST_ADDOPTS\": null, \"PYTEST_PLUGINS\": null, \"PYTHONPATH\": null, \"npm_config_script_shell\": null}, \"implementation_revision\": \"eb3fb82d1aafa02c67985020a2c25cdbea3e6c1d\", \"started\": 1796271850.5288038, \"versions\": {\"node\": \"v24.21.0\", \"npm\": \"11.19.0\"}}\n\n> django-crud-views-js-tests@1.0.0 test\n> vitest run\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.js:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.0 /home/alex/projects/alex/django-crud-views\n\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\n\n Test Files  14 passed (14)\n      Tests  584 passed (584)\n   Start at  04:24:11\n   Duration  10.00s (tests 64%, environment 31%, setup 4%, import 1%, transform 1%)\n\nEnvironment  jsdom was created 14 times \u00b7 8.38s total, 31% of tracked time\n             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)\n             learn more: https://vitest.dev/guide/improving-performance#test-environments\n\n\n{\"observation\": {\"argv\": [\"npm\", \"test\"], \"count\": 584, \"cwd\": \".\", \"env\": {\"CV_FRAGMENT_PYTHON\": null, \"CV_NAVIGATION_CHROMIUM\": null, \"CV_NAVIGATION_PLAYWRIGHT\": null, \"CV_NAVIGATION_PYTHON\": null, \"NODE_OPTIONS\": null, \"PYTEST_ADDOPTS\": null, \"PYTEST_PLUGINS\": null, \"PYTHONPATH\": null, \"npm_config_script_shell\": null}, \"import_origin\": null, \"install_paths\": null, \"reinstalled\": null, \"versions\": {\"node\": \"v24.21.0\", \"npm\": \"11.19.0\"}}}\n",
-        "sha256": "2a6381f9d166487d7dd27d6b79a3c69f3c555f20c253792e2a1e067893f3c1b3"
+        "output": "\n> django-crud-views-js-tests@1.0.0 test\n> vitest run\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.js:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.1.0 /home/alex/projects/alex/django-crud-views\n\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\nNot implemented: navigation to another Document\n\n Test Files  14 passed (14)\n      Tests  584 passed (584)\n   Start at  06:59:20\n   Duration  10.81s (tests 59%, environment 35%, setup 3%, transform 1%, import 1%)\n\nEnvironment  jsdom was created 14 times \u00b7 10.68s total, 35% of tracked time\n             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)\n             learn more: https://vitest.dev/guide/improving-performance#test-environments\n\n\n{\"observation\": {\"argv\": [\"npm\", \"test\"], \"count\": 584, \"cwd\": \".\", \"env\": {\"NODE_OPTIONS\": null, \"npm_config_script_shell\": null}, \"import_origin\": null, \"install_paths\": null, \"reinstalled\": null, \"versions\": {\"node\": \"v24.21.0\", \"npm\": \"11.19.0\"}}}\n",
+        "sha256": "91494291b0aa04ae79839477dfc0c2104a526bd198e32a69916a2387a1ca29df"
       },
       "required_inputs": [
         ".github/workflows/demo.yml",
@@ -2193,7 +2186,9 @@
       "versions": {
         "node": "v24.21.0",
         "npm": "11.19.0"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence.",
+      "run_note": "Actual fresh npm test run after the approved mockup edit; parent commit plus explicit tested-tree hashes."
     },
     {
       "argv": [
@@ -2890,7 +2885,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/access-trace.cjs": "7ab9385a8714dfcaba3d810de912617ca485d2e393a0555d6645393bc4109e18",
         "tests/browser/access-trace.test.cjs": "41a32ece0e0523c187a15b14c0707a354151352c9bef178375287b7e1be41b87",
         "tests/browser/access_trace_server.py": "82253def3bf53368f839d1de8c175f4b7c3969319227dbb0adf532df74687a00",
@@ -4385,7 +4380,8 @@
         "npm": "11.19.0",
         "pydantic": "2.14.4",
         "python": "3.12.3"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -5082,7 +5078,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/access-trace.cjs": "7ab9385a8714dfcaba3d810de912617ca485d2e393a0555d6645393bc4109e18",
         "tests/browser/access-trace.test.cjs": "41a32ece0e0523c187a15b14c0707a354151352c9bef178375287b7e1be41b87",
         "tests/browser/access_trace_server.py": "82253def3bf53368f839d1de8c175f4b7c3969319227dbb0adf532df74687a00",
@@ -6579,7 +6575,8 @@
         "playwright": "1.64.1",
         "pydantic": "2.14.4",
         "python": "3.12.3"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -68966,7 +68963,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/access-trace.cjs": "7ab9385a8714dfcaba3d810de912617ca485d2e393a0555d6645393bc4109e18",
         "tests/browser/access-trace.test.cjs": "41a32ece0e0523c187a15b14c0707a354151352c9bef178375287b7e1be41b87",
         "tests/browser/access_trace_server.py": "82253def3bf53368f839d1de8c175f4b7c3969319227dbb0adf532df74687a00",
@@ -70463,7 +70460,8 @@
         "playwright": "1.64.1",
         "pydantic": "2.14.4",
         "python": "3.12.3"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -71173,7 +71171,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/access-trace.cjs": "7ab9385a8714dfcaba3d810de912617ca485d2e393a0555d6645393bc4109e18",
         "tests/browser/access-trace.test.cjs": "41a32ece0e0523c187a15b14c0707a354151352c9bef178375287b7e1be41b87",
         "tests/browser/access_trace_server.py": "82253def3bf53368f839d1de8c175f4b7c3969319227dbb0adf532df74687a00",
@@ -72666,7 +72664,8 @@
         "nox": "2026.10.20",
         "npm": "11.19.0",
         "python": "3.13.15"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -73376,7 +73375,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/access-trace.cjs": "7ab9385a8714dfcaba3d810de912617ca485d2e393a0555d6645393bc4109e18",
         "tests/browser/access-trace.test.cjs": "41a32ece0e0523c187a15b14c0707a354151352c9bef178375287b7e1be41b87",
         "tests/browser/access_trace_server.py": "82253def3bf53368f839d1de8c175f4b7c3969319227dbb0adf532df74687a00",
@@ -74869,7 +74868,26 @@
         "nox": "2026.10.20",
         "npm": "11.19.0",
         "python": "3.13.15"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     }
-  ]
+  ],
+  "prior_evidence": {
+    "before_pr433_mockup_followup": {
+      "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/browser-package.json",
+      "sha256": "6b081160c4584ec7c49f0167b321c47e6253a03856a8e428d5e92a4fac2db103"
+    },
+    "previous": null
+  },
+  "input_reconciliation": {
+    "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+    "previous_sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+    "current_sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+    "proof": {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+      "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+    },
+    "semantics": "input_hashes now describe current composed covered inputs, not the original observed run manifest. Original complete observations remain at prior_evidence Git hashrefs. Only this nondependency mockup input is substituted, backed by fresh browser13 and exact8 render parity; argv/count/log/revision/environments are unchanged unless an actual new run is explicitly supplied."
+  }
 }

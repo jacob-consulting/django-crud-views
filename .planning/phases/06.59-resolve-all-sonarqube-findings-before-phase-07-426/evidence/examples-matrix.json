@@ -2994,7 +2994,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/test_theme_adoption_sources.py": "41b550cefc4756a61d69fe3088985e198349f974539dfa6425b297ce5934226a",
         "tests/test1/od/templates/test_custom_value.html": "79569439bff3f8faaf3b78716bdc2f6103eff41c9243ec1f3644ee777894d7ba",
         "tests/test1/od/test_badge_semantics.py": "86f1284fe5dc70d2c948bf345d815f9c6215ba7367089a993bf9a767df26318c",
@@ -5772,7 +5772,8 @@
         "pytest-xdist": "3.8.0",
         "python": "3.12.3",
         "typing-extensions": "4.16.0"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -6521,7 +6522,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/test_theme_adoption_sources.py": "41b550cefc4756a61d69fe3088985e198349f974539dfa6425b297ce5934226a",
         "tests/test1/od/templates/test_custom_value.html": "79569439bff3f8faaf3b78716bdc2f6103eff41c9243ec1f3644ee777894d7ba",
         "tests/test1/od/test_badge_semantics.py": "86f1284fe5dc70d2c948bf345d815f9c6215ba7367089a993bf9a767df26318c",
@@ -9299,7 +9300,8 @@
         "pytest-xdist": "3.8.0",
         "python": "3.12.3",
         "typing-extensions": "4.16.0"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -10048,7 +10050,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/test_theme_adoption_sources.py": "41b550cefc4756a61d69fe3088985e198349f974539dfa6425b297ce5934226a",
         "tests/test1/od/templates/test_custom_value.html": "79569439bff3f8faaf3b78716bdc2f6103eff41c9243ec1f3644ee777894d7ba",
         "tests/test1/od/test_badge_semantics.py": "86f1284fe5dc70d2c948bf345d815f9c6215ba7367089a993bf9a767df26318c",
@@ -12826,7 +12828,8 @@
         "pytest-xdist": "3.8.0",
         "python": "3.12.3",
         "typing-extensions": "4.16.0"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -13575,7 +13578,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/test_theme_adoption_sources.py": "41b550cefc4756a61d69fe3088985e198349f974539dfa6425b297ce5934226a",
         "tests/test1/od/templates/test_custom_value.html": "79569439bff3f8faaf3b78716bdc2f6103eff41c9243ec1f3644ee777894d7ba",
         "tests/test1/od/test_badge_semantics.py": "86f1284fe5dc70d2c948bf345d815f9c6215ba7367089a993bf9a767df26318c",
@@ -16353,7 +16356,8 @@
         "pytest-xdist": "3.8.0",
         "python": "3.13.15",
         "typing-extensions": "4.16.0"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -17102,7 +17106,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/test_theme_adoption_sources.py": "41b550cefc4756a61d69fe3088985e198349f974539dfa6425b297ce5934226a",
         "tests/test1/od/templates/test_custom_value.html": "79569439bff3f8faaf3b78716bdc2f6103eff41c9243ec1f3644ee777894d7ba",
         "tests/test1/od/test_badge_semantics.py": "86f1284fe5dc70d2c948bf345d815f9c6215ba7367089a993bf9a767df26318c",
@@ -19880,7 +19884,8 @@
         "pytest-xdist": "3.8.0",
         "python": "3.13.15",
         "typing-extensions": "4.16.0"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -20629,7 +20634,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/test_theme_adoption_sources.py": "41b550cefc4756a61d69fe3088985e198349f974539dfa6425b297ce5934226a",
         "tests/test1/od/templates/test_custom_value.html": "79569439bff3f8faaf3b78716bdc2f6103eff41c9243ec1f3644ee777894d7ba",
         "tests/test1/od/test_badge_semantics.py": "86f1284fe5dc70d2c948bf345d815f9c6215ba7367089a993bf9a767df26318c",
@@ -23407,7 +23412,8 @@
         "pytest-xdist": "3.8.0",
         "python": "3.13.15",
         "typing-extensions": "4.16.0"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -24156,7 +24162,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/test_theme_adoption_sources.py": "41b550cefc4756a61d69fe3088985e198349f974539dfa6425b297ce5934226a",
         "tests/test1/od/templates/test_custom_value.html": "79569439bff3f8faaf3b78716bdc2f6103eff41c9243ec1f3644ee777894d7ba",
         "tests/test1/od/test_badge_semantics.py": "86f1284fe5dc70d2c948bf345d815f9c6215ba7367089a993bf9a767df26318c",
@@ -26934,7 +26940,8 @@
         "pytest-xdist": "3.8.0",
         "python": "3.14.7",
         "typing-extensions": "4.16.0"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -27683,7 +27690,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/test_theme_adoption_sources.py": "41b550cefc4756a61d69fe3088985e198349f974539dfa6425b297ce5934226a",
         "tests/test1/od/templates/test_custom_value.html": "79569439bff3f8faaf3b78716bdc2f6103eff41c9243ec1f3644ee777894d7ba",
         "tests/test1/od/test_badge_semantics.py": "86f1284fe5dc70d2c948bf345d815f9c6215ba7367089a993bf9a767df26318c",
@@ -30461,7 +30468,8 @@
         "pytest-xdist": "3.8.0",
         "python": "3.14.7",
         "typing-extensions": "4.16.0"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -31210,7 +31218,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/test_theme_adoption_sources.py": "41b550cefc4756a61d69fe3088985e198349f974539dfa6425b297ce5934226a",
         "tests/test1/od/templates/test_custom_value.html": "79569439bff3f8faaf3b78716bdc2f6103eff41c9243ec1f3644ee777894d7ba",
         "tests/test1/od/test_badge_semantics.py": "86f1284fe5dc70d2c948bf345d815f9c6215ba7367089a993bf9a767df26318c",
@@ -33988,7 +33996,8 @@
         "pytest-xdist": "3.8.0",
         "python": "3.15.0rc2",
         "typing-extensions": "4.16.0"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -34737,7 +34746,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/test_theme_adoption_sources.py": "41b550cefc4756a61d69fe3088985e198349f974539dfa6425b297ce5934226a",
         "tests/test1/od/templates/test_custom_value.html": "79569439bff3f8faaf3b78716bdc2f6103eff41c9243ec1f3644ee777894d7ba",
         "tests/test1/od/test_badge_semantics.py": "86f1284fe5dc70d2c948bf345d815f9c6215ba7367089a993bf9a767df26318c",
@@ -37515,7 +37524,26 @@
         "pytest-xdist": "3.8.0",
         "python": "3.15.0rc2",
         "typing-extensions": "4.16.0"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     }
-  ]
+  ],
+  "prior_evidence": {
+    "before_pr433_mockup_followup": {
+      "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/examples-matrix.json",
+      "sha256": "76d6e1cf543f587153dfc62fe1dae90fb88549e056b865349009461082175d87"
+    },
+    "previous": null
+  },
+  "input_reconciliation": {
+    "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+    "previous_sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+    "current_sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+    "proof": {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+      "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+    },
+    "semantics": "input_hashes now describe current composed covered inputs, not the original observed run manifest. Original complete observations remain at prior_evidence Git hashrefs. Only this nondependency mockup input is substituted, backed by fresh browser13 and exact8 render parity; argv/count/log/revision/environments are unchanged unless an actual new run is explicitly supplied."
+  }
 }

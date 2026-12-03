@@ -278,13 +278,20 @@
   ],
   "owner_task": "06.59-04-02",
   "prior_evidence": {
-    "plan34_original": {
-      "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
-      "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
+    "before_pr433_mockup_followup": {
+      "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json",
-      "sha256": "4efc948f1418e67054c970080b7b689686bbb0635162e152fda925098f4f4e62"
+      "sha256": "388d59043328b0cb68f45b0076991fce41b99685955276e4e320245979ad7cbb"
     },
-    "previous": null
+    "previous": {
+      "plan34_original": {
+        "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
+        "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json",
+        "sha256": "4efc948f1418e67054c970080b7b689686bbb0635162e152fda925098f4f4e62"
+      },
+      "previous": null
+    }
   },
   "project": "jacob-consulting_django-crud-views",
   "revision_note": "implementation_revision is HEAD during verification; source/input hashes bind the tested working-tree bytes subsequently committed atomically. All remote dispositions remain pending.",
@@ -1050,7 +1057,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "tests/browser/access-trace.cjs": "7ab9385a8714dfcaba3d810de912617ca485d2e393a0555d6645393bc4109e18",
         "tests/browser/access-trace.test.cjs": "41a32ece0e0523c187a15b14c0707a354151352c9bef178375287b7e1be41b87",
@@ -3868,7 +3875,8 @@
         "pytest-cov": "7.1.0",
         "pytest-xdist": "3.8.0",
         "python": "3.12.3"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     }
   ],
   "verification_deviation": {
@@ -3876,5 +3884,15 @@
     "failure": "ImportError while loading conftest tests/test1/od/conftest.py: django.core.exceptions.ImproperlyConfigured: Requested setting USE_I18N, but settings are not configured.",
     "original_command": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_formsets_controls.py tests/test1/test_card_order.py tests/test1/od/test_object_detail_view.py -n 4 -q",
     "treatment": "Rule 3: collect from tests/test1 and select the same three module names with -k, allowing pytest_configure to initialize Django before nested conftest imports. All 187 selected cases execute, including the new controls. No test infrastructure or ownership was changed; the successful receipt records the actual command."
+  },
+  "input_reconciliation": {
+    "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+    "previous_sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+    "current_sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+    "proof": {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+      "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+    },
+    "semantics": "input_hashes now describe current composed covered inputs, not the original observed run manifest. Original complete observations remain at prior_evidence Git hashrefs. Only this nondependency mockup input is substituted, backed by fresh browser13 and exact8 render parity; argv/count/log/revision/environments are unchanged unless an actual new run is explicitly supplied."
   }
 }

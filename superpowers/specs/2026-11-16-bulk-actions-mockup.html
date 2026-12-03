@@ -81,7 +81,8 @@ main{max-width:1120px;margin:30px auto 70px;padding:0 24px}.crumb{font-size:13px
     return `<tr class="${selected.has(r.id)?'chosen':''}">${checkbox}<td class="name">${recordLabel(r)}</td><td><span class="pill ${r.status.toLowerCase()}">${r.status}</span></td><td>${r.books}</td><td class="row-action">View · Edit</td></tr>`;
   }
   function tableMarkup(rows, active, allPage) {
-    const checkbox=active?`<th><input id="select-page" type="checkbox" aria-label="Select all records on this page" ${allPage?'checked':''}></th>`:'';
+    const checked=allPage?'checked':'';
+    const checkbox=active?`<th><input id="select-page" type="checkbox" aria-label="Select all records on this page" ${checked}></th>`:'';
     const body=rows.map(r=>tableRow(r,active)).join('');
     return `<div class="table-scroll"><table><thead><tr>${checkbox}<th>Author</th><th>Status</th><th>Books</th><th class="row-action">Row actions</th></tr></thead><tbody>${body}</tbody></table></div>`;
   }
@@ -90,7 +91,8 @@ main{max-width:1120px;margin:30px auto 70px;padding:0 24px}.crumb{font-size:13px
     return `<article class="record-card ${selected.has(r.id)?'chosen':''}"><div class="top">${checkbox}<div><h3>${escape(r.name)}</h3><span class="sub">Author #${String(r.id).padStart(3,'0')}</span></div></div><div class="meta"><span class="pill ${r.status.toLowerCase()}">${r.status}</span> · ${r.books} books<p style="margin:12px 0 0">View · Edit</p></div></article>`;
   }
   function cardsMarkup(rows, active, allPage) {
-    const checkbox=active?`<div class="card-select"><label><input id="select-page" type="checkbox" ${allPage?'checked':''}> Select this page</label></div>`:'';
+    const checked=allPage?'checked':'';
+    const checkbox=active?`<div class="card-select"><label><input id="select-page" type="checkbox" ${checked}> Select this page</label></div>`:'';
     const cards=rows.map(r=>recordCard(r,active)).join('');
     return `${checkbox}<div class="cards">${cards}</div>`;
   }

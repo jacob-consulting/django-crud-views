@@ -1136,14 +1136,16 @@
             "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
             ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
             ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-bulk.json",
-            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-02.json"
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-02.json",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json"
           ],
           "commands": [
             {
               "cmd": "CV_MOCKUP_PLAYWRIGHT=/home/alex/.npm/_npx/e41f203b7505f1fb/node_modules/playwright CV_MOCKUP_CHROMIUM=/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome node .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs --case bulk --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-bulk.json",
               "fail": "runner exits nonzero, no bulk cases execute, conditional/selection/review flow changes unexpectedly or measured browser evidence is missing."
             }
-          ]
+          ],
+          "pr433_followup": "User-approved extraction of checked attributes for two new nested-ternary reports; exact8render parity and fresh13checkpoint browser proof. Preserve historical runs; explicitly compose current mockup proof with unchanged suite inputs. No Python matrix rerun or helper-policy changes."
         }
       ]
     },

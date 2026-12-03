@@ -3805,7 +3805,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/js/formset.test.js": "fd7fff94c2551a59ff258983949fb6a8ef3b00b698c480a72b5828fd2ffaeec1",
         "tests/js/modal.test.js": "719285681ecd70fc215dbf133ded68e0f79e1823e394babb89e7a348ae08e760",
         "tests/test1/od/test_choice_display.py": "78833f1664d2314a051ca250a26af37f2834fb785b83990a01b2efdb35b0989b",
@@ -4219,7 +4219,8 @@
         "node": "v24.21.0",
         "npm": "11.19.0",
         "ruff": "ruff 0.17.3"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -4891,7 +4892,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/js/formset.test.js": "fd7fff94c2551a59ff258983949fb6a8ef3b00b698c480a72b5828fd2ffaeec1",
         "tests/js/modal.test.js": "719285681ecd70fc215dbf133ded68e0f79e1823e394babb89e7a348ae08e760",
         "tests/test1/od/test_choice_display.py": "78833f1664d2314a051ca250a26af37f2834fb785b83990a01b2efdb35b0989b",
@@ -5305,7 +5306,8 @@
         "node": "v24.21.0",
         "npm": "11.19.0",
         "ruff": "ruff 0.17.3"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -5977,7 +5979,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/js/formset.test.js": "fd7fff94c2551a59ff258983949fb6a8ef3b00b698c480a72b5828fd2ffaeec1",
         "tests/js/modal.test.js": "719285681ecd70fc215dbf133ded68e0f79e1823e394babb89e7a348ae08e760",
         "tests/test1/od/test_choice_display.py": "78833f1664d2314a051ca250a26af37f2834fb785b83990a01b2efdb35b0989b",
@@ -6391,7 +6393,8 @@
         "node": "v24.21.0",
         "npm": "11.19.0",
         "ruff": "ruff 0.17.3"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "acceptance": {
@@ -6580,7 +6583,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/js/formset.test.js": "fd7fff94c2551a59ff258983949fb6a8ef3b00b698c480a72b5828fd2ffaeec1",
         "tests/js/modal.test.js": "719285681ecd70fc215dbf133ded68e0f79e1823e394babb89e7a348ae08e760",
         "tests/test1/od/test_choice_display.py": "78833f1664d2314a051ca250a26af37f2834fb785b83990a01b2efdb35b0989b",
@@ -7013,7 +7016,26 @@
       ],
       "versions": {
         "python": "3.12.3"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     }
-  ]
+  ],
+  "prior_evidence": {
+    "before_pr433_mockup_followup": {
+      "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/local-checks.json",
+      "sha256": "685ea7b7d4fed83d66dd5519097663731dca251436ec175217ac57fa3bc52423"
+    },
+    "previous": null
+  },
+  "input_reconciliation": {
+    "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+    "previous_sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+    "current_sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+    "proof": {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+      "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+    },
+    "semantics": "input_hashes now describe current composed covered inputs, not the original observed run manifest. Original complete observations remain at prior_evidence Git hashrefs. Only this nondependency mockup input is substituted, backed by fresh browser13 and exact8 render parity; argv/count/log/revision/environments are unchanged unless an actual new run is explicitly supplied."
+  }
 }

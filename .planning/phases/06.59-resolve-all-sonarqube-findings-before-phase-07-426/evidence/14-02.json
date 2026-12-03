@@ -47,7 +47,11 @@
           "startLine": 45,
           "startOffset": 11
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -86,7 +90,11 @@
           "startLine": 53,
           "startOffset": 364
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -125,7 +133,11 @@
           "startLine": 54,
           "startOffset": 33
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -164,7 +176,11 @@
           "startLine": 54,
           "startOffset": 92
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -203,7 +219,11 @@
           "startLine": 54,
           "startOffset": 214
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -242,7 +262,11 @@
           "startLine": 54,
           "startOffset": 300
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -281,7 +305,11 @@
           "startLine": 54,
           "startOffset": 392
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -320,7 +348,11 @@
           "startLine": 55,
           "startOffset": 10
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -359,7 +391,11 @@
           "startLine": 55,
           "startOffset": 15
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -398,7 +434,11 @@
           "startLine": 56,
           "startOffset": 85
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -437,7 +477,11 @@
           "startLine": 57,
           "startOffset": 54
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -476,7 +520,11 @@
           "startLine": 57,
           "startOffset": 61
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -515,7 +563,11 @@
           "startLine": 57,
           "startOffset": 153
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -554,7 +606,11 @@
           "startLine": 57,
           "startOffset": 302
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -593,7 +649,11 @@
           "startLine": 57,
           "startOffset": 358
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -632,7 +692,11 @@
           "startLine": 58,
           "startOffset": 10
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -671,7 +735,11 @@
           "startLine": 58,
           "startOffset": 17
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -710,7 +778,11 @@
           "startLine": 58,
           "startOffset": 92
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -749,7 +821,11 @@
           "startLine": 58,
           "startOffset": 183
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -788,7 +864,11 @@
           "startLine": 76,
           "startOffset": 98
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -827,7 +907,11 @@
           "startLine": 76,
           "startOffset": 128
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -866,7 +950,11 @@
           "startLine": 80,
           "startOffset": 302
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -905,7 +993,11 @@
           "startLine": 82,
           "startOffset": 114
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -944,7 +1036,11 @@
           "startLine": 89,
           "startOffset": 141
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     },
     {
@@ -983,7 +1079,11 @@
           "startLine": 89,
           "startOffset": 191
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        }
       }
     }
   ],
@@ -1140,13 +1240,20 @@
     }
   ],
   "prior_evidence": {
-    "plan34_original": {
-      "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
-      "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
+    "before_pr433_mockup_followup": {
+      "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-02.json",
-      "sha256": "e362779bdd0908892a08ed82fa919a74226b8c52c1dc6b8ba697a958a78068d6"
+      "sha256": "653a43d3356a84f563234fbaadd5ca114311e2b0bac8f20de719424fa1eb9b04"
     },
-    "previous": null
+    "previous": {
+      "plan34_original": {
+        "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
+        "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-02.json",
+        "sha256": "e362779bdd0908892a08ed82fa919a74226b8c52c1dc6b8ba697a958a78068d6"
+      },
+      "previous": null
+    }
   },
   "project": "jacob-consulting_django-crud-views",
   "representation_normalization": {
@@ -1162,7 +1269,7 @@
         "/tmp/cv0659-34-mockup-check.py"
       ],
       "count": 3,
-      "coverage_note": "Three original screenshot files and source/report bytes verified unchanged; exact pinned CSS bytes fetched and hash-matched. Reuses original actual browser facts, without claiming a fresh browser run. Current helper proven separately.",
+      "coverage_note": "Historical observation (preserved verbatim at prior_evidence); its unchanged-byte statement applied to the old mockup. Current mockup coverage is composed from the fresh PR433 proof, not a claim that the old run observed the new bytes.",
       "cwd": ".",
       "exit_code": 0,
       "implementation_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
@@ -1172,7 +1279,7 @@
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs": "8ceb2256cd703be9ec85340c66b5e577c64d63c12b1712973e8bb030f6358842",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/browser/experimental-navigation.test.cjs": "82ad9702d15e604eddfbcd7d2f8dbb2f57c3ee11154340ff3fc72f3e93b46742"
       },
       "log": {
@@ -1185,7 +1292,8 @@
       },
       "versions": {
         "python": "Python 3.12.3"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -1220,6 +1328,68 @@
         "pytest": "9.2.0",
         "python": "3.12.3"
       }
+    },
+    {
+      "argv": [
+        "node",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+        "--case",
+        "bulk",
+        "--output",
+        "/tmp/cv0659-bulk-approved-browser.json"
+      ],
+      "cwd": ".",
+      "versions": {
+        "node": "v24.21.0",
+        "playwright": "1.64.1",
+        "chromium": "159.0.8154.6"
+      },
+      "implementation_revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
+      "input_hashes": {
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs": "8ceb2256cd703be9ec85340c66b5e577c64d63c12b1712973e8bb030f6358842",
+        "tests/js/formset.test.js": "fd7fff94c2551a59ff258983949fb6a8ef3b00b698c480a72b5828fd2ffaeec1"
+      },
+      "exit_code": 0,
+      "count": 1,
+      "log": {
+        "output": "{\"status\":\"passed\",\"count\":1,\"failures\":[],\"output\":\"/tmp/cv0659-bulk-approved-browser.json\"}\n",
+        "sha256": "869d29bd8e809ee633f643d9f9c80cf8c94d222445c42b2a8b45169898a6cdfc"
+      },
+      "tree_binding": "Executed on the approved working tree; current source hash is explicit. No claim that the parent commit already contains the edit."
+    },
+    {
+      "argv": [
+        "node",
+        "/tmp/cv0659-bulk-render-parity.cjs"
+      ],
+      "cwd": ".",
+      "versions": {
+        "node": "v24.21.0"
+      },
+      "implementation_revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
+      "input_hashes": {
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs": "8ceb2256cd703be9ec85340c66b5e577c64d63c12b1712973e8bb030f6358842",
+        "tests/js/formset.test.js": "fd7fff94c2551a59ff258983949fb6a8ef3b00b698c480a72b5828fd2ffaeec1"
+      },
+      "exit_code": 0,
+      "count": 8,
+      "log": {
+        "output": "PASS8 exact table/card render strings and row-render call sequences\n",
+        "sha256": "bd76a7363e7023da8aa563c4bdfa235b6913251d485ecc3f392d95d526633e50"
+      },
+      "tree_binding": "Executed on the approved working tree; current source hash is explicit. No claim that the parent commit already contains the edit."
     }
-  ]
+  ],
+  "input_reconciliation": {
+    "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+    "previous_sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+    "current_sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+    "proof": {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+      "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+    },
+    "semantics": "input_hashes now describe current composed covered inputs, not the original observed run manifest. Original complete observations remain at prior_evidence Git hashrefs. Only this nondependency mockup input is substituted, backed by fresh browser13 and exact8 render parity; argv/count/log/revision/environments are unchanged unless an actual new run is explicitly supplied."
+  }
 }

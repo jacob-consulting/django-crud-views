@@ -1015,1051 +1015,1058 @@
   ],
   "owner_task": "06.59-16-01",
   "prior_evidence": {
-    "plan34_original": {
-      "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
-      "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
+    "before_pr433_mockup_followup": {
+      "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-01.json",
-      "sha256": "f5b1ac387729cff3e856d44c39afc0069cbb58fcc79af174c8157e2b2f3235db"
+      "sha256": "c4fb2f4f04387b6a5fb228d2cbdf83abc51de26651eebf2bdfcec93f86d600e1"
     },
     "previous": {
-      "assertion_preservation": "Complete-module AST equality after ordered top-level conjunction splitting; batch 2 additionally permits only the explicitly reviewed recording-preserving as_view construction extraction.",
-      "captured_at": "2026-12-02T21:41:59.202423+00:00",
-      "findings": [
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_ci.py::assert_suite_contract: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GSASajQlY95JOhD",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_ci.py#assert_suite_contract"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GSASajQlY95JOhD",
-          "owner_task": "06.59-16-01",
-          "rationale": "assert_suite_contract: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: probe[:2] == (\"python\", \"-c\") ; then len(probe) == 3. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_ci.py",
-            "range": {
-              "endLine": 53,
-              "endOffset": 60,
-              "startLine": 53,
-              "startOffset": 4
-            },
-            "sha256": "0fe4839ea082a3c6b62e430cd8227eba388df9f333f9d55bafa965032b0a79bd"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_ancestors.py::test_planned_and_reached_ancestor_gates: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GSWSajQlY95JOhE",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_ancestors.py#test_planned_and_reached_ancestor_gates"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GSWSajQlY95JOhE",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_planned_and_reached_ancestor_gates: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: later ; then all(s.result == \"not_reached\" for s in later). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_ancestors.py",
-            "range": {
-              "endLine": 77,
-              "endOffset": 70,
-              "startLine": 77,
-              "startOffset": 8
-            },
-            "sha256": "a215859a8ecd3d7ef46992112f797d9b29e09997220b0210f5b6a6340be18c64"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_custom_boundary_has_unknown_inner_origin: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOh-",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_custom_boundary_has_unknown_inner_origin"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOh-",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_custom_boundary_has_unknown_inner_origin: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: trace.outcome == \"denied\" ; then calls == [\"outer\", \"inner\"]. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 218,
-              "endOffset": 68,
-              "startLine": 218,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_schema_and_command_codes: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOh2",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_schema_and_command_codes"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOh2",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_schema_and_command_codes: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: not err.getvalue() ; then \"\\x1b\" not in out.getvalue(). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 50,
-              "endOffset": 62,
-              "startLine": 50,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_schema_and_command_codes: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOh3",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_schema_and_command_codes"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOh3",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_schema_and_command_codes: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: data[\"outcome\"] == \"allowed\" ; then codes[data[\"outcome\"]] == \"0\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 65,
-              "endOffset": 73,
-              "startLine": 65,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_schema_and_command_codes: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOh4",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_schema_and_command_codes"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOh4",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_schema_and_command_codes: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: json.loads(out.getvalue()) == sample ; then not err.getvalue(). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 77,
-              "endOffset": 78,
-              "startLine": 77,
-              "startOffset": 12
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_schema_and_command_codes: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOh5",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_schema_and_command_codes"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOh5",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_schema_and_command_codes: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: not out.getvalue() ; then err.getvalue() == \"No such CRUD view route: /missing/\\n\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 79,
-              "endOffset": 98,
-              "startLine": 79,
-              "startOffset": 12
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_every_documented_exit_code_matches_real_dispatch: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOh6",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_every_documented_exit_code_matches_real_dispatch"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOh6",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_every_documented_exit_code_matches_real_dispatch: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: data[\"outcome\"] == outcome ; then not stderr. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 111,
-              "endOffset": 52,
-              "startLine": 111,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_access_mapping_distinguishes_optional_web_validation: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOh7",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_access_mapping_distinguishes_optional_web_validation"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOh7",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_access_mapping_distinguishes_optional_web_validation: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: \"`user`\" in rows[\"error_field\"] ; then \"`path`\" in rows[\"error_field\"]. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 183,
-              "endOffset": 78,
-              "startLine": 183,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_access_mapping_distinguishes_optional_web_validation: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOh8",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_access_mapping_distinguishes_optional_web_validation"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOh8",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_access_mapping_distinguishes_optional_web_validation: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: \"direct builder\" in rows[\"error_field\"] ; then \"absent\" in rows[\"error_field\"]. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 184,
-              "endOffset": 86,
-              "startLine": 184,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_access_mapping_distinguishes_optional_web_validation: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOh9",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_access_mapping_distinguishes_optional_web_validation"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOh9",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_access_mapping_distinguishes_optional_web_validation: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: mapping[\"error\"] ; then mapping[\"actor\"] is None. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 189,
-              "endOffset": 60,
-              "startLine": 189,
-              "startOffset": 8
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_custom_boundary_has_unknown_inner_origin: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOh_",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_custom_boundary_has_unknown_inner_origin"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOh_",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_custom_boundary_has_unknown_inner_origin: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: decision.kind == \"custom_gate\" ; then decision.how == \"observed_boundary\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 219,
-              "endOffset": 81,
-              "startLine": 219,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_custom_boundary_has_unknown_inner_origin: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOiA",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_custom_boundary_has_unknown_inner_origin"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOiA",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_custom_boundary_has_unknown_inner_origin: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: \"inner\" in decision.message ; then \"unknown\" in decision.message. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 221,
-              "endOffset": 72,
-              "startLine": 221,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_operational_boundaries_and_reference_links: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOiB",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_operational_boundaries_and_reference_links"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOiB",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_operational_boundaries_and_reference_links: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: \"cv_access\" in links ; then \"diagnostic-limits\" in links. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 306,
-              "endOffset": 68,
-              "startLine": 306,
-              "startOffset": 8
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_operational_boundaries_and_reference_links: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOiC",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_operational_boundaries_and_reference_links"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOiC",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_operational_boundaries_and_reference_links: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: \"custom-method-boundaries\" in links ; then \"list-count-boundary\" in links. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 310,
-              "endOffset": 89,
-              "startLine": 310,
-              "startOffset": 12
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_operational_boundaries_and_reference_links: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHf1GYTSajQlY95JOiD",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_operational_boundaries_and_reference_links"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHf1GYTSajQlY95JOiD",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_operational_boundaries_and_reference_links: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: \"cv_access\" in added ; then \"CRUD_VIEWS_MANAGE_ACCESS_TRACE\" in added. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 317,
-              "endOffset": 77,
-              "startLine": 317,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_invocation_streams_match_real_exits: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1pEW2ByV4a3VS-N",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_invocation_streams_match_real_exits"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1pEW2ByV4a3VS-N",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_invocation_streams_match_real_exits: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: json.loads(stdout) == export_schema() ; then not stderr. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 384,
-              "endOffset": 63,
-              "startLine": 384,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_invocation_streams_match_real_exits: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1pEW2ByV4a3VS-O",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_invocation_streams_match_real_exits"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1pEW2ByV4a3VS-O",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_invocation_streams_match_real_exits: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: not out.getvalue() ; then not err.getvalue(). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 392,
-              "endOffset": 56,
-              "startLine": 392,
-              "startOffset": 8
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_validation_failure_is_not_an_outcome: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1pEW2ByV4a3VS-P",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_validation_failure_is_not_an_outcome"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1pEW2ByV4a3VS-P",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_validation_failure_is_not_an_outcome: split this exact assertion into 3 separate assertions, in original left-to-right short-circuit failure order: \"validation failure\" in paragraph ; then \"no trace document\" in paragraph ; then \"`--as-json`\" in paragraph. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 419,
-              "endOffset": 112,
-              "startLine": 419,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_vocabularies_are_closed_sets: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1pEW2ByV4a3VS-Q",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_documented_vocabularies_are_closed_sets"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1pEW2ByV4a3VS-Q",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_documented_vocabularies_are_closed_sets: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: get_args(plan_result) == (\"unavailable\",) ; then none is type(None). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 458,
-              "endOffset": 75,
-              "startLine": 458,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_access_trace_contract_release_entry: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1pEW2ByV4a3VS-R",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_docs.py#test_access_trace_contract_release_entry"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1pEW2ByV4a3VS-R",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_access_trace_contract_release_entry: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: len(entries) == 1 ; then entries[0][0] == \"Added\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_docs.py",
-            "range": {
-              "endLine": 470,
-              "endOffset": 57,
-              "startLine": 470,
-              "startOffset": 4
-            },
-            "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_contract.py::_assert_one_line_diagnostic: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1w3W2ByV4a3VS-S",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_contract.py#_assert_one_line_diagnostic"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1w3W2ByV4a3VS-S",
-          "owner_task": "06.59-16-01",
-          "rationale": "_assert_one_line_diagnostic: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: stdout == \"\" ; then stderr == \"\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_contract.py",
-            "range": {
-              "endLine": 338,
-              "endOffset": 40,
-              "startLine": 338,
-              "startOffset": 4
-            },
-            "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_schema_mode_rejects_targets_and_actors: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1w3W2ByV4a3VS-T",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_contract.py#test_schema_mode_rejects_targets_and_actors"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1w3W2ByV4a3VS-T",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_schema_mode_rejects_targets_and_actors: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: stdout == \"\" ; then stderr == \"\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_contract.py",
-            "range": {
-              "endLine": 463,
-              "endOffset": 40,
-              "startLine": 463,
-              "startOffset": 4
-            },
-            "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_missing_path_is_a_usage_error: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1w3W2ByV4a3VS-U",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_contract.py#test_missing_path_is_a_usage_error"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1w3W2ByV4a3VS-U",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_missing_path_is_a_usage_error: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: stdout == \"\" ; then stderr == \"\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_contract.py",
-            "range": {
-              "endLine": 471,
-              "endOffset": 40,
-              "startLine": 471,
-              "startOffset": 4
-            },
-            "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_real_non_str_requirement_hook_fails_closed: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1w3W2ByV4a3VS-V",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_contract.py#test_real_non_str_requirement_hook_fails_closed"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1w3W2ByV4a3VS-V",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_real_non_str_requirement_hook_fails_closed: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: stdout == \"\" ; then stderr == \"\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_contract.py",
-            "range": {
-              "endLine": 607,
-              "endOffset": 48,
-              "startLine": 607,
-              "startOffset": 12
-            },
-            "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_real_nested_model_ancestry_validates: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1w3W2ByV4a3VS-W",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_contract.py#test_real_nested_model_ancestry_validates"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1w3W2ByV4a3VS-W",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_real_nested_model_ancestry_validates: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: gates ; then all(row[\"provider\"] == \"model\" for row in gates). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_contract.py",
-            "range": {
-              "endLine": 622,
-              "endOffset": 69,
-              "startLine": 622,
-              "startOffset": 4
-            },
-            "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_real_unavailable_plan_metadata_validates: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1w4W2ByV4a3VS-X",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_contract.py#test_real_unavailable_plan_metadata_validates"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1w4W2ByV4a3VS-X",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_real_unavailable_plan_metadata_validates: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: unavailable ; then all(set(row[\"exception\"]) == {\"class\", \"message\"} for row in unavailable). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_contract.py",
-            "range": {
-              "endLine": 637,
-              "endOffset": 100,
-              "startLine": 637,
-              "startOffset": 4
-            },
-            "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_real_guardian_list_counts_validate: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1w4W2ByV4a3VS-Y",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_contract.py#test_real_guardian_list_counts_validate"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1w4W2ByV4a3VS-Y",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_real_guardian_list_counts_validate: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: counts ; then all(type(count[\"total\"]) is int for count in counts). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_contract.py",
-            "range": {
-              "endLine": 649,
-              "endOffset": 74,
-              "startLine": 649,
-              "startOffset": 4
-            },
-            "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_real_guardian_nested_create_object_grants_validate: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1w4W2ByV4a3VS-Z",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_contract.py#test_real_guardian_nested_create_object_grants_validate"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1w4W2ByV4a3VS-Z",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_real_guardian_nested_create_object_grants_validate: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: gates ; then all(step[\"provider\"] == \"guardian\" for step in gates). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_contract.py",
-            "range": {
-              "endLine": 666,
-              "endOffset": 74,
-              "startLine": 666,
-              "startOffset": 4
-            },
-            "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
-          }
-        },
-        {
-          "aliases": [],
-          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-          "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_real_resource_traces_validate: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
-          "canonical_key": "AaHpK1w4W2ByV4a3VS-a",
-          "classification": "fixed-local",
-          "evidence_refs": [
-            "tests/test1/test_access_trace_contract.py#test_real_resource_traces_validate"
-          ],
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "key": "AaHpK1w4W2ByV4a3VS-a",
-          "owner_task": "06.59-16-01",
-          "rationale": "test_real_resource_traces_validate: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: data[\"outcome\"] == \"allowed\" ; then reads. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
-          "remote_status": "pending",
-          "rule": "python:S9073",
-          "scope": "main",
-          "source": {
-            "path": "tests/test1/test_access_trace_contract.py",
-            "range": {
-              "endLine": 729,
-              "endOffset": 49,
-              "startLine": 729,
-              "startOffset": 4
-            },
-            "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
-          }
-        }
-      ],
-      "owner_task": "06.59-16-01",
-      "project": "jacob-consulting_django-crud-views",
-      "revision_note": "Verification HEAD identifies checkout at run; exact source/input hashes bind current bytes committed atomically with this record. Remote status remains pending.",
-      "verification": [
-        {
-          "argv": [
-            ".nox/tests-3-12-django-6-0/bin/python",
-            "-m",
-            "pytest",
-            "tests/test1/test_access_trace_ancestors.py",
-            "tests/test1/test_access_trace_ci.py",
-            "tests/test1/test_access_trace_contract.py",
-            "tests/test1/test_access_trace_docs.py",
-            "-n",
-            "4",
-            "-q"
-          ],
-          "count": 150,
-          "cwd": ".",
-          "environment": {
-            "CV_ACCESS_RECORD_REQUESTS": "0",
-            "PYTHONPATH": "src:."
+      "plan34_original": {
+        "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
+        "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-01.json",
+        "sha256": "f5b1ac387729cff3e856d44c39afc0069cbb58fcc79af174c8157e2b2f3235db"
+      },
+      "previous": {
+        "assertion_preservation": "Complete-module AST equality after ordered top-level conjunction splitting; batch 2 additionally permits only the explicitly reviewed recording-preserving as_view construction extraction.",
+        "captured_at": "2026-12-02T21:41:59.202423+00:00",
+        "findings": [
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_ci.py::assert_suite_contract: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GSASajQlY95JOhD",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_ci.py#assert_suite_contract"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GSASajQlY95JOhD",
+            "owner_task": "06.59-16-01",
+            "rationale": "assert_suite_contract: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: probe[:2] == (\"python\", \"-c\") ; then len(probe) == 3. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_ci.py",
+              "range": {
+                "endLine": 53,
+                "endOffset": 60,
+                "startLine": 53,
+                "startOffset": 4
+              },
+              "sha256": "0fe4839ea082a3c6b62e430cd8227eba388df9f333f9d55bafa965032b0a79bd"
+            }
           },
-          "exit_code": 0,
-          "finished_at": "2026-12-02T21:41:59.202423+00:00",
-          "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
-          "input_hashes": {
-            ".github/workflows/tests.yml": "9d5be99b823a4b7575198194c0413bb01161464531aa4122c2bb8ab4d3f90a85",
-            "CHANGELOG.md": "d8f29994281625fd645985e299d1ce03d38d8fc142076d7c7788423e01618a70",
-            "docs/reference/guardian.md": "9f65fa0d7142ab5adc512a74123b8c1f8691aff193f4bdb0f6735baa047e18da",
-            "docs/reference/manage.md": "b204fe8aa46fe9014752ec7e7ee2ce2e8920f834811b1d6e8757799f862408fb",
-            "docs/reference/nested.md": "4fef659a0c8167887a0220f66d8ab8ff82cd88559689fcde6c21a9501c73319d",
-            "docs/reference/resources.md": "6bd5cdccd65fae9dd26d3e27b0859fad135aff7791b619b9f1ed626eb821c50d",
-            "docs/reference/settings.md": "1f3a5eb46a15a1ccc145172b52beba91a14583a68162194d7ad17a542a75ff3e",
-            "docs/reference/theme.md": "7477b33a9190939f6f97504ddf9d6ad4ecf94e19031ea0a6fa6ff3b3119e401d",
-            "noxfile.py": "900f273863cd094d1b9743c175596d7429fe3c844dcd05aee2e2a03d6a2ac8e3",
-            "pyproject.toml": "cc3210d2a123dc70449b77d03d363fda54720549be63e3921cf82131b49d164c",
-            "src/crud_views/__init__.py": "3a56ad144140e2db6a49222257c8dd13eb2adca1b9ceeda19c2e01e26cd6177b",
-            "src/crud_views/apps.py": "6f703360e9e76a87ae9d65b772390f13a8e298fa0d3e6b193286c802d9584b34",
-            "src/crud_views/checks.py": "f647b06a24881cb870b09f0fa05bf8f4d6dd972831d88bd963c3f16c3337b253",
-            "src/crud_views/lib/__init__.py": "2c35d22df01850e344b4ddf1f8901a4509db200fe3e9fb08525368995f187411",
-            "src/crud_views/lib/access_trace.py": "c34e508930ae11a0d9c85580bb1cadbdccca05c587d3c44570ae38b9a84892b5",
-            "src/crud_views/lib/access_trace_export.py": "35753fe0f2b7cd83c56cc8b1a07e14ab2984e2df8c173bb6af515efc41ca0223",
-            "src/crud_views/lib/access_trace_runner.py": "7eafb63eea00d8fddabbdcfa3235f997817b653fffe37d4be1bc231e96ab3588",
-            "src/crud_views/lib/ancestor_db.py": "8554d32cbb84809e49e8e5dc5b7421657ad75b1a0f81a59966323a7cd0d9cad2",
-            "src/crud_views/lib/ancestor_policy.py": "122938364ef0a762e34b9fe7bc85d9d5442a3f96d17e5e3a8685d49c3bab8d42",
-            "src/crud_views/lib/ancestors.py": "b69060cfb0a20c477816a0a22526ff7cb215d650994efb17cb9c3aa1430e19b3",
-            "src/crud_views/lib/assets.py": "815fabd2b3616d6efb5ca04074fc7f362d88005abec53f096d34478f6dc2797b",
-            "src/crud_views/lib/breadcrumb.py": "7feea874ab222f3ba82128f57b74ff8b1c304243cfa8e6834ec773c9b86eea57",
-            "src/crud_views/lib/bulk/__init__.py": "5093cb2c3f0b4c048c472eff148b2043977ccaea58e59a3789551ff66fd915df",
-            "src/crud_views/lib/button_classes.py": "146ce011182716c9352dfc36fed01db815c20efaafcaef832e86315da0a5b681",
-            "src/crud_views/lib/check.py": "6f0e03f8dd87d26b3589b2b68dffb8d97e463d12d8e114a9c07ef542a2ba57d6",
-            "src/crud_views/lib/conditional/__init__.py": "bb875e2fd013694b190dfbda334e13d152f1d0a8fddb94d4d41f636ed3dd2c10",
-            "src/crud_views/lib/conditional/formset.py": "b25a46c6016d3916f0c2dff18c771de89f8f5ff14cbd60208bca4f9cab3b6041",
-            "src/crud_views/lib/conditional/group.py": "69725d4a02783bab6f0be8263c3e0350f18c008ad097aa006d80c0e19e066686",
-            "src/crud_views/lib/conditional/layout.py": "a53296853d6c0740a63a554b1a3bbe8037c5f8b56a359be0160c7a49172e12e9",
-            "src/crud_views/lib/conditional/queryset.py": "8b559200240ecb497d1608836c7cb47284c9b3a483f6cb0a7bd95c33f8a999a0",
-            "src/crud_views/lib/conditional/toggle.py": "1e388397bf8dcba9ebf0c452819cc759bc678c9e5ab41523e18c0ca4ee0fce96",
-            "src/crud_views/lib/context_processor.py": "bea45802c524ba57c04ed475e4c657e29977a98047e741e8b79cbc0e1fc9627d",
-            "src/crud_views/lib/crispy/__init__.py": "7f30859793d38108ed31bc2a295b53a2c90be61ffeba89d92cb57a794f24f74e",
-            "src/crud_views/lib/crispy/actions.py": "03e506fdc0f3a7567014c2f3fd8d5cb4b4e2337a6a99fadfaf182cfa23d97867",
-            "src/crud_views/lib/crispy/buttons.py": "1d7092ef2be94c63e834a612adb8a8121242f22525a459af022776abc1245fba",
-            "src/crud_views/lib/crispy/form.py": "b3adea0be60b969703df43f1b2975842a1291eb9dfb32ae73f4a54f32716c9d8",
-            "src/crud_views/lib/crispy/table.py": "cce837dc72c088cda909d94ff2c741c8c2a33786de3cd855f807c6a246eef1f3",
-            "src/crud_views/lib/data_prefix.py": "94ec91d87d5a5dec9ea1bb8b44dda68fec6043c8aec0dd07d50168fce585dba4",
-            "src/crud_views/lib/deletion.py": "81cd222ff0c336d32cf54bebbc2ad444d97c3114f001f2c7323892c9b052f8cc",
-            "src/crud_views/lib/exceptions.py": "0072a39d98525f445939f027d76568b32388ecd5302cc59d36c8a270731d2e96",
-            "src/crud_views/lib/formsets/__init__.py": "2fdf0da93267781d818af1dc00344083d2d2579508390c6a682ad86c92a26e72",
-            "src/crud_views/lib/formsets/compact.py": "737a7457806301c9912a9ed7e93c8d9d398ef1000a02589d61c6b9a3da011240",
-            "src/crud_views/lib/formsets/formsets.py": "4327ceed7d993672785f8578ad6c14e18e7b40f813ab49c99d3baf52e975d40d",
-            "src/crud_views/lib/formsets/inline_formset.py": "55f5866844e04df5efe2ec5b550ae1252e970220b0901dc6631e8be0fb024195",
-            "src/crud_views/lib/formsets/layout.py": "106b1674878702897b9f16936dad6e42f58d3d48fd62d2458df581361c7b9937",
-            "src/crud_views/lib/formsets/mixins.py": "a7c424b9e86a9aef3cecd094c2680fe9dcd47607257e5fef1e9742f2e6f0985c",
-            "src/crud_views/lib/formsets/render_tree.py": "c0292689e1874e92582beb3c8be7c5e045f019e496f4e37b2d06e088e2df56c0",
-            "src/crud_views/lib/icons.py": "462182380f32f6d4aef2c33d6e6f484d70a26f35c6f96633b9aa48c796ee1ecb",
-            "src/crud_views/lib/js_config.py": "9ba6da454e13b48c0d6f88efca5c6da7f01def5dfd6d715c1d234a9aca064656",
-            "src/crud_views/lib/lazy.py": "5403c2570fffd2898aade7fe2f4d243840140f53f4a8ebc8387fd5aeb3c9ef20",
-            "src/crud_views/lib/link_access.py": "37c6c6f74b5a1eaad76ec6b864e807a3c3ec783862c5703d732f5c8346ab5efa",
-            "src/crud_views/lib/manage_report.py": "edd33dc4a4009f61b5dd07f961c6f3b722ee014aab56cab8d8e1bb824cfdd2a8",
-            "src/crud_views/lib/messages.py": "df20fd99388998e58bd12a29c8acae311ea2a99ce781a043c6dc8043c563fc4f",
-            "src/crud_views/lib/navbar.py": "8bcd1d58ee6bc4307d4d68eec63268ab8c74d90b597c795510ecf1ddc5bc0754",
-            "src/crud_views/lib/ordered.py": "d9e582df3b182b380eda282e8c198d0c2c22f4345090046fa5e4842fdfc029f8",
-            "src/crud_views/lib/pipeline.py": "d675c2091eed75b65dec51e33a2d3c81b4d556a7bb6f859f398bb68116fd0f35",
-            "src/crud_views/lib/resource.py": "6c921ed896b570472e604b2518a26a319173b3ce46c59eb74c48765a94bc8260",
-            "src/crud_views/lib/session.py": "f44b8a4fc249afc9ad3db6c62e552f85d4925d4029e6f4349008c66966c74d74",
-            "src/crud_views/lib/settings.py": "5d7d446a439fc7af26307515e89a269e7f068578903d6ec6c251be408f02e6ce",
-            "src/crud_views/lib/table/__init__.py": "a338bdccef6068cd9892579146a38a203b8f9338a32fdd985d4a142a46289545",
-            "src/crud_views/lib/table/attrs.py": "32fa50e24f9fb81aa4ee1d71702279573c5c586f6e1a1f3c44db90fd04f89564",
-            "src/crud_views/lib/table/columns.py": "c7170fe7ac6df56e1dd55ed0e2e0dc8c7ab75fe6f4a630eaa00a63e685adae4c",
-            "src/crud_views/lib/table/table.py": "e2f426920be9c778ba57c45f3f18043016df078baa1b037ab8744e048ce841b8",
-            "src/crud_views/lib/vendor.py": "ea903c796bc4238e5932e5de52bfe1bc4261ccf53d6f2683ae7f22dd277da09c",
-            "src/crud_views/lib/view/__init__.py": "12348de5ba48918ca6b4e7693720e07164e60388ee4dcc0d39dac3e3281d8255",
-            "src/crud_views/lib/view/action_menu.py": "f39bb30b71d706012341f9f3ee4abdf299b2d2a28ffa18da279284a072745602",
-            "src/crud_views/lib/view/base.py": "0c716e2b5421e39300cc03066af05314d192ee338f39403d04303fc097c83ecc",
-            "src/crud_views/lib/view/button_data.py": "632eafe9db0046fcdb6c05b0a5319021e5bd5b23f205a1dc3eb75d8864b9e18b",
-            "src/crud_views/lib/view/buttons.py": "f6cf11717e45717b03252007121872459ef6dfae6c53e088baf6257af33e9d2e",
-            "src/crud_views/lib/view/cancel.py": "2346062872e6d8e2c606aca91a81c39469f9873c90a93e59fe857d66c821e8af",
-            "src/crud_views/lib/view/card.py": "1aa942b39ae0a5e6b20daa5037d0801a4fa2cd95a906cfdac74bedb2373cb61e",
-            "src/crud_views/lib/view/context.py": "ee871ad35b3bbf412c4af227555ccad92d34499e048557b20820bc3cfd2b44a3",
-            "src/crud_views/lib/view/label_mode.py": "61cf8f84a63d92b6cb8372860b7bf3ec4e3133243cee2cca9fb2fc67c60c1ce5",
-            "src/crud_views/lib/view/meta.py": "03401c7898839d0f1a4429e8ed0d6941c43ef6614aada7e716afca8f79c2bb82",
-            "src/crud_views/lib/view/variant.py": "7f71fd0349b0b59435b577ecd668d19aefeb40488d859957e98f4e0d3067ff58",
-            "src/crud_views/lib/view/visibility.py": "18548c82f58c12af2dda45ed3d8b8bf97256dca045a4730067230af313754ef5",
-            "src/crud_views/lib/views/__init__.py": "40246cf27ab811885e7de3fba049b221067114650f3ae3da90d96e4a66f1540e",
-            "src/crud_views/lib/views/action.py": "ee60e630d92c99fecfcfbe6cea6369439d1327474cd8f7f0c5f69ac654861765",
-            "src/crud_views/lib/views/action_ordered.py": "1dbe889377365407287e8c4b26b27ef80e0eb650e01c47f60c78d64a081cd4b9",
-            "src/crud_views/lib/views/card.py": "1851fb9321be88593bc22ead42a99a6c151f40d44fd8777133ac19983bb2be5b",
-            "src/crud_views/lib/views/child.py": "f6e06d0e4f1f56f55e5b8153fe700364e9a43b5838fd54514f65c90130b9fecb",
-            "src/crud_views/lib/views/create.py": "6d9e7932ff38aeeb9dcaaba0237352c966261ed4c37308d1ce5465f118559b31",
-            "src/crud_views/lib/views/delete.py": "e6d87b497ad34ca413bc5ab89215dcb93912ed65b4ae6151bb5ad56be0655e35",
-            "src/crud_views/lib/views/detail.py": "039cc0aedc07fbe7739393e4765bdb8d2270db1fdd08d8077e584abed86f38ed",
-            "src/crud_views/lib/views/form.py": "6e9c1191da2165f8e0a6f5e367994dd0d7e5dfa106c66118fa59ed94a53c1925",
-            "src/crud_views/lib/views/list.py": "339cc419a04105580fba50e0795debc4dd5f2eb526c7754dd7827f8b45426aa3",
-            "src/crud_views/lib/views/manage.py": "3158204991de66ae5efa1f75021f937a84b3da69cdab0457b4797bd2fd1d7562",
-            "src/crud_views/lib/views/mixins.py": "2c4ad51e4d3e097053306b3234c09546541128ea2312ae9d34b6f1fc96dd8e50",
-            "src/crud_views/lib/views/update.py": "bd9b274bc616f25c40f1d7ac964f48666f4d860a6d1f039c6f0798f7090a1dc7",
-            "src/crud_views/lib/viewset/__init__.py": "8955357152b2ac5aeb9892fbd3525c0287d848b859e00ded9c5714be4142af1f",
-            "src/crud_views/lib/viewset/parentviewset.py": "1b7525686dcaaed2a6003a3efa324156ba0100600af40d15a2d57c6312e88981",
-            "src/crud_views/lib/viewset/path_regs.py": "48e8810979f535d39dfaf7ecaa44513256f81dd683727ffb237f37e3a7b61bed",
-            "src/crud_views/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "src/crud_views/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "src/crud_views/management/commands/crud_views_show.py": "ce0b8b62e4b48afa81970cc8f5895e3d6986164712ec96259db02d672f93afc4",
-            "src/crud_views/management/commands/cv_access.py": "7f7a4c825f82d29b77b430534672fc539626a8832fd0a888901e0cedebd6cfbf",
-            "src/crud_views/management/commands/cv_assets.py": "38269d26f2fad4a052ef34a6e3497efe7b4abecd7f0741fd89cbb32e8a3963d6",
-            "src/crud_views/management/commands/cv_manage_group.py": "06d98379e4cd6b5bc2539a8a679880f445b2bf5e4d428a334208c85ac3c0c663",
-            "src/crud_views/management/commands/cv_manage_view.py": "b61b25491a57cc82c6ed3c53ef8e7ab4076bcb92e616842e31e4fdd5f00857ea",
-            "src/crud_views/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "src/crud_views/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "src/crud_views/templatetags/crud_views.py": "795b396ee0ab7b0c3b6aeb0976b64e6aec2ff074bae6c7f5ea9332fdc8d13605",
-            "src/crud_views/templatetags/crud_views_formsets.py": "2d1f5eb1bb614965dc15c1cd078f96b4d324cd5b77f536b6364347cb45885dc8",
-            "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
-            "src/crud_views_experimental/apps.py": "a07845767e0acb6c75c3ac40e9335184c82f6fda7eb36ef4b4496fdd42dc0e69",
-            "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
-            "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
-            "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
-            "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
-            "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
-            "src/crud_views_experimental/navigation/_resolver.py": "187f5b094ce5b6d8f20ed43a71e344a8059feca4fab784f1e5000f48a5fabb49",
-            "src/crud_views_experimental/navigation/_routes.py": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6",
-            "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
-            "src/crud_views_guardian/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "src/crud_views_guardian/apps.py": "0ba2babfa16a252062da72175393b5138ee18b650b56cb98fac8f45236187782",
-            "src/crud_views_guardian/checks.py": "fdffe55b09c80319eb017ea1dfef126b7d54612b728839b5348db8beaa7d9203",
-            "src/crud_views_guardian/lib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "src/crud_views_guardian/lib/ancestors.py": "28f86b3765789454618e84dad658970385e555ae86ae0623214f13b298ef35dc",
-            "src/crud_views_guardian/lib/mixins.py": "f07ba428330c22876d3fb9a3e64cf5053780c89fc7c7e59d713eea5d3b69833b",
-            "src/crud_views_guardian/lib/permissions.py": "876e6c93954d686b9429a5d47f795d5eea91a6f76e93fee849afff7848b22fdb",
-            "src/crud_views_guardian/lib/views.py": "a0745f8e4b89e3daae593c02ff6d2cd81c263bee455cbf52d5ac3bc69d2553e4",
-            "src/crud_views_guardian/lib/viewset.py": "ac08108f61a7586d99824cf7f28e29c5c29fb4f023d9d964ee6c058c095829a6",
-            "src/crud_views_object_detail/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "src/crud_views_object_detail/apps.py": "cf8c0aa8fff4f1ba35dfb9ea028a27c3520bc42cd2c113c1dcb58be7a7c54c87",
-            "src/crud_views_object_detail/lib/__init__.py": "3823a7debac8b0fed962636f1e22a9d808e0b1083b45f6dba3815db75369e270",
-            "src/crud_views_object_detail/lib/conf.py": "bf0966b74e05fbf16a6f12dc9726280b15c018a3ce992252d9f74c50f49707ec",
-            "src/crud_views_object_detail/lib/config.py": "25de0f7d2629e8f6fcfbf18da30cf31502fe04650d8a56c73bad946cae102cbd",
-            "src/crud_views_object_detail/lib/mixins.py": "d63b6100e8733e31210d8d195445d5410acc7dffcbd197ac7a90680fb23c9add",
-            "src/crud_views_object_detail/lib/presentation.py": "49f0b9d4776f45e38584ffedeeaf183f17a7a035588841b357a5a9db7418fdf5",
-            "src/crud_views_object_detail/lib/resolvers.py": "555ce02c3f9c6b797bd180f8e3e67cb59be610e7fee0ec585b40f04a21b19b79",
-            "src/crud_views_object_detail/lib/views.py": "ebccb0a0363f743377e7e7b36ded0f9089cf9563093806aedc2adef6cf462efa",
-            "src/crud_views_object_detail/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "src/crud_views_object_detail/templatetags/crud_views_object_detail.py": "e78578a0a9389b42f4a9513eff700212050518e2f007adb5c2d97767cef75c62",
-            "src/crud_views_polymorphic/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "src/crud_views_polymorphic/apps.py": "b4d8985fa5fb52d938c772242daedcd462a700e2f6c65a7099d61f734e7d812f",
-            "src/crud_views_polymorphic/lib/__init__.py": "31c8a0b489a647786453c38e6fe888529795d0c0a6b2e9cf4b0a4ff061644cce",
-            "src/crud_views_polymorphic/lib/create.py": "b035d9831d4e34b45e5a55bf6621029a6fac850bf5dee23200530ccc39afa608",
-            "src/crud_views_polymorphic/lib/create_select.py": "74d03e2dc151d77d930531516d8c537be1255cee290af3b8fd7f64bcc507cbdf",
-            "src/crud_views_polymorphic/lib/delete.py": "0ba1e6614b960e60970f0b97cb127e5ea109b5165185eada6d6c189620ef5ef5",
-            "src/crud_views_polymorphic/lib/detail.py": "c1abb0ff9ee95114c3143fd0a7f1c3d118c26ac3f45a1c17b7d9ed51b88ae233",
-            "src/crud_views_polymorphic/lib/update.py": "813208b358f705ef280e2ee9b3e8b9c5fb7ccda62576083858c0aeb0504621ea",
-            "src/crud_views_polymorphic/lib/utils.py": "ee043b643154f769afc4f31160102e0a975830af8ff0fe60146e9b84787b7384",
-            "src/crud_views_workflow/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "src/crud_views_workflow/apps.py": "77966364659df57a240cb33a86d362471629bc7c8bf30547c5b8061e3d398e15",
-            "src/crud_views_workflow/checks.py": "4197f6a9a20a002c36535631929657c73391a4af2c26e7f3ad5b65bb62cfe528",
-            "src/crud_views_workflow/lib/__init__.py": "404b83e62bb3aeabc174b6430cecec7d4376aa815ac2713621fe406a0f8107d6",
-            "src/crud_views_workflow/lib/enums.py": "1741ade413fedd9d165a6eb9ba05a0bbb794f935b972392a24b52e29d75c7335",
-            "src/crud_views_workflow/lib/execution.py": "e449654bcf023fa69057f10176d9f0809ab5e5a30ee806e1df67e0d5362d5631",
-            "src/crud_views_workflow/lib/forms.py": "599534294f76e2fe87e34b55bf4a2d66bce5b61d898718f1f0213260de6edd11",
-            "src/crud_views_workflow/lib/mixins.py": "f2b8c89c34b0458ccbc8cff39daff6127c8f1353425a8f75d1e9cdff3056cacf",
-            "src/crud_views_workflow/lib/views.py": "d0ce2365b865038861a22581ce19b042e680d38415595c27203a24782bca7520",
-            "src/crud_views_workflow/lib/widgets.py": "43567a50f82e3c1404b98f000ce4eb5a19701aec40b9443c54c062bebc0d9c44",
-            "src/crud_views_workflow/migrations/0001_initial.py": "f8350eafcc6acf18aeafce2f1e3c2862a74b371f6965048e3540e347832d4219",
-            "src/crud_views_workflow/migrations/0002_rename_workflow_object_id_to_pk.py": "a9674aa1cd420a57b23c92f8a3a6cd409792f29af7ef4e684ca2cce16349d34b",
-            "src/crud_views_workflow/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "src/crud_views_workflow/models.py": "bd17d7230ce20de7b3e295f0b7c36e0e5519d9b1e235f98cfefa8309f608e827",
-            "tests/test1/app/models.py": "dd4609ff6af78e3e97f971328e4ade0a37836056d398a08a1a05d0667aa17886",
-            "tests/test1/conftest.py": "2837646ebd2dbc342ada2843a5cbf3e5b3621030daafd04f7e1fe93490e3b7a7",
-            "tests/test1/test_access_trace.py": "5c526895e57177f3f9093518c039b7597a392a191d77298ecc9dbda7175d4550",
-            "tests/test1/test_access_trace_ancestors.py": "a215859a8ecd3d7ef46992112f797d9b29e09997220b0210f5b6a6340be18c64",
-            "tests/test1/test_access_trace_ci.py": "0fe4839ea082a3c6b62e430cd8227eba388df9f333f9d55bafa965032b0a79bd",
-            "tests/test1/test_access_trace_command.py": "afec9fd1a9154f4571a6d55f9d80cb267b3e8c3c77ba7fd179839e9d5c3bd72f",
-            "tests/test1/test_access_trace_contract.py": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad",
-            "tests/test1/test_access_trace_docs.py": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7",
-            "tests/test1/test_access_trace_grid.py": "7281c2b189e34612e0e43073ce7451a0da9225b6179c5919824a6ad2099ff860",
-            "tests/test1/test_access_trace_guardian.py": "374f585039f106d3c615cd79836ef18536e6523e7e39bb1b72bcc0827391d13b",
-            "tests/test1/test_access_trace_limits.py": "fedb8b89c93379551960a9ef5229fad460ce69785be96add68f929b3df64d2ed",
-            "tests/test1/test_access_trace_locales.py": "68b03e170b05a8c3a924d851959ccbb41514e495cd0f4ec6b11cc6445b03ab35",
-            "tests/test1/test_access_trace_manage.py": "812bc7ed5c47fc583fa48a9b3da6d3784444b52b91aa7639deded3299eb3802a",
-            "tests/test1/test_access_trace_middleware.py": "dc7bff68fd2aace7e24b26e74d84de2d2d183085a5f165c9f95eea581c1cb9f1",
-            "tests/test1/test_access_trace_paths.py": "a49d4bef865894a5f66d619dcbbfc26d16b675a5a0a7d886834310a1e2b4b702",
-            "tests/test1/test_access_trace_recorder.py": "3fa7e906b92ab07059514fac80c1521917c8c37c1404a66ca2815d2df71e2132",
-            "tests/test1/test_access_trace_resources.py": "2303a316ac6185ed0d019c1ca4da0a03d4c1038e0fe663e3ca4bd717d1a1076e",
-            "tests/test1/test_access_trace_safety.py": "6c12966126b8fb86bbf62119b235626c9cc43787748eeacba6aced72335d3922",
-            "tests/test1/test_access_trace_user_fields.py": "d64dc29c40e45d747d063ea51f9ebfd1078f413d9b68ea3385b6bff069335545",
-            "tests/test1/test_access_trace_validation.py": "03e7a044e55c3eef49330b608f8ed3b092ffc05cc7a0b121a9f476e80c85a257",
-            "tests/test1/test_ancestor_actors.py": "e2a387123ad8991d038d325678a67ba3ba6a3d24ca07dd5afc3e391965dc5e7e",
-            "tests/test1/test_ancestor_authorization.py": "0b8a301f44bb5d58b645bff015a16ca5f05b5844bd3a98866fff36ab5fd224d8",
-            "tests/test1/test_guardian_composition.py": "7dcc90a44972eb8a126d97a7306b83c3753a6194d40ea6909cfe479857223c11",
-            "tests/test1/test_manage_access_trace.py": "22e205194569e9be6dc16b3d37691e5f725afb9878490209bb91b0203e659aef",
-            "tests/test1/test_manage_docs.py": "2e2e035dcacc4cfe8973cfd627fb2d91ed55c8e6990bd6a94d2e5370d3ccc722",
-            "tests/test1/test_manage_requirements.py": "e0f7d0446d697aef814b5567a6e98480a0903294c19b31ee1d32e1d422833077"
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_ancestors.py::test_planned_and_reached_ancestor_gates: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GSWSajQlY95JOhE",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_ancestors.py#test_planned_and_reached_ancestor_gates"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GSWSajQlY95JOhE",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_planned_and_reached_ancestor_gates: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: later ; then all(s.result == \"not_reached\" for s in later). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_ancestors.py",
+              "range": {
+                "endLine": 77,
+                "endOffset": 70,
+                "startLine": 77,
+                "startOffset": 8
+              },
+              "sha256": "a215859a8ecd3d7ef46992112f797d9b29e09997220b0210f5b6a6340be18c64"
+            }
           },
-          "log": {
-            "original_path": "/tmp/cv0659-plan16-task1.log",
-            "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 48%]\n........................................................................ [ 96%]\n......                                                                   [100%]\n150 passed in 7.05s\n",
-            "sha256": "b52fce5e244ec29cfd0b1706743b6c6d71c19aa27fbb42be8768fee36872e9e8"
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_custom_boundary_has_unknown_inner_origin: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOh-",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_custom_boundary_has_unknown_inner_origin"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOh-",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_custom_boundary_has_unknown_inner_origin: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: trace.outcome == \"denied\" ; then calls == [\"outer\", \"inner\"]. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 218,
+                "endOffset": 68,
+                "startLine": 218,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
           },
-          "versions": {
-            "django": "6.0.10",
-            "pydantic": "2.14.3",
-            "pytest": "9.2.0",
-            "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_schema_and_command_codes: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOh2",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_schema_and_command_codes"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOh2",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_schema_and_command_codes: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: not err.getvalue() ; then \"\\x1b\" not in out.getvalue(). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 50,
+                "endOffset": 62,
+                "startLine": 50,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_schema_and_command_codes: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOh3",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_schema_and_command_codes"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOh3",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_schema_and_command_codes: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: data[\"outcome\"] == \"allowed\" ; then codes[data[\"outcome\"]] == \"0\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 65,
+                "endOffset": 73,
+                "startLine": 65,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_schema_and_command_codes: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOh4",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_schema_and_command_codes"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOh4",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_schema_and_command_codes: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: json.loads(out.getvalue()) == sample ; then not err.getvalue(). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 77,
+                "endOffset": 78,
+                "startLine": 77,
+                "startOffset": 12
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_schema_and_command_codes: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOh5",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_schema_and_command_codes"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOh5",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_schema_and_command_codes: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: not out.getvalue() ; then err.getvalue() == \"No such CRUD view route: /missing/\\n\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 79,
+                "endOffset": 98,
+                "startLine": 79,
+                "startOffset": 12
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_every_documented_exit_code_matches_real_dispatch: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOh6",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_every_documented_exit_code_matches_real_dispatch"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOh6",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_every_documented_exit_code_matches_real_dispatch: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: data[\"outcome\"] == outcome ; then not stderr. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 111,
+                "endOffset": 52,
+                "startLine": 111,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_access_mapping_distinguishes_optional_web_validation: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOh7",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_access_mapping_distinguishes_optional_web_validation"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOh7",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_access_mapping_distinguishes_optional_web_validation: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: \"`user`\" in rows[\"error_field\"] ; then \"`path`\" in rows[\"error_field\"]. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 183,
+                "endOffset": 78,
+                "startLine": 183,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_access_mapping_distinguishes_optional_web_validation: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOh8",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_access_mapping_distinguishes_optional_web_validation"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOh8",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_access_mapping_distinguishes_optional_web_validation: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: \"direct builder\" in rows[\"error_field\"] ; then \"absent\" in rows[\"error_field\"]. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 184,
+                "endOffset": 86,
+                "startLine": 184,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_access_mapping_distinguishes_optional_web_validation: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOh9",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_access_mapping_distinguishes_optional_web_validation"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOh9",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_access_mapping_distinguishes_optional_web_validation: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: mapping[\"error\"] ; then mapping[\"actor\"] is None. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 189,
+                "endOffset": 60,
+                "startLine": 189,
+                "startOffset": 8
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_custom_boundary_has_unknown_inner_origin: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOh_",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_custom_boundary_has_unknown_inner_origin"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOh_",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_custom_boundary_has_unknown_inner_origin: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: decision.kind == \"custom_gate\" ; then decision.how == \"observed_boundary\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 219,
+                "endOffset": 81,
+                "startLine": 219,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_custom_boundary_has_unknown_inner_origin: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOiA",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_custom_boundary_has_unknown_inner_origin"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOiA",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_custom_boundary_has_unknown_inner_origin: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: \"inner\" in decision.message ; then \"unknown\" in decision.message. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 221,
+                "endOffset": 72,
+                "startLine": 221,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_operational_boundaries_and_reference_links: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOiB",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_operational_boundaries_and_reference_links"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOiB",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_operational_boundaries_and_reference_links: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: \"cv_access\" in links ; then \"diagnostic-limits\" in links. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 306,
+                "endOffset": 68,
+                "startLine": 306,
+                "startOffset": 8
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_operational_boundaries_and_reference_links: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOiC",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_operational_boundaries_and_reference_links"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOiC",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_operational_boundaries_and_reference_links: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: \"custom-method-boundaries\" in links ; then \"list-count-boundary\" in links. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 310,
+                "endOffset": 89,
+                "startLine": 310,
+                "startOffset": 12
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_operational_boundaries_and_reference_links: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHf1GYTSajQlY95JOiD",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_operational_boundaries_and_reference_links"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHf1GYTSajQlY95JOiD",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_operational_boundaries_and_reference_links: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: \"cv_access\" in added ; then \"CRUD_VIEWS_MANAGE_ACCESS_TRACE\" in added. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 317,
+                "endOffset": 77,
+                "startLine": 317,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_invocation_streams_match_real_exits: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1pEW2ByV4a3VS-N",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_invocation_streams_match_real_exits"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1pEW2ByV4a3VS-N",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_invocation_streams_match_real_exits: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: json.loads(stdout) == export_schema() ; then not stderr. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 384,
+                "endOffset": 63,
+                "startLine": 384,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_invocation_streams_match_real_exits: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1pEW2ByV4a3VS-O",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_invocation_streams_match_real_exits"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1pEW2ByV4a3VS-O",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_invocation_streams_match_real_exits: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: not out.getvalue() ; then not err.getvalue(). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 392,
+                "endOffset": 56,
+                "startLine": 392,
+                "startOffset": 8
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_validation_failure_is_not_an_outcome: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1pEW2ByV4a3VS-P",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_validation_failure_is_not_an_outcome"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1pEW2ByV4a3VS-P",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_validation_failure_is_not_an_outcome: split this exact assertion into 3 separate assertions, in original left-to-right short-circuit failure order: \"validation failure\" in paragraph ; then \"no trace document\" in paragraph ; then \"`--as-json`\" in paragraph. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 419,
+                "endOffset": 112,
+                "startLine": 419,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_documented_vocabularies_are_closed_sets: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1pEW2ByV4a3VS-Q",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_documented_vocabularies_are_closed_sets"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1pEW2ByV4a3VS-Q",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_documented_vocabularies_are_closed_sets: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: get_args(plan_result) == (\"unavailable\",) ; then none is type(None). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 458,
+                "endOffset": 75,
+                "startLine": 458,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_docs.py::test_access_trace_contract_release_entry: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1pEW2ByV4a3VS-R",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_docs.py#test_access_trace_contract_release_entry"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1pEW2ByV4a3VS-R",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_access_trace_contract_release_entry: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: len(entries) == 1 ; then entries[0][0] == \"Added\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_docs.py",
+              "range": {
+                "endLine": 470,
+                "endOffset": 57,
+                "startLine": 470,
+                "startOffset": 4
+              },
+              "sha256": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_contract.py::_assert_one_line_diagnostic: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1w3W2ByV4a3VS-S",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_contract.py#_assert_one_line_diagnostic"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1w3W2ByV4a3VS-S",
+            "owner_task": "06.59-16-01",
+            "rationale": "_assert_one_line_diagnostic: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: stdout == \"\" ; then stderr == \"\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_contract.py",
+              "range": {
+                "endLine": 338,
+                "endOffset": 40,
+                "startLine": 338,
+                "startOffset": 4
+              },
+              "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_schema_mode_rejects_targets_and_actors: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1w3W2ByV4a3VS-T",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_contract.py#test_schema_mode_rejects_targets_and_actors"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1w3W2ByV4a3VS-T",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_schema_mode_rejects_targets_and_actors: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: stdout == \"\" ; then stderr == \"\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_contract.py",
+              "range": {
+                "endLine": 463,
+                "endOffset": 40,
+                "startLine": 463,
+                "startOffset": 4
+              },
+              "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_missing_path_is_a_usage_error: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1w3W2ByV4a3VS-U",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_contract.py#test_missing_path_is_a_usage_error"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1w3W2ByV4a3VS-U",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_missing_path_is_a_usage_error: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: stdout == \"\" ; then stderr == \"\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_contract.py",
+              "range": {
+                "endLine": 471,
+                "endOffset": 40,
+                "startLine": 471,
+                "startOffset": 4
+              },
+              "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_real_non_str_requirement_hook_fails_closed: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1w3W2ByV4a3VS-V",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_contract.py#test_real_non_str_requirement_hook_fails_closed"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1w3W2ByV4a3VS-V",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_real_non_str_requirement_hook_fails_closed: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: stdout == \"\" ; then stderr == \"\". All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_contract.py",
+              "range": {
+                "endLine": 607,
+                "endOffset": 48,
+                "startLine": 607,
+                "startOffset": 12
+              },
+              "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_real_nested_model_ancestry_validates: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1w3W2ByV4a3VS-W",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_contract.py#test_real_nested_model_ancestry_validates"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1w3W2ByV4a3VS-W",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_real_nested_model_ancestry_validates: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: gates ; then all(row[\"provider\"] == \"model\" for row in gates). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_contract.py",
+              "range": {
+                "endLine": 622,
+                "endOffset": 69,
+                "startLine": 622,
+                "startOffset": 4
+              },
+              "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_real_unavailable_plan_metadata_validates: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1w4W2ByV4a3VS-X",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_contract.py#test_real_unavailable_plan_metadata_validates"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1w4W2ByV4a3VS-X",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_real_unavailable_plan_metadata_validates: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: unavailable ; then all(set(row[\"exception\"]) == {\"class\", \"message\"} for row in unavailable). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_contract.py",
+              "range": {
+                "endLine": 637,
+                "endOffset": 100,
+                "startLine": 637,
+                "startOffset": 4
+              },
+              "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_real_guardian_list_counts_validate: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1w4W2ByV4a3VS-Y",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_contract.py#test_real_guardian_list_counts_validate"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1w4W2ByV4a3VS-Y",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_real_guardian_list_counts_validate: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: counts ; then all(type(count[\"total\"]) is int for count in counts). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_contract.py",
+              "range": {
+                "endLine": 649,
+                "endOffset": 74,
+                "startLine": 649,
+                "startOffset": 4
+              },
+              "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_real_guardian_nested_create_object_grants_validate: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1w4W2ByV4a3VS-Z",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_contract.py#test_real_guardian_nested_create_object_grants_validate"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1w4W2ByV4a3VS-Z",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_real_guardian_nested_create_object_grants_validate: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: gates ; then all(step[\"provider\"] == \"guardian\" for step in gates). All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_contract.py",
+              "range": {
+                "endLine": 666,
+                "endOffset": 74,
+                "startLine": 666,
+                "startOffset": 4
+              },
+              "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
+            }
+          },
+          {
+            "aliases": [],
+            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+            "behavior_boundary": "tests/test1/test_access_trace_contract.py::test_real_resource_traces_validate: preserve every scenario/decorator, exact operands/messages/order and recorder/settings/query/transaction/translation scope; retain lazy fixtures and explicit typed-actor nonapplicability skips unchanged.",
+            "canonical_key": "AaHpK1w4W2ByV4a3VS-a",
+            "classification": "fixed-local",
+            "evidence_refs": [
+              "tests/test1/test_access_trace_contract.py#test_real_resource_traces_validate"
+            ],
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "key": "AaHpK1w4W2ByV4a3VS-a",
+            "owner_task": "06.59-16-01",
+            "rationale": "test_real_resource_traces_validate: split this exact assertion into 2 separate assertions, in original left-to-right short-circuit failure order: data[\"outcome\"] == \"allowed\" ; then reads. All operands remain exact, including call/equality order; the original message is retained on every resulting assertion. No setup, conditional fixture lookup, expected output or enclosing context changed. Whole-module normalized AST parity and the nonempty focused run verify preservation.",
+            "remote_status": "pending",
+            "rule": "python:S9073",
+            "scope": "main",
+            "source": {
+              "path": "tests/test1/test_access_trace_contract.py",
+              "range": {
+                "endLine": 729,
+                "endOffset": 49,
+                "startLine": 729,
+                "startOffset": 4
+              },
+              "sha256": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad"
+            }
           }
-        }
-      ]
+        ],
+        "owner_task": "06.59-16-01",
+        "project": "jacob-consulting_django-crud-views",
+        "revision_note": "Verification HEAD identifies checkout at run; exact source/input hashes bind current bytes committed atomically with this record. Remote status remains pending.",
+        "verification": [
+          {
+            "argv": [
+              ".nox/tests-3-12-django-6-0/bin/python",
+              "-m",
+              "pytest",
+              "tests/test1/test_access_trace_ancestors.py",
+              "tests/test1/test_access_trace_ci.py",
+              "tests/test1/test_access_trace_contract.py",
+              "tests/test1/test_access_trace_docs.py",
+              "-n",
+              "4",
+              "-q"
+            ],
+            "count": 150,
+            "cwd": ".",
+            "environment": {
+              "CV_ACCESS_RECORD_REQUESTS": "0",
+              "PYTHONPATH": "src:."
+            },
+            "exit_code": 0,
+            "finished_at": "2026-12-02T21:41:59.202423+00:00",
+            "implementation_revision": "63d950a3deb08f56701106eab2aa7c1f8b00b19b",
+            "input_hashes": {
+              ".github/workflows/tests.yml": "9d5be99b823a4b7575198194c0413bb01161464531aa4122c2bb8ab4d3f90a85",
+              "CHANGELOG.md": "d8f29994281625fd645985e299d1ce03d38d8fc142076d7c7788423e01618a70",
+              "docs/reference/guardian.md": "9f65fa0d7142ab5adc512a74123b8c1f8691aff193f4bdb0f6735baa047e18da",
+              "docs/reference/manage.md": "b204fe8aa46fe9014752ec7e7ee2ce2e8920f834811b1d6e8757799f862408fb",
+              "docs/reference/nested.md": "4fef659a0c8167887a0220f66d8ab8ff82cd88559689fcde6c21a9501c73319d",
+              "docs/reference/resources.md": "6bd5cdccd65fae9dd26d3e27b0859fad135aff7791b619b9f1ed626eb821c50d",
+              "docs/reference/settings.md": "1f3a5eb46a15a1ccc145172b52beba91a14583a68162194d7ad17a542a75ff3e",
+              "docs/reference/theme.md": "7477b33a9190939f6f97504ddf9d6ad4ecf94e19031ea0a6fa6ff3b3119e401d",
+              "noxfile.py": "900f273863cd094d1b9743c175596d7429fe3c844dcd05aee2e2a03d6a2ac8e3",
+              "pyproject.toml": "cc3210d2a123dc70449b77d03d363fda54720549be63e3921cf82131b49d164c",
+              "src/crud_views/__init__.py": "3a56ad144140e2db6a49222257c8dd13eb2adca1b9ceeda19c2e01e26cd6177b",
+              "src/crud_views/apps.py": "6f703360e9e76a87ae9d65b772390f13a8e298fa0d3e6b193286c802d9584b34",
+              "src/crud_views/checks.py": "f647b06a24881cb870b09f0fa05bf8f4d6dd972831d88bd963c3f16c3337b253",
+              "src/crud_views/lib/__init__.py": "2c35d22df01850e344b4ddf1f8901a4509db200fe3e9fb08525368995f187411",
+              "src/crud_views/lib/access_trace.py": "c34e508930ae11a0d9c85580bb1cadbdccca05c587d3c44570ae38b9a84892b5",
+              "src/crud_views/lib/access_trace_export.py": "35753fe0f2b7cd83c56cc8b1a07e14ab2984e2df8c173bb6af515efc41ca0223",
+              "src/crud_views/lib/access_trace_runner.py": "7eafb63eea00d8fddabbdcfa3235f997817b653fffe37d4be1bc231e96ab3588",
+              "src/crud_views/lib/ancestor_db.py": "8554d32cbb84809e49e8e5dc5b7421657ad75b1a0f81a59966323a7cd0d9cad2",
+              "src/crud_views/lib/ancestor_policy.py": "122938364ef0a762e34b9fe7bc85d9d5442a3f96d17e5e3a8685d49c3bab8d42",
+              "src/crud_views/lib/ancestors.py": "b69060cfb0a20c477816a0a22526ff7cb215d650994efb17cb9c3aa1430e19b3",
+              "src/crud_views/lib/assets.py": "815fabd2b3616d6efb5ca04074fc7f362d88005abec53f096d34478f6dc2797b",
+              "src/crud_views/lib/breadcrumb.py": "7feea874ab222f3ba82128f57b74ff8b1c304243cfa8e6834ec773c9b86eea57",
+              "src/crud_views/lib/bulk/__init__.py": "5093cb2c3f0b4c048c472eff148b2043977ccaea58e59a3789551ff66fd915df",
+              "src/crud_views/lib/button_classes.py": "146ce011182716c9352dfc36fed01db815c20efaafcaef832e86315da0a5b681",
+              "src/crud_views/lib/check.py": "6f0e03f8dd87d26b3589b2b68dffb8d97e463d12d8e114a9c07ef542a2ba57d6",
+              "src/crud_views/lib/conditional/__init__.py": "bb875e2fd013694b190dfbda334e13d152f1d0a8fddb94d4d41f636ed3dd2c10",
+              "src/crud_views/lib/conditional/formset.py": "b25a46c6016d3916f0c2dff18c771de89f8f5ff14cbd60208bca4f9cab3b6041",
+              "src/crud_views/lib/conditional/group.py": "69725d4a02783bab6f0be8263c3e0350f18c008ad097aa006d80c0e19e066686",
+              "src/crud_views/lib/conditional/layout.py": "a53296853d6c0740a63a554b1a3bbe8037c5f8b56a359be0160c7a49172e12e9",
+              "src/crud_views/lib/conditional/queryset.py": "8b559200240ecb497d1608836c7cb47284c9b3a483f6cb0a7bd95c33f8a999a0",
+              "src/crud_views/lib/conditional/toggle.py": "1e388397bf8dcba9ebf0c452819cc759bc678c9e5ab41523e18c0ca4ee0fce96",
+              "src/crud_views/lib/context_processor.py": "bea45802c524ba57c04ed475e4c657e29977a98047e741e8b79cbc0e1fc9627d",
+              "src/crud_views/lib/crispy/__init__.py": "7f30859793d38108ed31bc2a295b53a2c90be61ffeba89d92cb57a794f24f74e",
+              "src/crud_views/lib/crispy/actions.py": "03e506fdc0f3a7567014c2f3fd8d5cb4b4e2337a6a99fadfaf182cfa23d97867",
+              "src/crud_views/lib/crispy/buttons.py": "1d7092ef2be94c63e834a612adb8a8121242f22525a459af022776abc1245fba",
+              "src/crud_views/lib/crispy/form.py": "b3adea0be60b969703df43f1b2975842a1291eb9dfb32ae73f4a54f32716c9d8",
+              "src/crud_views/lib/crispy/table.py": "cce837dc72c088cda909d94ff2c741c8c2a33786de3cd855f807c6a246eef1f3",
+              "src/crud_views/lib/data_prefix.py": "94ec91d87d5a5dec9ea1bb8b44dda68fec6043c8aec0dd07d50168fce585dba4",
+              "src/crud_views/lib/deletion.py": "81cd222ff0c336d32cf54bebbc2ad444d97c3114f001f2c7323892c9b052f8cc",
+              "src/crud_views/lib/exceptions.py": "0072a39d98525f445939f027d76568b32388ecd5302cc59d36c8a270731d2e96",
+              "src/crud_views/lib/formsets/__init__.py": "2fdf0da93267781d818af1dc00344083d2d2579508390c6a682ad86c92a26e72",
+              "src/crud_views/lib/formsets/compact.py": "737a7457806301c9912a9ed7e93c8d9d398ef1000a02589d61c6b9a3da011240",
+              "src/crud_views/lib/formsets/formsets.py": "4327ceed7d993672785f8578ad6c14e18e7b40f813ab49c99d3baf52e975d40d",
+              "src/crud_views/lib/formsets/inline_formset.py": "55f5866844e04df5efe2ec5b550ae1252e970220b0901dc6631e8be0fb024195",
+              "src/crud_views/lib/formsets/layout.py": "106b1674878702897b9f16936dad6e42f58d3d48fd62d2458df581361c7b9937",
+              "src/crud_views/lib/formsets/mixins.py": "a7c424b9e86a9aef3cecd094c2680fe9dcd47607257e5fef1e9742f2e6f0985c",
+              "src/crud_views/lib/formsets/render_tree.py": "c0292689e1874e92582beb3c8be7c5e045f019e496f4e37b2d06e088e2df56c0",
+              "src/crud_views/lib/icons.py": "462182380f32f6d4aef2c33d6e6f484d70a26f35c6f96633b9aa48c796ee1ecb",
+              "src/crud_views/lib/js_config.py": "9ba6da454e13b48c0d6f88efca5c6da7f01def5dfd6d715c1d234a9aca064656",
+              "src/crud_views/lib/lazy.py": "5403c2570fffd2898aade7fe2f4d243840140f53f4a8ebc8387fd5aeb3c9ef20",
+              "src/crud_views/lib/link_access.py": "37c6c6f74b5a1eaad76ec6b864e807a3c3ec783862c5703d732f5c8346ab5efa",
+              "src/crud_views/lib/manage_report.py": "edd33dc4a4009f61b5dd07f961c6f3b722ee014aab56cab8d8e1bb824cfdd2a8",
+              "src/crud_views/lib/messages.py": "df20fd99388998e58bd12a29c8acae311ea2a99ce781a043c6dc8043c563fc4f",
+              "src/crud_views/lib/navbar.py": "8bcd1d58ee6bc4307d4d68eec63268ab8c74d90b597c795510ecf1ddc5bc0754",
+              "src/crud_views/lib/ordered.py": "d9e582df3b182b380eda282e8c198d0c2c22f4345090046fa5e4842fdfc029f8",
+              "src/crud_views/lib/pipeline.py": "d675c2091eed75b65dec51e33a2d3c81b4d556a7bb6f859f398bb68116fd0f35",
+              "src/crud_views/lib/resource.py": "6c921ed896b570472e604b2518a26a319173b3ce46c59eb74c48765a94bc8260",
+              "src/crud_views/lib/session.py": "f44b8a4fc249afc9ad3db6c62e552f85d4925d4029e6f4349008c66966c74d74",
+              "src/crud_views/lib/settings.py": "5d7d446a439fc7af26307515e89a269e7f068578903d6ec6c251be408f02e6ce",
+              "src/crud_views/lib/table/__init__.py": "a338bdccef6068cd9892579146a38a203b8f9338a32fdd985d4a142a46289545",
+              "src/crud_views/lib/table/attrs.py": "32fa50e24f9fb81aa4ee1d71702279573c5c586f6e1a1f3c44db90fd04f89564",
+              "src/crud_views/lib/table/columns.py": "c7170fe7ac6df56e1dd55ed0e2e0dc8c7ab75fe6f4a630eaa00a63e685adae4c",
+              "src/crud_views/lib/table/table.py": "e2f426920be9c778ba57c45f3f18043016df078baa1b037ab8744e048ce841b8",
+              "src/crud_views/lib/vendor.py": "ea903c796bc4238e5932e5de52bfe1bc4261ccf53d6f2683ae7f22dd277da09c",
+              "src/crud_views/lib/view/__init__.py": "12348de5ba48918ca6b4e7693720e07164e60388ee4dcc0d39dac3e3281d8255",
+              "src/crud_views/lib/view/action_menu.py": "f39bb30b71d706012341f9f3ee4abdf299b2d2a28ffa18da279284a072745602",
+              "src/crud_views/lib/view/base.py": "0c716e2b5421e39300cc03066af05314d192ee338f39403d04303fc097c83ecc",
+              "src/crud_views/lib/view/button_data.py": "632eafe9db0046fcdb6c05b0a5319021e5bd5b23f205a1dc3eb75d8864b9e18b",
+              "src/crud_views/lib/view/buttons.py": "f6cf11717e45717b03252007121872459ef6dfae6c53e088baf6257af33e9d2e",
+              "src/crud_views/lib/view/cancel.py": "2346062872e6d8e2c606aca91a81c39469f9873c90a93e59fe857d66c821e8af",
+              "src/crud_views/lib/view/card.py": "1aa942b39ae0a5e6b20daa5037d0801a4fa2cd95a906cfdac74bedb2373cb61e",
+              "src/crud_views/lib/view/context.py": "ee871ad35b3bbf412c4af227555ccad92d34499e048557b20820bc3cfd2b44a3",
+              "src/crud_views/lib/view/label_mode.py": "61cf8f84a63d92b6cb8372860b7bf3ec4e3133243cee2cca9fb2fc67c60c1ce5",
+              "src/crud_views/lib/view/meta.py": "03401c7898839d0f1a4429e8ed0d6941c43ef6614aada7e716afca8f79c2bb82",
+              "src/crud_views/lib/view/variant.py": "7f71fd0349b0b59435b577ecd668d19aefeb40488d859957e98f4e0d3067ff58",
+              "src/crud_views/lib/view/visibility.py": "18548c82f58c12af2dda45ed3d8b8bf97256dca045a4730067230af313754ef5",
+              "src/crud_views/lib/views/__init__.py": "40246cf27ab811885e7de3fba049b221067114650f3ae3da90d96e4a66f1540e",
+              "src/crud_views/lib/views/action.py": "ee60e630d92c99fecfcfbe6cea6369439d1327474cd8f7f0c5f69ac654861765",
+              "src/crud_views/lib/views/action_ordered.py": "1dbe889377365407287e8c4b26b27ef80e0eb650e01c47f60c78d64a081cd4b9",
+              "src/crud_views/lib/views/card.py": "1851fb9321be88593bc22ead42a99a6c151f40d44fd8777133ac19983bb2be5b",
+              "src/crud_views/lib/views/child.py": "f6e06d0e4f1f56f55e5b8153fe700364e9a43b5838fd54514f65c90130b9fecb",
+              "src/crud_views/lib/views/create.py": "6d9e7932ff38aeeb9dcaaba0237352c966261ed4c37308d1ce5465f118559b31",
+              "src/crud_views/lib/views/delete.py": "e6d87b497ad34ca413bc5ab89215dcb93912ed65b4ae6151bb5ad56be0655e35",
+              "src/crud_views/lib/views/detail.py": "039cc0aedc07fbe7739393e4765bdb8d2270db1fdd08d8077e584abed86f38ed",
+              "src/crud_views/lib/views/form.py": "6e9c1191da2165f8e0a6f5e367994dd0d7e5dfa106c66118fa59ed94a53c1925",
+              "src/crud_views/lib/views/list.py": "339cc419a04105580fba50e0795debc4dd5f2eb526c7754dd7827f8b45426aa3",
+              "src/crud_views/lib/views/manage.py": "3158204991de66ae5efa1f75021f937a84b3da69cdab0457b4797bd2fd1d7562",
+              "src/crud_views/lib/views/mixins.py": "2c4ad51e4d3e097053306b3234c09546541128ea2312ae9d34b6f1fc96dd8e50",
+              "src/crud_views/lib/views/update.py": "bd9b274bc616f25c40f1d7ac964f48666f4d860a6d1f039c6f0798f7090a1dc7",
+              "src/crud_views/lib/viewset/__init__.py": "8955357152b2ac5aeb9892fbd3525c0287d848b859e00ded9c5714be4142af1f",
+              "src/crud_views/lib/viewset/parentviewset.py": "1b7525686dcaaed2a6003a3efa324156ba0100600af40d15a2d57c6312e88981",
+              "src/crud_views/lib/viewset/path_regs.py": "48e8810979f535d39dfaf7ecaa44513256f81dd683727ffb237f37e3a7b61bed",
+              "src/crud_views/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "src/crud_views/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "src/crud_views/management/commands/crud_views_show.py": "ce0b8b62e4b48afa81970cc8f5895e3d6986164712ec96259db02d672f93afc4",
+              "src/crud_views/management/commands/cv_access.py": "7f7a4c825f82d29b77b430534672fc539626a8832fd0a888901e0cedebd6cfbf",
+              "src/crud_views/management/commands/cv_assets.py": "38269d26f2fad4a052ef34a6e3497efe7b4abecd7f0741fd89cbb32e8a3963d6",
+              "src/crud_views/management/commands/cv_manage_group.py": "06d98379e4cd6b5bc2539a8a679880f445b2bf5e4d428a334208c85ac3c0c663",
+              "src/crud_views/management/commands/cv_manage_view.py": "b61b25491a57cc82c6ed3c53ef8e7ab4076bcb92e616842e31e4fdd5f00857ea",
+              "src/crud_views/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "src/crud_views/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "src/crud_views/templatetags/crud_views.py": "795b396ee0ab7b0c3b6aeb0976b64e6aec2ff074bae6c7f5ea9332fdc8d13605",
+              "src/crud_views/templatetags/crud_views_formsets.py": "2d1f5eb1bb614965dc15c1cd078f96b4d324cd5b77f536b6364347cb45885dc8",
+              "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
+              "src/crud_views_experimental/apps.py": "a07845767e0acb6c75c3ac40e9335184c82f6fda7eb36ef4b4496fdd42dc0e69",
+              "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
+              "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+              "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+              "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+              "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
+              "src/crud_views_experimental/navigation/_resolver.py": "187f5b094ce5b6d8f20ed43a71e344a8059feca4fab784f1e5000f48a5fabb49",
+              "src/crud_views_experimental/navigation/_routes.py": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6",
+              "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
+              "src/crud_views_guardian/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "src/crud_views_guardian/apps.py": "0ba2babfa16a252062da72175393b5138ee18b650b56cb98fac8f45236187782",
+              "src/crud_views_guardian/checks.py": "fdffe55b09c80319eb017ea1dfef126b7d54612b728839b5348db8beaa7d9203",
+              "src/crud_views_guardian/lib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "src/crud_views_guardian/lib/ancestors.py": "28f86b3765789454618e84dad658970385e555ae86ae0623214f13b298ef35dc",
+              "src/crud_views_guardian/lib/mixins.py": "f07ba428330c22876d3fb9a3e64cf5053780c89fc7c7e59d713eea5d3b69833b",
+              "src/crud_views_guardian/lib/permissions.py": "876e6c93954d686b9429a5d47f795d5eea91a6f76e93fee849afff7848b22fdb",
+              "src/crud_views_guardian/lib/views.py": "a0745f8e4b89e3daae593c02ff6d2cd81c263bee455cbf52d5ac3bc69d2553e4",
+              "src/crud_views_guardian/lib/viewset.py": "ac08108f61a7586d99824cf7f28e29c5c29fb4f023d9d964ee6c058c095829a6",
+              "src/crud_views_object_detail/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "src/crud_views_object_detail/apps.py": "cf8c0aa8fff4f1ba35dfb9ea028a27c3520bc42cd2c113c1dcb58be7a7c54c87",
+              "src/crud_views_object_detail/lib/__init__.py": "3823a7debac8b0fed962636f1e22a9d808e0b1083b45f6dba3815db75369e270",
+              "src/crud_views_object_detail/lib/conf.py": "bf0966b74e05fbf16a6f12dc9726280b15c018a3ce992252d9f74c50f49707ec",
+              "src/crud_views_object_detail/lib/config.py": "25de0f7d2629e8f6fcfbf18da30cf31502fe04650d8a56c73bad946cae102cbd",
+              "src/crud_views_object_detail/lib/mixins.py": "d63b6100e8733e31210d8d195445d5410acc7dffcbd197ac7a90680fb23c9add",
+              "src/crud_views_object_detail/lib/presentation.py": "49f0b9d4776f45e38584ffedeeaf183f17a7a035588841b357a5a9db7418fdf5",
+              "src/crud_views_object_detail/lib/resolvers.py": "555ce02c3f9c6b797bd180f8e3e67cb59be610e7fee0ec585b40f04a21b19b79",
+              "src/crud_views_object_detail/lib/views.py": "ebccb0a0363f743377e7e7b36ded0f9089cf9563093806aedc2adef6cf462efa",
+              "src/crud_views_object_detail/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "src/crud_views_object_detail/templatetags/crud_views_object_detail.py": "e78578a0a9389b42f4a9513eff700212050518e2f007adb5c2d97767cef75c62",
+              "src/crud_views_polymorphic/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "src/crud_views_polymorphic/apps.py": "b4d8985fa5fb52d938c772242daedcd462a700e2f6c65a7099d61f734e7d812f",
+              "src/crud_views_polymorphic/lib/__init__.py": "31c8a0b489a647786453c38e6fe888529795d0c0a6b2e9cf4b0a4ff061644cce",
+              "src/crud_views_polymorphic/lib/create.py": "b035d9831d4e34b45e5a55bf6621029a6fac850bf5dee23200530ccc39afa608",
+              "src/crud_views_polymorphic/lib/create_select.py": "74d03e2dc151d77d930531516d8c537be1255cee290af3b8fd7f64bcc507cbdf",
+              "src/crud_views_polymorphic/lib/delete.py": "0ba1e6614b960e60970f0b97cb127e5ea109b5165185eada6d6c189620ef5ef5",
+              "src/crud_views_polymorphic/lib/detail.py": "c1abb0ff9ee95114c3143fd0a7f1c3d118c26ac3f45a1c17b7d9ed51b88ae233",
+              "src/crud_views_polymorphic/lib/update.py": "813208b358f705ef280e2ee9b3e8b9c5fb7ccda62576083858c0aeb0504621ea",
+              "src/crud_views_polymorphic/lib/utils.py": "ee043b643154f769afc4f31160102e0a975830af8ff0fe60146e9b84787b7384",
+              "src/crud_views_workflow/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "src/crud_views_workflow/apps.py": "77966364659df57a240cb33a86d362471629bc7c8bf30547c5b8061e3d398e15",
+              "src/crud_views_workflow/checks.py": "4197f6a9a20a002c36535631929657c73391a4af2c26e7f3ad5b65bb62cfe528",
+              "src/crud_views_workflow/lib/__init__.py": "404b83e62bb3aeabc174b6430cecec7d4376aa815ac2713621fe406a0f8107d6",
+              "src/crud_views_workflow/lib/enums.py": "1741ade413fedd9d165a6eb9ba05a0bbb794f935b972392a24b52e29d75c7335",
+              "src/crud_views_workflow/lib/execution.py": "e449654bcf023fa69057f10176d9f0809ab5e5a30ee806e1df67e0d5362d5631",
+              "src/crud_views_workflow/lib/forms.py": "599534294f76e2fe87e34b55bf4a2d66bce5b61d898718f1f0213260de6edd11",
+              "src/crud_views_workflow/lib/mixins.py": "f2b8c89c34b0458ccbc8cff39daff6127c8f1353425a8f75d1e9cdff3056cacf",
+              "src/crud_views_workflow/lib/views.py": "d0ce2365b865038861a22581ce19b042e680d38415595c27203a24782bca7520",
+              "src/crud_views_workflow/lib/widgets.py": "43567a50f82e3c1404b98f000ce4eb5a19701aec40b9443c54c062bebc0d9c44",
+              "src/crud_views_workflow/migrations/0001_initial.py": "f8350eafcc6acf18aeafce2f1e3c2862a74b371f6965048e3540e347832d4219",
+              "src/crud_views_workflow/migrations/0002_rename_workflow_object_id_to_pk.py": "a9674aa1cd420a57b23c92f8a3a6cd409792f29af7ef4e684ca2cce16349d34b",
+              "src/crud_views_workflow/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "src/crud_views_workflow/models.py": "bd17d7230ce20de7b3e295f0b7c36e0e5519d9b1e235f98cfefa8309f608e827",
+              "tests/test1/app/models.py": "dd4609ff6af78e3e97f971328e4ade0a37836056d398a08a1a05d0667aa17886",
+              "tests/test1/conftest.py": "2837646ebd2dbc342ada2843a5cbf3e5b3621030daafd04f7e1fe93490e3b7a7",
+              "tests/test1/test_access_trace.py": "5c526895e57177f3f9093518c039b7597a392a191d77298ecc9dbda7175d4550",
+              "tests/test1/test_access_trace_ancestors.py": "a215859a8ecd3d7ef46992112f797d9b29e09997220b0210f5b6a6340be18c64",
+              "tests/test1/test_access_trace_ci.py": "0fe4839ea082a3c6b62e430cd8227eba388df9f333f9d55bafa965032b0a79bd",
+              "tests/test1/test_access_trace_command.py": "afec9fd1a9154f4571a6d55f9d80cb267b3e8c3c77ba7fd179839e9d5c3bd72f",
+              "tests/test1/test_access_trace_contract.py": "adef698287dc0a4658e06dbba7acbc27be7d25e1e94a0dbe4b0f262af15ef9ad",
+              "tests/test1/test_access_trace_docs.py": "8ea9a147d45b6c17a8c855542d7b92f82f26aa95864f4a0060836ad7034092f7",
+              "tests/test1/test_access_trace_grid.py": "7281c2b189e34612e0e43073ce7451a0da9225b6179c5919824a6ad2099ff860",
+              "tests/test1/test_access_trace_guardian.py": "374f585039f106d3c615cd79836ef18536e6523e7e39bb1b72bcc0827391d13b",
+              "tests/test1/test_access_trace_limits.py": "fedb8b89c93379551960a9ef5229fad460ce69785be96add68f929b3df64d2ed",
+              "tests/test1/test_access_trace_locales.py": "68b03e170b05a8c3a924d851959ccbb41514e495cd0f4ec6b11cc6445b03ab35",
+              "tests/test1/test_access_trace_manage.py": "812bc7ed5c47fc583fa48a9b3da6d3784444b52b91aa7639deded3299eb3802a",
+              "tests/test1/test_access_trace_middleware.py": "dc7bff68fd2aace7e24b26e74d84de2d2d183085a5f165c9f95eea581c1cb9f1",
+              "tests/test1/test_access_trace_paths.py": "a49d4bef865894a5f66d619dcbbfc26d16b675a5a0a7d886834310a1e2b4b702",
+              "tests/test1/test_access_trace_recorder.py": "3fa7e906b92ab07059514fac80c1521917c8c37c1404a66ca2815d2df71e2132",
+              "tests/test1/test_access_trace_resources.py": "2303a316ac6185ed0d019c1ca4da0a03d4c1038e0fe663e3ca4bd717d1a1076e",
+              "tests/test1/test_access_trace_safety.py": "6c12966126b8fb86bbf62119b235626c9cc43787748eeacba6aced72335d3922",
+              "tests/test1/test_access_trace_user_fields.py": "d64dc29c40e45d747d063ea51f9ebfd1078f413d9b68ea3385b6bff069335545",
+              "tests/test1/test_access_trace_validation.py": "03e7a044e55c3eef49330b608f8ed3b092ffc05cc7a0b121a9f476e80c85a257",
+              "tests/test1/test_ancestor_actors.py": "e2a387123ad8991d038d325678a67ba3ba6a3d24ca07dd5afc3e391965dc5e7e",
+              "tests/test1/test_ancestor_authorization.py": "0b8a301f44bb5d58b645bff015a16ca5f05b5844bd3a98866fff36ab5fd224d8",
+              "tests/test1/test_guardian_composition.py": "7dcc90a44972eb8a126d97a7306b83c3753a6194d40ea6909cfe479857223c11",
+              "tests/test1/test_manage_access_trace.py": "22e205194569e9be6dc16b3d37691e5f725afb9878490209bb91b0203e659aef",
+              "tests/test1/test_manage_docs.py": "2e2e035dcacc4cfe8973cfd627fb2d91ed55c8e6990bd6a94d2e5370d3ccc722",
+              "tests/test1/test_manage_requirements.py": "e0f7d0446d697aef814b5567a6e98480a0903294c19b31ee1d32e1d422833077"
+            },
+            "log": {
+              "original_path": "/tmp/cv0659-plan16-task1.log",
+              "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 48%]\n........................................................................ [ 96%]\n......                                                                   [100%]\n150 passed in 7.05s\n",
+              "sha256": "b52fce5e244ec29cfd0b1706743b6c6d71c19aa27fbb42be8768fee36872e9e8"
+            },
+            "versions": {
+              "django": "6.0.10",
+              "pydantic": "2.14.3",
+              "pytest": "9.2.0",
+              "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+            }
+          }
+        ]
+      }
     }
   },
   "project": "jacob-consulting_django-crud-views",
@@ -2826,7 +2833,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "tests/browser/access-trace.cjs": "7ab9385a8714dfcaba3d810de912617ca485d2e393a0555d6645393bc4109e18",
         "tests/browser/access-trace.test.cjs": "41a32ece0e0523c187a15b14c0707a354151352c9bef178375287b7e1be41b87",
@@ -5644,7 +5651,8 @@
         "pytest-cov": "7.1.0",
         "pytest-xdist": "3.8.0",
         "python": "3.12.3"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     },
     {
       "argv": [
@@ -6073,7 +6081,7 @@
         "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d",
         "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
         "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64",
-        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+        "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
         "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "tests/browser/access-trace.cjs": "7ab9385a8714dfcaba3d810de912617ca485d2e393a0555d6645393bc4109e18",
         "tests/browser/access-trace.test.cjs": "41a32ece0e0523c187a15b14c0707a354151352c9bef178375287b7e1be41b87",
@@ -6573,7 +6581,18 @@
         "django-crispy-forms": "2.7",
         "pydantic": "2.14.4",
         "python": "3.12.3"
-      }
+      },
+      "input_inventory_semantics": "Current composed coverage; see root input_reconciliation. Actual historical run inputs/fields remain under prior_evidence."
     }
-  ]
+  ],
+  "input_reconciliation": {
+    "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+    "previous_sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934",
+    "current_sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b",
+    "proof": {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+      "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+    },
+    "semantics": "input_hashes now describe current composed covered inputs, not the original observed run manifest. Original complete observations remain at prior_evidence Git hashrefs. Only this nondependency mockup input is substituted, backed by fresh browser13 and exact8 render parity; argv/count/log/revision/environments are unchanged unless an actual new run is explicitly supplied."
+  }
 }

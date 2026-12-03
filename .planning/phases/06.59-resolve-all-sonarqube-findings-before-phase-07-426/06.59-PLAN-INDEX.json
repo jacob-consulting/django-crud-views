@@ -2997,7 +2997,8 @@
             }
           ]
         }
-      ]
+      ],
+      "final_reconciliation": "Bounded re-entry into existing owner tasks to refresh indexed records with actual current verification and prior_evidence; retain owners, reassess reverted Plan05 gettext classifications; enumerate all refreshed records in Plan34 summary."
     },
     {
       "id": "06.59-35",

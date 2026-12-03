@@ -102,6 +102,26 @@
               "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
             }
           ]
+        },
+        {
+          "id": "06.59-01-03",
+          "name": "Post-review final-evidence binding repairs",
+          "finding_files": [],
+          "baseline_count": 0,
+          "research_slices": [],
+          "record": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-review-repairs.json",
+          "files_modified": [
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-EXECUTION-CONTRACT.md",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-review-repairs.json"
+          ],
+          "commands": [
+            {
+              "cmd": "PYTHONPATH=src:. .nox/tests-3-12-django-6-0/bin/python -m pytest .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py -q",
+              "fail": "Any original/new regression or false-acceptance probe fails."
+            }
+          ]
         }
       ]
     },

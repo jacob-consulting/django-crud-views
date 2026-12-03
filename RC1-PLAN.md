@@ -326,6 +326,26 @@ Renumbering history (no phase is inserted into ROADMAP yet):
 
 ---
 
+## After rc1: the release-candidate period (decided 2026-12-03)
+
+- **Duration:** at least **6 weeks** from the `v1.0.0rc1` tag. The period ends when the maintainer decides, not automatically at 6 weeks.
+- **Validation:** during the period, the maintainer upgrades the maintainer's own downstream projects and customer projects from 0.30 to 1.0.0rc1. That is the real test of `migrating-1.0.md` and of the frozen surface. Every upgrade friction is a finding:
+  - a missing or unclear migration step
+  - a check that should have caught something
+  - a public name or hook that a project needs but that is not stable
+  - a bug
+- **Recording findings:** open each finding as a GitHub issue on milestone 1.0.0. Optionally give it a dedicated label (e.g. `rc-feedback`), so the end-of-period decision reads from one list.
+- **Decision at the end of the period:**
+  - **No changes needed:** release 1.0.0 final from the rc1 code, plus the 1.0-final backlog below.
+  - **Changes needed:** make them and tag **1.0.0rc2**, then decide again. The length of the rc2 period is decided at that point, based on what changed. A change to the stable surface affects downstream projects again, so it usually needs a renewed upgrade check of the projects it touches.
+- **What else runs during the period:**
+  - the 06.65 downstream canary, staying green, with Tabler fixed upstream
+  - the 1.0-final backlog below
+  - the theme follow-up PRs that move Tabler and CoreUI off `_get_renderers`/`_icon_str` (STAB-04)
+- **Release mechanics for an rc2:** the same as Phase 08: changelog section `1.0.0rc2`, `bump-my-version bump --new-version 1.0.0rc2`, TestPyPI, re-run the gates.
+
+---
+
 ## Process notes
 
 - **Inserting phases:** use the usual GSD insert flow for 06.60–06.68 and 08. Use `$gsd-workspace --new` per phase, following the CLAUDE.md worktree convention (e.g. `cv-phase-06-60`, branch `gsd/phase-06.60`).

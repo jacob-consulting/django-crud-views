@@ -4,10 +4,20 @@
     "sha256": "4fc0c7e0f557ff4c8b4d16767a26c60fa841f223b3b9c889694f3be70646291d"
   },
   "completed_at": "2026-12-03T14:13:26.792897+00:00",
+  "current_capture": {
+    "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+    "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+  },
+  "current_read_back_at": "2026-12-03T18:10:28.640984+00:00",
+  "current_readback_note": "Later actual full authenticated GET objects from the SAME final capture, without normalization; read_back_at is the completed collection observation time, not a new transition time. Original at/transition_receipt/comment_key/read_back_observed_at fields and progress/history remain unchanged.",
   "issues": [
     {
       "at": "2026-12-03T14:04:55.404613+00:00",
       "comment_key": "AaI8OPU3_ybu1wBZyHcr",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaFVIhq4FtqRPisqHrmD",
       "read_back": {
         "actions": [
@@ -73,6 +83,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:04:56+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:04:58.427271+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -195,6 +206,10 @@
     {
       "at": "2026-12-03T14:04:58.658676+00:00",
       "comment_key": "AaI8OQHq_ybu1wBZyHc1",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaFVIhq4FtqRPisqHrmE",
       "read_back": {
         "actions": [
@@ -260,6 +275,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:00+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:02.603624+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -382,6 +398,10 @@
     {
       "at": "2026-12-03T14:05:03.067757+00:00",
       "comment_key": "AaI8OROV6QznXUtWNGwG",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaFVIhq4FtqRPisqHrmF",
       "read_back": {
         "actions": [
@@ -447,6 +467,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:03+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:05.335456+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -569,6 +590,10 @@
     {
       "at": "2026-12-03T14:05:05.624987+00:00",
       "comment_key": "AaI8OR0qSrjJGF4Mw9-m",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaFVIhq4FtqRPisqHrmG",
       "read_back": {
         "actions": [
@@ -634,6 +659,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:07+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:09.122866+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -756,6 +782,10 @@
     {
       "at": "2026-12-03T14:05:09.508034+00:00",
       "comment_key": "AaI8OSxKwobpIqBPYjSN",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaFVIhriFtqRPisqHrmI",
       "read_back": {
         "actions": [
@@ -820,6 +850,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:11+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:12.804601+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -941,6 +972,10 @@
     {
       "at": "2026-12-03T14:05:13.066588+00:00",
       "comment_key": "AaI8OTqRRUJSrg1oEgk7",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaFZHRFwlMmsYq52ybdm",
       "read_back": {
         "actions": [
@@ -1087,6 +1122,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:15+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:16.672720+00:00",
       "scope": "main",
       "transition": "accept",
@@ -1290,6 +1326,10 @@
     {
       "at": "2026-12-03T14:05:17.436909+00:00",
       "comment_key": "AaI8OUt96bGiH6YPMsRK",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaFZHRFwlMmsYq52ybdp",
       "read_back": {
         "actions": [
@@ -1380,6 +1420,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:18+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:19.667184+00:00",
       "scope": "main",
       "transition": "accept",
@@ -1527,6 +1568,10 @@
     {
       "at": "2026-12-03T14:05:19.842426+00:00",
       "comment_key": "AaI8OVSrHYmnYs8zZeAx",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaFZwNdFhOUZlWpRpo-N",
       "read_back": {
         "actions": [
@@ -1591,6 +1636,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:21+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:23.286648+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -1712,6 +1758,10 @@
     {
       "at": "2026-12-03T14:05:23.527636+00:00",
       "comment_key": "AaI8OWMRsKXLC5ndkGiP",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaFZwNdFhOUZlWpRpo-O",
       "read_back": {
         "actions": [
@@ -1776,6 +1826,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:24+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:26.208767+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -1897,6 +1948,10 @@
     {
       "at": "2026-12-03T14:05:26.452141+00:00",
       "comment_key": "AaI8OW5_cHT3VCNKTDPk",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaFn3wJ5Yc5k9E-zzqzc",
       "read_back": {
         "actions": [
@@ -2211,6 +2266,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:28+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:29.596424+00:00",
       "scope": "main",
       "transition": "accept",
@@ -2582,6 +2638,10 @@
     {
       "at": "2026-12-03T14:05:29.831450+00:00",
       "comment_key": "AaI8OXuxSgvXE4hY_k_O",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGg4c2N97lfKRte-SlY",
       "read_back": {
         "actions": [
@@ -2641,6 +2701,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:31+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:32.947120+00:00",
       "scope": "main",
       "transition": "accept",
@@ -2757,6 +2818,10 @@
     {
       "at": "2026-12-03T14:05:33.205591+00:00",
       "comment_key": "AaI8OYjoF8h1wwiEn1MM",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGg4c4U97lfKRte-Slc",
       "read_back": {
         "actions": [
@@ -2833,6 +2898,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:34+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:36.308724+00:00",
       "scope": "main",
       "transition": "accept",
@@ -2966,6 +3032,10 @@
     {
       "at": "2026-12-03T14:05:36.547358+00:00",
       "comment_key": "AaI8OZXSRUJSrg1oEgm7",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGg4c4U97lfKRte-Sld",
       "read_back": {
         "actions": [
@@ -3042,6 +3112,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:37+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:39.348159+00:00",
       "scope": "main",
       "transition": "accept",
@@ -3175,6 +3246,10 @@
     {
       "at": "2026-12-03T14:05:39.543790+00:00",
       "comment_key": "AaI8OaGjsKXLC5ndkGjH",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGg4cwI97lfKRte-SlU",
       "read_back": {
         "actions": [
@@ -3615,6 +3690,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:40+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:42.131419+00:00",
       "scope": "main",
       "transition": "accept",
@@ -4112,6 +4188,10 @@
     {
       "at": "2026-12-03T14:05:44.112393+00:00",
       "comment_key": "AaI8ObNeSgvXE4hY_lAf",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgptkHIc4SKMlUenXP",
       "read_back": {
         "actions": [
@@ -4146,8 +4226,8 @@
         "internalTags": [],
         "issueStatus": "ACCEPTED",
         "key": "AaGgptkHIc4SKMlUenXP",
-        "lastChangeAnalysisUuid": "00865e9b-9722-4e99-bf06-5bba61f73942",
-        "lastChangeSource": "USER",
+        "lastChangeAnalysisUuid": "6f4da791-f6ca-4a21-bf5d-82f62a030271",
+        "lastChangeSource": "ANALYSIS",
         "line": 24,
         "message": "Use '[[' instead of '[' for conditional tests. The '[[' construct is safer and more feature-rich.",
         "organization": "jacob-consulting",
@@ -4166,9 +4246,9 @@
         ],
         "textRange": {
           "endLine": 24,
-          "endOffset": 1,
+          "endOffset": 21,
           "startLine": 24,
-          "startOffset": 0
+          "startOffset": 20
         },
         "transitions": [
           "reopen"
@@ -4176,6 +4256,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:45+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:46.652249+00:00",
       "scope": "main",
       "transition": "accept",
@@ -4297,6 +4378,10 @@
     {
       "at": "2026-12-03T14:05:46.892199+00:00",
       "comment_key": "AaI8Ob5NyQLIFkKmLK3R",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgptkHIc4SKMlUenXQ",
       "read_back": {
         "actions": [
@@ -4331,8 +4416,8 @@
         "internalTags": [],
         "issueStatus": "ACCEPTED",
         "key": "AaGgptkHIc4SKMlUenXQ",
-        "lastChangeAnalysisUuid": "00865e9b-9722-4e99-bf06-5bba61f73942",
-        "lastChangeSource": "USER",
+        "lastChangeAnalysisUuid": "6f4da791-f6ca-4a21-bf5d-82f62a030271",
+        "lastChangeSource": "ANALYSIS",
         "line": 24,
         "message": "Use '[[' instead of '[' for conditional tests. The '[[' construct is safer and more feature-rich.",
         "organization": "jacob-consulting",
@@ -4351,9 +4436,9 @@
         ],
         "textRange": {
           "endLine": 24,
-          "endOffset": 21,
+          "endOffset": 1,
           "startLine": 24,
-          "startOffset": 20
+          "startOffset": 0
         },
         "transitions": [
           "reopen"
@@ -4361,6 +4446,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:51+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:54.041516+00:00",
       "scope": "main",
       "transition": "accept",
@@ -4482,6 +4568,10 @@
     {
       "at": "2026-12-03T14:05:54.434910+00:00",
       "comment_key": "AaI8OdvESgvXE4hY_lA3",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgptkHIc4SKMlUenXR",
       "read_back": {
         "actions": [
@@ -4516,8 +4606,8 @@
         "internalTags": [],
         "issueStatus": "ACCEPTED",
         "key": "AaGgptkHIc4SKMlUenXR",
-        "lastChangeAnalysisUuid": "00865e9b-9722-4e99-bf06-5bba61f73942",
-        "lastChangeSource": "USER",
+        "lastChangeAnalysisUuid": "6f4da791-f6ca-4a21-bf5d-82f62a030271",
+        "lastChangeSource": "ANALYSIS",
         "line": 45,
         "message": "Use '[[' instead of '[' for conditional tests. The '[[' construct is safer and more feature-rich.",
         "organization": "jacob-consulting",
@@ -4536,9 +4626,9 @@
         ],
         "textRange": {
           "endLine": 45,
-          "endOffset": 1,
+          "endOffset": 23,
           "startLine": 45,
-          "startOffset": 0
+          "startOffset": 22
         },
         "transitions": [
           "reopen"
@@ -4546,6 +4636,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:55+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:57.077297+00:00",
       "scope": "main",
       "transition": "accept",
@@ -4667,6 +4758,10 @@
     {
       "at": "2026-12-03T14:05:57.305615+00:00",
       "comment_key": "AaI8OeccRhcFBI4jCfoG",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgptkIIc4SKMlUenXS",
       "read_back": {
         "actions": [
@@ -4701,8 +4796,8 @@
         "internalTags": [],
         "issueStatus": "ACCEPTED",
         "key": "AaGgptkIIc4SKMlUenXS",
-        "lastChangeAnalysisUuid": "00865e9b-9722-4e99-bf06-5bba61f73942",
-        "lastChangeSource": "USER",
+        "lastChangeAnalysisUuid": "6f4da791-f6ca-4a21-bf5d-82f62a030271",
+        "lastChangeSource": "ANALYSIS",
         "line": 45,
         "message": "Use '[[' instead of '[' for conditional tests. The '[[' construct is safer and more feature-rich.",
         "organization": "jacob-consulting",
@@ -4721,9 +4816,9 @@
         ],
         "textRange": {
           "endLine": 45,
-          "endOffset": 23,
+          "endOffset": 1,
           "startLine": 45,
-          "startOffset": 22
+          "startOffset": 0
         },
         "transitions": [
           "reopen"
@@ -4731,6 +4826,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:05:57+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:05:59.549657+00:00",
       "scope": "main",
       "transition": "accept",
@@ -4852,6 +4948,10 @@
     {
       "at": "2026-12-03T14:05:59.798284+00:00",
       "comment_key": "AaI8OfCmsKXLC5ndkGk4",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgptkIIc4SKMlUenXT",
       "read_back": {
         "actions": [
@@ -4886,8 +4986,8 @@
         "internalTags": [],
         "issueStatus": "ACCEPTED",
         "key": "AaGgptkIIc4SKMlUenXT",
-        "lastChangeAnalysisUuid": "00865e9b-9722-4e99-bf06-5bba61f73942",
-        "lastChangeSource": "USER",
+        "lastChangeAnalysisUuid": "6f4da791-f6ca-4a21-bf5d-82f62a030271",
+        "lastChangeSource": "ANALYSIS",
         "line": 46,
         "message": "Use '[[' instead of '[' for conditional tests. The '[[' construct is safer and more feature-rich.",
         "organization": "jacob-consulting",
@@ -4906,9 +5006,9 @@
         ],
         "textRange": {
           "endLine": 46,
-          "endOffset": 1,
+          "endOffset": 22,
           "startLine": 46,
-          "startOffset": 0
+          "startOffset": 21
         },
         "transitions": [
           "reopen"
@@ -4916,6 +5016,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:01+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:04.051986+00:00",
       "scope": "main",
       "transition": "accept",
@@ -5037,6 +5138,10 @@
     {
       "at": "2026-12-03T14:06:04.209496+00:00",
       "comment_key": "AaI8OgIVbaq7MVI3mep1",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgptkIIc4SKMlUenXU",
       "read_back": {
         "actions": [
@@ -5071,8 +5176,8 @@
         "internalTags": [],
         "issueStatus": "ACCEPTED",
         "key": "AaGgptkIIc4SKMlUenXU",
-        "lastChangeAnalysisUuid": "00865e9b-9722-4e99-bf06-5bba61f73942",
-        "lastChangeSource": "USER",
+        "lastChangeAnalysisUuid": "6f4da791-f6ca-4a21-bf5d-82f62a030271",
+        "lastChangeSource": "ANALYSIS",
         "line": 46,
         "message": "Use '[[' instead of '[' for conditional tests. The '[[' construct is safer and more feature-rich.",
         "organization": "jacob-consulting",
@@ -5091,9 +5196,9 @@
         ],
         "textRange": {
           "endLine": 46,
-          "endOffset": 22,
+          "endOffset": 1,
           "startLine": 46,
-          "startOffset": 21
+          "startOffset": 0
         },
         "transitions": [
           "reopen"
@@ -5101,6 +5206,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:05+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:07.629203+00:00",
       "scope": "main",
       "transition": "accept",
@@ -5222,6 +5328,10 @@
     {
       "at": "2026-12-03T14:06:07.896414+00:00",
       "comment_key": "AaI8OhBN_ybu1wBZyHi-",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgptkIIc4SKMlUenXV",
       "read_back": {
         "actions": [
@@ -5286,6 +5396,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:08+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:10.957842+00:00",
       "scope": "main",
       "transition": "accept",
@@ -5407,6 +5518,10 @@
     {
       "at": "2026-12-03T14:06:11.263055+00:00",
       "comment_key": "AaI8Oh37SrjJGF4Mw-EE",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgsB3f3qwFou_7gr9U",
       "read_back": {
         "actions": [
@@ -5527,6 +5642,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:12+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:14.512029+00:00",
       "scope": "main",
       "transition": "accept",
@@ -5704,6 +5820,10 @@
     {
       "at": "2026-12-03T14:06:15.074359+00:00",
       "comment_key": "AaI8Oi3VSgvXE4hY_lC2",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgsB3f3qwFou_7gr9V",
       "read_back": {
         "actions": [
@@ -5824,6 +5944,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:16+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:20.217580+00:00",
       "scope": "main",
       "transition": "accept",
@@ -6001,6 +6122,10 @@
     {
       "at": "2026-12-03T14:06:20.745169+00:00",
       "comment_key": "AaI8OkQqRUJSrg1oEgra",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgv5Pu4VjVLGcUtvNr",
       "read_back": {
         "actions": [
@@ -6062,6 +6187,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:22+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:24.578633+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -6180,6 +6306,10 @@
     {
       "at": "2026-12-03T14:06:25.030230+00:00",
       "comment_key": "AaI8OlN7cHT3VCNKTDVI",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgz70-i2Rr1YBi69iV",
       "read_back": {
         "actions": [
@@ -6438,6 +6568,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:26+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:27.633773+00:00",
       "scope": "main",
       "transition": "accept",
@@ -6753,6 +6884,10 @@
     {
       "at": "2026-12-03T14:06:27.917027+00:00",
       "comment_key": "AaI8Ol8Ubaq7MVI3mesK",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgz70bi2Rr1YBi69iR",
       "read_back": {
         "actions": [
@@ -6816,6 +6951,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:29+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:32.482737+00:00",
       "scope": "main",
       "transition": "accept",
@@ -6936,6 +7072,10 @@
     {
       "at": "2026-12-03T14:06:32.925996+00:00",
       "comment_key": "AaI8OnJFbaq7MVI3metD",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgz70li2Rr1YBi69iS",
       "read_back": {
         "actions": [
@@ -7000,6 +7140,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:33+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:36.112475+00:00",
       "scope": "main",
       "transition": "accept",
@@ -7121,6 +7262,10 @@
     {
       "at": "2026-12-03T14:06:36.357951+00:00",
       "comment_key": "AaI8On-Rbaq7MVI3metU",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgz70li2Rr1YBi69iT",
       "read_back": {
         "actions": [
@@ -7185,6 +7330,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:37+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:38.950581+00:00",
       "scope": "main",
       "transition": "accept",
@@ -7306,6 +7452,10 @@
     {
       "at": "2026-12-03T14:06:39.210834+00:00",
       "comment_key": "AaI8Ooq06QznXUtWNG5-",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgz73mi2Rr1YBi69i3",
       "read_back": {
         "actions": [
@@ -7369,6 +7519,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:39+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:41.803562+00:00",
       "scope": "main",
       "transition": "accept",
@@ -7489,6 +7640,10 @@
     {
       "at": "2026-12-03T14:06:42.126058+00:00",
       "comment_key": "AaI8OpYF6QznXUtWNG6O",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgz73mi2Rr1YBi69i4",
       "read_back": {
         "actions": [
@@ -7552,6 +7707,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:43+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:44.836953+00:00",
       "scope": "main",
       "transition": "accept",
@@ -7672,6 +7828,10 @@
     {
       "at": "2026-12-03T14:06:45.297860+00:00",
       "comment_key": "AaI8OqJ_6QznXUtWNG6_",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgz73mi2Rr1YBi69i5",
       "read_back": {
         "actions": [
@@ -7735,6 +7895,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:46+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:49.364888+00:00",
       "scope": "main",
       "transition": "accept",
@@ -7855,6 +8016,10 @@
     {
       "at": "2026-12-03T14:06:49.862593+00:00",
       "comment_key": "AaI8OrX6wobpIqBPYjdh",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgz73mi2Rr1YBi69i6",
       "read_back": {
         "actions": [
@@ -7918,6 +8083,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:51+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:54.125822+00:00",
       "scope": "main",
       "transition": "accept",
@@ -8038,6 +8204,10 @@
     {
       "at": "2026-12-03T14:06:54.391653+00:00",
       "comment_key": "AaI8OspX6QznXUtWNG8Y",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgz7wci2Rr1YBi69iP",
       "read_back": {
         "actions": [
@@ -8282,6 +8452,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:06:57+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:06:59.397201+00:00",
       "scope": "main",
       "transition": "accept",
@@ -8583,6 +8754,10 @@
     {
       "at": "2026-12-03T14:06:59.817091+00:00",
       "comment_key": "AaI8OtuI_ybu1wBZyHo_",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGgz7wci2Rr1YBi69iQ",
       "read_back": {
         "actions": [
@@ -9107,6 +9282,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:07:02+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:04.929423+00:00",
       "scope": "main",
       "transition": "accept",
@@ -9688,6 +9864,10 @@
     {
       "at": "2026-12-03T14:07:05.305780+00:00",
       "comment_key": "AaI8OvD_SrjJGF4Mw-Kb",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGhH0ToNVFCbuWNzoJv",
       "read_back": {
         "actions": [
@@ -9750,6 +9930,7 @@
         "type": "VULNERABILITY",
         "updateDate": "2026-12-03T14:07:06+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:08.704034+00:00",
       "scope": "main",
       "transition": "accept",
@@ -9869,6 +10050,10 @@
     {
       "at": "2026-12-03T14:07:09.267724+00:00",
       "comment_key": "AaI8OwXRSrjJGF4Mw-LI",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGhH0ZjNVFCbuWNzoJ0",
       "read_back": {
         "actions": [
@@ -9932,6 +10117,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:07:12+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:14.812271+00:00",
       "scope": "main",
       "transition": "accept",
@@ -10052,6 +10238,10 @@
     {
       "at": "2026-12-03T14:07:15.179631+00:00",
       "comment_key": "AaI8Oxd8kA41Cxn6ZW_l",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGhH0ZjNVFCbuWNzoJ1",
       "read_back": {
         "actions": [
@@ -10115,6 +10305,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:07:16+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:19.941595+00:00",
       "scope": "main",
       "transition": "accept",
@@ -10235,6 +10426,10 @@
     {
       "at": "2026-12-03T14:07:20.356460+00:00",
       "comment_key": "AaI8Oyufbaq7MVI3mexf",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGhH0ZjNVFCbuWNzoJ2",
       "read_back": {
         "actions": [
@@ -10298,6 +10493,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:07:21+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:23.995586+00:00",
       "scope": "main",
       "transition": "accept",
@@ -10418,6 +10614,10 @@
     {
       "at": "2026-12-03T14:07:24.456156+00:00",
       "comment_key": "AaI8OzuhwobpIqBPYjg8",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGhH0ZjNVFCbuWNzoJ3",
       "read_back": {
         "actions": [
@@ -10481,6 +10681,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:07:25+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:29.109433+00:00",
       "scope": "main",
       "transition": "accept",
@@ -10601,6 +10802,10 @@
     {
       "at": "2026-12-03T14:07:29.572615+00:00",
       "comment_key": "AaI8O0-jcHT3VCNKTDbp",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGhH0ZjNVFCbuWNzoJw",
       "read_back": {
         "actions": [
@@ -10664,6 +10869,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:07:31+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:34.856777+00:00",
       "scope": "main",
       "transition": "accept",
@@ -10784,6 +10990,10 @@
     {
       "at": "2026-12-03T14:07:35.203675+00:00",
       "comment_key": "AaI8O2XnsKXLC5ndkGwz",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGhH0ZjNVFCbuWNzoJx",
       "read_back": {
         "actions": [
@@ -10847,6 +11057,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:07:36+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:39.132134+00:00",
       "scope": "main",
       "transition": "accept",
@@ -10967,6 +11178,10 @@
     {
       "at": "2026-12-03T14:07:39.519388+00:00",
       "comment_key": "AaI8O3ZrsKXLC5ndkGx0",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGhH0ZjNVFCbuWNzoJy",
       "read_back": {
         "actions": [
@@ -11030,6 +11245,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:07:40+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:42.086123+00:00",
       "scope": "main",
       "transition": "accept",
@@ -11150,6 +11366,10 @@
     {
       "at": "2026-12-03T14:07:42.550868+00:00",
       "comment_key": "AaI8O4KF_ybu1wBZyHtU",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGhH0ZjNVFCbuWNzoJz",
       "read_back": {
         "actions": [
@@ -11213,6 +11433,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:07:43+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:44.990245+00:00",
       "scope": "main",
       "transition": "accept",
@@ -11333,6 +11554,10 @@
     {
       "at": "2026-12-03T14:07:45.282926+00:00",
       "comment_key": "AaI8O5JYRhcFBI4jCgDJ",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGmyvuTGiN_uhhyWxjk",
       "read_back": {
         "actions": [
@@ -11396,6 +11621,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:07:48+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:51.161199+00:00",
       "scope": "main",
       "transition": "accept",
@@ -11516,6 +11742,10 @@
     {
       "at": "2026-12-03T14:07:51.505767+00:00",
       "comment_key": "AaI8O6VvsKXLC5ndkGy6",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGmyvuTGiN_uhhyWxjl",
       "read_back": {
         "actions": [
@@ -11579,6 +11809,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:07:52+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:54.224898+00:00",
       "scope": "main",
       "transition": "accept",
@@ -11699,6 +11930,10 @@
     {
       "at": "2026-12-03T14:07:54.712695+00:00",
       "comment_key": "AaI8O7H0SgvXE4hY_ldI",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGrLAijtGlIo1TAoGFF",
       "read_back": {
         "actions": [
@@ -11943,6 +12178,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:07:56+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:07:59.741197+00:00",
       "scope": "main",
       "transition": "accept",
@@ -12244,6 +12480,10 @@
     {
       "at": "2026-12-03T14:08:00.089183+00:00",
       "comment_key": "AaI8O8vUsKXLC5ndkGz7",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaGxCnF0-dHmHtcF-lYs",
       "read_back": {
         "actions": [
@@ -12305,6 +12545,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:08:02+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:08:04.573936+00:00",
       "scope": "main",
       "transition": "accept",
@@ -12423,6 +12664,10 @@
     {
       "at": "2026-12-03T14:08:04.860681+00:00",
       "comment_key": "AaI8O9oB_ybu1wBZyHve",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaH9qZNgI9bv3GTIVTFQ",
       "read_back": {
         "actions": [
@@ -12514,6 +12759,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:08:06+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:08:09.336091+00:00",
       "scope": "main",
       "transition": "accept",
@@ -12662,6 +12908,10 @@
     {
       "at": "2026-12-03T14:08:10.073866+00:00",
       "comment_key": "AaI8O-72cHT3VCNKTDhQ",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHAVrjO2Agd0E0loZei",
       "read_back": {
         "actions": [
@@ -12753,6 +13003,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:08:12+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:08:15.440145+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -12901,6 +13152,10 @@
     {
       "at": "2026-12-03T14:08:16.118511+00:00",
       "comment_key": "AaI8PAbcRUJSrg1oEg5L",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHAVrjm2Agd0E0loZem",
       "read_back": {
         "actions": [
@@ -12963,6 +13218,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:08:18+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:08:22.100944+00:00",
       "scope": "main",
       "transition": "accept",
@@ -13082,6 +13338,10 @@
     {
       "at": "2026-12-03T14:08:22.863141+00:00",
       "comment_key": "AaI8PCHkSrjJGF4Mw-Tp",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHAVrjm2Agd0E0loZen",
       "read_back": {
         "actions": [
@@ -13144,6 +13404,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:08:25+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:08:27.449995+00:00",
       "scope": "main",
       "transition": "accept",
@@ -13263,6 +13524,10 @@
     {
       "at": "2026-12-03T14:08:28.947401+00:00",
       "comment_key": "AaI8PDjn_ybu1wBZyHyG",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHAVroo2Agd0E0loZft",
       "read_back": {
         "actions": [
@@ -13324,6 +13589,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:08:31+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:08:33.944837+00:00",
       "scope": "main",
       "transition": "accept",
@@ -13442,6 +13708,10 @@
     {
       "at": "2026-12-03T14:08:34.694189+00:00",
       "comment_key": "AaI8PE-eSrjJGF4Mw-UV",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHAVroo2Agd0E0loZfu",
       "read_back": {
         "actions": [
@@ -13503,6 +13773,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:08:36+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:08:40.078466+00:00",
       "scope": "main",
       "transition": "accept",
@@ -13621,6 +13892,10 @@
     {
       "at": "2026-12-03T14:08:40.773369+00:00",
       "comment_key": "AaI8PGbm_ybu1wBZyHzL",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHAVrpg2Agd0E0loZfv",
       "read_back": {
         "actions": [
@@ -13682,6 +13957,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:08:42+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:08:43.808178+00:00",
       "scope": "main",
       "transition": "accept",
@@ -13800,6 +14076,10 @@
     {
       "at": "2026-12-03T14:08:44.840880+00:00",
       "comment_key": "AaI8PHbbwobpIqBPYjux",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHAVrpg2Agd0E0loZfw",
       "read_back": {
         "actions": [
@@ -13861,6 +14141,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:08:46+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:08:49.395050+00:00",
       "scope": "main",
       "transition": "accept",
@@ -13979,6 +14260,10 @@
     {
       "at": "2026-12-03T14:08:50.174240+00:00",
       "comment_key": "AaI8PIuU_ybu1wBZyH0G",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHAVrpg2Agd0E0loZfx",
       "read_back": {
         "actions": [
@@ -14040,6 +14325,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:08:51+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:08:53.255660+00:00",
       "scope": "main",
       "transition": "accept",
@@ -14158,6 +14444,10 @@
     {
       "at": "2026-12-03T14:08:53.982555+00:00",
       "comment_key": "AaI8PJpmbaq7MVI3me-y",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCW1XX3y-wQR5zDuy",
       "read_back": {
         "actions": [
@@ -14250,6 +14540,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:08:56+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:08:58.410603+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -14399,6 +14690,10 @@
     {
       "at": "2026-12-03T14:08:59.172832+00:00",
       "comment_key": "AaI8PK7HcHT3VCNKTDrj",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCW1XX3y-wQR5zDuz",
       "read_back": {
         "actions": [
@@ -14491,6 +14786,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:01+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:03.757268+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -14640,6 +14936,10 @@
     {
       "at": "2026-12-03T14:09:04.534714+00:00",
       "comment_key": "AaI8PMO3RhcFBI4jCgSI",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXBuX3y-wQR5zDu0",
       "read_back": {
         "actions": [
@@ -14732,6 +15032,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:06+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:07.805752+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -14881,6 +15182,10 @@
     {
       "at": "2026-12-03T14:09:08.466886+00:00",
       "comment_key": "AaI8PNG5wobpIqBPYj7b",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXDCX3y-wQR5zDu1",
       "read_back": {
         "actions": [
@@ -14973,6 +15278,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:09+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:11.398358+00:00",
       "scope": "main",
       "transition": "accept",
@@ -15122,6 +15428,10 @@
     {
       "at": "2026-12-03T14:09:11.627410+00:00",
       "comment_key": "AaI8PN41_ybu1wBZyH2o",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXDtX3y-wQR5zDu2",
       "read_back": {
         "actions": [
@@ -15214,6 +15524,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:12+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:14.466876+00:00",
       "scope": "main",
       "transition": "accept",
@@ -15363,6 +15674,10 @@
     {
       "at": "2026-12-03T14:09:14.661147+00:00",
       "comment_key": "AaI8POnl6QznXUtWNHNO",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXF4X3y-wQR5zDu9",
       "read_back": {
         "actions": [
@@ -15455,6 +15770,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:15+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:16.834658+00:00",
       "scope": "main",
       "transition": "accept",
@@ -15604,6 +15920,10 @@
     {
       "at": "2026-12-03T14:09:17.145508+00:00",
       "comment_key": "AaI8PPQgSgvXE4hY_lnm",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXFbX3y-wQR5zDu4",
       "read_back": {
         "actions": [
@@ -15696,6 +16016,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:18+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:21.221298+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -15845,6 +16166,10 @@
     {
       "at": "2026-12-03T14:09:21.431518+00:00",
       "comment_key": "AaI8PQRpwobpIqBPYj9M",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXFbX3y-wQR5zDu5",
       "read_back": {
         "actions": [
@@ -15937,6 +16262,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:22+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:24.808564+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -16086,6 +16412,10 @@
     {
       "at": "2026-12-03T14:09:25.107760+00:00",
       "comment_key": "AaI8PRK-RUJSrg1oEhCH",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXFbX3y-wQR5zDu6",
       "read_back": {
         "actions": [
@@ -16178,6 +16508,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:26+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:27.955061+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -16327,6 +16658,10 @@
     {
       "at": "2026-12-03T14:09:28.406029+00:00",
       "comment_key": "AaI8PR-YwobpIqBPYj9j",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXFbX3y-wQR5zDu7",
       "read_back": {
         "actions": [
@@ -16419,6 +16754,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:29+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:31.306901+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -16568,6 +16904,10 @@
     {
       "at": "2026-12-03T14:09:31.617772+00:00",
       "comment_key": "AaI8PSwkSgvXE4hY_lpH",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXFbX3y-wQR5zDu8",
       "read_back": {
         "actions": [
@@ -16660,6 +17000,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:32+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:35.012037+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -16809,6 +17150,10 @@
     {
       "at": "2026-12-03T14:09:35.353964+00:00",
       "comment_key": "AaI8PTq0_ybu1wBZyH4v",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXGgX3y-wQR5zDu-",
       "read_back": {
         "actions": [
@@ -16901,6 +17246,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:36+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:38.509666+00:00",
       "scope": "main",
       "transition": "accept",
@@ -17050,6 +17396,10 @@
     {
       "at": "2026-12-03T14:09:38.829423+00:00",
       "comment_key": "AaI8PUhfsKXLC5ndkHEf",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXHRX3y-wQR5zDu_",
       "read_back": {
         "actions": [
@@ -17142,6 +17492,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:39+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:41.049309+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -17291,6 +17642,10 @@
     {
       "at": "2026-12-03T14:09:41.467730+00:00",
       "comment_key": "AaI8PVLjcHT3VCNKTDwD",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXI2X3y-wQR5zDvB",
       "read_back": {
         "actions": [
@@ -17383,6 +17738,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:43+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:44.752770+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -17532,6 +17888,10 @@
     {
       "at": "2026-12-03T14:09:44.958191+00:00",
       "comment_key": "AaI8PWBKSrjJGF4Mw-bm",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXI2X3y-wQR5zDvC",
       "read_back": {
         "actions": [
@@ -17624,6 +17984,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:46+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:48.489658+00:00",
       "scope": "main",
       "transition": "accept",
@@ -17773,6 +18134,10 @@
     {
       "at": "2026-12-03T14:09:48.833746+00:00",
       "comment_key": "AaI8PW-owobpIqBPYj_c",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXI2X3y-wQR5zDvD",
       "read_back": {
         "actions": [
@@ -17865,6 +18230,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:50+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:09:53.316969+00:00",
       "scope": "main",
       "transition": "accept",
@@ -18014,6 +18380,10 @@
     {
       "at": "2026-12-03T14:09:55.461190+00:00",
       "comment_key": "AaI8PYmX_ybu1wBZyH6m",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHFCXIOX3y-wQR5zDvA",
       "read_back": {
         "actions": [
@@ -18106,6 +18476,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:09:57+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:01.314942+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -18255,6 +18626,10 @@
     {
       "at": "2026-12-03T14:10:01.661230+00:00",
       "comment_key": "AaI8PaJ_kA41Cxn6ZXVo",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHJ4Ao-HrvIuCVUapoO",
       "read_back": {
         "actions": [
@@ -18346,6 +18721,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:03+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:06.094601+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -18494,6 +18870,10 @@
     {
       "at": "2026-12-03T14:10:06.638009+00:00",
       "comment_key": "AaI8PbV-RhcFBI4jCgXv",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHQGO7G5zseDPltH1cp",
       "read_back": {
         "actions": [
@@ -18753,6 +19133,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:07+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:10.001170+00:00",
       "scope": "main",
       "transition": "accept",
@@ -19069,6 +19450,10 @@
     {
       "at": "2026-12-03T14:10:10.210729+00:00",
       "comment_key": "AaI8PcS5wobpIqBPYkB2",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHQGO8b5zseDPltH1ct",
       "read_back": {
         "actions": [
@@ -19130,6 +19515,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:12+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:13.465884+00:00",
       "scope": "main",
       "transition": "accept",
@@ -19248,6 +19634,10 @@
     {
       "at": "2026-12-03T14:10:13.796153+00:00",
       "comment_key": "AaI8PdDgRUJSrg1oEhIB",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHWuK2wbIMffHznGoZS",
       "read_back": {
         "actions": [
@@ -19339,6 +19729,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:15+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:17.110190+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -19487,6 +19878,10 @@
     {
       "at": "2026-12-03T14:10:17.422410+00:00",
       "comment_key": "AaI8Pd8YsKXLC5ndkHJF",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHWuLBEbIMffHznGoZb",
       "read_back": {
         "actions": [
@@ -19548,6 +19943,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:18+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:19.901167+00:00",
       "scope": "main",
       "transition": "accept",
@@ -19666,6 +20062,10 @@
     {
       "at": "2026-12-03T14:10:20.367225+00:00",
       "comment_key": "AaI8PeqAsKXLC5ndkHJo",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHWuLCEbIMffHznGoZd",
       "read_back": {
         "actions": [
@@ -19883,6 +20283,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:22+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:25.453955+00:00",
       "scope": "main",
       "transition": "accept",
@@ -20157,6 +20558,10 @@
     {
       "at": "2026-12-03T14:10:25.835838+00:00",
       "comment_key": "AaI8PgFrSgvXE4hY_lvO",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbS",
       "read_back": {
         "actions": [
@@ -20222,6 +20627,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:27+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:28.836202+00:00",
       "scope": "main",
       "transition": "accept",
@@ -20344,6 +20750,10 @@
     {
       "at": "2026-12-03T14:10:29.176568+00:00",
       "comment_key": "AaI8PgzpSgvXE4hY_lvr",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbT",
       "read_back": {
         "actions": [
@@ -20405,6 +20815,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:30+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:32.104485+00:00",
       "scope": "main",
       "transition": "accept",
@@ -20523,6 +20934,10 @@
     {
       "at": "2026-12-03T14:10:32.472406+00:00",
       "comment_key": "AaI8Phnv6QznXUtWNHb0",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbU",
       "read_back": {
         "actions": [
@@ -20550,12 +20965,12 @@
         "hash": "1e96ce9636a541eac05ac92c8538bf7f",
         "impacts": [
           {
-            "severity": "MEDIUM",
-            "softwareQuality": "RELIABILITY"
-          },
-          {
             "severity": "LOW",
             "softwareQuality": "MAINTAINABILITY"
+          },
+          {
+            "severity": "MEDIUM",
+            "softwareQuality": "RELIABILITY"
           }
         ],
         "internalTags": [],
@@ -20588,6 +21003,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:33+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:35.374573+00:00",
       "scope": "main",
       "transition": "accept",
@@ -20710,6 +21126,10 @@
     {
       "at": "2026-12-03T14:10:35.670838+00:00",
       "comment_key": "AaI8PiZW_ybu1wBZyICE",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbV",
       "read_back": {
         "actions": [
@@ -20771,6 +21191,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:37+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:38.679322+00:00",
       "scope": "main",
       "transition": "accept",
@@ -20889,6 +21310,10 @@
     {
       "at": "2026-12-03T14:10:39.382594+00:00",
       "comment_key": "AaI8PjTYSgvXE4hY_lw5",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbW",
       "read_back": {
         "actions": [
@@ -20916,12 +21341,12 @@
         "hash": "7bb8df29ae2107751743bed8988ed103",
         "impacts": [
           {
-            "severity": "MEDIUM",
-            "softwareQuality": "RELIABILITY"
-          },
-          {
             "severity": "LOW",
             "softwareQuality": "MAINTAINABILITY"
+          },
+          {
+            "severity": "MEDIUM",
+            "softwareQuality": "RELIABILITY"
           }
         ],
         "internalTags": [],
@@ -20954,6 +21379,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:40+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:42.240269+00:00",
       "scope": "main",
       "transition": "accept",
@@ -21076,6 +21502,10 @@
     {
       "at": "2026-12-03T14:10:42.551052+00:00",
       "comment_key": "AaI8PkErSgvXE4hY_lxR",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbX",
       "read_back": {
         "actions": [
@@ -21137,6 +21567,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:43+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:45.525769+00:00",
       "scope": "main",
       "transition": "accept",
@@ -21255,6 +21686,10 @@
     {
       "at": "2026-12-03T14:10:46.903914+00:00",
       "comment_key": "AaI8PlJAsKXLC5ndkHMi",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbY",
       "read_back": {
         "actions": [
@@ -21320,6 +21755,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:48+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:50.470730+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -21442,6 +21878,10 @@
     {
       "at": "2026-12-03T14:10:50.755705+00:00",
       "comment_key": "AaI8PmE5RhcFBI4jCgmL",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbZ",
       "read_back": {
         "actions": [
@@ -21469,12 +21909,12 @@
         "hash": "d808c7129c35b8425a56ef194f6dc521",
         "impacts": [
           {
-            "severity": "MEDIUM",
-            "softwareQuality": "RELIABILITY"
-          },
-          {
             "severity": "LOW",
             "softwareQuality": "MAINTAINABILITY"
+          },
+          {
+            "severity": "MEDIUM",
+            "softwareQuality": "RELIABILITY"
           }
         ],
         "internalTags": [],
@@ -21507,6 +21947,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:51+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:53.171428+00:00",
       "scope": "main",
       "transition": "accept",
@@ -21629,6 +22070,10 @@
     {
       "at": "2026-12-03T14:10:53.367146+00:00",
       "comment_key": "AaI8Pmt_6QznXUtWNHi3",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbba",
       "read_back": {
         "actions": [
@@ -21690,6 +22135,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:56+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:10:58.556044+00:00",
       "scope": "main",
       "transition": "accept",
@@ -21808,6 +22254,10 @@
     {
       "at": "2026-12-03T14:10:58.870780+00:00",
       "comment_key": "AaI8PoDiRhcFBI4jCgnW",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbb",
       "read_back": {
         "actions": [
@@ -21873,6 +22323,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:10:59+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:01.333273+00:00",
       "scope": "main",
       "transition": "accept",
@@ -21995,6 +22446,10 @@
     {
       "at": "2026-12-03T14:11:01.623363+00:00",
       "comment_key": "AaI8PpSp6QznXUtWNHkU",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbc",
       "read_back": {
         "actions": [
@@ -22056,6 +22511,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:05+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:08.852048+00:00",
       "scope": "main",
       "transition": "accept",
@@ -22174,6 +22630,10 @@
     {
       "at": "2026-12-03T14:11:09.737846+00:00",
       "comment_key": "AaI8Pqt1SrjJGF4Mw-nD",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbd",
       "read_back": {
         "actions": [
@@ -22239,6 +22699,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:10+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:13.617743+00:00",
       "scope": "main",
       "transition": "accept",
@@ -22361,6 +22822,10 @@
     {
       "at": "2026-12-03T14:11:13.970303+00:00",
       "comment_key": "AaI8Prv2RUJSrg1oEhXc",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbe",
       "read_back": {
         "actions": [
@@ -22422,6 +22887,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:14+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:16.786943+00:00",
       "scope": "main",
       "transition": "accept",
@@ -22540,6 +23006,10 @@
     {
       "at": "2026-12-03T14:11:17.159282+00:00",
       "comment_key": "AaI8PshzkA41Cxn6ZXc4",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbf",
       "read_back": {
         "actions": [
@@ -22567,12 +23037,12 @@
         "hash": "aec09c0bd614b4564e056320c65ce5dd",
         "impacts": [
           {
-            "severity": "MEDIUM",
-            "softwareQuality": "RELIABILITY"
-          },
-          {
             "severity": "LOW",
             "softwareQuality": "MAINTAINABILITY"
+          },
+          {
+            "severity": "MEDIUM",
+            "softwareQuality": "RELIABILITY"
           }
         ],
         "internalTags": [],
@@ -22605,6 +23075,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:18+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:20.822033+00:00",
       "scope": "main",
       "transition": "accept",
@@ -22727,6 +23198,10 @@
     {
       "at": "2026-12-03T14:11:21.212618+00:00",
       "comment_key": "AaI8Ptg9RUJSrg1oEhX6",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbg",
       "read_back": {
         "actions": [
@@ -22788,6 +23263,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:22+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:23.619434+00:00",
       "scope": "main",
       "transition": "accept",
@@ -22906,6 +23382,10 @@
     {
       "at": "2026-12-03T14:11:23.939687+00:00",
       "comment_key": "AaI8PuMEcHT3VCNKTD90",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbh",
       "read_back": {
         "actions": [
@@ -22971,6 +23451,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:25+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:26.830792+00:00",
       "scope": "main",
       "transition": "accept",
@@ -23093,6 +23574,10 @@
     {
       "at": "2026-12-03T14:11:27.069594+00:00",
       "comment_key": "AaI8Pu_TsKXLC5ndkHTx",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVkslMioAmihIVbbi",
       "read_back": {
         "actions": [
@@ -23154,6 +23639,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:28+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:30.026920+00:00",
       "scope": "main",
       "transition": "accept",
@@ -23272,6 +23758,10 @@
     {
       "at": "2026-12-03T14:11:30.342945+00:00",
       "comment_key": "AaI8PvvbsKXLC5ndkHVC",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVktKMioAmihIVbbj",
       "read_back": {
         "actions": [
@@ -23376,6 +23866,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:31+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:33.801992+00:00",
       "scope": "main",
       "transition": "accept",
@@ -23537,6 +24028,10 @@
     {
       "at": "2026-12-03T14:11:34.217155+00:00",
       "comment_key": "AaI8PwsV6QznXUtWNHov",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVktKMioAmihIVbbk",
       "read_back": {
         "actions": [
@@ -23627,6 +24122,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:35+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:37.293613+00:00",
       "scope": "main",
       "transition": "accept",
@@ -23774,6 +24270,10 @@
     {
       "at": "2026-12-03T14:11:37.537155+00:00",
       "comment_key": "AaI8PxgNkA41Cxn6ZXf-",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHcVktKMioAmihIVbbl",
       "read_back": {
         "actions": [
@@ -24046,6 +24546,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:39+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:41.007238+00:00",
       "scope": "main",
       "transition": "accept",
@@ -24375,6 +24876,10 @@
     {
       "at": "2026-12-03T14:11:41.400528+00:00",
       "comment_key": "AaI8PyckSgvXE4hY_l6n",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHf1GRiSajQlY95JOhB",
       "read_back": {
         "actions": [
@@ -24467,6 +24972,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:42+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:44.200942+00:00",
       "scope": "main",
       "transition": "accept",
@@ -24616,6 +25122,10 @@
     {
       "at": "2026-12-03T14:11:44.497806+00:00",
       "comment_key": "AaI8PzMeSgvXE4hY_l7b",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHf1GaSSajQlY95JOiF",
       "read_back": {
         "actions": [
@@ -24874,6 +25384,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:46+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:49.957760+00:00",
       "scope": "main",
       "transition": "accept",
@@ -25189,6 +25700,10 @@
     {
       "at": "2026-12-03T14:11:50.274010+00:00",
       "comment_key": "AaI8P0oBSrjJGF4Mw-uR",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHf1GbISajQlY95JOiH",
       "read_back": {
         "actions": [
@@ -25293,6 +25808,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:11:51+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:11:58.666173+00:00",
       "scope": "main",
       "transition": "accept",
@@ -25454,6 +25970,10 @@
     {
       "at": "2026-12-03T14:11:59.023292+00:00",
       "comment_key": "AaI8P2wTsKXLC5ndkHYi",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHf1GbISajQlY95JOiI",
       "read_back": {
         "actions": [
@@ -25572,6 +26092,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:00+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:02.129842+00:00",
       "scope": "main",
       "transition": "accept",
@@ -25747,6 +26268,10 @@
     {
       "at": "2026-12-03T14:12:02.522217+00:00",
       "comment_key": "AaI8P3nYkA41Cxn6ZXkv",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHf1GbISajQlY95JOiJ",
       "read_back": {
         "actions": [
@@ -25851,6 +26376,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:03+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:05.097267+00:00",
       "scope": "main",
       "transition": "accept",
@@ -26012,6 +26538,10 @@
     {
       "at": "2026-12-03T14:12:05.486722+00:00",
       "comment_key": "AaI8P4VaWFXTIza8cRTc",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHkQWkYnUy__Dukgu6c",
       "read_back": {
         "actions": [
@@ -26105,6 +26635,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:06+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:08.329508+00:00",
       "scope": "main",
       "transition": "accept",
@@ -26255,6 +26786,10 @@
     {
       "at": "2026-12-03T14:12:08.564719+00:00",
       "comment_key": "AaI8P5FNkA41Cxn6ZXla",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHkQWlcnUy__Dukgu7r",
       "read_back": {
         "actions": [
@@ -26332,6 +26867,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:10+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:13.132005+00:00",
       "scope": "main",
       "transition": "accept",
@@ -26466,6 +27002,10 @@
     {
       "at": "2026-12-03T14:12:13.452813+00:00",
       "comment_key": "AaI8P6RUsKXLC5ndkHaR",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHkQWp8nUy__Dukgu76",
       "read_back": {
         "actions": [
@@ -27019,6 +27559,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:14+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:15.789291+00:00",
       "scope": "main",
       "transition": "accept",
@@ -27629,6 +28170,10 @@
     {
       "at": "2026-12-03T14:12:16.197415+00:00",
       "comment_key": "AaI8P683baq7MVI3mfem",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHkQWppnUy__Dukgu71",
       "read_back": {
         "actions": [
@@ -27704,6 +28249,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:17+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:19.434075+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -27836,6 +28382,10 @@
     {
       "at": "2026-12-03T14:12:19.954508+00:00",
       "comment_key": "AaI8P73FsKXLC5ndkHbI",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHkQWqjnUy__Dukgu78",
       "read_back": {
         "actions": [
@@ -28235,6 +28785,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:21+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:23.234951+00:00",
       "scope": "main",
       "transition": "accept",
@@ -28691,6 +29242,10 @@
     {
       "at": "2026-12-03T14:12:23.450380+00:00",
       "comment_key": "AaI8P8uUSgvXE4hY_mAc",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaHzuHAINIrkaf_HT2su",
       "read_back": {
         "actions": [
@@ -28921,6 +29476,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:24+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:26.397507+00:00",
       "scope": "main",
       "transition": "accept",
@@ -29208,6 +29764,10 @@
     {
       "at": "2026-12-03T14:12:26.744047+00:00",
       "comment_key": "AaI8P9hbkA41Cxn6ZXqM",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIEscDaZ0QmHVDJOxc2",
       "read_back": {
         "actions": [
@@ -29299,6 +29859,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:27+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:29.512559+00:00",
       "scope": "main",
       "transition": "accept",
@@ -29447,6 +30008,10 @@
     {
       "at": "2026-12-03T14:12:29.830223+00:00",
       "comment_key": "AaI8P-R9sKXLC5ndkHcV",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIEscMmZ0QmHVDJOxc4",
       "read_back": {
         "actions": [
@@ -29538,6 +30103,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:30+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:32.387286+00:00",
       "scope": "main",
       "transition": "accept",
@@ -29686,6 +30252,10 @@
     {
       "at": "2026-12-03T14:12:32.732845+00:00",
       "comment_key": "AaI8P--Sbaq7MVI3mfgR",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIHVjmKDtg2mm_H0i1J",
       "read_back": {
         "actions": [
@@ -29824,6 +30394,7 @@
         "type": "VULNERABILITY",
         "updateDate": "2026-12-03T14:12:34+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:35.682882+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -30019,6 +30590,10 @@
     {
       "at": "2026-12-03T14:12:36.526058+00:00",
       "comment_key": "AaI8P_5xkA41Cxn6ZXrH",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIo6Xj2snnA0eTivz80",
       "read_back": {
         "actions": [
@@ -30082,6 +30657,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:37+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:39.441278+00:00",
       "scope": "main",
       "transition": "accept",
@@ -30202,6 +30778,10 @@
     {
       "at": "2026-12-03T14:12:39.949824+00:00",
       "comment_key": "AaI8QAvaRUJSrg1oEhqJ",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIo6Xj2snnA0eTivz81",
       "read_back": {
         "actions": [
@@ -30265,6 +30845,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:40+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:42.362886+00:00",
       "scope": "main",
       "transition": "accept",
@@ -30385,6 +30966,10 @@
     {
       "at": "2026-12-03T14:12:42.688553+00:00",
       "comment_key": "AaI8QBaD_ybu1wBZyIXv",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIo6Xj2snnA0eTivz82",
       "read_back": {
         "actions": [
@@ -30448,6 +31033,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:43+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:45.476104+00:00",
       "scope": "main",
       "transition": "accept",
@@ -30568,6 +31154,10 @@
     {
       "at": "2026-12-03T14:12:45.694350+00:00",
       "comment_key": "AaI8QCJmsKXLC5ndkHmH",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIo6Xj2snnA0eTivz83",
       "read_back": {
         "actions": [
@@ -30631,6 +31221,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:47+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:48.874905+00:00",
       "scope": "main",
       "transition": "accept",
@@ -30751,6 +31342,10 @@
     {
       "at": "2026-12-03T14:12:49.176480+00:00",
       "comment_key": "AaI8QDA7wobpIqBPYkVt",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIo6Xj2snnA0eTivz84",
       "read_back": {
         "actions": [
@@ -30814,6 +31409,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:50+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:51.935852+00:00",
       "scope": "main",
       "transition": "accept",
@@ -30934,6 +31530,10 @@
     {
       "at": "2026-12-03T14:12:52.528198+00:00",
       "comment_key": "AaI8QDz5_ybu1wBZyIZw",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIo6Xj2snnA0eTivz85",
       "read_back": {
         "actions": [
@@ -30997,6 +31597,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:12:53+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:12:55.712795+00:00",
       "scope": "main",
       "transition": "accept",
@@ -31117,6 +31718,10 @@
     {
       "at": "2026-12-03T14:12:56.061676+00:00",
       "comment_key": "AaI8QEq1baq7MVI3mfjP",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIxhO-voNJrTw8iCdzp",
       "read_back": {
         "actions": [
@@ -31176,6 +31781,7 @@
         "type": "BUG",
         "updateDate": "2026-12-03T14:12:57+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:13:00.156167+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -31292,6 +31898,10 @@
     {
       "at": "2026-12-03T14:13:00.518294+00:00",
       "comment_key": "AaI8QFwabaq7MVI3mfjt",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIxhO_AoNJrTw8iCdzq",
       "read_back": {
         "actions": [
@@ -31353,6 +31963,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:13:01+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:13:03.534115+00:00",
       "scope": "main",
       "transition": "accept",
@@ -31471,6 +32082,10 @@
     {
       "at": "2026-12-03T14:13:03.864877+00:00",
       "comment_key": "AaI8QGlB_ybu1wBZyIba",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIxhO_HoNJrTw8iCdzu",
       "read_back": {
         "actions": [
@@ -31587,6 +32202,7 @@
         "type": "BUG",
         "updateDate": "2026-12-03T14:13:04+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:13:06.427095+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -31760,6 +32376,10 @@
     {
       "at": "2026-12-03T14:13:06.957355+00:00",
       "comment_key": "AaI8QHWKWFXTIza8cRts",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIxhO_NoNJrTw8iCdzv",
       "read_back": {
         "actions": [
@@ -31839,6 +32459,7 @@
         "type": "BUG",
         "updateDate": "2026-12-03T14:13:08+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:13:10.061987+00:00",
       "scope": "main",
       "transition": "falsepositive",
@@ -31975,6 +32596,10 @@
     {
       "at": "2026-12-03T14:13:10.289340+00:00",
       "comment_key": "AaI8QIJbSrjJGF4Mw-8V",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIxhO_UoNJrTw8iCdzw",
       "read_back": {
         "actions": [
@@ -32471,6 +33096,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:13:11+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:13:13.246942+00:00",
       "scope": "main",
       "transition": "accept",
@@ -33024,6 +33650,10 @@
     {
       "at": "2026-12-03T14:13:13.576766+00:00",
       "comment_key": "AaI8QI8W_ybu1wBZyIcd",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIxhO_boNJrTw8iCdz0",
       "read_back": {
         "actions": [
@@ -33085,6 +33715,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:13:14+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:13:16.044305+00:00",
       "scope": "main",
       "transition": "accept",
@@ -33203,6 +33834,10 @@
     {
       "at": "2026-12-03T14:13:16.369192+00:00",
       "comment_key": "AaI8QJoTsKXLC5ndkHs9",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIxhO_boNJrTw8iCdz1",
       "read_back": {
         "actions": [
@@ -33391,6 +34026,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:13:17+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:13:19.491913+00:00",
       "scope": "main",
       "transition": "accept",
@@ -33636,6 +34272,10 @@
     {
       "at": "2026-12-03T14:13:19.872339+00:00",
       "comment_key": "AaI8QKezsKXLC5ndkHtZ",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIxhO_boNJrTw8iCdzz",
       "read_back": {
         "actions": [
@@ -34104,6 +34744,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:13:21+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:13:23.342597+00:00",
       "scope": "main",
       "transition": "accept",
@@ -34629,6 +35270,10 @@
     {
       "at": "2026-12-03T14:13:23.648621+00:00",
       "comment_key": "AaI8QLbb6QznXUtWNH68",
+      "current_capture": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+        "sha256": "eadff1e728c8463d9238c5d46fff338625236ce9f437d6433d2a6bef71a0e44c"
+      },
       "key": "AaIxhO_ioNJrTw8iCdz2",
       "read_back": {
         "actions": [
@@ -34725,6 +35370,7 @@
         "type": "CODE_SMELL",
         "updateDate": "2026-12-03T14:13:24+0000"
       },
+      "read_back_at": "2026-12-03T18:10:28.640984+00:00",
       "read_back_observed_at": "2026-12-03T14:13:26.695859+00:00",
       "scope": "main",
       "transition": "accept",
@@ -34876,6 +35522,12 @@
       }
     }
   ],
+  "original_complete_write_receipt": {
+    "git_revision": "a731ef1da09a4129a8ec8bd02f6644074c73bc7f",
+    "note": "Complete original128 comments/transitions/initial readbacks and all actual original chronology remain immutable. No original write was repeated.",
+    "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/remote-dispositions.json",
+    "sha256": "71c0fb64f10d5755f853e405482fd6cf207705ea5f64395871cf8fe810c8c57d"
+  },
   "packet": {
     "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-preparation.json",
     "sha256": "5750189fce6e927a23907737deb90f909fb842db7927c879905576a184375407"
@@ -89435,5 +90087,5 @@
     "phase7_work": false
   },
   "started_at": "2026-12-03T14:04:55.116247+00:00",
-  "status": "all128-approved-comments-transitions-and-live-readbacks-complete"
+  "status": "all128-original-approved-writes-preserved; current-actual-final-capture-readbacks-refreshed"
 }

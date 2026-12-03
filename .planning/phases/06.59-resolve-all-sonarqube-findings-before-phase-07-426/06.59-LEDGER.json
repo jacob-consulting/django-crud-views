@@ -411,10 +411,28 @@
       "scope": "pr:429"
     }
   ],
-  "counts": {
-    "fixed-local": 1008,
-    "nonactionable-local": 131
-  },
+  "final_receipts": [
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/core-matrix.json",
+      "sha256": "4214f22ddb75d898bb3a29944c0ad3d16e612e60464eb116fdf6a4f7c75e28bc"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/examples-matrix.json",
+      "sha256": "a320577a705eb058c963c9969c5a7f36ae1b19e603ca6f1d92dbac34c4314e05"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json",
+      "sha256": "1b16807cb8e7ef63bf3e3e8b2c879ebe0f9af4f765ef9761c79f16acdcb67e46"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/browser-package.json",
+      "sha256": "7bd9aec6711b24a0673f83bf018dafac4ea02d7794f8b06f2a0524aea9ab4d9b"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/local-checks.json",
+      "sha256": "3a795c590c3bef7e6e0418ba2ee1715225ab03c647c7bae032789e050bd8d119"
+    }
+  ],
   "findings": [
     {
       "aliases": [],
@@ -52085,15 +52103,6 @@
       }
     }
   ],
-  "note": "Actual 76 owner validations; current independent review and final aggregate pending. Local remote_status is a workflow field; existing approved 128 writes/readbacks remain factual history.",
-  "prior_evidence": {
-    "final_cli_reverify_original": {
-      "git_revision": "17c918098a5b41305920ca43b8ec5dab60c09216",
-      "note": "Complete original bytes, original argv/count/log/environment and nested earlier provenance remain in this immutable Git object. Historical evidence is not current coverage.",
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json",
-      "sha256": "79d05897e77a1d9ca06053e88b01fd00b5850d2737cf882682ec1f420b5209ae"
-    }
-  },
   "project": "jacob-consulting_django-crud-views",
-  "stage": "local-candidate-awaiting-independent-review-and-final-aggregate"
+  "stage": "local"
 }

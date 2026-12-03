@@ -66,7 +66,11 @@ Pre-commit hook: `ruff-format` runs on commit.
 
 ## GSD Workflow
 
-After each `$gsd-ship` run, run `$gsd-map-codebase` to refresh the codebase maps before starting subsequent work.
+Refresh the codebase maps (`$gsd-map-codebase`) when starting a new phase, not as part of `$gsd-ship`: shipping runs
+after the PR exists and often with a less capable model. Run the refresh on `main`, after the previous phase's PR has
+merged, commit `.planning/codebase/` to `main`, and only then create the phase worktree. Skip it when no PR has merged
+since the last refresh. For a wave of phases that run in parallel, refresh once before creating the wave's worktrees,
+never inside a phase branch, so the phase PRs carry no map changes and cannot conflict on them.
 
 ### Creating a phase worktree
 

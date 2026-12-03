@@ -349,7 +349,7 @@ Renumbering history (no phase is inserted into ROADMAP yet):
 ## Process notes
 
 - **Inserting phases:** use the usual GSD insert flow for 06.60–06.68 and 08. Use `$gsd-workspace --new` per phase, following the CLAUDE.md worktree convention (e.g. `cv-phase-06-60`, branch `gsd/phase-06.60`).
-- **Codebase maps:** after each `$gsd-ship`, run `$gsd-map-codebase`. That is due now for 06.59. In a parallel wave, run it once after the last phase of the wave merges, not after each one.
+- **Codebase maps:** per the updated CLAUDE.md rule (AGENTS.md is a symlink to it), refresh `$gsd-map-codebase` on `main` when starting a phase, not after `$gsd-ship`. Refresh once before creating each wave's worktrees, now as well since 06.59 has merged, and never inside a phase branch.
 - **Merge order within a wave:** any order. Rebase the remaining branches on `CHANGELOG.md` only.
 - **ROADMAP and STATE bookkeeping on `main`:**
   - The 06.59 entry is still unticked (`- [ ] **Phase 06.59 …`), and STATE.md says "executing / Next: $gsd-execute-phase 06.59" although #433 is merged. Close these out before inserting the new phases.

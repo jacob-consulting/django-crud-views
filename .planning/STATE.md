@@ -1,25 +1,25 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 7
-current_phase_name: Theme-surface stability policy
+current_phase: 08
+current_phase_name: Cut rc1 and launch the ecosystem
 current_plan: Not started
 status: planning
-stopped_at: Phase 06.59 complete, ready to plan Phase 7
-last_updated: "2026-12-03T18:46:42.884Z"
+stopped_at: "Phase 08 added for issue #449, ready to plan; waves 1–3 and manual launch steps recorded"
+last_updated: "2026-12-03T20:24:16.241Z"
 last_activity: 2026-12-03
-last_activity_desc: Phase 06.59 complete, transitioned to Phase 7
-state_head: 01d2e9bf839c532cf179ad9e34d6a2551098c79a
+last_activity_desc: "Phase 08 added for issue #449, ready to plan"
+state_head: d601b83ac90d4155bfae680594fe9dca5c68f7a7
 progress:
-  total_phases: 66
+  total_phases: 79
   completed_phases: 65
   total_plans: 388
   completed_plans: 388
-  percent: 98
+  percent: 82
 milestone_name: milestone
 ---
 
-Total Phases: 66
+Total Phases: 79
 Completed Phases: 65
 
 # Project State
@@ -29,19 +29,19 @@ Completed Phases: 65
 See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 07 — Theme-surface stability policy (not started)
+**Current focus:** Phase 08 — release readiness and maintainer launch sequence (not planned; waves 1–3 must merge)
 
 ## Current Position
 
-Phase: 7 — Theme-surface stability policy
+Phase: 08 — Cut rc1 and launch the ecosystem (#449)
 Current Plan: Not started
 Total Plans in Phase: 0
 Status: Ready to plan
-Last activity: 2026-12-03 — Phase 06.59 complete, transitioned to Phase 7
+Last activity: 2026-12-03 — Phase 08 added for issue #449, ready to plan
 
-Next: $gsd-discuss-phase 07
+Next: $gsd-plan-phase 08
 
-Progress: [█████████░] 98% of phases complete (65/66); 388/388 planned plans executed
+Progress: [████████░░] 82% of phases complete (65/79); 388/388 planned plans executed
 
 ### Phase 06.59 complete — 2026-12-03
 
@@ -3466,6 +3466,20 @@ None yet.
 - Phase 06.57 inserted after Phase 06.56: Document and demonstrate an explicit navigation root on a flat question detail page (#428); preserve Tabler findings 47–48, existing demo access boundaries and request-level regression acceptance. Before Phase 7; separate SonarQube cleanup #426 remains required. (URGENT)
 - Phase 06.58 inserted after Phase 06.57: Make stock experimental navigation tree styles easier for themes to override (#430); issue assigns Phase 06.58; complete before Phase 7, with SonarQube cleanup #426 still required separately (URGENT)
 - Phase 06.59 inserted after Phase 06.58: Resolve all SonarQube findings before Phase 07 (#426); refreshed main inventory 1139 findings, reliability/security gates C, required A (URGENT)
+- Phase 06.60 inserted after Phase 06.59: Fix the 500s and unclear naming-check messages found in the 1.0.0rc1 review (#436); rc1 wave 1, parallel with 06.61–06.65; complete before Phase 7. (URGENT)
+- Phase 06.61 inserted after Phase 06.60: Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437); rc1 wave 1, parallel with 06.60 and 06.62–06.65; complete before Phase 7. (URGENT)
+- Phase 06.62 inserted after Phase 06.61: Make stability.md core imports match the code and rename OrderedUpDownPermissionRequired (#438); rc1 wave 1, parallel with 06.60, 06.61 and 06.63–06.65; complete before Phase 7. (URGENT)
+- Phase 06.63 inserted after Phase 06.62: Prepare packaging, CI and security policy for 1.0.0rc1 (#439); rc1 wave 1, parallel with 06.60–06.62, 06.64 and 06.65; complete before Phase 7. (URGENT)
+- Phase 06.64 inserted after Phase 06.63: Fix the README quick start and make every reference page reachable (#440); rc1 wave 1, parallel with 06.60–06.63 and 06.65; complete before Phase 7. (URGENT)
+- Phase 06.65 inserted after Phase 06.64: Run Tabler and CoreUI suites against PR core in non-blocking CI (#441); rc1 wave 1, parallel with 06.60–06.64; maintainer-owned theme overrides and Tabler test fix required before execution. (URGENT)
+- Phase 06.66 inserted after Phase 06.65: Classify app-developer APIs and guard policy/exports/docs in three directions (#442, non-theme #89); rc1 wave 2 after all wave 1 merges, parallel with 06.67/06.68; theme surface remains Phase 07. (URGENT)
+- Phase 06.67 inserted after Phase 06.66: Restructure the migration guide around the upgrade checklist (#443); rc1 wave 2 after wave 1 merges, parallel with 06.66/06.68; preserve anchors, heading levels, browser recipes and assertions. (URGENT)
+- Phase 06.68 inserted after Phase 06.67: Document copy-paste base/layout templates and warn when the full layout chain lacks cv_content (#444, W111); rc1 wave 2 after wave 1 merges, parallel with 06.66/06.67; tutorial follows in 06.69. (URGENT)
+- Phase 06.69 inserted after Phase 06.68: Make tutorial Parts 1–6 runnable with subprocess checkpoints and current screenshots (#445); rc1 wave 3 alongside 07/07.1/07.2, after 06.62/06.66/06.68; final-release fallback remains optional. (URGENT)
+- Phase 07 edited: Applied user-approved issue #446 scope to existing Phase 07: category tiers, public get_icon_renderer and existing guard extension; rc1 wave 3 alongside 06.69/07.1/07.2; check IDs and floors split out.
+- Phase 07.1 inserted after Phase 07: Make system check IDs condition-unique, inventory them and declare them stable (#447); rc1 wave 3 alongside 06.69/07/07.2, depends on 06.67; moved IDs require Breaking and migration entries. (URGENT)
+- Phase 07.2 inserted after Phase 07.1: Test all declared direct-dependency floors in CI and document STAB-05 including Bootstrap (#448); rc1 wave 3 alongside 06.69/07/07.1; CI placement and existing floor-session integration remain planning decisions. (URGENT)
+- Phase 08 added: Cut rc1 and launch the ecosystem (#449); rc1 wave 4 alone after waves 1–3; preserve PR readiness gates and distinct ordered maintainer tag/publication/ecosystem/announcement steps.
 
 ## Deferred Items
 
@@ -3476,5 +3490,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-12-03T04:53:04.747Z
-Stopped at: Phase 06.59 complete, ready to plan Phase 7
+Stopped at: Phase 08 added for issue #449, ready to plan; waves 1–3 and manual launch steps recorded
 Resume file: None

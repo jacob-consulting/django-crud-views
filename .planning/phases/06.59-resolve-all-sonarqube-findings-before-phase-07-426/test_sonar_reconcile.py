@@ -710,6 +710,17 @@ def final_receipts(root, verification):
                         install_paths={"purelib": "/environment/lib/site-packages"},
                     )
                     item["env"]["CV_ACCESS_RECORD_REQUESTS"] = parts[2][-1]
+                    item["argv"] = ["pytest", "tests", "-n", "auto"]
+                    item["argv"] += (
+                        [
+                            "--cov",
+                            "--cov-report=term-missing",
+                            f"--cov-report=xml:coverage-py{parts[0][7:]}-dj{parts[1][7:]}.xml",
+                        ]
+                        if parts[2][-1] == "0"
+                        else ["--no-cov"]
+                    )
+                    item["argv"] += ["-n", "4"]
                 else:
                     item["cwd"] = "examples/bootstrap5"
                     item["argv"] = ["pytest", "-n", "4"]
@@ -1007,6 +1018,109 @@ def test_operation_followup_runs_exact_required_plan34_scripts(evidence):
             item.update(argv=argv, _run_output=result.stdout + result.stderr)
             bind_observation(item)
             sonar.check_observation(item["id"], item, "local-checks.json", root, root)
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "omitted",
+        "disabled",
+        "appended-disable",
+        "inherited-disable",
+        "source-equals",
+        "source-split",
+        "inherited-source",
+        "missing-term",
+        "missing-xml",
+        "wrong-xml",
+        "empty-report",
+        "duplicate-term",
+        "duplicate-xml",
+        "append",
+        "branch",
+        "duplicate-source",
+        "threshold",
+        "mode1-omitted",
+        "mode1-enabled",
+        "mode1-inherited-only",
+    ],
+)
+def test_coverage_followup_rejects_mode_contract_overrides(evidence, case):
+    root, _, _, _, _, record = evidence
+    final_receipts(root, record["verification"][0])
+    entries = sonar.read(root / "evidence/core-matrix.json")["verification"]
+    item = entries[case.startswith("mode1-")]
+    if case in {"omitted", "mode1-omitted", "mode1-inherited-only"}:
+        item["argv"] = ["pytest", "tests"]
+        if case == "mode1-inherited-only":
+            item["env"]["PYTEST_ADDOPTS"] = "--no-cov"
+    elif case == "disabled":
+        item["argv"] = ["pytest", "tests", "--no-cov"]
+    elif case == "mode1-enabled":
+        item["argv"] = entries[0]["argv"]
+    elif case == "inherited-disable":
+        item["env"]["PYTEST_ADDOPTS"] = "--no-cov"
+    elif case == "inherited-source":
+        item["env"]["PYTEST_ADDOPTS"] = "--cov=unrelated"
+    elif case in {"source-equals", "source-split"}:
+        position = item["argv"].index("--cov")
+        item["argv"][position : position + 1] = (
+            ["--cov=unrelated"] if case == "source-equals" else ["--cov", "unrelated"]
+        )
+    elif case in {"missing-term", "missing-xml", "wrong-xml"}:
+        value = "--cov-report=term-missing" if case == "missing-term" else "--cov-report=xml:coverage-py3.12-dj4.2.xml"
+        position = item["argv"].index(value)
+        if case == "wrong-xml":
+            item["argv"][position] = "--cov-report=xml:coverage-py3.13-dj4.2.xml"
+        else:
+            item["argv"].pop(position)
+    else:
+        item["argv"].append(
+            {
+                "appended-disable": "--no-cov",
+                "empty-report": "--cov-report=",
+                "duplicate-term": "--cov-report=term-missing:skip-covered",
+                "duplicate-xml": "--cov-report=xml:other.xml",
+                "append": "--cov-append",
+                "branch": "--cov-branch",
+                "duplicate-source": "--cov",
+                "threshold": "--cov-fail-under=0",
+            }[case]
+        )
+    bind_observation(item)
+    with pytest.raises(ValueError):
+        sonar.check_observation(item["id"], item, "core-matrix.json", root, root)
+
+
+@pytest.mark.parametrize("case", ["python-module", "split-reports", "inherited-reports", "mode1-inherited-coverage"])
+def test_coverage_followup_accepts_actual_modes_and_effective_options(evidence, case):
+    root, _, _, _, _, record = evidence
+    final_receipts(root, record["verification"][0])
+    entries = sonar.read(root / "evidence/core-matrix.json")["verification"]
+    item = entries[case.startswith("mode1-")]
+    if case == "python-module":
+        item["argv"] = ["/environment/bin/python3.12", "-m", "pytest", *item["argv"][1:], "-vv"]
+    elif case == "split-reports":
+        item["argv"] = [
+            "pytest",
+            "tests",
+            "--cov",
+            "--cov-report",
+            "xml:coverage-py3.12-dj4.2.xml",
+            "--cov-report",
+            "term-missing",
+            "-n",
+            "auto",
+            "-n4",
+            "-q",
+        ]
+    elif case == "inherited-reports":
+        item["argv"] = ["pytest", "tests", "--cov", "-n", "4"]
+        item["env"]["PYTEST_ADDOPTS"] = "--cov-report term-missing --cov-report=xml:coverage-py3.12-dj4.2.xml"
+    else:
+        item["env"]["PYTEST_ADDOPTS"] = "--cov=crud_views --cov-report=term-missing --strict-markers"
+    bind_observation(item)
+    sonar.check_observation(item["id"], item, "core-matrix.json", root, root)
 
 
 def accepted_review(root, sha):

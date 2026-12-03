@@ -763,8 +763,10 @@ def runner_args(argv, name):
     return argv[1:]
 
 
-def pytest_selection(args):
-    """The nox command grammar: targets, harmless reporting/workers/coverage, deselection."""
+def pytest_selection(args, coverage=None):
+    """Parse existing nox options, retaining coverage operations for core mode checks."""
+    if coverage is None:
+        coverage = []
     targets, deselected = [], []
     flags = {
         "-q",
@@ -806,13 +808,19 @@ def pytest_selection(args):
             break
         option, equals, value = arg.partition("=")
         if arg in flags:
+            if arg in {"--no-cov", "--cov-append", "--cov-branch"}:
+                coverage.append((arg, None))
             i += 1
             continue
         if arg == "--cov":
+            source = None
             if i + 1 < len(args) and not args[i + 1].startswith("-"):
                 i += 1
+                source = args[i]
+            coverage.append(("--cov", source))
         elif arg.startswith("--cov="):
             require(value and not value.startswith("-"), "invalid coverage source")
+            coverage.append(("--cov", value))
         elif option in values or (arg.startswith(("-n", "-r")) and len(arg) > 2 and not arg.startswith("--")):
             if arg.startswith(("-n", "-r")) and len(arg) > 2 and not arg.startswith("--"):
                 option, value = arg[:2], arg[2:]
@@ -835,6 +843,8 @@ def pytest_selection(args):
                 require(value.isdigit(), "invalid duration count")
             elif option == "--deselect":
                 deselected.append(value)
+            elif option == "--cov-report":
+                coverage.append((option, value))
         else:
             require(not arg.startswith("-"), f"unsupported/narrowing pytest option: {arg}")
             targets.append(arg)
@@ -848,9 +858,13 @@ def check_pytest(entry, targets, deselected=()):
     require(env["PYTEST_PLUGINS"] in (None, ""), "inherited pytest plugins")
     inherited = env["PYTEST_ADDOPTS"]
     require(inherited is None or isinstance(inherited, str), "invalid inherited pytest options")
-    require(pytest_selection(shlex.split(inherited or "")) == ([], []), "inherited pytest selection")
-    selected, skipped = pytest_selection(runner_args(entry["argv"], "pytest"))
+    inherited_coverage, command_coverage = [], []
+    require(
+        pytest_selection(shlex.split(inherited or ""), inherited_coverage) == ([], []), "inherited pytest selection"
+    )
+    selected, skipped = pytest_selection(runner_args(entry["argv"], "pytest"), command_coverage)
     require(selected == list(targets) and skipped == list(deselected), "wrong/narrowed pytest suite selection")
+    return inherited_coverage, command_coverage
 
 
 def final_diff_scope(entry, root, phase):
@@ -947,7 +961,18 @@ def check_observation(id_, entry, role, root, phase):
             "wrong Django version",
         )
         if role == "core-matrix.json":
-            check_pytest(entry, ["tests"])
+            inherited_coverage, command_coverage = check_pytest(entry, ["tests"])
+            if mode == "0":
+                coverage = inherited_coverage + command_coverage
+                reports = [value for option, value in coverage if option == "--cov-report"]
+                require(
+                    coverage.count(("--cov", None)) == 1
+                    and len(coverage) == 3
+                    and sorted(reports) == sorted(["term-missing", f"xml:coverage-py{py}-dj{dj}.xml"]),
+                    "wrong configured-source core coverage/reports",
+                )
+            else:
+                require(("--no-cov", None) in command_coverage, "recorder-1 requires explicit --no-cov")
             require(entry.get("env", {}).get("CV_ACCESS_RECORD_REQUESTS") == mode, "wrong recorder mode")
             origin = Path(entry.get("import_origin", "")).resolve()
             installs = entry.get("install_paths", {})

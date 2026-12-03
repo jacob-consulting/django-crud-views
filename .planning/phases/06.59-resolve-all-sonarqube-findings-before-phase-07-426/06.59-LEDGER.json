@@ -411,10 +411,28 @@
       "scope": "pr:429"
     }
   ],
-  "counts": {
-    "fixed-local": 1008,
-    "nonactionable-local": 131
-  },
+  "final_receipts": [
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/core-matrix.json",
+      "sha256": "92c1632182b4cdd2641b45b10bc5d8721a1a2ade898a30848f008c5e3d144d32"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/examples-matrix.json",
+      "sha256": "db1f467bd7840eaa054bd0cc199ec16a6255d8e7a884875b9e4e04f40ccf10ec"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json",
+      "sha256": "3c9c3f5bb63613ac3b2025ccbe390f1957e234952459e2f4b1abf852f631b4de"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/browser-package.json",
+      "sha256": "306b15c696f6a78cd24ffcd89c8162ec806be0479026143359355b143448f02c"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/local-checks.json",
+      "sha256": "1a6c858d7afe487cdf2ec8ae904e81becc6599b7ce436cc0f9dd5dd415f2048e"
+    }
+  ],
   "findings": [
     {
       "aliases": [],
@@ -51799,15 +51817,6 @@
       }
     }
   ],
-  "note": "Candidate serialization from actual76 individual owner validations. This is not the final aggregate or accepted independent review. All remote_status values remain pending.",
-  "prior_evidence": {
-    "main_reverify_original": {
-      "git_revision": "c58876eb13b7c48cd8eb09f3c9473decc7aed2f7",
-      "note": "Complete original bytes, original argv/count/log/environment and nested earlier provenance remain in this immutable Git object. Historical evidence is not current coverage.",
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json",
-      "sha256": "f693d8bcaa6871ae4eca2e62132c19bb3c54427351a8f757e93771c93163d7a2"
-    }
-  },
   "project": "jacob-consulting_django-crud-views",
-  "stage": "local-candidate-awaiting-independent-review-and-final-aggregate"
+  "stage": "local"
 }

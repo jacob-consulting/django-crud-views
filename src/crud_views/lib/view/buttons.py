@@ -519,6 +519,19 @@ def _static_submit_controls(form_class, workflow_form, presentation):
     return []
 
 
+def _static_delete_controls(form_class):
+    """Stock delete controls, or None when the helper provider is dynamic."""
+    from crud_views.lib.crispy.form import CrispyDeleteForm
+
+    if not _inherits(form_class, "helper", CrispyDeleteForm):
+        return None
+    if _inherits(form_class, "get_delete_button", CrispyDeleteForm) and _inherits(
+        form_class, "get_delete_button_kwargs", CrispyDeleteForm
+    ):
+        return [("delete", _declared(form_class, "delete_icon"))]
+    return []
+
+
 def _static_form_controls(form_class: type, view_class: type) -> list[tuple[str, Any]]:
     """(form kind, icon) of each control a package form helper renders, for the hooks that are still the package's.
 
@@ -543,18 +556,12 @@ def _static_form_controls(form_class: type, view_class: type) -> list[tuple[str,
     presentation = _declared(view_class, "cv_transition_presentation") if workflow_form else "radio"
     if presentation not in ("radio", "buttons"):
         return []
-    controls: list[tuple[str, Any]] = []
     if issubclass(form_class, CrispyDeleteForm):
-        if not _inherits(form_class, "helper", CrispyDeleteForm):
-            return []
-        if _inherits(form_class, "get_delete_button", CrispyDeleteForm) and _inherits(
-            form_class, "get_delete_button_kwargs", CrispyDeleteForm
-        ):
-            controls.append(("delete", _declared(form_class, "delete_icon")))
+        controls = _static_delete_controls(form_class)
     else:
         controls = _static_submit_controls(form_class, workflow_form, presentation)
-        if controls is None:
-            return []
+    if controls is None:
+        return []
     if _inherits(form_class, "get_cancel_button", CrispyFormMixin) and _inherits(
         form_class, "get_cancel_button_kwargs", workflow_form or CrispyFormMixin
     ):

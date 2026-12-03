@@ -1,97 +1,178 @@
 {
-  "project": "jacob-consulting_django-crud-views",
-  "status": "accepted",
   "blockers": [],
-  "reviewed_head": "03a94d67b1a27b61586942a6b68e5d908cbfa71a",
+  "history_reports": [
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime.md",
+      "sha256": "a81264128d4f2e7d5a770cb553c99d1028b53d221658384ba5ace5c81da85f83"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime-followup.md",
+      "sha256": "baebbfca050971443fd206b85ac67b19a51816cccd5112cdc6ad7200e9844fdd"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime-final.md",
+      "sha256": "28fc17d6c78e8131360104a7f539ae404e1265a5f9ea53eabf16157f3ebbc9dd"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-pr433-followup.md",
+      "sha256": "d8f1fcb8661e6ed1740904a736070971a531d8e760f12dcfe30312b92311afc4"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-final-acceptance.md",
+      "sha256": "f11e73a5b2322bb1625211b341e262b46c90a9b3c8c68b57e0d708aab73497e6"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime-acceptance.md",
+      "sha256": "2a203e5c524265625a18839d89b88d10b7a335936b447707dcdb542020a8d584"
+    }
+  ],
+  "prior_acceptance": {
+    "git_revision": "a27e93e8056c1e6cc6224d27349abc5feb83f0df",
+    "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
+    "previous": {
+      "git_revision": "03a94d67b1a27b61586942a6b68e5d908cbfa71a",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
+      "previous": {
+        "git_revision": "09401e807652423546d66d82d8858122484eeedd",
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
+        "previous": {
+          "git_revision": "a4726ec48fb3721cc1530ef7e31451b5ef7397bd",
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
+          "previous": {
+            "git_revision": "e5621217e488709940e8eb035025b7e5e26ce0ed",
+            "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
+            "sha256": "620279f3c9ec5a2645e28452bb0b8b7a57ba9e0e9d3408f4238537aaff20a3b4"
+          },
+          "sha256": "ed979081d190fe34f9db55bb24d61630b27a461f99c3843f3dea1d03b57f0ee4"
+        },
+        "sha256": "3b1d877922dcffef2642be224ad1c2b3577df5f5d49e39b0af0f4b3a78af43cf"
+      },
+      "sha256": "6557616477853201d7006f7c2268822d963aabf405daf1b30df225a5fde36be3"
+    },
+    "sha256": "4ef528f737f777ae725e9be5f2fa4c5d9fcde8d5edac4d1a4165bb64e41cc445"
+  },
+  "project": "jacob-consulting_django-crud-views",
+  "reports": [
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-final-cli.md",
+      "sha256": "524dde31cea34c752df784d93f54d0ae5b6ff2bd64348027f6ce671221bef1c5"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW.md",
+      "sha256": "524dde31cea34c752df784d93f54d0ae5b6ff2bd64348027f6ce671221bef1c5"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-main-packet.md",
+      "sha256": "a01300cd9c9e4db79616d7915e8bc6cae08620ca1afcd326be05e018de0513c5"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-main-acceptance.md",
+      "sha256": "7a18cec91699da554a73f736eeac300f710bea7738b184fac1308a153487b576"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-authorization_tests.md",
+      "sha256": "3fbc4909a93147ab07d0f936113f783d93b514c9c5d0fc8cfddb22d4c7a18d9f"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-other_tests.md",
+      "sha256": "147b92672a80776fd3d3b4da079b0b6b0ef5908c1f1d36c8fd1407c9833ff4cf"
+    }
+  ],
+  "reviewed_at": "2026-12-03T17:49:57Z",
+  "reviewed_head": "a27e93e8056c1e6cc6224d27349abc5feb83f0df",
   "scope_hashes": {
     ".github/workflows/demo.yml": "175ae31d6830d499b42688ed3a11413b129c06b125cb11200ce4ae5b35ec5b47",
     ".planning/phases/06-form-button-leaf/06-js-verify.sh": "09d9235a7cd37b5bd27d796898334c313fe5747726f979b7355f2a3f48b74aae",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-07-PLAN.md": "b8fe9e6d5ddcbfd4ce36cba2ed0f53e88d8909b97fd1910d4bf3eb7ff6c98938",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-33-PLAN.md": "f0eb683d119c4a111fbcd37b468220ab0f42fedcc557345794b0157e4b24c18b",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-34-PLAN.md": "da4953784cc0109ce20e42e760eb9c5b032f4c6202bd86557dc3dfdfeee162df",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-35-PLAN.md": "3bf5a08738a5245047939632b4ca7eba6e8f01b59ea6973f48452be25ad16859",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-36-PLAN.md": "6c42e30ce836d60cd521feec9ee639f26fdca5e7d9a32f49cc9b1e8bc14c9682",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-EXECUTION-CONTRACT.md": "2c6cefe16b344e2383f99be4c23c8705a1dfd7db8237806f9d7cd1d2c46b4362",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-PLAN-INDEX.json": "c0a5963db3be01ed7b263b896eba3f1250c1573d3446f2bb9c14ed15466a5593",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-PLAN-INDEX.json": "fa0e67a911ebe86b1e3955c0a2d41baf3106a8a1df5fac126690416885b31ec6",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-RESEARCH-INVENTORY.json": "0799baf8014b48574c8f4169029a414efb2711cd583d30898becd75634187ab1",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-SONAR-SNAPSHOT.json": "cd17b31c5f6de3fd19b821055ab861d6da7ea2c1a9f2a09aa1a10cfcf79184e2",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-01.json": "4605abd57e29ca8ec46ee2ca494ad3cf0015993e67e255b5266ad49baa9545ed",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-02.json": "984ecdd480bab505465fe7c6b249fcc9c7e1b687dece5705d50026bba1b82314",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-01.json": "9008e1aaa7b999696f5c124be64ef6e69826c93d71dfbc5934e01f0d9ce1d3f5",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-02.json": "c30261075eb9dbea25e8f0b2fb159fae9ba9386e0c6f38e5a89ad00c4a5de2db",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-01.json": "5404a4d423521f42215104f455ec6ed9bc1c329d0dcfc5223a3798cb5c2706d1",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-02.json": "0ddc43f156b62b613662e5cfd0b38ea984bdd3fa0a80acf0f38edc421bb76664",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-03.json": "fb6cc83a54f0f045b453c90296caf63fa56882f9470b70919ea6aa8d9d4c3d1e",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-01.json": "f2658f44690da88f403f370ff01a5fa75d9976f5ecd74194534dec36a99fcbbb",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json": "2400ff0b07885ae0aa99b03b882aceadc86d13fe47109308d12fd2e278103f85",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-03.json": "d721c9bfb3672319a0f65f73874715702bd17676eb2b7543bde3d7493f98e316",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-01.json": "4e9d22d901b7dcb0129a5732d8a671352bb301028b962c9e814f836214e25908",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-02.json": "726383ebd2097ba99b5d59f8d5de694acc8566d2cbba9734e11d1687e7d569ed",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-03.json": "83be8cc14b0d02be8ef9174c1193b95b2a65ce3733dc9cdb345e40b767280054",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/06-01.json": "7d41c4dedfb3c836a03953195aa58e2947cccd4321114892f40fb3f3979367c9",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/06-02.json": "0790082fcd99be357d7a46598ebf6e67f99f185b5b80f8334398132f298a49d5",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-01.json": "56bdae71b3da6dfe00db006d63fb658b63da81f193d48c815746f09b0ed0fee9",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-02.json": "b3df587b27010944a285c735d4c3ff533be8c616c532c1780b5a56db1f97a06c",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-03.json": "4d225b2c93787da5c4fbfbf032e5a7076d6015b37a7087963f86f7c18b5a338a",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-01.json": "d3c751f5dd670146f77c88d56dbc9507757cff20afc1e4b9ae1b1170631755cb",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-02.json": "744dcbfefdd94acd5e89252206454fa468a96e4672c8652799d89fcd53c15957",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-03.json": "dabb5071fe1a1bef35cef828d0da4070fffccafa45685bf0364327a508e8ee58",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/09-01.json": "ce057700161c8e060d9a2994024a4705859be142d580cdc7604ec9cafe89ef97",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/09-02.json": "aa97bc414058c15f33a33b58f8f54b71e5533ba79049c3eb2c980f56d5eb8a0f",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-01.json": "33c850bda041aba5647cb2900e32940708733fd9af6eb5364c2ce8e560a07715",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-02.json": "9b3ccbef76f27a9d15d721ca93c2d28f4ba96855a275ef10483073a9c6721bd1",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-01.json": "352bd9b10a20905c31e99799f81ca37fdd1bb185d1b28f212699e5e95156a0fd",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-02.json": "f6a1879bd812b996b29eb1c972866fd27db572d2bea1439fe0dfc962932a125d",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-01.json": "90e6314d51ad5bed59dbd8c8444d8e2be660c48994ad73bbfd1adc02bc233069",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-02.json": "7a990404f712356330506553710427a490b2aa973b1f520d9ed6830444261d7b",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/13-01.json": "4f82255bf23d912f9f114fb3c53d7f48189e0cd10bf025ba6b31c039f800fc5e",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/13-02.json": "445d2062fb8e44ee783730073956d0abc4e9bd47fc507ab98bee887bbbe32caa",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-01.json": "36a5c8b2196dad5bfeafb58db9908d8c3bca46a4987275e1ae02abd5726ff6ab",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-02.json": "ca1b6e66871457d440393a97c55ab05f12f1dbed2e6ed8bbf49d4a25130ced3c",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-01.json": "4727e33ef7e812b5be867f36475b88232d0b022f773a15e9a4a4b065b7b9d74f",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-02.json": "9a64e0a78ce167be059b13f9d145a6327605d7707ccc9fe3c7701e4f911664b2",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-01.json": "51741282285033f1badcf4db8b329f86480886777f6b1170127d9825c59d646f",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-02.json": "6e0f59a38682badaab9e03e2688eb3261b6c0b87b300ae18b829b65abe4d7527",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-01.json": "22a2599a56a2d46e099078e04720dcb4edc7e3bc868ad69442dfbcb9b3581d79",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-02.json": "4280dca3ff0de62a272278e1695450c19d8673eaffa7bb9c863a4c1fab8a78e5",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-01.json": "17780baea71ca106286909019387c92b372a83af33191f5af147b63163d936ca",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-02.json": "8dd3f0bd71097718cab5d4a4e824bb70a64ec22d1671b0c95f08df8ffa5179f1",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-01.json": "d2db724cf96c14a9b808bd706a814c0ede1ab269a0d3a7892a8914e099fe3e0f",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-02.json": "752e37299bf24da53f84ad610d6b1519ec3eba306da2edaa962254423dad5b99",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-01.json": "3ea9aa40da3ab953983252ed8f390eb54dc0ee1faacc7c00e0be0762b8b24164",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-02.json": "00f644b625a2678515f57556e5f29a850a6cda7159b74b1ac8c03a8ecfc0d4b5",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-03.json": "b351435c9a4b08c6e9e8392a73fdcdc647031c25b42ae37cbcdf64890cd4b0f4",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-01.json": "5cfbd23620de3c26a2bfa84df56d0abf913086f827e01d6d1d38671d394cd9e4",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-02.json": "f76d8c520a639208f231e66d0c2c03659c19b5cc5302a22632ce76bbaa920f87",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-01.json": "45769911a662cdd3b8ff104f1b84e40cb0e81d5b235d3c0ce059bea02c84e7e2",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-02.json": "07937b02b2938902acbf086220e7872fa63cb3b2c83a8449b2b09842b7894cb6",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-03.json": "f6fe5f55b842994035a9d34705dcc0ca3fbfcc68d25add230a7dc7f07c360fc4",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-01.json": "06087a04b0ff36df8493ca1f759fbfa446cdfbf5ee3ba3a99ca84a0f2e0ceb87",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-02.json": "038443931c6715fbb5bf952983092767a061538863c03c03e070a5f09cb449a1",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-01.json": "d8c2804540e415ce3d83c29a728f8bb6368228f5a68aab15a61fa9d9ac6ab416",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-02.json": "d6d762249467e69f2a7329b02a16d5a60de7be8b68694bbeedb915bc8ab739f7",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-03.json": "f209104d5f3aeb3fef2561fcbb1d4cc01fa4f1b0caa85c2983219374abb731b7",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-01.json": "1df3fefd50f6eaf64294f5c07e50c3c38f4d0caf3bf271a34bc8344b7916d29f",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-02.json": "b4a6a9c8b5efa49cb48b53936054ba870c5b0980991f00c0916d8a14f76ebb0a",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-03.json": "35ad8d6e794a0b936bacad946419f224c2f220ead4b26bfffabb0056b2b055a2",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-01.json": "a46881a5fd66c6abcb38443002977c0e2aaf64b585263bf865e61bbc9350535e",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-02.json": "8907c3fe0ba75f49be36b6e8ab3832c0085942ad8422a2dc4ac81446da45d8f0",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-01.json": "aba8d2dcbf320987dd9082dd418250672545d07f00db312f582f22a957b39cda",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-02.json": "f70ff71caf181c8ccd65e892448b9fdc6eef8d1d5da0290b09da13f4bf1dd5dc",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-01.json": "3a8fd34210eb11430e2a800544bb6269fb41c2e4d833fda9d776708f68688026",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-02.json": "779aa77d7e147f91c72d02aa1e4711cfd1d36f844d934b4be2795aa821a70de6",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-01.json": "c83712cdef654da82cd36bd4a8515acb5742382f3d71f004972e7bf2d7431c8c",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-02.json": "c4f710d979718b44e3e8abe355fc9a579b9f0e4de038b506679b8100c9bf9a39",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-03.json": "201b6774097aa8ef4e36c6e26a6fc437789cfb5b5419de0d17169aa9d460c953",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json": "0d3910e98c73711ed5639e46391d05b3caa9db09c4e56813b90bc634f29e89cb",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-02.json": "6f95f70bd5066ef742369966ac3a1096a07d48496e6b8a9630bf0eb0f95325bd",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-03.json": "a39f0d9ee37cff5138fc0fdac6fcc1ccf12caf4ef368316aed3352a071dde20c",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-01.json": "061e7b4f4dcd996cbef0374e91a17e0f0207f48418aaaaa20888635408f10f1e",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-02.json": "0ef463f566fa2c0751c2e8260d0430e19c287fd4559d48531a8d8307cb0f50f9",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-03.json": "fc5a620afae58f15f8a09ad9b05e6e5e566352bef85b2d69067f1f2714a3106e",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-01.json": "639dffb784ae410f2abdfb46d49a1c249e8a5bd5798740cb86dc345b88aa5d11",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-02.json": "522eab3c0b61778f2db95dcbdc5ce273637492a37d1ac87278c341b110df09a9",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/browser-package.json": "306b15c696f6a78cd24ffcd89c8162ec806be0479026143359355b143448f02c",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/core-matrix.json": "92c1632182b4cdd2641b45b10bc5d8721a1a2ade898a30848f008c5e3d144d32",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json": "3c9c3f5bb63613ac3b2025ccbe390f1957e234952459e2f4b1abf852f631b4de",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/examples-matrix.json": "db1f467bd7840eaa054bd0cc199ec16a6255d8e7a884875b9e4e04f40ccf10ec",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-01.json": "e902ee3b5ca8e7c07db73c942d0d918a8f4b1d45bef3a005900d1429f456c71c",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-02.json": "32863db89e83bdaa52aaf700b08abd9d9c7e5715942fc83be3f0c51c8efd7613",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-01.json": "52e4ab24af3a857fce8c6c90b2187b2d43bfe09f6b29d1b6744512e0b24ab8bb",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/02-02.json": "d6423b022a2add9b93e4853caf3193a8c5c05e98ed6b95035105e26caf539e7c",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-01.json": "3ecf5d3bcfd9779822fb17c248d1c01e607459d3000d8696fada74e56365062e",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-02.json": "1ea2e7edd287c539ba266e8594f84c30266f22fa2c43e5517ef6f2b421d27af1",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/03-03.json": "8075e01d47eb45169b334e3821a01174647deeb1a969650d3fd52c214dad6f1d",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-01.json": "8a53bbdb938c29b55da31c77cbbae36ee2cc2c9cbbd05fc667e5a8d545d40c78",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json": "33ef37d84861e729fb3f360056ea8d8cb1bb8e299f7f406d2ed8526dabb6f3b9",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-03.json": "c056dbc6cf1b914b0437d17ea06838bd947dc378d3d128ee35c6a26166aa31f7",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-01.json": "ab69a1f395a73d9887b12c133a4d6b24296cc955a5610284815e8538318eb91a",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-02.json": "3d021080425f9eab93c7f7a6b04f27630e9933a3b472c4dd0c8bb95a4168d34c",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/05-03.json": "8217ae7956d649b4224329a442314f32b787ccea293ee1543c6d826c59fbe714",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/06-01.json": "303521c04e07a996ee45c902ebc963f8916671b3e852704cacfcd9dab009455c",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/06-02.json": "7419e2fd0ae2072ba99975d166cf74a0888bcf87edee0c79831fd8b5cb07d318",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-01.json": "1da37487bf2696504e6a71a10236465e7b099f14e7004b680a691abb1c0d8ae4",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-02.json": "c0e6a57c31b6f42f041596c3b18931e0522c1ba195ce9622c73a006f49e5b026",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-03.json": "75c8bc64cae1091d9f270163e91ada071c87fcc3371b511225418ce72e603f50",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-01.json": "53fe403a058f47fb52f7be4203678598264d3190f4498d2231cf30019e8c5d20",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-02.json": "5fa1775248037a30c06bde26286f6d179c622837ab1eb4124cdc31d3b34238ff",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/08-03.json": "0c81db23b98e7b085eaed3de3f51911b3e130ba10f5642ad4fcbcc88cc2b9ca3",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/09-01.json": "63d1564859b7c70ea76846a5ad813d2d56ba427a269791636f71a88e0f509020",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/09-02.json": "0490db457bfedc13b7e35f5b654484c2d1595a9a8bd8d2780f00e404ea6f7325",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-01.json": "ffc3ad3fcceba8eca01b583f462e6af9d202904e8378620e4a98bc29c9eda556",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/10-02.json": "58782f456d53fd530de4d4852efa469fcc1875f2b0cbcddeba70bf2dc9e69ee1",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-01.json": "a1630aecfd080200b250cb20ac95390076682b3bf8dc9dff26b123589d12971c",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/11-02.json": "5305442c81914af4045a82f7c9b7edc856d72d27556d575d4b6c2478ca38a909",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-01.json": "2c604da85ece6016f5366bf3c430f2b6a897e02a2e48f722f7339a88385584cb",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/12-02.json": "e0257603bd76e6abbae5757ac8812a7332e1790bf6326a3794089190a917b352",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/13-01.json": "b67a72a96923686b59ca059ae69cecd7a71df8900ec46d5cd6819927770dba09",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/13-02.json": "de2ec59c3c06fb98b3e1d5304c2a61436475da7674401f2a5bf0c46865b260eb",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-01.json": "743ff9dd4c39aeeb9d20d6ba4e9ccb0360b523e7276a7142346613e4f03d39c7",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-02.json": "8818544aa687073d209952d789b8ea8c7ed845de710ae7ccbc5ff89fc649e82a",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-01.json": "8eb09b09b9ea9c6aff6a98045bbb2605214bfaab63bd3163b21e7f4716b236a6",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-02.json": "eaca2802251675225ed53b94e0073fda6bc6cda34e302966fc448304fcf9c8af",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-01.json": "41d48f5c75a8bdaaa17dbcb171180bddf8995153e0d1304b9bd290108f1c5967",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/16-02.json": "0055da028fe1c1b62e5a4ad0bb2dc0517eff0b217817656a5bf8e8ef0ae3718d",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-01.json": "6bb1941378b31f65652621711c76f3f8153bd58d4eb57004fc6420e0fcdcd5ec",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/17-02.json": "01f8200fcc46f7e9b6cb844943849dcc92126a10598dc59d63858c5ee547c41a",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-01.json": "cd05b2b30e158506c5d7f26c14b81fbe39e61827017d8bf0e0df137a272cb6ed",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-02.json": "f478a928fac34d6a011b278fa84077784d7e02389abc88ad00c448283665d2da",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-01.json": "b1d890293eb9135079db92bc8d43e868d3df420dc65061409b940aafc28cd827",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/19-02.json": "6bf70b92bc552dde63727551b544a1891dc397564539c443fb068aef7457adab",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-01.json": "a266bacdc438cc0bfcd43eadd26d04afccf1222c338d60a6d79582bf111d0605",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-02.json": "e59858c4ea486155071f1aa5e63c0986ef069adeb094525b46800a2fd928d898",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/20-03.json": "a175ab2251c65b8e54c24d1eae063fa210cdabd6d9087a9ea59ca640412ef519",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-01.json": "300e6922eef44862168f76e1dfa9c7dc82c2d57eb24c597fc7d280e5130134e2",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/21-02.json": "3fc8ed7fe942d9ce9a4125f875a1dc806a79ed26a2138c9067dea807b85801a5",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-01.json": "29c509b1a4137bdfad62ce1a576f02d98983e9f85c6939243f59a358cf682b22",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-02.json": "228e214bdc7a9eea4e2b5fcad2dfc48bf6994dc9c58470cdae62b4426dbc2718",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/22-03.json": "40db323766467b1ee06daa763f1cbbf837120737b7690c0f83389e818fa56fcc",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-01.json": "682c3959a2c1591ef2d091b3c65054fa28baedc970fcb7b57d3b6dd378cfbcbc",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/23-02.json": "1e27e1d61db9d30db8cffc28b42d75a767f0827914fe2598421b3647977fe8df",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-01.json": "ad0aacc7db958a7bdb65d6be559c5d2b47efd95435d2dc06b25994ce73101133",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-02.json": "563f46b6233f9020dbdf582d5d1ae35785739d59e313a7dd2d45f9a6294bc880",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/24-03.json": "36aa2001c17ae69d24d75e80bdc594e5e15812bfe348dbb7e92d0834e52185c2",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-01.json": "dcfde8b0c0930713e8c9cadbbc868e82eae60eca90dd9d55b847f574a8da44a8",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-02.json": "6c3ee051eb08a9292be94f0e440c2f8bb3d6fb7e207e5099d3740236ed8abbe3",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/25-03.json": "9e20b9a59c5035bc2083af0722b02d3259e0b3d88c5e2ae902938286e71bee02",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-01.json": "69828e158149746ca325dd6cb2149b165be696ee5bb44ad45148b2ce5ea80b33",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/26-02.json": "1766d7c21c18319b86609ca772de79fe659bd11f9f05346586bf6ceacbe9a62c",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-01.json": "4a6e7c42fe98cb2f9f71df2420092ed075da0b6f0fbfaeaaca2e9825f73dd060",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-02.json": "229a3b4eb0bb3b021f8c7b8adb196e2b4e58961ae2ba6915957c053f615440aa",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-01.json": "63e2b95e6ba4decf341a930d0dd1fedb87ae3c318925bc55e5ee7c63bd7cff69",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/28-02.json": "bf91c2a01f79e0dac6bb991c04d6667e60529908df24cef39b2da1b9ad8bbc05",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-01.json": "4dbaa680e18905256685c8fbb7db8cddfc99b5c0956144bd0f47cc24ecaa7495",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-02.json": "1a816be7b063f89080ceaa0d997d46d7ba429423a05148c9519d9340d8f3d99f",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/29-03.json": "02d3a627e5cd8a3a52a6c11e9c74d2cbb022815af837b481b3a538592e72355e",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json": "495db263106816a6ee0df785af535b5350f91ac8679065b3e31ca18a89fba1e7",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-02.json": "b1a89da1521be4bea8c0799e95d630e02bac79dd0d81976967f2fad1d142c402",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-03.json": "418f4abbb81a1b3a8835e7da725062c8bdb3c6af51fd4b837219b05085b093b2",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-01.json": "c54f20169f95e54db91b9860bd7e1559784f7ecd9f0f9dadee0c3225cb69d861",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-02.json": "d1d95b07bc4f764fe1331076e2deef8308c358737d54388589427b4cb68135c3",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/31-03.json": "aeb302fc5497adcb0dd58aeeef5fd3213ed0de1ec863194809f7fc654404d4fb",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-01.json": "8c97a5f80afbed9b8637c7c1b452dcd4cc728e0c9be1665d25cd51a52a8f3502",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/32-02.json": "5ca05b8d3dc5a92dc3877c55b282265a80009c13f6c80c40704952fc0801bb23",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/browser-package.json": "7bd9aec6711b24a0673f83bf018dafac4ea02d7794f8b06f2a0524aea9ab4d9b",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/core-matrix.json": "4214f22ddb75d898bb3a29944c0ad3d16e612e60464eb116fdf6a4f7c75e28bc",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json": "1b16807cb8e7ef63bf3e3e8b2c879ebe0f9af4f765ef9761c79f16acdcb67e46",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/examples-matrix.json": "a320577a705eb058c963c9969c5a7f36ae1b19e603ca6f1d92dbac34c4314e05",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar-main-C-failed.json": "90e351a82fddf17d2707641de334406e9bc86990932a489e486b06eefa379a69",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/implementation-baseline.json": "c7cbc15299a262a907c3e51fc6df34d1d0243c809e4783bcd4ab45e27a5b0f35",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-helper.json": "3d1b86d7f6aafef617fd2f92833ef220ec45772e178eefb6243b77741cc769e9",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce",
@@ -142,7 +223,7 @@
     "src/crud_views/lib/views/manage.py": "dd5400923fb4a517f17c7d2e7ac6c746e2853d26e09ba0cfe39f0f292bd1a776",
     "src/crud_views/lib/viewset/__init__.py": "8955357152b2ac5aeb9892fbd3525c0287d848b859e00ded9c5714be4142af1f",
     "src/crud_views/management/commands/cv_access.py": "7f7a4c825f82d29b77b430534672fc539626a8832fd0a888901e0cedebd6cfbf",
-    "src/crud_views/management/commands/cv_manage_view.py": "744259e219e85238a33e17586c4d573ec838423c437652619e083e573e8a7d05",
+    "src/crud_views/management/commands/cv_manage_view.py": "1cffd4c75129352b67899018146477a3857c70a725835d267272a3d01300f6c4",
     "src/crud_views/static/crud_views/js/adapters.js": "cb950bc3fe6f7d818dcfdd2182e538e1f3a9f9193f62686c7e334f857cd4702c",
     "src/crud_views/static/crud_views/js/formset.js": "8fa3c4cd3417fb6b2432599eb93878a40087e933e1948fe7818a843656c329e0",
     "src/crud_views/static/crud_views/js/modal.js": "7244b08b91c1a8534c4cf57d5b8d85b43f54ae8fa3a5f43efe1594c7a1b8a772",
@@ -336,68 +417,6 @@
     "vitest.config.js": "b8a37f064ee7c4302b3e56a2cdefad1a3d8bbd78de5bc711d20c7aab0df76339",
     "vitest.integration.config.js": "b2c1ffab7fcf4420f51bb7750eeab0f858afe588ceb11c98aec6edfc42d33516"
   },
-  "reports": [
-    {
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-main-packet.md",
-      "sha256": "a01300cd9c9e4db79616d7915e8bc6cae08620ca1afcd326be05e018de0513c5"
-    },
-    {
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-main-acceptance.md",
-      "sha256": "7a18cec91699da554a73f736eeac300f710bea7738b184fac1308a153487b576"
-    },
-    {
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-authorization_tests.md",
-      "sha256": "3fbc4909a93147ab07d0f936113f783d93b514c9c5d0fc8cfddb22d4c7a18d9f"
-    },
-    {
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-other_tests.md",
-      "sha256": "147b92672a80776fd3d3b4da079b0b6b0ef5908c1f1d36c8fd1407c9833ff4cf"
-    }
-  ],
-  "history_reports": [
-    {
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime.md",
-      "sha256": "a81264128d4f2e7d5a770cb553c99d1028b53d221658384ba5ace5c81da85f83"
-    },
-    {
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime-followup.md",
-      "sha256": "baebbfca050971443fd206b85ac67b19a51816cccd5112cdc6ad7200e9844fdd"
-    },
-    {
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime-final.md",
-      "sha256": "28fc17d6c78e8131360104a7f539ae404e1265a5f9ea53eabf16157f3ebbc9dd"
-    },
-    {
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-pr433-followup.md",
-      "sha256": "d8f1fcb8661e6ed1740904a736070971a531d8e760f12dcfe30312b92311afc4"
-    },
-    {
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-final-acceptance.md",
-      "sha256": "f11e73a5b2322bb1625211b341e262b46c90a9b3c8c68b57e0d708aab73497e6"
-    },
-    {
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime-acceptance.md",
-      "sha256": "2a203e5c524265625a18839d89b88d10b7a335936b447707dcdb542020a8d584"
-    }
-  ],
-  "prior_acceptance": {
-    "git_revision": "03a94d67b1a27b61586942a6b68e5d908cbfa71a",
-    "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
-    "sha256": "6557616477853201d7006f7c2268822d963aabf405daf1b30df225a5fde36be3",
-    "previous": {
-      "git_revision": "09401e807652423546d66d82d8858122484eeedd",
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
-      "sha256": "3b1d877922dcffef2642be224ad1c2b3577df5f5d49e39b0af0f4b3a78af43cf",
-      "previous": {
-        "git_revision": "a4726ec48fb3721cc1530ef7e31451b5ef7397bd",
-        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
-        "previous": {
-          "git_revision": "e5621217e488709940e8eb035025b7e5e26ce0ed",
-          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
-          "sha256": "620279f3c9ec5a2645e28452bb0b8b7a57ba9e0e9d3408f4238537aaff20a3b4"
-        },
-        "sha256": "ed979081d190fe34f9db55bb24d61630b27a461f99c3843f3dea1d03b57f0ee4"
-      }
-    }
-  }
+  "scope_note": "Current final CLI implementation/proof acceptance; mutable future preparation and cyclic acceptance outputs excluded. No publication or phase completion authority.",
+  "status": "accepted"
 }

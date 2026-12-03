@@ -1,0 +1,1456 @@
+{
+  "github_compare": {
+    "base_commit": {
+      "author": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/7772481?v=4",
+        "events_url": "https://api.github.com/users/alexander-jacob/events{/privacy}",
+        "followers_url": "https://api.github.com/users/alexander-jacob/followers",
+        "following_url": "https://api.github.com/users/alexander-jacob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/alexander-jacob/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/alexander-jacob",
+        "id": 7772481,
+        "login": "alexander-jacob",
+        "node_id": "MDQ6VXNlcjc3NzI0ODE=",
+        "organizations_url": "https://api.github.com/users/alexander-jacob/orgs",
+        "received_events_url": "https://api.github.com/users/alexander-jacob/received_events",
+        "repos_url": "https://api.github.com/users/alexander-jacob/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/alexander-jacob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/alexander-jacob/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/alexander-jacob",
+        "user_view_type": "public"
+      },
+      "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/c21e54c31ac24773d7b1bac0c3ac1884983bf2bc/comments",
+      "commit": {
+        "author": {
+          "date": "2026-12-03T09:12:42Z",
+          "email": "alexander_jacob@gmx.de",
+          "name": "Alexander Jacob"
+        },
+        "comment_count": 0,
+        "committer": {
+          "date": "2026-12-03T09:12:42Z",
+          "email": "noreply@github.com",
+          "name": "GitHub"
+        },
+        "message": "Merge pull request #433 from jacob-consulting/gsd/phase-06.59-resolve-all-sonarqube-findings-before-phase-07-426\n\nResolve SonarQube findings before Phase 07 (#426)",
+        "tree": {
+          "sha": "36133773c1abee6d6f351207254264f98fdb1b18",
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/36133773c1abee6d6f351207254264f98fdb1b18"
+        },
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+        "verification": {
+          "payload": "tree 36133773c1abee6d6f351207254264f98fdb1b18\nparent 6a0fe2ab4b56531f5593d83a4c823436b1981d1c\nparent 0dfd48e09a0b4dc5d3d328ae4f402dd15c7dc7ee\nauthor Alexander Jacob <alexander_jacob@gmx.de> 1796289162 +0100\ncommitter GitHub <noreply@github.com> 1796289162 +0100\n\nMerge pull request #433 from jacob-consulting/gsd/phase-06.59-resolve-all-sonarqube-findings-before-phase-07-426\n\nResolve SonarQube findings before Phase 07 (#426)",
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrETKKCRC1aQ7uu5UhlAAAA4oQABViYmMo1GRjMpWEfQa2wIPk\nw7JBqB7cPd0fDUftjJpCBrsLI4b1vhPRpwZ94F5eg3oZ/X0sNSkLJqZSVwzyk9Ty\nrsBkrhBdi1ACge0LYhHS7ngDhnqpA9g9mfJPdPQ4bSrqheUv7yPhXa8i/1DLiAIe\n19HXPbmC0gB13wLaXu9W6WDGqQMHrllnFZQGk8JoGkOr4WQeBFw9RndatkYygrHH\ndkWE+YiRwLGnBceAhKexhafwaIvdabBHFx5wDgzJYh9baG7Iwdw1rpcCtDJsTTH5\n8xRdMbBYsY0+rnLbKS3aolSdMhfb/sQoHE7vs1jvXRX9YDL2+127A7OicCwN8jSk\nHQZo0TqUsUqUkeRe4Tr3ba3NzmhhjHFXV8Q8XDMwjW2NiCSFZeunU8qVmsiYlw0W\nCHHbF0d8bPEnk3nJOIMx9qEqNMSCAN5HplTJDL93CEeSKfMXrxICp07xUzfoQ5Up\nHYLTrygjruCAnjMD2oaVQNnHpFOIKFQlRPDKT5GA1IV5BE+r3bYdSI5KR21bHLEb\nDl0okZXMolTqWaliBuQ7/mxlItUJH2o+FGHkcHkHQCCAaih788pmqVNJtWQ+beIJ\nW+lZ+01rNZQU3OnUnQehoh7atAOyB7Rh7SxaUfO/LueYjYc06oJxzw52/XvvpbuV\nbZXHM+d70xIhqtxqCivx\n=9B/P\n-----END PGP SIGNATURE-----\n",
+          "verified": true,
+          "verified_at": "2026-12-03T09:12:43Z"
+        }
+      },
+      "committer": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/web-flow",
+        "id": 19864447,
+        "login": "web-flow",
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/web-flow",
+        "user_view_type": "public"
+      },
+      "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+      "node_id": "C_kwDONwp-GdoAKGMyMWU1NGMzMWFjMjQ3NzNkN2IxYmFjMGMzYWMxODg0OTgzYmYyYmM",
+      "parents": [
+        {
+          "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "sha": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/6a0fe2ab4b56531f5593d83a4c823436b1981d1c"
+        },
+        {
+          "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/0dfd48e09a0b4dc5d3d328ae4f402dd15c7dc7ee",
+          "sha": "0dfd48e09a0b4dc5d3d328ae4f402dd15c7dc7ee",
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/0dfd48e09a0b4dc5d3d328ae4f402dd15c7dc7ee"
+        }
+      ],
+      "sha": "c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+      "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/c21e54c31ac24773d7b1bac0c3ac1884983bf2bc"
+    },
+    "commits": [
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/78820f56288b28bbb4b70f8c99a1199bcce888c7/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T09:35:09Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T09:35:09Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59-35): assign current-main preparation receipt ownership",
+          "tree": {
+            "sha": "5cec3f06feed3fa9c64fd89f4f470d2087a20d26",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/5cec3f06feed3fa9c64fd89f4f470d2087a20d26"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/78820f56288b28bbb4b70f8c99a1199bcce888c7",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/78820f56288b28bbb4b70f8c99a1199bcce888c7",
+        "node_id": "C_kwDONwp-GdoAKDc4ODIwZjU2Mjg4YjI4YmJiNGI3MGY4Yzk5YTExOTliY2NlODg4Yzc",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+            "sha": "c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/c21e54c31ac24773d7b1bac0c3ac1884983bf2bc"
+          }
+        ],
+        "sha": "78820f56288b28bbb4b70f8c99a1199bcce888c7",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/78820f56288b28bbb4b70f8c99a1199bcce888c7"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/69fd2d8d6861103118c602b25d3e0b89d4d8b310/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T09:39:10Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T09:39:10Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59-35): reenter original manage and button owners",
+          "tree": {
+            "sha": "11c969ae2f4a42a17080529361ac0cda11411368",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/11c969ae2f4a42a17080529361ac0cda11411368"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/69fd2d8d6861103118c602b25d3e0b89d4d8b310",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/69fd2d8d6861103118c602b25d3e0b89d4d8b310",
+        "node_id": "C_kwDONwp-GdoAKDY5ZmQyZDhkNjg2MTEwMzExOGM2MDJiMjVkM2UwYjg5ZDRkOGIzMTA",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/78820f56288b28bbb4b70f8c99a1199bcce888c7",
+            "sha": "78820f56288b28bbb4b70f8c99a1199bcce888c7",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/78820f56288b28bbb4b70f8c99a1199bcce888c7"
+          }
+        ],
+        "sha": "69fd2d8d6861103118c602b25d3e0b89d4d8b310",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/69fd2d8d6861103118c602b25d3e0b89d4d8b310"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/acaa933f09f046bec3d3d7b3bbe8d452b1d354e9/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T09:42:36Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T09:42:36Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "refactor(06.59-07): clarify command admission and per-view trace rows",
+          "tree": {
+            "sha": "023916ce88e84106bc9ee2557c2a40d464ed066e",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/023916ce88e84106bc9ee2557c2a40d464ed066e"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/acaa933f09f046bec3d3d7b3bbe8d452b1d354e9",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/acaa933f09f046bec3d3d7b3bbe8d452b1d354e9",
+        "node_id": "C_kwDONwp-GdoAKGFjYWE5MzNmMDlmMDQ2YmVjM2QzZDdiM2JiZThkNDUyYjFkMzU0ZTk",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/69fd2d8d6861103118c602b25d3e0b89d4d8b310",
+            "sha": "69fd2d8d6861103118c602b25d3e0b89d4d8b310",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/69fd2d8d6861103118c602b25d3e0b89d4d8b310"
+          }
+        ],
+        "sha": "acaa933f09f046bec3d3d7b3bbe8d452b1d354e9",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/acaa933f09f046bec3d3d7b3bbe8d452b1d354e9"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/645b5ba4f4d74ef5df956820cfdcf10a7b7a41e8/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T09:42:52Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T09:42:52Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59-07): record current-main manage follow-up",
+          "tree": {
+            "sha": "0505bd93917880a24e1fa53367ebaeba23b31c64",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/0505bd93917880a24e1fa53367ebaeba23b31c64"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/645b5ba4f4d74ef5df956820cfdcf10a7b7a41e8",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/645b5ba4f4d74ef5df956820cfdcf10a7b7a41e8",
+        "node_id": "C_kwDONwp-GdoAKDY0NWI1YmE0ZjRkNzRlZjVkZjk1NjgyMGNmZGNmMTBhN2I3YTQxZTg",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/acaa933f09f046bec3d3d7b3bbe8d452b1d354e9",
+            "sha": "acaa933f09f046bec3d3d7b3bbe8d452b1d354e9",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/acaa933f09f046bec3d3d7b3bbe8d452b1d354e9"
+          }
+        ],
+        "sha": "645b5ba4f4d74ef5df956820cfdcf10a7b7a41e8",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/645b5ba4f4d74ef5df956820cfdcf10a7b7a41e8"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/265327e3b010b4b772afb9b27237f85f5d675e47/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T09:43:07Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T09:43:07Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "refactor(06.59-10): separate stock delete control admission",
+          "tree": {
+            "sha": "e2e207a413774740ed926d9a08e6314ebd317bea",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/e2e207a413774740ed926d9a08e6314ebd317bea"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/265327e3b010b4b772afb9b27237f85f5d675e47",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/265327e3b010b4b772afb9b27237f85f5d675e47",
+        "node_id": "C_kwDONwp-GdoAKDI2NTMyN2UzYjAxMGI0Yjc3MmFmYjliMjcyMzdmODVmNWQ2NzVlNDc",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/645b5ba4f4d74ef5df956820cfdcf10a7b7a41e8",
+            "sha": "645b5ba4f4d74ef5df956820cfdcf10a7b7a41e8",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/645b5ba4f4d74ef5df956820cfdcf10a7b7a41e8"
+          }
+        ],
+        "sha": "265327e3b010b4b772afb9b27237f85f5d675e47",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/265327e3b010b4b772afb9b27237f85f5d675e47"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/e56ea43bef770f59648b4deff870af1f8dc4820d/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T09:43:26Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T09:43:26Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59-10): record current-main control-provider follow-up",
+          "tree": {
+            "sha": "1084c30a9a24787b9879e8d79f623f9467e30e92",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/1084c30a9a24787b9879e8d79f623f9467e30e92"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/e56ea43bef770f59648b4deff870af1f8dc4820d",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/e56ea43bef770f59648b4deff870af1f8dc4820d",
+        "node_id": "C_kwDONwp-GdoAKGU1NmVhNDNiZWY3NzBmNTk2NDhiNGRlZmY4NzBhZjFmOGRjNDgyMGQ",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/265327e3b010b4b772afb9b27237f85f5d675e47",
+            "sha": "265327e3b010b4b772afb9b27237f85f5d675e47",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/265327e3b010b4b772afb9b27237f85f5d675e47"
+          }
+        ],
+        "sha": "e56ea43bef770f59648b4deff870af1f8dc4820d",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/e56ea43bef770f59648b4deff870af1f8dc4820d"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/80885e7949921b479ddacb48c8fcc22a298ce0d3/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T09:48:31Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T09:48:31Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59-35): reconcile current-main packet and technical prerequisites",
+          "tree": {
+            "sha": "a93f8acd0e57e3fd0b62f25fea5d12623cc56e51",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/a93f8acd0e57e3fd0b62f25fea5d12623cc56e51"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/80885e7949921b479ddacb48c8fcc22a298ce0d3",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/80885e7949921b479ddacb48c8fcc22a298ce0d3",
+        "node_id": "C_kwDONwp-GdoAKDgwODg1ZTc5NDk5MjFiNDc5ZGRhY2I0OGM4ZmNjMjJhMjk4Y2UwZDM",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/e56ea43bef770f59648b4deff870af1f8dc4820d",
+            "sha": "e56ea43bef770f59648b4deff870af1f8dc4820d",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/e56ea43bef770f59648b4deff870af1f8dc4820d"
+          }
+        ],
+        "sha": "80885e7949921b479ddacb48c8fcc22a298ce0d3",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/80885e7949921b479ddacb48c8fcc22a298ce0d3"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/e091be6a96a9e43bc70339058d13280ded45dc97/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T09:59:25Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T09:59:25Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "fix(06.59-01): validate staged approvals and direct-main publication",
+          "tree": {
+            "sha": "f31b70e35028e386ce7f785702962d5a3fb6a38c",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/f31b70e35028e386ce7f785702962d5a3fb6a38c"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/e091be6a96a9e43bc70339058d13280ded45dc97",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/e091be6a96a9e43bc70339058d13280ded45dc97",
+        "node_id": "C_kwDONwp-GdoAKGUwOTFiZTZhOTZhOWU0M2JjNzAzMzkwNThkMTMyODBkZWQ0NWRjOTc",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/80885e7949921b479ddacb48c8fcc22a298ce0d3",
+            "sha": "80885e7949921b479ddacb48c8fcc22a298ce0d3",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/80885e7949921b479ddacb48c8fcc22a298ce0d3"
+          }
+        ],
+        "sha": "e091be6a96a9e43bc70339058d13280ded45dc97",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/e091be6a96a9e43bc70339058d13280ded45dc97"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/e1a520e07eb8bc6b4c3b0241c26ba1430f75f74b/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T10:00:03Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T10:00:50Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59-01): record staged publication helper repair",
+          "tree": {
+            "sha": "7d7f1b2f6e996ea59a65d14000c8d123517d59c8",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/7d7f1b2f6e996ea59a65d14000c8d123517d59c8"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/e1a520e07eb8bc6b4c3b0241c26ba1430f75f74b",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/e1a520e07eb8bc6b4c3b0241c26ba1430f75f74b",
+        "node_id": "C_kwDONwp-GdoAKGUxYTUyMGUwN2ViOGJjNmI0YzNiMDI0MWMyNmJhMTQzMGY3NWY3NGI",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/e091be6a96a9e43bc70339058d13280ded45dc97",
+            "sha": "e091be6a96a9e43bc70339058d13280ded45dc97",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/e091be6a96a9e43bc70339058d13280ded45dc97"
+          }
+        ],
+        "sha": "e1a520e07eb8bc6b4c3b0241c26ba1430f75f74b",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/e1a520e07eb8bc6b4c3b0241c26ba1430f75f74b"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/97395a8bcfffa55abe20eeb997ce47dd0fa22274/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T12:39:52Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T12:39:52Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "test(06.59-33): reverify full installed core matrix on main",
+          "tree": {
+            "sha": "1b97e63d35a4fbe5dac64dc07ef53e9fc0afba5c",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/1b97e63d35a4fbe5dac64dc07ef53e9fc0afba5c"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/97395a8bcfffa55abe20eeb997ce47dd0fa22274",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/97395a8bcfffa55abe20eeb997ce47dd0fa22274",
+        "node_id": "C_kwDONwp-GdoAKDk3Mzk1YThiY2ZmZmE1NWFiZTIwZWViOTk3Y2U0N2RkMGZhMjIyNzQ",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/e1a520e07eb8bc6b4c3b0241c26ba1430f75f74b",
+            "sha": "e1a520e07eb8bc6b4c3b0241c26ba1430f75f74b",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/e1a520e07eb8bc6b4c3b0241c26ba1430f75f74b"
+          }
+        ],
+        "sha": "97395a8bcfffa55abe20eeb997ce47dd0fa22274",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/97395a8bcfffa55abe20eeb997ce47dd0fa22274"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/c7da6af00fa49009e0bb7ebcc98bc0cfb5a32fed/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T12:52:58Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T12:52:58Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "test(06.59-33): reverify all installed example environments",
+          "tree": {
+            "sha": "e36a61199548027538d347a6019bf918d1119d79",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/e36a61199548027538d347a6019bf918d1119d79"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/c7da6af00fa49009e0bb7ebcc98bc0cfb5a32fed",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/c7da6af00fa49009e0bb7ebcc98bc0cfb5a32fed",
+        "node_id": "C_kwDONwp-GdoAKGM3ZGE2YWYwMGZhNDkwMDllMGJiN2ViY2M5OGJjMGNmYjVhMzJmZWQ",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/97395a8bcfffa55abe20eeb997ce47dd0fa22274",
+            "sha": "97395a8bcfffa55abe20eeb997ce47dd0fa22274",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/97395a8bcfffa55abe20eeb997ce47dd0fa22274"
+          }
+        ],
+        "sha": "c7da6af00fa49009e0bb7ebcc98bc0cfb5a32fed",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/c7da6af00fa49009e0bb7ebcc98bc0cfb5a32fed"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/4a918746b44bbb47935b943a7fd8faf3bafaf87f/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T12:56:50Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T12:56:50Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "test(06.59-33): reverify exact floors and exported schema parity",
+          "tree": {
+            "sha": "27cb3907a22869c8aefa6d15510fbc5f74e21f6a",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/27cb3907a22869c8aefa6d15510fbc5f74e21f6a"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/4a918746b44bbb47935b943a7fd8faf3bafaf87f",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/4a918746b44bbb47935b943a7fd8faf3bafaf87f",
+        "node_id": "C_kwDONwp-GdoAKDRhOTE4NzQ2YjQ0YmJiNDc5MzViOTQzYTdmZDhmYWYzYmFmYWY4N2Y",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/c7da6af00fa49009e0bb7ebcc98bc0cfb5a32fed",
+            "sha": "c7da6af00fa49009e0bb7ebcc98bc0cfb5a32fed",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/c7da6af00fa49009e0bb7ebcc98bc0cfb5a32fed"
+          }
+        ],
+        "sha": "4a918746b44bbb47935b943a7fd8faf3bafaf87f",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/4a918746b44bbb47935b943a7fd8faf3bafaf87f"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/d441aa8b797a046162193a80dfcd901822d52225/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T12:58:47Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T12:58:47Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59-33): record fresh main-only runtime verification",
+          "tree": {
+            "sha": "60caef3050542a8c7aa17fb5b8fb11ea7660fd7b",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/60caef3050542a8c7aa17fb5b8fb11ea7660fd7b"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/d441aa8b797a046162193a80dfcd901822d52225",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/d441aa8b797a046162193a80dfcd901822d52225",
+        "node_id": "C_kwDONwp-GdoAKGQ0NDFhYThiNzk3YTA0NjE2MjE5M2E4MGRmY2Q5MDE4MjJkNTIyMjU",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/4a918746b44bbb47935b943a7fd8faf3bafaf87f",
+            "sha": "4a918746b44bbb47935b943a7fd8faf3bafaf87f",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/4a918746b44bbb47935b943a7fd8faf3bafaf87f"
+          }
+        ],
+        "sha": "d441aa8b797a046162193a80dfcd901822d52225",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/d441aa8b797a046162193a80dfcd901822d52225"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/071ff07d827953f741ac0a6e6448f8ba7d17c34d/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T13:07:51Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T13:07:51Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59): accept fresh installed verification on main",
+          "tree": {
+            "sha": "09be0988bdb874836396a6fbb66f404a34da4c05",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/09be0988bdb874836396a6fbb66f404a34da4c05"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/071ff07d827953f741ac0a6e6448f8ba7d17c34d",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/071ff07d827953f741ac0a6e6448f8ba7d17c34d",
+        "node_id": "C_kwDONwp-GdoAKDA3MWZmMDdkODI3OTUzZjc0MWFjMGE2ZTY0NDhmOGJhN2QxN2MzNGQ",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/d441aa8b797a046162193a80dfcd901822d52225",
+            "sha": "d441aa8b797a046162193a80dfcd901822d52225",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/d441aa8b797a046162193a80dfcd901822d52225"
+          }
+        ],
+        "sha": "071ff07d827953f741ac0a6e6448f8ba7d17c34d",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/071ff07d827953f741ac0a6e6448f8ba7d17c34d"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/9dab10d9d816ceebee05c61c5a9945063b742fd2/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T13:15:48Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T13:15:48Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "fix(06.59-01): accept explicit analyzer-fixed terminal evidence",
+          "tree": {
+            "sha": "a598cd6671e18bcdf41ddca1415ce2878c6769af",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/a598cd6671e18bcdf41ddca1415ce2878c6769af"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/9dab10d9d816ceebee05c61c5a9945063b742fd2",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/9dab10d9d816ceebee05c61c5a9945063b742fd2",
+        "node_id": "C_kwDONwp-GdoAKDlkYWIxMGQ5ZDgxNmNlZWJlZTA1YzYxYzVhOTk0NTA2M2I3NDJmZDI",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/071ff07d827953f741ac0a6e6448f8ba7d17c34d",
+            "sha": "071ff07d827953f741ac0a6e6448f8ba7d17c34d",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/071ff07d827953f741ac0a6e6448f8ba7d17c34d"
+          }
+        ],
+        "sha": "9dab10d9d816ceebee05c61c5a9945063b742fd2",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/9dab10d9d816ceebee05c61c5a9945063b742fd2"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/c58876eb13b7c48cd8eb09f3c9473decc7aed2f7/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T13:16:26Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T13:16:26Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59-01): record explicit terminal-fixed helper proof",
+          "tree": {
+            "sha": "69c458687d1cf4b0ec23e3b7965e26f6dfa85019",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/69c458687d1cf4b0ec23e3b7965e26f6dfa85019"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/c58876eb13b7c48cd8eb09f3c9473decc7aed2f7",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/c58876eb13b7c48cd8eb09f3c9473decc7aed2f7",
+        "node_id": "C_kwDONwp-GdoAKGM1ODg3NmViMTNiN2M0OGNkOGViMDlmM2M5NDczZGVjYzdhZWQyZjc",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/9dab10d9d816ceebee05c61c5a9945063b742fd2",
+            "sha": "9dab10d9d816ceebee05c61c5a9945063b742fd2",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/9dab10d9d816ceebee05c61c5a9945063b742fd2"
+          }
+        ],
+        "sha": "c58876eb13b7c48cd8eb09f3c9473decc7aed2f7",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/c58876eb13b7c48cd8eb09f3c9473decc7aed2f7"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/2fe61aa452a060e99d3feb1f9026fe1f5aa427e1/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T13:23:55Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T13:23:55Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "test(06.59-34): refresh current-main browser and archive acceptance",
+          "tree": {
+            "sha": "c0acdcd33d7b7520894e15e00ab033a653ccb7d0",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/c0acdcd33d7b7520894e15e00ab033a653ccb7d0"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/2fe61aa452a060e99d3feb1f9026fe1f5aa427e1",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/2fe61aa452a060e99d3feb1f9026fe1f5aa427e1",
+        "node_id": "C_kwDONwp-GdoAKDJmZTYxYWE0NTJhMDYwZTk5ZDNmZWIxZjkwMjZmZTFmNWFhNDI3ZTE",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/c58876eb13b7c48cd8eb09f3c9473decc7aed2f7",
+            "sha": "c58876eb13b7c48cd8eb09f3c9473decc7aed2f7",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/c58876eb13b7c48cd8eb09f3c9473decc7aed2f7"
+          }
+        ],
+        "sha": "2fe61aa452a060e99d3feb1f9026fe1f5aa427e1",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/2fe61aa452a060e99d3feb1f9026fe1f5aa427e1"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/09401e807652423546d66d82d8858122484eeedd/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T13:26:25Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T13:26:25Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59-34): freeze current owner and producer evidence for independent review",
+          "tree": {
+            "sha": "9a647d5e6bb9e096803d289e45ef15e13938912e",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/9a647d5e6bb9e096803d289e45ef15e13938912e"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/09401e807652423546d66d82d8858122484eeedd",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/09401e807652423546d66d82d8858122484eeedd",
+        "node_id": "C_kwDONwp-GdoAKDA5NDAxZTgwNzY1MjQyMzU0NmQ2NmQ4MmQ4ODU4MTIyNDg0ZWVlZGQ",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/2fe61aa452a060e99d3feb1f9026fe1f5aa427e1",
+            "sha": "2fe61aa452a060e99d3feb1f9026fe1f5aa427e1",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/2fe61aa452a060e99d3feb1f9026fe1f5aa427e1"
+          }
+        ],
+        "sha": "09401e807652423546d66d82d8858122484eeedd",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/09401e807652423546d66d82d8858122484eeedd"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/813b48cbcce5b708486aad1149976b3a453f6366/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T13:40:03Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T13:40:03Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59): accept independent current-main review",
+          "tree": {
+            "sha": "0d5e4836d4c5fe06ccdc05893fe8dc2216da2118",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/0d5e4836d4c5fe06ccdc05893fe8dc2216da2118"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/813b48cbcce5b708486aad1149976b3a453f6366",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/813b48cbcce5b708486aad1149976b3a453f6366",
+        "node_id": "C_kwDONwp-GdoAKDgxM2I0OGNiY2NlNWI3MDg0ODZhYWQxMTQ5OTc2YjNhNDUzZjYzNjY",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/09401e807652423546d66d82d8858122484eeedd",
+            "sha": "09401e807652423546d66d82d8858122484eeedd",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/09401e807652423546d66d82d8858122484eeedd"
+          }
+        ],
+        "sha": "813b48cbcce5b708486aad1149976b3a453f6366",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/813b48cbcce5b708486aad1149976b3a453f6366"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/7c59e3d4bd68fd685de8dc49fbd39af8d73e42c0/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T13:41:08Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T13:41:08Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59): normalize owner summary endings",
+          "tree": {
+            "sha": "ac907ca82d64e3f7d41f9061f4625afa04140e95",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/ac907ca82d64e3f7d41f9061f4625afa04140e95"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/7c59e3d4bd68fd685de8dc49fbd39af8d73e42c0",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/7c59e3d4bd68fd685de8dc49fbd39af8d73e42c0",
+        "node_id": "C_kwDONwp-GdoAKDdjNTllM2Q0YmQ2OGZkNjg1ZGU4ZGM0OWZiZDM5YWY4ZDczZTQyYzA",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/813b48cbcce5b708486aad1149976b3a453f6366",
+            "sha": "813b48cbcce5b708486aad1149976b3a453f6366",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/813b48cbcce5b708486aad1149976b3a453f6366"
+          }
+        ],
+        "sha": "7c59e3d4bd68fd685de8dc49fbd39af8d73e42c0",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/7c59e3d4bd68fd685de8dc49fbd39af8d73e42c0"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/d60a71099968a9cd976269e25fcd7bb93fdeb14a/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T13:44:09Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T13:44:09Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59-34): accept current local evidence after independent review",
+          "tree": {
+            "sha": "7388141f54ef6b7da164786d6edbc9f30643a9a7",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/7388141f54ef6b7da164786d6edbc9f30643a9a7"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/d60a71099968a9cd976269e25fcd7bb93fdeb14a",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/d60a71099968a9cd976269e25fcd7bb93fdeb14a",
+        "node_id": "C_kwDONwp-GdoAKGQ2MGE3MTA5OTk2OGE5Y2Q5NzYyNjllMjVmY2Q3YmI5M2ZkZWIxNGE",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/7c59e3d4bd68fd685de8dc49fbd39af8d73e42c0",
+            "sha": "7c59e3d4bd68fd685de8dc49fbd39af8d73e42c0",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/7c59e3d4bd68fd685de8dc49fbd39af8d73e42c0"
+          }
+        ],
+        "sha": "d60a71099968a9cd976269e25fcd7bb93fdeb14a",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/d60a71099968a9cd976269e25fcd7bb93fdeb14a"
+      },
+      {
+        "author": null,
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/03a94d67b1a27b61586942a6b68e5d908cbfa71a/comments",
+        "commit": {
+          "author": {
+            "date": "2026-12-03T13:44:10Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "comment_count": 0,
+          "committer": {
+            "date": "2026-12-03T13:44:10Z",
+            "email": "alexander.jacob@jacob-consulting.de",
+            "name": "Alexander Jacob"
+          },
+          "message": "docs(06.59-34): record current-main acceptance re-entry summary",
+          "tree": {
+            "sha": "9cbd5d9299139fefb1a583f1321df628e79f989c",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/9cbd5d9299139fefb1a583f1321df628e79f989c"
+          },
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/03a94d67b1a27b61586942a6b68e5d908cbfa71a",
+          "verification": {
+            "payload": null,
+            "reason": "unsigned",
+            "signature": null,
+            "verified": false,
+            "verified_at": null
+          }
+        },
+        "committer": null,
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/03a94d67b1a27b61586942a6b68e5d908cbfa71a",
+        "node_id": "C_kwDONwp-GdoAKDAzYTk0ZDY3YjFhMjdiNjE1ODY5NDJhNmI2OGU1ZDkwOGNiZmE3MWE",
+        "parents": [
+          {
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/d60a71099968a9cd976269e25fcd7bb93fdeb14a",
+            "sha": "d60a71099968a9cd976269e25fcd7bb93fdeb14a",
+            "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/d60a71099968a9cd976269e25fcd7bb93fdeb14a"
+          }
+        ],
+        "sha": "03a94d67b1a27b61586942a6b68e5d908cbfa71a",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/03a94d67b1a27b61586942a6b68e5d908cbfa71a"
+      }
+    ],
+    "merge_base_commit": {
+      "author": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/7772481?v=4",
+        "events_url": "https://api.github.com/users/alexander-jacob/events{/privacy}",
+        "followers_url": "https://api.github.com/users/alexander-jacob/followers",
+        "following_url": "https://api.github.com/users/alexander-jacob/following{/other_user}",
+        "gists_url": "https://api.github.com/users/alexander-jacob/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/alexander-jacob",
+        "id": 7772481,
+        "login": "alexander-jacob",
+        "node_id": "MDQ6VXNlcjc3NzI0ODE=",
+        "organizations_url": "https://api.github.com/users/alexander-jacob/orgs",
+        "received_events_url": "https://api.github.com/users/alexander-jacob/received_events",
+        "repos_url": "https://api.github.com/users/alexander-jacob/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/alexander-jacob/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/alexander-jacob/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/alexander-jacob",
+        "user_view_type": "public"
+      },
+      "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/c21e54c31ac24773d7b1bac0c3ac1884983bf2bc/comments",
+      "commit": {
+        "author": {
+          "date": "2026-12-03T09:12:42Z",
+          "email": "alexander_jacob@gmx.de",
+          "name": "Alexander Jacob"
+        },
+        "comment_count": 0,
+        "committer": {
+          "date": "2026-12-03T09:12:42Z",
+          "email": "noreply@github.com",
+          "name": "GitHub"
+        },
+        "message": "Merge pull request #433 from jacob-consulting/gsd/phase-06.59-resolve-all-sonarqube-findings-before-phase-07-426\n\nResolve SonarQube findings before Phase 07 (#426)",
+        "tree": {
+          "sha": "36133773c1abee6d6f351207254264f98fdb1b18",
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees/36133773c1abee6d6f351207254264f98fdb1b18"
+        },
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits/c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+        "verification": {
+          "payload": "tree 36133773c1abee6d6f351207254264f98fdb1b18\nparent 6a0fe2ab4b56531f5593d83a4c823436b1981d1c\nparent 0dfd48e09a0b4dc5d3d328ae4f402dd15c7dc7ee\nauthor Alexander Jacob <alexander_jacob@gmx.de> 1796289162 +0100\ncommitter GitHub <noreply@github.com> 1796289162 +0100\n\nMerge pull request #433 from jacob-consulting/gsd/phase-06.59-resolve-all-sonarqube-findings-before-phase-07-426\n\nResolve SonarQube findings before Phase 07 (#426)",
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrETKKCRC1aQ7uu5UhlAAAA4oQABViYmMo1GRjMpWEfQa2wIPk\nw7JBqB7cPd0fDUftjJpCBrsLI4b1vhPRpwZ94F5eg3oZ/X0sNSkLJqZSVwzyk9Ty\nrsBkrhBdi1ACge0LYhHS7ngDhnqpA9g9mfJPdPQ4bSrqheUv7yPhXa8i/1DLiAIe\n19HXPbmC0gB13wLaXu9W6WDGqQMHrllnFZQGk8JoGkOr4WQeBFw9RndatkYygrHH\ndkWE+YiRwLGnBceAhKexhafwaIvdabBHFx5wDgzJYh9baG7Iwdw1rpcCtDJsTTH5\n8xRdMbBYsY0+rnLbKS3aolSdMhfb/sQoHE7vs1jvXRX9YDL2+127A7OicCwN8jSk\nHQZo0TqUsUqUkeRe4Tr3ba3NzmhhjHFXV8Q8XDMwjW2NiCSFZeunU8qVmsiYlw0W\nCHHbF0d8bPEnk3nJOIMx9qEqNMSCAN5HplTJDL93CEeSKfMXrxICp07xUzfoQ5Up\nHYLTrygjruCAnjMD2oaVQNnHpFOIKFQlRPDKT5GA1IV5BE+r3bYdSI5KR21bHLEb\nDl0okZXMolTqWaliBuQ7/mxlItUJH2o+FGHkcHkHQCCAaih788pmqVNJtWQ+beIJ\nW+lZ+01rNZQU3OnUnQehoh7atAOyB7Rh7SxaUfO/LueYjYc06oJxzw52/XvvpbuV\nbZXHM+d70xIhqtxqCivx\n=9B/P\n-----END PGP SIGNATURE-----\n",
+          "verified": true,
+          "verified_at": "2026-12-03T09:12:43Z"
+        }
+      },
+      "committer": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/web-flow",
+        "id": 19864447,
+        "login": "web-flow",
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/web-flow",
+        "user_view_type": "public"
+      },
+      "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+      "node_id": "C_kwDONwp-GdoAKGMyMWU1NGMzMWFjMjQ3NzNkN2IxYmFjMGMzYWMxODg0OTgzYmYyYmM",
+      "parents": [
+        {
+          "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "sha": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/6a0fe2ab4b56531f5593d83a4c823436b1981d1c"
+        },
+        {
+          "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/0dfd48e09a0b4dc5d3d328ae4f402dd15c7dc7ee",
+          "sha": "0dfd48e09a0b4dc5d3d328ae4f402dd15c7dc7ee",
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/0dfd48e09a0b4dc5d3d328ae4f402dd15c7dc7ee"
+        }
+      ],
+      "sha": "c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+      "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/c21e54c31ac24773d7b1bac0c3ac1884983bf2bc"
+    },
+    "status": "ahead"
+  },
+  "github_compare_observed_at": "2026-12-03T14:04:45.527930+00:00",
+  "github_main": {
+    "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/03a94d67b1a27b61586942a6b68e5d908cbfa71a",
+    "parents": [
+      {
+        "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/d60a71099968a9cd976269e25fcd7bb93fdeb14a",
+        "sha": "d60a71099968a9cd976269e25fcd7bb93fdeb14a",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/d60a71099968a9cd976269e25fcd7bb93fdeb14a"
+      }
+    ],
+    "sha": "03a94d67b1a27b61586942a6b68e5d908cbfa71a"
+  },
+  "github_main_observed_at": "2026-12-03T14:04:44.956782+00:00",
+  "github_pr": {
+    "base": {
+      "label": "jacob-consulting:main",
+      "ref": "main",
+      "repo": {
+        "allow_forking": true,
+        "archive_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/{archive_format}{/ref}",
+        "archived": false,
+        "assignees_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/branches{/branch}",
+        "clone_url": "https://github.com/jacob-consulting/django-crud-views.git",
+        "collaborators_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/comments{/number}",
+        "commits_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/contributors",
+        "created_at": "2025-01-28T08:35:33Z",
+        "default_branch": "main",
+        "deployments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/deployments",
+        "description": "Django CRUD Views",
+        "disabled": false,
+        "downloads_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/downloads",
+        "events_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/events",
+        "fork": false,
+        "forks": 0,
+        "forks_count": 0,
+        "forks_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/forks",
+        "full_name": "jacob-consulting/django-crud-views",
+        "git_commits_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/tags{/sha}",
+        "git_url": "git://github.com/jacob-consulting/django-crud-views.git",
+        "has_discussions": true,
+        "has_downloads": false,
+        "has_issues": true,
+        "has_pages": false,
+        "has_projects": true,
+        "has_pull_requests": true,
+        "has_wiki": true,
+        "homepage": "https://django-crud-views.readthedocs.io/",
+        "hooks_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/hooks",
+        "html_url": "https://github.com/jacob-consulting/django-crud-views",
+        "id": 923434521,
+        "is_template": false,
+        "issue_comment_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/issues{/number}",
+        "keys_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/labels{/name}",
+        "language": "Python",
+        "languages_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/languages",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "node_id": "MDc6TGljZW5zZTEz",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        },
+        "merges_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/merges",
+        "milestones_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/milestones{/number}",
+        "mirror_url": null,
+        "name": "django-crud-views",
+        "node_id": "R_kgDONwp-GQ",
+        "notifications_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/notifications{?since,all,participating}",
+        "open_issues": 11,
+        "open_issues_count": 11,
+        "owner": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/7772511?v=4",
+          "events_url": "https://api.github.com/users/jacob-consulting/events{/privacy}",
+          "followers_url": "https://api.github.com/users/jacob-consulting/followers",
+          "following_url": "https://api.github.com/users/jacob-consulting/following{/other_user}",
+          "gists_url": "https://api.github.com/users/jacob-consulting/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/jacob-consulting",
+          "id": 7772511,
+          "login": "jacob-consulting",
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjc3NzI1MTE=",
+          "organizations_url": "https://api.github.com/users/jacob-consulting/orgs",
+          "received_events_url": "https://api.github.com/users/jacob-consulting/received_events",
+          "repos_url": "https://api.github.com/users/jacob-consulting/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/jacob-consulting/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/jacob-consulting/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/jacob-consulting",
+          "user_view_type": "public"
+        },
+        "private": false,
+        "pull_request_creation_policy": "all",
+        "pulls_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/pulls{/number}",
+        "pushed_at": "2026-12-03T11:45:34Z",
+        "releases_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/releases{/id}",
+        "size": 153465,
+        "ssh_url": "git@github.com:jacob-consulting/django-crud-views.git",
+        "stargazers_count": 5,
+        "stargazers_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/stargazers",
+        "statuses_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/subscribers",
+        "subscription_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/subscription",
+        "svn_url": "https://github.com/jacob-consulting/django-crud-views",
+        "tags_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/tags",
+        "teams_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/teams",
+        "topics": [
+          "django",
+          "python"
+        ],
+        "trees_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees{/sha}",
+        "updated_at": "2026-11-12T15:09:12Z",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views",
+        "visibility": "public",
+        "watchers": 5,
+        "watchers_count": 5,
+        "web_commit_signoff_required": false
+      },
+      "sha": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "user": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/7772511?v=4",
+        "events_url": "https://api.github.com/users/jacob-consulting/events{/privacy}",
+        "followers_url": "https://api.github.com/users/jacob-consulting/followers",
+        "following_url": "https://api.github.com/users/jacob-consulting/following{/other_user}",
+        "gists_url": "https://api.github.com/users/jacob-consulting/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/jacob-consulting",
+        "id": 7772511,
+        "login": "jacob-consulting",
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjc3NzI1MTE=",
+        "organizations_url": "https://api.github.com/users/jacob-consulting/orgs",
+        "received_events_url": "https://api.github.com/users/jacob-consulting/received_events",
+        "repos_url": "https://api.github.com/users/jacob-consulting/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/jacob-consulting/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/jacob-consulting/subscriptions",
+        "type": "Organization",
+        "url": "https://api.github.com/users/jacob-consulting",
+        "user_view_type": "public"
+      }
+    },
+    "created_at": "2026-12-03T06:22:57Z",
+    "head": {
+      "label": "jacob-consulting:gsd/phase-06.59-resolve-all-sonarqube-findings-before-phase-07-426",
+      "ref": "gsd/phase-06.59-resolve-all-sonarqube-findings-before-phase-07-426",
+      "repo": {
+        "allow_forking": true,
+        "archive_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/{archive_format}{/ref}",
+        "archived": false,
+        "assignees_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/assignees{/user}",
+        "blobs_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/blobs{/sha}",
+        "branches_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/branches{/branch}",
+        "clone_url": "https://github.com/jacob-consulting/django-crud-views.git",
+        "collaborators_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/collaborators{/collaborator}",
+        "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/comments{/number}",
+        "commits_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits{/sha}",
+        "compare_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/compare/{base}...{head}",
+        "contents_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/contents/{+path}",
+        "contributors_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/contributors",
+        "created_at": "2025-01-28T08:35:33Z",
+        "default_branch": "main",
+        "deployments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/deployments",
+        "description": "Django CRUD Views",
+        "disabled": false,
+        "downloads_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/downloads",
+        "events_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/events",
+        "fork": false,
+        "forks": 0,
+        "forks_count": 0,
+        "forks_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/forks",
+        "full_name": "jacob-consulting/django-crud-views",
+        "git_commits_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits{/sha}",
+        "git_refs_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/refs{/sha}",
+        "git_tags_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/tags{/sha}",
+        "git_url": "git://github.com/jacob-consulting/django-crud-views.git",
+        "has_discussions": true,
+        "has_downloads": false,
+        "has_issues": true,
+        "has_pages": false,
+        "has_projects": true,
+        "has_pull_requests": true,
+        "has_wiki": true,
+        "homepage": "https://django-crud-views.readthedocs.io/",
+        "hooks_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/hooks",
+        "html_url": "https://github.com/jacob-consulting/django-crud-views",
+        "id": 923434521,
+        "is_template": false,
+        "issue_comment_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/issues/comments{/number}",
+        "issue_events_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/issues/events{/number}",
+        "issues_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/issues{/number}",
+        "keys_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/keys{/key_id}",
+        "labels_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/labels{/name}",
+        "language": "Python",
+        "languages_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/languages",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "node_id": "MDc6TGljZW5zZTEz",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        },
+        "merges_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/merges",
+        "milestones_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/milestones{/number}",
+        "mirror_url": null,
+        "name": "django-crud-views",
+        "node_id": "R_kgDONwp-GQ",
+        "notifications_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/notifications{?since,all,participating}",
+        "open_issues": 11,
+        "open_issues_count": 11,
+        "owner": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/7772511?v=4",
+          "events_url": "https://api.github.com/users/jacob-consulting/events{/privacy}",
+          "followers_url": "https://api.github.com/users/jacob-consulting/followers",
+          "following_url": "https://api.github.com/users/jacob-consulting/following{/other_user}",
+          "gists_url": "https://api.github.com/users/jacob-consulting/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/jacob-consulting",
+          "id": 7772511,
+          "login": "jacob-consulting",
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjc3NzI1MTE=",
+          "organizations_url": "https://api.github.com/users/jacob-consulting/orgs",
+          "received_events_url": "https://api.github.com/users/jacob-consulting/received_events",
+          "repos_url": "https://api.github.com/users/jacob-consulting/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/jacob-consulting/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/jacob-consulting/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/jacob-consulting",
+          "user_view_type": "public"
+        },
+        "private": false,
+        "pull_request_creation_policy": "all",
+        "pulls_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/pulls{/number}",
+        "pushed_at": "2026-12-03T11:45:34Z",
+        "releases_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/releases{/id}",
+        "size": 153465,
+        "ssh_url": "git@github.com:jacob-consulting/django-crud-views.git",
+        "stargazers_count": 5,
+        "stargazers_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/stargazers",
+        "statuses_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/statuses/{sha}",
+        "subscribers_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/subscribers",
+        "subscription_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/subscription",
+        "svn_url": "https://github.com/jacob-consulting/django-crud-views",
+        "tags_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/tags",
+        "teams_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/teams",
+        "topics": [
+          "django",
+          "python"
+        ],
+        "trees_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees{/sha}",
+        "updated_at": "2026-11-12T15:09:12Z",
+        "url": "https://api.github.com/repos/jacob-consulting/django-crud-views",
+        "visibility": "public",
+        "watchers": 5,
+        "watchers_count": 5,
+        "web_commit_signoff_required": false
+      },
+      "sha": "0dfd48e09a0b4dc5d3d328ae4f402dd15c7dc7ee",
+      "user": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/7772511?v=4",
+        "events_url": "https://api.github.com/users/jacob-consulting/events{/privacy}",
+        "followers_url": "https://api.github.com/users/jacob-consulting/followers",
+        "following_url": "https://api.github.com/users/jacob-consulting/following{/other_user}",
+        "gists_url": "https://api.github.com/users/jacob-consulting/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/jacob-consulting",
+        "id": 7772511,
+        "login": "jacob-consulting",
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjc3NzI1MTE=",
+        "organizations_url": "https://api.github.com/users/jacob-consulting/orgs",
+        "received_events_url": "https://api.github.com/users/jacob-consulting/received_events",
+        "repos_url": "https://api.github.com/users/jacob-consulting/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/jacob-consulting/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/jacob-consulting/subscriptions",
+        "type": "Organization",
+        "url": "https://api.github.com/users/jacob-consulting",
+        "user_view_type": "public"
+      }
+    },
+    "html_url": "https://github.com/jacob-consulting/django-crud-views/pull/433",
+    "merge_commit_sha": "c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+    "merged": true,
+    "merged_at": "2026-12-03T09:12:43Z",
+    "number": 433
+  },
+  "head_sha": "0dfd48e09a0b4dc5d3d328ae4f402dd15c7dc7ee",
+  "historical_authorization": {
+    "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-preparation.json",
+    "sha256": "5750189fce6e927a23907737deb90f909fb842db7927c879905576a184375407"
+  },
+  "historical_authorization_note": "The immutable packet retains factual earlier user instructions; original approval timestamps remain unknown and are not backdated. PR created_at is the observed actual publication time, not approval time.",
+  "later_journal_remains_local": true,
+  "main_sha": "03a94d67b1a27b61586942a6b68e5d908cbfa71a",
+  "merge_sha": "c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+  "merged_at": "2026-12-03T09:12:43Z",
+  "mode": "main-update",
+  "pr_published_at": "2026-12-03T06:22:57Z",
+  "project": "jacob-consulting_django-crud-views",
+  "publication_approval": {
+    "approval": {
+      "actions": [
+        "publish-main"
+      ],
+      "actor": "user (execution-session approval relayed by /root)",
+      "at": "2026-12-03T14:03:56.493620+00:00",
+      "evidence": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/authorization.json",
+        "sha256": "4fc0c7e0f557ff4c8b4d16767a26c60fa841f223b3b9c889694f3be70646291d"
+      },
+      "packet_sha256": "5750189fce6e927a23907737deb90f909fb842db7927c879905576a184375407"
+    },
+    "packet": {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-preparation.json",
+      "sha256": "5750189fce6e927a23907737deb90f909fb842db7927c879905576a184375407"
+    }
+  },
+  "published_at": "2026-12-03T14:04:44.938931+00:00",
+  "pull_request": 433,
+  "push": {
+    "argv": [
+      "git",
+      "push",
+      "origin",
+      "03a94d67b1a27b61586942a6b68e5d908cbfa71a:refs/heads/main"
+    ],
+    "completed_at": "2026-12-03T14:04:44.938931+00:00",
+    "exit_code": 0,
+    "started_at": "2026-12-03T14:04:32.210637+00:00",
+    "stderr": "remote: \nremote: GitHub found 1 vulnerability on jacob-consulting/django-crud-views's default branch (1 moderate). To find out more, visit:        \nremote:      https://github.com/jacob-consulting/django-crud-views/security/dependabot/95        \nremote: \nTo https://github.com/jacob-consulting/django-crud-views.git\n   c21e54c3..03a94d67  03a94d67b1a27b61586942a6b68e5d908cbfa71a -> main\n",
+    "stdout": ""
+  },
+  "review_refs": [
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
+      "sha256": "4ef528f737f777ae725e9be5f2fa4c5d9fcde8d5edac4d1a4165bb64e41cc445"
+    }
+  ],
+  "source_and_evidence_target": "03a94d67b1a27b61586942a6b68e5d908cbfa71a",
+  "status": "actual-exact-target-push-and-github-readbacks-complete; final-analysis-pending"
+}

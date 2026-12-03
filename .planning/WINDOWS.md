@@ -2,9 +2,9 @@
 schema_version: 1
 open_count: 0
 waived_count: 14
-fixed_count: 43
-total_count: 57
-last_updated: 2026-12-02T23:16:25.769Z
+fixed_count: 44
+total_count: 58
+last_updated: 2026-12-02T23:57:49.747Z
 ---
 
 # Broken Windows Ledger
@@ -72,6 +72,7 @@ last_updated: 2026-12-02T23:16:25.769Z
 | 55 | 06.59 | stub | superpowers/specs/2026-11-14-manage-page-mockup.html | 212 | Preserved historical delete-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap. | waived | Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior. | 2026-12-02T21:11:16.161Z | 2026-12-02T21:11:36.037Z |
 | 56 | 06.59 | skipped-test | tests/test1/test_access_trace_user_fields.py | 51 | UUID username precedence collision with this model integer PK is inapplicable; existing bare return now reports an explicit pytest.skip. | waived | Intentional existing nonapplicability: a UUID username cannot equal this dynamic model integer primary key; the integer collision case still executes and passes. Plan17 explicitly requires preserved typed-actor skips; this only makes the original bare-return case visible. | 2026-12-02T21:49:42.273Z | 2026-12-02T21:49:55.352Z |
 | 57 | 06.59 | deviation | tests/test1/test_guardian_content_types.py | 31 | Plan25 ct_routes initially erased shipped registrations loaded by its first request; existing fixture dependency now preserves them, proven by original/current ordered request regression. | fixed |  | 2026-12-02T23:15:49.701Z | 2026-12-02T23:16:25.769Z |
+| 58 | 06.59 | deviation | .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json |  | Plan30 task1 exact module command fails before Django configuration; proven directory collection with audited identical 244-nodeid four-module selection passes, original failure logs retained and shared conftest unchanged. | fixed |  | 2026-12-02T23:57:39.693Z | 2026-12-02T23:57:49.747Z |
 
 ````json
 [
@@ -775,6 +776,19 @@ last_updated: 2026-12-02T23:16:25.769Z
     "reason": "",
     "recorded_at": "2026-12-02T23:15:49.701Z",
     "resolved_at": "2026-12-02T23:16:25.769Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 58,
+    "kind": "deviation",
+    "phase": "06.59",
+    "file": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json",
+    "line": null,
+    "description": "Plan30 task1 exact module command fails before Django configuration; proven directory collection with audited identical 244-nodeid four-module selection passes, original failure logs retained and shared conftest unchanged.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-02T23:57:39.693Z",
+    "resolved_at": "2026-12-02T23:57:49.747Z",
     "milestone": "v1.0"
   }
 ]

@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 30
+current_plan: 31
 status: executing
-stopped_at: Completed 06.59-29-PLAN.md
-last_updated: "2026-12-02T23:50:37.410Z"
+stopped_at: Completed 06.59-30-PLAN.md
+last_updated: "2026-12-03T00:00:35.779Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: d773796b246f2045e591e7a85f0f695e0a4b217e
+state_head: 915597fc522a7e7bb814dbd1665dfa4451198cb8
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 381
+  completed_plans: 382
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 30
+Current Plan: 31
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 381/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 382/388 plans executed
+
+### Phase 06.59 plan 30 — 2026-12-02
+
+- All 24 assigned regression keys have current individual fixed-local evidence: eighteen ordered conjunction splits and six exception setup extractions. Object-detail identity/scope cleanup, choice rendering, polymorphic mappings, action admission, bulk source eligibility, translated labels, local returns and query/transaction/state contracts remain intact; remote treatment is pending.
+- Exact final focused selections pass 244, 253 and 330 tests (827 total, no skips; 1075 invocation passes including the diagnostic directory selection). All three validators pass 9/9/6 keys, twelve complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed.
+- Task1 original and edited file-list commands reproduce pre-configuration import exit4. Existing plans04/06 directory-collection workaround selects exactly244 nodeids in four required modules, verified by collection audit; original failure logs retained and shared od/conftest.py unchanged. WINDOWS58 records the resolved invocation deviation.
+- Task commits 46b9f41b, b1fb7b83 and 66356471; immediate SUMMARY 915597fc precedes tracking. ROADMAP accepted 30/36; STATE advanced once to plan31 and382/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase7 work occurred.
 
 ### Phase 06.59 plan 29 — 2026-12-02
 
@@ -2753,6 +2760,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P27 | 4min | 2 tasks | 10 files |
 | Phase 06.59 P28 | 3min | 2 tasks | 9 files |
 | Phase 06.59 P29 | 6min | 3 tasks | 12 files |
+| Phase 06.59 P30 | 5min | 3 tasks | 15 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3301,6 +3309,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Preserve declaration construction followed by context creation before each exact throwing navigation resolver operation; retain existing outer settings and query contexts.
 - [Phase 06.59]: Preserve Client construction before URL setup and Template construction before Context creation; keep the exact request/render operation inside its original exception boundary.
 - [Phase 06.59]: Preserve six conditional fixture lookups and the already actual-first identity-list assertion; retain Client construction and login inside the selected database route before the request exception context.
+- [Phase 06.59]: Preserve template construction and context setup inside the original settings boundary, protecting only rendering with pytest.raises; preserve shared conftest and audit the directory-collected module selection.
 
 ### Pending Todos
 
@@ -3418,6 +3427,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T23:50:12.401Z
-Stopped at: Completed 06.59-29-PLAN.md
+Last session: 2026-12-03T00:00:10.211Z
+Stopped at: Completed 06.59-30-PLAN.md
 Resume file: None

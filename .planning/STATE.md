@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 32
+current_plan: 33
 status: executing
-stopped_at: Completed 06.59-31-PLAN.md
-last_updated: "2026-12-03T00:08:38.995Z"
+stopped_at: Completed 06.59-32-PLAN.md
+last_updated: "2026-12-03T00:15:26.717Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: c3860d44928b1987b6525c4381d1e5bd19e9994b
+state_head: ad6ab3cdbd8658510cb10efe48129cd36a303f9a
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 383
+  completed_plans: 384
 milestone_name: milestone
 ---
 
@@ -33,14 +33,20 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 32
+Current Plan: 33
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 383/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 384/388 plans executed
+
+### Phase 06.59 plan 32 — 2026-12-03
+
+- All 17 assigned regression keys have current individual local evidence: thirteen ordered conjunction splits, three exception setup extractions and one technically nonactionable equality recommendation conflicting with mandatory Ruff SIM300. Every operand/message/scenario, lazy fixture, polymorphic deletion origin/alias/atomicity/callback contract, documentation snippet, table and variant expectation remains preserved; remote treatment is pending.
+- Exact final focused selections pass 159 and 75 tests (234 total, no skips; 309 invocation-level passes including the necessary task2 rerun). Both validators pass 14/3 keys, six complete-module AST checks and scoped Ruff/format/whitespace and final normal hooks pass. Prior task2 receipt provenance and reproduced Ruff conflict are retained; no sibling evidence changed.
+- Task commits 99cfd210 and 39f5f00e; immediate SUMMARY ad6ab3cd precedes tracking. ROADMAP accepted 32/36; STATE advanced once to plan33 and384/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase7 work occurred.
 
 ### Phase 06.59 plan 31 — 2026-12-03
 
@@ -2768,6 +2774,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P29 | 6min | 3 tasks | 12 files |
 | Phase 06.59 P30 | 5min | 3 tasks | 15 files |
 | Phase 06.59 P31 | 4min | 3 tasks | 15 files |
+| Phase 06.59 P32 | 3min | 2 tasks | 8 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3318,6 +3325,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Preserve six conditional fixture lookups and the already actual-first identity-list assertion; retain Client construction and login inside the selected database route before the request exception context.
 - [Phase 06.59]: Preserve template construction and context setup inside the original settings boundary, protecting only rendering with pytest.raises; preserve shared conftest and audit the directory-collected module selection.
 - [Phase 06.59]: Preserve CardAction constructor/mapping/JSON branch selection; evaluate mapping/serialization setup only in the selected branch before its validation exception context.
+- [Phase 06.59]: Retain the original VARIANTS expected-set-first equality because the requested swap demonstrably violates mandatory Ruff SIM300; record a specific nonactionable-local reason without suppression or assertion wrapper.
 
 ### Pending Todos
 
@@ -3435,6 +3443,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-03T00:08:12.961Z
-Stopped at: Completed 06.59-31-PLAN.md
+Last session: 2026-12-03T00:15:00.725Z
+Stopped at: Completed 06.59-32-PLAN.md
 Resume file: None

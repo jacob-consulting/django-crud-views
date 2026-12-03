@@ -580,19 +580,17 @@
   ],
   "owner_task": "06.59-27-01",
   "prior_evidence": {
-    "before_pr433_mockup_followup": {
+    "plan34_original": {
+      "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
+      "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-01.json",
+      "sha256": "67f7bec7aa5f96f66327fbfa0d479cd7e84cdb23558e2a1d5248b8c2089a4b52"
+    },
+    "previous": null,
+    "pr433_before_mockup_followup": {
       "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-01.json",
       "sha256": "95f07c6291641f3fd0d1cd6cb92d7ff1308663025fb63824557360100c4fee1a"
-    },
-    "previous": {
-      "plan34_original": {
-        "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
-        "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
-        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/27-01.json",
-        "sha256": "67f7bec7aa5f96f66327fbfa0d479cd7e84cdb23558e2a1d5248b8c2089a4b52"
-      },
-      "previous": null
     }
   },
   "project": "jacob-consulting_django-crud-views",

@@ -7021,12 +7021,11 @@
     }
   ],
   "prior_evidence": {
-    "before_pr433_mockup_followup": {
+    "pr433_before_mockup_followup": {
       "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/local-checks.json",
       "sha256": "685ea7b7d4fed83d66dd5519097663731dca251436ec175217ac57fa3bc52423"
-    },
-    "previous": null
+    }
   },
   "input_reconciliation": {
     "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",

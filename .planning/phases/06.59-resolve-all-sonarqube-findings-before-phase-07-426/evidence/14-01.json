@@ -884,723 +884,721 @@
     }
   ],
   "prior_evidence": {
-    "before_pr433_mockup_followup": {
+    "plan34_original": {
+      "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
+      "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-01.json",
+      "sha256": "2723360cd61d73aea54e1af8930653afe7c2cd3ad5bbbd07c1dabef035035fdc"
+    },
+    "previous": {
+      "captured_at": "2026-12-02T21:04:04.386627+00:00",
+      "findings": [
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4cg8-rYvi0monve",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-manage-page-mockup.html#baseline-line-7",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4cg8-rYvi0monve",
+          "owner_task": "06.59-14-01",
+          "rationale": "The live stylesheet link now uses SHA-384 calculated from the exact already-pinned Tabler core 1.6.1 CDN response, plus crossorigin=anonymous. URL and version are unchanged. Chromium requests that URL, receives those fetched bytes through deterministic CORS replay, accepts SRI, exposes link.sheet, renders .card as flex and resolves --tblr-primary. Receipt retains stylesheet URL/hash/size and transport, original commit/source hash and a real browser screenshot.",
+          "remote_status": "pending",
+          "rule": "Web:S5725",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+            "range": {
+              "endLine": 7,
+              "endOffset": 102,
+              "startLine": 7,
+              "startOffset": 0
+            },
+            "sha256": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4cg8-rYvi0monvf",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-manage-page-mockup.html#baseline-line-291",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4cg8-rYvi0monvf",
+          "owner_task": "06.59-14-01",
+          "rationale": "The ViewSet identity table contains property/value data, not layout: the first cell names its corresponding value. Each existing key is now a th with scope=row, including the one-row Guardian table. Local .kv header rules retain original spacing, inherited weight and left alignment. Chromium observes scoped nonempty row headers in all four key/value tables; all thirteen manage data tables have real headers. Values and show-defaults/native disclosure behavior remain intact.",
+          "remote_status": "pending",
+          "rule": "Web:S5256",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+            "range": {
+              "endLine": 291,
+              "endOffset": 28,
+              "startLine": 291,
+              "startOffset": 10
+            },
+            "sha256": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4cg8-rYvi0monvg",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-manage-page-mockup.html#baseline-line-324",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4cg8-rYvi0monvg",
+          "owner_task": "06.59-14-01",
+          "rationale": "The URL name to route mapping table contains property/value data, not layout: the first cell names its corresponding value. Each existing key is now a th with scope=row, including the one-row Guardian table. Local .kv header rules retain original spacing, inherited weight and left alignment. Chromium observes scoped nonempty row headers in all four key/value tables; all thirteen manage data tables have real headers. Values and show-defaults/native disclosure behavior remain intact.",
+          "remote_status": "pending",
+          "rule": "Web:S5256",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+            "range": {
+              "endLine": 324,
+              "endOffset": 28,
+              "startLine": 324,
+              "startOffset": 10
+            },
+            "sha256": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4cg8-rYvi0monvh",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-manage-page-mockup.html#baseline-line-341",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4cg8-rYvi0monvh",
+          "owner_task": "06.59-14-01",
+          "rationale": "The ancestor provider/global-permission configuration table contains property/value data, not layout: the first cell names its corresponding value. Each existing key is now a th with scope=row, including the one-row Guardian table. Local .kv header rules retain original spacing, inherited weight and left alignment. Chromium observes scoped nonempty row headers in all four key/value tables; all thirteen manage data tables have real headers. Values and show-defaults/native disclosure behavior remain intact.",
+          "remote_status": "pending",
+          "rule": "Web:S5256",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+            "range": {
+              "endLine": 341,
+              "endOffset": 33,
+              "startLine": 341,
+              "startOffset": 10
+            },
+            "sha256": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4cg8-rYvi0monvi",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-manage-page-mockup.html#baseline-line-355",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4cg8-rYvi0monvi",
+          "owner_task": "06.59-14-01",
+          "rationale": "The Guardian get_objects_for_user configuration table contains property/value data, not layout: the first cell names its corresponding value. Each existing key is now a th with scope=row, including the one-row Guardian table. Local .kv header rules retain original spacing, inherited weight and left alignment. Chromium observes scoped nonempty row headers in all four key/value tables; all thirteen manage data tables have real headers. Values and show-defaults/native disclosure behavior remain intact.",
+          "remote_status": "pending",
+          "rule": "Web:S5256",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+            "range": {
+              "endLine": 355,
+              "endOffset": 28,
+              "startLine": 355,
+              "startOffset": 10
+            },
+            "sha256": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvj",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-7",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvj",
+          "owner_task": "06.59-14-01",
+          "rationale": "The live stylesheet link now uses SHA-384 calculated from the exact already-pinned Tabler core 1.6.1 CDN response, plus crossorigin=anonymous. URL and version are unchanged. Chromium requests that URL, receives those fetched bytes through deterministic CORS replay, accepts SRI, exposes link.sheet, renders .card as flex and resolves --tblr-primary. Receipt retains stylesheet URL/hash/size and transport, original commit/source hash and a real browser screenshot.",
+          "remote_status": "pending",
+          "rule": "Web:S5725",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 7,
+              "endOffset": 102,
+              "startLine": 7,
+              "startOffset": 0
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvk",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-86",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvk",
+          "owner_task": "06.59-14-01",
+          "rationale": "The This ViewSet user control at original line 86 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
+          "remote_status": "pending",
+          "rule": "Web:S6853",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 86,
+              "endOffset": 71,
+              "startLine": 86,
+              "startOffset": 34
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvl",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-86",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvl",
+          "owner_task": "06.59-14-01",
+          "rationale": "The This ViewSet user control at original line 86 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
+          "remote_status": "pending",
+          "rule": "Web:InputWithoutLabelCheck",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 86,
+              "endOffset": 180,
+              "startLine": 86,
+              "startOffset": 100
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvm",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-87",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvm",
+          "owner_task": "06.59-14-01",
+          "rationale": "The optional object pk control at original line 87 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
+          "remote_status": "pending",
+          "rule": "Web:S6853",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 87,
+              "endOffset": 71,
+              "startLine": 87,
+              "startOffset": 34
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvn",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-87",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvn",
+          "owner_task": "06.59-14-01",
+          "rationale": "The optional object pk control at original line 87 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
+          "remote_status": "pending",
+          "rule": "Web:InputWithoutLabelCheck",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 87,
+              "endOffset": 212,
+              "startLine": 87,
+              "startOffset": 135
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvo",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-97",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvo",
+          "owner_task": "06.59-14-01",
+          "rationale": "The list three-step trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
+          "remote_status": "pending",
+          "rule": "Web:S5256",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 97,
+              "endOffset": 33,
+              "startLine": 97,
+              "startOffset": 12
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvp",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-105",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvp",
+          "owner_task": "06.59-14-01",
+          "rationale": "The detail five-step trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
+          "remote_status": "pending",
+          "rule": "Web:S5256",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 105,
+              "endOffset": 33,
+              "startLine": 105,
+              "startOffset": 12
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvq",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-115",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvq",
+          "owner_task": "06.59-14-01",
+          "rationale": "The abbreviated create trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
+          "remote_status": "pending",
+          "rule": "Web:S5256",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 115,
+              "endOffset": 33,
+              "startLine": 115,
+              "startOffset": 12
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvr",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-119",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvr",
+          "owner_task": "06.59-14-01",
+          "rationale": "The abbreviated update trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
+          "remote_status": "pending",
+          "rule": "Web:S5256",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 119,
+              "endOffset": 33,
+              "startLine": 119,
+              "startOffset": 12
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvs",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-123",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvs",
+          "owner_task": "06.59-14-01",
+          "rationale": "The delete denied/not-reached trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
+          "remote_status": "pending",
+          "rule": "Web:S5256",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 123,
+              "endOffset": 33,
+              "startLine": 123,
+              "startOffset": 12
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvt",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-134",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvt",
+          "owner_task": "06.59-14-01",
+          "rationale": "The abbreviated manage trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
+          "remote_status": "pending",
+          "rule": "Web:S5256",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 134,
+              "endOffset": 33,
+              "startLine": 134,
+              "startOffset": 12
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvu",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-142",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvu",
+          "owner_task": "06.59-14-01",
+          "rationale": "The Any URL user control at original line 142 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
+          "remote_status": "pending",
+          "rule": "Web:S6853",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 142,
+              "endOffset": 71,
+              "startLine": 142,
+              "startOffset": 34
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvv",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-142",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvv",
+          "owner_task": "06.59-14-01",
+          "rationale": "The Any URL user control at original line 142 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
+          "remote_status": "pending",
+          "rule": "Web:InputWithoutLabelCheck",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 142,
+              "endOffset": 180,
+              "startLine": 142,
+              "startOffset": 100
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvw",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-143",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvw",
+          "owner_task": "06.59-14-01",
+          "rationale": "The Any URL path control at original line 143 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
+          "remote_status": "pending",
+          "rule": "Web:S6853",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 143,
+              "endOffset": 71,
+              "startLine": 143,
+              "startOffset": 34
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvx",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-143",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvx",
+          "owner_task": "06.59-14-01",
+          "rationale": "The Any URL path control at original line 143 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
+          "remote_status": "pending",
+          "rule": "Web:InputWithoutLabelCheck",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 143,
+              "endOffset": 190,
+              "startLine": 143,
+              "startOffset": 83
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
+          "canonical_key": "AaHZi4i08-rYvi0monvy",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-150",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
+          ],
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "key": "AaHZi4i08-rYvi0monvy",
+          "owner_task": "06.59-14-01",
+          "rationale": "The Any URL ancestor-denial trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
+          "remote_status": "pending",
+          "rule": "Web:S5256",
+          "scope": "main",
+          "source": {
+            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+            "range": {
+              "endLine": 150,
+              "endOffset": 29,
+              "startLine": 150,
+              "startOffset": 8
+            },
+            "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
+          }
+        }
+      ],
+      "original_provenance": [
+        {
+          "original_commit": "12f874b6fd01adc41e9b23189dda7675cf0ae7b8",
+          "original_sha256": "c97c06334e6fd1eb8966ab974e3c1c55aa10532669d8bdd9dd21f01ed1a04098",
+          "path": "superpowers/specs/2026-11-14-access-trace-mockup.html"
+        },
+        {
+          "original_commit": "12f874b6fd01adc41e9b23189dda7675cf0ae7b8",
+          "original_sha256": "edcb32388bc0dd25095a9e38e3eaa4653bfe03db80378e78932178f7f1caf9f5",
+          "path": "superpowers/specs/2026-11-14-manage-page-mockup.html"
+        }
+      ],
+      "owner_task": "06.59-14-01",
+      "project": "jacob-consulting_django-crud-views",
+      "regression_before": {
+        "report": {
+          "captured_at": "2026-12-02T21:01:42.526Z",
+          "cases": [],
+          "cleanup": {
+            "browserClosed": true,
+            "serverClosed": true
+          },
+          "failures": [
+            "AssertionError [ERR_ASSERTION]: Each real label must target an identified control\n    at semantics (/home/alex/projects/alex/django-crud-views/.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs:40:5)\n    at async accessManage (/home/alex/projects/alex/django-crud-views/.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs:47:19)\n    at async main (/home/alex/projects/alex/django-crud-views/.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs:137:27)"
+          ],
+          "network": [
+            {
+              "sha256": "370a2d4e608ae518351d10528fc7dbe19b354ae5062c51b2a9cb294850d65403",
+              "status": 200,
+              "url": "https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css"
+            }
+          ],
+          "runtime": {
+            "chromium": "159.0.8154.6",
+            "executablePath": "/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+            "node": "v24.21.0",
+            "playwright": "1.64.1"
+          },
+          "screenshots": [],
+          "source_hashes": {
+            "superpowers/specs/2026-11-14-access-trace-mockup.html": "c97c06334e6fd1eb8966ab974e3c1c55aa10532669d8bdd9dd21f01ed1a04098"
+          },
+          "status": "failed",
+          "stylesheet": {
+            "sha256": "370a2d4e608ae518351d10528fc7dbe19b354ae5062c51b2a9cb294850d65403",
+            "size": 635394,
+            "transport": "Exact pinned URL fetched by curl with TLS verification; same bytes fulfilled to Chromium with CORS for deterministic SRI verification",
+            "url": "https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css"
+          }
+        },
+        "semantic_assessment": "Actual Chromium loaded the original access HTML; the first semantic assertion failed because label.control was null. The same runner now passes four label-focus checks on the repaired actual HTML. Global TDD mode is false; no manufactured RED for equivalent markup/JS cleanup."
+      },
+      "revision_note": "HEAD at verification; exact working-tree source and input hashes bind bytes subsequently committed. Remote status remains pending.",
+      "verification": [
+        {
+          "argv": [
+            "python3",
+            "-c",
+            "import os,subprocess; e=dict(os.environ,CV_MOCKUP_PLAYWRIGHT='/home/alex/.npm/_npx/e41f203b7505f1fb/node_modules/playwright',CV_MOCKUP_CHROMIUM='/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome'); subprocess.run(['node', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs', '--case', 'access-manage', '--output', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json'],env=e,check=True); subprocess.run(['.nox/tests-3-12-django-6-0/bin/python', '-m', 'pytest', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py', '-q'],env=e,check=True)"
+          ],
+          "count": 84,
+          "count_breakdown": {
+            "browser_cases": 2,
+            "validator_tests": 82
+          },
+          "cwd": ".",
+          "exit_code": 0,
+          "finished_at": "2026-12-02T21:04:04.412010+00:00",
+          "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
+          "input_hashes": {
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json": "6c4b90aa8cef9c14394bfd833618628cb2ba6b0f3197bc9885175eefbbae5683",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs": "578e4b53f8b1309532ef7aa12380bcb1742d1e433768b03f9030f73315c27a7c",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "53c5bf443ae466ab8b39ee01c4b3194790bee7ad71e2546432168acec65d2aa7",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "c5e468ac5e76d833d0f9e9103dc61fea582c62b562610b8ec305c0ba0ce0ccdf",
+            "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
+            "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
+          },
+          "log": {
+            "output": "$ node .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs --case access-manage --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json\n{\"status\":\"passed\",\"count\":2,\"failures\":[],\"output\":\".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json\"}\n$ .nox/tests-3-12-django-6-0/bin/python -m pytest .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py -q\n........................................................................ [ 87%]\n..........                                                               [100%]\n82 passed in 3.34s\n",
+            "sha256": "302520c4759c34671f3c4a4ca740c6de6cfd397fd4dec7ad48ee4904658ccf5a"
+          },
+          "versions": {
+            "chromium": "159.0.8154.6",
+            "executablePath": "/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+            "node": "v24.21.0",
+            "playwright": "1.64.1",
+            "pytest": "9.2.0",
+            "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+          }
+        }
+      ]
+    },
+    "pr433_before_mockup_followup": {
       "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-01.json",
       "sha256": "913925bf1e7ae815972323100239825c21463cf9e59298a281d729b9795ab770"
-    },
-    "previous": {
-      "plan34_original": {
-        "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
-        "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
-        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/14-01.json",
-        "sha256": "2723360cd61d73aea54e1af8930653afe7c2cd3ad5bbbd07c1dabef035035fdc"
-      },
-      "previous": {
-        "captured_at": "2026-12-02T21:04:04.386627+00:00",
-        "findings": [
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4cg8-rYvi0monve",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-manage-page-mockup.html#baseline-line-7",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4cg8-rYvi0monve",
-            "owner_task": "06.59-14-01",
-            "rationale": "The live stylesheet link now uses SHA-384 calculated from the exact already-pinned Tabler core 1.6.1 CDN response, plus crossorigin=anonymous. URL and version are unchanged. Chromium requests that URL, receives those fetched bytes through deterministic CORS replay, accepts SRI, exposes link.sheet, renders .card as flex and resolves --tblr-primary. Receipt retains stylesheet URL/hash/size and transport, original commit/source hash and a real browser screenshot.",
-            "remote_status": "pending",
-            "rule": "Web:S5725",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-manage-page-mockup.html",
-              "range": {
-                "endLine": 7,
-                "endOffset": 102,
-                "startLine": 7,
-                "startOffset": 0
-              },
-              "sha256": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4cg8-rYvi0monvf",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-manage-page-mockup.html#baseline-line-291",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4cg8-rYvi0monvf",
-            "owner_task": "06.59-14-01",
-            "rationale": "The ViewSet identity table contains property/value data, not layout: the first cell names its corresponding value. Each existing key is now a th with scope=row, including the one-row Guardian table. Local .kv header rules retain original spacing, inherited weight and left alignment. Chromium observes scoped nonempty row headers in all four key/value tables; all thirteen manage data tables have real headers. Values and show-defaults/native disclosure behavior remain intact.",
-            "remote_status": "pending",
-            "rule": "Web:S5256",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-manage-page-mockup.html",
-              "range": {
-                "endLine": 291,
-                "endOffset": 28,
-                "startLine": 291,
-                "startOffset": 10
-              },
-              "sha256": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4cg8-rYvi0monvg",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-manage-page-mockup.html#baseline-line-324",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4cg8-rYvi0monvg",
-            "owner_task": "06.59-14-01",
-            "rationale": "The URL name to route mapping table contains property/value data, not layout: the first cell names its corresponding value. Each existing key is now a th with scope=row, including the one-row Guardian table. Local .kv header rules retain original spacing, inherited weight and left alignment. Chromium observes scoped nonempty row headers in all four key/value tables; all thirteen manage data tables have real headers. Values and show-defaults/native disclosure behavior remain intact.",
-            "remote_status": "pending",
-            "rule": "Web:S5256",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-manage-page-mockup.html",
-              "range": {
-                "endLine": 324,
-                "endOffset": 28,
-                "startLine": 324,
-                "startOffset": 10
-              },
-              "sha256": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4cg8-rYvi0monvh",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-manage-page-mockup.html#baseline-line-341",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4cg8-rYvi0monvh",
-            "owner_task": "06.59-14-01",
-            "rationale": "The ancestor provider/global-permission configuration table contains property/value data, not layout: the first cell names its corresponding value. Each existing key is now a th with scope=row, including the one-row Guardian table. Local .kv header rules retain original spacing, inherited weight and left alignment. Chromium observes scoped nonempty row headers in all four key/value tables; all thirteen manage data tables have real headers. Values and show-defaults/native disclosure behavior remain intact.",
-            "remote_status": "pending",
-            "rule": "Web:S5256",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-manage-page-mockup.html",
-              "range": {
-                "endLine": 341,
-                "endOffset": 33,
-                "startLine": 341,
-                "startOffset": 10
-              },
-              "sha256": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4cg8-rYvi0monvi",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-manage-page-mockup.html#baseline-line-355",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4cg8-rYvi0monvi",
-            "owner_task": "06.59-14-01",
-            "rationale": "The Guardian get_objects_for_user configuration table contains property/value data, not layout: the first cell names its corresponding value. Each existing key is now a th with scope=row, including the one-row Guardian table. Local .kv header rules retain original spacing, inherited weight and left alignment. Chromium observes scoped nonempty row headers in all four key/value tables; all thirteen manage data tables have real headers. Values and show-defaults/native disclosure behavior remain intact.",
-            "remote_status": "pending",
-            "rule": "Web:S5256",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-manage-page-mockup.html",
-              "range": {
-                "endLine": 355,
-                "endOffset": 28,
-                "startLine": 355,
-                "startOffset": 10
-              },
-              "sha256": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvj",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-7",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvj",
-            "owner_task": "06.59-14-01",
-            "rationale": "The live stylesheet link now uses SHA-384 calculated from the exact already-pinned Tabler core 1.6.1 CDN response, plus crossorigin=anonymous. URL and version are unchanged. Chromium requests that URL, receives those fetched bytes through deterministic CORS replay, accepts SRI, exposes link.sheet, renders .card as flex and resolves --tblr-primary. Receipt retains stylesheet URL/hash/size and transport, original commit/source hash and a real browser screenshot.",
-            "remote_status": "pending",
-            "rule": "Web:S5725",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 7,
-                "endOffset": 102,
-                "startLine": 7,
-                "startOffset": 0
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvk",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-86",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvk",
-            "owner_task": "06.59-14-01",
-            "rationale": "The This ViewSet user control at original line 86 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
-            "remote_status": "pending",
-            "rule": "Web:S6853",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 86,
-                "endOffset": 71,
-                "startLine": 86,
-                "startOffset": 34
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvl",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-86",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvl",
-            "owner_task": "06.59-14-01",
-            "rationale": "The This ViewSet user control at original line 86 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
-            "remote_status": "pending",
-            "rule": "Web:InputWithoutLabelCheck",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 86,
-                "endOffset": 180,
-                "startLine": 86,
-                "startOffset": 100
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvm",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-87",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvm",
-            "owner_task": "06.59-14-01",
-            "rationale": "The optional object pk control at original line 87 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
-            "remote_status": "pending",
-            "rule": "Web:S6853",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 87,
-                "endOffset": 71,
-                "startLine": 87,
-                "startOffset": 34
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvn",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-87",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvn",
-            "owner_task": "06.59-14-01",
-            "rationale": "The optional object pk control at original line 87 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
-            "remote_status": "pending",
-            "rule": "Web:InputWithoutLabelCheck",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 87,
-                "endOffset": 212,
-                "startLine": 87,
-                "startOffset": 135
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvo",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-97",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvo",
-            "owner_task": "06.59-14-01",
-            "rationale": "The list three-step trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
-            "remote_status": "pending",
-            "rule": "Web:S5256",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 97,
-                "endOffset": 33,
-                "startLine": 97,
-                "startOffset": 12
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvp",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-105",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvp",
-            "owner_task": "06.59-14-01",
-            "rationale": "The detail five-step trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
-            "remote_status": "pending",
-            "rule": "Web:S5256",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 105,
-                "endOffset": 33,
-                "startLine": 105,
-                "startOffset": 12
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvq",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-115",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvq",
-            "owner_task": "06.59-14-01",
-            "rationale": "The abbreviated create trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
-            "remote_status": "pending",
-            "rule": "Web:S5256",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 115,
-                "endOffset": 33,
-                "startLine": 115,
-                "startOffset": 12
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvr",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-119",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvr",
-            "owner_task": "06.59-14-01",
-            "rationale": "The abbreviated update trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
-            "remote_status": "pending",
-            "rule": "Web:S5256",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 119,
-                "endOffset": 33,
-                "startLine": 119,
-                "startOffset": 12
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvs",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-123",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvs",
-            "owner_task": "06.59-14-01",
-            "rationale": "The delete denied/not-reached trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
-            "remote_status": "pending",
-            "rule": "Web:S5256",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 123,
-                "endOffset": 33,
-                "startLine": 123,
-                "startOffset": 12
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvt",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-134",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvt",
-            "owner_task": "06.59-14-01",
-            "rationale": "The abbreviated manage trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
-            "remote_status": "pending",
-            "rule": "Web:S5256",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 134,
-                "endOffset": 33,
-                "startLine": 134,
-                "startOffset": 12
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvu",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-142",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvu",
-            "owner_task": "06.59-14-01",
-            "rationale": "The Any URL user control at original line 142 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
-            "remote_status": "pending",
-            "rule": "Web:S6853",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 142,
-                "endOffset": 71,
-                "startLine": 142,
-                "startOffset": 34
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvv",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-142",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvv",
-            "owner_task": "06.59-14-01",
-            "rationale": "The Any URL user control at original line 142 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
-            "remote_status": "pending",
-            "rule": "Web:InputWithoutLabelCheck",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 142,
-                "endOffset": 180,
-                "startLine": 142,
-                "startOffset": 100
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvw",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-143",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvw",
-            "owner_task": "06.59-14-01",
-            "rationale": "The Any URL path control at original line 143 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
-            "remote_status": "pending",
-            "rule": "Web:S6853",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 143,
-                "endOffset": 71,
-                "startLine": 143,
-                "startOffset": 34
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvx",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-143",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvx",
-            "owner_task": "06.59-14-01",
-            "rationale": "The Any URL path control at original line 143 now has its own unique access-input id and the adjacent nonempty label targets it with for. Both same-named user inputs retain separate DOM ids, names and values. Browser label.control/input.labels observations and a click focusing each of all four inputs prove the association. Check remains explicitly static type=button; entered values and URL remain unchanged on click.",
-            "remote_status": "pending",
-            "rule": "Web:InputWithoutLabelCheck",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 143,
-                "endOffset": 190,
-                "startLine": 143,
-                "startOffset": 83
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Actual standalone browser prototype only; preserve original values/text, control names, static access Check, manage defaults visibility and native disclosure. Existing pinned CSS URL/version unchanged; no Django runtime, permission/query/transaction or public API change.",
-            "canonical_key": "AaHZi4i08-rYvi0monvy",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "superpowers/specs/2026-11-14-access-trace-mockup.html#baseline-line-150",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json"
-            ],
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "key": "AaHZi4i08-rYvi0monvy",
-            "owner_task": "06.59-14-01",
-            "rationale": "The Any URL ancestor-denial trace is a real three-column data table, not a layout table: sequence, result and reason correlate by row. It now has Step, Result and Check and reason column headers with scope=col. The header uses Tabler visually-hidden to preserve the original compact view while retaining accessibility semantics. Existing cells, outcomes, native details and ordering remain intact; Chromium inspects all eight trace/permission data tables and exercises disclosure.",
-            "remote_status": "pending",
-            "rule": "Web:S5256",
-            "scope": "main",
-            "source": {
-              "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
-              "range": {
-                "endLine": 150,
-                "endOffset": 29,
-                "startLine": 150,
-                "startOffset": 8
-              },
-              "sha256": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3"
-            }
-          }
-        ],
-        "original_provenance": [
-          {
-            "original_commit": "12f874b6fd01adc41e9b23189dda7675cf0ae7b8",
-            "original_sha256": "c97c06334e6fd1eb8966ab974e3c1c55aa10532669d8bdd9dd21f01ed1a04098",
-            "path": "superpowers/specs/2026-11-14-access-trace-mockup.html"
-          },
-          {
-            "original_commit": "12f874b6fd01adc41e9b23189dda7675cf0ae7b8",
-            "original_sha256": "edcb32388bc0dd25095a9e38e3eaa4653bfe03db80378e78932178f7f1caf9f5",
-            "path": "superpowers/specs/2026-11-14-manage-page-mockup.html"
-          }
-        ],
-        "owner_task": "06.59-14-01",
-        "project": "jacob-consulting_django-crud-views",
-        "regression_before": {
-          "report": {
-            "captured_at": "2026-12-02T21:01:42.526Z",
-            "cases": [],
-            "cleanup": {
-              "browserClosed": true,
-              "serverClosed": true
-            },
-            "failures": [
-              "AssertionError [ERR_ASSERTION]: Each real label must target an identified control\n    at semantics (/home/alex/projects/alex/django-crud-views/.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs:40:5)\n    at async accessManage (/home/alex/projects/alex/django-crud-views/.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs:47:19)\n    at async main (/home/alex/projects/alex/django-crud-views/.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs:137:27)"
-            ],
-            "network": [
-              {
-                "sha256": "370a2d4e608ae518351d10528fc7dbe19b354ae5062c51b2a9cb294850d65403",
-                "status": 200,
-                "url": "https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css"
-              }
-            ],
-            "runtime": {
-              "chromium": "159.0.8154.6",
-              "executablePath": "/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
-              "node": "v24.21.0",
-              "playwright": "1.64.1"
-            },
-            "screenshots": [],
-            "source_hashes": {
-              "superpowers/specs/2026-11-14-access-trace-mockup.html": "c97c06334e6fd1eb8966ab974e3c1c55aa10532669d8bdd9dd21f01ed1a04098"
-            },
-            "status": "failed",
-            "stylesheet": {
-              "sha256": "370a2d4e608ae518351d10528fc7dbe19b354ae5062c51b2a9cb294850d65403",
-              "size": 635394,
-              "transport": "Exact pinned URL fetched by curl with TLS verification; same bytes fulfilled to Chromium with CORS for deterministic SRI verification",
-              "url": "https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css"
-            }
-          },
-          "semantic_assessment": "Actual Chromium loaded the original access HTML; the first semantic assertion failed because label.control was null. The same runner now passes four label-focus checks on the repaired actual HTML. Global TDD mode is false; no manufactured RED for equivalent markup/JS cleanup."
-        },
-        "revision_note": "HEAD at verification; exact working-tree source and input hashes bind bytes subsequently committed. Remote status remains pending.",
-        "verification": [
-          {
-            "argv": [
-              "python3",
-              "-c",
-              "import os,subprocess; e=dict(os.environ,CV_MOCKUP_PLAYWRIGHT='/home/alex/.npm/_npx/e41f203b7505f1fb/node_modules/playwright',CV_MOCKUP_CHROMIUM='/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome'); subprocess.run(['node', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs', '--case', 'access-manage', '--output', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json'],env=e,check=True); subprocess.run(['.nox/tests-3-12-django-6-0/bin/python', '-m', 'pytest', '.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py', '-q'],env=e,check=True)"
-            ],
-            "count": 84,
-            "count_breakdown": {
-              "browser_cases": 2,
-              "validator_tests": 82
-            },
-            "cwd": ".",
-            "exit_code": 0,
-            "finished_at": "2026-12-02T21:04:04.412010+00:00",
-            "implementation_revision": "f1bb5d4a1f15107aa1fd40b4f62e3c114322c620",
-            "input_hashes": {
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json": "6c4b90aa8cef9c14394bfd833618628cb2ba6b0f3197bc9885175eefbbae5683",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs": "578e4b53f8b1309532ef7aa12380bcb1742d1e433768b03f9030f73315c27a7c",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "53c5bf443ae466ab8b39ee01c4b3194790bee7ad71e2546432168acec65d2aa7",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "c5e468ac5e76d833d0f9e9103dc61fea582c62b562610b8ec305c0ba0ce0ccdf",
-              "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
-              "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
-            },
-            "log": {
-              "output": "$ node .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/mockup_smoke.cjs --case access-manage --output .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json\n{\"status\":\"passed\",\"count\":2,\"failures\":[],\"output\":\".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/mockups-access-manage.json\"}\n$ .nox/tests-3-12-django-6-0/bin/python -m pytest .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py -q\n........................................................................ [ 87%]\n..........                                                               [100%]\n82 passed in 3.34s\n",
-              "sha256": "302520c4759c34671f3c4a4ca740c6de6cfd397fd4dec7ad48ee4904658ccf5a"
-            },
-            "versions": {
-              "chromium": "159.0.8154.6",
-              "executablePath": "/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
-              "node": "v24.21.0",
-              "playwright": "1.64.1",
-              "pytest": "9.2.0",
-              "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
-            }
-          }
-        ]
-      }
     }
   },
   "project": "jacob-consulting_django-crud-views",

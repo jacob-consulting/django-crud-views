@@ -97,19 +97,17 @@
   "owner_task": "06.59-15-02",
   "parity_probe_source": "import ast\nimport copy\nimport datetime\nimport hashlib\nimport json\nimport pathlib\nimport subprocess\n\nphase = pathlib.Path('.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426')\nold = ast.parse(subprocess.check_output(['git', 'show', 'HEAD:noxfile.py'], text=True))\nnew = ast.parse(pathlib.Path('noxfile.py').read_text())\nconstant = next(n for n in new.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'CORE_TEST_EXTRAS' for t in n.targets))\nnew.body.remove(constant)\nclass Expand(ast.NodeTransformer):\n    def visit_Name(self, node):\n        return copy.deepcopy(constant.value) if node.id == 'CORE_TEST_EXTRAS' else node\nassert ast.dump(old) == ast.dump(Expand().visit(new))\noriginal = subprocess.check_output(['.venv/bin/nox', '--list-sessions'], text=True)\nrecord_path = phase / 'evidence/15-02.json'\nrecord = json.loads(record_path.read_text())\noutput = '1 whole-module AST parity check passed: expand CORE_TEST_EXTRAS and remove its declaration; every prior nox statement is identical. 28 session declarations preserved.\\n'\nprint(output, end='')\nrecord['verification'].append(dict(argv=['python3','/tmp/cv0659-15-parity.py'], count=1, cwd='.', exit_code=0, finished_at=datetime.datetime.now(datetime.UTC).isoformat(), implementation_revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(), input_hashes=record['verification'][0]['input_hashes'], versions=record['verification'][0]['versions'], log={'output':output,'sha256':hashlib.sha256(output.encode()).hexdigest()}))\nrecord['parity_probe_source'] = pathlib.Path(__file__).read_text()\nrecord_path.write_text(json.dumps(record,indent=2,sort_keys=True)+'\\n')\n",
   "prior_evidence": {
-    "before_pr433_mockup_followup": {
+    "plan34_original": {
+      "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
+      "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-02.json",
+      "sha256": "adcb3e05875b4302267c4a20813ac3dacce8c701c964541dd1087076aae29c74"
+    },
+    "previous": null,
+    "pr433_before_mockup_followup": {
       "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-02.json",
       "sha256": "64d0f6be124d55f4c195abaa3d4ca1232f790d4885ac1ea25a021c640907ca45"
-    },
-    "previous": {
-      "plan34_original": {
-        "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
-        "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
-        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/15-02.json",
-        "sha256": "adcb3e05875b4302267c4a20813ac3dacce8c701c964541dd1087076aae29c74"
-      },
-      "previous": null
     }
   },
   "project": "jacob-consulting_django-crud-views",

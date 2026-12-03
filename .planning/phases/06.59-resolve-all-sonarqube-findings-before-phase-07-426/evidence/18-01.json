@@ -648,808 +648,806 @@
   ],
   "owner_task": "06.59-18-01",
   "prior_evidence": {
-    "before_pr433_mockup_followup": {
+    "plan34_original": {
+      "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
+      "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-01.json",
+      "sha256": "5e57cfed4b8d10af330cc7001f40b32d2e98aa7389987b91ae0ff0386dc3742d"
+    },
+    "previous": {
+      "assertion_preservation": "Complete-module AST equality against explicit per-context setup extraction, original-order assertion splitting, and the individually recorded literal equality swap. Every other AST node, scenario, fixture/decorator, context and expectation is preserved.",
+      "captured_at": "2026-12-02T21:58:31.506572+00:00",
+      "findings": [
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_boundaries.py::_assert_only_path_a: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVrh42Agd0E0loZeE",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_boundaries.py#_assert_only_path_a"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVrh42Agd0E0loZeE",
+          "owner_task": "06.59-18-01",
+          "rationale": "_assert_only_path_a: split this exact assertion into ordered native assertions: b_pairs.isdisjoint(ancestry.resolved) ; then b_pairs.isdisjoint(ancestry.gated). Retain every operand, original message, nested predicate and equality direction. Complete-module AST parity proves preservation of all other scenarios, decorators, lazy fixture lookup, SQL/transaction/settings contexts and execution order.",
+          "remote_status": "pending",
+          "rule": "python:S9073",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_boundaries.py",
+            "range": {
+              "endLine": 299,
+              "endOffset": 87,
+              "startLine": 299,
+              "startOffset": 4
+            },
+            "sha256": "d795a32a28cd3ea0ac51abb9aea62b6e715a8e1c51446e7ca4d7c41b01f6efd5"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_ancestor_gate_refuses_shard_auth_records: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZeR",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_ancestor_gate_refuses_shard_auth_records"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZeR",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_ancestor_gate_refuses_shard_auth_records: isolate the original throwing operation by evaluating url = _child_url(adb, kind, \"detail\", world) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 440,
+              "endOffset": 79,
+              "startLine": 440,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_actor_bound_to_shard_is_refused_at_the_gate: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZeS",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_actor_bound_to_shard_is_refused_at_the_gate"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZeS",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_actor_bound_to_shard_is_refused_at_the_gate: isolate the original throwing operation by evaluating url = _child_url(adb, kind, \"detail\", world) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 497,
+              "endOffset": 79,
+              "startLine": 497,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_nearest_only_never_touches_the_unselected_higher_gate: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZeT",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_nearest_only_never_touches_the_unselected_higher_gate"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZeT",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_nearest_only_never_touches_the_unselected_higher_gate: split this exact assertion into ordered native assertions: (\"vocabulary\", adb.gchain.name) not in events ; then (\"provider\", adb.gchain.name) not in events. Retain every operand, original message, nested predicate and equality direction. Complete-module AST parity proves preservation of all other scenarios, decorators, lazy fixture lookup, SQL/transaction/settings contexts and execution order.",
+          "remote_status": "pending",
+          "rule": "python:S9073",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 513,
+              "endOffset": 104,
+              "startLine": 513,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_full_cascade_reaches_the_higher_gate_first: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZeU",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_full_cascade_reaches_the_higher_gate_first"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZeU",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_full_cascade_reaches_the_higher_gate_first: isolate the original throwing operation by evaluating url = _note_url(adb.notes[True].vs, adb.gchain, adb.cbook) immediately before the same pytest.raises, in original evaluation order. The original exception class, match and caught binding remain unchanged. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 521,
+              "endOffset": 60,
+              "startLine": 521,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_full_cascade_reaches_the_higher_gate_first: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZeV",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_full_cascade_reaches_the_higher_gate_first"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZeV",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_full_cascade_reaches_the_higher_gate_first: split this exact assertion into ordered native assertions: (\"vocabulary\", adb.gchain.name) not in events ; then (\"vocabulary\", adb.cbook.name) not in events. Retain every operand, original message, nested predicate and equality direction. Complete-module AST parity proves preservation of all other scenarios, decorators, lazy fixture lookup, SQL/transaction/settings contexts and execution order.",
+          "remote_status": "pending",
+          "rule": "python:S9073",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 524,
+              "endOffset": 105,
+              "startLine": 524,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_outer_denial_hides_a_deeper_invalid_auth_route: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZeW",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_outer_denial_hides_a_deeper_invalid_auth_route"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZeW",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_outer_denial_hides_a_deeper_invalid_auth_route: isolate the original throwing operation by evaluating client = _client(reader) immediately before the same pytest.raises, in original evaluation order. The original exception class, match and caught binding remain unchanged. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 537,
+              "endOffset": 60,
+              "startLine": 537,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_all_none_local_guardian_gates_refuse_shard_auth_records: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZeX",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_all_none_local_guardian_gates_refuse_shard_auth_records"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZeX",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_all_none_local_guardian_gates_refuse_shard_auth_records: isolate the original throwing operation by evaluating url = _guardian_local_url(adb, name) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 593,
+              "endOffset": 79,
+              "startLine": 593,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_local_guardian_gate_refuses_an_actor_bound_to_shard: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZeY",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_local_guardian_gate_refuses_an_actor_bound_to_shard"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZeY",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_local_guardian_gate_refuses_an_actor_bound_to_shard: isolate the original throwing operation by evaluating url = _guardian_local_url(adb, name) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 619,
+              "endOffset": 83,
+              "startLine": 619,
+              "startOffset": 8
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_local_guardian_wrong_copy_is_never_consulted: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZeZ",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_local_guardian_wrong_copy_is_never_consulted"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZeZ",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_local_guardian_wrong_copy_is_never_consulted: isolate the original throwing operation by evaluating url = _guardian_local_url(adb, \"detail\") immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 631,
+              "endOffset": 79,
+              "startLine": 631,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_nested_group_manage_gate_refuses_shard_auth_records: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZea",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_nested_group_manage_gate_refuses_shard_auth_records"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZea",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_nested_group_manage_gate_refuses_shard_auth_records: isolate the original throwing operation by evaluating url = _manage_url(adb, adb.cloc) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 688,
+              "endOffset": 79,
+              "startLine": 688,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_nested_manage_member_reaches_context_and_rejects_auth_routing: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZec",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_nested_manage_member_reaches_context_and_rejects_auth_routing"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZec",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_nested_manage_member_reaches_context_and_rejects_auth_routing: isolate the original throwing operation by evaluating url = _manage_url(adb, viewset) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 737,
+              "endOffset": 79,
+              "startLine": 737,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_guardian_manage_holders_refuse_a_shard_grant_route: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZed",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_guardian_manage_holders_refuse_a_shard_grant_route"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZed",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_guardian_manage_holders_refuse_a_shard_grant_route: isolate the original throwing operation by evaluating url = _manage_url(adb, adb.gloc) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 750,
+              "endOffset": 79,
+              "startLine": 750,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_guardian_manage_holders_refuse_a_shard_grant_route: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZee",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_guardian_manage_holders_refuse_a_shard_grant_route"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZee",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_guardian_manage_holders_refuse_a_shard_grant_route: split this exact assertion into ordered native assertions: _auth_events(events)[-1] == (\"auth\", \"Book\", \"guardian\") ; then (\"holders\", adb.gloc.name) not in events. Retain every operand, original message, nested predicate and equality direction. Complete-module AST parity proves preservation of all other scenarios, decorators, lazy fixture lookup, SQL/transaction/settings contexts and execution order.",
+          "remote_status": "pending",
+          "rule": "python:S9073",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 757,
+              "endOffset": 112,
+              "startLine": 757,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_local_core_gate_refuses_an_actor_bound_to_shard: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZef",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_local_core_gate_refuses_an_actor_bound_to_shard"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZef",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_local_core_gate_refuses_an_actor_bound_to_shard: isolate the original throwing operation by evaluating url = _local_url(adb, adb.cloc, \"detail\") immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 868,
+              "endOffset": 79,
+              "startLine": 868,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_protected_core_child_checks_the_ancestor_then_the_local_records: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVri42Agd0E0loZeg",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_protected_core_child_checks_the_ancestor_then_the_local_records"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVri42Agd0E0loZeg",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_protected_core_child_checks_the_ancestor_then_the_local_records: isolate the original throwing operation by evaluating client = _client(reader) immediately before the same pytest.raises, in original evaluation order. The original exception class, match and caught binding remain unchanged. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 889,
+              "endOffset": 60,
+              "startLine": 889,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_actors.py::test_backend_failure_during_admission_is_not_success: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVrlz2Agd0E0loZfV",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_actors.py#test_backend_failure_during_admission_is_not_success"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVrlz2Agd0E0loZfV",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_backend_failure_during_admission_is_not_success: isolate the original throwing operation by evaluating url = _three_targets(routes, \"none\", \"core\", world)[\"valid\"] immediately before the same pytest.raises, in original evaluation order. The original exception class, match and caught binding remain unchanged. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_actors.py",
+            "range": {
+              "endLine": 434,
+              "endOffset": 59,
+              "startLine": 434,
+              "startOffset": 4
+            },
+            "sha256": "ee510bb500638f6d1895ba0ecb610d7346418afd0225d1d9b91acfa8c7955cd9"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_authorization.py::test_plain_nested_list_allows_parent_model_view: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHAVrms2Agd0E0loZfn",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_authorization.py#test_plain_nested_list_allows_parent_model_view"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHAVrms2Agd0E0loZfn",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_plain_nested_list_allows_parent_model_view: split this exact assertion into ordered native assertions: pub_lookup in events ; then gate in events ; then child in events. Retain every operand, original message, nested predicate and equality direction. Complete-module AST parity proves preservation of all other scenarios, decorators, lazy fixture lookup, SQL/transaction/settings contexts and execution order.",
+          "remote_status": "pending",
+          "rule": "python:S9073",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_authorization.py",
+            "range": {
+              "endLine": 190,
+              "endOffset": 70,
+              "startLine": 190,
+              "startOffset": 4
+            },
+            "sha256": "d4bf18d183a629ebe09e02476e49ed791d267cd0d5db0970f0760722ae5c9d8b"
+          }
+        },
+        {
+          "aliases": [],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_nested_manage_member_reaches_context_and_rejects_auth_routing: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
+          "canonical_key": "AaHcVkmeMioAmihIVba0",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_ancestor_auth_databases.py#test_nested_manage_member_reaches_context_and_rejects_auth_routing"
+          ],
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "key": "AaHcVkmeMioAmihIVba0",
+          "owner_task": "06.59-18-01",
+          "rationale": "test_nested_manage_member_reaches_context_and_rejects_auth_routing: split this exact assertion into ordered native assertions: auth_at ; then (\"matrix\", viewset.name) in events[auth_at[0] :]. Retain every operand, original message, nested predicate and equality direction. Complete-module AST parity proves preservation of all other scenarios, decorators, lazy fixture lookup, SQL/transaction/settings contexts and execution order.",
+          "remote_status": "pending",
+          "rule": "python:S9073",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_ancestor_auth_databases.py",
+            "range": {
+              "endLine": 734,
+              "endOffset": 71,
+              "startLine": 734,
+              "startOffset": 4
+            },
+            "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
+          }
+        }
+      ],
+      "owner_task": "06.59-18-01",
+      "project": "jacob-consulting_django-crud-views",
+      "revision_note": "Verification HEAD identifies checkout at run; exact input/source hashes bind working-tree bytes committed atomically with this record. Remote pending.",
+      "verification": [
+        {
+          "argv": [
+            ".nox/tests-3-12-django-6-0/bin/python",
+            "-m",
+            "pytest",
+            "tests/test1/test_ancestor_actors.py",
+            "tests/test1/test_ancestor_auth_databases.py",
+            "tests/test1/test_ancestor_authorization.py",
+            "tests/test1/test_ancestor_boundaries.py",
+            "-n",
+            "4",
+            "-q"
+          ],
+          "count": 456,
+          "cwd": ".",
+          "environment": {
+            "CV_ACCESS_RECORD_REQUESTS": "0",
+            "PYTHONPATH": "src:."
+          },
+          "exit_code": 0,
+          "finished_at": "2026-12-02T21:58:31.506572+00:00",
+          "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
+          "input_hashes": {
+            "CHANGELOG.md": "d8f29994281625fd645985e299d1ce03d38d8fc142076d7c7788423e01618a70",
+            "docs/development/i18n.md": "4b2ad89ba5882bd91cb1643e96fc2015235295bb94b7a8fdad10e89cf98a5e92",
+            "docs/development/index.md": "4af6e599e73e6115b3ff064806d03a591a9e1b951b8532cc0f85e90c7ea19af4",
+            "docs/development/stability.md": "df5f43fe59794ee937549674f8d1a8ac9fb7c348edcf821f47cd6fbff43f99b9",
+            "docs/experimental/index.md": "b6a5c723936dc3e9dee9f7a1f9f74f2706831562cd810ed3470ec3159029763a",
+            "docs/experimental/navigation.md": "3c52fb57065280d1cb098c932cc625b84870bff57364e84c0f78fea9910cbd23",
+            "docs/faq.md": "0e1fd260abb7aec99b32e7ce9f92eb63c6d217246c1d9bd20e49269d29f8726c",
+            "docs/getting_started/demo.md": "8e867fd26caae1a5648dd832fcbed80be2fb276db6f94bed9ce2d553d3456740",
+            "docs/getting_started/index.md": "47698a6e5aad5b141e959a62afdec752bd0b1f70f91a1753110ffdcfc0d05d3f",
+            "docs/getting_started/tutorial-1-setup.md": "2ea2de93b4f6787044bfcdde6e89661d64d41b1e06191e8af009e4ab36d87f1b",
+            "docs/getting_started/tutorial-2-list.md": "47f2345170c9a278eb7275468b408bfbb58ea73330d4a5f6d180e5f425cb45b9",
+            "docs/getting_started/tutorial-3-forms.md": "f4615c9fada9f3adf188fcfc63d2a92c78133865f48793915a8e2ea97d69e7f3",
+            "docs/getting_started/tutorial-4-detail.md": "07185c3745fde463ad4005947aba6f2a20d1658fef8ba746337899880539bd80",
+            "docs/getting_started/tutorial-5-filters-permissions.md": "e9966f50a66d14b7053e3aec5a5770b5c21beb765ad75509c2de8959387bdd7a",
+            "docs/getting_started/tutorial-6-books.md": "69799ef23ed96f242bc9f83231c1cde67c303dbc0873c961dbadc601fc47ed5f",
+            "docs/index.md": "b9faa7b3e398d56b5c9ffc68d5431c774c9eeb3fc85496cf29c255326627760d",
+            "docs/migrating-1.0.md": "c3964c740dd41228bdc1d4e27643036aa7c964abab3f8aba8b774b3e06801cea",
+            "docs/reference/action_enabled.md": "6ac476e9e78dae40bd13c4a0e31fba1c282286d35aae63b338617d74183be8e1",
+            "docs/reference/action_menus.md": "c7d988a90d387aa92c836f8d8f5c223d6e10dcb4656ba387b808bd3627b095e1",
+            "docs/reference/action_view.md": "4f78fb3381313a8cb394044e8d3332f4c457adf784a608325909cd345a73444d",
+            "docs/reference/assets.md": "83af2584acf09f4b9814773a8fe728a1db449812d9a02fe05098df1fe0c13359",
+            "docs/reference/breadcrumb.md": "9b3809c8f0229aef8553ad6761c41bc231f27e63614ebfb583881f7c6316f64a",
+            "docs/reference/bulk_actions.md": "fc61829983428017481f853f78652998fc26870ec4ac7ac3022c146845b820e3",
+            "docs/reference/buttons.md": "0de05d349beeb75b0c9a517037ad54b076abc280592ae4ac4a7cf1062c1fd7ea",
+            "docs/reference/card-list-view.md": "eeef738183d1945505803c88ef359371238c656187242de346ca990c935571d1",
+            "docs/reference/conditional.md": "ce83fdbc0ba836f4f4c73f10975e8504ef8cfeb06689eb94311a9c1e33bd69a7",
+            "docs/reference/context_buttons.md": "9a2f2a41c33c6d43a2aecf267931e96b128f9112f028b4f07a95e5ea8fa9e7d9",
+            "docs/reference/create_view.md": "991f2d77d3465b62d0dae1b678808fdc8c189da958fa99e5493ce127a2fd785d",
+            "docs/reference/custom_form_view.md": "2634bb4d1838376b8ff4a3dd7eb3db99654567c9355c2682d17f03fd6aa6fa3f",
+            "docs/reference/delete_view.md": "8a5ce92273aceccc4d233188244bbbbf695d37775a969bd8da05fa29f1d81a30",
+            "docs/reference/detail_view.md": "fbc72f4f84e5ae2b061515628984b8a378df24a3355f61d130b38c4114248857",
+            "docs/reference/formsets.md": "c086fc9da1090e123f4fedfe3fb2d4465aabd597e1d4adfc03f65e135f538d9d",
+            "docs/reference/guardian.md": "9f65fa0d7142ab5adc512a74123b8c1f8691aff193f4bdb0f6735baa047e18da",
+            "docs/reference/icons.md": "e374b076603cd1271251748b3fd3eda18099639580aec678269e4bcf293d9b88",
+            "docs/reference/inaccessible_actions.md": "0e30aa768ceb13d0d5dd2ad88b65710e59ac7ac0a4e631df2d6807086ca6cc5c",
+            "docs/reference/index.md": "df6dad851a5d9a13899ec63e1c0ec37347c4d955cd52ce66227ababf7f63a4a0",
+            "docs/reference/javascript.md": "ae552579d516c2ea103d4def81c030a11d687eb5169036630ab8c9bedb3a2028",
+            "docs/reference/link_access.md": "896f69a42112580f71fbca6d6f71f4a9ca41da804bce06971c367f477b32e2db",
+            "docs/reference/list_view.md": "bef35e8254054824584071ae021a46172152478ed20f44d2bbbb85f43c043b18",
+            "docs/reference/manage.md": "b204fe8aa46fe9014752ec7e7ee2ce2e8920f834811b1d6e8757799f862408fb",
+            "docs/reference/messages.md": "fa3352e4767451c078a170e4ce9dec49b883ad326d07da32d9e6a72ac96e4a78",
+            "docs/reference/modals.md": "832f110b69456ad8f440d448aaa8b0a7a055aeca7cf3432b1a30020beccf49df",
+            "docs/reference/navbar.md": "a20f1a50732905901e3b0b7f4d799b1ab20d5eb63be82130217ef0f76a34ea32",
+            "docs/reference/nested.md": "4fef659a0c8167887a0220f66d8ab8ff82cd88559689fcde6c21a9501c73319d",
+            "docs/reference/object_detail_badges.md": "de47bd714f0176fd4a5d977f313e6fcc53541cd4ae844379776611cb6a259a8d",
+            "docs/reference/object_detail_configuration.md": "c23fc0d72a56a797b20bd6297207079f9a22f24f18c0231884efa94c21e5fa61",
+            "docs/reference/object_detail_field_types.md": "0665f62752789ef498a9e556489648ba2ea467406560ada77460614d72179809",
+            "docs/reference/object_detail_layout_packs.md": "3e5a649072af817f915b857f1b7096fb3cfda9ba592ebd78bd21158395660b89",
+            "docs/reference/object_detail_links.md": "9e48ba1eb976f06ed38225a90f32cfe7eab688e781995c4de6f24ffae1166b22",
+            "docs/reference/object_detail_settings.md": "0e4a8ffb92d328db0db6a98dfaeacd138b5fa36c5cf65eea57e1bbc780318fab",
+            "docs/reference/object_detail_view.md": "bc898eb4f4ee09bba6182ed61e2e9779312fac0cc9c7feec4b88807a0c841a77",
+            "docs/reference/ordered_view.md": "6b7f37348c039d352618abad754d9150760ba13342202b46b0c8c0634dacc43c",
+            "docs/reference/polymorphic_view.md": "e992422e6d15766f8cbec80b7d55ffa6fee3b613a568cff0fd8c41344f21ed2e",
+            "docs/reference/request_lifecycle.md": "21bc0482539806da81bd11fea9c7ff2fb64505272eb778406e0d4823a9af36f7",
+            "docs/reference/resources.md": "6bd5cdccd65fae9dd26d3e27b0859fad135aff7791b619b9f1ed626eb821c50d",
+            "docs/reference/settings.md": "1f3a5eb46a15a1ccc145172b52beba91a14583a68162194d7ad17a542a75ff3e",
+            "docs/reference/templates.md": "f60d3ed5b4e613ab2e19fae8a91fe0e2aeba9448c4aab30f16ed2caca2dd4ce7",
+            "docs/reference/theme.md": "7477b33a9190939f6f97504ddf9d6ad4ecf94e19031ea0a6fa6ff3b3119e401d",
+            "docs/reference/update_view.md": "3070c6db5e578dfd1f783c9a0d03a9a6bfeedaf9f7a2717df10806ddecf7a308",
+            "docs/reference/workflow_view.md": "ba87d433df386f2a28bbe2f5304974b60dbe69b442b3cb850a3bff3a75f251b9",
+            "pyproject.toml": "cc3210d2a123dc70449b77d03d363fda54720549be63e3921cf82131b49d164c",
+            "src/crud_views/__init__.py": "3a56ad144140e2db6a49222257c8dd13eb2adca1b9ceeda19c2e01e26cd6177b",
+            "src/crud_views/apps.py": "6f703360e9e76a87ae9d65b772390f13a8e298fa0d3e6b193286c802d9584b34",
+            "src/crud_views/checks.py": "f647b06a24881cb870b09f0fa05bf8f4d6dd972831d88bd963c3f16c3337b253",
+            "src/crud_views/lib/__init__.py": "2c35d22df01850e344b4ddf1f8901a4509db200fe3e9fb08525368995f187411",
+            "src/crud_views/lib/access_trace.py": "c34e508930ae11a0d9c85580bb1cadbdccca05c587d3c44570ae38b9a84892b5",
+            "src/crud_views/lib/access_trace_export.py": "35753fe0f2b7cd83c56cc8b1a07e14ab2984e2df8c173bb6af515efc41ca0223",
+            "src/crud_views/lib/access_trace_runner.py": "7eafb63eea00d8fddabbdcfa3235f997817b653fffe37d4be1bc231e96ab3588",
+            "src/crud_views/lib/ancestor_db.py": "8554d32cbb84809e49e8e5dc5b7421657ad75b1a0f81a59966323a7cd0d9cad2",
+            "src/crud_views/lib/ancestor_policy.py": "122938364ef0a762e34b9fe7bc85d9d5442a3f96d17e5e3a8685d49c3bab8d42",
+            "src/crud_views/lib/ancestors.py": "b69060cfb0a20c477816a0a22526ff7cb215d650994efb17cb9c3aa1430e19b3",
+            "src/crud_views/lib/assets.py": "815fabd2b3616d6efb5ca04074fc7f362d88005abec53f096d34478f6dc2797b",
+            "src/crud_views/lib/breadcrumb.py": "7feea874ab222f3ba82128f57b74ff8b1c304243cfa8e6834ec773c9b86eea57",
+            "src/crud_views/lib/bulk/__init__.py": "5093cb2c3f0b4c048c472eff148b2043977ccaea58e59a3789551ff66fd915df",
+            "src/crud_views/lib/button_classes.py": "146ce011182716c9352dfc36fed01db815c20efaafcaef832e86315da0a5b681",
+            "src/crud_views/lib/check.py": "6f0e03f8dd87d26b3589b2b68dffb8d97e463d12d8e114a9c07ef542a2ba57d6",
+            "src/crud_views/lib/conditional/__init__.py": "bb875e2fd013694b190dfbda334e13d152f1d0a8fddb94d4d41f636ed3dd2c10",
+            "src/crud_views/lib/conditional/formset.py": "b25a46c6016d3916f0c2dff18c771de89f8f5ff14cbd60208bca4f9cab3b6041",
+            "src/crud_views/lib/conditional/group.py": "69725d4a02783bab6f0be8263c3e0350f18c008ad097aa006d80c0e19e066686",
+            "src/crud_views/lib/conditional/layout.py": "a53296853d6c0740a63a554b1a3bbe8037c5f8b56a359be0160c7a49172e12e9",
+            "src/crud_views/lib/conditional/queryset.py": "8b559200240ecb497d1608836c7cb47284c9b3a483f6cb0a7bd95c33f8a999a0",
+            "src/crud_views/lib/conditional/toggle.py": "1e388397bf8dcba9ebf0c452819cc759bc678c9e5ab41523e18c0ca4ee0fce96",
+            "src/crud_views/lib/context_processor.py": "bea45802c524ba57c04ed475e4c657e29977a98047e741e8b79cbc0e1fc9627d",
+            "src/crud_views/lib/crispy/__init__.py": "7f30859793d38108ed31bc2a295b53a2c90be61ffeba89d92cb57a794f24f74e",
+            "src/crud_views/lib/crispy/actions.py": "03e506fdc0f3a7567014c2f3fd8d5cb4b4e2337a6a99fadfaf182cfa23d97867",
+            "src/crud_views/lib/crispy/buttons.py": "1d7092ef2be94c63e834a612adb8a8121242f22525a459af022776abc1245fba",
+            "src/crud_views/lib/crispy/form.py": "b3adea0be60b969703df43f1b2975842a1291eb9dfb32ae73f4a54f32716c9d8",
+            "src/crud_views/lib/crispy/table.py": "cce837dc72c088cda909d94ff2c741c8c2a33786de3cd855f807c6a246eef1f3",
+            "src/crud_views/lib/data_prefix.py": "94ec91d87d5a5dec9ea1bb8b44dda68fec6043c8aec0dd07d50168fce585dba4",
+            "src/crud_views/lib/deletion.py": "81cd222ff0c336d32cf54bebbc2ad444d97c3114f001f2c7323892c9b052f8cc",
+            "src/crud_views/lib/exceptions.py": "0072a39d98525f445939f027d76568b32388ecd5302cc59d36c8a270731d2e96",
+            "src/crud_views/lib/formsets/__init__.py": "2fdf0da93267781d818af1dc00344083d2d2579508390c6a682ad86c92a26e72",
+            "src/crud_views/lib/formsets/compact.py": "737a7457806301c9912a9ed7e93c8d9d398ef1000a02589d61c6b9a3da011240",
+            "src/crud_views/lib/formsets/formsets.py": "4327ceed7d993672785f8578ad6c14e18e7b40f813ab49c99d3baf52e975d40d",
+            "src/crud_views/lib/formsets/inline_formset.py": "55f5866844e04df5efe2ec5b550ae1252e970220b0901dc6631e8be0fb024195",
+            "src/crud_views/lib/formsets/layout.py": "106b1674878702897b9f16936dad6e42f58d3d48fd62d2458df581361c7b9937",
+            "src/crud_views/lib/formsets/mixins.py": "a7c424b9e86a9aef3cecd094c2680fe9dcd47607257e5fef1e9742f2e6f0985c",
+            "src/crud_views/lib/formsets/render_tree.py": "c0292689e1874e92582beb3c8be7c5e045f019e496f4e37b2d06e088e2df56c0",
+            "src/crud_views/lib/icons.py": "462182380f32f6d4aef2c33d6e6f484d70a26f35c6f96633b9aa48c796ee1ecb",
+            "src/crud_views/lib/js_config.py": "9ba6da454e13b48c0d6f88efca5c6da7f01def5dfd6d715c1d234a9aca064656",
+            "src/crud_views/lib/lazy.py": "5403c2570fffd2898aade7fe2f4d243840140f53f4a8ebc8387fd5aeb3c9ef20",
+            "src/crud_views/lib/link_access.py": "37c6c6f74b5a1eaad76ec6b864e807a3c3ec783862c5703d732f5c8346ab5efa",
+            "src/crud_views/lib/manage_report.py": "edd33dc4a4009f61b5dd07f961c6f3b722ee014aab56cab8d8e1bb824cfdd2a8",
+            "src/crud_views/lib/messages.py": "df20fd99388998e58bd12a29c8acae311ea2a99ce781a043c6dc8043c563fc4f",
+            "src/crud_views/lib/navbar.py": "8bcd1d58ee6bc4307d4d68eec63268ab8c74d90b597c795510ecf1ddc5bc0754",
+            "src/crud_views/lib/ordered.py": "d9e582df3b182b380eda282e8c198d0c2c22f4345090046fa5e4842fdfc029f8",
+            "src/crud_views/lib/pipeline.py": "d675c2091eed75b65dec51e33a2d3c81b4d556a7bb6f859f398bb68116fd0f35",
+            "src/crud_views/lib/resource.py": "6c921ed896b570472e604b2518a26a319173b3ce46c59eb74c48765a94bc8260",
+            "src/crud_views/lib/session.py": "f44b8a4fc249afc9ad3db6c62e552f85d4925d4029e6f4349008c66966c74d74",
+            "src/crud_views/lib/settings.py": "5d7d446a439fc7af26307515e89a269e7f068578903d6ec6c251be408f02e6ce",
+            "src/crud_views/lib/table/__init__.py": "a338bdccef6068cd9892579146a38a203b8f9338a32fdd985d4a142a46289545",
+            "src/crud_views/lib/table/attrs.py": "32fa50e24f9fb81aa4ee1d71702279573c5c586f6e1a1f3c44db90fd04f89564",
+            "src/crud_views/lib/table/columns.py": "c7170fe7ac6df56e1dd55ed0e2e0dc8c7ab75fe6f4a630eaa00a63e685adae4c",
+            "src/crud_views/lib/table/table.py": "e2f426920be9c778ba57c45f3f18043016df078baa1b037ab8744e048ce841b8",
+            "src/crud_views/lib/vendor.py": "ea903c796bc4238e5932e5de52bfe1bc4261ccf53d6f2683ae7f22dd277da09c",
+            "src/crud_views/lib/view/__init__.py": "12348de5ba48918ca6b4e7693720e07164e60388ee4dcc0d39dac3e3281d8255",
+            "src/crud_views/lib/view/action_menu.py": "f39bb30b71d706012341f9f3ee4abdf299b2d2a28ffa18da279284a072745602",
+            "src/crud_views/lib/view/base.py": "0c716e2b5421e39300cc03066af05314d192ee338f39403d04303fc097c83ecc",
+            "src/crud_views/lib/view/button_data.py": "632eafe9db0046fcdb6c05b0a5319021e5bd5b23f205a1dc3eb75d8864b9e18b",
+            "src/crud_views/lib/view/buttons.py": "f6cf11717e45717b03252007121872459ef6dfae6c53e088baf6257af33e9d2e",
+            "src/crud_views/lib/view/cancel.py": "2346062872e6d8e2c606aca91a81c39469f9873c90a93e59fe857d66c821e8af",
+            "src/crud_views/lib/view/card.py": "1aa942b39ae0a5e6b20daa5037d0801a4fa2cd95a906cfdac74bedb2373cb61e",
+            "src/crud_views/lib/view/context.py": "ee871ad35b3bbf412c4af227555ccad92d34499e048557b20820bc3cfd2b44a3",
+            "src/crud_views/lib/view/label_mode.py": "61cf8f84a63d92b6cb8372860b7bf3ec4e3133243cee2cca9fb2fc67c60c1ce5",
+            "src/crud_views/lib/view/meta.py": "03401c7898839d0f1a4429e8ed0d6941c43ef6614aada7e716afca8f79c2bb82",
+            "src/crud_views/lib/view/variant.py": "7f71fd0349b0b59435b577ecd668d19aefeb40488d859957e98f4e0d3067ff58",
+            "src/crud_views/lib/view/visibility.py": "18548c82f58c12af2dda45ed3d8b8bf97256dca045a4730067230af313754ef5",
+            "src/crud_views/lib/views/__init__.py": "40246cf27ab811885e7de3fba049b221067114650f3ae3da90d96e4a66f1540e",
+            "src/crud_views/lib/views/action.py": "ee60e630d92c99fecfcfbe6cea6369439d1327474cd8f7f0c5f69ac654861765",
+            "src/crud_views/lib/views/action_ordered.py": "1dbe889377365407287e8c4b26b27ef80e0eb650e01c47f60c78d64a081cd4b9",
+            "src/crud_views/lib/views/card.py": "1851fb9321be88593bc22ead42a99a6c151f40d44fd8777133ac19983bb2be5b",
+            "src/crud_views/lib/views/child.py": "f6e06d0e4f1f56f55e5b8153fe700364e9a43b5838fd54514f65c90130b9fecb",
+            "src/crud_views/lib/views/create.py": "6d9e7932ff38aeeb9dcaaba0237352c966261ed4c37308d1ce5465f118559b31",
+            "src/crud_views/lib/views/delete.py": "e6d87b497ad34ca413bc5ab89215dcb93912ed65b4ae6151bb5ad56be0655e35",
+            "src/crud_views/lib/views/detail.py": "039cc0aedc07fbe7739393e4765bdb8d2270db1fdd08d8077e584abed86f38ed",
+            "src/crud_views/lib/views/form.py": "6e9c1191da2165f8e0a6f5e367994dd0d7e5dfa106c66118fa59ed94a53c1925",
+            "src/crud_views/lib/views/list.py": "339cc419a04105580fba50e0795debc4dd5f2eb526c7754dd7827f8b45426aa3",
+            "src/crud_views/lib/views/manage.py": "3158204991de66ae5efa1f75021f937a84b3da69cdab0457b4797bd2fd1d7562",
+            "src/crud_views/lib/views/mixins.py": "2c4ad51e4d3e097053306b3234c09546541128ea2312ae9d34b6f1fc96dd8e50",
+            "src/crud_views/lib/views/update.py": "bd9b274bc616f25c40f1d7ac964f48666f4d860a6d1f039c6f0798f7090a1dc7",
+            "src/crud_views/lib/viewset/__init__.py": "8955357152b2ac5aeb9892fbd3525c0287d848b859e00ded9c5714be4142af1f",
+            "src/crud_views/lib/viewset/parentviewset.py": "1b7525686dcaaed2a6003a3efa324156ba0100600af40d15a2d57c6312e88981",
+            "src/crud_views/lib/viewset/path_regs.py": "48e8810979f535d39dfaf7ecaa44513256f81dd683727ffb237f37e3a7b61bed",
+            "src/crud_views/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views/management/commands/crud_views_show.py": "ce0b8b62e4b48afa81970cc8f5895e3d6986164712ec96259db02d672f93afc4",
+            "src/crud_views/management/commands/cv_access.py": "7f7a4c825f82d29b77b430534672fc539626a8832fd0a888901e0cedebd6cfbf",
+            "src/crud_views/management/commands/cv_assets.py": "38269d26f2fad4a052ef34a6e3497efe7b4abecd7f0741fd89cbb32e8a3963d6",
+            "src/crud_views/management/commands/cv_manage_group.py": "06d98379e4cd6b5bc2539a8a679880f445b2bf5e4d428a334208c85ac3c0c663",
+            "src/crud_views/management/commands/cv_manage_view.py": "b61b25491a57cc82c6ed3c53ef8e7ab4076bcb92e616842e31e4fdd5f00857ea",
+            "src/crud_views/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views/templatetags/crud_views.py": "795b396ee0ab7b0c3b6aeb0976b64e6aec2ff074bae6c7f5ea9332fdc8d13605",
+            "src/crud_views/templatetags/crud_views_formsets.py": "2d1f5eb1bb614965dc15c1cd078f96b4d324cd5b77f536b6364347cb45885dc8",
+            "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
+            "src/crud_views_experimental/apps.py": "a07845767e0acb6c75c3ac40e9335184c82f6fda7eb36ef4b4496fdd42dc0e69",
+            "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
+            "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+            "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+            "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+            "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
+            "src/crud_views_experimental/navigation/_resolver.py": "187f5b094ce5b6d8f20ed43a71e344a8059feca4fab784f1e5000f48a5fabb49",
+            "src/crud_views_experimental/navigation/_routes.py": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6",
+            "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
+            "src/crud_views_guardian/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views_guardian/apps.py": "0ba2babfa16a252062da72175393b5138ee18b650b56cb98fac8f45236187782",
+            "src/crud_views_guardian/checks.py": "fdffe55b09c80319eb017ea1dfef126b7d54612b728839b5348db8beaa7d9203",
+            "src/crud_views_guardian/lib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views_guardian/lib/ancestors.py": "28f86b3765789454618e84dad658970385e555ae86ae0623214f13b298ef35dc",
+            "src/crud_views_guardian/lib/mixins.py": "f07ba428330c22876d3fb9a3e64cf5053780c89fc7c7e59d713eea5d3b69833b",
+            "src/crud_views_guardian/lib/permissions.py": "876e6c93954d686b9429a5d47f795d5eea91a6f76e93fee849afff7848b22fdb",
+            "src/crud_views_guardian/lib/views.py": "a0745f8e4b89e3daae593c02ff6d2cd81c263bee455cbf52d5ac3bc69d2553e4",
+            "src/crud_views_guardian/lib/viewset.py": "ac08108f61a7586d99824cf7f28e29c5c29fb4f023d9d964ee6c058c095829a6",
+            "src/crud_views_object_detail/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views_object_detail/apps.py": "cf8c0aa8fff4f1ba35dfb9ea028a27c3520bc42cd2c113c1dcb58be7a7c54c87",
+            "src/crud_views_object_detail/lib/__init__.py": "3823a7debac8b0fed962636f1e22a9d808e0b1083b45f6dba3815db75369e270",
+            "src/crud_views_object_detail/lib/conf.py": "bf0966b74e05fbf16a6f12dc9726280b15c018a3ce992252d9f74c50f49707ec",
+            "src/crud_views_object_detail/lib/config.py": "25de0f7d2629e8f6fcfbf18da30cf31502fe04650d8a56c73bad946cae102cbd",
+            "src/crud_views_object_detail/lib/mixins.py": "d63b6100e8733e31210d8d195445d5410acc7dffcbd197ac7a90680fb23c9add",
+            "src/crud_views_object_detail/lib/presentation.py": "49f0b9d4776f45e38584ffedeeaf183f17a7a035588841b357a5a9db7418fdf5",
+            "src/crud_views_object_detail/lib/resolvers.py": "555ce02c3f9c6b797bd180f8e3e67cb59be610e7fee0ec585b40f04a21b19b79",
+            "src/crud_views_object_detail/lib/views.py": "ebccb0a0363f743377e7e7b36ded0f9089cf9563093806aedc2adef6cf462efa",
+            "src/crud_views_object_detail/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views_object_detail/templatetags/crud_views_object_detail.py": "e78578a0a9389b42f4a9513eff700212050518e2f007adb5c2d97767cef75c62",
+            "src/crud_views_polymorphic/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views_polymorphic/apps.py": "b4d8985fa5fb52d938c772242daedcd462a700e2f6c65a7099d61f734e7d812f",
+            "src/crud_views_polymorphic/lib/__init__.py": "31c8a0b489a647786453c38e6fe888529795d0c0a6b2e9cf4b0a4ff061644cce",
+            "src/crud_views_polymorphic/lib/create.py": "b035d9831d4e34b45e5a55bf6621029a6fac850bf5dee23200530ccc39afa608",
+            "src/crud_views_polymorphic/lib/create_select.py": "74d03e2dc151d77d930531516d8c537be1255cee290af3b8fd7f64bcc507cbdf",
+            "src/crud_views_polymorphic/lib/delete.py": "0ba1e6614b960e60970f0b97cb127e5ea109b5165185eada6d6c189620ef5ef5",
+            "src/crud_views_polymorphic/lib/detail.py": "c1abb0ff9ee95114c3143fd0a7f1c3d118c26ac3f45a1c17b7d9ed51b88ae233",
+            "src/crud_views_polymorphic/lib/update.py": "813208b358f705ef280e2ee9b3e8b9c5fb7ccda62576083858c0aeb0504621ea",
+            "src/crud_views_polymorphic/lib/utils.py": "ee043b643154f769afc4f31160102e0a975830af8ff0fe60146e9b84787b7384",
+            "src/crud_views_workflow/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views_workflow/apps.py": "77966364659df57a240cb33a86d362471629bc7c8bf30547c5b8061e3d398e15",
+            "src/crud_views_workflow/checks.py": "4197f6a9a20a002c36535631929657c73391a4af2c26e7f3ad5b65bb62cfe528",
+            "src/crud_views_workflow/lib/__init__.py": "404b83e62bb3aeabc174b6430cecec7d4376aa815ac2713621fe406a0f8107d6",
+            "src/crud_views_workflow/lib/enums.py": "1741ade413fedd9d165a6eb9ba05a0bbb794f935b972392a24b52e29d75c7335",
+            "src/crud_views_workflow/lib/execution.py": "e449654bcf023fa69057f10176d9f0809ab5e5a30ee806e1df67e0d5362d5631",
+            "src/crud_views_workflow/lib/forms.py": "599534294f76e2fe87e34b55bf4a2d66bce5b61d898718f1f0213260de6edd11",
+            "src/crud_views_workflow/lib/mixins.py": "f2b8c89c34b0458ccbc8cff39daff6127c8f1353425a8f75d1e9cdff3056cacf",
+            "src/crud_views_workflow/lib/views.py": "d0ce2365b865038861a22581ce19b042e680d38415595c27203a24782bca7520",
+            "src/crud_views_workflow/lib/widgets.py": "43567a50f82e3c1404b98f000ce4eb5a19701aec40b9443c54c062bebc0d9c44",
+            "src/crud_views_workflow/migrations/0001_initial.py": "f8350eafcc6acf18aeafce2f1e3c2862a74b371f6965048e3540e347832d4219",
+            "src/crud_views_workflow/migrations/0002_rename_workflow_object_id_to_pk.py": "a9674aa1cd420a57b23c92f8a3a6cd409792f29af7ef4e684ca2cce16349d34b",
+            "src/crud_views_workflow/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views_workflow/models.py": "bd17d7230ce20de7b3e295f0b7c36e0e5519d9b1e235f98cfefa8309f608e827",
+            "tests/test1/app/models.py": "dd4609ff6af78e3e97f971328e4ade0a37836056d398a08a1a05d0667aa17886",
+            "tests/test1/conftest.py": "2837646ebd2dbc342ada2843a5cbf3e5b3621030daafd04f7e1fe93490e3b7a7",
+            "tests/test1/test_ancestor_actors.py": "ee510bb500638f6d1895ba0ecb610d7346418afd0225d1d9b91acfa8c7955cd9",
+            "tests/test1/test_ancestor_auth_databases.py": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4",
+            "tests/test1/test_ancestor_authorization.py": "d4bf18d183a629ebe09e02476e49ed791d267cd0d5db0970f0760722ae5c9d8b",
+            "tests/test1/test_ancestor_boundaries.py": "d795a32a28cd3ea0ac51abb9aea62b6e715a8e1c51446e7ca4d7c41b01f6efd5",
+            "tests/test1/test_ancestor_costs.py": "c73adbccba432fc8e31597ea0d53c69865876aa4a7aebb63213e493c4c49be5f",
+            "tests/test1/test_ancestor_databases.py": "2e6a80353bcf10302a7a62dd2534379416b9ec256911384020af4c81422c0ed0",
+            "tests/test1/test_ancestor_docs.py": "d0e24b13f60f80354e63dbaa8d12ad2843481e87c5e36ef1d09d07df6d45ad6f",
+            "tests/test1/test_ancestor_guardian.py": "1c2c8e3264e36abbf4303e26342192e60d64a7b90b1ee2bbeb30780f3a93b854",
+            "tests/test1/test_ancestor_helpers.py": "63e9071401ac3452fe447654d838a1e7ed27d4883d7d543c846336d53e7afb7c",
+            "tests/test1/test_ancestor_manage.py": "c6cbe78d2ef300ec0058c8166bca91170476784860ab6763df0249cfb7a15595",
+            "tests/test1/test_ancestor_migration.py": "211924a7b47d87b2dcf905c3d9727ec019d6fba967e1c9aa19609bdf5d379010",
+            "tests/test1/test_ancestor_operations.py": "b1bb11c30d6dab432eb13b7878e3b1369c13bc8ba818d17a31483af298c489d5",
+            "tests/test1/test_ancestor_ordering.py": "98778cd18ff4ce4857a0b895197af69e74dd7519be15f57d51f25c32d549cc62",
+            "tests/test1/test_ancestor_policy.py": "baf6dbd646a2f1b5b96273bac730c8bb8b8add0f9434472ee135ec7457645516",
+            "tests/test1/test_ancestor_redirect.py": "a3262fd464e0c5c6453fcf4a6e1b3c354152bbee9820db917f9de819059c6658",
+            "tests/test1/test_ancestor_resolution.py": "013cb678a59d62eceedbc06f6ca26b9cce6c1853cc383a28eceb815378949788",
+            "tests/test1/test_ancestor_resources.py": "e95672ab18307883a81ac911d81a0a62fa0fd6a9b8670897f0303104a084a9ec",
+            "tests/test1/test_ancestor_structure.py": "381ab0c2cfda69821f635a4dcaaa803a996ae272afd9b7fd3c9f011510850242",
+            "tests/test1/test_label_mode_docs.py": "ee44c866f6f09ed87e59e8f40ba2d18d09841a7ce423eada4b0fdf68d9a49cba"
+          },
+          "log": {
+            "original_path": "/tmp/cv0659-plan18-task1-final.log",
+            "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 15%]\n........................................................................ [ 31%]\n........................................................................ [ 47%]\n........................................................................ [ 63%]\n........................................................................ [ 78%]\n........................................................................ [ 94%]\n........................                                                 [100%]\n456 passed in 36.75s\n",
+            "sha256": "e1e1bbe5c1bedd7602c90c8d934860f1699b32989d6138b29e18a7eefd6aca30"
+          },
+          "skipped": 0,
+          "versions": {
+            "django": "6.0.10",
+            "pydantic": "2.14.3",
+            "pytest": "9.2.0",
+            "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+          }
+        }
+      ]
+    },
+    "pr433_before_mockup_followup": {
       "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-01.json",
       "sha256": "6749ac8d85ff7ca6edaa09a43aacfb37502345ef697622892fc01ac4b840ac97"
-    },
-    "previous": {
-      "plan34_original": {
-        "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
-        "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
-        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/18-01.json",
-        "sha256": "5e57cfed4b8d10af330cc7001f40b32d2e98aa7389987b91ae0ff0386dc3742d"
-      },
-      "previous": {
-        "assertion_preservation": "Complete-module AST equality against explicit per-context setup extraction, original-order assertion splitting, and the individually recorded literal equality swap. Every other AST node, scenario, fixture/decorator, context and expectation is preserved.",
-        "captured_at": "2026-12-02T21:58:31.506572+00:00",
-        "findings": [
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_boundaries.py::_assert_only_path_a: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVrh42Agd0E0loZeE",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_boundaries.py#_assert_only_path_a"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVrh42Agd0E0loZeE",
-            "owner_task": "06.59-18-01",
-            "rationale": "_assert_only_path_a: split this exact assertion into ordered native assertions: b_pairs.isdisjoint(ancestry.resolved) ; then b_pairs.isdisjoint(ancestry.gated). Retain every operand, original message, nested predicate and equality direction. Complete-module AST parity proves preservation of all other scenarios, decorators, lazy fixture lookup, SQL/transaction/settings contexts and execution order.",
-            "remote_status": "pending",
-            "rule": "python:S9073",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_boundaries.py",
-              "range": {
-                "endLine": 299,
-                "endOffset": 87,
-                "startLine": 299,
-                "startOffset": 4
-              },
-              "sha256": "d795a32a28cd3ea0ac51abb9aea62b6e715a8e1c51446e7ca4d7c41b01f6efd5"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_ancestor_gate_refuses_shard_auth_records: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZeR",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_ancestor_gate_refuses_shard_auth_records"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZeR",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_ancestor_gate_refuses_shard_auth_records: isolate the original throwing operation by evaluating url = _child_url(adb, kind, \"detail\", world) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 440,
-                "endOffset": 79,
-                "startLine": 440,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_actor_bound_to_shard_is_refused_at_the_gate: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZeS",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_actor_bound_to_shard_is_refused_at_the_gate"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZeS",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_actor_bound_to_shard_is_refused_at_the_gate: isolate the original throwing operation by evaluating url = _child_url(adb, kind, \"detail\", world) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 497,
-                "endOffset": 79,
-                "startLine": 497,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_nearest_only_never_touches_the_unselected_higher_gate: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZeT",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_nearest_only_never_touches_the_unselected_higher_gate"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZeT",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_nearest_only_never_touches_the_unselected_higher_gate: split this exact assertion into ordered native assertions: (\"vocabulary\", adb.gchain.name) not in events ; then (\"provider\", adb.gchain.name) not in events. Retain every operand, original message, nested predicate and equality direction. Complete-module AST parity proves preservation of all other scenarios, decorators, lazy fixture lookup, SQL/transaction/settings contexts and execution order.",
-            "remote_status": "pending",
-            "rule": "python:S9073",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 513,
-                "endOffset": 104,
-                "startLine": 513,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_full_cascade_reaches_the_higher_gate_first: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZeU",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_full_cascade_reaches_the_higher_gate_first"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZeU",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_full_cascade_reaches_the_higher_gate_first: isolate the original throwing operation by evaluating url = _note_url(adb.notes[True].vs, adb.gchain, adb.cbook) immediately before the same pytest.raises, in original evaluation order. The original exception class, match and caught binding remain unchanged. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 521,
-                "endOffset": 60,
-                "startLine": 521,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_full_cascade_reaches_the_higher_gate_first: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZeV",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_full_cascade_reaches_the_higher_gate_first"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZeV",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_full_cascade_reaches_the_higher_gate_first: split this exact assertion into ordered native assertions: (\"vocabulary\", adb.gchain.name) not in events ; then (\"vocabulary\", adb.cbook.name) not in events. Retain every operand, original message, nested predicate and equality direction. Complete-module AST parity proves preservation of all other scenarios, decorators, lazy fixture lookup, SQL/transaction/settings contexts and execution order.",
-            "remote_status": "pending",
-            "rule": "python:S9073",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 524,
-                "endOffset": 105,
-                "startLine": 524,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_outer_denial_hides_a_deeper_invalid_auth_route: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZeW",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_outer_denial_hides_a_deeper_invalid_auth_route"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZeW",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_outer_denial_hides_a_deeper_invalid_auth_route: isolate the original throwing operation by evaluating client = _client(reader) immediately before the same pytest.raises, in original evaluation order. The original exception class, match and caught binding remain unchanged. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 537,
-                "endOffset": 60,
-                "startLine": 537,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_all_none_local_guardian_gates_refuse_shard_auth_records: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZeX",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_all_none_local_guardian_gates_refuse_shard_auth_records"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZeX",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_all_none_local_guardian_gates_refuse_shard_auth_records: isolate the original throwing operation by evaluating url = _guardian_local_url(adb, name) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 593,
-                "endOffset": 79,
-                "startLine": 593,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_local_guardian_gate_refuses_an_actor_bound_to_shard: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZeY",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_local_guardian_gate_refuses_an_actor_bound_to_shard"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZeY",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_local_guardian_gate_refuses_an_actor_bound_to_shard: isolate the original throwing operation by evaluating url = _guardian_local_url(adb, name) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 619,
-                "endOffset": 83,
-                "startLine": 619,
-                "startOffset": 8
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_local_guardian_wrong_copy_is_never_consulted: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZeZ",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_local_guardian_wrong_copy_is_never_consulted"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZeZ",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_local_guardian_wrong_copy_is_never_consulted: isolate the original throwing operation by evaluating url = _guardian_local_url(adb, \"detail\") immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 631,
-                "endOffset": 79,
-                "startLine": 631,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_nested_group_manage_gate_refuses_shard_auth_records: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZea",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_nested_group_manage_gate_refuses_shard_auth_records"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZea",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_nested_group_manage_gate_refuses_shard_auth_records: isolate the original throwing operation by evaluating url = _manage_url(adb, adb.cloc) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 688,
-                "endOffset": 79,
-                "startLine": 688,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_nested_manage_member_reaches_context_and_rejects_auth_routing: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZec",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_nested_manage_member_reaches_context_and_rejects_auth_routing"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZec",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_nested_manage_member_reaches_context_and_rejects_auth_routing: isolate the original throwing operation by evaluating url = _manage_url(adb, viewset) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 737,
-                "endOffset": 79,
-                "startLine": 737,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_guardian_manage_holders_refuse_a_shard_grant_route: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZed",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_guardian_manage_holders_refuse_a_shard_grant_route"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZed",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_guardian_manage_holders_refuse_a_shard_grant_route: isolate the original throwing operation by evaluating url = _manage_url(adb, adb.gloc) immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 750,
-                "endOffset": 79,
-                "startLine": 750,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_guardian_manage_holders_refuse_a_shard_grant_route: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZee",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_guardian_manage_holders_refuse_a_shard_grant_route"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZee",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_guardian_manage_holders_refuse_a_shard_grant_route: split this exact assertion into ordered native assertions: _auth_events(events)[-1] == (\"auth\", \"Book\", \"guardian\") ; then (\"holders\", adb.gloc.name) not in events. Retain every operand, original message, nested predicate and equality direction. Complete-module AST parity proves preservation of all other scenarios, decorators, lazy fixture lookup, SQL/transaction/settings contexts and execution order.",
-            "remote_status": "pending",
-            "rule": "python:S9073",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 757,
-                "endOffset": 112,
-                "startLine": 757,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_local_core_gate_refuses_an_actor_bound_to_shard: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZef",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_local_core_gate_refuses_an_actor_bound_to_shard"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZef",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_local_core_gate_refuses_an_actor_bound_to_shard: isolate the original throwing operation by evaluating url = _local_url(adb, adb.cloc, \"detail\") immediately before the same pytest.raises, in original evaluation order. Setup remains inside the same captured() SQL boundary; only raises is narrowed, and both database captures still enclose all original calls with identical enter/exit order. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 868,
-                "endOffset": 79,
-                "startLine": 868,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_protected_core_child_checks_the_ancestor_then_the_local_records: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVri42Agd0E0loZeg",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_protected_core_child_checks_the_ancestor_then_the_local_records"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVri42Agd0E0loZeg",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_protected_core_child_checks_the_ancestor_then_the_local_records: isolate the original throwing operation by evaluating client = _client(reader) immediately before the same pytest.raises, in original evaluation order. The original exception class, match and caught binding remain unchanged. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 889,
-                "endOffset": 60,
-                "startLine": 889,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_actors.py::test_backend_failure_during_admission_is_not_success: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVrlz2Agd0E0loZfV",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_actors.py#test_backend_failure_during_admission_is_not_success"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVrlz2Agd0E0loZfV",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_backend_failure_during_admission_is_not_success: isolate the original throwing operation by evaluating url = _three_targets(routes, \"none\", \"core\", world)[\"valid\"] immediately before the same pytest.raises, in original evaluation order. The original exception class, match and caught binding remain unchanged. Complete-module AST parity against this exact extraction plus ordered assertion splitting proves no other scenario, operand, message, context or lazy fixture changed.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_actors.py",
-              "range": {
-                "endLine": 434,
-                "endOffset": 59,
-                "startLine": 434,
-                "startOffset": 4
-              },
-              "sha256": "ee510bb500638f6d1895ba0ecb610d7346418afd0225d1d9b91acfa8c7955cd9"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_authorization.py::test_plain_nested_list_allows_parent_model_view: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHAVrms2Agd0E0loZfn",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_authorization.py#test_plain_nested_list_allows_parent_model_view"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHAVrms2Agd0E0loZfn",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_plain_nested_list_allows_parent_model_view: split this exact assertion into ordered native assertions: pub_lookup in events ; then gate in events ; then child in events. Retain every operand, original message, nested predicate and equality direction. Complete-module AST parity proves preservation of all other scenarios, decorators, lazy fixture lookup, SQL/transaction/settings contexts and execution order.",
-            "remote_status": "pending",
-            "rule": "python:S9073",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_authorization.py",
-              "range": {
-                "endLine": 190,
-                "endOffset": 70,
-                "startLine": 190,
-                "startOffset": 4
-              },
-              "sha256": "d4bf18d183a629ebe09e02476e49ed791d267cd0d5db0970f0760722ae5c9d8b"
-            }
-          },
-          {
-            "aliases": [],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "tests/test1/test_ancestor_auth_databases.py::test_nested_manage_member_reaches_context_and_rejects_auth_routing: preserve actor admission before lookup, selected ancestor/permission order, database rejection before SQL, collision identity, query/write budgets, all assertion operands/messages/scenarios and transaction/settings/capture context; fixture lookup stays lazy.",
-            "canonical_key": "AaHcVkmeMioAmihIVba0",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_ancestor_auth_databases.py#test_nested_manage_member_reaches_context_and_rejects_auth_routing"
-            ],
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "key": "AaHcVkmeMioAmihIVba0",
-            "owner_task": "06.59-18-01",
-            "rationale": "test_nested_manage_member_reaches_context_and_rejects_auth_routing: split this exact assertion into ordered native assertions: auth_at ; then (\"matrix\", viewset.name) in events[auth_at[0] :]. Retain every operand, original message, nested predicate and equality direction. Complete-module AST parity proves preservation of all other scenarios, decorators, lazy fixture lookup, SQL/transaction/settings contexts and execution order.",
-            "remote_status": "pending",
-            "rule": "python:S9073",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_ancestor_auth_databases.py",
-              "range": {
-                "endLine": 734,
-                "endOffset": 71,
-                "startLine": 734,
-                "startOffset": 4
-              },
-              "sha256": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4"
-            }
-          }
-        ],
-        "owner_task": "06.59-18-01",
-        "project": "jacob-consulting_django-crud-views",
-        "revision_note": "Verification HEAD identifies checkout at run; exact input/source hashes bind working-tree bytes committed atomically with this record. Remote pending.",
-        "verification": [
-          {
-            "argv": [
-              ".nox/tests-3-12-django-6-0/bin/python",
-              "-m",
-              "pytest",
-              "tests/test1/test_ancestor_actors.py",
-              "tests/test1/test_ancestor_auth_databases.py",
-              "tests/test1/test_ancestor_authorization.py",
-              "tests/test1/test_ancestor_boundaries.py",
-              "-n",
-              "4",
-              "-q"
-            ],
-            "count": 456,
-            "cwd": ".",
-            "environment": {
-              "CV_ACCESS_RECORD_REQUESTS": "0",
-              "PYTHONPATH": "src:."
-            },
-            "exit_code": 0,
-            "finished_at": "2026-12-02T21:58:31.506572+00:00",
-            "implementation_revision": "56e4ffabd3841e138275e8c475e8c821c3a42351",
-            "input_hashes": {
-              "CHANGELOG.md": "d8f29994281625fd645985e299d1ce03d38d8fc142076d7c7788423e01618a70",
-              "docs/development/i18n.md": "4b2ad89ba5882bd91cb1643e96fc2015235295bb94b7a8fdad10e89cf98a5e92",
-              "docs/development/index.md": "4af6e599e73e6115b3ff064806d03a591a9e1b951b8532cc0f85e90c7ea19af4",
-              "docs/development/stability.md": "df5f43fe59794ee937549674f8d1a8ac9fb7c348edcf821f47cd6fbff43f99b9",
-              "docs/experimental/index.md": "b6a5c723936dc3e9dee9f7a1f9f74f2706831562cd810ed3470ec3159029763a",
-              "docs/experimental/navigation.md": "3c52fb57065280d1cb098c932cc625b84870bff57364e84c0f78fea9910cbd23",
-              "docs/faq.md": "0e1fd260abb7aec99b32e7ce9f92eb63c6d217246c1d9bd20e49269d29f8726c",
-              "docs/getting_started/demo.md": "8e867fd26caae1a5648dd832fcbed80be2fb276db6f94bed9ce2d553d3456740",
-              "docs/getting_started/index.md": "47698a6e5aad5b141e959a62afdec752bd0b1f70f91a1753110ffdcfc0d05d3f",
-              "docs/getting_started/tutorial-1-setup.md": "2ea2de93b4f6787044bfcdde6e89661d64d41b1e06191e8af009e4ab36d87f1b",
-              "docs/getting_started/tutorial-2-list.md": "47f2345170c9a278eb7275468b408bfbb58ea73330d4a5f6d180e5f425cb45b9",
-              "docs/getting_started/tutorial-3-forms.md": "f4615c9fada9f3adf188fcfc63d2a92c78133865f48793915a8e2ea97d69e7f3",
-              "docs/getting_started/tutorial-4-detail.md": "07185c3745fde463ad4005947aba6f2a20d1658fef8ba746337899880539bd80",
-              "docs/getting_started/tutorial-5-filters-permissions.md": "e9966f50a66d14b7053e3aec5a5770b5c21beb765ad75509c2de8959387bdd7a",
-              "docs/getting_started/tutorial-6-books.md": "69799ef23ed96f242bc9f83231c1cde67c303dbc0873c961dbadc601fc47ed5f",
-              "docs/index.md": "b9faa7b3e398d56b5c9ffc68d5431c774c9eeb3fc85496cf29c255326627760d",
-              "docs/migrating-1.0.md": "c3964c740dd41228bdc1d4e27643036aa7c964abab3f8aba8b774b3e06801cea",
-              "docs/reference/action_enabled.md": "6ac476e9e78dae40bd13c4a0e31fba1c282286d35aae63b338617d74183be8e1",
-              "docs/reference/action_menus.md": "c7d988a90d387aa92c836f8d8f5c223d6e10dcb4656ba387b808bd3627b095e1",
-              "docs/reference/action_view.md": "4f78fb3381313a8cb394044e8d3332f4c457adf784a608325909cd345a73444d",
-              "docs/reference/assets.md": "83af2584acf09f4b9814773a8fe728a1db449812d9a02fe05098df1fe0c13359",
-              "docs/reference/breadcrumb.md": "9b3809c8f0229aef8553ad6761c41bc231f27e63614ebfb583881f7c6316f64a",
-              "docs/reference/bulk_actions.md": "fc61829983428017481f853f78652998fc26870ec4ac7ac3022c146845b820e3",
-              "docs/reference/buttons.md": "0de05d349beeb75b0c9a517037ad54b076abc280592ae4ac4a7cf1062c1fd7ea",
-              "docs/reference/card-list-view.md": "eeef738183d1945505803c88ef359371238c656187242de346ca990c935571d1",
-              "docs/reference/conditional.md": "ce83fdbc0ba836f4f4c73f10975e8504ef8cfeb06689eb94311a9c1e33bd69a7",
-              "docs/reference/context_buttons.md": "9a2f2a41c33c6d43a2aecf267931e96b128f9112f028b4f07a95e5ea8fa9e7d9",
-              "docs/reference/create_view.md": "991f2d77d3465b62d0dae1b678808fdc8c189da958fa99e5493ce127a2fd785d",
-              "docs/reference/custom_form_view.md": "2634bb4d1838376b8ff4a3dd7eb3db99654567c9355c2682d17f03fd6aa6fa3f",
-              "docs/reference/delete_view.md": "8a5ce92273aceccc4d233188244bbbbf695d37775a969bd8da05fa29f1d81a30",
-              "docs/reference/detail_view.md": "fbc72f4f84e5ae2b061515628984b8a378df24a3355f61d130b38c4114248857",
-              "docs/reference/formsets.md": "c086fc9da1090e123f4fedfe3fb2d4465aabd597e1d4adfc03f65e135f538d9d",
-              "docs/reference/guardian.md": "9f65fa0d7142ab5adc512a74123b8c1f8691aff193f4bdb0f6735baa047e18da",
-              "docs/reference/icons.md": "e374b076603cd1271251748b3fd3eda18099639580aec678269e4bcf293d9b88",
-              "docs/reference/inaccessible_actions.md": "0e30aa768ceb13d0d5dd2ad88b65710e59ac7ac0a4e631df2d6807086ca6cc5c",
-              "docs/reference/index.md": "df6dad851a5d9a13899ec63e1c0ec37347c4d955cd52ce66227ababf7f63a4a0",
-              "docs/reference/javascript.md": "ae552579d516c2ea103d4def81c030a11d687eb5169036630ab8c9bedb3a2028",
-              "docs/reference/link_access.md": "896f69a42112580f71fbca6d6f71f4a9ca41da804bce06971c367f477b32e2db",
-              "docs/reference/list_view.md": "bef35e8254054824584071ae021a46172152478ed20f44d2bbbb85f43c043b18",
-              "docs/reference/manage.md": "b204fe8aa46fe9014752ec7e7ee2ce2e8920f834811b1d6e8757799f862408fb",
-              "docs/reference/messages.md": "fa3352e4767451c078a170e4ce9dec49b883ad326d07da32d9e6a72ac96e4a78",
-              "docs/reference/modals.md": "832f110b69456ad8f440d448aaa8b0a7a055aeca7cf3432b1a30020beccf49df",
-              "docs/reference/navbar.md": "a20f1a50732905901e3b0b7f4d799b1ab20d5eb63be82130217ef0f76a34ea32",
-              "docs/reference/nested.md": "4fef659a0c8167887a0220f66d8ab8ff82cd88559689fcde6c21a9501c73319d",
-              "docs/reference/object_detail_badges.md": "de47bd714f0176fd4a5d977f313e6fcc53541cd4ae844379776611cb6a259a8d",
-              "docs/reference/object_detail_configuration.md": "c23fc0d72a56a797b20bd6297207079f9a22f24f18c0231884efa94c21e5fa61",
-              "docs/reference/object_detail_field_types.md": "0665f62752789ef498a9e556489648ba2ea467406560ada77460614d72179809",
-              "docs/reference/object_detail_layout_packs.md": "3e5a649072af817f915b857f1b7096fb3cfda9ba592ebd78bd21158395660b89",
-              "docs/reference/object_detail_links.md": "9e48ba1eb976f06ed38225a90f32cfe7eab688e781995c4de6f24ffae1166b22",
-              "docs/reference/object_detail_settings.md": "0e4a8ffb92d328db0db6a98dfaeacd138b5fa36c5cf65eea57e1bbc780318fab",
-              "docs/reference/object_detail_view.md": "bc898eb4f4ee09bba6182ed61e2e9779312fac0cc9c7feec4b88807a0c841a77",
-              "docs/reference/ordered_view.md": "6b7f37348c039d352618abad754d9150760ba13342202b46b0c8c0634dacc43c",
-              "docs/reference/polymorphic_view.md": "e992422e6d15766f8cbec80b7d55ffa6fee3b613a568cff0fd8c41344f21ed2e",
-              "docs/reference/request_lifecycle.md": "21bc0482539806da81bd11fea9c7ff2fb64505272eb778406e0d4823a9af36f7",
-              "docs/reference/resources.md": "6bd5cdccd65fae9dd26d3e27b0859fad135aff7791b619b9f1ed626eb821c50d",
-              "docs/reference/settings.md": "1f3a5eb46a15a1ccc145172b52beba91a14583a68162194d7ad17a542a75ff3e",
-              "docs/reference/templates.md": "f60d3ed5b4e613ab2e19fae8a91fe0e2aeba9448c4aab30f16ed2caca2dd4ce7",
-              "docs/reference/theme.md": "7477b33a9190939f6f97504ddf9d6ad4ecf94e19031ea0a6fa6ff3b3119e401d",
-              "docs/reference/update_view.md": "3070c6db5e578dfd1f783c9a0d03a9a6bfeedaf9f7a2717df10806ddecf7a308",
-              "docs/reference/workflow_view.md": "ba87d433df386f2a28bbe2f5304974b60dbe69b442b3cb850a3bff3a75f251b9",
-              "pyproject.toml": "cc3210d2a123dc70449b77d03d363fda54720549be63e3921cf82131b49d164c",
-              "src/crud_views/__init__.py": "3a56ad144140e2db6a49222257c8dd13eb2adca1b9ceeda19c2e01e26cd6177b",
-              "src/crud_views/apps.py": "6f703360e9e76a87ae9d65b772390f13a8e298fa0d3e6b193286c802d9584b34",
-              "src/crud_views/checks.py": "f647b06a24881cb870b09f0fa05bf8f4d6dd972831d88bd963c3f16c3337b253",
-              "src/crud_views/lib/__init__.py": "2c35d22df01850e344b4ddf1f8901a4509db200fe3e9fb08525368995f187411",
-              "src/crud_views/lib/access_trace.py": "c34e508930ae11a0d9c85580bb1cadbdccca05c587d3c44570ae38b9a84892b5",
-              "src/crud_views/lib/access_trace_export.py": "35753fe0f2b7cd83c56cc8b1a07e14ab2984e2df8c173bb6af515efc41ca0223",
-              "src/crud_views/lib/access_trace_runner.py": "7eafb63eea00d8fddabbdcfa3235f997817b653fffe37d4be1bc231e96ab3588",
-              "src/crud_views/lib/ancestor_db.py": "8554d32cbb84809e49e8e5dc5b7421657ad75b1a0f81a59966323a7cd0d9cad2",
-              "src/crud_views/lib/ancestor_policy.py": "122938364ef0a762e34b9fe7bc85d9d5442a3f96d17e5e3a8685d49c3bab8d42",
-              "src/crud_views/lib/ancestors.py": "b69060cfb0a20c477816a0a22526ff7cb215d650994efb17cb9c3aa1430e19b3",
-              "src/crud_views/lib/assets.py": "815fabd2b3616d6efb5ca04074fc7f362d88005abec53f096d34478f6dc2797b",
-              "src/crud_views/lib/breadcrumb.py": "7feea874ab222f3ba82128f57b74ff8b1c304243cfa8e6834ec773c9b86eea57",
-              "src/crud_views/lib/bulk/__init__.py": "5093cb2c3f0b4c048c472eff148b2043977ccaea58e59a3789551ff66fd915df",
-              "src/crud_views/lib/button_classes.py": "146ce011182716c9352dfc36fed01db815c20efaafcaef832e86315da0a5b681",
-              "src/crud_views/lib/check.py": "6f0e03f8dd87d26b3589b2b68dffb8d97e463d12d8e114a9c07ef542a2ba57d6",
-              "src/crud_views/lib/conditional/__init__.py": "bb875e2fd013694b190dfbda334e13d152f1d0a8fddb94d4d41f636ed3dd2c10",
-              "src/crud_views/lib/conditional/formset.py": "b25a46c6016d3916f0c2dff18c771de89f8f5ff14cbd60208bca4f9cab3b6041",
-              "src/crud_views/lib/conditional/group.py": "69725d4a02783bab6f0be8263c3e0350f18c008ad097aa006d80c0e19e066686",
-              "src/crud_views/lib/conditional/layout.py": "a53296853d6c0740a63a554b1a3bbe8037c5f8b56a359be0160c7a49172e12e9",
-              "src/crud_views/lib/conditional/queryset.py": "8b559200240ecb497d1608836c7cb47284c9b3a483f6cb0a7bd95c33f8a999a0",
-              "src/crud_views/lib/conditional/toggle.py": "1e388397bf8dcba9ebf0c452819cc759bc678c9e5ab41523e18c0ca4ee0fce96",
-              "src/crud_views/lib/context_processor.py": "bea45802c524ba57c04ed475e4c657e29977a98047e741e8b79cbc0e1fc9627d",
-              "src/crud_views/lib/crispy/__init__.py": "7f30859793d38108ed31bc2a295b53a2c90be61ffeba89d92cb57a794f24f74e",
-              "src/crud_views/lib/crispy/actions.py": "03e506fdc0f3a7567014c2f3fd8d5cb4b4e2337a6a99fadfaf182cfa23d97867",
-              "src/crud_views/lib/crispy/buttons.py": "1d7092ef2be94c63e834a612adb8a8121242f22525a459af022776abc1245fba",
-              "src/crud_views/lib/crispy/form.py": "b3adea0be60b969703df43f1b2975842a1291eb9dfb32ae73f4a54f32716c9d8",
-              "src/crud_views/lib/crispy/table.py": "cce837dc72c088cda909d94ff2c741c8c2a33786de3cd855f807c6a246eef1f3",
-              "src/crud_views/lib/data_prefix.py": "94ec91d87d5a5dec9ea1bb8b44dda68fec6043c8aec0dd07d50168fce585dba4",
-              "src/crud_views/lib/deletion.py": "81cd222ff0c336d32cf54bebbc2ad444d97c3114f001f2c7323892c9b052f8cc",
-              "src/crud_views/lib/exceptions.py": "0072a39d98525f445939f027d76568b32388ecd5302cc59d36c8a270731d2e96",
-              "src/crud_views/lib/formsets/__init__.py": "2fdf0da93267781d818af1dc00344083d2d2579508390c6a682ad86c92a26e72",
-              "src/crud_views/lib/formsets/compact.py": "737a7457806301c9912a9ed7e93c8d9d398ef1000a02589d61c6b9a3da011240",
-              "src/crud_views/lib/formsets/formsets.py": "4327ceed7d993672785f8578ad6c14e18e7b40f813ab49c99d3baf52e975d40d",
-              "src/crud_views/lib/formsets/inline_formset.py": "55f5866844e04df5efe2ec5b550ae1252e970220b0901dc6631e8be0fb024195",
-              "src/crud_views/lib/formsets/layout.py": "106b1674878702897b9f16936dad6e42f58d3d48fd62d2458df581361c7b9937",
-              "src/crud_views/lib/formsets/mixins.py": "a7c424b9e86a9aef3cecd094c2680fe9dcd47607257e5fef1e9742f2e6f0985c",
-              "src/crud_views/lib/formsets/render_tree.py": "c0292689e1874e92582beb3c8be7c5e045f019e496f4e37b2d06e088e2df56c0",
-              "src/crud_views/lib/icons.py": "462182380f32f6d4aef2c33d6e6f484d70a26f35c6f96633b9aa48c796ee1ecb",
-              "src/crud_views/lib/js_config.py": "9ba6da454e13b48c0d6f88efca5c6da7f01def5dfd6d715c1d234a9aca064656",
-              "src/crud_views/lib/lazy.py": "5403c2570fffd2898aade7fe2f4d243840140f53f4a8ebc8387fd5aeb3c9ef20",
-              "src/crud_views/lib/link_access.py": "37c6c6f74b5a1eaad76ec6b864e807a3c3ec783862c5703d732f5c8346ab5efa",
-              "src/crud_views/lib/manage_report.py": "edd33dc4a4009f61b5dd07f961c6f3b722ee014aab56cab8d8e1bb824cfdd2a8",
-              "src/crud_views/lib/messages.py": "df20fd99388998e58bd12a29c8acae311ea2a99ce781a043c6dc8043c563fc4f",
-              "src/crud_views/lib/navbar.py": "8bcd1d58ee6bc4307d4d68eec63268ab8c74d90b597c795510ecf1ddc5bc0754",
-              "src/crud_views/lib/ordered.py": "d9e582df3b182b380eda282e8c198d0c2c22f4345090046fa5e4842fdfc029f8",
-              "src/crud_views/lib/pipeline.py": "d675c2091eed75b65dec51e33a2d3c81b4d556a7bb6f859f398bb68116fd0f35",
-              "src/crud_views/lib/resource.py": "6c921ed896b570472e604b2518a26a319173b3ce46c59eb74c48765a94bc8260",
-              "src/crud_views/lib/session.py": "f44b8a4fc249afc9ad3db6c62e552f85d4925d4029e6f4349008c66966c74d74",
-              "src/crud_views/lib/settings.py": "5d7d446a439fc7af26307515e89a269e7f068578903d6ec6c251be408f02e6ce",
-              "src/crud_views/lib/table/__init__.py": "a338bdccef6068cd9892579146a38a203b8f9338a32fdd985d4a142a46289545",
-              "src/crud_views/lib/table/attrs.py": "32fa50e24f9fb81aa4ee1d71702279573c5c586f6e1a1f3c44db90fd04f89564",
-              "src/crud_views/lib/table/columns.py": "c7170fe7ac6df56e1dd55ed0e2e0dc8c7ab75fe6f4a630eaa00a63e685adae4c",
-              "src/crud_views/lib/table/table.py": "e2f426920be9c778ba57c45f3f18043016df078baa1b037ab8744e048ce841b8",
-              "src/crud_views/lib/vendor.py": "ea903c796bc4238e5932e5de52bfe1bc4261ccf53d6f2683ae7f22dd277da09c",
-              "src/crud_views/lib/view/__init__.py": "12348de5ba48918ca6b4e7693720e07164e60388ee4dcc0d39dac3e3281d8255",
-              "src/crud_views/lib/view/action_menu.py": "f39bb30b71d706012341f9f3ee4abdf299b2d2a28ffa18da279284a072745602",
-              "src/crud_views/lib/view/base.py": "0c716e2b5421e39300cc03066af05314d192ee338f39403d04303fc097c83ecc",
-              "src/crud_views/lib/view/button_data.py": "632eafe9db0046fcdb6c05b0a5319021e5bd5b23f205a1dc3eb75d8864b9e18b",
-              "src/crud_views/lib/view/buttons.py": "f6cf11717e45717b03252007121872459ef6dfae6c53e088baf6257af33e9d2e",
-              "src/crud_views/lib/view/cancel.py": "2346062872e6d8e2c606aca91a81c39469f9873c90a93e59fe857d66c821e8af",
-              "src/crud_views/lib/view/card.py": "1aa942b39ae0a5e6b20daa5037d0801a4fa2cd95a906cfdac74bedb2373cb61e",
-              "src/crud_views/lib/view/context.py": "ee871ad35b3bbf412c4af227555ccad92d34499e048557b20820bc3cfd2b44a3",
-              "src/crud_views/lib/view/label_mode.py": "61cf8f84a63d92b6cb8372860b7bf3ec4e3133243cee2cca9fb2fc67c60c1ce5",
-              "src/crud_views/lib/view/meta.py": "03401c7898839d0f1a4429e8ed0d6941c43ef6614aada7e716afca8f79c2bb82",
-              "src/crud_views/lib/view/variant.py": "7f71fd0349b0b59435b577ecd668d19aefeb40488d859957e98f4e0d3067ff58",
-              "src/crud_views/lib/view/visibility.py": "18548c82f58c12af2dda45ed3d8b8bf97256dca045a4730067230af313754ef5",
-              "src/crud_views/lib/views/__init__.py": "40246cf27ab811885e7de3fba049b221067114650f3ae3da90d96e4a66f1540e",
-              "src/crud_views/lib/views/action.py": "ee60e630d92c99fecfcfbe6cea6369439d1327474cd8f7f0c5f69ac654861765",
-              "src/crud_views/lib/views/action_ordered.py": "1dbe889377365407287e8c4b26b27ef80e0eb650e01c47f60c78d64a081cd4b9",
-              "src/crud_views/lib/views/card.py": "1851fb9321be88593bc22ead42a99a6c151f40d44fd8777133ac19983bb2be5b",
-              "src/crud_views/lib/views/child.py": "f6e06d0e4f1f56f55e5b8153fe700364e9a43b5838fd54514f65c90130b9fecb",
-              "src/crud_views/lib/views/create.py": "6d9e7932ff38aeeb9dcaaba0237352c966261ed4c37308d1ce5465f118559b31",
-              "src/crud_views/lib/views/delete.py": "e6d87b497ad34ca413bc5ab89215dcb93912ed65b4ae6151bb5ad56be0655e35",
-              "src/crud_views/lib/views/detail.py": "039cc0aedc07fbe7739393e4765bdb8d2270db1fdd08d8077e584abed86f38ed",
-              "src/crud_views/lib/views/form.py": "6e9c1191da2165f8e0a6f5e367994dd0d7e5dfa106c66118fa59ed94a53c1925",
-              "src/crud_views/lib/views/list.py": "339cc419a04105580fba50e0795debc4dd5f2eb526c7754dd7827f8b45426aa3",
-              "src/crud_views/lib/views/manage.py": "3158204991de66ae5efa1f75021f937a84b3da69cdab0457b4797bd2fd1d7562",
-              "src/crud_views/lib/views/mixins.py": "2c4ad51e4d3e097053306b3234c09546541128ea2312ae9d34b6f1fc96dd8e50",
-              "src/crud_views/lib/views/update.py": "bd9b274bc616f25c40f1d7ac964f48666f4d860a6d1f039c6f0798f7090a1dc7",
-              "src/crud_views/lib/viewset/__init__.py": "8955357152b2ac5aeb9892fbd3525c0287d848b859e00ded9c5714be4142af1f",
-              "src/crud_views/lib/viewset/parentviewset.py": "1b7525686dcaaed2a6003a3efa324156ba0100600af40d15a2d57c6312e88981",
-              "src/crud_views/lib/viewset/path_regs.py": "48e8810979f535d39dfaf7ecaa44513256f81dd683727ffb237f37e3a7b61bed",
-              "src/crud_views/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views/management/commands/crud_views_show.py": "ce0b8b62e4b48afa81970cc8f5895e3d6986164712ec96259db02d672f93afc4",
-              "src/crud_views/management/commands/cv_access.py": "7f7a4c825f82d29b77b430534672fc539626a8832fd0a888901e0cedebd6cfbf",
-              "src/crud_views/management/commands/cv_assets.py": "38269d26f2fad4a052ef34a6e3497efe7b4abecd7f0741fd89cbb32e8a3963d6",
-              "src/crud_views/management/commands/cv_manage_group.py": "06d98379e4cd6b5bc2539a8a679880f445b2bf5e4d428a334208c85ac3c0c663",
-              "src/crud_views/management/commands/cv_manage_view.py": "b61b25491a57cc82c6ed3c53ef8e7ab4076bcb92e616842e31e4fdd5f00857ea",
-              "src/crud_views/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views/templatetags/crud_views.py": "795b396ee0ab7b0c3b6aeb0976b64e6aec2ff074bae6c7f5ea9332fdc8d13605",
-              "src/crud_views/templatetags/crud_views_formsets.py": "2d1f5eb1bb614965dc15c1cd078f96b4d324cd5b77f536b6364347cb45885dc8",
-              "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
-              "src/crud_views_experimental/apps.py": "a07845767e0acb6c75c3ac40e9335184c82f6fda7eb36ef4b4496fdd42dc0e69",
-              "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
-              "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
-              "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
-              "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
-              "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
-              "src/crud_views_experimental/navigation/_resolver.py": "187f5b094ce5b6d8f20ed43a71e344a8059feca4fab784f1e5000f48a5fabb49",
-              "src/crud_views_experimental/navigation/_routes.py": "9d6e5c2b65199f50f7528e084d7327a969c0c97e33fe4d0501cc47c6d55da8f6",
-              "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
-              "src/crud_views_guardian/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views_guardian/apps.py": "0ba2babfa16a252062da72175393b5138ee18b650b56cb98fac8f45236187782",
-              "src/crud_views_guardian/checks.py": "fdffe55b09c80319eb017ea1dfef126b7d54612b728839b5348db8beaa7d9203",
-              "src/crud_views_guardian/lib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views_guardian/lib/ancestors.py": "28f86b3765789454618e84dad658970385e555ae86ae0623214f13b298ef35dc",
-              "src/crud_views_guardian/lib/mixins.py": "f07ba428330c22876d3fb9a3e64cf5053780c89fc7c7e59d713eea5d3b69833b",
-              "src/crud_views_guardian/lib/permissions.py": "876e6c93954d686b9429a5d47f795d5eea91a6f76e93fee849afff7848b22fdb",
-              "src/crud_views_guardian/lib/views.py": "a0745f8e4b89e3daae593c02ff6d2cd81c263bee455cbf52d5ac3bc69d2553e4",
-              "src/crud_views_guardian/lib/viewset.py": "ac08108f61a7586d99824cf7f28e29c5c29fb4f023d9d964ee6c058c095829a6",
-              "src/crud_views_object_detail/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views_object_detail/apps.py": "cf8c0aa8fff4f1ba35dfb9ea028a27c3520bc42cd2c113c1dcb58be7a7c54c87",
-              "src/crud_views_object_detail/lib/__init__.py": "3823a7debac8b0fed962636f1e22a9d808e0b1083b45f6dba3815db75369e270",
-              "src/crud_views_object_detail/lib/conf.py": "bf0966b74e05fbf16a6f12dc9726280b15c018a3ce992252d9f74c50f49707ec",
-              "src/crud_views_object_detail/lib/config.py": "25de0f7d2629e8f6fcfbf18da30cf31502fe04650d8a56c73bad946cae102cbd",
-              "src/crud_views_object_detail/lib/mixins.py": "d63b6100e8733e31210d8d195445d5410acc7dffcbd197ac7a90680fb23c9add",
-              "src/crud_views_object_detail/lib/presentation.py": "49f0b9d4776f45e38584ffedeeaf183f17a7a035588841b357a5a9db7418fdf5",
-              "src/crud_views_object_detail/lib/resolvers.py": "555ce02c3f9c6b797bd180f8e3e67cb59be610e7fee0ec585b40f04a21b19b79",
-              "src/crud_views_object_detail/lib/views.py": "ebccb0a0363f743377e7e7b36ded0f9089cf9563093806aedc2adef6cf462efa",
-              "src/crud_views_object_detail/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views_object_detail/templatetags/crud_views_object_detail.py": "e78578a0a9389b42f4a9513eff700212050518e2f007adb5c2d97767cef75c62",
-              "src/crud_views_polymorphic/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views_polymorphic/apps.py": "b4d8985fa5fb52d938c772242daedcd462a700e2f6c65a7099d61f734e7d812f",
-              "src/crud_views_polymorphic/lib/__init__.py": "31c8a0b489a647786453c38e6fe888529795d0c0a6b2e9cf4b0a4ff061644cce",
-              "src/crud_views_polymorphic/lib/create.py": "b035d9831d4e34b45e5a55bf6621029a6fac850bf5dee23200530ccc39afa608",
-              "src/crud_views_polymorphic/lib/create_select.py": "74d03e2dc151d77d930531516d8c537be1255cee290af3b8fd7f64bcc507cbdf",
-              "src/crud_views_polymorphic/lib/delete.py": "0ba1e6614b960e60970f0b97cb127e5ea109b5165185eada6d6c189620ef5ef5",
-              "src/crud_views_polymorphic/lib/detail.py": "c1abb0ff9ee95114c3143fd0a7f1c3d118c26ac3f45a1c17b7d9ed51b88ae233",
-              "src/crud_views_polymorphic/lib/update.py": "813208b358f705ef280e2ee9b3e8b9c5fb7ccda62576083858c0aeb0504621ea",
-              "src/crud_views_polymorphic/lib/utils.py": "ee043b643154f769afc4f31160102e0a975830af8ff0fe60146e9b84787b7384",
-              "src/crud_views_workflow/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views_workflow/apps.py": "77966364659df57a240cb33a86d362471629bc7c8bf30547c5b8061e3d398e15",
-              "src/crud_views_workflow/checks.py": "4197f6a9a20a002c36535631929657c73391a4af2c26e7f3ad5b65bb62cfe528",
-              "src/crud_views_workflow/lib/__init__.py": "404b83e62bb3aeabc174b6430cecec7d4376aa815ac2713621fe406a0f8107d6",
-              "src/crud_views_workflow/lib/enums.py": "1741ade413fedd9d165a6eb9ba05a0bbb794f935b972392a24b52e29d75c7335",
-              "src/crud_views_workflow/lib/execution.py": "e449654bcf023fa69057f10176d9f0809ab5e5a30ee806e1df67e0d5362d5631",
-              "src/crud_views_workflow/lib/forms.py": "599534294f76e2fe87e34b55bf4a2d66bce5b61d898718f1f0213260de6edd11",
-              "src/crud_views_workflow/lib/mixins.py": "f2b8c89c34b0458ccbc8cff39daff6127c8f1353425a8f75d1e9cdff3056cacf",
-              "src/crud_views_workflow/lib/views.py": "d0ce2365b865038861a22581ce19b042e680d38415595c27203a24782bca7520",
-              "src/crud_views_workflow/lib/widgets.py": "43567a50f82e3c1404b98f000ce4eb5a19701aec40b9443c54c062bebc0d9c44",
-              "src/crud_views_workflow/migrations/0001_initial.py": "f8350eafcc6acf18aeafce2f1e3c2862a74b371f6965048e3540e347832d4219",
-              "src/crud_views_workflow/migrations/0002_rename_workflow_object_id_to_pk.py": "a9674aa1cd420a57b23c92f8a3a6cd409792f29af7ef4e684ca2cce16349d34b",
-              "src/crud_views_workflow/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views_workflow/models.py": "bd17d7230ce20de7b3e295f0b7c36e0e5519d9b1e235f98cfefa8309f608e827",
-              "tests/test1/app/models.py": "dd4609ff6af78e3e97f971328e4ade0a37836056d398a08a1a05d0667aa17886",
-              "tests/test1/conftest.py": "2837646ebd2dbc342ada2843a5cbf3e5b3621030daafd04f7e1fe93490e3b7a7",
-              "tests/test1/test_ancestor_actors.py": "ee510bb500638f6d1895ba0ecb610d7346418afd0225d1d9b91acfa8c7955cd9",
-              "tests/test1/test_ancestor_auth_databases.py": "e279057c7a59ed05d073047cab2e7fbe5f5f0a14171606864050c7ca5505e1d4",
-              "tests/test1/test_ancestor_authorization.py": "d4bf18d183a629ebe09e02476e49ed791d267cd0d5db0970f0760722ae5c9d8b",
-              "tests/test1/test_ancestor_boundaries.py": "d795a32a28cd3ea0ac51abb9aea62b6e715a8e1c51446e7ca4d7c41b01f6efd5",
-              "tests/test1/test_ancestor_costs.py": "c73adbccba432fc8e31597ea0d53c69865876aa4a7aebb63213e493c4c49be5f",
-              "tests/test1/test_ancestor_databases.py": "2e6a80353bcf10302a7a62dd2534379416b9ec256911384020af4c81422c0ed0",
-              "tests/test1/test_ancestor_docs.py": "d0e24b13f60f80354e63dbaa8d12ad2843481e87c5e36ef1d09d07df6d45ad6f",
-              "tests/test1/test_ancestor_guardian.py": "1c2c8e3264e36abbf4303e26342192e60d64a7b90b1ee2bbeb30780f3a93b854",
-              "tests/test1/test_ancestor_helpers.py": "63e9071401ac3452fe447654d838a1e7ed27d4883d7d543c846336d53e7afb7c",
-              "tests/test1/test_ancestor_manage.py": "c6cbe78d2ef300ec0058c8166bca91170476784860ab6763df0249cfb7a15595",
-              "tests/test1/test_ancestor_migration.py": "211924a7b47d87b2dcf905c3d9727ec019d6fba967e1c9aa19609bdf5d379010",
-              "tests/test1/test_ancestor_operations.py": "b1bb11c30d6dab432eb13b7878e3b1369c13bc8ba818d17a31483af298c489d5",
-              "tests/test1/test_ancestor_ordering.py": "98778cd18ff4ce4857a0b895197af69e74dd7519be15f57d51f25c32d549cc62",
-              "tests/test1/test_ancestor_policy.py": "baf6dbd646a2f1b5b96273bac730c8bb8b8add0f9434472ee135ec7457645516",
-              "tests/test1/test_ancestor_redirect.py": "a3262fd464e0c5c6453fcf4a6e1b3c354152bbee9820db917f9de819059c6658",
-              "tests/test1/test_ancestor_resolution.py": "013cb678a59d62eceedbc06f6ca26b9cce6c1853cc383a28eceb815378949788",
-              "tests/test1/test_ancestor_resources.py": "e95672ab18307883a81ac911d81a0a62fa0fd6a9b8670897f0303104a084a9ec",
-              "tests/test1/test_ancestor_structure.py": "381ab0c2cfda69821f635a4dcaaa803a996ae272afd9b7fd3c9f011510850242",
-              "tests/test1/test_label_mode_docs.py": "ee44c866f6f09ed87e59e8f40ba2d18d09841a7ce423eada4b0fdf68d9a49cba"
-            },
-            "log": {
-              "original_path": "/tmp/cv0659-plan18-task1-final.log",
-              "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 15%]\n........................................................................ [ 31%]\n........................................................................ [ 47%]\n........................................................................ [ 63%]\n........................................................................ [ 78%]\n........................................................................ [ 94%]\n........................                                                 [100%]\n456 passed in 36.75s\n",
-              "sha256": "e1e1bbe5c1bedd7602c90c8d934860f1699b32989d6138b29e18a7eefd6aca30"
-            },
-            "skipped": 0,
-            "versions": {
-              "django": "6.0.10",
-              "pydantic": "2.14.3",
-              "pytest": "9.2.0",
-              "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
-            }
-          }
-        ]
-      }
     }
   },
   "project": "jacob-consulting_django-crud-views",

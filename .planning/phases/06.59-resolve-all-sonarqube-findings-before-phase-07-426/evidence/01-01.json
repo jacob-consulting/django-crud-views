@@ -134,208 +134,206 @@
   ],
   "owner_task": "06.59-01-01",
   "prior_evidence": {
-    "before_pr433_mockup_followup": {
+    "plan34_original": {
+      "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
+      "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-01.json",
+      "sha256": "9d5d9bbe85127a05738455290a5658890a890d9a09fcc57baa06ef43f6856a81"
+    },
+    "previous": {
+      "captured_at": "2026-12-02T18:20:18.866286+00:00",
+      "findings": [
+        {
+          "aliases": [
+            {
+              "canonical_key": "AaIxhO8JoNJrTw8iCdzc",
+              "key": "AaIwzltjAzsw14ijxAJA",
+              "scope": "pr:424"
+            }
+          ],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Preserve exception/warning messages, all DOM assertions, supported explicit routes, validation/permission order, current-page state, query budgets and protected labels. No public API change.",
+          "canonical_key": "AaIxhO8JoNJrTw8iCdzc",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_experimental_navigation_rendering.py#test_instance_id_rejects_invalid_explicit_values"
+          ],
+          "implementation_revision": "90be69b4879e94429f35f08b5552c131700884ac",
+          "key": "AaIxhO8JoNJrTw8iCdzc",
+          "owner_task": "06.59-01-01",
+          "rationale": "Resolve the valid navigation once before pytest.raises; only result.render(instance_id=instance_id) can satisfy the expected ImproperlyConfigured assertion. All five invalid values and the instance_id message match remain.",
+          "remote_status": "pending",
+          "rule": "python:S5778",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_experimental_navigation_rendering.py",
+            "range": {
+              "endLine": 437,
+              "endOffset": 66,
+              "startLine": 437,
+              "startOffset": 4
+            },
+            "sha256": "269ed33bf5fa282b6d8892a8d9931282387194f7feae6ef7fb7ad287555819b5"
+          }
+        },
+        {
+          "aliases": [
+            {
+              "canonical_key": "AaIxhO8JoNJrTw8iCdzd",
+              "key": "AaIwzltjAzsw14ijxAJB",
+              "scope": "pr:424"
+            }
+          ],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Preserve exception/warning messages, all DOM assertions, supported explicit routes, validation/permission order, current-page state, query budgets and protected labels. No public API change.",
+          "canonical_key": "AaIxhO8JoNJrTw8iCdzd",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_experimental_navigation_rendering.py#TestExperimentalNavigationClasses.test_each_default_theme_and_project_slot_changes_rendered_classes"
+          ],
+          "implementation_revision": "90be69b4879e94429f35f08b5552c131700884ac",
+          "key": "AaIxhO8JoNJrTw8iCdzd",
+          "owner_task": "06.59-01-01",
+          "rationale": "class_sample now renders inside pytest.warns and parses the same returned HTML after that context. All parameterized theme/project class checks still use the same parsed DOM.",
+          "remote_status": "pending",
+          "rule": "python:S9088",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_experimental_navigation_rendering.py",
+            "range": {
+              "endLine": 514,
+              "endOffset": 61,
+              "startLine": 514,
+              "startOffset": 8
+            },
+            "sha256": "269ed33bf5fa282b6d8892a8d9931282387194f7feae6ef7fb7ad287555819b5"
+          }
+        },
+        {
+          "aliases": [
+            {
+              "canonical_key": "AaIzhdw_Lkqs3J1LAzYY",
+              "key": "AaIzNdG033m-YJFN6aqA",
+              "scope": "pr:427"
+            }
+          ],
+          "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+          "behavior_boundary": "Preserve exception/warning messages, all DOM assertions, supported explicit routes, validation/permission order, current-page state, query budgets and protected labels. No public API change.",
+          "canonical_key": "AaIzhdw_Lkqs3J1LAzYY",
+          "classification": "fixed-local",
+          "evidence_refs": [
+            "tests/test1/test_experimental_navigation_rendering.py#test_top_containing_section_uses_active_text_without_false_page_current"
+          ],
+          "implementation_revision": "90be69b4879e94429f35f08b5552c131700884ac",
+          "key": "AaIzhdw_Lkqs3J1LAzYY",
+          "owner_task": "06.59-01-01",
+          "rationale": "The containing-section warning context now contains only render_tag(result); DOM parsing occurs after the warning capture. Every CSS/current-page/ARIA assertion and warning match is preserved.",
+          "remote_status": "pending",
+          "rule": "python:S9088",
+          "scope": "main",
+          "source": {
+            "path": "tests/test1/test_experimental_navigation_rendering.py",
+            "range": {
+              "endLine": 173,
+              "endOffset": 57,
+              "startLine": 173,
+              "startOffset": 4
+            },
+            "sha256": "269ed33bf5fa282b6d8892a8d9931282387194f7feae6ef7fb7ad287555819b5"
+          }
+        }
+      ],
+      "owner_task": "06.59-01-01",
+      "project": "jacob-consulting_django-crud-views",
+      "revision_note": "implementation_revision is checkout HEAD at verification; input/source hashes bind the tested working-tree bytes included in the following atomic task commit.",
+      "verification": [
+        {
+          "argv": [
+            ".nox/tests-3-12-django-6-0/bin/python",
+            "-m",
+            "pytest",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py",
+            "-q"
+          ],
+          "count": 82,
+          "cwd": ".",
+          "environment": {},
+          "exit_code": 0,
+          "finished_at": "2026-12-02T18:20:14.243946+00:00",
+          "implementation_revision": "90be69b4879e94429f35f08b5552c131700884ac",
+          "input_hashes": {
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "53c5bf443ae466ab8b39ee01c4b3194790bee7ad71e2546432168acec65d2aa7",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "c5e468ac5e76d833d0f9e9103dc61fea582c62b562610b8ec305c0ba0ce0ccdf"
+          },
+          "log": {
+            "output": "........................................................................ [ 87%]\n..........                                                               [100%]\n82 passed in 3.57s\n",
+            "sha256": "3f260cd9ef08a9ceaaa394adf826541414d2ef50e1d85b413f29408b207d4bd0"
+          },
+          "started_at": "2026-12-02T18:20:10.171230+00:00",
+          "versions": {
+            "django": "6.0.10",
+            "pytest": "9.2.0",
+            "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+          }
+        },
+        {
+          "argv": [
+            ".nox/tests-3-12-django-6-0/bin/python",
+            "-m",
+            "pytest",
+            "tests/test1/test_experimental_navigation_rendering.py",
+            "tests/test1/test_experimental_navigation_access.py",
+            "-n",
+            "4",
+            "-q"
+          ],
+          "count": 324,
+          "cwd": ".",
+          "environment": {
+            "CV_ACCESS_RECORD_REQUESTS": "0",
+            "PYTHONPATH": "src:."
+          },
+          "exit_code": 0,
+          "finished_at": "2026-12-02T18:20:18.863405+00:00",
+          "implementation_revision": "90be69b4879e94429f35f08b5552c131700884ac",
+          "input_hashes": {
+            "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
+            "src/crud_views_experimental/apps.py": "a07845767e0acb6c75c3ac40e9335184c82f6fda7eb36ef4b4496fdd42dc0e69",
+            "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
+            "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
+            "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
+            "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
+            "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
+            "src/crud_views_experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
+            "src/crud_views_experimental/navigation/_routes.py": "70fdde0ab1477208652e7aaf3235dd99452b8820da326385f3a52d7724965138",
+            "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html": "8d33d2194935a12d1c87116865a8b00c3b5f2bfe4cd4768d2e0e96981b2dc36f",
+            "src/crud_views_experimental/templates/crud_views_experimental/navigation/navbar.html": "167dad366493c550362d8b9dbd8327973863220d0e7190327d788e79ccf90ea4",
+            "src/crud_views_experimental/templates/crud_views_experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
+            "src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html": "97daf0ebf7c48685544158c40244000bd3b2a1086dcbe386e7bffe00b0e7ef75",
+            "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
+            "tests/test1/conftest.py": "2837646ebd2dbc342ada2843a5cbf3e5b3621030daafd04f7e1fe93490e3b7a7",
+            "tests/test1/test_experimental_navigation_access.py": "cb0a764f4c6e9690e4adcb135949fccc84e26dae0bb97bde4200ebde9f029f5d",
+            "tests/test1/test_experimental_navigation_identity.py": "92a0e749dee2c4c05e0c8477d3834fe8f855b760b8a23b7d496a49ee9f897214",
+            "tests/test1/test_experimental_navigation_rendering.py": "269ed33bf5fa282b6d8892a8d9931282387194f7feae6ef7fb7ad287555819b5"
+          },
+          "log": {
+            "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 22%]\n........................................................................ [ 44%]\n........................................................................ [ 66%]\n........................................................................ [ 88%]\n....................................                                     [100%]\n324 passed in 3.59s\n",
+            "sha256": "9144fbe769436744b897f350bcc1c384344fb73250ebba4217be29ccb09487f8"
+          },
+          "started_at": "2026-12-02T18:20:14.244241+00:00",
+          "versions": {
+            "django": "6.0.10",
+            "pytest": "9.2.0",
+            "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+          }
+        }
+      ]
+    },
+    "pr433_before_mockup_followup": {
       "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-01.json",
       "sha256": "c88c89024b02a305cfc21750f751c3b93fa9f13b868299a1bd80b32fc9c0952d"
-    },
-    "previous": {
-      "plan34_original": {
-        "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
-        "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
-        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-01.json",
-        "sha256": "9d5d9bbe85127a05738455290a5658890a890d9a09fcc57baa06ef43f6856a81"
-      },
-      "previous": {
-        "captured_at": "2026-12-02T18:20:18.866286+00:00",
-        "findings": [
-          {
-            "aliases": [
-              {
-                "canonical_key": "AaIxhO8JoNJrTw8iCdzc",
-                "key": "AaIwzltjAzsw14ijxAJA",
-                "scope": "pr:424"
-              }
-            ],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Preserve exception/warning messages, all DOM assertions, supported explicit routes, validation/permission order, current-page state, query budgets and protected labels. No public API change.",
-            "canonical_key": "AaIxhO8JoNJrTw8iCdzc",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_experimental_navigation_rendering.py#test_instance_id_rejects_invalid_explicit_values"
-            ],
-            "implementation_revision": "90be69b4879e94429f35f08b5552c131700884ac",
-            "key": "AaIxhO8JoNJrTw8iCdzc",
-            "owner_task": "06.59-01-01",
-            "rationale": "Resolve the valid navigation once before pytest.raises; only result.render(instance_id=instance_id) can satisfy the expected ImproperlyConfigured assertion. All five invalid values and the instance_id message match remain.",
-            "remote_status": "pending",
-            "rule": "python:S5778",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_experimental_navigation_rendering.py",
-              "range": {
-                "endLine": 437,
-                "endOffset": 66,
-                "startLine": 437,
-                "startOffset": 4
-              },
-              "sha256": "269ed33bf5fa282b6d8892a8d9931282387194f7feae6ef7fb7ad287555819b5"
-            }
-          },
-          {
-            "aliases": [
-              {
-                "canonical_key": "AaIxhO8JoNJrTw8iCdzd",
-                "key": "AaIwzltjAzsw14ijxAJB",
-                "scope": "pr:424"
-              }
-            ],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Preserve exception/warning messages, all DOM assertions, supported explicit routes, validation/permission order, current-page state, query budgets and protected labels. No public API change.",
-            "canonical_key": "AaIxhO8JoNJrTw8iCdzd",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_experimental_navigation_rendering.py#TestExperimentalNavigationClasses.test_each_default_theme_and_project_slot_changes_rendered_classes"
-            ],
-            "implementation_revision": "90be69b4879e94429f35f08b5552c131700884ac",
-            "key": "AaIxhO8JoNJrTw8iCdzd",
-            "owner_task": "06.59-01-01",
-            "rationale": "class_sample now renders inside pytest.warns and parses the same returned HTML after that context. All parameterized theme/project class checks still use the same parsed DOM.",
-            "remote_status": "pending",
-            "rule": "python:S9088",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_experimental_navigation_rendering.py",
-              "range": {
-                "endLine": 514,
-                "endOffset": 61,
-                "startLine": 514,
-                "startOffset": 8
-              },
-              "sha256": "269ed33bf5fa282b6d8892a8d9931282387194f7feae6ef7fb7ad287555819b5"
-            }
-          },
-          {
-            "aliases": [
-              {
-                "canonical_key": "AaIzhdw_Lkqs3J1LAzYY",
-                "key": "AaIzNdG033m-YJFN6aqA",
-                "scope": "pr:427"
-              }
-            ],
-            "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
-            "behavior_boundary": "Preserve exception/warning messages, all DOM assertions, supported explicit routes, validation/permission order, current-page state, query budgets and protected labels. No public API change.",
-            "canonical_key": "AaIzhdw_Lkqs3J1LAzYY",
-            "classification": "fixed-local",
-            "evidence_refs": [
-              "tests/test1/test_experimental_navigation_rendering.py#test_top_containing_section_uses_active_text_without_false_page_current"
-            ],
-            "implementation_revision": "90be69b4879e94429f35f08b5552c131700884ac",
-            "key": "AaIzhdw_Lkqs3J1LAzYY",
-            "owner_task": "06.59-01-01",
-            "rationale": "The containing-section warning context now contains only render_tag(result); DOM parsing occurs after the warning capture. Every CSS/current-page/ARIA assertion and warning match is preserved.",
-            "remote_status": "pending",
-            "rule": "python:S9088",
-            "scope": "main",
-            "source": {
-              "path": "tests/test1/test_experimental_navigation_rendering.py",
-              "range": {
-                "endLine": 173,
-                "endOffset": 57,
-                "startLine": 173,
-                "startOffset": 4
-              },
-              "sha256": "269ed33bf5fa282b6d8892a8d9931282387194f7feae6ef7fb7ad287555819b5"
-            }
-          }
-        ],
-        "owner_task": "06.59-01-01",
-        "project": "jacob-consulting_django-crud-views",
-        "revision_note": "implementation_revision is checkout HEAD at verification; input/source hashes bind the tested working-tree bytes included in the following atomic task commit.",
-        "verification": [
-          {
-            "argv": [
-              ".nox/tests-3-12-django-6-0/bin/python",
-              "-m",
-              "pytest",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py",
-              "-q"
-            ],
-            "count": 82,
-            "cwd": ".",
-            "environment": {},
-            "exit_code": 0,
-            "finished_at": "2026-12-02T18:20:14.243946+00:00",
-            "implementation_revision": "90be69b4879e94429f35f08b5552c131700884ac",
-            "input_hashes": {
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "53c5bf443ae466ab8b39ee01c4b3194790bee7ad71e2546432168acec65d2aa7",
-              ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "c5e468ac5e76d833d0f9e9103dc61fea582c62b562610b8ec305c0ba0ce0ccdf"
-            },
-            "log": {
-              "output": "........................................................................ [ 87%]\n..........                                                               [100%]\n82 passed in 3.57s\n",
-              "sha256": "3f260cd9ef08a9ceaaa394adf826541414d2ef50e1d85b413f29408b207d4bd0"
-            },
-            "started_at": "2026-12-02T18:20:10.171230+00:00",
-            "versions": {
-              "django": "6.0.10",
-              "pytest": "9.2.0",
-              "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
-            }
-          },
-          {
-            "argv": [
-              ".nox/tests-3-12-django-6-0/bin/python",
-              "-m",
-              "pytest",
-              "tests/test1/test_experimental_navigation_rendering.py",
-              "tests/test1/test_experimental_navigation_access.py",
-              "-n",
-              "4",
-              "-q"
-            ],
-            "count": 324,
-            "cwd": ".",
-            "environment": {
-              "CV_ACCESS_RECORD_REQUESTS": "0",
-              "PYTHONPATH": "src:."
-            },
-            "exit_code": 0,
-            "finished_at": "2026-12-02T18:20:18.863405+00:00",
-            "implementation_revision": "90be69b4879e94429f35f08b5552c131700884ac",
-            "input_hashes": {
-              "src/crud_views_experimental/__init__.py": "1837291b45986bd061c6a44c6607497c7480066753566acba487dd82c697c2cc",
-              "src/crud_views_experimental/apps.py": "a07845767e0acb6c75c3ac40e9335184c82f6fda7eb36ef4b4496fdd42dc0e69",
-              "src/crud_views_experimental/navigation/__init__.py": "2959b15b240007d8270baf2689de5786ab9d03c67eef92cb93559d5ddbe0f9fe",
-              "src/crud_views_experimental/navigation/_diagnostics.py": "da683f3dacf2b427350a27157742aec9b16c64e311f2f04a41e38e7b6deb9a59",
-              "src/crud_views_experimental/navigation/_identity.py": "4338acd928767948d54b9486b687647d488188f908cacd4622cffe8c2689cb70",
-              "src/crud_views_experimental/navigation/_integration.py": "6a33f0848b1bf78fed05677ae9783877e2d37cc039252d432ee3507f4d8bc309",
-              "src/crud_views_experimental/navigation/_render.py": "a9a0f4b2d6f08cba4a100d525d1055a8433030826032ddf772e2aa488e3655f0",
-              "src/crud_views_experimental/navigation/_resolver.py": "9630d95e952b49fcd224456a690e59854c0bd662903862ae5846c1f566c4f8e2",
-              "src/crud_views_experimental/navigation/_routes.py": "70fdde0ab1477208652e7aaf3235dd99452b8820da326385f3a52d7724965138",
-              "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html": "8d33d2194935a12d1c87116865a8b00c3b5f2bfe4cd4768d2e0e96981b2dc36f",
-              "src/crud_views_experimental/templates/crud_views_experimental/navigation/navbar.html": "167dad366493c550362d8b9dbd8327973863220d0e7190327d788e79ccf90ea4",
-              "src/crud_views_experimental/templates/crud_views_experimental/navigation/node_content.html": "4b722e2e1cf2dcdb26d3bed7459df5a2f0ce8cd47bf35e4ef6cb3b76da21efb0",
-              "src/crud_views_experimental/templates/crud_views_experimental/navigation/tree.html": "97daf0ebf7c48685544158c40244000bd3b2a1086dcbe386e7bffe00b0e7ef75",
-              "src/crud_views_experimental/templatetags/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py": "86663ba5dd264601c232cb3cd1603f2530080f33c10a0809ee521608b2f57390",
-              "tests/test1/conftest.py": "2837646ebd2dbc342ada2843a5cbf3e5b3621030daafd04f7e1fe93490e3b7a7",
-              "tests/test1/test_experimental_navigation_access.py": "cb0a764f4c6e9690e4adcb135949fccc84e26dae0bb97bde4200ebde9f029f5d",
-              "tests/test1/test_experimental_navigation_identity.py": "92a0e749dee2c4c05e0c8477d3834fe8f855b760b8a23b7d496a49ee9f897214",
-              "tests/test1/test_experimental_navigation_rendering.py": "269ed33bf5fa282b6d8892a8d9931282387194f7feae6ef7fb7ad287555819b5"
-            },
-            "log": {
-              "output": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 22%]\n........................................................................ [ 44%]\n........................................................................ [ 66%]\n........................................................................ [ 88%]\n....................................                                     [100%]\n324 passed in 3.59s\n",
-              "sha256": "9144fbe769436744b897f350bcc1c384344fb73250ebba4217be29ccb09487f8"
-            },
-            "started_at": "2026-12-02T18:20:14.244241+00:00",
-            "versions": {
-              "django": "6.0.10",
-              "pytest": "9.2.0",
-              "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
-            }
-          }
-        ]
-      }
     }
   },
   "project": "jacob-consulting_django-crud-views",

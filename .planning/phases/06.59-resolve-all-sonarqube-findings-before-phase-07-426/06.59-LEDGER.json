@@ -414,23 +414,23 @@
   "final_receipts": [
     {
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/core-matrix.json",
-      "sha256": "0f12e4f269398b86c6a4d7f3c5a2f7f9c7124f20c357d7d24b0676e014fc4b78"
+      "sha256": "1a782270d3981766095d615d9c59b0c6fa48ba3e2590567b6e23bda808300846"
     },
     {
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/examples-matrix.json",
-      "sha256": "76d6e1cf543f587153dfc62fe1dae90fb88549e056b865349009461082175d87"
+      "sha256": "3dfe423d1d68df8bb2e40459d89de991c642c74db825f2fa4a46c577a4510306"
     },
     {
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json",
-      "sha256": "258eaa48d9dcaa3120f9894483da1544f2397dcb2241302f103db3ee02c3194a"
+      "sha256": "4ee10abac5e313271eebfa1ff3b9247759f19e27e0ab91e7c7bd892852424e9c"
     },
     {
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/browser-package.json",
-      "sha256": "6b081160c4584ec7c49f0167b321c47e6253a03856a8e428d5e92a4fac2db103"
+      "sha256": "b3fe29f1fb8f06d6be9f038b58a57c1d19b6cd6b079c4f37f77e7c75fa78fdbf"
     },
     {
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/local-checks.json",
-      "sha256": "685ea7b7d4fed83d66dd5519097663731dca251436ec175217ac57fa3bc52423"
+      "sha256": "fd4f196505eaf0b00eac27d784ffab3a9478a8af612f920f5b949b9a83048013"
     }
   ],
   "findings": [
@@ -36377,13 +36377,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 45,
           "endOffset": 21,
           "startLine": 45,
           "startOffset": 11
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36416,13 +36420,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 53,
           "endOffset": 444,
           "startLine": 53,
           "startOffset": 364
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36455,13 +36463,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 54,
           "endOffset": 211,
           "startLine": 54,
           "startOffset": 33
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36494,13 +36506,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 54,
           "endOffset": 211,
           "startLine": 54,
           "startOffset": 92
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36533,13 +36549,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 54,
           "endOffset": 389,
           "startLine": 54,
           "startOffset": 214
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36572,13 +36592,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 54,
           "endOffset": 338,
           "startLine": 54,
           "startOffset": 300
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36611,13 +36635,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 54,
           "endOffset": 607,
           "startLine": 54,
           "startOffset": 392
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36650,13 +36678,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 55,
           "endOffset": 186,
           "startLine": 55,
           "startOffset": 10
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36689,13 +36721,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 55,
           "endOffset": 183,
           "startLine": 55,
           "startOffset": 15
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36728,13 +36764,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 58,
           "endOffset": 569,
           "startLine": 56,
           "startOffset": 85
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36767,13 +36807,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 57,
           "endOffset": 184,
           "startLine": 57,
           "startOffset": 54
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36806,13 +36850,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 57,
           "endOffset": 181,
           "startLine": 57,
           "startOffset": 61
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36845,13 +36893,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 57,
           "endOffset": 173,
           "startLine": 57,
           "startOffset": 153
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36884,13 +36936,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 57,
           "endOffset": 559,
           "startLine": 57,
           "startOffset": 302
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36923,13 +36979,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 57,
           "endOffset": 380,
           "startLine": 57,
           "startOffset": 358
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -36962,13 +37022,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 58,
           "endOffset": 149,
           "startLine": 58,
           "startOffset": 10
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -37001,13 +37065,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 58,
           "endOffset": 146,
           "startLine": 58,
           "startOffset": 17
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -37040,13 +37108,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 58,
           "endOffset": 112,
           "startLine": 58,
           "startOffset": 92
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -37079,13 +37151,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 58,
           "endOffset": 551,
           "startLine": 58,
           "startOffset": 183
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -37118,13 +37194,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 76,
           "endOffset": 287,
           "startLine": 76,
           "startOffset": 98
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -37157,13 +37237,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 76,
           "endOffset": 287,
           "startLine": 76,
           "startOffset": 128
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -37196,13 +37280,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 80,
           "endOffset": 409,
           "startLine": 80,
           "startOffset": 302
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -37235,13 +37323,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 82,
           "endOffset": 200,
           "startLine": 82,
           "startOffset": 114
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -37274,13 +37366,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 89,
           "endOffset": 191,
           "startLine": 89,
           "startOffset": 141
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {
@@ -37313,13 +37409,17 @@
       "scope": "main",
       "source": {
         "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+        "pr433_followup": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json",
+          "sha256": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce"
+        },
         "range": {
           "endLine": 89,
           "endOffset": 205,
           "startLine": 89,
           "startOffset": 191
         },
-        "sha256": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+        "sha256": "3878ae02f6322be460eb2703843bf3be962411f8018f447ea81b8f9ecf19be0b"
       }
     },
     {

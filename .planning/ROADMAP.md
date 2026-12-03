@@ -2933,10 +2933,19 @@ Plans:
 6. `scripts/check_dist.py` passes on a fresh build; the changelog records Django 6.1 support.
 **Out of scope:** CI floor sessions (Phase 07) and the actual version bump (Phase 08).
 **Wave coordination:** Phase 06.65 adds a separate `CONTRIBUTING.md` section while this phase updates its matrix line. Phase 06.61 appends the i18n session and changes the publish lint job; this phase edits the Django matrix in separate hunks. Preserve all phases' entries under shared `CHANGELOG.md` headings.
-**Plans:** 0 plans
+**Plans:** 0/4 plans executed
 
 Plans:
+**Wave 1**
+- [ ] 06.63-01-PLAN.md
 - [ ] TBD (run $gsd-plan-phase 06.63 to break down)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 06.63-02-PLAN.md
+- [ ] 06.63-03-PLAN.md
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 06.63-04-PLAN.md
 
 ### Phase 06.64: Fix the README quick start and make every reference page reachable (#440) (INSERTED)
 

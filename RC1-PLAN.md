@@ -1,0 +1,280 @@
+# Plan: close the 1.0.0rc1 gaps in waves
+
+Source: [RELEASE-READINESS.md](RELEASE-READINESS.md), blockers B1–B12. Each phase also absorbs the cheap fixes the
+report recommended doing before rc1 (K1, F4, F5, I1/I2) and a few 1.0-final items that touch the same files anyway.
+Everything else in F1–F14 is out of scope and listed at the end.
+
+**Baseline:** `main` at `c21e54c`. That includes Phase 06.59 ([#433](https://github.com/jacob-consulting/django-crud-views/pull/433)),
+which resolved every SonarQube finding from [#426](https://github.com/jacob-consulting/django-crud-views/issues/426).
+- **B5 is closed.** Phase 07's entry prerequisite is met.
+- **06.59 did not touch the files the phases below target.** I re-checked every cited location on `c21e54c`; only line numbers moved, and they are updated below.
+- **06.59 kept the broad `except Exception` sites** in `templatetags/crud_views.py`, `icons.py` and `button_classes.py`. They stay on the post-1.0 list.
+
+Phase numbers continue the inserted-decimal series before Phase 7. `06.60`–`06.66` are free, and `06.6`/`06.60` can
+coexist the same way `06.1`/`06.10` and `06.2`/`06.20` already do. Every new phase keeps the existing ordering
+rule: "complete before Phase 7 freezes the surface".
+
+## Decisions (all settled 2026-12-03)
+
+All three maintainer decisions are made. Copy them into each relevant phase's CONTEXT during `$gsd-discuss-phase`.
+(The former D4, the #426 scope, was settled by 06.59, which resolved all findings.)
+
+| ID | Decision | Recommended | Used by |
+|----|----------|-------------|---------|
+| D1 | Django 6.1: cap or support? | **DECIDED 2026-12-03:** support Django 4.2, 5.2, 6.0 **and 6.1** at 1.0, with no upper bound. Keep 4.2 for adoption: pepy, last 90 days: 5.2 ≥34.6%, 6.1 ≥15.6%, 6.0 ≥4.1%, 4.2 ≥3.8% and declining. Add a support policy to stability.md: dropping a Django version that has reached upstream end of life happens in a minor release, announced in the changelog. Drop 4.2 in a 1.x minor once it costs something | 06.63, 06.64 (README matrix) |
+| D2 | `OrderedUpDownPermissionRequired`: rename or accept? | **DECIDED 2026-12-03:** hard rename to `OrderedDownViewPermissionRequired`. No alias and no error shim for the old name. A `### Breaking` changelog entry plus a migration-guide entry | 06.62 |
+| D3 | Phase 7 scope | **DECIDED 2026-12-03:** tier the theme surface **by category**, based on what the three published themes actually use. Names are listed once, in the reference pages; `stability.md` tiers each category, and a guard test compares the reference tables with the code registries in both directions. STAB-01 is reworded accordingly. Evidence and tiers: see Phase 07 | 06.65, 07 |
+
+## Overview
+
+| Wave | Phases (run in parallel) | Closes | Depends on |
+|------|--------------------------|--------|------------|
+| — | 06.59 ✔ merged (#433) | B5 | — |
+| 1 | 06.60, 06.61, 06.62, 06.63, 06.64 | B1, B2, B6 (config), B7, B8, B9 (stability.md + reference pages), B11, B12, plus K1, F4, F5, I1–I3, F9 | D1 ✔, D2 ✔ |
+| 2 | 06.65, 06.66 | B3, B9 (guide), B10, plus F1, F11 | Wave 1 merged, D3 ✔ |
+| 3 | 07 | B4 | 06.65 (06.59 prerequisite already met) |
+| 4 | 08 | B6 (cut), the rc1 release | Everything above |
+
+The waves exist to avoid shared-file conflicts:
+- Within a wave, phases touch disjoint files. The only shared file is `CHANGELOG.md`, where conflicts are trivial append merges.
+- `stability.md` is edited by 06.62, then 06.65, then 07, one wave each.
+- `migrating-1.0.md` is restructured once in 06.66, after every Wave 1 change that needs a guide entry has landed. In Wave 1, only 06.62 adds to it (the D2 rename).
+- In Wave 1, `stability.md` belongs to 06.62 alone, which also writes the D1 support policy.
+
+Renumbering from the previous draft: 06.59→06.60, 06.60→06.61, 06.61→06.62, 06.62→06.63, 06.63→06.64. The
+Sonar phase (previously 06.64) is dropped because 06.59 already did it. 06.65 and 06.66 keep their numbers.
+
+---
+
+## Wave 1: fixes that need no contract decision beyond D1/D2
+
+### Phase 06.60: Fix the runtime errors and unclear check messages found in the rc1 review
+
+- **Goal:** No page reachable from the docs or demo returns a 500, and naming checks say which object is wrong.
+- **Findings:** F4, F5, K1, F12 (Campaign ordering).
+- **Scope:**
+  - **Workflow table:** the `state` column on the workflow table sorts by the `state` field. Change both `examples/bootstrap5/workflow/views.py:36` and the copied snippet `docs/reference/workflow_view.md:883` (`order_by="state"`). The docs-sync test keeps them in step.
+  - **Polymorphic create:** a polymorphic create URL with an unknown or unmapped content-type id returns 404 on GET and POST, not 500 (`src/crud_views_polymorphic/lib/utils.py:54,71`). Remove the `self.object.__class__` access on create.
+  - **Check messages:** `viewset.E002`/`E003` and `E200`/`E201` name the viewset or view class, the attribute and the rejected value. Keep the rule text from `check.REGS` as the explanation instead of letting it replace the message template (`src/crud_views/lib/check.py:13-22`, `viewset/__init__.py:244-245`, `view/base.py:203-204`).
+  - **Campaign ordering:** add `Meta.ordering` to the example `Campaign` model, with an example migration, which removes the `UnorderedObjectListWarning`.
+- **Success criteria:**
+  1. A crawl test or regression test: `GET /workflow/campaign/?sort=state` returns 200 and is ordered by state.
+  2. Regression tests: bad and wrong-model content-type ids give 404 for GET and POST.
+  3. A test asserts that the E002/E200 message contains the class name and the offending value.
+  4. The example suite runs without `UnorderedObjectListWarning`.
+- **Effort:** S–M (4 small, independent fixes).
+
+### Phase 06.61: Complete the German catalogues and translate the remaining visible strings
+
+- **Goal:** Every user-facing string in the six apps can be translated, and `de` covers all of them.
+- **Findings:** I1, I2, I3.
+- **Scope:**
+  - Add the strings that are wrapped but missing from every catalogue: `"Invalid row."` and `"Additions are not allowed."` (`formsets/render_tree.py:262,266`), `"Property"` (object_detail layout `group.html`s), the two guardian config-table strings, and `"Value"` in object_detail's own catalogue.
+  - Wrap and translate the visible text that isn't wrapped yet:
+    - `Object`/`Action` (`crud_views/view_list.content.html:5-6`)
+    - `{{ n }} properties`, using `blocktranslate count` for the plural (object_detail accordion `group.html:12`)
+    - Delete `shared/config.html`'s `"TAGS"` if the template is unused; otherwise wrap it.
+  - Remove the ~9 stale guardian msgids.
+  - Add `verbose_name` to the `WorkflowInfo` fields now, because after 1.0 it would cost a migration in a patch release. This adds one migration to `crud_views_workflow`.
+  - Recompile the `.mo` files.
+- **Success criteria:**
+  1. A test extracts translatable strings from every app (Django `makemessages` where `xgettext` exists, otherwise the AST + `templatize` route) and fails on any msgid missing from the shipped `de` catalogue.
+  2. polib reports 0 untranslated and 0 fuzzy entries, and every `.mo` matches its `.po`.
+  3. The workflow migration is included and `makemigrations --check` is clean.
+- **Effort:** S–M.
+
+### Phase 06.62: Make stability.md's core list match the code and settle the ordered-down permission name
+
+- **Goal:** Every name stability.md lists exists, at the path it gives.
+- **Findings:** B1, B2, the stability.md part of B9.
+- **Scope:**
+  - Per D2, rename `OrderedUpDownPermissionRequired` to `OrderedDownViewPermissionRequired` (`action_ordered.py:70`, `lib/views/__init__.py:4,35`). Keep no alias and no error shim. Update every use:
+    - `docs/reference/ordered_view.md:49,57,79` and `docs/getting_started/tutorial-6-books.md:105,110`
+    - the example (`library/views.py:16,170`, `action_menus/views.py:19,154`)
+    - tests (`tests/test1/app/views.py`, `test_ancestor_operations.py`, `test_ancestor_ordering.py`, `test_manage_requirements.py`)
+  - Re-export `CustomFormView`, `CustomFormNoObjectView`, their `*PermissionRequired` variants, and `ManageView` from `crud_views.lib.views`. Re-exporting is cheaper for users than correcting the stated path.
+  - Remove the claim that `ManageView` has a `*PermissionRequired` variant. Note that it enforces the manage group itself.
+  - Give the Guardian section exact import paths: `crud_views_guardian.lib.viewset.GuardianViewSet`, and `crud_views_guardian.lib.views` for the views.
+  - Replace "effective as of 0.14.0" with "from 1.0.0".
+  - Add the Django support policy (D1): "Supported: Django 4.2, 5.2, 6.0, 6.1. Dropping a Django version that has reached upstream end of life happens in a minor release, announced in the changelog."
+  - Remove the "Example-only surfaces and Phase 7 handoff" text and the example-internals paragraphs (`stability.md:5,407-441`). Keep the experimental inventory table, which its guard test reads.
+  - Changelog: under `### Breaking`, the rename; under **Added**, the re-exports.
+  - `docs/migrating-1.0.md`: a short entry for the rename (an import replacement), per the project rule. 06.66 later files it into the restructured guide.
+- **Success criteria:**
+  1. A test imports every name stability.md lists for core, guardian and workflow, from the stated module. This is the seed of F1, which 06.65 extends.
+  2. `OrderedUpDownPermissionRequired` no longer exists anywhere in the repository except the changelog and the migration guide (`git grep`).
+  3. `grep -n "Phase 7\|handoff" docs/development/stability.md` returns nothing, and the experimental inventory guard still passes.
+- **Effort:** S.
+
+### Phase 06.63: Prepare packaging, CI and security policy for a pre-release
+
+- **Goal:** The release tooling can produce `1.0.0rc1`, installs only get tested Django versions, and the security policy is current.
+- **Findings:** B6 (configuration only), B11, B12, F12 (jsdom, demo pin).
+- **Scope:**
+  - Per D1, add Django 6.1 to `DJANGO_VERSIONS` in `noxfile.py`, to the `examples` session, to the explicit session lists in `tests.yml` and `publish.yml`, and to the classifiers (`Framework :: Django :: 6.1`). Keep 4.2 and its Python 3.14/3.15 skips. No upper bound on `django`.
+  - The Django support policy text goes into `stability.md` in 06.62, which owns that file in Wave 1.
+  - Make sure the Render demo deploys a tested Django. Without a cap it gets the newest release, so pin it in `requirements/demo.txt` or a constraint in `render.yaml`, or accept "newest" now that 6.1 is in the matrix and note it in `demo.md`.
+  - Add pre-release `parse`/`serialize` (e.g. `rc` with `pre_n`) to `[tool.bumpversion]` so that `bump-my-version bump --new-version 1.0.0rc1` writes `1.0.0rc1` to all four files. Verify on a scratch copy only; do not bump.
+  - `SECURITY.md`: supported versions become "latest 1.0 pre-release / 1.0.x". List all six apps.
+  - `navigation_demo/tests.py`, the jsdom export test (`test_export_script_consumes_real_page_and_empty_data_with_text_content`): skip with a clear reason when `jsdom` can't be resolved. Mention `npm ci` in CONTRIBUTING or EXAMPLE-MANAGEMENT-COMMANDS.
+  - **Note:** 06.59 already touched `noxfile.py` (`CORE_TEST_EXTRAS`) and `.github/workflows/demo.yml`. Build on those versions.
+- **Success criteria:**
+  1. CI runs the core and example suites on Django 6.1 for Python 3.12–3.15, and they pass. A fresh `uv pip install .` resolves to 6.1.x, which is now in the matrix.
+  2. A scratch-copy dry run of `bump-my-version` produces `1.0.0rc1` in `pyproject.toml`, `__init__.py`, `docs/index.md` and `README.md`.
+  3. The example suite passes, or skips with a clear reason, without `node_modules`.
+  4. `scripts/check_dist.py` still passes.
+- **Effort:** S.
+
+### Phase 06.64: Fix the README quick start and make every reference page reachable
+
+- **Goal:** A visitor's first snippet passes `manage.py check`, and the sidebar shows every reference page.
+- **Findings:** B7, B8, the reference-page part of B9, F9.
+- **Scope:**
+  - **README quick start:**
+    - Add `cv_property_display` so the snippet passes `check` (`viewset.E240`).
+    - State the base template, `CRUD_VIEWS_EXTENDS` and the crispy settings it relies on.
+    - Complete the extras list (`[workflow]`, `[polymorphic]`).
+    - Add a short "six apps / INSTALLED_APPS" table and a Python/Django support matrix, which uses D1.
+    - Make the doc links absolute so they work on PyPI.
+    - Keep the README-examples CI job green.
+  - **Sidebar:** add `navbar.md`, `bulk_actions.md`, `manage.md`, `buttons.md` and `action_menus.md` to `docs/reference/.pages`. Link `action_menus.md` from `reference/index.md`. Add a test that every `docs/**/*.md` page is listed in some `.pages` file, or is explicitly excluded, so this cannot silently regress.
+  - **Jargon in reference pages:** remove the process wording from `delete_view.md:422` ("Phase 7 stability reference"), `guardian.md:223,336,587`, `navbar.md:135` (D-55), `context_buttons.md:253-306` and `nested.md:598,614` ("stage 3a/3b/4"). Move measurement records and acceptance commands (`navbar.md:337`, `javascript.md:501`) to `docs/development/`.
+- **Success criteria:**
+  1. A test extracts the README snippet into a throwaway project, and `manage.py check` passes there.
+  2. The nav-coverage test passes, and `mkdocs build --strict` passes.
+  3. `grep -rnE "Phase [0-9]|stage [0-9][a-c]?|D-[0-9]{2}|Roastery" docs/reference` returns nothing.
+- **Effort:** S–M.
+
+---
+
+## Wave 2: contract work that builds on Wave 1
+
+### Phase 06.65: Classify the documented non-theme API and guard it in both directions (#89)
+
+- **Goal:** Every name the reference docs tell users to import is explicitly stable, provisional or internal, and a test keeps stability.md and the code in sync.
+- **Findings:** B3, F1, F11.
+- **Scope:**
+  - Add tiered entries to stability.md for:
+    - tables (`Table`, `Link*Column`, `columns.*`)
+    - the object_detail surface (config classes, `CrudViewsObjectDetailSettings`, the `CRUD_VIEWS_OBJECT_DETAIL_*` settings, the tag library, `cv_property_display` / `cv_object_detail_*`)
+    - conditional groups
+    - context buttons, `CardAction` and `ViewContext`
+    - `AncestorPolicy` / `AncestorPermissions` / `context_buttons_default`
+    - breadcrumb
+    - deletion inspection
+    - `Compact*` formsets, which fixes the "exactly the names exported" contradiction
+    - `run_transition`
+    - `RedirectChildView` and `ListViewFilterFormHelper`
+    - the 14 template tags not covered by the reference. Four of them are used by the published themes (`cv_pagination`, `cv_language_selector`, `cv_render_list_action_form`, `cv_filter_header`), so they must be documented and tiered, not declared internal.
+    - `ViewSetKeyFoundError` / `ViewSetNotFoundError` (`crud_views.lib.exceptions`, imported by the AdminLTE theme)
+    - the vendoring API `crud_views.lib.vendor.vendor` / `VendorSpec` / `check_vendored` (used by django-crud-views-extensions)
+    - a sentence on whether third-party apps may use `data-cv-*` attribute names (Extensions uses `data-cv-typeahead-*`): either reserve the prefix for core or allow namespaced sub-prefixes.
+  - Default tiers under D3: **stable** for what the README, the tutorials and the published themes use; **provisional** for the rest.
+  - Icons, assets and theme registration stay with Phase 7.
+  - Add `CRUD_VIEWS_CONTEXT_BUTTON_TEMPLATE` to `settings.md`, and fix the stale "cached_property" text (`settings.md:473-478`).
+  - Extend 06.62's import test into a two-way guard for core, guardian and object_detail:
+    - Every listed name exists.
+    - Every name in a public `__all__`, and every import in `docs/reference` code blocks, is either listed or explicitly marked internal.
+- **Success criteria:**
+  1. The guard test fails on a fabricated unlisted import, and on a listed name that doesn't exist.
+  2. Phase 7 has only theme-surface items left in #89, and the non-theme part of #89 can be closed.
+  3. `mkdocs build --strict` passes.
+- **Effort:** M.
+
+### Phase 06.66: Restructure the 1.0 migration guide for upgraders
+
+- **Goal:** A 0.29.x user starts at "who this is for → run the checks → checklist" and reaches every change from a TOC.
+- **Findings:** B10, the guide part of B9.
+- **Scope:**
+  - Move "Who this is for" and "Step zero: run the checks" to the top and add a TOC.
+  - Group the issue-specific sections by area (views and Python, settings, templates/markup, JavaScript, extensions, experimental), and move the experimental material to the end.
+  - Remove "Phase 06.x", "Roastery finding", "D-55", "stage 3a/4" and "repair handoff" wording (`migrating-1.0.md:108-131,175,342,536,1516,1578,1700,2219,2236`). Keep issue numbers as links, not bare `#nnn`.
+  - Name `cv_label_visible` → `cv_label_mode` explicitly.
+  - Update the CHANGELOG anchors that point into the guide.
+  - Also remove the "Roastery finding 25, Phase 06.31" wording from the CHANGELOG (`CHANGELOG.md:107` on `c21e54c`).
+- **Why Wave 2:** the content is final once Wave 1's changelog entries have landed, and no other phase in this wave edits the guide.
+- **Success criteria:**
+  1. Every `### Breaking` entry still maps to a guide section; the anchor cross-check from the review is turned into a test.
+  2. No internal jargon matches the grep pattern from 06.64.
+  3. `mkdocs build --strict` passes.
+- **Effort:** M.
+
+---
+
+## Wave 3
+
+### Phase 07: Theme-surface stability policy (existing, scope per D3)
+
+- **Goal:** unchanged. Theme authors can see exactly what they may rely on at 1.0.0, and a test stops drift.
+- **Entry prerequisite:** #426 is met by 06.59.
+- **Evidence for D3.** On 2026-12-03 I scanned the published themes read-only: `django-crud-views-tabler@1adca30`, `-coreui@8179260`, `-adminlte@7b7f384`, plus `-extensions@fd06c91`. They use:
+  - **Python:** about 16 names, all registration and lookup functions: `register_button_classes`, `register_icons`, `register_icon_library`, `get_icons`, `get_libraries`, `resolve_icon`, `register_assets`, `register_js_namespace`, `register_tooltip_placements`, `register_data_prefix` and `register_label_mode_defaults`. Extensions also uses the vendor API; AdminLTE also uses two exception classes.
+  - **Private imports in shipped code:** `_get_renderers` and `_icon_str`, in the Tabler and CoreUI `checks.py`.
+  - **Class keys:** all 142 core keys and all 18 `workflow:*` keys are set by at least one theme, and no theme sets a key that core doesn't have.
+  - **Icon keys:** every theme remaps all icon keys through its own icon library.
+  - **Templates:** 9 of the ~129 are overridden: `modal/shell.html`, `snippets/form_frame.html`, `table/bootstrap5.html`, `tags/alert.html`, `tags/card.html`, `tags/list_filter.html`, `tags/list_filter.inner.html`, `view_card.content.html` and `tags/breadcrumb.html`.
+  - **Template tags:** about 20 core tags.
+  - **JavaScript:** no theme calls `cv.adapters` directly; Tabler's modal depends on the three modal element ids.
+- **Tiers (D3):**
+  - **Stable:**
+    - the registration and lookup functions above
+    - the new public icon helper (STAB-04)
+    - all class key **names** (core and `workflow:*`) and all icon key **names**. A minor release may add keys, but not rename or remove them.
+    - the 9 theme-overridden templates, by file name and documented context
+    - the template tags the themes use
+    - the modal element ids
+    - `cv.adapters`, the JS namespace, the data-prefix registry and the class registry (already promised in stability.md)
+  - **Presentation:** default class values and default icon glyphs may change in a minor release, with a changelog note.
+  - **Provisional:** the context of all other leaf templates.
+  - **Internal:** `_REGISTRY` and `_get_default_button_classes`. Theme tests should use the public `get_button_classes`.
+- **Requirement changes to carry into REQUIREMENTS.md:**
+  - **STAB-01:** "`stability.md` tiers the theme surface by category; the names are listed once, in the reference pages (icons, button classes, templates, JavaScript), with no wildcards." This replaces "explicit names in `stability.md`".
+  - **STAB-02:** the tiers are stable, presentation, provisional and internal. "Provisional" reuses the experimental rule: a minor release may change it, with changelog and migration notes, and patch releases stay compatible.
+  - **STAB-03:** the guard test compares each reference table with its code registry in both directions (`DEFAULT_ICONS`, `DEFAULT_BUTTON_CLASSES` plus the workflow keys, `LEAF_KEYS`/`LOCATIONS`, the stable template files, the tag library). It builds on the 06.65 guard instead of creating a separate `test_stability_doc.py`.
+  - **STAB-04:** a public helper designed for the themes' use case, which both checks reduce to: e.g. `icons_for_library(prefix) -> list[tuple[key, name]]`, with or without an `is_library_renderer(prefix, renderer)` primitive. Both themes' `checks.py` stop importing `_get_renderers`/`_icon_str` (follow-up PRs in the theme repos).
+  - **STAB-05:** also decides whether `crispy_floor` / `manage_report_floor` run in CI, or whether the floors are documented as best effort. 06.59 verified crispy and Pydantic floor parity (`7e3d964`), which is useful evidence for that decision.
+  - **STAB-06:** unchanged.
+- **Out of scope:** a CI canary that runs the published themes' test suites against core is tracked in [#434](https://github.com/jacob-consulting/django-crud-views/issues/434) (milestone 1.1.0).
+- **Effort:** M.
+
+## Wave 4
+
+### Phase 08: Cut 1.0.0rc1
+
+- **Goal:** `1.0.0rc1` is tagged from a branch on which this review's rc1 checklist is green.
+- **Findings:** B6 (cut).
+- **Scope:**
+  - Rename "Unreleased" to `1.0.0rc1` with its date; this includes 06.59's `### Maintenance` entry.
+  - Run `bump-my-version bump --new-version 1.0.0rc1` using the 06.63 configuration.
+  - Leave the classifier at Beta; switching to Production/Stable happens at final.
+  - Build, run `scripts/check_dist.py` and upload to TestPyPI.
+  - Install from TestPyPI into a fresh project and run the README quick start.
+  - Re-run the readiness gates and record the results: full suite, example suite, ruff, `mkdocs build --strict`, the Playwright crawl, and the import and guard scripts.
+- **Success criteria:**
+  1. The tag `v1.0.0rc1` exists and the publish workflow passes.
+  2. A TestPyPI install runs the README snippet.
+  3. Every B1–B12 item in RELEASE-READINESS.md is ticked or explicitly waived.
+- **Effort:** S.
+
+---
+
+## Process notes
+
+- **Inserting phases:** use the usual GSD insert flow for 06.60–06.66 and 08. Use `$gsd-workspace --new` per phase, following the CLAUDE.md worktree convention (e.g. `cv-phase-06-60`, branch `gsd/phase-06.60`).
+- **Codebase maps:** after each `$gsd-ship`, run `$gsd-map-codebase`. That is due now for 06.59. In a parallel wave, run it once after the last phase of the wave merges, not after each one.
+- **Merge order within a wave:** any order. Rebase the remaining branches on `CHANGELOG.md` only.
+- **ROADMAP and STATE bookkeeping on `main`:**
+  - The 06.59 entry is still unticked (`- [ ] **Phase 06.59 …`), and STATE.md says "executing / Next: $gsd-execute-phase 06.59" although #433 is merged. Close these out before inserting the new phases.
+  - Then update Phase 07's "Additional ordering" list to name 06.60–06.66 as "must settle before this freeze".
+  - Fix the older 06.33/06.55 progress-row drift at the same time (F13).
+
+## Out of scope for rc1 (1.0-final backlog, from RELEASE-READINESS.md)
+
+Suggested grouping for a later wave, so these don't need re-planning:
+
+| Candidate phase | Findings | Effort |
+|-----------------|----------|--------|
+| Make the tutorial runnable part by part and document the base-template contract | F2, F3, F10 | M–L |
+| Settle the system-check contract: settings type errors as messages, decide whether IDs are public and remove duplicates, add a check-ID reference page | F6 (K2, K4) | M |
+| Final release hygiene: classifier, SECURITY.md 1.0.x, WR-01..03 triage, #432 doc fix, Dependabot PRs | F8 (rest), F13, F14 | S |
+| Narrow the broad `except Exception` sites that 06.59 kept (`templatetags/crud_views.py:382,653`, `icons.py:172`, `button_classes.py:288`) | M7 residual | S (post-1.0) |

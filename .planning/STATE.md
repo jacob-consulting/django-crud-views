@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.59"
 current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 31
+current_plan: 32
 status: executing
-stopped_at: Completed 06.59-30-PLAN.md
-last_updated: "2026-12-03T00:00:35.779Z"
+stopped_at: Completed 06.59-31-PLAN.md
+last_updated: "2026-12-03T00:08:38.995Z"
 last_activity: 2026-12-02
 last_activity_desc: Phase 06.59 execution started
-state_head: 915597fc522a7e7bb814dbd1665dfa4451198cb8
+state_head: c3860d44928b1987b6525c4381d1e5bd19e9994b
 progress:
   total_phases: 66
   completed_phases: 64
   total_plans: 388
-  completed_plans: 382
+  completed_plans: 383
 milestone_name: milestone
 ---
 
@@ -33,14 +33,20 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 31
+Current Plan: 32
 Total Plans in Phase: 36
 Status: Ready to execute
 Last activity: 2026-12-02 — Phase 06.59 execution started
 
 Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 97% of phases complete (64/66); 382/388 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 383/388 plans executed
+
+### Phase 06.59 plan 31 — 2026-12-03
+
+- All 17 assigned regression keys have current individual fixed-local evidence: fourteen ordered conjunction splits and three exception-context cleanups. Every operand/message/scenario, lazy fixture, CardAction input branch, nested parent-state object, filter identity/label mode, form attribute, catalogue occurrence, translated legend and modal diagnostic remains preserved; remote treatment is pending.
+- Exact focused selections pass 199, 104 and 157 tests (460 total, no skips). All three validators pass 4/7/6 keys, twelve complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed; wave-2 catalogue repair remains intact.
+- Task commits e090bfbc, 3e26e7ee and c56525ad; immediate SUMMARY c3860d44 precedes tracking. ROADMAP accepted 31/36; STATE advanced once to plan32 and383/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase7 work occurred.
 
 ### Phase 06.59 plan 30 — 2026-12-02
 
@@ -2761,6 +2767,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P28 | 3min | 2 tasks | 9 files |
 | Phase 06.59 P29 | 6min | 3 tasks | 12 files |
 | Phase 06.59 P30 | 5min | 3 tasks | 15 files |
+| Phase 06.59 P31 | 4min | 3 tasks | 15 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3310,6 +3317,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Preserve Client construction before URL setup and Template construction before Context creation; keep the exact request/render operation inside its original exception boundary.
 - [Phase 06.59]: Preserve six conditional fixture lookups and the already actual-first identity-list assertion; retain Client construction and login inside the selected database route before the request exception context.
 - [Phase 06.59]: Preserve template construction and context setup inside the original settings boundary, protecting only rendering with pytest.raises; preserve shared conftest and audit the directory-collected module selection.
+- [Phase 06.59]: Preserve CardAction constructor/mapping/JSON branch selection; evaluate mapping/serialization setup only in the selected branch before its validation exception context.
 
 ### Pending Todos
 
@@ -3427,6 +3435,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-03T00:00:10.211Z
-Stopped at: Completed 06.59-30-PLAN.md
+Last session: 2026-12-03T00:08:12.961Z
+Stopped at: Completed 06.59-31-PLAN.md
 Resume file: None

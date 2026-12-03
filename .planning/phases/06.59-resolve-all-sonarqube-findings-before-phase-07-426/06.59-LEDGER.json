@@ -411,6 +411,26 @@
       "scope": "pr:429"
     }
   ],
+  "analysis": {
+    "date": "2026-12-03T18:05:24+0000",
+    "events": [
+      {
+        "category": "VERSION",
+        "key": "AaI9GFxfnMH6OxUNPE5R",
+        "name": "not provided"
+      },
+      {
+        "category": "QUALITY_GATE",
+        "description": "",
+        "key": "AaI9GFxcnMH6OxUNPE5Q",
+        "name": "Green (was Red)"
+      }
+    ],
+    "key": "7dc59d45-7325-4d84-9b7d-1881baf8906f",
+    "manualNewCodePeriodBaseline": false,
+    "projectVersion": "not provided",
+    "revision": "c0d54fa9f0cc641f9d7b399fe2e6b1c90cf75599"
+  },
   "final_receipts": [
     {
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/core-matrix.json",
@@ -52104,5 +52124,6 @@
     }
   ],
   "project": "jacob-consulting_django-crud-views",
-  "stage": "local"
+  "stage": "remote",
+  "terminal": true
 }

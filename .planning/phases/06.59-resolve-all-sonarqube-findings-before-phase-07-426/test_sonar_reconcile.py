@@ -33,10 +33,10 @@ def evidence(tmp_path):
     subprocess.run(["git", "init", "-q", "-b", "agent-evidence-test", str(tmp_path)], check=True)
     for path in ("source.py", "test_source.py", "run.log"):
         (tmp_path / path).write_text("verified content\n")
-    (tmp_path / "noxfile.py").write_text((sonar.ROOT / "noxfile.py").read_text())
-    subprocess.run(
-        ["git", "-C", str(tmp_path), "add", "source.py", "test_source.py", "run.log", "noxfile.py"], check=True
-    )
+    config = ["noxfile.py", "package.json", "vitest.config.js", "vitest.integration.config.js"]
+    for path in config:
+        (tmp_path / path).write_text((sonar.ROOT / path).read_text())
+    subprocess.run(["git", "-C", str(tmp_path), "add", "source.py", "test_source.py", "run.log", *config], check=True)
     subprocess.run(
         [
             "git",
@@ -55,6 +55,8 @@ def evidence(tmp_path):
         check=True,
     )
     sha = sonar.git("rev-parse", "HEAD", root=tmp_path)
+    for path in ("source.py", "test_source.py"):
+        (tmp_path / path).write_text("value = 1\n")
     issue = {
         "key": "main-one",
         "project": sonar.PROJECT,
@@ -76,7 +78,19 @@ def evidence(tmp_path):
         }
     }
     index = {
-        "plans": [{"id": "01", "tasks": [{"id": "task-one", "finding_files": ["source.py"], "record": "record.json"}]}]
+        "plans": [
+            {
+                "id": "01",
+                "tasks": [
+                    {
+                        "id": "task-one",
+                        "finding_files": ["source.py"],
+                        "files_modified": ["source.py", "test_source.py"],
+                        "record": "record.json",
+                    }
+                ],
+            }
+        ]
     }
     meta = {"main": analysis, "pull_requests": {}, "raw": []}
     capture = {
@@ -673,7 +687,18 @@ def final_receipts(root, verification):
     for name, ids in cases.items():
         entries = []
         for id_ in ids:
-            item = {**copy.deepcopy(verification), "id": id_, "env": {}, "versions": {"python": "3.12.1"}}
+            item = {
+                **copy.deepcopy(verification),
+                "id": id_,
+                "env": {
+                    "PYTHONPATH": "",
+                    "PYTEST_ADDOPTS": None,
+                    "PYTEST_PLUGINS": None,
+                    "NODE_OPTIONS": None,
+                    "npm_config_script_shell": None,
+                },
+                "versions": {"python": "3.12.1"},
+            }
             if name in {"core-matrix.json", "examples-matrix.json"}:
                 parts = id_.split("/")
                 item["versions"] = {"python": parts[0][7:] + ".1", "django": parts[1][7:] + ".1"}
@@ -683,10 +708,11 @@ def final_receipts(root, verification):
                         reinstalled=True,
                         import_origin="/environment/lib/site-packages/crud_views/__init__.py",
                         install_paths={"purelib": "/environment/lib/site-packages"},
-                        env={"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": parts[2][-1]},
                     )
+                    item["env"]["CV_ACCESS_RECORD_REQUESTS"] = parts[2][-1]
                 else:
                     item["cwd"] = "examples/bootstrap5"
+                    item["argv"] = ["pytest", "-n", "4"]
             elif id_.startswith("crispy-"):
                 item["versions"].update(
                     {
@@ -721,14 +747,27 @@ def final_receipts(root, verification):
                     "javascript": ["npm", "test"],
                     "fragments": ["npm", "run", "test:integration"],
                     "browser-validator": ["node", "--test", "tests/browser/experimental-navigation.test.cjs"],
-                    "browser-all": ["node", "tests/browser/experimental-navigation.cjs", "--case", "all"],
+                    "browser-all": [
+                        "node",
+                        "tests/browser/experimental-navigation.cjs",
+                        "--case",
+                        "all",
+                        "--output",
+                        "/tmp/cv-navigation-0659/report.json",
+                    ],
                     "wheel": [".venv/bin/nox", "-s", "package"],
                     "sdist": [".venv/bin/nox", "-s", "package"],
                     "lint": [".venv/bin/ruff", "check", "source.py"],
                     "format": [".venv/bin/ruff", "format", "--check", "source.py"],
-                    "whitespace": ["git", "diff", "--check"],
+                    "whitespace": plan34_command("whitespace", root),
                     "review": ["local-review"],
                 }[id_]
+            if id_ in {"lint", "format", "whitespace"}:
+                item["final_diff"] = sonar.final_diff_scope(item, root, root)
+                if id_ == "lint":
+                    item["argv"] = [".venv/bin/ruff", "check", "--", *item["final_diff"]["python_paths"]]
+                elif id_ == "format":
+                    item["argv"] = [".venv/bin/ruff", "format", "--check", "--", *item["final_diff"]["python_paths"]]
             if id_ == "review":
                 item["acceptance"] = accepted_review(root, verification["implementation_revision"])
             if id_ in {"wheel", "sdist"}:
@@ -749,8 +788,225 @@ def bind_observation(item):
         key: item.get(key)
         for key in ("argv", "cwd", "versions", "env", "reinstalled", "import_origin", "install_paths", "count")
     }
-    output = "actual run output\n" + json.dumps({"observation": observed}, sort_keys=True) + "\n"
+    output = item.pop("_run_output", "actual run output\n")
+    if "final_diff" in item and "implementation_baseline=" not in output:
+        scope = item["final_diff"]
+        output += (
+            f"implementation_baseline={scope['baseline_revision']} reviewed_revision={scope['reviewed_revision']}\n"
+        )
+        output += "".join(f"python_path={path}\n" for path in scope["python_paths"])
+    output += json.dumps({"observation": observed}, sort_keys=True) + "\n"
     item["log"] = {"output": output, "sha256": sonar.hashlib.sha256(output.encode()).hexdigest()}
+
+
+def plan34_command(kind, root):
+    plan = (sonar.PHASE / "06.59-34-PLAN.md").read_text()
+    commands = [
+        sonar.shlex.split(text)
+        for text in sonar.re.findall(r"<automated>(.*?)</automated>", plan, sonar.re.S)
+        if text.startswith("bash -c")
+    ]
+    command = commands[kind == "whitespace"]
+    return [*command[:4], str(root / "evidence/implementation-baseline.json"), str(root / "06.59-PLAN-INDEX.json")]
+
+
+INVALID_OPERATIONS = [
+    ("core-keyword", "core-matrix.json", 0, ["pytest", "tests", "-k", "test_one_case"]),
+    ("core-marker", "core-matrix.json", 0, ["pytest", "tests", "-m", "one_marker"]),
+    ("core-deselect", "core-matrix.json", 0, ["pytest", "tests", "--deselect", "tests/test1/test_delete.py"]),
+    ("core-ignore", "core-matrix.json", 0, ["pytest", "tests", "--ignore", "tests/test1/test_delete.py"]),
+    ("core-collect", "core-matrix.json", 0, ["pytest", "tests", "--collect-only"]),
+    ("core-addopts", "core-matrix.json", 0, None),
+    ("core-cwd", "core-matrix.json", 0, None),
+    ("examples-target", "examples-matrix.json", 0, ["pytest", "test_unrelated.py"]),
+    ("crispy-marker", "dependency-floors.json", 0, ["-m", "one_marker"]),
+    ("pydantic-collect", "dependency-floors.json", 2, ["--collect-only"]),
+    ("javascript-echo", "browser-package.json", 0, ["echo", "npm", "test"]),
+    ("fragments-filter", "browser-package.json", 1, ["npm", "run", "test:integration", "--", "-t", "only-one"]),
+    (
+        "validator-filter",
+        "browser-package.json",
+        2,
+        ["node", "--test", "--test-name-pattern=only-one", "tests/browser/experimental-navigation.test.cjs"],
+    ),
+    (
+        "browser-override",
+        "browser-package.json",
+        3,
+        ["node", "tests/browser/experimental-navigation.cjs", "--case", "all", "--case", "smoke"],
+    ),
+    ("schema-echo", "dependency-floors.json", 3, ["echo", "tests/check_manage_schema.py"]),
+    ("package-echo", "browser-package.json", 4, ["echo", "-s", "package"]),
+    ("lint-unrelated", "local-checks.json", 0, ["ruff", "check", "unrelated.py"]),
+    ("format-unrelated", "local-checks.json", 1, ["ruff", "format", "--check", "unrelated.py"]),
+    ("whitespace-no-range", "local-checks.json", 2, ["git", "diff", "--check"]),
+]
+
+
+@pytest.mark.parametrize("case,role,offset,argv", INVALID_OPERATIONS, ids=[row[0] for row in INVALID_OPERATIONS])
+def test_operation_followup_rejects_all_review_probes(evidence, case, role, offset, argv):
+    root, _, _, _, _, record = evidence
+    final_receipts(root, record["verification"][0])
+    item = sonar.read(root / "evidence" / role)["verification"][offset]
+    if case == "core-addopts":
+        item["env"]["PYTEST_ADDOPTS"] = "--collect-only"
+    elif case == "core-cwd":
+        item["cwd"] = "examples/bootstrap5"
+    elif case.startswith(("crispy-", "pydantic-")):
+        item["argv"].extend(argv)
+    else:
+        item["argv"] = argv
+    bind_observation(item)
+    with pytest.raises(ValueError):
+        sonar.check_observation(item["id"], item, role, root, root)
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        ["-konly_one"],
+        ["-monly_one"],
+        ["--deselect=tests/test1/test_delete.py"],
+        ["--ignore=tests/test1/test_delete.py"],
+        ["--co"],
+        ["--collectonly"],
+        ["--lf"],
+        ["-c", "other.ini"],
+        ["-p", "other_plugin"],
+        ["-o", "addopts=-kone"],
+        ["--override-ini=addopts=--collect-only"],
+        ["--rootdir=/other"],
+        ["--pyargs"],
+    ],
+)
+def test_operation_followup_rejects_equivalent_pytest_narrowing(evidence, extra):
+    root, _, _, _, _, record = evidence
+    final_receipts(root, record["verification"][0])
+    item = sonar.read(root / "evidence/core-matrix.json")["verification"][0]
+    item["argv"].extend(extra)
+    bind_observation(item)
+    with pytest.raises(ValueError):
+        sonar.check_observation(item["id"], item, "core-matrix.json", root, root)
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "missing-addopts",
+        "plugin-env",
+        "missing-node-env",
+        "npm-script",
+        "vitest-config",
+        "browser-output",
+        "bash-script",
+        "bash-args",
+        "diff-scope",
+        "diff-range",
+    ],
+)
+def test_operation_followup_rejects_environment_and_scope_overrides(evidence, case):
+    root, _, _, _, _, record = evidence
+    final_receipts(root, record["verification"][0])
+    role, offset = ("core-matrix.json", 0) if case in {"missing-addopts", "plugin-env"} else ("browser-package.json", 0)
+    if case == "browser-output":
+        offset = 3
+    elif case.startswith(("bash-", "diff-")):
+        role, offset = "local-checks.json", 2
+    item = sonar.read(root / "evidence" / role)["verification"][offset]
+    if case == "missing-addopts":
+        item["env"].pop("PYTEST_ADDOPTS")
+    elif case == "plugin-env":
+        item["env"]["PYTEST_PLUGINS"] = "other_plugin"
+    elif case == "missing-node-env":
+        item["env"].pop("NODE_OPTIONS")
+    elif case == "npm-script":
+        package = sonar.read(root / "package.json")
+        package["scripts"]["test"] = "echo vitest run"
+        write(root / "package.json", package)
+    elif case == "vitest-config":
+        (root / "vitest.config.js").write_text("export default {test:{include:['one.test.js']}}")
+    elif case == "browser-output":
+        item["argv"] = item["argv"][:-2]
+    elif case == "bash-script":
+        item["argv"][2] += "\ntrue"
+    elif case == "bash-args":
+        item["argv"][5] = "other-index.json"
+    elif case == "diff-scope":
+        item["final_diff"]["owned_paths"] = []
+    else:
+        item["final_diff"]["baseline_revision"] = "f" * 40
+    bind_observation(item)
+    with pytest.raises(ValueError):
+        sonar.check_observation(item["id"], item, role, root, root)
+
+
+@pytest.mark.parametrize(
+    "case,role,offset",
+    [
+        ("core-coverage", "core-matrix.json", 0),
+        ("core-module", "core-matrix.json", 1),
+        ("examples", "examples-matrix.json", 0),
+        ("crispy", "dependency-floors.json", 0),
+        ("pydantic", "dependency-floors.json", 2),
+        ("schema", "dependency-floors.json", 3),
+        ("npm", "browser-package.json", 0),
+        ("node", "browser-package.json", 2),
+        ("browser-output-order", "browser-package.json", 3),
+        ("package-module", "browser-package.json", 4),
+        ("ruff-module", "local-checks.json", 0),
+    ],
+)
+def test_operation_followup_accepts_actual_command_families(evidence, case, role, offset):
+    root, _, _, _, _, record = evidence
+    final_receipts(root, record["verification"][0])
+    item = sonar.read(root / "evidence" / role)["verification"][offset]
+    if case == "core-coverage":
+        item["argv"] = [
+            "/environment/bin/pytest",
+            "tests",
+            "-n",
+            "auto",
+            "--cov",
+            "--cov-report=term-missing",
+            "--cov-report=xml:coverage-py3.12-dj4.2.xml",
+            "-n",
+            "4",
+        ]
+    elif case == "core-module":
+        item["argv"] = ["/environment/bin/python3.12", "-m", "pytest", "tests", "-n", "auto", "--no-cov", "-n4"]
+        item["env"]["PYTEST_ADDOPTS"] = "--strict-markers -ra"
+    elif case in {"examples", "crispy", "pydantic"}:
+        item["argv"][0] = "/environment/bin/pytest"
+        item["argv"].extend(["-n", "auto", "-n", "4", "-q"])
+    elif case == "schema":
+        item["argv"][0] = "/usr/bin/python3.12"
+    elif case in {"npm", "node"}:
+        item["argv"][0] = "/usr/bin/" + case
+    elif case == "browser-output-order":
+        item["argv"][2:] = ["--output", "/tmp/browser.json", "--case", "all"]
+    elif case == "package-module":
+        item["argv"] = ["/environment/bin/python3.13", "-m", "nox", "-s", "package"]
+    else:
+        item["argv"] = ["/environment/bin/python3", "-m", "ruff", *item["argv"][1:]]
+    bind_observation(item)
+    sonar.check_observation(item["id"], item, role, root, root)
+
+
+def test_operation_followup_runs_exact_required_plan34_scripts(evidence):
+    root, _, _, _, _, record = evidence
+    final_receipts(root, record["verification"][0])
+    binary = root / ".venv/bin/ruff"
+    binary.parent.mkdir(parents=True)
+    binary.symlink_to(sonar.ROOT / ".venv/bin/ruff")
+    entries = sonar.read(root / "evidence/local-checks.json")["verification"]
+    for kind, offsets in (("lint", [0, 1]), ("whitespace", [2])):
+        argv = plan34_command(kind, root)
+        result = subprocess.run(argv, cwd=root, text=True, capture_output=True, check=True)
+        for offset in offsets:
+            item = entries[offset]
+            item.update(argv=argv, _run_output=result.stdout + result.stderr)
+            bind_observation(item)
+            sonar.check_observation(item["id"], item, "local-checks.json", root, root)
 
 
 def accepted_review(root, sha):

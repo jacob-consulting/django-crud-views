@@ -18,6 +18,7 @@ import copy
 import hashlib
 import json
 import re
+import shlex
 import subprocess
 import sys
 from datetime import UTC, datetime
@@ -747,6 +748,175 @@ def final_checks(phase, root=ROOT):
     return references
 
 
+def runner_args(argv, name):
+    """Only direct executables or Python's explicit module form, never shell wrappers."""
+    require(isinstance(argv, list) and argv and all(isinstance(arg, str) and arg for arg in argv), "invalid command")
+    executable = Path(argv[0]).name
+    python = re.fullmatch(r"python(?:3(?:\.\d+)?)?", executable) is not None
+    if name == "python":
+        require(python, "wrong Python executable")
+        return argv[1:]
+    if python:
+        require(name in {"pytest", "nox", "ruff"} and argv[1:3] == ["-m", name], "wrong Python module operation")
+        return argv[3:]
+    require(executable == name, f"wrong {name} executable")
+    return argv[1:]
+
+
+def pytest_selection(args):
+    """The nox command grammar: targets, harmless reporting/workers/coverage, deselection."""
+    targets, deselected = [], []
+    flags = {
+        "-q",
+        "-qq",
+        "-v",
+        "-vv",
+        "-s",
+        "--strict-markers",
+        "--strict-config",
+        "--no-cov",
+        "--cov-append",
+        "--cov-branch",
+        "--disable-warnings",
+        "--no-header",
+        "--no-summary",
+        "--reuse-db",
+        "--create-db",
+    }
+    values = {
+        "-n",
+        "--numprocesses",
+        "--dist",
+        "--cov-report",
+        "--junitxml",
+        "--junit-xml",
+        "--tb",
+        "--color",
+        "--capture",
+        "--durations",
+        "-r",
+        "--deselect",
+    }
+    i = 0
+    while i < len(args):
+        arg = args[i]
+        if arg == "--":
+            require(all(not value.startswith("-") for value in args[i + 1 :]), "invalid pytest targets")
+            targets.extend(args[i + 1 :])
+            break
+        option, equals, value = arg.partition("=")
+        if arg in flags:
+            i += 1
+            continue
+        if arg == "--cov":
+            if i + 1 < len(args) and not args[i + 1].startswith("-"):
+                i += 1
+        elif arg.startswith("--cov="):
+            require(value and not value.startswith("-"), "invalid coverage source")
+        elif option in values or (arg.startswith(("-n", "-r")) and len(arg) > 2 and not arg.startswith("--")):
+            if arg.startswith(("-n", "-r")) and len(arg) > 2 and not arg.startswith("--"):
+                option, value = arg[:2], arg[2:]
+            elif not equals:
+                i += 1
+                require(i < len(args), "missing pytest option value")
+                value = args[i]
+            require(value and not value.startswith("-"), "invalid pytest option value")
+            if option in {"-n", "--numprocesses"}:
+                require(value in {"auto", "logical"} or bool(re.fullmatch(r"[1-9]\d*", value)), "invalid workers")
+            elif option == "--dist":
+                require(value in {"load", "loadscope", "loadfile", "worksteal"}, "unsupported distribution mode")
+            elif option == "--tb":
+                require(value in {"auto", "long", "short", "line", "native", "no"}, "invalid traceback mode")
+            elif option == "--color":
+                require(value in {"yes", "no", "auto"}, "invalid color mode")
+            elif option == "--capture":
+                require(value in {"fd", "sys", "no", "tee-sys"}, "invalid capture mode")
+            elif option == "--durations":
+                require(value.isdigit(), "invalid duration count")
+            elif option == "--deselect":
+                deselected.append(value)
+        else:
+            require(not arg.startswith("-"), f"unsupported/narrowing pytest option: {arg}")
+            targets.append(arg)
+        i += 1
+    return targets, deselected
+
+
+def check_pytest(entry, targets, deselected=()):
+    env = entry.get("env", {})
+    require({"PYTEST_ADDOPTS", "PYTEST_PLUGINS", "PYTHONPATH"} <= env.keys(), "missing effective pytest environment")
+    require(env["PYTEST_PLUGINS"] in (None, ""), "inherited pytest plugins")
+    inherited = env["PYTEST_ADDOPTS"]
+    require(inherited is None or isinstance(inherited, str), "invalid inherited pytest options")
+    require(pytest_selection(shlex.split(inherited or "")) == ([], []), "inherited pytest selection")
+    selected, skipped = pytest_selection(runner_args(entry["argv"], "pytest"))
+    require(selected == list(targets) and skipped == list(deselected), "wrong/narrowed pytest suite selection")
+
+
+def final_diff_scope(entry, root, phase):
+    """Recompute the exact selections made by Plan34's two immutable bash scripts."""
+    baseline = read(phase / "evidence/implementation-baseline.json")["local_head"]
+    reviewed = entry["implementation_revision"]
+    revision(baseline, root)
+    revision(reviewed, root)
+    subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", baseline, reviewed], check=True)
+    index = read(phase / "06.59-PLAN-INDEX.json")
+    owned = sorted({path for plan in index["plans"] for task in plan["tasks"] for path in task["files_modified"]})
+    require(owned, "empty owned final scope")
+
+    def paths(*args):
+        raw = subprocess.check_output(["git", "-C", str(root), *args])
+        return set(filter(None, raw.decode().split("\0")))
+
+    untracked = paths("ls-files", "--others", "-z", "--", *owned)
+    selected = paths("diff", "--name-only", "-z", "--diff-filter=ACMR", baseline, reviewed, "--", "*.py")
+    selected |= paths("diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR", reviewed, "--", *owned)
+    selected |= paths("diff", "--name-only", "-z", "--diff-filter=ACMR", reviewed, "--", *owned)
+    selected |= untracked
+    python_paths = sorted(path for path in selected if path.endswith(".py") and (root / path).is_file())
+    require(python_paths, "empty final Python selection")
+    return {
+        "baseline_revision": baseline,
+        "reviewed_revision": reviewed,
+        "owned_paths": owned,
+        "python_paths": python_paths,
+        "untracked_paths": sorted(untracked),
+    }
+
+
+def check_final_diff(id_, entry, output, root, phase):
+    scope = final_diff_scope(entry, root, phase)
+    require(entry.get("final_diff") == scope, "wrong final diff scope")
+    argv = entry["argv"]
+    if Path(argv[0]).name == "bash":
+        require(len(argv) == 6 and argv[1] == "-c" and argv[3] == "--", "wrong final bash invocation")
+        expected = (
+            "b82d5d13de636f64ed3a077b4e64d799db56aefd3e54ace7a838af0670f083a3"
+            if id_ == "whitespace"
+            else "442dab3e3e108d015aaf0caa9c0e6868a3eacdd11483804065bafcb8d9de31dd"
+        )
+        require(hashlib.sha256(argv[2].encode()).hexdigest() == expected, "changed Plan34 script")
+        require(
+            (root / argv[4]).resolve() == (phase / "evidence/implementation-baseline.json").resolve()
+            and (root / argv[5]).resolve() == (phase / "06.59-PLAN-INDEX.json").resolve(),
+            "wrong Plan34 arguments",
+        )
+        header = f"implementation_baseline={scope['baseline_revision']} reviewed_revision={scope['reviewed_revision']}"
+        require(header in output.splitlines(), "missing actual final diff revision output")
+        if id_ != "whitespace":
+            actual = [line[len("python_path=") :] for line in output.splitlines() if line.startswith("python_path=")]
+            require(actual == scope["python_paths"], "missing actual final Python selection output")
+    else:
+        require(id_ in {"lint", "format"}, "whitespace requires complete Plan34 multi-scope script")
+        args = runner_args(argv, "ruff")
+        prefix = ["check"] if id_ == "lint" else ["format", "--check"]
+        require(args[: len(prefix)] == prefix, "wrong Ruff operation")
+        remaining = args[len(prefix) :]
+        if remaining[:1] == ["--"]:
+            remaining = remaining[1:]
+        require(remaining == scope["python_paths"], "wrong final Ruff targets")
+
+
 def check_observation(id_, entry, role, root, phase):
     """Check actual commands/versions, not merely caller-assigned labels."""
     log = entry["log"]
@@ -762,8 +932,7 @@ def check_observation(id_, entry, role, root, phase):
     argv = entry["argv"]
     versions = entry["versions"]
 
-    def command(*tokens):
-        return all(token in argv for token in tokens)
+    require(entry["cwd"] == ("examples/bootstrap5" if role == "examples-matrix.json" else "."), "wrong operation cwd")
 
     if role in {"core-matrix.json", "examples-matrix.json"}:
         match = re.fullmatch(r"python-(3\.\d+)/django-(\d+\.\d+)(?:/recorder-([01]))?", id_)
@@ -777,9 +946,8 @@ def check_observation(id_, entry, role, root, phase):
             re.fullmatch(re.escape(dj) + r"(?:\.\d+.*)?", versions.get("django", "")) is not None,
             "wrong Django version",
         )
-        require(command("pytest") or command("-m", "pytest"), "wrong matrix operation")
         if role == "core-matrix.json":
-            require(command("tests"), "not complete core suite")
+            check_pytest(entry, ["tests"])
             require(entry.get("env", {}).get("CV_ACCESS_RECORD_REQUESTS") == mode, "wrong recorder mode")
             origin = Path(entry.get("import_origin", "")).resolve()
             installs = entry.get("install_paths", {})
@@ -795,37 +963,35 @@ def check_observation(id_, entry, role, root, phase):
                 "not freshly installed distribution",
             )
         else:
-            require(entry["cwd"] == "examples/bootstrap5", "wrong examples cwd")
+            check_pytest(entry, [])
     elif id_.startswith("crispy-"):
         require(
             versions.get("django-crispy-forms") == "2.0" and versions.get("crispy-bootstrap5") == "2023.10",
             "wrong crispy floor versions",
         )
         require(versions.get("django", "").startswith(id_.rsplit("django-", 1)[1] + "."), "wrong crispy Django")
-        require(command("pytest"), "wrong crispy operation")
-        check_floor_selection(argv, "CRISPY_FLOOR_TESTS", root)
+        check_floor_selection(entry, "CRISPY_FLOOR_TESTS", root)
     elif id_ == "pydantic-2.2.1":
         require(
             versions.get("pydantic") == "2.2.1" and versions.get("django", "").startswith("5.2."),
             "wrong Pydantic floor",
         )
-        require(command("pytest", "tests/test1/test_manage_report.py"), "wrong Pydantic operation")
-        check_floor_selection(argv, "MANAGE_REPORT_TESTS", root)
+        check_floor_selection(entry, "MANAGE_REPORT_TESTS", root)
     else:
-        operations = {
-            "independent-schema": ("tests/check_manage_schema.py",),
-            "javascript": ("npm", "test"),
-            "fragments": ("npm", "run", "test:integration"),
-            "browser-validator": ("node", "--test", "tests/browser/experimental-navigation.test.cjs"),
-            "browser-all": ("node", "tests/browser/experimental-navigation.cjs", "--case", "all"),
-            "wheel": ("-s", "package"),
-            "sdist": ("-s", "package"),
-            "lint": ("check",),
-            "format": ("format", "--check"),
-            "whitespace": ("diff", "--check"),
-            "review": (),
-        }
-        require(id_ in operations and command(*operations[id_]), "wrong observation operation")
+        if id_ in {"lint", "format", "whitespace"}:
+            check_final_diff(id_, entry, output, root, phase)
+        elif id_ == "independent-schema":
+            args = runner_args(argv, "python")
+            require(
+                len(args) == 2 and args[0] == "tests/check_manage_schema.py" and not args[1].startswith("-"),
+                "wrong schema export operation",
+            )
+        elif id_ in {"javascript", "fragments", "browser-validator", "browser-all"}:
+            check_javascript(id_, entry, root)
+        elif id_ in {"wheel", "sdist"}:
+            require(runner_args(argv, "nox") == ["-s", "package"], "wrong package session")
+        else:
+            require(id_ == "review", "unknown final operation")
         if id_ == "review":
             check_review(
                 read(bound_file(entry.get("acceptance", {}), root)), entry["implementation_revision"], root, phase
@@ -836,7 +1002,7 @@ def check_observation(id_, entry, role, root, phase):
             require(any(str(bound_file(ref, root)).endswith(suffix) for ref in artifacts), "missing built archive")
 
 
-def check_floor_selection(argv, suite, root):
+def check_floor_selection(entry, suite, root):
     """Read only the existing literal nox selections; do not import/execute nox."""
     constants = {
         node.targets[0].id: ast.literal_eval(node.value)
@@ -845,13 +1011,49 @@ def check_floor_selection(argv, suite, root):
         and isinstance(node.targets[0], ast.Name)
         and node.targets[0].id in {"CRISPY_FLOOR_TESTS", "CRISPY_FLOOR_DESELECT", "MANAGE_REPORT_TESTS"}
     }
-    require(set(constants[suite]) <= set(argv), "incomplete floor operation")
-    deselections = [argv[i + 1] for i, arg in enumerate(argv[:-1]) if arg == "--deselect"]
     expected = constants["CRISPY_FLOOR_DESELECT"][1::2] if suite == "CRISPY_FLOOR_TESTS" else []
-    require(
-        deselections == expected and not any(arg == "-k" or arg.startswith("--deselect=") for arg in argv),
-        "changed floor selection",
-    )
+    check_pytest(entry, constants[suite], expected)
+
+
+def check_javascript(id_, entry, root):
+    env = entry.get("env", {})
+    require("NODE_OPTIONS" in env and env["NODE_OPTIONS"] in (None, ""), "missing/overriding Node environment")
+    if id_ in {"javascript", "fragments"}:
+        require(
+            "npm_config_script_shell" in env and env["npm_config_script_shell"] in (None, ""),
+            "missing/overriding npm shell",
+        )
+        expected = ["test"] if id_ == "javascript" else ["run", "test:integration"]
+        require(runner_args(entry["argv"], "npm") == expected, "wrong/filtered npm operation")
+        scripts = read(file_path("package.json", root))["scripts"]
+        require(
+            scripts["test"] == "vitest run"
+            and scripts["test:integration"] == "vitest run --config vitest.integration.config.js",
+            "changed npm suite scripts",
+        )
+        for path, sha in (
+            ("vitest.config.js", "b8a37f064ee7c4302b3e56a2cdefad1a3d8bbd78de5bc711d20c7aab0df76339"),
+            ("vitest.integration.config.js", "b2c1ffab7fcf4420f51bb7750eeab0f858afe588ceb11c98aec6edfc42d33516"),
+        ):
+            require(digest(file_path(path, root)) == sha, "changed Vitest selection configuration")
+    elif id_ == "browser-validator":
+        require(
+            runner_args(entry["argv"], "node") == ["--test", "tests/browser/experimental-navigation.test.cjs"],
+            "wrong/filtered browser-validator operation",
+        )
+    else:
+        args = runner_args(entry["argv"], "node")
+        require(args[:1] == ["tests/browser/experimental-navigation.cjs"], "wrong browser runner")
+        options = args[1:]
+        require(len(options) == 4 and len(set(options[::2])) == 2, "missing/overriding browser options")
+        pairs = dict(zip(options[::2], options[1::2], strict=True))
+        require(
+            set(pairs) == {"--case", "--output"}
+            and pairs["--case"] == "all"
+            and pairs["--output"]
+            and not pairs["--output"].startswith("-"),
+            "incomplete browser operation",
+        )
 
 
 def aggregate(snapshot, capture, index, phase=PHASE, root=ROOT, stage="local"):

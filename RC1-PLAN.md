@@ -10,7 +10,7 @@ which resolved every SonarQube finding from [#426](https://github.com/jacob-cons
 - **06.59 did not touch the files the phases below target.** I re-checked every cited location on `c21e54c`; only line numbers moved, and they are updated below.
 - **06.59 kept the broad `except Exception` sites** in `templatetags/crud_views.py`, `icons.py` and `button_classes.py`. They stay on the post-1.0 list.
 
-Phase numbers continue the inserted-decimal series before Phase 7. `06.60`–`06.67` are free, and `06.6`/`06.60` can
+Phase numbers continue the inserted-decimal series before Phase 7. `06.60`–`06.68` are free, and `06.6`/`06.60` can
 coexist the same way `06.1`/`06.10` and `06.2`/`06.20` already do. Every new phase keeps the existing ordering
 rule: "complete before Phase 7 freezes the surface".
 
@@ -31,7 +31,7 @@ All three maintainer decisions are made. Copy them into each relevant phase's CO
 |------|--------------------------|--------|------------|
 | — | 06.59 ✔ merged (#433) | B5 | — |
 | 1 | 06.60, 06.61, 06.62, 06.63, 06.64, 06.65 | B1, B2, B6 (config), B7, B8, B9 (stability.md + reference pages), B11, B12, plus K1, F4, F5, I1–I3, F9, and the rc1 part of #434 (canary) | D1 ✔, D2 ✔ |
-| 2 | 06.66, 06.67 | B3, B9 (guide), B10, plus F1, F11 | Wave 1 merged, D3 ✔ |
+| 2 | 06.66, 06.67, 06.68 | B3, B9 (guide), B10, plus F1, F11, and the tutorial (F2, F3, F10) | Wave 1 merged, D3 ✔ |
 | 3 | 07 | B4 | 06.66 (06.59 prerequisite already met) |
 | 4 | 08 | B6 (cut), the rc1 release | Everything above |
 
@@ -44,6 +44,7 @@ The waves exist to avoid shared-file conflicts:
 Renumbering history (no phase is inserted into ROADMAP yet):
 - **First revision:** 06.59→06.60, 06.60→06.61, 06.61→06.62, 06.62→06.63, 06.63→06.64. The Sonar phase was dropped because 06.59 (#433) already did it.
 - **Second revision, 2026-12-03:** the new Wave 1 phase "Downstream canary for Tabler and CoreUI" became 06.65. The #89 classification moved 06.65→06.66, and the migration guide moved 06.66→06.67.
+- **Third revision, 2026-12-03:** the tutorial phase was added to Wave 2 as 06.68 (option 1a). Previously it was a 1.0-final candidate.
 
 ---
 
@@ -201,6 +202,7 @@ Renumbering history (no phase is inserted into ROADMAP yet):
     - `ViewSetKeyFoundError` / `ViewSetNotFoundError` (`crud_views.lib.exceptions`, imported by the AdminLTE theme)
     - the vendoring API `crud_views.lib.vendor.vendor` / `VendorSpec` / `check_vendored` (used by django-crud-views-extensions)
     - a sentence on whether third-party apps may use `data-cv-*` attribute names (Extensions uses `data-cv-typeahead-*`): either reserve the prefix for core or allow namespaced sub-prefixes.
+  - the base-template contract documented by 06.68 (the required `cv_*` blocks and the `cv_css`/`cv_js`/`cv_config`/`cv_messages` tags): **stable**. Whichever of 06.66 and 06.68 merges second adds the rows.
   - Default tiers under D3: **stable** for what the README, the tutorials and the published themes use; **provisional** for the rest.
   - Icons, assets and theme registration stay with Phase 7.
   - Add `CRUD_VIEWS_CONTEXT_BUTTON_TEMPLATE` to `settings.md`, and fix the stale "cached_property" text (`settings.md:473-478`).
@@ -230,6 +232,40 @@ Renumbering history (no phase is inserted into ROADMAP yet):
   2. No internal jargon matches the grep pattern from 06.64.
   3. `mkdocs build --strict` passes.
 - **Effort:** M.
+
+### Phase 06.68: Make the tutorial runnable part by part, and document the base template
+
+- **Goal:** A new user who follows tutorial Parts 1–6 in order has a working project at the end of every part, and a test proves it.
+- **Findings:** F2, F3, F10. The tutorial scored 3/10 in the review: followed in order, it breaks at the end of Parts 1, 2, 3, 4 and 6.
+- **Root cause:** `test_docs_sync.py` checks 22 tutorial blocks against the *finished* example app (`library/*.py`, `project/views.py`). Its own docstring says unmarked blocks are "progressive intermediate states" that nothing tests.
+- **Why Wave 2:** 06.62 edits tutorial Part 6 (the rename) and `library/views.py` in Wave 1.
+- **Scope:**
+  1. **Base-template contract (F3):**
+     - Add a copy-paste minimal `base.html` to `docs/reference/templates.md` ("What to put in it") and to Part 1.
+     - Cover the required blocks (`cv_content`, `cv_header`, `cv_filter`, `cv_context`, `cv_paragraph`), the calls to `{% cv_heading %}` and `{% cv_context_actions %}`, `{% cv_css %}`, `{% cv_js %}`, `{% cv_config %}`, `{% cv_messages %}`, and loading Font Awesome (icon-only actions render blank without it).
+     - Today a natural `{% block content %}` template renders HTTP 200 with an empty body.
+  2. **Self-contained parts (F2):**
+     - **Part 1:** the project `urls.py` with `include("library.urls")`, login/logout URLs, a `home` view, and the base template. Either define `BreadcrumbMixin` in the tutorial or drop it; don't import the example project's. It ends passing `manage.py check`.
+     - **Part 2:** a plain list table with no detail-link column. Show every import.
+     - **Part 3:** cancel goes back to the list only (no `detail` key yet). Remove forward references to Contract and PROTECT.
+     - **Part 4:** add the detail view and the `UUIDLinkDetailColumn` here. No `book_set` or book count yet.
+     - **Part 5:** show every import (`ListViewFilterFormHelper` from `crud_views.lib.views.list`). Set up permissions with `createsuperuser` or the admin, or a short shell snippet, instead of the demo-only `seed`/`grant_model_perms`.
+     - **Part 6:** the complete Book CRUD views (detail, create, update, delete), the `home` URL that `CRUD_VIEWS_BREADCRUMB_PREFIX` needs, and the author book count. It ends with full CRUD for Authors and Books, as Part 6 already promises.
+  3. **Executable tutorial test:**
+     - Each part ends with a collapsed "Checkpoint: your project after Part N" block: the complete files at that point, marked e.g. `<!-- cv-tutorial: part-3 library/views.py -->`.
+     - A new example-suite test builds a fresh project in a temp directory from checkpoint 1, then 2, …, then 6. After each checkpoint it runs `check` and `migrate`, and loads the pages that part promises with the Django test client (status 200 and a recognisable element).
+     - Inline narrative blocks may stay unmarked, and the existing `cv-sync` blocks keep checking snippets against the finished example.
+     - **Why checkpoints:** the checkpoint blocks are the single source of truth, which is simpler to trace than six snapshot directories or code generated from prose.
+  4. **Screenshots (F10):** once the content is settled, regenerate the tutorial screenshots with `scripts/generate_screenshots.py`. In particular `tutorial-author-delete.png`, which shows a cascade delete with an active button although the text says Contract blocks the delete and Delete opens in a modal.
+- **Contract consequence:** documenting the base-template blocks and tags makes them something users depend on. 06.66 lists them in `stability.md` as **stable**, and Phase 07 keeps them in the theme-surface inventory. If 06.66 merges first, this phase adds the rows itself.
+- **Files:** `docs/getting_started/tutorial-*.md`, `docs/getting_started/index.md` if needed, `docs/reference/templates.md`, `docs/getting_started/assets/*.png`, one new test under `examples/bootstrap5/`, and `scripts/generate_screenshots.py` if it needs adjusting. None of these are touched by 06.66 (`stability.md`, `settings.md`, the guard test) or 06.67 (the migration guide).
+- **Success criteria:**
+  1. The tutorial test passes all six checkpoints on the supported Django versions in CI. A deliberately broken checkpoint (e.g. Part 2 referencing `detail`) fails it.
+  2. A fresh project following the tutorial text loads every page each part promises. Run it once by hand, as in the readiness review, and record it in the phase summary.
+  3. `test_docs_sync.py`, `test_doc_links.py` and `mkdocs build --strict` pass.
+  4. No tutorial screenshot contradicts the text next to it.
+- **Effort:** M–L, probably 3–4 plans: base template, Parts 1–3, Parts 4–6, and the checkpoint test with screenshots.
+- **Fallback if Wave 2 gets tight:** ship step 1 plus a short "this tutorial shows the finished example; a step-by-step version is coming" note in rc1, and finish steps 2–4 for 1.0.0 final. Step 1 is reused, not redone.
 
 ---
 
@@ -281,7 +317,7 @@ Renumbering history (no phase is inserted into ROADMAP yet):
   - Leave the classifier at Beta; switching to Production/Stable happens at final.
   - Build, run `scripts/check_dist.py` and upload to TestPyPI.
   - Install from TestPyPI into a fresh project and run the README quick start.
-  - Re-run the readiness gates and record the results: full suite, example suite, ruff, `mkdocs build --strict`, the Playwright crawl, and the import and guard scripts.
+  - Re-run the readiness gates and record the results: full suite, example suite (including the 06.68 tutorial checkpoints), ruff, `mkdocs build --strict`, the Playwright crawl, and the import and guard scripts.
 - **Success criteria:**
   1. The tag `v1.0.0rc1` exists and the publish workflow passes.
   2. A TestPyPI install runs the README snippet.
@@ -292,12 +328,12 @@ Renumbering history (no phase is inserted into ROADMAP yet):
 
 ## Process notes
 
-- **Inserting phases:** use the usual GSD insert flow for 06.60–06.67 and 08. Use `$gsd-workspace --new` per phase, following the CLAUDE.md worktree convention (e.g. `cv-phase-06-60`, branch `gsd/phase-06.60`).
+- **Inserting phases:** use the usual GSD insert flow for 06.60–06.68 and 08. Use `$gsd-workspace --new` per phase, following the CLAUDE.md worktree convention (e.g. `cv-phase-06-60`, branch `gsd/phase-06.60`).
 - **Codebase maps:** after each `$gsd-ship`, run `$gsd-map-codebase`. That is due now for 06.59. In a parallel wave, run it once after the last phase of the wave merges, not after each one.
 - **Merge order within a wave:** any order. Rebase the remaining branches on `CHANGELOG.md` only.
 - **ROADMAP and STATE bookkeeping on `main`:**
   - The 06.59 entry is still unticked (`- [ ] **Phase 06.59 …`), and STATE.md says "executing / Next: $gsd-execute-phase 06.59" although #433 is merged. Close these out before inserting the new phases.
-  - Then update Phase 07's "Additional ordering" list to name 06.60–06.67 as "must settle before this freeze".
+  - Then update Phase 07's "Additional ordering" list to name 06.60–06.68 as "must settle before this freeze".
   - Fix the older 06.33/06.55 progress-row drift at the same time (F13).
 
 ## Out of scope for rc1 (1.0-final backlog, from RELEASE-READINESS.md)
@@ -306,7 +342,6 @@ Suggested grouping for a later wave, so these don't need re-planning:
 
 | Candidate phase | Findings | Effort |
 |-----------------|----------|--------|
-| Make the tutorial runnable part by part and document the base-template contract | F2, F3, F10 | M–L |
 | Settle the system-check contract: settings type errors as messages, decide whether IDs are public and remove duplicates, add a check-ID reference page | F6 (K2, K4) | M |
 | Final release hygiene: classifier, SECURITY.md 1.0.x, WR-01..03 triage, #432 doc fix, Dependabot PRs | F8 (rest), F13, F14 | S |
 | Narrow the broad `except Exception` sites that 06.59 kept (`templatetags/crud_views.py:382,653`, `icons.py:172`, `button_classes.py:288`) | M7 residual | S (post-1.0) |

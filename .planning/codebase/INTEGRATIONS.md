@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
-last_mapped_at: 2026-12-02
+last_mapped_commit: 03033f3a7d3164d1d09f435daa7310d324021b6a
+last_mapped_at: 2026-12-03
 ---
 # External Integrations
 
-**Analysis Date:** 2026-12-02
+**Analysis Date:** 2026-12-03
 
 ## APIs & External Services
 
@@ -21,6 +21,7 @@ last_mapped_at: 2026-12-02
 - Host supplies Bootstrap-compatible components through `cv.adapters`; namespace comes from cv-config, defaulting to bootstrap in `src/crud_views/static/crud_views/js/adapters.js`.
 - Asset bundles accept static paths/external URLs with optional integrity/crossorigin metadata; register from app startup with `register_assets` in `src/crud_views/lib/assets.py`.
 - Optional django-pipeline integration uses `cv_sources` and `CRUD_VIEWS_ASSETS_BUNDLED`; pipeline delivers local assets and tags retain external entries (`src/crud_views/lib/pipeline.py`, `src/crud_views/lib/assets.py`).
+- Local asset inspection uses `cv_assets --external` or JSON output; the optional vendoring helper downloads explicitly configured `VendorSpec` files with Python's `urllib.request` and writes a local version stamp. This does not add a remote SDK or mandatory startup download (`src/crud_views/management/commands/cv_assets.py`, `src/crud_views/lib/vendor.py`).
 - Documentation loads Mermaid 11.4.1 from jsDelivr and initializes diagrams with `docs/js/mermaid-init.js`; this is a documentation browser asset, configured in `mkdocs.yml`.
 
 **Experimental navigation:**
@@ -46,6 +47,7 @@ last_mapped_at: 2026-12-02
 - Workflow history uses package `WorkflowInfo` and migrations; install/migrate the workflow app when enabled (`src/crud_views_workflow/models.py`, `src/crud_views_workflow/migrations/`).
 - Example SQLite file is `examples/bootstrap5/db.sqlite3`, configured in `examples/bootstrap5/project/settings.py`.
 - Demo migrates/seeds on startup into ephemeral storage; scheduled restarts reset data (`render.yaml`, `.github/workflows/demo.yml`).
+- Nested ORM requests support only `default` for ancestor/child reads and writes. Their permission checks also enforce `default` for the actor and selected Django auth/Guardian tables, including shortcuts; unsupported selections raise `ImproperlyConfigured` without fallback. Do not infer general multi-database support from top-level routing hooks (`src/crud_views/lib/ancestor_db.py`).
 
 **File Storage:**
 - Host owns Django storage/staticfile configuration; local registry entries resolve via Django staticfiles (`src/crud_views/lib/assets.py`).
@@ -71,12 +73,15 @@ last_mapped_at: 2026-12-02
 **Error Tracking:**
 - No runtime error-tracking service dependency detected in `pyproject.toml`.
 - CI uploads coverage to Codecov with `CODECOV_TOKEN` (`.github/workflows/tests.yml`, `.github/workflows/publish.yml`, `codecov.yml`).
+- SonarQube Cloud uses GitHub-app automatic analysis; `.sonarcloud.properties` excludes generated migrations/browser acceptance harnesses and declares Python analysis versions. Issue suppressions belong to the service UI rather than unsupported properties in this file. No runtime SDK is declared in `pyproject.toml`.
 
 **Logs:**
 - Experimental logger `crud_views.experimental.navigation` uses call-time `CRUD_VIEWS_NAVIGATION_DIAGNOSTICS`; diagnostics report counts (`src/crud_views_experimental/navigation/_diagnostics.py`).
 - Example enables navigation console INFO logging in `examples/bootstrap5/project/settings.py`.
 - Django startup checks validate configuration (`src/crud_views/checks.py`, `src/crud_views_experimental/apps.py`).
 - Local access/manage CLI inspection is implemented in `src/crud_views/management/commands/cv_access.py` and `src/crud_views/management/commands/cv_manage_view.py`.
+- Access observations are context-local and retain computed gate facts; synthetic execution lives in `src/crud_views/lib/access_trace_runner.py`. Manage reports and access traces expose version-1 JSON/schema contracts through local CLI commands, with models in `src/crud_views/lib/manage_report.py` and `src/crud_views/lib/access_trace_export.py`; no telemetry collector or external receiver is required.
+- `CRUD_VIEWS_MANAGE_ACCESS_TRACE` enables the optional manage-page trace UI; the local example enables it and the public demo disables it (`src/crud_views/lib/settings.py`, `examples/bootstrap5/project/settings.py`, `examples/bootstrap5/project/settings_demo.py`).
 
 ## CI/CD & Deployment
 
@@ -94,6 +99,7 @@ last_mapped_at: 2026-12-02
 - `.github/workflows/publish.yml`: tag-triggered tests/docs/lint gates and PyPI upload.
 - `.github/workflows/demo.yml`: Render deployments/restarts and HTTP smoke tests; daily reset schedule.
 - `.github/dependabot.yml`: dependency update configuration.
+- `.sonarcloud.properties`: GitHub-app automatic-analysis configuration; no scan workflow or local quality-gate result is implied by this configuration.
 
 ## Environment Configuration
 
@@ -123,4 +129,4 @@ last_mapped_at: 2026-12-02
 
 ---
 
-*Integration audit: 2026-12-02*
+*Integration audit: 2026-12-03*

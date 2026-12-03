@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
-last_mapped_at: 2026-12-02
+last_mapped_commit: 03033f3a7d3164d1d09f435daa7310d324021b6a
+last_mapped_at: 2026-12-03
 ---
 # Testing Patterns
 
-**Analysis Date:** 2026-12-02
+**Analysis Date:** 2026-12-03
 
 ## Test Framework
 
@@ -29,6 +29,11 @@ pytest tests -n auto --cov --cov-report=term-missing
 pytest tests -n auto --cov --cov-report=html
 nox -s "tests-3.12(django='5.2')"               # Installed package, recorder off and on
 nox -s "examples-3.12(django='5.2')" -- -n 4    # Separate example Django project
+nox -s "crispy_floor-3.12(django='4.2')"        # Declared crispy floors on oldest Django
+nox -s "crispy_floor-3.12(django='6.0')"        # Declared crispy floors on newest Django
+CV_MANAGE_SCHEMA_EXPORT_DIR=/tmp/fresh-exports nox -s manage_report_floor
+python3 tests/check_manage_schema.py /tmp/fresh-exports # Independent jsonschema check
+nox -s package                               # Wheel/sdist and both archive guards
 task test                                    # nox, then remove .nox
 npm test                                     # JavaScript unit suite
 npm run test:watch                            # JavaScript watch mode
@@ -43,6 +48,7 @@ node tests/browser/experimental-navigation.cjs --case all --output /tmp/cv-navig
 - Example nox sessions invoke pytest without workers by default in `noxfile.py`; passing `-- -n 4` follows the broad local multicore preference.
 - Deliberate checkout-source runs can use `PYTHONPATH=src` at the root or `PYTHONPATH=../../src` inside `examples/bootstrap5/`; core distribution sessions explicitly clear this override in `noxfile.py`.
 - `tests/js-integration/python.js` requires an explicit usable `CV_FRAGMENT_PYTHON`; select an interpreter with the project's Django test dependencies. Missing/unusable selections fail rather than silently selecting another runtime.
+- Create the schema-export directory fresh before invoking `manage_report_floor`; `noxfile.py` requires `CV_MANAGE_SCHEMA_EXPORT_DIR`. Run `tests/check_manage_schema.py` separately with an interpreter that already provides jsonschema; it checks real command exports against both runtime and published schemas without Django or Pydantic.
 - Example export-consumer tests require Node to resolve jsdom. Install dependencies through the existing `package.json` workflow, or set `NODE_PATH` to an already installed dependency directory when borrowing dependencies across worktrees; see `.github/workflows/tests.yml` and `examples/bootstrap5/navigation_demo/tests.py`.
 
 ## Test File Organization
@@ -169,6 +175,7 @@ pytest tests -n auto --cov --cov-report=html
 - Pure declaration, identity, registry, check and serialization coverage: `tests/test1/test_experimental_navigation*.py`.
 - DOM behavior and adapter contracts: `tests/js/experimental-navigation.test.js` and neighboring unit modules.
 - Documentation/public-surface checks coexist with runtime tests: `tests/test1/test_public_api_surface.py`, `tests/test1/test_experimental_navigation_docs.py`.
+- `tests/test1/test_experimental_navigation_inventory.py` compares bounded AST/filesystem discovery with explicit rows in `docs/development/stability.md`, mutates copied sources to prove unclassified additions fail, and verifies that the package session invokes both archive guards. Keep this experiment-specific boundary finite.
 
 **Integration Tests:**
 - Real Django requests cover core CRUD and all five extension apps under `tests/test1/` and `examples/bootstrap5/`.
@@ -188,7 +195,8 @@ pytest tests -n auto --cov --cov-report=html
 - Use actual Tab focus and native Space/Enter actions to prove visible focus, expanded/visible state changes and zero disclosure requests; these are required observations in `tests/browser/experimental-navigation.cjs`, alongside source hashes, served CSS/JavaScript hashes and measured duration.
 - Retain captures under `screenshots/{selection}/{case}.png` relative to the report directory. The capture helper in `tests/browser/experimental-navigation.cjs` separates focused/full receipts so later runs of another selection cannot replace their screenshot bytes. Validate co-located reports against their own capture hashes.
 - `tests/browser/experimental-navigation.test.cjs` validates evidence rejection, missing runtime/assets and process cleanup; validator success alone does not establish a passing browser run.
-- Exact style expectations describe the source-hashed Bootstrap fixture and selected Chromium runtime in `tests/browser/experimental-navigation.cjs`; they do not establish a cross-browser or supported-version matrix result. Phase execution receipts are in `.planning/phases/06.58-make-stock-experimental-navigation-tree-styles-easier-for-th/06.58-REGRESSION.md`.
+- Full navigation acceptance in `tests/browser/experimental-navigation.cjs` also checks entry and empty-entry flows, current-section menus, owner sections, bilingual heading scales, passive preview data, repeated Help instances, draft preservation, and readonly owner navigation. The validator requires actual structured observations and rejects missing nested facts; generic passing witnesses cannot satisfy these cases.
+- Exact style expectations describe the source-hashed Bootstrap fixture and selected Chromium runtime in `tests/browser/experimental-navigation.cjs`; they do not establish a cross-browser or supported-version matrix result. Current retained execution receipts are indexed in `.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-VERIFICATION.md`.
 - `.github/workflows/js.yml` runs `npm test`; browser evidence and JS integration checks are separate from that workflow.
 
 ## Common Patterns
@@ -219,9 +227,12 @@ with pytest.raises(ImproperlyConfigured, match="already registered"):
 - Core sessions verify site-packages import origin, clear PYTHONPATH, then run all core tests with access recording off and on; the autouse recorder scope is `tests/conftest.py`.
 - Example sessions install optional/example dependencies and change to `examples/bootstrap5/`; `.github/workflows/tests.yml` installs Node dependencies because example tests invoke jsdom.
 - `noxfile.py` defines crispy minimum-version feature sessions on Django 4.2/6.0 and a non-default manual `manage_report_floor` session for Pydantic 2.2.1, requiring a fresh schema export directory.
+- Crispy floor sessions pin django-crispy-forms 2.0 and crispy-bootstrap5 2023.10 in the same resolver transaction, assert resolved versions, and AST-audit `format_html` calls. `noxfile.py` deselects only the template-pack wrapper golden whose whitespace differs at the floor; leaf controls retain byte-exact assertions.
 - `.github/workflows/lint.yml` runs lint/format and `nox -s package`; distribution validation uses `scripts/check_dist.py` and `scripts/check_navigation_dist.py`.
+- `.github/workflows/tests.yml` has four Python jobs, each invoking its Django sessions and separate examples; `.github/workflows/js.yml` runs the unit suite, while browser, HTTP integration and independent schema verification remain separate checks. Workflow configuration is not evidence that a specific remote run passed.
+- Treat receipt totals as observations tied to source and environment, never as expected collection counts. `.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-VERIFICATION.md` records 20 core recorder modes / 424,776 passes, 10 example environments / 8,790 passes, crispy-floor runs of 5,111 each, 493 Pydantic-floor passes, 50 schema verdicts, 584 JS tests, 3 HTTP integration tests, 9 validator tests, and 33 browser cases / 53 screenshots. These retained receipts do not substitute for running the appropriate checks after a source change.
 - Prefer tests proving external behavior and query boundaries while preserving developer ownership of complexity, as required by `CLAUDE.md`.
 
 ---
 
-*Testing analysis: 2026-12-02*
+*Testing analysis: 2026-12-03*

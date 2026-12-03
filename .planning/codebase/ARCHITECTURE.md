@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
-last_mapped_at: 2026-12-02
+last_mapped_commit: 03033f3a7d3164d1d09f435daa7310d324021b6a
+last_mapped_at: 2026-12-03
 ---
-<!-- refreshed: 2026-12-02 -->
+<!-- refreshed: 2026-12-03 -->
 # Architecture
 
-**Analysis Date:** 2026-12-02
+**Analysis Date:** 2026-12-03
 
 ## System Overview
 
@@ -49,6 +49,11 @@ Explicit experimental navigation (separate installed app)
 | Link access | Explicit permission checks for destinations without dispatch | `src/crud_views/lib/link_access.py` |
 | Form processor | Validation hooks, atomic writes, commit callback and redirects | `src/crud_views/lib/views/mixins.py` |
 | Resource | Non-ORM record, metadata and collection/object hooks | `src/crud_views/lib/resource.py` |
+| Manage builders | Shared configuration, permission and per-view diagnostic collection | `src/crud_views/lib/views/manage.py` |
+| Report contract | Typed report sections, adapters and JSON schema | `src/crud_views/lib/manage_report.py` |
+| Configuration command | Argument admission, catalogue/selection dispatch and report formatting | `src/crud_views/management/commands/cv_manage_view.py` |
+| Access trace runner | Synthetic GET dispatch with recorded gates and explicit handler limitations | `src/crud_views/lib/access_trace_runner.py` |
+| Delete inspection/execution | Read-only preview boundaries and native collector execution | `src/crud_views/lib/deletion.py` |
 | Navigation resolver | Build retained tree from explicitly supplied destinations | `src/crud_views_experimental/navigation/_resolver.py` |
 | Experimental class defaults | Declare the finite opt-in navigation class slots | `src/crud_views_experimental/apps.py` |
 | Tree CSS | Supply overridable visual defaults and retain structural/accessibility rules | `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css` |
@@ -109,13 +114,20 @@ Explicit experimental navigation (separate installed app)
 - Depends on: Core cooperative CBVs and each adapter's external library or configuration.
 - Used by: Consumer declarations, demonstrated in `examples/bootstrap5/guardian_demo/` and `examples/bootstrap5/navigation_demo/views.py`.
 
+**Diagnostics and command presentation:**
+- Purpose: Inspect the registered configuration and observe authorization through shared collectors and request gates.
+- Location: `src/crud_views/lib/views/manage.py`, `src/crud_views/lib/manage_report.py`, `src/crud_views/lib/access_trace_runner.py`, `src/crud_views/management/commands/`.
+- Contains: Manage section builders, typed report adaptation, access recording/export, command admission and text/JSON formatting.
+- Depends on: Registered declarations, configured manage view class, Django URL resolution and the real permission dispatch hooks.
+- Used by: Manage HTML pages, `cv_manage_view` and `cv_access`; reuse the builders instead of reimplementing permission collection in command handlers.
+
 ## Data Flow
 
 ### Primary Request Path
 
 1. A concrete class sets `cv_viewset`; the metaclass registers its `cv_key` and default model (`src/crud_views/lib/view/meta.py:15`).
 2. URLconf reads `ViewSet.urlpatterns`; the ViewSet combines parent prefix, local prefix, object PK, operation path and any extra contribution (`src/crud_views/lib/viewset/__init__.py:435`).
-3. Dispatch performs the ancestor guard and cooperative permission checks (`src/crud_views/lib/view/base.py:331`, `src/crud_views/lib/view/base.py:1246`).
+3. Dispatch performs the ancestor guard before cooperative permission checks (`src/crud_views/lib/view/base.py:331`, `src/crud_views/lib/view/base.py:1251`).
 4. Object lookup validates parent membership, or collection context enforces parent scope (`src/crud_views/lib/view/base.py:284`, `src/crud_views/lib/view/base.py:307`).
 5. Concrete CBVs render operation templates and shared action/form/table context (`src/crud_views/lib/views/create.py`, `src/crud_views/lib/view/base.py`).
 
@@ -137,6 +149,16 @@ Explicit experimental navigation (separate installed app)
 6. The resolver evaluates destination access before reversing allowed links. Denied parents can remain as nonlinks with allowed descendants unless branch hiding is enabled (`src/crud_views_experimental/navigation/_resolver.py`).
 7. Identity activity uses ViewSet identity, saved object PK/database and full supplied ancestry; exact current-page state uses actual resolved routes. Flat and nested registrations remain separate route families (`src/crud_views_experimental/navigation/_identity.py`, `src/crud_views_experimental/navigation/_routes.py`).
 8. `ResolvedNavigation.render()` and `to_data()` reuse retained nodes; they do not rerun providers or metadata hooks (`src/crud_views_experimental/navigation/_render.py`, `src/crud_views_experimental/navigation/_resolver.py`).
+
+### Configuration Report and Access Trace
+
+1. `cv_manage_view` admits exactly one mode: catalogue, schema or selected ViewSet inspection. Schema mode emits the report schema before catalogue discovery (`src/crud_views/management/commands/cv_manage_view.py`).
+2. Catalogue loading imports the configured URLconf and snapshots the ViewSet registry under its lock; selected inspection validates the ViewSet, optional view key and actor before running collectors (`src/crud_views/management/commands/cv_manage_view.py`).
+3. Inspection instantiates the ViewSet's configured manage view, enters `manage_export()` and invokes its section builders. Each section is adapted to the typed contract; collector and validation failures produce explicit report errors (`src/crud_views/lib/views/manage.py`, `src/crud_views/lib/manage_report.py`).
+4. The command validates the complete report, formats text or JSON, and selects exit status: complete reports return 0, complete inspections with error-level system checks return 1, and partial/failed reports return 2 (`src/crud_views/management/commands/cv_manage_view.py`).
+5. Access tracing resolves a real route and runs its class's dispatch on a synthetic request with in-memory messages/session and a GET handler stub. It observes configured login middleware and cooperative authorization without rendering or submitting the real operation (`src/crud_views/lib/access_trace_runner.py`).
+6. Trace recording runs inside an always-rolled-back default-database transaction. Plans are declaration-only projections; observed gates decide outcomes. Explicit limitations identify POST, workflow, delete-preview, nested-list and write-database checks outside the stub (`src/crud_views/lib/access_trace_runner.py`).
+7. Manage per-view rows and `cv_access` consume the shared trace and export contract (`src/crud_views/lib/views/manage.py`, `src/crud_views/management/commands/cv_access.py`, `src/crud_views/lib/access_trace_export.py`).
 
 ### Experimental Tree Presentation
 
@@ -201,12 +223,14 @@ Explicit experimental navigation (separate installed app)
 
 - **Threading:** Synchronous CBV/provider execution; ViewSet and asset registries protect selected mutations with locks in `src/crud_views/lib/viewset/__init__.py` and `src/crud_views/lib/assets.py`.
 - **Global state:** Process-local ViewSet, asset and experimental declaration registries exist in `src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/assets.py`, `src/crud_views_experimental/navigation/_integration.py`.
+- **Settings lifecycle:** Most `CRUD_VIEWS_*` values are captured by the startup Pydantic singleton in `src/crud_views/lib/settings.py`. Navigation declarations/diagnostics and label-mode floors use their documented call-time lookups; preserve those boundaries when adding settings.
 - **Circular imports:** ViewSet imports concrete views that reference routing helpers. Use documented submodule imports in `src/crud_views/lib/views/child.py`; keep `src/crud_views/lib/resource.py` free of ViewSet imports.
 - **Database boundary:** Nested ORM requests and writes require the default database; top-level routing follows its own hooks in `src/crud_views/lib/ancestor_db.py` and `src/crud_views/lib/view/base.py`.
 - **Source authorization:** Link permission filtering does not authorize an application provider's source queryset; perform source grants and tenant scope in application code, as in `examples/bootstrap5/navigation_demo/views.py`.
 - **Explicit coordinates:** Experimental routing does not infer relations, load destination objects or fall back to request kwargs in `src/crud_views_experimental/navigation/_routes.py`.
 - **Experimental assets:** Installation supplies defaults/checks; pages explicitly select navigation rendering and include its CSS/JS. Keep stock Bootstrap-compatible disclosure requirements in `src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js`; a replacement collapse adapter alone does not provide a compatible `Collapse` implementation.
 - **Maintainability:** Keep additions bounded and opt-in; the developer must be able to trace/debug their behavior as required by `CLAUDE.md`.
+- **Diagnostic scope:** Synthetic traces observe dispatch admission only; their default-database rollback is not an isolation boundary for external effects in application hooks. Preserve explicit unsupported/unevaluated results in `src/crud_views/lib/access_trace_runner.py`.
 
 ## Anti-Patterns
 
@@ -252,4 +276,4 @@ Explicit experimental navigation (separate installed app)
 
 ---
 
-*Architecture analysis: 2026-12-02*
+*Architecture analysis: 2026-12-03*

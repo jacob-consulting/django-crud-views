@@ -1,24 +1,24 @@
 ---
-last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
-last_mapped_at: 2026-12-02
+last_mapped_commit: 03033f3a7d3164d1d09f435daa7310d324021b6a
+last_mapped_at: 2026-12-03
 ---
-<!-- refreshed: 2026-12-02 -->
+<!-- refreshed: 2026-12-03 -->
 # Codebase Concerns
 
-**Analysis Date:** 2026-12-02
+**Analysis Date:** 2026-12-03
 
 ## Tech Debt
 
-**Consolidated quality-gate prerequisite:**
-- Issue: consolidated SonarQube cleanup #426 is a separate required prerequisite before Phase 07, including the main-branch backlog and PR #424 findings.
-- Files: `.planning/ROADMAP.md`.
-- Impact: Phase 07 must not start until each item has a verified fix or justified non-actionable disposition and the applicable quality gate passes. This map does not independently enumerate or recertify remote scanner findings.
-- Fix approach: handle #426 as its own bounded cleanup; keep it separate from the completed tree-style override work in `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css` and from accepted app ownership, heading and Help behavior.
+**Quality evidence and approved maintenance boundaries:**
+- Issue: scanner dispositions, runtime verification and project acceptance have distinct evidence and revision scopes; an open tracking issue is not proof of unresolved source findings.
+- Files: `.planning/ROADMAP.md`, `.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-COMPLETION.md`, `.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-VERIFICATION.md`.
+- Impact: all 1,139 canonical findings are terminal (1,011 FIXED, 100 individually approved Accept, 28 FALSE-POSITIVE), with 82 aliases reconciled and zero hotspots. The published `c0d54fa9` main analysis has a passing gate and reliability/security A; the goal verification passes 29/29. Issue #426 remains open and Phase 07 is not started. Approved non-actionable dispositions are not an unfixed defect backlog.
+- Fix approach: preserve individual rationale, source/test evidence and public behavior when editing these areas. Keep completion evidence linked from the Phase 07 prerequisite; do not broaden cleanup solely to satisfy stylistic preferences. Maintainability is a hard constraint in `CLAUDE.md`.
 
 **Frontend test configuration loader notice:**
 - Issue: `vitest.config.js` uses ESM syntax while Vite loads this unchanged configuration as CommonJS and warns about its future default native loader.
-- Files: `vitest.config.js`, `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/deferred-items.md`, `.planning/phases/06.58-make-stock-experimental-navigation-tree-styles-easier-for-th/06.58-REGRESSION.md`.
-- Impact: a future loader change can require configuration migration. The Phase 06.58 regression record confirms 584 passing frontend tests across 14 files; the notice is not a failing frontend gate.
+- Files: `vitest.config.js`, `.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/deferred-items.md`, `.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-COMPLETION.md`.
+- Impact: a future loader change can require configuration migration. Current acceptance records 584 passing JavaScript tests; the notice is not a failing frontend gate.
 - Fix approach: migrate the config module format when updating the runner. Existing jsdom document-navigation notices are environment diagnostics, not established product failures.
 
 **Placeholder reporting command:**
@@ -51,6 +51,12 @@ last_mapped_at: 2026-12-02
 - Impact: runtime overrides cannot be assumed to refresh every subsystem uniformly. Navigation defaults also persist in a module registry; re-registering a different declaration under an existing name raises.
 - Fix approach: retain explicit startup registration and restore registry state in tests. Preserve call-time `CRUD_VIEWS_NAVS` and diagnostics behavior without generalizing it to unrelated settings.
 
+**Example translation occurrence metadata:**
+- Issue: some German catalogue occurrence references for formset views do not identify the current literal call sites.
+- Files: `examples/bootstrap5/locale/de/LC_MESSAGES/django.po`, `examples/bootstrap5/formsets/views.py`, `.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/deferred-items.md`.
+- Impact: translators can follow stale source locations; this does not establish incorrect translated text or a failed catalogue test.
+- Fix approach: refresh occurrence metadata with the existing translation tooling when maintaining that catalogue; preserve messages and compiled output unless an actual translation change is intended.
+
 ## Known Bugs
 
 **Boolean detail values lack a text alternative:**
@@ -61,9 +67,9 @@ last_mapped_at: 2026-12-02
 
 **Example Campaign queryset lacks deterministic pagination ordering:**
 - Symptoms: the all-feature catalogue rendering test emits Django's `UnorderedObjectListWarning` for Campaign pagination.
-- Files: `examples/bootstrap5/workflow/models.py`, `examples/bootstrap5/workflow/views.py`, `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/deferred-items.md`.
+- Files: `examples/bootstrap5/workflow/models.py`, `examples/bootstrap5/workflow/views.py`, `.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/deferred-items.md`.
 - Trigger: paginate the example workflow Campaign queryset without an explicit table sort; neither model Meta nor the list view declares stable default ordering.
-- Workaround: select an explicit table sort; a bounded follow-up can add deterministic default ordering. The recorded 29 selected tests and 26 subtests pass; no pagination failure is established by this map.
+- Workaround: select an explicit table sort; a bounded follow-up can add deterministic default ordering. Current deferred evidence records five warnings in a passing 100-test/94-subtest catalogue run; no pagination failure is established by this map.
 
 **Invalid polymorphic content-type selection:**
 - Symptoms: nonexistent IDs raise `ContentType.DoesNotExist`; a resolved model without a configured form raises `ValueError`. The latter message uses `self.object.__class__`, which can name `NoneType` during create.
@@ -105,6 +111,12 @@ last_mapped_at: 2026-12-02
 - Current mitigation: `ResourceViewMixin` explicitly assigns parent filtering to the application and defaults `cv_atomic` to false.
 - Recommendations: scope source reads and authorization in Resource implementations; design compensation for external writes when needed. This is an extension contract, not a confirmed package leak.
 
+**Demo deployment and diagnostic access are bounded examples:**
+- Risk: a successful package release or local test does not establish a hosted upgrade, persistent demo data, or safe production account provisioning.
+- Files: `render.yaml`, `.github/workflows/demo.yml`, `docs/getting_started/demo.md`, `examples/bootstrap5/project/settings.py`.
+- Current mitigation: the Render service is a free example with automatic deployment disabled in its blueprint. The workflow binds deployment to a commit, rejects failed/unexpected deployment states, bounds polling, and smoke-checks login plus absence of admin. The guide explicitly documents transient data, wake-up delay, public demo accounts and restricted diagnostic grants.
+- Recommendations: use application-owned production settings and identity provisioning. Treat hosted revision and login/admin smoke checks as separate from full feature certification; retain fail-closed deployment polling. No remote deployment or upgrade is established by this map.
+
 ## Performance Bottlenecks
 
 **Every explicit experimental resolution builds a complete tree:**
@@ -144,6 +156,12 @@ last_mapped_at: 2026-12-02
 - Why fragile: repeated Question answer headings/paragraphs and a long introduction compete with detail content on narrow screens; selected-tree colors use hardcoded literals; a property-group end divider persists after stacking. These are source/render evidence in F1, F2, F3 and F5, not inferred dark-theme failures. The fifth remaining recommendation, F6, is the boolean text-alternative issue above.
 - Safe modification: handle these as bounded presentation follow-ups, keeping route-comparison discovery and accepted responsive structure. Use theme variables for selected-state styling, scope dividers to their intended layout and review the introduction/heading copy in the demo. F4 compatibility-note spacing is fixed with unconditional `mt-3`; do not reopen it as outstanding.
 - Test coverage: `.planning/phases/06.57-document-and-demonstrate-an-explicit-navigation-root-on-a-fl/06.57-UAT.md` accepts both visual and recipe checks. The UI review records five remaining nonblocking recommendations, with desktop/narrow Chromium evidence and explicit limits; no tablet, dark-theme or assistive-technology matrix is established.
+
+**Current UI preservation has advisory limitations:**
+- Files: `examples/bootstrap5/project/features.py`, `examples/bootstrap5/project/templates/project/example_about.html`, `examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css`, `examples/bootstrap5/navigation_demo/templates/navigation_demo/node_content.html`, `.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-UI-REVIEW.md`.
+- Why fragile: the mobile introduction occupies much of the first screen; fixed active-state colors increase downstream override work; nested status text compounds relative font sizes to approximately 12.25px.
+- Safe modification: preserve accepted defaults during equivalent cleanup. Address copy density, semantic demo colors or explicit status sizing only as bounded presentation work with mobile and bilingual reflow checks.
+- Test coverage: the scoped preservation review is 20/24 with no blocker or demonstrated phase UI regression. It verifies existing browser receipts and selected screenshots, not fresh human accessibility acceptance. These advisory findings are outside the completed Sonar remediation criteria.
 
 **Experimental app opt-in and distribution ownership:**
 - Files: `src/crud_views_experimental/apps.py`, `src/crud_views_experimental/templatetags/crud_views_experimental_navigation.py`, `src/crud_views_experimental/templates/crud_views_experimental/navigation/`, `src/crud_views_experimental/static/crud_views_experimental/navigation/`, `scripts/check_navigation_dist.py`, `tests/test1/test_experimental_navigation_inventory.py`.
@@ -269,12 +287,12 @@ None independently confirmed. Partial ancestry and absent membership/rendering-v
 - Risk: source/template/jsdom checks and the harness's responsive, keyboard, reduced-motion and failure-case coverage have bounded scope; downstream runtime certification is not established. No defect or failed phase criterion is inferred.
 - Priority: Low; consumer-specific validation lane.
 
-**Current mapping is source inspection, not a fresh runtime matrix:**
-- What's not tested: this audit does not establish a new nox matrix, rebuilt wheel, recorder-enabled run, or universal browser/assistive-technology run.
-- Files: `noxfile.py`, `.github/workflows/tests.yml`, `.github/workflows/js.yml`, `tests/browser/`, `.planning/phases/06.58-make-stock-experimental-navigation-tree-styles-easier-for-th/06.58-REGRESSION.md`.
-- Risk: source evidence and recorded CI receipts should not be represented as a fresh release certification for every supported Python/Django/browser combination. The Phase 06.58 regression record preserves the initial full-core result (21,220 passed, three stale-expectation failures), corrected complete affected-file rerun (127 passed), and independent final integration selection (419 passed). It likewise distinguishes the initial example dependency-resolution failure from its successful isolated rerun. These are resolved invocations, not open product defects or evidence of a clean full-suite rerun. Focused/full browser captures use separate paths and both reports validate; borrowed development runtimes are not new package dependencies.
-- Priority: Low; keep verification claims tied to the exact revision, environment, and lane that produced them.
+**Verification evidence must retain its revision and lane:**
+- What's not tested: this mapping does not execute another matrix or observe new remote CI outcomes; universal browser/assistive-technology certification remains outside the recorded acceptance.
+- Files: `noxfile.py`, `.github/workflows/tests.yml`, `.github/workflows/js.yml`, `tests/browser/`, `.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-COMPLETION.md`, `.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LOCAL-ACCEPTANCE.md`.
+- Risk: current local evidence passes 20 installed core recorder modes, 10 example environments, crispy and Pydantic floors, schema validation, JavaScript/HTTP/browser and wheel/sdist checks on the published source. That evidence is wider than a source-only selection, but distinct from the four automatic GitHub Python jobs recorded as pending at the completion observation. Neither pending jobs nor historical PR analyses certify a new main revision.
+- Priority: Low; retain exact source, installed origin, environment, artifact hashes and observation time with each claim. No new test execution is needed merely to refresh this documentation.
 
 ---
 
-*Concerns audit: 2026-12-02*
+*Concerns audit: 2026-12-03*

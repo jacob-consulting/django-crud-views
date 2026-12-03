@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
-last_mapped_at: 2026-12-02
+last_mapped_commit: 03033f3a7d3164d1d09f435daa7310d324021b6a
+last_mapped_at: 2026-12-03
 ---
 # Technology Stack
 
-**Analysis Date:** 2026-12-02
+**Analysis Date:** 2026-12-03
 
 ## Languages
 
@@ -25,7 +25,7 @@ last_mapped_at: 2026-12-02
 
 **Package Manager:**
 - uv creates/install environments through `taskfile.yaml`; `noxfile.py` selects its virtualenv backend. No uv version is required in `pyproject.toml`.
-- Python lockfile: `uv.lock` is ignored in `.gitignore`; reproducible tool/doc installs use hashed `.github/requirements/ci.txt` and `docs/requirements.txt`.
+- Python lockfile: local `uv.lock` is present and ignored in `.gitignore`; reproducible tool/doc installs use hashed `.github/requirements/ci.txt` and `docs/requirements.txt`. Dependency floors and extras remain declared in `pyproject.toml`.
 - npm: `package.json` and committed `package-lock.json`; CI installs with `npm ci --ignore-scripts` in `.github/workflows/js.yml`.
 
 ## Frameworks
@@ -33,6 +33,7 @@ last_mapped_at: 2026-12-02
 **Core:**
 - Django >=4.2.0: generic class-based views, ORM, forms, templates, auth, sessions, messages, staticfiles and system checks; `pyproject.toml`, `src/crud_views/lib/views/`, `src/crud_views/checks.py`.
 - Pydantic >=2.2.1: typed ViewSet/configuration models and validation; `src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/settings.py`.
+- Pydantic also defines version-1 JSON report/trace contracts and generated schemas; preserve the declared dependency floor when changing these models (`src/crud_views/lib/manage_report.py`, `src/crud_views/lib/access_trace_export.py`, `noxfile.py` manual `manage_report_floor` session).
 - Bootstrap 5: default template/UI conventions in `src/crud_views/templates/crud_views/` and `src/crud_views/static/crud_views/js/adapters.js`. Example loads 5.3.3 in `examples/bootstrap5/project/templates/project/base.html`.
 - Experimental tree CSS uses `:where(...)` for visual defaults so ordinary theme classes can override them even when loaded earlier; structural grid placement, wrapping and focus rules remain explicit in `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`. Its class slots supply Bootstrap utilities such as `mb-0`, `p-2` and group underline in `src/crud_views_experimental/apps.py`.
 
@@ -82,6 +83,8 @@ last_mapped_at: 2026-12-02
 - Theme customization uses template overrides, registered defaults and app ordering; `CRUD_VIEWS_THEME` is ignored and checked with W110 (`src/crud_views/lib/settings.py`).
 - Replace experimental tree appearance through `experimental-navigation-tree:*` class slots; setting/project values replace a slot's class string rather than append. Consult `docs/experimental/navigation.md` and `src/crud_views_experimental/apps.py` for the supported slots; retain structural data attributes when overriding templates.
 - Keep integrations bounded and understandable to the developer; prefer opt-in extensions and preserve established paths unless a demonstrated need justifies change (`CLAUDE.md`).
+- Nested ORM ViewSets require the `default` database for ancestor/child reads and writes; nested permission checks also require their selected auth/Guardian tables and actor on `default`. Guards reject unsupported aliases rather than reroute them; top-level ViewSets and application-owned Resource loading have separate scope (`src/crud_views/lib/ancestor_db.py`).
+- Optional access observations use a standard-library `ContextVar`; they record decisions already computed by authorization gates. Synthetic trace execution and JSON/schema export remain local Django tooling (`src/crud_views/lib/access_trace.py`, `src/crud_views/lib/access_trace_runner.py`, `src/crud_views/lib/access_trace_export.py`).
 
 **Build:**
 - Package metadata/extras, wheel/sdist inclusion, Ruff, coverage and versioning: `pyproject.toml`.
@@ -89,6 +92,7 @@ last_mapped_at: 2026-12-02
 - Packaging validators: `scripts/check_dist.py`, `scripts/check_navigation_dist.py`, invoked by `noxfile.py`.
 - Documentation: `mkdocs.yml`, `.readthedocs.yaml`, `docs/requirements.in`, `docs/requirements.txt`.
 - MkDocs enables Mermaid fences through pymdownx.superfences and loads Mermaid 11.4.1 from jsDelivr plus `docs/js/mermaid-init.js` (`mkdocs.yml`).
+- SonarQube Cloud automatic analysis reads `.sonarcloud.properties`; Codecov upload/status configuration is in `.github/workflows/tests.yml`, `.github/workflows/publish.yml` and `codecov.yml`. These are development services rather than runtime package dependencies.
 - Localization: `settings_i18n.py`, German package catalogs under `locale/de/LC_MESSAGES/`, and tasks in `taskfile.yaml`.
 
 ## Platform Requirements
@@ -107,4 +111,4 @@ last_mapped_at: 2026-12-02
 
 ---
 
-*Stack analysis: 2026-12-02*
+*Stack analysis: 2026-12-03*

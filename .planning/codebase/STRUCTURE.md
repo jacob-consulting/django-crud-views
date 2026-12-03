@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
-last_mapped_at: 2026-12-02
+last_mapped_commit: 03033f3a7d3164d1d09f435daa7310d324021b6a
+last_mapped_at: 2026-12-03
 ---
 # Codebase Structure
 
-**Analysis Date:** 2026-12-02
+**Analysis Date:** 2026-12-03
 
 ## Directory Layout
 
@@ -22,6 +22,7 @@ django-crud-views/
 │   ├── test1/                      # Django integration/unit tests and HTML goldens
 │   ├── lib/                        # Shared Python test helpers
 │   ├── js/                         # Vitest browser-module tests
+│   ├── js-integration/             # Python-rendered HTML/JavaScript contracts
 │   └── browser/                    # Browser fixtures/tests
 ├── docs/                           # MkDocs tutorials, references, experimental docs
 ├── scripts/                        # Distribution/install checks and support scripts
@@ -64,6 +65,14 @@ django-crud-views/
 - Key files: `src/crud_views_guardian/lib/viewset.py`, `src/crud_views_workflow/lib/execution.py`, `src/crud_views_polymorphic/lib/create_select.py`, `src/crud_views_object_detail/lib/mixins.py`.
 - Workflow persistent history belongs to `src/crud_views_workflow/models.py` and `src/crud_views_workflow/migrations/`.
 - Property rendering/configuration belongs to `src/crud_views_object_detail/lib/resolvers.py` and `src/crud_views_object_detail/lib/config.py`.
+
+**Diagnostics and management commands:**
+- Purpose: Share collected configuration and authorization facts across HTML and CLI output.
+- Contains: Manage builders, access trace recording/runner/export, report schemas/adapters and command presentation.
+- Key files: `src/crud_views/lib/views/manage.py` owns section builders and per-view trace rows; `src/crud_views/lib/manage_report.py` owns typed sections and schema adaptation.
+- `src/crud_views/management/commands/cv_manage_view.py` owns mode admission, catalogue/selected-report dispatch, text/JSON formatting and exit statuses. Keep section collection in the configured manage builders.
+- `src/crud_views/lib/access_trace_runner.py` owns synthetic dispatch and declared limitations; `src/crud_views/lib/access_trace.py` owns the recording API; `src/crud_views/lib/access_trace_export.py` owns the export contract.
+- `src/crud_views/management/commands/cv_access.py` formats the shared trace; `src/crud_views/management/commands/cv_manage_group.py` ensures the configured group exists without assigning membership or permissions.
 
 **Experimental navigation app:**
 - Purpose: Keep opt-in navigation APIs, checks, templates and browser assets self-contained.
@@ -128,15 +137,18 @@ django-crud-views/
 - `src/crud_views/lib/link_access.py`: Explicit destination access checks.
 - `src/crud_views/lib/views/mixins.py`: Form validation/write lifecycle and table/filter mixins.
 - `src/crud_views/lib/deletion.py`: Delete behavior helpers.
+- `src/crud_views/lib/views/delete.py`: Delete request/method admission, preview and transactional form integration.
 - `src/crud_views/lib/resource.py`: Non-ORM Resource API.
 - `src/crud_views/lib/assets.py`, `src/crud_views/lib/pipeline.py`: Asset registry and lazy pipeline sources.
 - `src/crud_views/lib/navbar.py`, `src/crud_views/lib/breadcrumb.py`: Stable navigation presentation helpers.
 - `src/crud_views/lib/button_classes.py`, `src/crud_views/lib/icons.py`: Layered theme/project class and icon configuration.
+- `src/crud_views/lib/view/button_data.py`: Shared action/form leaf rendering data, attribute handling and label/icon normalization.
 - `src/crud_views_experimental/apps.py`: Installation-gated experimental navigation class defaults and checks.
 - `src/crud_views_experimental/static/crud_views_experimental/navigation/navigation.css`: Stock tree visual/structural styling boundary.
 - `src/crud_views/lib/manage_report.py`, `src/crud_views/lib/access_trace_runner.py`: Configuration and access reporting.
 
 **Testing:**
+- `tests/conftest.py`: Repository-level fixtures; `tests/check_manage_schema.py`: Report schema contract support.
 - `tests/test1/conftest.py`: Django test project configuration and fixtures.
 - `tests/test1/app/models.py`: Shared test models.
 - `tests/test1/od/`: Object-detail tests.
@@ -177,6 +189,8 @@ django-crud-views/
 - Implementation: Operation classes in `src/crud_views/lib/views/`; action/context helpers in `src/crud_views/lib/view/`.
 - Settings: `src/crud_views/lib/settings.py`; checks in `src/crud_views/checks.py` or the owning extension's checks integration.
 - Preserve leaf imports in `src/crud_views/lib/resource.py` and documented ViewSet initialization boundaries in `src/crud_views/lib/views/child.py`.
+- Diagnostics: Put reusable collection in `src/crud_views/lib/views/manage.py`, report shape/adaptation in `src/crud_views/lib/manage_report.py`, and command mode/formatting in `src/crud_views/management/commands/`. Keep access observations in `src/crud_views/lib/access_trace_runner.py` so CLI and manage pages share the same gate behavior.
+- Form button rendering: Follow `src/crud_views/lib/view/button_data.py` for normalized attributes and icon/label modes; static stock delete-control inspection belongs in `src/crud_views/lib/view/buttons.py` alongside the existing form checks.
 
 **Experimental Navigation:**
 - Library behavior: Add to the relevant private module in `src/crud_views_experimental/navigation/`; expose intentional API through `__init__.py`.
@@ -216,4 +230,4 @@ django-crud-views/
 
 ---
 
-*Structure analysis: 2026-12-02*
+*Structure analysis: 2026-12-03*

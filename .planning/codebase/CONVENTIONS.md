@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: ec007dfff7f72940c23c810c1248da09ba7bc780
-last_mapped_at: 2026-12-02
+last_mapped_commit: 03033f3a7d3164d1d09f435daa7310d324021b6a
+last_mapped_at: 2026-12-03
 ---
 # Coding Conventions
 
-**Analysis Date:** 2026-12-02
+**Analysis Date:** 2026-12-03
 
 ## Naming Patterns
 
@@ -84,6 +84,7 @@ last_mapped_at: 2026-12-02
 - Explain lifecycle boundaries, query attribution, import timing and unsupported cases rather than narrating assignments; see `src/crud_views_experimental/navigation/_diagnostics.py`.
 - Explain fixture restoration and setting-change pitfalls where they affect test isolation; see `pipeline_setting` in `tests/test1/conftest.py`.
 - Document byte-level extraction boundaries when HTML compatibility is intentional; see `tests/test1/test_form_buttons_golden.py`.
+- Keep static-analysis suppressions narrow and explain the actual boundary. `tests/js/helpers/load.js` marks the intentional execution of shipped static JavaScript with `NOSONAR S1523`; its comments explain the jsdom window proxy and fixed package-directory lookup.
 
 **JSDoc/TSDoc:**
 - Not applicable to this Python and JavaScript repository. Python significant APIs use docstrings in `src/crud_views_experimental/navigation/__init__.py`; JavaScript test helpers use ordinary comments in `tests/js/helpers/load.js`.
@@ -101,6 +102,7 @@ last_mapped_at: 2026-12-02
 - Keep declarations, resolved records, rendered HTML and exported data distinct. `Navigation.resolve()` returns `ResolvedNavigation`; `to_data()` returns independent recursive copies, and `render()` produces HTML; see `src/crud_views_experimental/navigation/__init__.py`.
 - Use explicit booleans and named exception paths for validation; see `cv_is_modal_request` in `src/crud_views/lib/view/base.py` and `get_mode` in `src/crud_views_experimental/navigation/_diagnostics.py`.
 - Keep browser observations and validation separate: `tests/browser/experimental-navigation.cjs` captures actual computed values, geometry and native keyboard state, then checks them through shared `validateStyleAcceptance`/`validateStyleFacts` functions. Use explicit expected fixture values and independent observations when agreement between two measurements could conceal a defect.
+- Use context-manager teardown for temporary observation state; `recording()` in `src/crud_views/lib/access_trace.py` resets its ContextVar token in `finally`, and the autouse fixture in `tests/conftest.py` clears its recorder even when a test raises. Observations must not replace permission gates or cache their decisions.
 
 ## Module Design
 
@@ -112,6 +114,7 @@ last_mapped_at: 2026-12-02
 **Barrel Files:**
 - Package `__init__.py` files curate imports; expose public view classes through `src/crud_views/lib/views/__init__.py` rather than exposing every internal helper.
 - Keep declaration imports settings-safe and inert; `src/crud_views_experimental/navigation/__init__.py` defers operational imports and explicitly marks its late integration export.
+- Keep the experimental surface explicitly inventoried in `docs/development/stability.md`. `tests/test1/test_experimental_navigation_inventory.py` discovers actual exports, fields, methods, parameters, settings, templates, DOM contracts, assets, translations and demo entry points; additions must have matching stability rows rather than broad discovery exemptions.
 
 **Project constraints:**
 - Developer maintainability is a hard constraint alongside correctness. Avoid hidden state, broad abstractions and extra queries without demonstrated need; see `CLAUDE.md`.
@@ -121,4 +124,4 @@ last_mapped_at: 2026-12-02
 
 ---
 
-*Convention analysis: 2026-12-02*
+*Convention analysis: 2026-12-03*

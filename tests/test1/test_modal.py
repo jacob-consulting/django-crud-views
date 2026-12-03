@@ -286,7 +286,8 @@ def test_check_modal_size_rejects_bootstrap_class_names():
 
     messages = [m for m in check_messages(OldSizeDeleteView) if m.id == "viewset.E250"]
     assert len(messages) == 1
-    assert "'modal-lg'" in messages[0].msg and "use 'lg'" in messages[0].msg
+    assert "'modal-lg'" in messages[0].msg
+    assert "use 'lg'" in messages[0].msg
 
 
 def test_check_modal_size_none_is_reported_not_crashed():

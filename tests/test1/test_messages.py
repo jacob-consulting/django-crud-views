@@ -167,7 +167,8 @@ def test_cv_messages_renders_nothing_without_messages_in_the_context():
 def test_create_message_renders_as_an_alert(client_publisher_add_view: Client, cv_publisher):
     response = client_publisher_add_view.post("/publisher/create/", {"name": "Penguin"}, follow=True)
     html = response.content.decode()
-    assert response.redirect_chain and response.status_code == 200
+    assert response.redirect_chain
+    assert response.status_code == 200
     assert 'class="alert alert-success alert-dismissible fade show"' in html
     assert "data-cv-alert-dismiss" in html
     assert "<strong>Penguin</strong>" in html

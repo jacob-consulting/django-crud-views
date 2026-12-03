@@ -94,7 +94,8 @@ def test_documented_heading_icon_defaults_match_registry():
         if value == "Absent (inherits shared styling)":
             assert key not in DEFAULT_BUTTON_CLASSES
         else:
-            assert value.startswith('`"') and value.endswith('"`')
+            assert value.startswith('`"')
+            assert value.endswith('"`')
             assert DEFAULT_BUTTON_CLASSES[key] == value[2:-2]
     assert {key for key in DEFAULT_BUTTON_CLASSES if ":icon-" in key and key.startswith("heading")} == {
         key for key, value in documented.items() if value != "Absent (inherits shared styling)"

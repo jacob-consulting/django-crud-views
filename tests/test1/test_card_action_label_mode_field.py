@@ -28,13 +28,17 @@ def test_removed_no_label_presence_rejected(entry, value, mode):
     data = {"key": "detail", "no_label": value}
     if mode is not None:
         data["label_mode"] = mode
-    with pytest.raises(ValidationError) as error:
-        if entry == "constructor":
+    if entry == "constructor":
+        with pytest.raises(ValidationError) as error:
             CardAction(**data)
-        elif entry == "mapping":
-            CardAction.model_validate(UserDict(data))
-        else:
-            CardAction.model_validate_json(json.dumps(data))
+    elif entry == "mapping":
+        mapping = UserDict(data)
+        with pytest.raises(ValidationError) as error:
+            CardAction.model_validate(mapping)
+    else:
+        serialized = json.dumps(data)
+        with pytest.raises(ValidationError) as error:
+            CardAction.model_validate_json(serialized)
     assert "CardAction.no_label" in str(error.value)
     assert 'label_mode="icon"' in str(error.value)
 

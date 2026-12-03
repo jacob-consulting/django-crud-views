@@ -133,8 +133,9 @@ def test_custom_manage_subclass_inherits_active_group_gate_and_hiding(
     request.user = user_author_view
     assert CustomManage.cv_has_access(user_author_view) is False
     assert CustomManage.cv_get_inaccessible_actions() == "hide"
+    manage_view = CustomManage.as_view()
     with pytest.raises(PermissionDenied):
-        CustomManage.as_view()(request)
+        manage_view(request)
     user_author_view.groups.add(Group.objects.get_or_create(name=crud_views_settings.manage_group)[0])
     assert CustomManage.cv_has_access(user_author_view) is True
     response = CustomManage.as_view()(request)

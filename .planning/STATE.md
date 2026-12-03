@@ -1,25 +1,26 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.59"
-current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
-current_plan: 36
-status: executing
-stopped_at: Completed 06.59-35-PLAN.md
-last_updated: "2026-12-03T14:17:00.166Z"
-last_activity: 2026-12-02
-last_activity_desc: Phase 06.59 execution started
-state_head: 37a3a8446a9a4032499afad08e07b79ba083892e
+current_phase: 7
+current_phase_name: Theme-surface stability policy
+current_plan: Not started
+status: planning
+stopped_at: Phase 06.59 complete, ready to plan Phase 7
+last_updated: "2026-12-03T18:46:42.884Z"
+last_activity: 2026-12-03
+last_activity_desc: Phase 06.59 complete, transitioned to Phase 7
+state_head: 01d2e9bf839c532cf179ad9e34d6a2551098c79a
 progress:
   total_phases: 66
-  completed_phases: 64
+  completed_phases: 65
   total_plans: 388
-  completed_plans: 387
+  completed_plans: 388
+  percent: 98
 milestone_name: milestone
 ---
 
 Total Phases: 66
-Completed Phases: 64
+Completed Phases: 65
 
 # Project State
 
@@ -28,19 +29,26 @@ Completed Phases: 64
 See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.59 — Resolve all SonarQube findings before Phase 07 (#426)
+**Current focus:** Phase 07 — Theme-surface stability policy (not started)
 
 ## Current Position
 
-Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
-Current Plan: 36
-Total Plans in Phase: 36
-Status: Ready to execute
-Last activity: 2026-12-02 — Phase 06.59 execution started
+Phase: 7 — Theme-surface stability policy
+Current Plan: Not started
+Total Plans in Phase: 0
+Status: Ready to plan
+Last activity: 2026-12-03 — Phase 06.59 complete, transitioned to Phase 7
 
-Next: $gsd-execute-phase 06.59
+Next: $gsd-discuss-phase 07
 
-Progress: [█████████░] 97% of phases complete (64/66); 387/388 plans executed
+Progress: [█████████░] 98% of phases complete (65/66); 388/388 planned plans executed
+
+### Phase 06.59 complete — 2026-12-03
+
+- All36plans and89indexedtasks complete. Independentgoalverification passed29/29 must-haves, no pending human verification. Currentstrictterminalhandoff/1139keys/82aliases/44observations pass.
+- Exactpublishedc0d54fa9 hasfreshanalysis7dc59d45-7325-4d84-9b7d-1881baf8906f, qualitygateOK/reliabilityA/securityA/100%hotspotreview:1011FIXED100Accept28falsepositive,0hotspots. FinalCLIkeyexplicitlyFIXED. Approvedcompletioncomment: https://github.com/jacob-consulting/django-crud-views/issues/426#issuecomment-7387990245. Issue remainsopen; Phase7hasnotstarted.
+- Freshrequiredverification:424776corepasses across20modes,8790examples,crispy5111+5111,Pydantic493,50schema verdicts;JS584/HTTP3/validator9/browser33/53screenshots+packagearchives;current335-inputreviewCLEAN. FourPythonCIjobswerependingatcapturedobservation, distinguished fromthe completecurrentlocalmatrix.
+- Canonicalphase.complete ranonce after36SUMMARYa60e5ba2 andpassedverification. Boundeddisplaycounts aligned36/36and65/66+388/388withoutunscopedprogressrewrite. OriginaluserstateJSONbytespreserved; laterjournalsstaylocal. CLIwarningreferencesarephase-relativeevidencepaths andspace-separatedcommands alreadycheckedbythe verifier; issue-scopedAC01–06traceabilityisliveinVERIFICATION ratherthanunrelatedglobalREQIDs.
 
 ### Phase 06.59 plan 35 — 2026-12-03
 
@@ -2431,7 +2439,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 341
+- Total plans completed: 377
 
 - Total plans completed: 186
 - Average duration: -
@@ -2501,6 +2509,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.56 | 8 | - | - |
 | 06.57 | 2 | - | - |
 | 06.58 | 2 | - | - |
+| 06.59 | 36 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -3467,5 +3476,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-12-03T04:53:04.747Z
-Stopped at: Completed 06.59-35-PLAN.md
+Stopped at: Phase 06.59 complete, ready to plan Phase 7
 Resume file: None

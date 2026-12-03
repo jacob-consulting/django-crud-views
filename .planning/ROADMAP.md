@@ -2756,7 +2756,7 @@ Plans:
 5. Obtain a fresh passing applicable SonarQube quality gate, including new-code reliability A and security A, with no unexplained remaining in-scope findings.
 6. Link the completion evidence from the Phase 7 entry prerequisite before its work starts.
 
-**Plans:** 33/36 plans executed
+**Plans:** 34/36 plans executed
 
 Plans:
 **Wave 1**
@@ -2801,7 +2801,7 @@ Plans:
 - [x] 06.59-33-PLAN.md — Prove installed-package compatibility and dependency floors (Wave 4)
 
 **Wave 5** *(blocked on Wave 4 completion)*
-- [ ] 06.59-34-PLAN.md — Complete browser/package acceptance, review and release evidence (Wave 5)
+- [x] 06.59-34-PLAN.md — Complete browser/package acceptance, review and release evidence (Wave 5)
 
 **Wave 6** *(blocked on Wave 5 completion)*
 - [ ] 06.59-35-PLAN.md — Authorize and perform remote disposition and publication (Wave 6)
@@ -2979,5 +2979,5 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 8/8 | Complete | 2026-12-01 |
 | 06.57. Explicit navigation root on a flat question detail page (#428) | 2/2 | Complete | 2026-12-02 |
 | 06.58. Make stock experimental navigation tree styles easier for themes to override (#430) | 2/2 | Complete | 2026-12-02 |
-| 06.59. Resolve all SonarQube findings before Phase 07 (#426) | 33/36 | In Progress | - |
+| 06.59. Resolve all SonarQube findings before Phase 07 (#426) | 34/36 | In Progress | - |
 | 7. Theme-surface stability policy | 0/TBD | Not started | - |

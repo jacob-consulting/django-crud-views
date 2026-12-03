@@ -67,7 +67,8 @@ def test_core_nested_create_control_agrees_with_parent_state(client, monkeypatch
     linked = any(href.split("?", 1)[0] == create_url for href in hrefs)
     observed = {"linked": linked, "state_objects": [type(obj).__name__ for obj in calls]}
     assert linked is enabled, f"{page} create control disagrees with direct GET/POST: {observed}"
-    assert calls and all(isinstance(obj, Publisher) and obj.pk == parent.pk for obj in calls)
+    assert calls
+    assert all(isinstance(obj, Publisher) and obj.pk == parent.pk for obj in calls)
 
 
 @pytest.mark.django_db

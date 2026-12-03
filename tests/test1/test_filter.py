@@ -207,7 +207,8 @@ def test_filter_endpoint_fields_then_actions_then_hidden_wrapper(
     assert all(el.getparent().getparent() is wrapper for el in hidden)
     assert (wrapper.get("class"), hidden[0].getparent().get("class")) == ("mb-3", "")
     # the hidden wrapper is a separate, later sibling and holds no visible action
-    assert wrapper is not group and wrapper.getparent() is group.getparent()
+    assert wrapper is not group
+    assert wrapper.getparent() is group.getparent()
     siblings = list(group.getparent())
     assert siblings.index(group) < siblings.index(wrapper)
     assert wrapper.cssselect("button, input[type=submit], input[type=reset]") == []
@@ -249,11 +250,16 @@ def test_filter_actions_honor_the_list_view_form_modes(
         assert span.text == label
         inline = button.cssselect("i")
         if mode == "label":
-            assert inline == [] and not span.get("class") and button.get("title") is None
+            assert inline == []
+            assert not span.get("class")
+            assert button.get("title") is None
         elif mode == "both":
-            assert icon_class in inline[0].get("class") and not span.get("class") and button.get("title") is None
+            assert icon_class in inline[0].get("class")
+            assert not span.get("class")
+            assert button.get("title") is None
         else:
-            assert icon_class in inline[0].get("class") and span.get("class") == "visually-hidden"
+            assert icon_class in inline[0].get("class")
+            assert span.get("class") == "visually-hidden"
             assert (button.get("title"), button.get("data-cv-tooltip")) == (label, "form")
     assert (apply_.get("id"), reset.get("id")) == ("filter-button", "filter-button-reset")
 

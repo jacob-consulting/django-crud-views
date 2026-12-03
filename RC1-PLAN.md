@@ -10,7 +10,7 @@ which resolved every SonarQube finding from [#426](https://github.com/jacob-cons
 - **06.59 did not touch the files the phases below target.** I re-checked every cited location on `c21e54c`; only line numbers moved, and they are updated below.
 - **06.59 kept the broad `except Exception` sites** in `templatetags/crud_views.py`, `icons.py` and `button_classes.py`. They stay on the post-1.0 list.
 
-Phase numbers continue the inserted-decimal series before Phase 7. `06.60`–`06.66` are free, and `06.6`/`06.60` can
+Phase numbers continue the inserted-decimal series before Phase 7. `06.60`–`06.67` are free, and `06.6`/`06.60` can
 coexist the same way `06.1`/`06.10` and `06.2`/`06.20` already do. Every new phase keeps the existing ordering
 rule: "complete before Phase 7 freezes the surface".
 
@@ -23,26 +23,27 @@ All three maintainer decisions are made. Copy them into each relevant phase's CO
 |----|----------|-------------|---------|
 | D1 | Django 6.1: cap or support? | **DECIDED 2026-12-03:** support Django 4.2, 5.2, 6.0 **and 6.1** at 1.0, with no upper bound. Keep 4.2 for adoption: pepy, last 90 days: 5.2 ≥34.6%, 6.1 ≥15.6%, 6.0 ≥4.1%, 4.2 ≥3.8% and declining. Add a support policy to stability.md: dropping a Django version that has reached upstream end of life happens in a minor release, announced in the changelog. Drop 4.2 in a 1.x minor once it costs something | 06.63, 06.64 (README matrix) |
 | D2 | `OrderedUpDownPermissionRequired`: rename or accept? | **DECIDED 2026-12-03:** hard rename to `OrderedDownViewPermissionRequired`. No alias and no error shim for the old name. A `### Breaking` changelog entry plus a migration-guide entry | 06.62 |
-| D3 | Phase 7 scope | **DECIDED 2026-12-03:** tier the theme surface **by category**, based on what the three published themes actually use. Names are listed once, in the reference pages; `stability.md` tiers each category, and a guard test compares the reference tables with the code registries in both directions. STAB-01 is reworded accordingly. Evidence and tiers: see Phase 07 | 06.65, 07 |
+| D3 | Phase 7 scope | **DECIDED 2026-12-03:** tier the theme surface **by category**, based on what the three published themes actually use. Names are listed once, in the reference pages; `stability.md` tiers each category, and a guard test compares the reference tables with the code registries in both directions. STAB-01 is reworded accordingly. Evidence and tiers: see Phase 07 | 06.66, 07 |
 
 ## Overview
 
 | Wave | Phases (run in parallel) | Closes | Depends on |
 |------|--------------------------|--------|------------|
 | — | 06.59 ✔ merged (#433) | B5 | — |
-| 1 | 06.60, 06.61, 06.62, 06.63, 06.64 | B1, B2, B6 (config), B7, B8, B9 (stability.md + reference pages), B11, B12, plus K1, F4, F5, I1–I3, F9 | D1 ✔, D2 ✔ |
-| 2 | 06.65, 06.66 | B3, B9 (guide), B10, plus F1, F11 | Wave 1 merged, D3 ✔ |
-| 3 | 07 | B4 | 06.65 (06.59 prerequisite already met) |
+| 1 | 06.60, 06.61, 06.62, 06.63, 06.64, 06.65 | B1, B2, B6 (config), B7, B8, B9 (stability.md + reference pages), B11, B12, plus K1, F4, F5, I1–I3, F9, and the rc1 part of #434 (canary) | D1 ✔, D2 ✔ |
+| 2 | 06.66, 06.67 | B3, B9 (guide), B10, plus F1, F11 | Wave 1 merged, D3 ✔ |
+| 3 | 07 | B4 | 06.66 (06.59 prerequisite already met) |
 | 4 | 08 | B6 (cut), the rc1 release | Everything above |
 
 The waves exist to avoid shared-file conflicts:
 - Within a wave, phases touch disjoint files. The only shared file is `CHANGELOG.md`, where conflicts are trivial append merges.
-- `stability.md` is edited by 06.62, then 06.65, then 07, one wave each.
-- `migrating-1.0.md` is restructured once in 06.66, after every Wave 1 change that needs a guide entry has landed. In Wave 1, only 06.62 adds to it (the D2 rename).
+- `stability.md` is edited by 06.62, then 06.66, then 07, one wave each.
+- `migrating-1.0.md` is restructured once in 06.67, after every Wave 1 change that needs a guide entry has landed. In Wave 1, only 06.62 adds to it (the D2 rename).
 - In Wave 1, `stability.md` belongs to 06.62 alone, which also writes the D1 support policy.
 
-Renumbering from the previous draft: 06.59→06.60, 06.60→06.61, 06.61→06.62, 06.62→06.63, 06.63→06.64. The
-Sonar phase (previously 06.64) is dropped because 06.59 already did it. 06.65 and 06.66 keep their numbers.
+Renumbering history (no phase is inserted into ROADMAP yet):
+- **First revision:** 06.59→06.60, 06.60→06.61, 06.61→06.62, 06.62→06.63, 06.63→06.64. The Sonar phase was dropped because 06.59 (#433) already did it.
+- **Second revision, 2026-12-03:** the new Wave 1 phase "Downstream canary for Tabler and CoreUI" became 06.65. The #89 classification moved 06.65→06.66, and the migration guide moved 06.66→06.67.
 
 ---
 
@@ -99,9 +100,9 @@ Sonar phase (previously 06.64) is dropped because 06.59 already did it. 06.65 an
   - Add the Django support policy (D1): "Supported: Django 4.2, 5.2, 6.0, 6.1. Dropping a Django version that has reached upstream end of life happens in a minor release, announced in the changelog."
   - Remove the "Example-only surfaces and Phase 7 handoff" text and the example-internals paragraphs (`stability.md:5,407-441`). Keep the experimental inventory table, which its guard test reads.
   - Changelog: under `### Breaking`, the rename; under **Added**, the re-exports.
-  - `docs/migrating-1.0.md`: a short entry for the rename (an import replacement), per the project rule. 06.66 later files it into the restructured guide.
+  - `docs/migrating-1.0.md`: a short entry for the rename (an import replacement), per the project rule. 06.67 later files it into the restructured guide.
 - **Success criteria:**
-  1. A test imports every name stability.md lists for core, guardian and workflow, from the stated module. This is the seed of F1, which 06.65 extends.
+  1. A test imports every name stability.md lists for core, guardian and workflow, from the stated module. This is the seed of F1, which 06.66 extends.
   2. `OrderedUpDownPermissionRequired` no longer exists anywhere in the repository except the changelog and the migration guide (`git grep`).
   3. `grep -n "Phase 7\|handoff" docs/development/stability.md` returns nothing, and the experimental inventory guard still passes.
 - **Effort:** S.
@@ -116,7 +117,7 @@ Sonar phase (previously 06.64) is dropped because 06.59 already did it. 06.65 an
   - Make sure the Render demo deploys a tested Django. Without a cap it gets the newest release, so pin it in `requirements/demo.txt` or a constraint in `render.yaml`, or accept "newest" now that 6.1 is in the matrix and note it in `demo.md`.
   - Add pre-release `parse`/`serialize` (e.g. `rc` with `pre_n`) to `[tool.bumpversion]` so that `bump-my-version bump --new-version 1.0.0rc1` writes `1.0.0rc1` to all four files. Verify on a scratch copy only; do not bump.
   - `SECURITY.md`: supported versions become "latest 1.0 pre-release / 1.0.x". List all six apps.
-  - `navigation_demo/tests.py`, the jsdom export test (`test_export_script_consumes_real_page_and_empty_data_with_text_content`): skip with a clear reason when `jsdom` can't be resolved. Mention `npm ci` in CONTRIBUTING or EXAMPLE-MANAGEMENT-COMMANDS.
+  - `navigation_demo/tests.py`, the jsdom export test (`test_export_script_consumes_real_page_and_empty_data_with_text_content`): skip with a clear reason when `jsdom` can't be resolved. Mention `npm ci` in EXAMPLE-MANAGEMENT-COMMANDS.md. CONTRIBUTING.md belongs to 06.65 in this wave.
   - **Note:** 06.59 already touched `noxfile.py` (`CORE_TEST_EXTRAS`) and `.github/workflows/demo.yml`. Build on those versions.
 - **Success criteria:**
   1. CI runs the core and example suites on Django 6.1 for Python 3.12–3.15, and they pass. A fresh `uv pip install .` resolves to 6.1.x, which is now in the matrix.
@@ -145,11 +146,42 @@ Sonar phase (previously 06.64) is dropped because 06.59 already did it. 06.65 an
   3. `grep -rnE "Phase [0-9]|stage [0-9][a-c]?|D-[0-9]{2}|Roastery" docs/reference` returns nothing.
 - **Effort:** S–M.
 
+### Phase 06.65: Run the Tabler and CoreUI test suites against core in CI (downstream canary, rc1 part of #434)
+
+- **Goal:** A core PR that breaks the published Tabler or CoreUI theme shows up on that PR, and does not first surface in the theme's next CI run.
+- **Source:** [#434](https://github.com/jacob-consulting/django-crud-views/issues/434), the Tabler and CoreUI part. The AdminLTE and Extensions rows and the decision to make the canary blocking stay on 1.1.0.
+- **Evidence (2026-12-03):** I ran both themes' three suites against core `main` (`c21e54c`, Django 6.1.4).
+  - **CoreUI:** all green (37 + 162 + 88 passed).
+  - **Tabler:** 1 failure, `test_upstream_stock_adapters_cover_what_the_theme_script_did`. #433 changed `adapters.js` from `getAttribute("data-js-namespace")` to `dataset.jsNamespace`, with unchanged behaviour, and the theme test searches core's source for the literal string.
+  - **Why nobody noticed:** the themes' CI installs core from `git+…@main`, but runs only on the theme's own pushes and PRs, so the break went unseen.
+  - **The fix belongs in Tabler:** the maintainer files the Tabler issue, which replaces the source-text assertion with a behaviour check.
+- **Scope:**
+  - Add a new workflow `.github/workflows/downstream.yml`:
+    - A matrix of `django-crud-views-tabler` and `django-crud-views-coreui`, on one Python/Django pair (the newest supported).
+    - Check out the theme's default branch.
+    - Install core from the PR checkout with `[workflow,polymorphic,guardian,ordered]`, plus the theme with `[test]`, using `--no-sources` (the theme's own nox pattern), so the theme's `git+…@main` requirement can't win.
+    - Print the installed origins of `crud_views` and the theme package, like the `_INSTALLED_PROJECT_ORIGIN` check in core's noxfile.
+    - Run the theme's three suites with their settings modules (`tests/crispy_<t>`, `tests/crud_views_<t>`, `tests/django_<t>`).
+  - Triggers: PRs touching `src/**` or `pyproject.toml`, a weekly schedule, and `workflow_dispatch`.
+  - Non-blocking: `continue-on-error: true` on the job, and not a required check.
+  - A short CONTRIBUTING.md section on reading a canary failure:
+    - core broke the contract: fix core, or treat it as a breaking change;
+    - the theme test used core internals: fix the theme;
+    - the theme itself is red: this is noise and can be ignored.
+- **Not in scope:** AdminLTE (architecture under review by the maintainer), Extensions, making the job blocking, and the theme-side test fixes.
+- **Success criteria:**
+  1. The workflow runs on a PR that touches `src/**`, and the logs show that core was imported from the PR checkout, not from git main.
+  2. CoreUI is green. Tabler is green once its brittle test is fixed upstream; until then, its expected red is documented in the phase summary.
+  3. A deliberate break on a throwaway branch (e.g. renaming one class key) turns both rows red, while core's own suite would have passed it.
+  4. The job never blocks a merge.
+- **Effort:** S.
+- **Files:** only the new workflow file and CONTRIBUTING.md, which no other Wave 1 phase touches.
+
 ---
 
 ## Wave 2: contract work that builds on Wave 1
 
-### Phase 06.65: Classify the documented non-theme API and guard it in both directions (#89)
+### Phase 06.66: Classify the documented non-theme API and guard it in both directions (#89)
 
 - **Goal:** Every name the reference docs tell users to import is explicitly stable, provisional or internal, and a test keeps stability.md and the code in sync.
 - **Findings:** B3, F1, F11.
@@ -181,7 +213,7 @@ Sonar phase (previously 06.64) is dropped because 06.59 already did it. 06.65 an
   3. `mkdocs build --strict` passes.
 - **Effort:** M.
 
-### Phase 06.66: Restructure the 1.0 migration guide for upgraders
+### Phase 06.67: Restructure the 1.0 migration guide for upgraders
 
 - **Goal:** A 0.29.x user starts at "who this is for → run the checks → checklist" and reaches every change from a TOC.
 - **Findings:** B10, the guide part of B9.
@@ -230,11 +262,11 @@ Sonar phase (previously 06.64) is dropped because 06.59 already did it. 06.65 an
 - **Requirement changes to carry into REQUIREMENTS.md:**
   - **STAB-01:** "`stability.md` tiers the theme surface by category; the names are listed once, in the reference pages (icons, button classes, templates, JavaScript), with no wildcards." This replaces "explicit names in `stability.md`".
   - **STAB-02:** the tiers are stable, presentation, provisional and internal. "Provisional" reuses the experimental rule: a minor release may change it, with changelog and migration notes, and patch releases stay compatible.
-  - **STAB-03:** the guard test compares each reference table with its code registry in both directions (`DEFAULT_ICONS`, `DEFAULT_BUTTON_CLASSES` plus the workflow keys, `LEAF_KEYS`/`LOCATIONS`, the stable template files, the tag library). It builds on the 06.65 guard instead of creating a separate `test_stability_doc.py`.
+  - **STAB-03:** the guard test compares each reference table with its code registry in both directions (`DEFAULT_ICONS`, `DEFAULT_BUTTON_CLASSES` plus the workflow keys, `LEAF_KEYS`/`LOCATIONS`, the stable template files, the tag library). It builds on the 06.66 guard instead of creating a separate `test_stability_doc.py`.
   - **STAB-04:** a public helper designed for the themes' use case, which both checks reduce to: e.g. `icons_for_library(prefix) -> list[tuple[key, name]]`, with or without an `is_library_renderer(prefix, renderer)` primitive. Both themes' `checks.py` stop importing `_get_renderers`/`_icon_str` (follow-up PRs in the theme repos).
   - **STAB-05:** also decides whether `crispy_floor` / `manage_report_floor` run in CI, or whether the floors are documented as best effort. 06.59 verified crispy and Pydantic floor parity (`7e3d964`), which is useful evidence for that decision.
   - **STAB-06:** unchanged.
-- **Out of scope:** a CI canary that runs the published themes' test suites against core is tracked in [#434](https://github.com/jacob-consulting/django-crud-views/issues/434) (milestone 1.1.0).
+- **Canary:** the Tabler and CoreUI canary from 06.65 runs during this phase. STAB-04's helper and the theme follow-up PRs are exactly the kind of change it should watch. The AdminLTE and Extensions rows and blocking mode stay on [#434](https://github.com/jacob-consulting/django-crud-views/issues/434) (milestone 1.1.0).
 - **Effort:** M.
 
 ## Wave 4
@@ -260,12 +292,12 @@ Sonar phase (previously 06.64) is dropped because 06.59 already did it. 06.65 an
 
 ## Process notes
 
-- **Inserting phases:** use the usual GSD insert flow for 06.60–06.66 and 08. Use `$gsd-workspace --new` per phase, following the CLAUDE.md worktree convention (e.g. `cv-phase-06-60`, branch `gsd/phase-06.60`).
+- **Inserting phases:** use the usual GSD insert flow for 06.60–06.67 and 08. Use `$gsd-workspace --new` per phase, following the CLAUDE.md worktree convention (e.g. `cv-phase-06-60`, branch `gsd/phase-06.60`).
 - **Codebase maps:** after each `$gsd-ship`, run `$gsd-map-codebase`. That is due now for 06.59. In a parallel wave, run it once after the last phase of the wave merges, not after each one.
 - **Merge order within a wave:** any order. Rebase the remaining branches on `CHANGELOG.md` only.
 - **ROADMAP and STATE bookkeeping on `main`:**
   - The 06.59 entry is still unticked (`- [ ] **Phase 06.59 …`), and STATE.md says "executing / Next: $gsd-execute-phase 06.59" although #433 is merged. Close these out before inserting the new phases.
-  - Then update Phase 07's "Additional ordering" list to name 06.60–06.66 as "must settle before this freeze".
+  - Then update Phase 07's "Additional ordering" list to name 06.60–06.67 as "must settle before this freeze".
   - Fix the older 06.33/06.55 progress-row drift at the same time (F13).
 
 ## Out of scope for rc1 (1.0-final backlog, from RELEASE-READINESS.md)

@@ -25,11 +25,15 @@ from crud_views.lib.viewset import _REGISTRY, _REGISTRY_LOCK
 
 
 def _identity(viewset):
+    if viewset.is_resource:
+        kind = "resource"
+    elif viewset._ancestor_provider == "guardian":
+        kind = "guardian"
+    else:
+        kind = "model"
     return {
         "name": viewset.name,
-        "kind": "resource"
-        if viewset.is_resource
-        else ("guardian" if viewset._ancestor_provider == "guardian" else "model"),
+        "kind": kind,
         "backing_class": f"{viewset.model.__module__}.{viewset.model.__qualname__}",
         "parent": viewset.parent.name if viewset.parent is not None else None,
     }
@@ -51,19 +55,20 @@ def _format_json(report):
     return json.dumps(report.model_dump(mode="json"), ensure_ascii=True, allow_nan=False, indent=2)
 
 
+def _render_fields(value, prefix, lines):
+    if isinstance(value, dict) and value:
+        for key, item in value.items():
+            _render_fields(item, f"{prefix}.{key}" if prefix else key, lines)
+    elif isinstance(value, list) and value:
+        for index, item in enumerate(value):
+            _render_fields(item, f"{prefix}[{index}]", lines)
+    else:
+        lines.append(f"{_text(prefix)}: {_text(value)}")
+
+
 def _format_text(report, style):
     # An explicit field tree retains every validated fact, including empty/default values.
     lines = []
-
-    def render(value, prefix=""):
-        if isinstance(value, dict) and value:
-            for key, item in value.items():
-                render(item, f"{prefix}.{key}" if prefix else key)
-        elif isinstance(value, list) and value:
-            for index, item in enumerate(value):
-                render(item, f"{prefix}[{index}]")
-        else:
-            lines.append(f"{_text(prefix)}: {_text(value)}")
 
     def heading(label):
         lines.append(style.MIGRATE_HEADING(_text(label)))
@@ -71,15 +76,15 @@ def _format_text(report, style):
     data = report.model_dump(mode="json")
     heading(_("ViewSet configuration"))
     for key in ("version", "kind", "status", "selection"):
-        render(data[key], key)
+        _render_fields(data[key], key, lines)
     if report.data is None:
-        render(None, "data")
+        _render_fields(None, "data", lines)
     elif report.kind == "catalogue":
         heading(_("Catalogue"))
-        render(data["data"], "data")
+        _render_fields(data["data"], "data", lines)
     else:
         heading(_("Identity"))
-        render(data["data"]["identity"], "data.identity")
+        _render_fields(data["data"]["identity"], "data.identity", lines)
         for key, label in (
             ("facts", _("Facts")),
             ("presentation", _("Presentation")),
@@ -97,26 +102,28 @@ def _format_text(report, style):
                 heading(_("%(section)s (ViewSet-wide)") % {"section": label})
             if key == "permissions" and report.data.permissions.data is not None:
                 permissions = report.data.permissions.data
-                lines.append(_text(_("Holder rows show direct grants; the selected actor row shows effective grants.")))
-                lines.append(
-                    _text(
-                        _("Resource grants are global; there are no per-item grants.")
-                        if permissions.grant_kind == "resource"
-                        else _(
-                            "Model grants are global; Guardian object counts are reported separately where applicable."
-                        )
-                    )
-                )
-                if permissions.holder_visibility == "hidden":
-                    lines.append(_text(_("User-holder details and superuser names are hidden; counts remain visible.")))
-                if permissions.superusers.meaning == "global_grants_not_strict_object_helper":
-                    lines.append(
-                        _text(_("Active superuser totals describe global grants, not the strict object helper."))
-                    )
-            render(data["data"][key], f"data.{key}")
+                lines.extend(_permission_notes(permissions))
+            _render_fields(data["data"][key], f"data.{key}", lines)
     heading(_("Errors"))
-    render(data["errors"], "errors")
+    _render_fields(data["errors"], "errors", lines)
     return "\n".join(lines)
+
+
+def _permission_notes(permissions):
+    lines = []
+    lines.append(_text(_("Holder rows show direct grants; the selected actor row shows effective grants.")))
+    lines.append(
+        _text(
+            _("Resource grants are global; there are no per-item grants.")
+            if permissions.grant_kind == "resource"
+            else _("Model grants are global; Guardian object counts are reported separately where applicable.")
+        )
+    )
+    if permissions.holder_visibility == "hidden":
+        lines.append(_text(_("User-holder details and superuser names are hidden; counts remain visible.")))
+    if permissions.superusers.meaning == "global_grants_not_strict_object_helper":
+        lines.append(_text(_("Active superuser totals describe global grants, not the strict object helper.")))
+    return lines
 
 
 def _exit_code(report):
@@ -191,6 +198,44 @@ def _inspect(viewset, selection, actor):
         )
 
 
+def _catalogue_result(entries, selection):
+    try:
+        return CatalogueResult(
+            status="complete",
+            selection=selection,
+            data=CatalogueData(
+                entries=[CatalogueEntry(**_identity(entry), views=list(entry.get_all_views())) for entry in entries]
+            ),
+        )
+    except Exception as exc:
+        return CatalogueResult(
+            status="failed",
+            selection=selection,
+            data=None,
+            errors=[_error(exc, code="output_validation_failed")],
+        )
+
+
+def _selected_result(entries, selection):
+    def failed(code, message):
+        return InspectionResult(
+            status="failed", selection=selection, data=None, errors=[ReportError(code=code, message=message)]
+        )
+
+    selected = next((entry for entry in entries if entry.name == selection.viewset), None)
+    if selected is None:
+        return failed("unknown_viewset", _("Unknown ViewSet: %(name)s") % {"name": selection.viewset})
+    elif selection.view is not None and selection.view not in selected.get_all_views():
+        return failed("unknown_view", _("Unknown view: %(name)s") % {"name": selection.view})
+    else:
+        actor = resolve_trace_user(selection.user) if selection.user is not None else None
+        return (
+            failed("unknown_user", _("Unknown user: %(name)s") % {"name": selection.user})
+            if selection.user is not None and actor is None
+            else _inspect(selected, selection, actor)
+        )
+
+
 class Command(BaseCommand):
     requires_system_checks: ClassVar[list] = []
 
@@ -234,37 +279,9 @@ class Command(BaseCommand):
             else:
                 entries = _load_catalogue()
                 if list_viewsets:
-                    try:
-                        report = CatalogueResult(
-                            status="complete",
-                            selection=selection,
-                            data=CatalogueData(
-                                entries=[
-                                    CatalogueEntry(**_identity(entry), views=list(entry.get_all_views()))
-                                    for entry in entries
-                                ]
-                            ),
-                        )
-                    except Exception as exc:
-                        report = CatalogueResult(
-                            status="failed",
-                            selection=selection,
-                            data=None,
-                            errors=[_error(exc, code="output_validation_failed")],
-                        )
+                    report = _catalogue_result(entries, selection)
                 else:
-                    selected = next((entry for entry in entries if entry.name == viewset), None)
-                    if selected is None:
-                        report = failed("unknown_viewset", _("Unknown ViewSet: %(name)s") % {"name": viewset})
-                    elif view is not None and view not in selected.get_all_views():
-                        report = failed("unknown_view", _("Unknown view: %(name)s") % {"name": view})
-                    else:
-                        actor = resolve_trace_user(user) if user is not None else None
-                        report = (
-                            failed("unknown_user", _("Unknown user: %(name)s") % {"name": user})
-                            if user is not None and actor is None
-                            else _inspect(selected, selection, actor)
-                        )
+                    report = _selected_result(entries, selection)
         except Exception as exc:
             report = result_type(status="failed", selection=selection, data=None, errors=[_error(exc)])
         try:

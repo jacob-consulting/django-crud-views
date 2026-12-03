@@ -649,7 +649,8 @@ def _assert_hidden_labels(nav, raw: str, expected: str):
             assert raw.count(f'<span class="">{direction}</span>') == 1
     for element in nav.iter():
         assert element.tag != "b"
-        assert "onclick" not in element.attrib and "data-injected" not in element.attrib
+        assert "onclick" not in element.attrib
+        assert "data-injected" not in element.attrib
     if expected:
         # code points round-trip: the decoded attribute equals the configured string (UTF-8 in the raw response)
         assert len([s for s in nav.iter("span") if s.get("class") == expected]) == 2

@@ -360,7 +360,8 @@ def test_pagination_component_parity(client_publisher_order, publishers_five, pa
     assert page_obj.number == page
     assert table.paginator.num_pages == 3
     if page == 2:
-        assert page_obj.has_previous() and page_obj.has_next()
+        assert page_obj.has_previous()
+        assert page_obj.has_next()
     (card_ul,) = html.fromstring(response.content).cssselect("nav > ul.pagination")
     card_nav = card_ul.getparent()
 

@@ -4,22 +4,25 @@ from project.seeding import check_developer_object_permissions, grant_model_perm
 from guardian_demo.models import Document, Note
 from guardian_demo.views import cv_document, cv_note
 
+HANDBOOK_TITLE = "Team Handbook"
+CHECKLIST_TITLE = "Release Checklist"
+
 #: owner username → documents
 DOCUMENTS = {
     "alice": [
         ("Roadmap 2027", "Where the product is heading."),
-        ("Team Handbook", "How we work together."),
+        (HANDBOOK_TITLE, "How we work together."),
     ],
     "bob": [
         ("Meeting Notes", "Standup summaries."),
-        ("Release Checklist", "Steps before every release."),
+        (CHECKLIST_TITLE, "Steps before every release."),
     ],
 }
 
 #: document title → notes as (author username, text)
 NOTES = {
-    "Team Handbook": [("alice", "Added the onboarding checklist.")],
-    "Release Checklist": [
+    HANDBOOK_TITLE: [("alice", "Added the onboarding checklist.")],
+    CHECKLIST_TITLE: [
         ("bob", "Tag the release before publishing."),
         ("alice", "Changelog reviewed."),
     ],
@@ -45,11 +48,15 @@ def seed():
                 cv_document.assign_perm(action, owner, doc)
 
     # alice shares the handbook with bob, view-only
-    cv_document.assign_perm("view", users["bob"], docs["Team Handbook"])
+    cv_document.assign_perm("view", users["bob"], docs[HANDBOOK_TITLE])
     # bob shares the release checklist with alice: she may edit it, not delete it
     for action in ("view", "change"):
-        cv_document.assign_perm(action, users["alice"], docs["Release Checklist"])
+        cv_document.assign_perm(action, users["alice"], docs[CHECKLIST_TITLE])
 
+    _seed_notes(docs, users, developer)
+
+
+def _seed_notes(docs, users, developer):
     # notes: whoever may view a document may view its notes; only the author and the document owner edit them
     for title, notes in NOTES.items():
         doc = docs[title]
@@ -61,7 +68,7 @@ def seed():
                 for action in ("view", "change", "delete"):
                     cv_note.assign_perm(action, user, note)
     # the two document shares extend to their notes, read-only
-    for note in docs["Team Handbook"].notes.all():
+    for note in docs[HANDBOOK_TITLE].notes.all():
         cv_note.assign_perm("view", users["bob"], note)
-    for note in docs["Release Checklist"].notes.all():
+    for note in docs[CHECKLIST_TITLE].notes.all():
         cv_note.assign_perm("view", users["alice"], note)

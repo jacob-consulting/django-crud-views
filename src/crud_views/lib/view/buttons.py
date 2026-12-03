@@ -398,6 +398,24 @@ def context_button_checks(context, viewset, buttons: list[ContextButton] | None)
         yield CheckExpression(context=context, id="E255", expression=problem is None, msg=problem or "")
 
 
+def _static_context_target(viewset, key, button):
+    """The registered target of a statically understood toolbar action, or None."""
+    if button is None:
+        target = key
+    elif (
+        type(button).get_context is not ContextButton.get_context
+        or button.template
+        or button.template_code
+        or button.key_target is None
+    ):
+        return None
+    else:
+        target = ContextButton._resolve_container_key(viewset, button.key_target)
+    if not _is_registered(viewset, target):
+        return None
+    return viewset.get_view_class(target)
+
+
 def cv_icon_mode_checks(cls):
     """System check viewset.W292: a context toolbar key that renders icon-only although its target has no icon (#264).
 
@@ -419,20 +437,9 @@ def cv_icon_mode_checks(cls):
         if inline is not None and key not in inline:
             continue
         button = cls._cv_find_context_button(cls.cv_context_buttons, viewset, key)
-        if button is None:
-            target = key
-        elif (
-            type(button).get_context is not ContextButton.get_context
-            or button.template
-            or button.template_code
-            or button.key_target is None
-        ):
+        target_cls = _static_context_target(viewset, key, button)
+        if target_cls is None:
             continue
-        else:
-            target = ContextButton._resolve_container_key(viewset, button.key_target)
-        if not _is_registered(viewset, target):
-            continue
-        target_cls = viewset.get_view_class(target)
         # the target view's own toolbar mode (#269); an invalid value counts as unset, viewset.E210 reports it
         target_default = target_cls.cv_context_action_label_mode
         if not is_label_mode(target_default):
@@ -494,6 +501,24 @@ def _static_form_classes(cls) -> list[type]:
     return forms
 
 
+def _static_submit_controls(form_class, workflow_form, presentation):
+    """Stock submit controls, or None when the helper/action provider is dynamic."""
+    from crud_views.lib.crispy.form import CrispyFormMixin
+
+    if not (
+        _inherits(form_class, "helper", CrispyFormMixin)
+        and _inherits(form_class, "get_form_actions", workflow_form or CrispyFormMixin)
+    ):
+        return None
+    if (
+        presentation == "radio"
+        and _inherits(form_class, "get_submit_button", CrispyFormMixin)
+        and _inherits(form_class, "get_submit_button_kwargs", CrispyFormMixin)
+    ):
+        return [("submit", _declared(form_class, "submit_icon"))]
+    return []
+
+
 def _static_form_controls(form_class: type, view_class: type) -> list[tuple[str, Any]]:
     """(form kind, icon) of each control a package form helper renders, for the hooks that are still the package's.
 
@@ -527,17 +552,9 @@ def _static_form_controls(form_class: type, view_class: type) -> list[tuple[str,
         ):
             controls.append(("delete", _declared(form_class, "delete_icon")))
     else:
-        if not (
-            _inherits(form_class, "helper", CrispyFormMixin)
-            and _inherits(form_class, "get_form_actions", workflow_form or CrispyFormMixin)
-        ):
+        controls = _static_submit_controls(form_class, workflow_form, presentation)
+        if controls is None:
             return []
-        if (
-            presentation == "radio"
-            and _inherits(form_class, "get_submit_button", CrispyFormMixin)
-            and _inherits(form_class, "get_submit_button_kwargs", CrispyFormMixin)
-        ):
-            controls.append(("submit", _declared(form_class, "submit_icon")))
     if _inherits(form_class, "get_cancel_button", CrispyFormMixin) and _inherits(
         form_class, "get_cancel_button_kwargs", workflow_form or CrispyFormMixin
     ):

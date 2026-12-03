@@ -378,7 +378,7 @@ msgid "Priority"
 msgstr "Priorität"
 
 #: context_buttons/templates/context_buttons/ticket_detail.html:8
-#: object_detail/views.py:85
+#: object_detail/views.py:87
 msgid "Description"
 msgstr "Beschreibung"
 
@@ -1016,7 +1016,7 @@ msgstr "Firmenname des Lieferanten"
 msgid "website"
 msgstr "Website"
 
-#: object_detail/models.py:39 object_detail/views.py:226
+#: object_detail/models.py:39 object_detail/views.py:228
 msgid "Supplier website"
 msgstr "Website des Lieferanten"
 
@@ -1148,83 +1148,83 @@ msgstr "auf Lager"
 msgid "out of stock"
 msgstr "nicht auf Lager"
 
-#: object_detail/views.py:124
+#: object_detail/views.py:126
 msgid "Themes"
 msgstr "Themes"
 
-#: object_detail/views.py:160
+#: object_detail/views.py:162
 msgid "Created product “{{ object }}”"
 msgstr "Produkt »{{ object }}« erstellt"
 
-#: object_detail/views.py:174
+#: object_detail/views.py:176
 msgid "Supplier"
 msgstr "Lieferant"
 
-#: object_detail/views.py:191
+#: object_detail/views.py:193
 msgid "Basics"
 msgstr "Grunddaten"
 
-#: object_detail/views.py:200
+#: object_detail/views.py:202
 msgid "Price tier"
 msgstr "Preisklasse"
 
-#: object_detail/views.py:203
+#: object_detail/views.py:205
 msgid "Weight (kg)"
 msgstr "Gewicht (kg)"
 
-#: object_detail/views.py:209 workflow/models.py:10
+#: object_detail/views.py:211 workflow/models.py:10
 msgid "Active"
 msgstr "Aktiv"
 
-#: object_detail/views.py:209
+#: object_detail/views.py:211
 msgid "Inactive"
 msgstr "Inaktiv"
 
-#: object_detail/views.py:219
+#: object_detail/views.py:221
 msgid "Supplier (FK traversal)"
 msgstr "Lieferant (FK-Traversierung)"
 
-#: object_detail/views.py:225
+#: object_detail/views.py:227
 msgid "Supplier name"
 msgstr "Name des Lieferanten"
 
-#: object_detail/views.py:227
+#: object_detail/views.py:229
 msgid "Supplier rating"
 msgstr "Lieferantenbewertung"
 
-#: object_detail/views.py:228
+#: object_detail/views.py:230
 msgid "Supplier rating (stars)"
 msgstr "Lieferantenbewertung (Sterne)"
 
-#: object_detail/views.py:232
+#: object_detail/views.py:234
 msgid "Warehouse (O2O traversal)"
 msgstr "Lager (O2O-Traversierung)"
 
-#: object_detail/views.py:235
+#: object_detail/views.py:237
 msgid "Warehouse code"
 msgstr "Lagercode"
 
-#: object_detail/views.py:236
+#: object_detail/views.py:238
 msgid "City"
 msgstr "Stadt"
 
-#: object_detail/views.py:237
+#: object_detail/views.py:239
 msgid "Country"
 msgstr "Land"
 
-#: object_detail/views.py:241
+#: object_detail/views.py:243
 msgid "Tags (M2M) & computed"
 msgstr "Tags (M2M) & berechnet"
 
-#: object_detail/views.py:245
+#: object_detail/views.py:247
 msgid "Margin"
 msgstr "Marge"
 
-#: object_detail/views.py:246
+#: object_detail/views.py:248
 msgid "Stock status"
 msgstr "Lagerstatus"
 
-#: object_detail/views.py:247
+#: object_detail/views.py:249
 msgid "Summary (view-computed)"
 msgstr "Zusammenfassung (in der View berechnet)"
 
@@ -1284,22 +1284,22 @@ msgstr "Auswählen"
 msgid "Vehicle"
 msgstr "Fahrzeug"
 
-#: project/features.py:41
+#: project/features.py:47
 msgctxt "feature group"
 msgid "Basics"
 msgstr "Grundlagen"
 
-#: project/features.py:44
+#: project/features.py:50
 msgctxt "feature group"
 msgid "Forms"
 msgstr "Formulare"
 
-#: project/features.py:45
+#: project/features.py:51
 msgctxt "feature group"
 msgid "UI"
 msgstr "Oberfläche"
 
-#: project/features.py:46
+#: project/features.py:52
 msgctxt "feature group"
 msgid "Extensions"
 msgstr "Erweiterungen"
@@ -1885,7 +1885,7 @@ msgstr ""
 "Öffnen Sie die Vorschau des Fragebogens, um Ihre gespeicherten Antworten "
 "gemeinsam zu lesen, einschließlich noch unbeantworteter Fragen."
 
-#: project/features.py:47
+#: project/features.py:53
 msgctxt "feature group"
 msgid "Experimental"
 msgstr "Experimentell"

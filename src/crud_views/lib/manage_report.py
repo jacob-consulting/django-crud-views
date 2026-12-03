@@ -1,7 +1,7 @@
 """Versioned manage diagnostics: representation only, never configuration evaluation."""
 
 import math
-from typing import Annotated, Generic, Literal, TypeVar
+from typing import Annotated, Literal
 from uuid import UUID
 
 from django.utils.translation import gettext, gettext_lazy, pgettext, pgettext_lazy
@@ -109,28 +109,31 @@ def normalize_value(value, *, not_declared=False, _projection=None):
         ("_args", "_kw") if "_args" in vars(translation_prototypes[0]) else ("_proxy____args", "_proxy____kw")
     )
 
+    def translate_value(item):
+        # Only the two exact Django wrappers with ordinary string arguments.
+        # A Promise subclass, arbitrary lazy(), or a wrapped object can execute
+        # project code even though it presents itself as a translation string.
+        # Django 4.2 uses name-mangled storage; later releases use _args/_kw.
+        # Read storage only after the exact-type check, before evaluating it.
+        args, kwargs = (getattr(item, name, None) for name in translation_args)
+        if type(args) is not tuple or type(kwargs) is not dict:
+            raise ValueError("unsupported translation arguments")
+        if any(type(arg) is not str for arg in args) or any(
+            type(key) is not str or type(arg) is not str for key, arg in kwargs.items()
+        ):
+            raise ValueError("unsupported translation arguments")
+        # Supplied instances can shadow Django's cast helpers. Evaluate only
+        # the validated arguments through the trusted eager translation API.
+        translate = gettext if type(item) is translation_types[0] else pgettext
+        return translate(*args, **kwargs)
+
     def project(item, path):
         if item is None or type(item) in (bool, int, str):
             return item
         if type(item) is float and math.isfinite(item):
             return item
         if type(item) in translation_types:
-            # Only the two exact Django wrappers with ordinary string arguments.
-            # A Promise subclass, arbitrary lazy(), or a wrapped object can execute
-            # project code even though it presents itself as a translation string.
-            # Django 4.2 uses name-mangled storage; later releases use _args/_kw.
-            # Read storage only after the exact-type check, before evaluating it.
-            args, kwargs = (getattr(item, name, None) for name in translation_args)
-            if type(args) is not tuple or type(kwargs) is not dict:
-                raise ValueError("unsupported translation arguments")
-            if any(type(arg) is not str for arg in args) or any(
-                type(key) is not str or type(arg) is not str for key, arg in kwargs.items()
-            ):
-                raise ValueError("unsupported translation arguments")
-            # Supplied instances can shadow Django's cast helpers. Evaluate only
-            # the validated arguments through the trusted eager translation API.
-            translate = gettext if type(item) is translation_types[0] else pgettext
-            return translate(*args, **kwargs)
+            return translate_value(item)
         projected = _projection(item) if _projection is not None else None
         if projected is not None:
             if id(item) in active:
@@ -272,10 +275,7 @@ class AncestorPair(WireModel):
     higher: str
 
 
-PolicyT = TypeVar("PolicyT")
-
-
-class PolicyValue(WireModel, Generic[PolicyT]):  # noqa: UP046 - Pydantic 2.2 generic syntax.
+class PolicyValue[PolicyT](WireModel):
     declared: PolicyT | None
     effective: PolicyT
 
@@ -372,10 +372,7 @@ class GuardianData(WireModel):
     get_objects_for_user: GuardianHelper
 
 
-SectionT = TypeVar("SectionT")
-
-
-class Section(WireModel, Generic[SectionT]):  # noqa: UP046 - Pydantic 2.2 generic syntax.
+class Section[SectionT](WireModel):
     status: Literal["ok", "error", "not_applicable"]
     data: SectionT | None
     errors: list[int] = Field(default_factory=list)
@@ -427,18 +424,19 @@ class InspectionResult(CatalogueResult):
 
     @model_validator(mode="after")
     def coherent_sections(self):
-        if self.data is not None:
-            referenced = set()
-            for name in InspectionData.model_fields:
-                if name == "identity":
-                    continue
-                section = getattr(self.data, name)
-                for index in section.errors:
-                    if index in referenced or not 0 <= index < len(self.errors) or self.errors[index].section != name:
-                        raise ValueError("Invalid section error reference")
-                    referenced.add(index)
-            if any(error.section is not None and index not in referenced for index, error in enumerate(self.errors)):
-                raise ValueError("Section errors must be referenced by their section")
+        if self.data is None:
+            return self
+        referenced = set()
+        for name in InspectionData.model_fields:
+            if name == "identity":
+                continue
+            section = getattr(self.data, name)
+            for index in section.errors:
+                if index in referenced or not 0 <= index < len(self.errors) or self.errors[index].section != name:
+                    raise ValueError("Invalid section error reference")
+                referenced.add(index)
+        if any(error.section is not None and index not in referenced for index, error in enumerate(self.errors)):
+            raise ValueError("Section errors must be referenced by their section")
         return self
 
 
@@ -492,25 +490,29 @@ def adapt_section(name, raw, *, kind="model", selected_view=None):
     if name == "guardian":
         return GuardianData.model_validate(raw)
     if name == "permissions":
-        # Validate the visibility flag before using it as a branch condition.
-        if type(raw["show_users"]) is not bool:
-            raise ValueError("show_users must be a boolean")
-        shown = raw["show_users"]
-        actor = raw["actor"]
-        return PermissionsData(
-            columns=raw["columns"],
-            grant_kind="resource" if kind == "resource" else "model",
-            actor=ActorSelection(
-                state="selected" if actor is not None else "not_selected",
-                row=_holder(actor) if actor is not None else None,
-            ),
-            groups=[_holder(row) for row in raw["groups"]],
-            holder_visibility="shown" if shown else "hidden",
-            users=[_holder(row) for row in raw["users"] + raw["users_overflow"]] if shown else None,
-            superusers=Superusers(
-                count=raw["superusers"]["count"],
-                names=raw["superusers"]["names"] if shown else None,
-                meaning="global_grants_not_strict_object_helper" if kind == "guardian" else "global_grants",
-            ),
-        )
+        return _permissions_data(raw, kind)
     raise ValueError("Unknown report section")
+
+
+def _permissions_data(raw, kind):
+    # Validate the visibility flag before using it as a branch condition.
+    if type(raw["show_users"]) is not bool:
+        raise ValueError("show_users must be a boolean")
+    shown = raw["show_users"]
+    actor = raw["actor"]
+    return PermissionsData(
+        columns=raw["columns"],
+        grant_kind="resource" if kind == "resource" else "model",
+        actor=ActorSelection(
+            state="selected" if actor is not None else "not_selected",
+            row=_holder(actor) if actor is not None else None,
+        ),
+        groups=[_holder(row) for row in raw["groups"]],
+        holder_visibility="shown" if shown else "hidden",
+        users=[_holder(row) for row in raw["users"] + raw["users_overflow"]] if shown else None,
+        superusers=Superusers(
+            count=raw["superusers"]["count"],
+            names=raw["superusers"]["names"] if shown else None,
+            meaning="global_grants_not_strict_object_helper" if kind == "guardian" else "global_grants",
+        ),
+    )

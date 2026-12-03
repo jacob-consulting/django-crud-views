@@ -27,7 +27,8 @@ def custom_decision(result, owner, method, outcome):
     step = custom[0]
     assert step.source == f"{owner.__module__}.{owner.__qualname__}.{method}"
     assert step.how == "observed_boundary"
-    assert "inner" in step.message and "unknown" in step.message
+    assert "inner" in step.message
+    assert "unknown" in step.message
     assert result.decided_by == step.n
     assert "traceback" not in json.dumps(result.to_dict())
     return step

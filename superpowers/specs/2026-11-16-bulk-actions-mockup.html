@@ -41,52 +41,193 @@ main{max-width:1120px;margin:30px auto 70px;padding:0 24px}.crumb{font-size:13px
   const check=r=>`<input type="checkbox" data-record="${r.id}" aria-label="Select ${escape(r.name)}" ${selected.has(r.id)?'checked':''}>`;
   const protectedRecord=()=>frozen.some(r=>r.id===4)&&el('scenario').value==='protected';
   const permissionDenied=()=>frozen.some(r=>r.id===4)&&el('scenario').value==='permission';
-  function render(){screen==='list'?renderList():renderConfirm();}
-  function renderList(){
-    const matches=filtered(), pages=Math.max(1,Math.ceil(matches.length/size));page=Math.min(page,pages);
-    const rows=current(), active=enabled(), all=matches.length>0&&matches.every(r=>selected.has(r.id)), allPage=rows.length>0&&rows.every(r=>selected.has(r.id));
-    const over=selected.size>maximum(), filteredLabel=query||status?'Select all filtered':'Select all';
-    app.innerHTML=`<p class="crumb">Library / Authors</p><div class="heading"><div><h2>Authors</h2><p class="quiet" style="margin:5px 0 0">Manage the authors in your library.</p></div><span class="pill">${records.length} records</span></div>
-      ${result?`<div class="notice success" role="status">${escape(result)}</div>`:''}
-      <section class="panel" aria-label="Authors">
-        <form id="filters" class="filter"><label>Search authors<input id="query" value="${escape(query)}" placeholder="Search by name"></label><label>Status<select id="status"><option value="">All statuses</option><option ${status==='Draft'?'selected':''}>Draft</option><option ${status==='Published'?'selected':''}>Published</option></select></label><button type="submit">Apply filter</button>${query||status?'<button type="button" id="clear-filter" class="link">Reset</button>':''}<span class="quiet small end">${matches.length} matching records</span></form>
-        ${active?`<div class="toolbar"><span class="count" role="status" aria-live="polite">${selected.size} selected</span><label class="sr-only" for="action">Bulk action</label><select id="action"><option value="">Choose bulk action…</option><option value="delete">Delete selected</option></select><button id="review" class="primary" disabled>Continue</button>${selected.size?'<button id="clear" class="link push">Clear selection</button>':''}</div>
-        <div class="selection">${all?`All ${matches.length} matching records are selected.`:allPage?`All ${rows.length} records on this page are selected.`:'Select records individually or use the page checkbox.'}${el('allow-all').checked&&!all&&matches.length?`<button id="select-all" class="link" ${matches.length>maximum()?'disabled':''}>${filteredLabel} (${matches.length})</button>`:''}${el('allow-all').checked&&matches.length>maximum()?`<p class="small">${matches.length} records match, exceeding the ${maximum()}-record limit. Narrow the filters or select up to ${maximum()} records manually.</p>`:''}</div>
-        ${over?`<div class="notice error" style="margin:16px" role="alert">You selected ${selected.size} records. The maximum is ${maximum()}. Reduce the selection to continue.</div>`:''}`:''}
-        ${!matches.length?'<div class="empty">No authors match these filters.</div>':el('layout').value==='table'?`
-        <div class="table-scroll"><table><thead><tr>${active?`<th><input id="select-page" type="checkbox" aria-label="Select all records on this page" ${allPage?'checked':''}></th>`:''}<th>Author</th><th>Status</th><th>Books</th><th class="row-action">Row actions</th></tr></thead><tbody>${rows.map(r=>`<tr class="${selected.has(r.id)?'chosen':''}">${active?`<td>${check(r)}</td>`:''}<td class="name">${recordLabel(r)}</td><td><span class="pill ${r.status.toLowerCase()}">${r.status}</span></td><td>${r.books}</td><td class="row-action">View · Edit</td></tr>`).join('')}</tbody></table></div>`:`
-        ${active?`<div class="card-select"><label><input id="select-page" type="checkbox" ${allPage?'checked':''}> Select this page</label></div>`:''}<div class="cards">${rows.map(r=>`<article class="record-card ${selected.has(r.id)?'chosen':''}"><div class="top">${active?check(r):''}<div><h3>${escape(r.name)}</h3><span class="sub">Author #${String(r.id).padStart(3,'0')}</span></div></div><div class="meta"><span class="pill ${r.status.toLowerCase()}">${r.status}</span> · ${r.books} books<p style="margin:12px 0 0">View · Edit</p></div></article>`).join('')}</div>`}
-        <div class="pagination"><span class="small quiet">${matches.length?`${(page-1)*size+1}–${Math.min(page*size,matches.length)} of ${matches.length}`:'0 records'}</span><button id="prev" ${page===1?'disabled':''}>Previous</button><span class="small">Page ${page} of ${pages}</span><button id="next" ${page===pages?'disabled':''}>Next</button></div>
-      </section><p class="note">Approved flow: manual selection persists across pages; applying filters clears it. Deletion opens a dedicated confirmation page. This is a throwaway design preview, not product code.</p>`;
-    el('filters').onsubmit=e=>{e.preventDefault();query=el('query').value.trim();status=el('status').value;page=1;selected.clear();result='';render();};
-    if(el('clear-filter'))el('clear-filter').onclick=()=>{query='';status='';page=1;selected.clear();render();};
-    el('prev').onclick=()=>{page--;render();};el('next').onclick=()=>{page++;render();};
-    if(!active)return;
-    app.querySelectorAll('[data-record]').forEach(cb=>cb.onchange=()=>{const id=Number(cb.dataset.record);cb.checked?selected.add(id):selected.delete(id);render();});
-    if(el('select-page')){el('select-page').indeterminate=!allPage&&rows.some(r=>selected.has(r.id));el('select-page').onchange=e=>{rows.forEach(r=>e.target.checked?selected.add(r.id):selected.delete(r.id));render();};}
-    if(el('select-all'))el('select-all').onclick=()=>{selected=new Set(matches.map(r=>r.id));render();};
-    if(el('clear'))el('clear').onclick=()=>{selected.clear();render();};
-    el('action').onchange=()=>{el('review').disabled=el('action').value!=='delete'||!selected.size||over;};
-    el('review').onclick=()=>{frozen=records.filter(r=>selected.has(r.id)).map(r=>({...r}));screen='confirm';finalError='';render();window.scrollTo(0,0);};
+
+  function render() {
+    if (screen==='list') {
+      renderList();
+    } else {
+      renderConfirm();
+    }
   }
-  function renderConfirm(){
+  function filterMarkup(matches) {
+    const resetFilter=query||status?'<button type="button" id="clear-filter" class="link">Reset</button>':'';
+    return `<form id="filters" class="filter"><label>Search authors<input id="query" value="${escape(query)}" placeholder="Search by name"></label><label>Status<select id="status"><option value="">All statuses</option><option ${status==='Draft'?'selected':''}>Draft</option><option ${status==='Published'?'selected':''}>Published</option></select></label><button type="submit">Apply filter</button>${resetFilter}<span class="quiet small end">${matches.length} matching records</span></form>`;
+  }
+  function selectionMarkup(matches, rows, all, allPage) {
+    let message='Select records individually or use the page checkbox.';
+    if (all) {
+      message=`All ${matches.length} matching records are selected.`;
+    } else if (allPage) {
+      message=`All ${rows.length} records on this page are selected.`;
+    }
+    let selectAll='', limit='';
+    if (el('allow-all').checked&&!all&&matches.length) {
+      const label=query||status?'Select all filtered':'Select all';
+      selectAll=`<button id="select-all" class="link" ${matches.length>maximum()?'disabled':''}>${label} (${matches.length})</button>`;
+    }
+    if (el('allow-all').checked&&matches.length>maximum()) {
+      limit=`<p class="small">${matches.length} records match, exceeding the ${maximum()}-record limit. Narrow the filters or select up to ${maximum()} records manually.</p>`;
+    }
+    return `<div class="selection">${message}${selectAll}${limit}</div>`;
+  }
+  function toolbarMarkup(matches, rows, all, allPage, over) {
+    const clear=selected.size?'<button id="clear" class="link push">Clear selection</button>':'';
+    const selection=selectionMarkup(matches, rows, all, allPage);
+    const overflow=over?`<div class="notice error" style="margin:16px" role="alert">You selected ${selected.size} records. The maximum is ${maximum()}. Reduce the selection to continue.</div>`:'';
+    return `<div class="toolbar"><span class="count" role="status" aria-live="polite">${selected.size} selected</span><label class="sr-only" for="action">Bulk action</label><select id="action"><option value="">Choose bulk action…</option><option value="delete">Delete selected</option></select><button id="review" class="primary" disabled>Continue</button>${clear}</div>${selection}${overflow}`;
+  }
+  function tableRow(r, active) {
+    const checkbox=active?`<td>${check(r)}</td>`:'';
+    return `<tr class="${selected.has(r.id)?'chosen':''}">${checkbox}<td class="name">${recordLabel(r)}</td><td><span class="pill ${r.status.toLowerCase()}">${r.status}</span></td><td>${r.books}</td><td class="row-action">View · Edit</td></tr>`;
+  }
+  function tableMarkup(rows, active, allPage) {
+    const checked=allPage?'checked':'';
+    const checkbox=active?`<th><input id="select-page" type="checkbox" aria-label="Select all records on this page" ${checked}></th>`:'';
+    const body=rows.map(r=>tableRow(r,active)).join('');
+    return `<div class="table-scroll"><table><thead><tr>${checkbox}<th>Author</th><th>Status</th><th>Books</th><th class="row-action">Row actions</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  }
+  function recordCard(r, active) {
+    const checkbox=active?check(r):'';
+    return `<article class="record-card ${selected.has(r.id)?'chosen':''}"><div class="top">${checkbox}<div><h3>${escape(r.name)}</h3><span class="sub">Author #${String(r.id).padStart(3,'0')}</span></div></div><div class="meta"><span class="pill ${r.status.toLowerCase()}">${r.status}</span> · ${r.books} books<p style="margin:12px 0 0">View · Edit</p></div></article>`;
+  }
+  function cardsMarkup(rows, active, allPage) {
+    const checked=allPage?'checked':'';
+    const checkbox=active?`<div class="card-select"><label><input id="select-page" type="checkbox" ${checked}> Select this page</label></div>`:'';
+    const cards=rows.map(r=>recordCard(r,active)).join('');
+    return `${checkbox}<div class="cards">${cards}</div>`;
+  }
+  function paginationMarkup(matches, pages) {
+    let range='0 records';
+    if (matches.length) {
+      range=`${(page-1)*size+1}–${Math.min(page*size,matches.length)} of ${matches.length}`;
+    }
+    return `<div class="pagination"><span class="small quiet">${range}</span><button id="prev" ${page===1?'disabled':''}>Previous</button><span class="small">Page ${page} of ${pages}</span><button id="next" ${page===pages?'disabled':''}>Next</button></div>`;
+  }
+  function renderList() {
+    const matches=filtered(), pages=Math.max(1,Math.ceil(matches.length/size));
+    page=Math.min(page,pages);
+    const rows=current(), active=enabled(), all=matches.length>0&&matches.every(r=>selected.has(r.id)), allPage=rows.length>0&&rows.every(r=>selected.has(r.id));
+    const over=selected.size>maximum();
+    const resultMarkup=result?`<div class="notice success" role="status">${escape(result)}</div>`:'';
+    const filters=filterMarkup(matches);
+    const toolbar=active?toolbarMarkup(matches,rows,all,allPage,over):'';
+    let contents='<div class="empty">No authors match these filters.</div>';
+    if (matches.length) {
+      if (el('layout').value==='table') {
+        contents=tableMarkup(rows,active,allPage);
+      } else {
+        contents=cardsMarkup(rows,active,allPage);
+      }
+    }
+    const pagination=paginationMarkup(matches,pages);
+    app.innerHTML=`<p class="crumb">Library / Authors</p><div class="heading"><div><h2>Authors</h2><p class="quiet" style="margin:5px 0 0">Manage the authors in your library.</p></div><span class="pill">${records.length} records</span></div>
+      ${resultMarkup}<section class="panel" aria-label="Authors">${filters}${toolbar}${contents}${pagination}</section><p class="note">Approved flow: manual selection persists across pages; applying filters clears it. Deletion opens a dedicated confirmation page. This is a throwaway design preview, not product code.</p>`;
+    bindListControls(rows,matches,allPage,over,active);
+  }
+  function bindListControls(rows,matches,allPage,over,active) {
+    el('filters').onsubmit=e=>{
+      e.preventDefault();query=el('query').value.trim();status=el('status').value;page=1;selected.clear();result='';render();
+    };
+    if (el('clear-filter')) {
+      el('clear-filter').onclick=()=>{query='';status='';page=1;selected.clear();render();};
+    }
+    el('prev').onclick=()=>{page--;render();};
+    el('next').onclick=()=>{page++;render();};
+    if (!active) {
+      return;
+    }
+    app.querySelectorAll('[data-record]').forEach(cb=>cb.onchange=()=>{
+      const id=Number(cb.dataset.record);
+      if (cb.checked) {
+        selected.add(id);
+      } else {
+        selected.delete(id);
+      }
+      render();
+    });
+    if (el('select-page')) {
+      el('select-page').indeterminate=!allPage&&rows.some(r=>selected.has(r.id));
+      el('select-page').onchange=e=>{
+        rows.forEach(r=>{
+          if (e.target.checked) {
+            selected.add(r.id);
+          } else {
+            selected.delete(r.id);
+          }
+        });
+        render();
+      };
+    }
+    if (el('select-all')) {
+      el('select-all').onclick=()=>{selected=new Set(matches.map(r=>r.id));render();};
+    }
+    if (el('clear')) {
+      el('clear').onclick=()=>{selected.clear();render();};
+    }
+    el('action').onchange=()=>{el('review').disabled=el('action').value!=='delete'||!selected.size||over;};
+    el('review').onclick=()=>{
+      frozen=records.filter(r=>selected.has(r.id)).map(r=>({...r}));screen='confirm';finalError='';render();window.scrollTo(0,0);
+    };
+  }
+  function blockedMarkup() {
+    let message='You no longer have permission to delete one of the selected records.';
+    if (finalError) {
+      message=escape(finalError);
+    } else if (protectedRecord()) {
+      message='Daniel Park cannot be deleted because published books are protected.';
+    }
+    return `<div class="notice error" role="alert"><h3>Cannot delete this selection</h3><p>${message}</p><p>The entire operation is blocked. Return to the list to review your selection.</p></div>`;
+  }
+  function confirmRow(r) {
+    const protectedLabel=protectedRecord()&&r.id===4?' <span class="pill" style="color:#9a2534;background:#ffe3e6">Protected</span>':'';
+    return `<tr><td class="name">${recordLabel(r)}</td><td>${r.books} books${protectedLabel}</td></tr>`;
+  }
+  function relatedMarkup(related) {
+    if (!related) {
+      return '';
+    }
+    const books=frozen.filter(r=>r.books).map(r=>`<p class="small">${escape(r.name)}: <strong>Collected essays</strong>, <strong>Short stories</strong></p>`).join('');
+    return `<details><summary>Related records to review (${related} books)</summary><p class="quiet small" style="margin-top:10px">Illustrative cascade preview. A real implementation must respect related-record visibility and existing deletion-preview rules.</p>${books}</details>`;
+  }
+  function renderConfirm() {
     const blocked=protectedRecord()||permissionDenied()||Boolean(finalError), related=frozen.reduce((sum,r)=>sum+r.books,0);
+    const warning=blocked?blockedMarkup():'<div class="notice"><strong>This action cannot be undone.</strong> Related records listed below will also be deleted.</div>';
+    const targets=frozen.map(confirmRow).join('');
+    const relatedRecords=relatedMarkup(related);
+    const confirmation=blocked?'':`<label class="confirm-check"><input id="confirm-check" type="checkbox"><span>I confirm deletion of these ${frozen.length} authors and their ${related} related books.</span></label><p class="quiet small" style="margin:12px 0">Permissions and deletion checks will run again before any records are deleted.</p>`;
+    const deleteButton=blocked?'':`<button id="delete" class="danger" disabled>Delete ${frozen.length} authors</button>`;
     app.innerHTML=`<p class="crumb">Library / Authors / Bulk delete</p><div class="heading"><div><h2>${blocked?'Deletion blocked':'Review deletion'}</h2><p class="quiet" style="margin:6px 0 0">${blocked?'Nothing has been deleted.':'Review the selection and its related records before confirming.'}</p></div><span class="pill">Step 2 of 2</span></div>
-      <section class="panel"><div class="confirm">
-      ${blocked?`<div class="notice error" role="alert"><h3>Cannot delete this selection</h3><p>${finalError?escape(finalError):protectedRecord()?'Daniel Park cannot be deleted because published books are protected.':'You no longer have permission to delete one of the selected records.'}</p><p>The entire operation is blocked. Return to the list to review your selection.</p></div>`:'<div class="notice"><strong>This action cannot be undone.</strong> Related records listed below will also be deleted.</div>'}
+      <section class="panel"><div class="confirm">${warning}
       <div class="summary"><div><strong>${frozen.length}</strong><span>selected authors</span></div><div><strong>${related}</strong><span>related books${blocked?' in the preview':''}</span></div></div>
       <h3>Selected authors</h3><p class="quiet small">This selection is fixed. Newly matching authors will not be added when you confirm.</p>
-      <div class="targets"><table><thead><tr><th>Author</th><th>Related records</th></tr></thead><tbody>${frozen.map(r=>`<tr><td class="name">${recordLabel(r)}</td><td>${r.books} books${protectedRecord()&&r.id===4?' <span class="pill" style="color:#9a2534;background:#ffe3e6">Protected</span>':''}</td></tr>`).join('')}</tbody></table></div>
-      ${related?`<details><summary>Related records to review (${related} books)</summary><p class="quiet small" style="margin-top:10px">Illustrative cascade preview. A real implementation must respect related-record visibility and existing deletion-preview rules.</p>${frozen.filter(r=>r.books).map(r=>`<p class="small">${escape(r.name)}: <strong>Collected essays</strong>, <strong>Short stories</strong></p>`).join('')}</details>`:''}
-      ${blocked?'':`<label class="confirm-check"><input id="confirm-check" type="checkbox"><span>I confirm deletion of these ${frozen.length} authors and their ${related} related books.</span></label><p class="quiet small" style="margin:12px 0">Permissions and deletion checks will run again before any records are deleted.</p>`}
-      <div class="confirm-actions"><button id="back">${blocked?'Back to selection':'Cancel'}</button>${blocked?'':`<button id="delete" class="danger" disabled>Delete ${frozen.length} authors</button>`}</div></div></section>`;
+      <div class="targets"><table><thead><tr><th>Author</th><th>Related records</th></tr></thead><tbody>${targets}</tbody></table></div>${relatedRecords}${confirmation}
+      <div class="confirm-actions"><button id="back">${blocked?'Back to selection':'Cancel'}</button>${deleteButton}</div></div></section>`;
     el('back').onclick=()=>{screen='list';render();window.scrollTo(0,0);};
-    if(!blocked){el('confirm-check').onchange=e=>{el('delete').disabled=!e.target.checked;};el('delete').onclick=()=>{
-      if(el('scenario').value==='changed'){finalError='A selected author became protected after this review was prepared. No records were deleted. Review the selection again.';render();return;}
-      const ids=new Set(frozen.map(r=>r.id));records=records.filter(r=>!ids.has(r.id));result=`Demo only: ${frozen.length} authors and ${related} related books deleted. No real data was changed.`;selected.clear();screen='list';render();window.scrollTo(0,0);
-    };}
+    if (!blocked) {
+      el('confirm-check').onchange=e=>{el('delete').disabled=!e.target.checked;};
+      el('delete').onclick=()=>{
+        if (el('scenario').value==='changed') {
+          finalError='A selected author became protected after this review was prepared. No records were deleted. Review the selection again.';
+          render();
+          return;
+        }
+        const ids=new Set(frozen.map(r=>r.id));
+        records=records.filter(r=>!ids.has(r.id));
+        result=`Demo only: ${frozen.length} authors and ${related} related books deleted. No real data was changed.`;
+        selected.clear();screen='list';render();window.scrollTo(0,0);
+      };
+    }
   }
-  ['layout','scenario','enabled','allow-all','maximum'].forEach(id=>el(id).addEventListener('change',()=>{if(id==='enabled')selected.clear();if(id!=='scenario'||screen==='list')screen='list';finalError='';render();}));
+  ['layout','scenario','enabled','allow-all','maximum'].forEach(id=>el(id).addEventListener('change',()=>{
+    if (id==='enabled') {
+      selected.clear();
+    }
+    if (id!=='scenario'||screen==='list') {
+      screen='list';
+    }
+    finalError='';
+    render();
+  }));
   el('reset').onclick=()=>{records=original.map(x=>({...x}));selected.clear();page=1;query='';status='';screen='list';result='';finalError='';render();};
   render();
 })();

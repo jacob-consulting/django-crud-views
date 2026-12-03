@@ -263,7 +263,8 @@ def _child_work(recorded, vs):
 def test_builtin_redirect_is_read_without_an_action_entry(routes, world, trace, cascade, kind):
     chain = routes.chains[kind]
     main = chain.books["book"]
-    assert "redirect_child" not in main.ancestor_policy.actions and "go" not in main.ancestor_policy.actions
+    assert "redirect_child" not in main.ancestor_policy.actions
+    assert "go" not in main.ancestor_policy.actions
     assert _action_declaration_problems(main) == []  # no E267/E268 for the built-in redirects
     reader = _actor(kind, f"ar_read_{kind}", world)  # Publisher view only: the Read pair's nearest
     for key in ("redirect_child", "go"):  # the plain registration and a renamed subclass
@@ -294,7 +295,8 @@ def test_ancestor_denial_precedes_redirect_lookup_and_response(routes, world, tr
         assert ("queryset", chain.pub.name) in trace  # the ancestor was resolved and gated ...
         assert _child_work(trace, main) == []  # ... and nothing of the redirect itself ran
     anonymous = _client(None).get(_redirect_url(chain, publisher_pk=world.penguin.pk, book_pk=world.book.pk))
-    assert anonymous.status_code == 302 and "/accounts/login/" in anonymous["Location"]
+    assert anonymous.status_code == 302
+    assert "/accounts/login/" in anonymous["Location"]
 
 
 @pytest.mark.django_db
@@ -310,7 +312,8 @@ def test_reached_missing_parent_is_404_before_redirect_lookup(routes, world, tra
     del trace[:]
     url = _redirect_url(chain, publisher_pk=world.penguin.pk, book_pk=world.foreign.pk)
     assert _client(reader).get(url).status_code == 404
-    assert ("child_lookup", main.name) in trace and ("redirect_url", main.name) not in trace
+    assert ("child_lookup", main.name) in trace
+    assert ("redirect_url", main.name) not in trace
 
 
 @pytest.mark.django_db
@@ -359,10 +362,12 @@ def test_allowed_redirect_does_not_authorize_a_stricter_destination(routes, worl
     destination = chain.notes["note_higher"]
     assert ("queryset", destination.name) not in before
     assert ("queryset", chain.pub.name) in own  # the destination resolves its ancestors itself, top-down
-    assert ("child_lookup", main.name) not in own and ("redirect_url", main.name) not in own
+    assert ("child_lookup", main.name) not in own
+    assert ("redirect_url", main.name) not in own
     if cascade:
         # denied at the Publisher gate (higher=change): neither the Book ancestor nor the destination is loaded
-        assert ("queryset", main.name) not in own and ("queryset", destination.name) not in own
+        assert ("queryset", main.name) not in own
+        assert ("queryset", destination.name) not in own
     else:
         order = [("queryset", chain.pub.name), ("queryset", main.name), ("queryset", destination.name)]
         assert [event for event in own if event in order] == order

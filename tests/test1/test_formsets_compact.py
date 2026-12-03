@@ -59,8 +59,9 @@ def test_compact_declarations_are_immutable_and_deepcopy_safe(row_border):
 def test_compact_border_rejects_non_booleans(value):
     from crud_views.lib.formsets import CompactColumn, CompactLayout
 
+    column = CompactColumn("title", span=8)
     with pytest.raises(ValueError, match=r"CompactLayout\.row_border"):
-        CompactLayout([CompactColumn("title", span=8)], controls_span=4, row_border=value)
+        CompactLayout([column], controls_span=4, row_border=value)
 
 
 def test_compact_border_is_keyword_only_and_defaults_off():
@@ -78,8 +79,9 @@ def test_compact_spans_are_strict(span):
 
     with pytest.raises(ValueError, match="integer from 1 to 12"):
         CompactColumn("title", span=span)
+    column = CompactColumn("title", span=1)
     with pytest.raises(ValueError, match="integer from 1 to 12"):
-        CompactLayout([CompactColumn("title", span=1)], controls_span=span)
+        CompactLayout([column], controls_span=span)
 
 
 @pytest.mark.parametrize("name", ["", " title", "title ", "two words", None, 1])
@@ -591,7 +593,8 @@ def test_compact_checkbox_semantics(required, checked):
     _, initial = _checkbox_tree(parent, required=required)
     payload = _checkbox_payload(initial)
     retained, extra = [row.form for row in initial.forms]
-    assert retained.cv_view is None and extra.cv_view is None
+    assert retained.cv_view is None
+    assert extra.cv_view is None
     assert payload[extra.add_prefix("flag")] == "on"  # Preserve the model's default-checked extra control.
     name = retained.add_prefix("active")
     payload.pop(name, None)
@@ -802,7 +805,8 @@ def test_compact_checkbox_rendering(monkeypatch, client_user_publisher_formset, 
                 assert labels[0].text_content().strip() == gettext("Yes")
             for name in ("id", "publisher", "DELETE"):
                 hidden = own.xpath(".//input[@name=$name]", name=f"{prefix}-{name}")
-                assert len(hidden) == 1 and hidden[0].get("type") == "hidden"
+                assert len(hidden) == 1
+                assert hidden[0].get("type") == "hidden"
                 assert not hidden[0].xpath('ancestor::div[contains(@class,"cv-formset-compact-fields")]')
         return inputs
 
@@ -830,7 +834,8 @@ def test_compact_checkbox_rendering(monkeypatch, client_user_publisher_formset, 
         assert_rows(invalid.cssselect('fieldset[cv-data-formset-key="books"]')[0])
         checked = invalid.xpath(".//input[@name=$name]", name=first_active)[0]
         unchecked = invalid.xpath(".//input[@name=$name]", name=second_active)[0]
-        assert checked.get("checked") is not None and unchecked.get("checked") is None
+        assert checked.get("checked") is not None
+        assert unchecked.get("checked") is None
         assert "Check this box" not in checked.getparent().text_content()
         assert "<script>Check this box</script>" in unchecked.getparent().text_content()
         assert unchecked.getparent().cssselect(".invalid-feedback")
@@ -860,7 +865,8 @@ def test_compact_checkbox_hidden_order_remains_outside_columns(monkeypatch):
     document = html.fromstring(render_to_string("crud_views/formsets/formset.html", {"x_formset": node}))
     for name in ("id", "publisher", "ORDER", "DELETE"):
         controls = document.cssselect(f'input[name$="-{name}"]')
-        assert len(controls) == 1 and controls[0].get("type") == "hidden"
+        assert len(controls) == 1
+        assert controls[0].get("type") == "hidden"
         assert not controls[0].xpath('ancestor::div[contains(@class,"cv-formset-compact-fields")]')
 
 
@@ -1069,7 +1075,8 @@ def test_compact_hidden_identity_roles_do_not_depend_on_original_widget():
         doc = html.fromstring(render_to_string("crud_views/formsets/formset.html", {"x_formset": node}))
         for name in ("id", "publisher"):
             fields = doc.xpath(".//input[@name=$name]", name=node.forms[0].form.add_prefix(name))
-            assert len(fields) == 1 and fields[0].get("type") == "hidden"
+            assert len(fields) == 1
+            assert fields[0].get("type") == "hidden"
 
 
 @pytest.mark.django_db
@@ -1098,7 +1105,8 @@ def test_compact_empty_and_control_policy_edges(state):
     if state == "no_controls":
         cells = doc.cssselect(".cv-formset-compact-fields > div")
         assert "col-md-4" in cells[-1].get("class")
-        assert "d-none" in cells[-1].get("class") and "d-md-block" in cells[-1].get("class")
+        assert "d-none" in cells[-1].get("class")
+        assert "d-md-block" in cells[-1].get("class")
     if state == "no_extra_delete":
         assert not doc.cssselect('input[name$="-DELETE"], .cv-form-ctrl-delete')
         assert doc.cssselect(".cv-form-ctrl-add")
@@ -1125,7 +1133,9 @@ def test_compact_optional_disabled_fields_and_safe_text():
     )
     doc = html.fromstring(render_to_string("crud_views/formsets/formset.html", {"x_formset": node}))
     field = doc.cssselect('input[name$="-optional"]')
-    assert len(field) == 1 and "disabled" in field[0].attrib and field[0].get("value") == "Fixed"
+    assert len(field) == 1
+    assert "disabled" in field[0].attrib
+    assert field[0].get("value") == "Fixed"
     assert len(doc.cssselect(".cv-formset-compact-headings .asteriskField")) == 1
     assert len(doc.cssselect("em")) == 3
 
@@ -1312,14 +1322,17 @@ def test_compact_marked_select_requests(monkeypatch, compact_books, client_user_
             own = row.cssselect(".cv-formset-form")[0]
             assert name == f"{row.get('cv-data-formset-form-prefix')}-title"
             labels = own.xpath(".//label[@for=$id]", id=select.get("id"))
-            assert len(labels) == 1 and "cv-formset-compact-label" in labels[0].get("class")
+            assert len(labels) == 1
+            assert "cv-formset-compact-label" in labels[0].get("class")
             assert "Choose the book title" in own.text_content()
             option = select.cssselect("option[value='Original']")
-            assert len(option) == 1 and option[0].get("data-beans") == "1"
+            assert len(option) == 1
+            assert option[0].get("data-beans") == "1"
             assert option[0].text == "Original beans"
             for suffix in ("id", "publisher", "DELETE"):
                 controls = own.xpath(".//input[@name=$name]", name=f"{name.removesuffix('-title')}-{suffix}")
-                assert len(controls) == 1 and controls[0].get("type") == "hidden"
+                assert len(controls) == 1
+                assert controls[0].get("type") == "hidden"
             assert not own.cssselect(".cv-formset-compact-headings")
         return selects
 
@@ -1334,7 +1347,8 @@ def test_compact_marked_select_requests(monkeypatch, compact_books, client_user_
     original_name = next(k for k, v in payload.items() if k.endswith("-title") and v == "Original")
     retained_name = next(k for k, v in payload.items() if k.endswith("-title") and v == "Retained")
     extra_names = [k for k in payload if k.endswith("-title") and k not in (original_name, retained_name)]
-    assert len(extra_names) == 1 and payload[extra_names[0]] == ""
+    assert len(extra_names) == 1
+    assert payload[extra_names[0]] == ""
 
     # The independently invalid retained row forces redisplay even when the first is deleted.
     for invalid in ("", "not-a-choice"):
@@ -1353,7 +1367,8 @@ def test_compact_marked_select_requests(monkeypatch, compact_books, client_user_
                 "//select[@name=$name]/ancestor::div[@cv-data-formset-form-prefix][1]", name=original_name
             )[0]
             message = "This field is required." if invalid == "" else "Select a valid choice."
-            assert message in invalid_row.text_content() and message not in other_row.text_content()
+            assert message in invalid_row.text_content()
+            assert message not in other_row.text_content()
             if invalid == "":
                 assert invalid_row.cssselect("option[value=''][selected]")
             delete_input = other_row.xpath(
@@ -1378,7 +1393,8 @@ def test_compact_marked_select_requests(monkeypatch, compact_books, client_user_
     assert result.status_code == 302
     book.refresh_from_db()
     retained.refresh_from_db()
-    assert book.title == "Saved" and retained.title == "Retained"
+    assert book.title == "Saved"
+    assert retained.title == "Retained"
     assert Book.objects.filter(publisher=publisher).count() == 2
 
 
@@ -1655,10 +1671,12 @@ def test_compact_marked_widgets_render_with_existing_helper(custom_template):
         page = html.fromstring(render_to_string("crud_views/formsets/formset.html", {"x_formset": node}))
         bound = node.forms[0].form["title"]
         element = page.xpath("//*[@id=$id]", id=bound.auto_id)
-        assert len(element) == 1 and element[0].get("name") == bound.html_name
+        assert len(element) == 1
+        assert element[0].get("name") == bound.html_name
         assert element[0].tag == ("input" if custom_template else "textarea")
         labels = page.xpath("//label[@for=$id]", id=bound.auto_id)
-        assert len(labels) == 1 and "cv-formset-compact-label" in labels[0].get("class")
+        assert len(labels) == 1
+        assert "cv-formset-compact-label" in labels[0].get("class")
         assert bool(page.cssselect("[data-marked-template='yes']")) is custom_template
         assert page.cssselect(".cv-formset-compact-headings")
     assert settings.TEMPLATES is original_templates
@@ -1733,7 +1751,8 @@ def test_compact_marked_metadata_has_no_side_effects(monkeypatch, empty, saved):
         assert len(queries) == 0
         assert len(constructed) - before == int(empty)
         assert kwargs_calls == ([None] if empty else [])
-        assert columns[0].label == "Publisher choice" and columns[0].widget_type is MarkedSelect
+        assert columns[0].label == "Publisher choice"
+        assert columns[0].widget_type is MarkedSelect
         assert parent.pk == identity
         assert len(widgets) == (1 if empty else 2)
         if empty:
@@ -1757,7 +1776,8 @@ def test_compact_marked_metadata_has_no_side_effects(monkeypatch, empty, saved):
     normal = RenderableBook(cv_view=None)
     with CaptureQueriesContext(connection) as queries:
         rendered = str(normal["title"])
-    assert "Choice" in rendered and len(queries) == 1
+    assert "Choice" in rendered
+    assert len(queries) == 1
 
 
 @pytest.mark.django_db
@@ -1842,7 +1862,8 @@ def test_compact_metadata_empty_uses_only_detached_constructor(monkeypatch, save
     parent = Publisher.objects.create(name="Saved") if saved else Publisher()
     identity = parent.pk
     node = _runtime(form_class=MetadataBook, parent=parent, factory_attrs={"extra": 0})
-    assert not calls and not node.forms
+    assert not calls
+    assert not node.forms
     kwargs_calls = []
     original = node.instance.get_form_kwargs
 
@@ -1864,7 +1885,8 @@ def test_compact_metadata_empty_uses_only_detached_constructor(monkeypatch, save
         assert node.compact_columns[0].label == "Request heading"
     assert len(queries) == 0
     assert kwargs_calls == [None]
-    assert len(calls) == 1 and calls[0]["cv_view"] is None
+    assert len(calls) == 1
+    assert calls[0]["cv_view"] is None
     assert calls[0].get("instance") is not parent
     assert parent.pk == identity
     assert node.instance.total_form_count() == 0
@@ -1928,7 +1950,8 @@ def test_compact_metadata_preserves_unsaved_uuid_parent():
         with CaptureQueriesContext(connection) as queries:
             assert node.compact_columns[0].label == "Title"
         assert len(queries) == 0
-        assert parent.pk == identity and parent._state.adding
+        assert parent.pk == identity
+        assert parent._state.adding
 
 
 @pytest.mark.django_db

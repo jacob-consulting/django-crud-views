@@ -97,7 +97,8 @@ def test_workflow_required_comment_catalog():
     ):
         entry = catalog.find(source)
         assert entry is not None
-        assert not entry.obsolete and "fuzzy" not in entry.flags
+        assert not entry.obsolete
+        assert "fuzzy" not in entry.flags
         assert entry.msgstr == translated
         assert any(path == "templates/crud_views_workflow/widgets/transitions.html" for path, _ in entry.occurrences)
         assert source in compiled._catalog
@@ -131,7 +132,8 @@ def test_workflow_required_comment_german_render(client_user_campaign_change, ca
         assert [marker.text_content() for marker in markers] == ["Kommentar erforderlich"] * 2
         assert len(legends) == 1
     else:
-        assert not markers and not legends
+        assert not markers
+        assert not legends
         assert "Kommentar erforderlich" not in group.text_content()
 
 
@@ -184,7 +186,9 @@ def test_navigation_catalog_entries():
     for msgid, (german, paths) in NAVIGATION_MESSAGES.items():
         entry = catalog.find(msgid)
         assert entry is not None, f"missing German navigation entry: {msgid}"
-        assert not entry.obsolete and entry.translated() and "fuzzy" not in entry.flags
+        assert not entry.obsolete
+        assert entry.translated()
+        assert "fuzzy" not in entry.flags
         assert entry.msgstr == german
         assert sorted(re.findall(r"%\([^)]+\)s", entry.msgstr)) == sorted(re.findall(r"%\([^)]+\)s", msgid))
         assert compiled._catalog[msgid] == german

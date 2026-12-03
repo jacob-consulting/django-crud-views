@@ -136,18 +136,20 @@ def _resolve_navigation(navigation, context, *, name):
             if label is None:
                 if vs is None:
                     raise ImproperlyConfigured(f"{where}: ordinary URL and group labels are required.")
-                label = (
-                    node.obj
-                    if target.cv_object
-                    else gettext(
-                        capfirst(
-                            vs.verbose_name_plural
-                            if vs.verbose_name_plural is not None
-                            else vs.model._meta.verbose_name_plural
-                        )
-                    )
-                )
-            icon = node.icon if node.icon is not None else vs.icon_header if vs is not None else None
+                if target.cv_object:
+                    label = node.obj
+                else:
+                    if vs.verbose_name_plural is not None:
+                        label = vs.verbose_name_plural
+                    else:
+                        label = vs.model._meta.verbose_name_plural
+                    label = gettext(capfirst(label))
+            if node.icon is not None:
+                icon = node.icon
+            elif vs is not None:
+                icon = vs.icon_header
+            else:
+                icon = None
             result.append(
                 ResolvedNode(
                     id=_plain(node.id),

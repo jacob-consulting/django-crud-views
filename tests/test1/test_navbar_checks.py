@@ -313,7 +313,8 @@ def test_malformed_attached_values_are_safe(value):
         errors = navbar_messages(system_checks.check_viewsets())
         assert len(errors) == 1
         assert errors[0].id == "viewset.E280"
-        assert "NavbarDetail" in errors[0].msg and "bar" in errors[0].msg
+        assert "NavbarDetail" in errors[0].msg
+        assert "bar" in errors[0].msg
 
 
 @pytest.mark.parametrize("kwargs", [{"items": "bad"}, {"items": ["bad"]}, {"template": 123}])

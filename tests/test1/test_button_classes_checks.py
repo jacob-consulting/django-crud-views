@@ -222,7 +222,9 @@ def test_w362_names_the_bad_mode():
     with override_settings(CRUD_VIEWS_BUTTON_CLASSES={"card:tertiary:iconn": "btn"}):
         (message,) = check_button_classes()
     assert "'iconn'" in message.msg
-    assert "both" in message.hint and "icon" in message.hint and "label" in message.hint
+    assert "both" in message.hint
+    assert "icon" in message.hint
+    assert "label" in message.hint
 
 
 def test_mode_key_non_str_is_e361_only():
@@ -412,7 +414,8 @@ def test_e364_container_single_bad_value():
         messages = check_button_classes()
     assert ids(messages) == ["crud_views.E364"]
     assert "'list:container-single'" in messages[0].msg
-    assert "bare" in messages[0].hint and "container" in messages[0].hint
+    assert "bare" in messages[0].hint
+    assert "container" in messages[0].hint
 
 
 def test_container_keys_valid_no_messages():
@@ -443,7 +446,9 @@ def test_e365_cancel_tag_invalid_string(source, value):
     assert message.id == "crud_views.E365"
     assert message.level == 40  # an Error
     assert message.msg == f"Button class 'form:cancel-tag' = {value!r} is not a form button tag."
-    assert "'button'" in message.hint and "'a'" in message.hint and "None" in message.hint
+    assert "'button'" in message.hint
+    assert "'a'" in message.hint
+    assert "None" in message.hint
 
 
 @pytest.mark.parametrize("source", ["settings", "theme"])

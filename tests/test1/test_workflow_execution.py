@@ -616,8 +616,9 @@ class TestWorkflowDatabase:
             f"/campaign/{campaign_new.pk}/workflow/", {"transition": "wf_activate", "comment": ""}
         )
         request.user = AnonymousUser()
+        view = BaseWorkflow.as_view()
         with pytest.raises(ImproperlyConfigured, match="authenticated and saved"):
-            BaseWorkflow.as_view()(request, pk=campaign_new.pk)
+            view(request, pk=campaign_new.pk)
         assert calls == []
         assert Campaign.objects.get(pk=campaign_new.pk).state == CampaignState.NEW
         assert not WorkflowInfo.objects.exists()
@@ -762,14 +763,16 @@ class TestWorkflowRollback:
         monkeypatch.setattr(CampaignWorkflowView, "cv_form_valid", process)
         monkeypatch.setattr(CampaignWorkflowView, "on_transition", on_transition)
         monkeypatch.setattr(CampaignWorkflowView, "cv_on_commit", lambda view, context: callbacks.append(context))
-        with database_routes(using), pytest.raises(error_type) as caught:
+        with database_routes(using):
             if path == "helper":
                 executing = True
-                run_transition(obj, "wf_activate", user=actor, comment="reason")
+                with pytest.raises(error_type) as caught:
+                    run_transition(obj, "wf_activate", user=actor, comment="reason")
             else:
                 client = Client()
                 client.force_login(actor)
-                client.post(f"/campaign/{obj.pk}/workflow/", {"transition": "wf_activate", "comment": "reason"})
+                with pytest.raises(error_type) as caught:
+                    client.post(f"/campaign/{obj.pk}/workflow/", {"transition": "wf_activate", "comment": "reason"})
         assert caught.value is error  # ordinary ValidationError must never become a refusal
         assert observed == [(stage, True)]
         assert callbacks == []

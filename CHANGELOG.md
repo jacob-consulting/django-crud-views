@@ -4,6 +4,12 @@
 
 Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
+### Maintenance
+
+- **SonarQube cleanup** (#426): simplify local control flow and test assertions while preserving
+  public APIs, permission checks, query budgets and rendered output. Installed compatibility,
+  browser and distribution checks cover the cleanup; no migration is required.
+
 ### Breaking
 
 - **Experimental navigation tree styles** (#430): ordinary group appearance now belongs to

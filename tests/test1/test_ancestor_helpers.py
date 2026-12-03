@@ -335,7 +335,8 @@ def test_uuid_parent_identity_and_declarations_survive_repeated_calls(helpers, d
         assert ancestors._immediate_parent_access(create, editor, data.author) is True
         assert create.cv_create_has_access(editor, None, data.author) is True
     assert all(obj is data.author for _, _, obj in provider_calls)
-    assert isinstance(data.author.pk, uuid.UUID) and data.author.pk == pk
+    assert isinstance(data.author.pk, uuid.UUID)
+    assert data.author.pk == pk
     after = (
         create.cv_viewset.ancestor_policy.model_dump(),
         create.cv_viewset.parent.model_dump(),

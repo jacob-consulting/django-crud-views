@@ -11,6 +11,9 @@ changed (the sources of a port) and the repos where it did not (the targets).
 Only committed state counts (HEAD). Checkouts are looked up next to the django-crud-views checkout that holds this
 file; pass --tabler / --coreui / --adminlte for any other layout. Standard library only.
 
+This is a local operator CLI: --baseline intentionally selects the input/output file with the caller's filesystem
+permissions, including relative paths and symlinks. Use accept only for a destination and repo state you authorize.
+
 Exit status of "report": 0 when nothing drifted, 1 when at least one path did. 1 is a finding, not a failure.
 """
 
@@ -75,45 +78,32 @@ def report(repos: dict[str, Path], baseline: dict) -> int:
     print(f"Baseline written {baseline['written']}.")
     for theme, repo in repos.items():
         head = git(repo, "rev-parse", "--short", "HEAD").strip()
-        dirty = " (uncommitted changes under example/: not counted)" if git(repo, "status", "--porcelain", "--", "example") else ""
+        dirty = (
+            " (uncommitted changes under example/: not counted)"
+            if git(repo, "status", "--porcelain", "--", "example")
+            else ""
+        )
         branch = git(repo, "rev-parse", "--abbrev-ref", "HEAD").strip()
         print(f"  {theme:9} {repo}  {branch} at {head}, baseline {baseline['commits'][theme][:7]}{dirty}")
         commits_since(repo, baseline["commits"][theme])
 
-    drift, converged = [], []
-    for path in sorted(set(then) | set().union(*now.values())):
-        old = then.get(path, dict.fromkeys(THEMES))
-        new = {theme: now[theme].get(path) for theme in THEMES}
-        if new == old:
-            continue
-        (converged if len(set(new.values())) == 1 else drift).append((path, old, new))
-
-    print(f"\n{len(drift)} path(s) changed since the baseline and differ between the repos; {len(converged)} changed and are now identical in all three.")
+    drift, converged = changed_paths(now, then)
+    print(
+        f"\n{len(drift)} path(s) changed since the baseline and differ between the repos; "
+        f"{len(converged)} changed and are now identical in all three."
+    )
     groups: dict[tuple, list] = {}
     for path, old, new in drift:
         sources = tuple(theme for theme in THEMES if new[theme] != old[theme])
         groups.setdefault(sources, []).append((path, old, new))
     for sources, items in groups.items():
         targets = [theme for theme in THEMES if theme not in sources]
-        print(f"\n== changed in: {', '.join(sources)}   unchanged in: {', '.join(targets) or 'none'}   ({len(items)} path(s))")
+        print(
+            f"\n== changed in: {', '.join(sources)}   unchanged in: {', '.join(targets) or 'none'}   "
+            f"({len(items)} path(s))"
+        )
         for path, old, new in items:
-            print(f"\n  {path}   [{kind(path)}]")
-            for theme in sources:
-                repo, before, after = repos[theme], old[theme], new[theme]
-                if after is None:
-                    print(f"    {theme}: deleted")
-                elif before is None:
-                    print(f"    {theme}: new file      git -C {repo} show {after}")
-                elif has_object(repo, before):
-                    print(f"    {theme}: modified      git -C {repo} diff {before} {after}")
-                else:
-                    print(f"    {theme}: modified; the baseline blob {before[:7]} is not in this clone (git fetch --unshallow)")
-                base = baseline["commits"][theme]
-                if has_object(repo, f"{base}^{{commit}}"):
-                    for line in git(repo, "log", "--format=%h", f"{base}..HEAD", "--", path).splitlines():
-                        print(f"        in {line}")
-            for theme in targets:
-                print(f"    {theme}: {'absent' if new[theme] is None else 'as at the baseline'}")
+            report_path(repos, baseline, sources, targets, path, old, new)
     if converged:
         print("\n== changed and now identical in all three (nothing to port)")
         for path, _, _ in converged:
@@ -121,11 +111,42 @@ def report(repos: dict[str, Path], baseline: dict) -> int:
     return 1 if drift else 0
 
 
+def changed_paths(now, then):
+    """Partition sorted changed paths into remaining drift and convergence."""
+    drift, converged = [], []
+    for path in sorted(set(then) | set().union(*now.values())):
+        old = then.get(path, dict.fromkeys(THEMES))
+        new = {theme: now[theme].get(path) for theme in THEMES}
+        if new == old:
+            continue
+        (converged if len(set(new.values())) == 1 else drift).append((path, old, new))
+    return drift, converged
+
+
+def report_path(repos, baseline, sources, targets, path, old, new) -> None:
+    """Print one drifted path's source commands and unchanged targets, in theme order."""
+    print(f"\n  {path}   [{kind(path)}]")
+    for theme in sources:
+        repo, before, after = repos[theme], old[theme], new[theme]
+        if after is None:
+            print(f"    {theme}: deleted")
+        elif before is None:
+            print(f"    {theme}: new file      git -C {repo} show {after}")
+        elif has_object(repo, before):
+            print(f"    {theme}: modified      git -C {repo} diff {before} {after}")
+        else:
+            print(f"    {theme}: modified; the baseline blob {before[:7]} is not in this clone (git fetch --unshallow)")
+        base = baseline["commits"][theme]
+        if has_object(repo, f"{base}^{{commit}}"):
+            for line in git(repo, "log", "--format=%h", f"{base}..HEAD", "--", path).splitlines():
+                print(f"        in {line}")
+    for theme in targets:
+        print(f"    {theme}: {'absent' if new[theme] is None else 'as at the baseline'}")
+
+
 def accept(repos: dict[str, Path], baseline_file: Path) -> int:
     now = {theme: snapshot(repo) for theme, repo in repos.items()}
-    paths = {
-        path: {theme: now[theme].get(path) for theme in THEMES} for path in sorted(set().union(*now.values()))
-    }
+    paths = {path: {theme: now[theme].get(path) for theme in THEMES} for path in sorted(set().union(*now.values()))}
     data = {
         "written": datetime.date.today().isoformat(),
         "commits": {theme: git(repo, "rev-parse", "HEAD").strip() for theme, repo in repos.items()},
@@ -135,7 +156,10 @@ def accept(repos: dict[str, Path], baseline_file: Path) -> int:
     head = json.dumps({"written": data["written"], "commits": data["commits"]}, indent=1)[:-2]
     baseline_file.write_text(head + ',\n "paths": {\n' + ",\n".join(lines) + "\n }\n}\n")
     same = sum(1 for blobs in paths.values() if len(set(blobs.values())) == 1)
-    print(f"Wrote {baseline_file}: {len(paths)} paths, {same} identical in all three, {len(paths) - same} accepted as different.")
+    print(
+        f"Wrote {baseline_file}: {len(paths)} paths, {same} identical in all three, "
+        f"{len(paths) - same} accepted as different."
+    )
     return 0
 
 

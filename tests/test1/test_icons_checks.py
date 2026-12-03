@@ -152,7 +152,8 @@ def test_e356_non_str_view_attributes():
         messages = [m for m in check_icons() if m.id in ("crud_views.E356", "crud_views.W353")]
         assert ids(messages) == ["crud_views.E356", "crud_views.E356"]
         text = " ".join(m.msg for m in messages)
-        assert "cv_icon_action" in text and "cv_icon_header" in text
+        assert "cv_icon_action" in text
+        assert "cv_icon_header" in text
     finally:
         _REGISTRY.pop(name, None)
 

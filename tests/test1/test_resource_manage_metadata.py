@@ -178,10 +178,13 @@ def test_resource_manage_hierarchy(client, django_user_model):
         child = response.context["manage_hierarchy"]["children"][0]
         assert child["route_name"] == leaf.get_router_name("manage")
         assert child["route"] == "/meta-root/<owner_pk>/meta-mid/<volume_pk>/meta-leaf/manage/"
-        assert child["url"] is None and child["route_error"] is None
+        assert child["url"] is None
+        assert child["route_error"] is None
         node = html.fromstring(response.content).cssselect("[data-manage-child]")[0]
-        assert child["route_name"] in node.text_content() and child["route"] in node.text_content()
-        assert not node.cssselect("a") and "no manage page" not in node.text_content()
+        assert child["route_name"] in node.text_content()
+        assert child["route"] in node.text_content()
+        assert not node.cssselect("a")
+        assert "no manage page" not in node.text_content()
         response = client.get(reverse(leaf.get_router_name("manage"), kwargs={"owner_pk": 12, "volume_pk": 34}))
         assert response.status_code == 200
         assert [row["url"] for row in response.context["manage_hierarchy"]["parents"]] == [

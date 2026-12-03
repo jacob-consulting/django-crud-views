@@ -235,8 +235,10 @@ def test_strict_error_names_the_configured_key(author_douglas_adams, monkeypatch
     monkeypatch.setattr(_target("update"), "cv_icon_action", None)
     _with_viewset_buttons(monkeypatch, ContextButton(key="edit", key_target="update"))
     monkeypatch.setattr(AuthorDetailView, "cv_context_actions", ["edit"])
+    client = _client([AUTHOR_FULL])
+    url = _detail_url(author_douglas_adams)
     with pytest.raises(ValueError, match=r"context action 'edit' "):
-        _client([AUTHOR_FULL]).get(_detail_url(author_douglas_adams))
+        client.get(url)
 
 
 @pytest.mark.parametrize("inline", [5, "update"])

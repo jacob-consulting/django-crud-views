@@ -514,7 +514,8 @@ def test_unconditional_formset_projection_has_no_toggle():
 @pytest.mark.parametrize("on_off", ["skip", "purge"])
 def test_queryset_formset_rejected(on_off):
     source = QuerysetConditions("choice", conditional_key="category", keys=["active"])
+    toggle = source.when("active")
     with pytest.raises(ValidationError, match=r"QuerysetConditions.*ConditionalGroup.*checkbox"):
-        ConditionalFormSet(toggle=source.when("active"), on_off=on_off)
+        ConditionalFormSet(toggle=toggle, on_off=on_off)
     with pytest.raises(ValidationError, match="ToggleSource"):
         ConditionalFormSet(toggle=source, on_off=on_off)

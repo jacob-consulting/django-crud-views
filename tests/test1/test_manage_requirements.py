@@ -313,7 +313,8 @@ def test_stock_summaries_routes_and_no_authorization(client, cv_author, develope
     routes = {r["key"]: r for r in ManageView().get_manage_routes(cv_author, developer)}
     for row in rows:
         node = doc.get_element_by_id("cv-view-" + row["key"])
-        assert node.tag == "details" and "open" not in node.attrib
+        assert node.tag == "details"
+        assert "open" not in node.attrib
         summary = node.find("summary")
         assert not summary.xpath(".//a|.//button|.//input")
         assert doc.get_element_by_id(summary.get("aria-describedby")).text_content().strip()
@@ -411,17 +412,20 @@ def test_admitted_diagnostics_preserve_invalid_endpoint_failure(malformed, clien
         row = next(r for r in response.context["manage_views"] if r["key"] == "tested")
         if malformed == "action":
             assert row["requirement_metadata_error"] == "Requirement unavailable; review system checks"
-            assert row["parent_requirement"] is None and row["requirement"]["value"] == "change"
+            assert row["parent_requirement"] is None
+            assert row["requirement"]["value"] == "change"
         elif malformed == "own":
             assert row["requirement_metadata_error"] == "Undeclared permission key: missing"
-            assert row["requirement"]["value"] == "missing" and row["permission"] is None
+            assert row["requirement"]["value"] == "missing"
+            assert row["permission"] is None
             assert "undeclared: missing" in response.content.decode()
         else:
             assert row["requirement_metadata_error"] == "Undeclared ancestor permission key: missing"
             assert row["parent_requirement"] == {"key": "missing", "permission": None}
             assert "parent: missing (undeclared)" in response.content.decode()
+        tested_url = reverse(child.get_router_name("tested"), kwargs={**kwargs, child.pk_name: book.pk})
         with pytest.raises((ImproperlyConfigured, AssertionError)):
-            client.post(reverse(child.get_router_name("tested"), kwargs={**kwargs, child.pk_name: book.pk}))
+            client.post(tested_url)
 
 
 @pytest.mark.django_db
@@ -693,8 +697,9 @@ def test_guardian_descriptions_match_requests(base, key, nested, grant_kind, cli
 
         req = RequestFactory().get(url)
         req.user = developer
+        tested_view = cls.as_view()
         with pytest.raises(PermissionDenied):
-            cls.as_view()(req, **kwargs)
+            tested_view(req, **kwargs)
 
 
 def test_guardian_inventory_has_request_coverage():

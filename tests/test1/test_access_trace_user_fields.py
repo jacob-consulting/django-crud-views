@@ -48,7 +48,7 @@ def test_username_and_pk_lookup_with_real_typed_fields(typed_actor):
 
 def test_valid_username_still_wins_over_pk(typed_actor):
     if not isinstance(typed_actor.login, int):
-        return  # UUID username cannot collide with this model's integer PK.
+        pytest.skip("UUID username cannot collide with this model's integer PK.")
     winner = type(typed_actor).objects.create(login=typed_actor.pk)
     assert resolve_trace_user(str(typed_actor.pk)).pk == winner.pk
 

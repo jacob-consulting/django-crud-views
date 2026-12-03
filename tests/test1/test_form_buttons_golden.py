@@ -197,8 +197,10 @@ def test_layout_controls_are_form_leaf_buttons(request, case):
         element = _element(control)
         assert element.tag == "button"
         assert [child.tag for child in element] == ["span"]
-        assert element[0].text == attrs["value"] and not element[0].get("class")
-        assert element.get("title") is None and element.get("data-cv-tooltip") is None
+        assert element[0].text == attrs["value"]
+        assert not element[0].get("class")
+        assert element.get("title") is None
+        assert element.get("data-cv-tooltip") is None
 
 
 @pytest.mark.django_db
@@ -302,10 +304,12 @@ def test_filter_form_controls_match_golden(client_user_publisher_view, cv_publis
 def test_filter_form_region_is_stable_and_csrf_free(client_user_publisher_view, cv_publisher, publisher_penguin):
     first = _filter_region(client_user_publisher_view)
     assert first == _filter_region(client_user_publisher_view)
-    assert first.startswith("<form") and first.endswith("</form>")
+    assert first.startswith("<form")
+    assert first.endswith("</form>")
     assert "csrfmiddlewaretoken" not in first
     # the region is only the form: no table or other page content is captured
-    assert "<table" not in first and "cv-filter-toggle" not in first
+    assert "<table" not in first
+    assert "cv-filter-toggle" not in first
 
 
 @pytest.mark.django_db
@@ -353,15 +357,20 @@ def test_filter_form_defaults(client_user_publisher_view, cv_publisher, publishe
     assert [el.tag for el in (apply_, reset)] == ["button", "button"]
     assert len(form.cssselect("#filter-button")) == len(form.cssselect("#filter-button-reset")) == 1
     group = apply_.getparent().getparent()
-    assert reset.getparent() is apply_.getparent() and apply_.getparent().get("class") == ""
+    assert reset.getparent() is apply_.getparent()
+    assert apply_.getparent().get("class") == ""
     assert group.get("class").split() == ["mb-3"]
     # the hidden controls keep the pack's trailing inputs wrapper (div.mb-3 > div[class=""]), after the actions
     wrapper = hidden[0].getparent().getparent()
     for el in hidden:
         inner = el.getparent()
-        assert el.tag == "input" and inner.tag == "div" and inner.get("class") == ""
-        assert inner.getparent() is wrapper and wrapper.get("class") == "mb-3"
-    assert wrapper is not group and list(form).index(group) < list(form).index(wrapper)
+        assert el.tag == "input"
+        assert inner.tag == "div"
+        assert inner.get("class") == ""
+        assert inner.getparent() is wrapper
+        assert wrapper.get("class") == "mb-3"
+    assert wrapper is not group
+    assert list(form).index(group) < list(form).index(wrapper)
     assert wrapper.cssselect("button, input[type=submit], input[type=reset]") == []
 
 

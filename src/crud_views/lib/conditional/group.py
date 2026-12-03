@@ -38,6 +38,28 @@ def _native_choice_conversion(form_field, model_field):
     return True
 
 
+def _validate_controlled_fields(group, groups, controller):
+    """Keep required membership and cross-group conflicts in declaration order."""
+    controlled = set(group.fields)
+    outside = set(group.required_fields) - controlled
+    if outside:
+        raise ImproperlyConfigured(
+            f"ValueToggle '{controller}' required fields {sorted(outside)} must belong to its controlled fields."
+        )
+    for other in groups:
+        other_controller = other.toggle.field_name()
+        conflicts = controlled & set(other.fields) if other is not group else set()
+        if controller in other.fields:
+            conflicts.add(controller)
+        if other_controller in controlled:
+            conflicts.add(other_controller)
+        if conflicts:
+            raise ImproperlyConfigured(
+                f"ValueToggle '{controller}' conflicts with group '{other_controller}' on fields "
+                f"{sorted(conflicts)}; use disjoint controlled fields and never control a group controller."
+            )
+
+
 def validate_value_groups(groups, fields, model=None):
     """Validate value-involved declarations without constructing forms or querying.
 
@@ -54,24 +76,7 @@ def validate_value_groups(groups, fields, model=None):
             if controller in sources and sources[controller] != source:
                 raise ImproperlyConfigured(f"QuerysetConditions '{controller}' has conflicting source declarations.")
             sources[controller] = source
-        controlled = set(group.fields)
-        outside = set(group.required_fields) - controlled
-        if outside:
-            raise ImproperlyConfigured(
-                f"ValueToggle '{controller}' required fields {sorted(outside)} must belong to its controlled fields."
-            )
-        for other in groups:
-            other_controller = other.toggle.field_name()
-            conflicts = controlled & set(other.fields) if other is not group else set()
-            if controller in other.fields:
-                conflicts.add(controller)
-            if other_controller in controlled:
-                conflicts.add(other_controller)
-            if conflicts:
-                raise ImproperlyConfigured(
-                    f"ValueToggle '{controller}' conflicts with group '{other_controller}' on fields "
-                    f"{sorted(conflicts)}; use disjoint controlled fields and never control a group controller."
-                )
+        _validate_controlled_fields(group, groups, controller)
         if fields is not None and controller in fields:
             model_field = None
             if model is not None:
@@ -233,6 +238,16 @@ class ConditionalGroupFormMixin:
             # Inherited clean() may replace the mapping, including removing the
             # controller. Value activation must use that returned authoritative data.
             self.cleaned_data = cleaned
+        self._cv_resolve_queryset_categories(cleaned)
+        for group in self.cv_conditional_groups:
+            if group.is_on(self):
+                self._cv_enforce_required(group, cleaned)
+            else:
+                self._cv_clear_group(group, cleaned)
+        return cleaned
+
+    def _cv_resolve_queryset_categories(self, cleaned):
+        """Classify each source once from the inherited cleaner's final mapping."""
         self._cv_queryset_categories = {}
         for group in self.cv_conditional_groups:
             if isinstance(group.toggle, _QuerysetToggle):
@@ -247,12 +262,6 @@ class ConditionalGroupFormMixin:
                     except QuerysetConditionCoverageError as exc:
                         self.add_error(source.controller, ValidationError(str(exc), code="unmatched_category"))
                 self._cv_queryset_categories[source] = category
-        for group in self.cv_conditional_groups:
-            if group.is_on(self):
-                self._cv_enforce_required(group, cleaned)
-            else:
-                self._cv_clear_group(group, cleaned)
-        return cleaned
 
     def full_clean(self):
         # Request-added fields now exist. Check before Django invokes callable
@@ -261,17 +270,19 @@ class ConditionalGroupFormMixin:
             self.cv_conditional_groups, self.fields, getattr(getattr(self, "_meta", None), "model", None)
         )
         for group in self.cv_conditional_groups:
-            if isinstance(group.toggle, (ValueToggle, _QuerysetToggle)):
-                missing = (set(group.fields) | {group.toggle.field_name()}) - self.fields.keys()
-                if missing:
-                    raise ImproperlyConfigured(
-                        f"ValueToggle '{group.toggle.field_name()}' fields {sorted(missing)} are missing from the form."
-                    )
+            if not isinstance(group.toggle, (ValueToggle, _QuerysetToggle)):
+                continue
+            missing = (set(group.fields) | {group.toggle.field_name()}) - self.fields.keys()
+            if missing:
+                raise ImproperlyConfigured(
+                    f"ValueToggle '{group.toggle.field_name()}' fields {sorted(missing)} are missing from the form."
+                )
         for group in self.cv_conditional_groups:
-            if isinstance(group.toggle, (ValueToggle, _QuerysetToggle)):
-                for name in group.fields:
-                    if not self.fields[name].disabled:
-                        self.fields[name].required = False
+            if not isinstance(group.toggle, (ValueToggle, _QuerysetToggle)):
+                continue
+            for name in group.fields:
+                if not self.fields[name].disabled:
+                    self.fields[name].required = False
         self._cv_conditional_values = {}
         self._cv_conditional_requires_save = False
         return super().full_clean()
@@ -289,23 +300,27 @@ class ConditionalGroupFormMixin:
         # Set their resolved state first, so model clean/uniqueness sees the final value.
         if isinstance(self, forms.ModelForm):
             for name, value in self._cv_conditional_values.items():
-                field = self._cv_model_field(name)
-                if field is not None and field.many_to_many:
-                    if not self.instance._state.adding:
-                        previous = self._cv_conditional_original_values.setdefault(
-                            name, {obj.pk for obj in field.value_from_object(self.instance)}
-                        )
-                        resolved = {getattr(obj, "pk", obj) for obj in value}
-                        if previous != resolved:
-                            self._cv_conditional_requires_save = True
-                elif field is not None:
-                    previous = self._cv_conditional_original_values.setdefault(
-                        name, field.value_from_object(self.instance)
-                    )
-                    field.save_form_data(self.instance, value)
-                    if previous != field.value_from_object(self.instance):
-                        self._cv_conditional_requires_save = True
+                self._cv_apply_conditional_value(name, value)
         super()._post_clean()
+
+    def _cv_apply_conditional_value(self, name, value):
+        """Apply one native model value and remember whether persistence is needed."""
+        field = self._cv_model_field(name)
+        if field is None:
+            return
+        if field.many_to_many:
+            if not self.instance._state.adding:
+                previous = self._cv_conditional_original_values.setdefault(
+                    name, {obj.pk for obj in field.value_from_object(self.instance)}
+                )
+                resolved = {getattr(obj, "pk", obj) for obj in value}
+                if previous != resolved:
+                    self._cv_conditional_requires_save = True
+        else:
+            previous = self._cv_conditional_original_values.setdefault(name, field.value_from_object(self.instance))
+            field.save_form_data(self.instance, value)
+            if previous != field.value_from_object(self.instance):
+                self._cv_conditional_requires_save = True
 
     def _cv_enforce_required(self, group, cleaned):
         for name in group.required_fields:

@@ -1,0 +1,2708 @@
+{
+  "purpose": "Planning ownership only; no issue dispositions have been executed. Each file owns every main issue for that component in the immutable baseline snapshot.",
+  "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+  "baseline_analysis": {
+    "key": "48e05cea-a166-4393-bf0d-22a47a335b04",
+    "date": "2026-12-02T15:14:08+0000",
+    "events": [
+      {
+        "key": "AaI3VkRPmioLXJkf2eai",
+        "category": "VERSION",
+        "name": "not provided"
+      }
+    ],
+    "projectVersion": "not provided",
+    "manualNewCodePeriodBaseline": false,
+    "revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c"
+  },
+  "counts": {
+    "main": 1139,
+    "files": 227,
+    "rules": 47,
+    "groups": 30
+  },
+  "remote_recheck": {
+    "checked_at": "2026-12-02T16:47:26.842846+00:00",
+    "analyses": {
+      "url": "https://sonarcloud.io/api/project_analyses/search?project=jacob-consulting_django-crud-views&ps=3",
+      "data": {
+        "paging": {
+          "pageIndex": 1,
+          "pageSize": 3,
+          "total": 11
+        },
+        "analyses": [
+          {
+            "key": "48e05cea-a166-4393-bf0d-22a47a335b04",
+            "date": "2026-12-02T15:14:08+0000",
+            "events": [
+              {
+                "key": "AaI3VkRPmioLXJkf2eai",
+                "category": "VERSION",
+                "name": "not provided"
+              }
+            ],
+            "projectVersion": "not provided",
+            "manualNewCodePeriodBaseline": false,
+            "revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c"
+          },
+          {
+            "key": "a2727c62-4317-4319-99c0-cfa27f3686e9",
+            "date": "2026-12-02T12:22:28+0000",
+            "events": [],
+            "projectVersion": "not provided",
+            "manualNewCodePeriodBaseline": false,
+            "revision": "7fb30866b5fd9ed23ca94ff9cac4c9faffc4fa59"
+          },
+          {
+            "key": "b1289628-41dd-4ea2-9d78-20d3b70cc60d",
+            "date": "2026-12-02T11:47:33+0000",
+            "events": [],
+            "projectVersion": "not provided",
+            "manualNewCodePeriodBaseline": false,
+            "revision": "34dcd86ecca5a32538adb0e53cf9d6182c5f9678"
+          }
+        ]
+      }
+    },
+    "gate": {
+      "url": "https://sonarcloud.io/api/qualitygates/project_status?projectKey=jacob-consulting_django-crud-views",
+      "data": {
+        "projectStatus": {
+          "status": "ERROR",
+          "conditions": [
+            {
+              "status": "ERROR",
+              "metricKey": "new_reliability_rating",
+              "comparator": "GT",
+              "periodIndex": 1,
+              "errorThreshold": "1",
+              "actualValue": "3"
+            },
+            {
+              "status": "ERROR",
+              "metricKey": "new_security_rating",
+              "comparator": "GT",
+              "periodIndex": 1,
+              "errorThreshold": "1",
+              "actualValue": "3"
+            },
+            {
+              "status": "OK",
+              "metricKey": "new_maintainability_rating",
+              "comparator": "GT",
+              "periodIndex": 1,
+              "errorThreshold": "1",
+              "actualValue": "1"
+            },
+            {
+              "status": "OK",
+              "metricKey": "new_duplicated_lines_density",
+              "comparator": "GT",
+              "periodIndex": 1,
+              "errorThreshold": "3",
+              "actualValue": "0.2"
+            },
+            {
+              "status": "OK",
+              "metricKey": "new_security_hotspots_reviewed",
+              "comparator": "LT",
+              "periodIndex": 1,
+              "errorThreshold": "100",
+              "actualValue": "100.0"
+            }
+          ],
+          "periods": [
+            {
+              "index": 1,
+              "mode": "previous_version",
+              "date": "2026-10-07T06:51:35+0000"
+            }
+          ],
+          "ignoredConditions": false
+        }
+      }
+    },
+    "ce": {
+      "url": "https://sonarcloud.io/api/ce/component?component=jacob-consulting_django-crud-views",
+      "data": {
+        "queue": [],
+        "current": {
+          "id": "AaI3VjWy3cmLbsXf_8CD",
+          "type": "REPORT",
+          "componentId": "AaEVIZ3bq9Up6ps5xmSA",
+          "componentKey": "jacob-consulting_django-crud-views",
+          "componentName": "django-crud-views",
+          "componentQualifier": "TRK",
+          "analysisId": "48e05cea-a166-4393-bf0d-22a47a335b04",
+          "status": "SUCCESS",
+          "submittedAt": "2026-12-02T15:18:46+0000",
+          "startedAt": "2026-12-02T15:18:46+0000",
+          "executedAt": "2026-12-02T15:18:52+0000",
+          "executionTimeMs": 5739,
+          "logs": false,
+          "hasScannerContext": true,
+          "organization": "jacob-consulting",
+          "warningCount": 2,
+          "warnings": []
+        }
+      }
+    },
+    "settings": {
+      "url": "https://sonarcloud.io/api/settings/values?component=jacob-consulting_django-crud-views&keys=sonar.analysis.mode%2Csonar.autoscan.enabled%2Csonar.sources%2Csonar.tests%2Csonar.exclusions%2Csonar.issue.ignore.multicriteria",
+      "data": {
+        "settings": [
+          {
+            "key": "sonar.autoscan.enabled",
+            "value": "true",
+            "parentValue": "true",
+            "parentOrigin": "INSTANCE"
+          }
+        ]
+      }
+    },
+    "credential_env_names": [
+      "GH_PAGER"
+    ],
+    "transitions": {
+      "url": "https://sonarcloud.io/api/issues/transitions?issue=AaIxhO_NoNJrTw8iCdzv",
+      "error": "HTTP Error 404: "
+    }
+  },
+  "pr424_ambiguity_resolution": {
+    "pr_key": "AaIwzltjAzsw14ijxAJB",
+    "main_key": "AaIxhO8JoNJrTw8iCdzd",
+    "excluded_candidate": "AaIzhdw_Lkqs3J1LAzYY",
+    "evidence": "git show f3b3bb2f1772bfe80022dc3c7fec8b9f855ebcd6:tests/test1/test_experimental_navigation_rendering.py lines 467-475 is class_sample; current lines 508-516 same helper; excluded candidate line 173 belongs to test_top_containing_section_uses_active_text_without_false_page_current",
+    "status": "source correspondence verified; remediation pending"
+  },
+  "rules": [
+    {
+      "rule": "python:S9073",
+      "count": 723,
+      "message": "Split this composite assertion into separate assertions.",
+      "groups": [
+        "02-test-access",
+        "03-test-ancestors",
+        "04-test-manage-command",
+        "05-test-manage-resource-1",
+        "05-test-manage-resource-2",
+        "06-test-forms-buttons-1",
+        "06-test-forms-buttons-2",
+        "06-test-forms-buttons-3",
+        "07-test-conditional-formsets",
+        "08-test-authorization-1",
+        "08-test-authorization-2",
+        "09-test-navigation",
+        "10-test-delete-workflow",
+        "11-test-misc-1",
+        "11-test-misc-2",
+        "20-examples"
+      ]
+    },
+    {
+      "rule": "python:S5778",
+      "count": 122,
+      "message": "Refactor this exception test to have only one invocation possibly throwing an exception.",
+      "groups": [
+        "01-navigation-tracer",
+        "02-test-access",
+        "03-test-ancestors",
+        "04-test-manage-command",
+        "05-test-manage-resource-1",
+        "06-test-forms-buttons-1",
+        "06-test-forms-buttons-2",
+        "06-test-forms-buttons-3",
+        "07-test-conditional-formsets",
+        "08-test-authorization-1",
+        "08-test-authorization-2",
+        "09-test-navigation",
+        "10-test-delete-workflow",
+        "11-test-misc-1",
+        "11-test-misc-2",
+        "20-examples"
+      ]
+    },
+    {
+      "rule": "python:S3776",
+      "count": 62,
+      "message": "Refactor this function to reduce its Cognitive Complexity from 70 to the 15 allowed.",
+      "groups": [
+        "01-navigation-tracer",
+        "12-navigation-contracts",
+        "15-permission-boundaries",
+        "16-object-detail",
+        "17-manage-diagnostics",
+        "18-data-form-boundaries",
+        "19-theme-config",
+        "20-examples",
+        "21-drift-tool"
+      ]
+    },
+    {
+      "rule": "python:S1192",
+      "count": 35,
+      "message": "Define a constant instead of duplicating this literal \".[polymorphic,workflow,ordered,test]\" 3 times.",
+      "groups": [
+        "15-permission-boundaries",
+        "17-manage-diagnostics",
+        "19-theme-config",
+        "20-examples",
+        "25-ci-package-tools"
+      ]
+    },
+    {
+      "rule": "python:S3415",
+      "count": 23,
+      "message": "Swap these 2 operands so the actual value comes first, to match the rest of this file.",
+      "groups": [
+        "03-test-ancestors",
+        "06-test-forms-buttons-1",
+        "06-test-forms-buttons-2",
+        "06-test-forms-buttons-3",
+        "07-test-conditional-formsets",
+        "08-test-authorization-1",
+        "10-test-delete-workflow",
+        "11-test-misc-2"
+      ]
+    },
+    {
+      "rule": "python:S8993",
+      "count": 20,
+      "message": "Declare this fixture as a test function parameter instead of using \"request.getfixturevalue()\" with a string literal.",
+      "groups": [
+        "06-test-forms-buttons-3",
+        "08-test-authorization-2",
+        "10-test-delete-workflow"
+      ]
+    },
+    {
+      "rule": "python:S3358",
+      "count": 17,
+      "message": "Extract this nested conditional expression into an independent statement.",
+      "groups": [
+        "01-navigation-tracer",
+        "12-navigation-contracts",
+        "15-permission-boundaries",
+        "17-manage-diagnostics",
+        "19-theme-config"
+      ]
+    },
+    {
+      "rule": "javascript:S3358",
+      "count": 16,
+      "message": "Extract this nested ternary operation into an independent statement.",
+      "groups": [
+        "13-shipped-javascript",
+        "23-static-bulk-prototype"
+      ]
+    },
+    {
+      "rule": "Web:S5256",
+      "count": 11,
+      "message": "Add \"<th>\" headers to this \"<table>\".",
+      "groups": [
+        "22-static-security-accessibility"
+      ]
+    },
+    {
+      "rule": "javascript:S7761",
+      "count": 9,
+      "message": "Prefer `.dataset` over `getAttribute(\u2026)`.",
+      "groups": [
+        "12-navigation-contracts",
+        "13-shipped-javascript"
+      ]
+    },
+    {
+      "rule": "Web:S6819",
+      "count": 9,
+      "message": "Use <section> instead of the region role to ensure accessibility across all devices.",
+      "groups": [
+        "14-shipped-templates"
+      ]
+    },
+    {
+      "rule": "python:S1172",
+      "count": 8,
+      "message": "Remove the unused function parameter \"app_configs\".",
+      "groups": [
+        "12-navigation-contracts",
+        "15-permission-boundaries",
+        "18-data-form-boundaries"
+      ]
+    },
+    {
+      "rule": "javascript:S4624",
+      "count": 8,
+      "message": "Refactor this code to not use nested template literals.",
+      "groups": [
+        "23-static-bulk-prototype"
+      ]
+    },
+    {
+      "rule": "Web:S6845",
+      "count": 8,
+      "message": "\"tabindex\" should only be declared on interactive elements.",
+      "groups": [
+        "14-shipped-templates"
+      ]
+    },
+    {
+      "rule": "shell:S7688",
+      "count": 7,
+      "message": "Use '[[' instead of '[' for conditional tests. The '[[' construct is safer and more feature-rich.",
+      "groups": [
+        "24-historical-verifier"
+      ]
+    },
+    {
+      "rule": "Web:S7927",
+      "count": 7,
+      "message": "The accessible name should be part of the visible label.",
+      "groups": [
+        "14-shipped-templates"
+      ]
+    },
+    {
+      "rule": "Web:S6853",
+      "count": 4,
+      "message": "A form label must be associated with a control and have accessible text.",
+      "groups": [
+        "22-static-security-accessibility"
+      ]
+    },
+    {
+      "rule": "Web:InputWithoutLabelCheck",
+      "count": 4,
+      "message": "Add an \"id\" attribute to this input field and associate it with a label.",
+      "groups": [
+        "22-static-security-accessibility"
+      ]
+    },
+    {
+      "rule": "python:S8997",
+      "count": 4,
+      "message": "Use the \"monkeypatch\" fixture to modify this global state, otherwise it must be restored manually.",
+      "groups": [
+        "06-test-forms-buttons-2",
+        "08-test-authorization-1"
+      ]
+    },
+    {
+      "rule": "javascript:S6582",
+      "count": 4,
+      "message": "Prefer using an optional chain expression instead, as it's more concise and easier to read.",
+      "groups": [
+        "13-shipped-javascript"
+      ]
+    },
+    {
+      "rule": "javascript:S3776",
+      "count": 3,
+      "message": "Refactor this function to reduce its Cognitive Complexity from 52 to the 15 allowed.",
+      "groups": [
+        "13-shipped-javascript",
+        "23-static-bulk-prototype"
+      ]
+    },
+    {
+      "rule": "python:S8714",
+      "count": 3,
+      "message": "Remove this try/except block and let the test fail naturally if an exception is raised.",
+      "groups": [
+        "05-test-manage-resource-1",
+        "07-test-conditional-formsets"
+      ]
+    },
+    {
+      "rule": "python:S9100",
+      "count": 3,
+      "message": "Remove this useless \"yield\".",
+      "groups": [
+        "06-test-forms-buttons-2",
+        "08-test-authorization-1"
+      ]
+    },
+    {
+      "rule": "python:S9088",
+      "count": 2,
+      "message": "Refactor this warning test to have only one invocation possibly emitting a warning.",
+      "groups": [
+        "01-navigation-tracer"
+      ]
+    },
+    {
+      "rule": "javascript:S2681",
+      "count": 2,
+      "message": "This statement will not be executed conditionally; only the first statement will be. The rest will execute unconditionally.",
+      "groups": [
+        "23-static-bulk-prototype"
+      ]
+    },
+    {
+      "rule": "python:S6792",
+      "count": 2,
+      "message": "Use the \"type\" parameter syntax to declare this generic class.",
+      "groups": [
+        "17-manage-diagnostics"
+      ]
+    },
+    {
+      "rule": "Web:S5725",
+      "count": 2,
+      "message": "Add integrity and crossorigin=\"anonymous\" attributes to this element to enforce integrity checks.",
+      "groups": [
+        "22-static-security-accessibility"
+      ]
+    },
+    {
+      "rule": "javascript:S7786",
+      "count": 2,
+      "message": "`new Error()` is too unspecific for a type check. Use `new TypeError()` instead.",
+      "groups": [
+        "13-shipped-javascript"
+      ]
+    },
+    {
+      "rule": "python:S5906",
+      "count": 1,
+      "message": "Consider using \"assertIn\" instead.",
+      "groups": [
+        "25-ci-package-tools"
+      ]
+    },
+    {
+      "rule": "css:S4666",
+      "count": 1,
+      "message": "Duplicate selector \".navigation-demo [data-cv-experimental-navigation=\"tree\"] li > :is(a, span)\", first used at line 20",
+      "groups": [
+        "20-examples"
+      ]
+    },
+    {
+      "rule": "Web:ItemTagNotWithinContainerTagCheck",
+      "count": 1,
+      "message": "Surround this <li> item tag by a <ul>, <ol> or <menu> container one.",
+      "groups": [
+        "01-navigation-tracer"
+      ]
+    },
+    {
+      "rule": "pythonbugs:S2583",
+      "count": 1,
+      "message": "Fix this condition that always evaluates to false.",
+      "groups": [
+        "01-navigation-tracer"
+      ]
+    },
+    {
+      "rule": "python:S8495",
+      "count": 1,
+      "message": "Refactor this function to always return tuples of the same length.",
+      "groups": [
+        "12-navigation-contracts"
+      ]
+    },
+    {
+      "rule": "pythonbugs:S2259",
+      "count": 1,
+      "message": "Fix this attribute access on a value that can be 'None'.",
+      "groups": [
+        "01-navigation-tracer"
+      ]
+    },
+    {
+      "rule": "python:S107",
+      "count": 1,
+      "message": "Method \"__init__\" has 15 parameters, which is greater than the 13 authorized.",
+      "groups": [
+        "12-navigation-contracts"
+      ]
+    },
+    {
+      "rule": "python:S5685",
+      "count": 1,
+      "message": "Move this assignment out of the argument list; \":=\" operator is confusing in this context.",
+      "groups": [
+        "18-data-form-boundaries"
+      ]
+    },
+    {
+      "rule": "pythonsecurity:S8707",
+      "count": 1,
+      "message": "Path Traversal via faulty LLM-supplied CLI arguments in drift.accept()",
+      "groups": [
+        "21-drift-tool"
+      ]
+    },
+    {
+      "rule": "python:S7508",
+      "count": 1,
+      "message": "Remove this redundant call.",
+      "groups": [
+        "17-manage-diagnostics"
+      ]
+    },
+    {
+      "rule": "python:S5918",
+      "count": 1,
+      "message": "Skip this test explicitly.",
+      "groups": [
+        "02-test-access"
+      ]
+    },
+    {
+      "rule": "Web:S6807",
+      "count": 1,
+      "message": "The attribute \"aria-checked\" is required by the role \"switch\".",
+      "groups": [
+        "14-shipped-templates"
+      ]
+    },
+    {
+      "rule": "python:S6553",
+      "count": 1,
+      "message": "Remove this \"null=True\" flag.",
+      "groups": [
+        "20-examples"
+      ]
+    },
+    {
+      "rule": "Web:S5247",
+      "count": 1,
+      "message": "Make sure disabling auto-escaping feature is safe here.",
+      "groups": [
+        "14-shipped-templates"
+      ]
+    },
+    {
+      "rule": "javascript:S6635",
+      "count": 1,
+      "message": "Unexpected return statement in constructor.",
+      "groups": [
+        "13-shipped-javascript"
+      ]
+    },
+    {
+      "rule": "javascript:S4043",
+      "count": 1,
+      "message": "Move this array \"reverse\" operation to a separate statement or replace it with \"toReversed\".",
+      "groups": [
+        "13-shipped-javascript"
+      ]
+    },
+    {
+      "rule": "javascript:S7747",
+      "count": 1,
+      "message": "`for\u2026of` can iterate over iterable, it's unnecessary to convert to an array.",
+      "groups": [
+        "13-shipped-javascript"
+      ]
+    },
+    {
+      "rule": "python:S6353",
+      "count": 1,
+      "message": "Use concise character class syntax '\\d' instead of '[0-9]'.",
+      "groups": [
+        "18-data-form-boundaries"
+      ]
+    },
+    {
+      "rule": "githubactions:S131",
+      "count": 1,
+      "message": "Add a default case (*) to handle unexpected values.",
+      "groups": [
+        "25-ci-package-tools"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "01-navigation-tracer",
+      "count": 9,
+      "files": [
+        {
+          "path": "src/crud_views_experimental/navigation/_render.py",
+          "count": 1,
+          "rules": {
+            "pythonbugs:S2583": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_experimental/navigation/_routes.py",
+          "count": 4,
+          "rules": {
+            "python:S3776": 2,
+            "python:S3358": 1,
+            "pythonbugs:S2259": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_experimental/templates/crud_views_experimental/navigation/children.html",
+          "count": 1,
+          "rules": {
+            "Web:ItemTagNotWithinContainerTagCheck": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_experimental_navigation_rendering.py",
+          "count": 3,
+          "rules": {
+            "python:S9088": 2,
+            "python:S5778": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "02-test-access",
+      "count": 65,
+      "files": [
+        {
+          "path": "tests/test1/test_access_trace_ancestors.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_access_trace_ci.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_access_trace_contract.py",
+          "count": 9,
+          "rules": {
+            "python:S9073": 9
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_access_trace_docs.py",
+          "count": 19,
+          "rules": {
+            "python:S9073": 19
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_access_trace_grid.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_access_trace_guardian.py",
+          "count": 13,
+          "rules": {
+            "python:S9073": 12,
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_access_trace_limits.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_access_trace_locales.py",
+          "count": 11,
+          "rules": {
+            "python:S9073": 11
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_access_trace_recorder.py",
+          "count": 2,
+          "rules": {
+            "python:S5778": 1,
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_access_trace_resources.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_access_trace_safety.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_access_trace_user_fields.py",
+          "count": 1,
+          "rules": {
+            "python:S5918": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_access_trace_validation.py",
+          "count": 4,
+          "rules": {
+            "python:S9073": 4
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "03-test-ancestors",
+      "count": 90,
+      "files": [
+        {
+          "path": "tests/test1/test_ancestor_actors.py",
+          "count": 1,
+          "rules": {
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_auth_databases.py",
+          "count": 16,
+          "rules": {
+            "python:S9073": 4,
+            "python:S5778": 12
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_authorization.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_boundaries.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_costs.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_databases.py",
+          "count": 21,
+          "rules": {
+            "python:S9073": 16,
+            "python:S5778": 5
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_docs.py",
+          "count": 13,
+          "rules": {
+            "python:S9073": 8,
+            "python:S5778": 4,
+            "python:S3415": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_guardian.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_helpers.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_manage.py",
+          "count": 4,
+          "rules": {
+            "python:S9073": 4
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_operations.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 1,
+            "python:S5778": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_ordering.py",
+          "count": 1,
+          "rules": {
+            "python:S3415": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_redirect.py",
+          "count": 5,
+          "rules": {
+            "python:S9073": 5
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_resolution.py",
+          "count": 15,
+          "rules": {
+            "python:S9073": 14,
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_ancestor_resources.py",
+          "count": 6,
+          "rules": {
+            "python:S9073": 6
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "04-test-manage-command",
+      "count": 75,
+      "files": [
+        {
+          "path": "tests/test1/test_manage_command.py",
+          "count": 59,
+          "rules": {
+            "python:S9073": 59
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_command_ci.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_command_docs.py",
+          "count": 10,
+          "rules": {
+            "python:S9073": 9,
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_command_locales.py",
+          "count": 5,
+          "rules": {
+            "python:S9073": 5
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "05-test-manage-resource-1",
+      "count": 89,
+      "files": [
+        {
+          "path": "tests/test1/test_manage_access_trace.py",
+          "count": 20,
+          "rules": {
+            "python:S9073": 20
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_cards.py",
+          "count": 9,
+          "rules": {
+            "python:S9073": 9
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_checks.py",
+          "count": 7,
+          "rules": {
+            "python:S9073": 5,
+            "python:S5778": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_docs.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_export.py",
+          "count": 12,
+          "rules": {
+            "python:S9073": 12
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_guardian.py",
+          "count": 5,
+          "rules": {
+            "python:S9073": 5
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_presentation.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_preservation.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_provenance.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_release.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_report.py",
+          "count": 5,
+          "rules": {
+            "python:S9073": 4,
+            "python:S8714": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_manage_requirements.py",
+          "count": 5,
+          "rules": {
+            "python:S9073": 3,
+            "python:S5778": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_resource_manage_locales.py",
+          "count": 8,
+          "rules": {
+            "python:S9073": 8
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_resource_manage_matrix.py",
+          "count": 9,
+          "rules": {
+            "python:S9073": 9
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "05-test-manage-resource-2",
+      "count": 18,
+      "files": [
+        {
+          "path": "tests/test1/test_resource_manage_metadata.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_resource_manage_trace.py",
+          "count": 15,
+          "rules": {
+            "python:S9073": 15
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "06-test-forms-buttons-1",
+      "count": 45,
+      "files": [
+        {
+          "path": "tests/test1/test_button_classes_checks.py",
+          "count": 6,
+          "rules": {
+            "python:S3415": 3,
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_button_classes_templates.py",
+          "count": 7,
+          "rules": {
+            "python:S9073": 7
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_button_container_list.py",
+          "count": 2,
+          "rules": {
+            "python:S9073": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_button_data.py",
+          "count": 27,
+          "rules": {
+            "python:S5778": 13,
+            "python:S3415": 2,
+            "python:S9073": 12
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_button_leaves.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "06-test-forms-buttons-2",
+      "count": 89,
+      "files": [
+        {
+          "path": "tests/test1/test_crispy_buttons.py",
+          "count": 51,
+          "rules": {
+            "python:S9073": 38,
+            "python:S5778": 6,
+            "python:S9100": 2,
+            "python:S3415": 5
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_form_button_checks.py",
+          "count": 16,
+          "rules": {
+            "python:S9073": 11,
+            "python:S8997": 2,
+            "python:S5778": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_form_button_docs.py",
+          "count": 14,
+          "rules": {
+            "python:S9073": 14
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_form_buttons_golden.py",
+          "count": 8,
+          "rules": {
+            "python:S9073": 8
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "06-test-forms-buttons-3",
+      "count": 74,
+      "files": [
+        {
+          "path": "tests/test1/test_icon_host_leaves.py",
+          "count": 8,
+          "rules": {
+            "python:S9073": 5,
+            "python:S3415": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_icons_checks.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_icons_registry.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_icons_templates.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_label_mode.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_label_mode_docs.py",
+          "count": 44,
+          "rules": {
+            "python:S9073": 44
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_theme_action_groups.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_theme_adoption_docs.py",
+          "count": 4,
+          "rules": {
+            "python:S9073": 3,
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_theme_form_requests.py",
+          "count": 10,
+          "rules": {
+            "python:S8993": 8,
+            "python:S3415": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_theme_label_modes.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "07-test-conditional-formsets",
+      "count": 70,
+      "files": [
+        {
+          "path": "tests/test1/test_conditional_checks.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_conditional_formset.py",
+          "count": 1,
+          "rules": {
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_conditional_group.py",
+          "count": 3,
+          "rules": {
+            "python:S5778": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_conditional_layout.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 1,
+            "python:S8714": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_conditional_migration_docs.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_conditional_persistence.py",
+          "count": 8,
+          "rules": {
+            "python:S9073": 3,
+            "python:S5778": 5
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_conditional_queryset_contract.py",
+          "count": 6,
+          "rules": {
+            "python:S5778": 6
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_conditional_queryset_inlines.py",
+          "count": 4,
+          "rules": {
+            "python:S9073": 3,
+            "python:S3415": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_conditional_toggle.py",
+          "count": 9,
+          "rules": {
+            "python:S9073": 4,
+            "python:S5778": 5
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_formsets_compact.py",
+          "count": 23,
+          "rules": {
+            "python:S5778": 2,
+            "python:S9073": 20,
+            "python:S3415": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_formsets_compact_docs.py",
+          "count": 6,
+          "rules": {
+            "python:S9073": 6
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_formsets_validation_gate.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "08-test-authorization-1",
+      "count": 58,
+      "files": [
+        {
+          "path": "tests/test1/test_authorization_matrix.py",
+          "count": 2,
+          "rules": {
+            "python:S9073": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_authorization_templates.py",
+          "count": 9,
+          "rules": {
+            "python:S9073": 8,
+            "python:S9100": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_fragment_authorization.py",
+          "count": 6,
+          "rules": {
+            "python:S9073": 6
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_guardian.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_guardian_checker.py",
+          "count": 2,
+          "rules": {
+            "python:S9073": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_guardian_child_link_visibility.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_guardian_composition.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 1,
+            "python:S5778": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_guardian_content_type_docs.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_guardian_content_types.py",
+          "count": 12,
+          "rules": {
+            "python:S9073": 8,
+            "python:S5778": 3,
+            "python:S3415": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_guardian_delete.py",
+          "count": 2,
+          "rules": {
+            "python:S9073": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_guardian_inactive.py",
+          "count": 2,
+          "rules": {
+            "python:S5778": 1,
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_guardian_parent_none.py",
+          "count": 4,
+          "rules": {
+            "python:S9073": 4
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_guardian_policy.py",
+          "count": 5,
+          "rules": {
+            "python:S5778": 2,
+            "python:S3415": 1,
+            "python:S9073": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_guardian_vocabulary.py",
+          "count": 2,
+          "rules": {
+            "python:S8997": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_link_access.py",
+          "count": 2,
+          "rules": {
+            "python:S5778": 1,
+            "python:S9073": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "08-test-authorization-2",
+      "count": 28,
+      "files": [
+        {
+          "path": "tests/test1/test_link_access_matrix.py",
+          "count": 4,
+          "rules": {
+            "python:S9073": 4
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_link_bulk.py",
+          "count": 1,
+          "rules": {
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_link_cancel.py",
+          "count": 9,
+          "rules": {
+            "python:S9073": 9
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_link_consumer_costs.py",
+          "count": 2,
+          "rules": {
+            "python:S9073": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_public_link_access.py",
+          "count": 12,
+          "rules": {
+            "python:S9073": 5,
+            "python:S8993": 6,
+            "python:S5778": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "09-test-navigation",
+      "count": 65,
+      "files": [
+        {
+          "path": "tests/test1/test_breadcrumb.py",
+          "count": 2,
+          "rules": {
+            "python:S9073": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_breadcrumb_access.py",
+          "count": 9,
+          "rules": {
+            "python:S9073": 9
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_breadcrumb_costs.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_experimental_app.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_experimental_navigation.py",
+          "count": 6,
+          "rules": {
+            "python:S5778": 5,
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_experimental_navigation_access.py",
+          "count": 11,
+          "rules": {
+            "python:S9073": 8,
+            "python:S5778": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_experimental_navigation_checks.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_experimental_navigation_costs.py",
+          "count": 9,
+          "rules": {
+            "python:S9073": 7,
+            "python:S5778": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_experimental_navigation_docs.py",
+          "count": 15,
+          "rules": {
+            "python:S9073": 15
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_experimental_navigation_inventory.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_experimental_navigation_registry.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_navbar.py",
+          "count": 1,
+          "rules": {
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_navbar_checks.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_navbar_permissions.py",
+          "count": 1,
+          "rules": {
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_navbar_templates.py",
+          "count": 1,
+          "rules": {
+            "python:S5778": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "10-test-delete-workflow",
+      "count": 58,
+      "files": [
+        {
+          "path": "tests/test1/test_delete.py",
+          "count": 1,
+          "rules": {
+            "python:S3415": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_delete_databases.py",
+          "count": 3,
+          "rules": {
+            "python:S8993": 2,
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_delete_inspection.py",
+          "count": 9,
+          "rules": {
+            "python:S9073": 5,
+            "python:S8993": 4
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_delete_join_identity.py",
+          "count": 5,
+          "rules": {
+            "python:S9073": 5
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_delete_migration_docs.py",
+          "count": 30,
+          "rules": {
+            "python:S9073": 27,
+            "python:S5778": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_delete_preview_limit.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_workflow.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_workflow_buttons.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_workflow_execution.py",
+          "count": 2,
+          "rules": {
+            "python:S5778": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_workflow_review.py",
+          "count": 3,
+          "rules": {
+            "python:S5778": 1,
+            "python:S9073": 2
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "11-test-misc-1",
+      "count": 27,
+      "files": [
+        {
+          "path": "tests/test1/od/test_choice_display.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/od/test_object_detail_identity.py",
+          "count": 6,
+          "rules": {
+            "python:S9073": 1,
+            "python:S5778": 5
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/od/test_object_detail_view.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/od/test_presentation_assets.py",
+          "count": 1,
+          "rules": {
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_action_enabled.py",
+          "count": 2,
+          "rules": {
+            "python:S9073": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_action_label_mode_config.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_bulk_checks.py",
+          "count": 5,
+          "rules": {
+            "python:S9073": 5
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_bulk_docs.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_bulk_flow.py",
+          "count": 2,
+          "rules": {
+            "python:S9073": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_bulk_i18n.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_bulk_return.py",
+          "count": 2,
+          "rules": {
+            "python:S9073": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_bulk_source.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_card.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_card_action_label_mode_field.py",
+          "count": 1,
+          "rules": {
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_card_order.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "11-test-misc-2",
+      "count": 31,
+      "files": [
+        {
+          "path": "tests/test1/test_context_actions_isolation.py",
+          "count": 1,
+          "rules": {
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_context_button_label_mode.py",
+          "count": 1,
+          "rules": {
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_core_nested_create_state.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_filter.py",
+          "count": 4,
+          "rules": {
+            "python:S9073": 4
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_form_frame.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_heading_docs.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_i18n.py",
+          "count": 3,
+          "rules": {
+            "python:S9073": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_messages.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_modal.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_object_detail_value_docs.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_polymorphic.py",
+          "count": 4,
+          "rules": {
+            "python:S9073": 4
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_presentation_migration_docs.py",
+          "count": 8,
+          "rules": {
+            "python:S9073": 6,
+            "python:S5778": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_snippet_context.py",
+          "count": 1,
+          "rules": {
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_table_template.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "tests/test1/test_variants.py",
+          "count": 2,
+          "rules": {
+            "python:S3415": 1,
+            "python:S9073": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "12-navigation-contracts",
+      "count": 9,
+      "files": [
+        {
+          "path": "src/crud_views_experimental/navigation/__init__.py",
+          "count": 1,
+          "rules": {
+            "python:S107": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_experimental/navigation/_identity.py",
+          "count": 1,
+          "rules": {
+            "python:S8495": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_experimental/navigation/_integration.py",
+          "count": 3,
+          "rules": {
+            "python:S3776": 2,
+            "python:S1172": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_experimental/navigation/_resolver.py",
+          "count": 3,
+          "rules": {
+            "python:S3776": 1,
+            "python:S3358": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js",
+          "count": 1,
+          "rules": {
+            "javascript:S7761": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "13-shipped-javascript",
+      "count": 21,
+      "files": [
+        {
+          "path": "src/crud_views/static/crud_views/js/adapters.js",
+          "count": 6,
+          "rules": {
+            "javascript:S7761": 4,
+            "javascript:S7747": 1,
+            "javascript:S6582": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/static/crud_views/js/formset.js",
+          "count": 3,
+          "rules": {
+            "javascript:S3358": 1,
+            "javascript:S6635": 1,
+            "javascript:S6582": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/static/crud_views/js/modal.js",
+          "count": 3,
+          "rules": {
+            "javascript:S7786": 2,
+            "javascript:S6582": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/static/crud_views/js/toggle.js",
+          "count": 4,
+          "rules": {
+            "javascript:S3776": 2,
+            "javascript:S3358": 1,
+            "javascript:S4043": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/static/crud_views/js/tooltip.js",
+          "count": 1,
+          "rules": {
+            "javascript:S7761": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/static/crud_views/js/viewset.js",
+          "count": 3,
+          "rules": {
+            "javascript:S7761": 2,
+            "javascript:S6582": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_object_detail/static/crud_views_object_detail/js/tabs.js",
+          "count": 1,
+          "rules": {
+            "javascript:S7761": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "14-shipped-templates",
+      "count": 26,
+      "files": [
+        {
+          "path": "src/crud_views/templates/crud_views/crispy/bootstrap5_formactions.html",
+          "count": 1,
+          "rules": {
+            "Web:S5247": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/templates/crud_views/formsets/control.html",
+          "count": 4,
+          "rules": {
+            "Web:S7927": 4
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/templates/crud_views/snippets/card_order.html",
+          "count": 2,
+          "rules": {
+            "Web:S7927": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/templates/crud_views/view_manage.html",
+          "count": 17,
+          "rules": {
+            "Web:S6845": 8,
+            "Web:S6819": 8,
+            "Web:S6807": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_object_detail/templates/crud_views_object_detail/layouts/card-rows/property.html",
+          "count": 1,
+          "rules": {
+            "Web:S7927": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_workflow/templates/crud_views_workflow/widgets/transitions.html",
+          "count": 1,
+          "rules": {
+            "Web:S6819": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "15-permission-boundaries",
+      "count": 24,
+      "files": [
+        {
+          "path": "src/crud_views/lib/ancestors.py",
+          "count": 2,
+          "rules": {
+            "python:S3358": 1,
+            "python:S3776": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/link_access.py",
+          "count": 2,
+          "rules": {
+            "python:S3776": 1,
+            "python:S3358": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/viewset/__init__.py",
+          "count": 2,
+          "rules": {
+            "python:S1172": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_guardian/lib/ancestors.py",
+          "count": 1,
+          "rules": {
+            "python:S1172": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_guardian/lib/mixins.py",
+          "count": 9,
+          "rules": {
+            "python:S1192": 5,
+            "python:S3776": 1,
+            "python:S1172": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_guardian/lib/views.py",
+          "count": 8,
+          "rules": {
+            "python:S3358": 4,
+            "python:S3776": 4
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "16-object-detail",
+      "count": 2,
+      "files": [
+        {
+          "path": "src/crud_views_object_detail/lib/mixins.py",
+          "count": 1,
+          "rules": {
+            "python:S3776": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views_object_detail/lib/resolvers.py",
+          "count": 1,
+          "rules": {
+            "python:S3776": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "17-manage-diagnostics",
+      "count": 26,
+      "files": [
+        {
+          "path": "src/crud_views/lib/access_trace_runner.py",
+          "count": 5,
+          "rules": {
+            "python:S3776": 4,
+            "python:S3358": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/manage_report.py",
+          "count": 5,
+          "rules": {
+            "python:S3776": 3,
+            "python:S6792": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/views/manage.py",
+          "count": 11,
+          "rules": {
+            "python:S3358": 3,
+            "python:S3776": 6,
+            "python:S1192": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/management/commands/cv_access.py",
+          "count": 1,
+          "rules": {
+            "python:S3776": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/management/commands/cv_manage_view.py",
+          "count": 4,
+          "rules": {
+            "python:S3358": 1,
+            "python:S7508": 1,
+            "python:S3776": 2
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "18-data-form-boundaries",
+      "count": 17,
+      "files": [
+        {
+          "path": "src/crud_views/lib/bulk/__init__.py",
+          "count": 2,
+          "rules": {
+            "python:S5685": 1,
+            "python:S3776": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/conditional/group.py",
+          "count": 5,
+          "rules": {
+            "python:S3776": 5
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/conditional/queryset.py",
+          "count": 1,
+          "rules": {
+            "python:S1172": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/conditional/toggle.py",
+          "count": 1,
+          "rules": {
+            "python:S3776": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/deletion.py",
+          "count": 3,
+          "rules": {
+            "python:S3776": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/formsets/compact.py",
+          "count": 1,
+          "rules": {
+            "python:S3776": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/formsets/formsets.py",
+          "count": 2,
+          "rules": {
+            "python:S6353": 1,
+            "python:S3776": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/formsets/render_tree.py",
+          "count": 1,
+          "rules": {
+            "python:S3776": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/views/delete.py",
+          "count": 1,
+          "rules": {
+            "python:S3776": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "19-theme-config",
+      "count": 29,
+      "files": [
+        {
+          "path": "src/crud_views/checks.py",
+          "count": 3,
+          "rules": {
+            "python:S3776": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/button_classes.py",
+          "count": 10,
+          "rules": {
+            "python:S1192": 8,
+            "python:S3776": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/icons.py",
+          "count": 4,
+          "rules": {
+            "python:S3776": 1,
+            "python:S1192": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/navbar.py",
+          "count": 3,
+          "rules": {
+            "python:S3776": 2,
+            "python:S3358": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/settings.py",
+          "count": 2,
+          "rules": {
+            "python:S3776": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/view/base.py",
+          "count": 1,
+          "rules": {
+            "python:S3776": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/view/button_data.py",
+          "count": 3,
+          "rules": {
+            "python:S3776": 2,
+            "python:S3358": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/lib/view/buttons.py",
+          "count": 2,
+          "rules": {
+            "python:S3776": 2
+          },
+          "source_read": true
+        },
+        {
+          "path": "src/crud_views/templatetags/crud_views.py",
+          "count": 1,
+          "rules": {
+            "python:S3358": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "20-examples",
+      "count": 36,
+      "files": [
+        {
+          "path": "examples/bootstrap5/conditional/models.py",
+          "count": 1,
+          "rules": {
+            "python:S6553": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "examples/bootstrap5/formsets/views.py",
+          "count": 1,
+          "rules": {
+            "python:S1192": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "examples/bootstrap5/guardian_demo/seed.py",
+          "count": 3,
+          "rules": {
+            "python:S1192": 2,
+            "python:S3776": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "examples/bootstrap5/navigation_demo/static/navigation_demo/navigation.css",
+          "count": 1,
+          "rules": {
+            "css:S4666": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "examples/bootstrap5/navigation_demo/tests.py",
+          "count": 1,
+          "rules": {
+            "python:S5778": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "examples/bootstrap5/object_detail/views.py",
+          "count": 1,
+          "rules": {
+            "python:S1192": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "examples/bootstrap5/project/features.py",
+          "count": 5,
+          "rules": {
+            "python:S1192": 5
+          },
+          "source_read": true
+        },
+        {
+          "path": "examples/bootstrap5/project/templatetags/example_tags.py",
+          "count": 1,
+          "rules": {
+            "python:S3776": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "examples/bootstrap5/project/test_navigation_logging.py",
+          "count": 1,
+          "rules": {
+            "python:S9073": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "examples/bootstrap5/queryset_conditional/inlines.py",
+          "count": 4,
+          "rules": {
+            "python:S1192": 4
+          },
+          "source_read": true
+        },
+        {
+          "path": "examples/bootstrap5/queryset_conditional/standalone.py",
+          "count": 3,
+          "rules": {
+            "python:S1192": 3
+          },
+          "source_read": true
+        },
+        {
+          "path": "examples/bootstrap5/test_i18n.py",
+          "count": 14,
+          "rules": {
+            "python:S9073": 14
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "21-drift-tool",
+      "count": 2,
+      "files": [
+        {
+          "path": "superpowers/prompts/acme-example-sync/drift.py",
+          "count": 2,
+          "rules": {
+            "python:S3776": 1,
+            "pythonsecurity:S8707": 1
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "22-static-security-accessibility",
+      "count": 21,
+      "files": [
+        {
+          "path": "superpowers/specs/2026-11-14-access-trace-mockup.html",
+          "count": 16,
+          "rules": {
+            "Web:S5725": 1,
+            "Web:S6853": 4,
+            "Web:InputWithoutLabelCheck": 4,
+            "Web:S5256": 7
+          },
+          "source_read": true
+        },
+        {
+          "path": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+          "count": 5,
+          "rules": {
+            "Web:S5725": 1,
+            "Web:S5256": 4
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "23-static-bulk-prototype",
+      "count": 25,
+      "files": [
+        {
+          "path": "superpowers/specs/2026-11-16-bulk-actions-mockup.html",
+          "count": 25,
+          "rules": {
+            "javascript:S3776": 1,
+            "javascript:S3358": 14,
+            "javascript:S4624": 8,
+            "javascript:S2681": 2
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "24-historical-verifier",
+      "count": 7,
+      "files": [
+        {
+          "path": ".planning/phases/06-form-button-leaf/06-js-verify.sh",
+          "count": 7,
+          "rules": {
+            "shell:S7688": 7
+          },
+          "source_read": true
+        }
+      ]
+    },
+    {
+      "id": "25-ci-package-tools",
+      "count": 3,
+      "files": [
+        {
+          "path": ".github/workflows/demo.yml",
+          "count": 1,
+          "rules": {
+            "githubactions:S131": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "noxfile.py",
+          "count": 1,
+          "rules": {
+            "python:S1192": 1
+          },
+          "source_read": true
+        },
+        {
+          "path": "scripts/check_experimental_install.py",
+          "count": 1,
+          "rules": {
+            "python:S5906": 1
+          },
+          "source_read": true
+        }
+      ]
+    }
+  ]
+}

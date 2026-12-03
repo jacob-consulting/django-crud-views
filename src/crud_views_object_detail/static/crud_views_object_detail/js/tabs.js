@@ -11,7 +11,7 @@
     const tablist = '[data-cv-od-tabs], [role="tablist"], .nav, .list-group';
 
     function ownedTriggers(root) {
-        const prefix = document.getElementById("cv-config")?.getAttribute("data-data-prefix") ?? "bs";
+        const prefix = document.getElementById("cv-config")?.dataset.dataPrefix ?? "bs";
         const trigger = `[data-${prefix}-toggle="tab"], [data-${prefix}-toggle="pill"], [data-${prefix}-toggle="list"]`;
         const lists = [...root.querySelectorAll(ownedList)];
         if (root.matches?.(ownedList)) {

@@ -309,14 +309,16 @@ def _icon_available(value: str | None) -> bool:
     return True
 
 
+_OBJECT_DETAIL_ICONS_REPLACEMENT = "CRUD_VIEWS_ICONS / BOOTSTRAP_ICONS from crud_views.lib.icons"
+
 REMOVED_SETTINGS: dict[str, str] = {
     "CRUD_VIEWS_ACTIONS_MENU_ICON": 'CRUD_VIEWS_ICONS["actions-menu"]',
     "CRUD_VIEWS_FILTER_ICON": 'CRUD_VIEWS_ICONS["filter"]',
-    "CRUD_VIEWS_OBJECT_DETAIL_ICONS_LIBRARY": "CRUD_VIEWS_ICONS / BOOTSTRAP_ICONS from crud_views.lib.icons",
-    "CRUD_VIEWS_OBJECT_DETAIL_ICONS_CLASS": "CRUD_VIEWS_ICONS / BOOTSTRAP_ICONS from crud_views.lib.icons",
-    "CRUD_VIEWS_OBJECT_DETAIL_ICONS_TYPE": "CRUD_VIEWS_ICONS / BOOTSTRAP_ICONS from crud_views.lib.icons",
-    "CRUD_VIEWS_OBJECT_DETAIL_ICONS_PREFIX": "CRUD_VIEWS_ICONS / BOOTSTRAP_ICONS from crud_views.lib.icons",
-    "CRUD_VIEWS_OBJECT_DETAIL_NAMED_ICONS": "CRUD_VIEWS_ICONS / BOOTSTRAP_ICONS from crud_views.lib.icons",
+    "CRUD_VIEWS_OBJECT_DETAIL_ICONS_LIBRARY": _OBJECT_DETAIL_ICONS_REPLACEMENT,
+    "CRUD_VIEWS_OBJECT_DETAIL_ICONS_CLASS": _OBJECT_DETAIL_ICONS_REPLACEMENT,
+    "CRUD_VIEWS_OBJECT_DETAIL_ICONS_TYPE": _OBJECT_DETAIL_ICONS_REPLACEMENT,
+    "CRUD_VIEWS_OBJECT_DETAIL_ICONS_PREFIX": _OBJECT_DETAIL_ICONS_REPLACEMENT,
+    "CRUD_VIEWS_OBJECT_DETAIL_NAMED_ICONS": _OBJECT_DETAIL_ICONS_REPLACEMENT,
 }
 
 
@@ -341,6 +343,9 @@ def unregistered_prefix(value: str | None) -> str | None:
 
 PLACEMENTS = frozenset({"element", "host"})
 
+_FONT_FORMAT_ERROR = "crud_views.E354"
+_LIBRARY_CONFIG_ERROR = "crud_views.E355"
+
 _STANDALONE_HINT = "The only placeholder is {name_class}, e.g. 'icon {name_class}'."
 
 
@@ -351,7 +356,7 @@ def _standalone_check_messages(prefix: str, standalone) -> list[CheckMessage]:
             Error(
                 f"Icon library {prefix!r}: 'standalone' must be a str format string, got {type(standalone).__name__}.",
                 hint=_STANDALONE_HINT,
-                id="crud_views.E354",
+                id=_FONT_FORMAT_ERROR,
             )
         ]
     try:
@@ -361,7 +366,7 @@ def _standalone_check_messages(prefix: str, standalone) -> list[CheckMessage]:
             Error(
                 f"Icon library {prefix!r}: 'standalone' {standalone!r} is not a valid format string: {exc}",
                 hint=_STANDALONE_HINT,
-                id="crud_views.E354",
+                id=_FONT_FORMAT_ERROR,
             )
         ]
     return []
@@ -377,7 +382,7 @@ def _library_check_messages(prefix: str, config) -> list[CheckMessage]:
             Error(
                 f"Icon library {prefix!r} config must be a dict, got {type(config).__name__}.",
                 hint="Use e.g. {'renderer': 'font', 'class': 'fa-solid fa-{name}'}.",
-                id="crud_views.E355",
+                id=_LIBRARY_CONFIG_ERROR,
             )
         ]
     renderer = config.get("renderer", "font")
@@ -387,7 +392,7 @@ def _library_check_messages(prefix: str, config) -> list[CheckMessage]:
             Error(
                 f"Icon library {prefix!r}: placement must be one of {sorted(PLACEMENTS)}, got {placement!r}.",
                 hint="Use 'element' (an icon element inside the button) or 'host' (the icon class on the button).",
-                id="crud_views.E355",
+                id=_LIBRARY_CONFIG_ERROR,
             )
         ]
     if placement == "host" and renderer != "font":
@@ -395,40 +400,11 @@ def _library_check_messages(prefix: str, config) -> list[CheckMessage]:
             Error(
                 f"Icon library {prefix!r}: placement 'host' needs the 'font' renderer.",
                 hint="Use renderer 'font' with a 'class' format string, or placement 'element'.",
-                id="crud_views.E355",
+                id=_LIBRARY_CONFIG_ERROR,
             )
         ]
     if renderer == "font":
-        template = config.get("class")
-        if not template:
-            return [
-                Error(
-                    f"Icon library {prefix!r} uses the font renderer but has no 'class'.",
-                    hint="Add a 'class' format string such as 'fa-solid fa-{name}'.",
-                    id="crud_views.E354",
-                )
-            ]
-        if not isinstance(template, str):
-            return [
-                Error(
-                    f"Icon library {prefix!r}: 'class' must be a str format string, got {type(template).__name__}.",
-                    hint="Use a format string such as 'fa-solid fa-{name}'.",
-                    id="crud_views.E354",
-                )
-            ]
-        try:
-            template.format(name="x")
-        except Exception as exc:
-            return [
-                Error(
-                    f"Icon library {prefix!r}: 'class' {template!r} is not a valid format string: {exc}",
-                    hint="The only placeholder is {name}, e.g. 'fa-solid fa-{name}'.",
-                    id="crud_views.E354",
-                )
-            ]
-        if placement == "host":
-            return _standalone_check_messages(prefix, config.get("standalone", "{name_class}"))
-        return []
+        return _font_library_check_messages(prefix, config, placement)
     if isinstance(renderer, str):
         try:
             renderer = import_string(renderer)
@@ -445,9 +421,43 @@ def _library_check_messages(prefix: str, config) -> list[CheckMessage]:
             Error(
                 f"Icon library {prefix!r}: renderer must be 'font', a dotted path or a callable, got {renderer!r}.",
                 hint=_RENDERER_HINT,
-                id="crud_views.E355",
+                id=_LIBRARY_CONFIG_ERROR,
             )
         ]
+    return []
+
+
+def _font_library_check_messages(prefix, config, placement) -> list[CheckMessage]:
+    """Validate the font template before an optional host standalone template."""
+    template = config.get("class")
+    if not template:
+        return [
+            Error(
+                f"Icon library {prefix!r} uses the font renderer but has no 'class'.",
+                hint="Add a 'class' format string such as 'fa-solid fa-{name}'.",
+                id=_FONT_FORMAT_ERROR,
+            )
+        ]
+    if not isinstance(template, str):
+        return [
+            Error(
+                f"Icon library {prefix!r}: 'class' must be a str format string, got {type(template).__name__}.",
+                hint="Use a format string such as 'fa-solid fa-{name}'.",
+                id=_FONT_FORMAT_ERROR,
+            )
+        ]
+    try:
+        template.format(name="x")
+    except Exception as exc:
+        return [
+            Error(
+                f"Icon library {prefix!r}: 'class' {template!r} is not a valid format string: {exc}",
+                hint="The only placeholder is {name}, e.g. 'fa-solid fa-{name}'.",
+                id=_FONT_FORMAT_ERROR,
+            )
+        ]
+    if placement == "host":
+        return _standalone_check_messages(prefix, config.get("standalone", "{name_class}"))
     return []
 
 

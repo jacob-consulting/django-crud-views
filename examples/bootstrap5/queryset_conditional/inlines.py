@@ -31,6 +31,9 @@ from crud_views.lib.viewset import ViewSet
 from queryset_conditional.conditions import REMOTE_CONDITION, VISIT_CONDITION
 from queryset_conditional.models import RequestBatch, Service, ServiceRequest
 
+EXAMPLE_SOURCE_FILES = ("models.py", "conditions.py", "inlines.py")
+COMPACT_ROW_NOTE = _("Compact rows are borderless by default (row_border=False).")
+
 cv_service_batch = ViewSet(model=RequestBatch, name="service_batch", prefix="service-batch")
 cv_service_batch_compact = ViewSet(model=RequestBatch, name="service_batch_compact", prefix="service-batch-compact")
 
@@ -116,13 +119,13 @@ class BatchTable(Table):
 
 
 class BatchListView(BreadcrumbMixin, ListViewTableMixin, ListViewPermissionRequired):
-    example_source_files = ("models.py", "conditions.py", "inlines.py")
+    example_source_files = EXAMPLE_SOURCE_FILES
     cv_viewset = cv_service_batch
     table_class = BatchTable
 
 
 class BatchCreateView(BreadcrumbMixin, CrispyViewMixin, FormSetMixin, MessageMixin, CreateViewPermissionRequired):
-    example_source_files = ("models.py", "conditions.py", "inlines.py")
+    example_source_files = EXAMPLE_SOURCE_FILES
     cv_viewset = cv_service_batch
     form_class = BatchForm
     cv_formsets = ORDINARY_FORMSETS
@@ -130,7 +133,7 @@ class BatchCreateView(BreadcrumbMixin, CrispyViewMixin, FormSetMixin, MessageMix
 
 
 class BatchUpdateView(BreadcrumbMixin, CrispyViewMixin, FormSetMixin, MessageMixin, UpdateViewPermissionRequired):
-    example_source_files = ("models.py", "conditions.py", "inlines.py")
+    example_source_files = EXAMPLE_SOURCE_FILES
     cv_viewset = cv_service_batch
     form_class = BatchForm
     cv_formsets = ORDINARY_FORMSETS
@@ -139,16 +142,16 @@ class BatchUpdateView(BreadcrumbMixin, CrispyViewMixin, FormSetMixin, MessageMix
 
 class CompactBatchListView(BatchListView):
     cv_viewset = cv_service_batch_compact
-    cv_paragraph_template_code = _("Compact rows are borderless by default (row_border=False).")
+    cv_paragraph_template_code = COMPACT_ROW_NOTE
 
 
 class CompactBatchCreateView(BatchCreateView):
     cv_viewset = cv_service_batch_compact
-    cv_paragraph_template_code = _("Compact rows are borderless by default (row_border=False).")
+    cv_paragraph_template_code = COMPACT_ROW_NOTE
     cv_formsets = COMPACT_FORMSETS
 
 
 class CompactBatchUpdateView(BatchUpdateView):
     cv_viewset = cv_service_batch_compact
-    cv_paragraph_template_code = _("Compact rows are borderless by default (row_border=False).")
+    cv_paragraph_template_code = COMPACT_ROW_NOTE
     cv_formsets = COMPACT_FORMSETS

@@ -51,12 +51,15 @@ def test_notices_are_assembled_once_and_reach_every_real_output(client, host, de
             data = trace.to_dict()
             assert notice in data["untraced"]
             code, stdout, stderr = invoke(path, developer.username, "--as-json", "--no-color")
-            assert code == 0 and stderr == ""
+            assert code == 0
+            assert stderr == ""
             parsed = json.loads(stdout)
             assert notice in parsed["untraced"]
             assert parsed == data
             code, stdout, stderr = invoke(path, developer.username, "--no-color")
-            assert code == 0 and stderr == "" and notice in stdout
+            assert code == 0
+            assert stderr == ""
+            assert notice in stdout
             response = submit(
                 client, host, developer, cv_access_mode="path", cv_access_user=developer.username, cv_access_path=path
             )
@@ -130,7 +133,8 @@ def test_compiled_forms_keep_selector_semantics(client, host, developer, enabled
     data = response.context["manage_access_trace"]
     if selector == "unknown":
         assert data["error"] == "Unbekannter Benutzer: <script>unbekannt</script>"
-        assert data["trace"] is None and data["rows"] == []
+        assert data["trace"] is None
+        assert data["rows"] == []
         assert "&lt;script&gt;unbekannt&lt;/script&gt;" in response.content.decode()
     else:
         assert data["actor"]["pk"] == str(actor.pk)
@@ -152,7 +156,8 @@ def test_compiled_pk_instructions(client, host, developer, enabled, object_pk, e
         )
     rows = {row["key"]: row for row in response.context["manage_access_trace"]["rows"]}
     for key in ("detail", "update", "delete"):
-        assert rows[key]["instruction"] == expected and rows[key]["trace"] is None
+        assert rows[key]["instruction"] == expected
+        assert rows[key]["trace"] is None
         node = html.fromstring(response.content).cssselect(f'[data-cv-access-row="{key}"]')[0]
         assert expected in node.text_content()
 
@@ -200,17 +205,22 @@ def test_real_translated_outcomes_preserve_facts_and_escape_errors(
         with translation.override("de"):
             code, stdout, stderr = invoke(path, *selector, "--as-json", "--no-color")
             data = json.loads(stdout)
-            assert code == OUTCOMES[outcome][0] and stderr == ""
+            assert code == OUTCOMES[outcome][0]
+            assert stderr == ""
             assert data["outcome"] == outcome
             assert stable(data) == stable(english)
             assert NOTICES["de"] in data["untraced"]
             code, text, err = invoke(path, *selector, "--no-color")
             assert code == OUTCOMES[outcome][0]
             if outcome == "no_such_route":
-                assert text == "" and err == f"Keine solche CRUD-View-Route: {path}\n"
+                assert text == ""
+                assert err == f"Keine solche CRUD-View-Route: {path}\n"
             else:
-                assert OUTCOMES[outcome][1] in text and err == ""
-                assert "Pfad:" in text and "Schritte:" in text and NOTICES["de"] in text
+                assert OUTCOMES[outcome][1] in text
+                assert err == ""
+                assert "Pfad:" in text
+                assert "Schritte:" in text
+                assert NOTICES["de"] in text
             # Web intentionally offers no anonymous selector; other outcomes use the same real path.
             if outcome != "login_redirect":
                 response = submit(
@@ -223,7 +233,8 @@ def test_real_translated_outcomes_preserve_facts_and_escape_errors(
                 if data["decided_by"] is not None:
                     assert f"entschieden bei Schritt {data['decided_by']}" in card.text_content()
                 if outcome == "error":
-                    assert payload in card.text_content() and payload not in response.content.decode()
+                    assert payload in card.text_content()
+                    assert payload not in response.content.decode()
                     assert "&lt;script&gt;Fehler &amp; geheim&lt;/script&gt;" in response.content.decode()
                 if outcome == "denied":
                     assert "Nicht erreicht" in card.text_content()
@@ -291,7 +302,8 @@ def test_compiled_plural_resource_counts_from_real_loader(client, host, develope
         ]
         expected = "1 Zeile" if count == 1 else f"{count} Zeilen"
         code, stdout, _ = invoke(path, developer.username, "--no-color")
-        assert code == 0 and expected in stdout
+        assert code == 0
+        assert expected in stdout
         response = submit(
             client, host, developer, cv_access_mode="path", cv_access_user=developer.username, cv_access_path=path
         )
@@ -310,7 +322,8 @@ def test_compiled_guardian_counts_and_handler_limitations(client, host, develope
     with translation.override("de"):
         path = reverse(cv_guardian_author.get_router_name("list"))
         code, stdout, _ = invoke(path, developer.username, "--no-color")
-        assert code == 0 and f"sieht {count} von {count + 1} Objekten" in stdout
+        assert code == 0
+        assert f"sieht {count} von {count + 1} Objekten" in stdout
         response = submit(
             client, host, developer, cv_access_mode="path", cv_access_user=developer.username, cv_access_path=path
         )

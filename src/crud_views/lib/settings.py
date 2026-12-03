@@ -145,14 +145,7 @@ class CrudViewsSettings(BaseModel):
         # deferred imports: settings.py must not import the view package at module level
         from crud_views.lib.button_classes import FORM_KINDS
         from crud_views.lib.view.action_menu import cv_is_form_label_mode_map, cv_is_inline_keys
-        from crud_views.lib.view.button_data import LOCATIONS
-        from crud_views.lib.view.label_mode import (
-            _UNSET,
-            LABEL_MODES,
-            _raw_label_mode_defaults,
-            is_label_mode,
-            is_label_mode_map,
-        )
+        from crud_views.lib.view.label_mode import LABEL_MODES, is_label_mode_map
 
         messages: list[CheckMessage] = []
         for setting, value in (
@@ -193,6 +186,15 @@ class CrudViewsSettings(BaseModel):
                     ),
                 )
             )
+        messages.extend(self._label_mode_default_messages())
+        return messages
+
+    def _label_mode_default_messages(self) -> list[CheckMessage]:
+        """Validate the live location floor independently of the startup action maps."""
+        from crud_views.lib.view.button_data import LOCATIONS
+        from crud_views.lib.view.label_mode import _UNSET, LABEL_MODES, _raw_label_mode_defaults, is_label_mode
+
+        messages: list[CheckMessage] = []
         # The project floor, read raw on every check: absent uses theme/package defaults, anything else must be a
         # dict; one Error per bad entry, an unknown location before its mode. Themes never mask bad project settings.
         defaults = _raw_label_mode_defaults()
@@ -310,6 +312,11 @@ class CrudViewsSettings(BaseModel):
                 )
             )
 
+        messages.extend(self._breadcrumb_settings_messages())
+        return messages
+
+    def _breadcrumb_settings_messages(self) -> list[CheckMessage]:
+        messages: list[CheckMessage] = []
         # deferred import: settings.py must not import breadcrumb.py at module level
         # (breadcrumb.py imports crud_views_settings)
         from pydantic import ValidationError as PydanticValidationError

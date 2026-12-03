@@ -100,6 +100,19 @@ class ValueToggle(ToggleSource):
             raise ImproperlyConfigured(
                 f"ValueToggle '{self.name}' does not support callable choices; use static choices."
             )
+        coerce = self._choice_coercion(field, model_field)
+        tokens = self._canonical_choice_tokens(field, coerce)
+        if (
+            type(field) is forms.TypedChoiceField
+            and field.empty_value not in field.empty_values
+            and _choice_token(field.empty_value) in tokens
+        ):
+            raise ImproperlyConfigured(f"ValueToggle '{self.name}' empty_value must not collide with a choice token.")
+        if not set(self.values) <= tokens:
+            raise ImproperlyConfigured(f"ValueToggle '{self.name}' values must match declared nonempty choices.")
+
+    def _choice_coercion(self, field, model_field):
+        """Accept only the native conversion hooks whose submitted tokens we support."""
         coerce = str
         if type(field) is forms.TypedChoiceField:
             coerce = field.coerce
@@ -125,6 +138,10 @@ class ValueToggle(ToggleSource):
                 raise ImproperlyConfigured(
                     f"ValueToggle '{self.name}' requires str/int or native text/integer coercion."
                 )
+        return coerce
+
+    def _canonical_choice_tokens(self, field, coerce):
+        """Validate flattened static choices in their original evaluation order."""
         tokens = set()
         for key, label in field.choices:
             choices = label if isinstance(label, (list, tuple)) else [(key, label)]
@@ -142,14 +159,7 @@ class ValueToggle(ToggleSource):
                         f"ValueToggle '{self.name}' requires unique canonical choice tokens; invalid key {value!r}."
                     )
                 tokens.add(token)
-        if (
-            type(field) is forms.TypedChoiceField
-            and field.empty_value not in field.empty_values
-            and _choice_token(field.empty_value) in tokens
-        ):
-            raise ImproperlyConfigured(f"ValueToggle '{self.name}' empty_value must not collide with a choice token.")
-        if not set(self.values) <= tokens:
-            raise ImproperlyConfigured(f"ValueToggle '{self.name}' values must match declared nonempty choices.")
+        return tokens
 
     def is_on(self, form: BaseForm) -> bool:
         field = form.fields.get(self.name)

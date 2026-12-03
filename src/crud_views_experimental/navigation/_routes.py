@@ -17,18 +17,28 @@ def destination_kind(node):
     named, literal = node.url_name is not None, node.url is not None
     if sum((crud, named, literal)) > 1:
         raise ImproperlyConfigured("CRUD, named URL and literal URL destinations are mutually exclusive.")
-    if node.url_kwargs is not None and not isinstance(node.url_kwargs, Mapping):
-        raise ImproperlyConfigured("url_kwargs must be a mapping.")
-    if not isinstance(node.url_args, (list, tuple)):
-        raise ImproperlyConfigured("url_args must be a list or tuple.")
-    if node.url_args and node.url_kwargs:
-        raise ImproperlyConfigured("Supply URL arguments or keyword arguments, not both.")
+    _validate_url_arguments(node)
     if crud:
         if node.viewset is None or not isinstance(node.key, str) or not node.key.strip():
             raise ImproperlyConfigured("A CRUD destination requires a ViewSet and a registered key.")
         if node.permission is not None or node.url_args:
             raise ImproperlyConfigured("CRUD uses its target's permission and explicit keyword coordinates.")
         return "crud"
+    return _ordinary_destination_kind(node, named, literal)
+
+
+def _validate_url_arguments(node):
+    """Validate shared URL argument containers before destination-specific fields."""
+    if node.url_kwargs is not None and not isinstance(node.url_kwargs, Mapping):
+        raise ImproperlyConfigured("url_kwargs must be a mapping.")
+    if not isinstance(node.url_args, (list, tuple)):
+        raise ImproperlyConfigured("url_args must be a list or tuple.")
+    if node.url_args and node.url_kwargs:
+        raise ImproperlyConfigured("Supply URL arguments or keyword arguments, not both.")
+
+
+def _ordinary_destination_kind(node, named, literal):
+    """Reject CRUD-only fields before classifying a named URL, literal or group."""
     if node.obj is not None or node.known_ancestors:
         raise ImproperlyConfigured("Only CRUD destinations accept objects and ancestors.")
     if not named and (node.url_args or node.url_kwargs):
@@ -37,7 +47,11 @@ def destination_kind(node):
         raise ImproperlyConfigured("permission is supported only on ordinary URL destinations.")
     if named and (not isinstance(node.url_name, str) or not node.url_name.strip()):
         raise ImproperlyConfigured("url_name must be a nonempty route name.")
-    return "named" if named else "literal" if literal else "group"
+    if named:
+        return "named"
+    if literal:
+        return "literal"
+    return "group"
 
 
 def crud_destination(node):
@@ -56,27 +70,28 @@ def crud_destination(node):
     return viewset, target
 
 
+def _merge_coordinates(kwargs, values):
+    """Merge explicit coordinates, retaining compatible string/integer spellings."""
+    for key, value in values.items():
+        if key in kwargs and str(kwargs[key]) != str(value):
+            raise ImproperlyConfigured(f"Conflicting URL coordinate {key!r}.")
+        kwargs[key] = value
+
+
 def crud_url(node, viewset, target):
     """Reverse allowed targets from explicit coordinates; supplied objects are authoritative."""
     kwargs = dict(target.cv_get_url_extra_kwargs())
-
-    def merge(values):
-        for key, value in values.items():
-            if key in kwargs and str(kwargs[key]) != str(value):
-                raise ImproperlyConfigured(f"Conflicting URL coordinate {key!r}.")
-            kwargs[key] = value
-
-    merge(node.url_kwargs or {})
+    _merge_coordinates(kwargs, node.url_kwargs or {})
     required = []
     if target.cv_object:
         required.append(viewset.pk_name)
-        merge({viewset.pk_name: node.obj.pk})
+        _merge_coordinates(kwargs, {viewset.pk_name: node.obj.pk})
     for index, (edge, _) in enumerate(_walk_ancestors(viewset)):
         key = edge.get_pk_name()
         required.append(key)
         ancestor = node.known_ancestors[index] if index < len(node.known_ancestors) else None
         if ancestor is not None:
-            merge({key: ancestor.pk})
+            _merge_coordinates(kwargs, {key: ancestor.pk})
     for key in required:
         if key not in kwargs or kwargs[key] is None:
             raise ImproperlyConfigured(f"Missing explicit URL coordinate {key!r}.")

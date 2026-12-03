@@ -62,7 +62,8 @@ class AnonymousParentEditorBackend(BaseBackend):
 
 
 def _case_id(*parts):
-    assert len(parts) == 7 and all("/" not in part for part in parts)
+    assert len(parts) == 7
+    assert all("/" not in part for part in parts)
     return "/".join(parts)
 
 
@@ -559,7 +560,8 @@ def _recover_stage3a(baseline):
     assert receipt["before_raw_sha256"] == "4c29f3f493c4b71ed0791a8e3d5c2898d31fb84ff493d8bee22d1d5ee5eb2b14"
     assert receipt["before_reconstruction_sha256"] == "317e5e7cee728c67ad97a25bfd8c8d99270a1bd0bb541a8a9bd3dab36ec57d8e"
     cells, changes = baseline["cells"], receipt["changes"]
-    assert changes and changes.keys() <= cells.keys()
+    assert changes
+    assert changes.keys() <= cells.keys()
     for cell_id, change in changes.items():
         assert set(change) == {"before", "after", "decisions", "reason"}
         assert not cell_id.startswith("request/")
@@ -567,7 +569,8 @@ def _recover_stage3a(baseline):
         assert change["before"] in OUTCOMES | {"True", "False"}
         assert change["after"] in OUTCOMES | {"True", "False"}
         assert change["decisions"] == _stage3b_decisions(cell_id)
-        assert isinstance(change["reason"], str) and change["reason"].strip()
+        assert isinstance(change["reason"], str)
+        assert change["reason"].strip()
     recovered = {key: deepcopy(value) for key, value in baseline.items() if key != "stage3b"}
     for cell_id, change in changes.items():
         recovered["cells"][cell_id] = change["before"]
@@ -663,7 +666,8 @@ def test_stage3a_matrix_changes_are_permission_denials():
             assert change["before"] in {"enabled", "disabled:state"}
             assert change["after"] in {"hidden", "disabled:permission"}
         assert set(change["decisions"]) <= {"D-40", "D-41", "D-42", "D-43", "D-44", "D-52", "D-55"}
-        assert change["decisions"] and change["reason"]
+        assert change["decisions"]
+        assert change["reason"]
         assert change["behavior_change"] in range(1, 9)
 
     before = {key: value for key, value in stage3a.items() if key != "stage3a"}

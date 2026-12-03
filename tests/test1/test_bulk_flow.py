@@ -181,7 +181,8 @@ def test_all_blocked_page_keeps_cancel_without_cancel_target(
     controls = form.cssselect("[data-cv-cancel-url]")
     assert len(controls) == 1
     button = controls[0]
-    assert button.tag == "button" and button.get("type") == "button"
+    assert button.tag == "button"
+    assert button.get("type") == "button"
     assert button.text_content().strip() == "Cancel"
     assert button.get("class") == get_button_class("form", "cancel")
     assert button.get("data-cv-cancel-url") == response.context["view"].get_success_url()
@@ -287,7 +288,8 @@ def test_review_escapes_names_and_reasons_and_holds_one_form(client_user_bulk_pu
     assert not page.cssselect("form.cv-form li b, form.cv-form li i, form.cv-form li em")
     assert names[0] in page.cssselect("form.cv-form > ul > li")[0].text_content()
     blocked = page.cssselect('[role="alert"] li')[0].text_content()
-    assert names[1] in blocked and reason in blocked
+    assert names[1] in blocked
+    assert reason in blocked
     assert len(page.cssselect("form.cv-form")) == 1
     assert max_form_depth(markup) == 1
     start = re.search(r'<form\b[^>]*class="cv-form"[^>]*>', markup).end()

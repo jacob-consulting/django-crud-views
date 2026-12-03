@@ -163,13 +163,11 @@ def test_copied_recipe_detects_sibling_and_inherited_collisions(outer):
         "piece.html": TAG,
         "base.html": '{% include "piece.html" %}{% block second %}{% endblock %}',
     }
-    with (
-        override_settings(TEMPLATES=template_settings(templates)),
-        pytest.raises(ImproperlyConfigured, match="author-page"),
-    ):
-        Template(outer).render(
-            Context({"groups": [ResolvedGroup("One")], "layout": "tabs-vertical", "token": "author-page"})
-        )
+    with override_settings(TEMPLATES=template_settings(templates)):
+        template = Template(outer)
+        context = Context({"groups": [ResolvedGroup("One")], "layout": "tabs-vertical", "token": "author-page"})
+        with pytest.raises(ImproperlyConfigured, match="author-page"):
+            template.render(context)
 
 
 def test_copied_recipe_transported_nested_collision_and_fresh_backend_boundary():
@@ -198,11 +196,10 @@ def test_copied_recipe_transported_nested_collision_and_fresh_backend_boundary()
 
 
 def test_copied_recipe_rejects_duplicate_group_keys_and_documents_focus_boundary():
-    with (
-        override_settings(TEMPLATES=template_settings(copied_templates("tabs-vertical"))),
-        pytest.raises(ImproperlyConfigured, match="group id"),
-    ):
-        render([ResolvedGroup("One", id="bio"), ResolvedGroup("Two", id="bio")], "tabs-vertical")
+    with override_settings(TEMPLATES=template_settings(copied_templates("tabs-vertical"))):
+        groups = [ResolvedGroup("One", id="bio"), ResolvedGroup("Two", id="bio")]
+        with pytest.raises(ImproperlyConfigured, match="group id"):
+            render(groups, "tabs-vertical")
     text = LAYOUTS.read_text()
     for phrase in (
         "tabindex=0",
@@ -235,7 +232,8 @@ def test_published_removed_keyword_replacement():
     context = base(cv_label='<img src=x onerror="bad">', cv_no_label=False, cv_access=True)
     output = Template(recipe(MIGRATION, "### Removed card label keyword")).render(Context(context))
     node = html.fromstring(output)
-    assert node.tag == "a" and node.get("href") == "/u/"
+    assert node.tag == "a"
+    assert node.get("href") == "/u/"
     assert node.get("title") == '<img src=x onerror="bad">'
     assert node.cssselect(".visually-hidden")
     assert not node.cssselect("img, [onerror]")
@@ -274,9 +272,12 @@ def test_current_release_and_migration_claims_are_paired():
     ):
         assert obsolete not in unreleased
         assert obsolete not in migration
-    assert "harmless" in unreleased and "unprojected" in unreleased
-    assert "cv_context_actions_label_mode" in migration and "cv_context_action_label_mode" in migration
-    assert "badge_color" in unreleased and "badge_pill" in unreleased
+    assert "harmless" in unreleased
+    assert "unprojected" in unreleased
+    assert "cv_context_actions_label_mode" in migration
+    assert "cv_context_action_label_mode" in migration
+    assert "badge_color" in unreleased
+    assert "badge_pill" in unreleased
     assert "reference/object_detail_layout_packs.md#collision-detection-boundary" in migration
 
 
@@ -288,7 +289,8 @@ def test_current_migration_sections_describe_first_open_and_complete_adapters():
 
     interactive = section("Interactive object-detail templates and targets")
     assert "presentation.selected" in interactive
-    assert "first" in interactive and "open" in interactive
+    assert "first" in interactive
+    assert "open" in interactive
     assert "initially collapsed" not in interactive
     assert "remain collapsed" not in interactive
     assets = section("Filtered object-detail assets")
@@ -346,7 +348,8 @@ def test_public_surface_inventory_matches_real_contracts():
     for key in keys:
         assert key in text
     for tag in ("cv_heading", "cv_heading_icon", "cv_header_icon"):
-        assert tag in core.register.tags and tag in text
+        assert tag in core.register.tags
+        assert tag in text
     assert set(signature(core.cv_heading_icon).parameters) == {"value", "location"}
     assert {field.name for field in fields(core.HeadingIconPresentation)} == {"host_class", "inline_html"}
     for name in ("size", "icon_class", "host_class", "inline_html"):

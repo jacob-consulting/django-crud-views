@@ -7,6 +7,12 @@ from django.utils.translation import pgettext_lazy
 #: Read the Docs version linked from the demo. "stable" is the newest release tag, which is what the demo runs.
 DOCS_BASE = "https://django-crud-views.readthedocs.io/en/stable"
 
+FORMSETS_DOC = "reference/formsets.md"
+NESTED_DOC = "reference/nested.md"
+DELETE_VIEW_DOC = "reference/delete_view.md"
+CONDITIONAL_DOC = "reference/conditional.md"
+GUARDIAN_DOC = "reference/guardian.md"
+
 
 @dataclass(frozen=True)
 class DocRef:
@@ -119,7 +125,7 @@ FEATURES: list[Feature] = [
             ),
             DocRef(page="reference/ordered_view.md", label="OrderedView — manual up/down ordering"),
             DocRef(
-                page="reference/delete_view.md",
+                page=DELETE_VIEW_DOC,
                 label="DeleteView — plain protected labels and cascade links",
                 anchor="linking-related-objects",
             ),
@@ -178,11 +184,9 @@ FEATURES: list[Feature] = [
         navigation_key="list",
         icon="fa-solid fa-sitemap",
         docs=(
-            DocRef(page="reference/nested.md", label="Nested ViewSets (parent/child)"),
-            DocRef(page="reference/nested.md", label="Nested ViewSets — creating children", anchor="creating-children"),
-            DocRef(
-                page="reference/nested.md", label="Nested — ancestor authorization", anchor="ancestor-authorization"
-            ),
+            DocRef(page=NESTED_DOC, label="Nested ViewSets (parent/child)"),
+            DocRef(page=NESTED_DOC, label="Nested ViewSets — creating children", anchor="creating-children"),
+            DocRef(page=NESTED_DOC, label="Nested — ancestor authorization", anchor="ancestor-authorization"),
         ),
     ),
     Feature(
@@ -217,8 +221,8 @@ FEATURES: list[Feature] = [
         ),
         icon="fa-solid fa-list-check",
         docs=(
-            DocRef(page="reference/formsets.md", label="Formsets"),
-            DocRef(page="reference/formsets.md", label="Formsets — compact layout", anchor="compact-layout"),
+            DocRef(page=FORMSETS_DOC, label="Formsets"),
+            DocRef(page=FORMSETS_DOC, label="Formsets — compact layout", anchor="compact-layout"),
         ),
     ),
     Feature(
@@ -249,27 +253,27 @@ FEATURES: list[Feature] = [
         icon="fa-solid fa-toolbox",
         docs=(
             DocRef(
-                page="reference/conditional.md",
+                page=CONDITIONAL_DOC,
                 label="Conditional field-groups",
                 anchor="kind-1-conditional-field-group-in-a-form",
             ),
             DocRef(
-                page="reference/conditional.md",
+                page=CONDITIONAL_DOC,
                 label="Queryset-driven conditional fields",
                 anchor="queryset-driven-conditional-fields",
             ),
             DocRef(
-                page="reference/conditional.md",
+                page=CONDITIONAL_DOC,
                 label="Strict coverage and permissive matching",
                 anchor="strict-coverage-and-permissive-matching",
             ),
             DocRef(
-                page="reference/conditional.md",
+                page=CONDITIONAL_DOC,
                 label="Queryset controller bounds",
                 anchor="queryset-controller-bounds",
             ),
             DocRef(
-                page="reference/formsets.md",
+                page=FORMSETS_DOC,
                 label="Queryset-driven row fields",
                 anchor="queryset-driven-row-fields",
             ),
@@ -369,14 +373,14 @@ FEATURES: list[Feature] = [
         navigation_key="list",
         icon="fa-solid fa-user-lock",
         docs=(
-            DocRef(page="reference/guardian.md", label="Per-object permissions (django-guardian)"),
+            DocRef(page=GUARDIAN_DOC, label="Per-object permissions (django-guardian)"),
             DocRef(
-                page="reference/guardian.md",
+                page=GUARDIAN_DOC,
                 label="Guardian — working example and seeded permissions",
                 anchor="working-example",
             ),
             DocRef(
-                page="reference/guardian.md",
+                page=GUARDIAN_DOC,
                 label="Guardian — parent viewsets and ancestor authorization",
                 anchor="parent-viewsets",
             ),
@@ -491,17 +495,17 @@ FEATURES: list[Feature] = [
         icon="fa-solid fa-toggle-on",
         docs=(
             DocRef(
-                page="reference/conditional.md",
+                page=CONDITIONAL_DOC,
                 label="Choice-driven groups",
                 anchor="choice-driven-groups",
             ),
             DocRef(
-                page="reference/conditional.md",
+                page=CONDITIONAL_DOC,
                 label="Conditional field-groups",
                 anchor="kind-1-conditional-field-group-in-a-form",
             ),
             DocRef(
-                page="reference/conditional.md",
+                page=CONDITIONAL_DOC,
                 label="Conditional formsets",
                 anchor="kind-2-conditional-formset",
             ),
@@ -530,14 +534,14 @@ FEATURES: list[Feature] = [
         navigation_key="list",
         icon="fa-solid fa-people-group",
         docs=(
-            DocRef(page="reference/formsets.md", label="Formsets"),
+            DocRef(page=FORMSETS_DOC, label="Formsets"),
             DocRef(
-                page="reference/conditional.md",
+                page=CONDITIONAL_DOC,
                 label="Conditional formsets",
                 anchor="kind-2-conditional-formset",
             ),
             DocRef(
-                page="reference/conditional.md",
+                page=CONDITIONAL_DOC,
                 label="Conditional formsets — scope constraint",
                 anchor="scope-constraint",
             ),
@@ -782,19 +786,19 @@ FEATURES: list[Feature] = [
         icon="fa-solid fa-trash-can",
         docs=(
             DocRef(
-                page="reference/delete_view.md",
+                page=DELETE_VIEW_DOC,
                 label="DeleteView — cascading deletes display",
                 anchor="cascading-deletes-display",
             ),
             DocRef(
-                page="reference/delete_view.md",
+                page=DELETE_VIEW_DOC,
                 label="DeleteView — permission filtering",
                 anchor="permission-filtering",
             ),
-            DocRef(page="reference/delete_view.md", label="DeleteView — protected objects", anchor="protected-objects"),
-            DocRef(page="reference/delete_view.md", label="DeleteView — delete protection", anchor="delete-protection"),
+            DocRef(page=DELETE_VIEW_DOC, label="DeleteView — protected objects", anchor="protected-objects"),
+            DocRef(page=DELETE_VIEW_DOC, label="DeleteView — delete protection", anchor="delete-protection"),
             DocRef(
-                page="reference/guardian.md",
+                page=GUARDIAN_DOC,
                 label="Guardian — cascading deletes with per-object permissions",
                 anchor="cascading-deletes-with-per-object-permissions",
             ),

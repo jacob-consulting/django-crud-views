@@ -405,11 +405,10 @@ class CvHeadingNode(template.Node):
             rendered = header_level
         else:
             rendered = header_level + 1
-        size_css = (
-            get_button_class("heading", f"size-{self.size if self.size is not None else self.level}")
-            if self.size is not None or rendered != self.level
-            else ""
-        )
+        size_css = ""
+        if self.size is not None or rendered != self.level:
+            size = self.size if self.size is not None else self.level
+            size_css = get_button_class("heading", f"size-{size}")
         classes = [conditional_escape(size_css)] if size_css else []
         for expression in (self.css, self.icon_css):
             css = conditional_escape(expression.resolve(context)) if expression is not None else ""

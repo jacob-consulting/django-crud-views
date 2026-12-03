@@ -39,7 +39,8 @@ def test_invalid_nested_field_redisplays_then_saves_correction(client_user_publi
     payload[key] = "Corrected note"
     assert client_user_publisher_formset.post(url, payload).status_code == 302
     note.refresh_from_db()
-    assert note.note == "Corrected note" and note.book_id == book.pk
+    assert note.note == "Corrected note"
+    assert note.book_id == book.pk
 
 
 @pytest.mark.django_db

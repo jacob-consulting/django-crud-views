@@ -218,7 +218,7 @@ document.addEventListener("click", function (event) {
         return;
     }
     const modal = document.getElementById(CVModalConst.modal);
-    if (modal && modal.contains(dismiss)) {
+    if (modal?.contains(dismiss)) {
         event.preventDefault();
         cv.adapters.modal.hide(modal);
     }

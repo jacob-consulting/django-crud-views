@@ -178,5 +178,6 @@ def test_holder_batching_after_command(
     code, output = invoke(cv_author.name, "--as-json")
     report = json.loads(output)
     # The shared Author fixture intentionally has unsilenced label checks.
-    assert code == 1 and report["status"] == "complete", report["errors"]
+    assert code == 1, report["errors"]
+    assert report["status"] == "complete", report["errors"]
     assert_holder_batching(cv_author, developer, monkeypatch, django_user_model, holder_count, column_count)

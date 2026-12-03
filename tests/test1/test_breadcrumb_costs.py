@@ -145,7 +145,8 @@ def test_direct_builder_reuses_scoped_label_objects(breadcrumb_world, monkeypatc
         assert not hasattr(view, "_cv_ancestor_state")
         assert len(loaded) == 2
         book, publisher = loaded
-        assert isinstance(book, Book) and isinstance(publisher, Publisher)
+        assert isinstance(book, Book)
+        assert isinstance(publisher, Publisher)
         _assert_inputs(ns, view, book, publisher, checks, labels)
         counts = _sql_counts(queries)
         assert counts["book"] == counts["publisher"] == 1

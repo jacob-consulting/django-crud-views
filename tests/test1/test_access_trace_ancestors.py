@@ -74,7 +74,8 @@ def test_planned_and_reached_ancestor_gates(rows, cascade, outer_none, inner_non
         assert reached[0].permission == ("app.view_publisher" if expected[0] == outer.name else "app.view_book")
         assert result.steps[result.decided_by - 1] is reached[0]
         later = result.steps[result.decided_by :]
-        assert later and all(s.result == "not_reached" for s in later)
+        assert later
+        assert all(s.result == "not_reached" for s in later)
         assert all(s.permission is None for s in later)
         assert any(s.kind == "own_permission" and s.key == "view" for s in later)
         own = next(s for s in later if s.kind == "own_permission")

@@ -50,7 +50,8 @@ def source_action(client, viewset, key, *, filtered=True, action="mark"):
 
 def assert_source_url(actual, expected):
     actual_parts, expected_parts = urlsplit(actual), urlsplit(expected)
-    assert not actual_parts.scheme and not actual_parts.netloc
+    assert not actual_parts.scheme
+    assert not actual_parts.netloc
     assert actual_parts.path == expected_parts.path
     query = parse_qs(actual_parts.query)
     query.pop(navigation_params()[2], None)
@@ -285,7 +286,8 @@ def test_forged_return_token_uses_local_cancel_fallback(
     response = client.post(action, {"cv_bulk_stage": "review"})
     assert_warning(response, "Select at least one record.")
     location = urlsplit(response["Location"])
-    assert not location.scheme and not location.netloc
+    assert not location.scheme
+    assert not location.netloc
     assert response["Location"] == url(cv_bulk_filter, BulkFilterMarkView.cv_cancel_key)
 
 

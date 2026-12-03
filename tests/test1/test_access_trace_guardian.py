@@ -71,7 +71,8 @@ def test_object_branch_result_and_exact_call_order(
     step = recorder.steps[0]
     assert (step.kind, step.result, step.how) == ("own_permission", "passed" if allowed else "denied", how)
     assert step.object == {"model": "app.publisher", "pk": str(obj.pk)}
-    assert step.permission == "app.view_publisher" and step.provider == "guardian"
+    assert step.permission == "app.view_publisher"
+    assert step.provider == "guardian"
     assert step.source == "GuardianObjectPermissionMixin._check_object_perm"
 
 
@@ -100,7 +101,8 @@ def test_local_actor_admission_is_observed_without_queries(mixin, actor, behavio
     expected = (
         "passed" if actor == "active" else "not_found" if actor == "anonymous" and behavior == "404" else "denied"
     )
-    assert step.result == expected and step.kind == "actor_admission"
+    assert step.result == expected
+    assert step.kind == "actor_admission"
     assert step.source == f"{mixin.__name__}.has_permission"
     if actor == "anonymous":
         assert behavior in step.message
@@ -201,7 +203,8 @@ def test_ordinary_filter_capture_never_evaluates_querysets(monkeypatch, django_a
         with recording(recorder), django_assert_num_queries(0):
             assert instance.get_queryset() is after
         assert recorder._filters.get(id(instance)) == (before, after)
-        assert before._result_cache is None and after._result_cache is None
+        assert before._result_cache is None
+        assert after._result_cache is None
 
 
 @pytest.mark.django_db
@@ -215,9 +218,12 @@ def test_object_state_is_separate_from_grant():
         result = trace_access(_url(vs, "tested", pk=obj.pk), user)
         assert result.outcome == "denied"
         own = [s for s in result.steps if s.kind == "own_permission"]
-        assert len(own) == 1 and own[0].how == "active superuser" and own[0].result == "passed"
+        assert len(own) == 1
+        assert own[0].how == "active superuser"
+        assert own[0].result == "passed"
         deciding = result.steps[result.decided_by - 1]
-        assert deciding.kind == "action_state" and deciding.object == {"model": "app.publisher", "pk": str(obj.pk)}
+        assert deciding.kind == "action_state"
+        assert deciding.object == {"model": "app.publisher", "pk": str(obj.pk)}
 
 
 @pytest.mark.django_db
@@ -259,7 +265,8 @@ def test_ancestor_branch_result_and_exact_order(
     assert len(recorder.steps) == 1, "provider must report its successful branch or final refusal"
     step = recorder.steps[0]
     assert (step.kind, step.result, step.how) == ("object_grant", "passed" if allowed else "denied", how)
-    assert step.viewset == "ancestor" and step.object == {"model": "app.publisher", "pk": str(obj.pk)}
+    assert step.viewset == "ancestor"
+    assert step.object == {"model": "app.publisher", "pk": str(obj.pk)}
     assert step.source == "ancestor_policy.accept_global_perms"
 
 
@@ -322,7 +329,8 @@ def test_nested_create_parent_only_requirements_and_state(fallback, outer_core, 
         assert grants[-1].how == ("model fallback" if fallback else "object grant")
         assert states == [book.pk]
         steps = [s for s in result.steps if s.kind == "action_state"]
-        assert len(steps) == 1 and steps[0].object == {"model": "app.book", "pk": str(book.pk)}
+        assert len(steps) == 1
+        assert steps[0].object == {"model": "app.book", "pk": str(book.pk)}
         assert steps[0].result == ("passed" if state else "denied")
         if not state:
             assert result.decided_by == steps[0].n
@@ -351,7 +359,8 @@ def test_nested_adapters_have_one_helper_owned_admission(base, actor, behavior, 
             assert response is (view.handle_no_permission.return_value if actor == "anonymous" else None)
     assert len(recorder.steps) == 1
     step = recorder.steps[0]
-    assert step.kind == "actor_admission" and step.source == "_guardian_actor_response"
+    assert step.kind == "actor_admission"
+    assert step.source == "_guardian_actor_response"
     assert step.result == (
         "passed" if actor == "active" else "not_found" if actor == "anonymous" and behavior == "404" else "denied"
     )
@@ -395,10 +404,13 @@ def test_invalid_composition_precedes_actor_and_reports_original_error(monkeypat
     request = RequestFactory().get("/")
     request.user = AnonymousUser()
     recorder = AccessRecorder()
-    with recording(recorder), pytest.raises(ImproperlyConfigured, match="GuardianObjectPermissionMixin"):
-        UnsafeUpdate.as_view()(request)
+    with recording(recorder):
+        view = UnsafeUpdate.as_view()
+        with pytest.raises(ImproperlyConfigured, match="GuardianObjectPermissionMixin"):
+            view(request)
     assert len(recorder.steps) == 1
-    assert recorder.steps[0].kind == "validation" and recorder.steps[0].result == "error"
+    assert recorder.steps[0].kind == "validation"
+    assert recorder.steps[0].result == "error"
 
 
 @pytest.mark.django_db
@@ -414,7 +426,8 @@ def test_ancestor_routing_refusal_precedes_provider_and_vocabulary():
             result = trace_access(_url(leaf, key, **{outer.name + "_pk": pub.pk, inner.name + "_pk": book.pk}), user)
         assert result.outcome == "error"
         step = result.steps[result.decided_by - 1]
-        assert step.kind == "ancestor_gate" and "selected database 'shard'" in step.exception["message"]
+        assert step.kind == "ancestor_gate"
+        assert "selected database 'shard'" in step.exception["message"]
         assert step.permission is None
         assert not any(s.kind == "object_grant" for s in result.steps)
 
@@ -477,7 +490,8 @@ def test_ancestor_and_local_fallback_policies_are_independent(ancestor_fallback,
         )
         assert result.outcome == ("allowed" if ancestor_fallback and local_fallback else "denied")
         ancestor = [s for s in result.steps if s.kind == "object_grant" and s.viewset == inner.name]
-        assert len(ancestor) == 1 and ancestor[0].how == ("model fallback" if ancestor_fallback else None)
+        assert len(ancestor) == 1
+        assert ancestor[0].how == ("model fallback" if ancestor_fallback else None)
         local = [s for s in result.steps if s.kind == "own_permission"]
         assert len(local) == 1
         assert local[0].result == ("not_reached" if not ancestor_fallback else "passed" if local_fallback else "denied")
@@ -500,7 +514,8 @@ def test_parent_state_denial_prevents_list_filter_counts():
         result = trace_access(_url(leaf, key, **{outer.name + "_pk": pub.pk, inner.name + "_pk": book.pk}), user)
         assert result.outcome == "denied"
         deciding = result.steps[result.decided_by - 1]
-        assert deciding.kind == "action_state" and deciding.object == {"model": "app.book", "pk": str(book.pk)}
+        assert deciding.kind == "action_state"
+        assert deciding.object == {"model": "app.book", "pk": str(book.pk)}
         assert not any(s.kind == "list_filter" for s in result.steps)
 
 

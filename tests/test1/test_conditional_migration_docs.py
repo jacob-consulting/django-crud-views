@@ -172,8 +172,10 @@ def test_published_reclean_sequence_reapplies_policy(adapter, violation):
 
 def test_reference_evidence_and_example_comments_remain_explicit():
     text = CONDITIONAL.read_text()
-    assert "ImageField" in text and "reference-only" in text
-    assert "Pillow" in text and "image-byte decoding" in text
+    assert "ImageField" in text
+    assert "reference-only" in text
+    assert "Pillow" in text
+    assert "image-byte decoding" in text
     assert "multipart FileField" in text
     example = (ROOT / "examples/bootstrap5/conditional/models.py").read_text()
     assert "crud_views.W320" not in example
@@ -195,7 +197,8 @@ def test_breaking_changes_pair_migration_recipes_and_public_inventory():
         assert f"docs/migrating-1.0.md#{anchor}" in changelog
         assert migration.count(f"### {title}\n") == 1
         section = migration.split(f"### {title}\n", 1)[1].split("\n### ", 1)[0]
-        assert "reference/" in section and "recipe" in section
+        assert "reference/" in section
+        assert "recipe" in section
     inventory = ROOT / ".planning/phases/06.4-conditional-and-formset-correctness-lifecycle/06.4-PUBLIC-SURFACE.md"
     assert inventory.is_file(), "Phase 7 needs an explicit supported-surface handoff"
     text = inventory.read_text()

@@ -567,7 +567,8 @@ def test_consumer_costs(
                         assert event["object"] == identity(known[event["viewset"]])
                     else:
                         # Only unguarded Cancel can obtain a fresh object during capture.
-                        assert surface.endswith("-unguarded") and event["viewset"] == ns.book.vs.name
+                        assert surface.endswith("-unguarded")
+                        assert event["viewset"] == ns.book.vs.name
                         assert event["object"]["model"] == "app.book"
                         assert event["object"]["pk"] == str(world.book.pk)
                 elif event["target"] in {ns.note.Update.__name__}:
@@ -593,7 +594,9 @@ def test_consumer_costs(
                         else:
                             assert event["rendering_view"] == (id(rendering) if same_viewset else None)
             if row_count == 0 and surface in {"row", "card-own", "card-child", "card-create"}:
-                assert result == [] and not events and len(capture) == 0
+                assert result == []
+                assert not events
+                assert len(capture) == 0
 
 
 def read_cost_receipts():

@@ -29,6 +29,11 @@ from crud_views.lib.viewset import ViewSet
 from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired
 from formsets.models import Checklist, ChecklistItem, Choice, Question, Questionnaire
 
+CHECKLIST_PARAGRAPH = _(
+    "Compact rows explicitly enable borders with row_border=True. "
+    '<a href="{% url "questionnaire-list" %}">Questionnaire examples</a>'
+)
+
 cv_questionnaire = ViewSet(model=Questionnaire, name="questionnaire", icon_header="fa-solid fa-list-check")
 
 
@@ -299,10 +304,7 @@ class ChecklistListView(BreadcrumbMixin, ListViewTableMixin, ListViewPermissionR
     table_class = ChecklistTable
     cv_context_actions = ["list", "create"]
     cv_list_actions = ["update"]
-    cv_paragraph_template_code = _(
-        "Compact rows explicitly enable borders with row_border=True. "
-        '<a href="{% url "questionnaire-list" %}">Questionnaire examples</a>'
-    )
+    cv_paragraph_template_code = CHECKLIST_PARAGRAPH
 
 
 class ChecklistCreateView(BreadcrumbMixin, CrispyViewMixin, FormSetMixin, MessageMixin, CreateViewPermissionRequired):
@@ -310,10 +312,7 @@ class ChecklistCreateView(BreadcrumbMixin, CrispyViewMixin, FormSetMixin, Messag
     form_class = ChecklistForm
     cv_formsets = cv_checklist_formsets
     cv_context_actions = ["list", "create"]
-    cv_paragraph_template_code = _(
-        "Compact rows explicitly enable borders with row_border=True. "
-        '<a href="{% url "questionnaire-list" %}">Questionnaire examples</a>'
-    )
+    cv_paragraph_template_code = CHECKLIST_PARAGRAPH
     cv_message_template_code = _("Created checklist “{{ object }}”")
 
 
@@ -322,8 +321,5 @@ class ChecklistUpdateView(BreadcrumbMixin, CrispyViewMixin, FormSetMixin, Messag
     form_class = ChecklistForm
     cv_formsets = cv_checklist_formsets
     cv_context_actions = ["list", "update"]
-    cv_paragraph_template_code = _(
-        "Compact rows explicitly enable borders with row_border=True. "
-        '<a href="{% url "questionnaire-list" %}">Questionnaire examples</a>'
-    )
+    cv_paragraph_template_code = CHECKLIST_PARAGRAPH
     cv_message_template_code = _("Updated checklist “{{ object }}”")

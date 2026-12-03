@@ -770,6 +770,11 @@ describe("modal focus lifecycle", () => {
         try { stubFetch(textResponse(formHTML)); window.cv.cvModalOpen('/open', '');
             await vi.waitFor(() => expect(nav.assign).toHaveBeenCalledWith('/open'));
             expect(content.innerHTML).toBe(''); expect(adapter.show).not.toHaveBeenCalled(); expect(error).toHaveBeenCalled();
+            const failure = error.mock.calls[0][0];
+            expect(failure.constructor).toBe(Error);
+            expect(failure.message).toBe(hook === undefined
+                ? 'cv.adapters.modal.onHidden(modalEl, callback) is required; update your custom modal adapter.'
+                : 'cv.adapters.modal.onHidden must return an unsubscribe function.');
         } finally { error.mockRestore(); }
     });
     it('unsubscribes after a failed show', async () => {

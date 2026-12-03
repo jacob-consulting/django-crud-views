@@ -252,8 +252,10 @@ def test_allowed_ancestry_reaches_the_application_scoped_loader(chains, world, e
 
     events.clear()
     detail = client.get(_url(vs, "detail", pk=chain.own, **kwargs))
-    assert detail.status_code == 200 and chain.own in detail.content.decode()
-    assert _loads() and _querysets() == ancestor_names
+    assert detail.status_code == 200
+    assert chain.own in detail.content.decode()
+    assert _loads()
+    assert _querysets() == ancestor_names
 
     # another parent's row: reached, and the application's loader answers 404
     events.clear()
@@ -278,7 +280,8 @@ def test_denied_ancestry_never_calls_the_loader(chains, world, events, depth, co
     url = _url(vs, op, **kwargs, **extra)
 
     anonymous = Client().get(url)
-    assert anonymous.status_code == 302 and anonymous["Location"].startswith("/accounts/login/")
+    assert anonymous.status_code == 302
+    assert anonymous["Location"].startswith("/accounts/login/")
     assert events == []  # no ancestor lookup and no loader
 
     ungranted = _client(_actor(f"rr_deny_{depth}_{composition}_{cascade}_{op}", chain, composition, ancestors=False))
@@ -291,7 +294,8 @@ def test_denied_ancestry_never_calls_the_loader(chains, world, events, depth, co
         events.clear()
         partial = _actor(f"rr_near_{composition}_{cascade}_{op}", chain, composition, grants=chain.grants[:2])
         assert _client(partial).get(url).status_code == 403
-        assert _loads() == [] and _querysets() == [a.name for a in chain.ancestors]
+        assert _loads() == []
+        assert _querysets() == [a.name for a in chain.ancestors]
 
 
 @pytest.mark.django_db
@@ -377,7 +381,8 @@ def test_resource_parent_is_a_configuration_error_before_any_loading(resource_pa
     view.setup(request, **{f"{resource_parent.parent.name}_pk": "own-1"})
     with CaptureQueriesContext(connection) as captured, pytest.raises(ImproperlyConfigured, match="Resource-based"):
         view._cv_ancestor_guard()
-    assert captured.captured_queries == [] and events == []
+    assert captured.captured_queries == []
+    assert events == []
 
 
 # ── top-level Resource: existing path, no ancestor work ──────────────────────
@@ -397,7 +402,8 @@ def test_top_level_resource_is_unchanged(chains, world, events):
     top_loads = len(_loads())
     events.clear()
     detail = client.get(_url(chains.top, "detail", pk="own-1"))
-    assert detail.status_code == 200 and _querysets() == []
+    assert detail.status_code == 200
+    assert _querysets() == []
 
     # the same loading as a nested leaf once its ancestry passed
     chain = chains.depth[1]

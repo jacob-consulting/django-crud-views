@@ -335,7 +335,8 @@ def test_malformed_exports_are_rejected(mutate, expected):
 def _assert_one_line_diagnostic(error, stdout, stderr, location):
     message = str(error)
     assert error.returncode == 2
-    assert stdout == "" and stderr == ""
+    assert stdout == ""
+    assert stderr == ""
     assert len(message.splitlines()) == 1
     assert "Output validation failed (ValidationError)" in message
     assert location in message
@@ -460,7 +461,8 @@ def test_schema_mode_rejects_targets_and_actors(spies, args):
     error, stdout, stderr = failure("--schema", *args)
     assert error.returncode == 2
     assert len(str(error).splitlines()) == 1
-    assert stdout == "" and stderr == ""
+    assert stdout == ""
+    assert stderr == ""
 
 
 @pytest.mark.parametrize("args", [[], ["--anonymous"], ["--as-json", "--anonymous"]])
@@ -468,7 +470,8 @@ def test_missing_path_is_a_usage_error(spies, args):
     error, stdout, stderr = failure(*args)
     assert error.returncode == 2
     assert len(str(error).splitlines()) == 1
-    assert stdout == "" and stderr == ""
+    assert stdout == ""
+    assert stderr == ""
 
 
 def _closed(node):
@@ -604,7 +607,8 @@ def test_real_non_str_requirement_hook_fails_closed():
             with translation.override("en"):
                 error, stdout, stderr = failure(path, actor.username, *mode)
             assert error.returncode == 2
-            assert stdout == "" and stderr == ""
+            assert stdout == ""
+            assert stderr == ""
             assert "Output validation failed (ValidationError)" in str(error)
 
 
@@ -619,7 +623,8 @@ def test_real_nested_model_ancestry_validates():
         ).to_dict()
     assert_export_contract(data)
     gates = [row for row in data["plan"] if row["kind"] == "ancestor_gate"]
-    assert gates and all(row["provider"] == "model" for row in gates)
+    assert gates
+    assert all(row["provider"] == "model" for row in gates)
     assert all(set(row) == {"kind", "viewset", "object", "key", "permission", "provider", "source"} for row in gates)
 
 
@@ -634,7 +639,8 @@ def test_real_unavailable_plan_metadata_validates():
         data = trace_access(path, AnonymousUser()).to_dict()
     assert data["outcome"] == "login_redirect"
     unavailable = [row for row in data["plan"] if row.get("result") == "unavailable"]
-    assert unavailable and all(set(row["exception"]) == {"class", "message"} for row in unavailable)
+    assert unavailable
+    assert all(set(row["exception"]) == {"class", "message"} for row in unavailable)
     assert_export_contract(data)
 
 
@@ -646,7 +652,8 @@ def test_real_guardian_list_counts_validate():
         data = trace_access(_url(vs, "tested"), _user("guardian list", superuser=True)).to_dict()
     assert data["outcome"] == "allowed"
     counts = [step["counts"] for step in data["steps"] if step["kind"] == "list_filter"]
-    assert counts and all(type(count["total"]) is int for count in counts)
+    assert counts
+    assert all(type(count["total"]) is int for count in counts)
     assert any(step["provider"] == "guardian" for step in data["steps"])
     assert_export_contract(data)
 
@@ -663,7 +670,8 @@ def test_real_guardian_nested_create_object_grants_validate():
             _url(leaf, key, **{outer.name + "_pk": pub.pk, inner.name + "_pk": book.pk}), user
         ).to_dict()
     gates = [step for step in data["steps"] if step["kind"] == "ancestor_gate"]
-    assert gates and all(step["provider"] == "guardian" for step in gates)
+    assert gates
+    assert all(step["provider"] == "guardian" for step in gates)
     grants = [step for step in data["steps"] if step["kind"] == "object_grant"]
     assert [(step["provider"], step["result"]) for step in grants] == [("guardian", "passed")] * 2
     assert_export_contract(data)
@@ -726,7 +734,8 @@ def test_real_resource_traces_validate(case):
         if case == "detail":
             kwargs["pk"] = "one"
         data = trace_access(_url(vs, "tested", **kwargs), user).to_dict()
-    assert data["outcome"] == "allowed" and reads
+    assert data["outcome"] == "allowed"
+    assert reads
     assert "never serialize this external content" not in json.dumps(data)
     if case == "list":
         assert [step["counts"] for step in data["steps"] if step["kind"] == "list_filter"] == [

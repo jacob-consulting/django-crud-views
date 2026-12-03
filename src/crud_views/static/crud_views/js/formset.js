@@ -272,11 +272,13 @@ class XFormset extends XBase {
                     if (field.type === "checkbox" || field.type === "radio") return !field.checked;
                     return field.value.trim() === "";
                 }),
-                all_empty = empty.every(Boolean),
-                // is row deleted? (depends on input type)
-                // DELETE may render as a hidden input (crud_views default, value "1"/"0")
-                // or as Django's checkbox
-                deleted = del ? (del.type === "checkbox" ? del.checked : del.value === "1") : false;
+                all_empty = empty.every(Boolean);
+
+            // DELETE may be absent, a hidden input (value "1"/"0"), or Django's checkbox.
+            let deleted = false;
+            if (del) {
+                deleted = del.type === "checkbox" ? del.checked : del.value === "1";
+            }
 
             // set order depending on visibility
             if (all_empty || deleted) {
@@ -513,7 +515,7 @@ class CrudViewsFormset extends XBase {
         controllers.set(form, this);
         this.onClick = event => {
             const button = event.target.closest?.("button.cv-form-ctrl-add, button.cv-form-ctrl-delete, button.cv-form-ctrl-up, button.cv-form-ctrl-down");
-            if (!button || button.form !== this.form || event.defaultPrevented) return;
+            if (button?.form !== this.form || event.defaultPrevented) return;
             event.preventDefault();
             if (button.type !== "button" || button.matches(":disabled") || !button.isConnected) return;
             for (let node = button; node; node = node.parentElement) {

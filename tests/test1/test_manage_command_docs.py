@@ -39,7 +39,8 @@ def test_published_command_examples(cv_author, django_user_model):
             assert "$defs" in json.loads(output)
         elif "--as-json" in args:
             data = json.loads(output)
-            assert data["version"] == 1 and data["status"] == "complete"
+            assert data["version"] == 1
+            assert data["status"] == "complete"
             if "--list" in args:
                 assert "author" in {row["name"] for row in data["data"]["entries"]}
             else:
@@ -50,14 +51,16 @@ def test_published_command_examples(cv_author, django_user_model):
                 if "--user" in args:
                     assert data["data"]["permissions"]["data"]["actor"]["row"]["label"] == "alice"
         else:
-            assert "ViewSet configuration" in output and "author" in output
+            assert "ViewSet configuration" in output
+            assert "author" in output
 
 
 @pytest.mark.parametrize("args", [(), ("--list", "--schema"), ("--list", "author"), ("--schema", "--user", "alice")])
 def test_documented_invalid_combinations(args):
     code, output = invoke(*args, "--as-json")
     result = json.loads(output)
-    assert code == 2 and result["status"] == "failed"
+    assert code == 2
+    assert result["status"] == "failed"
     assert result["errors"][0]["code"] == "invalid_arguments"
 
 
@@ -89,7 +92,8 @@ def test_documented_configured_recipe_and_teardown(monkeypatch, legacy):
         data = json.loads(output)
         assert code == (2 if legacy else 0), output
         if legacy:
-            assert data["status"] == "partial" and data["data"]["facts"]["status"] == "error"
+            assert data["status"] == "partial"
+            assert data["data"]["facts"]["status"] == "error"
             assert data["errors"][0]["code"] == "output_validation_failed"
             assert data["data"]["presentation"]["status"] == "ok"
         else:
@@ -102,8 +106,10 @@ def test_documented_configured_recipe_and_teardown(monkeypatch, legacy):
             raise RuntimeError("recipe teardown")
         assert "_manage_export_enabled" not in manage.__dict__
         assert manage.get_manage_facts(vs, None) == before
-    assert dict(_REGISTRY) == registry and vocabulary == check._VOCAB_CACHE
-    assert original_urlconf == settings.ROOT_URLCONF and get_resolver().url_patterns is original_patterns
+    assert dict(_REGISTRY) == registry
+    assert vocabulary == check._VOCAB_CACHE
+    assert original_urlconf == settings.ROOT_URLCONF
+    assert get_resolver().url_patterns is original_patterns
     assert module.__name__ not in sys.modules
 
 
@@ -125,7 +131,8 @@ def test_documented_section_inventory_and_boundaries():
     ):
         assert boundary.lower() in text.lower()
     theme = reference("theme")
-    assert "delivered `cv_manage_view`" in theme and "(#371)" in theme
+    assert "delivered `cv_manage_view`" in theme
+    assert "(#371)" in theme
     assert "configuration-dump command remains a separate follow-up" not in theme
 
 
@@ -143,10 +150,12 @@ def test_delivered_release_and_migration_guidance():
                 if heading == "Breaking":
                     assert "## ViewSet configuration command" in migration
                     assert "cv_manage_view" in migration.split("## ViewSet configuration command", 1)[1]
-    assert len(phase_entries) == 1 and phase_entries[0][0] == "Added"
+    assert len(phase_entries) == 1
+    assert phase_entries[0][0] == "Added"
     for text in (reference("theme"), migration):
         assert "delivered `cv_manage_view` command" in text
-        assert "(#371)" in text and "manage.md#cv_manage_view" in text
+        assert "(#371)" in text
+        assert "manage.md#cv_manage_view" in text
         assert "configuration-dump command (#371) is not included" not in text
     # The artifact is produced by plan05; only the final delivery check reads its existence.
     assert (ROOT / "docs/reference/cv_manage_view.schema.json").is_file()

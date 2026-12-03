@@ -36,7 +36,8 @@ MODULE_MSGIDS = (
 def assert_translated(catalog, msgid, plural=None):
     entry = catalog.find(msgid)
     assert entry is not None, msgid
-    assert entry.translated() and "fuzzy" not in entry.flags, msgid
+    assert entry.translated(), msgid
+    assert "fuzzy" not in entry.flags, msgid
     if plural:
         assert entry.msgid_plural == plural
         assert set(entry.msgstr_plural) == {0, 1}

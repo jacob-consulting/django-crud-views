@@ -15,12 +15,6 @@
     overflow-wrap: anywhere;
 }
 
-/* A child cannot cancel its ancestor's underline. Put the section decoration
-   on the caption in this application's content template instead of the row. */
-.navigation-demo [data-cv-experimental-navigation="tree"] li > :is(a, span) {
-    text-decoration: none !important;
-}
-
 .navigation-demo .navigation-demo-metadata {
     color: var(--bs-secondary-color);
     display: block;
@@ -72,7 +66,10 @@
     column-gap: 0;
 }
 
+/* A child cannot cancel its ancestor's underline. Put the section decoration
+   on the caption in this application's content template instead of the row. */
 .navigation-demo [data-cv-experimental-navigation="tree"] li > :is(a, span) {
+    text-decoration: none !important;
     padding: .5rem;
     font-size: .875rem;
 }

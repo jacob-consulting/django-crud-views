@@ -53,7 +53,8 @@ def test_unchanged_queryset_inline_cleanup_and_empty_extra():
         trees.save()
     assert save.call_count == 1
     row.refresh_from_db()
-    assert row.blank_text == "" and row.nullable_text is None
+    assert row.blank_text == ""
+    assert row.nullable_text is None
     assert Record.objects.count() == 1
 
 
@@ -99,7 +100,8 @@ def test_queryset_clearing_keeps_model_validation(kind, monkeypatch):
     with pytest.raises(ValueError):
         form.save()
     row.refresh_from_db()
-    assert row.blank_text == "default text" and row.unique_text is None
+    assert row.blank_text == "default text"
+    assert row.unique_text is None
 
 
 @pytest.fixture
@@ -192,4 +194,5 @@ def test_forged_row_identity_is_rejected(editor_urls):
     assert editor_urls.post(f"/{parent.pk}/update/", post).status_code == 422
     parent.refresh_from_db()
     outsider.refresh_from_db()
-    assert parent.name == "parent" and outsider.blank_text == "keep"
+    assert parent.name == "parent"
+    assert outsider.blank_text == "keep"

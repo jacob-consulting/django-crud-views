@@ -124,7 +124,8 @@ def test_cards_first_navigation_targets(
     assert response.status_code == 200
     document = html.fromstring(response.content)
     home = document.xpath("//a[@cv-key='list']")
-    assert home and all(node.get("href") == cards_url for node in home)
+    assert home
+    assert all(node.get("href") == cards_url for node in home)
     breadcrumbs = document.cssselect("nav[aria-label='breadcrumb']")
     assert breadcrumbs
     assert breadcrumbs[0].xpath(".//a[@href=$url]", url=cards_url)

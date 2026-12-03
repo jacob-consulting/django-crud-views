@@ -1290,8 +1290,9 @@ def test_no_package_call_site_passes_a_parent_to_cv_has_access(request, monkeypa
             ("filter", child, "detail", child, "create", create_expectation),
             ("filter", child, "detail", child, "update", "asked"),
         ]
+        target = child.get_view_class("detail")
         with pytest.raises(AssertionError, match="was not asked"):
-            _assert_control_own_access("unbuilt control", child.get_view_class("detail"), "asked", [])
+            _assert_control_own_access("unbuilt control", target, "asked", [])
 
         for control, page_vs, page, target_vs, key, expectation in rows:
             view = views[page_vs.name, page]
@@ -1302,7 +1303,8 @@ def test_no_package_call_site_passes_a_parent_to_cv_has_access(request, monkeypa
             if control == "navbar-child":
                 view.cv_navbar = NavBar(viewset=parent.name, items=[NavItem(child=child.name, key=key)])
                 result = _build_navbar(view)
-                assert result and len(result["items"]) == 1, row_name
+                assert result, row_name
+                assert len(result["items"]) == 1, row_name
             elif control in {"card-child", "card"}:
                 action = (
                     CardAction(child_name=child.name, child_key=key) if control == "card-child" else CardAction(key=key)

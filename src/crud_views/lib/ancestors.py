@@ -423,11 +423,18 @@ def _protected_actor_response(view: CrudView):
     (superusers included) → 403, else None. Used by the views' ``_cv_ancestor_actor_response`` adapters."""
     user = view.request.user
     if (recorder := get_recorder()) is not None:
+        result = "passed" if user.is_authenticated and user.is_active else "denied"
+        if not user.is_authenticated:
+            how = "anonymous"
+        elif user.is_active:
+            how = "active"
+        else:
+            how = "inactive"
         recorder.record(
             view,
             "actor_admission",
-            result="passed" if user.is_authenticated and user.is_active else "denied",
-            how="anonymous" if not user.is_authenticated else "active" if user.is_active else "inactive",
+            result=result,
+            how=how,
             source="ancestors._protected_actor_response",
         )
     if not user.is_authenticated:
@@ -459,6 +466,71 @@ def _permission_name(viewset: ViewSet, ancestor: ViewSet, key: str, view_key: st
             f"permission map of ancestor ViewSet {ancestor.name!r}"
         )
     return permission
+
+
+def _resolve_traced_ancestor(view, edge, ancestor, outer, recorder):
+    """Resolve one level and retain its lookup trace before any grant check or deeper lookup."""
+    try:
+        obj = _resolve_ancestor(view, edge, ancestor, outer)
+    except Exception as exc:
+        if recorder is not None:
+            recorder.record(
+                view,
+                "ancestor_lookup",
+                viewset=ancestor.name,
+                result="not_found" if isinstance(exc, Http404) else "error",
+                source="ancestors._resolve_ancestor",
+                exception={"class": type(exc).__name__, "message": str(exc)},
+            )
+        raise
+    if recorder is not None:
+        recorder.record(
+            view,
+            "ancestor_lookup",
+            viewset=ancestor.name,
+            object=_object_identity(obj),
+            result="passed",
+            source="ancestors._resolve_ancestor",
+        )
+    return obj
+
+
+def _authorize_ancestor_gate(view, viewset, user, ancestor, obj, key, recorder):
+    """Validate the gate's database, resolve its vocabulary and ask its provider, in that order."""
+    permission = None
+    try:
+        _check_nested_auth(view, actor=user, model=ancestor.model, obj=obj, provider=_effective_provider(ancestor))
+        permission = _permission_name(viewset, ancestor, key, view.cv_key)
+        allowed = ancestor._ancestor_has_permission(user, permission, obj, view=view)
+    except Exception as exc:
+        if recorder is not None:
+            recorder.record(
+                view,
+                "ancestor_gate",
+                viewset=ancestor.name,
+                object=_object_identity(obj),
+                key=key,
+                permission=permission,
+                provider=_effective_provider(ancestor),
+                source=_requirement_source(type(view))[0],
+                result="error",
+                exception={"class": type(exc).__name__, "message": str(exc)},
+            )
+        raise
+    if recorder is not None:
+        recorder.record(
+            view,
+            "ancestor_gate",
+            viewset=ancestor.name,
+            object=_object_identity(obj),
+            key=key,
+            permission=permission,
+            provider=_effective_provider(ancestor),
+            source=_requirement_source(type(view))[0],
+            result="passed" if allowed else "denied",
+        )
+    if not allowed:
+        raise PermissionDenied
 
 
 def _authorize_ancestors(view: CrudView):
@@ -500,67 +572,11 @@ def _authorize_ancestors(view: CrudView):
     outer = None
     for index in reversed(range(len(chain))):
         edge, ancestor = chain[index]
-        try:
-            obj = _resolve_ancestor(view, edge, ancestor, outer)
-        except Exception as exc:
-            if recorder is not None:
-                recorder.record(
-                    view,
-                    "ancestor_lookup",
-                    viewset=ancestor.name,
-                    result="not_found" if isinstance(exc, Http404) else "error",
-                    source="ancestors._resolve_ancestor",
-                    exception={"class": type(exc).__name__, "message": str(exc)},
-                )
-            raise
-        if recorder is not None:
-            recorder.record(
-                view,
-                "ancestor_lookup",
-                viewset=ancestor.name,
-                object=_object_identity(obj),
-                result="passed",
-                source="ancestors._resolve_ancestor",
-            )
+        obj = _resolve_traced_ancestor(view, edge, ancestor, outer, recorder)
         if index in selected:
             # the gate's auth records must be on default, before its vocabulary and any provider shortcut
             key = pair.nearest if selected[index] == "nearest" else pair.higher
-            permission = None
-            try:
-                _check_nested_auth(
-                    view, actor=user, model=ancestor.model, obj=obj, provider=_effective_provider(ancestor)
-                )
-                permission = _permission_name(viewset, ancestor, key, view.cv_key)
-                allowed = ancestor._ancestor_has_permission(user, permission, obj, view=view)
-            except Exception as exc:
-                if recorder is not None:
-                    recorder.record(
-                        view,
-                        "ancestor_gate",
-                        viewset=ancestor.name,
-                        object=_object_identity(obj),
-                        key=key,
-                        permission=permission,
-                        provider=_effective_provider(ancestor),
-                        source=_requirement_source(type(view))[0],
-                        result="error",
-                        exception={"class": type(exc).__name__, "message": str(exc)},
-                    )
-                raise
-            if recorder is not None:
-                recorder.record(
-                    view,
-                    "ancestor_gate",
-                    viewset=ancestor.name,
-                    object=_object_identity(obj),
-                    key=key,
-                    permission=permission,
-                    provider=_effective_provider(ancestor),
-                    source=_requirement_source(type(view))[0],
-                    result="passed" if allowed else "denied",
-                )
-            if not allowed:
-                raise PermissionDenied
+            _authorize_ancestor_gate(view, viewset, user, ancestor, obj, key, recorder)
         resolved.insert(0, obj)
         outer = obj
     view._cv_ancestor_state = _AncestorState(objects=tuple(resolved))

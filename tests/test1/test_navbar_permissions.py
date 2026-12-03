@@ -207,11 +207,13 @@ def test_reached_policy_errors_propagate(error, allowed, django_user_model, monk
         state = Mock(side_effect=AssertionError("state ran after denial/error"))
         monkeypatch.setattr(ns.target, "cv_action_enabled", state)
         _, data = lazy_host(ns, actor, owner)
+        template = Template(TAG)
+        context = Context(data)
         with pytest.raises(
             ImproperlyConfigured,
             match={"mapping": "undeclared", "operation": "operation|actions", "database": "shard"}[error],
         ):
-            Template(TAG).render(Context(data))
+            template.render(context)
         access.assert_not_called()
         state.assert_not_called()
 

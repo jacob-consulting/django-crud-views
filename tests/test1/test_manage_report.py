@@ -18,13 +18,15 @@ class Hostile:
 @pytest.mark.parametrize("value", [None, True, False, 0, 12, 1.5, "x" * 600, list(range(300)), {"x": [None, True]}])
 def test_native_values_round_trip_without_truncation(value):
     record = normalize_value(value)
-    assert record.kind == "native" and record.value == value
+    assert record.kind == "native"
+    assert record.value == value
 
 
 @pytest.mark.parametrize("value", [Hostile(), {1, 2}, {1: "a", "1": "b"}, float("nan"), float("inf")])
 def test_unsupported_values_do_not_execute_hooks(value):
     record = normalize_value(value)
-    assert record.kind == "unsupported" and record.value is None
+    assert record.kind == "unsupported"
+    assert record.value is None
     assert record.python_type
 
 
@@ -72,7 +74,8 @@ def test_known_translation_wrappers_support_supported_django_versions():
                     record = normalize_value(value)
                 except AttributeError as exc:
                     pytest.fail(f"Known Django translation proxy layout must be supported: {exc}")
-                assert record.kind == "native" and record.value == str(value)
+                assert record.kind == "native"
+                assert record.value == str(value)
 
 
 @pytest.mark.parametrize(
@@ -112,7 +115,8 @@ def test_known_translation_instance_cast_hooks_are_never_called(contextual, keyw
     for language in ("en", "de"):
         with override(language):
             record = normalize_value(value)
-            assert record.kind == "native" and record.value == "hello"
+            assert record.kind == "native"
+            assert record.value == "hello"
 
 
 @pytest.mark.parametrize(

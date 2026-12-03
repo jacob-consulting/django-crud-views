@@ -62,6 +62,29 @@ def _feature_for(view):
     return next((f for f in FEATURES if f.app == app), None)
 
 
+def _snippet_files(app_dir, selection):
+    """Select default panels or validate an explicit app-relative selection."""
+    if selection is None:
+        # The app's own templates follow the Python files: some features live in a template.
+        files = [(name, PythonLexer()) for name in SNIPPET_FILES if (app_dir / name).exists()]
+        files += [
+            (path.relative_to(app_dir).as_posix(), HtmlDjangoLexer())
+            for path in sorted((app_dir / "templates").rglob("*.html"))
+        ]
+        return files
+
+    files = []
+    for name in selection:
+        path = Path(name)
+        resolved = (app_dir / path).resolve()
+        if path.is_absolute() or ".." in path.parts or not resolved.is_relative_to(app_dir):
+            raise ValueError("example_source_files must stay within the example app directory")
+        if not resolved.is_file():
+            raise ValueError("example_source_files must name existing files")
+        files.append((path.as_posix(), HtmlDjangoLexer() if path.suffix == ".html" else PythonLexer()))
+    return files
+
+
 @register.inclusion_tag("project/snippet_panels.html", takes_context=True)
 def snippet_panels(context):
     """Render each example's source selection.
@@ -78,23 +101,7 @@ def snippet_panels(context):
     if app:
         app_dir = (Path(settings.BASE_DIR) / app).resolve()
         selection = getattr(view, "example_source_files", None)
-        if selection is None:
-            # The app's own templates follow the Python files: some features live in a template.
-            files = [(name, PythonLexer()) for name in SNIPPET_FILES if (app_dir / name).exists()]
-            files += [
-                (path.relative_to(app_dir).as_posix(), HtmlDjangoLexer())
-                for path in sorted((app_dir / "templates").rglob("*.html"))
-            ]
-        else:
-            files = []
-            for name in selection:
-                path = Path(name)
-                resolved = (app_dir / path).resolve()
-                if path.is_absolute() or ".." in path.parts or not resolved.is_relative_to(app_dir):
-                    raise ValueError("example_source_files must stay within the example app directory")
-                if not resolved.is_file():
-                    raise ValueError("example_source_files must name existing files")
-                files.append((path.as_posix(), HtmlDjangoLexer() if path.suffix == ".html" else PythonLexer()))
+        files = _snippet_files(app_dir, selection)
         for name, lexer in files:
             panels.append(
                 {

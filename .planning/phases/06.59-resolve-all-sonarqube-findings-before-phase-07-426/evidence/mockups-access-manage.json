@@ -1,0 +1,598 @@
+{
+  "captured_at": "2026-12-02T21:10:35.806Z",
+  "cases": [
+    {
+      "errors": [],
+      "facts": {
+        "controls": "four labels focus their inputs; native disclosure opens; static Check preserves entered value without submission",
+        "inputs": [
+          {
+            "id": "access-input-1",
+            "labels": 1
+          },
+          {
+            "id": "access-input-2",
+            "labels": 1
+          },
+          {
+            "id": "access-input-3",
+            "labels": 1
+          },
+          {
+            "id": "access-input-4",
+            "labels": 1
+          }
+        ],
+        "labels": [
+          {
+            "target": "access-input-1",
+            "text": "User (username or id)"
+          },
+          {
+            "target": "access-input-2",
+            "text": "Object pk (optional)"
+          },
+          {
+            "target": "access-input-3",
+            "text": "User (username or id)"
+          },
+          {
+            "target": "access-input-4",
+            "text": "Path"
+          }
+        ],
+        "stylesheet": {
+          "bodyFont": "system-ui, -apple-system, BlinkMacSystemFont, \"San Francisco\", \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+          "cardDisplay": "flex",
+          "crossorigin": "anonymous",
+          "href": "https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css",
+          "integrity": "sha384-tT2UAGE9hxG/p5d0iGIvZ/s8El3nWWG3tfG02i8iOY5Pbf8cZZRVmcrrVs+JG5Vw",
+          "sheetLoaded": true,
+          "themeColor": "oklch(54.6% 0.1724 254.2deg)"
+        },
+        "tables": [
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Holder"
+              },
+              {
+                "scope": "col",
+                "text": "view"
+              },
+              {
+                "scope": "col",
+                "text": "add"
+              },
+              {
+                "scope": "col",
+                "text": "change"
+              },
+              {
+                "scope": "col",
+                "text": "delete"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Step"
+              },
+              {
+                "scope": "col",
+                "text": "Result"
+              },
+              {
+                "scope": "col",
+                "text": "Check and reason"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Step"
+              },
+              {
+                "scope": "col",
+                "text": "Result"
+              },
+              {
+                "scope": "col",
+                "text": "Check and reason"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Step"
+              },
+              {
+                "scope": "col",
+                "text": "Result"
+              },
+              {
+                "scope": "col",
+                "text": "Check and reason"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Step"
+              },
+              {
+                "scope": "col",
+                "text": "Result"
+              },
+              {
+                "scope": "col",
+                "text": "Check and reason"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Step"
+              },
+              {
+                "scope": "col",
+                "text": "Result"
+              },
+              {
+                "scope": "col",
+                "text": "Check and reason"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Step"
+              },
+              {
+                "scope": "col",
+                "text": "Result"
+              },
+              {
+                "scope": "col",
+                "text": "Check and reason"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Step"
+              },
+              {
+                "scope": "col",
+                "text": "Result"
+              },
+              {
+                "scope": "col",
+                "text": "Check and reason"
+              }
+            ],
+            "role": null
+          }
+        ]
+      },
+      "id": "access",
+      "passed": true
+    },
+    {
+      "errors": [],
+      "facts": {
+        "controls": "Show defaults toggles actual row visibility both ways; native disclosure opens",
+        "inputs": [
+          {
+            "id": "show-defaults",
+            "labels": 1
+          }
+        ],
+        "labels": [
+          {
+            "target": "show-defaults",
+            "text": "Show defaults"
+          }
+        ],
+        "stylesheet": {
+          "bodyFont": "system-ui, -apple-system, BlinkMacSystemFont, \"San Francisco\", \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+          "cardDisplay": "flex",
+          "crossorigin": "anonymous",
+          "href": "https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css",
+          "integrity": "sha384-tT2UAGE9hxG/p5d0iGIvZ/s8El3nWWG3tfG02i8iOY5Pbf8cZZRVmcrrVs+JG5Vw",
+          "sheetLoaded": true,
+          "themeColor": "oklch(54.6% 0.1724 254.2deg)"
+        },
+        "tables": [
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Holder"
+              },
+              {
+                "scope": "col",
+                "text": "viewview_customer"
+              },
+              {
+                "scope": "col",
+                "text": "addadd_customer"
+              },
+              {
+                "scope": "col",
+                "text": "changechange_customer"
+              },
+              {
+                "scope": "col",
+                "text": "deletedelete_customer"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Property"
+              },
+              {
+                "scope": "col",
+                "text": "Value"
+              },
+              {
+                "scope": "",
+                "text": "Navigation"
+              },
+              {
+                "scope": "",
+                "text": "Templates"
+              },
+              {
+                "scope": "",
+                "text": "Icons"
+              },
+              {
+                "scope": "",
+                "text": "Guardian"
+              },
+              {
+                "scope": "",
+                "text": "Other"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Property"
+              },
+              {
+                "scope": "col",
+                "text": "Value"
+              },
+              {
+                "scope": "",
+                "text": "Navigation"
+              },
+              {
+                "scope": "",
+                "text": "Templates"
+              },
+              {
+                "scope": "",
+                "text": "Icons"
+              },
+              {
+                "scope": "",
+                "text": "Guardian"
+              },
+              {
+                "scope": "",
+                "text": "Other"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Property"
+              },
+              {
+                "scope": "col",
+                "text": "Value"
+              },
+              {
+                "scope": "",
+                "text": "Navigation"
+              },
+              {
+                "scope": "",
+                "text": "Other"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Property"
+              },
+              {
+                "scope": "col",
+                "text": "Value"
+              },
+              {
+                "scope": "",
+                "text": "Navigation"
+              },
+              {
+                "scope": "",
+                "text": "Other"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Property"
+              },
+              {
+                "scope": "col",
+                "text": "Value"
+              },
+              {
+                "scope": "",
+                "text": "Navigation"
+              },
+              {
+                "scope": "",
+                "text": "Other"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Property"
+              },
+              {
+                "scope": "col",
+                "text": "Value"
+              },
+              {
+                "scope": "",
+                "text": "Navigation"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "Property"
+              },
+              {
+                "scope": "col",
+                "text": "Value"
+              },
+              {
+                "scope": "",
+                "text": "Context buttons"
+              },
+              {
+                "scope": "",
+                "text": "Templates and actions ?"
+              },
+              {
+                "scope": "",
+                "text": "Label modes ?"
+              },
+              {
+                "scope": "",
+                "text": "Other"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "col",
+                "text": "key"
+              },
+              {
+                "scope": "col",
+                "text": "type"
+              },
+              {
+                "scope": "col",
+                "text": "points to"
+              },
+              {
+                "scope": "col",
+                "text": "label"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "row",
+                "text": "name"
+              },
+              {
+                "scope": "row",
+                "text": "model"
+              },
+              {
+                "scope": "row",
+                "text": "verbose names"
+              },
+              {
+                "scope": "row",
+                "text": "ordering"
+              },
+              {
+                "scope": "row",
+                "text": "icon"
+              },
+              {
+                "scope": "row",
+                "text": "prefix"
+              },
+              {
+                "scope": "row",
+                "text": "pk"
+              },
+              {
+                "scope": "row",
+                "text": "app"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "row",
+                "text": "customer-list"
+              },
+              {
+                "scope": "row",
+                "text": "customer-detail"
+              },
+              {
+                "scope": "row",
+                "text": "customer-create"
+              },
+              {
+                "scope": "row",
+                "text": "customer-update"
+              },
+              {
+                "scope": "row",
+                "text": "customer-delete"
+              },
+              {
+                "scope": "row",
+                "text": "customer-manage"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "row",
+                "text": "provider"
+              },
+              {
+                "scope": "row",
+                "text": "accept_global_perms"
+              }
+            ],
+            "role": null
+          },
+          {
+            "headers": [
+              {
+                "scope": "row",
+                "text": "get_objects_for_user"
+              }
+            ],
+            "role": null
+          }
+        ]
+      },
+      "id": "manage",
+      "passed": true
+    }
+  ],
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "failures": [],
+  "network": [
+    {
+      "sha256": "370a2d4e608ae518351d10528fc7dbe19b354ae5062c51b2a9cb294850d65403",
+      "status": 200,
+      "url": "https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css"
+    },
+    {
+      "sha256": "370a2d4e608ae518351d10528fc7dbe19b354ae5062c51b2a9cb294850d65403",
+      "status": 200,
+      "url": "https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css"
+    }
+  ],
+  "runtime": {
+    "chromium": "159.0.8154.6",
+    "executablePath": "/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+    "node": "v24.21.0",
+    "playwright": "1.64.1"
+  },
+  "screenshots": [
+    {
+      "id": "access",
+      "path": "/tmp/cv0659-plan14-screenshots/6e010810b3ef43cc21084669c3797d287738c4a33b4813a311fab185694225a9.png",
+      "sha256": "6e010810b3ef43cc21084669c3797d287738c4a33b4813a311fab185694225a9"
+    },
+    {
+      "id": "manage",
+      "path": "/tmp/cv0659-plan14-screenshots/e13fc71a7b87bee0b472f42d445f9df4aed6b5cf064649938d67d18d6fe6720c.png",
+      "sha256": "e13fc71a7b87bee0b472f42d445f9df4aed6b5cf064649938d67d18d6fe6720c"
+    }
+  ],
+  "source_hashes": {
+    "superpowers/specs/2026-11-14-access-trace-mockup.html": "24238e1ed06d9f17c8b47ed1f6a2bbaf8ae8a6a25dd50051da90fe7da1f244e3",
+    "superpowers/specs/2026-11-14-manage-page-mockup.html": "7a461e0989e95fd6e4cfceeb98695d49c9b6616dcbc81caf5af1277bd0ed2e64"
+  },
+  "sri_rejection": {
+    "console": [
+      "Failed to find a valid digest in the 'integrity' attribute for resource 'https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css' with computed SHA-384 integrity 'PgssgCF3vch1Fey4ZYeojyIAQ6lncKzQpqGr4VjXAM3eBLaS4rVVTfMQvyaBgte2'. The resource has been blocked."
+    ],
+    "modifiedResponseSha256": "04beb053e9aef2f20c7405e5e4c721f2084c8239249d08389bd825c50fd3ecf1",
+    "passed": true,
+    "sheetLoaded": false
+  },
+  "status": "passed",
+  "stylesheet": {
+    "sha256": "370a2d4e608ae518351d10528fc7dbe19b354ae5062c51b2a9cb294850d65403",
+    "size": 635394,
+    "transport": "Exact pinned URL fetched by curl with TLS verification; same bytes fulfilled to Chromium with CORS for deterministic SRI verification",
+    "url": "https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css"
+  }
+}

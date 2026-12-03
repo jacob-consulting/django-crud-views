@@ -257,17 +257,21 @@ def test_guardian_workflow_late_refusal_retains_scoped_authorization(
         assert form.data["comment"] == "  kept  "
         assert response.context_data["object"] is checked[-1]
     else:
+        view = GuardianWorkflow.as_view()
         with pytest.raises(Http404 if outcome == "scope" else PermissionDenied):
-            GuardianWorkflow.as_view()(request, **request.resolver_match.kwargs)
+            view(request, **request.resolver_match.kwargs)
     assert loads[0] is None
     if outcome == "initial-denial":
-        assert not executing and len(loads) == 1 and len(checked) == 1
+        assert not executing
+        assert len(loads) == 1
+        assert len(checked) == 1
     else:
         assert len(loads) == 2
         assert loads[1].db == "default"
         if outcome != "scope":
             assert campaign_new.name in loads[1].query.sql_with_params()[1]
-            assert len(checked) == 2 and checked[0] is not checked[1]
+            assert len(checked) == 2
+            assert checked[0] is not checked[1]
             assert all(obj._state.db == "default" for obj in checked)
     assert Campaign.objects.get(pk=campaign_new.pk).state == CampaignState.NEW
     assert not WorkflowInfo.objects.exists()

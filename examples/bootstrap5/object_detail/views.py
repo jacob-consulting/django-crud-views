@@ -41,6 +41,8 @@ from crud_views.lib.viewset import ViewSet
 from crud_views_object_detail.lib import BadgeConfig, ObjectDetailViewPermissionRequired, x
 from object_detail.models import Product, Supplier
 
+SUPPLIER_ICON = "fas:truck"  # Font Awesome free has truck in the solid style only
+
 cv_product = ViewSet(
     model=Product,
     name="product",
@@ -50,7 +52,7 @@ cv_product = ViewSet(
 cv_supplier = ViewSet(
     model=Supplier,
     name="supplier",
-    icon_header="fas:truck",  # Font Awesome free has truck in the solid style only
+    icon_header=SUPPLIER_ICON,
 )
 
 THEMES = [
@@ -172,7 +174,7 @@ class SupplierDetailView(BreadcrumbMixin, ObjectDetailViewPermissionRequired):
     cv_property_display = [
         {
             "title": _("Supplier"),
-            "icon": "fas:truck",
+            "icon": SUPPLIER_ICON,
             "properties": [
                 "name",
                 "website",
@@ -217,7 +219,7 @@ PRODUCT_DISPLAY = [
     },
     {
         "title": _("Supplier (FK traversal)"),
-        "icon": "fas:truck",
+        "icon": SUPPLIER_ICON,
         "properties": [
             # value is a Supplier instance -> links to that supplier's OWN detail page
             # (default LinkConfig branch: reverse(url, kwargs={"pk": value.pk})).

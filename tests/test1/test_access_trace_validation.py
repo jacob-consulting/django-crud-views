@@ -32,8 +32,10 @@ def test_malformed_url_is_a_shared_trace_error_without_database_work(path, djang
 
     with django_assert_num_queries(0):
         trace = trace_access(path, None)
-    assert trace.path == path and trace.outcome == "error"
-    assert trace.route is None and trace.plan == []
+    assert trace.path == path
+    assert trace.outcome == "error"
+    assert trace.route is None
+    assert trace.plan == []
     assert trace.steps[trace.decided_by - 1].exception["class"] == "ValueError"
 
 
@@ -96,12 +98,14 @@ def test_guardian_message_family_is_localized_in_real_json(kind, actor_kind):
         for language in ("en", "de"):
             with translation.override(language):
                 code, output, error = invoke(path, *selector, "--as-json", "--no-color")
-            assert code == {"active": 0, "inactive": 1, "anonymous": 1}[actor_kind] and error == ""
+            assert code == {"active": 0, "inactive": 1, "anonymous": 1}[actor_kind]
+            assert error == ""
             results[language] = json.loads(output)
         assert stable(results["en"]) == stable(results["de"])
         english = [s["message"] for s in results["en"]["steps"] if s["provider"] == "guardian" and s["message"]]
         german = [s["message"] for s in results["de"]["steps"] if s["provider"] == "guardian" and s["message"]]
-        assert english and len(english) == len(german)
+        assert english
+        assert len(english) == len(german)
         assert all(en != de for en, de in zip(english, german, strict=True))
         assert not any(
             phrase in message

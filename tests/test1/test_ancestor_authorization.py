@@ -187,7 +187,9 @@ def test_plain_nested_list_allows_parent_model_view(ancestor_chain, world, event
     pub_lookup = ("queryset", ancestor_chain.pub_vs.name)
     gate = ("has_perm", "app.view_publisher")
     child = ("queryset", ancestor_chain.book_vs.name)
-    assert pub_lookup in events and gate in events and child in events
+    assert pub_lookup in events
+    assert gate in events
+    assert child in events
     assert events.index(pub_lookup) < events.index(gate) < events.index(child)
 
 

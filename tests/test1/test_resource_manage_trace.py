@@ -156,7 +156,8 @@ def submit(client, env, mode="viewset", *, host_path=None, **params):
     assert response.status_code == 200
     assert response.wsgi_request.user.pk == env.developer.pk
     assert int(client.session["_auth_user_id"]) == env.developer.pk
-    assert client.session.session_key == session_key and dict(client.session) == session_data
+    assert client.session.session_key == session_key
+    assert dict(client.session) == session_data
     return response
 
 
@@ -184,7 +185,9 @@ def test_resource_manage_trace_inputs_enabled_idle(client, trace_host, monkeypat
     response = client.get(_url(env.vs, "manage"), {"cv_access_user": env.actor.username, "cv_access_pk": "one"})
     assert response.status_code == 200
     data = response.context["manage_access_trace"]
-    assert data["actor"] is None and data["trace"] is None and data["rows"] == []
+    assert data["actor"] is None
+    assert data["trace"] is None
+    assert data["rows"] == []
 
 
 @pytest.mark.parametrize("trace_host", ["standalone", "core", "guardian"], indirect=True)
@@ -201,7 +204,8 @@ def test_resource_manage_trace_inputs(client, trace_host, pk):
     assert rows["list"]["path"] == _url(env.vs, "list", **env.coords)
     for key in ("detail", "action", "public"):
         if not pk:
-            assert rows[key]["instruction"] == "needs an object pk" and rows[key]["trace"] is None
+            assert rows[key]["instruction"] == "needs an object pk"
+            assert rows[key]["trace"] is None
         else:
             assert rows[key]["path"] == _url(env.vs, key, **env.coords, pk=pk)
             expected = (
@@ -210,7 +214,8 @@ def test_resource_manage_trace_inputs(client, trace_host, pk):
             assert rows[key]["trace"]["outcome"] == expected, rows[key]["trace"]
     assert rows["extra"]["instruction"] == ("use the path field" if pk else "needs an object pk")
     assert rows["extra"]["trace"] is None
-    assert env.state.reads and all(actor == env.actor.pk for actor, _ in env.state.reads)
+    assert env.state.reads
+    assert all(actor == env.actor.pk for actor, _ in env.state.reads)
     assert all(coords == {k: str(v) for k, v in env.coords.items()} for _, coords in env.state.reads)
     assert SECRET not in response.content.decode()
 
@@ -232,7 +237,10 @@ def test_resource_manage_trace_actor(client, trace_host, django_user_model, mode
     data = response.context["manage_access_trace"]
     matrix = response.context["manage_permissions"]
     if selector in {"unknown", "malformed"}:
-        assert data["error"] and data["actor"] is None and data["rows"] == [] and data["trace"] is None
+        assert data["error"]
+        assert data["actor"] is None
+        assert data["rows"] == []
+        assert data["trace"] is None
         assert matrix["actor"]["id"] == env.developer.pk
     else:
         assert data["actor"]["pk"] == str(selected.pk)
@@ -258,7 +266,10 @@ def test_resource_manage_trace_inputs_invalid(client, trace_host, monkeypatch, m
     monkeypatch.setattr("crud_views.lib.views.manage.trace_access", explode)
     response = submit(client, trace_host, mode, cv_access_user=user, cv_access_path=path)
     data = response.context["manage_access_trace"]
-    assert data["error"] and data["actor"] is None and not data["rows"] and data["trace"] is None
+    assert data["error"]
+    assert data["actor"] is None
+    assert not data["rows"]
+    assert data["trace"] is None
     assert not trace_host.state.reads
 
 
@@ -280,7 +291,8 @@ def assert_facts(facts, text):
             assert str(facts[field]) in text, (field, facts[field], text)
     if facts.get("object"):
         assert set(facts["object"]) == {"model", "pk"}
-        assert facts["object"]["model"] in text and facts["object"]["pk"] in text
+        assert facts["object"]["model"] in text
+        assert facts["object"]["pk"] in text
     if facts.get("exception"):
         for value in facts["exception"].values():
             assert value in text
@@ -318,7 +330,8 @@ def assert_parity(env, response, *, expected):
         assert trace["outcome"] == expected[row["key"]], trace
         before_reads = len(env.state.reads)
         code, stdout, stderr = invoke(row["path"], env.actor.username, "--as-json", "--no-color")
-        assert code == EXIT_CODES[expected[row["key"]]] and stderr == ""
+        assert code == EXIT_CODES[expected[row["key"]]]
+        assert stderr == ""
         assert json.loads(stdout) == trace
         assert trace["version"] == 1
         assert all(step["provider"] != "resource" for step in trace["steps"])
@@ -341,11 +354,15 @@ def assert_parity(env, response, *, expected):
             == trace["outcome"]
         )
         if trace["outcome"] == "no_such_route":
-            assert not text and row["path"] in stderr and len(stderr.splitlines()) == 1
+            assert not text
+            assert row["path"] in stderr
+            assert len(stderr.splitlines()) == 1
         else:
             assert not stderr
-            assert trace["path"] in text and trace["path"] in rendered
-            assert trace["user"]["username"] in text and trace["user"]["username"] in rendered
+            assert trace["path"] in text
+            assert trace["path"] in rendered
+            assert trace["user"]["username"] in text
+            assert trace["user"]["username"] in rendered
             if trace["decided_by"] is not None:
                 assert translation.gettext("decided at step %(number)s") % {"number": trace["decided_by"]} in rendered
                 assert (
@@ -365,16 +382,20 @@ def assert_parity(env, response, *, expected):
                 assert node.cssselect("[data-cv-trace-result]")[0].get("data-cv-trace-result") == step["result"]
             for notice in [*LIMITS, *([HANDLER_LIMIT] if trace["outcome"] == "allowed" else [])]:
                 translated = translation.gettext(notice)
-                assert translated in trace["untraced"] and translated in text and translated in rendered
+                assert translated in trace["untraced"]
+                assert translated in text
+                assert translated in rendered
             if row["key"] == "action" or "/action/" in row["path"]:
                 translated = translation.gettext(ACTION_LIMIT)
                 assert any(step["kind"] == "limitation" and step["message"] == translated for step in trace["steps"])
-                assert translated in text and translated in rendered
+                assert translated in text
+                assert translated in rendered
         assert SECRET not in stdout + text + stderr + response.content.decode()
         assert not panel.cssselect("em, script")
         if env.state.write:
             assert not Publisher.objects.filter(name=WRITE_MARKER).exists()
-    assert executed and next(panels, None) is None
+    assert executed
+    assert next(panels, None) is None
 
 
 @pytest.mark.parametrize("trace_host", ["standalone", "core", "guardian"], indirect=True)
@@ -487,7 +508,8 @@ def test_resource_manage_trace_parity_targets(client, trace_host, monkeypatch, s
                     for step in trace["steps"]
                 )
         if case == "extra":
-            assert env.state.reads and all(coords["extra"] == "provided" for _, coords in env.state.reads)
+            assert env.state.reads
+            assert all(coords["extra"] == "provided" for _, coords in env.state.reads)
 
 
 @pytest.mark.parametrize("trace_host", ["core", "guardian"], indirect=True)

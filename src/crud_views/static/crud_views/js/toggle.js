@@ -139,7 +139,10 @@
         } finally {
             observe(state);
         }
-        if (hidden.length) recoverFocus(state, hidden.reverse());
+        if (hidden.length) {
+            hidden.reverse();
+            recoverFocus(state, hidden);
+        }
     }
 
     function initForm(form) {
@@ -185,7 +188,10 @@
                     (values.length > 0 || group.getAttribute("cv-data-toggle-kind") === "queryset") &&
                     values.every(value => typeof value === "string" && value !== "") && new Set(values).size === values.length;
             }
-            const matches = !valid ? [] : metadata === null ? findCheckboxes(form, name) : findChoiceControls(form, name);
+            let matches = [];
+            if (valid) {
+                matches = metadata === null ? findCheckboxes(form, name) : findChoiceControls(form, name);
+            }
             const normalized = valid && values !== null ? JSON.stringify(values.slice().sort()) : null;
             const previous = bindings.get(group);
             const controls = metadata !== null || matches.length === 1 ? matches : [];

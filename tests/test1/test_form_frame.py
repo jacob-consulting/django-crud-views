@@ -146,7 +146,8 @@ def test_workflow_action_frame(choices, themed):
         assert form.get("class") == "cv-form"
         assert form.get("method") == "post"
         assert "novalidate" in form.attrib
-        assert "action" not in form.attrib and "enctype" not in form.attrib
+        assert "action" not in form.attrib
+        assert "enctype" not in form.attrib
     else:
         assert scanner.forms == []
         assert not body.cssselect("h5, form, input, button")

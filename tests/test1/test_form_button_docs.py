@@ -136,7 +136,8 @@ def test_documented_omission_hook_removes_only_the_actions(caplog, recwarn):
     assert _fields(doc) == ["first_name", "last_name"]
     assert _buttons(doc) == []
     assert _hidden(doc) == HIDDEN
-    assert not caplog.records and not recwarn.list
+    assert not caplog.records
+    assert not recwarn.list
 
 
 def test_clearing_inputs_no_longer_suppresses_the_actions(caplog, recwarn):
@@ -149,7 +150,8 @@ def test_clearing_inputs_no_longer_suppresses_the_actions(caplog, recwarn):
     assert _buttons(doc) == STOCK
     assert _fields(doc) == ["first_name", "last_name"]
     assert _hidden(doc) == {}
-    assert not caplog.records and not recwarn.list
+    assert not caplog.records
+    assert not recwarn.list
 
 
 def test_suppression_recipe_is_linked_from_the_tutorial():
@@ -203,17 +205,21 @@ def _layout_helper(*buttons) -> FormHelper:
 def test_documented_pill_template_renders_literal_text(recipe_templates):
     pill, saved = recipe_templates
     # the class name keeps the pack placeholder; the documented file sits under the active pack
-    assert pill.template == "%s/buttons/pill.html" and saved == "bootstrap5/buttons/pill.html"
+    assert pill.template == "%s/buttons/pill.html"
+    assert saved == "bootstrap5/buttons/pill.html"
     request = SimpleNamespace(user="ALICE")
     markup = _render(forms.Form(), _layout_helper(pill("submit", HOSTILE, data_note=HOSTILE)), request=request)
-    assert "ALICE" not in markup and "<script" not in markup
+    assert "ALICE" not in markup
+    assert "<script" not in markup
 
     (button,) = _parse(markup).cssselect("button")
     assert "rounded-pill" in button.get("class").split()
-    assert button.get("value") == HOSTILE and button.text_content().strip() == HOSTILE
+    assert button.get("value") == HOSTILE
+    assert button.text_content().strip() == HOSTILE
     assert button.get("data-note") == HOSTILE
     assert set(button.attrib) == {"type", "name", "value", "id", "class", "data-note"}
-    assert not button.cssselect("script, i") and button.get("title") is None
+    assert not button.cssselect("script, i")
+    assert button.get("title") is None
 
 
 def test_documented_pill_template_keeps_icon_mode(recipe_templates):
@@ -311,7 +317,8 @@ def test_documented_theme_registration_renders_a_native_link(
     namespace["ready"](None)
 
     link = _page_cancel(_create_page(client_user_author_add, cv_author))
-    assert link.tag == "a" and link.get("href") == destination
+    assert link.tag == "a"
+    assert link.get("href") == destination
     for omitted in ("type", "name", "value", "data-cv-cancel-url"):
         assert link.get(omitted) is None, omitted
     assert link.get("class") == default.get("class")
@@ -326,7 +333,8 @@ def test_documented_project_setting_renders_a_native_link(client_user_author_add
     assert classes == {"form:cancel-tag": "a"}
     with override_settings(CRUD_VIEWS_BUTTON_CLASSES=classes):
         link = _page_cancel(_create_page(client_user_author_add, cv_author))
-    assert link.tag == "a" and link.get("href")
+    assert link.tag == "a"
+    assert link.get("href")
     # the scoped setting is gone again: the default button returns
     assert _page_cancel(_create_page(client_user_author_add, cv_author)).tag == "button"
 
@@ -345,14 +353,17 @@ def test_documented_form_hooks_select_the_tag_per_form(client_user_author_add, u
     # the documented base classes, mixed into the test app's model form as a project would subclass them
     monkeypatch.setattr(AuthorCreateView, "form_class", type("F", (recipes["CancelLinkForm"], AuthorForm), {}))
     link = _page_cancel(_create_page(client_user_author_add, cv_author))
-    assert link.tag == "a" and link.get("href") and link.get("data-cv-cancel-url") is None
+    assert link.tag == "a"
+    assert link.get("href")
+    assert link.get("data-cv-cancel-url") is None
 
     # the explicit button wins over a configured link
     monkeypatch.setattr(AuthorCreateView, "form_class", type("F", (recipes["CancelButtonForm"], AuthorForm), {}))
     with override_settings(CRUD_VIEWS_BUTTON_CLASSES=link_setting):
         button = _page_cancel(_create_page(client_user_author_add, cv_author))
     assert button.tag == "button"
-    assert (button.get("type"), button.get("name")) == ("button", "reset") and button.get("data-cv-cancel-url")
+    assert (button.get("type"), button.get("name")) == ("button", "reset")
+    assert button.get("data-cv-cancel-url")
 
 
 def test_documented_layout_renders_one_link_and_keeps_target_and_rel():
@@ -441,16 +452,19 @@ def _link_setting() -> dict:
 
 def test_documented_cancel_template_renders_a_link_with_its_fields(cancel_recipe_templates):
     cancel, saved, _ = cancel_recipe_templates
-    assert cancel.template == "%s/buttons/pill_cancel.html" and saved == "bootstrap5/buttons/pill_cancel.html"
+    assert cancel.template == "%s/buttons/pill_cancel.html"
+    assert saved == "bootstrap5/buttons/pill_cancel.html"
     control = cancel("reset", HOSTILE, data_cv_cancel_url=HOSTILE, target="_blank", rel="noopener", data_note=HOSTILE)
     with override_settings(CRUD_VIEWS_BUTTON_CLASSES=_link_setting()):
         markup = _render(forms.Form(), _layout_helper(control), request=SimpleNamespace(user="ALICE"))
-    assert "ALICE" not in markup and "<script" not in markup
+    assert "ALICE" not in markup
+    assert "<script" not in markup
     doc = _parse(markup)
     assert doc.cssselect("button") == []
     (link,) = doc.cssselect("a")
     assert "rounded-pill" in link.get("class").split()
-    assert link.get("href") == HOSTILE and link.text_content().strip() == HOSTILE
+    assert link.get("href") == HOSTILE
+    assert link.text_content().strip() == HOSTILE
     assert (link.get("target"), link.get("rel"), link.get("data-note")) == ("_blank", "noopener", HOSTILE)
     assert set(link.attrib) == {"href", "id", "class", "target", "rel", "data-note"}
     (start,) = re.findall(r"<a\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>", markup)
@@ -477,7 +491,8 @@ def test_documented_cancel_template_keeps_the_button_branch(cancel_recipe_templa
         assert (button.get("type"), button.get("name"), button.get("value")) == ("button", "reset", "Back")
         assert button.get("data-cv-cancel-url") == "/b/"
     (button,) = _parse(disabled).cssselect("button")
-    assert button.get("disabled") is not None and _parse(disabled).cssselect("a") == []
+    assert button.get("disabled") is not None
+    assert _parse(disabled).cssselect("a") == []
 
 
 def test_documented_cancel_template_keeps_icon_mode(cancel_recipe_templates):

@@ -558,8 +558,9 @@ def test_guardian_signature_requires_candidate_alias():
     from crud_views_guardian.lib.views import _PermittedPks
 
     actor = _actor("default")
+    permitted = _PermittedPks(actor, False)
     with pytest.raises(TypeError, match="using"):
-        _PermittedPks(actor, False)(Publisher)
+        permitted(Publisher)
 
 
 def test_guardian_alias_cache_and_interleaved_requests(database_routes):

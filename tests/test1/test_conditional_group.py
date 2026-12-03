@@ -221,8 +221,9 @@ def test_value_group_runtime_fields_missing(missing):
             super().__init__(*args, **kwargs)
             del self.fields[missing]
 
+    form = Dynamic(data={"kind": "a"})
     with pytest.raises(ImproperlyConfigured, match=missing):
-        Dynamic(data={"kind": "a"}).is_valid()
+        form.is_valid()
 
 
 @pytest.mark.parametrize("kind", ["a", "b", "invalid"])
@@ -251,8 +252,9 @@ def test_value_group_runtime_fields_wrong_kind():
             super().__init__(*args, **kwargs)
             self.fields["kind"] = forms.CharField()
 
+    form = Dynamic(data={"kind": "a"})
     with pytest.raises(ImproperlyConfigured, match="ChoiceField"):
-        Dynamic(data={"kind": "a"}).is_valid()
+        form.is_valid()
 
 
 def test_checkbox_only_overlaps_keep_legacy_behavior():
@@ -280,8 +282,9 @@ def test_value_group_runtime_callable_is_rejected_before_native_clean():
             super().__init__(*args, **kwargs)
             self.fields["kind"] = forms.ChoiceField(choices=choices)
 
+    form = Dynamic(data={"kind": "a", "detail": "forged"})
     with pytest.raises(ImproperlyConfigured, match="callable choices"):
-        Dynamic(data={"kind": "a", "detail": "forged"}).is_valid()
+        form.is_valid()
 
 
 def test_value_group_runtime_controlled_field_added_optional():

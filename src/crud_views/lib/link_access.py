@@ -50,14 +50,7 @@ def check_link_access(target, user, *, obj=None, known_ancestors=()) -> LinkAcce
         raise ImproperlyConfigured("check_link_access requires known_ancestors to be a list or tuple.")
 
     chain = ancestors._validate_ancestor_structure(viewset, relations=False)
-    if target.cv_object:
-        if obj is None:
-            raise ImproperlyConfigured("check_link_access requires an own object for an object target.")
-        expected = viewset.model if viewset.is_resource else viewset.model._meta.concrete_model
-        if not isinstance(obj, expected):
-            raise ImproperlyConfigured(f"check_link_access requires an own object compatible with {expected.__name__}.")
-    elif obj is not None:
-        raise ImproperlyConfigured("check_link_access does not accept an own object for this target.")
+    _validate_link_object(target, viewset, obj)
 
     if not chain and known_ancestors:
         raise ImproperlyConfigured("check_link_access does not accept ancestors for a top-level target.")
@@ -71,6 +64,18 @@ def check_link_access(target, user, *, obj=None, known_ancestors=()) -> LinkAcce
             )
 
     return LinkAccess(_link_access(target, user, obj, known_ancestors, rendering_view=None))
+
+
+def _validate_link_object(target, viewset, obj):
+    """Validate the caller's own-object coordinate without loading it or checking permissions."""
+    if target.cv_object:
+        if obj is None:
+            raise ImproperlyConfigured("check_link_access requires an own object for an object target.")
+        expected = viewset.model if viewset.is_resource else viewset.model._meta.concrete_model
+        if not isinstance(obj, expected):
+            raise ImproperlyConfigured(f"check_link_access requires an own object compatible with {expected.__name__}.")
+    elif obj is not None:
+        raise ImproperlyConfigured("check_link_access does not accept an own object for this target.")
 
 
 def _known_link_ancestors(target, rendering_view, *, immediate_parent=_PARENT_UNSET):
@@ -140,7 +145,12 @@ def _link_access(target, user, obj=None, known_ancestors=(), *, rendering_view=N
     """Evaluate state only after permission passes, using the request's action-object rule."""
     if not _link_permission(target, user, obj, known_ancestors, rendering_view=rendering_view):
         return _LINK_PERMISSION
-    action_obj = obj if target.cv_object else known_ancestors[0] if target.cv_viewset.has_parent else None
+    if target.cv_object:
+        action_obj = obj
+    elif target.cv_viewset.has_parent:
+        action_obj = known_ancestors[0]
+    else:
+        action_obj = None
     return _LINK_ALLOWED if target.cv_action_enabled(user, action_obj) else _LINK_STATE
 
 

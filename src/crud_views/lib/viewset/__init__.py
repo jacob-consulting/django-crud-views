@@ -505,7 +505,12 @@ class ViewSet(BaseModel):
         return permissions
 
     def _ancestor_has_permission(self, user, permission: str, obj, *, view: CrudView) -> bool:
-        """Ancestor gate of the model provider: the actor holds ``permission`` as a model permission."""
+        """Ancestor gate of the model provider: the actor holds ``permission`` as a model permission.
+
+        Keep ``obj`` and keyword-only ``view`` in the provider protocol: the request engine and bounded
+        link gates supply them, and Guardian's override uses them for object grants and trace attribution.
+        This model provider deliberately checks without an object, as Django's ModelBackend requires.
+        """
         return user.has_perm(permission)
 
     @property

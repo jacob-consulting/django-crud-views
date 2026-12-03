@@ -148,7 +148,9 @@ def test_navigation_catalogue_ownership():
     core_catalog = polib.pofile(str(core / "django.po"))
     for msgid, german in MESSAGES.items():
         entry = catalog.find(msgid)
-        assert entry is not None and entry.translated() and not entry.obsolete
+        assert entry is not None
+        assert entry.translated()
+        assert not entry.obsolete
         assert entry.msgstr == german
         assert core_catalog.find(msgid) is None
         assert entry.occurrences

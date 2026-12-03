@@ -89,29 +89,34 @@ class ObjectDetailMixin:
                 for i, group in enumerate(pd):
                     yield from cls._checks_property_group(i, group)
             elif isinstance(pd, Mapping):
-                for entry, (model, groups) in enumerate(pd.items()):
-                    valid_model = isinstance(model, type) and issubclass(model, Model) and model is not Model
-                    location = (
-                        f"cv_property_display[{model._meta.label}]"
-                        if valid_model
-                        else f"cv_property_display[entry {entry} ({type(model).__name__})]"
-                    )
-                    yield CheckExpression(
-                        context=cls,
-                        id="E247",
-                        expression=valid_model,
-                        msg=f"{location} key must be a Django model class",
-                    )
-                    yield CheckExpression(
-                        context=cls,
-                        id="E241",
-                        expression=isinstance(groups, list),
-                        msg=f"{location} must be a list",
-                    )
-                    if isinstance(groups, list):
-                        for i, group in enumerate(groups):
-                            yield from cls._checks_property_group(i, group, location)
+                yield from cls._checks_model_property_display(pd)
         yield from super().checks()
+
+    @classmethod
+    def _checks_model_property_display(cls, display: Mapping) -> Iterable[Check]:
+        """Check every declared model entry without evaluating runtime selection."""
+        for entry, (model, groups) in enumerate(display.items()):
+            valid_model = isinstance(model, type) and issubclass(model, Model) and model is not Model
+            location = (
+                f"cv_property_display[{model._meta.label}]"
+                if valid_model
+                else f"cv_property_display[entry {entry} ({type(model).__name__})]"
+            )
+            yield CheckExpression(
+                context=cls,
+                id="E247",
+                expression=valid_model,
+                msg=f"{location} key must be a Django model class",
+            )
+            yield CheckExpression(
+                context=cls,
+                id="E241",
+                expression=isinstance(groups, list),
+                msg=f"{location} must be a list",
+            )
+            if isinstance(groups, list):
+                for i, group in enumerate(groups):
+                    yield from cls._checks_property_group(i, group, location)
 
     @classmethod
     def _checks_property_group(cls, i: int, group, location: str = "cv_property_display") -> Iterable[Check]:

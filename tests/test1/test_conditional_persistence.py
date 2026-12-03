@@ -249,8 +249,9 @@ def test_unsupported_custom_field_requires_explicit_value():
         text = Custom()
         cv_conditional_groups = [ConditionalGroup(ModelFieldToggle("active"), ["text"])]
 
+    form = Plain(data={})
     with pytest.raises(ImproperlyConfigured, match=r"active.*text"):
-        Plain(data={}).is_valid()
+        form.is_valid()
     Plain.cv_conditional_groups = [ConditionalGroup(ModelFieldToggle("active"), ["text"], empty_values={"text": ""})]
     form = Plain(data={})
     assert form.is_valid()
@@ -508,15 +509,18 @@ def test_explicit_values_reach_custom_persistence_hook_unmodified(row, monkeypat
     monkeypatch.setattr(field, "save_form_data", save_form_data)
     assert any(m.id == "crud_views.E312" for m in configuration_messages(monkeypatch, record_form(["blank_text"])))
     with patch.object(Record, "save", autospec=True) as save:
+        form_class = record_form(["blank_text"])
+        form = form_class(instance=row, data={})
         with pytest.raises(ImproperlyConfigured, match=r"active.*blank_text"):
-            record_form(["blank_text"])(instance=row, data={}).is_valid()
+            form.is_valid()
         save.assert_not_called()
     assert received == []
     form_class = record_form(["blank_text"], empty_values={"blank_text": empty})
     assert configuration_messages(monkeypatch, form_class) == []
     form = form_class(instance=row, data={})
     assert form.is_valid(), form.errors
-    assert received and all(value is empty for value in received)
+    assert received
+    assert all(value is empty for value in received)
     form.save()
     row.refresh_from_db()
     assert row.blank_text == f"native:{empty!r}"
@@ -554,8 +558,9 @@ def test_json_and_custom_model_fields_need_explicit_native_clearing(kind, monkey
 
     assert any(m.id == "crud_views.E312" for m in configuration_messages(monkeypatch, CustomForm))
     with patch.object(Unsupported, "save", autospec=True) as save:
+        form = CustomForm(data={})
         with pytest.raises(ImproperlyConfigured, match=r"active.*value"):
-            CustomForm(data={}).save()
+            form.save()
         save.assert_not_called()
     empty = [] if kind == "json" else ""
     CustomForm.cv_conditional_groups[0].empty_values["value"] = empty
@@ -631,7 +636,8 @@ def test_choice_clear_matrix(row, monkeypatch, name, expected, posted, blank, st
     assert getattr(row, name) == expected
     assert form_class(instance=row).initial[name] == expected
     assert row.blank_text == "default text"
-    assert row.required_text_choice == "A" and row.required_integer_choice == 1
+    assert row.required_text_choice == "A"
+    assert row.required_integer_choice == 1
 
 
 @pytest.mark.parametrize("name", ["required_text_choice", "required_integer_choice"])
@@ -640,10 +646,13 @@ def test_choice_clear_matrix(row, monkeypatch, name, expected, posted, blank, st
 def test_choice_clear_matrix_required_needs_explicit_even_with_default(row, monkeypatch, name, active, blank):
     if name == "required_integer_choice":
         monkeypatch.setattr(Record._meta.get_field(name), "blank", blank)
+    form_class = choice_record_form([name])
+    form = form_class(instance=row, data={"kind": "on" if active else "off", name: "A"})
     with pytest.raises(ImproperlyConfigured, match=rf"kind.*{name}.*empty_values"):
-        choice_record_form([name])(instance=row, data={"kind": "on" if active else "off", name: "A"}).is_valid()
+        form.is_valid()
     row.refresh_from_db()
-    assert row.required_text_choice == "A" and row.required_integer_choice == 1
+    assert row.required_text_choice == "A"
+    assert row.required_integer_choice == 1
 
 
 @pytest.mark.parametrize(
@@ -789,8 +798,9 @@ def test_choice_clear_custom_hooks_explicit_persist(row, monkeypatch, hook):
         native = field.save_form_data
         monkeypatch.setattr(field, "save_form_data", lambda instance, value: native(instance, value))
     form_class = choice_record_form([name])
+    form = form_class(instance=row, data={"kind": "off"})
     with pytest.raises(ImproperlyConfigured, match="empty_values"):
-        form_class(instance=row, data={"kind": "off"}).is_valid()
+        form.is_valid()
     form_class.cv_conditional_groups[0].empty_values[name] = "B"
     form = form_class(instance=row, data={"kind": "off"})
     assert form.is_valid(), form.errors

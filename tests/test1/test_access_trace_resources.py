@@ -73,7 +73,8 @@ def test_resource_reads_identity_state_and_counts(case):
             kwargs["pk"] = "absent" if case == "missing" else "one"
         result = trace_access(_url(vs, "tested", **kwargs), user)
         assert result.outcome == {"missing": "not_found", "disabled": "denied"}.get(case, "allowed")
-        assert reads and all(actor.pk == user.pk and actor is not user for actor, _ in reads)
+        assert reads
+        assert all(actor.pk == user.pk and actor is not user for actor, _ in reads)
         assert all(args == {parent.name + "_pk": str(parent_obj.pk)} for _, args in reads)
         assert "never serialize this external content" not in json.dumps(result.to_dict())
         counts = [step.counts for step in result.steps if step.kind == "list_filter"]

@@ -524,7 +524,8 @@ class TestTransitionButtons:
         response = client_user_campaign_change.get(f"/campaign/{campaign_new.pk}/workflow/", headers=_headers(modal))
         document = _document(response)
         first, second = _buttons(document)
-        assert "disabled" in first.attrib and "disabled" not in second.attrib
+        assert "disabled" in first.attrib
+        assert "disabled" not in second.attrib
         assert first.getparent().xpath(".//li/text()") == ["First blocker", "Second blocker"]
         assert calls == ["wf_activate", "wf_cancel_new"]
         form = response.context["form"]
@@ -901,13 +902,15 @@ class TestWorkflowCustomForms:
             headers=_headers(modal),
         )
         assert result.status_code == (422 if modal else 200)
-        assert "Location" not in result and "X-CV-Redirect" not in result
+        assert "Location" not in result
+        assert "X-CV-Redirect" not in result
         assert not list(get_messages(result.wsgi_request))
         form = result.context["form"]
         assert form is seen["form"]
         assert form.clean_calls == 1
         assert form.constructor_ids == seen["ids"] == {name: form[name].auto_id for name in form.fields}
-        assert form.data["comment"] == raw_comment and form.data["extra"] == raw_extra
+        assert form.data["comment"] == raw_comment
+        assert form.data["extra"] == raw_extra
         expected_field = "comment" if kind == "comment" else "transition"
         expected_errors = (
             ["Comment is required for this transition"]

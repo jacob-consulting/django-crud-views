@@ -151,9 +151,7 @@ class InstalledAppAcceptance(unittest.TestCase):
             self.assertEqual(len(wheels), 1, wheels)
             self.assertEqual(len(sdists), 1, sdists)
             with zipfile.ZipFile(wheels[0]) as wheel:
-                self.assertTrue(
-                    "crud_views_experimental/apps.py" in wheel.namelist(), "Experimental app absent from wheel"
-                )
+                self.assertIn("crud_views_experimental/apps.py", wheel.namelist(), "Experimental app absent from wheel")
             for inspector in ("check_dist.py", "check_navigation_dist.py"):
                 print(run([sys.executable, str(ROOT / "scripts" / inspector), str(archives)], directory), end="")
             installation = directory / "site-packages"

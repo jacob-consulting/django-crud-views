@@ -100,7 +100,9 @@ def test_registration_atomicity(strict, invalid):
         pytest.raises(ValueError, match="register_label_mode_defaults") as error,
     ):
         register(invalid)
-    assert "label" in str(error.value) and "icon" in str(error.value) and "both" in str(error.value)
+    assert "label" in str(error.value)
+    assert "icon" in str(error.value)
+    assert "both" in str(error.value)
     assert {key: label_mode.default_label_mode(key) for key in PACKAGE} == {**PACKAGE, "form": "icon", "list": "both"}
 
 

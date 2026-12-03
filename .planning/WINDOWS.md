@@ -1,10 +1,10 @@
 ---
 schema_version: 1
 open_count: 0
-waived_count: 9
-fixed_count: 41
-total_count: 50
-last_updated: 2026-12-02T12:37:01.282Z
+waived_count: 14
+fixed_count: 45
+total_count: 59
+last_updated: 2026-12-03T04:49:17.085Z
 ---
 
 # Broken Windows Ledger
@@ -65,6 +65,15 @@ last_updated: 2026-12-02T12:37:01.282Z
 | 48 | 06.29 | deviation | tests/test1/test_crispy_columns.py |  | Task 3 compatibility tests were already green after Task 1; no new behavior implementation or fabricated RED was needed. | fixed |  | 2026-11-12T13:46:50.921Z | 2026-11-12T13:47:36.024Z |
 | 49 | 06.58 | deviation | tests/test1/test_button_classes_templates.py |  | Wave 1 full regression exposed three stale experimental toggle expectations across two test files; synchronized exact p-2 default and all 127 tests in both files passed (f5ec9a80). | fixed |  | 2026-12-02T12:37:00.818Z | 2026-12-02T12:37:00.974Z |
 | 50 | 06.58 | deviation | tests/browser/experimental-navigation.cjs |  | Focused/full reports shared screenshot paths and could invalidate one another; separated screenshots by selection, reran N/S/B, and cross-validated both saved reports (fefc52a6). | fixed |  | 2026-12-02T12:37:01.126Z | 2026-12-02T12:37:01.282Z |
+| 51 | 06.59 | deviation | .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json |  | Plan 04 task 2 nested conftest startup ordering: exact explicit-module invocation fails before Django initialization; equivalent directory collection selects and passes all 187 required cases. | fixed |  | 2026-12-02T19:07:07.446Z | 2026-12-02T19:07:12.775Z |
+| 52 | 06.59 | stub | examples/bootstrap5/locale/de/LC_MESSAGES/django.po | 1507 | Pre-existing catalogue msgid The Tabler theme demo is coming soon. was preserved unchanged by metadata-only source-reference repair; no plan-12 implementation placeholder. | waived | Existing intentional fallback for unset independent TABLER_DEMO_URL in untouched theming view/template; external-demo setup is outside plan12 and no new implementation placeholder or broken local behavior was introduced. | 2026-12-02T20:45:29.751Z | 2026-12-02T20:46:43.404Z |
+| 53 | 06.59 | stub | superpowers/specs/2026-11-14-manage-page-mockup.html | 190 | Preserved historical create-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap. | waived | Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior. | 2026-12-02T21:11:15.875Z | 2026-12-02T21:11:35.744Z |
+| 54 | 06.59 | stub | superpowers/specs/2026-11-14-manage-page-mockup.html | 201 | Preserved historical update-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap. | waived | Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior. | 2026-12-02T21:11:16.020Z | 2026-12-02T21:11:35.886Z |
+| 55 | 06.59 | stub | superpowers/specs/2026-11-14-manage-page-mockup.html | 212 | Preserved historical delete-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap. | waived | Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior. | 2026-12-02T21:11:16.161Z | 2026-12-02T21:11:36.037Z |
+| 56 | 06.59 | skipped-test | tests/test1/test_access_trace_user_fields.py | 51 | UUID username precedence collision with this model integer PK is inapplicable; existing bare return now reports an explicit pytest.skip. | waived | Intentional existing nonapplicability: a UUID username cannot equal this dynamic model integer primary key; the integer collision case still executes and passes. Plan17 explicitly requires preserved typed-actor skips; this only makes the original bare-return case visible. | 2026-12-02T21:49:42.273Z | 2026-12-02T21:49:55.352Z |
+| 57 | 06.59 | deviation | tests/test1/test_guardian_content_types.py | 31 | Plan25 ct_routes initially erased shipped registrations loaded by its first request; existing fixture dependency now preserves them, proven by original/current ordered request regression. | fixed |  | 2026-12-02T23:15:49.701Z | 2026-12-02T23:16:25.769Z |
+| 58 | 06.59 | deviation | .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json |  | Plan30 task1 exact module command fails before Django configuration; proven directory collection with audited identical 244-nodeid four-module selection passes, original failure logs retained and shared conftest unchanged. | fixed |  | 2026-12-02T23:57:39.693Z | 2026-12-02T23:57:49.747Z |
+| 59 | 06.59 | deviation | .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime.md |  | Plan34 exact final-range whitespace check exposed six historical review-report EOF blank lines; independent reviewer normalized EOF only, refreshed hash references and final exact checks passed. | fixed |  | 2026-12-03T04:49:16.949Z | 2026-12-03T04:49:17.085Z |
 
 ````json
 [
@@ -677,6 +686,123 @@ last_updated: 2026-12-02T12:37:01.282Z
     "reason": "",
     "recorded_at": "2026-12-02T12:37:01.126Z",
     "resolved_at": "2026-12-02T12:37:01.282Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 51,
+    "kind": "deviation",
+    "phase": "06.59",
+    "file": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/04-02.json",
+    "line": null,
+    "description": "Plan 04 task 2 nested conftest startup ordering: exact explicit-module invocation fails before Django initialization; equivalent directory collection selects and passes all 187 required cases.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-02T19:07:07.446Z",
+    "resolved_at": "2026-12-02T19:07:12.775Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 52,
+    "kind": "stub",
+    "phase": "06.59",
+    "file": "examples/bootstrap5/locale/de/LC_MESSAGES/django.po",
+    "line": 1507,
+    "description": "Pre-existing catalogue msgid The Tabler theme demo is coming soon. was preserved unchanged by metadata-only source-reference repair; no plan-12 implementation placeholder.",
+    "status": "waived",
+    "reason": "Existing intentional fallback for unset independent TABLER_DEMO_URL in untouched theming view/template; external-demo setup is outside plan12 and no new implementation placeholder or broken local behavior was introduced.",
+    "recorded_at": "2026-12-02T20:45:29.751Z",
+    "resolved_at": "2026-12-02T20:46:43.404Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 53,
+    "kind": "stub",
+    "phase": "06.59",
+    "file": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+    "line": 190,
+    "description": "Preserved historical create-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap.",
+    "status": "waived",
+    "reason": "Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior.",
+    "recorded_at": "2026-12-02T21:11:15.875Z",
+    "resolved_at": "2026-12-02T21:11:35.744Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 54,
+    "kind": "stub",
+    "phase": "06.59",
+    "file": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+    "line": 201,
+    "description": "Preserved historical update-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap.",
+    "status": "waived",
+    "reason": "Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior.",
+    "recorded_at": "2026-12-02T21:11:16.020Z",
+    "resolved_at": "2026-12-02T21:11:35.886Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 55,
+    "kind": "stub",
+    "phase": "06.59",
+    "file": "superpowers/specs/2026-11-14-manage-page-mockup.html",
+    "line": 212,
+    "description": "Preserved historical delete-view illustrative attributes, intentionally abbreviated in the static design mockup; not a product implementation gap.",
+    "status": "waived",
+    "reason": "Intentional original static design abbreviation: the approved remediation preserves illustrative values, not a production data source; complete property rendering is already separate shipped product behavior.",
+    "recorded_at": "2026-12-02T21:11:16.161Z",
+    "resolved_at": "2026-12-02T21:11:36.037Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 56,
+    "kind": "skipped-test",
+    "phase": "06.59",
+    "file": "tests/test1/test_access_trace_user_fields.py",
+    "line": 51,
+    "description": "UUID username precedence collision with this model integer PK is inapplicable; existing bare return now reports an explicit pytest.skip.",
+    "status": "waived",
+    "reason": "Intentional existing nonapplicability: a UUID username cannot equal this dynamic model integer primary key; the integer collision case still executes and passes. Plan17 explicitly requires preserved typed-actor skips; this only makes the original bare-return case visible.",
+    "recorded_at": "2026-12-02T21:49:42.273Z",
+    "resolved_at": "2026-12-02T21:49:55.352Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 57,
+    "kind": "deviation",
+    "phase": "06.59",
+    "file": "tests/test1/test_guardian_content_types.py",
+    "line": 31,
+    "description": "Plan25 ct_routes initially erased shipped registrations loaded by its first request; existing fixture dependency now preserves them, proven by original/current ordered request regression.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-02T23:15:49.701Z",
+    "resolved_at": "2026-12-02T23:16:25.769Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 58,
+    "kind": "deviation",
+    "phase": "06.59",
+    "file": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json",
+    "line": null,
+    "description": "Plan30 task1 exact module command fails before Django configuration; proven directory collection with audited identical 244-nodeid four-module selection passes, original failure logs retained and shared conftest unchanged.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-02T23:57:39.693Z",
+    "resolved_at": "2026-12-02T23:57:49.747Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 59,
+    "kind": "deviation",
+    "phase": "06.59",
+    "file": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime.md",
+    "line": null,
+    "description": "Plan34 exact final-range whitespace check exposed six historical review-report EOF blank lines; independent reviewer normalized EOF only, refreshed hash references and final exact checks passed.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-03T04:49:16.949Z",
+    "resolved_at": "2026-12-03T04:49:17.085Z",
     "milestone": "v1.0"
   }
 ]

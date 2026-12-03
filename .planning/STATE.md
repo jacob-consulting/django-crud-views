@@ -1,25 +1,24 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 7
-current_phase_name: Theme-surface stability policy
-current_plan: Not started
-status: planning
-stopped_at: "Phase 06.58 complete and ready to ship; resolve #426 before Phase 7"
-last_updated: "2026-12-02T13:18:12.047Z"
+current_phase: "06.59"
+current_phase_name: "Resolve all SonarQube findings before Phase 07 (#426)"
+current_plan: 35
+status: executing
+stopped_at: Completed 06.59-34-PLAN.md
+last_updated: "2026-12-03T04:53:30.376Z"
 last_activity: 2026-12-02
-last_activity_desc: "Phase 06.58 shipped as PR #431"
-state_head: 61d3b6d41349d873eed38fcf5856605593d383b4
+last_activity_desc: Phase 06.59 execution started
+state_head: a50a44d1a5b971b11c67a50ca92e09a0dab20701
 progress:
-  total_phases: 65
+  total_phases: 66
   completed_phases: 64
-  total_plans: 352
-  completed_plans: 352
-  percent: 98
+  total_plans: 388
+  completed_plans: 386
 milestone_name: milestone
 ---
 
-Total Phases: 65
+Total Phases: 66
 Completed Phases: 64
 
 # Project State
@@ -29,19 +28,249 @@ Completed Phases: 64
 See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.58 complete; resolve consolidated SonarQube cleanup #426 before Phase 7
+**Current focus:** Phase 06.59 — Resolve all SonarQube findings before Phase 07 (#426)
 
 ## Current Position
 
-Phase: 7 — Theme-surface stability policy
-Current Plan: Not started
-Total Plans in Phase: 0
-Status: Ready to plan
-Last activity: 2026-12-02 -- Phase 06.58 shipped as PR #431
+Phase: 06.59 (Resolve all SonarQube findings before Phase 07 (#426)) — EXECUTING
+Current Plan: 35
+Total Plans in Phase: 36
+Status: Ready to execute
+Last activity: 2026-12-02 — Phase 06.59 execution started
 
-Next: $gsd-ship 06.58. Resolve consolidated SonarQube cleanup #426 before planning Phase 7.
+Next: $gsd-execute-phase 06.59
 
-Progress: [█████████░] 98% of phases complete (64/65); 352/352 plans executed
+Progress: [█████████░] 97% of phases complete (64/66); 386/388 plans executed
+
+### Phase 06.59 plan 34 — 2026-12-03
+
+- Local acceptance is ready for authorized publication: all 76 owner records validate 1,139 canonical findings and 82 aliases; 1,014 fixed-local/125 individually justified nonactionable-local. All 1,139 remote statuses remain pending; fresh main gate and Phase 7 linkage remain blocked.
+- Fresh exact checks pass 584 JavaScript, 3 HTTP fragment, 9 browser validator and 33 browser cases with 53 hashed screenshots; wheel/sdist pass both archive checkers. Installed Plan 33 matrices/floors remain preserved, with 32,405 separate affected-reader passes and 180 current helper tests.
+- Seventy stale owner records were reconciled without changing ownership/history; two Guardian gettext rows retain literal extraction as individual nonactionable treatments. Independent review accepts the split evidence and release note. Exact final lint/format covers 200 Python paths; full-range whitespace passes after authorized EOF-only review-report normalization.
+- SUMMARY committed before bounded tracking. ROADMAP accepted 34/36; STATE advanced once to plan 35 and 386/388. Original state.json bytes and unrelated dirt remain preserved; no external write, push, merge, issue closure or Plan 35/36 work occurred.
+
+### Phase 06.59 plan 33 — 2026-12-03
+
+- All 20 required installed core recorder observations pass across ten supported tuples: 424,776 invocation-level test passes. All ten installed example sessions pass 879 tests each (8,790 total). Only the existing Django 4.2/Python 3.14–3.15 session skips remain; no assertion, exclusion or coverage threshold changed.
+- Exact crispy 2.0/bootstrap5 2023.10 floors pass 5,111 + 5,111 tests; fresh Pydantic 2.2.1 passes 493. Independent runtime/published schemas each accept 10/reject 15, with all 26 exports byte-identical to four preserved Plan07 corpora. All 34 observations pass current validators; 352 installed application files match source for every installed observation.
+- Mandatory scopes remain exact (874 core, 994 examples, 927 floors). Demonstrated supporting readers are bound explicitly: 339 core and 59 examples paths through honest retrospective launch/current Git-byte proofs, plus four floor paths captured before/after. Logs, effective environments, actual versions/origins, supported skips and historical receipts remain preserved.
+- Six task/evidence commits culminate in 7e3d964d; immediate SUMMARY cedc54a2 precedes tracking. ROADMAP accepted 33/36; STATE advanced once to plan34 and 385/388. Shared AC-04 stays pending; original state.json bytes preserved. No source/producer edit, remote write, shipping, issue closure or Plan34 execution occurred.
+
+### Phase 06.59 plan 32 — 2026-12-03
+
+- All 17 assigned regression keys have current individual local evidence: thirteen ordered conjunction splits, three exception setup extractions and one technically nonactionable equality recommendation conflicting with mandatory Ruff SIM300. Every operand/message/scenario, lazy fixture, polymorphic deletion origin/alias/atomicity/callback contract, documentation snippet, table and variant expectation remains preserved; remote treatment is pending.
+- Exact final focused selections pass 159 and 75 tests (234 total, no skips; 309 invocation-level passes including the necessary task2 rerun). Both validators pass 14/3 keys, six complete-module AST checks and scoped Ruff/format/whitespace and final normal hooks pass. Prior task2 receipt provenance and reproduced Ruff conflict are retained; no sibling evidence changed.
+- Task commits 99cfd210 and 39f5f00e; immediate SUMMARY ad6ab3cd precedes tracking. ROADMAP accepted 32/36; STATE advanced once to plan33 and384/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase7 work occurred.
+
+### Phase 06.59 plan 31 — 2026-12-03
+
+- All 17 assigned regression keys have current individual fixed-local evidence: fourteen ordered conjunction splits and three exception-context cleanups. Every operand/message/scenario, lazy fixture, CardAction input branch, nested parent-state object, filter identity/label mode, form attribute, catalogue occurrence, translated legend and modal diagnostic remains preserved; remote treatment is pending.
+- Exact focused selections pass 199, 104 and 157 tests (460 total, no skips). All three validators pass 4/7/6 keys, twelve complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed; wave-2 catalogue repair remains intact.
+- Task commits e090bfbc, 3e26e7ee and c56525ad; immediate SUMMARY c3860d44 precedes tracking. ROADMAP accepted 31/36; STATE advanced once to plan32 and383/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase7 work occurred.
+
+### Phase 06.59 plan 30 — 2026-12-02
+
+- All 24 assigned regression keys have current individual fixed-local evidence: eighteen ordered conjunction splits and six exception setup extractions. Object-detail identity/scope cleanup, choice rendering, polymorphic mappings, action admission, bulk source eligibility, translated labels, local returns and query/transaction/state contracts remain intact; remote treatment is pending.
+- Exact final focused selections pass 244, 253 and 330 tests (827 total, no skips; 1075 invocation passes including the diagnostic directory selection). All three validators pass 9/9/6 keys, twelve complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed.
+- Task1 original and edited file-list commands reproduce pre-configuration import exit4. Existing plans04/06 directory-collection workaround selects exactly244 nodeids in four required modules, verified by collection audit; original failure logs retained and shared od/conftest.py unchanged. WINDOWS58 records the resolved invocation deviation.
+- Task commits 46b9f41b, b1fb7b83 and 66356471; immediate SUMMARY 915597fc precedes tracking. ROADMAP accepted 30/36; STATE advanced once to plan31 and382/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase7 work occurred.
+
+### Phase 06.59 plan 29 — 2026-12-02
+
+- All 58 assigned deletion/workflow keys have current individual local evidence: 44 ordered conjunction splits, seven exception-context cleanups and seven technical nonactionable treatments preserving six lazy fixture lookups and one already actual-first identity equality. Protected-label filtering, preview budgets, alias routing, callbacks, rollback and workflow state/audit contracts remain intact; remote treatment is pending.
+- Exact final focused selections pass 803, 501 and 180 tests (1,484 total, no skips; 2,287 invocation passes including the necessary task-1 refresh). All three validators pass 18/35/5 keys, ten complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. Refreshed own task-1 evidence preserves prior provenance; no sibling evidence changed.
+- Task commits fa2f28d0, c3696e15, 824897a6; evidence refresh 633bbaeb; immediate SUMMARY d773796b precedes tracking. ROADMAP accepted 29/36; STATE advanced once to plan 30 and 381/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 28 — 2026-12-02
+
+- All 23 assigned navigation/navbar keys have current individual fixed-local evidence: twenty ordered conjunction splits and three exception setup extractions. Every operand/message/scenario, lazy fixture, registration/identity contract, explicit root, opt-in installation, escaping, inactive denial, request parity and permission/query/exception order is preserved; remote treatment remains pending.
+- Exact focused selections pass 116 and 391 tests (507 total, no skips); both validators pass twenty and three keys, all seven complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed; prior catalogue repair and Guardian fixture dependency remain intact.
+- Task commits ec943604 and fe7c340f; immediate SUMMARY e3bb1271 precedes tracking. ROADMAP accepted 28/36; STATE advanced once to plan 29 and 380/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 27 — 2026-12-02
+
+- All 42 assigned navigation/breadcrumb keys have current individual fixed-local evidence: 32 ordered conjunction splits and ten exception setup extractions. Every operand/message/scenario, lazy fixture, registration/identity contract, explicit coordinate, opt-in installation, escaping, inactive denial, request parity and permission/query/exception order is preserved; remote treatment remains pending.
+- Exact focused selections pass 163 and 244 tests (407 total, no skips); both validators pass 13 and 29 keys, all eight complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed; prior catalogue repair remains intact.
+- Task commits f7715e82 and 85fbf514; immediate SUMMARY 55db69d1 precedes tracking. ROADMAP accepted 27/36; STATE advanced once to plan 28 and 379/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 26 — 2026-12-02
+
+- All 37 assigned Guardian/link authorization keys have current individual local evidence: 23 ordered conjunction splits, five exception setup extractions and nine specific technical recommendations preserving an actual-first database snapshot, explicit nested cache restoration and six conditional fixture lookups. Every operand/message/scenario, lazy fixture, inactive denial, content-type/database identity, per-object grants, strict fallback and link/request parity is preserved; remote treatment remains pending.
+- Exact focused selections pass 1,507 and 826 tests (2,333 total, no skips); both validators pass 13 and 24 keys, all eight complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed; test_guardian_vocabulary.py remains byte-identical.
+- Task commits 81893b69 and 1bf16599; immediate SUMMARY 83ac5bfc precedes tracking. ROADMAP accepted 26/36; STATE advanced once to plan 27 and 378/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 25 — 2026-12-02
+
+- All 49 assigned Guardian/authorization keys have current individual local evidence: 41 ordered conjunction splits, six exception setup extractions, one setup-only fixture return and one specific recommendation retaining an actual-first database snapshot. Every operand/message/scenario, lazy fixture, inactive denial, content-type/database identity, per-object grants, strict fallback and link/request parity is preserved; remote treatment remains pending.
+- Exact focused selections pass 974, 289 and 289 tests plus two ordered registry regression scenarios (1554 total, no skips); three validators pass 20, nine and 20 keys, all twelve complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed.
+- Original and remediated task3 selections reproduced 13 failures and four setup errors; an isolated trace proved ct_routes deleted first-request shipped registrations. Existing cv_guardian_publisher dependency before snapshot fixes this authorized bounded fixture defect. Original/current logs and trace hashes preserved; WINDOWS57 fixed.
+- Task commits 11d65924, 81afd9a4 and 683f5600; immediate SUMMARY 69f0b611 precedes tracking. ROADMAP accepted 25/36; STATE advanced once to plan 26 and 377/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 24 — 2026-12-02
+
+- All 70 assigned conditional/formset keys have current individual local evidence: 44 ordered conjunction splits, 22 exception setup extractions and four specific technical recommendations preserving two tracer diagnostic handlers and two already-actual-first comparisons. Every operand/message/scenario, lazy fixture, conditional activity, persisted value, inline row ownership, fragment gate and query/transaction/save order is preserved; remote treatment remains pending.
+- Exact focused selections pass 164, 267 and 287 tests plus one explicitly enabled conditional tracer (719 total, no skips); three validators pass 10, 21 and 39 keys, all twelve complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. Original task1 evidence retained under prior_evidence when adding the diagnostic tracer receipt; no sibling evidence changed.
+- Task commits fad640d0, dc03b7e5 and 825e7a0f; additional tracer evidence 9e851310; immediate SUMMARY 27f600ef precedes tracking. ROADMAP accepted 24/36; STATE advanced once to plan 25 and 376/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 23 — 2026-12-02
+
+- All 64 assigned button/theme keys have current individual local evidence: 53 ordered conjunction splits, one branch-local exception setup extraction and ten specific technical recommendations preserving eight explicit-order/conditional fixture lookups and two already-actual-first database snapshots. Every operand/message/scenario, lazy fixture, constructor, literal-label escape, class precedence and icon/label mode is preserved; all 33 tracked golden HTML files are byte-identical. Remote treatment remains pending.
+- Exact focused selections pass 150 and 114 tests (264 total, no skips); both validators pass 49 and 15 keys, all seven complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed; test_theme_form_requests.py remains byte-identical.
+- Task commits e4d93a59 and 4d56da4e; immediate SUMMARY 29730fda precedes tracking. ROADMAP accepted 23/36; STATE advanced once to plan 24 and 375/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 22 — 2026-12-02
+
+- All 144 assigned button/icon keys have current individual local evidence: 105 ordered conjunction splits, 20 exception setup extractions, two setup-only fixture returns and two restored global assignments; fifteen specific technical recommendations preserve conflicting set comparisons, already-actual-first snapshots and constructor-first exceptional pipelines. Every operand/message/scenario, lazy fixture, constructor, literal-label escape, class precedence and icon/label mode is preserved; all five form-button goldens are byte-identical. Remote treatment remains pending.
+- Final exact focused selections pass 1,923, 1,039 and 189 tests (3,151 total, no skips); three validators pass 42, 84 and 18 keys, all twelve complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. Own earlier receipts retained under prior_evidence; no sibling evidence changed. Draft indentation errors were caught and corrected before commit; the failed task2 log retains its original identity.
+- Task commits 39bfb357, f49d7e78 and c255b67c; immediate SUMMARY 4beb95df precedes tracking. ROADMAP accepted 22/36; STATE advanced once to plan 23 and 374/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 21 — 2026-12-02
+
+- All 49 assigned manage/Resource keys have current individual local evidence: 46 ordered conjunction splits, two exception setup extractions and one preserved proxy-layout diagnostic recommendation. Every operand/message/scenario, lazy fixture, strict command/wire/localization/Resource contract, actor admission and query/transaction/write order is preserved; remote treatment remains pending.
+- Final exact focused selections pass 212 and 266 tests (478 total, no skips); both validators pass 14 and 35 keys, all eight complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. Own earlier task1 receipt retained under prior_evidence; no sibling evidence changed.
+- Task commits f841d8d3 and f231fdc1; immediate SUMMARY bcbaa532 precedes tracking. ROADMAP accepted 21/36; STATE advanced once to plan 22 and 373/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 20 — 2026-12-02
+
+- All 133 assigned manage/report keys have current individual local evidence: 130 ordered conjunction splits, two exception setup extractions and one intentional exceptional-export teardown recommendation. Every operand/message/scenario, lazy fixture, strict command/wire/localization/Resource contract, admission and query/transaction/write order is preserved; remote treatment remains pending.
+- Final exact focused selections pass 172, 155 and 228 tests (555 total, no skips); three validators pass 75, 37 and 21 keys, all twelve complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. Own earlier evidence retained under prior_evidence; no sibling record changed. One draft URL naming collision was caught and corrected before commit.
+- Task commits cd94edfb, 4a85ad54 and 81e77813; immediate SUMMARY d9e4449f precedes tracking. ROADMAP accepted 20/36; STATE advanced once to plan 21 and 372/388. Shared AC-02/AC-04 stay pending; original state.json bytes preserved. Bounded canonical table/body count correction without unscoped update-progress; no remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 19 — 2026-12-02
+
+- All 35 owned ancestor keys have current individual local evidence: 31 ordered conjunction splits, three exception setup extractions and one actual-first MRO assertion recommendation. All operands/messages/scenarios, actor admission, lookup/permission order, collision identity, lazy fixtures, SQL captures and transaction/query/write contracts remain preserved; remote treatment is pending.
+- Exact focused selections pass 389 and 111 tests; both validators pass 9 and 26 keys, all seven complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. No sibling evidence changed.
+- Task commits 0a086613 and 26891919; immediate SUMMARY 45794b1f precedes tracking. ROADMAP accepted 19/36; STATE advanced once to plan 20 and 371/388. Shared AC-02/AC-04 remain blocked by siblings; original state.json bytes preserved. Stale table/body counts receive bounded canonical correction without unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 18 — 2026-12-02
+
+- All 55 ancestor authorization keys have current individual local evidence: 32 ordered conjunction splits, 22 exception setup extractions and one actual-first equality recommendation. All operands/messages/scenarios, actor admission, lookup/permission order, collision identity, lazy fixtures, SQL captures and transaction/query/write contracts remain preserved; remote treatment is pending.
+- Final exact focused selections pass 456 and 212 tests. Both validators pass 19 and 36 keys, all eight complete-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. Own earlier task1 evidence is retained under prior_evidence; no sibling record changed.
+- Task commits a2bb3230 and 735ed2a3; immediate SUMMARY 71906752 precedes tracking. ROADMAP accepted 18/36; STATE advanced once to plan19 and370/388. Shared AC-02/AC-04 remain blocked by siblings; original state.json bytes preserved. Stale table/body counts receive bounded canonical correction without unscoped update-progress. No remote write, shipping, issue closure or Phase7 work occurred.
+
+### Phase 06.59 plan 17 — 2026-12-02
+
+- All nine access-trace recorder/validation keys have current individual local evidence: seven ordered conjunction splits, one explicit existing UUID nonapplicability skip and one intentional exceptional-recorder-context recommendation. Original operands, messages, scenarios, record order, transaction/query contexts and lazy fixtures remain preserved; remote treatment is pending.
+- Exact focused selections pass 61 tests with one intentional UUID skip and 14 tests; own batch1 reran after task2 and retains prior evidence. Both validators pass five and four keys, all five full-module AST checks and scoped Ruff/format/whitespace and normal hooks pass. WINDOWS56 records the existing mathematical noncollision skip with a specific waiver.
+- Task commits 4cdabaf7 and 843ee78b; immediate SUMMARY c17056a2 precedes tracking. ROADMAP accepted 17/36; STATE advanced once to plan18 and369/388. Shared AC-02/AC-04 remain blocked by siblings; original state.json bytes preserved. Stale table/body counts receive bounded canonical correction without unscoped update-progress. No remote write, shipping, issue closure or Phase7 work occurred.
+
+### Phase 06.59 plan 16 — 2026-12-02
+
+- All 56 access-trace keys have current individual fixed-local evidence: 55 ordered native assertion splits and one recorder-preserving exception setup extraction. Every operand, scenario, fixture/decorator, equality direction, record/query/order/translation context and nonapplicable-case semantics remain preserved; remote status stays pending.
+- Exact focused selections pass 150 and 281 tests; batch 1 reran after imported Guardian test edits. Both local validators pass 30 and 26 keys, all eight complete-module AST preservation checks pass, and scoped Ruff/format/whitespace and normal hooks pass. Own earlier evidence retained under prior_evidence; no sibling record changed.
+- Task commits 5ca7b224 and 81cc3466; immediate SUMMARY 2feb5a7f precedes tracking. ROADMAP accepted 16/36; STATE advanced once to plan 17 and 368/388. Shared AC-02/AC-04 remain blocked by siblings; original state.json bytes preserved. Stale table/body counts receive bounded canonical correction without unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 15 — 2026-12-02
+
+- All three deployment/nox/package keys have current individual fixed-local evidence. Five documented pending states continue, unsupported responses fail immediately, and existing live/error/timeout behavior remains preserved. Nox dependency selection and isolated noneditable package verification retain their contracts; remote status remains pending.
+- Focused checks pass18 polling scenarios,1 real installed-wheel unittest with both isolated modes,82 evidence-helper cases,28 nox session declarations and whole-module nox AST parity. Both local validators, scoped Ruff/format/whitespace and normal hooks pass. No deployment, network write or new dependency occurred.
+- Task commits89662312 and0a15dce3; immediate SUMMARYc9cd65af precedes tracking. ROADMAP accepted15/36; STATE advanced once to plan16 and367/388. Shared AC-02/03/04 remain blocked by siblings; original state.json bytes preserved. Known stale table/body counts receive bounded canonical correction, without unscoped update-progress.
+
+### Phase 06.59 plan 14 — 2026-12-02
+
+- All 46 live-mockup keys have current individual fixed-local evidence. Exact pinned Tabler1.6.1 SRI/CORS, four input associations and real data-table headers are browser-verified. Bulk rendering names local stages while preserving selection/frozen order, limits, native disabled state and unconditional error-reset/render ordering; remote treatment remains pending.
+- Actual HTTP Chromium access/manage2 cases plus negative tampered-CSS rejection pass; current/original bulk1+1 cases share13 identical DOM/state checkpoint hashes. Final82 evidence-helper tests and both local validators pass. Original mockup commits/receipts are preserved; intentional original abbreviations are tracked and waived in WINDOWS53-55.
+- Task commits56d39ab5 and9d08ca60; initial immediate SUMMARYdf243de1. Follow-up6920911a stores PNG bytes under content-addressed /tmp paths and unchanged hashes; representation proof validates4 PNG references, unchanged reports/source inputs and screenshot-only runner diff without a browser rerun. Updated SUMMARY3f8e91c2 precedes tracking.
+- ROADMAP accepted14/36; STATE advanced once to plan15 and366/388. Shared AC-02/03/04 remain blocked by siblings; original state.json bytes preserved. Known stale ROADMAP table and STATE body count receive bounded canonical correction. No remote write, shipping, issue closure or Phase7 work occurred.
+
+### Phase 06.59 plan 13 — 2026-12-02
+
+- All nine developer CLI/historical-verifier keys have current individual local evidence: one equivalent complexity cleanup and eight technical non-actionable recommendations. Explicit operator-selected baseline authority, native filesystem errors, exact report output/read order and safe quoted shell predicates/argument forwarding remain preserved; remote treatment is pending.
+- Focused checks pass 16 temporary CLI tests, 24 original/current report cases and 75 source-extracted shell predicate/guard/exec cases plus another 16 CLI tests. Both validators, Bash syntax, AST parity for every other original function, scoped Ruff/format/whitespace and normal hooks pass. No real baseline accept, historical receipt rewrite or package installation occurred.
+- Task commits db41817e and be22f556; immediate SUMMARY 7d32ac5b precedes shared tracking. ROADMAP accepted 13/36; STATE advanced once to plan 14 and 365/388. Shared AC-02/03/04 remain blocked by siblings; original user-owned state.json bytes preserved.
+- Known stale ROADMAP table and STATE body count aligned through bounded correction and canonical locked writer, without unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 12 — 2026-12-02
+
+- All twenty-one seed/source-panel/CSS/navigation/logging/i18n keys have current individual fixed-local evidence. Deterministic data and grants, conflict rollback/order, app-relative path validation and escaping, cascade/media behavior, route/permission boundaries, localized literal text and runtime costs remain preserved; remote treatment is pending.
+- Final focused checks pass 40 + 105 + 261 tests and 95 + 118 subtests; real browser all 33 and runner 9 pass. Both validators, complete-module assertion AST parity, CSS declaration/media parity, scoped Ruff/format/whitespace and normal hooks pass. Own earlier evidence refreshed with provenance; no sibling record changed.
+- Parent-authorized bounded prerequisite repairs 26 shifted catalogue source references while preserving msgids/msgstr/context/order and compiled .mo bytes; unchanged failed assertion turns green. Task commits 96e1723d, 9bca00c5, a514d39f and evidence refresh d871f556; immediate SUMMARY 6d8f4d39 precedes tracking. ROADMAP accepted 12/36; STATE advanced once to plan 13 and 364/388.
+- Shared AC-02/03/04 remain blocked by siblings; original user-owned state.json bytes preserved. Known stale table/body counts aligned through bounded correction and canonical locked writer. Older formset catalogue refs and existing Campaign ordering warnings remain deferred. Existing optional Tabler external-demo fallback is ledger52 waived; no new goal-blocking stub. No remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 11 — 2026-12-02
+
+- All fifteen example model/form/catalogue keys have current individual local evidence: fourteen fixed-local and one nullable-choice intentional-contract recommendation. Clearing to None, independent copyable recipes, source-panel paths, literal lazy translations, free-solid Supplier icon, exact labels/anchors, route/permission boundaries and runtime costs remain preserved; remote treatment is pending.
+- Final exact focused commands pass 66 + 100 tests and 70 + 94 subtests. Both validators, scoped Ruff/format/whitespace and expanded-constant AST parity for all five changed modules pass. Own earlier evidence was refreshed with prior provenance; no sibling record changed. Existing unchanged Campaign ordering warnings are deferred.
+- Task commits 36115c43 and 452c0a91; immediate SUMMARY ff090393 precedes tracking. ROADMAP accepted 11/36 In Progress; STATE advanced once to plan 12 and 363/388. Shared AC-02/03/04 remain blocked by sibling plans; original user-owned state.json bytes are preserved.
+- Known stale ROADMAP table and STATE body count aligned through bounded correction and canonical locked writer, without repeating unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 10 — 2026-12-02
+
+- All ten navbar/button keys have current individual fixed-local evidence with remote status pending. Own/child identity, authorization-before-presentation, exact query/hook budgets, lazy label precedence, literal/hostile text, form attributes, static dynamic-provider skips and golden bytes remain preserved.
+- Final focused commands pass 336 + 553 + 1047 + 543 tests (2479 invocation-level passes); both validators, scoped Ruff/format/whitespace and literal-gettext AST parity pass. Own earlier evidence was refreshed with prior provenance; no sibling record remains changed.
+- Task commits c591f798 and 9dbcf4c5; immediate SUMMARY 4fb1bf0c precedes tracking. ROADMAP accepted 10/36 In Progress; STATE advanced once to plan 11 and 362/388. Shared AC-02/03/04 remain blocked by sibling plans; original user-owned state.json bytes are preserved.
+- Known stale ROADMAP table and STATE body count aligned through bounded correction and canonical locked writer, without repeating unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 09 — 2026-12-02
+
+- All 19 settings/check/class/icon keys have current individual local evidence: fourteen fixed-local and five independent-default technical recommendations. Strict guards, diagnostic order, metadata-only work, cache/registry precedence, suppression, complete-slot replacement and literal gettext extraction remain preserved; remote treatment is pending.
+- Final exact focused commands pass 1220 + 427 tests; extra settings/conditional/theme and ancestor checks pass 244 + 152. Both validators, ordered default-table/literal-gettext parity, scoped Ruff/format/whitespace and normal hooks pass. Own earlier evidence was refreshed after covered source changes with provenance retained; sibling records were not rewritten.
+- Task commits 2195b29d and 95016009; immediate SUMMARY 91a6e973 precedes tracking. ROADMAP accepted 9/36 In Progress; STATE advanced once to plan 10 and 361/388. Shared AC-02/03/04 remain blocked by sibling plans; original user-owned state.json bytes are preserved.
+- Known stale ROADMAP table and STATE body count aligned through bounded correction and canonical locked writer, without repeating unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 08 — 2026-12-02
+
+- All 17 conditional/formset/bulk/deletion keys have current individual local evidence: twelve fixed-local and five bounded technical exceptions. Native empty values, shared validation signature, ASCII indexes, upstream collector provenance and local recursive occurrence budget remain preserved; remote treatment is pending.
+- Final exact focused commands pass 350 + 311 + 423 tests; additional bulk/inspection/preview checks pass 570. All three validators and scoped Ruff/format/whitespace checks pass. Earlier in-plan receipts were refreshed after covered source changes with prior provenance retained; sibling records were not rewritten.
+- Task commits 93e663fd, d82fb7ad and 691c8a50; immediate SUMMARY 751038a7 precedes tracking. ROADMAP accepted 8/36 In Progress; STATE advanced once to plan 9 and 360/388. Shared AC-02/03/04 remain blocked by sibling plans; original user-owned state.json bytes are preserved.
+- Known stale ROADMAP table and STATE body count aligned through bounded correction and canonical locked writer, without repeating unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 07 — 2026-12-02
+
+- All 26 manage/report/trace keys have current individual local evidence: 21 fixed-local and five bounded technical exceptions. Both generic declarations preserve all 26 real floor exports byte-for-byte, including schema. Actor/permission/dispatch/rollback order, output, localization, extension helpers and query costs remain preserved; remote treatment is pending.
+- Final focused commands pass 258 + 127 + 460 + 369 tests, with 493 installed-floor passes at Pydantic 2.2.1 and independent published/runtime schema checks (10 accepted, 15 rejected each). All three validators and scoped Ruff/format/whitespace checks pass; in-plan receipts refreshed after covered input changes with historical provenance retained.
+- Prerequisite literal Guardian gettext regression fixed in 3700e483 after observed failed floor; 85 locale checks pass. Plan and permitted-file index amended before correction; plan 05 finding ownership remains intact and its old source hashes await final reconciliation. Tasks b542929e, d60af07d, 360175d7 plus evidence correction d4e783e5; immediate SUMMARY 7170f76f precedes tracking.
+- ROADMAP accepted 7/36 In Progress; STATE advanced once to plan 8 and 359/388. Shared AC-02/03/04 remain blocked by sibling plans. Original user-owned state.json bytes preserved; known stale table/body counts aligned through bounded correction and canonical locked writer. No remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 06 — 2026-12-02
+
+- Both object-detail complexity keys have current fixed-local evidence. Cohesive mapping-check and choice-label stages preserve validation order, exact selection, lazy text, missing owners, display exceptions, group identity and query costs; remote status remains pending.
+- Final focused checks pass 196 + 267 tests; task 1 originally passed 87 cases and its current receipt uses task 2 overlapping coverage with prior evidence retained. Exact nested-file commands failed at existing settings initialization; equivalent directory collection ran all required modules. Both validators and scoped Ruff/format/whitespace checks pass.
+- Task commits d2d33880 and 36613258; immediate SUMMARY commit bb5a2ff0 precedes tracking. ROADMAP accepted 6/36 In Progress; STATE advanced once to plan 7. Shared AC-02/03/04 remain blocked by sibling plans; original user-owned state.json bytes are preserved.
+- Known stale ROADMAP table and STATE body count aligned with the accepted count through bounded tracking correction and the canonical locked STATE writer. No unscoped update-progress retry, remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 05 — 2026-12-02
+
+- All 24 assigned permission-boundary keys have current individual local evidence: eighteen equivalent cleanups and six signature/adapter exceptions. Ancestor lookup/grant interleaving, actor admission, user-owned checker lifetime, database/content-type identity, query costs, parent state and manage/export contracts are preserved; remote treatment remains pending.
+- Seven final focused commands pass 469 + 640 + 173 + 13 + 247 + 649 + 535 tests (2,726 invocation-level passes), all three local validators and scoped Ruff/format/whitespace checks. Own task 1/2 receipts were refreshed after later covered-input changes with prior provenance retained; no sibling evidence was rewritten.
+- Task commits 1ff729c4, 23ff1b27 and 65d8c244; immediate SUMMARY commit 3f26bbee precedes shared tracking. ROADMAP accepted 5/36 In Progress; STATE advanced once to plan 6. Shared AC-02/03/04 remain blocked by sibling plans. Original user-owned state.json bytes are preserved.
+- Known stale ROADMAP table and STATE body count were aligned through the canonical locked writer and accepted count, without repeating unscoped update-progress or duplicate tracking commands. No remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 04 — 2026-12-02
+
+- All 26 assigned template keys have current individual nonactionable-local evidence: trusted crispy renderer output, seven icon-only names, sixteen named-region/focus reports, native checkbox switch state and crispy workflow group ownership. Product markup and public behavior are preserved; remote treatment remains pending.
+- Checks pass: 116 crispy-floor hostile/literal, 14 discriminator, 187 formset/order/object-detail, 176 manage/workflow and 10 manage JS tests; all three local validators pass with current hashes. Task 2 uses equivalent directory collection plus the same three module names after the exact nested-module invocation failed on pre-existing Django startup order; no test infrastructure was changed.
+- Task commits 875aae40, f5977bc2 and 055ab75a; immediate SUMMARY commit 5b20ae03 precedes shared tracking. ROADMAP accepted 4/36 In Progress; STATE advanced once to plan 5. Shared AC-02/03/04 remain blocked by sibling plans. Original user-owned state.json bytes are preserved.
+- Known stale ROADMAP table and STATE body count were aligned through the canonical locked writer and accepted count, without repeating unscoped update-progress. No remote write, shipping, issue closure or Phase 7 work occurred.
+
+### Phase 06.59 plan 03 — 2026-12-02
+
+- All 21 assigned browser-runtime keys have current local evidence: fifteen equivalent cleanups and six individually justified contract exceptions. Snapshot subscriptions, controller identity, exact modal Error classes, lazy providers, native conditional/reset/focus ordering and prefixed tab ownership are preserved. Remote status remains pending.
+- Final exact checks pass: 188 adapter/runtime, 126 formset/modal and 141 toggle/tab tests, all three per-key validators and seven node syntax checks. Runtime-covered task 1/2 receipts were refreshed after later edits with prior provenance retained. No assertion, scenario, golden or compatibility floor was weakened.
+- Task commits e5d42b10, 1a724e65 and 0e86dca2; immediate SUMMARY commit fac457cf precedes shared tracking. ROADMAP accepted 3/36 In Progress; STATE advanced once to plan 4. Shared AC-02/03/04 remain blocked by sibling plans. Original user-owned state.json bytes are preserved.
+- The known stale ROADMAP table and STATE body count were aligned through the canonical locked writer and accepted count, without repeating the unscoped update-progress query. Existing Vite/jsdom advisories remain bounded; sibling evidence refresh is deferred to final serialized reconciliation. No remote writes, shipping or Phase 7 work occurred.
+
+### Phase 06.59 plan 02 — 2026-12-02
+
+- Nine local keys accounted for: three equivalent resolver/tree cleanups and six individually justified intentional-contract exceptions. Remote status remains pending. Public declarations, identity tuple domains, metadata-only checks, permission/provider order, query budgets and native disclosure are preserved.
+- Final focused checks pass: 101 identity/checks/preservation, 172 access/costs/preservation, 20 JavaScript disclosure and 252 declaration/rendering tests; both per-key validators and scoped lint/format checks pass. Task 1 evidence was rerun after resolver changes with prior provenance retained.
+- Task commits a1fc50b1 and 3754d49e; immediate SUMMARY commit 39afb884 precedes shared tracking. ROADMAP accepted 2/36 In Progress; STATE advanced once to plan 3. Shared AC-02/03/04 remain blocked by sibling plans. Original user-owned state.json bytes are preserved.
+- Existing unscoped update-progress decline and stale ROADMAP table were reconciled using the canonical locked writer and accepted count. Duplicate tracking rows from overlapping yielded SDK sequences were removed. Vite configuration advisory remains deferred; plan 01 source hashes need refresh at serialized final reconciliation. No remote writes, shipping or Phase 7 work occurred.
+
+### Phase 06.59 plan 01 — 2026-12-02
+
+- Immutable main and retained-PR inventory captured before product edits. Warning contexts and route validation are clarified with preserved behavior; nine keys have six local fixes and three individually evidenced non-actionable recommendations. Remote states remain pending.
+- Fresh verification: 82 evidence-validator tests, 324 navigation rendering/access tests, and 130 navigation checks/cost/preservation tests pass. Normal hooks, both local evidence checks and scoped lint/format checks pass.
+- Task commits a0741a3e and a918e8cd; immediate SUMMARY commit c34b9b83. Tracer feedback passed before expansion. No remote writes, publication, merge, issue closure or Phase 7 work occurred.
+- ROADMAP accepted 1/36 In Progress; STATE advanced once to plan 2. Stale table/body progress was reconciled with the canonical locked writer after the unscoped update-progress query declined. All five shared requirements remain pending sibling plans; original user-owned state.json bytes are preserved.
+
+### Phase 06.59 planning — 2026-12-02
+
+- Issue #426 and refreshed SonarQube inventory are captured: 1,139 main findings across 227 paths and 47 rules; retained PR scopes are reconciled separately. Research and pattern mapping are complete.
+- All six issue acceptance criteria are covered by 36 plans / 86 tasks / seven dependency waves. Independent plan verification passed on revision 1 with no remaining findings. The phase-local sizing resolution preserves full ownership, bounded tasks and the developer-maintainability constraint.
+- Final verification commands cover the immutable implementation baseline through reviewed HEAD plus owned staged, working-tree and untracked changes. The failure-direction probe passes for 177 commands; the command-path probe is not applicable to their syntax and does not establish runtime success.
+- The advisory post-planning checker cannot find phase-local AC-01–AC-06 in global REQUIREMENTS.md. COVERAGE.md, plan frontmatter and independent review confirm all six issue criteria are covered; no requirement was dropped.
+- Ready for `$gsd-execute-phase 06.59`. No remediation or remote writes have been performed. Execution must obtain verified per-key dispositions and fresh integrated-main quality-gate evidence before Phase 7 starts.
 
 ### Phase 06.58 verification and completion — 2026-12-02
 
@@ -2528,6 +2757,40 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.56 P08 | 6min | 2 tasks | 9 files |
 | Phase 06.57 P01 | 9min | 2 tasks | 5 files |
 | Phase 06.57 P02 | 9min | 2 tasks | 7 files |
+| Phase 06.59 P01 | 16min | 2 tasks | 7 files |
+| Phase 06.59 P02 | 7min | 2 tasks | 5 files |
+| Phase 06.59 P03 | 5min | 3 tasks | 12 files |
+| Phase 06.59 P04 | 6min | 3 tasks | 6 files |
+| Phase 06.59 P05 | 12min | 3 tasks | 9 files |
+| Phase 06.59 P06 | 4min | 2 tasks | 4 files |
+| Phase 06.59 P07 | 10min | 3 tasks | 11 files |
+| Phase 06.59 P08 | 10min | 3 tasks | 10 files |
+| Phase 06.59 P09 | 6min | 2 tasks | 6 files |
+| Phase 06.59 P10 | 6min | 2 tasks | 7 files |
+| Phase 06.59 P11 | 4min | 2 tasks | 7 files |
+| Phase 06.59 P12 | 11min | 3 tasks | 11 files |
+| Phase 06.59 P13 | 8min | 2 tasks | 4 files |
+| Phase 06.59 P14 | 15min | 2 tasks | 8 files |
+| Phase 06.59 P15 | 6min | 2 tasks | 6 files |
+| Phase 06.59 P16 | 5min | 2 tasks | 10 files |
+| Phase 06.59 P17 | 3min | 2 tasks | 8 files |
+| Phase 06.59 P18 | 6min | 2 tasks | 10 files |
+| Phase 06.59 P19 | 4min | 2 tasks | 8 files |
+| Phase 06.59 P20 | 6min | 3 tasks | 15 files |
+| Phase 06.59 P21 | 3min | 2 tasks | 10 files |
+| Phase 06.59 P22 | 10min | 3 tasks | 15 files |
+| Phase 06.59 P23 | 4min | 2 tasks | 8 files |
+| Phase 06.59 P24 | 6min | 3 tasks | 15 files |
+| Phase 06.59 P25 | 8min | 3 tasks | 15 files |
+| Phase 06.59 P26 | 4min | 2 tasks | 9 files |
+| Phase 06.59 P27 | 4min | 2 tasks | 10 files |
+| Phase 06.59 P28 | 3min | 2 tasks | 9 files |
+| Phase 06.59 P29 | 6min | 3 tasks | 12 files |
+| Phase 06.59 P30 | 5min | 3 tasks | 15 files |
+| Phase 06.59 P31 | 4min | 3 tasks | 15 files |
+| Phase 06.59 P32 | 3min | 2 tasks | 8 files |
+| Phase 06.59 P33 | 162min | 3 tasks | 3 files |
+| Phase 06.59 P34 | 27min | 2 tasks | 89 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3033,6 +3296,54 @@ Recent decisions affecting current work:
 - [Phase 06.57]: Reuse the saved filtered root label and URL for the flat owner heading while retaining the existing identity styling class.
 - [Phase 06.57]: Keep the detail-only explanatory comparison in the card body, checked against the registered flat target with empty ancestors.
 - [Phase 06.57]: Keep root scope, real current-view identity and caller-owned source grants distinct in the published recipe; reuse the saved filtered result.
+- [Phase 06.59]: Plan 01 preserves three evidenced analyzer limitations with per-key reasons; remote disposition remains pending.
+- [Phase 06.59]: Existing refresh output is validated without replacement; new live captures require a distinct path, and superseded verification retains provenance.
+- [Phase 06.59]: Preserve NavNode keyword declarations, ORM/Resource identity domains and metadata-only check traversal with individual per-key technical exceptions.
+- [Phase 06.59]: Expand resolver label/icon branches in place; preserve traversal permission/provider order and fixed dataset namespace nullish fallback.
+- [Phase 06.59]: Preserve snapshot subscription dispatch, cached formset constructor identity, exact modal Error classes and bounded stateful toggle callbacks; use fixed-field dataset and equivalent guarded statements without changing native state, ordering or browser floor.
+- [Phase 06.59]: Preserve the audited crispy producer-only HTML boundary, individually named icon controls, keyboard-scroll regions and native checkbox/workflow semantics; all 26 local exceptions require later authorized remote dispositions.
+- [Phase 06.59]: Separate cohesive permission stages while retaining captured request context, exact hook signatures and database/permission/state ordering.
+- [Phase 06.59]: Preserve six intentional provider/actor/checker parameters individually; user-owned grants must not become view-local caches.
+- [Phase 06.59]: Keep translated actor constants discoverable with gettext_noop and translate at the original call sites.
+- [Phase 06.59]: Extract only declared-model mapping validation and scalar choice-label selection; preserve static check order, terminal-owner semantics, lazy resolution and query costs.
+- [Phase 06.59]: Modernize both manage report generics using actual Pydantic 2.2.1 corpus/schema parity; retain the locked registry snapshot, literal gettext extraction and two bounded compatibility/security pipelines with individual reasons.
+- [Phase 06.59]: Keep explicit native empty-value and callback provenance policies intact; isolate cohesive validation stages and preserve ASCII fragment grammar.
+- [Phase 06.59]: Plan09 preserves five independently meaningful CSS defaults with per-key reasons; only coherent location, format, diagnostic and migration concepts share constants. Literal gettext extraction and complete-slot replacement remain intact.
+- [Phase 06.59]: Keep navbar authorization before presentation and context/form defaults lazy; separate only cohesive local stages while preserving exact leaf output, static-inspection skip boundaries and literal gettext calls.
+- [Phase 06.59]: Keep nullable price_tier clearing to None; share only complete source selections, identical paragraphs, the Supplier icon and documentation page identities inside their owning example modules, preserving literal lazy gettext and independent recipes.
+- [Phase 06.59]: Extract only cohesive note-grant and source-selection stages; preserve strict localization source-line assertions and repair shifted catalogue metadata in a separately authorized bounded prerequisite.
+- [Phase 06.59]: Preserve the drift CLI's explicit operator-selected output destination, including relative and symlink paths, with native filesystem authority and errors.
+- [Phase 06.59]: Retain seven safe quoted historical shell tests and original runtime/lock proof; individual technical recommendations remain remote-pending.
+- [Phase 06.59]: Preserve the Tabler1.6.1 CDN URL; compute exact-byte SRI and prove browser acceptance plus modified-byte rejection.
+- [Phase 06.59]: Trace and key/value tables represent data; use scoped column/row headers and preserve bulk control ordering with explicit branches.
+- [Phase 06.59]: Keep screenshot bytes in content-addressed local files; committed JSON retains measurements, paths, hashes and original receipt identities, with storage-only equivalence proof.
+- [Phase 06.59]: Deployment polling continues the five documented pending statuses and rejects unsupported responses; preserve live, known failures, timeout and package/nox contracts.
+- [Phase 06.59]: Keep recording around both UnsafeUpdate view construction and dispatch; only dispatch belongs inside pytest.raises.
+- [Phase 06.59]: Preserve exceptional recorder unwinding and document S5778 individually; make the existing UUID versus integer-PK noncollision case an explicit skip.
+- [Phase 06.59]: Preserve actual-first database snapshot equality with individual S3415 rationale; keep extracted exception setup inside original SQL captures.
+- [Phase 06.59]: Preserve actual-first MRO dispatch string equality with individual S3415 rationale; isolate exception request calls after original-order client and URL setup.
+- [Phase 06.59]: Preserve exceptional export collection/teardown with individual S5778 rationale; isolate endpoint URL and Guardian view construction without changing later manage requests.
+- [Phase 06.59]: Preserve the narrow AttributeError compatibility diagnostic and original failure message for known Django translation proxy layouts; record an individual S8714 intentional-contract recommendation.
+- [Phase 06.59]: Compute the tested URL and Guardian view callable before the original exception contexts, preserving admission and request order.
+- [Phase 06.59]: Preserve seven constant-set assertions that conflict with mandatory Ruff SIM300 and six already-actual-first snapshot comparisons; record individual technical recommendations.
+- [Phase 06.59]: Preserve two constructor-first exceptional pipelines and their layout/input scenarios; no unrelated prerequisite can be extracted without changing their order.
+- [Phase 06.59]: Use the existing form_map monkeypatch fixture for both global assignments and return None from two setup-only fixtures without teardown.
+- [Phase 06.59]: Preserve all eight explicitly ordered or conditional fixture lookups; individual recommendations explain actual database writes, actor grants and token-donor timing.
+- [Phase 06.59]: Preserve both already-actual-first database snapshot equalities; individual false-positive recommendations retain query order and no-write contracts.
+- [Phase 06.59]: Preserve both optional-tracer diagnostic handlers and their exact actionable failure messages, verified through the enabled tracer.
+- [Phase 06.59]: Preserve two already-actual-first tuple comparisons; individual recommendations explain snapshot and node geometry semantics.
+- [Phase 06.59]: Preserve the actual-first User/Group permission-row snapshot equality; its individual recommendation explains observation and expected-value roles.
+- [Phase 06.59]: Load shipped routes through the existing cv_guardian_publisher fixture before ct_routes snapshots the registry, preserving registrations across first-request teardown.
+- [Phase 06.59]: Preserve the actual-first permission-row snapshot and the vocabulary regression test's explicit nested cache restoration with individual technical reasons.
+- [Phase 06.59]: Preserve six conditional public-link fixture lookups separating ordinary configuration cases from transaction/default-plus-shard cases and keeping router setup order.
+- [Phase 06.59]: Preserve declaration construction followed by context creation before each exact throwing navigation resolver operation; retain existing outer settings and query contexts.
+- [Phase 06.59]: Preserve Client construction before URL setup and Template construction before Context creation; keep the exact request/render operation inside its original exception boundary.
+- [Phase 06.59]: Preserve six conditional fixture lookups and the already actual-first identity-list assertion; retain Client construction and login inside the selected database route before the request exception context.
+- [Phase 06.59]: Preserve template construction and context setup inside the original settings boundary, protecting only rendering with pytest.raises; preserve shared conftest and audit the directory-collected module selection.
+- [Phase 06.59]: Preserve CardAction constructor/mapping/JSON branch selection; evaluate mapping/serialization setup only in the selected branch before its validation exception context.
+- [Phase 06.59]: Retain the original VARIANTS expected-set-first equality because the requested swap demonstrably violates mandatory Ruff SIM300; record a specific nonactionable-local reason without suppression or assertion wrapper.
+- [Phase 06.59]: Bind installed application bytes and actual per-session argv/environment/version facts; preserve supporting reader hashes with explicit contemporaneous or retrospective Git-byte provenance. Future edits to documents actually read by tests require affected evidence refresh.
+- [Phase 06.59]: Preserve historical broad observations and separately verify changed release-note readers; retain literal gettext extraction as two individual exceptions. Local acceptance is ready for authorized publication while all 1,139 remote dispositions, fresh main gate and Phase 7 linkage remain pending.
 
 ### Pending Todos
 
@@ -3140,6 +3451,7 @@ None yet.
 - Phase 06.56 inserted after Phase 06.55: Give experimental features their own Django app and clarify questionnaire navigation (#425); settled D-01–D-07 handover and all six acceptance criteria preserved. Before Phase 7; separate SonarQube cleanup #426 remains required before Phase 7. (URGENT)
 - Phase 06.57 inserted after Phase 06.56: Document and demonstrate an explicit navigation root on a flat question detail page (#428); preserve Tabler findings 47–48, existing demo access boundaries and request-level regression acceptance. Before Phase 7; separate SonarQube cleanup #426 remains required. (URGENT)
 - Phase 06.58 inserted after Phase 06.57: Make stock experimental navigation tree styles easier for themes to override (#430); issue assigns Phase 06.58; complete before Phase 7, with SonarQube cleanup #426 still required separately (URGENT)
+- Phase 06.59 inserted after Phase 06.58: Resolve all SonarQube findings before Phase 07 (#426); refreshed main inventory 1139 findings, reliability/security gates C, required A (URGENT)
 
 ## Deferred Items
 
@@ -3149,6 +3461,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-02T12:35:07.380Z
-Stopped at: Phase 06.58 complete and ready to ship; resolve #426 before Phase 7
+Last session: 2026-12-03T04:53:04.747Z
+Stopped at: Completed 06.59-34-PLAN.md
 Resume file: None

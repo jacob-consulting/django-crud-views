@@ -73,7 +73,8 @@ def test_documented_guardian_content_type_migration(published_guardian_recipe, c
     assert viewset.permissions["view"] == "app.view_vehicle"
     assert not viewset.get_objects_for_user(user, "view").exists()
     selected = recipe["grant_car_view"](user, granted.pk)
-    assert isinstance(selected, Car) and selected.pk == granted.pk
+    assert isinstance(selected, Car)
+    assert selected.pk == granted.pk
     recipe["grant_car_view"](other, sibling.pk)
     recipe["grant_car_view"](user, outside.pk)
     grant = UserObjectPermission.objects.get(user=user, object_pk=str(granted.pk))
@@ -81,8 +82,10 @@ def test_documented_guardian_content_type_migration(published_guardian_recipe, c
     assert grant.content_type == ContentType.objects.get_for_model(Vehicle)
     scope = Car.objects.using("default").filter(doors=4)
     visible = recipe["visible_cars"](user, scope)
-    assert visible.model is Car and visible.db == scope.db
-    assert list(visible) == [granted] and isinstance(visible[0], Car)
+    assert visible.model is Car
+    assert visible.db == scope.db
+    assert list(visible) == [granted]
+    assert isinstance(visible[0], Car)
     assert not recipe["visible_cars"](user, scope.none()).exists()
     client.force_login(user)
     url = reverse(viewset.get_router_name("list"))

@@ -66,7 +66,8 @@ def test_unknown_prefix_renders_nothing():
 
 def test_escaping():
     out = render_icon('bi:x"><script>', css='"><b>')
-    assert "<script>" not in out and "<b>" not in out
+    assert "<script>" not in out
+    assert "<b>" not in out
 
 
 def test_resolve_splits_on_first_colon_only():

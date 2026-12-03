@@ -417,8 +417,9 @@ def test_inactive_viewset_get_objects_for_user_is_empty(world, kind):
 def test_inactive_viewset_typo_is_an_error_instead_of_empty_authority(world, kind):
     from tests.test1.app.views import cv_guardian_author
 
+    user = _actor(world, kind)
     with pytest.raises(ValueError) as error:
-        cv_guardian_author.get_objects_for_user(_actor(world, kind), "veiw")
+        cv_guardian_author.get_objects_for_user(user, "veiw")
     assert "'veiw'" in str(error.value)
     assert "'view'" in str(error.value)
 
@@ -492,7 +493,8 @@ def test_active_superuser_keeps_full_access(allow_inactive, client, world):
 
     _login(client, root)
     content = client.get("/guardian_author/").content.decode()
-    assert "Douglas" in content and "Pratchett" in content
+    assert "Douglas" in content
+    assert "Pratchett" in content
     assert client.get(f"/guardian_author/{world.other.pk}/detail/").status_code == 200
 
 

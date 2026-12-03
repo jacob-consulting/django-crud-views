@@ -98,7 +98,8 @@ def test_mutated_typed_metadata_fails_only_its_section(catalogue, monkeypatch, m
     monkeypatch.setattr(ManageView, "get_manage_facts", mutated_facts)
     code, output = invoke(vs.name, "--as-json")
     raw = json.loads(output)
-    assert code == 2 and raw["status"] == "partial"
+    assert code == 2
+    assert raw["status"] == "partial"
     assert raw["data"]["facts"]["status"] == "error"
     assert {error["code"] for error in raw["errors"]} == {"output_validation_failed"}
     assert {error["section"] for error in raw["errors"]} == {"facts"}
@@ -234,8 +235,11 @@ def test_catalogue_sorted_kinds_views_and_no_collectors(catalogue, monkeypatch):
     nested = ViewSet(model=ManageItem, name="c_nested", parent=ParentViewSet(name=guardian.name))
     code, output = invoke("--list", "--as-json", "--force-color")
     result = json.loads(output)
-    assert code == 0 and "\x1b" not in output
-    assert result["version"] == 1 and result["kind"] == "catalogue" and result["status"] == "complete"
+    assert code == 0
+    assert "\x1b" not in output
+    assert result["version"] == 1
+    assert result["kind"] == "catalogue"
+    assert result["status"] == "complete"
     assert result["errors"] == []
     entries = result["data"]["entries"]
     assert [row["name"] for row in entries] == [v.name for v in (core, resource, nested, guardian)]
@@ -280,7 +284,9 @@ def test_catalogue_failed_discovery_is_not_empty(monkeypatch):
     with isolated_catalogue(monkeypatch, "missing_manage_command_urls"):
         code, output = invoke("--list", "--as-json")
     result = json.loads(output)
-    assert code == 2 and result["status"] == "failed" and result["data"] is None
+    assert code == 2
+    assert result["status"] == "failed"
+    assert result["data"] is None
     assert result["errors"][0]["code"] == "collection_failed"
 
 
@@ -300,8 +306,10 @@ def test_catalogue_isolation_restores_same_worker(monkeypatch, raise_error):
                 raise RuntimeError("fixture teardown")
     except RuntimeError:
         assert raise_error
-    assert dict(_REGISTRY) == original and vocabulary == check._VOCAB_CACHE
-    assert root == settings.ROOT_URLCONF and get_resolver().url_patterns == patterns
+    assert dict(_REGISTRY) == original
+    assert vocabulary == check._VOCAB_CACHE
+    assert root == settings.ROOT_URLCONF
+    assert get_resolver().url_patterns == patterns
     assert "temporary_catalogue_module" not in sys.modules
 
 
@@ -313,7 +321,8 @@ def test_core_inspection_uses_configured_builders_without_actor(catalogue, monke
 
     class ProjectManage(ManageView):
         def get_manage_facts(self, viewset, user):
-            assert user is None and not hasattr(self, "request")
+            assert user is None
+            assert not hasattr(self, "request")
             calls.append(viewset.name)
             return super().get_manage_facts(viewset, user)
 
@@ -333,7 +342,8 @@ def test_core_inspection_uses_configured_builders_without_actor(catalogue, monke
     report = json.loads(output)
     assert report["kind"] == "inspection", "A selected ViewSet must produce an inspection"
     assert report["status"] == "complete", report["errors"]
-    assert code in (0, 1) and calls == [vs.name]
+    assert code in (0, 1)
+    assert calls == [vs.name]
     data = report["data"]
     assert data["identity"]["name"] == vs.name
     for key in ("facts", "presentation", "views", "routes", "hierarchy", "ancestor_policy", "permissions", "checks"):
@@ -353,7 +363,8 @@ def test_schema_is_complete_and_does_not_discover(catalogue, monkeypatch):
     code, output = invoke("--schema", "--force-color")
     assert code == 0
     schema = json.loads(output)
-    assert "\x1b" not in output and "oneOf" in schema
+    assert "\x1b" not in output
+    assert "oneOf" in schema
     assert {"CatalogueResult", "InspectionResult", "PermissionsData", "ValueRecord"} <= schema["$defs"].keys()
 
 
@@ -376,7 +387,8 @@ def test_custom_metadata_unavailability_preserves_independent_sections(catalogue
     vs = ViewSet(model=Publisher, name="custom_partial", manage_view_class=__name__ + ".ConfiguredProjectManage")
     code, output = invoke(vs.name, "--as-json")
     report = json.loads(output)
-    assert code == 2 and report["status"] == "partial"
+    assert code == 2
+    assert report["status"] == "partial"
     assert report["data"]["views"]["status"] == "error"
     assert report["data"]["facts"]["status"] == ("ok" if legacy_helper else "error")
     assert report["data"]["permissions"]["status"] == "ok"
@@ -406,7 +418,8 @@ def test_selected_view_keeps_all_viewset_wide_evidence(catalogue):
     assert selected["data"]["checks"]["data"]["messages"]
     for name in ("views", "routes"):
         data = selected["data"][name]["data"]
-        assert data["scope"] == "selected_view" and data["selected_view"] == "list"
+        assert data["scope"] == "selected_view"
+        assert data["selected_view"] == "list"
         assert [r["key"] for r in data["entries"]] == ["list"]
         assert data["entries"] == [r for r in full["data"][name]["data"]["entries"] if r["key"] == "list"]
 
@@ -420,7 +433,8 @@ def test_unregistered_list_selection_never_aliases_to_card(catalogue, monkeypatc
     monkeypatch.setattr(ManageView, "get_manage_permissions", lambda *args: pytest.fail("Invalid selection collected"))
     code, output = invoke(vs.name, "list", "--as-json")
     result = json.loads(output)
-    assert code == 2 and result["status"] == "failed"
+    assert code == 2
+    assert result["status"] == "failed"
     assert result["errors"][0]["code"] == "unknown_view"
 
 
@@ -462,9 +476,11 @@ def test_configured_override_metadata_and_export_restoration(catalogue, monkeypa
     assert all(result["data"][name]["status"] == "ok" for name in ("presentation", "views", "checks", "permissions"))
     if legacy:
         assert [(e["section"], e["code"]) for e in result["errors"]] == [("facts", "output_validation_failed")]
-    assert len(instances) == 1 and type(instances[0]) is registered["manage"]
+    assert len(instances) == 1
+    assert type(instances[0]) is registered["manage"]
     assert "_manage_export_enabled" not in instances[0].__dict__
-    assert dict(vs.get_all_views()) == registered and dict(_REGISTRY) == registry
+    assert dict(vs.get_all_views()) == registered
+    assert dict(_REGISTRY) == registry
 
 
 @pytest.mark.django_db
@@ -491,7 +507,8 @@ def test_custom_requirements_and_requirement_errors_remain_data(catalogue):
 
     code, output = invoke(vs.name, "--as-json")
     report = json.loads(output)
-    assert code in (0, 1) and report["data"]["views"]["status"] == "ok"
+    assert code in (0, 1)
+    assert report["data"]["views"]["status"] == "ok"
     rows = {r["key"]: r for r in report["data"]["views"]["data"]["entries"]}
     assert rows["list"]["requirement"] == {"kind": "custom", "value": "project rule", "ancestor_applies": False}
     assert rows["detail"]["requirement_metadata_error"]
@@ -513,13 +530,15 @@ def test_actor_selection_is_explicit_and_username_first(catalogue, monkeypatch, 
         monkeypatch.setattr(ManageView, "get_manage_actor_row", lambda *a: pytest.fail("Implicit actor evaluation"))
     code, output = invoke(vs.name, "--as-json", *([] if actor_kind == "none" else ["--user", selector]))
     report = json.loads(output)
-    assert code == 0 and report["status"] == "complete", report["errors"]
+    assert code == 0, report["errors"]
+    assert report["status"] == "complete", report["errors"]
     selected = report["data"]["permissions"]["data"]["actor"]
     if actor_kind == "none":
         assert selected == {"state": "not_selected", "row": None}
     else:
         assert selected["state"] == "selected"
-        assert selected["row"]["id"] == actor.pk and selected["row"]["label"] == actor.username
+        assert selected["row"]["id"] == actor.pk
+        assert selected["row"]["label"] == actor.username
         assert all(not cell["model"] for cell in selected["row"]["cells"])
 
 
@@ -530,7 +549,9 @@ def test_unknown_actor_fails_before_collectors(catalogue, monkeypatch):
         monkeypatch.setattr(ManageView, method, lambda *a: pytest.fail("Invalid actor collected diagnostics"))
     code, output = invoke(vs.name, "--user", "missing actor", "--as-json")
     report = json.loads(output)
-    assert code == 2 and report["status"] == "failed" and report["data"] is None
+    assert code == 2
+    assert report["status"] == "failed"
+    assert report["data"] is None
     assert [error["code"] for error in report["errors"]] == ["unknown_user"]
 
 
@@ -561,7 +582,8 @@ def test_holder_visibility_overflow_and_effective_actor(catalogue, monkeypatch, 
     data = report["data"]["permissions"]["data"]
     assert data["actor"]["row"]["label"] == actor.username
     assert next(c for c in data["actor"]["row"]["cells"] if c["key"] == "view")["model"] is True
-    assert data["groups"][0]["id"] == group.pk and data["groups"][0]["member_count"] == 1
+    assert data["groups"][0]["id"] == group.pk
+    assert data["groups"][0]["member_count"] == 1
     assert data["holder_visibility"] == ("shown" if shown else "hidden")
     assert data["superusers"] == {"count": 1, "names": [root.username] if shown else None, "meaning": "global_grants"}
     if shown:
@@ -569,9 +591,11 @@ def test_holder_visibility_overflow_and_effective_actor(catalogue, monkeypatch, 
         assert actor.pk not in [r["id"] for r in data["users"]]
     else:
         assert data["users"] is None
-        assert all(holder.username not in output for holder in holders) and root.username not in output
+        assert all(holder.username not in output for holder in holders)
+        assert root.username not in output
     text_code, text = invoke(vs.name, "--user", actor.username)
-    assert text_code == code and actor.username in text
+    assert text_code == code
+    assert actor.username in text
     assert (holders[-1].username in text) is shown
     assert (root.username in text) is shown
 
@@ -605,7 +629,8 @@ def test_manage_mode_does_not_authorize_command(
     for method in ("_cv_manage_allowed", "has_permission", "dispatch"):
         monkeypatch.setattr(ManageView, method, lambda *a: pytest.fail("Command must not evaluate page admission"))
     code, output = invoke(vs.name, "--as-json", *([] if actor_kind == "none" else ["--user", actor.username]))
-    assert code == 0 and json.loads(output)["status"] == "complete"
+    assert code == 0
+    assert json.loads(output)["status"] == "complete"
 
 
 @pytest.mark.django_db
@@ -640,9 +665,11 @@ def test_holder_identity_uuid_projection_and_strict_rejection(catalogue, monkeyp
     code, output = invoke(vs.name, "--as-json")
     report = json.loads(output)
     if identity == "uuid":
-        assert code == 0 and report["data"]["permissions"]["data"]["users"][0]["id"] == str(pk)
+        assert code == 0
+        assert report["data"]["permissions"]["data"]["users"][0]["id"] == str(pk)
     else:
-        assert code == 2 and report["data"]["permissions"]["status"] == "error"
+        assert code == 2
+        assert report["data"]["permissions"]["status"] == "error"
         assert report["errors"][0]["code"] == "output_validation_failed"
 
 
@@ -679,7 +706,8 @@ def test_guardian_command_preserves_direct_and_effective_grants(
     args = [] if actor_kind == "none" else ["--user", actor.username]
     code, output = invoke(vs.name, "--as-json", *args)
     report = json.loads(output)
-    assert code == 0 and report["status"] == "complete", report["errors"]
+    assert code == 0, report["errors"]
+    assert report["status"] == "complete", report["errors"]
     data = report["data"]
     matrix = data["permissions"]["data"]
     assert matrix["superusers"]["meaning"] == "global_grants_not_strict_object_helper"
@@ -696,7 +724,8 @@ def test_guardian_command_preserves_direct_and_effective_grants(
         assert cell(users[actor.pk]) == {"key": "view", "model": False, "object_count": 1}
         assert cell(users[holder.pk], "change") == {"key": "change", "model": False, "object_count": 1}
     else:
-        assert matrix["users"] is None and matrix["superusers"]["names"] is None
+        assert matrix["users"] is None
+        assert matrix["superusers"]["names"] is None
         assert holder.username not in output
     if actor_kind == "none":
         assert matrix["actor"] == {"state": "not_selected", "row": None}
@@ -708,11 +737,9 @@ def test_guardian_command_preserves_direct_and_effective_grants(
         }
     selected_code, output = invoke(vs.name, "list", "--as-json", *args)
     selected = json.loads(output)["data"]
-    assert (
-        selected_code == 0
-        and selected["permissions"] == data["permissions"]
-        and selected["guardian"] == data["guardian"]
-    )
+    assert selected_code == 0
+    assert selected["permissions"] == data["permissions"]
+    assert selected["guardian"] == data["guardian"]
     assert [row["key"] for row in selected["views"]["data"]["entries"]] == ["list"]
 
 
@@ -725,12 +752,14 @@ def assert_section_failures(report, failed):
     for name in SECTIONS:
         section = report["data"][name]
         if name in failed:
-            assert section["data"] is None and section["errors"]
+            assert section["data"] is None
+            assert section["errors"]
             for index in section["errors"]:
                 assert report["errors"][index]["section"] == name
                 references.append(index)
         else:
-            assert section["status"] in {"ok", "not_applicable"} and not section["errors"]
+            assert section["status"] in {"ok", "not_applicable"}
+            assert not section["errors"]
     assert sorted(references) == list(range(len(report["errors"])))
 
 
@@ -765,7 +794,8 @@ def test_identity_survives_when_every_applicable_collector_fails(catalogue, monk
         monkeypatch.setattr(ManageView, "get_manage_" + name, fail)
     code, output = invoke(vs.name, "--as-json")
     report = json.loads(output)
-    assert code == 2 and report["status"] == "partial"
+    assert code == 2
+    assert report["status"] == "partial"
     assert report["data"]["identity"]["name"] == vs.name
     assert_section_failures(report, SECTIONS[:-1])
 
@@ -818,7 +848,8 @@ def test_caught_route_unavailability_is_successful_data(catalogue, monkeypatch):
     monkeypatch.setattr(ViewSet, "urlpatterns", property(fail))
     code, output = invoke(vs.name, "--as-json")
     report = json.loads(output)
-    assert code in (0, 1) and report["status"] == "complete"
+    assert code in (0, 1)
+    assert report["status"] == "complete"
     assert report["data"]["routes"]["status"] == "ok"
     assert all(row["route_error"] and row["route"] is None for row in report["data"]["routes"]["data"]["entries"])
 
@@ -858,7 +889,8 @@ def test_exit_precedence_uses_unsilenced_numeric_findings(catalogue, monkeypatch
     report = json.loads(output)
     assert code == expected
     checks = report["data"]["checks"]["data"]
-    assert checks["count"] == 2 and len(checks["messages"]) == (0 if silenced else 2)
+    assert checks["count"] == 2
+    assert len(checks["messages"]) == (0 if silenced else 2)
     assert report["status"] == ("partial" if broken else "complete")
 
 
@@ -871,7 +903,8 @@ def test_sql_failure_respects_caller_transaction_ownership(catalogue, monkeypatc
     from django.db.transaction import TransactionManagementError
 
     assert connection.vendor == "sqlite", "This fixture records SQLite evidence only"
-    assert connection.get_autocommit() and not connection.in_atomic_block
+    assert connection.get_autocommit()
+    assert not connection.in_atomic_block
     vs = ViewSet(model=Publisher, name="sql_failure", context_buttons=[])
     reads = []
     original_checks = ManageView.get_manage_checks
@@ -902,8 +935,10 @@ def test_sql_failure_respects_caller_transaction_ownership(catalogue, monkeypatc
             with pytest.raises(TransactionManagementError), connection.cursor() as cursor:
                 cursor.execute("SELECT 1")
         else:
-            assert reads and not connection.needs_rollback
-    assert connection.get_autocommit() and not connection.in_atomic_block
+            assert reads
+            assert not connection.needs_rollback
+    assert connection.get_autocommit()
+    assert not connection.in_atomic_block
     with connection.cursor() as cursor:
         cursor.execute("SELECT 1")
         assert cursor.fetchone() == (1,)
@@ -938,7 +973,9 @@ def test_process_termination_propagates_without_report(catalogue, monkeypatch, t
 def test_recognized_argument_conflicts_have_one_failed_document(catalogue, args):
     code, output = invoke(*args, "--as-json")
     result = json.loads(output)
-    assert code == 2 and result["status"] == "failed" and result["data"] is None
+    assert code == 2
+    assert result["status"] == "failed"
+    assert result["data"] is None
     assert result["errors"][0]["code"] == "invalid_arguments"
 
 
@@ -949,7 +986,8 @@ def test_unknown_selectors_fail_before_collection(catalogue, monkeypatch, viewse
     ViewSet(model=Publisher, name="known")
     monkeypatch.setattr(ManageView, "get_manage_facts", lambda *a: pytest.fail("Invalid selector collected"))
     code, output = invoke(viewset, *([view] if view else []), "--as-json")
-    assert code == 2 and json.loads(output)["errors"][0]["code"] == expected
+    assert code == 2
+    assert json.loads(output)["errors"][0]["code"] == expected
 
 
 @pytest.mark.django_db
@@ -960,9 +998,12 @@ def test_assembly_failure_is_minimal_and_preserves_selection(catalogue, monkeypa
     monkeypatch.setattr(cv_manage_view, "InspectionData", lambda **kw: (_ for _ in ()).throw(RuntimeError("assembly")))
     code, output = invoke(vs.name, "manage", "--as-json")
     result = json.loads(output)
-    assert code == 2 and result["data"] is None and result["status"] == "failed"
+    assert code == 2
+    assert result["data"] is None
+    assert result["status"] == "failed"
     assert result["selection"] == {"viewset": vs.name, "view": "manage", "user": None}
-    assert len(result["errors"]) == 1 and result["errors"][0]["code"] == "output_validation_failed"
+    assert len(result["errors"]) == 1
+    assert result["errors"][0]["code"] == "output_validation_failed"
 
 
 @pytest.mark.parametrize("kind", ["invalid_identity", "assembly_exception"])
@@ -981,8 +1022,11 @@ def test_catalogue_assembly_failures_are_validation_errors(catalogue, monkeypatc
         monkeypatch.setattr(cv_manage_view, "CatalogueData", fail)
     code, output = invoke("--list", "--as-json")
     report = Report.validate_json(output)
-    assert code == 2 and report.status == "failed" and report.data is None
-    assert len(report.errors) == 1 and report.errors[0].code == "output_validation_failed"
+    assert code == 2
+    assert report.status == "failed"
+    assert report.data is None
+    assert len(report.errors) == 1
+    assert report.errors[0].code == "output_validation_failed"
 
 
 @pytest.mark.django_db
@@ -1001,7 +1045,8 @@ def test_unrelated_failing_global_check_cannot_preempt_report(catalogue):
         register(unrelated)
         vs = ViewSet(model=Publisher, name="scoped_checks", context_buttons=[])
         code, output = invoke(vs.name, "--as-json")
-        assert code == 0 and json.loads(output)["status"] == "complete"
+        assert code == 0
+        assert json.loads(output)["status"] == "complete"
         assert calls == []
         assert unrelated()[0].level == 40
     finally:
@@ -1025,8 +1070,11 @@ def test_validation_errors_exclude_raw_inputs_and_context(catalogue, monkeypatch
     assert_section_failures(report, ["checks"])
     assert report["errors"][0]["location"] == ["count"]
     assert report["errors"][0]["exception_class"] == "ValidationError"
-    assert "private_input" not in output and "must never be serialized" not in output
-    assert "Traceback" not in output and "input_value" not in output and '"ctx"' not in output
+    assert "private_input" not in output
+    assert "must never be serialized" not in output
+    assert "Traceback" not in output
+    assert "input_value" not in output
+    assert '"ctx"' not in output
 
 
 MANAGE_PROCESS = """
@@ -1126,7 +1174,8 @@ def test_real_process_exit_and_single_document(manage_process_env, finding, fail
         "CV_MANAGE_FAILURE": "1" if failed else "",
     }
     result = manage_process(env, "process", "--as-json")
-    assert result.returncode == expected and result.stderr == ""
+    assert result.returncode == expected
+    assert result.stderr == ""
     report = json.loads(result.stdout)  # Rejects a second stdout document.
     assert report["status"] == ("partial" if failed else "complete")
 
@@ -1146,11 +1195,15 @@ def test_real_framework_and_command_usage_boundaries(manage_process_env, args, c
     result = manage_process(manage_process_env, *args)
     assert result.returncode == code
     if structured:
-        assert result.stderr == "" and json.loads(result.stdout)["errors"][0]["code"] == "invalid_arguments"
+        assert result.stderr == ""
+        assert json.loads(result.stdout)["errors"][0]["code"] == "invalid_arguments"
     elif code:
-        assert result.stdout == "" and result.stderr and "Traceback" not in result.stderr
+        assert result.stdout == ""
+        assert result.stderr
+        assert "Traceback" not in result.stderr
     else:
-        assert "Inspect registered ViewSet" in result.stdout and "--schema" in result.stdout
+        assert "Inspect registered ViewSet" in result.stdout
+        assert "--schema" in result.stdout
         assert result.stderr == ""
 
 
@@ -1162,7 +1215,8 @@ def test_django_startup_failure_remains_outside_structured_output(manage_process
         text=True,
         timeout=30,
     )
-    assert result.returncode != 0 and result.stdout == ""
+    assert result.returncode != 0
+    assert result.stdout == ""
     assert "missing_cv_startup_settings" in result.stderr
 
 
@@ -1181,7 +1235,8 @@ def test_real_pipe_and_pty_follow_django_color_options(manage_process_env, mode,
 
     args = ["--schema"] if mode == "schema" else ["process", *(["--as-json"] if mode == "json" else [])]
     result = manage_process(manage_process_env, *args, *([flag] if flag else []), tty=tty)
-    assert result.returncode == 0 and result.stderr == ""
+    assert result.returncode == 0
+    assert result.stderr == ""
     ansi = re.compile(r"\x1b\[[0-9;]*m")
     assert bool(ansi.search(result.stdout)) is (colored and mode == "text")
     baseline = manage_process(manage_process_env, *args, "--no-color")
@@ -1244,14 +1299,16 @@ def test_rich_text_retains_every_validated_fact_and_page_values(
     code, output = invoke(vs.name, "list", "--user", actor.username, "--as-json", "--force-color")
     data = json.loads(output)
     assert code == (2 if partial else 0), data["errors"]
-    assert "\x1b" not in output and "café" not in output  # ASCII JSON retains Unicode through escapes.
+    assert "\x1b" not in output  # ASCII JSON retains Unicode through escapes.
+    assert "café" not in output
     report = Report.validate_python(data)
     manage = vs.get_all_views()["manage"]()
     page_facts = manage.get_manage_facts(vs, actor)
     exported_facts = data["data"]["facts"]["data"]["entries"]
     assert [row["key"] for row in page_facts] == [row["key"] for row in exported_facts]
     assert [row["is_default"] for row in page_facts] == [row["is_default"] for row in exported_facts]
-    assert len(page_facts[-1]["value"]) == 201 and long_value not in page_facts[-1]["value"]
+    assert len(page_facts[-1]["value"]) == 201
+    assert long_value not in page_facts[-1]["value"]
     assert exported_facts[-1]["value"]["value"] == raw_value
     assert data["data"]["routes"]["data"]["entries"] == [
         row for row in manage.get_manage_routes(vs, actor) if row["key"] == "list"
@@ -1269,17 +1326,24 @@ def test_rich_text_retains_every_validated_fact_and_page_values(
     text = cv_manage_view._format_text(report, no_style())
     for key, value in report_leaves(data):
         assert f"{cv_manage_view._text(key)}: {cv_manage_view._text(value)}" in text
-    assert long_value in text and "actor café 雪" in text
+    assert long_value in text
+    assert "actor café 雪" in text
     assert all(char.isprintable() or char == "\n" for char in text)
     for escaped in (r"\n", r"\t", r"\u001b", r"\u0007", r"\r", r"\u202e"):
         assert escaped in text
-    assert "Facts (ViewSet-wide)" in text and "Permissions (ViewSet-wide)" in text
-    assert "Views (selected view: list)" in text and "Routes (selected view: list)" in text
-    assert "direct grants" in text and "effective grants" in text and "hidden" in text
+    assert "Facts (ViewSet-wide)" in text
+    assert "Permissions (ViewSet-wide)" in text
+    assert "Views (selected view: list)" in text
+    assert "Routes (selected view: list)" in text
+    assert "direct grants" in text
+    assert "effective grants" in text
+    assert "hidden" in text
     if provider == "resource":
-        assert "Resource grants are global" in text and "no per-item grants" in text
+        assert "Resource grants are global" in text
+        assert "no per-item grants" in text
     if provider == "guardian":
-        assert "Guardian object counts" in text and "strict object helper" in text
+        assert "Guardian object counts" in text
+        assert "strict object helper" in text
 
 
 @pytest.mark.django_db
@@ -1338,4 +1402,5 @@ def test_english_german_machine_projection_and_exit_are_stable(catalogue, monkey
         results.append(machine(report))
         texts.append(text)
     assert results[0] == results[1] == results[2]
-    assert texts[0] == texts[2] and texts[0] != texts[1]
+    assert texts[0] == texts[2]
+    assert texts[0] != texts[1]

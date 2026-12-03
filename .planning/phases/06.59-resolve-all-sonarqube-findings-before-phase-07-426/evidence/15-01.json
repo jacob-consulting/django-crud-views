@@ -1,0 +1,74 @@
+{
+  "behavior_regression_before_fix": {
+    "count": 18,
+    "exit_code": 1,
+    "failed": 5,
+    "output": "...........FFFFF..                                                       [100%]\n=================================== FAILURES ===================================\n______________ test_unsupported_status_stops_immediately[unknown] ______________\n\ntmp_path = PosixPath('/tmp/pytest-of-alex/pytest-2427/test_unsupported_status_stops_0')\nstatus = 'unknown'\n\n    @pytest.mark.parametrize(\"status\", [\"unknown\", \"\", None, \"LIVE\", \"live; exit 0\"])\n    def test_unsupported_status_stops_immediately(tmp_path, status):\n        result, calls, sleeps = poll(tmp_path, [status, \"live\"])\n>       assert result.returncode == 1\nE       assert 0 == 1\nE        +  where 0 = CompletedProcess(args=['bash', '-c', 'set -euo pipefail\\ncurl() {\\n  head -n 1 statuses\\n  tail -n +2 statuses > remai...error::deploy not live after ~17 minutes\"; exit 1'], returncode=0, stdout='status: unknown\\nstatus: live\\n', stderr='').returncode\n\n.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py:74: AssertionError\n_________________ test_unsupported_status_stops_immediately[] __________________\n\ntmp_path = PosixPath('/tmp/pytest-of-alex/pytest-2427/test_unsupported_status_stops_1')\nstatus = ''\n\n    @pytest.mark.parametrize(\"status\", [\"unknown\", \"\", None, \"LIVE\", \"live; exit 0\"])\n    def test_unsupported_status_stops_immediately(tmp_path, status):\n        result, calls, sleeps = poll(tmp_path, [status, \"live\"])\n>       assert result.returncode == 1\nE       assert 0 == 1\nE        +  where 0 = CompletedProcess(args=['bash', '-c', 'set -euo pipefail\\ncurl() {\\n  head -n 1 statuses\\n  tail -n +2 statuses > remai...cho \"::error::deploy not live after ~17 minutes\"; exit 1'], returncode=0, stdout='status: \\nstatus: live\\n', stderr='').returncode\n\n.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py:74: AssertionError\n_______________ test_unsupported_status_stops_immediately[None] ________________\n\ntmp_path = PosixPath('/tmp/pytest-of-alex/pytest-2427/test_unsupported_status_stops_2')\nstatus = None\n\n    @pytest.mark.parametrize(\"status\", [\"unknown\", \"\", None, \"LIVE\", \"live; exit 0\"])\n    def test_unsupported_status_stops_immediately(tmp_path, status):\n        result, calls, sleeps = poll(tmp_path, [status, \"live\"])\n>       assert result.returncode == 1\nE       assert 0 == 1\nE        +  where 0 = CompletedProcess(args=['bash', '-c', 'set -euo pipefail\\ncurl() {\\n  head -n 1 statuses\\n  tail -n +2 statuses > remai...\"::error::deploy not live after ~17 minutes\"; exit 1'], returncode=0, stdout='status: null\\nstatus: live\\n', stderr='').returncode\n\n.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py:74: AssertionError\n_______________ test_unsupported_status_stops_immediately[LIVE] ________________\n\ntmp_path = PosixPath('/tmp/pytest-of-alex/pytest-2427/test_unsupported_status_stops_3')\nstatus = 'LIVE'\n\n    @pytest.mark.parametrize(\"status\", [\"unknown\", \"\", None, \"LIVE\", \"live; exit 0\"])\n    def test_unsupported_status_stops_immediately(tmp_path, status):\n        result, calls, sleeps = poll(tmp_path, [status, \"live\"])\n>       assert result.returncode == 1\nE       assert 0 == 1\nE        +  where 0 = CompletedProcess(args=['bash', '-c', 'set -euo pipefail\\ncurl() {\\n  head -n 1 statuses\\n  tail -n +2 statuses > remai...\"::error::deploy not live after ~17 minutes\"; exit 1'], returncode=0, stdout='status: LIVE\\nstatus: live\\n', stderr='').returncode\n\n.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py:74: AssertionError\n___________ test_unsupported_status_stops_immediately[live; exit 0] ____________\n\ntmp_path = PosixPath('/tmp/pytest-of-alex/pytest-2427/test_unsupported_status_stops_4')\nstatus = 'live; exit 0'\n\n    @pytest.mark.parametrize(\"status\", [\"unknown\", \"\", None, \"LIVE\", \"live; exit 0\"])\n    def test_unsupported_status_stops_immediately(tmp_path, status):\n        result, calls, sleeps = poll(tmp_path, [status, \"live\"])\n>       assert result.returncode == 1\nE       assert 0 == 1\nE        +  where 0 = CompletedProcess(args=['bash', '-c', 'set -euo pipefail\\ncurl() {\\n  head -n 1 statuses\\n  tail -n +2 statuses > remai...::deploy not live after ~17 minutes\"; exit 1'], returncode=0, stdout='status: live; exit 0\\nstatus: live\\n', stderr='').returncode\n\n.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py:74: AssertionError\n=========================== short test summary info ============================\nFAILED .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py::test_unsupported_status_stops_immediately[unknown]\nFAILED .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py::test_unsupported_status_stops_immediately[]\nFAILED .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py::test_unsupported_status_stops_immediately[None]\nFAILED .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py::test_unsupported_status_stops_immediately[LIVE]\nFAILED .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py::test_unsupported_status_stops_immediately[live; exit 0]\n5 failed, 13 passed in 1.04s\n",
+    "passed": 13,
+    "semantic_assessment": "Five unsupported-status targets execute and fail returncode assertion: actual 0 rather than expected 1. Success, pending, known failure and timeout preservation scenarios pass. Global tdd_mode=false; plan type execute; regression ran before implementation, committed atomically with task.",
+    "sha256": "e6341f7a7bd420a20b2575315186660bd98b99a26eb3033eeaba40295e54fbe6"
+  },
+  "captured_at": "2026-12-02T21:21:57.900789+00:00",
+  "findings": [
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Only unsupported status handling changes. Preserve success/failure exits, ten-second interval, 100-poll timeout, API calls and all other workflow blocks.",
+      "canonical_key": "AaGgWG-kIc4SKMlUYMwz",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        ".github/workflows/demo.yml",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py"
+      ],
+      "implementation_revision": "dde73295fb592cd5c4963c06fd19666d5c1cd2b1",
+      "key": "AaGgWG-kIc4SKMlUYMwz",
+      "owner_task": "06.59-15-01",
+      "rationale": "Explicitly continue all five pending states from Render retrieve-deploy API (https://api-docs.render.com/reference/retrieve-deploy): created, queued, build_in_progress, pre_deploy_in_progress, update_in_progress. Existing live success and five terminal errors are unchanged. The default fails unknown/empty/null/case-mismatched responses immediately with a diagnostic. Actual shell-loop fixtures prove each pending-to-live sequence, all stages, each terminal error, five malformed/unsupported values, immediate live and exactly 100 pending polls with 100 ten-second sleeps. Before fix, the five unsupported sequences incorrectly reached live; 13 preservation scenarios already passed. No live network, credentials or deployment. The initial malformed test harness was repaired before meaningful red evidence.",
+      "remote_status": "pending",
+      "rule": "githubactions:S131",
+      "scope": "main",
+      "source": {
+        "path": ".github/workflows/demo.yml",
+        "range": {
+          "endLine": 67,
+          "endOffset": 16,
+          "startLine": 67,
+          "startOffset": 12
+        },
+        "sha256": "175ae31d6830d499b42688ed3a11413b129c06b125cb11200ce4ae5b35ec5b47"
+      }
+    }
+  ],
+  "owner_task": "06.59-15-01",
+  "project": "jacob-consulting_django-crud-views",
+  "revision_note": "Verification HEAD plus current source/input hashes bind the bytes committed with this evidence; remote remains pending.",
+  "verification": [
+    {
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py",
+        "-q"
+      ],
+      "count": 18,
+      "cwd": ".",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T21:21:57.899575+00:00",
+      "implementation_revision": "dde73295fb592cd5c4963c06fd19666d5c1cd2b1",
+      "input_hashes": {
+        ".github/workflows/demo.yml": "175ae31d6830d499b42688ed3a11413b129c06b125cb11200ce4ae5b35ec5b47",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py": "73b8d2de5b25dcdf4c93fbde75e9dda28bbf9789197d07bad3f714e62eb8796a"
+      },
+      "log": {
+        "output": "..................                                                       [100%]\n18 passed in 0.76s\n",
+        "sha256": "038e25cf049e1bc86dc4aafd373555d4b9530a592a475af805d676dacbc067ea"
+      },
+      "versions": {
+        "django": "6.0.10",
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    }
+  ]
+}

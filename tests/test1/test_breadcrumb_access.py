@@ -164,7 +164,8 @@ def _assert_library_trail(response, ns, book):
     edit_url = reverse(ns.books.get_router_name("update"), kwargs={"pk": book.pk})
     denied = trail.items[2]
     assert denied.url_name is None
-    assert denied.args == () and denied.kwargs == {}
+    assert denied.args == ()
+    assert denied.kwargs == {}
     assert [item["url"] for item in trail.resolve_items()] == [home_url, list_url, None, edit_url]
     assert trail.items[3].url_name == ns.books.get_router_name("update")
     assert trail.items[3].kwargs == {"pk": book.pk}
@@ -357,7 +358,8 @@ def test_guardian_higher_ancestor_denial(breadcrumb_world, monkeypatch, target_k
         title = "Book notes" if target_key == "list" else world.note.note
         assert trail.items[index].title == title
         assert trail.items[index].url_name is None
-        assert trail.items[index].args == () and trail.items[index].kwargs == {}
+        assert trail.items[index].args == ()
+        assert trail.items[index].kwargs == {}
         assert trail.resolve_items()[index] == {"title": title, "url": None}
         nav = html.fromstring(response.content).xpath('//nav[@aria-label="breadcrumb"]')[0]
         assert nav.xpath(".//li")[index].text_content().strip() == title
@@ -478,7 +480,8 @@ def test_guarded_ancestor_destination_tracer(breadcrumb_world, monkeypatch):
         item = trail.items[3]
         assert item.title == world.book.title
         assert item.url_name is None
-        assert item.args == () and item.kwargs == {}
+        assert item.args == ()
+        assert item.kwargs == {}
         assert trail.resolve_items()[3] == {"title": world.book.title, "url": None}
         nav = html.fromstring(response.content).xpath('//nav[@aria-label="breadcrumb"]')[0]
         assert not nav.xpath(".//a[@href=$url]", url=destination)
@@ -501,7 +504,8 @@ def test_guarded_ancestor_destination_tracer(breadcrumb_world, monkeypatch):
         call = calls[0]
         assert call.args[1] is view.request.user
         assert call.args[2] is book
-        assert len(call.args[3]) == 1 and call.args[3][0] is pub
+        assert len(call.args[3]) == 1
+        assert call.args[3][0] is pub
         assert call.kwargs == {"rendering_view": None}
 
 
@@ -558,7 +562,8 @@ def test_generated_denials_strip_url(breadcrumb_world, monkeypatch, location, sh
         }[location, shape]
         item = trail.items[index]
         assert item.url_name is None
-        assert item.args == () and item.kwargs == {}
+        assert item.args == ()
+        assert item.kwargs == {}
         resolved = trail.resolve_items()
         assert resolved[index] == {"title": item.title, "url": None}
         assert all(row["url"] for i, row in enumerate(resolved) if i != index)
@@ -623,7 +628,8 @@ def test_prefixes_are_project_owned(breadcrumb_world, monkeypatch, source, argum
         assert prefix.model_dump() == original
         assert trail.items[6].title == "First note"
         assert trail.items[6].url_name is None
-        assert trail.items[6].args == () and trail.items[6].kwargs == {}
+        assert trail.items[6].args == ()
+        assert trail.items[6].kwargs == {}
         assert trail.resolve_items()[6]["url"] is None
         assert trail.resolve_items()[0]["url"] == reverse(ns.note.get_router_name("detail"), kwargs=route_kwargs)
         assert len([call for call in check.call_args_list if call.args[0] is ns.NoteDetail]) == 1
@@ -748,7 +754,8 @@ def test_registered_routing_variants(breadcrumb_world, monkeypatch, variant):
         if variant.startswith("missing"):
             index = 5 if variant == "missing-current" else 3
             assert trail.items[index].url_name is None
-            assert trail.items[index].args == () and trail.items[index].kwargs == {}
+            assert trail.items[index].args == ()
+            assert trail.items[index].kwargs == {}
             assert resolved[index]["url"] is None
             assert all(
                 call.args[0] is not (ns.NoteDetail if variant == "missing-current" else ns.BookDetail)
@@ -843,7 +850,8 @@ def test_anonymous_public_host_denies_disabled_guardian_identity(breadcrumb_worl
         denied = trail.items[1]
         assert denied.title == "Penguin"
         assert denied.url_name is None
-        assert denied.args == () and denied.kwargs == {}
+        assert denied.args == ()
+        assert denied.kwargs == {}
         assert trail.resolve_items()[1]["url"] is None
         list_url = reverse(ns.pub.get_router_name("list"))
         assert trail.resolve_items()[0]["url"] == list_url
@@ -940,4 +948,5 @@ def test_anonymous_public_host_propagates_project_hook_errors(breadcrumb_world, 
         assert caught.value is error
         reached.assert_called_once()
         actor, obj = reached.call_args.args
-        assert actor.is_anonymous and obj == world.pub
+        assert actor.is_anonymous
+        assert obj == world.pub

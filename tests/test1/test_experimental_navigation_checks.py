@@ -73,7 +73,8 @@ def test_settings_check_reads_invalid_override_and_restores_live_mapping():
 def test_malformed_setting_shapes_are_actionable_without_loading_values(mapping):
     with override_settings(CRUD_VIEWS_NAVS=mapping):
         errors = nav_checks()
-    assert errors and all(error.id == "experimental_navigation.E001" for error in errors)
+    assert errors
+    assert all(error.id == "experimental_navigation.E001" for error in errors)
 
 
 @pytest.mark.django_db
@@ -149,7 +150,8 @@ def test_static_tree_shape_ids_cycles_and_callable_signatures(case):
         nav.hide_denied_branches = "yes"
     api.register_navigation("broken-tree", nav)
     errors = nav_checks()
-    assert errors and all(error.id == "experimental_navigation.E001" for error in errors)
+    assert errors
+    assert all(error.id == "experimental_navigation.E001" for error in errors)
     assert all("broken-tree" in error.msg for error in errors)
 
 
@@ -180,7 +182,8 @@ def test_template_existence_and_shape(field, value):
 def test_static_destination_and_coordinate_forms(fields):
     api.register_navigation("target", declaration(items=[api.NavNode(id="target", label="Target", **fields)]))
     errors = nav_checks()
-    assert errors and all(error.id == "experimental_navigation.E002" for error in errors)
+    assert errors
+    assert all(error.id == "experimental_navigation.E002" for error in errors)
 
 
 @pytest.mark.django_db

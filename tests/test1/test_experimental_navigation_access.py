@@ -150,7 +150,8 @@ def test_explicit_coordinates_no_relationship_reads(routes, kind, monkeypatch):
         result = resolved(NavNode(id="entry", label="Entry", viewset=vs, key=key, obj=obj, known_ancestors=known))
     assert result[0]["url"] == expected
     assert len(queries) == 0
-    assert not book._state.fields_cache and not note._state.fields_cache
+    assert not book._state.fields_cache
+    assert not note._state.fields_cache
     assert checker.call_count == 1
     assert checker.call_args.args[0] is vs.get_view_class(key)
     assert checker.call_args.kwargs == {"obj": obj, "known_ancestors": known}
@@ -169,11 +170,9 @@ def test_missing_immediate_parent_denies_before_state_or_reverse(routes, monkeyp
 
 def test_missing_higher_coordinate_does_not_use_request_kwargs(routes):
     ctx = context(view=SimpleNamespace(kwargs={"publisher_pk": 3}))
+    node = NavNode(id="entry", viewset=routes.note, key="detail", obj=BookNote(pk=9), known_ancestors=(Book(pk=5),))
     with pytest.raises(ImproperlyConfigured, match="publisher_pk"):
-        resolved(
-            NavNode(id="entry", viewset=routes.note, key="detail", obj=BookNote(pk=9), known_ancestors=(Book(pk=5),)),
-            ctx,
-        )
+        resolved(node, ctx)
 
 
 def test_explicit_missing_higher_coordinate_and_identical_extras(routes, monkeypatch):
@@ -198,16 +197,15 @@ def test_explicit_missing_higher_coordinate_and_identical_extras(routes, monkeyp
 
 
 def test_conflicting_ancestor_coordinate(routes):
+    node = NavNode(
+        id="entry",
+        viewset=routes.book,
+        key="list",
+        known_ancestors=(Publisher(pk=3),),
+        url_kwargs={"publisher_pk": 4},
+    )
     with pytest.raises(ImproperlyConfigured, match="publisher_pk"):
-        resolved(
-            NavNode(
-                id="entry",
-                viewset=routes.book,
-                key="list",
-                known_ancestors=(Publisher(pk=3),),
-                url_kwargs={"publisher_pk": 4},
-            )
-        )
+        resolved(node)
 
 
 @pytest.mark.parametrize(
@@ -295,8 +293,10 @@ def test_provider_checker_and_reversal_errors_propagate(routes, monkeypatch):
     def provider(ctx):
         raise error
 
+    navigation = Navigation(items=provider)
+    ctx = context()
     with pytest.raises(RuntimeError) as raised:
-        Navigation(items=provider).resolve(context(), name="failing")
+        navigation.resolve(ctx, name="failing")
     assert raised.value is error
     assert any("failing" in note for note in error.__notes__)
     node = NavNode(id="entry", viewset=routes.publisher, key="detail", obj=Publisher(pk=3))
@@ -563,7 +563,8 @@ def test_diagnostics_guardian_reuses_grants_but_rechecks_destinations(
         enabled = {"value": True}
 
         def state(user, obj):
-            assert user is actor and obj is publisher
+            assert user is actor
+            assert obj is publisher
             calls.append("state")
             return enabled["value"]
 
@@ -607,7 +608,8 @@ def test_diagnostics_guardian_reuses_grants_but_rechecks_destinations(
                 first.to_data()
                 first.render()
             assert len(consumption) == 0
-            assert calls == [] and checks.call_count == 0
+            assert calls == []
+            assert checks.call_count == 0
             with CaptureQueriesContext(connection) as second_queries:
                 second = navigation.resolve(ctx, name="guardian-again")
             assert second.to_data() == first.to_data()
@@ -619,13 +621,16 @@ def test_diagnostics_guardian_reuses_grants_but_rechecks_destinations(
             enabled["value"] = False
             with CaptureQueriesContext(connection) as state_denial:
                 assert navigation.resolve(ctx).to_data() == []
-            assert len(state_denial) == 0 and calls == ["provider", "state", "state"]
+            assert len(state_denial) == 0
+            assert calls == ["provider", "state", "state"]
             calls.clear()
             actor.is_active = False
             with CaptureQueriesContext(connection) as inactive_denial:
                 assert navigation.resolve(ctx).to_data() == []
-            assert len(inactive_denial) == 0 and calls == ["provider"]
-            assert checks.call_count == 6 and actor._cv_guardian_checker is checker
+            assert len(inactive_denial) == 0
+            assert calls == ["provider"]
+            assert checks.call_count == 6
+            assert actor._cv_guardian_checker is checker
             record_property(
                 "navigation_costs",
                 json.dumps(
@@ -657,7 +662,8 @@ def test_diagnostics_guardian_permission_denial_precedes_state_and_real_get(clie
         result = Navigation(items=[NavNode(id="denied", viewset=ns.vs, key="detail", obj=publisher)]).resolve(
             context(user=actor)
         )
-        assert result.to_data() == [] and result.render() == ""
+        assert result.to_data() == []
+        assert result.render() == ""
         state.assert_not_called()
         client.force_login(actor)
         assert client.get(reverse(ns.vs.get_router_name("detail"), kwargs={"pk": publisher.pk})).status_code == 403
@@ -676,4 +682,5 @@ def test_diagnostics_guardian_anonymous_link_does_not_bypass_request_gate(routes
     assert len(data) == 1
     assert data[0]["url"] == reverse(routes.guardian.get_router_name("list"))
     response = client.get(data[0]["url"])
-    assert response.status_code == 302 and "next=" in response.url
+    assert response.status_code == 302
+    assert "next=" in response.url

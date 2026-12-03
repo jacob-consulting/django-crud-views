@@ -47,7 +47,8 @@ def test_public_signature_and_enum():
     check = getattr(link_access, "check_link_access", None)
     assert callable(check), "check_link_access must be importable from crud_views.lib.link_access"
     result_type = getattr(link_access, "LinkAccess", None)
-    assert isinstance(result_type, type) and issubclass(result_type, Enum)
+    assert isinstance(result_type, type)
+    assert issubclass(result_type, Enum)
     assert [(p.name, p.kind, p.default) for p in signature(check).parameters.values()] == [
         ("target", Parameter.POSITIONAL_OR_KEYWORD, Parameter.empty),
         ("user", Parameter.POSITIONAL_OR_KEYWORD, Parameter.empty),
@@ -114,7 +115,8 @@ def registered_public_targets():
         class CustomList(RegisteredList):
             cv_path = "custom"
 
-        assert "cv_viewset" not in vars(CustomList) and "cv_key" not in vars(CustomList)
+        assert "cv_viewset" not in vars(CustomList)
+        assert "cv_key" not in vars(CustomList)
         assert not any(registered is CustomList for registered in vs.get_all_views().values())
         vs.register_view_class("custom_list", CustomList)
         assert vs.get_all_views()["custom_list"] is CustomList
@@ -145,7 +147,8 @@ def test_public_registered_base_target(registered_public_targets):
     targets = registered_public_targets
     assert targets.vs.get_all_views()["list"] is targets.RegisteredList
     actor = _user("public_registered_base")
-    assert actor.pk is not None and actor.is_active
+    assert actor.pk is not None
+    assert actor.is_active
     assert link_access.check_link_access(targets.RegisteredList, actor) is link_access.LinkAccess.ALLOWED
 
 
@@ -182,7 +185,8 @@ def test_public_unregistered_target_before_hooks(registered_public_targets, publ
 def test_public_registered_subclass_and_custom_key(registered_public_targets):
     targets = registered_public_targets
     actor = _user("public_registered_subclasses")
-    assert actor.pk is not None and actor.is_active
+    assert actor.pk is not None
+    assert actor.is_active
     assert vars(targets.ExplicitList)["cv_viewset"] is targets.vs
     assert vars(targets.ExplicitList)["cv_key"] == "explicit_list"
     assert targets.CustomList.cv_viewset is targets.vs
@@ -215,7 +219,8 @@ def test_public_registered_card_alias(registered_public_targets):
     assert url == reverse(targets.card_vs.get_router_name("card"))
     assert resolve(url).func.view_class is target
     actor = _user("public_registered_card")
-    assert actor.pk is not None and actor.is_active
+    assert actor.pk is not None
+    assert actor.is_active
     assert link_access.check_link_access(target, actor) is link_access.LinkAccess.ALLOWED
 
 
@@ -338,8 +343,9 @@ def test_public_declared_ancestry_errors(core_targets, chains, public_actor, mon
         message = "Resource-based"
     monkeypatch.setattr(core_targets.parent, "parent", parent)
     calls = _watch_authorization(monkeypatch, core_targets.List)
+    parent = Publisher()
     with pytest.raises(ImproperlyConfigured, match=message) as error:
-        link_access.check_link_access(core_targets.List, public_actor, known_ancestors=[Publisher()])
+        link_access.check_link_access(core_targets.List, public_actor, known_ancestors=[parent])
     assert not str(error.value).startswith("check_link_access")
     assert error.value.kind == {"resource-parent": "resource_parent"}.get(case, case)
     for call in calls:

@@ -77,7 +77,8 @@ def test_rendered_manage_help_targets_are_published(client, cv_author, cv_guardi
         for link in tree.cssselect("[data-cv-manage-help]"):
             base, fragment = link.get("href").split("#")
             assert base == viewset.get_view_class("manage").manage_docs_base_url
-            assert link.get("target") == "_blank" and link.get("rel") == "noopener"
+            assert link.get("target") == "_blank"
+            assert link.get("rel") == "noopener"
             fragments.add(fragment)
     assert fragments == ANCHORS
     assert fragments <= heading_anchors()

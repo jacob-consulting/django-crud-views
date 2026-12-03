@@ -316,11 +316,10 @@ class ManageView(PermissionRequiredMixin, CrudView, generic.TemplateView):
         is_default = key not in viewset._manage_constructor_fields
         if getattr(self, "_manage_export_enabled", False):
             if not isinstance(source, SourceRecord):
-                source = (
-                    SourceRecord(code="global_setting", setting=source)
-                    if source and source.startswith("CRUD_VIEWS_")
-                    else SourceRecord(code="default" if is_default else "set")
-                )
+                if source and source.startswith("CRUD_VIEWS_"):
+                    source = SourceRecord(code="global_setting", setting=source)
+                else:
+                    source = SourceRecord(code="default" if is_default else "set")
             record = self._manage_value(value)
             return {
                 "key": key,
@@ -355,25 +354,27 @@ class ManageView(PermissionRequiredMixin, CrudView, generic.TemplateView):
             "ordering",
             "icon_header",
         ):
-            value = getattr(viewset, key)
-            source = None
-            if key in {"verbose_name", "verbose_name_plural", "ordering"} and value is None:
-                value = getattr(viewset.model._meta, key, None)
-                source = metadata_source
-            elif key == "pk" and key not in viewset._manage_constructor_fields:
-                source = metadata_source
-            row = self._manage_field(viewset, key, value, source)
-            if key in {"verbose_name", "verbose_name_plural"} and not getattr(self, "_manage_export_enabled", False):
-                row["value"] = str(value)
-            if key == "icon_header":
-                row["icon"] = (
-                    value if not getattr(self, "_manage_export_enabled", False) or type(value) is str else None
-                )
+            row = self._manage_fact(viewset, key, metadata_source)
             rows.append(row)
         if viewset.is_resource:
             for key in ("app_label", "pk_field", "pk_type"):
                 rows.append(self._manage_field(viewset, key, getattr(viewset.model._meta, key), metadata_source))
         return rows
+
+    def _manage_fact(self, viewset, key, metadata_source):
+        value = getattr(viewset, key)
+        source = None
+        if key in {"verbose_name", "verbose_name_plural", "ordering"} and value is None:
+            value = getattr(viewset.model._meta, key, None)
+            source = metadata_source
+        elif key == "pk" and key not in viewset._manage_constructor_fields:
+            source = metadata_source
+        row = self._manage_field(viewset, key, value, source)
+        if key in {"verbose_name", "verbose_name_plural"} and not getattr(self, "_manage_export_enabled", False):
+            row["value"] = str(value)
+        if key == "icon_header":
+            row["icon"] = value if not getattr(self, "_manage_export_enabled", False) or type(value) is str else None
+        return row
 
     def _manage_hierarchy_item(self, viewset, user):
         route = next((row for row in self.get_manage_routes(viewset, user) if row["key"] == "manage"), None)
@@ -399,19 +400,23 @@ class ManageView(PermissionRequiredMixin, CrudView, generic.TemplateView):
             chain = []
             data["route_error"] = _("Route unavailable; review system checks")
         for _edge, parent in chain:
-            item = self._manage_hierarchy_item(parent, user)
-            if item["route_name"] and not item["route_error"]:
-                try:
-                    required = parent.get_parent_url_args()
-                    if all(key in (route_kwargs or {}) for key in required):
-                        item["url"] = reverse(item["route_name"], kwargs={key: route_kwargs[key] for key in required})
-                except (NoReverseMatch, ImproperlyConfigured, ViewSetError):
-                    item["route_error"] = _("Route unavailable; review system checks")
+            item = self._manage_parent_item(parent, user, route_kwargs)
             data["parents"].append(item)
         with _REGISTRY_LOCK:
             children = [child for child in _REGISTRY.values() if child.parent and child.parent.name == viewset.name]
         data["children"] = [self._manage_hierarchy_item(child, user) for child in children]
         return data
+
+    def _manage_parent_item(self, parent, user, route_kwargs):
+        item = self._manage_hierarchy_item(parent, user)
+        if item["route_name"] and not item["route_error"]:
+            try:
+                required = parent.get_parent_url_args()
+                if all(key in (route_kwargs or {}) for key in required):
+                    item["url"] = reverse(item["route_name"], kwargs={key: route_kwargs[key] for key in required})
+            except (NoReverseMatch, ImproperlyConfigured, ViewSetError):
+                item["route_error"] = _("Route unavailable; review system checks")
+        return item
 
     def _manage_context_button(self, viewset, user, button):
         """Describe known static target rules; never execute a button or label template."""
@@ -474,33 +479,7 @@ class ManageView(PermissionRequiredMixin, CrudView, generic.TemplateView):
         elif builtin is ParentContextButton and viewset.parent is None:
             points_to = _("top level, never shown")
         else:
-            points_to = unavailable
-            try:
-                target_viewset, key = viewset, button.key_target
-                if builtin is ParentContextButton:
-                    target_viewset = viewset.parent.viewset
-                elif builtin is ChildContextButton:
-                    target_viewset, key = viewset.get_viewset(button.child_name), button.child_key
-                    if target_viewset.parent is None or target_viewset.parent.name != viewset.name:
-                        target_viewset = None
-                elif builtin is SiblingContextButton:
-                    target_viewset, key = viewset.get_viewset(button.sibling_name), button.sibling_key
-                    if (
-                        not viewset.parent
-                        or not target_viewset.parent
-                        or viewset.parent.name != target_viewset.parent.name
-                    ):
-                        target_viewset = None
-                if target_viewset is not None and key is not None:
-                    # The existing list-to-card alias is a static routing rule.
-                    name = target_viewset.get_router_name(key)
-                    target = next(
-                        (route for route in self.get_manage_routes(target_viewset, user) if route["name"] == name), None
-                    )
-                    if target:
-                        points_to = name + " → " + (target["route_error"] or target["route"])
-            except (ImproperlyConfigured, ViewSetError, ViewSetNotFoundError):
-                points_to = unavailable
+            target, points_to = self._manage_button_route(viewset, user, button, builtin, unavailable)
         if button.label_template:
             label = _("Template: %(template)s") % {"template": button.label_template}
         elif button.label_template_code:
@@ -508,6 +487,60 @@ class ManageView(PermissionRequiredMixin, CrudView, generic.TemplateView):
         else:
             label = _("Target view label") if target is not None else _("Dynamic/custom label")
         row.update(points_to=points_to, label=label)
+        return row
+
+    def _manage_button_route(self, viewset, user, button, builtin, unavailable):
+        """Resolve only the built-in button routing declaration, without rendering it."""
+        from crud_views.lib.view.buttons import ChildContextButton, ParentContextButton, SiblingContextButton
+
+        target = None
+        points_to = unavailable
+        try:
+            target_viewset, key = viewset, button.key_target
+            if builtin is ParentContextButton:
+                target_viewset = viewset.parent.viewset
+            elif builtin is ChildContextButton:
+                target_viewset, key = viewset.get_viewset(button.child_name), button.child_key
+                if target_viewset.parent is None or target_viewset.parent.name != viewset.name:
+                    target_viewset = None
+            elif builtin is SiblingContextButton:
+                target_viewset, key = viewset.get_viewset(button.sibling_name), button.sibling_key
+                if not viewset.parent or not target_viewset.parent or viewset.parent.name != target_viewset.parent.name:
+                    target_viewset = None
+            if target_viewset is not None and key is not None:
+                # The existing list-to-card alias is a static routing rule.
+                name = target_viewset.get_router_name(key)
+                target = next(
+                    (route for route in self.get_manage_routes(target_viewset, user) if route["name"] == name), None
+                )
+                if target:
+                    points_to = name + " → " + (target["route_error"] or target["route"])
+        except (ImproperlyConfigured, ViewSetError, ViewSetNotFoundError):
+            points_to = unavailable
+        return target, points_to
+
+    def _manage_presentation_field(self, viewset, field, resolver):
+        declared = getattr(viewset, field)
+        inherited = declared is None
+        if getattr(self, "_manage_export_enabled", False) and self._manage_value(declared).kind == "unsupported":
+            value = declared
+        elif field == "extends":
+            value = CrudView.cv_get_extends_template(resolver)
+            inherited = not declared
+        elif field == "inaccessible_actions":
+            value = CrudView.cv_get_inaccessible_actions.__func__(resolver)
+        else:
+            value = CrudView.cv_first_inline_keys.__func__(resolver, None, field)
+        source = "CRUD_VIEWS_" + field.upper() if inherited else None
+        row = self._manage_field(viewset, field, value, source)
+        if field == "extends" and (
+            (type(declared) is str and declared == "")
+            if getattr(self, "_manage_export_enabled", False)
+            else declared == ""
+        ):
+            row["declared_value"] = "''"
+            if getattr(self, "_manage_export_enabled", False):
+                row["_export"]["declared_value"] = normalize_value(declared)
         return row
 
     def get_manage_presentation(self, viewset, user):
@@ -546,33 +579,7 @@ class ManageView(PermissionRequiredMixin, CrudView, generic.TemplateView):
                 ),
             ),
         ):
-            rows = []
-            for field in fields:
-                declared = getattr(viewset, field)
-                inherited = declared is None
-                if (
-                    getattr(self, "_manage_export_enabled", False)
-                    and self._manage_value(declared).kind == "unsupported"
-                ):
-                    value = declared
-                elif field == "extends":
-                    value = CrudView.cv_get_extends_template(resolver)
-                    inherited = not declared
-                elif field == "inaccessible_actions":
-                    value = CrudView.cv_get_inaccessible_actions.__func__(resolver)
-                else:
-                    value = CrudView.cv_first_inline_keys.__func__(resolver, None, field)
-                source = "CRUD_VIEWS_" + field.upper() if inherited else None
-                row = self._manage_field(viewset, field, value, source)
-                if field == "extends" and (
-                    (type(declared) is str and declared == "")
-                    if getattr(self, "_manage_export_enabled", False)
-                    else declared == ""
-                ):
-                    row["declared_value"] = "''"
-                    if getattr(self, "_manage_export_enabled", False):
-                        row["_export"]["declared_value"] = normalize_value(declared)
-                rows.append(row)
+            rows = [self._manage_presentation_field(viewset, field, resolver) for field in fields]
             sections.append({"key": key, "label": label, "entries": rows})
         source = self._manage_class_source(viewset)
         sections.append(
@@ -775,8 +782,12 @@ class ManageView(PermissionRequiredMixin, CrudView, generic.TemplateView):
     @staticmethod
     def _manage_view_entry_data(view, name, value, declarations, unknown, missing, export=False):
         owner = declarations.get(name)
-        source = _("default") if owner is None else (_("set") if owner is view else _("inherited"))
-        source_code = "default" if owner is None else ("set" if owner is view else "inherited")
+        if owner is None:
+            source, source_code = _("default"), "default"
+        elif owner is view:
+            source, source_code = _("set"), "set"
+        else:
+            source, source_code = _("inherited"), "inherited"
         setting = None
         declared_value = value
         # Only known, request-independent fallback paths. Empty/False are values, not missing data.
@@ -973,20 +984,7 @@ class ManageView(PermissionRequiredMixin, CrudView, generic.TemplateView):
         }
         if "cv_access_mode" not in query:
             return data
-        if data["mode"] not in {"path", "viewset"}:
-            data["error"] = _("Choose this ViewSet or any URL.")
-        elif not data["user_input"]:
-            data["error"] = _("Enter a username or primary key.")
-            data["error_field"] = "user"
-        elif data["mode"] == "path" and not data["path_input"].strip():
-            data["error"] = _("Enter a path to check.")
-            data["error_field"] = "path"
-        elif data["mode"] == "path":
-            try:
-                urlsplit(data["path_input"])
-            except ValueError:
-                data["error"] = _("Enter a valid path or URL.")
-                data["error_field"] = "path"
+        self._validate_manage_access_query(data)
         if data["error"]:
             return data
         actor = resolve_trace_user(data["user_input"])
@@ -1006,6 +1004,24 @@ class ManageView(PermissionRequiredMixin, CrudView, generic.TemplateView):
         if data["mode"] == "viewset":
             permissions["actor"] = self.get_manage_actor_row(self.cv_viewset, actor)
         return result
+
+    @staticmethod
+    def _validate_manage_access_query(data):
+        """Validate submitted coordinates before actor resolution or tracing."""
+        if data["mode"] not in {"path", "viewset"}:
+            data["error"] = _("Choose this ViewSet or any URL.")
+        elif not data["user_input"]:
+            data["error"] = _("Enter a username or primary key.")
+            data["error_field"] = "user"
+        elif data["mode"] == "path" and not data["path_input"].strip():
+            data["error"] = _("Enter a path to check.")
+            data["error_field"] = "path"
+        elif data["mode"] == "path":
+            try:
+                urlsplit(data["path_input"])
+            except ValueError:
+                data["error"] = _("Enter a valid path or URL.")
+                data["error_field"] = "path"
 
     def get_context_data(self, **kwargs):
         # nested: the permission rows and holder diagnostics read auth records, which must be on default (06.18)

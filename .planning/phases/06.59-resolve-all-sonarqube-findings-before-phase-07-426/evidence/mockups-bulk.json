@@ -1,0 +1,105 @@
+{
+  "captured_at": "2026-12-02T21:10:06.391Z",
+  "cases": [
+    {
+      "errors": [],
+      "facts": {
+        "checks": [
+          "empty selection disables Continue; exact action choices; first-page Previous disabled",
+          "single selection review; confirmation initially disabled; Cancel retains selection",
+          "multiple/cross-page selection persists; review freezes original record order and book totals; related disclosure works",
+          "card/table layout preserves selection; page checkbox adds/removes only current page",
+          "trimmed search/status filters work, applying/resetting filters clears selection",
+          "finite maximum disables select-all/review on overflow; boundary allowed; empty maximum unbounded; select-all independent of page/manual selection",
+          "disabled feature removes bulk controls; toggling feature clears selection",
+          "protected blocks whole operation, hides confirmation/delete and retains all data and selection on Back",
+          "permission blocks whole operation, hides confirmation/delete and retains all data and selection on Back",
+          "scenario changes during review retain confirmation screen and recompute blocking lazily",
+          "changed-after-review rejection deletes nothing; control change clears stale finalError unconditionally and rerenders",
+          "confirmation checkbox controls delete; successful delete removes frozen records only, updates totals and clears selection",
+          "empty filter result, no select-all, disabled pagination"
+        ],
+        "count": 13,
+        "snapshots": [
+          {
+            "description": "empty selection disables Continue; exact action choices; first-page Previous disabled",
+            "dom_sha256": "d74c1b2d64f32ac4e97bcbbc77c33b04046a38f2898beda868aa134afc43f348"
+          },
+          {
+            "description": "single selection review; confirmation initially disabled; Cancel retains selection",
+            "dom_sha256": "f0ff6a33515bc69ef7b23756db0dd2548651619308ff8cf28990d197298ff206"
+          },
+          {
+            "description": "multiple/cross-page selection persists; review freezes original record order and book totals; related disclosure works",
+            "dom_sha256": "935ed09a1107eea24fe69e5ae654c8067d46ac439e3f01584a235d21af92c5d7"
+          },
+          {
+            "description": "card/table layout preserves selection; page checkbox adds/removes only current page",
+            "dom_sha256": "9331fc9afbabf66223cbbdb9f3632d3b330eee5da139971103f96c86180f3f2e"
+          },
+          {
+            "description": "trimmed search/status filters work, applying/resetting filters clears selection",
+            "dom_sha256": "168d32d47eca8600bd555cfca0ad844de831867e291360eddd725f0d20029163"
+          },
+          {
+            "description": "finite maximum disables select-all/review on overflow; boundary allowed; empty maximum unbounded; select-all independent of page/manual selection",
+            "dom_sha256": "f9a94d8f1780137f2cc6f12c22bea231405667a93d6b496543e69c5d138dcfae"
+          },
+          {
+            "description": "disabled feature removes bulk controls; toggling feature clears selection",
+            "dom_sha256": "b2bf151d2421fb7003e67411e1c7d38d831f33e3326fdbdc6e35c7e2d1f585e8"
+          },
+          {
+            "description": "protected blocks whole operation, hides confirmation/delete and retains all data and selection on Back",
+            "dom_sha256": "fb911b9e58fe0c419e3ab1c3a38317a1ac730b41d6e2f2f4100ce4c48d6a41f1"
+          },
+          {
+            "description": "permission blocks whole operation, hides confirmation/delete and retains all data and selection on Back",
+            "dom_sha256": "fb911b9e58fe0c419e3ab1c3a38317a1ac730b41d6e2f2f4100ce4c48d6a41f1"
+          },
+          {
+            "description": "scenario changes during review retain confirmation screen and recompute blocking lazily",
+            "dom_sha256": "f2f4ee7e5b702f82245fb183c4d8c1e6aca035ca2757f878d67d10bd1b7805b7"
+          },
+          {
+            "description": "changed-after-review rejection deletes nothing; control change clears stale finalError unconditionally and rerenders",
+            "dom_sha256": "fb911b9e58fe0c419e3ab1c3a38317a1ac730b41d6e2f2f4100ce4c48d6a41f1"
+          },
+          {
+            "description": "confirmation checkbox controls delete; successful delete removes frozen records only, updates totals and clears selection",
+            "dom_sha256": "be7669a4f058092b3810cb7051f4c77714588a4c60ed23a8524783591fe9cf02"
+          },
+          {
+            "description": "empty filter result, no select-all, disabled pagination",
+            "dom_sha256": "83758e3f2113115887b361de6319b31bd33ec2a48ea3fba4dcba96aaca3f1954"
+          }
+        ]
+      },
+      "id": "bulk",
+      "passed": true
+    }
+  ],
+  "cleanup": {
+    "browserClosed": true,
+    "serverClosed": true
+  },
+  "failures": [],
+  "network": [],
+  "runtime": {
+    "chromium": "159.0.8154.6",
+    "executablePath": "/home/alex/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+    "node": "v24.21.0",
+    "playwright": "1.64.1"
+  },
+  "screenshots": [
+    {
+      "id": "bulk",
+      "path": "/tmp/cv0659-plan14-screenshots/6a436d7c9ec1c525206085a0a80a30532b6808de4bda708132e4ce18e9fa0d7d.png",
+      "sha256": "6a436d7c9ec1c525206085a0a80a30532b6808de4bda708132e4ce18e9fa0d7d"
+    }
+  ],
+  "source_hashes": {
+    "superpowers/specs/2026-11-16-bulk-actions-mockup.html": "49c2dffa73c4ec5118c7754b36b2773d037f36433715491f9877c4aed70d1934"
+  },
+  "status": "passed"
+}

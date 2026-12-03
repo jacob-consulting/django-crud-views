@@ -83,7 +83,8 @@ def test_list_markup(client_full, author_douglas_adams, monkeypatch, loc):
     assert container.get("class") == CONTAINER_CLASS[loc]
     assert container.get(f"cv-{loc}-container") == "true"
     (ul,) = container
-    assert ul.tag == "ul" and ul.get("class") == "btn-list"
+    assert ul.tag == "ul"
+    assert ul.get("class") == "btn-list"
     assert [li.tag for li in ul] == ["li", "li"]
     for li in ul:
         assert li.get("class") == "btn-item"
@@ -118,7 +119,8 @@ def test_list_empty_class_renders_bare_ul(client_full, author_douglas_adams, mon
     with override_settings(CRUD_VIEWS_BUTTON_CLASSES=_list_keys("list", list_class="", item_class="")):
         doc = _page(client_full, "list")
     (ul,) = _containers(doc, "list")[0]
-    assert ul.tag == "ul" and ul.get("class") is None
+    assert ul.tag == "ul"
+    assert ul.get("class") is None
     assert all(li.get("class") is None for li in ul)
 
 

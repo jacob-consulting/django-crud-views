@@ -100,7 +100,8 @@ def test_documented_whole_name_override_and_local_attachment(request_with_user):
             '{% load crud_views_experimental_navigation %}{% resolve_navigation "local" as menu %}'
             '{% render_navigation menu %}{{ menu.to_data|json_script:"local-data" }}'
         ).render(Context({"request": request_with_user, "view": view}))
-        assert 'href="/help/"' in rendered and 'id="local-data"' in rendered
+        assert 'href="/help/"' in rendered
+        assert 'id="local-data"' in rendered
     assert api.get_navigation("support") is values["menu"]
 
 
@@ -120,7 +121,8 @@ def test_documented_saved_base_subclass_identity_recipe(django_assert_num_querie
         with django_assert_num_queries(0):
             values = execute("saved-identity", vehicle_viewset=viewset, car=car, vehicle_base=vehicle_base, user=user)
         same, other = values["identity_result"].nodes
-        assert same.active and not other.active
+        assert same.active
+        assert not other.active
         assert same.url == other.url == reverse(viewset.get_router_name("detail"), kwargs={"pk": car.pk})
         assert resolve(same.url).func.view_class is viewset.get_view_class("detail")
         assert vehicle_base._state.db == "default"
@@ -146,7 +148,8 @@ def test_documented_missing_resolver_recipe(remove_match, django_assert_num_quer
                         api.NavNode(id="literal", label="Help", url="/help/"),
                     ]
                 ).resolve(api.NavigationContext(request=values["request"]))
-                assert not repeated.nodes[0].active and repeated.nodes[1].current_page
+                assert not repeated.nodes[0].active
+                assert repeated.nodes[1].current_page
         assert values["ordinary"].nodes[0].url == "/help/"
 
 
@@ -324,7 +327,8 @@ def test_documented_template_class_and_dom_inventories():
     for path in re.findall(r"static '(crud_views_experimental/navigation/[^']+)'", assets):
         assert (ROOT / "src/crud_views_experimental/static" / path).is_file()
     source = (ROOT / "src/crud_views_experimental/static/crud_views_experimental/navigation/tree.js").read_text()
-    assert "cv.experimentalNavigation =" in source and "init(root = document)" in source
+    assert "cv.experimentalNavigation =" in source
+    assert "init(root = document)" in source
     for document in (javascript, theme):
         for requirement in (
             "data-js-namespace",
@@ -365,7 +369,8 @@ def test_documented_explicit_root_recipe_and_walkthrough_order():
     }
     assert "root = self.object.page_answer.questionnaire_answer" in ast.unparse(guard)
     saved = recipe("explicit-root-saved-result", "django")
-    assert "{% if tree %}" in saved and "{% render_navigation tree %}" in saved
+    assert "{% if tree %}" in saved
+    assert "{% render_navigation tree %}" in saved
     assert '{{ tree.to_data|json_script:"questionnaire-navigation-data" }}' in saved
     assert "resolve_navigation" not in saved
 
@@ -406,9 +411,11 @@ def test_documented_experimental_reference_links_and_settings():
     assert "docs/reference/.pages" in (ROOT / "mkdocs.yml").read_text()
     settings_doc = (ROOT / "docs/reference/settings.md").read_text().split("## Experimental navigation settings")[1]
     settings_doc = settings_doc.split("## Manage diagnostics")[0]
-    assert "call-time" in settings_doc and "whole-name" in settings_doc
+    assert "call-time" in settings_doc
+    assert "whole-name" in settings_doc
     for setting in ("CRUD_VIEWS_NAVS", "CRUD_VIEWS_NAVIGATION_DIAGNOSTICS"):
-        assert setting in settings_doc and setting in REFERENCE.read_text()
+        assert setting in settings_doc
+        assert setting in REFERENCE.read_text()
 
     # Resolve links introduced by these sections, including exact heading anchors.
     for file, text in (
@@ -443,13 +450,16 @@ def test_documented_experimental_section_and_catalogue_have_reciprocal_links():
 
     assert "    - experimental\n" in (ROOT / "docs/.pages").read_text()
     pages = (ROOT / "docs/experimental/.pages").read_text()
-    assert "title: Experimental" in pages and "- index.md" in pages and "Navigation: navigation.md" in pages
+    assert "title: Experimental" in pages
+    assert "- index.md" in pages
+    assert "Navigation: navigation.md" in pages
     assert not (ROOT / "docs/reference/experimental_navigation.md").exists()
     index = (ROOT / "docs/experimental/index.md").read_text()
     assert "(navigation.md#questionnaire-answer-example)" in index
     assert "(index.md)" in REFERENCE.read_text()
     apps = execute("activation")["INSTALLED_APPS"]
-    assert "crud_views" in apps and "crud_views_experimental" in apps
+    assert "crud_views" in apps
+    assert "crud_views_experimental" in apps
     module = ast.parse((ROOT / "examples/bootstrap5/project/features.py").read_text())
     (feature,) = [
         node
@@ -467,7 +477,8 @@ def test_documented_experimental_section_and_catalogue_have_reciprocal_links():
     assert ROOT / "docs" / doc["page"] == REFERENCE
     assert doc["anchor"] == "questionnaire-answer-example"
     live = "https://django-crud-views-demo.onrender.com/experimental-navigation/questionnaire_answer/"
-    assert f"]({live})" in REFERENCE.read_text() and f"]({live})" in index
+    assert f"]({live})" in REFERENCE.read_text()
+    assert f"]({live})" in index
 
 
 @pytest.mark.parametrize(
@@ -535,9 +546,11 @@ def test_documented_direct_app_migration_and_current_adoption():
     assert "#experimental-navigation-app-move)" in breaking
     assert "crud_views_experimental.navigation" in added
     assert "crud_views.experimental.navigation" not in added
-    assert "docs/experimental/navigation.md" in added and "reference/experimental_navigation.md" not in added
+    assert "docs/experimental/navigation.md" in added
+    assert "reference/experimental_navigation.md" not in added
     readme = (ROOT / "README.md").read_text()
-    assert "INSTALLED_APPS" in readme and "crud_views_experimental.navigation" in readme
+    assert "INSTALLED_APPS" in readme
+    assert "crud_views_experimental.navigation" in readme
     assert "(docs/experimental/navigation.md)" in readme
     assert "six separate Django apps" in (ROOT / "CLAUDE.md").read_text()
     assert "docs/experimental/.pages" in (ROOT / "mkdocs.yml").read_text()
@@ -578,7 +591,9 @@ def test_documented_compatibility_covers_each_public_surface():
             assert phrase in normalized
         for surface in ("python", "settings", "tags", "templates", "contexts", "class", "javascript", "system-check"):
             assert surface in normalized
-        assert "stability" in normalized and "navbar" in normalized and "check_link_access" in normalized
+        assert "stability" in normalized
+        assert "navbar" in normalized
+        assert "check_link_access" in normalized
 
 
 def test_documented_opt_in_keeps_unused_declarations_and_assets_inert(request_with_user, asset_registry):
@@ -598,10 +613,12 @@ def test_documented_opt_in_keeps_unused_declarations_and_assets_inert(request_wi
     view = Attached()
     view.request = request_with_user
     context = view.get_context_data(request=request_with_user)
-    assert context["cv_navigations"] is view.cv_navigations and calls == []
+    assert context["cv_navigations"] is view.cv_navigations
+    assert calls == []
     assets = Template("{% load crud_views %}{% cv_css %}{% cv_js %}")
     before = assets.render(Context(context))
     assert "crud_views_experimental/navigation" not in before
     result = execute("static-menu", request=request_with_user)["result"]
-    assert result.render() and assets.render(Context(context)) == before
+    assert result.render()
+    assert assets.render(Context(context)) == before
     assert calls == []

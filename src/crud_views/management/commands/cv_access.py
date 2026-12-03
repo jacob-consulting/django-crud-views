@@ -209,13 +209,7 @@ class Command(BaseCommand):
                 style_func=lambda value: value,
             )
             return
-        if path is None:
-            raise CommandError(_("Supply a project path, or use --schema."), returncode=2)
-        if anonymous == (user is not None):
-            raise CommandError(_("Supply either a user or --anonymous, but not both."), returncode=2)
-        actor = None if anonymous else resolve_trace_user(user)
-        if not anonymous and actor is None:
-            raise CommandError(_("Unknown user: %(user)s") % {"user": _text(user)}, returncode=2)
+        actor = self._trace_actor(path, user, anonymous)
         trace = trace_access(path, actor)
         try:
             validate_export(trace.to_dict())  # A gate only: valid traces keep their exact output bytes.
@@ -237,3 +231,14 @@ class Command(BaseCommand):
         ]
         if code:
             raise SystemExit(code)
+
+    @staticmethod
+    def _trace_actor(path, user, anonymous):
+        if path is None:
+            raise CommandError(_("Supply a project path, or use --schema."), returncode=2)
+        if anonymous == (user is not None):
+            raise CommandError(_("Supply either a user or --anonymous, but not both."), returncode=2)
+        actor = None if anonymous else resolve_trace_user(user)
+        if not anonymous and actor is None:
+            raise CommandError(_("Unknown user: %(user)s") % {"user": _text(user)}, returncode=2)
+        return actor

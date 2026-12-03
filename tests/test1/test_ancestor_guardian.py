@@ -431,7 +431,8 @@ def test_nested_guardian_create_state_receives_the_resolved_parent(routes, world
     response = _client(user).get(_guardian_url(routes, "guardian", "create", world.penguin))
     assert response.status_code == (200 if enabled else 403)
     assert len(resolved) == 1
-    assert seen and seen[0] is resolved[0]  # the state hook sees the guard's own parent object
+    assert seen
+    assert seen[0] is resolved[0]  # the state hook sees the guard's own parent object
 
 
 @pytest.mark.django_db

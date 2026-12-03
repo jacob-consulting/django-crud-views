@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manage page mockup (v13)</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/css/tabler.min.css" integrity="sha384-tT2UAGE9hxG/p5d0iGIvZ/s8El3nWWG3tfG02i8iOY5Pbf8cZZRVmcrrVs+JG5Vw" crossorigin="anonymous">
 <style>
   body { background: #f6f8fb; }
   .k { font-family: var(--tblr-font-monospace); font-size: .8rem; }
   .sect { font-size: .7rem; letter-spacing: .04em; }
-  .kv td { padding: .15rem .75rem .15rem 0; vertical-align: top; }
-  .kv td:first-child { white-space: nowrap; }
+  .kv td, .kv th { padding: .15rem .75rem .15rem 0; vertical-align: top; }
+  .kv th:first-child { white-space: nowrap; }
+  .kv th { font-weight: inherit; text-align: left; }
   /* views list */
   details.cv-view { border-top: 1px solid var(--tblr-border-color); }
   details.cv-view:first-child { border-top: 0; }
@@ -55,11 +56,11 @@
         <div class="card-header"><h3 class="card-title">Permissions</h3><div class="card-actions text-secondary small d-flex align-items-center">who holds what<a class="btn btn-sm btn-outline-secondary cv-help ms-2" href="https://django-crud-views.readthedocs.io/en/stable/getting_started/tutorial-5-filters-permissions/#permissions-in-practice" target="_blank" rel="noopener" title="Documentation: Permissions (closest existing page; dedicated section missing)" aria-label="Documentation: Permissions">?</a></div></div>
         <div class="table-responsive">
           <table class="table table-vcenter card-table">
-            <thead><tr><th>Holder</th>
-              <th class="text-center">view<div class="k text-secondary fw-normal text-lowercase">view_customer</div></th>
-              <th class="text-center">add<div class="k text-secondary fw-normal text-lowercase">add_customer</div></th>
-              <th class="text-center">change<div class="k text-secondary fw-normal text-lowercase">change_customer</div></th>
-              <th class="text-center">delete<div class="k text-secondary fw-normal text-lowercase">delete_customer</div></th></tr></thead>
+            <thead><tr><th scope="col">Holder</th>
+              <th scope="col" class="text-center">view<div class="k text-secondary fw-normal text-lowercase">view_customer</div></th>
+              <th scope="col" class="text-center">add<div class="k text-secondary fw-normal text-lowercase">add_customer</div></th>
+              <th scope="col" class="text-center">change<div class="k text-secondary fw-normal text-lowercase">change_customer</div></th>
+              <th scope="col" class="text-center">delete<div class="k text-secondary fw-normal text-lowercase">delete_customer</div></th></tr></thead>
             <tbody>
               <!-- D-05: the signed-in user's effective result, groups and superuser status included -->
               <tr class="you"><td><span class="text-secondary">Access for:</span> <strong>alex</strong> <span class="text-secondary">(you)</span></td><td class="text-center"><span class="badge bg-green-lt">model</span></td><td class="text-center"><span class="badge bg-green-lt">model</span></td><td class="text-center"><span class="badge bg-green-lt">model</span></td><td class="text-center"><span class="badge bg-green-lt">model</span></td></tr>
@@ -98,7 +99,7 @@
               <div class="col"><span class="k">/customer/</span><div class="k text-secondary">sales.views.customers.CustomerListView</div></div>
               <div class="col-auto"><span class="badge bg-blue-lt" data-cv-tooltip title="needs permission: sales.view_customer"><span class="visually-hidden">permission </span>view</span> <span class="badge bg-green-lt" data-cv-tooltip title="Guardian: model permissions accepted as fallback">global fallback</span></div>
             </div></summary>
-            <table class="cfg">
+            <table class="cfg"><thead class="visually-hidden"><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead>
               <tr class="group"><th colspan="2">Navigation</th></tr>
               <tr class="dflt"><td class="key">context_actions</td><td class="val">parent, list, filter, create, manage</td></tr>
               <tr><td class="key">list_actions</td><td class="val">detail, update, delete</td></tr>
@@ -142,7 +143,7 @@
               <div class="col"><span class="k">/customer/&lt;pk&gt;/detail/</span><div class="k text-secondary">sales.views.customers.CustomerDetailView</div></div>
               <div class="col-auto"><span class="badge bg-blue-lt" data-cv-tooltip title="needs permission: sales.view_customer"><span class="visually-hidden">permission </span>view</span> <span class="badge bg-green-lt" data-cv-tooltip title="Guardian: model permissions accepted as fallback">global fallback</span></div>
             </div></summary>
-            <table class="cfg">
+            <table class="cfg"><thead class="visually-hidden"><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead>
               <tr class="group"><th colspan="2">Navigation</th></tr>
               <tr><td class="key">context_actions</td><td class="val">home, update, orders, subscriptions, addresses, delete, manage</td></tr>
               <tr class="dflt"><td class="key">list_actions</td><td class="val">—</td></tr>
@@ -186,7 +187,7 @@
               <div class="col"><span class="k">/customer/create/</span><div class="k text-secondary">sales.views.customers.CustomerCreateView</div></div>
               <div class="col-auto"><span class="badge bg-blue-lt" data-cv-tooltip title="needs permission: sales.add_customer"><span class="visually-hidden">permission </span>add</span> <span class="badge bg-secondary-lt" data-cv-tooltip title="Guardian: this view never consults the global fallback">not applicable</span></div>
             </div></summary>
-            <table class="cfg"><tr class="group"><th colspan="2">Navigation</th></tr><tr class="dflt"><td class="key">…</td><td class="val">(same structure; stub in this mockup)</td></tr><tr class="group"><th colspan="2">Other</th></tr><tr><td class="key">message_template_code</td><td class="val">…</td></tr></table>
+            <table class="cfg"><thead class="visually-hidden"><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead><tr class="group"><th colspan="2">Navigation</th></tr><tr class="dflt"><td class="key">…</td><td class="val">(same structure; stub in this mockup)</td></tr><tr class="group"><th colspan="2">Other</th></tr><tr><td class="key">message_template_code</td><td class="val">…</td></tr></table>
           </details>
 
           <!-- update -->
@@ -197,7 +198,7 @@
               <div class="col"><span class="k">/customer/&lt;pk&gt;/update/</span><div class="k text-secondary">sales.views.customers.CustomerUpdateView</div></div>
               <div class="col-auto"><span class="badge bg-blue-lt" data-cv-tooltip title="needs permission: sales.change_customer"><span class="visually-hidden">permission </span>change</span> <span class="badge bg-green-lt" data-cv-tooltip title="Guardian: model permissions accepted as fallback">global fallback</span></div>
             </div></summary>
-            <table class="cfg"><tr class="group"><th colspan="2">Navigation</th></tr><tr class="dflt"><td class="key">…</td><td class="val">(same structure; stub in this mockup)</td></tr><tr class="group"><th colspan="2">Other</th></tr><tr><td class="key">message_template_code</td><td class="val">…</td></tr></table>
+            <table class="cfg"><thead class="visually-hidden"><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead><tr class="group"><th colspan="2">Navigation</th></tr><tr class="dflt"><td class="key">…</td><td class="val">(same structure; stub in this mockup)</td></tr><tr class="group"><th colspan="2">Other</th></tr><tr><td class="key">message_template_code</td><td class="val">…</td></tr></table>
           </details>
 
           <!-- delete -->
@@ -208,7 +209,7 @@
               <div class="col"><span class="k">/customer/&lt;pk&gt;/delete/</span><div class="k text-secondary">sales.views.customers.CustomerDeleteView</div></div>
               <div class="col-auto"><span class="badge bg-blue-lt" data-cv-tooltip title="needs permission: sales.delete_customer"><span class="visually-hidden">permission </span>delete</span> <span class="badge bg-green-lt" data-cv-tooltip title="Guardian: model permissions accepted as fallback">global fallback</span></div>
             </div></summary>
-            <table class="cfg"><tr class="group"><th colspan="2">Navigation</th></tr><tr class="dflt"><td class="key">…</td><td class="val">(same structure; stub in this mockup)</td></tr><tr class="group"><th colspan="2">Other</th></tr><tr><td class="key">message_template_code</td><td class="val">…</td></tr><tr><td class="key">modal</td><td class="val">True</td></tr><tr><td class="key">show_related_objects</td><td class="val">…</td></tr></table>
+            <table class="cfg"><thead class="visually-hidden"><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead><tr class="group"><th colspan="2">Navigation</th></tr><tr class="dflt"><td class="key">…</td><td class="val">(same structure; stub in this mockup)</td></tr><tr class="group"><th colspan="2">Other</th></tr><tr><td class="key">message_template_code</td><td class="val">…</td></tr><tr><td class="key">modal</td><td class="val">True</td></tr><tr><td class="key">show_related_objects</td><td class="val">…</td></tr></table>
           </details>
 
           <!-- manage -->
@@ -219,7 +220,7 @@
               <div class="col"><span class="k">/customer/manage/</span><div class="k text-secondary">crud_views_guardian.lib.views.GuardianManageView</div></div>
               <div class="col-auto"><span class="badge bg-purple-lt" data-cv-tooltip title="needs group membership: CRUD_VIEWS_MANAGE"><span class="visually-hidden">group </span>CRUD_VIEWS_MANAGE</span> <span class="badge bg-secondary-lt" data-cv-tooltip title="Guardian: this view never consults the global fallback">not applicable</span></div>
             </div></summary>
-            <table class="cfg"><tr class="group"><th colspan="2">Navigation</th></tr><tr class="dnote"><td colspan="2">all defaults hidden</td></tr><tr class="dflt"><td class="key">context_actions</td><td class="val">home</td></tr></table>
+            <table class="cfg"><thead class="visually-hidden"><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead><tr class="group"><th colspan="2">Navigation</th></tr><tr class="dnote"><td colspan="2">all defaults hidden</td></tr><tr class="dflt"><td class="key">context_actions</td><td class="val">home</td></tr></table>
           </details>
         </div>
         <div class="card-footer text-secondary small">
@@ -238,11 +239,11 @@
           <h3 class="card-title"><span class="chev">›</span> Presentation</h3>
           <div class="card-actions small text-secondary d-flex align-items-center">1 set · 9 defaults · applies to all views<a class="btn btn-sm btn-outline-secondary cv-help ms-2" href="https://django-crud-views.readthedocs.io/en/stable/reference/context_buttons/" target="_blank" rel="noopener" title="Documentation: Presentation" aria-label="Documentation: Presentation">?</a></div>
         </summary>
-        <table class="cfg">
+        <table class="cfg"><thead class="visually-hidden"><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead>
           <tr class="group"><th colspan="2">Context buttons</th></tr>
           <tr><td colspan="2" class="p-0">
             <table class="table table-sm card-table mb-0">
-              <thead><tr><th class="ps-3">key</th><th>type</th><th>points to</th><th>label</th></tr></thead>
+              <thead><tr><th scope="col" class="ps-3">key</th><th scope="col">type</th><th scope="col">points to</th><th scope="col">label</th></tr></thead>
               <tbody class="k">
                 <tr><td class="ps-3"><strong>home</strong></td><td class="text-secondary">ContextButton</td><td>customer-list <span class="text-secondary">→ /customer/</span></td><td class="text-secondary">default</td></tr>
                 <tr><td class="ps-3"><strong>parent</strong></td><td class="text-secondary">ParentContextButton</td><td class="text-secondary">parent's list — none here: top level, never shown</td><td class="text-secondary">default</td></tr>
@@ -289,14 +290,14 @@
         <div class="card-header"><h3 class="card-title">ViewSet</h3><div class="card-actions"><a class="btn btn-sm btn-outline-secondary cv-help ms-2" href="https://django-crud-views.readthedocs.io/en/stable/getting_started/tutorial-1-setup/#the-viewset" target="_blank" rel="noopener" title="Documentation: ViewSet (closest existing page; dedicated section missing)" aria-label="Documentation: ViewSet">?</a></div></div>
         <div class="card-body small">
           <table class="kv">
-            <tr><td class="k">name</td><td class="k">customer</td></tr>
-            <tr><td class="k">model</td><td class="k">sales.models.Customer</td></tr>
-            <tr><td class="k text-secondary">verbose names</td><td class="text-secondary">customer · customers (model Meta)</td></tr>
-            <tr><td class="k text-secondary">ordering</td><td class="k text-secondary">name <span class="font-sans-serif">(model Meta)</span></td></tr>
-            <tr><td class="k">icon</td><td><span class="badge bg-secondary-lt">🏪</span> <span class="k">tabler:building-store</span></td></tr>
-            <tr><td class="k text-secondary">prefix</td><td class="k text-secondary">customer <span class="font-sans-serif">(from name)</span></td></tr>
-            <tr><td class="k text-secondary">pk</td><td class="k text-secondary">pk = \d+ <span class="font-sans-serif">(from model)</span></td></tr>
-            <tr><td class="k text-secondary">app</td><td class="text-secondary">—</td></tr>
+            <tr><th scope="row" class="k">name</th><td class="k">customer</td></tr>
+            <tr><th scope="row" class="k">model</th><td class="k">sales.models.Customer</td></tr>
+            <tr><th scope="row" class="k text-secondary">verbose names</th><td class="text-secondary">customer · customers (model Meta)</td></tr>
+            <tr><th scope="row" class="k text-secondary">ordering</th><td class="k text-secondary">name <span class="font-sans-serif">(model Meta)</span></td></tr>
+            <tr><th scope="row" class="k">icon</th><td><span class="badge bg-secondary-lt">🏪</span> <span class="k">tabler:building-store</span></td></tr>
+            <tr><th scope="row" class="k text-secondary">prefix</th><td class="k text-secondary">customer <span class="font-sans-serif">(from name)</span></td></tr>
+            <tr><th scope="row" class="k text-secondary">pk</th><td class="k text-secondary">pk = \d+ <span class="font-sans-serif">(from model)</span></td></tr>
+            <tr><th scope="row" class="k text-secondary">app</th><td class="text-secondary">—</td></tr>
           </table>
         </div>
       </div>
@@ -322,12 +323,12 @@
         <div class="card-header"><h3 class="card-title">URL names</h3><div class="card-actions"><a class="btn btn-sm btn-outline-secondary cv-help ms-2" href="https://django-crud-views.readthedocs.io/en/stable/reference/nested/#url-structure" target="_blank" rel="noopener" title="Documentation: URL names" aria-label="Documentation: URL names">?</a></div></div>
         <div class="card-body small">
           <table class="kv">
-            <tr><td class="k">customer-list</td><td class="k text-secondary">/customer/</td></tr>
-            <tr><td class="k">customer-detail</td><td class="k text-secondary">/customer/&lt;pk&gt;/detail/</td></tr>
-            <tr><td class="k">customer-create</td><td class="k text-secondary">/customer/create/</td></tr>
-            <tr><td class="k">customer-update</td><td class="k text-secondary">/customer/&lt;pk&gt;/update/</td></tr>
-            <tr><td class="k">customer-delete</td><td class="k text-secondary">/customer/&lt;pk&gt;/delete/</td></tr>
-            <tr><td class="k">customer-manage</td><td class="k text-secondary">/customer/manage/</td></tr>
+            <tr><th scope="row" class="k">customer-list</th><td class="k text-secondary">/customer/</td></tr>
+            <tr><th scope="row" class="k">customer-detail</th><td class="k text-secondary">/customer/&lt;pk&gt;/detail/</td></tr>
+            <tr><th scope="row" class="k">customer-create</th><td class="k text-secondary">/customer/create/</td></tr>
+            <tr><th scope="row" class="k">customer-update</th><td class="k text-secondary">/customer/&lt;pk&gt;/update/</td></tr>
+            <tr><th scope="row" class="k">customer-delete</th><td class="k text-secondary">/customer/&lt;pk&gt;/delete/</td></tr>
+            <tr><th scope="row" class="k">customer-manage</th><td class="k text-secondary">/customer/manage/</td></tr>
           </table>
           <div class="text-secondary mt-2" style="font-size:.75rem">Routes are relative to where the ViewSet is included.</div>
         </div>
@@ -339,8 +340,8 @@
         <div class="card-body small">
           <div class="text-secondary text-uppercase fw-bold sect mb-2">As ancestor of nested requests</div>
           <table class="kv mb-3">
-            <tr><td class="k text-secondary">provider</td><td><span class="badge bg-azure-lt">guardian</span> <span class="text-secondary">inherited</span></td></tr>
-            <tr><td class="k">accept_global_perms</td><td><span class="badge bg-green-lt">True</span></td></tr>
+            <tr><th scope="row" class="k text-secondary">provider</th><td><span class="badge bg-azure-lt">guardian</span> <span class="text-secondary">inherited</span></td></tr>
+            <tr><th scope="row" class="k">accept_global_perms</th><td><span class="badge bg-green-lt">True</span></td></tr>
           </table>
           <div class="text-secondary text-uppercase fw-bold sect mb-2">Requests to this ViewSet</div>
           <div class="text-secondary">Not applicable: top-level ViewSet.</div>
@@ -353,7 +354,7 @@
         <div class="card-header"><h3 class="card-title">Guardian</h3><div class="card-actions"><a class="btn btn-sm btn-outline-secondary cv-help ms-2" href="https://django-crud-views.readthedocs.io/en/stable/reference/guardian/#guardianmanageview" target="_blank" rel="noopener" title="Documentation: Guardian" aria-label="Documentation: Guardian">?</a></div></div>
         <div class="card-body small">
           <table class="kv">
-            <tr><td class="k text-secondary">get_objects_for_user</td><td><span class="badge bg-orange-lt">strict</span></td></tr>
+            <tr><th scope="row" class="k text-secondary">get_objects_for_user</th><td><span class="badge bg-orange-lt">strict</span></td></tr>
           </table>
           <div class="text-secondary mt-2">Per-view fallback: on each view's line.</div>
         </div>

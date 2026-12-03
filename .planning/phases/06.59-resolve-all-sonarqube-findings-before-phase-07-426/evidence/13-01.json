@@ -1,0 +1,121 @@
+{
+  "captured_at": "2026-12-02T20:53:34.558369+00:00",
+  "findings": [
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Same report(repos, baseline) signature, stdout bytes, sorted paths, source/target order, exception propagation, read-only Git calls and 0/1 return. No baseline write or real repo inspection in verification.",
+      "canonical_key": "AaIHVjmKDtg2mm_H0i1I",
+      "classification": "fixed-local",
+      "evidence_refs": [
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py#test_report_path_exact_output_and_read_order",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py#test_report_grouping_sorted_paths_convergence_and_exit",
+        "superpowers/prompts/acme-example-sync/drift.py#report"
+      ],
+      "implementation_revision": "e7c827259bfc02f34ccd1f104a2f45119cc071c0",
+      "key": "AaIHVjmKDtg2mm_H0i1I",
+      "owner_task": "06.59-13-01",
+      "rationale": "report(), called only by main report, now names two cohesive local stages: changed_paths partitions sorted baseline/current paths, and report_path formats one drifted path with its source commands and unchanged targets. Snapshot reads still precede headers; repository/commit discovery precedes path comparison; source groups retain insertion order and theme order; new/deleted/modified/shallow/dirty/converged cases keep exact output and exit 0/1 semantics. Git, has_object and snapshot calls are identical in 24 differential original/current scenarios; accept and every other pre-existing function are AST-identical. No query/write added, no exception caught or reordered; both stages use only the already-computed state.",
+      "remote_status": "pending",
+      "rule": "python:S3776",
+      "scope": "main",
+      "source": {
+        "path": "superpowers/prompts/acme-example-sync/drift.py",
+        "range": {
+          "endLine": 72,
+          "endOffset": 10,
+          "startLine": 72,
+          "startOffset": 4
+        },
+        "sha256": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d"
+      }
+    },
+    {
+      "aliases": [],
+      "baseline_revision": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+      "behavior_boundary": "Trusted local operator selects accepted state and destination with existing OS permissions. Preserve relative, absolute and symlink output, existing outside bytes except the explicit authorized target, and native write exceptions. No real baseline accept and no new sandbox guarantee.",
+      "canonical_key": "AaIHVjmKDtg2mm_H0i1J",
+      "classification": "nonactionable-local",
+      "evidence_refs": [
+        "superpowers/prompts/acme-example-sync/PROMPT.md#Close the sync",
+        "superpowers/prompts/acme-example-sync/drift.py#main",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py#test_operator_selected_destinations",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py#test_filesystem_permission_error_propagates_after_reads",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py#test_failed_destination_preserves_existing_files"
+      ],
+      "implementation_revision": "e7c827259bfc02f34ccd1f104a2f45119cc071c0",
+      "key": "AaIHVjmKDtg2mm_H0i1J",
+      "owner_task": "06.59-13-01",
+      "rationale": "The sink is accept(repos, baseline_file), reached from local argparse main only when the caller selects accept. The CLI expressly supports --baseline as an operator-selected input/output file; PROMPT step 8 authorizes accepting a reviewed repo state, never an unattended external request. Full repository caller search found only the documented local report/accept commands, no web handler, service, privileged wrapper or automation ingesting untrusted paths. An LLM running commands has the invoking operator filesystem authority; constraining this one file option would neither sandbox that agent nor preserve the supported destination contract. Relative/parent-component paths and symlinks are intentional normal pathlib output, not paths joined to a promised confinement root. Source docstring now makes this trust/authorization boundary explicit. Temporary real Git fixtures prove all four selected destination forms, report read-only behavior, unchanged unrelated bytes, missing-parent rejection and PermissionError propagation without widening permissions or creating parents. Remote recommendation requires authorized review; no remote vulnerability closure is claimed.",
+      "remote_status": "pending",
+      "rule": "pythonsecurity:S8707",
+      "scope": "main",
+      "source": {
+        "path": "superpowers/prompts/acme-example-sync/drift.py",
+        "range": {
+          "endLine": 136,
+          "endOffset": 89,
+          "startLine": 136,
+          "startOffset": 4
+        },
+        "sha256": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d"
+      }
+    }
+  ],
+  "owner_task": "06.59-13-01",
+  "project": "jacob-consulting_django-crud-views",
+  "revision_note": "HEAD at verification plus current source/input hashes bind the tested bytes committed with this record; remote status pending.",
+  "verification": [
+    {
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py",
+        "-q"
+      ],
+      "count": 16,
+      "cwd": ".",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T20:53:34.557227+00:00",
+      "implementation_revision": "e7c827259bfc02f34ccd1f104a2f45119cc071c0",
+      "input_hashes": {
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py": "41c43be6a2403c7f6e5294c771d0d341949ab61c9529674333416a6bbeaaad2e",
+        "superpowers/prompts/acme-example-sync/PROMPT.md": "de747b9abe1486952bed59030fd8cc87c9cd1c0cf2d8b39dd070ca74b065deda",
+        "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d"
+      },
+      "log": {
+        "output": "................                                                         [100%]\n16 passed in 0.50s\n",
+        "sha256": "f806b9c53c437ef690561038a8aaa6d3fe05941446ccd2bb1da3d252e00e1f74"
+      },
+      "versions": {
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import ast, contextlib, io, itertools, pathlib, subprocess, types\npath = \"superpowers/prompts/acme-example-sync/drift.py\"\nold_source = subprocess.check_output([\"git\", \"show\", \"HEAD:\" + path], text=True)\nnew_source = pathlib.Path(path).read_text()\nold = types.ModuleType(\"old\"); old.__file__ = str(pathlib.Path(path).resolve())\nnew = types.ModuleType(\"new\"); new.__file__ = old.__file__\nexec(compile(old_source, path, \"exec\"), old.__dict__)\nexec(compile(new_source, path, \"exec\"), new.__dict__)\nold_ast = {node.name: ast.dump(node, include_attributes=False) for node in ast.parse(old_source).body if isinstance(node, ast.FunctionDef)}\nnew_ast = {node.name: ast.dump(node, include_attributes=False) for node in ast.parse(new_source).body if isinstance(node, ast.FunctionDef)}\nassert all(new_ast[name] == value for name, value in old_ast.items() if name != \"report\")\ncount = 0\nfor before, after, available, dirty in itertools.product((None, \"old\"), (None, \"new\", \"old\"), (False, True), (False, True)):\n    results = []\n    for mod in (old, new):\n        repos = {theme: pathlib.Path(\"/temporary\") / theme for theme in mod.THEMES}\n        then = {\"example/app/models.py\": dict.fromkeys(mod.THEMES, before), \"example/app/converged.py\": dict.fromkeys(mod.THEMES, \"previous\")}\n        now = {theme: {\"example/app/models.py\": (after if theme == \"tabler\" else before), \"example/app/converged.py\": \"same\"} for theme in mod.THEMES}\n        calls = []\n        def snap(repo):\n            calls.append((\"snapshot\", repo)); return now[repo.name]\n        def has(repo, name):\n            calls.append((\"has_object\", repo, name)); return available\n        def git(repo, *args):\n            calls.append((\"git\", repo, args))\n            if args[0] == \"status\": return \"dirty\" if dirty else \"\"\n            if args[0] == \"log\": return \"abcd 2026-01-01 change\\n\" if \"--format=%h %ad %s\" in args else \"abcd\\n\"\n            if args[0] == \"show\": return \"README.md\\n\"\n            return \"head\\n\" if \"--short\" in args else \"branch\\n\"\n        mod.snapshot = snap; mod.has_object = has; mod.git = git\n        output = io.StringIO()\n        with contextlib.redirect_stdout(output):\n            result = mod.report(repos, {\"paths\": then, \"written\": \"2026-01-01\", \"commits\": dict.fromkeys(mod.THEMES, \"base\")})\n        results.append((result, output.getvalue(), calls))\n    assert results[0] == results[1], (before, after, available, dirty)\n    count += 1\nprint(f\"{count} original/current report cases: exact stdout, return and Git/snapshot/object call order match; every pre-existing function except report is AST-identical.\")\n"
+      ],
+      "count": 24,
+      "cwd": ".",
+      "exit_code": 0,
+      "finished_at": "2026-12-02T20:53:34.556987+00:00",
+      "implementation_revision": "e7c827259bfc02f34ccd1f104a2f45119cc071c0",
+      "input_hashes": {
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py": "41c43be6a2403c7f6e5294c771d0d341949ab61c9529674333416a6bbeaaad2e",
+        "superpowers/prompts/acme-example-sync/drift.py": "c00ebd868229dbcf56886017f4adfc0035fc884af0920c496b5a3dba4b43194d"
+      },
+      "log": {
+        "output": "24 original/current report cases: exact stdout, return and Git/snapshot/object call order match; every pre-existing function except report is AST-identical.\n",
+        "sha256": "35f07a613d4734a6a691b926382e623bad3a2eeaa6d7b1f2d0d533e71aef18a0"
+      },
+      "versions": {
+        "pytest": "9.2.0",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    }
+  ]
+}

@@ -431,8 +431,9 @@ def test_backend_failure_during_admission_is_not_success(routes, world, monkeypa
     monkeypatch.setattr(AnonymousUser, "has_perm", broken)
     client = _client(None)
     client.raise_request_exception = True
+    url = _three_targets(routes, "none", "core", world)["valid"]
     with pytest.raises(RuntimeError, match="backend down"):
-        client.get(_three_targets(routes, "none", "core", world)["valid"])
+        client.get(url)
 
 
 # ── manage: actual settings/group admission, independent local group gate ────

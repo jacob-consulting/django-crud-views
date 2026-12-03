@@ -96,6 +96,17 @@ class _DeleteInspector:
             return
         self.visited.add(mode)
         opts = obj._meta
+        self._visit_parents(obj, opts, key)
+        if not collect_related:
+            return
+        for relation in get_candidate_relations_to_delete(opts):
+            self._visit_relation(obj, relation, key)
+        for field in opts.private_fields:
+            if hasattr(field, "bulk_related_objects"):
+                self.boundary("private_relation", obj, getattr(field, "name", None), field_model=field.model)
+
+    def _visit_parents(self, obj, opts, key):
+        """Follow native stored parent links without reverse-related traversal."""
         for field in opts.concrete_model._meta.parents.values():
             if field is None:
                 continue
@@ -113,34 +124,31 @@ class _DeleteInspector:
                 ancestors = ancestors.non_polymorphic()
             for ancestor in ancestors:
                 self.visit(ancestor, collect_related=False, parent=key)
-        if not collect_related:
+
+    def _visit_relation(self, obj, relation, key):
+        """Describe one native reverse relationship; mark executable extensions as unknown."""
+        field = relation.field
+        if type(field) not in (ForeignKey, OneToOneField):
+            self.boundary("on_delete", obj, getattr(field, "name", None), field_model=field.model)
             return
-        for relation in get_candidate_relations_to_delete(opts):
-            field = relation.field
-            if type(field) not in (ForeignKey, OneToOneField):
-                self.boundary("on_delete", obj, getattr(field, "name", None), field_model=field.model)
-                continue
-            handler = field.remote_field.on_delete
-            if handler is SET_NULL or handler is DO_NOTHING:
-                continue
-            if not any(handler is native for native in (CASCADE, PROTECT, RESTRICT)):
-                self.boundary("on_delete", obj, field.name, field_model=field.model)
-                continue
-            values = field.get_foreign_related_value(obj)
-            # NULL denotes an absent join, not equality with unlinked rows.
-            if any(value is None for value in values):
-                continue
-            query = {local.attname: value for (local, _), value in zip(field.related_fields, values, strict=True)}
-            for child in relation.related_model._base_manager.using(self.using).filter(**query):
-                if handler is CASCADE:
-                    self.visit(child, parent=key)
-                elif handler is PROTECT:
-                    self.protected.setdefault(_identity(child, self.using), child)
-                else:
-                    self.restricted.setdefault(_identity(child, self.using), child)
-        for field in opts.private_fields:
-            if hasattr(field, "bulk_related_objects"):
-                self.boundary("private_relation", obj, getattr(field, "name", None), field_model=field.model)
+        handler = field.remote_field.on_delete
+        if handler is SET_NULL or handler is DO_NOTHING:
+            return
+        if not any(handler is native for native in (CASCADE, PROTECT, RESTRICT)):
+            self.boundary("on_delete", obj, field.name, field_model=field.model)
+            return
+        values = field.get_foreign_related_value(obj)
+        # NULL denotes an absent join, not equality with unlinked rows.
+        if any(value is None for value in values):
+            return
+        query = {local.attname: value for (local, _), value in zip(field.related_fields, values, strict=True)}
+        for child in relation.related_model._base_manager.using(self.using).filter(**query):
+            if handler is CASCADE:
+                self.visit(child, parent=key)
+            elif handler is PROTECT:
+                self.protected.setdefault(_identity(child, self.using), child)
+            else:
+                self.restricted.setdefault(_identity(child, self.using), child)
 
     def inspect(self):
         target = self.target
@@ -181,6 +189,30 @@ def inspect_deletion(target, *, using):
     return _DeleteInspector(target, using).inspect()
 
 
+def _validate_preview_contribution(contribution, boundaries, seen, using):
+    """Validate one provider descriptor before its records can affect the preview."""
+    if not isinstance(contribution, DeletePreviewContribution):
+        raise ValueError("Delete preview providers must return DeletePreviewContribution records")
+    boundary = contribution.boundary
+    if not isinstance(boundary, DeletePreviewBoundary):
+        raise ValueError("Delete preview contribution must reference a DeletePreviewBoundary descriptor")
+    if boundary.kind in ("on_delete", "private_relation") and boundary.field_model is None:
+        raise ValueError("Delete preview field boundary requires its declaring field_model; use a supplied descriptor")
+    if boundary.kind == "model_delete" and boundary.field_model is not None:
+        raise ValueError("Delete preview model_delete boundary must have field_model=None")
+    try:
+        hash(boundary)
+    except TypeError as error:
+        raise ValueError("Delete preview boundary must have an immutable source_pks tuple") from error
+    if boundary not in boundaries or boundary.using != using or boundary in seen:
+        raise ValueError("Delete preview contribution references an unknown, stale or duplicate boundary")
+    if type(contribution.complete) is not bool:
+        raise ValueError("Delete preview contribution complete must be a boolean")
+    if not isinstance(contribution.deleted, tuple) or not isinstance(contribution.protected, tuple):
+        raise ValueError("Delete preview deleted and protected records must be tuples of model instances")
+    return boundary
+
+
 def merge_delete_preview(inspection, contributions, *, using):
     """Merge boundary-scoped, trusted descriptions before any permission projection."""
     boundaries = {boundary: boundary for boundary in inspection.boundaries}
@@ -200,46 +232,33 @@ def merge_delete_preview(inspection, contributions, *, using):
     deleted = {_identity(obj, using) for obj in walk(tree)}
     protected = {_identity(obj, using): obj for obj in related.protected}
     root_model = tree[0]._meta.concrete_model
+
+    def merge_records(records, *, is_deleted):
+        """Merge one ordered contribution collection into the copied preview."""
+        for obj in records:
+            if not isinstance(obj, Model) or obj._state.adding or obj.pk is None or obj._state.db != using:
+                raise ValueError("Delete preview records must be saved model instances on the selected database")
+            key = _identity(obj, using)
+            if not is_deleted:
+                protected.setdefault(key, obj)
+                continue
+            if key in deleted:
+                continue
+            deleted.add(key)
+            if len(tree) == 1:
+                tree.append([])
+            else:
+                tree[1] = list(tree[1])
+            tree[1].append(obj)
+            if obj._meta.concrete_model is not root_model:
+                name = obj._meta.verbose_name
+                summary[name] = summary.get(name, 0) + 1
+
     for contribution in contributions:
-        if not isinstance(contribution, DeletePreviewContribution):
-            raise ValueError("Delete preview providers must return DeletePreviewContribution records")
-        boundary = contribution.boundary
-        if not isinstance(boundary, DeletePreviewBoundary):
-            raise ValueError("Delete preview contribution must reference a DeletePreviewBoundary descriptor")
-        if boundary.kind in ("on_delete", "private_relation") and boundary.field_model is None:
-            raise ValueError(
-                "Delete preview field boundary requires its declaring field_model; use a supplied descriptor"
-            )
-        if boundary.kind == "model_delete" and boundary.field_model is not None:
-            raise ValueError("Delete preview model_delete boundary must have field_model=None")
-        try:
-            hash(boundary)
-        except TypeError as error:
-            raise ValueError("Delete preview boundary must have an immutable source_pks tuple") from error
-        if boundary not in boundaries or boundary.using != using or boundary in seen:
-            raise ValueError("Delete preview contribution references an unknown, stale or duplicate boundary")
-        if type(contribution.complete) is not bool:
-            raise ValueError("Delete preview contribution complete must be a boolean")
-        if not isinstance(contribution.deleted, tuple) or not isinstance(contribution.protected, tuple):
-            raise ValueError("Delete preview deleted and protected records must be tuples of model instances")
+        boundary = _validate_preview_contribution(contribution, boundaries, seen, using)
         seen.add(boundary)
-        for records, is_deleted in ((contribution.deleted, True), (contribution.protected, False)):
-            for obj in records:
-                if not isinstance(obj, Model) or obj._state.adding or obj.pk is None or obj._state.db != using:
-                    raise ValueError("Delete preview records must be saved model instances on the selected database")
-                key = _identity(obj, using)
-                if is_deleted and key not in deleted:
-                    deleted.add(key)
-                    if len(tree) == 1:
-                        tree.append([])
-                    else:
-                        tree[1] = list(tree[1])
-                    tree[1].append(obj)
-                    if obj._meta.concrete_model is not root_model:
-                        name = obj._meta.verbose_name
-                        summary[name] = summary.get(name, 0) + 1
-                elif not is_deleted:
-                    protected.setdefault(key, obj)
+        merge_records(contribution.deleted, is_deleted=True)
+        merge_records(contribution.protected, is_deleted=False)
         if contribution.complete:
             unresolved.remove(boundary)
     return DeleteInspection(

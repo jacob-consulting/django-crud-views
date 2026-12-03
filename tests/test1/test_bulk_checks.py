@@ -115,7 +115,8 @@ def test_destination_key_requires_bulk_class(bulk_registry, registered):
             {"cv_viewset": viewset, "cv_key": "other", "cv_path": "other"},
         )
     matches = [message for message in messages(source) if message.id == "viewset.E272"]
-    assert len(matches) == 1 and "other" in matches[0].msg
+    assert len(matches) == 1
+    assert "other" in matches[0].msg
 
 
 @pytest.mark.parametrize("base, invalid", [(ListView, True), (CardListView, False), (None, False)])
@@ -145,7 +146,8 @@ def test_page_size_warning(bulk_registry, size, pagination, limit, warning):
     assert bool(matches) is warning
     if warning:
         assert matches[0].level == WARNING
-        assert "bulk" in matches[0].msg and str(limit) in matches[0].msg
+        assert "bulk" in matches[0].msg
+        assert str(limit) in matches[0].msg
 
 
 @pytest.mark.parametrize(
@@ -157,7 +159,8 @@ def test_cancel_origin_warning(bulk_registry, key, cancel, warning):
     matches = [message for message in check_viewsets() if message.id == "viewset.W275" and str(source) in message.msg]
     assert bool(matches) is warning
     if warning:
-        assert matches[0].level == WARNING and "cv_cancel_key" in matches[0].msg
+        assert matches[0].level == WARNING
+        assert "cv_cancel_key" in matches[0].msg
 
 
 def test_resource_and_composite_destinations(bulk_registry, monkeypatch):
@@ -220,7 +223,8 @@ def test_explicit_write_required(bulk_registry, configuration):
         if configuration == "hook_only":
             destination.cv_form_valid_hook = lambda self, form: None
     matches = [message for message in messages(destination) if message.id == "viewset.E279"]
-    assert len(matches) == 1 and "cv_form_valid" in matches[0].msg
+    assert len(matches) == 1
+    assert "cv_form_valid" in matches[0].msg
 
 
 @pytest.mark.parametrize(
@@ -255,7 +259,8 @@ def test_guardian_default_hook_warning(bulk_registry):
         message for message in run_checks(tags=["crud_views_guardian"]) if message.id == "crud_views_guardian.W002"
     ]
     assert len(matches) == 1
-    assert matches[0].obj is destination and matches[0].level == WARNING
+    assert matches[0].obj is destination
+    assert matches[0].level == WARNING
 
 
 def test_guardian_overridden_hook_and_core_are_silent(bulk_registry):

@@ -313,6 +313,8 @@ describe("formset.js", () => {
             const modal = document.createElement("div");
             document.body.append(modal);
             document.dispatchEvent(new Event("DOMContentLoaded"));
+            const controller = new window.cv.CrudViewsFormset(page);
+            expect(new window.cv.CrudViewsFormset(page)).toBe(controller);
             const other = page.cloneNode(true);
             modal.append(other);
             modal.dispatchEvent(new CustomEvent("cv:modal:loaded", { bubbles: true }));

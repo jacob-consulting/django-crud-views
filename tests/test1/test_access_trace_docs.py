@@ -47,7 +47,8 @@ def test_documented_schema_and_command_codes(cv_author, developer):
     call_command("cv_access", path, developer.username, as_json=True, no_color=True, stdout=out, stderr=err)
     data = json.loads(out.getvalue())
     assert data == trace_access(path, developer).to_dict()
-    assert not err.getvalue() and "\x1b" not in out.getvalue()
+    assert not err.getvalue()
+    assert "\x1b" not in out.getvalue()
     assert data["version"] == 1
     assert set(re.findall(r"^\| `(\w+)` \|", section("Version 1 document"), re.M)) == set(data)
     documented_steps = set(re.findall(r"^\| `(\w+)` \|", section("Step fields"), re.M))
@@ -62,7 +63,8 @@ def test_documented_schema_and_command_codes(cv_author, developer):
         "error": "2",
         "no_such_route": "2",
     }
-    assert data["outcome"] == "allowed" and codes[data["outcome"]] == "0"
+    assert data["outcome"] == "allowed"
+    assert codes[data["outcome"]] == "0"
     out = StringIO()
     call_command("cv_access", path, developer.username, no_color=True, stdout=out)
     assert "This user may open the page; handler-phase checks are not evaluated." in out.getvalue()
@@ -74,9 +76,11 @@ def test_documented_schema_and_command_codes(cv_author, developer):
         assert exited.value.code == 2
         if as_json:
             sample = json.loads(reference().split("```json\n", 1)[1].split("```", 1)[0])
-            assert json.loads(out.getvalue()) == sample and not err.getvalue()
+            assert json.loads(out.getvalue()) == sample
+            assert not err.getvalue()
         else:
-            assert not out.getvalue() and err.getvalue() == "No such CRUD view route: /missing/\n"
+            assert not out.getvalue()
+            assert err.getvalue() == "No such CRUD view route: /missing/\n"
 
 
 @pytest.mark.django_db
@@ -108,7 +112,8 @@ def test_every_documented_exit_code_matches_real_dispatch(outcome):
         selector = ["--anonymous"] if outcome == "login_redirect" else [actor.username]
         code, stdout, stderr = invoke(path, *selector, "--as-json", "--no-color")
     data = json.loads(stdout)
-    assert data["outcome"] == outcome and not stderr
+    assert data["outcome"] == outcome
+    assert not stderr
     codes = dict(re.findall(r"^\| `(\w+)` \| `(\d)` \|", section("Outcomes and streams"), re.M))
     assert code == int(codes[outcome])
     step_section = section("Step fields")
@@ -180,13 +185,16 @@ def test_documented_access_mapping_distinguishes_optional_web_validation(
     rows = dict(re.findall(r"^\| `(\w+)` \| (.+) \|$", documented, re.M))
     assert "error_field" in rows, "The theme contract must describe field-associated validation"
     assert "optional" in rows["error_field"].lower()
-    assert "`user`" in rows["error_field"] and "`path`" in rows["error_field"]
-    assert "direct builder" in rows["error_field"] and "absent" in rows["error_field"]
+    assert "`user`" in rows["error_field"]
+    assert "`path`" in rows["error_field"]
+    assert "direct builder" in rows["error_field"]
+    assert "absent" in rows["error_field"]
     base_fields = set(rows) - {"error_field"}
     assert set(mapping) == base_fields | ({"error_field"} if error_field else set())
     if error_field:
         assert mapping["error_field"] == error_field
-        assert mapping["error"] and mapping["actor"] is None
+        assert mapping["error"]
+        assert mapping["actor"] is None
     builder = host.get_view_class("manage")().get_manage_access_trace(host, developer, mode="path", path="/missing/")
     assert set(builder) == base_fields
 
@@ -215,10 +223,13 @@ def test_documented_custom_boundary_has_unknown_inner_origin(inner_denies):
     with isolated_routes(build) as vs:
         trace = trace_access(_url(vs, "tested", pk=1), _user("boundary"))
     decision = trace.steps[trace.decided_by - 1]
-    assert trace.outcome == "denied" and calls == ["outer", "inner"]
-    assert decision.kind == "custom_gate" and decision.how == "observed_boundary"
+    assert trace.outcome == "denied"
+    assert calls == ["outer", "inner"]
+    assert decision.kind == "custom_gate"
+    assert decision.how == "observed_boundary"
     assert decision.source == f"{Outer.__module__}.{Outer.__qualname__}.has_permission"
-    assert "inner" in decision.message and "unknown" in decision.message
+    assert "inner" in decision.message
+    assert "unknown" in decision.message
     text = " ".join(section("Custom method boundaries").split())
     for phrase in (
         "observed_boundary",
@@ -303,18 +314,21 @@ def test_operational_boundaries_and_reference_links():
     for name in ("guardian", "nested", "resources"):
         doc = reference(name)
         links = re.findall(r"\]\(manage.md#([\w-]+)\)", doc)
-        assert "cv_access" in links and "diagnostic-limits" in links
+        assert "cv_access" in links
+        assert "diagnostic-limits" in links
         targets = {h.lower().replace(" ", "-") for h in re.findall(r"^#{2,3} ([\w -]+)$", reference(), re.M)}
         assert set(links) <= targets
         if name != "resources":
-            assert "custom-method-boundaries" in links and "list-count-boundary" in links
+            assert "custom-method-boundaries" in links
+            assert "list-count-boundary" in links
             text = " ".join(doc.split())
             assert "omitting the parent filter" in text
             assert "context-time parent scoping" in text
             assert "nested-list database" in text
     release = (ROOT / "CHANGELOG.md").read_text().split("## Unreleased", 1)[1].split("\n## ", 1)[0]
     added = release.split("### Added", 1)[1].split("\n### ", 1)[0]
-    assert "cv_access" in added and "CRUD_VIEWS_MANAGE_ACCESS_TRACE" in added
+    assert "cv_access" in added
+    assert "CRUD_VIEWS_MANAGE_ACCESS_TRACE" in added
 
 
 # Schema access, streams and validation failures (#375), bound to real command behavior.
@@ -381,7 +395,8 @@ def test_documented_invocation_streams_match_real_exits(monkeypatch):
     assert set(rows) == {"`--schema`", "Output validation failure", "Unknown user or wrong invocation"}
     code, stdout, stderr = invoke("--schema")
     assert (code, rows["`--schema`"][0]) == (0, 0)
-    assert json.loads(stdout) == export_schema() and not stderr
+    assert json.loads(stdout) == export_schema()
+    assert not stderr
     assert "no trace" in rows["`--schema`"][1]
     monkeypatch.setattr(cv_access, "trace_access", lambda path, actor: malformed_trace())
     for mode in ([], ["--as-json"]):
@@ -389,7 +404,8 @@ def test_documented_invocation_streams_match_real_exits(monkeypatch):
         with translation.override("en"), pytest.raises(CommandError) as caught:
             call_command("cv_access", "/x/", "--anonymous", *mode, stdout=out, stderr=err)
         assert caught.value.returncode == rows["Output validation failure"][0] == 2
-        assert not out.getvalue() and not err.getvalue()
+        assert not out.getvalue()
+        assert not err.getvalue()
         assert str(caught.value).startswith("Output validation failed (ValidationError): ")
     assert "`CommandError: Output validation failed (ValidationError): ...`" in rows["Output validation failure"][1]
     assert "no trace document" in rows["Output validation failure"][1]
@@ -416,7 +432,9 @@ def test_documented_validation_failure_is_not_an_outcome():
         assert phrase in text, phrase
     after_tables = section("Outcomes and streams").split("| Invocation or failure | Exit | Streams |", 1)[1]
     paragraph = " ".join(after_tables.split("\n\n", 1)[1].split("```", 1)[0].split())
-    assert "validation failure" in paragraph and "no trace document" in paragraph and "`--as-json`" in paragraph
+    assert "validation failure" in paragraph
+    assert "no trace document" in paragraph
+    assert "`--as-json`" in paragraph
 
 
 @pytest.mark.django_db
@@ -455,7 +473,8 @@ def test_documented_vocabularies_are_closed_sets():
     assert "Plan rows use the same kinds and only the `unavailable` result" in prose
     assert PlanRow.model_fields["kind"].annotation == Kind
     plan_result, none = get_args(PlanRow.model_fields["result"].annotation)
-    assert get_args(plan_result) == ("unavailable",) and none is type(None)
+    assert get_args(plan_result) == ("unavailable",)
+    assert none is type(None)
     assert set(get_args(Outcome)) == set(
         dict(re.findall(r"^\| `(\w+)` \| `(\d)` \|", section("Outcomes and streams"), re.M))
     )
@@ -467,7 +486,8 @@ def test_access_trace_contract_release_entry():
     for part in re.split(r"^### ", changelog, flags=re.M)[1:]:
         heading, body = part.split("\n", 1)
         entries += [(heading, entry) for entry in re.split(r"^- ", body, flags=re.M)[1:] if "(#375)" in entry]
-    assert len(entries) == 1 and entries[0][0] == "Added"
+    assert len(entries) == 1
+    assert entries[0][0] == "Added"
     entry = " ".join(entries[0][1].split())
     assert entry.startswith("**Access trace contract** (#375):")
     assert "docs/reference/manage.md#schema-and-compatibility" in entry

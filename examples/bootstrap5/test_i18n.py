@@ -186,15 +186,18 @@ def test_bulk_selection_msgids_are_translated():
     for msgid in msgids:
         entry = catalog.find(msgid)
         assert entry is not None, f"missing German entry: {msgid}"
-        assert entry.translated() and "fuzzy" not in entry.flags, msgid
+        assert entry.translated(), msgid
+        assert "fuzzy" not in entry.flags, msgid
     for singular, plural in (
         ("%(count)s document deleted.", "%(count)s documents deleted."),
         ("%(count)s document archived.", "%(count)s documents archived."),
         ("Owner assigned to %(count)s document.", "Owner assigned to %(count)s documents."),
     ):
         entry = catalog.find(singular)
-        assert entry is not None and entry.msgid_plural == plural
-        assert entry.translated() and "fuzzy" not in entry.flags
+        assert entry is not None
+        assert entry.msgid_plural == plural
+        assert entry.translated()
+        assert "fuzzy" not in entry.flags
         assert set(entry.msgstr_plural) == {0, 1}
         assert all("%(count)s" in message for message in entry.msgstr_plural.values())
 
@@ -293,7 +296,8 @@ def test_bulk_success_counts_only_eligible_documents(
     expected = (german if language == "de" else english)[count - 1]
     assert [str(message) for message in get_messages(response.wsgi_request)] == [expected]
     locked.refresh_from_db()
-    assert locked.status == "draft" and locked.owner is None
+    assert locked.status == "draft"
+    assert locked.owner is None
 
 
 def test_example_table_columns_mark_headers_for_translation():
@@ -494,7 +498,8 @@ def test_navigation_demo_catalog_entries():
         compiled = gettext_mod.GNUTranslations(stream)
     assert catalog.to_binary() == (directory / "django.mo").read_bytes()
     group = catalog.find("Experimental", msgctxt="feature group")
-    assert group is not None and group.msgstr == "Experimentell"
+    assert group is not None
+    assert group.msgstr == "Experimentell"
     assert compiled.pgettext("feature group", "Experimental") == "Experimentell"
     for path, line in group.occurrences:
         assert (
@@ -504,7 +509,9 @@ def test_navigation_demo_catalog_entries():
     for msgid, (german, paths) in NAVIGATION_MESSAGES.items():
         entry = catalog.find(msgid)
         assert entry is not None, f"missing German navigation entry: {msgid}"
-        assert not entry.obsolete and entry.translated() and "fuzzy" not in entry.flags
+        assert not entry.obsolete
+        assert entry.translated()
+        assert "fuzzy" not in entry.flags
         assert entry.msgstr == german
         assert sorted(re.findall(r"%\([^)]+\)s", entry.msgstr)) == sorted(re.findall(r"%\([^)]+\)s", msgid))
         assert compiled._catalog[msgid] == german
@@ -571,9 +578,11 @@ def test_navigation_demo_pages_render_german(client, django_user_model, kind, ke
     assert tree.get("aria-label") == f"Navigation für {owner.title}"
     assert "Aktueller Bereich" in main.text_content()
     assert tree.text_content().count("1 von 2 beantwortet") == 2
-    assert "Abgeschlossen" in tree.text_content() and "In Bearbeitung" in tree.text_content()
+    assert "Abgeschlossen" in tree.text_content()
+    assert "In Bearbeitung" in tree.text_content()
     assert not tree.xpath(".//b | .//em | .//*[@title='unsafe']")
-    assert owner.title in tree.text_content() and page.page.title in tree.text_content()
+    assert owner.title in tree.text_content()
+    assert page.page.title in tree.text_content()
     selected = tree.xpath(".//a[@aria-current]")
     assert len(selected) == 1
     is_current_page = key == ("update" if kind == "question" else "detail")
@@ -600,7 +609,8 @@ def test_navigation_demo_pages_render_german(client, django_user_model, kind, ke
         "de",
     ]
     (logout,) = document.xpath("//form[@action=$url]", url=reverse("logout"))
-    assert logout.get("method") == "post" and "Abmelden" in logout.text_content()
+    assert logout.get("method") == "post"
+    assert "Abmelden" in logout.text_content()
     assert logout.xpath('.//input[@name="csrfmiddlewaretoken"]/@value')
 
 
@@ -665,8 +675,11 @@ def test_experimental_sections_and_help_translations(client, django_user_model, 
     content = document.cssselect(".navigation-demo-help")[0] if key == "help" else document.cssselect(".card-body")[0]
     text = content.text_content()
     if key == "preview":
-        assert "Vorschau" in text and "Nicht beantwortet" in text
-        assert page.page.title in text and question.question.label in text and "Saved <strong>text</strong>" in text
+        assert "Vorschau" in text
+        assert "Nicht beantwortet" in text
+        assert page.page.title in text
+        assert question.question.label in text
+        assert "Saved <strong>text</strong>" in text
         assert not content.xpath(".//em | .//script | .//strong")
         question.delete()
         QuestionAnswer.objects.filter(page_answer=page).delete()
@@ -700,7 +713,8 @@ def test_experimental_sections_and_help_translations(client, django_user_model, 
         ]
         assert document.xpath('//form//input[@name="language"]/@value') == ["en", "de"]
         logout = document.xpath("//form[@action=$url]", url=reverse("logout"))[0]
-        assert "Abmelden" in logout.text_content() and logout.xpath('.//input[@name="csrfmiddlewaretoken"]')
+        assert "Abmelden" in logout.text_content()
+        assert logout.xpath('.//input[@name="csrfmiddlewaretoken"]')
         if kind != "owner":
             assert document.xpath('//a[@href=$url][normalize-space(.)="Hilfe"]', url=url)
 
@@ -734,7 +748,8 @@ def test_navigation_demo_entry_and_recovery_render_german(client, django_user_mo
     no_pages = page(detail)
     assert "Dieser Fragebogen hat noch keine Seiten." in " ".join(no_pages.xpath("//main//p//text()"))
     (tree,) = no_pages.xpath('//nav[@data-cv-experimental-navigation="tree"]')
-    assert owner.title in tree.text_content() and "0 von 0 beantwortet" in tree.text_content()
+    assert owner.title in tree.text_content()
+    assert "0 von 0 beantwortet" in tree.text_content()
     assert not tree.xpath(".//button")
 
 
@@ -762,7 +777,8 @@ def test_demo_early_429_navigation_without_resolver_match(monkeypatch):
     downstream.assert_not_called()
     limited.assert_called_once_with(request)
     assert response.status_code == 429
-    assert request.path == path and request.resolver_match is None
+    assert request.path == path
+    assert request.resolver_match is None
     assert "Zu viele Änderungen" in response.content.decode()
     (main,) = html.fromstring(response.content).xpath('//nav[@data-cv-experimental-navigation="top"]')
     assert main.get("aria-label") == "Hauptnavigation"

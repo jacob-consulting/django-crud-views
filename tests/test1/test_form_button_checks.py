@@ -467,7 +467,8 @@ def test_icon_availability_predicate(calls, font_calls, value, icons, libraries,
     with override_settings(**settings):
         assert icons_module._icon_available(value) is expected
     # resolving a renderer is allowed, invoking one is not
-    assert calls == [] and font_calls == []
+    assert calls == []
+    assert font_calls == []
 
 
 FONT_CLASS_CASES = [
@@ -682,7 +683,8 @@ def test_available_icons_are_silent_without_renderer_calls(create_form, calls, f
         with override_settings(CRUD_VIEWS_ICON_LIBRARIES=libraries or {}):
             assert _w292(AuthorCreateView) == []
             assert [m for m in check_viewsets() if m.id == "viewset.W292"] == []
-    assert calls == [] and font_calls == []
+    assert calls == []
+    assert font_calls == []
 
 
 @FONT_RENDERERS
@@ -859,18 +861,20 @@ def test_concrete_polymorphic_forms_are_each_inspected_once(monkeypatch, view_cl
         assert _w292(view_cls) == []
 
 
-def test_mode_errors_survive_and_hide_no_w292(create_form):
+def test_mode_errors_survive_and_hide_no_w292(create_form, form_map):
     create_form(_NoSubmitIcon)
     for strict in (True, False):
         with _strict(strict):
             # a malformed own map: E211 only, never a W292 or an exception
-            AuthorCreateView.cv_form_actions_label_mode = "icon"
+            form_map("icon")
             ids = [m.id for m in check_viewsets()]
-            assert "viewset.E211" in ids and "viewset.W292" not in ids
-            AuthorCreateView.cv_form_actions_label_mode = None
+            assert "viewset.E211" in ids
+            assert "viewset.W292" not in ids
+            form_map(None)
             with _floor("nope"):
                 ids = [m.id for m in check_viewsets()]
-            assert "crud_views.E108" in ids and "viewset.W292" not in ids
+            assert "crud_views.E108" in ids
+            assert "viewset.W292" not in ids
 
 
 # --- runtime: the dynamic guard in cv_button_data and real crispy renders ----------------------------------------
@@ -910,10 +914,13 @@ MISSING_ICONS = [
 @pytest.mark.parametrize("kind", KINDS)
 @pytest.mark.parametrize(("ctx", "settings"), MISSING_ICONS)
 def test_strict_missing_icon_raises_naming_the_kind(calls, font_calls, kind, ctx, settings):
-    with override_settings(CRUD_VIEWS_STRICT=True, **settings), pytest.raises(ValueError) as info:
-        cv_button_data(_form_ctx(kind, **ctx), "form")
+    with override_settings(CRUD_VIEWS_STRICT=True, **settings):
+        context = _form_ctx(kind, **ctx)
+        with pytest.raises(ValueError) as info:
+            cv_button_data(context, "form")
     assert f"form button {kind!r} renders icon-only" in str(info.value)
-    assert calls == [] and font_calls == []
+    assert calls == []
+    assert font_calls == []
 
 
 @pytest.mark.parametrize("kind", KINDS)
@@ -942,7 +949,8 @@ def test_non_strict_missing_icon_logs_and_uses_the_label(caplog, calls, font_cal
     assert first["cv_tag"] == "button"
     for action_only in ("cv_href", "cv_submit_target", "cv_modal", "cv_variant", "cv_disabled"):
         assert action_only not in first
-    assert calls == [] and font_calls == []
+    assert calls == []
+    assert font_calls == []
 
 
 def test_non_strict_fallback_keeps_caller_title_as_a_plain_attribute(caplog):
@@ -976,10 +984,12 @@ def test_missing_icon_outside_icon_mode_is_no_error(caplog, strict, mode):
 def test_caller_kind_and_type_stay_validated(strict):
     with _strict(strict):
         for bad in ({"cv_key": "primary"}, {"cv_type": "image"}):
+            ctx = _form_ctx(**bad)
             with pytest.raises(ValueError):
-                cv_button_data(_form_ctx(**bad), "form")
+                cv_button_data(ctx, "form")
+        ctx = _form_ctx()
         with pytest.raises(ValueError):
-            cv_button_data(_form_ctx(), "form", kind="menu-item")
+            cv_button_data(ctx, "form", kind="menu-item")
 
 
 class _OwnerlessForm(forms.Form):
@@ -1042,7 +1052,8 @@ def test_disabled_semantic_icon_never_calls_a_renderer(calls, font_calls, caplog
             (button,) = _crispy(Submit("submit", "Save"))
             assert not button.cssselect("i, svg")
             assert button.cssselect("span")[-1].text == "Save"
-    assert calls == [] and font_calls == []
+    assert calls == []
+    assert font_calls == []
 
 
 @pytest.mark.parametrize("strict", [True, False])
@@ -1060,7 +1071,8 @@ def test_host_form_renders_without_inline_probes_or_false_fallback(calls, font_c
     assert not button.cssselect("i, svg")
     assert button.get("title") == "Save"
     assert [r for r in caplog.records if r.name == BUTTON_LOGGER] == []
-    assert calls == [] and font_calls == []
+    assert calls == []
+    assert font_calls == []
 
 
 @pytest.mark.parametrize("strict", [True, False])
@@ -1075,7 +1087,8 @@ def test_disabled_host_semantic_icon_follows_the_missing_icon_policy(caplog, str
             return
         (button,) = _crispy(Submit("submit", "Save"))
     assert button.get("class").split() == ["btn", "btn-primary"]
-    assert button.get("title") is None and button.get("data-cv-tooltip") is None
+    assert button.get("title") is None
+    assert button.get("data-cv-tooltip") is None
     assert [s.text for s in button.cssselect("span")] == ["Save"]
     assert len([r for r in caplog.records if r.name == BUTTON_LOGGER]) == 1
 
@@ -1091,7 +1104,8 @@ def test_invalid_font_class_runtime_fallback(font_calls, caplog, strict, rendere
                 _crispy(Submit("submit", "Save", icon="bad:save"))
         else:
             (button,) = _crispy(Submit("submit", "Save", icon="bad:save"))
-            assert button.get("title") is None and button.get("data-cv-tooltip") is None
+            assert button.get("title") is None
+            assert button.get("data-cv-tooltip") is None
             assert [s.text for s in button.cssselect("span")] == ["Save"]
             assert len([r for r in caplog.records if r.name == BUTTON_LOGGER]) == 1
     assert font_calls == []
@@ -1120,7 +1134,8 @@ def _endpoint_buttons(client, path, name):
 
 
 def _assert_label_fallback(button, text):
-    assert button.get("title") is None and button.get("data-cv-tooltip") is None
+    assert button.get("title") is None
+    assert button.get("data-cv-tooltip") is None
     assert not button.cssselect("span.visually-hidden, i, svg")
     assert [s.text for s in button.cssselect("span")] == [text]
 

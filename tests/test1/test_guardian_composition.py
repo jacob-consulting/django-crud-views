@@ -49,8 +49,9 @@ def child_viewset():
 @pytest.mark.parametrize("view_class", [UnsafeUpdate, UnsafeList, LateObjectGate, LateQuerysetGate])
 def test_incomplete_child_composition_cannot_bypass_permission_gate(monkeypatch, child_viewset, view_class):
     monkeypatch.setattr(view_class, "cv_viewset", child_viewset)
+    view = view_class()
     with pytest.raises(ImproperlyConfigured, match=r"Guardian.*Mixin"):
-        view_class().has_permission()
+        view.has_permission()
 
 
 @pytest.mark.parametrize("view_class", [UnsafeUpdate, UnsafeList, LateObjectGate, LateQuerysetGate])
@@ -64,8 +65,9 @@ def test_incomplete_child_composition_rejected_before_parent_or_view_processing(
     monkeypatch.setattr(view_class, method, lambda *a, **k: HttpResponse("unguarded handler reached"), raising=False)
     request = getattr(RequestFactory(), method)("/")
     request.user = SimpleNamespace(is_authenticated=True, is_active=True)
+    view = view_class.as_view()
     with pytest.raises(ImproperlyConfigured, match=r"Guardian.*Mixin"):
-        view_class.as_view()(request)
+        view(request)
     assert calls == []
 
 
@@ -135,7 +137,8 @@ def test_scoped_composition_collector_preserves_complete_registry_findings(monke
     safe = SimpleNamespace(get_all_views=lambda: {"update": GuardianUpdateViewPermissionRequired})
     monkeypatch.setattr(registry, "_REGISTRY", {"first": first, "second": second, "safe": safe})
     scoped = checks.collect_guardian_composition_checks([first])
-    assert len(scoped) == 1 and scoped[0].obj is UnsafeUpdate
+    assert len(scoped) == 1
+    assert scoped[0].obj is UnsafeUpdate
     assert checks.collect_guardian_composition_checks([safe]) == []
     global_messages = checks.check_guardian_composition()
     assert global_messages == checks.collect_guardian_composition_checks([first, second, safe])

@@ -573,7 +573,8 @@ def test_none_middle_level_does_not_consume_the_nearest_position(chain_world, ev
         assert _status(ns, pub_view, "update", chain_world, pk=chain_world.note.pk) == 403
         assert _gates(events) == ["app.change_publisher"]
         assert _status(ns, pub_change, "update", chain_world, pk=chain_world.note.pk) == 200
-        assert "app.view_book" not in _gates(events) and "app.change_book" not in _gates(events)
+        assert "app.view_book" not in _gates(events)
+        assert "app.change_book" not in _gates(events)
 
 
 @pytest.mark.django_db
@@ -628,8 +629,10 @@ def test_nested_custom_request_without_entry_fails_before_any_lookup(chain_world
         sfx, pub=none if all_none else None, book=none if all_none else None, note=AncestorPolicy(cascade=cascade)
     ) as ns:
         user = _user(f"u_c_{sfx}", (Book, "change"), (Publisher, "view"))
+        client = _client(user)
+        url = ns.url("approve", chain_world, pk=chain_world.note.pk)
         with pytest.raises(ImproperlyConfigured, match=r"'approve'"):
-            _client(user).get(ns.url("approve", chain_world, pk=chain_world.note.pk))
+            client.get(url)
         assert [e for e in events if e[0] == "queryset"] == []
 
 
@@ -646,8 +649,10 @@ def test_nested_custom_request_with_entry_is_gated_by_it(chain_world, sfx):
 def test_unknown_action_key_fails_nested_requests(chain_world, sfx):
     with _three_level(sfx, note=AncestorPolicy(actions={"nope": READ})) as ns:
         user = _user(f"u_k_{sfx}", (Book, "view"), (Publisher, "view"))
+        client = _client(user)
+        url = ns.url("list", chain_world)
         with pytest.raises(ImproperlyConfigured, match=r"actions\['nope'\]"):
-            _client(user).get(ns.url("list", chain_world))
+            client.get(url)
 
 
 @pytest.mark.django_db

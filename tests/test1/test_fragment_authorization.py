@@ -1262,7 +1262,8 @@ def test_two_child_declaration_round_trips_emitted_index_and_keeps_gates(fr, wor
     meta = _formset_metadata(page.content)
     notes_prefix = f"books-notes-{pa.pk}-0-0-{ba.pk}-0"
     memos_prefix = f"books-memos-{pa.pk}-0-0-{ba.pk}-1"
-    assert notes_prefix in meta and memos_prefix in meta
+    assert notes_prefix in meta
+    assert memos_prefix in meta
     before = _counts()
 
     # first child: the fragment extends its initialized formset
@@ -1306,7 +1307,8 @@ def test_two_child_declaration_round_trips_emitted_index_and_keeps_gates(fr, wor
     saved.refresh_from_db()
     ba.refresh_from_db()
     pa.refresh_from_db()
-    assert saved.book_id == ba.pk and ba.publisher_id == pa.pk
+    assert saved.book_id == ba.pk
+    assert ba.publisher_id == pa.pk
     assert not world.book_b.notes.filter(pk=saved.pk).exists()
 
 
@@ -1464,7 +1466,8 @@ def test_server_fragment_dom_round_trip(fr, world, mode, capability, layout, mon
     parent.refresh_from_db()
     pa.refresh_from_db()
     assert Book.objects.filter(pk=ba.pk, publisher=pa).exists(), "unmarked initial parent must survive the DOM POST"
-    assert child.book_id == parent.pk and parent.publisher_id == pa.pk
+    assert child.book_id == parent.pk
+    assert parent.publisher_id == pa.pk
 
 
 @pytest.mark.parametrize("layout", ["classic", "compact"])
@@ -1523,7 +1526,8 @@ def test_second_child_under_unsaved_integer_parent_posts(fr, world, creating):
     note.refresh_from_db()
     book.refresh_from_db()
     publisher.refresh_from_db()
-    assert note.book_id == book.pk and book.publisher_id == publisher.pk
+    assert note.book_id == book.pk
+    assert book.publisher_id == publisher.pk
 
 
 # ── declared child positions inside a parent prefix (three levels) ────────────
@@ -1667,7 +1671,9 @@ def test_deeper_second_sibling_fragment_posts(fr, world, deep_leaf_formset, monk
     saved.refresh_from_db()
     note.refresh_from_db()
     ba.refresh_from_db()
-    assert saved.note_id == note.pk and note.book_id == ba.pk and ba.publisher_id == pa.pk
+    assert saved.note_id == note.pk
+    assert note.book_id == ba.pk
+    assert ba.publisher_id == pa.pk
 
 
 # ── A07/A14: persisted UUID ancestry and unsaved UUID-default rows ────────────
@@ -2031,5 +2037,6 @@ def test_uuid_second_child_fragment_posts_to_its_emitted_parent(uu, uworld, pare
     saved.refresh_from_db()
     intended.refresh_from_db()
     author.refresh_from_db()
-    assert saved.row_id == intended.pk and intended.author_id == author.pk
+    assert saved.row_id == intended.pk
+    assert intended.author_id == author.pk
     assert isinstance(intended.pk, uuid.UUID)

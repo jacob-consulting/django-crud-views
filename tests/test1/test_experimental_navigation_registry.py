@@ -434,7 +434,8 @@ def test_owner_attachment_real_descendants_reuse_loaded_identity(registry, clien
         assert result is not direct_result
         assert result.nodes[0].metadata == {"seen": 1}
         assert direct_result.nodes[0].metadata == {"seen": 2}
-        assert root.pk == book.pk and higher.pk == publisher.pk
+        assert root.pk == book.pk
+        assert higher.pk == publisher.pk
         assert all(
             ctx.root is root
             and ctx.known_ancestors == (higher,)
@@ -497,7 +498,8 @@ def test_owner_missing_outside_and_explicit_off_page_context(registry, django_as
         with django_assert_num_queries(0):
             result = api.resolve_navigation("owner", context)
         assert result.nodes[0].label == "Explicit root"
-        assert calls[0].root is root and calls[0].view is None
+        assert calls[0].root is root
+        assert calls[0].view is None
         with pytest.raises(ImproperlyConfigured, match="not resolved"):
             api.resolve_navigation("owner", api.NavigationContext(request=request))
 
@@ -521,7 +523,8 @@ def test_template_explicit_root_global_lookup_and_saved_result_reuse(registry):
     ).render(context)
     assert html.count('href="/root/"') == 2
     assert len(provider_calls) == 1
-    assert provider_calls[0].root == "Explicit caption" and provider_calls[0].view is None
+    assert provider_calls[0].root == "Explicit caption"
+    assert provider_calls[0].view is None
     assert context["tree"].to_data()[0]["id"] == "root"
     assert len(provider_calls) == 1
 

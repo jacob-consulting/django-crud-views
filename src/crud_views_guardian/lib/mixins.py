@@ -1,6 +1,7 @@
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied
 from django.http import Http404
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop
 from django.views.generic.detail import SingleObjectMixin
 from django.views.generic.list import MultipleObjectMixin
 
@@ -10,6 +11,12 @@ from crud_views.lib.ancestors import _immediate_parent_access, _resolved_parent
 from crud_views.lib.link_access import _higher_ancestor_gates, _known_link_ancestors
 from crud_views.lib.view import CrudView
 from crud_views_guardian.lib.permissions import _get_guardian_checker
+
+_ANONYMOUS_POLICY_MESSAGE = gettext_noop("anonymous policy: %(behavior)s")
+_INACTIVE_ACTOR_MESSAGE = gettext_noop("inactive actor")
+_OBJECT_PERMISSION_SOURCE = "GuardianObjectPermissionMixin.has_permission"
+_QUERYSET_PERMISSION_SOURCE = "GuardianQuerysetMixin.has_permission"
+_PARENT_DISPATCH_SOURCE = "GuardianParentPermissionMixin.dispatch"
 
 
 def _record_guardian_actor(view, result, source, message=None):
@@ -128,7 +135,7 @@ class GuardianObjectPermissionMixin:
             _record_guardian_actor(
                 self,
                 "not_found" if self.cv_guardian_anonymous_behavior == "404" else "denied",
-                "GuardianObjectPermissionMixin.has_permission",
+                _OBJECT_PERMISSION_SOURCE,
                 _("anonymous policy: %(behavior)s") % {"behavior": self.cv_guardian_anonymous_behavior},
             )
             if self.cv_guardian_anonymous_behavior == "404":
@@ -137,13 +144,13 @@ class GuardianObjectPermissionMixin:
                 raise PermissionDenied
             return False  # triggers Django's handle_no_permission() → redirect to login
         if _guardian_inactive_actor(self.request.user):
-            _record_guardian_actor(self, "denied", "GuardianObjectPermissionMixin.has_permission", _("inactive actor"))
+            _record_guardian_actor(self, "denied", _OBJECT_PERMISSION_SOURCE, _("inactive actor"))
             raise PermissionDenied
-        _record_guardian_actor(self, "passed", "GuardianObjectPermissionMixin.has_permission")
+        _record_guardian_actor(self, "passed", _OBJECT_PERMISSION_SOURCE)
         return True
 
     def _cv_ancestor_actor_response(self, *, protected: bool):
-        # nested requests: Guardian's explicit actor rules in both ancestry modes (phase 06.18)
+        # Shared guard keyword; Guardian's explicit actor rules apply in both protected/all-none modes.
         return _guardian_actor_response(self)
 
     def _check_object_perm(self, user, perm: str, obj) -> bool:
@@ -272,7 +279,7 @@ class GuardianQuerysetMixin:
             _record_guardian_actor(
                 self,
                 "not_found" if self.cv_guardian_anonymous_behavior == "404" else "denied",
-                "GuardianQuerysetMixin.has_permission",
+                _QUERYSET_PERMISSION_SOURCE,
                 _("anonymous policy: %(behavior)s") % {"behavior": self.cv_guardian_anonymous_behavior},
             )
             if self.cv_guardian_anonymous_behavior == "404":
@@ -281,13 +288,13 @@ class GuardianQuerysetMixin:
                 raise PermissionDenied
             return False  # triggers Django's handle_no_permission() → redirect to login
         if _guardian_inactive_actor(self.request.user):
-            _record_guardian_actor(self, "denied", "GuardianQuerysetMixin.has_permission", _("inactive actor"))
+            _record_guardian_actor(self, "denied", _QUERYSET_PERMISSION_SOURCE, _("inactive actor"))
             raise PermissionDenied
-        _record_guardian_actor(self, "passed", "GuardianQuerysetMixin.has_permission")
+        _record_guardian_actor(self, "passed", _QUERYSET_PERMISSION_SOURCE)
         return True
 
     def _cv_ancestor_actor_response(self, *, protected: bool):
-        # nested requests: Guardian's explicit actor rules in both ancestry modes (phase 06.18)
+        # Shared guard keyword; Guardian's explicit actor rules apply in both protected/all-none modes.
         return _guardian_actor_response(self)
 
     @classmethod
@@ -467,6 +474,22 @@ class GuardianParentPermissionMixin:
             return True
         return super().has_permission()
 
+    def _guardian_check_parent_state(self, user):
+        """Apply the no-object endpoint's state gate to the guard-resolved immediate parent."""
+        parent = _resolved_parent(self)
+        enabled = self.cv_action_enabled(user, parent)
+        recorder = get_recorder()
+        if recorder is not None:
+            recorder.record(
+                self,
+                "action_state",
+                object=_object_identity(parent),
+                result="passed" if enabled else "denied",
+                source=_PARENT_DISPATCH_SOURCE,
+            )
+        if not enabled:
+            raise PermissionDenied
+
     def dispatch(self, request, *args, **kwargs):
         self._guardian_validate_child_composition()
         if self.cv_viewset.parent is not None:
@@ -482,31 +505,19 @@ class GuardianParentPermissionMixin:
             # (detail/update/delete) carry a row and are gated in get_object() with that row, so they must NOT also
             # be gated here with the parent (that would invoke cv_action_enabled with the wrong object type).
             if not self.cv_object:
-                parent = _resolved_parent(self)
-                enabled = self.cv_action_enabled(request.user, parent)
-                recorder = get_recorder()
-                if recorder is not None:
-                    recorder.record(
-                        self,
-                        "action_state",
-                        object=_object_identity(parent),
-                        result="passed" if enabled else "denied",
-                        source="GuardianParentPermissionMixin.dispatch",
-                    )
-                if not enabled:
-                    raise PermissionDenied
+                self._guardian_check_parent_state(request.user)
             return super().dispatch(request, *args, **kwargs)
         # top-level: the guard does nothing, so Guardian's actor rules apply here
         if not request.user.is_authenticated:
             return self._guardian_deny_anonymous()
         if _guardian_inactive_actor(request.user):
-            _record_guardian_actor(self, "denied", "GuardianParentPermissionMixin.dispatch", _("inactive actor"))
+            _record_guardian_actor(self, "denied", _PARENT_DISPATCH_SOURCE, _("inactive actor"))
             raise PermissionDenied  # before any None-policy, method or fragment handling (D-11)
-        _record_guardian_actor(self, "passed", "GuardianParentPermissionMixin.dispatch")
+        _record_guardian_actor(self, "passed", _PARENT_DISPATCH_SOURCE)
         return super().dispatch(request, *args, **kwargs)
 
     def _cv_ancestor_actor_response(self, *, protected: bool):
-        # nested requests: the guard calls this after static validation (D-32), in both ancestry modes
+        # Shared guard keyword, after static validation; Guardian admits actors identically in both modes.
         return _guardian_actor_response(self)
 
     def _guardian_deny_anonymous(self):

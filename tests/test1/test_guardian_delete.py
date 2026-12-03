@@ -177,7 +177,8 @@ def test_guardian_delete_preview_limit_blocking(
         assert response.status_code == (422 if modal and method == "post" else 200)
         assert response.context["has_protected_objects"] is True
         content = response.content.decode()
-        assert "<form" not in content and hidden.title not in content
+        assert "<form" not in content
+        assert hidden.title not in content
         expected = blockers[:limit] if preview and visible else []
         if preview:
             assert response.context["protected_objects"] == [{"obj": obj, "url": None} for obj in expected]
@@ -256,7 +257,8 @@ def test_partial_provider_no_view_and_through_projection(
         raise AssertionError("provider protection must block mutation")
 
     def provider(self, boundaries, *, using):
-        assert using == "default" and len(boundaries) == 1
+        assert using == "default"
+        assert len(boundaries) == 1
         return [DeletePreviewContribution(boundaries[0], deleted=(row,), protected=(royalty,))]
 
     monkeypatch.setattr(Publisher, "delete", delete)

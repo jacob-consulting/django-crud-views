@@ -78,7 +78,10 @@
   "resolve_model_ids": "omit",
   "review": {
     "timeouts": {
-      "opencode": 1200
+      "opencode": 1800
+    },
+    "max_prompt_tokens_per_reviewer": {
+      "codex": 200000
     }
   }
 }

@@ -2985,9 +2985,12 @@ Plans:
 4. The `readme-examples` workflow remains green on all three operating systems.
 **Out of scope:** Migration-guide restructuring (06.67), base-template documentation (06.68), tutorial expansion (06.69) and `stability.md` (06.62/06.66).
 **Wave coordination:** No implementation-file overlap with other wave 1 phases is declared. All phases append to `CHANGELOG.md`; preserve both sides when resolving shared-heading conflicts.
-**Plans:** 0 plans
+**Plans:** 0/3 plans executed
 
 Plans:
+- [ ] 06.64-01-PLAN.md
+- [ ] 06.64-02-PLAN.md
+- [ ] 06.64-03-PLAN.md
 - [ ] TBD (run $gsd-plan-phase 06.64 to break down)
 
 ### Phase 06.65: Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) (INSERTED)

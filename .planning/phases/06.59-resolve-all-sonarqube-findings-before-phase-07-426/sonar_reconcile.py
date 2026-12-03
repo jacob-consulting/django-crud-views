@@ -536,8 +536,13 @@ def check_authorization(record, root=ROOT):
     packet_text = bound_file(packet, root).read_text()
     block = re.search(r"(?ms)^```json\s*\n(.*?)^```", packet_text)
     prepared = json.loads(block.group(1) if block else packet_text)
+    purpose = record.get("purpose", "combined")
+    require(purpose in {"combined", "sonar-dispositions"}, "unsupported authorization purpose")
     require(
-        prepared.get("project") == PROJECT and prepared.get("publish") is True and prepared.get("integrate") is True,
+        prepared.get("project") == PROJECT
+        and (
+            purpose == "sonar-dispositions" or (prepared.get("publish") is True and prepared.get("integrate") is True)
+        ),
         "wrong publication packet",
     )
     approval = record.get("approval", {})
@@ -546,7 +551,12 @@ def check_authorization(record, root=ROOT):
     )
     date(approval.get("at"))
     require(
-        set(approval.get("actions", [])) >= {"sonar-dispositions", "publish", "integrate"},
+        set(approval.get("actions", []))
+        >= (
+            {"sonar-dispositions"}
+            if purpose == "sonar-dispositions"
+            else {"sonar-dispositions", "publish", "integrate"}
+        ),
         "publication/integration authority missing",
     )
     actions = unique(record.get("issues"), lambda row: (row.get("scope"), row.get("key")), "authorized actions")
@@ -570,10 +580,72 @@ def check_authorization(record, root=ROOT):
     return actions
 
 
+def publication_approval(record, mode, root):
+    """New publication authority is independent of the later issue-action packet."""
+    envelope = record.get("publication_approval", {})
+    packet_ref = envelope.get("packet", {})
+    packet = read(bound_file(packet_ref, root))
+    approval = envelope.get("approval", {})
+    expected_sha = record["main_sha"] if mode == "main-update" else record["head_sha"]
+    require(
+        packet.get("project") == PROJECT
+        and packet.get("mode") == mode
+        and packet.get("sha") == expected_sha
+        and packet.get("merge_sha") == record["merge_sha"],
+        "wrong publication approval target",
+    )
+    actions = {"publish-main"} if mode == "main-update" else {"publish", "integrate"}
+    require(
+        approval.get("actor")
+        and approval.get("packet_sha256") == packet_ref["sha256"]
+        and set(approval.get("actions", [])) >= actions,
+        "exact publication authority missing",
+    )
+    if mode == "pr-merge":
+        require(packet.get("publish") is True and packet.get("integrate") is True, "publication actions missing")
+    bound_file(approval.get("evidence", {}), root)
+    require(date(approval.get("at")) <= date(record.get("published_at")), "publication predates approval")
+
+
+def check_main_update(record, root):
+    """One direct-main update descending the factual original PR merge, without rewriting history."""
+    main, merge = record["main_sha"], record["merge_sha"]
+    require(main != merge, "main update must advance original merge")
+    revision(main, root)
+    revision(merge, root)
+    base = record["github_pr"].get("base", {}).get("sha")
+    revision(base, root)
+    subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", base, merge], check=True)
+    subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", merge, main], check=True)
+    live = record["github_main"]
+    require(
+        live.get("html_url") == "https://github.com/jacob-consulting/django-crud-views/commit/" + main,
+        "wrong main commit repository",
+    )
+    parents = git("rev-list", "--parents", "-n", "1", main, root=root).split()[1:]
+    require([row.get("sha") for row in live.get("parents", [])] == parents and parents, "wrong main commit parents")
+    compare = record.get("github_compare", {})
+    require(
+        compare.get("status") == "ahead"
+        and compare.get("base_commit", {}).get("sha") == merge
+        and compare.get("merge_base_commit", {}).get("sha") == merge,
+        "main does not descend original merge",
+    )
+    commits = compare.get("commits", [])
+    require(commits and commits[-1].get("sha") == main, "wrong compared main tip")
+    # This reference preserves the actual earlier request, including an unknown timestamp.
+    # It grants no new permission and makes no assertion about unknown historical chronology.
+    bound_file(record.get("historical_authorization", {}), root)
+    require(
+        date(record.get("pr_published_at")) <= date(record["merged_at"]) <= date(record.get("published_at")),
+        "invalid historical PR/publication chronology",
+    )
+
+
 def check_publication(record, root=ROOT):
     require(record.get("project") == PROJECT, "wrong publication project")
-    auth = read(bound_file(record.get("authorization", {}), root))
-    check_authorization(auth, root)
+    mode = record.get("mode", "pr-merge")
+    require(mode in {"pr-merge", "main-update"}, "unsupported publication mode")
     for field in ("head_sha", "merge_sha", "main_sha"):
         require(SHA.fullmatch(record.get(field, "")), f"invalid {field}")
     pr = record.get("github_pr", {})
@@ -585,21 +657,29 @@ def check_publication(record, root=ROOT):
     expected_url = f"https://github.com/jacob-consulting/django-crud-views/pull/{record['pull_request']}"
     require(pr.get("html_url") == expected_url, "wrong repository PR")
     require(record.get("github_main", {}).get("sha") == record["main_sha"], "wrong integrated main")
-    require(
-        record["main_sha"] == record["merge_sha"],
-        "main advanced beyond reviewed merge; collect an explicit new publication",
-    )
     require(date(record.get("merged_at")) == date(pr.get("merged_at")), "wrong merge timestamp")
-    require(
-        date(record["merged_at"]) >= date(record.get("published_at")) >= date(auth["approval"]["at"]),
-        "publication predates approval",
-    )
+    if mode == "main-update":
+        publication_approval(record, mode, root)
+        check_main_update(record, root)
+    else:
+        require(
+            record["main_sha"] == record["merge_sha"],
+            "main advanced beyond reviewed merge; collect an explicit new publication",
+        )
+        require(date(record["merged_at"]) >= date(record.get("published_at")), "publication after merge")
+        if "publication_approval" in record:
+            publication_approval(record, mode, root)
+        else:
+            auth = read(bound_file(record.get("authorization", {}), root))
+            check_authorization(auth, root)
+            require(auth.get("purpose", "combined") == "combined", "publication authority missing")
+            require(date(record["published_at"]) >= date(auth["approval"]["at"]), "publication predates approval")
     refs = record.get("review_refs")
     require(isinstance(refs, list) and refs, "missing review references")
     for ref in refs:
         check_review(
             read(bound_file(ref, root)),
-            record["head_sha"],
+            record["main_sha"] if mode == "main-update" else record["head_sha"],
             root,
             root / str(PHASE.relative_to(ROOT)) if root == ROOT else root,
         )
@@ -679,7 +759,8 @@ def gate(capture, publication, snapshot, research, root=ROOT, expected_keys=None
         expected_keys = {row["key"] for row in snapshot["main"]["inventory"]["issues"]}
     require(tracked == expected_keys, "new/unexplained analysis keys")
     require(analysis["revision"] == publication["main_sha"], "wrong main analysis SHA")
-    require(date(analysis["date"]) >= date(publication["merged_at"]), "analysis predates publication")
+    latest = publication["published_at"] if publication.get("mode") == "main-update" else publication["merged_at"]
+    require(date(analysis["date"]) >= date(latest), "analysis predates publication")
     processing = capture.get("processing", {})
     require(processing.get("status") == 200, "missing processing receipt")
     ce = processing.get("data", {})
@@ -695,7 +776,10 @@ def gate(capture, publication, snapshot, research, root=ROOT, expected_keys=None
     pr = str(publication["pull_request"])
     pr_meta = capture["before"]["pull_requests"].get(pr, {})
     require(pr_meta.get("commit", {}).get("sha") == publication["head_sha"], "missing/wrong remediation PR analysis")
-    require(date(pr_meta.get("analysisDate")) >= date(publication["published_at"]), "stale remediation PR analysis")
+    pr_published = (
+        publication["pr_published_at"] if publication.get("mode") == "main-update" else publication["published_at"]
+    )
+    require(date(pr_meta.get("analysisDate")) >= date(pr_published), "stale remediation PR analysis")
     pr_scope = capture["scopes"].get("pr:" + pr, {})
     pr_gate = pr_scope.get("gate", {})
     require(

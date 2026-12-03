@@ -454,6 +454,259 @@ def test_remote_modes_accept_complete_synthetic_evidence(evidence):
     assert sonar.gate(capture, published, snapshot, research, root)["key"] == "analysis-one"
 
 
+def staged_fixture(evidence, mode="main-update"):
+    """Synthetic chronology only: old PR, later issue approval, then approved main push."""
+    root, _, _, _, capture, _ = evidence
+    auth, published, remote = remote_fixture(evidence)
+    auth["purpose"] = "sonar-dispositions"
+    auth["approval"].update(at="2026-12-02T19:00:00Z", actions=["sonar-dispositions"])
+    packet = sonar.read(root / "packet.json")
+    packet.pop("publish")
+    packet.pop("integrate")
+    auth["packet"] = write(root / "packet.json", packet)
+    auth["approval"]["packet_sha256"] = auth["packet"]["sha256"]
+    published["authorization"] = remote["authorization"] = write(root / "authorization.json", auth)
+    remote["issues"][0]["at"] = "2026-12-02T19:30:00Z"
+    published["mode"] = mode
+    if mode == "main-update":
+        published["github_pr"]["base"]["sha"] = published["merge_sha"]
+        # Commit actual changed source in the temporary repo, retaining the original PR commit.
+        subprocess.run(["git", "-C", str(root), "add", "source.py", "test_source.py"], check=True)
+        subprocess.run(
+            [
+                "git",
+                "-C",
+                str(root),
+                "-c",
+                "user.name=Evidence",
+                "-c",
+                "user.email=evidence@example.test",
+                "-c",
+                "core.hooksPath=/dev/null",
+                "commit",
+                "-qm",
+                "main update",
+            ],
+            check=True,
+        )
+        sha = sonar.git("rev-parse", "HEAD", root=root)
+        published.update(main_sha=sha, pr_published_at=published["published_at"], published_at="2026-12-02T21:00:00Z")
+        published["historical_authorization"] = write(
+            root / "historical.json", {"request": "create PR; merge when ready", "at": None}
+        )
+        published["github_main"] = {
+            "sha": sha,
+            "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/" + sha,
+            "parents": [{"sha": published["merge_sha"]}],
+        }
+        published["github_compare"] = {
+            "status": "ahead",
+            "base_commit": {"sha": published["merge_sha"]},
+            "merge_base_commit": {"sha": published["merge_sha"]},
+            "commits": [{"sha": sha}],
+        }
+        published["review_refs"] = [accepted_review(root, sha)]
+        capture["before"]["main"].update(revision=sha, date="2026-12-02T22:00:00Z")
+        capture["after"] = copy.deepcopy(capture["before"])
+    approved_sha = published["main_sha"] if mode == "main-update" else published["head_sha"]
+    approval_packet = write(
+        root / "publication-packet.json",
+        {
+            "project": sonar.PROJECT,
+            "mode": mode,
+            "sha": approved_sha,
+            "merge_sha": published["merge_sha"],
+            "publish": True,
+            "integrate": True,
+        },
+    )
+    published["publication_approval"] = {
+        "packet": approval_packet,
+        "approval": {
+            "actor": "maintainer",
+            "at": "2026-12-02T20:00:00Z" if mode == "main-update" else "2026-12-02T15:00:00Z",
+            "packet_sha256": approval_packet["sha256"],
+            "actions": ["publish-main"] if mode == "main-update" else ["publish", "integrate"],
+            "evidence": write(root / "publication-request.json", {"request": "approve exact publication packet"}),
+        },
+    }
+    return auth, published, remote
+
+
+@pytest.mark.parametrize("mode", ["pr-merge", "main-update"])
+def test_staged_issue_and_publication_approvals_have_independent_chronology(evidence, mode):
+    root, snapshot, research, _, capture, _ = evidence
+    auth, published, remote = staged_fixture(evidence, mode)
+    assert sonar.check_authorization(auth, root)
+    sonar.check_publication(published, root)
+    assert sonar.check_remote_write(remote, root)
+    assert sonar.gate(capture, published, snapshot, research, root)["revision"] == published["main_sha"]
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "mode",
+        "no-approval",
+        "wrong-project",
+        "wrong-approved-sha",
+        "wrong-packet-hash",
+        "missing-permission",
+        "late-approval",
+        "missing-evidence",
+        "unknown-history",
+        "same-merge",
+        "wrong-parent",
+        "wrong-compare-base",
+        "wrong-compare-tip",
+        "wrong-main-url",
+        "wrong-review",
+        "missing-review",
+        "stale-main",
+        "wrong-main",
+        "stale-pr",
+        "wrong-pr",
+        "late-pr-publication",
+        "missing-pr-date",
+        "stale-main-gate",
+        "missing-pr-base",
+        "nonancestor-merge",
+        "wrong-compare-status",
+        "wrong-compare-start",
+    ],
+)
+def test_staged_main_update_rejects_unbound_or_stale_proof(evidence, bad):
+    root, snapshot, research, _, capture, _ = evidence
+    _, published, _ = staged_fixture(evidence)
+    approval = published["publication_approval"]["approval"]
+    if bad == "mode":
+        published["mode"] = "unsupported"
+    elif bad == "no-approval":
+        published.pop("publication_approval")
+    elif bad in {"wrong-project", "wrong-approved-sha"}:
+        packet = sonar.read(root / "publication-packet.json")
+        packet["project" if bad == "wrong-project" else "sha"] = (
+            "other" if bad == "wrong-project" else published["head_sha"]
+        )
+        published["publication_approval"]["packet"] = write(root / "publication-packet.json", packet)
+        approval["packet_sha256"] = published["publication_approval"]["packet"]["sha256"]
+    elif bad == "wrong-packet-hash":
+        approval["packet_sha256"] = "wrong"
+    elif bad == "missing-permission":
+        approval["actions"] = ["publish", "integrate"]
+    elif bad == "late-approval":
+        approval["at"] = "2026-12-02T21:01:00Z"
+    elif bad == "missing-evidence":
+        approval.pop("evidence")
+    elif bad == "unknown-history":
+        published.pop("historical_authorization")
+    elif bad == "same-merge":
+        published["main_sha"] = published["merge_sha"]
+    elif bad == "wrong-parent":
+        published["github_main"]["parents"] = [{"sha": "0" * 40}]
+    elif bad == "wrong-compare-base":
+        published["github_compare"]["merge_base_commit"]["sha"] = "0" * 40
+    elif bad == "wrong-compare-start":
+        published["github_compare"]["base_commit"]["sha"] = "0" * 40
+    elif bad == "wrong-compare-status":
+        published["github_compare"]["status"] = "diverged"
+    elif bad == "missing-pr-base":
+        published["github_pr"]["base"].pop("sha")
+    elif bad == "nonancestor-merge":
+        # A known descendant cannot serve as the historical merge ancestor of its parent.
+        subprocess.run(
+            [
+                "git",
+                "-C",
+                str(root),
+                "-c",
+                "user.name=Evidence",
+                "-c",
+                "user.email=evidence@example.test",
+                "-c",
+                "core.hooksPath=/dev/null",
+                "commit",
+                "--allow-empty",
+                "-qm",
+                "later",
+            ],
+            check=True,
+        )
+        later = sonar.git("rev-parse", "HEAD", root=root)
+        published["merge_sha"] = published["github_pr"]["merge_commit_sha"] = later
+        packet = sonar.read(root / "publication-packet.json")
+        packet["merge_sha"] = later
+        published["publication_approval"]["packet"] = write(root / "publication-packet.json", packet)
+        approval["packet_sha256"] = published["publication_approval"]["packet"]["sha256"]
+    elif bad == "wrong-compare-tip":
+        published["github_compare"]["commits"] = [{"sha": published["merge_sha"]}]
+    elif bad == "wrong-main-url":
+        published["github_main"]["html_url"] = "https://github.com/other/repo/commit/" + published["main_sha"]
+    elif bad == "wrong-review":
+        published["review_refs"] = [accepted_review(root, published["head_sha"])]
+    elif bad == "missing-review":
+        published["review_refs"] = []
+    elif bad == "stale-main":
+        capture["before"]["main"]["date"] = "2026-12-02T20:30:00Z"
+    elif bad == "wrong-main":
+        capture["before"]["main"]["revision"] = published["merge_sha"]
+    elif bad == "stale-pr":
+        capture["before"]["pull_requests"]["500"]["analysisDate"] = "2026-12-02T15:30:00Z"
+    elif bad == "wrong-pr":
+        capture["before"]["pull_requests"]["500"]["commit"]["sha"] = published["main_sha"]
+    elif bad == "late-pr-publication":
+        published["pr_published_at"] = "2026-12-02T18:00:00Z"
+    elif bad == "missing-pr-date":
+        published.pop("pr_published_at")
+    else:
+        capture["processing"]["data"]["current"]["analysisId"] = "old-analysis"
+    capture["after"] = copy.deepcopy(capture["before"])
+    with pytest.raises((ValueError, subprocess.CalledProcessError)):
+        sonar.gate(capture, published, snapshot, research, root)
+
+
+@pytest.mark.parametrize("bad", ["purpose", "project", "permission", "approval-action", "late-write", "changed-reason"])
+def test_staged_issue_approval_preserves_exact_action_and_write_checks(evidence, bad):
+    root = evidence[0]
+    auth, _, remote = staged_fixture(evidence)
+    if bad == "purpose":
+        auth["purpose"] = "publish-main"
+    elif bad == "project":
+        auth["issues"][0]["raw_issue"]["project"] = "other"
+    elif bad == "permission":
+        auth["issues"][0]["raw_issue"]["actions"] = []
+    elif bad == "approval-action":
+        auth["approval"]["actions"] = ["publish-main"]
+    elif bad == "late-write":
+        auth["approval"]["at"] = "2026-12-02T20:00:00Z"
+    else:
+        auth["issues"][0]["comment"] = "unapproved reason"
+    remote["authorization"] = write(root / "authorization.json", auth)
+    with pytest.raises(ValueError):
+        sonar.check_remote_write(remote, root)
+
+
+@pytest.mark.parametrize("bad", ["late-approval", "wrong-head", "missing-permission"])
+def test_staged_pr_publication_retains_strict_authority(evidence, bad):
+    root = evidence[0]
+    _, published, _ = staged_fixture(evidence, "pr-merge")
+    if bad == "late-approval":
+        published["publication_approval"]["approval"]["at"] = "2026-12-02T16:01:00Z"
+    elif bad == "wrong-head":
+        published["head_sha"] = "0" * 40
+    else:
+        published["publication_approval"]["approval"]["actions"] = ["sonar-dispositions"]
+    with pytest.raises(ValueError):
+        sonar.check_publication(published, root)
+
+
+def test_staged_publication_does_not_depend_on_pending_issue_authority(evidence):
+    root = evidence[0]
+    _, published, _ = staged_fixture(evidence)
+    published.pop("authorization")
+    sonar.check_publication(published, root)
+
+
 @pytest.mark.parametrize(
     "bad",
     [

@@ -1,0 +1,219 @@
+{
+  "schema": "06.59-main-resume-helper-v1",
+  "project": "jacob-consulting_django-crud-views",
+  "owner_task": "06.59-01-03",
+  "status": "helper-tested; independent review and final receipt refresh pending",
+  "recorded_at": "2026-12-03T09:58:47.205736+00:00",
+  "implementation_revision": "80885e7949921b479ddacb48c8fcc22a298ce0d3",
+  "versions": {
+    "python": "Python 3.12.3",
+    "pytest": "pytest 9.2.0",
+    "ruff": "ruff 0.17.3",
+    "git": "git version 2.43.0"
+  },
+  "runs": [
+    {
+      "id": "initial-red",
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py",
+        "-q",
+        "-k",
+        "staged_issue_and_publication"
+      ],
+      "cwd": ".",
+      "env": {
+        "PYTHONPATH": "src:."
+      },
+      "exit_code": 1,
+      "count": 2,
+      "deselected": 203,
+      "log": {
+        "original_path": "/tmp/cv0659-helper-red.log",
+        "inline": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n_ test_staged_issue_and_publication_approvals_have_independent_chronology[pr-merge] _\n\nevidence = (PosixPath('/tmp/pytest-of-alex/pytest-2585/test_staged_issue_and_publicat0'), {'main': {'analysis': {'key': 'analysis...rgv': ['python', '-m', 'pytest', 'test_source.py'], 'cwd': '.', 'versions': {'python': '3.12'}, 'exit_code': 0, ...}]})\nmode = 'pr-merge'\n\n    @pytest.mark.parametrize(\"mode\", [\"pr-merge\", \"main-update\"])\n    def test_staged_issue_and_publication_approvals_have_independent_chronology(evidence, mode):\n        root, snapshot, research, _, capture, _ = evidence\n        auth, published, remote = staged_fixture(evidence, mode)\n>       assert sonar.check_authorization(auth, root)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py:516: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py:539: in check_authorization\n    require(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncondition = False, message = 'wrong publication packet'\n\n    def require(condition, message):\n        if not condition:\n>           raise ValueError(message)\nE           ValueError: wrong publication packet\n\n.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py:45: ValueError\n_ test_staged_issue_and_publication_approvals_have_independent_chronology[main-update] _\n\nevidence = (PosixPath('/tmp/pytest-of-alex/pytest-2585/test_staged_issue_and_publicat1'), {'main': {'analysis': {'key': 'analysis...rgv': ['python', '-m', 'pytest', 'test_source.py'], 'cwd': '.', 'versions': {'python': '3.12'}, 'exit_code': 0, ...}]})\nmode = 'main-update'\n\n    @pytest.mark.parametrize(\"mode\", [\"pr-merge\", \"main-update\"])\n    def test_staged_issue_and_publication_approvals_have_independent_chronology(evidence, mode):\n        root, snapshot, research, _, capture, _ = evidence\n        auth, published, remote = staged_fixture(evidence, mode)\n>       assert sonar.check_authorization(auth, root)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py:516: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py:539: in check_authorization\n    require(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncondition = False, message = 'wrong publication packet'\n\n    def require(condition, message):\n        if not condition:\n>           raise ValueError(message)\nE           ValueError: wrong publication packet\n\n.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py:45: ValueError\n=========================== short test summary info ============================\nFAILED .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py::test_staged_issue_and_publication_approvals_have_independent_chronology[pr-merge]\nFAILED .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py::test_staged_issue_and_publication_approvals_have_independent_chronology[main-update]\n2 failed, 203 deselected in 0.33s\n",
+        "sha256": "efa18959d26b01156c38eee2abf2a9a16c9594306e4a026da67c9847525f899e"
+      }
+    },
+    {
+      "id": "base-red",
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py",
+        "-q",
+        "-k",
+        "missing-pr-base"
+      ],
+      "cwd": ".",
+      "env": {
+        "PYTHONPATH": "src:."
+      },
+      "exit_code": 1,
+      "count": 1,
+      "deselected": 218,
+      "log": {
+        "original_path": "/tmp/cv0659-helper-base-red.log",
+        "inline": "F                                                                        [100%]\n=================================== FAILURES ===================================\n___ test_staged_main_update_rejects_unbound_or_stale_proof[missing-pr-base] ____\n\nevidence = (PosixPath('/tmp/pytest-of-alex/pytest-2587/test_staged_main_update_reject0'), {'main': {'analysis': {'key': 'analysis...rgv': ['python', '-m', 'pytest', 'test_source.py'], 'cwd': '.', 'versions': {'python': '3.12'}, 'exit_code': 0, ...}]})\nbad = 'missing-pr-base'\n\n    @pytest.mark.parametrize(\"bad\", [\n        \"mode\", \"no-approval\", \"wrong-project\", \"wrong-approved-sha\", \"wrong-packet-hash\", \"missing-permission\",\n        \"late-approval\", \"missing-evidence\", \"unknown-history\", \"same-merge\", \"wrong-parent\", \"wrong-compare-base\",\n        \"wrong-compare-tip\", \"wrong-main-url\", \"wrong-review\", \"missing-review\", \"stale-main\", \"wrong-main\",\n        \"stale-pr\", \"wrong-pr\", \"late-pr-publication\", \"missing-pr-date\", \"stale-main-gate\", \"missing-pr-base\",\n        \"nonancestor-merge\", \"wrong-compare-status\", \"wrong-compare-start\",\n    ])\n    def test_staged_main_update_rejects_unbound_or_stale_proof(evidence, bad):\n        root, snapshot, research, _, capture, _ = evidence\n        _, published, _ = staged_fixture(evidence)\n        approval = published[\"publication_approval\"][\"approval\"]\n        if bad == \"mode\":\n            published[\"mode\"] = \"unsupported\"\n        elif bad == \"no-approval\":\n            published.pop(\"publication_approval\")\n        elif bad in {\"wrong-project\", \"wrong-approved-sha\"}:\n            packet = sonar.read(root / \"publication-packet.json\")\n            packet[\"project\" if bad == \"wrong-project\" else \"sha\"] = \"other\" if bad == \"wrong-project\" else published[\"head_sha\"]\n            published[\"publication_approval\"][\"packet\"] = write(root / \"publication-packet.json\", packet)\n            approval[\"packet_sha256\"] = published[\"publication_approval\"][\"packet\"][\"sha256\"]\n        elif bad == \"wrong-packet-hash\":\n            approval[\"packet_sha256\"] = \"wrong\"\n        elif bad == \"missing-permission\":\n            approval[\"actions\"] = [\"publish\", \"integrate\"]\n        elif bad == \"late-approval\":\n            approval[\"at\"] = \"2026-12-02T21:01:00Z\"\n        elif bad == \"missing-evidence\":\n            approval.pop(\"evidence\")\n        elif bad == \"unknown-history\":\n            published.pop(\"historical_authorization\")\n        elif bad == \"same-merge\":\n            published[\"main_sha\"] = published[\"merge_sha\"]\n        elif bad == \"wrong-parent\":\n            published[\"github_main\"][\"parents\"] = [{\"sha\": \"0\" * 40}]\n        elif bad == \"wrong-compare-base\":\n            published[\"github_compare\"][\"merge_base_commit\"][\"sha\"] = \"0\" * 40\n        elif bad == \"wrong-compare-start\":\n            published[\"github_compare\"][\"base_commit\"][\"sha\"] = \"0\" * 40\n        elif bad == \"wrong-compare-status\":\n            published[\"github_compare\"][\"status\"] = \"diverged\"\n        elif bad == \"missing-pr-base\":\n            published[\"github_pr\"][\"base\"].pop(\"sha\")\n        elif bad == \"nonancestor-merge\":\n            # A known descendant cannot serve as the historical merge ancestor of its parent.\n            subprocess.run(\n                [\"git\", \"-C\", str(root), \"-c\", \"user.name=Evidence\", \"-c\", \"user.email=evidence@example.test\",\n                 \"-c\", \"core.hooksPath=/dev/null\", \"commit\", \"--allow-empty\", \"-qm\", \"later\"], check=True\n            )\n            later = sonar.git(\"rev-parse\", \"HEAD\", root=root)\n            published[\"merge_sha\"] = published[\"github_pr\"][\"merge_commit_sha\"] = later\n            packet = sonar.read(root / \"publication-packet.json\")\n            packet[\"merge_sha\"] = later\n            published[\"publication_approval\"][\"packet\"] = write(root / \"publication-packet.json\", packet)\n            approval[\"packet_sha256\"] = published[\"publication_approval\"][\"packet\"][\"sha256\"]\n        elif bad == \"wrong-compare-tip\":\n            published[\"github_compare\"][\"commits\"] = [{\"sha\": published[\"merge_sha\"]}]\n        elif bad == \"wrong-main-url\":\n            published[\"github_main\"][\"html_url\"] = \"https://github.com/other/repo/commit/\" + published[\"main_sha\"]\n        elif bad == \"wrong-review\":\n            published[\"review_refs\"] = [accepted_review(root, published[\"head_sha\"])]\n        elif bad == \"missing-review\":\n            published[\"review_refs\"] = []\n        elif bad == \"stale-main\":\n            capture[\"before\"][\"main\"][\"date\"] = \"2026-12-02T20:30:00Z\"\n        elif bad == \"wrong-main\":\n            capture[\"before\"][\"main\"][\"revision\"] = published[\"merge_sha\"]\n        elif bad == \"stale-pr\":\n            capture[\"before\"][\"pull_requests\"][\"500\"][\"analysisDate\"] = \"2026-12-02T15:30:00Z\"\n        elif bad == \"wrong-pr\":\n            capture[\"before\"][\"pull_requests\"][\"500\"][\"commit\"][\"sha\"] = published[\"main_sha\"]\n        elif bad == \"late-pr-publication\":\n            published[\"pr_published_at\"] = \"2026-12-02T18:00:00Z\"\n        elif bad == \"missing-pr-date\":\n            published.pop(\"pr_published_at\")\n        else:\n            capture[\"processing\"][\"data\"][\"current\"][\"analysisId\"] = \"old-analysis\"\n        capture[\"after\"] = copy.deepcopy(capture[\"before\"])\n>       with pytest.raises((ValueError, subprocess.CalledProcessError)):\nE       Failed: DID NOT RAISE any of (ValueError, CalledProcessError)\n\n.planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py:600: Failed\n=========================== short test summary info ============================\nFAILED .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py::test_staged_main_update_rejects_unbound_or_stale_proof[missing-pr-base]\n1 failed, 218 deselected in 0.26s\n",
+        "sha256": "fc6ed45fd5c047c725f9cf9fc247140b19fade28d6817cc841210ba96558614c"
+      }
+    },
+    {
+      "id": "first-focused-green",
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py",
+        "-q",
+        "-k",
+        "staged"
+      ],
+      "cwd": ".",
+      "env": {
+        "PYTHONPATH": "src:."
+      },
+      "exit_code": 0,
+      "count": 25,
+      "deselected": 180,
+      "log": {
+        "original_path": "/tmp/cv0659-helper-focused.log",
+        "inline": ".........................                                                [100%]\n25 passed, 180 deselected in 1.77s\n",
+        "sha256": "3b5d4f9286949a14b6e0842d16c39cfb07b90e3727149b7feb3ec41417a6ce93"
+      }
+    },
+    {
+      "id": "final-focused-green",
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py",
+        "-q",
+        "-k",
+        "staged"
+      ],
+      "cwd": ".",
+      "env": {
+        "PYTHONPATH": "src:."
+      },
+      "exit_code": 0,
+      "count": 39,
+      "deselected": 180,
+      "log": {
+        "original_path": "/tmp/cv0659-helper-focused-final.log",
+        "inline": ".......................................                                  [100%]\n39 passed, 180 deselected in 2.55s\n",
+        "sha256": "797627905cb88378896ce8c28130f548126308b3d4ee34df03c4c33e32c8b1f2"
+      }
+    },
+    {
+      "id": "full-green",
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py",
+        "-q"
+      ],
+      "cwd": ".",
+      "env": {
+        "PYTHONPATH": "src:."
+      },
+      "exit_code": 0,
+      "count": 219,
+      "deselected": 0,
+      "log": {
+        "original_path": "/tmp/cv0659-helper-full.log",
+        "inline": "........................................................................ [ 32%]\n........................................................................ [ 65%]\n........................................................................ [ 98%]\n...                                                                      [100%]\n219 passed in 51.77s\n",
+        "sha256": "a24390bb3f5f2f892c1333986db3bd212a305be6416e1a72e69b60e3ac39d25c"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "every existing test/fixture function AST unchanged",
+      "count": 41,
+      "status": "pass"
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "2 files already formatted\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-EXECUTION-CONTRACT.md",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-01-PLAN.md",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-PLAN-INDEX.json"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "input_hashes": {
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "b006d1c3d66d52cd3ed52d4b30020ae7ecc3183086f98f9a123120ccdc12716f",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "59b09b2e966e8448cda4d0da725d7d2a01e2c315f5776c9aa2a43ff45e7eb538",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-EXECUTION-CONTRACT.md": "a1d38855500278a5ba88d4ac176afb63684094e2962439017b819a3ed668300b",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-01-PLAN.md": "d66a05a168999e00bb7ee2c8cb42a0ca80367405d56fb96fffcc8d6c9142702e",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-PLAN-INDEX.json": "1863780ef0c58d43f53ba2ff74635109dfe41e661a45983a0b6ffa76455a332b"
+  },
+  "preserved_hashes": {
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/implementation-baseline.json": "c7cbc15299a262a907c3e51fc6df34d1d0243c809e4783bcd4ab45e27a5b0f35",
+    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-review-repairs.json": "e7984ff155c8efb822609fb1f5da9cedbd2fb946111e68b891c0f9b0bca1940a"
+  },
+  "state_sha256": "dfe818b907ed62daa730eca9c437237e62748e4382a834bdcb0dd7f69ba96af3",
+  "semantic_red_assessment": {
+    "initial-red": "Both named positive cases execute and fail at the combined-only wrong publication packet assertion before production edits. Valid separate approvals are rejected.",
+    "base-red": "The named missing original PR base negative executes and fails DID NOT RAISE before adding base/merge ancestry validation. Final case passes by rejecting missing base."
+  },
+  "new_cases": {
+    "positive": 3,
+    "negative": 36,
+    "original_cases_preserved": 180,
+    "total": 219
+  },
+  "schema_fields": {
+    "authorization": "optional purpose=sonar-dispositions; default combined remains strict",
+    "publication": "optional mode=pr-merge or main-update; publication_approval.packet and approval(actor,at,packet_sha256,actions,evidence)",
+    "publication_packet": "project,mode,sha,merge_sha; PR merge also publish=true and integrate=true",
+    "main_update": "pr_published_at,historical_authorization,github_main(sha,html_url,parents),github_compare(status,base_commit,merge_base_commit,commits); original PR facts retained",
+    "freshness": "original PR analysis at original head/time; latest main analysis at approved/published/current main SHA and actual push time"
+  },
+  "boundaries": [
+    "Synthetic chronology and authorization are test fixtures only; this file is actual helper verification, never an authorization or publication receipt.",
+    "No remote writes, new authorization grants, product edits, sibling receipts or shared tracking updates.",
+    "Unknown historical approval times remain unknown; historical reference alone grants no permission or validated chronology.",
+    "Actual future push logs/times and GET provenance are trusted workflow captures; commit dates are not push times.",
+    "Current final receipts/review remain stale until their separately owned refresh; Plan35 incomplete and Plan36 not ready."
+  ]
+}

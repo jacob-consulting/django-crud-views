@@ -128,7 +128,8 @@ def _exercise_actual_library_delete(case, monkeypatch, atomic, covered):
 
     def provider(self, boundaries, *, using):
         assert using == case.using
-        assert len(boundaries) == 1 and boundaries[0].kind == "model_delete"
+        assert len(boundaries) == 1
+        assert boundaries[0].kind == "model_delete"
         return [DeletePreviewContribution(boundaries[0], complete=True)] if covered else []
 
     def success(self, context):
@@ -142,7 +143,9 @@ def _exercise_actual_library_delete(case, monkeypatch, atomic, covered):
         events.append("commit")
 
     def receiver(sender, instance, origin, using, signal, **kwargs):
-        assert using == case.using and type(origin) is case.model and origin.pk == case.pk
+        assert using == case.using
+        assert type(origin) is case.model
+        assert origin.pk == case.pk
         origins.append((signal, sender, instance.pk, origin))
 
     def observe_sql(execute, sql, params, many, context):
@@ -192,7 +195,8 @@ def _exercise_actual_library_delete(case, monkeypatch, atomic, covered):
             for sender in senders:
                 signal.disconnect(receiver, sender=sender)
     assert events == ["method", "hook", "commit"]
-    assert len(invoked) == 1 and all(origin is invoked[0] for *_, origin in origins)
+    assert len(invoked) == 1
+    assert all(origin is invoked[0] for *_, origin in origins)
     assert len({id(origin) for *_, origin in origins}) == 1
     for sender in senders:
         assert [signal for signal, model, *_ in origins if model is sender] == [pre_delete, post_delete]
@@ -279,7 +283,8 @@ def test_library_delete_native_protection_before_or_inside_override(
     else:
         for data in ({}, {"confirm": True}):
             response = case.client.post(case.url, data)
-            assert response.status_code == 200 and response.context["has_protected_objects"] is True
+            assert response.status_code == 200
+            assert response.context["has_protected_objects"] is True
             assert "This preview is incomplete." in response.content.decode()
             assert "<form" not in response.content.decode()
         assert events == []

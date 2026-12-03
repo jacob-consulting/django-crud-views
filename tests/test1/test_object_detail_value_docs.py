@@ -263,7 +263,8 @@ def test_object_detail_value_docs_help_and_view_inventories():
         assert "object_detail_settings.md#help-text-precedence" in page
     compose = view.split("## Compose Pattern (Guardian / Polymorphic)", 1)[1]
     warning = compose.split("<!-- object-detail-value-recipe: complete -->", 1)[0]
-    assert "already include" in warning and "fails at Python class creation" in warning
+    assert "already include" in warning
+    assert "fails at Python class creation" in warning
 
 
 def test_object_detail_value_docs_restore_project_help(settings):

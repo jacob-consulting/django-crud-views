@@ -231,5 +231,7 @@ def test_link_child_column_inherits_hosting_page_context(publisher_penguin, supp
 def test_http404_propagates_for_missing_parent_without_guard_state():
     view = _make_view(BookCreateView, publisher_pk=999999)
     data = view.cv_get_meta()
+    template = Template("{{ parent_object }}")
+    context = Context(data)
     with pytest.raises(Http404):
-        Template("{{ parent_object }}").render(Context(data))
+        template.render(context)

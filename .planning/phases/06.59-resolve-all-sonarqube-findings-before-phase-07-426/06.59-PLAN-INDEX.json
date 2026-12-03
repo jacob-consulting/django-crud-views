@@ -637,7 +637,13 @@
               "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_manage_command.py tests/test1/test_manage_preservation.py tests/test1/test_manage_requirements.py tests/test1/test_resource_manage_trace.py -n 4 -q",
               "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
             }
-          ]
+          ],
+          "current_main_followup": {
+            "authorized_by": "root continuation coordination, 2026-12-03",
+            "original_owner_preserved": true,
+            "scope": "## Current-main bounded original-owner re-entry \u2014 2026-12-03\n\nTask 3 retains its original ownership and evidence history. The merged-main analysis\nbdb93b21-7cd4-4259-80d2-02a478578867 still reports AaHkQWppnUy__Dukgu73 on\nCommand.handle (16) and AaHf1GaSSajQlY95JOiG on get_manage_access_trace (18).\nThe latter live function differs from the original rationale's _manage_access_query.\nRoot authorized two local equivalent cleanups: name the repeated list/schema-only\nselection predicate once; isolate one per-view trace-row construction stage.\nPreserve public hooks/signatures, parent coordinate selection, append/trace/reverse\norder, row-local NoReverseMatch behavior, inspected actor identity, command failure\nboundaries, schema mode, query/write costs and unsupported-case limits. No behavior\nchange is intended, so use existing regressions rather than manufacture RED evidence.\nRetain prior 07-03 record provenance and update each affected key individually.\nRun the original Task 3 pytest selection with -n 4 plus\ntests/test1/test_manage_access_trace.py and tests/test1/test_resource_manage_trace.py\nas a separate focused selection. Validate the refreshed own record, commit this owner\nunit, then immediately append/commit its SUMMARY follow-up without advancing counts.\nOther owner keys/classifications remain unchanged; remote disposition/analysis pending.\n",
+            "remote_writes_authorized": false
+          }
         }
       ]
     },
@@ -865,7 +871,13 @@
               "cmd": "PYTHONPATH=src:. CV_ACCESS_RECORD_REQUESTS=0 .nox/tests-3-12-django-6-0/bin/python -m pytest tests/test1/test_button_data.py tests/test1/test_button_leaves.py tests/test1/test_action_menus_golden.py tests/test1/test_form_buttons_golden.py -n 4 -q",
               "fail": "pytest exits nonzero, collects no tests, or any preserved behavior/query-cost assertion fails."
             }
-          ]
+          ],
+          "current_main_followup": {
+            "authorized_by": "root continuation coordination, 2026-12-03",
+            "original_owner_preserved": true,
+            "scope": "## Current-main bounded original-owner re-entry \u2014 2026-12-03\n\nTask 2 retains its original ownership and evidence history. Merged-main analysis\nbdb93b21-7cd4-4259-80d2-02a478578867 still reports AaGxCm_f-dHmHtcF-lYr on\n_static_form_controls (16). Root authorized only completing its existing provider\ndecomposition with a stock-delete selector parallel to _static_submit_controls.\nPreserve None(dynamic-provider) versus [](known-provider/no-static-control),\ndelete-provider precedence, workflow MRO recognition without optional imports,\npresentation rejection, delete/submit-before-cancel order and icon filtering.\nNever instantiate helpers or execute hooks; preserve all query/write costs.\nUser's keep-button_data.py/formsets.py instruction is absolute: neither file changes.\nRetain prior 10-02 provenance and update this key individually; no behavior change or\nmanufactured RED test. Run the exact original Task 2 pytest selection with -n 4 plus\ntests/test1/test_form_button_checks.py as a separate focused selection. Validate the\nrefreshed own record, commit the owner unit, then immediately append/commit its\nSUMMARY follow-up without shared-count changes. Remote analysis remains pending.\n",
+            "remote_writes_authorized": false
+          }
         }
       ]
     },

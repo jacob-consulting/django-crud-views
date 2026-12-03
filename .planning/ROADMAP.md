@@ -2857,13 +2857,10 @@ Plans:
 Plans:
 **Wave 1**
 - [ ] 06.60-01-PLAN.md
-- [ ] TBD (run $gsd-plan-phase 06.60 to break down)
-
-**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 06.60-02-PLAN.md
 - [ ] 06.60-03-PLAN.md
 
-**Wave 3** *(blocked on Wave 2 completion)*
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 06.60-04-PLAN.md
 
 ### Phase 06.61: Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) (INSERTED)

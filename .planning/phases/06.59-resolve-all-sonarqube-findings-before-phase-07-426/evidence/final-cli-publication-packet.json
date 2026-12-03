@@ -1,0 +1,471 @@
+{
+  "actions": [
+    "publish-main"
+  ],
+  "actual_new_push": null,
+  "approval": null,
+  "automatic_HEAD_push": false,
+  "current_review": {
+    "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
+    "sha256": "eed3b9a1bec4a84171bae126a6c4cd1cbd1a8b23f7578c6d720c10483d04d6c5"
+  },
+  "expected_remote_main_before_push": "03a94d67b1a27b61586942a6b68e5d908cbfa71a",
+  "force_push": false,
+  "future_receipt_requirements": [
+    "Record actual new user approval actor/time/evidence hash against this exact standalone packet; use the existing independent publication_approval envelope with action publish-main.",
+    "Recheck remote main still equals expected_remote_main_before_push and both local ancestry facts; stop on drift.",
+    "Push exactly the approved sha once with normal fast-forward Git; capture actual start/completion time and log, never a commit-date substitute.",
+    "Preserve original publication chronology and full prior receipts through immutable Git refs before updating an active publication receipt.",
+    "Capture actual GitHub main parents and original-merge-to-new-main comparison; current review_refs must validate against the exact published target.",
+    "Plan36 separately collects authenticated final analysis after the actual new push and all completed writes, refreshes current readbacks from the same unmodified actual capture with original writes preserved, and runs unchanged strict gate/remote/handoff checks."
+  ],
+  "github_identity": {
+    "data": {
+      "html_url": "https://github.com/alexander-jacob",
+      "id": 7772481,
+      "login": "alexander-jacob",
+      "name": "Alexander Jacob"
+    },
+    "endpoint": "user",
+    "observed_at": "2026-12-03T17:58:50.164331+00:00"
+  },
+  "github_main_before_push": {
+    "data": {
+      "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/03a94d67b1a27b61586942a6b68e5d908cbfa71a",
+      "parents": [
+        {
+          "html_url": "https://github.com/jacob-consulting/django-crud-views/commit/d60a71099968a9cd976269e25fcd7bb93fdeb14a",
+          "sha": "d60a71099968a9cd976269e25fcd7bb93fdeb14a",
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits/d60a71099968a9cd976269e25fcd7bb93fdeb14a"
+        }
+      ],
+      "sha": "03a94d67b1a27b61586942a6b68e5d908cbfa71a"
+    },
+    "endpoint": "repos/jacob-consulting/django-crud-views/commits/main",
+    "observed_at": "2026-12-03T17:58:51.087858+00:00"
+  },
+  "github_push_capability": {
+    "default_branch": "main",
+    "endpoint": "repos/jacob-consulting/django-crud-views",
+    "observed_at": "2026-12-03T17:58:50.566936+00:00",
+    "permissions": {
+      "admin": true,
+      "maintain": true,
+      "pull": true,
+      "push": true,
+      "triage": true
+    },
+    "repository": "jacob-consulting/django-crud-views"
+  },
+  "historical_pr433": {
+    "github_pr": {
+      "base": {
+        "label": "jacob-consulting:main",
+        "ref": "main",
+        "repo": {
+          "allow_forking": true,
+          "archive_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/{archive_format}{/ref}",
+          "archived": false,
+          "assignees_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/branches{/branch}",
+          "clone_url": "https://github.com/jacob-consulting/django-crud-views.git",
+          "collaborators_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/comments{/number}",
+          "commits_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/contributors",
+          "created_at": "2025-01-28T08:35:33Z",
+          "default_branch": "main",
+          "deployments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/deployments",
+          "description": "Django CRUD Views",
+          "disabled": false,
+          "downloads_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/downloads",
+          "events_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/events",
+          "fork": false,
+          "forks": 0,
+          "forks_count": 0,
+          "forks_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/forks",
+          "full_name": "jacob-consulting/django-crud-views",
+          "git_commits_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/tags{/sha}",
+          "git_url": "git://github.com/jacob-consulting/django-crud-views.git",
+          "has_discussions": true,
+          "has_downloads": false,
+          "has_issues": true,
+          "has_pages": false,
+          "has_projects": true,
+          "has_pull_requests": true,
+          "has_wiki": true,
+          "homepage": "https://django-crud-views.readthedocs.io/",
+          "hooks_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/hooks",
+          "html_url": "https://github.com/jacob-consulting/django-crud-views",
+          "id": 923434521,
+          "is_template": false,
+          "issue_comment_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/issues{/number}",
+          "keys_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/labels{/name}",
+          "language": "Python",
+          "languages_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/languages",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "node_id": "MDc6TGljZW5zZTEz",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit"
+          },
+          "merges_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/merges",
+          "milestones_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/milestones{/number}",
+          "mirror_url": null,
+          "name": "django-crud-views",
+          "node_id": "R_kgDONwp-GQ",
+          "notifications_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/notifications{?since,all,participating}",
+          "open_issues": 11,
+          "open_issues_count": 11,
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/7772511?v=4",
+            "events_url": "https://api.github.com/users/jacob-consulting/events{/privacy}",
+            "followers_url": "https://api.github.com/users/jacob-consulting/followers",
+            "following_url": "https://api.github.com/users/jacob-consulting/following{/other_user}",
+            "gists_url": "https://api.github.com/users/jacob-consulting/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/jacob-consulting",
+            "id": 7772511,
+            "login": "jacob-consulting",
+            "node_id": "MDEyOk9yZ2FuaXphdGlvbjc3NzI1MTE=",
+            "organizations_url": "https://api.github.com/users/jacob-consulting/orgs",
+            "received_events_url": "https://api.github.com/users/jacob-consulting/received_events",
+            "repos_url": "https://api.github.com/users/jacob-consulting/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/jacob-consulting/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/jacob-consulting/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/jacob-consulting",
+            "user_view_type": "public"
+          },
+          "private": false,
+          "pull_request_creation_policy": "all",
+          "pulls_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/pulls{/number}",
+          "pushed_at": "2026-12-03T11:45:34Z",
+          "releases_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/releases{/id}",
+          "size": 153465,
+          "ssh_url": "git@github.com:jacob-consulting/django-crud-views.git",
+          "stargazers_count": 5,
+          "stargazers_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/stargazers",
+          "statuses_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/subscribers",
+          "subscription_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/subscription",
+          "svn_url": "https://github.com/jacob-consulting/django-crud-views",
+          "tags_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/tags",
+          "teams_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/teams",
+          "topics": [
+            "django",
+            "python"
+          ],
+          "trees_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees{/sha}",
+          "updated_at": "2026-11-12T15:09:12Z",
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views",
+          "visibility": "public",
+          "watchers": 5,
+          "watchers_count": 5,
+          "web_commit_signoff_required": false
+        },
+        "sha": "6a0fe2ab4b56531f5593d83a4c823436b1981d1c",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/7772511?v=4",
+          "events_url": "https://api.github.com/users/jacob-consulting/events{/privacy}",
+          "followers_url": "https://api.github.com/users/jacob-consulting/followers",
+          "following_url": "https://api.github.com/users/jacob-consulting/following{/other_user}",
+          "gists_url": "https://api.github.com/users/jacob-consulting/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/jacob-consulting",
+          "id": 7772511,
+          "login": "jacob-consulting",
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjc3NzI1MTE=",
+          "organizations_url": "https://api.github.com/users/jacob-consulting/orgs",
+          "received_events_url": "https://api.github.com/users/jacob-consulting/received_events",
+          "repos_url": "https://api.github.com/users/jacob-consulting/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/jacob-consulting/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/jacob-consulting/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/jacob-consulting",
+          "user_view_type": "public"
+        }
+      },
+      "created_at": "2026-12-03T06:22:57Z",
+      "head": {
+        "label": "jacob-consulting:gsd/phase-06.59-resolve-all-sonarqube-findings-before-phase-07-426",
+        "ref": "gsd/phase-06.59-resolve-all-sonarqube-findings-before-phase-07-426",
+        "repo": {
+          "allow_forking": true,
+          "archive_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/{archive_format}{/ref}",
+          "archived": false,
+          "assignees_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/branches{/branch}",
+          "clone_url": "https://github.com/jacob-consulting/django-crud-views.git",
+          "collaborators_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/comments{/number}",
+          "commits_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/contributors",
+          "created_at": "2025-01-28T08:35:33Z",
+          "default_branch": "main",
+          "deployments_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/deployments",
+          "description": "Django CRUD Views",
+          "disabled": false,
+          "downloads_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/downloads",
+          "events_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/events",
+          "fork": false,
+          "forks": 0,
+          "forks_count": 0,
+          "forks_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/forks",
+          "full_name": "jacob-consulting/django-crud-views",
+          "git_commits_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/tags{/sha}",
+          "git_url": "git://github.com/jacob-consulting/django-crud-views.git",
+          "has_discussions": true,
+          "has_downloads": false,
+          "has_issues": true,
+          "has_pages": false,
+          "has_projects": true,
+          "has_pull_requests": true,
+          "has_wiki": true,
+          "homepage": "https://django-crud-views.readthedocs.io/",
+          "hooks_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/hooks",
+          "html_url": "https://github.com/jacob-consulting/django-crud-views",
+          "id": 923434521,
+          "is_template": false,
+          "issue_comment_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/issues{/number}",
+          "keys_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/labels{/name}",
+          "language": "Python",
+          "languages_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/languages",
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "node_id": "MDc6TGljZW5zZTEz",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit"
+          },
+          "merges_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/merges",
+          "milestones_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/milestones{/number}",
+          "mirror_url": null,
+          "name": "django-crud-views",
+          "node_id": "R_kgDONwp-GQ",
+          "notifications_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/notifications{?since,all,participating}",
+          "open_issues": 11,
+          "open_issues_count": 11,
+          "owner": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/7772511?v=4",
+            "events_url": "https://api.github.com/users/jacob-consulting/events{/privacy}",
+            "followers_url": "https://api.github.com/users/jacob-consulting/followers",
+            "following_url": "https://api.github.com/users/jacob-consulting/following{/other_user}",
+            "gists_url": "https://api.github.com/users/jacob-consulting/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/jacob-consulting",
+            "id": 7772511,
+            "login": "jacob-consulting",
+            "node_id": "MDEyOk9yZ2FuaXphdGlvbjc3NzI1MTE=",
+            "organizations_url": "https://api.github.com/users/jacob-consulting/orgs",
+            "received_events_url": "https://api.github.com/users/jacob-consulting/received_events",
+            "repos_url": "https://api.github.com/users/jacob-consulting/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/jacob-consulting/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/jacob-consulting/subscriptions",
+            "type": "Organization",
+            "url": "https://api.github.com/users/jacob-consulting",
+            "user_view_type": "public"
+          },
+          "private": false,
+          "pull_request_creation_policy": "all",
+          "pulls_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/pulls{/number}",
+          "pushed_at": "2026-12-03T11:45:34Z",
+          "releases_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/releases{/id}",
+          "size": 153465,
+          "ssh_url": "git@github.com:jacob-consulting/django-crud-views.git",
+          "stargazers_count": 5,
+          "stargazers_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/stargazers",
+          "statuses_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/subscribers",
+          "subscription_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/subscription",
+          "svn_url": "https://github.com/jacob-consulting/django-crud-views",
+          "tags_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/tags",
+          "teams_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/teams",
+          "topics": [
+            "django",
+            "python"
+          ],
+          "trees_url": "https://api.github.com/repos/jacob-consulting/django-crud-views/git/trees{/sha}",
+          "updated_at": "2026-11-12T15:09:12Z",
+          "url": "https://api.github.com/repos/jacob-consulting/django-crud-views",
+          "visibility": "public",
+          "watchers": 5,
+          "watchers_count": 5,
+          "web_commit_signoff_required": false
+        },
+        "sha": "0dfd48e09a0b4dc5d3d328ae4f402dd15c7dc7ee",
+        "user": {
+          "avatar_url": "https://avatars.githubusercontent.com/u/7772511?v=4",
+          "events_url": "https://api.github.com/users/jacob-consulting/events{/privacy}",
+          "followers_url": "https://api.github.com/users/jacob-consulting/followers",
+          "following_url": "https://api.github.com/users/jacob-consulting/following{/other_user}",
+          "gists_url": "https://api.github.com/users/jacob-consulting/gists{/gist_id}",
+          "gravatar_id": "",
+          "html_url": "https://github.com/jacob-consulting",
+          "id": 7772511,
+          "login": "jacob-consulting",
+          "node_id": "MDEyOk9yZ2FuaXphdGlvbjc3NzI1MTE=",
+          "organizations_url": "https://api.github.com/users/jacob-consulting/orgs",
+          "received_events_url": "https://api.github.com/users/jacob-consulting/received_events",
+          "repos_url": "https://api.github.com/users/jacob-consulting/repos",
+          "site_admin": false,
+          "starred_url": "https://api.github.com/users/jacob-consulting/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/jacob-consulting/subscriptions",
+          "type": "Organization",
+          "url": "https://api.github.com/users/jacob-consulting",
+          "user_view_type": "public"
+        }
+      },
+      "html_url": "https://github.com/jacob-consulting/django-crud-views/pull/433",
+      "merge_commit_sha": "c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+      "merged": true,
+      "merged_at": "2026-12-03T09:12:43Z",
+      "number": 433
+    },
+    "head_sha": "0dfd48e09a0b4dc5d3d328ae4f402dd15c7dc7ee",
+    "merge_sha": "c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+    "merged_at": "2026-12-03T09:12:43Z",
+    "pr_published_at": "2026-12-03T06:22:57Z",
+    "pull_request": 433
+  },
+  "journal_policy": "This packet, later approval/readback/completion/SUMMARY journal commits remain local. The proposal publishes only the frozen source/evidence target sha, never automatically HEAD. GitHub links to the new target become available only after approved publication.",
+  "local_ancestry": {
+    "both_are_ancestors_of_target": true,
+    "observed_remote_main": "03a94d67b1a27b61586942a6b68e5d908cbfa71a",
+    "original_pr433_merge": "c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+    "target_parents": [
+      "c9f62cdc82b905d0f2e4e859ad8af6f34bcea41f"
+    ]
+  },
+  "merge_sha": "c21e54c31ac24773d7b1bac0c3ac1884983bf2bc",
+  "mode": "main-update",
+  "normal_fast_forward_only": true,
+  "prepared_at": "2026-12-03T17:58:52.011979+00:00",
+  "prepared_on_head": "c0d54fa9f0cc641f9d7b399fe2e6b1c90cf75599",
+  "prior_authority_and_actions": {
+    "completed_authorization": {
+      "git_revision": "c0d54fa9f0cc641f9d7b399fe2e6b1c90cf75599",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/authorization.json",
+      "sha256": "4fc0c7e0f557ff4c8b4d16767a26c60fa841f223b3b9c889694f3be70646291d"
+    },
+    "completed_write_receipt": {
+      "git_revision": "c0d54fa9f0cc641f9d7b399fe2e6b1c90cf75599",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/remote-dispositions.json",
+      "sha256": "71c0fb64f10d5755f853e405482fd6cf207705ea5f64395871cf8fe810c8c57d"
+    },
+    "conditional_issue426_completion_comment": "Already approved under the original exact packet/authorization, only after successful final Plan36 acceptance; no new comment approval is sought here.",
+    "historical_alias_writes_requested": false,
+    "issue_closure_requested": false,
+    "original_128_action_packet": {
+      "git_revision": "c0d54fa9f0cc641f9d7b399fe2e6b1c90cf75599",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-preparation.json",
+      "sha256": "5750189fce6e927a23907737deb90f909fb842db7927c879905576a184375407"
+    },
+    "phase7_work_requested": false,
+    "prior_publication_receipt": {
+      "git_revision": "c0d54fa9f0cc641f9d7b399fe2e6b1c90cf75599",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/publication.json",
+      "sha256": "2c3046b47b58e2008292f256820d4ad83b3bde08a5af3b5684aae9ffa75c8064"
+    },
+    "repeat_completed_actions": false,
+    "sonar_comments_requested": 0,
+    "sonar_transitions_requested": 0
+  },
+  "project": "jacob-consulting_django-crud-views",
+  "purpose": "publication-only",
+  "push_argv": [
+    "git",
+    "push",
+    "origin",
+    "c0d54fa9f0cc641f9d7b399fe2e6b1c90cf75599:refs/heads/main"
+  ],
+  "review_scope_count": 335,
+  "reviewed_head": "a27e93e8056c1e6cc6224d27349abc5feb83f0df",
+  "sha": "c0d54fa9f0cc641f9d7b399fe2e6b1c90cf75599",
+  "source_change": {
+    "description": "Only the previously reviewed equivalent Command.handle dispatch cleanup at b7ed5b3f changes product source after C; no helper/state/API/behavior addition. Current full installed verification and independent accepted review cover the exact new source.",
+    "paths": [
+      "src/crud_views/management/commands/cv_manage_view.py"
+    ]
+  },
+  "status": "prepared-awaiting-new-exact-publish-main-approval",
+  "verification_summary": {
+    "all_required_observations": 44,
+    "archive_product_members_compared": 704,
+    "browser_cases": 33,
+    "browser_package_observations": 6,
+    "browser_validator_tests": 9,
+    "canonical_keys": 1139,
+    "core_modes": 20,
+    "dependency_floor_and_schema_observations": 4,
+    "examples_environments": 10,
+    "final_python_paths": 200,
+    "focused_source_tests": 848,
+    "full_whitespace_owned_paths": 353,
+    "hashed_screenshots": 53,
+    "historical_aliases": 82,
+    "http_fragment_cases": 3,
+    "javascript_tests": 584,
+    "local_check_observations": 4,
+    "note": "Counts summarize the actual current hash-bound role receipts and accepted independent review; this packet preparation performs no broad runtime rerun.",
+    "owner_records": 76
+  },
+  "verified_source_and_evidence_refs_at_target": [
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LOCAL-ACCEPTANCE.md",
+      "sha256": "246824d3e77a2081e65d932348d4b2069dd6d617bfb31c767577ed48950e1287"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json",
+      "sha256": "bf53763fd3b5bcb80bc3a90353e1731afd0dbf308833eb1e60b8a3e6ca77906c"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
+      "sha256": "eed3b9a1bec4a84171bae126a6c4cd1cbd1a8b23f7578c6d720c10483d04d6c5"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/core-matrix.json",
+      "sha256": "4214f22ddb75d898bb3a29944c0ad3d16e612e60464eb116fdf6a4f7c75e28bc"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/examples-matrix.json",
+      "sha256": "a320577a705eb058c963c9969c5a7f36ae1b19e603ca6f1d92dbac34c4314e05"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json",
+      "sha256": "1b16807cb8e7ef63bf3e3e8b2c879ebe0f9af4f765ef9761c79f16acdcb67e46"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/browser-package.json",
+      "sha256": "7bd9aec6711b24a0673f83bf018dafac4ea02d7794f8b06f2a0524aea9ab4d9b"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/local-checks.json",
+      "sha256": "3a795c590c3bef7e6e0418ba2ee1715225ab03c647c7bae032789e050bd8d119"
+    },
+    {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/07-03.json",
+      "sha256": "75c8bc64cae1091d9f270163e91ada071c87fcc3371b511225418ce72e603f50"
+    }
+  ]
+}

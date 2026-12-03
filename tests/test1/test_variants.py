@@ -47,7 +47,9 @@ def test_view_defaults():
         assert cls.cv_action_variant == "secondary", cls
     assert Variant.DANGER == "danger"
     assert {"primary", "secondary", "tertiary", "danger"} == VARIANTS
-    assert is_variant("danger") and not is_variant("huge") and not is_variant(None)
+    assert is_variant("danger")
+    assert not is_variant("huge")
+    assert not is_variant(None)
 
 
 @pytest.mark.django_db

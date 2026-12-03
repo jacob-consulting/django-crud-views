@@ -54,7 +54,7 @@ Renumbering history (no phase is inserted into ROADMAP yet):
 - **Goal:** No page reachable from the docs or demo returns a 500, and naming checks say which object is wrong.
 - **Findings:** F4, F5, K1, F12 (Campaign ordering).
 - **Scope:**
-  - **Workflow table:** the `state` column on the workflow table sorts by the `state` field. Change both `examples/bootstrap5/workflow/views.py:36` and the copied snippet `docs/reference/workflow_view.md:883` (`order_by="state"`). The docs-sync test keeps them in step.
+  - **Workflow table:** the `state` column on the workflow table sorts by the `state` field. Change both `examples/bootstrap5/workflow/views.py:36` and the copied snippet `docs/reference/workflow_view.md:883` (`order_by="state"`). `workflow_view.md` has no `cv-sync` marker, so no test keeps the two in step. Change both by hand, and add a regression test for the docs snippet too (or add a `cv-sync` marker if the snippet can match the example exactly).
   - **Polymorphic create:** a polymorphic create URL with an unknown or unmapped content-type id returns 404 on GET and POST, not 500 (`src/crud_views_polymorphic/lib/utils.py:54,71`). Remove the `self.object.__class__` access on create.
   - **Check messages:** `viewset.E002`/`E003` and `E200`/`E201` name the viewset or view class, the attribute and the rejected value. Keep the rule text from `check.REGS` as the explanation instead of letting it replace the message template (`src/crud_views/lib/check.py:13-22`, `viewset/__init__.py:244-245`, `view/base.py:203-204`).
   - **Campaign ordering:** add `Meta.ordering` to the example `Campaign` model, with an example migration, which removes the `UnorderedObjectListWarning`.

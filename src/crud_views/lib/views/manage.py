@@ -951,21 +951,25 @@ class ManageView(PermissionRequiredMixin, CrudView, generic.TemplateView):
             for key, view_class in viewset.get_all_views().items():
                 row = {"key": key, "path": None, "instruction": None, "trace": None}
                 data["rows"].append(row)
-                # Match ViewSet.get_path_pk: cv_object owns the standard PK segment.
-                if view_class.cv_object and (object_pk is None or object_pk == ""):
-                    row["instruction"] = _("needs an object pk")
-                    continue
-                coordinates = dict(parents)
-                if view_class.cv_object:
-                    coordinates[viewset.pk_name] = object_pk
-                try:
-                    row["path"] = reverse(viewset.get_router_name(key), kwargs=coordinates)
-                except NoReverseMatch:
-                    # Extra contributed arguments and invalid converter values remain local to this row.
-                    row["instruction"] = _("use the path field")
-                    continue
-                row["trace"] = trace_access(row["path"], user).to_dict()
+                self._manage_access_trace_row(row, viewset, user, view_class, object_pk, parents)
         return data
+
+    def _manage_access_trace_row(self, row, viewset, user, view_class, object_pk, parents):
+        """Populate one already ordered row; unsupported coordinates stay local to it."""
+        # Match ViewSet.get_path_pk: cv_object owns the standard PK segment.
+        if view_class.cv_object and (object_pk is None or object_pk == ""):
+            row["instruction"] = _("needs an object pk")
+            return
+        coordinates = dict(parents)
+        if view_class.cv_object:
+            coordinates[viewset.pk_name] = object_pk
+        try:
+            row["path"] = reverse(viewset.get_router_name(row["key"]), kwargs=coordinates)
+        except NoReverseMatch:
+            # Extra contributed arguments and invalid converter values remain local to this row.
+            row["instruction"] = _("use the path field")
+            return
+        row["trace"] = trace_access(row["path"], user).to_dict()
 
     def _manage_access_query(self, permissions):
         """Read GET only after the opt-in switch and the normal hosting dispatch gates."""

@@ -255,10 +255,11 @@ class Command(BaseCommand):
         self, *args, viewset=None, view=None, user=None, list_viewsets=False, as_json=False, schema=False, **options
     ):
         selection = Selection(viewset=viewset, view=view, user=user)
+        exclusive_mode = list_viewsets or schema
         invalid = (
             (list_viewsets and schema)
-            or ((list_viewsets or schema) and any(item is not None for item in (viewset, view, user)))
-            or not (list_viewsets or schema or viewset)
+            or (exclusive_mode and any(item is not None for item in (viewset, view, user)))
+            or not (exclusive_mode or viewset)
         )
         result_type = CatalogueResult if list_viewsets else InspectionResult
 

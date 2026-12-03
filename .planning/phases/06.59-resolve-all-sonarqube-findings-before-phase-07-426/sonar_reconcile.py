@@ -13,6 +13,8 @@ tool validates evidence; it never grants authority or performs a Sonar transitio
 """
 
 import argparse
+import ast
+import copy
 import hashlib
 import json
 import re
@@ -181,10 +183,13 @@ def capture_aliases(capture, snapshot, research):
     known = {(row["scope"], row["key"]) for row in aliases}
     main = {row["key"]: row for row in snapshot["main"]["inventory"]["issues"]}
     main.update({row["key"]: row for row in capture["scopes"]["main"]["issues"]["issues"]})
+    main.update({row["issue"]["key"]: row["issue"] for row in capture.get("discovered", []) if row["scope"] == "main"})
     for scope, data in capture["scopes"].items():
         if scope == "main":
             continue
-        for issue in data["issues"]["issues"]:
+        for issue in data["issues"]["issues"] + [
+            row["issue"] for row in capture.get("discovered", []) if row["scope"] == scope
+        ]:
             if (scope, issue["key"]) in known:
                 continue
             candidates = [
@@ -200,8 +205,10 @@ def capture_aliases(capture, snapshot, research):
     return sorted(aliases, key=lambda row: (row["scope"], row["key"]))
 
 
-def collect(snapshot, research, fetch=get, publication=None, root=ROOT):
+def collect(snapshot, research, fetch=get, publication=None, root=ROOT, prior=None):
     prs = set(snapshot["pull_requests"])
+    if prior:
+        prs.update(scope[3:] for scope in prior["scopes"] if scope.startswith("pr:"))
     if publication:
         prs.add(str(publication["pull_request"]))
     before = metadata(fetch, prs)
@@ -216,6 +223,10 @@ def collect(snapshot, research, fetch=get, publication=None, root=ROOT):
             else snapshot["pull_requests"].get(scope[3:], {"inventory": {"issues": []}})
         )
         keys = sorted({row["key"] for row in old["inventory"]["issues"]} | {row["key"] for row in issues["issues"]})
+        if prior:
+            keys = sorted(
+                set(keys) | {row["issue"]["key"] for row in prior.get("discovered", []) if row["scope"] == scope}
+            )
         tracked = []
         for offset in range(0, len(keys), 100):
             batch = keys[offset : offset + 100]
@@ -254,6 +265,40 @@ def collect(snapshot, research, fetch=get, publication=None, root=ROOT):
         "processing": processing,
     }
     result["aliases"] = capture_aliases(result, snapshot, research)
+    return expanded_capture(snapshot, research, prior, [result], root) if prior else result
+
+
+def expanded_capture(snapshot, research, baseline, captures, root=ROOT):
+    """Union explicitly supplied GET history; never rewrite the implementation baseline."""
+    discovered = {}
+    aliases = {}
+    result = None
+    for capture in ([baseline] if baseline else []) + captures:
+        result = copy.deepcopy(capture)
+        for row in capture.get("discovered", []):
+            discovered.setdefault((row["scope"], row["issue"]["key"]), row)
+        for scope, data in capture["scopes"].items():
+            for batch in data["tracked"]:
+                for issue in batch["issues"]:
+                    identity = (scope, issue["key"])
+                    old = discovered.get(identity)
+                    if old:
+                        require(
+                            (old["issue"]["rule"], normalized_path(old["issue"]))
+                            == (issue["rule"], normalized_path(issue)),
+                            "changed discovered identity",
+                        )
+                    discovered.setdefault(
+                        identity, {"scope": scope, "issue": issue, "first_seen": capture["captured_at"]}
+                    )
+        for alias in capture["aliases"]:
+            identity = (alias["scope"], alias["key"])
+            require(identity not in aliases or aliases[identity] == alias, "changed discovered alias")
+            aliases[identity] = alias
+        result["discovered"] = sorted(discovered.values(), key=lambda row: (row["scope"], row["issue"]["key"]))
+        result["aliases"] = sorted(aliases.values(), key=lambda row: (row["scope"], row["key"]))
+        validate_capture(result, snapshot, research, root)
+    require(result is not None, "missing capture history")
     return result
 
 
@@ -266,6 +311,7 @@ def validate_capture(capture, snapshot, research, root=ROOT):
     require(main.get("key") and SHA.fullmatch(main.get("revision", "")), "missing analysis identity")
     date(main["date"])
     expected = {"main", *["pr:" + pr for pr in snapshot["pull_requests"]]}
+    expected.update(row["scope"] for row in capture.get("discovered", []))
     require(expected <= capture["scopes"].keys(), "missing scope")
     require(capture["aliases"] == capture_aliases(capture, snapshot, research), "changed/unresolved aliases")
     for scope, data in capture["scopes"].items():
@@ -282,6 +328,10 @@ def validate_capture(capture, snapshot, research, root=ROOT):
             else snapshot["pull_requests"].get(scope[3:], {"inventory": {"issues": []}})
         )
         expected_keys = {row["key"] for row in old["inventory"]["issues"] + data["issues"]["issues"]}
+        for row in capture.get("discovered", []):
+            date(row["first_seen"])
+            if row["scope"] == scope:
+                expected_keys.add(row["issue"]["key"])
         require(set(by_key) == expected_keys, "unexplained disappeared/extra key")
         for issue in tracked:
             normalized_path(issue)
@@ -302,7 +352,9 @@ def inventory(snapshot, capture, index):
                 require(path not in owners, "duplicate source owner")
                 owners[path] = task["id"]
     issues = unique(snapshot["main"]["inventory"]["issues"], lambda row: row["key"], "baseline keys")
-    for issue in capture["scopes"]["main"]["issues"]["issues"]:
+    for issue in capture["scopes"]["main"]["issues"]["issues"] + [
+        row["issue"] for row in capture.get("discovered", []) if row["scope"] == "main"
+    ]:
         if issue["key"] in issues:
             old = issues[issue["key"]]
             require(
@@ -337,7 +389,11 @@ def check_verification(receipts, root=ROOT):
         require(isinstance(inputs, dict) and inputs, "missing input hashes")
         require(any("test" in Path(path).name for path in inputs), "missing test input hashes")
         for path, expected in inputs.items():
-            require(digest(file_path(path, root)) == expected, f"stale input: {path}")
+            if expected is None:
+                candidate = (root / path).resolve()
+                require(candidate.is_relative_to(root.resolve()) and not candidate.exists(), f"stale deletion: {path}")
+            else:
+                require(digest(file_path(path, root)) == expected, f"stale input: {path}")
             covered.add(path)
         log = item.get("log", {})
         if "output" in log:
@@ -391,6 +447,79 @@ def bound_file(ref, root=ROOT):
     path = file_path(ref.get("path"), root)
     require(digest(path) == ref.get("sha256"), "stale/missing referenced evidence")
     return path
+
+
+def required_inputs(role, root=ROOT, phase=PHASE):
+    """Explicit phase run scopes, with tracked deletions and owned new files."""
+    index = read(phase / "06.59-PLAN-INDEX.json")
+    baseline = read(phase / "evidence/implementation-baseline.json")
+    revision(baseline["local_head"], root)
+    owned = {path for plan in index["plans"] for task in plan["tasks"] for path in task["finding_files"]}
+    files = set(git("ls-files", "-z", root=root).split("\0"))
+    files.update(git("ls-tree", "-r", "--name-only", "-z", baseline["local_head"], root=root).split("\0"))
+    files.update(owned)
+    prefixes = {
+        "core-matrix.json": ("src/", "tests/"),
+        "examples-matrix.json": ("src/", "examples/"),
+        "dependency-floors.json": ("src/", "tests/", "docs/reference/"),
+        "browser-package.json": ("src/", "tests/browser/", "tests/js/", "scripts/", "examples/"),
+        "local-checks.json": ("src/", "tests/", "examples/", "scripts/", "superpowers/"),
+    }[role]
+    config = {
+        "noxfile.py",
+        "pyproject.toml",
+        "uv.lock",
+        "package.json",
+        "package-lock.json",
+        "vitest.config.js",
+        "vitest.integration.config.js",
+        "requirements/demo.txt",
+    }
+    # Nonstandard root paths in synthetic fixtures or explicitly assigned files remain covered.
+    result = {
+        path
+        for path in files
+        if path
+        and (path.startswith(prefixes) or path in config or path in owned or Path(path).name.startswith("test_"))
+    }
+    if role == "local-checks.json":
+        changed = set(
+            git("diff", "--name-only", "--no-renames", baseline["local_head"], "HEAD", root=root).splitlines()
+        )
+        result = {
+            path
+            for path in result
+            if path in owned or path in changed or path in config or ("/" not in path and path.startswith("test_"))
+        }
+        result.update(
+            str(path.relative_to(root))
+            for path in (phase / "sonar_reconcile.py", phase / "test_sonar_reconcile.py")
+            if path.is_file()
+        )
+    require(result, "empty required input scope")
+    return result
+
+
+def check_review(record, expected_head, root=ROOT, phase=PHASE):
+    require(record.get("project") == PROJECT and record.get("status") == "accepted", "review not accepted")
+    require(record.get("blockers") == [], "unresolved review blockers")
+    reviewed = record.get("reviewed_head")
+    revision(reviewed, root)
+    subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", reviewed, expected_head], check=True)
+    scope = record.get("scope_hashes", {})
+    require(required_inputs("local-checks.json", root, phase) <= scope.keys(), "incomplete review scope")
+    for path, expected in scope.items():
+        candidate = (root / path).resolve()
+        require(candidate.is_relative_to(root.resolve()), "review path outside repository")
+        require((digest(candidate) if candidate.is_file() else None) == expected, "changed review scope")
+        # A later metadata-only commit is fine; a covered committed change is not.
+        require(
+            not git("diff", "--name-only", reviewed, expected_head, "--", path, root=root), "other-head review scope"
+        )
+    reports = record.get("reports")
+    require(isinstance(reports, list) and reports, "missing review reports")
+    for ref in reports:
+        bound_file(ref, root)
 
 
 def check_authorization(record, root=ROOT):
@@ -467,7 +596,12 @@ def check_publication(record, root=ROOT):
     refs = record.get("review_refs")
     require(isinstance(refs, list) and refs, "missing review references")
     for ref in refs:
-        bound_file(ref, root)
+        check_review(
+            read(bound_file(ref, root)),
+            record["head_sha"],
+            root,
+            root / str(PHASE.relative_to(ROOT)) if root == ROOT else root,
+        )
 
 
 def check_remote_write(record, root=ROOT):
@@ -603,15 +737,121 @@ def final_checks(phase, root=ROOT):
         require(record.get("project") == PROJECT, "wrong final receipt project")
         observations = unique(record.get("verification"), lambda row: row.get("id"), "final observations")
         require(required[name] <= observations.keys(), f"missing required observations: {name}")
-        check_verification(list(observations.values()), root)
-        if name == "core-matrix.json":
-            for entry in observations.values():
-                require(
-                    entry.get("reinstalled") is True and "site-packages" in entry.get("import_origin", ""),
-                    "not freshly installed distribution",
-                )
+        scope = required_inputs(name, root, phase)
+        for id_, entry in observations.items():
+            check_verification([entry], root)
+            require(set(entry.get("required_inputs", [])) == scope, "wrong declared final input scope")
+            require(scope <= entry["input_hashes"].keys(), "missing required final input coverage")
+            check_observation(id_, entry, name, root, phase)
         references.append({"path": str(path.relative_to(root)), "sha256": digest(path)})
     return references
+
+
+def check_observation(id_, entry, role, root, phase):
+    """Check actual commands/versions, not merely caller-assigned labels."""
+    log = entry["log"]
+    output = log["output"] if "output" in log else file_path(log["path"], root).read_text()
+    observed = {
+        key: entry.get(key)
+        for key in ("argv", "cwd", "versions", "env", "reinstalled", "import_origin", "install_paths", "count")
+    }
+    require(
+        any(line == json.dumps({"observation": observed}, sort_keys=True) for line in output.splitlines()),
+        "run observation not bound to log",
+    )
+    argv = entry["argv"]
+    versions = entry["versions"]
+
+    def command(*tokens):
+        return all(token in argv for token in tokens)
+
+    if role in {"core-matrix.json", "examples-matrix.json"}:
+        match = re.fullmatch(r"python-(3\.\d+)/django-(\d+\.\d+)(?:/recorder-([01]))?", id_)
+        require(match is not None, "invalid matrix observation")
+        py, dj, mode = match.groups()
+        require(
+            re.fullmatch(re.escape(py) + r"(?:\.\d+)?(?:[abrc].*)?", versions.get("python", "")) is not None,
+            "wrong Python version",
+        )
+        require(
+            re.fullmatch(re.escape(dj) + r"(?:\.\d+.*)?", versions.get("django", "")) is not None,
+            "wrong Django version",
+        )
+        require(command("pytest") or command("-m", "pytest"), "wrong matrix operation")
+        if role == "core-matrix.json":
+            require(command("tests"), "not complete core suite")
+            require(entry.get("env", {}).get("CV_ACCESS_RECORD_REQUESTS") == mode, "wrong recorder mode")
+            origin = Path(entry.get("import_origin", "")).resolve()
+            installs = entry.get("install_paths", {})
+            require(
+                entry.get("reinstalled") is True
+                and entry.get("env", {}).get("PYTHONPATH") == ""
+                and not origin.is_relative_to((root / "src").resolve())
+                and any(
+                    origin.is_relative_to(Path(installs[key]).resolve())
+                    for key in ("purelib", "platlib")
+                    if installs.get(key)
+                ),
+                "not freshly installed distribution",
+            )
+        else:
+            require(entry["cwd"] == "examples/bootstrap5", "wrong examples cwd")
+    elif id_.startswith("crispy-"):
+        require(
+            versions.get("django-crispy-forms") == "2.0" and versions.get("crispy-bootstrap5") == "2023.10",
+            "wrong crispy floor versions",
+        )
+        require(versions.get("django", "").startswith(id_.rsplit("django-", 1)[1] + "."), "wrong crispy Django")
+        require(command("pytest"), "wrong crispy operation")
+        check_floor_selection(argv, "CRISPY_FLOOR_TESTS", root)
+    elif id_ == "pydantic-2.2.1":
+        require(
+            versions.get("pydantic") == "2.2.1" and versions.get("django", "").startswith("5.2."),
+            "wrong Pydantic floor",
+        )
+        require(command("pytest", "tests/test1/test_manage_report.py"), "wrong Pydantic operation")
+        check_floor_selection(argv, "MANAGE_REPORT_TESTS", root)
+    else:
+        operations = {
+            "independent-schema": ("tests/check_manage_schema.py",),
+            "javascript": ("npm", "test"),
+            "fragments": ("npm", "run", "test:integration"),
+            "browser-validator": ("node", "--test", "tests/browser/experimental-navigation.test.cjs"),
+            "browser-all": ("node", "tests/browser/experimental-navigation.cjs", "--case", "all"),
+            "wheel": ("-s", "package"),
+            "sdist": ("-s", "package"),
+            "lint": ("check",),
+            "format": ("format", "--check"),
+            "whitespace": ("diff", "--check"),
+            "review": (),
+        }
+        require(id_ in operations and command(*operations[id_]), "wrong observation operation")
+        if id_ == "review":
+            check_review(
+                read(bound_file(entry.get("acceptance", {}), root)), entry["implementation_revision"], root, phase
+            )
+        if id_ in {"wheel", "sdist"}:
+            artifacts = entry.get("artifacts", [])
+            suffix = ".whl" if id_ == "wheel" else ".tar.gz"
+            require(any(str(bound_file(ref, root)).endswith(suffix) for ref in artifacts), "missing built archive")
+
+
+def check_floor_selection(argv, suite, root):
+    """Read only the existing literal nox selections; do not import/execute nox."""
+    constants = {
+        node.targets[0].id: ast.literal_eval(node.value)
+        for node in ast.parse(file_path("noxfile.py", root).read_text()).body
+        if isinstance(node, ast.Assign)
+        and isinstance(node.targets[0], ast.Name)
+        and node.targets[0].id in {"CRISPY_FLOOR_TESTS", "CRISPY_FLOOR_DESELECT", "MANAGE_REPORT_TESTS"}
+    }
+    require(set(constants[suite]) <= set(argv), "incomplete floor operation")
+    deselections = [argv[i + 1] for i, arg in enumerate(argv[:-1]) if arg == "--deselect"]
+    expected = constants["CRISPY_FLOOR_DESELECT"][1::2] if suite == "CRISPY_FLOOR_TESTS" else []
+    require(
+        deselections == expected and not any(arg == "-k" or arg.startswith("--deselect=") for arg in argv),
+        "changed floor selection",
+    )
 
 
 def aggregate(snapshot, capture, index, phase=PHASE, root=ROOT, stage="local"):
@@ -663,7 +903,7 @@ def aggregate(snapshot, capture, index, phase=PHASE, root=ROOT, stage="local"):
 def handoff(completion, roadmap, phase=PHASE, root=ROOT):
     snapshot, research, index = load_inputs(phase)
     baseline = read(phase / "evidence/implementation-baseline.json")
-    validate_capture(baseline, snapshot, research, root)
+    baseline = expanded_capture(snapshot, research, baseline, [read(phase / "evidence/final-sonar.json")], root)
     expected = aggregate(snapshot, baseline, index, phase, root, "remote")
     ledger = read(phase / "06.59-LEDGER.json")
     require(ledger == expected, "terminal ledger stale or missing")
@@ -696,7 +936,7 @@ def load_inputs(phase=PHASE):
     )
 
 
-def main(argv=None):
+def main(argv=None, phase=PHASE, root=ROOT):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     refresh = sub.add_parser("refresh")
@@ -711,46 +951,66 @@ def main(argv=None):
     final_gate = sub.add_parser("gate")
     final_gate.add_argument("--receipt", type=Path, required=True)
     final_gate.add_argument("--publication", type=Path, required=True)
+    for command in (refresh, check, combine, final_gate):
+        command.add_argument(
+            "--capture",
+            type=Path,
+            action="append",
+            default=[],
+            help="Previously recorded later capture; repeat in chronological order",
+        )
     transfer = sub.add_parser("handoff")
     transfer.add_argument("--completion", type=Path, required=True)
     transfer.add_argument("--roadmap", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
-        snapshot, research, index = load_inputs()
+        snapshot, research, index = load_inputs(phase)
+        capture = None
+        if args.command in {"refresh", "check", "aggregate", "gate"}:
+            baseline_path = phase / "evidence/implementation-baseline.json"
+            if baseline_path.exists():
+                capture = expanded_capture(
+                    snapshot, research, read(baseline_path), [read(path) for path in args.capture], root
+                )
         if args.command == "refresh":
             if args.output.exists():
                 # The exact tracer command is repeatable without replacing history.
-                validate_capture(read(args.output), snapshot, research)
+                validate_capture(read(args.output), snapshot, research, root)
                 print("PASS retained immutable capture; use a new output path for a fresh GET")
                 return 0
-            capture = collect(snapshot, research, publication=read(args.publication) if args.publication else None)
-            validate_capture(capture, snapshot, research)
+            capture = collect(
+                snapshot,
+                research,
+                publication=read(args.publication) if args.publication else None,
+                prior=capture,
+                root=root,
+            )
+            validate_capture(capture, snapshot, research, root)
             write_new(args.output, capture)
             print(f"PASS complete capture: {args.output}")
         elif args.command == "gate":
-            gate(read(args.receipt), read(args.publication), snapshot, research)
+            keys = set(inventory(snapshot, capture, index)[0]) if capture else None
+            gate(read(args.receipt), read(args.publication), snapshot, research, root, expected_keys=keys)
             print("PASS revision-bound final gate")
         elif args.command == "handoff":
-            handoff(args.completion, args.roadmap)
+            handoff(args.completion, args.roadmap, phase, root)
             print("PASS terminal Phase 7 prerequisite")
         elif args.command == "aggregate":
-            capture = read(PHASE / "evidence/implementation-baseline.json")
-            validate_capture(capture, snapshot, research)
-            result = aggregate(snapshot, capture, index, stage=args.stage)
+            validate_capture(capture, snapshot, research, root)
+            result = aggregate(snapshot, capture, index, phase, root, stage=args.stage)
             # The consolidated ledger is derived; immutable captures/task records are never overwritten here.
             args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
             print(f"PASS {args.stage} aggregation")
         elif args.stage == "local":
-            capture = read(PHASE / "evidence/implementation-baseline.json")
-            validate_capture(capture, snapshot, research)
-            rows = check_local(read(args.record), snapshot, capture, index)
+            validate_capture(capture, snapshot, research, root)
+            rows = check_local(read(args.record), snapshot, capture, index, root)
             print(f"PASS {len(rows)} local findings; remote status pending")
         else:
             {
                 "authorization": check_authorization,
                 "publication": check_publication,
                 "remote-write": check_remote_write,
-            }[args.stage](read(args.record))
+            }[args.stage](read(args.record), root)
             print(f"PASS {args.stage} evidence")
         return 0
     except (ValueError, KeyError, TypeError, OSError, StopIteration, subprocess.CalledProcessError) as error:

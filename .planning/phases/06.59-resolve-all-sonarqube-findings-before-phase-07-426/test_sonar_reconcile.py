@@ -33,7 +33,10 @@ def evidence(tmp_path):
     subprocess.run(["git", "init", "-q", "-b", "agent-evidence-test", str(tmp_path)], check=True)
     for path in ("source.py", "test_source.py", "run.log"):
         (tmp_path / path).write_text("verified content\n")
-    subprocess.run(["git", "-C", str(tmp_path), "add", "source.py", "test_source.py", "run.log"], check=True)
+    (tmp_path / "noxfile.py").write_text((sonar.ROOT / "noxfile.py").read_text())
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "add", "source.py", "test_source.py", "run.log", "noxfile.py"], check=True
+    )
     subprocess.run(
         [
             "git",
@@ -118,6 +121,8 @@ def evidence(tmp_path):
         "remote_status": "pending",
     }
     record = {"project": sonar.PROJECT, "owner_task": "task-one", "findings": [finding], "verification": [verification]}
+    write(tmp_path / "06.59-PLAN-INDEX.json", index)
+    write(tmp_path / "evidence/implementation-baseline.json", capture)
     return tmp_path, snapshot, research, index, capture, record
 
 
@@ -358,7 +363,7 @@ def remote_fixture(evidence):
             "html_url": "https://github.com/jacob-consulting/django-crud-views/pull/500",
         },
         "github_main": {"sha": sha},
-        "review_refs": [{"path": "run.log", "sha256": sonar.digest(root / "run.log")}],
+        "review_refs": [accepted_review(root, sha)],
     }
     live = {
         **snapshot["main"]["inventory"]["issues"][0],
@@ -666,16 +671,319 @@ def final_receipts(root, verification):
         "local-checks.json": ["lint", "format", "whitespace", "review"],
     }
     for name, ids in cases.items():
-        entries = [
-            {
-                **copy.deepcopy(verification),
-                "id": id_,
-                "reinstalled": True,
-                "import_origin": "/environment/lib/python3.12/site-packages/crud_views/__init__.py",
+        entries = []
+        for id_ in ids:
+            item = {**copy.deepcopy(verification), "id": id_, "env": {}, "versions": {"python": "3.12.1"}}
+            if name in {"core-matrix.json", "examples-matrix.json"}:
+                parts = id_.split("/")
+                item["versions"] = {"python": parts[0][7:] + ".1", "django": parts[1][7:] + ".1"}
+                item["argv"] = ["pytest", "tests", "-n", "4"]
+                if name == "core-matrix.json":
+                    item.update(
+                        reinstalled=True,
+                        import_origin="/environment/lib/site-packages/crud_views/__init__.py",
+                        install_paths={"purelib": "/environment/lib/site-packages"},
+                        env={"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": parts[2][-1]},
+                    )
+                else:
+                    item["cwd"] = "examples/bootstrap5"
+            elif id_.startswith("crispy-"):
+                item["versions"].update(
+                    {
+                        "django-crispy-forms": "2.0",
+                        "crispy-bootstrap5": "2023.10",
+                        "django": id_.rsplit("django-", 1)[1] + ".1",
+                    }
+                )
+                tree = sonar.ast.parse((root / "noxfile.py").read_text())
+                constants = {
+                    node.targets[0].id: sonar.ast.literal_eval(node.value)
+                    for node in tree.body
+                    if isinstance(node, sonar.ast.Assign)
+                    and isinstance(node.targets[0], sonar.ast.Name)
+                    and node.targets[0].id in {"CRISPY_FLOOR_TESTS", "CRISPY_FLOOR_DESELECT"}
+                }
+                item["argv"] = ["pytest", *constants["CRISPY_FLOOR_TESTS"], *constants["CRISPY_FLOOR_DESELECT"]]
+            elif id_ == "pydantic-2.2.1":
+                item["versions"].update({"pydantic": "2.2.1", "django": "5.2.1"})
+                tree = sonar.ast.parse((root / "noxfile.py").read_text())
+                selection = next(
+                    sonar.ast.literal_eval(node.value)
+                    for node in tree.body
+                    if isinstance(node, sonar.ast.Assign)
+                    and isinstance(node.targets[0], sonar.ast.Name)
+                    and node.targets[0].id == "MANAGE_REPORT_TESTS"
+                )
+                item["argv"] = ["pytest", *selection]
+            else:
+                item["argv"] = {
+                    "independent-schema": ["python3", "tests/check_manage_schema.py", "/tmp/export"],
+                    "javascript": ["npm", "test"],
+                    "fragments": ["npm", "run", "test:integration"],
+                    "browser-validator": ["node", "--test", "tests/browser/experimental-navigation.test.cjs"],
+                    "browser-all": ["node", "tests/browser/experimental-navigation.cjs", "--case", "all"],
+                    "wheel": [".venv/bin/nox", "-s", "package"],
+                    "sdist": [".venv/bin/nox", "-s", "package"],
+                    "lint": [".venv/bin/ruff", "check", "source.py"],
+                    "format": [".venv/bin/ruff", "format", "--check", "source.py"],
+                    "whitespace": ["git", "diff", "--check"],
+                    "review": ["local-review"],
+                }[id_]
+            if id_ == "review":
+                item["acceptance"] = accepted_review(root, verification["implementation_revision"])
+            if id_ in {"wheel", "sdist"}:
+                item["artifacts"] = [
+                    write(root / ("package.whl" if id_ == "wheel" else "package.tar.gz"), {"built": True})
+                ]
+            item["required_inputs"] = sorted(sonar.required_inputs(name, root, root))
+            item["input_hashes"] = {
+                path: sonar.digest(root / path) if (root / path).is_file() else None for path in item["required_inputs"]
             }
-            for id_ in ids
-        ]
+            bind_observation(item)
+            entries.append(item)
         write(root / "evidence" / name, {"project": sonar.PROJECT, "verification": entries})
+
+
+def bind_observation(item):
+    observed = {
+        key: item.get(key)
+        for key in ("argv", "cwd", "versions", "env", "reinstalled", "import_origin", "install_paths", "count")
+    }
+    output = "actual run output\n" + json.dumps({"observation": observed}, sort_keys=True) + "\n"
+    item["log"] = {"output": output, "sha256": sonar.hashlib.sha256(output.encode()).hexdigest()}
+
+
+def accepted_review(root, sha):
+    report = write(root / "review-report.json", {"status": "accepted", "blockers": []})
+    return write(
+        root / "review-acceptance.json",
+        {
+            "project": sonar.PROJECT,
+            "status": "accepted",
+            "blockers": [],
+            "reviewed_head": sha,
+            "scope_hashes": {
+                path: sonar.digest(root / path) if (root / path).is_file() else None
+                for path in sonar.required_inputs("local-checks.json", root, root)
+            },
+            "reports": [report],
+        },
+    )
+
+
+@pytest.mark.parametrize("bad", ["python", "django", "recorder", "operation", "floor", "floor-operation", "origin"])
+def test_review_repair_rejects_relabelled_runs(evidence, bad):
+    root, _, _, _, _, record = evidence
+    final_receipts(root, record["verification"][0])
+    path = root / "evidence" / ("dependency-floors.json" if bad.startswith("floor") else "core-matrix.json")
+    data = sonar.read(path)
+    item = data["verification"][0]
+    if bad in {"python", "django"}:
+        item["versions"][bad] = "0.0"
+    elif bad == "recorder":
+        item["env"] = {"CV_ACCESS_RECORD_REQUESTS": "1"}
+    elif bad == "operation":
+        item["argv"] = ["python", "-c", "print('unrelated')"]
+    elif bad == "floor":
+        item["versions"]["django-crispy-forms"] = "99.0"
+    elif bad == "floor-operation":
+        item["argv"] = ["pytest", "test_unrelated.py"]
+    else:
+        item["import_origin"] = str(root / "src/site-packages/crud_views/__init__.py")
+    bind_observation(item)
+    write(path, data)
+    with pytest.raises(ValueError):
+        sonar.final_checks(root, root)
+
+
+def test_review_repair_rejects_omitted_changed_source(evidence):
+    root, _, _, _, _, record = evidence
+    final_receipts(root, record["verification"][0])
+    for path in (root / "evidence").glob("*.json"):
+        data = sonar.read(path)
+        for item in data.get("verification", []):
+            item["input_hashes"].pop("source.py", None)
+        write(path, data)
+    (root / "source.py").write_text("changed after final verification\n")
+    with pytest.raises(ValueError):
+        sonar.final_checks(root, root)
+
+
+@pytest.mark.parametrize("bad", ["log", "blocker", "head", "scope"])
+def test_review_repair_rejects_unaccepted_review(evidence, bad):
+    root, _, _, _, _, _ = evidence
+    _, publication, _ = remote_fixture(evidence)
+    report = sonar.read(root / "review-acceptance.json")
+    if bad == "log":
+        publication["review_refs"] = [{"path": "run.log", "sha256": sonar.digest(root / "run.log")}]
+    else:
+        if bad == "blocker":
+            report.update(status="issues_found", blockers=["unresolved"])
+        elif bad == "head":
+            report["reviewed_head"] = "f" * 40
+        else:
+            report["scope_hashes"].pop("source.py")
+        publication["review_refs"] = [write(root / "bad-review.json", report)]
+    with pytest.raises((ValueError, subprocess.CalledProcessError)):
+        sonar.check_publication(publication, root)
+
+
+def test_review_repair_retains_later_discovered_resolved_keys(evidence):
+    root, snapshot, research, index, capture, record = evidence
+    later = copy.deepcopy(capture)
+    new = {**snapshot["main"]["inventory"]["issues"][0], "key": "new-on-owned-file"}
+    later["scopes"]["main"]["issues"] = collection([*snapshot["main"]["inventory"]["issues"], new])
+    later["scopes"]["main"]["tracked"] = [later["scopes"]["main"]["issues"]]
+    merged = sonar.expanded_capture(snapshot, research, capture, [later], root)
+    later["scopes"]["main"]["issues"] = collection([])
+    later["scopes"]["main"]["tracked"] = [collection([*snapshot["main"]["inventory"]["issues"], new])]
+    merged = sonar.expanded_capture(snapshot, research, merged, [later], root)
+    assert set(sonar.inventory(snapshot, merged, index)[0]) == {"main-one", "new-on-owned-file"}
+    extra = {**copy.deepcopy(record["findings"][0]), "key": new["key"], "canonical_key": new["key"]}
+    record["findings"].append(extra)
+    assert len(sonar.check_local(record, snapshot, merged, index, root)) == 2
+
+
+def test_review_repair_collector_queries_new_key_after_resolution(evidence):
+    root, snapshot, research, index, capture, _ = evidence
+    new = {**snapshot["main"]["inventory"]["issues"][0], "key": "discovered", "status": "RESOLVED"}
+    capture["scopes"]["main"]["issues"] = collection([*snapshot["main"]["inventory"]["issues"], new])
+    capture["scopes"]["main"]["tracked"] = [capture["scopes"]["main"]["issues"]]
+    prior = sonar.expanded_capture(snapshot, research, capture, [], root)
+    calls = []
+
+    def fetch(endpoint, **params):
+        calls.append((endpoint, params))
+        if endpoint == "project_analyses/search":
+            data = {"analyses": [snapshot["main"]["analysis"]]}
+        elif endpoint == "project_pull_requests/list":
+            data = {"pullRequests": []}
+        elif endpoint == "issues/search":
+            data = collection([*snapshot["main"]["inventory"]["issues"], new] if "issues" in params else [])["pages"][
+                0
+            ]["data"]
+        elif endpoint == "hotspots/search":
+            data = collection([], "hotspots")["pages"][0]["data"]
+        else:
+            data = {"receipt": endpoint}
+        return {"status": 200, "url": sonar.API + endpoint, "data": data}
+
+    latest = sonar.collect(snapshot, research, fetch, root=root, prior=prior)
+    assert set(sonar.inventory(snapshot, latest, index)[0]) == {"main-one", "discovered"}
+    assert any("discovered" in params.get("issues", "") and "resolved" not in params for _, params in calls)
+    assert (
+        next(row for row in latest["discovered"] if row["issue"]["key"] == "discovered")["first_seen"]
+        == prior["captured_at"]
+    )
+
+
+def test_review_repair_cli_discovery_to_terminal_aggregate(evidence):
+    root, snapshot, research, _, capture, record = evidence
+    _, publication, remote = remote_fixture(evidence)
+    write(root / "06.59-SONAR-SNAPSHOT.json", snapshot)
+    write(root / "06.59-RESEARCH-INVENTORY.json", research)
+    original = (root / "evidence/implementation-baseline.json").read_bytes()
+    new = {**snapshot["main"]["inventory"]["issues"][0], "key": "discovered"}
+    later = copy.deepcopy(capture)
+    later["scopes"]["main"]["issues"] = collection([*snapshot["main"]["inventory"]["issues"], new])
+    later["scopes"]["main"]["tracked"] = [later["scopes"]["main"]["issues"]]
+    later = sonar.expanded_capture(snapshot, research, capture, [later], root)
+    write(root / "later.json", later)
+    record["findings"].append(
+        {**copy.deepcopy(record["findings"][0]), "key": "discovered", "canonical_key": "discovered"}
+    )
+    write(root / "record.json", record)
+    assert sonar.main(["check", "--stage", "local", "--record", str(root / "record.json")], root, root) == 1
+    extra = ["--capture", str(root / "later.json")]
+    assert sonar.main(["check", "--stage", "local", "--record", str(root / "record.json"), *extra], root, root) == 0
+    final_receipts(root, record["verification"][0])
+    live = copy.deepcopy(later)
+    live["scopes"]["main"]["issues"] = collection([])
+    closed = [
+        {**issue, "status": "RESOLVED", "resolution": "FIXED"}
+        for issue in [snapshot["main"]["inventory"]["issues"][0], new]
+    ]
+    live["scopes"]["main"]["tracked"] = [collection(closed)]
+    write(root / "evidence/final-sonar.json", live)
+    write(root / "evidence/publication.json", publication)
+    write(root / "evidence/remote-dispositions.json", remote)
+    output = root / "terminal.json"
+    assert sonar.main(["aggregate", "--stage", "remote", "--output", str(output), *extra], root, root) == 0
+    assert {row["key"] for row in sonar.read(output)["findings"]} == {"main-one", "discovered"}
+    assert (
+        sonar.main(
+            [
+                "gate",
+                "--receipt",
+                str(root / "evidence/final-sonar.json"),
+                "--publication",
+                str(root / "evidence/publication.json"),
+                *extra,
+            ],
+            root,
+            root,
+        )
+        == 0
+    )
+    assert (root / "evidence/implementation-baseline.json").read_bytes() == original
+    write(root / "06.59-LEDGER.json", sonar.read(output))
+    completion = root / "06.59-COMPLETION.md"
+    completion.write_text(f"06.59-LEDGER.json analysis-one {capture['local_head']}")
+    roadmap = root / "ROADMAP.md"
+    roadmap.write_text("### Phase 7: Theme stability\nRequires [completion](06.59-COMPLETION.md)\n")
+    sonar.handoff(completion, roadmap, root, root)
+
+
+def test_review_repair_deleted_inputs_and_metadata_review_reuse(evidence):
+    root, _, _, _, _, record = evidence
+    sha = record["verification"][0]["implementation_revision"]
+    ref = accepted_review(root, sha)
+    (root / "metadata.md").write_text("planning only\n")
+    subprocess.run(["git", "-C", str(root), "add", "metadata.md"], check=True)
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(root),
+            "-c",
+            "user.name=Evidence",
+            "-c",
+            "user.email=evidence@example.test",
+            "-c",
+            "core.hooksPath=/dev/null",
+            "commit",
+            "-qm",
+            "metadata",
+        ],
+        check=True,
+    )
+    sonar.check_review(sonar.read(root / ref["path"]), sonar.git("rev-parse", "HEAD", root=root), root, root)
+    (root / "source.py").unlink()
+    final_receipts(root, record["verification"][0])
+    assert len(sonar.final_checks(root, root)) == 5
+    (root / "source.py").write_text("restored after run")
+    with pytest.raises(ValueError, match="stale deletion"):
+        sonar.final_checks(root, root)
+
+
+@pytest.mark.parametrize("bad", ["log-binding", "declared-scope", "new-config", "review-report"])
+def test_review_repair_rejects_stale_bindings(evidence, bad):
+    root, _, _, _, _, record = evidence
+    final_receipts(root, record["verification"][0])
+    path = root / "evidence/core-matrix.json"
+    data = sonar.read(path)
+    if bad == "log-binding":
+        data["verification"][0]["versions"]["python"] = "3.13.1"
+    elif bad == "declared-scope":
+        data["verification"][0]["required_inputs"].remove("source.py")
+    elif bad == "new-config":
+        (root / "noxfile.py").write_text("changed config\n")
+        subprocess.run(["git", "-C", str(root), "add", "noxfile.py"], check=True)
+    else:
+        (root / "review-report.json").write_text("changed review\n")
+    write(path, data)
+    with pytest.raises(ValueError):
+        sonar.final_checks(root, root)
 
 
 def test_aggregate_is_deterministic_and_remote_handoff_requires_live_closure(evidence):

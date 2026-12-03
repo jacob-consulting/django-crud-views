@@ -88,7 +88,7 @@
     "reviewed_revision": "7c59e3d4bd68fd685de8dc49fbd39af8d73e42c0",
     "untracked_paths": 0
   },
-  "final_review_note": "Actual independently produced accepted review, current main scope and exact original Plan34 shell scripts. All prior accepted/failed reports remain historical in immutable prior_evidence; no old verdict is promoted.",
+  "final_review_note": "Current bounded packet review replaces only current review observation; prior full independent audit retained by immutable Git reference. No runtime verdict or execution identity rewritten.",
   "helper_verification": {
     "argv": [
       ".nox/tests-3-12-django-6-0/bin/python",
@@ -128,6 +128,11 @@
       "python": "Python 3.12.3",
       "ruff": "ruff 0.17.3"
     }
+  },
+  "metadata_rebind": {
+    "note": "Actual independent bounded1457-assertion metadata review; only two optional Task35 mutable outputs excluded from review scope; all242 required inputs and331 source/owner/final-proof hashes remain bound. Prior full33747 audit remains historical above. Existing lint/format/whitespace and product observations validated current unchanged inputs; no broad rerun.",
+    "packet_sha256": "5750189fce6e927a23907737deb90f909fb842db7927c879905576a184375407",
+    "publication_target": "03a94d67b1a27b61586942a6b68e5d908cbfa71a"
   },
   "owner_record_validation": {
     "aliases": 82,
@@ -1439,6 +1444,12 @@
     ]
   },
   "prior_evidence": {
+    "full_main_review_before_packet_refresh": {
+      "git_revision": "b019d24c60f7bea4e48f786afbaa193375b720d4",
+      "note": "Preserves original 33747-assertion review observation and all prior runtime/final-check provenance; current metadata review is separate.",
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/local-checks.json",
+      "sha256": "1a6c858d7afe487cdf2ec8ae904e81becc6599b7ce436cc0f9dd5dd415f2048e"
+    },
     "main_reverify_original": {
       "git_revision": "c58876eb13b7c48cd8eb09f3c9473decc7aed2f7",
       "note": "Complete original bytes, original argv/count/log/environment and nested earlier provenance remain in this immutable Git object. Historical evidence is not current coverage.",
@@ -4736,14 +4747,14 @@
     {
       "acceptance": {
         "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
-        "sha256": "6557616477853201d7006f7c2268822d963aabf405daf1b30df225a5fde36be3"
+        "sha256": "4ef528f737f777ae725e9be5f2fa4c5d9fcde8d5edac4d1a4165bb64e41cc445"
       },
       "argv": [
         "python3",
-        "/tmp/cv0659-main-independent-audit.py"
+        "/tmp/cv0659-main-packet-independent-audit.py"
       ],
-      "count": 33747,
-      "count_unit": "independent review assertion checks, including individual byte/hash comparisons; not test cases",
+      "count": 1457,
+      "count_unit": "independent bounded metadata/hash assertions; not tests or repetition of prior33747-check implementation audit",
       "cwd": ".",
       "env": {
         "PYTEST_ADDOPTS": null,
@@ -4752,7 +4763,7 @@
       },
       "exit_code": 0,
       "id": "review",
-      "implementation_revision": "09401e807652423546d66d82d8858122484eeedd",
+      "implementation_revision": "03a94d67b1a27b61586942a6b68e5d908cbfa71a",
       "input_hashes": {
         ".github/workflows/demo.yml": "175ae31d6830d499b42688ed3a11413b129c06b125cb11200ce4ae5b35ec5b47",
         ".planning/phases/06-form-button-leaf/06-js-verify.sh": "09d9235a7cd37b5bd27d796898334c313fe5747726f979b7355f2a3f48b74aae",
@@ -4760,7 +4771,6 @@
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-34-PLAN.md": "da4953784cc0109ce20e42e760eb9c5b032f4c6202bd86557dc3dfdfeee162df",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-EXECUTION-CONTRACT.md": "2c6cefe16b344e2383f99be4c23c8705a1dfd7db8237806f9d7cd1d2c46b4362",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-PLAN-INDEX.json": "c0a5963db3be01ed7b263b896eba3f1250c1573d3446f2bb9c14ed15466a5593",
-        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REMOTE-ACTIONS.md": "5031bf8191ab654dc1c034b5d4e5ce9a32ff4f747c4e6a52d870bce789f39e82",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-RESEARCH-INVENTORY.json": "0799baf8014b48574c8f4169029a414efb2711cd583d30898becd75634187ab1",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-SONAR-SNAPSHOT.json": "cd17b31c5f6de3fd19b821055ab861d6da7ea2c1a9f2a09aa1a10cfcf79184e2",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-01.json": "4605abd57e29ca8ec46ee2ca494ad3cf0015993e67e255b5266ad49baa9545ed",
@@ -4845,7 +4855,6 @@
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/examples-matrix.json": "db1f467bd7840eaa054bd0cc199ec16a6255d8e7a884875b9e4e04f40ccf10ec",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/implementation-baseline.json": "c7cbc15299a262a907c3e51fc6df34d1d0243c809e4783bcd4ab45e27a5b0f35",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-helper.json": "3d1b86d7f6aafef617fd2f92833ef220ec45772e178eefb6243b77741cc769e9",
-        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-preparation.json": "c68156da6e94e0757bbf6ece0c7c9140ee25990de5b51509145517aa6c506333",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "1e8a96a8b905f7b80c45c5f4a38755a36637d7c92f481393bba5fa2b2fc41899",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py": "73b8d2de5b25dcdf4c93fbde75e9dda28bbf9789197d07bad3f714e62eb8796a",
@@ -5089,17 +5098,25 @@
         "vitest.integration.config.js": "b2c1ffab7fcf4420f51bb7750eeab0f858afe588ceb11c98aec6edfc42d33516"
       },
       "log": {
-        "output": "PASS: 40 role observations preserve immutable execution identities; only helper producer input composed; installed source inventories independently compared.\nPASS: all76 owners;1139 unique canonical keys/82 aliases;1008 fixed-local/131 nonactionable-local; exact six corrections; all remote pending.\nPASS: actual browser report/screenshot/assets/source hashes and built wheel/sdist product members match current bytes.\nPASS: original219-case AST definitions unchanged; protected button_data/formsets unchanged.\nPASS: unchanged authorization/other test partition scopes verified against original reviewed revision21b5de2e.\nPASS independent review checks: 33747\n{\"observation\": {\"argv\": [\"python3\", \"/tmp/cv0659-main-independent-audit.py\"], \"count\": 33747, \"cwd\": \".\", \"env\": {\"PYTEST_ADDOPTS\": null, \"PYTEST_PLUGINS\": null, \"PYTHONPATH\": null}, \"import_origin\": null, \"install_paths\": null, \"reinstalled\": null, \"versions\": {\"git\": \"2.43.0\", \"python\": \"3.12.3\"}}}\n",
-        "sha256": "ea96a830d975f07b2a252744669ad0b46aae67cbb523a6c76501d6a99cf8a719"
+        "output": "PASS frozen packet/history:128 exact actions100Accept28FP;1139states/82aliases; no invented approval or source change.\nPASS each action matches current owner rationale,source,tests,capabilities and exact target; immutable accepted target proofs valid.\nPASS excluding only two optional Task35 outputs preserves all242 required inputs and331 source/owner/final-proof scope hashes; candidate check_review passes at actual target.\nPASS independent bounded metadata checks: 1457\n{\"observation\": {\"argv\": [\"python3\", \"/tmp/cv0659-main-packet-independent-audit.py\"], \"count\": 1457, \"cwd\": \".\", \"env\": {\"PYTEST_ADDOPTS\": null, \"PYTEST_PLUGINS\": null, \"PYTHONPATH\": null}, \"import_origin\": null, \"install_paths\": null, \"reinstalled\": null, \"versions\": {\"git\": \"2.43.0\", \"python\": \"3.12.3\"}}}\n",
+        "sha256": "c25d77e63a1108fb03c170096983ea101e5ba00079cbcdfbf3a39a9a6b1fd695"
       },
       "provenance": {
         "audit_script": {
-          "path": "/tmp/cv0659-main-independent-audit.py",
-          "sha256": "21507f18ab1f212a15c5d10fdbcb2d1357d27ef95252a87e13368903433ffd58"
+          "path": "/tmp/cv0659-main-packet-independent-audit.py",
+          "sha256": "345a4537087e6a907ce98878a70f0aec53fa18d49a26b6ece5638cbbae0d3f29"
         },
-        "dispatch": "Actual tools.exec_command: python3 /tmp/cv0659-main-independent-audit.py; cwd repository root",
-        "scope": "Actual independent frozen-main source/history/receipt/byte audit; helper225 rerun is separately reported and is not included as225 review checks.",
-        "stdout_source": "actual complete stdout of successful independent audit; prescribed observation footer appended"
+        "dispatch": "Actual tools.exec_command: python3 /tmp/cv0659-main-packet-independent-audit.py; cwd repository root",
+        "prior_completed_full_review": {
+          "git_revision": "03a94d67b1a27b61586942a6b68e5d908cbfa71a",
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
+          "sha256": "6557616477853201d7006f7c2268822d963aabf405daf1b30df225a5fde36be3"
+        },
+        "reviewed_optional_outputs": {
+          ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REMOTE-ACTIONS.md": "636a25a1be2b060836213d13d1fa104505a1825bde1b03536285dd1296c1bb8b",
+          ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-preparation.json": "5750189fce6e927a23907737deb90f909fb842db7927c879905576a184375407"
+        },
+        "scope": "Actual new bounded followup; all331 current implementation/owner/final-proof bytes match independently reviewed prior scope. Optional mutable Task35 outputs inspected then excluded; no broad rerun claimed."
       },
       "required_inputs": [
         ".github/workflows/demo.yml",

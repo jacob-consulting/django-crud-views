@@ -1609,6 +1609,64 @@ def test_review_repair_rejects_stale_bindings(evidence, bad):
         sonar.final_checks(root, root)
 
 
+@pytest.mark.parametrize(
+    ("classification", "status", "resolution", "with_receipt", "accepted"),
+    [
+        ("nonactionable-local", "CLOSED", "FIXED", False, True),
+        ("nonactionable-local", "RESOLVED", "FIXED", False, True),
+        ("nonactionable-local", "OPEN", "FIXED", False, False),
+        ("nonactionable-local", "RESOLVED", "WONTFIX", False, False),
+        ("fixed-local", "RESOLVED", "WONTFIX", True, False),
+        ("fixed-local", "OPEN", "FIXED", False, False),
+    ],
+)
+def test_terminal_fixed_capture_preserves_local_classification(
+    evidence, classification, status, resolution, with_receipt, accepted
+):
+    root, snapshot, research, index, capture, record = evidence
+    auth, publication, remote = remote_fixture(evidence)
+    record["findings"][0]["classification"] = classification
+    write(root / "record.json", record)
+    final_receipts(root, record["verification"][0])
+    if with_receipt:
+        auth["issues"][0]["transition"] = "wontfix"
+        auth["issues"][0]["raw_issue"]["transitions"] = ["wontfix"]
+        packet = sonar.read(root / "packet.json")
+        packet["issues"][0]["transition"] = "wontfix"
+        auth["packet"] = write(root / "packet.json", packet)
+        auth["approval"]["packet_sha256"] = auth["packet"]["sha256"]
+        remote["authorization"] = publication["authorization"] = write(root / "authorization.json", auth)
+        remote["issues"][0]["transition"] = "wontfix"
+        remote["issues"][0]["read_back"]["resolution"] = "WONTFIX"
+    if not with_receipt:
+        # No exception action exists or is needed for an analyzer-FIXED key.
+        packet = sonar.read(root / "packet.json")
+        packet["issues"] = []
+        auth["packet"] = write(root / "packet.json", packet)
+        auth["approval"]["packet_sha256"] = auth["packet"]["sha256"]
+        auth["issues"] = []
+        remote["authorization"] = write(root / "authorization.json", auth)
+        publication["authorization"] = remote["authorization"]
+        remote["issues"] = []
+    live = {**snapshot["main"]["inventory"]["issues"][0], "status": status, "resolution": resolution}
+    if with_receipt:
+        live = remote["issues"][0]["read_back"]
+    capture["scopes"]["main"]["issues"] = collection([])
+    capture["scopes"]["main"]["tracked"] = [collection([live])]
+    write(root / "06.59-RESEARCH-INVENTORY.json", research)
+    write(root / "evidence/publication.json", publication)
+    write(root / "evidence/remote-dispositions.json", remote)
+    write(root / "evidence/final-sonar.json", capture)
+    if accepted:
+        terminal = sonar.aggregate(snapshot, capture, index, root, root, "remote")
+        assert terminal["terminal"] is True
+        assert terminal["findings"][0]["classification"] == classification
+        assert not sonar.check_remote_write(remote, root)
+    else:
+        with pytest.raises(ValueError):
+            sonar.aggregate(snapshot, capture, index, root, root, "remote")
+
+
 def test_aggregate_is_deterministic_and_remote_handoff_requires_live_closure(evidence):
     root, snapshot, research, index, capture, record = evidence
     _, publication, remote = remote_fixture(evidence)

@@ -1196,16 +1196,13 @@ def aggregate(snapshot, capture, index, phase=PHASE, root=ROOT, stage="local"):
         require(set(current) == set(issues), "new/unexplained live finding")
         for key, finding in canonical.items():
             status = current[key]
-            if finding["classification"] == "fixed-local":
-                require(
-                    status.get("status") in {"RESOLVED", "CLOSED"} and status.get("resolution") == "FIXED",
-                    "fixed key lacks current terminal analysis evidence",
-                )
-            else:
-                require(
-                    ("main", key) in remote and remote[("main", key)]["read_back"] == status,
-                    "missing current nonactionable receipt",
-                )
+            if status.get("status") in {"RESOLVED", "CLOSED"} and status.get("resolution") == "FIXED":
+                continue
+            require(finding["classification"] != "fixed-local", "fixed key lacks current terminal analysis evidence")
+            require(
+                ("main", key) in remote and remote[("main", key)]["read_back"] == status,
+                "missing current nonactionable receipt",
+            )
         result["analysis"] = analysis
         result["terminal"] = True
     return result

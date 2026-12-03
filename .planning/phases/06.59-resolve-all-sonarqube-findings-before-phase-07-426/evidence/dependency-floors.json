@@ -4215,29 +4215,56 @@
     }
   },
   "prior_evidence": {
-    "main_resume_before_fresh_verification": {
+    "main_reverify_original": {
+      "git_revision": "c58876eb13b7c48cd8eb09f3c9473decc7aed2f7",
+      "note": "Complete original bytes, original argv/count/log/environment and nested earlier provenance remain in this immutable Git object. Historical evidence is not current coverage.",
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json",
-      "revision": "c7da6af00fa49009e0bb7ebcc98bc0cfb5a32fed",
-      "sha256": "4ee10abac5e313271eebfa1ff3b9247759f19e27e0ab91e7c7bd892852424e9c"
-    },
-    "plan33_original": {
-      "git_revision": "db521fb4fffa97fc300ab4739459d8df22acc2c1",
-      "note": "Full original bytes and historical observations remain at this immutable Git object; do not treat them as current source coverage.",
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json",
-      "sha256": "b62f4dd57a28c03fff28261025c1fc57adaa5c4127147b2d13d610b22c6887e7"
-    },
-    "pr433_before_mockup_followup": {
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json",
-      "revision": "9c5b0354fb8e92652e5dd725f219a09e296870df",
-      "sha256": "258eaa48d9dcaa3120f9894483da1544f2397dcb2241302f103db3ee02c3194a"
-    },
-    "verification": {
-      "json_path": "prior_evidence.verification",
-      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json",
-      "revision": "c7da6af00fa49009e0bb7ebcc98bc0cfb5a32fed",
-      "sha256": "4ee10abac5e313271eebfa1ff3b9247759f19e27e0ab91e7c7bd892852424e9c"
+      "sha256": "1c7984e10eb4b2e637ff1cd24cda2ac81adef3b043ef90b7e10ff3cdc2f4e26c"
     }
   },
+  "producer_composition_note": "Plan34 serialized producer-only reconciliation. The original Plan33 contemporaneous input_capture and installed comparisons stay untouched, even though their manifest test hash is historical. Current input_hashes compose unchanged product execution with actual current225 helper verification; no matrix rerun or current helper execution by pytest product collection is claimed.",
+  "producer_verification": [
+    {
+      "argv": [
+        ".nox/tests-3-12-django-6-0/bin/python",
+        "-m",
+        "pytest",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py",
+        "-q"
+      ],
+      "count": 225,
+      "cwd": ".",
+      "env": {
+        "PYTHONPATH": "src:."
+      },
+      "exit_code": 0,
+      "id": "helper-225",
+      "implementation_revision": "071ff07d827953f741ac0a6e6448f8ba7d17c34d",
+      "input_hashes": {
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-01-PLAN.md": "1395ff80bed0e3bbd1d5d5888503e350633095530fbe516c53659551b0555aaa",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-EXECUTION-CONTRACT.md": "2c6cefe16b344e2383f99be4c23c8705a1dfd7db8237806f9d7cd1d2c46b4362",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-PLAN-INDEX.json": "c0a5963db3be01ed7b263b896eba3f1250c1573d3446f2bb9c14ed15466a5593",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "1e8a96a8b905f7b80c45c5f4a38755a36637d7c92f481393bba5fa2b2fc41899",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "ead0f22c4caa6e1021c5461b26d5046cff83d51eacfa2a86cdac4df7eb48a7b9"
+      },
+      "log": {
+        "output": "........................................................................ [ 32%]\n........................................................................ [ 64%]\n........................................................................ [ 96%]\n.........                                                                [100%]\n225 passed in 54.31s\n",
+        "sha256": "521fb21a9fc0e165e00d1de8fed18bb3b4baab288e83377f3c49ae154f86d770"
+      },
+      "provenance": {
+        "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-helper.json",
+        "run": "full-green",
+        "scope": "Actual previously executed 225-test helper suite, not a product matrix rerun. Original 219 cases and 47 fixtures retained; RED and focused GREEN remain in source receipt.",
+        "sha256": "3d1b86d7f6aafef617fd2f92833ef220ec45772e178eefb6243b77741cc769e9"
+      },
+      "versions": {
+        "git": "git version 2.43.0",
+        "pytest": "pytest 9.2.0",
+        "python": "Python 3.12.3",
+        "ruff": "ruff 0.17.3"
+      }
+    }
+  ],
   "project": "jacob-consulting_django-crud-views",
   "verification": [
     {
@@ -4317,7 +4344,7 @@
         ".planning/phases/06.4-conditional-and-formset-correctness-lifecycle/16-evidence/test_host.py": "7dc83f09beac2ffacab8da8e635561de23df9970dc00527a1709c03e56bd7784",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py": "73b8d2de5b25dcdf4c93fbde75e9dda28bbf9789197d07bad3f714e62eb8796a",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py": "41c43be6a2403c7f6e5294c771d0d341949ab61c9529674333416a6bbeaaad2e",
-        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "59b09b2e966e8448cda4d0da725d7d2a01e2c315f5776c9aa2a43ff45e7eb538",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "ead0f22c4caa6e1021c5461b26d5046cff83d51eacfa2a86cdac4df7eb48a7b9",
         "CHANGELOG.md": "c34b338be736c7e001251842e85b5f46b1e1b3bc70c8fef9166d86317ceddb37",
         "docs/getting_started/tutorial-3-forms.md": "f4615c9fada9f3adf188fcfc63d2a92c78133865f48793915a8e2ea97d69e7f3",
         "docs/migrating-1.0.md": "c3964c740dd41228bdc1d4e27643036aa7c964abab3f8aba8b774b3e06801cea",
@@ -5243,6 +5270,7 @@
         "vitest.config.js": "b8a37f064ee7c4302b3e56a2cdefad1a3d8bbd78de5bc711d20c7aab0df76339",
         "vitest.integration.config.js": "b2c1ffab7fcf4420f51bb7750eeab0f858afe588ceb11c98aec6edfc42d33516"
       },
+      "input_inventory_semantics": "Current composed covered-input inventory, not the original execution manifest. Exact original observation, before/after capture and log remain at prior_evidence.main_reverify_original. Product inputs, actual argv/count/log/revision/environment are unchanged. Only the phase-local helper test changed after this run; actual 225-case helper proof covers that producer-only path separately.",
       "install_paths": {
         "platlib": "/home/alex/projects/alex/django-crud-views/.nox/crispy_floor-3-12-django-4-2/lib/python3.12/site-packages",
         "purelib": "/home/alex/projects/alex/django-crud-views/.nox/crispy_floor-3-12-django-4-2/lib/python3.12/site-packages"
@@ -6666,6 +6694,30 @@
         "sha256": "090405a332df34091a18d51fc3861bb9743320d725655e10a26ce633b04130a7"
       },
       "observed_at": 1796302386.542791,
+      "producer_composition": {
+        "changed_producer_inputs": {
+          ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": {
+            "current_hash": "ead0f22c4caa6e1021c5461b26d5046cff83d51eacfa2a86cdac4df7eb48a7b9",
+            "observed_run_hash": "59b09b2e966e8448cda4d0da725d7d2a01e2c315f5776c9aa2a43ff45e7eb538"
+          }
+        },
+        "helper_receipt": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-helper.json",
+          "run": "full-green",
+          "scope": "Actual previously executed 225-test helper suite, not a product matrix rerun. Original 219 cases and 47 fixtures retained; RED and focused GREEN remain in source receipt.",
+          "sha256": "3d1b86d7f6aafef617fd2f92833ef220ec45772e178eefb6243b77741cc769e9"
+        },
+        "historical_observation": {
+          "observation": "crispy-2.0/bootstrap5-2023.10/django-4.2",
+          "receipt": {
+            "git_revision": "c58876eb13b7c48cd8eb09f3c9473decc7aed2f7",
+            "note": "Complete original bytes, original argv/count/log/environment and nested earlier provenance remain in this immutable Git object. Historical evidence is not current coverage.",
+            "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json",
+            "sha256": "1c7984e10eb4b2e637ff1cd24cda2ac81adef3b043ef90b7e10ff3cdc2f4e26c"
+          }
+        },
+        "product_runtime_inputs_changed": false
+      },
       "pytest_summary": "5111 passed in 58.55s",
       "raw_process_argv": [
         "/home/alex/projects/alex/django-crud-views/.nox/crispy_floor-3-12-django-4-2/bin/python",
@@ -7741,7 +7793,7 @@
         ".planning/phases/06.4-conditional-and-formset-correctness-lifecycle/16-evidence/test_host.py": "7dc83f09beac2ffacab8da8e635561de23df9970dc00527a1709c03e56bd7784",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py": "73b8d2de5b25dcdf4c93fbde75e9dda28bbf9789197d07bad3f714e62eb8796a",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py": "41c43be6a2403c7f6e5294c771d0d341949ab61c9529674333416a6bbeaaad2e",
-        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "59b09b2e966e8448cda4d0da725d7d2a01e2c315f5776c9aa2a43ff45e7eb538",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "ead0f22c4caa6e1021c5461b26d5046cff83d51eacfa2a86cdac4df7eb48a7b9",
         "CHANGELOG.md": "c34b338be736c7e001251842e85b5f46b1e1b3bc70c8fef9166d86317ceddb37",
         "docs/getting_started/tutorial-3-forms.md": "f4615c9fada9f3adf188fcfc63d2a92c78133865f48793915a8e2ea97d69e7f3",
         "docs/migrating-1.0.md": "c3964c740dd41228bdc1d4e27643036aa7c964abab3f8aba8b774b3e06801cea",
@@ -8667,6 +8719,7 @@
         "vitest.config.js": "b8a37f064ee7c4302b3e56a2cdefad1a3d8bbd78de5bc711d20c7aab0df76339",
         "vitest.integration.config.js": "b2c1ffab7fcf4420f51bb7750eeab0f858afe588ceb11c98aec6edfc42d33516"
       },
+      "input_inventory_semantics": "Current composed covered-input inventory, not the original execution manifest. Exact original observation, before/after capture and log remain at prior_evidence.main_reverify_original. Product inputs, actual argv/count/log/revision/environment are unchanged. Only the phase-local helper test changed after this run; actual 225-case helper proof covers that producer-only path separately.",
       "install_paths": {
         "platlib": "/home/alex/projects/alex/django-crud-views/.nox/crispy_floor-3-12-django-6-0/lib/python3.12/site-packages",
         "purelib": "/home/alex/projects/alex/django-crud-views/.nox/crispy_floor-3-12-django-6-0/lib/python3.12/site-packages"
@@ -10090,6 +10143,30 @@
         "sha256": "54d1d2bf54c82bb1fe3d1f0425f9330e4aa4fe31bcb28e5fe67ae3d60aa0e355"
       },
       "observed_at": 1796302448.8114104,
+      "producer_composition": {
+        "changed_producer_inputs": {
+          ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": {
+            "current_hash": "ead0f22c4caa6e1021c5461b26d5046cff83d51eacfa2a86cdac4df7eb48a7b9",
+            "observed_run_hash": "59b09b2e966e8448cda4d0da725d7d2a01e2c315f5776c9aa2a43ff45e7eb538"
+          }
+        },
+        "helper_receipt": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-helper.json",
+          "run": "full-green",
+          "scope": "Actual previously executed 225-test helper suite, not a product matrix rerun. Original 219 cases and 47 fixtures retained; RED and focused GREEN remain in source receipt.",
+          "sha256": "3d1b86d7f6aafef617fd2f92833ef220ec45772e178eefb6243b77741cc769e9"
+        },
+        "historical_observation": {
+          "observation": "crispy-2.0/bootstrap5-2023.10/django-6.0",
+          "receipt": {
+            "git_revision": "c58876eb13b7c48cd8eb09f3c9473decc7aed2f7",
+            "note": "Complete original bytes, original argv/count/log/environment and nested earlier provenance remain in this immutable Git object. Historical evidence is not current coverage.",
+            "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json",
+            "sha256": "1c7984e10eb4b2e637ff1cd24cda2ac81adef3b043ef90b7e10ff3cdc2f4e26c"
+          }
+        },
+        "product_runtime_inputs_changed": false
+      },
       "pytest_summary": "5111 passed in 102.51s (0:01:42)",
       "raw_process_argv": [
         "/home/alex/projects/alex/django-crud-views/.nox/crispy_floor-3-12-django-6-0/bin/python",
@@ -11130,7 +11207,7 @@
         ".planning/phases/06.4-conditional-and-formset-correctness-lifecycle/16-evidence/test_host.py": "7dc83f09beac2ffacab8da8e635561de23df9970dc00527a1709c03e56bd7784",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py": "73b8d2de5b25dcdf4c93fbde75e9dda28bbf9789197d07bad3f714e62eb8796a",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py": "41c43be6a2403c7f6e5294c771d0d341949ab61c9529674333416a6bbeaaad2e",
-        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "59b09b2e966e8448cda4d0da725d7d2a01e2c315f5776c9aa2a43ff45e7eb538",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "ead0f22c4caa6e1021c5461b26d5046cff83d51eacfa2a86cdac4df7eb48a7b9",
         "CHANGELOG.md": "c34b338be736c7e001251842e85b5f46b1e1b3bc70c8fef9166d86317ceddb37",
         "docs/getting_started/tutorial-3-forms.md": "f4615c9fada9f3adf188fcfc63d2a92c78133865f48793915a8e2ea97d69e7f3",
         "docs/migrating-1.0.md": "c3964c740dd41228bdc1d4e27643036aa7c964abab3f8aba8b774b3e06801cea",
@@ -12056,6 +12133,7 @@
         "vitest.config.js": "b8a37f064ee7c4302b3e56a2cdefad1a3d8bbd78de5bc711d20c7aab0df76339",
         "vitest.integration.config.js": "b2c1ffab7fcf4420f51bb7750eeab0f858afe588ceb11c98aec6edfc42d33516"
       },
+      "input_inventory_semantics": "Current composed covered-input inventory, not the original execution manifest. Exact original observation, before/after capture and log remain at prior_evidence.main_reverify_original. Product inputs, actual argv/count/log/revision/environment are unchanged. Only the phase-local helper test changed after this run; actual 225-case helper proof covers that producer-only path separately.",
       "install_paths": {
         "platlib": "/home/alex/projects/alex/django-crud-views/.nox/manage_report_floor/lib/python3.12/site-packages",
         "purelib": "/home/alex/projects/alex/django-crud-views/.nox/manage_report_floor/lib/python3.12/site-packages"
@@ -13479,6 +13557,30 @@
         "sha256": "badf5a1ed98278825e424435f99a4c4f17dd99e447b587a449b9c5d633ebedb1"
       },
       "observed_at": 1796302569.1662226,
+      "producer_composition": {
+        "changed_producer_inputs": {
+          ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": {
+            "current_hash": "ead0f22c4caa6e1021c5461b26d5046cff83d51eacfa2a86cdac4df7eb48a7b9",
+            "observed_run_hash": "59b09b2e966e8448cda4d0da725d7d2a01e2c315f5776c9aa2a43ff45e7eb538"
+          }
+        },
+        "helper_receipt": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-helper.json",
+          "run": "full-green",
+          "scope": "Actual previously executed 225-test helper suite, not a product matrix rerun. Original 219 cases and 47 fixtures retained; RED and focused GREEN remain in source receipt.",
+          "sha256": "3d1b86d7f6aafef617fd2f92833ef220ec45772e178eefb6243b77741cc769e9"
+        },
+        "historical_observation": {
+          "observation": "pydantic-2.2.1",
+          "receipt": {
+            "git_revision": "c58876eb13b7c48cd8eb09f3c9473decc7aed2f7",
+            "note": "Complete original bytes, original argv/count/log/environment and nested earlier provenance remain in this immutable Git object. Historical evidence is not current coverage.",
+            "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json",
+            "sha256": "1c7984e10eb4b2e637ff1cd24cda2ac81adef3b043ef90b7e10ff3cdc2f4e26c"
+          }
+        },
+        "product_runtime_inputs_changed": false
+      },
       "pytest_summary": "493 passed in 15.60s",
       "raw_process_argv": [
         "/home/alex/projects/alex/django-crud-views/.nox/manage_report_floor/bin/python",
@@ -14471,7 +14573,7 @@
         ".planning/phases/06.4-conditional-and-formset-correctness-lifecycle/16-evidence/test_host.py": "7dc83f09beac2ffacab8da8e635561de23df9970dc00527a1709c03e56bd7784",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py": "73b8d2de5b25dcdf4c93fbde75e9dda28bbf9789197d07bad3f714e62eb8796a",
         ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_drift_boundary.py": "41c43be6a2403c7f6e5294c771d0d341949ab61c9529674333416a6bbeaaad2e",
-        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "59b09b2e966e8448cda4d0da725d7d2a01e2c315f5776c9aa2a43ff45e7eb538",
+        ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": "ead0f22c4caa6e1021c5461b26d5046cff83d51eacfa2a86cdac4df7eb48a7b9",
         "CHANGELOG.md": "c34b338be736c7e001251842e85b5f46b1e1b3bc70c8fef9166d86317ceddb37",
         "docs/getting_started/tutorial-3-forms.md": "f4615c9fada9f3adf188fcfc63d2a92c78133865f48793915a8e2ea97d69e7f3",
         "docs/migrating-1.0.md": "c3964c740dd41228bdc1d4e27643036aa7c964abab3f8aba8b774b3e06801cea",
@@ -15397,9 +15499,34 @@
         "vitest.config.js": "b8a37f064ee7c4302b3e56a2cdefad1a3d8bbd78de5bc711d20c7aab0df76339",
         "vitest.integration.config.js": "b2c1ffab7fcf4420f51bb7750eeab0f858afe588ceb11c98aec6edfc42d33516"
       },
+      "input_inventory_semantics": "Current composed covered-input inventory, not the original execution manifest. Exact original observation, before/after capture and log remain at prior_evidence.main_reverify_original. Product inputs, actual argv/count/log/revision/environment are unchanged. Only the phase-local helper test changed after this run; actual 225-case helper proof covers that producer-only path separately.",
       "log": {
         "output": "{\"argv\": [\"python3\", \"tests/check_manage_schema.py\", \"/tmp/cv-0659-schema.6nrKwP\"], \"cwd\": \".\", \"export_directory\": \"/tmp/cv-0659-schema.6nrKwP\"}\n{\n  \"fixture_directory\": \"/tmp/cv-0659-schema.6nrKwP\",\n  \"fixtures\": {\n    \"catalogue\": \"256aa12f916243c84b4bf50ca666fea8294178f66d8f171197a103ee9377501a\",\n    \"failed\": \"11834cc0bf9ed9090fc676a5c5f43b2e91746b1a67da54bd76c51edc138c94c9\",\n    \"failed-catalogue\": \"4941043c2d727d0d9c9fbd92c6e8f5ee743b46184fbdf7e56ad051b045a29ab8\",\n    \"inspection\": \"76193a27b68ee7d62af064fed6a9806d50814dd1525fa1d431cae404ff14a7e9\",\n    \"inspection-additive\": \"3d3366248ef9364ea4818d6b16e33c6d1184ef750ca10dac73d2f515a98008dd\",\n    \"inspection-guardian\": \"4920228ff8aae756b9766466ddda6722ed6d2fe38114c083d1a19da81005164d\",\n    \"inspection-resource\": \"5835b72f5d4723ea719657d6d6c223798a5d8b5f6bb2e83fa9dbce3c54d76b39\",\n    \"inspection-selected\": \"dfc718d549f74e012a607761a7567eddf36d9f8eb7669f6f74df7f3d1cab8c8a\",\n    \"inspection-shown\": \"f768e5bc9b1279b66009571d1586c863fea168a9bc53f5bffebbd92184541aed\",\n    \"invalid\": \"0d7256e223084822256b7b5e4904ba2ec2dead3b7cb8c8707ffc7a05feed6c85\",\n    \"invalid-actor\": \"2a3b373b4ddb620599c8b5739254ddbdaaa913c2982796d9ff4e20bf0f62608f\",\n    \"invalid-count\": \"6372c7cf83e5faf9f0c3508043e48c03a7858b7dfe0b273c33ec12aa5721c877\",\n    \"invalid-enum\": \"70e5a8e4f628723e1cbf839f225f4bcc45272428d63edb1157af61fecd5a81dc\",\n    \"invalid-error\": \"e34c44f6b36954657e13b57759894fe07c14aedb4fbe41bcd55da0ba44b0781a\",\n    \"invalid-identity\": \"5c7e131ca4bf8f081c3a3d1a51ad36abda8b241eab7aee40ec5e6a69bf689ae6\",\n    \"invalid-kind\": \"7469b2f6366adda8837efa83ae81479c59056077ac5a03318649e31b52a710ec\",\n    \"invalid-policy\": \"d707006dfd656e8064fd6328f6303a91397a8fed56d725b776ff801b8d92f3ae\",\n    \"invalid-required\": \"cc0283415e0e43fee7c7d559c53e2633fb0e38a7827535e209eb002da68356b6\",\n    \"invalid-section\": \"182c05529135f40a799ac43e37492f23cac5bb4f4bc2c3dd8ccc57042e0f1a49\",\n    \"invalid-source\": \"661dfcb18124a8576b0087879bda41af8aa8aea59616e5f114c1fb7e95aa5fb2\",\n    \"invalid-type\": \"25452144388e9ec94aba84716f43473266078afada55dbc45256fe0fc857b2c2\",\n    \"invalid-union\": \"7f11ad03b9e684ead0463908398c5830091387cb100310ac4900dfc5ef6a4cf8\",\n    \"invalid-value\": \"c25dfa9898f949856e8b7ede6c00d5aef2f31bf1b612f5d689305d67f3740fe5\",\n    \"invalid-visibility\": \"567259c470aa92460d02ead7a75bc91d3431cef3802d8185c2f242fa66b7871f\",\n    \"partial\": \"ea3712f849cce6bbcd0221559f3a2a7bedec0c248daaf941ff693efc93e9263f\",\n    \"schema\": \"54c64f30fbeb01922b73eb0dbb59b3427e9f65ce4ba51ea8aa2406ea2d0f5ad1\"\n  },\n  \"jsonschema_module\": \"/usr/lib/python3/dist-packages/jsonschema/__init__.py\",\n  \"jsonschema_version\": \"4.10.3\",\n  \"python\": \"3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\",\n  \"schemas\": {\n    \"published\": {\n      \"accepted\": 10,\n      \"path\": \"/home/alex/projects/alex/django-crud-views/docs/reference/cv_manage_view.schema.json\",\n      \"rejected\": 15,\n      \"sha256\": \"e27eb2791a831636cbaadfb4a132745108e45d69d16ee596447ae3294b4c0b95\",\n      \"validator\": \"Draft202012Validator\"\n    },\n    \"runtime\": {\n      \"accepted\": 10,\n      \"path\": \"/tmp/cv-0659-schema.6nrKwP/schema.json\",\n      \"rejected\": 15,\n      \"sha256\": \"54c64f30fbeb01922b73eb0dbb59b3427e9f65ce4ba51ea8aa2406ea2d0f5ad1\",\n      \"validator\": \"Draft202012Validator\"\n    }\n  }\n}\n\n{\"observation\": {\"argv\": [\"python3\", \"tests/check_manage_schema.py\", \"/tmp/cv-0659-schema.6nrKwP\"], \"count\": 50, \"cwd\": \".\", \"env\": {\"CV_MANAGE_SCHEMA_EXPORT_DIR\": \"/tmp/cv-0659-schema.6nrKwP\", \"PYTEST_ADDOPTS\": null, \"PYTEST_PLUGINS\": null, \"PYTHONPATH\": null}, \"import_origin\": null, \"install_paths\": null, \"reinstalled\": null, \"versions\": {\"jsonschema\": \"4.10.3\", \"python\": \"3.12.3\"}}}\n",
         "sha256": "dd5d5a1f0dce07e0496dbd301fc5bcaed9bea072f3af4636df7a06b6336cc572"
+      },
+      "producer_composition": {
+        "changed_producer_inputs": {
+          ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_sonar_reconcile.py": {
+            "current_hash": "ead0f22c4caa6e1021c5461b26d5046cff83d51eacfa2a86cdac4df7eb48a7b9",
+            "observed_run_hash": "59b09b2e966e8448cda4d0da725d7d2a01e2c315f5776c9aa2a43ff45e7eb538"
+          }
+        },
+        "helper_receipt": {
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-helper.json",
+          "run": "full-green",
+          "scope": "Actual previously executed 225-test helper suite, not a product matrix rerun. Original 219 cases and 47 fixtures retained; RED and focused GREEN remain in source receipt.",
+          "sha256": "3d1b86d7f6aafef617fd2f92833ef220ec45772e178eefb6243b77741cc769e9"
+        },
+        "historical_observation": {
+          "observation": "independent-schema",
+          "receipt": {
+            "git_revision": "c58876eb13b7c48cd8eb09f3c9473decc7aed2f7",
+            "note": "Complete original bytes, original argv/count/log/environment and nested earlier provenance remain in this immutable Git object. Historical evidence is not current coverage.",
+            "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/dependency-floors.json",
+            "sha256": "1c7984e10eb4b2e637ff1cd24cda2ac81adef3b043ef90b7e10ff3cdc2f4e26c"
+          }
+        },
+        "product_runtime_inputs_changed": false
       },
       "required_inputs": [
         ".github/workflows/demo.yml",

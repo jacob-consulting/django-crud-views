@@ -279,10 +279,9 @@ class Command(BaseCommand):
                 return
             else:
                 entries = _load_catalogue()
-                if list_viewsets:
-                    report = _catalogue_result(entries, selection)
-                else:
-                    report = _selected_result(entries, selection)
+                report = (
+                    _catalogue_result(entries, selection) if list_viewsets else _selected_result(entries, selection)
+                )
         except Exception as exc:
             report = result_type(status="failed", selection=selection, data=None, errors=[_error(exc)])
         try:

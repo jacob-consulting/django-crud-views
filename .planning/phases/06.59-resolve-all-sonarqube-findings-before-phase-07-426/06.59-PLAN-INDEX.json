@@ -3037,7 +3037,8 @@
           "record": null,
           "files_modified": [
             ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REMOTE-ACTIONS.md",
-            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json"
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-preparation.json"
           ],
           "commands": [
             {

@@ -1123,7 +1123,7 @@
           "updateDate": "2026-12-03T09:13:11+0000"
         },
         "failed_capture": {
-          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar-main-C-failed.json",
           "sha256": "90e351a82fddf17d2707641de334406e9bc86990932a489e486b06eefa379a69"
         },
         "new_publication_authorized": false,

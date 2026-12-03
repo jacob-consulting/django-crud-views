@@ -3132,6 +3132,7 @@
           "record": null,
           "files_modified": [
             ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar.json",
+            ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/final-sonar-main-C-failed.json",
             ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-LEDGER.json"
           ],
           "commands": [

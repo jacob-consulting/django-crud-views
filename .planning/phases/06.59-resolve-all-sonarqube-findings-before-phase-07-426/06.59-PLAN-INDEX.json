@@ -2998,7 +2998,20 @@
           ]
         }
       ],
-      "final_reconciliation": "Bounded re-entry into existing owner tasks to refresh indexed records with actual current verification and prior_evidence; retain owners, reassess reverted Plan05 gettext classifications; enumerate all refreshed records in Plan34 summary."
+      "final_reconciliation": "Bounded re-entry into existing owner tasks to refresh indexed records with actual current verification and prior_evidence; retain owners, reassess reverted Plan05 gettext classifications; enumerate all refreshed records in Plan34 summary.",
+      "independent_review_report_normalization": {
+        "authorized_by": "orchestrator during Plan34; exact final-range whitespace check failure",
+        "owner": "independent reviewer",
+        "scope": "EOF blank-line normalization only; preserve findings/content; update accepted hash references truthfully",
+        "paths": [
+          ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-authorization_tests.md",
+          ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-other_tests.md",
+          ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime-acceptance.md",
+          ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime-final.md",
+          ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime-followup.md",
+          ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime.md"
+        ]
+      }
     },
     {
       "id": "06.59-35",

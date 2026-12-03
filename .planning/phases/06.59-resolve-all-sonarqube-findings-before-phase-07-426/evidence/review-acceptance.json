@@ -2,7 +2,7 @@
   "project": "jacob-consulting_django-crud-views",
   "status": "accepted",
   "blockers": [],
-  "reviewed_head": "09401e807652423546d66d82d8858122484eeedd",
+  "reviewed_head": "03a94d67b1a27b61586942a6b68e5d908cbfa71a",
   "scope_hashes": {
     ".github/workflows/demo.yml": "175ae31d6830d499b42688ed3a11413b129c06b125cb11200ce4ae5b35ec5b47",
     ".planning/phases/06-form-button-leaf/06-js-verify.sh": "09d9235a7cd37b5bd27d796898334c313fe5747726f979b7355f2a3f48b74aae",
@@ -10,7 +10,6 @@
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-34-PLAN.md": "da4953784cc0109ce20e42e760eb9c5b032f4c6202bd86557dc3dfdfeee162df",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-EXECUTION-CONTRACT.md": "2c6cefe16b344e2383f99be4c23c8705a1dfd7db8237806f9d7cd1d2c46b4362",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-PLAN-INDEX.json": "c0a5963db3be01ed7b263b896eba3f1250c1573d3446f2bb9c14ed15466a5593",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REMOTE-ACTIONS.md": "5031bf8191ab654dc1c034b5d4e5ce9a32ff4f747c4e6a52d870bce789f39e82",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-RESEARCH-INVENTORY.json": "0799baf8014b48574c8f4169029a414efb2711cd583d30898becd75634187ab1",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-SONAR-SNAPSHOT.json": "cd17b31c5f6de3fd19b821055ab861d6da7ea2c1a9f2a09aa1a10cfcf79184e2",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/01-01.json": "4605abd57e29ca8ec46ee2ca494ad3cf0015993e67e255b5266ad49baa9545ed",
@@ -95,7 +94,6 @@
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/examples-matrix.json": "db1f467bd7840eaa054bd0cc199ec16a6255d8e7a884875b9e4e04f40ccf10ec",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/implementation-baseline.json": "c7cbc15299a262a907c3e51fc6df34d1d0243c809e4783bcd4ab45e27a5b0f35",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-helper.json": "3d1b86d7f6aafef617fd2f92833ef220ec45772e178eefb6243b77741cc769e9",
-    ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/main-resume-preparation.json": "c68156da6e94e0757bbf6ece0c7c9140ee25990de5b51509145517aa6c506333",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/pr433-mockup-followup.json": "eebca19b47c66563be807fe5c1fe73ffc78b9fc04625ac47b456d571c8e0b4ce",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/sonar_reconcile.py": "1e8a96a8b905f7b80c45c5f4a38755a36637d7c92f481393bba5fa2b2fc41899",
     ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/test_deploy_polling.py": "73b8d2de5b25dcdf4c93fbde75e9dda28bbf9789197d07bad3f714e62eb8796a",
@@ -340,6 +338,10 @@
   },
   "reports": [
     {
+      "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-main-packet.md",
+      "sha256": "a01300cd9c9e4db79616d7915e8bc6cae08620ca1afcd326be05e018de0513c5"
+    },
+    {
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-main-acceptance.md",
       "sha256": "7a18cec91699da554a73f736eeac300f710bea7738b184fac1308a153487b576"
     },
@@ -379,18 +381,23 @@
     }
   ],
   "prior_acceptance": {
-    "git_revision": "09401e807652423546d66d82d8858122484eeedd",
+    "git_revision": "03a94d67b1a27b61586942a6b68e5d908cbfa71a",
     "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
-    "sha256": "3b1d877922dcffef2642be224ad1c2b3577df5f5d49e39b0af0f4b3a78af43cf",
+    "sha256": "6557616477853201d7006f7c2268822d963aabf405daf1b30df225a5fde36be3",
     "previous": {
-      "git_revision": "a4726ec48fb3721cc1530ef7e31451b5ef7397bd",
+      "git_revision": "09401e807652423546d66d82d8858122484eeedd",
       "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
+      "sha256": "3b1d877922dcffef2642be224ad1c2b3577df5f5d49e39b0af0f4b3a78af43cf",
       "previous": {
-        "git_revision": "e5621217e488709940e8eb035025b7e5e26ce0ed",
+        "git_revision": "a4726ec48fb3721cc1530ef7e31451b5ef7397bd",
         "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
-        "sha256": "620279f3c9ec5a2645e28452bb0b8b7a57ba9e0e9d3408f4238537aaff20a3b4"
-      },
-      "sha256": "ed979081d190fe34f9db55bb24d61630b27a461f99c3843f3dea1d03b57f0ee4"
+        "previous": {
+          "git_revision": "e5621217e488709940e8eb035025b7e5e26ce0ed",
+          "path": ".planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/review-acceptance.json",
+          "sha256": "620279f3c9ec5a2645e28452bb0b8b7a57ba9e0e9d3408f4238537aaff20a3b4"
+        },
+        "sha256": "ed979081d190fe34f9db55bb24d61630b27a461f99c3843f3dea1d03b57f0ee4"
+      }
     }
   }
 }

@@ -615,6 +615,112 @@ class TestSelectorLabelContract:
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize("method", ["get", "post"])
+def test_create_unknown_content_type_returns_404(client_user_vehicle_add: Client, method):
+    content_type_ids = set(ContentType.objects.values_list("pk", flat=True))
+    unknown_id = next(candidate for candidate in range(1, 32768) if candidate not in content_type_ids)
+    assert not ContentType.objects.filter(pk=unknown_id).exists()
+    client_user_vehicle_add.raise_request_exception = False
+
+    response = getattr(client_user_vehicle_add, method)(f"/vehicle/create/ct/{unknown_id}/")
+
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("method", ["get", "post"])
+def test_create_foreign_content_type_returns_404(client_user_vehicle_add: Client, method):
+    from django.contrib.auth.models import User
+
+    foreign_type = ContentType.objects.get_for_model(User)
+    client_user_vehicle_add.raise_request_exception = False
+
+    response = getattr(client_user_vehicle_add, method)(f"/vehicle/create/ct/{foreign_type.pk}/")
+
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("forms", [None, {}], ids=["none", "empty"])
+@pytest.mark.parametrize("content_type", ["valid", "missing", "foreign", "nonnumeric"])
+def test_form_mapping_configuration_errors(monkeypatch, forms, content_type):
+    from unittest.mock import PropertyMock
+
+    from django.contrib.auth.models import User
+    from django.http import Http404
+
+    from crud_views_polymorphic.lib.utils import PolymorphicCrudViewMixin
+
+    if content_type == "valid":
+        content_type_id = ContentType.objects.get_for_model(Car).pk
+    elif content_type == "foreign":
+        content_type_id = ContentType.objects.get_for_model(User).pk
+    elif content_type == "missing":
+        existing_ids = set(ContentType.objects.values_list("pk", flat=True))
+        content_type_id = next(candidate for candidate in range(1, 32768) if candidate not in existing_ids)
+    else:
+        content_type_id = "not-a-number"
+    view = PolymorphicCrudViewMixin()
+    view.kwargs = {"polymorphic_ctype_id": content_type_id}
+    view.polymorphic_forms = forms
+    original_resolution = PolymorphicCrudViewMixin.polymorphic_model
+    resolution = PropertyMock(side_effect=lambda: original_resolution.func(view))
+    monkeypatch.setattr(PolymorphicCrudViewMixin, "polymorphic_model", resolution)
+
+    with pytest.raises(Exception) as caught:
+        view.get_form_class()
+
+    resolution.assert_not_called()
+    assert not isinstance(caught.value, Http404)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("forms", [None, {}], ids=["none", "empty"])
+def test_polymorphic_model_without_forms(forms):
+    from crud_views_polymorphic.lib.utils import PolymorphicCrudViewMixin
+
+    view = PolymorphicCrudViewMixin()
+    view.kwargs = {"polymorphic_ctype_id": ContentType.objects.get_for_model(Car).pk}
+    view.polymorphic_forms = forms
+
+    assert view.polymorphic_model is Car
+    assert view.model is Car
+
+
+@pytest.mark.parametrize("model_kind", ["foreign", "none"])
+def test_foreign_form_error_does_not_read_object(model_kind):
+    from django.contrib.auth.models import User
+    from django.http import Http404
+
+    from crud_views_polymorphic.lib.utils import PolymorphicCrudViewMixin
+    from tests.test1.app.views import CarForm
+
+    view = PolymorphicCrudViewMixin()
+    view.polymorphic_forms = {Car: CarForm}
+    view.polymorphic_model = User if model_kind == "foreign" else None
+    assert not hasattr(view, "object")
+
+    with pytest.raises(Http404):
+        view.get_form_class()
+
+
+@pytest.mark.parametrize("form", [None, False])
+def test_malformed_form_mapping_values_remain_configuration_errors(form):
+    from django.http import Http404
+
+    from crud_views_polymorphic.lib.utils import PolymorphicCrudViewMixin
+
+    view = PolymorphicCrudViewMixin()
+    view.polymorphic_forms = {Car: form}
+    view.polymorphic_model = Car
+
+    with pytest.raises(Exception) as caught:
+        view.get_form_class()
+
+    assert not isinstance(caught.value, Http404)
+
+
+@pytest.mark.django_db
 def test_create_car(client_user_vehicle_add: Client, cv_vehicle):
     """Creating a Car through the polymorphic create view."""
     car_ct = ContentType.objects.get_for_model(Car)
@@ -665,6 +771,24 @@ def test_create_truck(client_user_vehicle_add: Client, cv_vehicle):
 
     truck = Truck.objects.get(name="Pickup")
     assert truck.payload_tons == 5
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("method", ["get", "post"])
+def test_update_unlisted_model_returns_404(client_user_vehicle_change: Client, car_sedan, monkeypatch, method):
+    from tests.test1.app.views import TruckForm, VehicleUpdateView
+
+    monkeypatch.setattr(VehicleUpdateView, "polymorphic_forms", {Truck: TruckForm})
+    client_user_vehicle_change.raise_request_exception = False
+
+    response = getattr(client_user_vehicle_change, method)(
+        f"/vehicle/{car_sedan.pk}/update/", {"name": "Changed", "doors": 2}
+    )
+
+    assert response.status_code == 404
+    car_sedan.refresh_from_db()
+    assert car_sedan.name == "Sedan"
+    assert car_sedan.doors == 4
 
 
 @pytest.mark.django_db

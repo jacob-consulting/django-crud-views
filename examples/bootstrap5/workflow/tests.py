@@ -23,6 +23,43 @@ class CampaignWorkflowTest(WorkflowTestCase):
         self.assertContains(resp, "Spring Newsletter")
         self.assertContains(resp, "snippet-panels")
 
+    def test_list_defaults_to_name_order(self):
+        winter = Campaign.objects.create(name="Winter Newsletter")
+        autumn = Campaign.objects.create(name="Autumn Newsletter")
+        summer = Campaign.objects.create(name="Summer Newsletter")
+
+        response = self.client.get(reverse("campaign-list"))
+
+        self.assertEqual(response.status_code, 200)
+        records = list(response.context["table"].data)
+        self.assertEqual(records, [autumn, self.campaign, summer, winter])
+        self.assertEqual(
+            [record.name for record in records],
+            ["Autumn Newsletter", "Spring Newsletter", "Summer Newsletter", "Winter Newsletter"],
+        )
+
+    def test_list_sort_by_state(self):
+        error = Campaign.objects.create(name="Autumn Newsletter", state=CampaignState.ERROR)
+        completed = Campaign.objects.create(name="Winter Newsletter", state=CampaignState.COMPLETED)
+        active = Campaign.objects.create(name="Summer Newsletter", state=CampaignState.ACTIVE)
+        cancelled = Campaign.objects.create(name="Holiday Newsletter", state=CampaignState.CANCELLED)
+
+        response = self.client.get(reverse("campaign-list"), {"sort": "state"})
+
+        self.assertEqual(response.status_code, 200)
+        records = list(response.context["table"].data)
+        self.assertEqual(records, [active, cancelled, completed, self.campaign, error])
+        self.assertEqual([record.state for record in records], ["active", "cancelled", "completed", "draft", "error"])
+        markup = response.content.decode().split('id="snippet-panels"')[0]
+        for label, colour in (
+            ("Active", "info"),
+            ("Cancelled", "warning"),
+            ("Completed", "primary"),
+            ("Draft", "light"),
+            ("Error", "danger"),
+        ):
+            self.assertIn(f'<span class="badge rounded-pill text-bg-{colour}">{label}</span>', markup)
+
     def test_workflow_view_offers_transition(self):
         resp = self.client.get(reverse("campaign-workflow", kwargs={"pk": self.campaign.pk}))
         self.assertEqual(resp.status_code, 200)

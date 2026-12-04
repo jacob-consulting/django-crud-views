@@ -871,6 +871,8 @@ See [Side effects after commit](request_lifecycle.md#side-effects-after-commit).
 
 Use `state_badge` (the HTML badge property) in your table and detail view:
 
+Because `state_badge` is a property, the column needs `order_by="state"` to sort by the database field.
+
 ```python
 import django_tables2 as tables
 from crud_views.lib.table import Table, LinkDetailColumn
@@ -880,7 +882,7 @@ from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired, Pro
 class CampaignTable(Table):
     id = LinkDetailColumn()
     name = tables.Column()
-    state = tables.Column(accessor="state_badge")
+    state = tables.Column(accessor="state_badge", order_by="state")
 
 
 class CampaignDetailView(ObjectDetailViewPermissionRequired):

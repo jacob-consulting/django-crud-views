@@ -27,6 +27,7 @@ class Campaign(WorkflowModelMixin, models.Model):
     state = FSMField(_("state"), default=CampaignState.DRAFT, choices=CampaignState.choices)
 
     class Meta:
+        ordering = ["name"]
         verbose_name = _("campaign")
         verbose_name_plural = _("campaigns")
 

@@ -439,6 +439,27 @@ def test_comment_default_override(campaign_new, user_campaign_change):
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize("sort", ["state", "-state"])
+def test_campaign_list_sort_by_state(
+    client_user_campaign_view: Client, campaign_new, campaign_success, campaign_active, campaign_canceled, sort
+):
+    response = client_user_campaign_view.get("/campaign/", {"sort": sort})
+
+    assert response.status_code == 200
+    expected_records = [campaign_active, campaign_canceled, campaign_new, campaign_success]
+    expected_states = ["active", "canceled", "new", "success"]
+    if sort == "-state":
+        expected_records.reverse()
+        expected_states.reverse()
+    records = list(response.context["table"].data)
+    assert records == expected_records
+    assert [record.state for record in records] == expected_states
+    markup = response.content.decode()
+    for label, colour in (("Active", "info"), ("Cancelled", "warning"), ("New", "light"), ("Success", "primary")):
+        assert f'<span class="badge rounded-pill text-bg-{colour}">{label}</span>' in markup
+
+
+@pytest.mark.django_db
 def test_workflow_view_get(client_user_campaign_change: Client, campaign_new):
     response = client_user_campaign_change.get(f"/campaign/{campaign_new.pk}/workflow/")
     assert response.status_code == 200

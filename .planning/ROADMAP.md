@@ -2852,10 +2852,16 @@ Plans:
 5. Add Fixed/Changed changelog entries; no breaking change or migration-guide entry.
 **Out of scope:** Reusable sortable workflow-state column (#435, 1.1.0) and generic system checks for sortable property columns.
 **Wave coordination:** Phase 06.62 also edits `tests/test1/app/views.py` in separate hunks. All wave 1 phases append to `CHANGELOG.md`; preserve both sides when resolving conflicts under shared headings.
-**Plans:** 0 plans
+**Plans:** 1/4 plans executed
 
 Plans:
-- [ ] TBD (run $gsd-plan-phase 06.60 to break down)
+**Wave 1**
+- [x] 06.60-01-PLAN.md
+- [ ] 06.60-02-PLAN.md
+- [ ] 06.60-03-PLAN.md
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 06.60-04-PLAN.md
 
 ### Phase 06.61: Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) (INSERTED)
 

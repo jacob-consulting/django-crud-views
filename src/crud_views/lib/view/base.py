@@ -200,8 +200,20 @@ class CrudView(metaclass=CrudViewMetaClass):
         """
         Iterator of checks for the view
         """
-        yield CheckAttributeReg(context=cls, id="E200", attribute="cv_key", **check.REGS["name"])
-        yield CheckAttributeReg(context=cls, id="E201", attribute="cv_path", **check.REGS["path"])
+        yield CheckAttributeReg(
+            context=cls,
+            id="E200",
+            attribute="cv_key",
+            reg=check.REGS["name"]["reg"],
+            explanation=check.REGS["name"]["msg"],
+        )
+        yield CheckAttributeReg(
+            context=cls,
+            id="E201",
+            attribute="cv_path",
+            reg=check.REGS["path"]["reg"],
+            explanation=check.REGS["path"]["msg"],
+        )
         yield CheckTemplate(context=cls, id="E111", attribute="cv_extends_template")
 
         # action labels are required for every view: backend-only views still render them as buttons (#179);

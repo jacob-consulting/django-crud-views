@@ -1,11 +1,14 @@
 from collections import OrderedDict
+from uuid import uuid4
 
 import pytest
+from django.urls import clear_url_caches
 from pydantic import ValidationError
 
+from crud_views.lib import check as check_module
 from crud_views.lib.exceptions import ViewSetError
 from crud_views.lib.resource import Resource
-from crud_views.lib.viewset import ParentViewSet, ViewSet
+from crud_views.lib.viewset import _REGISTRY, _REGISTRY_LOCK, ParentViewSet, ViewSet
 from crud_views.lib.viewset.path_regs import PrimaryKeys
 from tests.test1.app.models import Author
 
@@ -178,3 +181,48 @@ def test_e002_name_with_digits_is_valid():
 def test_e002_name_starting_with_digit_is_invalid():
     vs = ViewSet(model=T5Item, name="3file", resource_permissions=None)
     assert "viewset.E002" in check_error_ids(vs)
+
+
+@pytest.fixture
+def naming_registry():
+    with _REGISTRY_LOCK:
+        snapshot = dict(_REGISTRY)
+    vocab_snapshot = dict(check_module._VOCAB_CACHE)
+    try:
+        yield
+    finally:
+        with _REGISTRY_LOCK:
+            _REGISTRY.clear()
+            _REGISTRY.update(snapshot)
+        check_module._VOCAB_CACHE.clear()
+        check_module._VOCAB_CACHE.update(vocab_snapshot)
+        clear_url_caches()
+
+
+@pytest.mark.parametrize(
+    ("check_id", "attribute", "value", "rule"),
+    [
+        pytest.param("E002", "name", "Library-Books", "name", id="invalid-name"),
+        pytest.param("E002", "name", "", "name", id="empty-name"),
+        pytest.param("E003", "prefix", "Invalid/Prefix", "path", id="invalid-prefix"),
+    ],
+)
+def test_viewset_naming_check_context(naming_registry, monkeypatch, check_id, attribute, value, rule):
+    viewset = ViewSet(model=Author, name=f"naming_{uuid4().hex}")
+    monkeypatch.setattr(viewset, attribute, value)
+    naming_check = next(item for item in viewset.checks() if item.id == check_id)
+
+    messages = list(naming_check.messages())
+
+    assert len(messages) == 1
+    message = messages[0]
+    assert message.id == f"viewset.{check_id}"
+    assert "ViewSet" in message.msg
+    assert repr(viewset) in message.msg
+    assert attribute in message.msg
+    assert value in message.msg
+    assert check_module.REGS[rule]["msg"] in message.msg
+    assert "not set" not in message.msg
+    if attribute == "prefix":
+        assert viewset.name != value
+        assert viewset.name in message.msg

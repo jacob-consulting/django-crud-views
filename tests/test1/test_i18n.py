@@ -293,6 +293,26 @@ def test_no_empty_or_fuzzy_msgstr():
         assert not fuzzy, f"{pkg}/{loc}: fuzzy entries render as English: {fuzzy}"
 
 
+def test_catalogue_completeness_ignores_only_obsolete_fuzzy_history(tmp_path, monkeypatch):
+    import polib
+
+    directory = tmp_path / "LC_MESSAGES"
+    directory.mkdir()
+    catalog = polib.POFile()
+    catalog.metadata = {"Content-Type": "text/plain; charset=UTF-8"}
+    entry = polib.POEntry(msgid="Retired draft", msgstr="Alter Entwurf", obsolete=True, flags=["fuzzy"])
+    catalog.append(entry)
+    catalog.save(str(directory / "django.po"))
+    monkeypatch.setitem(globals(), "_iter_po", lambda: iter([("crud_views", "de", directory)]))
+
+    test_no_empty_or_fuzzy_msgstr()
+
+    entry.obsolete = False
+    catalog.save(str(directory / "django.po"))
+    with pytest.raises(AssertionError, match="Retired draft"):
+        test_no_empty_or_fuzzy_msgstr()
+
+
 def test_mo_files_load():
     for _pkg, _loc, d in _iter_po():
         mo = d / "django.mo"

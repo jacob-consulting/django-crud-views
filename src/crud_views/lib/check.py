@@ -74,7 +74,7 @@ class CheckAttribute(Check):
 
     @property
     def value(self) -> Any:
-        return getattr(self.context, self.attribute)
+        return getattr(self.context, self.attribute, None)
 
     def messages(self) -> Iterable[CheckMessage]:
         if not self.exists or (self.value is None and not self.nullable):
@@ -87,19 +87,34 @@ class CheckAttributeReg(CheckAttribute):
     """
 
     reg: re.Pattern
-    msg: str = "Attribute »{attribute}» value »{value}» does not match regex »{reg}» at »{context}»"
+    msg: str | None = None
+    explanation: str | None = None
 
     def get_message_context(self) -> dict:
         context = super().get_message_context()
         context.update(
             reg=self.reg,
+            explanation=self.explanation,
         )
         return context
 
+    def get_message(self, msg: str | None = None) -> str:
+        template = msg if msg else self.msg
+        if template is None:
+            if self.explanation is not None:
+                template = "Attribute »{attribute}» value »{value}» at »{context!r}» is invalid: {explanation}"
+            else:
+                template = "Attribute »{attribute}» value »{value}» does not match regex »{reg}» at »{context!r}»"
+        return super().get_message(template)
+
     def messages(self) -> Iterable[CheckMessage]:
-        yield from super().messages()
-        if self.exists and self.value is not None and not self.reg.match(self.value):
-            yield Error(id=f"viewset.{self.id}", msg=self.get_message())
+        if not self.exists or (self.value is None and not self.nullable):
+            yield Error(
+                id=self.get_id(),
+                msg=self.get_message("Attribute »{attribute}» does not exist or is not set at »{context!r}»"),
+            )
+        elif self.value is not None and not self.reg.match(self.value):
+            yield Error(id=self.get_id(), msg=self.get_message())
 
 
 class CheckAttributeType(CheckAttribute):

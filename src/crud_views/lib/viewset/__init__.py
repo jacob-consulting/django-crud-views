@@ -241,8 +241,20 @@ class ViewSet(BaseModel):
         """
         Iterator over all checks
         """
-        yield CheckAttributeReg(context=self, id="E002", attribute="name", **check.REGS["name"])
-        yield CheckAttributeReg(context=self, id="E003", attribute="prefix", **check.REGS["path"])
+        yield CheckAttributeReg(
+            context=self,
+            id="E002",
+            attribute="name",
+            reg=check.REGS["name"]["reg"],
+            explanation=check.REGS["name"]["msg"],
+        )
+        yield CheckAttributeReg(
+            context=self,
+            id="E003",
+            attribute="prefix",
+            reg=check.REGS["path"]["reg"],
+            explanation=check.REGS["path"]["msg"],
+        )
         yield CheckTemplate(context=self, id="E111", attribute="extends")
         yield from context_button_checks(self, self, self.context_buttons)
 

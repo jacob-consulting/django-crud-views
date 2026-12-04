@@ -42,6 +42,27 @@ def test_manage_class_dotted_setting_path_remains_valid():
     assert CrudViewsSettings.model_fields["manage_view_class"].default is None
 
 
+def test_ordered_down_export_preserves_class_and_permission_contract():
+    from crud_views.lib.view import CrudViewPermissionRequiredMixin
+    from crud_views.lib.views import OrderedDownViewPermissionRequired
+    from crud_views.lib.views.action_ordered import OrderedDownView
+    from crud_views.lib.views.action_ordered import OrderedDownViewPermissionRequired as implementation
+
+    assert OrderedDownViewPermissionRequired is implementation
+    assert implementation.__bases__ == (CrudViewPermissionRequiredMixin, OrderedDownView)
+    assert implementation.cv_permission == "change"
+
+
+def test_ordered_down_former_name_not_exported():
+    import crud_views.lib.views as views
+    from crud_views.lib.views import action_ordered
+
+    former_name = "OrderedUp" + "DownPermissionRequired"
+    assert not hasattr(views, former_name)
+    assert not hasattr(action_ordered, former_name)
+    assert former_name not in views.__all__
+
+
 def test_polymorphic_lib_exports_every_name_in_all():
     import crud_views_polymorphic.lib as poly_lib
 

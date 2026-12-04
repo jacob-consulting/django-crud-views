@@ -12,10 +12,13 @@ import shutil
 import subprocess
 import sys
 import textwrap
+from collections import Counter
 from pathlib import Path
 
 import polib
 import pytest
+
+from tests.lib.helper.i18n import catalogue_pair_errors
 
 ROOT = Path(__file__).resolve().parents[2]
 MESSAGES = {
@@ -24,6 +27,19 @@ MESSAGES = {
     "Collapse %(label)s": "%(label)s zuklappen",
     "Current item": "Aktueller Eintrag",
     "Current section": "Aktueller Bereich",
+}
+MESSAGE_SOURCES = {
+    "Navigation for %(object)s": {"navigation/_resolver.py"},
+    "Expand %(label)s": {"navigation/_render.py", "templates/crud_views_experimental/navigation/navbar.html"},
+    "Collapse %(label)s": {"navigation/_render.py"},
+    "Current item": {
+        "templates/crud_views_experimental/navigation/children.html",
+        "templates/crud_views_experimental/navigation/navbar.html",
+    },
+    "Current section": {
+        "templates/crud_views_experimental/navigation/children.html",
+        "templates/crud_views_experimental/navigation/navbar.html",
+    },
 }
 SETUP = """
 from django.conf import settings
@@ -154,14 +170,23 @@ def test_navigation_catalogue_ownership():
         assert not entry.obsolete
         assert entry.msgstr == german
         assert core_catalog.find(msgid) is None
-        assert entry.occurrences
-        for source, line in entry.occurrences:
+        assert Counter(re.findall(r"%\([^)]+\)[sd]", entry.msgstr)) == Counter(re.findall(r"%\([^)]+\)[sd]", msgid))
+        assert MESSAGE_SOURCES[msgid] <= {source for source, _ in entry.occurrences}
+        for source, _ in entry.occurrences:
             path = ROOT / "src/crud_views_experimental" / source
-            needle = msgid.replace("%(label)s", "{{ label }}") if source.endswith(".html") else msgid
-            assert needle in path.read_text().splitlines()[int(line) - 1]
+            if source.endswith(".html"):
+                if "%(label)s" in msgid:
+                    needle = re.escape(msgid.replace("%(label)s", "{{ label }}"))
+                    marked = rf"{{%\s*blocktranslate\b[^%]*%}}\s*{needle}\s*{{%\s*endblocktranslate\s*%}}"
+                else:
+                    marked = rf"""{{%\s*translate\s+["']{re.escape(msgid)}["']\s*%}}"""
+            else:
+                marked = rf"""gettext\(\s*["']{re.escape(msgid)}["']\s*\)"""
+            assert re.search(marked, path.read_text()), (source, msgid)
     assert core_catalog.find("Reset Filter").msgstr == "Filter zurücksetzen"
     for directory in (experimental, core):
-        assert (directory / "django.mo").read_bytes() == polib.pofile(str(directory / "django.po")).to_binary()
+        errors = catalogue_pair_errors(directory / "django.po", directory / "django.mo")
+        assert not errors, errors
     with (experimental / "django.mo").open("rb") as stream:
         compiled = gettext.GNUTranslations(stream)
     assert all(compiled.gettext(msgid) == german for msgid, german in MESSAGES.items())
@@ -184,6 +209,26 @@ def test_navigation_catalogue_ownership_accepts_extraction_only_changes(tmp_path
             path = ROOT / "src/crud_views_experimental" / source
             path.write_text("\n\n" + path.read_text())
     test_navigation_catalogue_ownership()
+
+
+@pytest.mark.parametrize("change", ["unmarked", "missing_source", "stale_binary"])
+def test_navigation_catalogue_ownership_rejects_semantic_changes(tmp_path, monkeypatch, change):
+    for package in ("crud_views", "crud_views_experimental"):
+        shutil.copytree(ROOT / "src" / package, tmp_path / "src" / package)
+    monkeypatch.setattr(sys.modules[__name__], "ROOT", tmp_path)
+    directory = ROOT / "src/crud_views_experimental/locale/de/LC_MESSAGES"
+    catalog = polib.pofile(str(directory / "django.po"))
+    if change == "unmarked":
+        path = ROOT / "src/crud_views_experimental/navigation/_resolver.py"
+        path.write_text(path.read_text().replace('gettext("Navigation for %(object)s")', '"Navigation for %(object)s"'))
+    elif change == "missing_source":
+        catalog.find("Expand %(label)s").occurrences = [("navigation/_render.py", "33")]
+        catalog.save(str(directory / "django.po"))
+    else:
+        catalog.find("Current item").msgstr = "Veralteter Eintrag"
+        catalog.save_as_mofile(str(directory / "django.mo"))
+    with pytest.raises(AssertionError):
+        test_navigation_catalogue_ownership()
 
 
 @pytest.mark.parametrize("template", ["tree", "navbar"])

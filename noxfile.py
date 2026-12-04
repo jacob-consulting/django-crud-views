@@ -247,3 +247,61 @@ def package(session):
     session.run("python", "-m", "build", "--outdir", f"{tmp}/dist", ".")
     session.run("python", "scripts/check_dist.py", f"{tmp}/dist")
     session.run("python", "scripts/check_navigation_dist.py", f"{tmp}/dist")
+
+
+_I18N_REPORT_CHECK = """
+import sys
+import xml.etree.ElementTree as ET
+
+root = ET.parse(sys.argv[1]).getroot()
+suites = [root] if root.tag == "testsuite" else list(root.iter("testsuite"))
+counts = {key: sum(int(suite.get(key, "0")) for suite in suites)
+          for key in ("tests", "skipped", "errors", "failures")}
+assert counts["tests"] > 0 and not any(counts[key] for key in ("skipped", "errors", "failures")), counts
+print("i18n real-tool report:", counts)
+"""
+
+
+@nox.session(python="3.13", venv_backend="uv")
+def i18n(session):
+    """Check all German catalogues and focused acceptance regressions with GNU gettext."""
+    session.install("--only-binary=lxml", "django~=5.2.0", CORE_TEST_EXTRAS)
+    import_env = {"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": "0", "CV_I18N_REAL": "1"}
+    session.run("python", "-c", _INSTALLED_PROJECT_ORIGIN, env=import_env)
+    session.run("python", "scripts/check_i18n.py", env=import_env)
+    report = f"{session.create_tmp()}/i18n-guard.xml"
+    session.run(
+        "python",
+        "-m",
+        "pytest",
+        "tests/test1/test_i18n_guard.py",
+        "-n",
+        "4",
+        "-q",
+        f"--junitxml={report}",
+        env=import_env,
+    )
+    session.run("python", "-c", _I18N_REPORT_CHECK, report, env=import_env)
+    # Collect from the parent so its pytest_configure runs before the nested
+    # od/conftest.py imports Django code. Filename keywords keep this focused.
+    focused = (
+        "test_i18n.py",
+        "test_experimental_app.py",
+        "test_manage_locales.py",
+        "test_manage_command_locales.py",
+        "test_formsets_policy.py",
+        "test_migrations.py",
+        "test_layout_packs.py",
+    )
+    session.run(
+        "python",
+        "-m",
+        "pytest",
+        "tests/test1",
+        "-k",
+        " or ".join(focused),
+        "-n",
+        "4",
+        "-q",
+        env=import_env,
+    )

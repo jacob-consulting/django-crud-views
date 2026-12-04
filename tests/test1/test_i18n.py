@@ -82,10 +82,18 @@ def test_unused_configuration_template_removed():
         get_template("crud_views/shared/config.html")
 
 
+def _assert_list_render(rendered, headers):
+    from lxml import html
+
+    table = html.fromstring(rendered)
+    assert [node.text_content() for node in table.cssselect("th")] == headers
+    assert table.cssselect("td")[0].text_content().strip() == "<unsafe>"
+    assert not table.cssselect("unsafe")
+
+
 def test_list_headers_german():
     import polib
     from django.template.loader import render_to_string
-    from lxml import html
 
     for language, headers in (("de", ["Objekt", "Aktion"]), ("en", ["Object", "Action"])):
         with translation.override(language):
@@ -93,10 +101,7 @@ def test_list_headers_german():
                 "crud_views/view_list.content.html",
                 {"object_list": ["<unsafe>"], "view": {"cv_list_actions": []}},
             )
-        table = html.fromstring(rendered)
-        assert [node.text_content() for node in table.cssselect("th")] == headers
-        assert table.cssselect("td")[0].text_content().strip() == "<unsafe>"
-        assert not table.cssselect("unsafe")
+        _assert_list_render(rendered, headers)
 
     catalog = polib.pofile(str(CORE_DE / "django.po"))
     with (CORE_DE / "django.mo").open("rb") as stream:
@@ -109,6 +114,38 @@ def test_list_headers_german():
         assert entry.msgstr == german
         assert "templates/crud_views/view_list.content.html" in {path for path, _ in entry.occurrences}
         assert compiled.gettext(source) == german
+
+
+def test_repaired_header_unwrap_is_detected(tmp_path):
+    from django.template.loader import get_template, render_to_string
+
+    name = "crud_views/view_list.content.html"
+    original = Path(get_template(name).origin.name).read_text()
+    marker = '{% translate "Object" %}'
+    assert original.count(marker) == 1, "Mutation must unwrap exactly the repaired Object header"
+    changed = original.replace(marker, "Object")
+    assert changed != original
+    override = tmp_path / name
+    override.parent.mkdir(parents=True)
+    override.write_text(changed)
+    context = {"object_list": ["<unsafe>"], "view": {"cv_list_actions": []}}
+    with translation.override("de"):
+        _assert_list_render(render_to_string(name, context), ["Objekt", "Aktion"])
+        with override_settings(
+            TEMPLATES=[
+                {
+                    "BACKEND": "django.template.backends.django.DjangoTemplates",
+                    "DIRS": [str(tmp_path)],
+                    "APP_DIRS": True,
+                }
+            ]
+        ):
+            assert Path(get_template(name).origin.name) == override
+            rendered = render_to_string(name, context)
+            with pytest.raises(AssertionError):
+                _assert_list_render(rendered, ["Objekt", "Aktion"])
+            _assert_list_render(rendered, ["Object", "Aktion"])
+        _assert_list_render(render_to_string(name, context), ["Objekt", "Aktion"])
 
 
 def test_object_detail_without_guardian():

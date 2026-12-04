@@ -296,7 +296,7 @@ def test_forced_compile_rejects_bad_placeholder_despite_newer_mo(real_guard, sou
 
 def test_real_extraction_error_fails(real_guard, source_tree):
     path = source_tree / "src/crud_views/templates/broken.html"
-    path.write_text("{% load i18n %}{% blocktranslate %}unterminated")
+    path.write_text("{% load i18n %}{% blocktranslate %}{% if invalid %}broken{% endif %}{% endblocktranslate %}")
     before = _snapshot(source_tree)
     errors = real_guard.check_catalogues(source_tree)
     assert any("makemessages" in error and "broken.html" in error for error in errors), errors
@@ -380,3 +380,38 @@ def test_nox_report_requires_executed_unskipped_tests(real_guard, tmp_path, coun
     ET.ElementTree(ET.Element("testsuite", counts)).write(report)
     result = subprocess.run([sys.executable, "-c", checks[0], str(report)], capture_output=True, text=True, timeout=30)
     assert (result.returncode == 0) == success, result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("mode", ["disabled", "missing-tools", "missing-input"])
+def test_real_tool_opt_in_boundary_without_checkout(real_guard, tmp_path, mode):
+    # Simulate shipped tests: no scripts/settings/taskfile and, separately, no
+    # gettext on PATH. The parent gate ensures this child never runs ordinarily.
+    for relative in (
+        "tests/__init__.py",
+        "tests/lib/__init__.py",
+        "tests/lib/helper/__init__.py",
+        "tests/lib/helper/i18n.py",
+        "tests/test1/__init__.py",
+        "tests/test1/test_i18n_guard.py",
+    ):
+        destination = tmp_path / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(REPO / relative, destination)
+    env = {**os.environ, "PYTHONPATH": "", "CV_I18N_REAL": "0" if mode == "disabled" else "1"}
+    if mode != "missing-input":
+        env["PATH"] = ""
+    selection = [] if mode == "disabled" else ["-k", "test_real_checkout_passes_without_writes"]
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "tests/test1/test_i18n_guard.py", "-q", *selection],
+        cwd=tmp_path,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    output = result.stdout + result.stderr
+    if mode == "disabled":
+        assert result.returncode == 0 and "17 passed" in output and "skipped" in output, output
+    else:
+        assert result.returncode != 0, output
+        assert ("GNU gettext tool" if mode == "missing-tools" else "checkout input: taskfile.yaml") in output, output

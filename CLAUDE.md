@@ -36,7 +36,7 @@ This rule applies project-wide. Its motivating decision is recorded in
 # Setup: create venv and install all deps (requires uv and task)
 task dev
 
-# Run tests via nox (matrix: Python 3.12/3.13/3.14/3.15 × Django 4.2/5.2/6.0)
+# Run tests via nox (matrix: Python 3.12/3.13/3.14/3.15 × Django 4.2/5.2/6.1)
 task test
 
 # Run the full suite directly using multiple cores (from the repo root)

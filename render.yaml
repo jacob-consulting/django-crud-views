@@ -7,8 +7,9 @@ services:
     runtime: python
     plan: free
     autoDeploy: false
+    # Update the Django range together with DJANGO_VERSIONS in noxfile.py.
     buildCommand: >-
-      pip install ".[all,examples]" -r requirements/demo.txt &&
+      pip install ".[all,examples]" "django>=6.1,<6.2" -r requirements/demo.txt &&
       cd examples/bootstrap5 && python manage.py collectstatic --noinput
     startCommand: >-
       cd examples/bootstrap5 && python manage.py migrate --noinput && python manage.py seed &&

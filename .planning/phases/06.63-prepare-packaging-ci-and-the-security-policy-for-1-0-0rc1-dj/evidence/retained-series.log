@@ -1,0 +1,81 @@
+SOURCE revision=e405f28718ac5847f440cd4895baa8abd6b378b2; changed inputs=none; only prior evidence commit since 5a88e1b6
+COMMAND set -o pipefail && (
+date -u '+BEGIN retained-series %Y-%m-%dT%H:%M:%SZ' &&
+env -u NODE_PATH CI=true .venv/bin/nox --reuse-venv=never --envdir .nox/phase-06.63-retained --error-on-missing-interpreters -s "examples-3.12(django='4.2')" "examples-3.12(django='5.2')" "examples-3.12(django='6.0')" -- navigation_demo/tests.py::test_export_script_consumes_real_page_and_empty_data_with_text_content -q -rs
+phase_run_status=$?
+date -u "+END retained-series %Y-%m-%dT%H:%M:%SZ exit=$phase_run_status"
+exit "$phase_run_status"
+) 2>&1 | tee -a .planning/phases/06.63-prepare-packaging-ci-and-the-security-policy-for-1-0-0rc1-dj/evidence/retained-series.log
+BEGIN retained-series 2026-12-04T08:03:24Z
+nox > Running session examples-3.12(django='4.2')
+python_discovery._cache > not caching in untrusted directory /home/alex/.cache/nox
+nox > Creating virtual environment (uv) using python in .nox/phase-06.63-retained/examples-3-12-django-4-2
+nox > uv pip install 'django~=4.2.0'
+nox > uv pip install --only-binary=lxml '.[all,test,examples]' -r requirements/demo.txt
+nox > python -c '
+import django, platform, sys
+
+requested = sys.argv[1]
+installed = django.get_version()
+print(f"examples: Python {platform.python_version()}; installed Django {installed}; requested series {requested}")
+if django.VERSION[:2] != tuple(map(int, requested.split("."))):
+    sys.exit(f"examples: installed Django {installed} does not match requested series {requested}")
+' 4.2
+examples: Python 3.12.14; installed Django 4.2.30; requested series 4.2
+nox > cd ./examples/bootstrap5
+nox > pytest navigation_demo/tests.py::test_export_script_consumes_real_page_and_empty_data_with_text_content -q -rs
+.                                                                        [100%]
+1 passed in 1.59s
+nox > Session examples-3.12(django='4.2') was successful in 4 seconds.
+nox > Running session examples-3.12(django='5.2')
+nox > Creating virtual environment (uv) using python in .nox/phase-06.63-retained/examples-3-12-django-5-2
+nox > uv pip install 'django~=5.2.0'
+nox > uv pip install --only-binary=lxml '.[all,test,examples]' -r requirements/demo.txt
+nox > python -c '
+import django, platform, sys
+
+requested = sys.argv[1]
+installed = django.get_version()
+print(f"examples: Python {platform.python_version()}; installed Django {installed}; requested series {requested}")
+if django.VERSION[:2] != tuple(map(int, requested.split("."))):
+    sys.exit(f"examples: installed Django {installed} does not match requested series {requested}")
+' 5.2
+examples: Python 3.12.14; installed Django 5.2.20; requested series 5.2
+nox > cd ./examples/bootstrap5
+nox > pytest navigation_demo/tests.py::test_export_script_consumes_real_page_and_empty_data_with_text_content -q -rs
+.                                                                        [100%]
+=============================== warnings summary ===============================
+navigation_demo/tests.py::test_export_script_consumes_real_page_and_empty_data_with_text_content
+navigation_demo/tests.py::test_export_script_consumes_real_page_and_empty_data_with_text_content
+navigation_demo/tests.py::test_export_script_consumes_real_page_and_empty_data_with_text_content
+navigation_demo/tests.py::test_export_script_consumes_real_page_and_empty_data_with_text_content
+  /home/alex/projects/workspaces/cv-phase-06-63/django-crud-views/.nox/phase-06.63-retained/examples-3-12-django-5-2/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1148: RemovedInDjango60Warning: The default scheme will be changed from 'http' to 'https' in Django 6.0. Pass the forms.URLField.assume_scheme argument to silence this warning, or set the FORMS_URLFIELD_ASSUME_HTTPS transitional setting to True to opt into using 'https' as the new default scheme.
+    return form_class(**defaults)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 4 warnings in 1.53s
+nox > Session examples-3.12(django='5.2') was successful in 4 seconds.
+nox > Running session examples-3.12(django='6.0')
+nox > Creating virtual environment (uv) using python in .nox/phase-06.63-retained/examples-3-12-django-6-0
+nox > uv pip install 'django~=6.0.0'
+nox > uv pip install --only-binary=lxml '.[all,test,examples]' -r requirements/demo.txt
+nox > python -c '
+import django, platform, sys
+
+requested = sys.argv[1]
+installed = django.get_version()
+print(f"examples: Python {platform.python_version()}; installed Django {installed}; requested series {requested}")
+if django.VERSION[:2] != tuple(map(int, requested.split("."))):
+    sys.exit(f"examples: installed Django {installed} does not match requested series {requested}")
+' 6.0
+examples: Python 3.12.14; installed Django 6.0.11; requested series 6.0
+nox > cd ./examples/bootstrap5
+nox > pytest navigation_demo/tests.py::test_export_script_consumes_real_page_and_empty_data_with_text_content -q -rs
+.                                                                        [100%]
+1 passed in 1.59s
+nox > Session examples-3.12(django='6.0') was successful in 4 seconds.
+nox > Ran 3 sessions in 13 seconds:
+nox > * examples-3.12(django='4.2'): success, took 4 seconds
+nox > * examples-3.12(django='5.2'): success, took 4 seconds
+nox > * examples-3.12(django='6.0'): success, took 4 seconds
+END retained-series 2026-12-04T08:03:38Z exit=0

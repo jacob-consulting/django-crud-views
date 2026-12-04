@@ -140,9 +140,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 74 of 75 · executing"
+    "command": "$gsd-ship 06.63",
+    "label": "Continue PR #452 shipping",
+    "reason": "Phase 06.63 accepted and complete; amended matrix CI follows push"
   },
-  "updated_at": "2026-12-02T18:32:45.039Z"
+  "updated_at": "2026-12-04T13:34:12Z"
 }

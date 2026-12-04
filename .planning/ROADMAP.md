@@ -89,7 +89,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [ ] **Phase 06.60: Fix the 500s and unclear naming-check messages found in the 1.0.0rc1 review (#436) (INSERTED)** - rc1 wave 1: workflow sorting, polymorphic create 404s, contextual naming checks and example ordering.
 - [ ] **Phase 06.61: Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) (INSERTED)** - rc1 wave 1: complete library translations and enforce catalogue freshness in CI.
 - [ ] **Phase 06.62: Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) (INSERTED)** - rc1 wave 1: accurate public imports, ordered-down class rename and user-facing stability policy.
-- [ ] **Phase 06.63: Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439) (INSERTED)** - rc1 wave 1: Django coverage, release-version tooling, demo pin and current security policy.
+- [x] **Phase 06.63: Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439) (INSERTED)** - rc1 wave 1: Django coverage, release-version tooling, demo pin and current security policy. (completed 2026-12-04)
 - [ ] **Phase 06.64: Fix the README quick start and make every reference page reachable (#440) (INSERTED)** - rc1 wave 1: execute the real quick start, cover documentation navigation and remove reference process wording.
 - [ ] **Phase 06.65: Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) (INSERTED)** - rc1 wave 1: non-blocking theme checks against the PR's core checkout.
 - [ ] **Phase 06.66: Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) (INSERTED)** - rc1 wave 2: explicit API tiers, template-tag catalogue and export/docs guard.
@@ -2913,11 +2913,12 @@ Plans:
 
 ### Phase 06.63: Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439) (INSERTED)
 
-**Goal:** CI covers supported Django 4.2, 5.2, 6.0 and 6.1; tooling can produce rc versions; the demo uses tested Django; the security policy is current; example tests behave predictably without `node_modules`.
+**Goal:** CI covers Django 4.2, 5.2 and 6.1 in its regular matrices; tooling can produce rc versions; the demo uses tested Django; the security policy is current; example tests behave predictably without `node_modules`.
 **Source:** [Issue #439](https://github.com/jacob-consulting/django-crud-views/issues/439) — authoritative decisions and acceptance criteria; [rc1 wave plan](../superpowers/notes/2026-12-03-1.0.0rc1-wave-plan.md), decisions D1 and N–R.
 **Requirements**: All six acceptance criteria in #439, preserved below.
 **Depends on:** No implementation prerequisites; follows Phase 06.62 in roadmap order. Runs in rc1 wave 1 alongside 06.60–06.62, 06.64 and 06.65; complete before Phase 7.
 **Settled scope:**
+- Maintainer amendment after PR #452 review: remove Django 6.0 from regular core/example and publication matrices; retain 4.2, 5.2 and 6.1. See `06.63-ACCEPTANCE.md` for the decision and verification.
 - Add Django 6.1 while retaining 4.2 and leaving the package dependency uncapped. Update `DJANGO_VERSIONS`, explicit core/example session lists in `tests.yml` and `publish.yml`, the classifier, and matrix text in `CLAUDE.md` and `CONTRIBUTING.md`. Cover Python 3.12–3.15 with no new 6.1 skip; retain the 4.2 skip for Python 3.14/3.15.
 - Leave `crispy_floor` on 4.2/6.0 and outside CI. Floor policy belongs to Phase 07 (STAB-05).
 - Pin Django only in the Render build: `pip install ".[all,examples]" "django>=6.1,<6.2" -r requirements/demo.txt`, with a comment to raise the range together with `DJANGO_VERSIONS`. Do not pin `requirements/demo.txt`, which is also installed by development and parametrized example sessions.
@@ -2933,10 +2934,19 @@ Plans:
 6. `scripts/check_dist.py` passes on a fresh build; the changelog records Django 6.1 support.
 **Out of scope:** CI floor sessions (Phase 07) and the actual version bump (Phase 08).
 **Wave coordination:** Phase 06.65 adds a separate `CONTRIBUTING.md` section while this phase updates its matrix line. Phase 06.61 appends the i18n session and changes the publish lint job; this phase edits the Django matrix in separate hunks. Preserve all phases' entries under shared `CHANGELOG.md` headings.
-**Plans:** 0 plans
+**Plans:** 4/4 plans complete
+**Status:** Complete — 4/4 plans, 20/20 verified, 3/3 maintainer acceptance reviews passed. Prior PR CI evidence is recorded; amended-head CI follows push.
 
 Plans:
-- [ ] TBD (run $gsd-plan-phase 06.63 to break down)
+**Wave 1**
+- [x] 06.63-01-PLAN.md
+
+**Wave 2**
+- [x] 06.63-02-PLAN.md
+- [x] 06.63-03-PLAN.md
+
+**Wave 3**
+- [x] 06.63-04-PLAN.md
 
 ### Phase 06.64: Fix the README quick start and make every reference page reachable (#440) (INSERTED)
 
@@ -3358,7 +3368,7 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.60. Fix the 500s and unclear naming-check messages found in the 1.0.0rc1 review (#436) | 0/TBD | Not planned | - |
 | 06.61. Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) | 0/TBD | Not planned | - |
 | 06.62. Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) | 0/TBD | Not planned | - |
-| 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (#439) | 0/TBD | Not planned | - |
+| 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (#439) | 4/4 | Complete | 2026-12-04 |
 | 06.64. Fix the README quick start and make every reference page reachable (#440) | 0/TBD | Not planned | - |
 | 06.65. Run the Tabler and CoreUI test suites against core in CI (#441) | 0/TBD | Not planned | - |
 | 06.66. Classify the documented app-developer API and guard it in three directions (#442, #89) | 0/TBD | Not planned | - |

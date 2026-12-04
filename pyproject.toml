@@ -16,6 +16,7 @@ classifiers = [
     "Framework :: Django :: 5.2",
     "Framework :: Django :: 6",
     "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -173,9 +174,18 @@ fail_under = 88
 
 [tool.bumpversion]
 current_version = "0.30.0"
+parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)(?:(?P<pre_l>rc)(?P<pre_n>\\d+))?"
+serialize = ["{major}.{minor}.{patch}{pre_l}{pre_n}", "{major}.{minor}.{patch}"]
 commit = true
 tag = true
 tag_name = "v{new_version}"
+
+[tool.bumpversion.parts.pre_l]
+values = ["final", "rc"]
+optional_value = "final"
+
+[tool.bumpversion.parts.pre_n]
+first_value = "1"
 
 [[tool.bumpversion.files]]
 filename = "pyproject.toml"

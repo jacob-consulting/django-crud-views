@@ -20,6 +20,12 @@ HEADER = re.compile(rf"\*\*[^*\n]+\*\* — `({MODULE})`:")
 NAMES = re.compile(rf"`{IDENTIFIER}`(?:\s*,\s*`{IDENTIFIER}`)*\.?")
 
 
+def is_declaration_candidate(line):
+    module_shape = re.search(r"—\s*`[^`\n]+\.[^`\n]+`|`[^`\n]+\.[^`\n]+`:$", line)
+    prose_label = re.match(r"\*\*[^*]+\*\*:\s+\S", line)
+    return bool(module_shape or (line.startswith("**") and not prose_label))
+
+
 def parse_import_declarations(text):
     """Return (module, name, header line) triples; reject incomplete or unowned blocks."""
     lines = text.splitlines()
@@ -43,13 +49,13 @@ def parse_import_declarations(text):
         block = [first]
         index += 1
         while index < stop and lines[index].strip() and not lines[index].startswith("#"):
+            if is_declaration_candidate(lines[index].strip()):
+                raise ValueError(f"line {index + 1}: declaration header requires a preceding blank line")
             block.append(lines[index].strip())
             index += 1
         header = HEADER.fullmatch(first)
-        module_shape = re.search(r"—\s*`[^`\n]+\.[^`\n]+`|`[^`\n]+\.[^`\n]+`:$", first)
         if not header:
-            prose_label = re.match(r"\*\*[^*]+\*\*:\s+\S", first)
-            if module_shape or (first.startswith("**") and not prose_label):
+            if is_declaration_candidate(first):
                 raise ValueError(f"line {line}: malformed declaration header: {first}")
             if NAMES.fullmatch(" ".join(block)):
                 raise ValueError(f"line {line}: orphan name list without a declaration header")
@@ -218,6 +224,16 @@ def test_actual_declarations_cannot_silently_disappear(mutation):
     }
     with pytest.raises(ValueError, match="line "):
         parse_import_declarations(text.replace(block, replacements[mutation], 1))
+
+
+@pytest.mark.parametrize("invalid_name", [False, True])
+def test_actual_declaration_after_prose_requires_a_blank_separator(invalid_name):
+    text = POLICY.read_text()
+    if invalid_name:
+        text = text.replace("`Resource`, `ResourceViewMixin`", "`NonexistentPolicyObject`, `ResourceViewMixin`", 1)
+    text = text.replace("\n\n**Resources** —", "\n**Resources** —", 1)
+    with pytest.raises(ValueError, match="declaration header requires a preceding blank line"):
+        import_declarations(text)
 
 
 @pytest.mark.parametrize("placement", ["before-packages", "wrong-package", "unknown-heading"])

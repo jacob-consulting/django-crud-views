@@ -6,8 +6,10 @@ import re
 import subprocess
 import sys
 import textwrap
+import unicodedata
 from pathlib import Path
 from types import ModuleType
+from urllib.parse import unquote, urlsplit
 
 import pytest
 from django.contrib.auth.models import AnonymousUser, User
@@ -24,6 +26,92 @@ from tests.test1.test_ancestor_authorization import isolated_routes
 
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = ROOT / "docs/experimental/navigation.md"
+DOCS_BASE = "https://django-crud-views.readthedocs.io/en/latest/"
+
+
+def _unfenced_lines(markdown):
+    """The README/docs use backtick or tilde fences and ATX headings."""
+    fence = ""
+    for line in markdown.splitlines():
+        if fence:
+            closing = line.strip()
+            if set(closing) == {fence[0]} and len(closing) >= len(fence):
+                fence = ""
+            continue
+        if match := re.match(r"^\s*(`{3,}|~{3,})", line):
+            fence = match[1]
+            continue
+        yield line
+
+
+def _heading_slugs(markdown):
+    # MkDocs' default Python-Markdown slug algorithm, without a docs dependency.
+    slugs = set()
+    for line in _unfenced_lines(markdown):
+        if match := re.match(r"^#{1,6}\s+(.+?)\s*#*\s*$", line):
+            text = unicodedata.normalize("NFKD", match[1]).encode("ascii", "ignore").decode("ascii")
+            text = re.sub(r"[^\w\s-]", "", text).strip().lower()
+            slugs.add(re.sub(r"[-\s]+", "-", text))
+    return slugs
+
+
+def _assert_readme_doc_links(text):
+    """Validate the README's inline links/autolinks against this checkout only."""
+    inventory = set()
+    for line in _unfenced_lines(text):
+        for inline, autolink in re.findall(r"\]\(([^)\s]+)\)|<(https?://[^<>\s]+)>", line):
+            url = inline or autolink
+            parsed = urlsplit(url)
+            if not parsed.scheme and not parsed.netloc:
+                assert not parsed.path.lstrip("./").startswith("docs/"), f"Relative README docs URL: {url}"
+            if parsed.hostname != "django-crud-views.readthedocs.io":
+                continue
+            assert url.startswith(DOCS_BASE), f"README docs URL must start with {DOCS_BASE}: {url}"
+            page = parsed.path.removeprefix("/en/latest/")
+            assert not page or page.endswith("/"), f"README docs page URL must end in '/': {url}"
+            docs = ROOT / "docs"
+            candidates = (docs / f"{page.rstrip('/')}.md", docs / page / "index.md") if page else (docs / "index.md",)
+            target = next((candidate for candidate in candidates if candidate.is_file()), None)
+            assert target is not None, f"README docs URL {url} has no local page: {candidates}"
+            if parsed.fragment:
+                assert unquote(parsed.fragment) in _heading_slugs(target.read_text(encoding="utf-8")), (
+                    f"README docs URL {url} has no matching heading in {target}"
+                )
+            inventory.add(url)
+    required = {
+        DOCS_BASE + page
+        for page in (
+            "",
+            "reference/resources/",
+            "reference/theme/",
+            "reference/templates/",
+            "experimental/navigation/",
+            "migrating-1.0/#experimental-navigation-app-move",
+            "getting_started/demo/",
+        )
+    }
+    assert required <= inventory, f"Missing README documentation links: {sorted(required - inventory)}"
+
+
+def test_readme_project_documentation_links_resolve():
+    _assert_readme_doc_links((ROOT / "README.md").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize(
+    "broken",
+    [
+        DOCS_BASE + "missing-readme-page/",
+        DOCS_BASE + "reference/templates/#missing-readme-heading",
+        "docs/reference/templates.md",
+    ],
+    ids=["missing-page", "missing-fragment", "relative-url"],
+)
+def test_readme_project_documentation_links_reject_broken_targets(broken):
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    target = DOCS_BASE + "reference/templates/"
+    assert text.count(target) == 1
+    with pytest.raises(AssertionError, match=re.escape(broken)):
+        _assert_readme_doc_links(text.replace(target, broken, 1))
 
 
 def recipe(name, language="python", path=REFERENCE):
@@ -551,7 +639,7 @@ def test_documented_direct_app_migration_and_current_adoption():
     readme = (ROOT / "README.md").read_text()
     assert "INSTALLED_APPS" in readme
     assert "crud_views_experimental.navigation" in readme
-    assert "(docs/experimental/navigation.md)" in readme
+    assert f"({DOCS_BASE}experimental/navigation/)" in readme
     assert "six separate Django apps" in (ROOT / "CLAUDE.md").read_text()
     assert "docs/experimental/.pages" in (ROOT / "mkdocs.yml").read_text()
 

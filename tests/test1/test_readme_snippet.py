@@ -1,67 +1,65 @@
-"""Runnability gate for the README "this is all you write" snippet.
+"""Execute the published README declarations against the existing Author fixtures."""
 
-Locks in the minimal runnable crud-views ViewSet CRUD pattern over the ``Author``
-model and guards it against regression. The list view requires an explicit
-``Table`` subclass of ``crud_views.lib.table.Table`` together with
-``ListViewTableMixin``; a stock ``django_tables2.Table`` is rejected because
-crud-views passes a ``view=`` kwarg the stock ``Table`` does not accept.
-"""
+import re
+from pathlib import Path
 
-import django_tables2 as tables
 import pytest
-from django.urls import include, path
+from django.core.checks import ERROR
+from django.urls import include, path, reverse
 
-from crud_views.lib.table import Table
-from crud_views.lib.views import (
-    CreateViewPermissionRequired,
-    DeleteViewPermissionRequired,
-    ListViewPermissionRequired,
-    ListViewTableMixin,
-    UpdateViewPermissionRequired,
-)
-from crud_views.lib.viewset import ViewSet
-from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired
-from tests.test1.app.models import Author
-
-# Registers into the global ViewSet registry at import time; the "readme" name
-# must stay unique across the test suite (duplicate names raise ViewSetError).
-cv_readme = ViewSet(model=Author, name="readme")
+README = Path(__file__).resolve().parents[2] / "README.md"
 
 
-class ReadmeAuthorTable(Table):
-    first_name = tables.Column()
-    last_name = tables.Column()
+def _readme_source():
+    text = README.read_text(encoding="utf-8")
+    heading = "## This is all you write\n"
+    assert text.count(heading) == 1, f"Missing or duplicated README heading: {heading.strip()}"
+    section = text.split(heading, 1)[1].split("\n## ", 1)[0]
+    fence = re.search(r"^```python\n(.*?)^```$", section, re.M | re.S)
+    assert fence is not None, f"Missing README Python fence under {heading.strip()}"
+    source = fence.group(1)
+    # These are the only adaptations: fixture model import and unique registry name.
+    for old, new in ((".models", "tests.test1.app.models"), ('name="author"', 'name="readme"')):
+        assert source.count(old) == 1, f"Missing or ambiguous README replacement target: {old}"
+        source = source.replace(old, new)
+    return source
 
 
-class ReadmeAuthorList(ListViewTableMixin, ListViewPermissionRequired):
-    cv_viewset = cv_readme
-    table_class = ReadmeAuthorTable
-
-
-class ReadmeAuthorDetail(ObjectDetailViewPermissionRequired):
-    cv_viewset = cv_readme
-
-
-class ReadmeAuthorCreate(CreateViewPermissionRequired):
-    cv_viewset = cv_readme
-    fields = ["first_name", "last_name"]
-
-
-class ReadmeAuthorUpdate(UpdateViewPermissionRequired):
-    cv_viewset = cv_readme
-    fields = ["first_name", "last_name"]
-
-
-class ReadmeAuthorDelete(DeleteViewPermissionRequired):
-    cv_viewset = cv_readme
+# Execute once at import time; repeated registration would collide in the global registry.
+_namespace = {"__name__": __name__}
+exec(compile(_readme_source(), str(README), "exec"), _namespace)
+cv_readme = _namespace["cv_author"]
 
 
 urlpatterns = [path("", include(cv_readme.urlpatterns))]
 
 
+def test_readme_system_checks():
+    errors = [message for check in cv_readme.checks() for message in check.messages() if message.level >= ERROR]
+    assert not errors, "\n".join(str(message) for message in errors)
+
+
 @pytest.mark.urls("tests.test1.test_readme_snippet")
 @pytest.mark.django_db
-def test_readme_minimal_list_renders(client_user_author_view):
-    # Author "list" view registers at the ViewSet path "readme/"
-    response = client_user_author_view.get("/readme/")
+@pytest.mark.parametrize(
+    ("key", "permission"),
+    [("list", "view"), ("detail", "view"), ("create", "add"), ("update", "change"), ("delete", "delete")],
+)
+def test_readme_crud_pages_render(request, author_douglas_adams, key, permission):
+    client = request.getfixturevalue(f"client_user_author_{permission}")
+    kwargs = {"pk": author_douglas_adams.pk} if key in {"detail", "update", "delete"} else {}
+    response = client.get(reverse(cv_readme.get_router_name(key), kwargs=kwargs))
     assert response.status_code == 200
+    content = response.content.decode()
+    if key in {"list", "detail", "delete"}:
+        assert author_douglas_adams.first_name in content
+        assert author_douglas_adams.last_name in content
+    if key in {"create", "update"}:
+        for field in ("first_name", "last_name"):
+            assert f'name="{field}"' in content
+            if key == "update":
+                assert f'value="{getattr(author_douglas_adams, field)}"' in content
+    if key == "delete":
+        assert str(author_douglas_adams) in content
+        assert re.search(r'<form\b[^>]*\bmethod="post"', content)
+        assert 'name="csrfmiddlewaretoken"' in content

@@ -51,6 +51,7 @@ class AuthorList(ListViewTableMixin, ListViewPermissionRequired):
 
 class AuthorDetail(ObjectDetailViewPermissionRequired):
     cv_viewset = cv_author
+    cv_property_display = [{"title": "Author", "properties": ["first_name", "last_name"]}]
 
 
 class AuthorCreate(CreateViewPermissionRequired):
@@ -94,17 +95,55 @@ cross-linked, and access gated by Django's permission system.
 pip install django-crud-views
 ```
 
-Optional extras: `django-crud-views[guardian]` (per-object permissions), `django-crud-views[ordered]` (up/down ordering), `django-crud-views[all]` (everything).
+Optional feature extras:
+
+- `django-crud-views[workflow]` — state-machine workflows.
+- `django-crud-views[polymorphic]` — polymorphic models and forms.
+- `django-crud-views[ordered]` — up/down ordering.
+- `django-crud-views[guardian]` — per-object permissions.
+- `django-crud-views[all]` — all four feature extras.
+
+The `dev`, `test` and `examples` extras supply development, test and example dependencies respectively.
+
+The distribution contains six Django apps. Add the entries for the features you use to `INSTALLED_APPS`:
+
+| App | Dependency extra | `INSTALLED_APPS` entry |
+| --- | --- | --- |
+| `crud_views` | None | `"crud_views"` |
+| `crud_views_object_detail` | None | `"crud_views_object_detail"` |
+| `crud_views_workflow` | `workflow` | `"crud_views_workflow"` |
+| `crud_views_polymorphic` | `polymorphic` | `"crud_views_polymorphic"` |
+| `crud_views_guardian` | `guardian` | `"crud_views_guardian"` |
+| `crud_views_experimental` | None; explicit opt-in | `"crud_views_experimental"` |
+
+Ordering is a dependency extra, not a seventh package app. Extension guides describe any third-party app setup.
+
+Supported versions: **Python 3.12–3.15**, **Django 5.2, 6.0 and 6.1**. Django 4.2 is supported only on
+Python 3.12–3.13.
+
+For the headline example above, you also need:
+
+- An existing Django project and an `Author` model with `first_name` and `last_name`, applied migrations,
+  and users granted the model's view/add/change/delete permissions for the pages they use.
+- Django's standard authentication, session, messages and static-file setup, including the corresponding
+  apps, middleware and template context processors.
+- `"crispy_forms"`, `"crispy_bootstrap5"`, `"django_tables2"`, `"crud_views"` and `"crud_views_object_detail"`
+  in `INSTALLED_APPS`, alongside your own app.
+- `CRISPY_TEMPLATE_PACK = "bootstrap5"` and `CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"`.
+- `CRUD_VIEWS_EXTENDS` pointing to an existing base template with a `cv_content` block. Load `crud_views`
+  tags and include `{% cv_css %}`, `{% cv_config %}`, `{% cv_js %}` and `{% cv_messages %}`, plus Bootstrap's
+  own CSS and JavaScript. See the [base-template reference](https://django-crud-views.readthedocs.io/en/latest/reference/templates/)
+  for tag placement and template configuration.
 
 Experimental navigation ships in this same distribution with no extra dependencies. Enable it explicitly by
 adding `"crud_views_experimental"` alongside `"crud_views"` in `INSTALLED_APPS`, then import from
-`crud_views_experimental.navigation`. The [Experimental guide](docs/experimental/navigation.md) covers setup,
+`crud_views_experimental.navigation`. The [Experimental guide](https://django-crud-views.readthedocs.io/en/latest/experimental/navigation/) covers setup,
 templates and assets. Existing experimental consumers must follow the
-[direct path migration](docs/migrating-1.0.md#experimental-navigation-app-move); the API remains opt-in and experimental.
+[direct path migration](https://django-crud-views.readthedocs.io/en/latest/migrating-1.0/#experimental-navigation-app-move); the API remains opt-in and experimental.
 
 **Try it online:** the [live demo](https://django-crud-views-demo.onrender.com/) runs the example project; data resets daily.
 The current seed provides `alice` / `alice`, `bob` / `bob`, and `developer/developer` for read access and developer
-diagnostics without write permissions. See the [demo account guide](docs/getting_started/demo.md) for the roles and
+diagnostics without write permissions. See the [demo account guide](https://django-crud-views.readthedocs.io/en/latest/getting_started/demo/) for the roles and
 deployment caveat; this describes the seed contract, not confirmation of a hosted upgrade.
 
 ## Run the example project
@@ -126,7 +165,7 @@ python manage.py runserver
 
 Browse <http://127.0.0.1:8000/> and log in with `alice` / `alice` for the tutorial, `bob` / `bob` for the existing
 restricted scenarios, or `developer/developer` for read access and developer diagnostics without write permissions.
-The [demo account guide](docs/getting_started/demo.md) explains seeded reads and diagnostic access.
+The [demo account guide](https://django-crud-views.readthedocs.io/en/latest/getting_started/demo/) explains seeded reads and diagnostic access.
 These instructions are CI-tested on Linux, macOS and Windows.
 
 If you use [uv](https://docs.astral.sh/uv/) and [task](https://taskfile.dev/), the shortcut
@@ -139,7 +178,7 @@ is `task dev && task run` from the repository root.
 
 ## Documentation
 
-Full tutorial and reference: <https://django-crud-views.readthedocs.io>
+Full tutorial and reference: <https://django-crud-views.readthedocs.io/en/latest/>
 
 ## Current version
 Current version: 0.30.0

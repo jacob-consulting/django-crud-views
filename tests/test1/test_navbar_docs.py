@@ -286,15 +286,14 @@ def test_component_recipes_preserve_empty_and_modal_contracts(mode, empty, monke
 
 def test_navbar_docs_explain_same_page_guardian_create_alignment():
     from tests.test1.test_label_mode_docs import _flat, _section
-    from tests.test1.test_navbar_permissions import test_navbar_child_create_own_viewset_higher_denial as regression
 
     section = _flat(_section(REFERENCE.read_text(), "## Labels, access and empty output"))
-    assert regression.__name__ in section
     for phrase in (
-        "even on the create target's own ViewSet page (D-55)",
-        "Page create controls now apply the same known higher gates",
-        "stage 3b does not migrate the navbar again",
+        "navbar child item and context create control use the same aligned known higher gates",
+        "including on the create target's own ViewSet page",
+        "with Book change but without Publisher change",
         "both its navbar item and context create button hidden",
+        "granting Publisher change enables both controls and the request",
         "actor admission and declared parent gates run before any create override",
         "create request returns 403",
         "rendering_view.cv_viewset is target.cv_viewset",
@@ -304,23 +303,28 @@ def test_navbar_docs_explain_same_page_guardian_create_alignment():
         assert phrase in section
 
 
-def test_navbar_cost_docs_separate_stage_three_receipts_from_historical_savings():
+def test_navbar_cost_docs_describe_current_reuse_and_limits():
     from tests.test1.test_label_mode_docs import _flat, _section
 
     section = _flat(_section(REFERENCE.read_text(), "## Measured costs"))
     for phrase in (
-        "Remeasured for stage 3a on 2026-11-25",
         "one immediate-parent gate with the exact owner object",
-        "zero delta against the stage-3a before receipt",
-        "fixture has a top-level owner",
-        "warm user is different from this table's warm Django model cache",
-        "historical stage-2 Django 6 before/after receipts",
-        "06.50-COST-BASELINE.md#after-measurements",
+        "known higher gates for a nested owner",
+        "gate and hook counts are separate from SQL query counts",
+        "no ancestor/membership lookup or collection probe",
+        "Repeated access on the same view/request reuses the built result",
+        "without additional admission hooks or SQL",
+        "later items for that owner reuse those loaded grants",
+        "Distinct objects require separate grant loads",
+        "permission/state decisions remain independent for each destination",
+        "Django model-permission cache state is independent of Guardian object-grant state",
+        "get_all_permissions() does not itself load object grants",
         "normal next request gets a distinct user/checker",
-        "historical stage-3a observations, not fresh stage-3b measurements",
+        "retain a user also retain its loaded grants",
+        "not a whole-page budget or a universal zero-query promise",
+        "custom permission backends or state hooks may cost more",
     ):
         assert phrase in section
-    assert "| guardian | warm | warm | 2 / 2 | 0 / 0 | 0 |" in section
 
 
 @pytest.mark.parametrize(
@@ -330,8 +334,9 @@ def test_navbar_cost_docs_separate_stage_three_receipts_from_historical_savings(
             "reference/guardian.md",
             "### Known ancestry and Cancel",
             (
-                "Every known-parent create consumer now checks the aligned known higher ancestors",
-                "Navbar child items already used that ancestry on every page (D-55)",
+                "Every known-parent create consumer checks the aligned known higher ancestors",
+                "Navbar child items and page create controls apply the same known higher gates",
+                "including on the create target's own ViewSet page",
                 "Guardian object/list/create Cancel uses the shared check",
                 "queryset-only list also checks the declared immediate-parent policy",
                 "Higher ancestors come only from guard state",
@@ -348,8 +353,10 @@ def test_navbar_cost_docs_separate_stage_three_receipts_from_historical_savings(
                 "No request response or login redirect changes",
                 "standalone queryset-only compositions",
                 "Parent-only non-create Cancel omits cv_has_access",
-                "Historical stage-2 child cases",
-                "historical two-level costs do not measure stage 3b",
+                "not necessarily one SQL query per gate",
+                "warm Django model cache does not mean loaded Guardian grants",
+                "distinct parents have separate loads",
+                "Normal requests receive fresh Python users/checkers",
             ),
         ),
         (
@@ -365,7 +372,7 @@ def test_navbar_cost_docs_separate_stage_three_receipts_from_historical_savings(
         ),
     ),
 )
-def test_related_references_keep_target_specific_stage_three_contracts(path, heading, statements):
+def test_related_references_keep_target_specific_contracts(path, heading, statements):
     from tests.test1.test_label_mode_docs import _flat, _section
 
     section = _flat(_section((ROOT / "docs" / path).read_text(), heading))

@@ -218,7 +218,7 @@ Known higher ancestors from guard state are also checked according to the destin
 
 For example, a user with Book `view` and Publisher `change`, but no Publisher `view`, can open a Publisher's
 update page. Its default Books list requires Publisher `view`: the Books GET returns 403, and the child button
-or card action now hides or disables. Granting Publisher `view` makes the same parent's link usable and its
+or card action hides or disables. Granting Publisher `view` makes the same parent's link usable and its
 collection GET return 200, even when it contains no Books. The target's
 [hide/disable mode](inaccessible_actions.md) controls denial; a disabled control has no usable URL.
 
@@ -245,78 +245,34 @@ can instead hide an ordinary link whose request allows. See [visible links and b
 
 For existing pages, follow the [child-link migration guide](../migrating-1.0.md#child-link-parent-permissions).
 
-Historical stage-3a measurements on Python 3.12.3 / Django 6.0.10 / django-guardian 3.5.2 / SQLite distinguish
-gate invocations from permission SQL. These examples are from the 276-cell consumer harness in
-`tests/test1/test_link_consumer_costs.py`, with warm ContentTypes/permission vocabulary, fresh cold users,
-and source-page guard resolution outside capture. Counts are **SQL / permission SQL / ancestor / own / state**:
-
-| Scenario | Before stage 3a | After stage 3a |
-|---|---|---|
-| Core allowed child/card-child, one slot | 2 / 2 / 1 / 1 / 1 | 2 / 2 / 2 / 1 / 1 |
-| Guardian allowed child/card-child, one slot | 2 / 2 / 1 / 1 / 1 | 4 / 4 / 2 / 1 / 1 |
-| Guardian denied row/card-own, three rows | 6 / 6 / 0 / 3 / 3 | 4 / 4 / 6 / 0 / 0 |
-| Guardian allowed nested bulk toolbar, any rows | 2 / 2 / 0 / 1 / 1 | 6 / 6 / 2 / 1 / 1 |
-| Core allowed unguarded object Cancel | 2 / 2 / 0 / 1 / 1 | 3 / 2 / 1 / 1 / 1 |
-
-Warm consumer measurements repeat the same consumer on the same Python user: permission SQL becomes zero,
-but ancestor/own/state calls still run. Only unguarded/missing-parent Cancel adds its one domain-row lookup;
-ordinary links do not fetch ancestors. Empty row/card collections do no work, while bulk eligibility is
-independent of row count. These are isolated counts, not full-response or latency promises. The full before/after
-record and all 276 deltas are in the
-[stage-3a cost receipt](https://github.com/jacob-consulting/django-crud-views/blob/feature/link-access-check-design/.planning/phases/06.50-move-remaining-link-consumers-to-the-shared-link-check-stage/06.50-COST-BASELINE.md#after-measurements).
-
 An eligible plain child link invokes its immediate-parent policy before own access, plus any reached higher
-gates. This is not a fixed SQL count. The following historical stage-2 child measurements were remeasured in
-stage 3a on Python 3.12.3 / Django 6.0.10 / django-guardian 3.5.2 with SQLite in-memory databases. Both context
-and card renderers had these totals for a permitted core list destination. Actor setup and permission
-grants were outside measurement. Each own-access and rendered observation fetched a **separate fresh user**:
-these are first-load costs, even in the warm Django model-permission rows. The own-access column measures own
-access alone; the other columns give the total permitted-link cost. The regression is
-`test_query_plain_child_link_cost` in `tests/test1/test_guardian_child_link_visibility.py` (16 cases, both layers).
+gates. A gate invocation is not a fixed SQL query count. Permission vocabulary, Django and Guardian content-type
+caches, Django model-permission caches and Guardian object grants have distinct lifetimes. Warming the Django
+model-permission cache does not itself load Guardian object grants. Backend, provider, database configuration
+and custom hooks affect actual SQL and timing; these rules are not universal query budgets or latency promises.
 
-| Actor / permission vocabulary | Own-access SQL | With plain model parent | With strict Guardian parent |
-|---|---|---|---|
-| fresh / cold | 4 | 6 | 8 |
-| warm / cold | 2 | 4 | 6 |
-| fresh / warm | 2 | 2 | 4 |
-| warm / warm | 0 | 0 | 2 |
-
-Here fresh/warm describes Django's model-permission cache only. Warm actors had already populated it; warm
-vocabulary had both ViewSets' permission maps and content types cached. Cold discovery explicitly cleared
-Django and Guardian ContentType caches. Cold own access included one ContentType SELECT and cold rendering
-included two; every other query in those cells was a permission SELECT. Warm vocabulary produced no ContentType
-SELECTs, so all SQL in those rows was permission work. These totals also match the earlier historical
-Django 5.2/Guardian 3.5 table; the stage-3a runtime and first-load conditions above were measured separately.
-
-The plain case used Book/Publisher `view`; the Guardian case used the configured
-nearest `change` with a real parent object grant. Each integrated render called the parent helper once and
-fetched no parent, child or relation rows. These are scoped measurements, not universal query budgets: backend,
-provider and cache state matter.
+Ordinary context and card links reuse the supplied parent and known ancestors without fetching parent, child
+or relation rows. Cancel uses its existing parent resolver: a guarded request reuses the parent, while an
+unguarded or missing-parent lookup can add one domain-row query. Empty row/card collections have no row-action
+work, while bulk eligibility is independent of row count. Request, session and source-page loading are separate
+from these link-rendering costs.
 
 The package's own and ancestor permission paths share one checker on the Python user. Repeated links for the
 same parent reuse loaded grants even without a rendering-view argument; each destination still evaluates its
-own permission and state. A different parent object needs its own grant load. Historical stage-2 same-user
-measurements in that test module distinguish first use from subsequent rendering (identical context and card results):
+own permission and state. A different parent object needs its own grant load. Repeated checks can reuse
+permission data while ancestor, own-access and state hooks still run. Declared parent gates precede the
+create hook, and the default hook deliberately repeats its bounded immediate-parent check; zero SQL does not
+mean a skipped gate.
 
-| Guardian parent check | First total (permission / ContentType SELECTs) | Subsequent render total (permission / ContentType SELECTs) |
-|---|---:|---:|
-| Collection discovery, cold then warm vocabulary | 6 (4 / 2) | 0 (0 / 0) |
-| Create, vocabulary already warm | 2 (2 / 0) | 0 (0 / 0) |
-
-Those historical renders invoked the parent helper once. In stage 3b the declared parent gates precede the
-create hook, and the default hook deliberately repeats its immediate-parent check; zero SQL does not mean a
-skipped gate. The tables above are historical, not fresh stage-3b measurements. The
-[stage-3b cost record](https://github.com/jacob-consulting/django-crud-views/blob/feature/link-access-check-design/.planning/phases/06.51-remove-retained-guardian-link-exceptions-stage-3b-413/06.51-COST-BASELINE.md)
-measures create-hook calls, Guardian Cancel higher gates and SQL separately. Normal requests have distinct
-users/checkers. Retaining a user in tests, shells or background work retains loaded grants; refetch
-the user to start a new lifetime. See [Guardian grant lifetime](guardian.md#object-grant-lifetime), including
-the independent queryset/backend paths and the refused-workflow error response. No response-time saving is claimed.
+Normal requests have distinct users/checkers. Retaining a user in tests, shells or background work retains
+loaded grants; refetch the user to start a new lifetime. See [Guardian grant lifetime](guardian.md#object-grant-lifetime), including
+the independent queryset/backend paths and the refused-workflow error response.
 
 The parent helper raises `ImproperlyConfigured` while the host renders a control if a required parent permission
 key is missing from its map, a nested operation lacks requirements, or reached authorization records route away
-from `default`. These configuration failures propagate instead of becoming hidden/disabled output. An actor
-whose own access is denied now pays for the parent gate too, at a child context button, card child action or
-object navbar child item; malformed parent policy raises for that actor as well. `provider="none"` retains
+from `default`. These configuration failures and custom-hook exceptions propagate instead of becoming
+hidden/disabled output. An actor whose own access is denied pays for the parent gate too, at a child context
+button, card child action or object navbar child item; malformed parent policy raises for that actor as well. `provider="none"` retains
 its early bypass before operation and authorization-record validation in this helper. Full request validation
 remains authoritative.
 

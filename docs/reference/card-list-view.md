@@ -314,7 +314,7 @@ This same rule covers own card actions, object pages, row actions and navbar ite
 Guardian create runs declared parent gates before the hook; the default hook deliberately repeats its bounded
 immediate-parent check. Every nested Guardian link requires a signed-in, active actor before any create override.
 Custom collection `cv_has_access` overrides receive `None`. Queryset-only Guardian compositions without the
-parent helper now check their declared immediate-parent policy and known higher ancestors; their delegated
+parent helper check their declared immediate-parent policy and known higher ancestors; their delegated
 own access and row filtering remain unchanged.
 `LinkChildColumn` in tables still renders without this permission check.
 
@@ -324,19 +324,18 @@ for direct-hook and parent-only limitations, unknown ancestry and missing parent
 can fail the host page during rendering.
 
 Eligible child links invoke the selected known ancestor gates before own access, with cache-dependent SQL;
-an actor whose own access is denied may pay for those gates as well. The historical stage-2 Python 3.12.3 / Django 6.0.10 /
-django-guardian 3.5.2 measurement gives 6/4/2/0 total queries with a plain parent and 8/6/4/2 with a strict
-Guardian parent for fresh-cold/warm-cold/fresh-warm/warm-warm Django model-cache/vocabulary states, for both
-renderers. These first-load figures match the earlier historical Django 5.2/Guardian 3.5 totals: each measured
-layer fetches a fresh user, including the warm-model-cache cases. They reuse the supplied parent without a
+an actor whose own access is denied may pay for those gates as well. The supplied parent is reused without a
 parent-row fetch. Subsequent links on the same Python user reuse that parent's loaded grants; distinct parents
-need separate loads, and each destination still applies its permission/state rules. See the canonical
-[measurement conditions](context_buttons.md#permission-cost-and-configuration-failures) and
+need separate loads, and each destination still applies its permission/state rules. Normal requests get fresh
+users/checkers; a warm Django model-permission cache does not itself load Guardian object grants. Gate counts
+are not fixed SQL counts or latency promises: backend, provider and cache state affect actual costs. See
+[permission cost and configuration guidance](context_buttons.md#permission-cost-and-configuration-failures) and
 [Guardian grant lifetime](guardian.md#object-grant-lifetime) for normal fresh requests and retained-user guidance.
 
 A missing required parent permission key, a nested operation without requirements, or reached authorization
 records routed away from `default` raises `ImproperlyConfigured` while rendering, rather than producing a
-hidden/disabled action. Malformed parent policy raises also for an actor whose own access is denied;
+hidden/disabled action. Custom-hook exceptions also propagate. Malformed parent policy raises also for an actor
+whose own access is denied;
 `provider="none"` preserves the helper's early bypass.
 Own card actions, sibling links and ordinary row actions also check target-aligned known ancestors before
 own permission and state. An earlier denial skips later hooks. Object targets receive their own object for
@@ -345,7 +344,7 @@ Unknown higher levels stay unknown without shifting objects or fetching rows. A 
 denies a nested link, including on a view without guard state. Own card create actions use the resolved URL
 parent; child card actions use the row their URL is built from. Both check all known declared higher gates
 before the create hook, including M2M pages with an explicit route parent, without following child relations.
-Navbar child items already used this aligned ancestry. Each action follows its actual target without key-based
+Navbar child items use this aligned ancestry. Each action follows its actual target without key-based
 correction. Guardian Cancel also checks known higher gates; its parent-only non-create branch omits only
 `cv_has_access`, retaining actor, ancestor and state checks. See
 [the parent-only limitation](guardian.md#parent-only-non-create-limitation),

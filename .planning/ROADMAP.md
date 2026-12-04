@@ -2985,10 +2985,16 @@ Plans:
 4. The `readme-examples` workflow remains green on all three operating systems.
 **Out of scope:** Migration-guide restructuring (06.67), base-template documentation (06.68), tutorial expansion (06.69) and `stability.md` (06.62/06.66).
 **Wave coordination:** No implementation-file overlap with other wave 1 phases is declared. All phases append to `CHANGELOG.md`; preserve both sides when resolving shared-heading conflicts.
-**Plans:** 0 plans
+**Plans:** 3/3 plans executed
+**Acceptance:** All four issue acceptance criteria have evidence; three-OS README Examples run 47291294394 passed for PR #450. Four planned source-review confirmations remain in 06.64-UAT.md. Phase is not complete.
 
 Plans:
-- [ ] TBD (run $gsd-plan-phase 06.64 to break down)
+**Wave 1**
+- [x] 06.64-01-PLAN.md
+- [x] 06.64-02-PLAN.md
+
+**Wave 2**
+- [x] 06.64-03-PLAN.md
 
 ### Phase 06.65: Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) (INSERTED)
 
@@ -3388,7 +3394,7 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.61. Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) | 2/6 | In Progress | - |
 | 06.62. Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) | 0/TBD | Not planned | - |
 | 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (#439) | 4/4 | Complete | 2026-12-04 |
-| 06.64. Fix the README quick start and make every reference page reachable (#440) | 0/TBD | Not planned | - |
+| 06.64. Fix the README quick start and make every reference page reachable (#440) | 3/3 | Awaiting verification | - |
 | 06.65. Run the Tabler and CoreUI test suites against core in CI (#441) | 0/TBD | Not planned | - |
 | 06.66. Classify the documented app-developer API and guard it in three directions (#442, #89) | 0/TBD | Not planned | - |
 | 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 0/TBD | Not planned | - |

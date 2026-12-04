@@ -2933,19 +2933,19 @@ Plans:
 6. `scripts/check_dist.py` passes on a fresh build; the changelog records Django 6.1 support.
 **Out of scope:** CI floor sessions (Phase 07) and the actual version bump (Phase 08).
 **Wave coordination:** Phase 06.65 adds a separate `CONTRIBUTING.md` section while this phase updates its matrix line. Phase 06.61 appends the i18n session and changes the publish lint job; this phase edits the Django matrix in separate hunks. Preserve all phases' entries under shared `CHANGELOG.md` headings.
-**Plans:** 3/4 plans executed
+**Plans:** 4/4 plans executed
+**Status:** Local acceptance passed; phase review and remote CI evidence remain pending.
 
 Plans:
 **Wave 1**
 - [x] 06.63-01-PLAN.md
-- [ ] TBD (run $gsd-plan-phase 06.63 to break down)
 
-**Wave 2** *(blocked on Wave 1 completion)*
+**Wave 2**
 - [x] 06.63-02-PLAN.md
 - [x] 06.63-03-PLAN.md
 
-**Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 06.63-04-PLAN.md
+**Wave 3**
+- [x] 06.63-04-PLAN.md
 
 ### Phase 06.64: Fix the README quick start and make every reference page reachable (#440) (INSERTED)
 
@@ -3367,7 +3367,7 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.60. Fix the 500s and unclear naming-check messages found in the 1.0.0rc1 review (#436) | 0/TBD | Not planned | - |
 | 06.61. Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) | 0/TBD | Not planned | - |
 | 06.62. Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) | 0/TBD | Not planned | - |
-| 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (#439) | 0/TBD | Not planned | - |
+| 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (#439) | 4/4 | In Progress — review/remote CI pending | - |
 | 06.64. Fix the README quick start and make every reference page reachable (#440) | 0/TBD | Not planned | - |
 | 06.65. Run the Tabler and CoreUI test suites against core in CI (#441) | 0/TBD | Not planned | - |
 | 06.66. Classify the documented app-developer API and guard it in three directions (#442, #89) | 0/TBD | Not planned | - |

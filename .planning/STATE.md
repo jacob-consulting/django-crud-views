@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "06.63"
 current_phase_name: "Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)"
 current_plan: 4
-status: executing
-stopped_at: Completed 06.63-03-PLAN.md
-last_updated: "2026-12-04T06:31:54.138Z"
+status: ready_for_verification
+stopped_at: Completed 06.63-04-PLAN.md; local acceptance passed, phase review and remote CI pending
+last_updated: "2026-12-04T08:12:37.690Z"
 last_activity: 2026-12-04
-last_activity_desc: Phase 06.63 Plan 03 complete; rc transitions, security policy and Django support metadata verified
-state_head: 94440f3bd729ab23240a24198bbd9e1be650fd0c
+last_activity_desc: Phase 06.63 Plan 04 complete; fresh local matrix and archives passed, phase review and remote CI pending
+state_head: fa0223463737332db0202ce3f830de2d4693e978
 progress:
   total_phases: 79
   completed_phases: 65
   total_plans: 392
-  completed_plans: 391
+  completed_plans: 392
 milestone_name: milestone
 ---
 
@@ -32,15 +32,23 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 
 ## Current Position
 
-Phase: 06.63 (Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)) — EXECUTING
+Phase: 06.63 (Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)) — READY FOR VERIFICATION
 Current Plan: 4
 Total Plans in Phase: 4
-Status: Ready to execute Plan 04
-Last activity: 2026-12-04 — Phase 06.63 Plan 03 complete; rc transitions, security policy and Django support metadata verified
+Status: All four plans executed; phase review and remote CI pending
+Last activity: 2026-12-04 — Phase 06.63 Plan 04 complete; fresh local matrix and archives passed, phase review and remote CI pending
 
-Next: $gsd-execute-phase 06.63
+Next: Phase 06.63 orchestrator review and verification; remote CI observation during shipping
 
-Progress: [████████░░] 82% of phases complete (65/79); 391/392 planned plans executed
+Progress: [████████░░] 82% of phases complete (65/79); 392/392 planned plans executed
+
+### Phase 06.63 plan 04 — 2026-12-04
+
+- All eight fresh Django 6.1.4 sessions passed on Python 3.12.14, 3.13.15, 3.14.7 and 3.15.0rc2: 170,016 core passes across both recorder modes and 3,552 example passes. Coverage was 98.31%/98.27% against the unchanged 88% threshold; the existing core skip and unrelated warnings remain recorded.
+- Three retained real-consumer samples passed on Django 4.2.30, 5.2.20 and 6.0.11. Fresh wheel/sdist passed both content checkers and independent Version 0.30.0 / Django 6.1 metadata checks. Prior isolated probes remain valid against unchanged inputs; version files and tag refs are unchanged.
+- Task commits e405f287, b256489d and d913b3a9 precede immediate SUMMARY fa022346. Four append-only logs and VALIDATION bind all required outcomes to source revisions, exact invocations and UTC sections. No matrix/build/metadata failures or reruns; one ancillary result-count check was corrected and recorded.
+- ROADMAP accepted 4/4 and remains In Progress. The SDK reported last_plan/ready_for_verification; bounded display tracking aligns 392/392 while preserving 65/79 completed phases and original state.json bytes. No unscoped progress refresh, unrelated REQUIREMENTS update or phase.complete call.
+- Read-only observation found no PR or CI run for the implementation; remote AC1 and consolidated policy review remain pending. The orchestrator owns phase review/verification and shipping owns later URL/SHA/row evidence. No push, PR, tag, publication, deployment or external issue write occurred.
 
 ### Phase 06.63 plan 03 — 2026-12-04
 
@@ -2828,6 +2836,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.63 P01 | 5min | 2 tasks | 7 files |
 | Phase 06.63 P02 | 7min | 2 tasks | 2 files |
 | Phase 06.63 P03 | 5 min | 2 tasks | 3 files |
+| Phase 06.63 P04 | 94min | 3 tasks | 5 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3384,6 +3393,7 @@ Recent decisions affecting current work:
 - [Phase 06.63]: Follow D-01–D-04; retain core recorder and floor behavior and keep the demo constraint in Render only
 - [Phase 06.63]: Follow D-05 presence semantics for CI and preserve inherited NODE_PATH for both Node processes
 - [Phase 06.63]: Follow D-02/D-06/D-07/D-08 exactly; retain real version 0.30.0 and defer final-release support policy.
+- [Phase 06.63]: Retain current local acceptance evidence; remote AC1 remains pending until a PR run URL, tested SHA and successful Django6.1 core/example results for all four Python rows are observed.
 
 ### Pending Todos
 
@@ -3515,6 +3525,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-04T06:31:40.755Z
-Stopped at: Completed 06.63-03-PLAN.md
+Last session: 2026-12-04T08:12:28.461Z
+Stopped at: Completed 06.63-04-PLAN.md; local acceptance passed, phase review and remote CI pending
 Resume file: None

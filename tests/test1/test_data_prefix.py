@@ -270,7 +270,8 @@ _RAW_DEFAULT_COMPONENTS = {
         '                aria-controls="cvod-c11-prefix-page-s5-first-panel">\n'
         "            \n"
         "            First\n"
-        '            <span class="badge text-bg-secondary ms-2">1 properties</span>\n'
+        # Phase 06.61 D-10 authorizes the singular badge grammar correction only.
+        '            <span class="badge text-bg-secondary ms-2">1 property</span>\n'
         "        </button>\n"
         "    </h2>\n"
         '    <div id="cvod-c11-prefix-page-s5-first-panel"\n'
@@ -313,7 +314,8 @@ _RAW_DEFAULT_COMPONENTS = {
         '                aria-controls="cvod-c11-prefix-page-s6-second-panel">\n'
         "            \n"
         "            Second\n"
-        '            <span class="badge text-bg-secondary ms-2">1 properties</span>\n'
+        # Phase 06.61 D-10 authorizes the singular badge grammar correction only.
+        '            <span class="badge text-bg-secondary ms-2">1 property</span>\n'
         "        </button>\n"
         "    </h2>\n"
         '    <div id="cvod-c11-prefix-page-s6-second-panel"\n'
@@ -360,7 +362,8 @@ _RAW_DEFAULT_COMPONENTS = {
         '                aria-controls="cvod-c33-g00000000000000000000000000000187-s5-first-panel">\n'
         "            \n"
         "            First\n"
-        '            <span class="badge text-bg-secondary ms-2">1 properties</span>\n'
+        # Phase 06.61 D-10 authorizes the singular badge grammar correction only.
+        '            <span class="badge text-bg-secondary ms-2">1 property</span>\n'
         "        </button>\n"
         "    </h2>\n"
         '    <div id="cvod-c33-g00000000000000000000000000000187-s5-first-panel"\n'

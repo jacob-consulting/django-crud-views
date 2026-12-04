@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-22 04:09-0500\n"
+"POT-Creation-Date: 2026-12-04 00:16-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,3 +20,22 @@ msgstr ""
 #: apps.py:9
 msgid "Crud Views Object Detail"
 msgstr "Crud Views Objektdetail"
+
+#: templates/crud_views_object_detail/layouts/accordion/group.html:12
+#, python-format
+msgid "%(count)s property"
+msgid_plural "%(count)s properties"
+msgstr[0] "%(count)s Eigenschaft"
+msgstr[1] "%(count)s Eigenschaften"
+
+#: templates/crud_views_object_detail/layouts/accordion/group.html:23
+#: templates/crud_views_object_detail/layouts/striped-rows/group.html:10
+#: templates/crud_views_object_detail/layouts/table-inline/group.html:10
+msgid "Property"
+msgstr "Eigenschaft"
+
+#: templates/crud_views_object_detail/layouts/accordion/group.html:23
+#: templates/crud_views_object_detail/layouts/striped-rows/group.html:10
+#: templates/crud_views_object_detail/layouts/table-inline/group.html:10
+msgid "Value"
+msgstr "Wert"

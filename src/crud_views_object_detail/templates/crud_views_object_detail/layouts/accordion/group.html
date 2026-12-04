@@ -9,7 +9,7 @@
                 aria-controls="{{ presentation.panel_id }}">
             {{ icon.inline_html }}
             {{ group.title }}
-            <span class="badge text-bg-secondary ms-2">{{ group.properties|length }} properties</span>
+            <span class="badge text-bg-secondary ms-2">{% blocktranslate count count=group.properties|length %}{{ count }} property{% plural %}{{ count }} properties{% endblocktranslate %}</span>
         </button>
     {% endcv_heading %}
     <div id="{{ presentation.panel_id }}"

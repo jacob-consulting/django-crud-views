@@ -15,16 +15,55 @@ from django.test import override_settings
 from django.utils import translation
 
 REPO = Path(__file__).resolve().parents[2]
+GUARDIAN_DE = REPO / "src/crud_views_guardian/locale/de/LC_MESSAGES"
+GUARDIAN_POLICY_MESSAGES = {
+    False: (
+        "strict: object and group grants only; global model permissions are not accepted",
+        "strikt: nur Objekt- und Gruppenberechtigungen; globale Modellberechtigungen werden nicht akzeptiert",
+    ),
+    True: ("accepts global model permissions", "akzeptiert globale Modellberechtigungen"),
+}
 
 
 def _po(pkg: str, loc: str = "de") -> str:
     return (REPO / "src" / pkg / "locale" / loc / "LC_MESSAGES" / "django.po").read_text(encoding="utf-8")
 
 
-def test_guardian_strings_extracted():
-    po = _po("crud_views_guardian")
-    for msgid in ["Guardian Configuration", "Permission Holders", "No permission holders found."]:
-        assert f'msgid "{msgid}"' in po
+def test_guardian_policy_catalog_entries():
+    import polib
+
+    from tests.lib.helper.i18n import catalogue_pair_errors
+
+    catalog = polib.pofile(str(GUARDIAN_DE / "django.po"))
+    binary = polib.mofile(str(GUARDIAN_DE / "django.mo"))
+    with (GUARDIAN_DE / "django.mo").open("rb") as stream:
+        compiled = gettext_mod.GNUTranslations(stream)
+    for source, german in GUARDIAN_POLICY_MESSAGES.values():
+        entry = catalog.find(source)
+        assert entry is not None and not entry.obsolete, f"missing active Guardian policy: {source}"
+        assert entry.translated()
+        assert entry.msgstr == german
+        assert "templates/crud_views/snippets/guardian/config_table.html" in {path for path, _line in entry.occurrences}
+        compiled_entry = binary.find(source)
+        assert compiled_entry is not None, source
+        assert compiled_entry.msgstr == compiled.gettext(source) == german
+    assert not catalogue_pair_errors(GUARDIAN_DE / "django.po", GUARDIAN_DE / "django.mo")
+
+
+@pytest.mark.parametrize("accept_global_perms", [False, True])
+def test_guardian_policy_catalog_rejects_obsolete_only(tmp_path, monkeypatch, accept_global_perms):
+    import polib
+
+    shutil.copy2(GUARDIAN_DE / "django.mo", tmp_path / "django.mo")
+    catalog = polib.pofile(str(GUARDIAN_DE / "django.po"))
+    source, _german = GUARDIAN_POLICY_MESSAGES[accept_global_perms]
+    entry = catalog.find(source)
+    assert entry is not None
+    entry.obsolete = True
+    catalog.save(str(tmp_path / "django.po"))
+    monkeypatch.setattr(sys.modules[__name__], "GUARDIAN_DE", tmp_path)
+    with pytest.raises(AssertionError, match="missing active Guardian policy"):
+        test_guardian_policy_catalog_entries()
 
 
 def test_polymorphic_type_label_extracted():
@@ -328,12 +367,26 @@ def test_workflow_required_comment_german_render(client_user_campaign_change, ca
         assert "Kommentar erforderlich" not in group.text_content()
 
 
-def test_guardian_manage_renders_translated():
-    from django.template import Context, Template
+@pytest.mark.parametrize("accept_global_perms", [False, True])
+def test_guardian_policy_german_render(accept_global_perms):
+    from django.template.loader import get_template
+    from lxml import html
 
-    tmpl = Template('{% load i18n %}{% translate "Permission Holders" %}')
+    template = get_template("crud_views/snippets/guardian/config_table.html")
+    guardian_config = {
+        "parent_viewset": "publisher (ancestor provider: guardian)",
+        "ancestor_policy": {"provider": "guardian", "accept_global_perms": not accept_global_perms},
+        "get_objects_for_user": {"accept_global_perms": accept_global_perms},
+    }
     with translation.override("de"):
-        assert tmpl.render(Context({})) != "Permission Holders"
+        rendered = template.render({"guardian_config": guardian_config})
+    document = html.fromstring(rendered)
+    rows = {row[0].text_content(): row[1].text_content().strip() for row in document.cssselect("tr")[1:]}
+    assert rows["parent_viewset"] == guardian_config["parent_viewset"]
+    assert rows["ancestor_policy.provider"] == "guardian"
+    assert rows["ancestor_policy.accept_global_perms"] == str(not accept_global_perms)
+    assert rows["GuardianViewSet.get_objects_for_user()"] == GUARDIAN_POLICY_MESSAGES[accept_global_perms][1]
+    assert GUARDIAN_POLICY_MESSAGES[not accept_global_perms][1] not in rendered
 
 
 # the translated default label of the filter toggle (#262, FILT-04). Three separate claims: the PO / MO checks prove

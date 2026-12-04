@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.63"
 current_phase_name: "Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)"
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: Completed 06.63-01-PLAN.md
-last_updated: "2026-12-04T06:10:47.622Z"
+stopped_at: Completed 06.63-02-PLAN.md
+last_updated: "2026-12-04T06:22:46.803Z"
 last_activity: 2026-12-04
-last_activity_desc: Phase 06.63 Plan 01 complete; matrix wiring and resolved example guard verified
-state_head: c9933a00636cfe8ea71a64b8676790e507db20b9
+last_activity_desc: Phase 06.63 Plan 02 complete; JavaScript prerequisites and genuine-error controls verified
+state_head: 661da24769964cd774e55425e269835075b40508
 progress:
   total_phases: 79
   completed_phases: 65
   total_plans: 392
-  completed_plans: 389
+  completed_plans: 390
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.63 (Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)) — EXECUTING
-Current Plan: 2
+Current Plan: 3
 Total Plans in Phase: 4
-Status: Ready to execute Plan 02
-Last activity: 2026-12-04 — Phase 06.63 Plan 01 complete; matrix wiring and resolved example guard verified
+Status: Ready to execute Plan 03
+Last activity: 2026-12-04 — Phase 06.63 Plan 02 complete; JavaScript prerequisites and genuine-error controls verified
 
 Next: $gsd-execute-phase 06.63
 
-Progress: [████████░░] 82% of phases complete (65/79); 389/392 planned plans executed
+Progress: [████████░░] 82% of phases complete (65/79); 390/392 planned plans executed
+
+### Phase 06.63 plan 02 — 2026-12-04
+
+- Missing Node/jsdom now skips the real export test only with CI absent; true and empty CI values fail with repository-root npm guidance. Both Node subprocesses reuse one absolute executable and inherit NODE_PATH.
+- Nine permanent branch cases and ten isolated consumer scenarios pass. Ready linked dependencies and inherited NODE_PATH execute successfully; deliberately broken consumer/resolver cases fail for their own diagnostics. Real sources and node_modules are preserved; scoped Ruff, format and whitespace pass.
+- Task commits 55d42cd0 and 17318b19 precede immediate SUMMARY 661da247. The evidence-only Task02 commit keeps the disposable script out of deliverables; SUMMARY preserves reproducible code and branch results after scratch cleanup.
+- ROADMAP accepted 2/4; STATE advanced once to Plan03 and 390/392. Global progress refresh was not repeated because of the known legacy milestone-layout limitation. Full matrix remains Plan04; unrelated REQUIREMENTS and release/deployment state remain unchanged.
 
 ### Phase 06.63 plan 01 — 2026-12-04
 
@@ -2812,6 +2819,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P33 | 162min | 3 tasks | 3 files |
 | Phase 06.59 P34 | 27min | 2 tasks | 89 files |
 | Phase 06.63 P01 | 5min | 2 tasks | 7 files |
+| Phase 06.63 P02 | 7min | 2 tasks | 2 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3366,6 +3374,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Bind installed application bytes and actual per-session argv/environment/version facts; preserve supporting reader hashes with explicit contemporaneous or retrospective Git-byte provenance. Future edits to documents actually read by tests require affected evidence refresh.
 - [Phase 06.59]: Preserve historical broad observations and separately verify changed release-note readers; retain literal gettext extraction as two individual exceptions. Local acceptance is ready for authorized publication while all 1,139 remote dispositions, fresh main gate and Phase 7 linkage remain pending.
 - [Phase 06.63]: Follow D-01–D-04; retain core recorder and floor behavior and keep the demo constraint in Render only
+- [Phase 06.63]: Follow D-05 presence semantics for CI and preserve inherited NODE_PATH for both Node processes
 
 ### Pending Todos
 
@@ -3497,6 +3506,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-04T06:10:37.207Z
-Stopped at: Completed 06.63-01-PLAN.md
+Last session: 2026-12-04T06:21:54.891Z
+Stopped at: Completed 06.63-02-PLAN.md
 Resume file: None

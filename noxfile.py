@@ -1,6 +1,6 @@
 import nox
 
-DJANGO_VERSIONS = ["4.2", "5.2", "6.0", "6.1"]
+DJANGO_VERSIONS = ["4.2", "5.2", "6.1"]
 CORE_TEST_EXTRAS = ".[polymorphic,workflow,ordered,test]"
 
 # Both complete suites must exercise the freshly installed distribution. Cached

@@ -18,6 +18,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Django 6.1 core/example CI, guarded example dependency resolution, rc-capable version tooling and current six-app security policy — Phase 06.63 (#439); four plans, 20/20 verified and three maintainer acceptance reviews passed. Regular matrices retain 4.2/5.2/6.1 under the approved amendment; latest-head CI follows the push.
+
 - ✓ Earlier ordinary theme classes control the opt-in stock tree's visual defaults while stock Bootstrap geometry, independent ancestor styling and keyboard disclosure remain preserved — Phase 06.58 (#430); 2/2 plans, 9/9 must-haves, clean deep review and 24/24 UI audit. Existing class slots and paired migration guidance carry the change; shipping remains separate.
 
 - ✓ Explicit-root/current-view navigation recipe and guarded flat question detail preserve questionnaire scope, current identity and sibling route families; checked comparison links and source-data permissions are documented — Phase 06.57 (#428); 2/2 plans and 2/2 human UAT checks passed. Shipping remains separate.
@@ -197,12 +199,13 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 - **Docs**: Every public-surface change adds a CHANGELOG entry; a `### Breaking` entry also updates
   `docs/migrating-1.0.md`.
 - **Hygiene**: No downstream project names in any file; line length 120; double quotes.
-- **Support matrix**: Python 3.12–3.15 × Django 4.2/5.2/6.0.
+- **Regular test matrix**: Python 3.12–3.15 × Django 4.2/5.2/6.1. The separate crispy dependency-floor session retains 4.2/6.0 pending Phase 07.2.
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Regular matrices retain Django 4.2/5.2/6.1; retire 6.0 from regular CI while floor policy stays separate | Maintainer amendment after PR #452 acceptance; avoid duplicate regular 6.x coverage | Adopted — Phase 06.63 |
 | Keep overridable tree appearance in existing class slots and whole-selector :where() defaults, preserving structural and interaction rules | Let earlier ordinary theme classes control compact/plain presentation without new APIs or dimension settings; retain measured Bootstrap geometry through existing p-2 and mb-0 defaults | Validated Phase 06.58; original stock baseline, native keyboard behavior and strict source-bound focused/full reports pass |
 | Resolve one saved questionnaire tree from an explicit authorized root and the real flat view; keep request, source and destination permissions separate | Demonstrates the existing API with a bounded example while preserving nested routes and avoiding a shared package change | Validated Phase 06.57; request regressions and both human UAT checks pass |
 | Bundle experimental navigation in one explicitly enabled Django app and retain its experimental compatibility policy | Keep core-only startup inert and package ownership clear without a second release process | Validated Phase 06.56; installed-wheel omission/activation and classified inventory pass |
@@ -318,4 +321,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-02 after Phase 06.58 completion*
+*Last updated: 2026-12-04 after Phase 06.63 completion*

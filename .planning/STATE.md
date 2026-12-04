@@ -4,43 +4,50 @@ milestone: v1.0
 current_phase: "06.63"
 current_phase_name: "Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)"
 current_plan: 4
-status: "human_needed"
-stopped_at: "Phase 06.63: all four plans executed; 19/20 verified; three human checks and remote CI pending"
-last_updated: "2026-12-04T08:38:27Z"
+status: "complete"
+stopped_at: "Phase 06.63 accepted and complete; push amended matrix to PR #452"
+last_updated: "2026-12-04T13:34:12Z"
 last_activity: 2026-12-04
-last_activity_desc: "Phase 06.63 verification complete; local checks pass, human UAT and remote CI pending"
+last_activity_desc: "Phase 06.63 accepted; 20/20 verified; regular matrix is 4.2/5.2/6.1"
 state_head: "fdf695abd211dbfe9ae3e1f8aae9c01d1e8ef191"
 progress:
   total_phases: 79
-  completed_phases: 65
+  completed_phases: 66
   total_plans: 392
   completed_plans: 392
 milestone_name: milestone
 ---
 
 Total Phases: 79
-Completed Phases: 65
+Completed Phases: 66
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-02)
+See: .planning/PROJECT.md (updated 2026-12-04)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
 **Current focus:** Phase 06.63 — Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)
 
 ## Current Position
 
-Phase: 06.63 (Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)) — HUMAN VERIFICATION NEEDED
+Phase: 06.63 (Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)) — COMPLETE
 Current Plan: 4
 Total Plans in Phase: 4
-Status: All four plans executed; 19/20 verified; three UAT checks and remote CI pending
-Last activity: 2026-12-04 — Phase 06.63 final verification found no implementation blocker; human checks and remote CI pending
+Status: Complete; 4/4 plans, 20/20 verified, 3/3 acceptance reviews passed
+Last activity: 2026-12-04 — Maintainer accepted PR #452 and requested regular matrix 4.2/5.2/6.1; amendment verified
 
-Next: $gsd-verify-work 06.63; record remote PR CI URL/SHA and all four Python rows during shipping
+Next: Push the amended matrix to PR #452 and check the new CI run; other rc-wave phases remain in their own worktrees
 
-Progress: [████████░░] 82% of phases complete (65/79); 392/392 planned plans executed
+Progress: [████████░░] 84% of phases complete (66/79); 392/392 planned plans executed
+
+### Phase 06.63 acceptance — 2026-12-04
+
+- Maintainer approved all three acceptance reviews. Canonical verification is passed, 20/20; UAT is complete with 3 passes and no issues.
+- PR #452 run 47310517867 passed all 13 checks for head 7a058ccf, including all four Django 6.1 core/example rows. Exact tested merge and results are in ACCEPTANCE.md and VALIDATION.md.
+- User-directed amendment a807fc68 removes Django 6.0 from regular matrices, retaining 4.2/5.2/6.1 and the existing separate floor check. Thirty focused tests and all 24 PR / 12 publication selection checks pass. Latest-head CI is pending push; prior results are not relabeled.
+- Phase completion is scoped to 06.63. The transition helper's suggestion to start parallel phase 06.60 is not followed; this worktree remains focused on PR #452.
 
 ### Phase 06.63 verification — 2026-12-04
 
@@ -3531,6 +3538,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-04T08:38:27Z
-Stopped at: Phase 06.63 human verification and remote CI pending
-Resume file: .planning/phases/06.63-prepare-packaging-ci-and-the-security-policy-for-1-0-0rc1-dj/06.63-UAT.md
+Last session: 2026-12-04T13:34:12Z
+Stopped at: Phase 06.63 accepted and complete; amended PR CI pending
+Resume file: None

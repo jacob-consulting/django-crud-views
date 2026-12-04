@@ -4,12 +4,12 @@ milestone: v1.0
 current_phase: "06.63"
 current_phase_name: "Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)"
 current_plan: 4
-status: ready_for_verification
-stopped_at: Completed 06.63-04-PLAN.md; local acceptance passed, phase review and remote CI pending
-last_updated: "2026-12-04T08:12:37.690Z"
+status: "human_needed"
+stopped_at: "Phase 06.63: all four plans executed; 19/20 verified; three human checks and remote CI pending"
+last_updated: "2026-12-04T08:38:27Z"
 last_activity: 2026-12-04
-last_activity_desc: Phase 06.63 Plan 04 complete; fresh local matrix and archives passed, phase review and remote CI pending
-state_head: fa0223463737332db0202ce3f830de2d4693e978
+last_activity_desc: "Phase 06.63 verification complete; local checks pass, human UAT and remote CI pending"
+state_head: "fdf695abd211dbfe9ae3e1f8aae9c01d1e8ef191"
 progress:
   total_phases: 79
   completed_phases: 65
@@ -32,15 +32,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 
 ## Current Position
 
-Phase: 06.63 (Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)) — READY FOR VERIFICATION
+Phase: 06.63 (Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)) — HUMAN VERIFICATION NEEDED
 Current Plan: 4
 Total Plans in Phase: 4
-Status: All four plans executed; phase review and remote CI pending
-Last activity: 2026-12-04 — Phase 06.63 Plan 04 complete; fresh local matrix and archives passed, phase review and remote CI pending
+Status: All four plans executed; 19/20 verified; three UAT checks and remote CI pending
+Last activity: 2026-12-04 — Phase 06.63 final verification found no implementation blocker; human checks and remote CI pending
 
-Next: Phase 06.63 orchestrator review and verification; remote CI observation during shipping
+Next: $gsd-verify-work 06.63; record remote PR CI URL/SHA and all four Python rows during shipping
 
 Progress: [████████░░] 82% of phases complete (65/79); 392/392 planned plans executed
+
+### Phase 06.63 verification — 2026-12-04
+
+- Four plans and nine tasks are committed. Independent verification confirms 19/20 must-haves and all eight locked decisions; no implementation blocker. Full local matrix: 170,016 core passes and 3,552 examples; retained samples and fresh distributions pass.
+- Validation coverage audit has no missing local tests; ASVS L1 closes all nine plan-authored threats. Deep review found only inherited WR-01 (job timeouts), explicitly deferred. UI safety reports no frontend scope. Prior-phase Python regression paths are covered by the fresh full suites on unchanged source.
+- VERIFICATION.md has a CLI-generated covered-input fingerprint. Three explicit PLAN human checks are persisted in 06.63-UAT.md; remote CI remains unobserved, with no PR/run for the implementation. Phase completion and all unrelated phase progress remain unchanged. No push, release, deployment or external write occurred.
 
 ### Phase 06.63 plan 04 — 2026-12-04
 
@@ -3525,6 +3531,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-04T08:12:28.461Z
-Stopped at: Completed 06.63-04-PLAN.md; local acceptance passed, phase review and remote CI pending
-Resume file: None
+Last session: 2026-12-04T08:38:27Z
+Stopped at: Phase 06.63 human verification and remote CI pending
+Resume file: .planning/phases/06.63-prepare-packaging-ci-and-the-security-policy-for-1-0-0rc1-dj/06.63-UAT.md

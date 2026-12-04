@@ -16,4 +16,5 @@ jobs:
         with:
           python-version: "3.13"
       - run: 'pip install --require-hashes --only-binary :all: -r docs/requirements.txt'
+      - run: python -m unittest tests.docs_navigation
       - run: mkdocs build --strict

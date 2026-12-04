@@ -11,6 +11,7 @@ from django.db import connection, models
 from django.db.models.signals import post_delete
 from django.test.utils import isolate_apps
 
+from tests.lib.helper.i18n import catalogue_pair_errors
 from tests.test1 import test_delete as core_cases
 from tests.test1.app.models import Book, BookNote, Contract, Publisher
 from tests.test1.app.views import PublisherCascadeDeleteView
@@ -893,24 +894,37 @@ def test_complete_preview_retains_copy_and_one_confirmation(
     assert len(html.fromstring(markup).xpath('//input[@name="confirm"]')) == 1
 
 
-def test_german_delete_catalog_matches_source(tmp_path):
+def test_german_delete_catalog_matches_source():
+    import gettext
     from pathlib import Path
 
     import polib
 
     directory = Path(__file__).resolve().parents[2] / "src/crud_views/locale/de/LC_MESSAGES"
+    errors = catalogue_pair_errors(directory / "django.po", directory / "django.mo")
+    assert not errors, errors
     source = polib.pofile(str(directory / "django.po"))
-    for msgid in (
-        "This preview is incomplete. Custom deletion behavior may affect additional objects.",
-        "Some related objects that will also be deleted (partial counts):",
-        "This preview is shortened. Additional objects are not shown.",
-    ):
+    with (directory / "django.mo").open("rb") as stream:
+        compiled = gettext.GNUTranslations(stream)
+    messages = {
+        "This preview is incomplete. Custom deletion behavior may affect additional objects.": (
+            "Diese Vorschau ist unvollständig. Benutzerdefiniertes Löschverhalten kann weitere Objekte betreffen."
+        ),
+        "Some related objects that will also be deleted (partial counts):": (
+            "Einige verknüpfte Objekte, die ebenfalls gelöscht werden (Teilanzahlen):"
+        ),
+        "This preview is shortened. Additional objects are not shown.": (
+            "Diese Vorschau ist gekürzt. Weitere Objekte werden nicht angezeigt."
+        ),
+    }
+    for msgid, german in messages.items():
         entry = source.find(msgid)
         assert entry is not None
         assert entry.translated()
-    regenerated = tmp_path / "django.mo"
-    source.save_as_mofile(str(regenerated))
-    assert regenerated.read_bytes() == (directory / "django.mo").read_bytes()
+        assert not entry.obsolete
+        assert not entry.fuzzy
+        assert entry.msgstr == german
+        assert compiled.gettext(msgid) == german
 
 
 @pytest.mark.django_db

@@ -1,6 +1,13 @@
 import gettext as gettext_mod
+import importlib
 import json
+import os
 import re
+import shutil
+import subprocess
+import sys
+import sysconfig
+import textwrap
 from pathlib import Path
 
 import pytest
@@ -8,16 +15,55 @@ from django.test import override_settings
 from django.utils import translation
 
 REPO = Path(__file__).resolve().parents[2]
+GUARDIAN_DE = REPO / "src/crud_views_guardian/locale/de/LC_MESSAGES"
+GUARDIAN_POLICY_MESSAGES = {
+    False: (
+        "strict: object and group grants only; global model permissions are not accepted",
+        "strikt: nur Objekt- und Gruppenberechtigungen; globale Modellberechtigungen werden nicht akzeptiert",
+    ),
+    True: ("accepts global model permissions", "akzeptiert globale Modellberechtigungen"),
+}
 
 
 def _po(pkg: str, loc: str = "de") -> str:
     return (REPO / "src" / pkg / "locale" / loc / "LC_MESSAGES" / "django.po").read_text(encoding="utf-8")
 
 
-def test_guardian_strings_extracted():
-    po = _po("crud_views_guardian")
-    for msgid in ["Guardian Configuration", "Permission Holders", "No permission holders found."]:
-        assert f'msgid "{msgid}"' in po
+def test_guardian_policy_catalog_entries():
+    import polib
+
+    from tests.lib.helper.i18n import catalogue_pair_errors
+
+    catalog = polib.pofile(str(GUARDIAN_DE / "django.po"))
+    binary = polib.mofile(str(GUARDIAN_DE / "django.mo"))
+    with (GUARDIAN_DE / "django.mo").open("rb") as stream:
+        compiled = gettext_mod.GNUTranslations(stream)
+    for source, german in GUARDIAN_POLICY_MESSAGES.values():
+        entry = catalog.find(source)
+        assert entry is not None and not entry.obsolete, f"missing active Guardian policy: {source}"
+        assert entry.translated()
+        assert entry.msgstr == german
+        assert "templates/crud_views/snippets/guardian/config_table.html" in {path for path, _line in entry.occurrences}
+        compiled_entry = binary.find(source)
+        assert compiled_entry is not None, source
+        assert compiled_entry.msgstr == compiled.gettext(source) == german
+    assert not catalogue_pair_errors(GUARDIAN_DE / "django.po", GUARDIAN_DE / "django.mo")
+
+
+@pytest.mark.parametrize("accept_global_perms", [False, True])
+def test_guardian_policy_catalog_rejects_obsolete_only(tmp_path, monkeypatch, accept_global_perms):
+    import polib
+
+    shutil.copy2(GUARDIAN_DE / "django.mo", tmp_path / "django.mo")
+    catalog = polib.pofile(str(GUARDIAN_DE / "django.po"))
+    source, _german = GUARDIAN_POLICY_MESSAGES[accept_global_perms]
+    entry = catalog.find(source)
+    assert entry is not None
+    entry.obsolete = True
+    catalog.save(str(tmp_path / "django.po"))
+    monkeypatch.setattr(sys.modules[__name__], "GUARDIAN_DE", tmp_path)
+    with pytest.raises(AssertionError, match="missing active Guardian policy"):
+        test_guardian_policy_catalog_entries()
 
 
 def test_polymorphic_type_label_extracted():
@@ -26,6 +72,177 @@ def test_polymorphic_type_label_extracted():
 
 def test_object_detail_verbose_name_extracted():
     assert 'msgid "Crud Views Object Detail"' in _po("crud_views_object_detail")
+
+
+def test_unused_configuration_template_removed():
+    from django.template import TemplateDoesNotExist
+    from django.template.loader import get_template
+
+    with pytest.raises(TemplateDoesNotExist):
+        get_template("crud_views/shared/config.html")
+
+
+def _assert_list_render(rendered, headers):
+    from lxml import html
+
+    table = html.fromstring(rendered)
+    assert [node.text_content() for node in table.cssselect("th")] == headers
+    assert table.cssselect("td")[0].text_content().strip() == "<unsafe>"
+    assert not table.cssselect("unsafe")
+
+
+def test_list_headers_german():
+    import polib
+    from django.template.loader import render_to_string
+
+    for language, headers in (("de", ["Objekt", "Aktion"]), ("en", ["Object", "Action"])):
+        with translation.override(language):
+            rendered = render_to_string(
+                "crud_views/view_list.content.html",
+                {"object_list": ["<unsafe>"], "view": {"cv_list_actions": []}},
+            )
+        _assert_list_render(rendered, headers)
+
+    catalog = polib.pofile(str(CORE_DE / "django.po"))
+    with (CORE_DE / "django.mo").open("rb") as stream:
+        compiled = gettext_mod.GNUTranslations(stream)
+    for source, german in (("Object", "Objekt"), ("Action", "Aktion")):
+        entry = catalog.find(source)
+        assert entry is not None
+        assert not entry.obsolete
+        assert entry.translated()
+        assert entry.msgstr == german
+        assert "templates/crud_views/view_list.content.html" in {path for path, _ in entry.occurrences}
+        assert compiled.gettext(source) == german
+
+
+def test_repaired_header_unwrap_is_detected(tmp_path):
+    from django.template.loader import get_template, render_to_string
+
+    name = "crud_views/view_list.content.html"
+    original = Path(get_template(name).origin.name).read_text()
+    marker = '{% translate "Object" %}'
+    assert original.count(marker) == 1, "Mutation must unwrap exactly the repaired Object header"
+    changed = original.replace(marker, "Object")
+    assert changed != original
+    override = tmp_path / name
+    override.parent.mkdir(parents=True)
+    override.write_text(changed)
+    context = {"object_list": ["<unsafe>"], "view": {"cv_list_actions": []}}
+    with translation.override("de"):
+        _assert_list_render(render_to_string(name, context), ["Objekt", "Aktion"])
+        with override_settings(
+            TEMPLATES=[
+                {
+                    "BACKEND": "django.template.backends.django.DjangoTemplates",
+                    "DIRS": [str(tmp_path)],
+                    "APP_DIRS": True,
+                }
+            ]
+        ):
+            assert Path(get_template(name).origin.name) == override
+            rendered = render_to_string(name, context)
+            with pytest.raises(AssertionError):
+                _assert_list_render(rendered, ["Objekt", "Aktion"])
+            _assert_list_render(rendered, ["Object", "Aktion"])
+        _assert_list_render(render_to_string(name, context), ["Objekt", "Aktion"])
+
+
+def test_object_detail_without_guardian():
+    # Follow the parent's source/installed mode; never import a sibling checkout.
+    packages = ("crud_views", "crud_views_object_detail")
+    origins = {name: Path(importlib.import_module(name).__file__).resolve().parent for name in packages}
+    installed = {Path(sysconfig.get_path(key)).resolve() for key in ("purelib", "platlib")}
+    for name, origin in origins.items():
+        assert origin == REPO / "src" / name or origin in {root / name for root in installed}, origin
+    env = {
+        **os.environ,
+        "PYTHONPATH": os.pathsep.join(dict.fromkeys(str(path.parent) for path in origins.values())),
+        "CV_ACCESS_RECORD_REQUESTS": "0",
+    }
+    env.pop("DJANGO_SETTINGS_MODULE", None)
+    code = textwrap.dedent("""
+        import gettext
+        import importlib
+        import json
+        import sys
+        from pathlib import Path
+        import polib
+        from django.conf import settings
+        from lxml import html
+
+        origins = json.loads(sys.argv[1])
+        for name, expected in origins.items():
+            actual = Path(importlib.import_module(name).__file__).resolve().parent
+            assert str(actual) == expected, (name, actual, expected)
+        settings.configure(
+            SECRET_KEY="isolated-object-detail-i18n",
+            INSTALLED_APPS=["django.contrib.auth", "django.contrib.contenttypes",
+                            "crud_views", "crud_views_object_detail"],
+            TEMPLATES=[{"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": True}],
+            USE_I18N=True, LANGUAGE_CODE="en",
+        )
+        import django
+        django.setup()
+        from django.apps import apps
+        from django.template import Context, Template
+        from django.test import override_settings
+        from django.utils.translation import override
+        from crud_views_object_detail.lib.resolvers import ResolvedGroup, ResolvedProperty
+
+        assert not apps.is_installed("guardian")
+        assert not apps.is_installed("crud_views_guardian")
+        template = Template("{% load crud_views_object_detail %}{% render_group group %}")
+        for language, headers in (("de", ["Eigenschaft", "Wert"]), ("en", ["Property", "Value"])):
+            for pack in ("accordion", "striped-rows", "table-inline"):
+                for count in (1, 2):
+                    group = ResolvedGroup(title="General", properties=[
+                        ResolvedProperty(path=f"name{i}", label="Name", value="<unsafe>", type="char")
+                        for i in range(count)
+                    ])
+                    with override(language), override_settings(CRUD_VIEWS_OBJECT_DETAIL_TEMPLATE_PACK_LAYOUT=pack):
+                        rendered = template.render(Context({"group": group}))
+                    document = html.fromstring(rendered)
+                    assert [th.text_content() for th in document.cssselect("thead th")] == headers, rendered
+                    assert "<unsafe>" in document.text_content()
+                    assert not document.cssselect("unsafe")
+                    if pack == "accordion":
+                        words = ("Eigenschaft", "Eigenschaften") if language == "de" else ("property", "properties")
+                        assert document.cssselect(".badge")[0].text_content() == f"{count} {words[count - 1]}"
+
+        directory = Path(origins["crud_views_object_detail"]) / "locale/de/LC_MESSAGES"
+        catalog = polib.pofile(str(directory / "django.po"))
+        binary = polib.mofile(str(directory / "django.mo"))
+        with (directory / "django.mo").open("rb") as stream:
+            compiled = gettext.GNUTranslations(stream)
+        for source, german in (("Property", "Eigenschaft"), ("Value", "Wert")):
+            entry = catalog.find(source)
+            assert entry is not None and not entry.obsolete and entry.translated()
+            assert entry.msgstr == binary.find(source).msgstr == compiled.gettext(source) == german
+            for pack in ("accordion", "striped-rows", "table-inline"):
+                assert f"templates/crud_views_object_detail/layouts/{pack}/group.html" in {
+                    path for path, _ in entry.occurrences
+                }
+        singular, plural = "%(count)s property", "%(count)s properties"
+        entry = catalog.find(singular)
+        assert entry is not None and not entry.obsolete and entry.translated()
+        assert entry.msgid_plural == binary.find(singular).msgid_plural == plural
+        expected = {0: "%(count)s Eigenschaft", 1: "%(count)s Eigenschaften"}
+        assert entry.msgstr_plural == binary.find(singular).msgstr_plural == expected
+        assert compiled.ngettext(singular, plural, 1) % {"count": 1} == "1 Eigenschaft"
+        assert compiled.ngettext(singular, plural, 2) % {"count": 2} == "2 Eigenschaften"
+        print("OBJECT_DETAIL_WITHOUT_GUARDIAN_OK", json.dumps(origins, sort_keys=True))
+    """)
+    result = subprocess.run(
+        [sys.executable, "-c", code, json.dumps({name: str(path) for name, path in origins.items()})],
+        cwd=REPO,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "OBJECT_DETAIL_WITHOUT_GUARDIAN_OK" in result.stdout
 
 
 @pytest.mark.django_db
@@ -72,8 +289,28 @@ def test_no_empty_or_fuzzy_msgstr():
         # polib .translated() correctly handles plurals (msgstr[0..n]) and multi-line strings:
         untranslated = [e.msgid for e in po if not e.obsolete and not e.translated()]
         assert not untranslated, f"{pkg}/{loc}: untranslated {untranslated}"
-        fuzzy = [e.msgid for e in po if "fuzzy" in e.flags]
+        fuzzy = [e.msgid for e in po if not e.obsolete and "fuzzy" in e.flags]
         assert not fuzzy, f"{pkg}/{loc}: fuzzy entries render as English: {fuzzy}"
+
+
+def test_catalogue_completeness_ignores_only_obsolete_fuzzy_history(tmp_path, monkeypatch):
+    import polib
+
+    directory = tmp_path / "LC_MESSAGES"
+    directory.mkdir()
+    catalog = polib.POFile()
+    catalog.metadata = {"Content-Type": "text/plain; charset=UTF-8"}
+    entry = polib.POEntry(msgid="Retired draft", msgstr="Alter Entwurf", obsolete=True, flags=["fuzzy"])
+    catalog.append(entry)
+    catalog.save(str(directory / "django.po"))
+    monkeypatch.setitem(globals(), "_iter_po", lambda: iter([("crud_views", "de", directory)]))
+
+    test_no_empty_or_fuzzy_msgstr()
+
+    entry.obsolete = False
+    catalog.save(str(directory / "django.po"))
+    with pytest.raises(AssertionError, match="Retired draft"):
+        test_no_empty_or_fuzzy_msgstr()
 
 
 def test_mo_files_load():
@@ -103,6 +340,56 @@ def test_workflow_required_comment_catalog():
         assert any(path == "templates/crud_views_workflow/widgets/transitions.html" for path, _ in entry.occurrences)
         assert source in compiled._catalog
         assert compiled._catalog[source] == translated
+
+
+def test_workflow_model_labels_german():
+    import polib
+
+    from crud_views_workflow.models import WorkflowInfo
+    from tests.lib.helper.i18n import catalogue_pair_errors
+
+    fields = {
+        "transition": ("Transition", "Übergang"),
+        "state_old": ("Old state", "Alter Zustand"),
+        "state_new": ("New state", "Neuer Zustand"),
+        "comment": ("Comment", "Kommentar"),
+        "user": ("Actor", "Akteur"),
+        "timestamp": ("Timestamp", "Zeitstempel"),
+        "data": ("Data", "Daten"),
+        "workflow_object_content_type": ("Workflow object content type", "Inhaltstyp des Workflow-Objekts"),
+        "workflow_object_pk": ("Workflow object primary key", "Primärschlüssel des Workflow-Objekts"),
+    }
+    labels = [
+        (WorkflowInfo._meta.verbose_name, "Workflow entry", "Workflow-Eintrag"),
+        (WorkflowInfo._meta.verbose_name_plural, "Workflow entries", "Workflow-Einträge"),
+        *((WorkflowInfo._meta.get_field(name).verbose_name, *values) for name, values in fields.items()),
+    ]
+    original_language = translation.get_language()
+    # Evaluate the same model metadata across language changes, without reimporting the model.
+    for language in ("en", "de", "en"):
+        with translation.override(language):
+            for label, english, german in labels:
+                assert str(label) == (german if language == "de" else english)
+        assert translation.get_language() == original_language
+
+    # Use this interpreter's owning app, whether pytest runs from source or an installed wheel.
+    package = Path(importlib.import_module("crud_views_workflow").__file__).resolve().parent
+    directory = package / "locale/de/LC_MESSAGES"
+    catalog = polib.pofile(str(directory / "django.po"))
+    binary = polib.mofile(str(directory / "django.mo"))
+    with (directory / "django.mo").open("rb") as stream:
+        compiled = gettext_mod.GNUTranslations(stream)
+    assert not catalogue_pair_errors(directory / "django.po", directory / "django.mo")
+    for _label, english, german in labels:
+        entry = catalog.find(english)
+        assert entry is not None, english
+        assert not entry.obsolete
+        assert "fuzzy" not in entry.flags
+        assert entry.msgstr == german
+        assert "models.py" in {path for path, _line in entry.occurrences}
+        compiled_entry = binary.find(english)
+        assert compiled_entry is not None, english
+        assert compiled_entry.msgstr == compiled.gettext(english) == german
 
 
 @pytest.mark.django_db
@@ -137,12 +424,26 @@ def test_workflow_required_comment_german_render(client_user_campaign_change, ca
         assert "Kommentar erforderlich" not in group.text_content()
 
 
-def test_guardian_manage_renders_translated():
-    from django.template import Context, Template
+@pytest.mark.parametrize("accept_global_perms", [False, True])
+def test_guardian_policy_german_render(accept_global_perms):
+    from django.template.loader import get_template
+    from lxml import html
 
-    tmpl = Template('{% load i18n %}{% translate "Permission Holders" %}')
+    template = get_template("crud_views/snippets/guardian/config_table.html")
+    guardian_config = {
+        "parent_viewset": "publisher (ancestor provider: guardian)",
+        "ancestor_policy": {"provider": "guardian", "accept_global_perms": not accept_global_perms},
+        "get_objects_for_user": {"accept_global_perms": accept_global_perms},
+    }
     with translation.override("de"):
-        assert tmpl.render(Context({})) != "Permission Holders"
+        rendered = template.render({"guardian_config": guardian_config})
+    document = html.fromstring(rendered)
+    rows = {row[0].text_content(): row[1].text_content().strip() for row in document.cssselect("tr")[1:]}
+    assert rows["parent_viewset"] == guardian_config["parent_viewset"]
+    assert rows["ancestor_policy.provider"] == "guardian"
+    assert rows["ancestor_policy.accept_global_perms"] == str(not accept_global_perms)
+    assert rows["GuardianViewSet.get_objects_for_user()"] == GUARDIAN_POLICY_MESSAGES[accept_global_perms][1]
+    assert GUARDIAN_POLICY_MESSAGES[not accept_global_perms][1] not in rendered
 
 
 # the translated default label of the filter toggle (#262, FILT-04). Three separate claims: the PO / MO checks prove
@@ -193,12 +494,44 @@ def test_navigation_catalog_entries():
         assert sorted(re.findall(r"%\([^)]+\)s", entry.msgstr)) == sorted(re.findall(r"%\([^)]+\)s", msgid))
         assert compiled._catalog[msgid] == german
         for path in paths:
-            occurrences = [line for source, line in entry.occurrences if source == path]
-            assert occurrences, (msgid, path)
-            source_lines = (REPO / "src" / "crud_views_experimental" / path).read_text().splitlines()
-            # Django blocktranslate extracts the same msgid from its template variable.
-            source_text = msgid.replace("%(label)s", "{{ label }}") if path.endswith(".html") else msgid
-            assert all(source_text in source_lines[int(line) - 1] for line in occurrences)
+            assert path in {source for source, _ in entry.occurrences}, (msgid, path)
+            source = (REPO / "src" / "crud_views_experimental" / path).read_text()
+            if path.endswith(".html"):
+                if "%(label)s" in msgid:
+                    needle = re.escape(msgid.replace("%(label)s", "{{ label }}"))
+                    marked = rf"{{%\s*blocktranslate\b[^%]*%}}\s*{needle}\s*{{%\s*endblocktranslate\s*%}}"
+                else:
+                    marked = rf"""{{%\s*translate\s+["']{re.escape(msgid)}["']\s*%}}"""
+            else:
+                marked = rf"""gettext\(\s*["']{re.escape(msgid)}["']\s*\)"""
+            assert re.search(marked, source), (msgid, path)
+
+
+@pytest.mark.parametrize("change", ["line_movement", "wrong_path", "unmarked"])
+def test_navigation_catalog_entries_source_changes(tmp_path, monkeypatch, change):
+    import polib
+
+    package = tmp_path / "src/crud_views_experimental"
+    shutil.copytree(REPO / "src/crud_views_experimental", package)
+    directory = package / "locale/de/LC_MESSAGES"
+    source = package / "navigation/_resolver.py"
+    if change == "line_movement":
+        source.write_text("\n\n" + source.read_text())
+    elif change == "wrong_path":
+        catalog = polib.pofile(str(directory / "django.po"))
+        catalog.find("Navigation for %(object)s").occurrences = [("navigation/_render.py", "1")]
+        catalog.save(str(directory / "django.po"))
+    else:
+        source.write_text(
+            source.read_text().replace('gettext("Navigation for %(object)s")', '"Navigation for %(object)s"')
+        )
+    monkeypatch.setattr(sys.modules[__name__], "REPO", tmp_path)
+    monkeypatch.setattr(sys.modules[__name__], "EXPERIMENTAL_DE", directory)
+    if change == "line_movement":
+        test_navigation_catalog_entries()
+    else:
+        with pytest.raises(AssertionError):
+            test_navigation_catalog_entries()
 
 
 @pytest.mark.parametrize("template", ["tree.html", "navbar.html"])

@@ -1,9 +1,9 @@
-{% load crud_views %}
+{% load crud_views i18n %}
 
 <table>
     <tr>
-        <th>Object</th>
-        <th>Action</th>
+        <th>{% translate "Object" %}</th>
+        <th>{% translate "Action" %}</th>
     </tr>
     {% for object in object_list %}
         <tr>

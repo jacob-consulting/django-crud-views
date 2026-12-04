@@ -3,6 +3,7 @@
 import gettext
 import json
 import re
+import shutil
 from collections import Counter
 
 import polib
@@ -53,6 +54,21 @@ def test_command_msgids_and_placeholders_in_compiled_catalog(monkeypatch):
                     re.findall(r"%\([^)]+\)[sd]", msgid)
                 )
         inventory.test_manage_compiled_catalog_matches_po_semantics(package)
+
+
+def test_command_catalogue_validation_rejects_stale_uninventoried_translation(tmp_path, monkeypatch):
+    for package in ("crud_views", "crud_views_guardian"):
+        shutil.copytree(inventory.ROOT / "src" / package, tmp_path / "src" / package)
+    monkeypatch.setattr(inventory, "ROOT", tmp_path)
+    monkeypatch.setitem(inventory.SOURCES, "crud_views", [])
+    test_command_msgids_and_placeholders_in_compiled_catalog(monkeypatch)
+    path = tmp_path / "src/crud_views/locale/de/LC_MESSAGES/django.po"
+    catalog = polib.pofile(str(path))
+    catalog.append(polib.POEntry(msgid="Uninventoried message", msgstr="Zusätzliche Nachricht"))
+    catalog.save(str(path))
+    # The command inventory still passes; only the full shared pair check can see this.
+    with pytest.raises(AssertionError, match="Uninventoried message"):
+        test_command_msgids_and_placeholders_in_compiled_catalog(monkeypatch)
 
 
 @pytest.fixture

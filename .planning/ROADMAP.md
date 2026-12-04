@@ -2878,10 +2878,26 @@ Plans:
 5. Add Fixed/Changed changelog entries and a Removed entry for `shared/config.html`.
 **Out of scope:** New locales and example-app translations, unless a library change makes them stale.
 **Wave coordination:** Phase 06.63 also edits `noxfile.py` and `publish.yml` in separate hunks; append this session at the end and confine the workflow change to the lint job. All wave 1 phases append to `CHANGELOG.md`; preserve both sides when resolving shared-heading conflicts.
-**Plans:** 0 plans
+**Plans:** 2/6 plans executed
 
 Plans:
-- [ ] TBD (run $gsd-plan-phase 06.61 to break down)
+**Wave 1**
+- [x] 06.61-01-PLAN.md
+
+**Wave 2** *(complete)*
+- [x] 06.61-02-PLAN.md
+
+**Wave 3** *(ready to execute)*
+- [ ] 06.61-03-PLAN.md
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 06.61-04-PLAN.md
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [ ] 06.61-05-PLAN.md
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [ ] 06.61-06-PLAN.md
 
 ### Phase 06.62: Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) (INSERTED)
 
@@ -3369,7 +3385,7 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.58. Make stock experimental navigation tree styles easier for themes to override (#430) | 2/2 | Complete | 2026-12-02 |
 | 06.59. Resolve all SonarQube findings before Phase 07 (#426) | 36/36 | Complete | 2026-12-03 |
 | 06.60. Fix the 500s and unclear naming-check messages found in the 1.0.0rc1 review (#436) | 0/TBD | Not planned | - |
-| 06.61. Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) | 0/TBD | Not planned | - |
+| 06.61. Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) | 2/6 | In Progress | - |
 | 06.62. Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) | 0/TBD | Not planned | - |
 | 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (#439) | 4/4 | Complete | 2026-12-04 |
 | 06.64. Fix the README quick start and make every reference page reachable (#440) | 0/TBD | Not planned | - |

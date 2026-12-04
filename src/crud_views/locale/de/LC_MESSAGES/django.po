@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-crud-views\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 10:16-0500\n"
+"POT-Creation-Date: 2026-12-04 00:18-0600\n"
 "PO-Revision-Date: 2026-04-01 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
@@ -16,19 +16,128 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: templates/crud_views/view_manage.html
-msgid "Blue: required permission · Magenta: required group · Green: Guardian policy. Hover a badge for details."
-msgstr "Blau: erforderliche Berechtigung · Magenta: erforderliche Gruppe · Grün: Guardian-Richtlinie. Details erscheinen beim Überfahren eines Abzeichens."
+#: lib/access_trace_runner.py:278
+msgid ""
+"This observed method boundary refused access; the inner denying "
+"implementation is unknown."
+msgstr ""
+"An dieser beobachteten Methodengrenze wurde der Zugriff verweigert; die "
+"intern verweigernde Implementierung ist unbekannt."
 
-#: lib/crispy/form.py:35
+#: lib/access_trace_runner.py:304
+msgid "Django's inherited access handler returned a login response."
+msgstr ""
+"Djangos geerbter Zugriffshandler hat eine Anmeldeantwort zurückgegeben."
+
+#: lib/access_trace_runner.py:331
+#, python-format
+msgid ""
+"Unsupported trace response (status %(status)s): no successful stub or "
+"recognized terminal response."
+msgstr ""
+"Nicht unterstützte Antwort der Zugriffsprüfung (Status %(status)s): kein "
+"erfolgreicher Stub und keine erkannte abschließende Antwort."
+
+#: lib/access_trace_runner.py:384
+msgid ""
+"Authorization uses a synthetic GET stub; the POST handler and method-"
+"sensitive behavior are not evaluated."
+msgstr ""
+"Die Autorisierung verwendet einen synthetischen GET-Stub; der POST-Handler "
+"und methodenabhängiges Verhalten werden nicht ausgewertet."
+
+#: lib/access_trace_runner.py:391
+msgid ""
+"Workflow transition permissions are checked on submit and are not evaluated."
+msgstr ""
+"Berechtigungen für Workflow-Übergänge werden beim Absenden geprüft und hier "
+"nicht ausgewertet."
+
+#: lib/access_trace_runner.py:393
+msgid "Nested-list database configuration is checked when the page is built."
+msgstr ""
+"Die Datenbankkonfiguration verschachtelter Listen wird beim Aufbau der Seite"
+" geprüft."
+
+#: lib/access_trace_runner.py:395
+msgid "Delete-preview configuration is checked when the page is built."
+msgstr ""
+"Die Konfiguration der Löschvorschau wird beim Aufbau der Seite geprüft."
+
+#: lib/access_trace_runner.py:397
+msgid ""
+"Write database configuration is checked on submit and is not evaluated."
+msgstr ""
+"Die Datenbankkonfiguration für Schreibzugriffe wird beim Absenden geprüft "
+"und hier nicht ausgewertet."
+
+#: lib/access_trace_runner.py:424
+msgid "other middleware and URL decorators are not traced"
+msgstr "Andere Middleware und URL-Dekoratoren werden nicht nachverfolgt"
+
+#: lib/access_trace_runner.py:425
+msgid ""
+"the synthetic request uses http://localhost; host-dependent project rules "
+"are not reproduced"
+msgstr ""
+"Die synthetische Anfrage verwendet http://localhost; hostabhängige "
+"Projektregeln werden nicht nachgebildet"
+
+#: lib/access_trace_runner.py:477
+#: templates/crud_views/includes/access_trace.html:42
+msgid ""
+"Allowed means this user may open the page; handler-phase checks are not "
+"evaluated."
+msgstr ""
+"Erlaubt bedeutet, dass dieser Benutzer die Seite öffnen darf; Prüfungen im "
+"Handler werden nicht ausgewertet."
+
+#: lib/bulk/__init__.py:169
+msgid "Select"
+msgstr "Auswählen"
+
+#: lib/bulk/__init__.py:179
+msgid "Confirm"
+msgstr "Bestätigen"
+
+#: lib/bulk/__init__.py:325
+msgid "This item is unavailable for this action."
+msgstr "Dieser Eintrag ist für diese Aktion nicht verfügbar."
+
+#: lib/bulk/__init__.py:342
+msgid "Excluded from this confirmation; select it again from the list."
+msgstr "Von dieser Bestätigung ausgeschlossen; in der Liste erneut auswählen."
+
+#: lib/bulk/__init__.py:381
+msgid "Select at least one record."
+msgstr "Mindestens einen Eintrag auswählen."
+
+#: lib/bulk/__init__.py:384
+#, python-format
+msgid "Select at most %(max)d record."
+msgid_plural "Select at most %(max)d records."
+msgstr[0] "Höchstens %(max)d Eintrag auswählen."
+msgstr[1] "Höchstens %(max)d Einträge auswählen."
+
+#: lib/bulk/__init__.py:416
+msgid "The eligible selection changed. Review it and confirm again."
+msgstr ""
+"Die Auswahl der zulässigen Einträge hat sich geändert. Bitte prüfen und "
+"erneut bestätigen."
+
+#: lib/button_classes.py:63 lib/button_classes.py:64 lib/table/table.py:28
+msgid "Actions"
+msgstr "Aktionen"
+
+#: lib/crispy/form.py:36
 msgid "Save"
 msgstr "Speichern"
 
-#: lib/crispy/form.py:121
+#: lib/crispy/form.py:149
 msgid "Confirm deletion"
 msgstr "Löschen bestätigen"
 
-#: lib/crispy/form.py:124
+#: lib/crispy/form.py:154
 #: templates/crud_views/snippets/action_short/delete.html:3
 msgid "Delete"
 msgstr "Löschen"
@@ -39,35 +148,667 @@ msgstr ""
 "Hier können keine Einträge hinzugefügt werden, ohne das übergeordnete "
 "Element auszufüllen."
 
-#: lib/table/table.py:28
-msgid "Actions"
-msgstr "Aktionen"
+#: lib/formsets/render_tree.py:262
+msgid "Invalid row."
+msgstr "Ungültige Zeile."
 
-#: lib/view/base.py:737
+#: lib/formsets/render_tree.py:266
+msgid "Additions are not allowed."
+msgstr "Das Hinzufügen ist nicht erlaubt."
+
+#: lib/view/base.py:1141
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: lib/view/buttons.py:330
+#: lib/view/buttons.py:359
 msgid "Filter"
 msgstr "Filter"
 
-#: lib/views/list.py:71
+#: lib/views/list.py:132
 msgid "Apply Filter"
 msgstr "Filter anwenden"
 
-#: lib/views/list.py:73
+#: lib/views/list.py:133
 msgid "Reset Filter"
 msgstr "Filter zurücksetzen"
 
-#: lib/views/mixins.py:243
+#: lib/views/manage.py:86
+#, python-format
+msgid "Manage mode: %(mode)s; DEBUG: %(debug)s"
+msgstr "Verwaltungsmodus: %(mode)s; DEBUG: %(debug)s"
+
+#: lib/views/manage.py:303 lib/views/manage.py:401 lib/views/manage.py:418
+msgid "Route unavailable; review system checks"
+msgstr "Route nicht verfügbar; Systemprüfungen prüfen"
+
+#: lib/views/manage.py:334 lib/views/manage.py:610 lib/views/manage.py:786
+msgid "default"
+msgstr "Standardwert"
+
+#: lib/views/manage.py:334 lib/views/manage.py:788
+msgid "set"
+msgstr "gesetzt"
+
+#: lib/views/manage.py:341
+msgid "Resource metadata"
+msgstr "Ressourcen-Metadaten"
+
+#: lib/views/manage.py:341
+msgid "model Meta"
+msgstr "Modell-Meta"
+
+#: lib/views/manage.py:471
+msgid "Target unavailable; review this button's configuration."
+msgstr ""
+"Ziel nicht verfügbar; prüfen Sie die Konfiguration dieser Schaltfläche."
+
+#: lib/views/manage.py:473
+#, python-format
+msgid "custom button: %(type)s · template: %(template)s"
+msgstr "Benutzerdefinierte Schaltfläche: %(type)s · Vorlage: %(template)s"
+
+#: lib/views/manage.py:478
+msgid "toggles the list filter"
+msgstr "schaltet den Listenfilter um"
+
+#: lib/views/manage.py:480
+msgid "top level, never shown"
+msgstr "oberste Ebene, wird nie angezeigt"
+
+#: lib/views/manage.py:484
+#, python-format
+msgid "Template: %(template)s"
+msgstr "Vorlage: %(template)s"
+
+#: lib/views/manage.py:486
+#, python-format
+msgid "Inline template: %(code)s"
+msgstr "Inline-Vorlage: %(code)s"
+
+#: lib/views/manage.py:488
+msgid "Target view label"
+msgstr "Beschriftung der Ziel-View"
+
+#: lib/views/manage.py:488
+msgid "Dynamic/custom label"
+msgstr "Dynamische/benutzerdefinierte Beschriftung"
+
+#: lib/views/manage.py:554
+msgid "Context buttons"
+msgstr "Kontextschaltflächen"
+
+#: lib/views/manage.py:563
+msgid "Templates and actions"
+msgstr "Vorlagen und Aktionen"
+
+#: lib/views/manage.py:574
+msgid "Label modes"
+msgstr "Beschriftungsmodi"
+
+#: lib/views/manage.py:588 lib/views/manage.py:704
+msgid "Other"
+msgstr "Sonstiges"
+
+#: lib/views/manage.py:631
+msgid "Requirement unavailable; review system checks"
+msgstr "Anforderung nicht verfügbar; Systemprüfungen prüfen"
+
+#: lib/views/manage.py:639 templates/crud_views/view_manage.html:172
+#, python-format
+msgid "Undeclared permission key: %(key)s"
+msgstr "Nicht deklarierter Berechtigungsschlüssel: %(key)s"
+
+#: lib/views/manage.py:646 templates/crud_views/view_manage.html:185
+#, python-format
+msgid "Undeclared ancestor permission key: %(key)s"
+msgstr ""
+"Nicht deklarierter Berechtigungsschlüssel des übergeordneten ViewSets: "
+"%(key)s"
+
+#: lib/views/manage.py:696
+msgid "Navigation"
+msgstr "Navigation"
+
+#: lib/views/manage.py:697
+msgid "Templates"
+msgstr "Vorlagen"
+
+#: lib/views/manage.py:698
+msgid "Icons"
+msgstr "Symbole"
+
+#: lib/views/manage.py:702 management/commands/cv_manage_view.py:97
+#: templates/crud_views/view_manage.html:379
+msgid "Guardian"
+msgstr "Guardian"
+
+#: lib/views/manage.py:790 templates/crud_views/view_manage.html:353
+#: templates/crud_views/view_manage.html:359
+#: templates/crud_views/view_manage.html:360
+#: templates/crud_views/view_manage.html:361
+msgid "inherited"
+msgstr "geerbt"
+
+#: lib/views/manage.py:817 lib/views/manage.py:825 lib/views/manage.py:829
+#: lib/views/manage.py:834
+msgid "from ViewSet"
+msgstr "vom ViewSet"
+
+#: lib/views/manage.py:817 lib/views/manage.py:829
+msgid "global setting"
+msgstr "globale Einstellung"
+
+#: lib/views/manage.py:857 lib/views/manage.py:858
+msgid "not declared"
+msgstr "nicht deklariert"
+
+#: lib/views/manage.py:893
+msgid "Debug"
+msgstr "Debug"
+
+#: lib/views/manage.py:894
+msgid "Info"
+msgstr "Information"
+
+#: lib/views/manage.py:895
+msgid "Warning"
+msgstr "Warnung"
+
+#: lib/views/manage.py:896 management/commands/cv_access.py:51
+#: templates/crud_views/includes/access_trace.html:7
+msgid "Error"
+msgstr "Fehler"
+
+#: lib/views/manage.py:897
+msgid "Critical"
+msgstr "Kritisch"
+
+#: lib/views/manage.py:961
+msgid "needs an object pk"
+msgstr "benötigt einen Objekt-Primärschlüssel"
+
+#: lib/views/manage.py:970
+msgid "use the path field"
+msgstr "verwenden Sie das Pfadfeld"
+
+#: lib/views/manage.py:996 management/commands/cv_access.py:243
+#, python-format
+msgid "Unknown user: %(user)s"
+msgstr "Unbekannter Benutzer: %(user)s"
+
+#: lib/views/manage.py:1016
+msgid "Choose this ViewSet or any URL."
+msgstr "Wählen Sie dieses ViewSet oder eine beliebige URL."
+
+#: lib/views/manage.py:1018
+msgid "Enter a username or primary key."
+msgstr "Geben Sie einen Benutzernamen oder Primärschlüssel ein."
+
+#: lib/views/manage.py:1021
+msgid "Enter a path to check."
+msgstr "Geben Sie einen zu prüfenden Pfad ein."
+
+#: lib/views/manage.py:1027
+msgid "Enter a valid path or URL."
+msgstr "Geben Sie einen gültigen Pfad oder eine gültige URL ein."
+
+#: lib/views/mixins.py:250
 #, python-format
 msgid "%(field)s (descending)"
 msgstr "%(field)s (absteigend)"
 
-#: lib/views/mixins.py:244
+#: lib/views/mixins.py:251
 #, python-format
 msgid "%(field)s (ascending)"
 msgstr "%(field)s (aufsteigend)"
+
+#: management/commands/cv_access.py:45
+#: templates/crud_views/includes/access_trace.html:3
+msgid "Allowed"
+msgstr "Erlaubt"
+
+#: management/commands/cv_access.py:46
+#: templates/crud_views/includes/access_trace.html:9
+msgid "Passed"
+msgstr "Bestanden"
+
+#: management/commands/cv_access.py:47
+#: templates/crud_views/includes/access_trace.html:4
+msgid "Denied"
+msgstr "Verweigert"
+
+#: management/commands/cv_access.py:48
+#: templates/crud_views/includes/access_trace.html:5
+msgid "Not found"
+msgstr "Nicht gefunden"
+
+#: management/commands/cv_access.py:49
+#: templates/crud_views/includes/access_trace.html:6
+msgid "Login redirect"
+msgstr "Weiterleitung zur Anmeldung"
+
+#: management/commands/cv_access.py:50
+#: templates/crud_views/includes/access_trace.html:8
+msgid "No such route"
+msgstr "Keine solche Route"
+
+#: management/commands/cv_access.py:52
+#: templates/crud_views/includes/access_trace.html:10
+msgid "Skipped"
+msgstr "Übersprungen"
+
+#: management/commands/cv_access.py:53
+#: templates/crud_views/includes/access_trace.html:11
+msgid "Not reached"
+msgstr "Nicht erreicht"
+
+#: management/commands/cv_access.py:54
+#: templates/crud_views/includes/access_trace.html:12
+msgid "Not evaluated"
+msgstr "Nicht ausgewertet"
+
+#: management/commands/cv_access.py:55
+#: templates/crud_views/includes/access_trace.html:13
+msgid "Unavailable"
+msgstr "Nicht verfügbar"
+
+#: management/commands/cv_access.py:61
+#: templates/crud_views/includes/access_trace.html:27
+#: templates/crud_views/includes/access_trace.html:49
+msgid "Route"
+msgstr "Route"
+
+#: management/commands/cv_access.py:62
+#: templates/crud_views/includes/access_trace.html:27
+msgid "Validation"
+msgstr "Validierung"
+
+#: management/commands/cv_access.py:63
+#: templates/crud_views/includes/access_trace.html:27
+msgid "Actor admission"
+msgstr "Benutzerzulassung"
+
+#: management/commands/cv_access.py:64
+#: templates/crud_views/includes/access_trace.html:27
+msgid "Ancestor lookup"
+msgstr "Suche im übergeordneten ViewSet"
+
+#: management/commands/cv_access.py:65
+#: templates/crud_views/includes/access_trace.html:27
+msgid "Ancestor gate"
+msgstr "Übergeordnete Zugriffsprüfung"
+
+#: management/commands/cv_access.py:66
+#: templates/crud_views/includes/access_trace.html:27
+msgid "Own permission"
+msgstr "Eigene Berechtigung"
+
+#: management/commands/cv_access.py:67
+#: templates/crud_views/includes/access_trace.html:27
+msgid "Object lookup"
+msgstr "Objektsuche"
+
+#: management/commands/cv_access.py:68
+#: templates/crud_views/includes/access_trace.html:27
+msgid "Object grant"
+msgstr "Objektberechtigung"
+
+#: management/commands/cv_access.py:69
+#: templates/crud_views/includes/access_trace.html:27
+msgid "List filter"
+msgstr "Listenfilter"
+
+#: management/commands/cv_access.py:70
+#: templates/crud_views/includes/access_trace.html:27
+msgid "Action state"
+msgstr "Aktionszustand"
+
+#: management/commands/cv_access.py:71
+#: templates/crud_views/includes/access_trace.html:27
+msgid "Manage gate"
+msgstr "Verwaltungszugriffsprüfung"
+
+#: management/commands/cv_access.py:72
+#: templates/crud_views/includes/access_trace.html:27
+msgid "Custom gate"
+msgstr "Benutzerdefinierte Zugriffsprüfung"
+
+#: management/commands/cv_access.py:73
+#: templates/crud_views/includes/access_trace.html:27
+msgid "Login middleware"
+msgstr "Anmelde-Middleware"
+
+#: management/commands/cv_access.py:74
+#: templates/crud_views/includes/access_trace.html:27
+msgid "Limitation"
+msgstr "Einschränkung"
+
+#: management/commands/cv_access.py:81
+#: templates/crud_views/view_manage.html:289
+#: templates/crud_views/view_manage.html:292
+msgid "ViewSet"
+msgstr "ViewSet"
+
+#: management/commands/cv_access.py:82
+#: templates/crud_views/view_manage.html:250
+msgid "Key"
+msgstr "Schlüssel"
+
+#: management/commands/cv_access.py:83
+#: templates/crud_views/view_manage.html:33
+msgid "Permission"
+msgstr "Berechtigung"
+
+#: management/commands/cv_access.py:84
+msgid "Group"
+msgstr "Gruppe"
+
+#: management/commands/cv_access.py:85
+msgid "Provider"
+msgstr "Provider"
+
+#: management/commands/cv_access.py:86
+msgid "Source"
+msgstr "Quelle"
+
+#: management/commands/cv_access.py:87
+msgid "How"
+msgstr "Zugriffsgrund"
+
+#: management/commands/cv_access.py:90
+#, python-format
+msgid "%(label)s: %(value)s"
+msgstr "%(label)s: %(value)s"
+
+#: management/commands/cv_access.py:92
+#, python-format
+msgid "Object: %(model)s %(pk)s"
+msgstr "Objekt: %(model)s %(pk)s"
+
+#: management/commands/cv_access.py:96
+#, python-format
+msgid "%(class)s: %(message)s"
+msgstr "%(class)s: %(message)s"
+
+#: management/commands/cv_access.py:100
+#: templates/crud_views/includes/access_trace.html:19
+#: templates/crud_views/includes/access_trace.html:39
+#, python-format
+msgid "%(count)s row"
+msgid_plural "%(count)s rows"
+msgstr[0] "%(count)s Zeile"
+msgstr[1] "%(count)s Zeilen"
+
+#: management/commands/cv_access.py:102
+#: templates/crud_views/includes/access_trace.html:19
+#: templates/crud_views/includes/access_trace.html:39
+#, python-format
+msgid "sees %(visible)s of %(total)s objects"
+msgstr "sieht %(visible)s von %(total)s Objekten"
+
+#: management/commands/cv_access.py:110
+msgid "Anonymous user"
+msgstr "Anonymer Benutzer"
+
+#: management/commands/cv_access.py:112
+#, python-format
+msgid "%(username)s (pk %(pk)s, %(state)s)"
+msgstr "%(username)s (pk %(pk)s, %(state)s)"
+
+#: management/commands/cv_access.py:115
+#: templates/crud_views/includes/access_trace.html:51
+msgid "active"
+msgstr "aktiv"
+
+#: management/commands/cv_access.py:115
+#: templates/crud_views/includes/access_trace.html:51
+msgid "inactive"
+msgstr "inaktiv"
+
+#: management/commands/cv_access.py:118
+#, python-format
+msgid "Path: %(path)s"
+msgstr "Pfad: %(path)s"
+
+#: management/commands/cv_access.py:119
+#, python-format
+msgid "Route: %(route)s"
+msgstr "Route: %(route)s"
+
+#: management/commands/cv_access.py:120
+#, python-format
+msgid "View: %(view)s"
+msgstr "View: %(view)s"
+
+#: management/commands/cv_access.py:121
+#, python-format
+msgid "User: %(user)s"
+msgstr "Benutzer: %(user)s"
+
+#: management/commands/cv_access.py:123
+msgid "Plan:"
+msgstr "Plan:"
+
+#: management/commands/cv_access.py:127
+#: templates/crud_views/includes/access_trace.html:54
+msgid "No planned gates."
+msgstr "Keine geplanten Zugriffsprüfungen."
+
+#: management/commands/cv_access.py:128
+msgid "Steps:"
+msgstr "Schritte:"
+
+#: management/commands/cv_access.py:131
+#, python-format
+msgid "%(number)s. %(result)s — %(facts)s"
+msgstr "%(number)s. %(result)s — %(facts)s"
+
+#: management/commands/cv_access.py:138
+msgid "Limitations:"
+msgstr "Einschränkungen:"
+
+#: management/commands/cv_access.py:143
+#, python-format
+msgid "%(outcome)s at step %(number)s."
+msgstr "%(outcome)s bei Schritt %(number)s."
+
+#: management/commands/cv_access.py:151
+#, python-format
+msgid "Outcome: %(outcome)s."
+msgstr "Ergebnis: %(outcome)s."
+
+#: management/commands/cv_access.py:157
+msgid "This user may open the page; handler-phase checks are not evaluated."
+msgstr ""
+"Dieser Benutzer darf die Seite öffnen; Prüfungen im Handler werden nicht "
+"ausgewertet."
+
+#: management/commands/cv_access.py:189
+msgid ""
+"Trace whether a user may open a project URL, without running its view "
+"handler."
+msgstr ""
+"Prüfen, ob ein Benutzer eine Projekt-URL öffnen darf, ohne deren View-"
+"Handler auszuführen."
+
+#: management/commands/cv_access.py:192
+msgid "Project path or full URL (only its path is used)."
+msgstr "Projektpfad oder vollständige URL (nur deren Pfad wird verwendet)."
+
+#: management/commands/cv_access.py:193
+msgid "Username or primary key; username matches take precedence."
+msgstr ""
+"Benutzername oder Primärschlüssel; Übereinstimmungen mit Benutzernamen haben"
+" Vorrang."
+
+#: management/commands/cv_access.py:195
+msgid "Trace the anonymous user instead of a named user."
+msgstr ""
+"Den Zugriff des anonymen Benutzers statt eines benannten Benutzers prüfen."
+
+#: management/commands/cv_access.py:197
+msgid "Print one versioned JSON trace document."
+msgstr "Ein versioniertes JSON-Dokument der Zugriffsprüfung ausgeben."
+
+#: management/commands/cv_access.py:199
+msgid "Print the JSON Schema of the version 1 trace document."
+msgstr "Das JSON-Schema des Zugriffsprüfungsdokuments der Version 1 ausgeben."
+
+#: management/commands/cv_access.py:206
+msgid "--schema does not accept a path, user or --anonymous."
+msgstr ""
+"--schema akzeptiert keinen Pfad, keinen Benutzer und kein --anonymous."
+
+#: management/commands/cv_access.py:220
+#, python-format
+msgid "Output validation failed (%(error)s): %(locations)s"
+msgstr "Ausgabevalidierung fehlgeschlagen (%(error)s): %(locations)s"
+
+#: management/commands/cv_access.py:226
+#, python-format
+msgid "No such CRUD view route: %(path)s"
+msgstr "Keine solche CRUD-View-Route: %(path)s"
+
+#: management/commands/cv_access.py:238
+msgid "Supply a project path, or use --schema."
+msgstr "Geben Sie einen Projektpfad an oder verwenden Sie --schema."
+
+#: management/commands/cv_access.py:240
+msgid "Supply either a user or --anonymous, but not both."
+msgstr ""
+"Geben Sie entweder einen Benutzer oder --anonymous an, aber nicht beides."
+
+#: management/commands/cv_manage_view.py:77
+msgid "ViewSet configuration"
+msgstr "ViewSet-Konfiguration"
+
+#: management/commands/cv_manage_view.py:83
+msgid "Catalogue"
+msgstr "Katalog"
+
+#: management/commands/cv_manage_view.py:86
+msgid "Identity"
+msgstr "Identität"
+
+#: management/commands/cv_manage_view.py:89
+msgid "Facts"
+msgstr "Fakten"
+
+#: management/commands/cv_manage_view.py:90
+#: templates/crud_views/view_manage.html:231
+msgid "Presentation"
+msgstr "Darstellung"
+
+#: management/commands/cv_manage_view.py:91
+#: templates/crud_views/view_manage.html:151
+msgid "Views"
+msgstr "Views"
+
+#: management/commands/cv_manage_view.py:92
+msgid "Routes"
+msgstr "Routen"
+
+#: management/commands/cv_manage_view.py:93
+#: templates/crud_views/view_manage.html:303
+msgid "Hierarchy"
+msgstr "Hierarchie"
+
+#: management/commands/cv_manage_view.py:94
+#: templates/crud_views/view_manage.html:344
+#: templates/crud_views/view_manage.html:347
+msgid "Ancestor policy"
+msgstr "Richtlinie für übergeordnete ViewSets"
+
+#: management/commands/cv_manage_view.py:95
+#: templates/crud_views/view_manage.html:24
+#: templates/crud_views/view_manage.html:30
+msgid "Permissions"
+msgstr "Berechtigungen"
+
+#: management/commands/cv_manage_view.py:96
+msgid "System checks"
+msgstr "Systemprüfungen"
+
+#: management/commands/cv_manage_view.py:100
+#, python-format
+msgid "%(section)s (selected view: %(view)s)"
+msgstr "%(section)s (ausgewählte Ansicht: %(view)s)"
+
+#: management/commands/cv_manage_view.py:102
+#, python-format
+msgid "%(section)s (ViewSet-wide)"
+msgstr "%(section)s (gesamtes ViewSet)"
+
+#: management/commands/cv_manage_view.py:107
+msgid "Errors"
+msgstr "Fehler"
+
+#: management/commands/cv_manage_view.py:114
+msgid ""
+"Holder rows show direct grants; the selected actor row shows effective "
+"grants."
+msgstr ""
+"Inhaberzeilen zeigen direkte Berechtigungen; die Zeile des ausgewählten "
+"Benutzers zeigt effektive Berechtigungen."
+
+#: management/commands/cv_manage_view.py:117
+msgid "Resource grants are global; there are no per-item grants."
+msgstr ""
+"Ressourcen-Berechtigungen gelten global; es gibt keine Berechtigungen für "
+"einzelne Elemente."
+
+#: management/commands/cv_manage_view.py:119
+msgid ""
+"Model grants are global; Guardian object counts are reported separately "
+"where applicable."
+msgstr ""
+"Modellberechtigungen gelten global; Guardian-Objektanzahlen werden "
+"gegebenenfalls gesondert ausgewiesen."
+
+#: management/commands/cv_manage_view.py:123
+msgid ""
+"User-holder details and superuser names are hidden; counts remain visible."
+msgstr ""
+"Details zu berechtigten Benutzern und Namen von Superusern sind "
+"ausgeblendet; Anzahlen bleiben sichtbar."
+
+#: management/commands/cv_manage_view.py:125
+msgid ""
+"Active superuser totals describe global grants, not the strict object "
+"helper."
+msgstr ""
+"Anzahlen aktiver Superuser beschreiben globale Berechtigungen, nicht die "
+"strikte Objekthilfsmethode."
+
+#: management/commands/cv_manage_view.py:227
+#, python-format
+msgid "Unknown ViewSet: %(name)s"
+msgstr "Unbekanntes ViewSet: %(name)s"
+
+#: management/commands/cv_manage_view.py:229
+#, python-format
+msgid "Unknown view: %(name)s"
+msgstr "Unbekannte Ansicht: %(name)s"
+
+#: management/commands/cv_manage_view.py:233
+#, python-format
+msgid "Unknown user: %(name)s"
+msgstr "Unbekannter Benutzer: %(name)s"
+
+#: management/commands/cv_manage_view.py:244
+msgid "Inspect registered ViewSet configuration and permission diagnostics."
+msgstr ""
+"Konfiguration und Berechtigungsdiagnosen registrierter ViewSets prüfen."
+
+#: management/commands/cv_manage_view.py:273
+msgid "Choose --list, --schema or a ViewSet name."
+msgstr "Wählen Sie --list, --schema oder einen ViewSet-Namen."
+
+#: templates/crud_views/columns/bulk_select.html:1
+#: templates/crud_views/view_card.content.html:9
+#, python-format
+msgid "Select %(name)s"
+msgstr "%(name)s auswählen"
 
 #: templates/crud_views/columns/child.html:3
 #, python-format
@@ -94,15 +835,88 @@ msgstr "Nach unten verschieben"
 msgid "Add or delete"
 msgstr "Hinzufügen oder löschen"
 
-#: templates/crud_views/formsets/control.html:19
+#: templates/crud_views/formsets/control.html:20
 msgid "Add row"
 msgstr "Zeile hinzufügen"
 
-#: templates/crud_views/formsets/control.html:25
+#: templates/crud_views/formsets/control.html:27
 msgid "Delete row"
 msgstr "Zeile löschen"
 
-#: templates/crud_views/modal/content.html:4
+#: templates/crud_views/includes/access_trace.html:21
+#: templates/crud_views/includes/access_trace.html:31
+msgid "Permission:"
+msgstr "Berechtigung:"
+
+#: templates/crud_views/includes/access_trace.html:21
+#: templates/crud_views/includes/access_trace.html:32
+msgid "Group:"
+msgstr "Gruppe:"
+
+#: templates/crud_views/includes/access_trace.html:28
+msgid "ViewSet:"
+msgstr "ViewSet:"
+
+#: templates/crud_views/includes/access_trace.html:29
+msgid "Object:"
+msgstr "Objekt:"
+
+#: templates/crud_views/includes/access_trace.html:30
+msgid "Key:"
+msgstr "Schlüssel:"
+
+#: templates/crud_views/includes/access_trace.html:33
+msgid "Provider:"
+msgstr "Provider:"
+
+#: templates/crud_views/includes/access_trace.html:34
+msgid "Source:"
+msgstr "Quelle:"
+
+#: templates/crud_views/includes/access_trace.html:35
+msgid "How:"
+msgstr "Zugriffsgrund:"
+
+#: templates/crud_views/includes/access_trace.html:44
+msgid "Outcome:"
+msgstr "Ergebnis:"
+
+#: templates/crud_views/includes/access_trace.html:44
+#: templates/crud_views/view_manage.html:136
+#, python-format
+msgid "decided at step %(number)s"
+msgstr "entschieden bei Schritt %(number)s"
+
+#: templates/crud_views/includes/access_trace.html:48
+#: templates/crud_views/view_manage.html:125
+msgid "Path"
+msgstr "Pfad"
+
+#: templates/crud_views/includes/access_trace.html:50
+msgid "View"
+msgstr "View"
+
+#: templates/crud_views/includes/access_trace.html:51
+msgid "User"
+msgstr "Benutzer"
+
+#: templates/crud_views/includes/access_trace.html:51
+msgid "pk"
+msgstr "pk"
+
+#: templates/crud_views/includes/access_trace.html:53
+msgid "Plan"
+msgstr "Plan"
+
+#: templates/crud_views/includes/access_trace.html:55
+msgid "Steps"
+msgstr "Schritte"
+
+#: templates/crud_views/includes/access_trace.html:57
+msgid "Limitations"
+msgstr "Einschränkungen"
+
+#: templates/crud_views/modal/content.html:5
 #: templates/crud_views/tags/alert.html:5
 msgid "Close"
 msgstr "Schließen"
@@ -205,6 +1019,42 @@ msgstr "Nach oben"
 msgid "Update"
 msgstr "Bearbeiten"
 
+#: templates/crud_views/snippets/alert/manage_checks.html:2
+msgid "Configuration issues"
+msgstr "Konfigurationsprobleme"
+
+#: templates/crud_views/snippets/alert/manage_checks.html:3
+msgid ""
+"Review the checks below and update this ViewSet's configuration. Open the "
+"documentation for details."
+msgstr ""
+"Prüfen Sie die folgenden Meldungen und aktualisieren Sie die Konfiguration "
+"dieses ViewSets. Einzelheiten finden Sie in der Dokumentation."
+
+#: templates/crud_views/snippets/bulk/blocked.html:2
+#, python-format
+msgid "%(counter)s record will be skipped"
+msgid_plural "%(counter)s records will be skipped"
+msgstr[0] "%(counter)s Eintrag wird übersprungen"
+msgstr[1] "%(counter)s Einträge werden übersprungen"
+
+#: templates/crud_views/snippets/bulk/eligible.html:2
+#, python-format
+msgid "To process: %(count)s"
+msgstr "Zu verarbeiten: %(count)s"
+
+#: templates/crud_views/snippets/bulk/eligible.html:5
+msgid "None of the selected records can be processed."
+msgstr "Keiner der ausgewählten Einträge kann verarbeitet werden."
+
+#: templates/crud_views/snippets/bulk_toolbar.html:10
+msgid "Select this page"
+msgstr "Diese Seite auswählen"
+
+#: templates/crud_views/snippets/bulk_toolbar.html:12
+msgid "selected"
+msgstr "ausgewählt"
+
 #: templates/crud_views/snippets/card_order.html:5
 msgid "Order by"
 msgstr "Sortieren nach"
@@ -225,35 +1075,36 @@ msgstr "Absteigend"
 msgid "This object cannot be deleted:"
 msgstr "Dieses Objekt kann nicht gelöscht werden:"
 
-#: templates/crud_views/view_delete.content.html:6
-msgid "This preview is incomplete. Custom deletion behavior may affect additional objects."
-msgstr "Diese Vorschau ist unvollständig. Benutzerdefiniertes Löschverhalten kann weitere Objekte betreffen."
-
 #: templates/crud_views/snippets/delete/related_objects.html:5
 msgid "This preview is shortened. Additional objects are not shown."
 msgstr "Diese Vorschau ist gekürzt. Weitere Objekte werden nicht angezeigt."
 
-#: templates/crud_views/snippets/delete/related_objects.html:15
-msgid "Some related objects that will also be deleted (partial counts):"
-msgstr "Einige verknüpfte Objekte, die ebenfalls gelöscht werden (Teilanzahlen):"
-
-#: templates/crud_views/snippets/delete/related_objects.html:6
+#: templates/crud_views/snippets/delete/related_objects.html:10
 msgid "Deletion is blocked by protected relationships:"
 msgstr "Das Löschen wird durch geschützte Beziehungen verhindert:"
 
-#: templates/crud_views/snippets/delete/related_objects.html:8
+#: templates/crud_views/snippets/delete/related_objects.html:13
 msgid "Deletion is blocked by protected relationships"
 msgstr "Das Löschen wird durch geschützte Beziehungen verhindert"
 
-#: templates/crud_views/snippets/delete/related_objects.html:8
-msgid "Other objects still reference this one; remove or reassign them before deleting it."
-msgstr "Andere Objekte verweisen noch auf dieses Objekt; entfernen Sie diese Verweise oder ordnen Sie sie neu zu, bevor Sie es löschen."
+#: templates/crud_views/snippets/delete/related_objects.html:13
+msgid ""
+"Other objects still reference this one; remove or reassign them before "
+"deleting it."
+msgstr ""
+"Andere Objekte verweisen noch auf dieses Objekt; entfernen Sie diese "
+"Verweise oder ordnen Sie sie neu zu, bevor Sie es löschen."
 
-#: templates/crud_views/snippets/delete/related_objects.html:8
+#: templates/crud_views/snippets/delete/related_objects.html:18
+msgid "Some related objects that will also be deleted (partial counts):"
+msgstr ""
+"Einige verknüpfte Objekte, die ebenfalls gelöscht werden (Teilanzahlen):"
+
+#: templates/crud_views/snippets/delete/related_objects.html:20
 msgid "The following related objects will also be deleted:"
 msgstr "Die folgenden verknüpften Objekte werden ebenfalls gelöscht:"
 
-#: templates/crud_views/snippets/delete/related_objects.html:10
+#: templates/crud_views/snippets/delete/related_objects.html:25
 msgid "Details about the related objects to be deleted:"
 msgstr "Details zu den zu löschenden verknüpften Objekten:"
 
@@ -270,6 +1121,13 @@ msgstr "%(verbose_name_plural_translate)s filtern"
 #: templates/crud_views/snippets/header/manage.html:3
 msgid "ViewSet Management"
 msgstr "ViewSet-Verwaltung"
+
+#: templates/crud_views/snippets/message/bulk.html:1
+#, python-format
+msgid "%(counter)s record processed."
+msgid_plural "%(counter)s records processed."
+msgstr[0] "%(counter)s Eintrag verarbeitet."
+msgstr[1] "%(counter)s Einträge verarbeitet."
 
 #: templates/crud_views/snippets/message/create.html:3
 #, python-format
@@ -299,23 +1157,27 @@ msgid "Updated %(verbose_name_translate)s <strong>%(object)s</strong>"
 msgstr "%(verbose_name_translate)s <strong>%(object)s</strong> aktualisiert"
 
 #: templates/crud_views/snippets/pagination.html:3
-#: templates/crud_views/table/bootstrap5.html:63
+#: templates/crud_views/table/bootstrap5.html:62
 msgid "pagination"
 msgstr "Seitennavigation"
 
 #: templates/crud_views/snippets/pagination.html:7
 #: templates/crud_views/snippets/pagination.html:11
-#: templates/crud_views/table/bootstrap5.html:68
-#: templates/crud_views/table/bootstrap5.html:72
+#: templates/crud_views/table/bootstrap5.html:67
+#: templates/crud_views/table/bootstrap5.html:71
 msgid "previous"
 msgstr "zurück"
 
 #: templates/crud_views/snippets/pagination.html:25
 #: templates/crud_views/snippets/pagination.html:29
-#: templates/crud_views/table/bootstrap5.html:94
-#: templates/crud_views/table/bootstrap5.html:98
+#: templates/crud_views/table/bootstrap5.html:91
+#: templates/crud_views/table/bootstrap5.html:95
 msgid "next"
 msgstr "weiter"
+
+#: templates/crud_views/snippets/paragraph/bulk.html:1
+msgid "Review the selected records before continuing."
+msgstr "Die ausgewählten Einträge vor dem Fortfahren prüfen."
 
 #: templates/crud_views/snippets/paragraph/card.html:3
 #, python-format
@@ -347,117 +1209,494 @@ msgstr "%(verbose_name_translate)s <strong>%(object)s</strong> bearbeiten"
 msgid "More actions"
 msgstr "Weitere Aktionen"
 
-#: templates/crud_views/view_card.content.html:12
+#: templates/crud_views/tags/navbar_items.html:1
+#, python-format
+msgid "Sections for %(object)s"
+msgstr "Abschnitte für %(object)s"
+
+#: templates/crud_views/view_card.content.html:15
 msgid "No items found."
 msgstr "Keine Einträge gefunden."
 
-#: templates/crud_views/view_manage.html:9
-msgid "Properties"
-msgstr "Eigenschaften"
+#: templates/crud_views/view_delete.content.html:6
+msgid ""
+"This preview is incomplete. Custom deletion behavior may affect additional "
+"objects."
+msgstr ""
+"Diese Vorschau ist unvollständig. Benutzerdefiniertes Löschverhalten kann "
+"weitere Objekte betreffen."
 
-#: templates/crud_views/view_manage.html:65
-msgid "Permissions"
-msgstr "Berechtigungen"
+#: templates/crud_views/view_list.content.html:5
+msgid "Object"
+msgstr "Objekt"
 
-#: templates/crud_views/view_manage.html:69
-#: templates/crud_views/view_manage.html:94
-msgid "Permission"
-msgstr "Berechtigung"
+#: templates/crud_views/view_list.content.html:6
+msgid "Action"
+msgstr "Aktion"
 
-#: templates/crud_views/view_manage.html:70
-msgid "Django Permission"
-msgstr "Django-Berechtigung"
+#: templates/crud_views/view_manage.html:14
+#: templates/crud_views/view_manage.html:281
+msgid "Documentation: System checks"
+msgstr "Dokumentation: Systemprüfungen"
 
+#: templates/crud_views/view_manage.html:14
+#: templates/crud_views/view_manage.html:25
+#: templates/crud_views/view_manage.html:107
+#: templates/crud_views/view_manage.html:157
+#: templates/crud_views/view_manage.html:234
+#: templates/crud_views/view_manage.html:245
+#: templates/crud_views/view_manage.html:281
+#: templates/crud_views/view_manage.html:290
+#: templates/crud_views/view_manage.html:304
+#: templates/crud_views/view_manage.html:331
+#: templates/crud_views/view_manage.html:345
+#: templates/crud_views/view_manage.html:380
+msgid "Opens in a new tab"
+msgstr "Öffnet in einem neuen Tab"
+
+#: templates/crud_views/view_manage.html:25
+msgid "Documentation: Permissions"
+msgstr "Dokumentation: Berechtigungen"
+
+#: templates/crud_views/view_manage.html:38
+#: templates/crud_views/view_manage.html:78
+#, python-format
+msgid "Access for: %(username)s (checked below)"
+msgstr "Zugriff für: %(username)s (unten geprüft)"
+
+#: templates/crud_views/view_manage.html:38
+#: templates/crud_views/view_manage.html:78
+#, python-format
+msgid "Access for: %(username)s (you)"
+msgstr "Zugriff für: %(username)s (Sie)"
+
+#: templates/crud_views/view_manage.html:39
+#: templates/crud_views/view_manage.html:47
+#: templates/crud_views/view_manage.html:61
 #: templates/crud_views/view_manage.html:71
-msgid "Access"
-msgstr "Zugriff"
+msgid "resource"
+msgstr "Ressource"
 
-#: templates/crud_views/view_manage.html:89
-msgid "Permission Holders"
-msgstr "Berechtigungsinhaber"
+#: templates/crud_views/view_manage.html:39
+#: templates/crud_views/view_manage.html:47
+#: templates/crud_views/view_manage.html:61
+#: templates/crud_views/view_manage.html:71
+msgid "model"
+msgstr "Modell"
 
-#: templates/crud_views/view_manage.html:93
-msgid "Group"
-msgstr "Gruppe"
-
-#: templates/crud_views/view_manage.html:95
-msgid "Model-level"
-msgstr "Modellebene"
-
-#: templates/crud_views/view_manage.html:96
-msgid "Users"
-msgstr "Benutzer"
-
-#: templates/crud_views/view_manage.html:108
-msgid "No permission holders found."
-msgstr "Keine Berechtigungsinhaber gefunden."
-
-#: templates/crud_views/view_manage.html:114
-msgid "Views"
-msgstr "Views"
-
-#: lib/views/manage.py
-#, python-format
-msgid "%(count)s active superuser holds every permission"
-msgid_plural "%(count)s active superusers hold every permission"
-msgstr[0] "%(count)s aktiver Superuser besitzt jede Berechtigung"
-msgstr[1] "%(count)s aktive Superuser besitzen jede Berechtigung"
-
-#: lib/views/manage.py
-#, python-format
-msgid "%(count)s default hidden"
-msgid_plural "%(count)s defaults hidden"
-msgstr[0] "%(count)s Standardwert ausgeblendet"
-msgstr[1] "%(count)s Standardwerte ausgeblendet"
-
-#: lib/views/manage.py
-#, python-format
-msgid "%(count)s member"
-msgid_plural "%(count)s members"
-msgstr[0] "%(count)s Mitglied"
-msgstr[1] "%(count)s Mitglieder"
-
-#: lib/views/manage.py
+#: templates/crud_views/view_manage.html:39
+#: templates/crud_views/view_manage.html:47
+#: templates/crud_views/view_manage.html:61
+#: templates/crud_views/view_manage.html:71
 #, python-format
 msgid "%(count)s object"
 msgid_plural "%(count)s objects"
 msgstr[0] "%(count)s Objekt"
 msgstr[1] "%(count)s Objekte"
 
-#: lib/views/manage.py
+#: templates/crud_views/view_manage.html:39
+#: templates/crud_views/view_manage.html:47
+#: templates/crud_views/view_manage.html:61
+#: templates/crud_views/view_manage.html:71
+msgid "No permission or object grant"
+msgstr "Keine Modell- oder Objektberechtigung"
+
+#: templates/crud_views/view_manage.html:43
+msgid "Groups"
+msgstr "Gruppen"
+
+#: templates/crud_views/view_manage.html:46
+#, python-format
+msgid "%(count)s member"
+msgid_plural "%(count)s members"
+msgstr[0] "%(count)s Mitglied"
+msgstr[1] "%(count)s Mitglieder"
+
+#: templates/crud_views/view_manage.html:50
+msgid "No groups hold these permissions."
+msgstr "Keine Gruppen besitzen diese Berechtigungen."
+
+#: templates/crud_views/view_manage.html:57
+#: templates/crud_views/view_manage.html:59
+#: templates/crud_views/view_manage.html:60
+#: templates/crud_views/view_manage.html:70
+msgid "Users"
+msgstr "Benutzer"
+
+#: templates/crud_views/view_manage.html:64
+msgid "No users hold these permissions directly."
+msgstr "Keine Benutzer besitzen diese Berechtigungen direkt."
+
+#: templates/crud_views/view_manage.html:68
+#, python-format
+msgid "+ %(count)s more"
+msgstr "+ %(count)s weitere"
+
+#: templates/crud_views/view_manage.html:69
+msgid "More users"
+msgstr "Weitere Benutzer"
+
+#: templates/crud_views/view_manage.html:80
+msgid "No Resource permissions declared"
+msgstr "Keine Ressourcen-Berechtigungen deklariert"
+
+#: templates/crud_views/view_manage.html:81
+msgid ""
+"Developer-group access, ancestor checks and custom view restrictions apply "
+"separately."
+msgstr ""
+"Zugriff über die Entwicklergruppe, Prüfungen übergeordneter ViewSets und "
+"eigene View-Einschränkungen gelten gesondert."
+
+#: templates/crud_views/view_manage.html:83
+msgid ""
+"No permissions configured. Review this ViewSet's permission configuration."
+msgstr ""
+"Keine Berechtigungen konfiguriert. Prüfen Sie die Berechtigungskonfiguration"
+" dieses ViewSets."
+
+#: templates/crud_views/view_manage.html:86
+#, python-format
+msgid "%(count)s active superuser holds every permission"
+msgid_plural "%(count)s active superusers hold every permission"
+msgstr[0] "%(count)s aktiver Superuser besitzt jede Berechtigung"
+msgstr[1] "%(count)s aktive Superuser besitzen jede Berechtigung"
+
+#: templates/crud_views/view_manage.html:88
+msgid "No direct permission holders"
+msgstr "Keine direkten Berechtigungsinhaber"
+
+#: templates/crud_views/view_manage.html:89
+msgid ""
+"Permissions inherited through groups appear in group rows. Review the access"
+" row and active-superuser count above."
+msgstr ""
+"Über Gruppen geerbte Berechtigungen erscheinen in den Gruppenzeilen. Prüfen "
+"Sie die Zugriffszeile und die Anzahl aktiver Superuser oben."
+
+#: templates/crud_views/view_manage.html:92
+msgid ""
+"resource: explicitly mapped Django permission; no per-item grants. The "
+"access row includes effective permissions."
+msgstr ""
+"Ressource: explizit zugeordnete Django-Berechtigung; keine Berechtigungen "
+"für einzelne Elemente. Die Zugriffszeile enthält die effektiven "
+"Berechtigungen."
+
+#: templates/crud_views/view_manage.html:94
+msgid ""
+"model: model-level permission · objects: object grants; the access row "
+"includes effective permissions and reachable objects"
+msgstr ""
+"Modell: Berechtigung auf Modellebene · Objekte: Objektberechtigungen; die "
+"Zugriffszeile enthält wirksame Berechtigungen und erreichbare Objekte"
+
+#: templates/crud_views/view_manage.html:96
+msgid ""
+"Guardian actor counts use the strict ViewSet helper, including group grants."
+" An active superuser reaches every object; ordinary global model permissions"
+" do not add objects."
+msgstr ""
+"Die Guardian-Zählung für den Benutzer verwendet die strikte ViewSet-"
+"Hilfsmethode einschließlich Gruppenberechtigungen. Ein aktiver Superuser "
+"erreicht jedes Objekt; gewöhnliche globale Modellberechtigungen fügen keine "
+"Objekte hinzu."
+
+#: templates/crud_views/view_manage.html:106
+msgid "Access check"
+msgstr "Zugriffsprüfung"
+
+#: templates/crud_views/view_manage.html:107
+msgid "Documentation: Access check"
+msgstr "Dokumentation: Zugriffsprüfung"
+
+#: templates/crud_views/view_manage.html:112
+msgid "This ViewSet"
+msgstr "Dieses ViewSet"
+
+#: templates/crud_views/view_manage.html:114
+#: templates/crud_views/view_manage.html:124
+msgid "Username or primary key"
+msgstr "Benutzername oder Primärschlüssel"
+
+#: templates/crud_views/view_manage.html:115
+msgid "Object pk (optional)"
+msgstr "Objekt-Primärschlüssel (optional)"
+
+#: templates/crud_views/view_manage.html:116
+#: templates/crud_views/view_manage.html:126
+msgid "Check"
+msgstr "Prüfen"
+
+#: templates/crud_views/view_manage.html:122
+msgid "Any URL"
+msgstr "Beliebige URL"
+
+#: templates/crud_views/view_manage.html:132
+#, python-format
+msgid "Checking access for: %(username)s"
+msgstr "Zugriffsprüfung für: %(username)s"
+
+#: templates/crud_views/view_manage.html:155
+msgid "Show defaults"
+msgstr "Standardwerte anzeigen"
+
+#: templates/crud_views/view_manage.html:157
+msgid "Documentation: Views"
+msgstr "Dokumentation: Views"
+
+#: templates/crud_views/view_manage.html:170
+#: templates/crud_views/view_manage.html:192
+#, python-format
+msgid "Needs permission: %(permission)s"
+msgstr "Benötigt Berechtigung: %(permission)s"
+
+#: templates/crud_views/view_manage.html:170
+msgid "Permission: "
+msgstr "Berechtigung: "
+
+#: templates/crud_views/view_manage.html:172
+#, python-format
+msgid "undeclared: %(key)s"
+msgstr "nicht deklariert: %(key)s"
+
+#: templates/crud_views/view_manage.html:175
+#: templates/crud_views/view_manage.html:192
+#, python-format
+msgid "Needs group membership: %(group)s"
+msgstr "Benötigt Gruppenmitgliedschaft: %(group)s"
+
+#: templates/crud_views/view_manage.html:175
+msgid "Group: "
+msgstr "Gruppe: "
+
+#: templates/crud_views/view_manage.html:177
+#: templates/crud_views/view_manage.html:192
+msgid "Custom access requirement"
+msgstr "Benutzerdefinierte Zugriffsanforderung"
+
+#: templates/crud_views/view_manage.html:177
+msgid "custom"
+msgstr "benutzerdefiniert"
+
+#: templates/crud_views/view_manage.html:179
+#: templates/crud_views/view_manage.html:192
+msgid "No own permission required"
+msgstr "Keine eigene Berechtigung erforderlich"
+
+#: templates/crud_views/view_manage.html:179
+msgid "none"
+msgstr "keine"
+
+#: templates/crud_views/view_manage.html:183
+#: templates/crud_views/view_manage.html:193
+#, python-format
+msgid "Needs ancestor permission: %(permission)s"
+msgstr "Benötigt Berechtigung beim übergeordneten ViewSet: %(permission)s"
+
+#: templates/crud_views/view_manage.html:183
+#, python-format
+msgid "parent: %(key)s"
+msgstr "übergeordnet: %(key)s"
+
+#: templates/crud_views/view_manage.html:185
+#, python-format
+msgid "parent: %(key)s (undeclared)"
+msgstr "übergeordnet: %(key)s (nicht deklariert)"
+
+#: templates/crud_views/view_manage.html:195
+msgid "Guardian policy:"
+msgstr "Guardian-Richtlinie:"
+
+#: templates/crud_views/view_manage.html:201
+#, python-format
+msgid "View configuration: %(key)s"
+msgstr "View-Konfiguration: %(key)s"
+
+#: templates/crud_views/view_manage.html:206
+#: templates/crud_views/view_manage.html:243
+#, python-format
+msgid "%(count)s default hidden"
+msgid_plural "%(count)s defaults hidden"
+msgstr[0] "%(count)s Standardwert ausgeblendet"
+msgstr[1] "%(count)s Standardwerte ausgeblendet"
+
+#: templates/crud_views/view_manage.html:211
+#: templates/crud_views/view_manage.html:262
+#, python-format
+msgid "declared: %(value)s"
+msgstr "deklariert: %(value)s"
+
+#: templates/crud_views/view_manage.html:211
+msgid "unknown attribute"
+msgstr "unbekanntes Attribut"
+
+#: templates/crud_views/view_manage.html:221
+#: templates/crud_views/view_manage.html:336
+msgid "No views registered. Review this ViewSet's registration."
+msgstr ""
+"Keine Views registriert. Prüfen Sie die Registrierung dieses ViewSets."
+
+#: templates/crud_views/view_manage.html:224
+msgid ""
+"Blue: required permission · Magenta: required group · Green: Guardian "
+"policy. Hover a badge for details."
+msgstr ""
+"Blau: erforderliche Berechtigung · Magenta: erforderliche Gruppe · Grün: "
+"Guardian-Richtlinie. Details erscheinen beim Überfahren eines Abzeichens."
+
+#: templates/crud_views/view_manage.html:224
+msgid ""
+"permission: own gate · group: required membership · parent: ancestor "
+"permission · none: no own permission · custom: project access requirement"
+msgstr ""
+"Berechtigung: eigene Prüfung · Gruppe: erforderliche Mitgliedschaft · "
+"übergeordnet: Berechtigung des übergeordneten ViewSets · keine: keine eigene"
+" Berechtigung · benutzerdefiniert: Zugriffsanforderung des Projekts"
+
+#: templates/crud_views/view_manage.html:232
 #, python-format
 msgid "%(set)s set · %(defaults)s default · applies to all views"
 msgid_plural "%(set)s set · %(defaults)s defaults · applies to all views"
 msgstr[0] "%(set)s gesetzt · %(defaults)s Standardwert · gilt für alle Views"
 msgstr[1] "%(set)s gesetzt · %(defaults)s Standardwerte · gilt für alle Views"
 
-#: lib/views/manage.py
+#: templates/crud_views/view_manage.html:234
+msgid "Documentation: Presentation"
+msgstr "Dokumentation: Darstellung"
+
+#: templates/crud_views/view_manage.html:237
 #, python-format
-msgid "+ %(count)s more"
-msgstr "+ %(count)s weitere"
+msgid "Presentation: %(section)s"
+msgstr "Darstellung: %(section)s"
 
-#: lib/views/manage.py
+#: templates/crud_views/view_manage.html:245
 #, python-format
-msgid "Access for: %(username)s (you)"
-msgstr "Zugriff für: %(username)s (Sie)"
+msgid "Documentation: %(section)s"
+msgstr "Dokumentation: %(section)s"
 
-#: lib/views/manage.py
-msgid "Ancestor policy"
-msgstr "Richtlinie für übergeordnete ViewSets"
+#: templates/crud_views/view_manage.html:250
+msgid "Type"
+msgstr "Typ"
 
-#: lib/views/manage.py
-msgid "As an ancestor of nested requests"
-msgstr "Als übergeordnetes ViewSet verschachtelter Anfragen"
+#: templates/crud_views/view_manage.html:250
+msgid "Points to"
+msgstr "Verweist auf"
 
-#: lib/views/manage.py
+#: templates/crud_views/view_manage.html:250
+msgid "Label declaration"
+msgstr "Beschriftungsdeklaration"
+
+#: templates/crud_views/view_manage.html:260
+msgid "No context buttons configured."
+msgstr "Keine Kontextschaltflächen konfiguriert."
+
+#: templates/crud_views/view_manage.html:270
+msgid ""
+"Each view's context_actions decides where buttons appear. View-specific "
+"context buttons appear under Other."
+msgstr ""
+"context_actions jeder View bestimmt, wo Schaltflächen erscheinen. View-"
+"spezifische Kontextschaltflächen stehen unter Sonstiges."
+
+#: templates/crud_views/view_manage.html:282
+#, python-format
+msgid "✓ no issues · %(count)s system check for this ViewSet"
+msgid_plural "✓ no issues · %(count)s system checks for this ViewSet"
+msgstr[0] "✓ keine Probleme · %(count)s Systemprüfung für dieses ViewSet"
+msgstr[1] "✓ keine Probleme · %(count)s Systemprüfungen für dieses ViewSet"
+
+#: templates/crud_views/view_manage.html:290
+msgid "Documentation: ViewSet"
+msgstr "Dokumentation: ViewSet"
+
+#: templates/crud_views/view_manage.html:294
+msgid "Resource"
+msgstr "Ressource"
+
+#: templates/crud_views/view_manage.html:304
+msgid "Documentation: Hierarchy"
+msgstr "Dokumentation: Hierarchie"
+
+#: templates/crud_views/view_manage.html:307
+msgid "Parents"
+msgstr "Übergeordnete ViewSets"
+
+#: templates/crud_views/view_manage.html:312
+msgid "— top level"
+msgstr "— oberste Ebene"
+
+#: templates/crud_views/view_manage.html:314
 msgid "Children"
 msgstr "Untergeordnete ViewSets"
 
-#: lib/views/manage.py
-msgid "Configuration issues"
-msgstr "Konfigurationsprobleme"
+#: templates/crud_views/view_manage.html:320
+msgid "No child ViewSets"
+msgstr "Keine untergeordneten ViewSets"
 
-#: lib/views/manage.py
+#: templates/crud_views/view_manage.html:322
+msgid ""
+"To open a child's manage page, open its list under a parent object and use "
+"its manage action."
+msgstr ""
+"Um die Verwaltungsseite eines untergeordneten ViewSets zu öffnen, öffnen Sie"
+" dessen Liste unter einem übergeordneten Objekt und verwenden Sie dessen "
+"Verwaltungsaktion."
+
+#: templates/crud_views/view_manage.html:330
+#: templates/crud_views/view_manage.html:333
+msgid "URL names"
+msgstr "URL-Namen"
+
+#: templates/crud_views/view_manage.html:331
+msgid "Documentation: URL names"
+msgstr "Dokumentation: URL-Namen"
+
+#: templates/crud_views/view_manage.html:334
+msgid "Name"
+msgstr "Name"
+
+#: templates/crud_views/view_manage.html:334
+msgid "route (relative to where the ViewSet is included)"
+msgstr "Route (relativ zum Einbindungspunkt des ViewSets)"
+
+#: templates/crud_views/view_manage.html:345
+msgid "Documentation: Ancestor policy"
+msgstr "Dokumentation: Richtlinie für übergeordnete ViewSets"
+
+#: templates/crud_views/view_manage.html:349
+msgid "Setting"
+msgstr "Einstellung"
+
+#: templates/crud_views/view_manage.html:349
+msgid "Effective"
+msgstr "Wirksam"
+
+#: templates/crud_views/view_manage.html:351
+msgid "As an ancestor of nested requests"
+msgstr "Als übergeordnetes ViewSet verschachtelter Anfragen"
+
+#: templates/crud_views/view_manage.html:353
+msgid "ViewSet class default"
+msgstr "Standardwert der ViewSet-Klasse"
+
+#: templates/crud_views/view_manage.html:356
+msgid "Requests to this ViewSet"
+msgstr "Anfragen an dieses ViewSet"
+
+#: templates/crud_views/view_manage.html:364
+msgid "none declared"
+msgstr "keine deklariert"
+
+#: templates/crud_views/view_manage.html:365
+msgid ""
+"cascade, read, write, actions — not applicable: top-level ViewSet (no "
+"ancestors)"
+msgstr ""
+"cascade, read, write, actions — nicht anwendbar: ViewSet auf oberster Ebene "
+"(keine übergeordneten ViewSets)"
+
+#: templates/crud_views/view_manage.html:370
 msgid ""
 "Configuration only, not an access result for the current user. Provider and "
 "accept_global_perms apply when this ViewSet is the ancestor of a nested "
@@ -470,111 +1709,15 @@ msgstr ""
 "gelten für verschachtelte Anfragen an dieses ViewSet. Lokale "
 "Berechtigungsoptionen der Endpunkte sind davon unabhängig."
 
-#: lib/views/manage.py
-msgid "Context buttons"
-msgstr "Kontextschaltflächen"
-
-#: lib/views/manage.py
-msgid "Critical"
-msgstr "Kritisch"
-
-#: lib/views/manage.py
-msgid "Custom access requirement"
-msgstr "Benutzerdefinierte Zugriffsanforderung"
-
-#: lib/views/manage.py
-msgid "Debug"
-msgstr "Debug"
-
-#: lib/views/manage.py
-#, python-format
-msgid "Documentation: %(section)s"
-msgstr "Dokumentation: %(section)s"
-
-#: lib/views/manage.py
-msgid "Documentation: Ancestor policy"
-msgstr "Dokumentation: Richtlinie für übergeordnete ViewSets"
-
-#: lib/views/manage.py
+#: templates/crud_views/view_manage.html:380
 msgid "Documentation: Guardian"
 msgstr "Dokumentation: Guardian"
 
-#: lib/views/manage.py
-msgid "Documentation: Hierarchy"
-msgstr "Dokumentation: Hierarchie"
+#: templates/crud_views/view_manage.html:383
+msgid "strict"
+msgstr "strikt"
 
-#: lib/views/manage.py
-msgid "Documentation: Permissions"
-msgstr "Dokumentation: Berechtigungen"
-
-#: lib/views/manage.py
-msgid "Documentation: Presentation"
-msgstr "Dokumentation: Darstellung"
-
-#: lib/views/manage.py
-msgid "Documentation: System checks"
-msgstr "Dokumentation: Systemprüfungen"
-
-#: lib/views/manage.py
-msgid "Documentation: URL names"
-msgstr "Dokumentation: URL-Namen"
-
-#: lib/views/manage.py
-msgid "Documentation: ViewSet"
-msgstr "Dokumentation: ViewSet"
-
-#: lib/views/manage.py
-msgid "Documentation: Views"
-msgstr "Dokumentation: Views"
-
-#: lib/views/manage.py
-msgid "Dynamic/custom label"
-msgstr "Dynamische/benutzerdefinierte Beschriftung"
-
-#: lib/views/manage.py
-msgid ""
-"Each view's context_actions decides where buttons appear. View-specific "
-"context buttons appear under Other."
-msgstr ""
-"context_actions jeder View bestimmt, wo Schaltflächen erscheinen. View-"
-"spezifische Kontextschaltflächen stehen unter Sonstiges."
-
-#: lib/views/manage.py
-msgid "Effective"
-msgstr "Wirksam"
-
-#: lib/views/manage.py
-msgid "Error"
-msgstr "Fehler"
-
-#: lib/views/manage.py
-msgid "Group: "
-msgstr "Gruppe: "
-
-#: lib/views/manage.py
-msgid "Groups"
-msgstr "Gruppen"
-
-#: lib/views/manage.py
-msgid "Guardian"
-msgstr "Guardian"
-
-#: lib/views/manage.py
-msgid ""
-"Guardian actor counts use the strict ViewSet helper, including group grants."
-" An active superuser reaches every object; ordinary global model permissions"
-" do not add objects."
-msgstr ""
-"Die Guardian-Zählung für den Benutzer verwendet die strikte ViewSet-"
-"Hilfsmethode einschließlich Gruppenberechtigungen. Ein aktiver Superuser "
-"erreicht jedes Objekt; gewöhnliche globale Modellberechtigungen fügen keine "
-"Objekte hinzu."
-
-#: lib/views/manage.py
-msgid "Guardian policy:"
-msgstr "Guardian-Richtlinie:"
-
-#: lib/views/manage.py
+#: templates/crud_views/view_manage.html:384
 msgid ""
 "GuardianViewSet.get_objects_for_user() is independent of local view policies"
 " and always strict: global model permissions are not accepted."
@@ -583,103 +1726,7 @@ msgstr ""
 "Richtlinien und immer strikt: Globale Modellberechtigungen werden nicht "
 "akzeptiert."
 
-#: lib/views/manage.py
-msgid "Hierarchy"
-msgstr "Hierarchie"
-
-#: lib/views/manage.py
-msgid "Icons"
-msgstr "Symbole"
-
-#: lib/views/manage.py
-msgid "Info"
-msgstr "Information"
-
-#: lib/views/manage.py
-#, python-format
-msgid "Inline template: %(code)s"
-msgstr "Inline-Vorlage: %(code)s"
-
-#: lib/views/manage.py
-msgid "Key"
-msgstr "Schlüssel"
-
-#: lib/views/manage.py
-msgid "Label declaration"
-msgstr "Beschriftungsdeklaration"
-
-#: lib/views/manage.py
-msgid "Label modes"
-msgstr "Beschriftungsmodi"
-
-#: lib/views/manage.py
-msgid "More users"
-msgstr "Weitere Benutzer"
-
-#: lib/views/manage.py
-msgid "Name"
-msgstr "Name"
-
-#: lib/views/manage.py
-msgid "Navigation"
-msgstr "Navigation"
-
-#: lib/views/manage.py
-#, python-format
-msgid "Needs ancestor permission: %(permission)s"
-msgstr "Benötigt Berechtigung beim übergeordneten ViewSet: %(permission)s"
-
-#: lib/views/manage.py
-#, python-format
-msgid "Needs group membership: %(group)s"
-msgstr "Benötigt Gruppenmitgliedschaft: %(group)s"
-
-#: lib/views/manage.py
-#, python-format
-msgid "Needs permission: %(permission)s"
-msgstr "Benötigt Berechtigung: %(permission)s"
-
-#: lib/views/manage.py
-msgid "No child ViewSets"
-msgstr "Keine untergeordneten ViewSets"
-
-#: lib/views/manage.py
-msgid "No context buttons configured."
-msgstr "Keine Kontextschaltflächen konfiguriert."
-
-#: lib/views/manage.py
-msgid "No direct permission holders"
-msgstr "Keine direkten Berechtigungsinhaber"
-
-#: lib/views/manage.py
-msgid "No groups hold these permissions."
-msgstr "Keine Gruppen besitzen diese Berechtigungen."
-
-#: lib/views/manage.py
-msgid "No own permission required"
-msgstr "Keine eigene Berechtigung erforderlich"
-
-#: lib/views/manage.py
-msgid "No permission or object grant"
-msgstr "Keine Modell- oder Objektberechtigung"
-
-#: lib/views/manage.py
-msgid ""
-"No permissions configured. Review this ViewSet's permission configuration."
-msgstr ""
-"Keine Berechtigungen konfiguriert. Prüfen Sie die Berechtigungskonfiguration"
-" dieses ViewSets."
-
-#: lib/views/manage.py
-msgid "No users hold these permissions directly."
-msgstr "Keine Benutzer besitzen diese Berechtigungen direkt."
-
-#: lib/views/manage.py
-msgid "No views registered. Review this ViewSet's registration."
-msgstr ""
-"Keine Views registriert. Prüfen Sie die Registrierung dieses ViewSets."
-
-#: lib/views/manage.py
+#: templates/crud_views/view_manage.html:385
 msgid ""
 "Object and group grants count. An active superuser reaches every object; an "
 "inactive user reaches none."
@@ -687,975 +1734,23 @@ msgstr ""
 "Objekt- und Gruppenberechtigungen zählen. Ein aktiver Superuser erreicht "
 "jedes Objekt; ein inaktiver Benutzer keines."
 
-#: lib/views/manage.py
-msgid "Opens in a new tab"
-msgstr "Öffnet in einem neuen Tab"
+#~ msgid "Properties"
+#~ msgstr "Eigenschaften"
 
-#: lib/views/manage.py
-msgid "Other"
-msgstr "Sonstiges"
+#~ msgid "Django Permission"
+#~ msgstr "Django-Berechtigung"
 
-#: lib/views/manage.py
-msgid "Parents"
-msgstr "Übergeordnete ViewSets"
+#~ msgid "Access"
+#~ msgstr "Zugriff"
 
-#: lib/views/manage.py
-msgid "Permission: "
-msgstr "Berechtigung: "
+#~ msgid "Permission Holders"
+#~ msgstr "Berechtigungsinhaber"
 
-#: lib/views/manage.py
-msgid ""
-"Permissions inherited through groups appear in group rows. Review the access"
-" row and active-superuser count above."
-msgstr ""
-"Über Gruppen geerbte Berechtigungen erscheinen in den Gruppenzeilen. Prüfen "
-"Sie die Zugriffszeile und die Anzahl aktiver Superuser oben."
+#~ msgid "Model-level"
+#~ msgstr "Modellebene"
 
-#: lib/views/manage.py
-msgid "Points to"
-msgstr "Verweist auf"
+#~ msgid "No permission holders found."
+#~ msgstr "Keine Berechtigungsinhaber gefunden."
 
-#: lib/views/manage.py
-msgid "Presentation"
-msgstr "Darstellung"
-
-#: lib/views/manage.py
-#, python-format
-msgid "Presentation: %(section)s"
-msgstr "Darstellung: %(section)s"
-
-#: lib/views/manage.py
-msgid "Requests to this ViewSet"
-msgstr "Anfragen an dieses ViewSet"
-
-#: lib/views/manage.py
-msgid "Requirement unavailable; review system checks"
-msgstr "Anforderung nicht verfügbar; Systemprüfungen prüfen"
-
-#: lib/views/manage.py
-msgid "Resource, no manage page"
-msgstr "Resource, keine Verwaltungsseite"
-
-#: lib/views/manage.py
-msgid ""
-"Review the checks below and update this ViewSet's configuration. Open the "
-"documentation for details."
-msgstr ""
-"Prüfen Sie die folgenden Meldungen und aktualisieren Sie die Konfiguration "
-"dieses ViewSets. Einzelheiten finden Sie in der Dokumentation."
-
-#: lib/views/manage.py
-msgid "Route unavailable; review system checks"
-msgstr "Route nicht verfügbar; Systemprüfungen prüfen"
-
-#: lib/views/manage.py
-msgid "Setting"
-msgstr "Einstellung"
-
-#: lib/views/manage.py
-msgid "Show defaults"
-msgstr "Standardwerte anzeigen"
-
-#: lib/views/manage.py
-msgid "Target unavailable; review this button's configuration."
-msgstr ""
-"Ziel nicht verfügbar; prüfen Sie die Konfiguration dieser Schaltfläche."
-
-#: lib/views/manage.py
-msgid "Target view label"
-msgstr "Beschriftung der Ziel-View"
-
-#: lib/views/manage.py
-#, python-format
-msgid "Template: %(template)s"
-msgstr "Vorlage: %(template)s"
-
-#: lib/views/manage.py
-msgid "Templates"
-msgstr "Vorlagen"
-
-#: lib/views/manage.py
-msgid "Templates and actions"
-msgstr "Vorlagen und Aktionen"
-
-#: lib/views/manage.py
-msgid ""
-"To open a child's manage page, open its list under a parent object and use "
-"its manage action."
-msgstr ""
-"Um die Verwaltungsseite eines untergeordneten ViewSets zu öffnen, öffnen Sie"
-" dessen Liste unter einem übergeordneten Objekt und verwenden Sie dessen "
-"Verwaltungsaktion."
-
-#: lib/views/manage.py
-msgid "Type"
-msgstr "Typ"
-
-#: lib/views/manage.py
-msgid "URL names"
-msgstr "URL-Namen"
-
-#: lib/views/manage.py
-#, python-format
-msgid "Undeclared ancestor permission key: %(key)s"
-msgstr ""
-"Nicht deklarierter Berechtigungsschlüssel des übergeordneten ViewSets: "
-"%(key)s"
-
-#: lib/views/manage.py
-#, python-format
-msgid "Undeclared permission key: %(key)s"
-msgstr "Nicht deklarierter Berechtigungsschlüssel: %(key)s"
-
-#: lib/views/manage.py
-#, python-format
-msgid "View configuration: %(key)s"
-msgstr "View-Konfiguration: %(key)s"
-
-#: lib/views/manage.py
-msgid "ViewSet"
-msgstr "ViewSet"
-
-#: lib/views/manage.py
-msgid "ViewSet class default"
-msgstr "Standardwert der ViewSet-Klasse"
-
-#: lib/views/manage.py
-msgid "Warning"
-msgstr "Warnung"
-
-#: lib/views/manage.py
-msgid ""
-"cascade, read, write, actions — not applicable: top-level ViewSet (no "
-"ancestors)"
-msgstr ""
-"cascade, read, write, actions — nicht anwendbar: ViewSet auf oberster Ebene "
-"(keine übergeordneten ViewSets)"
-
-#: lib/views/manage.py
-msgid "custom"
-msgstr "benutzerdefiniert"
-
-#: lib/views/manage.py
-#, python-format
-msgid "custom button: %(type)s · template: %(template)s"
-msgstr "Benutzerdefinierte Schaltfläche: %(type)s · Vorlage: %(template)s"
-
-#: lib/views/manage.py
-#, python-format
-msgid "declared: %(value)s"
-msgstr "deklariert: %(value)s"
-
-#: lib/views/manage.py
-msgid "default"
-msgstr "Standardwert"
-
-#: lib/views/manage.py
-msgid "from ViewSet"
-msgstr "vom ViewSet"
-
-#: lib/views/manage.py
-msgid "global setting"
-msgstr "globale Einstellung"
-
-#: lib/views/manage.py
-msgid "inherited"
-msgstr "geerbt"
-
-#: lib/views/manage.py
-msgid "model"
-msgstr "Modell"
-
-#: lib/views/manage.py
-msgid "model Meta"
-msgstr "Modell-Meta"
-
-#: lib/views/manage.py
-msgid ""
-"model: model-level permission · objects: object grants; the access row includes "
-"effective permissions and reachable objects"
-msgstr ""
-"Modell: Berechtigung auf Modellebene · Objekte: Objektberechtigungen; die "
-"Zugriffszeile enthält wirksame Berechtigungen und erreichbare Objekte"
-
-#: lib/views/manage.py
-msgid "none"
-msgstr "keine"
-
-#: lib/views/manage.py
-msgid "none declared"
-msgstr "keine deklariert"
-
-#: lib/views/manage.py
-msgid "not declared"
-msgstr "nicht deklariert"
-
-#: lib/views/manage.py
-#, python-format
-msgid "parent: %(key)s"
-msgstr "übergeordnet: %(key)s"
-
-#: lib/views/manage.py
-#, python-format
-msgid "parent: %(key)s (undeclared)"
-msgstr "übergeordnet: %(key)s (nicht deklariert)"
-
-#: lib/views/manage.py
-msgid ""
-"permission: own gate · group: required membership · parent: ancestor "
-"permission · none: no own permission · custom: project access requirement"
-msgstr ""
-"Berechtigung: eigene Prüfung · Gruppe: erforderliche Mitgliedschaft · "
-"übergeordnet: Berechtigung des übergeordneten ViewSets · keine: keine eigene"
-" Berechtigung · benutzerdefiniert: Zugriffsanforderung des Projekts"
-
-#: lib/views/manage.py
-msgid "route (relative to where the ViewSet is included)"
-msgstr "Route (relativ zum Einbindungspunkt des ViewSets)"
-
-#: lib/views/manage.py
-msgid "set"
-msgstr "gesetzt"
-
-#: lib/views/manage.py
-msgid "strict"
-msgstr "strikt"
-
-#: lib/views/manage.py
-msgid "toggles the list filter"
-msgstr "schaltet den Listenfilter um"
-
-#: lib/views/manage.py
-msgid "top level, never shown"
-msgstr "oberste Ebene, wird nie angezeigt"
-
-#: lib/views/manage.py
-#, python-format
-msgid "undeclared: %(key)s"
-msgstr "nicht deklariert: %(key)s"
-
-#: lib/views/manage.py
-msgid "unknown attribute"
-msgstr "unbekanntes Attribut"
-
-#: lib/views/manage.py
-msgid "— top level"
-msgstr "— oberste Ebene"
-
-#: lib/views/manage.py
-#, python-format
-msgid "✓ no issues · %(count)s system check for this ViewSet"
-msgid_plural "✓ no issues · %(count)s system checks for this ViewSet"
-msgstr[0] "✓ keine Probleme · %(count)s Systemprüfung für dieses ViewSet"
-msgstr[1] "✓ keine Probleme · %(count)s Systemprüfungen für dieses ViewSet"
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "%(class)s: %(message)s"
-msgstr "%(class)s: %(message)s"
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "%(count)s row"
-msgid_plural "%(count)s rows"
-msgstr[0] "%(count)s Zeile"
-msgstr[1] "%(count)s Zeilen"
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "%(label)s: %(value)s"
-msgstr "%(label)s: %(value)s"
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "%(number)s. %(result)s — %(facts)s"
-msgstr "%(number)s. %(result)s — %(facts)s"
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "%(outcome)s at step %(number)s."
-msgstr "%(outcome)s bei Schritt %(number)s."
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "%(username)s (pk %(pk)s, %(state)s)"
-msgstr "%(username)s (pk %(pk)s, %(state)s)"
-
-#: templates/crud_views/view_manage.html
-msgid "Access check"
-msgstr "Zugriffsprüfung"
-
-#, python-format
-msgid "Access for: %(username)s (checked below)"
-msgstr "Zugriff für: %(username)s (unten geprüft)"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Action state"
-msgstr "Aktionszustand"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Actor admission"
-msgstr "Benutzerzulassung"
-
-#: lib/access_trace_runner.py management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Allowed"
-msgstr "Erlaubt"
-
-#: lib/access_trace_runner.py
-msgid ""
-"Allowed means this user may open the page; handler-phase checks are not "
-"evaluated."
-msgstr ""
-"Erlaubt bedeutet, dass dieser Benutzer die Seite öffnen darf; Prüfungen im "
-"Handler werden nicht ausgewertet."
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Ancestor gate"
-msgstr "Übergeordnete Zugriffsprüfung"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Ancestor lookup"
-msgstr "Suche im übergeordneten ViewSet"
-
-#: management/commands/cv_access.py
-msgid "Anonymous user"
-msgstr "Anonymer Benutzer"
-
-#: templates/crud_views/view_manage.html
-msgid "Any URL"
-msgstr "Beliebige URL"
-
-msgid ""
-"Authorization uses a synthetic GET stub; the POST handler and method-"
-"sensitive behavior are not evaluated."
-msgstr ""
-"Die Autorisierung verwendet einen synthetischen GET-Stub; der POST-Handler "
-"und methodenabhängiges Verhalten werden nicht ausgewertet."
-
-#: lib/views/manage.py templates/crud_views/view_manage.html
-msgid "Check"
-msgstr "Prüfen"
-
-#, python-format
-msgid "Checking access for: %(username)s"
-msgstr "Zugriffsprüfung für: %(username)s"
-
-#: lib/views/manage.py
-msgid "Choose this ViewSet or any URL."
-msgstr "Wählen Sie dieses ViewSet oder eine beliebige URL."
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Custom gate"
-msgstr "Benutzerdefinierte Zugriffsprüfung"
-
-#: lib/access_trace_runner.py
-msgid "Delete-preview configuration is checked when the page is built."
-msgstr ""
-"Die Konfiguration der Löschvorschau wird beim Aufbau der Seite geprüft."
-
-#: lib/access_trace_runner.py management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Denied"
-msgstr "Verweigert"
-
-#: lib/access_trace_runner.py
-msgid "Django's inherited access handler returned a login response."
-msgstr ""
-"Djangos geerbter Zugriffshandler hat eine Anmeldeantwort zurückgegeben."
-
-#: templates/crud_views/view_manage.html
-msgid "Documentation: Access check"
-msgstr "Dokumentation: Zugriffsprüfung"
-
-#: lib/views/manage.py
-msgid "Enter a path to check."
-msgstr "Geben Sie einen zu prüfenden Pfad ein."
-
-#: lib/views/manage.py
-msgid "Enter a username or primary key."
-msgstr "Geben Sie einen Benutzernamen oder Primärschlüssel ein."
-
-#: lib/views/manage.py
-msgid "Enter a valid path or URL."
-msgstr "Geben Sie einen gültigen Pfad oder eine gültige URL ein."
-
-#: templates/crud_views/view_manage.html
-#: templates/crud_views/includes/access_trace.html
-msgid "Group:"
-msgstr "Gruppe:"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "How"
-msgstr "Zugriffsgrund"
-
-#: templates/crud_views/includes/access_trace.html
-msgid "How:"
-msgstr "Zugriffsgrund:"
-
-#: templates/crud_views/includes/access_trace.html
-msgid "Key:"
-msgstr "Schlüssel:"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Limitation"
-msgstr "Einschränkung"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Limitations"
-msgstr "Einschränkungen"
-
-#: management/commands/cv_access.py
-msgid "Limitations:"
-msgstr "Einschränkungen:"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "List filter"
-msgstr "Listenfilter"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Login middleware"
-msgstr "Anmelde-Middleware"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Login redirect"
-msgstr "Weiterleitung zur Anmeldung"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Manage gate"
-msgstr "Verwaltungszugriffsprüfung"
-
-#: lib/views/manage.py
-#, python-format
-msgid "Manage mode: %(mode)s; DEBUG: %(debug)s"
-msgstr "Verwaltungsmodus: %(mode)s; DEBUG: %(debug)s"
-
-#: lib/access_trace_runner.py
-msgid "Nested-list database configuration is checked when the page is built."
-msgstr ""
-"Die Datenbankkonfiguration verschachtelter Listen wird beim Aufbau der Seite"
-" geprüft."
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "No planned gates."
-msgstr "Keine geplanten Zugriffsprüfungen."
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "No such CRUD view route: %(path)s"
-msgstr "Keine solche CRUD-View-Route: %(path)s"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "No such route"
-msgstr "Keine solche Route"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Not evaluated"
-msgstr "Nicht ausgewertet"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Not found"
-msgstr "Nicht gefunden"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Not reached"
-msgstr "Nicht erreicht"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Object grant"
-msgstr "Objektberechtigung"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Object lookup"
-msgstr "Objektsuche"
-
-#: templates/crud_views/view_manage.html
-msgid "Object pk (optional)"
-msgstr "Objekt-Primärschlüssel (optional)"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Object:"
-msgstr "Objekt:"
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "Object: %(model)s %(pk)s"
-msgstr "Objekt: %(model)s %(pk)s"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Outcome:"
-msgstr "Ergebnis:"
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "Outcome: %(outcome)s."
-msgstr "Ergebnis: %(outcome)s."
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Own permission"
-msgstr "Eigene Berechtigung"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Passed"
-msgstr "Bestanden"
-
-#: management/commands/cv_access.py templates/crud_views/view_manage.html
-#: templates/crud_views/includes/access_trace.html
-msgid "Path"
-msgstr "Pfad"
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "Path: %(path)s"
-msgstr "Pfad: %(path)s"
-
-#: templates/crud_views/view_manage.html
-#: templates/crud_views/includes/access_trace.html
-msgid "Permission:"
-msgstr "Berechtigung:"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Plan"
-msgstr "Plan"
-
-#: management/commands/cv_access.py
-msgid "Plan:"
-msgstr "Plan:"
-
-#: management/commands/cv_access.py
-msgid "Print one versioned JSON trace document."
-msgstr "Ein versioniertes JSON-Dokument der Zugriffsprüfung ausgeben."
-
-#: management/commands/cv_access.py
-msgid "Project path or full URL (only its path is used)."
-msgstr "Projektpfad oder vollständige URL (nur deren Pfad wird verwendet)."
-
-#: management/commands/cv_access.py templates/crud_views/view_manage.html
-#: templates/crud_views/includes/access_trace.html
-msgid "Provider"
-msgstr "Provider"
-
-#: templates/crud_views/includes/access_trace.html
-msgid "Provider:"
-msgstr "Provider:"
-
-#: lib/views/manage.py management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Route"
-msgstr "Route"
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "Route: %(route)s"
-msgstr "Route: %(route)s"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Skipped"
-msgstr "Übersprungen"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Source"
-msgstr "Quelle"
-
-#: templates/crud_views/includes/access_trace.html
-msgid "Source:"
-msgstr "Quelle:"
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Steps"
-msgstr "Schritte"
-
-#: management/commands/cv_access.py
-msgid "Steps:"
-msgstr "Schritte:"
-
-#: management/commands/cv_access.py
-msgid "Supply either a user or --anonymous, but not both."
-msgstr ""
-"Geben Sie entweder einen Benutzer oder --anonymous an, aber nicht beides."
-
-#: management/commands/cv_access.py
-msgid "Print the JSON Schema of the version 1 trace document."
-msgstr "Das JSON-Schema des Zugriffsprüfungsdokuments der Version 1 ausgeben."
-
-#: management/commands/cv_access.py
-msgid "--schema does not accept a path, user or --anonymous."
-msgstr "--schema akzeptiert keinen Pfad, keinen Benutzer und kein --anonymous."
-
-#: management/commands/cv_access.py
-msgid "Supply a project path, or use --schema."
-msgstr "Geben Sie einen Projektpfad an oder verwenden Sie --schema."
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "Output validation failed (%(error)s): %(locations)s"
-msgstr "Ausgabevalidierung fehlgeschlagen (%(error)s): %(locations)s"
-
-#: templates/crud_views/view_manage.html
-msgid "This ViewSet"
-msgstr "Dieses ViewSet"
-
-#: lib/access_trace_runner.py
-msgid ""
-"This observed method boundary refused access; the inner denying "
-"implementation is unknown."
-msgstr ""
-"An dieser beobachteten Methodengrenze wurde der Zugriff verweigert; die "
-"intern verweigernde Implementierung ist unbekannt."
-
-#: management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "This user may open the page; handler-phase checks are not evaluated."
-msgstr ""
-"Dieser Benutzer darf die Seite öffnen; Prüfungen im Handler werden nicht "
-"ausgewertet."
-
-#: management/commands/cv_access.py
-msgid "Trace the anonymous user instead of a named user."
-msgstr ""
-"Den Zugriff des anonymen Benutzers statt eines benannten Benutzers prüfen."
-
-#: management/commands/cv_access.py
-msgid ""
-"Trace whether a user may open a project URL, without running its view "
-"handler."
-msgstr ""
-"Prüfen, ob ein Benutzer eine Projekt-URL öffnen darf, ohne deren View-"
-"Handler auszuführen."
-
-#: lib/access_trace_runner.py management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Unavailable"
-msgstr "Nicht verfügbar"
-
-#: lib/views/manage.py management/commands/cv_access.py
-#, python-format
-msgid "Unknown user: %(user)s"
-msgstr "Unbekannter Benutzer: %(user)s"
-
-#: lib/access_trace_runner.py
-#, python-format
-msgid ""
-"Unsupported trace response (status %(status)s): no successful stub or "
-"recognized terminal response."
-msgstr ""
-"Nicht unterstützte Antwort der Zugriffsprüfung (Status %(status)s): kein "
-"erfolgreicher Stub und keine erkannte abschließende Antwort."
-
-#: lib/access_trace_runner.py management/commands/cv_access.py
-#: templates/crud_views/view_manage.html
-#: templates/crud_views/includes/access_trace.html
-msgid "User"
-msgstr "Benutzer"
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "User: %(user)s"
-msgstr "Benutzer: %(user)s"
-
-#: management/commands/cv_access.py templates/crud_views/view_manage.html
-msgid "Username or primary key"
-msgstr "Benutzername oder Primärschlüssel"
-
-#: management/commands/cv_access.py
-msgid "Username or primary key; username matches take precedence."
-msgstr ""
-"Benutzername oder Primärschlüssel; Übereinstimmungen mit Benutzernamen haben"
-" Vorrang."
-
-#: lib/access_trace_runner.py management/commands/cv_access.py
-#: templates/crud_views/includes/access_trace.html
-msgid "Validation"
-msgstr "Validierung"
-
-#: lib/views/manage.py lib/access_trace_runner.py
-#: management/commands/cv_access.py templates/crud_views/view_manage.html
-#: templates/crud_views/includes/access_trace.html
-msgid "View"
-msgstr "View"
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "View: %(view)s"
-msgstr "View: %(view)s"
-
-#: templates/crud_views/includes/access_trace.html
-msgid "ViewSet:"
-msgstr "ViewSet:"
-
-#: lib/access_trace_runner.py
-msgid ""
-"Workflow transition permissions are checked on submit and are not evaluated."
-msgstr ""
-"Berechtigungen für Workflow-Übergänge werden beim Absenden geprüft und hier "
-"nicht ausgewertet."
-
-#: lib/access_trace_runner.py
-msgid ""
-"Write database configuration is checked on submit and is not evaluated."
-msgstr ""
-"Die Datenbankkonfiguration für Schreibzugriffe wird beim Absenden geprüft "
-"und hier nicht ausgewertet."
-
-#: lib/views/manage.py lib/access_trace_runner.py
-#: management/commands/cv_access.py templates/crud_views/view_manage.html
-#: templates/crud_views/includes/access_trace.html
-msgid "active"
-msgstr "aktiv"
-
-#, python-format
-msgid "decided at step %(number)s"
-msgstr "entschieden bei Schritt %(number)s"
-
-#: lib/views/manage.py management/commands/cv_access.py
-#: templates/crud_views/view_manage.html
-#: templates/crud_views/includes/access_trace.html
-msgid "inactive"
-msgstr "inaktiv"
-
-#: lib/views/manage.py
-msgid "needs an object pk"
-msgstr "benötigt einen Objekt-Primärschlüssel"
-
-#: lib/access_trace_runner.py
-msgid "other middleware and URL decorators are not traced"
-msgstr "Andere Middleware und URL-Dekoratoren werden nicht nachverfolgt"
-
-#: lib/views/manage.py lib/access_trace.py lib/access_trace_runner.py
-#: management/commands/cv_access.py templates/crud_views/view_manage.html
-#: templates/crud_views/includes/access_trace.html
-msgid "pk"
-msgstr "pk"
-
-#: management/commands/cv_access.py
-#, python-format
-msgid "sees %(visible)s of %(total)s objects"
-msgstr "sieht %(visible)s von %(total)s Objekten"
-
-#: lib/access_trace_runner.py
-msgid ""
-"the synthetic request uses http://localhost; host-dependent project rules "
-"are not reproduced"
-msgstr ""
-"Die synthetische Anfrage verwendet http://localhost; hostabhängige "
-"Projektregeln werden nicht nachgebildet"
-
-#: lib/views/manage.py
-msgid "use the path field"
-msgstr "verwenden Sie das Pfadfeld"
-
-#: templates/crud_views/view_manage.html
-msgid "Resource"
-msgstr "Ressource"
-
-#: templates/crud_views/view_manage.html
-msgid "resource"
-msgstr "Ressource"
-
-#: lib/views/manage.py
-msgid "Resource metadata"
-msgstr "Ressourcen-Metadaten"
-
-#: templates/crud_views/view_manage.html
-msgid "No Resource permissions declared"
-msgstr "Keine Ressourcen-Berechtigungen deklariert"
-
-#: templates/crud_views/view_manage.html
-msgid ""
-"Developer-group access, ancestor checks and custom view restrictions apply "
-"separately."
-msgstr ""
-"Zugriff über die Entwicklergruppe, Prüfungen übergeordneter ViewSets und eigene "
-"View-Einschränkungen gelten gesondert."
-
-#: templates/crud_views/view_manage.html
-msgid ""
-"resource: explicitly mapped Django permission; no per-item grants. "
-"The access row includes effective permissions."
-msgstr ""
-"Ressource: explizit zugeordnete Django-Berechtigung; keine Berechtigungen für "
-"einzelne Elemente. Die Zugriffszeile enthält die effektiven Berechtigungen."
-
-#: management/commands/cv_manage_view.py
-msgid "ViewSet configuration"
-msgstr "ViewSet-Konfiguration"
-
-#: management/commands/cv_manage_view.py
-msgid "Catalogue"
-msgstr "Katalog"
-
-#: management/commands/cv_manage_view.py
-msgid "Identity"
-msgstr "Identität"
-
-#: management/commands/cv_manage_view.py
-msgid "Facts"
-msgstr "Fakten"
-
-#: management/commands/cv_manage_view.py
-msgid "Routes"
-msgstr "Routen"
-
-#: management/commands/cv_manage_view.py
-msgid "System checks"
-msgstr "Systemprüfungen"
-
-#: management/commands/cv_manage_view.py
-msgid "Errors"
-msgstr "Fehler"
-
-#: management/commands/cv_manage_view.py
-#, python-format
-msgid "%(section)s (selected view: %(view)s)"
-msgstr "%(section)s (ausgewählte Ansicht: %(view)s)"
-
-#: management/commands/cv_manage_view.py
-#, python-format
-msgid "%(section)s (ViewSet-wide)"
-msgstr "%(section)s (gesamtes ViewSet)"
-
-#: management/commands/cv_manage_view.py
-msgid "Holder rows show direct grants; the selected actor row shows effective grants."
-msgstr "Inhaberzeilen zeigen direkte Berechtigungen; die Zeile des ausgewählten Benutzers zeigt effektive Berechtigungen."
-
-#: management/commands/cv_manage_view.py
-msgid "Resource grants are global; there are no per-item grants."
-msgstr "Ressourcen-Berechtigungen gelten global; es gibt keine Berechtigungen für einzelne Elemente."
-
-#: management/commands/cv_manage_view.py
-msgid "Model grants are global; Guardian object counts are reported separately where applicable."
-msgstr "Modellberechtigungen gelten global; Guardian-Objektanzahlen werden gegebenenfalls gesondert ausgewiesen."
-
-#: management/commands/cv_manage_view.py
-msgid "User-holder details and superuser names are hidden; counts remain visible."
-msgstr "Details zu berechtigten Benutzern und Namen von Superusern sind ausgeblendet; Anzahlen bleiben sichtbar."
-
-#: management/commands/cv_manage_view.py
-msgid "Active superuser totals describe global grants, not the strict object helper."
-msgstr "Anzahlen aktiver Superuser beschreiben globale Berechtigungen, nicht die strikte Objekthilfsmethode."
-
-#: management/commands/cv_manage_view.py
-msgid "Inspect registered ViewSet configuration and permission diagnostics."
-msgstr "Konfiguration und Berechtigungsdiagnosen registrierter ViewSets prüfen."
-
-#: management/commands/cv_manage_view.py
-msgid "Choose --list, --schema or a ViewSet name."
-msgstr "Wählen Sie --list, --schema oder einen ViewSet-Namen."
-
-#: management/commands/cv_manage_view.py
-#, python-format
-msgid "Unknown ViewSet: %(name)s"
-msgstr "Unbekanntes ViewSet: %(name)s"
-
-#: management/commands/cv_manage_view.py
-#, python-format
-msgid "Unknown view: %(name)s"
-msgstr "Unbekannte Ansicht: %(name)s"
-
-#: management/commands/cv_manage_view.py
-#, python-format
-msgid "Unknown user: %(name)s"
-msgstr "Unbekannter Benutzer: %(name)s"
-
-#: src/crud_views/templates/crud_views/tags/navbar_items.html
-#, python-format
-msgid "Sections for %(object)s"
-msgstr "Abschnitte für %(object)s"
-
-#: lib/bulk/__init__.py
-msgid "Confirm"
-msgstr "Bestätigen"
-
-#: lib/bulk/__init__.py
-msgid "Select"
-msgstr "Auswählen"
-
-#: templates/crud_views/columns/bulk_select.html templates/crud_views/view_card.content.html
-#, python-format
-msgid "Select %(name)s"
-msgstr "%(name)s auswählen"
-
-#: templates/crud_views/snippets/bulk_toolbar.html
-msgid "Select this page"
-msgstr "Diese Seite auswählen"
-
-#: templates/crud_views/snippets/bulk_toolbar.html
-msgid "selected"
-msgstr "ausgewählt"
-
-#: lib/bulk/__init__.py
-msgid "This item is unavailable for this action."
-msgstr "Dieser Eintrag ist für diese Aktion nicht verfügbar."
-
-#: lib/bulk/__init__.py
-msgid "Excluded from this confirmation; select it again from the list."
-msgstr "Von dieser Bestätigung ausgeschlossen; in der Liste erneut auswählen."
-
-#: lib/bulk/__init__.py
-msgid "The eligible selection changed. Review it and confirm again."
-msgstr "Die Auswahl der zulässigen Einträge hat sich geändert. Bitte prüfen und erneut bestätigen."
-
-#: lib/bulk/__init__.py
-msgid "Select at least one record."
-msgstr "Mindestens einen Eintrag auswählen."
-
-#: lib/bulk/__init__.py
-#, python-format
-msgid "Select at most %(max)d record."
-msgid_plural "Select at most %(max)d records."
-msgstr[0] "Höchstens %(max)d Eintrag auswählen."
-msgstr[1] "Höchstens %(max)d Einträge auswählen."
-
-#: templates/crud_views/snippets/bulk/eligible.html
-#, python-format
-msgid "To process: %(count)s"
-msgstr "Zu verarbeiten: %(count)s"
-
-#: templates/crud_views/snippets/paragraph/bulk.html
-msgid "Review the selected records before continuing."
-msgstr "Die ausgewählten Einträge vor dem Fortfahren prüfen."
-
-#: templates/crud_views/snippets/bulk/eligible.html
-msgid "None of the selected records can be processed."
-msgstr "Keiner der ausgewählten Einträge kann verarbeitet werden."
-
-#: templates/crud_views/snippets/message/bulk.html
-#, python-format
-msgid "%(counter)s record processed."
-msgid_plural "%(counter)s records processed."
-msgstr[0] "%(counter)s Eintrag verarbeitet."
-msgstr[1] "%(counter)s Einträge verarbeitet."
-
-#: templates/crud_views/snippets/bulk/blocked.html
-#, python-format
-msgid "%(counter)s record will be skipped"
-msgid_plural "%(counter)s records will be skipped"
-msgstr[0] "%(counter)s Eintrag wird übersprungen"
-msgstr[1] "%(counter)s Einträge werden übersprungen"
+#~ msgid "Resource, no manage page"
+#~ msgstr "Resource, keine Verwaltungsseite"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 10:16-0500\n"
+"POT-Creation-Date: 2026-12-04 00:40-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,28 +17,93 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/mixins.py
-#, python-format
-msgid "anonymous policy: %(behavior)s"
-msgstr "Regel für anonyme Benutzer: %(behavior)s"
+#: checks.py:66
+msgid ""
+"Bulk action in a GuardianViewSet does not override cv_bulk_has_permission: "
+"every record its queryset shows is treated as permitted."
+msgstr ""
+"Sammelaktion in einem GuardianViewSet überschreibt cv_bulk_has_permission "
+"nicht: Jeder Eintrag, den ihr Queryset zeigt, gilt als erlaubt."
 
-#: lib/mixins.py
-msgid "inactive actor"
-msgstr "inaktiver Benutzer"
+#: checks.py:70
+msgid ""
+"Implement cv_bulk_has_permission with the object permission check, or narrow"
+" get_queryset() and silence crud_views_guardian.W002."
+msgstr ""
+"cv_bulk_has_permission mit der Objektberechtigungsprüfung implementieren "
+"oder get_queryset() einschränken und crud_views_guardian.W002 stummschalten."
 
-#: lib/mixins.py lib/ancestors.py
+#: lib/ancestors.py:99 lib/mixins.py:182
 #, python-format
 msgid "model fallback enabled: %(enabled)s"
 msgstr "Rückgriff auf Modellberechtigungen aktiviert: %(enabled)s"
 
-#: lib/mixins.py
+#: lib/mixins.py:15 lib/mixins.py:54 lib/mixins.py:139 lib/mixins.py:283
+#, python-format
+msgid "anonymous policy: %(behavior)s"
+msgstr "Regel für anonyme Benutzer: %(behavior)s"
+
+#: lib/mixins.py:16 lib/mixins.py:62 lib/mixins.py:147 lib/mixins.py:291
+#: lib/mixins.py:514
+msgid "inactive actor"
+msgstr "inaktiver Benutzer"
+
+#: lib/mixins.py:345
 #, python-format
 msgid "queryset filter; model fallback enabled: %(enabled)s"
-msgstr "Queryset-Filter; Rückgriff auf Modellberechtigungen aktiviert: %(enabled)s"
+msgstr ""
+"Queryset-Filter; Rückgriff auf Modellberechtigungen aktiviert: %(enabled)s"
 
-#: lib/views.py
+#: lib/views.py:374
 msgid "default"
 msgstr "Standard"
+
+#: lib/views.py:477
+msgid "global fallback"
+msgstr "globale Ersatzberechtigung"
+
+#: lib/views.py:477
+msgid "strict"
+msgstr "strikt"
+
+#: lib/views.py:480
+msgid "not applicable"
+msgstr "nicht anwendbar"
+
+#: lib/views.py:482
+msgid ""
+"Visible rows are filtered by this permission; an empty list is allowed."
+msgstr ""
+"Sichtbare Zeilen werden nach dieser Berechtigung gefiltert; eine leere Liste"
+" ist erlaubt."
+
+#: lib/views.py:484
+msgid "The object's permission is checked independently of ancestor policy."
+msgstr ""
+"Die Objektberechtigung wird unabhängig von der Richtlinie für übergeordnete "
+"ViewSets geprüft."
+
+#: lib/views.py:486
+msgid "This view has no local Guardian object or queryset policy."
+msgstr ""
+"Diese View hat keine lokale Guardian-Richtlinie für Objekte oder QuerySets."
+
+#: lib/views.py:495
+msgid "Model permissions are accepted alongside object grants."
+msgstr ""
+"Modellberechtigungen werden zusätzlich zu Objektberechtigungen akzeptiert."
+
+#: lib/views.py:497
+msgid "Global model permissions are not accepted."
+msgstr "Globale Modellberechtigungen werden nicht akzeptiert."
+
+#: lib/views.py:518
+msgid "Guardian"
+msgstr "Guardian"
+
+#: lib/views.py:525 lib/views.py:550
+msgid "effective"
+msgstr "wirksam"
 
 #: templates/crud_views/snippets/guardian/config_table.html:4
 msgid "Setting"
@@ -48,104 +113,46 @@ msgstr "Einstellung"
 msgid "Value"
 msgstr "Wert"
 
-#: templates/crud_views/view_guardian_manage.html:5
-msgid "Guardian Configuration"
-msgstr "Guardian-Konfiguration"
+#: templates/crud_views/snippets/guardian/config_table.html:22
+#| msgid "Global model permissions are not accepted."
+msgid "accepts global model permissions"
+msgstr "akzeptiert globale Modellberechtigungen"
 
-#: templates/crud_views/view_guardian_manage.html:10
-msgid "Permission Holders"
-msgstr "Berechtigungsinhaber"
+#: templates/crud_views/snippets/guardian/config_table.html:22
+#| msgid "Global model permissions are not accepted."
+msgid ""
+"strict: object and group grants only; global model permissions are not "
+"accepted"
+msgstr ""
+"strikt: nur Objekt- und Gruppenberechtigungen; globale Modellberechtigungen "
+"werden nicht akzeptiert"
 
-#: templates/crud_views/view_guardian_manage.html:14
-msgid "Group"
-msgstr "Gruppe"
+#~ msgid "Guardian Configuration"
+#~ msgstr "Guardian-Konfiguration"
 
-#: templates/crud_views/view_guardian_manage.html:15
-msgid "Permission"
-msgstr "Berechtigung"
+#~ msgid "Permission Holders"
+#~ msgstr "Berechtigungsinhaber"
 
-#: templates/crud_views/view_guardian_manage.html:16
-msgid "Model-level"
-msgstr "Modellebene"
+#~ msgid "Group"
+#~ msgstr "Gruppe"
 
-#: templates/crud_views/view_guardian_manage.html:17
-msgid "Objects (guardian)"
-msgstr "Objekte (Guardian)"
+#~ msgid "Permission"
+#~ msgstr "Berechtigung"
 
-#: templates/crud_views/view_guardian_manage.html:18
-msgid "Users"
-msgstr "Benutzer"
+#~ msgid "Model-level"
+#~ msgstr "Modellebene"
 
-#: templates/crud_views/view_guardian_manage.html:25
+#~ msgid "Objects (guardian)"
+#~ msgstr "Objekte (Guardian)"
+
+#~ msgid "Users"
+#~ msgstr "Benutzer"
+
 #, python-format
-msgid "%(count)s object"
-msgid_plural "%(count)s objects"
-msgstr[0] "%(count)s Objekt"
-msgstr[1] "%(count)s Objekte"
+#~ msgid "%(count)s object"
+#~ msgid_plural "%(count)s objects"
+#~ msgstr[0] "%(count)s Objekt"
+#~ msgstr[1] "%(count)s Objekte"
 
-#: templates/crud_views/view_guardian_manage.html:31
-msgid "No permission holders found."
-msgstr "Keine Berechtigungsinhaber gefunden."
-
-#: lib/views.py
-msgid "Global model permissions are not accepted."
-msgstr "Globale Modellberechtigungen werden nicht akzeptiert."
-
-#: lib/views.py
-msgid "Guardian"
-msgstr "Guardian"
-
-#: lib/views.py
-msgid "Model permissions are accepted alongside object grants."
-msgstr ""
-"Modellberechtigungen werden zusätzlich zu Objektberechtigungen akzeptiert."
-
-#: lib/views.py
-msgid "The object's permission is checked independently of ancestor policy."
-msgstr ""
-"Die Objektberechtigung wird unabhängig von der Richtlinie für übergeordnete "
-"ViewSets geprüft."
-
-#: lib/views.py
-msgid "This view has no local Guardian object or queryset policy."
-msgstr ""
-"Diese View hat keine lokale Guardian-Richtlinie für Objekte oder QuerySets."
-
-#: lib/views.py
-msgid ""
-"Visible rows are filtered by this permission; an empty list is allowed."
-msgstr ""
-"Sichtbare Zeilen werden nach dieser Berechtigung gefiltert; eine leere Liste"
-" ist erlaubt."
-
-#: lib/views.py
-msgid "effective"
-msgstr "wirksam"
-
-#: lib/views.py
-msgid "global fallback"
-msgstr "globale Ersatzberechtigung"
-
-#: lib/views.py
-msgid "not applicable"
-msgstr "nicht anwendbar"
-
-#: lib/views.py
-msgid "strict"
-msgstr "strikt"
-
-#: checks.py
-msgid ""
-"Bulk action in a GuardianViewSet does not override cv_bulk_has_permission: "
-"every record its queryset shows is treated as permitted."
-msgstr ""
-"Sammelaktion in einem GuardianViewSet überschreibt cv_bulk_has_permission nicht: "
-"Jeder Eintrag, den ihr Queryset zeigt, gilt als erlaubt."
-
-#: checks.py
-msgid ""
-"Implement cv_bulk_has_permission with the object permission check, "
-"or narrow get_queryset() and silence crud_views_guardian.W002."
-msgstr ""
-"cv_bulk_has_permission mit der Objektberechtigungsprüfung implementieren oder get_queryset() "
-"einschränken und crud_views_guardian.W002 stummschalten."
+#~ msgid "No permission holders found."
+#~ msgstr "Keine Berechtigungsinhaber gefunden."

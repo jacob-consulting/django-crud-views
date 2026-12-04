@@ -102,7 +102,10 @@ def normalize_value(value, *, not_declared=False, _projection=None):
     if isinstance(value, type):
         return ValueRecord(kind="class_path", value=f"{value.__module__}.{value.__qualname__}", python_type=python_type)
     markers, active = [], set()
-    translation_prototypes = (gettext_lazy(""), pgettext_lazy("", ""))
+    # These empty proxies identify types, not messages for catalogue extraction.
+    lazy_type_probe = gettext_lazy
+    contextual_type_probe = pgettext_lazy
+    translation_prototypes = (lazy_type_probe(""), contextual_type_probe("", ""))
     translation_types = tuple(type(proxy) for proxy in translation_prototypes)
     # Select Django's layout from a fresh trusted wrapper, never from input fields.
     translation_args = (

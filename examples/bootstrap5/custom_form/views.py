@@ -6,8 +6,13 @@ from project.views import BreadcrumbMixin
 
 from crud_views.lib.crispy import Column6, Column12, CrispyForm, CrispyViewMixin
 from crud_views.lib.table import LinkDetailColumn, Table
-from crud_views.lib.views import ListViewPermissionRequired, ListViewTableMixin, MessageMixin
-from crud_views.lib.views.form import CustomFormNoObjectViewPermissionRequired, CustomFormViewPermissionRequired
+from crud_views.lib.views import (
+    CustomFormNoObjectViewPermissionRequired,
+    CustomFormViewPermissionRequired,
+    ListViewPermissionRequired,
+    ListViewTableMixin,
+    MessageMixin,
+)
 from crud_views.lib.viewset import ViewSet
 from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired
 from custom_form.models import Contact

@@ -496,6 +496,9 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Removed
 
+- **Unused configuration template** (#437): removed `crud_views/shared/config.html`, which had no
+  callers and was not part of the documented template override contract.
+
 - The unused `crud_views/detail/` templates (`field.html` and `widgets/attrs.html`, `widgets/bool.html`,
   `widgets/display.html`) are gone, together with the `cv_is_true`, `cv_is_false` and `cv_is_list` template
   filters that only those templates used (#217). They were leftovers of the crispy property-display draft whose
@@ -504,6 +507,16 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   `CRISPY_TEMPLATE_PACK` — a new test keeps any `bootstrap5/` template path out of the shipped templates.
 
 ### Changed
+
+- **Workflow display metadata** (#437): `WorkflowInfo` now has translated field labels and the
+  display names "Workflow entry" / "Workflow entries" ("Workflow-Eintrag" / "Workflow-Einträge"
+  in German). The user field is labelled "Actor" / "Akteur". Migration `0003` records this
+  metadata without changing the database schema or Python model name.
+- **German translation checks** (#437): PR and release lint run `nox -s i18n` to check all six
+  catalogues through isolated Django/gettext extraction and compilation, plus focused German
+  renders. The guard rejects missing, stale, untranslated or fuzzy messages and mismatched PO/MO
+  pairs while allowing extraction-date and source-line changes. Completely unmarked new text
+  still needs review; see the [translation workflow](docs/development/i18n.md).
 
 - **Shared Guardian object grants** (#385): package own-object and ancestor checks reuse loaded grants on the
   Python user while each destination keeps independent permission/state checks. Normal requests get fresh
@@ -559,6 +572,13 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   `collapse.toggle` returns `false` while the panel is animating and the filter toggle then leaves its state alone.
 
 ### Fixed
+
+- **Complete German catalogues** (#437): all six shipped apps now provide complete active German
+  translations, including formset errors and Guardian permission-policy explanations.
+  Object-detail owns its `Property` / `Value` translations without depending on Guardian.
+- **Translated list headers and property counts** (#437): the stock `Object` / `Action` headings
+  now translate, and accordion badges correctly render singular and plural property counts
+  (`Eigenschaft` / `Eigenschaften` in German).
 
 - **Experimental navigation dropdowns** (#423): dropdown links now use Bootstrap's own item styling,
   keeping their text readable inside a dark navbar. The separate `experimental-navigation-top:dropdown-link`

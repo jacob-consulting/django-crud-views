@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.63"
 current_phase_name: "Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)"
-current_plan: Not started
+current_plan: 2
 status: executing
-stopped_at: Phase 06.63 plan-review convergence complete; four plans across three waves, ready to execute
-last_updated: "2026-12-03T23:34:50.416Z"
-last_activity: 2026-12-03
-last_activity_desc: Phase 06.63 plans converged after four external review cycles; 0 HIGH, 0 actionable, 0 conflicts
-state_head: 15a81f4d7b55fe586deb0824d2ef88e8a809f913
+stopped_at: Completed 06.63-01-PLAN.md
+last_updated: "2026-12-04T06:10:47.622Z"
+last_activity: 2026-12-04
+last_activity_desc: Phase 06.63 Plan 01 complete; matrix wiring and resolved example guard verified
+state_head: c9933a00636cfe8ea71a64b8676790e507db20b9
 progress:
   total_phases: 79
   completed_phases: 65
   total_plans: 392
-  completed_plans: 388
+  completed_plans: 389
 milestone_name: milestone
 ---
 
@@ -28,19 +28,26 @@ Completed Phases: 65
 See: .planning/PROJECT.md (updated 2026-12-02)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.63 — packaging, CI and security policy preparation; plans converged in 4 review cycles, ready to execute
+**Current focus:** Phase 06.63 — Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)
 
 ## Current Position
 
-Phase: 06.63 (Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 06.63 (Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)) — EXECUTING
+Current Plan: 2
 Total Plans in Phase: 4
-Status: Ready to execute
-Last activity: 2026-12-03 — Phase 06.63 plans converged after four external review cycles; 0 HIGH, 0 actionable, 0 conflicts
+Status: Ready to execute Plan 02
+Last activity: 2026-12-04 — Phase 06.63 Plan 01 complete; matrix wiring and resolved example guard verified
 
 Next: $gsd-execute-phase 06.63
 
-Progress: [████████░░] 82% of phases complete (65/79); 388/392 planned plans executed
+Progress: [████████░░] 82% of phases complete (65/79); 389/392 planned plans executed
+
+### Phase 06.63 plan 01 — 2026-12-04
+
+- Django 6.1 joins the existing nox and CI matrix. Example sessions verify the installed series after dependencies resolve; Render alone adds the 6.1 range. Core recorder passes, crispy floors and unrelated workflow hunks are preserved.
+- Six diagnostic/skip controls and the complete 34-case wiring module pass; the real export consumer passes on Python 3.12.14/Django 6.1.4 with CI=true. Ruff, format, whitespace and all 48 workflow selections pass. Full matrix acceptance remains Plan04.
+- Task commits cb79ff32 and 5ae305a5 were followed immediately by SUMMARY c9933a00. ROADMAP accepted 1/4; STATE advanced once to Plan02. Checkout-local Python/npm tools are ready for Plans02/03.
+- Global update-progress declined because the legacy roadmap has no milestone headings; only the displayed plan count was aligned to the SDK's 389/392. Prior phase history and unrelated REQUIREMENTS remain unchanged; no publication or release action occurred.
 
 ### Phase 06.59 complete — 2026-12-03
 
@@ -2804,6 +2811,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P32 | 3min | 2 tasks | 8 files |
 | Phase 06.59 P33 | 162min | 3 tasks | 3 files |
 | Phase 06.59 P34 | 27min | 2 tasks | 89 files |
+| Phase 06.63 P01 | 5min | 2 tasks | 7 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3357,6 +3365,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Retain the original VARIANTS expected-set-first equality because the requested swap demonstrably violates mandatory Ruff SIM300; record a specific nonactionable-local reason without suppression or assertion wrapper.
 - [Phase 06.59]: Bind installed application bytes and actual per-session argv/environment/version facts; preserve supporting reader hashes with explicit contemporaneous or retrospective Git-byte provenance. Future edits to documents actually read by tests require affected evidence refresh.
 - [Phase 06.59]: Preserve historical broad observations and separately verify changed release-note readers; retain literal gettext extraction as two individual exceptions. Local acceptance is ready for authorized publication while all 1,139 remote dispositions, fresh main gate and Phase 7 linkage remain pending.
+- [Phase 06.63]: Follow D-01–D-04; retain core recorder and floor behavior and keep the demo constraint in Render only
 
 ### Pending Todos
 
@@ -3488,6 +3497,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-03T23:32:44.841Z
-Stopped at: Phase 06.63 plan-review convergence complete; four plans across three waves, ready to execute
-Resume file: .planning/phases/06.63-prepare-packaging-ci-and-the-security-policy-for-1-0-0rc1-dj/06.63-REVIEWS.md
+Last session: 2026-12-04T06:10:37.207Z
+Stopped at: Completed 06.63-01-PLAN.md
+Resume file: None

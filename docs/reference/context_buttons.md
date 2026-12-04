@@ -129,8 +129,8 @@ A toggle registered under another key resolves that key: `FilterContextButton(ke
 `cv_context_actions`, follows `{"search": "label"}` and ignores a `"filter"` entry. The setting map is project
 configuration read at startup and replaced whole by a ViewSet or view map (see
 [Label-mode configuration](settings.md#label-mode-configuration)). The `"context"` floor of
-`CRUD_VIEWS_LABEL_MODE_DEFAULTS` is read on each render, so a project that sets it to `"both"` or `"label"`
-changes the stock toggle too, unless an earlier step decides the key.
+`CRUD_VIEWS_LABEL_MODE_DEFAULTS` is read on each render, so a project that already sets it to `"both"` or `"label"`
+now changes the stock toggle too, unless an earlier step decides the key.
 
 | Mode | Stock toggle |
 |---|---|

@@ -193,7 +193,7 @@ override one class attribute using the existing `manage_view_class` option; no n
 
 ```python
 # myapp/views.py
-from crud_views.lib.views.manage import ManageView
+from crud_views.lib.views import ManageView
 
 
 class ProjectManageView(ManageView):
@@ -205,6 +205,9 @@ class ProjectManageView(ManageView):
 
 For Guardian, subclass `crud_views_guardian.lib.views.GuardianManageView` instead. Existing global
 `CRUD_VIEWS_MANAGE_VIEW_CLASS` / `CRUD_VIEWS_GUARDIAN_MANAGE_VIEW_CLASS` configuration also applies.
+The dotted setting value `crud_views.lib.views.manage.ManageView` remains valid for `CRUD_VIEWS_MANAGE_VIEW_CLASS`.
+The default remains `None`. Working deep submodule paths receive no general stability promise.
+
 The one context value `manage_docs_base_url` supplies every card/section link. Preserve the eleven unconditional
 help anchors above in your hosted page, plus `access-check` when the opt-in card is enabled. See
 [the public template and builder inventory](theme.md#structured-manage-contracts).

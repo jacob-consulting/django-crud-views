@@ -1459,7 +1459,7 @@ bounded `_export` metadata. For example, put this class in `myapp/manage.py`:
 
 <!-- cv-manage-export-recipe -->
 ```python
-from crud_views.lib.views.manage import ManageView
+from crud_views.lib.views import ManageView
 
 
 class ProjectManageView(ManageView):

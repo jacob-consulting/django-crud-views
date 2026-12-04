@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy as _
 from project.views import BreadcrumbMixin
 
 from crud_views.lib.crispy import Column4, Column8, CrispyForm, CrispyViewMixin
-from crud_views.lib.views.form import CustomFormNoObjectViewPermissionRequired
+from crud_views.lib.views import CustomFormNoObjectViewPermissionRequired
 from crud_views.lib.viewset import ViewSet
 from flash_messages.models import Notice
 

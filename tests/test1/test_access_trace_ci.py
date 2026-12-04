@@ -168,7 +168,7 @@ def assert_suite_contract(calls, *, python, django, posargs):
 
 
 @pytest.mark.parametrize("python", ["3.12", "3.13", "3.14", "3.15"])
-@pytest.mark.parametrize("django", ["4.2", "5.2", "6.0"])
+@pytest.mark.parametrize("django", ["4.2", "5.2", "6.0", "6.1"])
 def test_nox_complete_off_on_runs_same_installed_origin(monkeypatch, python, django):
     # Neither an inherited source override nor inherited recording may leak into the normal run.
     monkeypatch.setenv("PYTHONPATH", "src:.")
@@ -229,13 +229,17 @@ def test_installed_origin_probe_checks_real_path_boundaries(monkeypatch, tmp_pat
             exec(probe, {})
 
 
-def test_workflow_labels_both_runs_and_preserves_coverage_accounting():
+def test_workflow_labels_both_runs_and_preserves_coverage_accounting(monkeypatch):
     workflow = (ROOT / ".github/workflows/tests.yml").read_text()
+    publish = (ROOT / ".github/workflows/publish.yml").read_text()
+    for series in nox_namespace(monkeypatch)["DJANGO_VERSIONS"]:
+        for family in ("tests", "examples"):
+            assert f"\"{family}-${{{{ matrix.python-version }}}}(django='{series}')\"" in workflow
+        assert f"\"tests-${{{{ matrix.python-version }}}}(django='{series}')\"" in publish
+    assert "examples-" not in publish
+    assert "crispy_floor" not in workflow
+    assert "crispy_floor" not in publish
     assert "name: Full suite (recorder off and on)" in workflow
-    assert "\"tests-${{ matrix.python-version }}(django='4.2')\"" in workflow
-    assert "\"tests-${{ matrix.python-version }}(django='5.2')\"" in workflow
-    assert "\"tests-${{ matrix.python-version }}(django='6.0')\"" in workflow
-    assert "\"examples-${{ matrix.python-version }}(django='6.0')\"" in workflow
     assert "ls coverage-py*.xml" in workflow
     assert "files: ${{ steps.coverage-files.outputs.files }}" in workflow
     assert "disable_search: true" in workflow

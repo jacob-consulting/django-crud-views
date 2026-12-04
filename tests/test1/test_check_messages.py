@@ -181,3 +181,25 @@ def test_naming_check_message_precedence(monkeypatch, context_kind, message_kind
     else:
         assert "does not match regex" in message
         assert str(REGS["name"]["reg"]) in message
+
+
+@pytest.mark.parametrize(
+    ("check_id", "attribute", "value", "rule"),
+    [("E200", "cv_key", "Invalid-Key", "name"), ("E201", "cv_path", "/invalid-path/", "path")],
+)
+def test_crud_view_naming_check_context(monkeypatch, check_id, attribute, value, rule):
+    from tests.test1.app.views import AuthorListView
+
+    monkeypatch.setattr(AuthorListView, attribute, value)
+    naming_check = next(item for item in AuthorListView.checks() if item.id == check_id)
+
+    messages = list(naming_check.messages())
+
+    assert len(messages) == 1
+    message = messages[0]
+    assert message.id == f"viewset.{check_id}"
+    assert "AuthorListView" in message.msg
+    assert repr(AuthorListView) in message.msg
+    assert attribute in message.msg
+    assert value in message.msg
+    assert REGS[rule]["msg"] in message.msg

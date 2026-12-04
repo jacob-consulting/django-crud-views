@@ -69,8 +69,12 @@ class PolymorphicCrudViewMixin:
         """
         Get the form class depending on the polymorphic model
         """
+        if not self.polymorphic_forms:
+            raise ValueError(f"{self.__class__.__name__} requires a nonempty polymorphic_forms mapping")
         model = self.polymorphic_model
-        form = self.polymorphic_forms.get(model, None)
+        if model not in self.polymorphic_forms:
+            raise Http404(f"No form found for polymorphic model {model!r}")
+        form = self.polymorphic_forms[model]
         if not form:
-            raise ValueError(f"No form found for polymorphic model {self.object.__class__}")
+            raise ValueError(f"No form configured for polymorphic model {model!r}")
         return form

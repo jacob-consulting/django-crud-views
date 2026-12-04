@@ -266,7 +266,8 @@ def test_manage_compiled_catalog_matches_po_semantics(package):
             )
 
 
-def test_compiled_contextual_plural_validation(tmp_path, monkeypatch):
+@pytest.fixture
+def contextual_catalogue(tmp_path, monkeypatch):
     import sys
 
     stem = tmp_path / "src/example/locale/de/LC_MESSAGES/django"
@@ -276,6 +277,7 @@ def test_compiled_contextual_plural_validation(tmp_path, monkeypatch):
         "Language": "de",
         "Content-Type": "text/plain; charset=UTF-8",
         "Plural-Forms": "nplurals=2; plural=(n != 1);",
+        "POT-Creation-Date": "2026-12-03 12:00+0000",
     }
     catalog.extend(
         [
@@ -292,10 +294,80 @@ def test_compiled_contextual_plural_validation(tmp_path, monkeypatch):
     catalog.save(str(stem.with_suffix(".po")))
     catalog.save_as_mofile(str(stem.with_suffix(".mo")))
     monkeypatch.setattr(sys.modules[__name__], "ROOT", tmp_path)
+    return stem, catalog
+
+
+def test_compiled_contextual_plural_validation(contextual_catalogue):
+    stem, catalog = contextual_catalogue
     test_manage_compiled_catalog_matches_po_semantics("example")
     # A stale binary must fail even if the changed entry is outside today's emitter list.
     catalog[0].msgstr = "Aufmachen"
     catalog.save(str(stem.with_suffix(".po")))
+    with pytest.raises(AssertionError):
+        test_manage_compiled_catalog_matches_po_semantics("example")
+
+
+@pytest.mark.parametrize("timestamp", [None, "2026-12-04 12:00+0000"])
+def test_compiled_catalogue_accepts_extraction_timestamp_changes(contextual_catalogue, timestamp):
+    stem, catalog = contextual_catalogue
+    if timestamp is None:
+        del catalog.metadata["POT-Creation-Date"]
+    else:
+        catalog.metadata["POT-Creation-Date"] = timestamp
+    catalog.save_as_mofile(str(stem.with_suffix(".mo")))
+    test_manage_compiled_catalog_matches_po_semantics("example")
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [("msgctxt", None), ("msgctxt", ""), ("msgctxt", "other"), ("msgid", "Reopen"), ("msgstr", "Aufmachen")],
+)
+def test_compiled_catalogue_rejects_singular_changes(contextual_catalogue, field, value):
+    stem, catalog = contextual_catalogue
+    setattr(catalog[0], field, value)
+    catalog.save(str(stem.with_suffix(".po")))
+    with pytest.raises(AssertionError):
+        test_manage_compiled_catalog_matches_po_semantics("example")
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("msgid_plural", "%(count)s lines"),
+        ("msgstr_plural", {0: "%(count)s Reihe", 1: "%(count)s Reihen"}),
+    ],
+)
+def test_compiled_catalogue_rejects_plural_changes(contextual_catalogue, field, value):
+    stem, catalog = contextual_catalogue
+    setattr(catalog[2], field, value)
+    catalog.save(str(stem.with_suffix(".po")))
+    with pytest.raises(AssertionError):
+        test_manage_compiled_catalog_matches_po_semantics("example")
+
+
+@pytest.mark.parametrize(
+    "key,value",
+    [
+        ("Language", "fr"),
+        ("Plural-Forms", "nplurals=2; plural=(n > 1);"),
+        ("Content-Type", "text/plain; charset=ISO-8859-1"),
+        ("PO-Revision-Date", "2026-12-04 12:00+0000"),
+    ],
+)
+def test_compiled_catalogue_rejects_meaningful_metadata_changes(contextual_catalogue, key, value):
+    stem, catalog = contextual_catalogue
+    catalog.metadata[key] = value
+    catalog.save(str(stem.with_suffix(".po")))
+    with pytest.raises(AssertionError):
+        test_manage_compiled_catalog_matches_po_semantics("example")
+
+
+@pytest.mark.parametrize("flags", [[], ["fuzzy"]])
+def test_compiled_catalogue_rejects_incomplete_active_messages(contextual_catalogue, flags):
+    stem, catalog = contextual_catalogue
+    catalog.append(polib.POEntry(msgid="Unfinished", msgstr="Entwurf" if flags else "", flags=flags))
+    catalog.save(str(stem.with_suffix(".po")))
+    catalog.save_as_mofile(str(stem.with_suffix(".mo")))
     with pytest.raises(AssertionError):
         test_manage_compiled_catalog_matches_po_semantics("example")
 

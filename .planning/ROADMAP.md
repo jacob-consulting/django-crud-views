@@ -91,7 +91,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [ ] **Phase 06.62: Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) (INSERTED)** - rc1 wave 1: accurate public imports, ordered-down class rename and user-facing stability policy.
 - [x] **Phase 06.63: Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439) (INSERTED)** - rc1 wave 1: Django coverage, release-version tooling, demo pin and current security policy. (completed 2026-12-04)
 - [ ] **Phase 06.64: Fix the README quick start and make every reference page reachable (#440) (INSERTED)** - rc1 wave 1: execute the real quick start, cover documentation navigation and remove reference process wording.
-- [ ] **Phase 06.65: Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) (INSERTED)** - rc1 wave 1: non-blocking theme checks against the PR's core checkout.
+- [x] **Phase 06.65: Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) (INSERTED)** - rc1 wave 1: non-blocking theme checks against the PR's core checkout. (completed 2026-12-04)
 - [ ] **Phase 06.66: Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) (INSERTED)** - rc1 wave 2: explicit API tiers, template-tag catalogue and export/docs guard.
 - [ ] **Phase 06.67: Restructure the 1.0 migration guide so upgraders start with the checklist (#443) (INSERTED)** - rc1 wave 2: checklist-first guide, grouped TOC and preserved links/tests.
 - [ ] **Phase 06.68: Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) (INSERTED)** - rc1 wave 2: copy-paste template docs and layout-chain warning.
@@ -2995,7 +2995,7 @@ Plans:
 4. The job never blocks a merge.
 **Out of scope:** AdminLTE, Extensions and making checks blocking (all remain in #434), plus theme-side test fixes.
 **Wave coordination:** Phase 06.63 updates the existing `CONTRIBUTING.md` matrix line; this phase adds a new section in separate hunks. Preserve all phases' entries if shared changelog headings conflict.
-**Plans:** 1/1 plans executed
+**Plans:** 1/1 plans complete
 
 Plans:
 - [x] 06.65-01-PLAN.md

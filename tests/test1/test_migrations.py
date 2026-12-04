@@ -67,7 +67,7 @@ def test_workflow_model_labels_english():
     assert (generic_key.ct_field, generic_key.fk_field) == ("workflow_object_content_type", "workflow_object_pk")
 
 
-@pytest.mark.django_db
+@pytest.mark.django_db(transaction=True)
 def test_workflow_metadata_only_migration():
     loader = MigrationLoader(connection)
     predecessor = ("cvw", "0002_rename_workflow_object_id_to_pk")
@@ -101,11 +101,12 @@ def test_workflow_metadata_only_migration():
     assert [index.name for index in options["indexes"]] == ["cvw_workflo_workflo_idx"]
     assert new_model.fields.keys() == old_model.fields.keys()
     for name, old_field in old_model.fields.items():
-        old_name, old_path, old_args, old_kwargs = old_field.deconstruct()
-        new_name, new_path, new_args, new_kwargs = new_model.fields[name].deconstruct()
+        # State dictionary keys carry field identity; rendered fields may also acquire .name.
+        old_path, old_args, old_kwargs = old_field.deconstruct()[1:]
+        new_path, new_args, new_kwargs = new_model.fields[name].deconstruct()[1:]
         if name in WORKFLOW_FIELD_LABELS:
             assert new_kwargs.pop("verbose_name") == WORKFLOW_FIELD_LABELS[name]
-        assert (new_name, new_path, new_args, new_kwargs) == (old_name, old_path, old_args, old_kwargs)
+        assert (new_path, new_args, new_kwargs) == (old_path, old_args, old_kwargs)
 
     out = StringIO()
     call_command("sqlmigrate", *target, stdout=out, stderr=out)

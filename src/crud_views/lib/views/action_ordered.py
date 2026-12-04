@@ -67,5 +67,5 @@ class OrderedDownView(ActionView):
         return True
 
 
-class OrderedUpDownPermissionRequired(CrudViewPermissionRequiredMixin, OrderedDownView):  # this file
+class OrderedDownViewPermissionRequired(CrudViewPermissionRequiredMixin, OrderedDownView):  # this file
     cv_permission = "change"

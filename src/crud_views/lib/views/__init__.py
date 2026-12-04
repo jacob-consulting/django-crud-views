@@ -1,7 +1,7 @@
 from .action import ActionView, ActionViewPermissionRequired
 from .action_ordered import (
     OrderedDownView,
-    OrderedUpDownPermissionRequired,
+    OrderedDownViewPermissionRequired,
     OrderedUpView,
     OrderedUpViewPermissionRequired,
 )
@@ -44,7 +44,7 @@ __all__ = [
     "ManageView",
     "MessageMixin",
     "OrderedDownView",
-    "OrderedUpDownPermissionRequired",
+    "OrderedDownViewPermissionRequired",
     "OrderedUpView",
     "OrderedUpViewPermissionRequired",
     "RedirectChildView",

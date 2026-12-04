@@ -158,7 +158,7 @@ INVENTORY = (
     ),
     Entry(
         "core-ordered-down",
-        (V + "OrderedUpDownPermissionRequired",),
+        (V + "OrderedDownViewPermissionRequired",),
         "permission",
         "write",
         403,

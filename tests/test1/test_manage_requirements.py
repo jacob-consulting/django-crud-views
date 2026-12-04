@@ -55,7 +55,7 @@ CORE_CASES = [
     (core.OrderedUpView, None),
     (core.OrderedUpViewPermissionRequired, "change"),
     (core.OrderedDownView, None),
-    (core.OrderedUpDownPermissionRequired, "change"),
+    (core.OrderedDownViewPermissionRequired, "change"),
     (CustomFormView, None),
     (CustomFormViewPermissionRequired, "view"),
     (CustomFormNoObjectView, None),

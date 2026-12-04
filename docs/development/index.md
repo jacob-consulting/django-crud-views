@@ -28,6 +28,41 @@ The package's static JavaScript (`formset.js`, `modal.js`, `toggle.js`, `tooltip
 task test-js
 ```
 
+From the repository root, `npm test` runs the ordinary Node/jsdom suite. It requires the installed JavaScript
+dependencies but no Python, Django or `.nox` runtime. Ordinary Python tests likewise remain Node-free unless an
+explicit cross-runtime tracer is selected.
+
+```bash
+npm test
+```
+
+The real Django fragment/FormData/POST bridge is a **separate required acceptance command**:
+
+```bash
+CV_FRAGMENT_PYTHON="$PWD/.nox/crispy_floor-3-12-django-6-0/bin/python" \
+PYTHONPATH="$PWD/src:$PWD" npm run test:integration
+```
+
+`CV_FRAGMENT_PYTHON` must name an existing executable interpreter with the test dependencies; use the appropriate
+already prepared supported-series runtime. The checkout `PYTHONPATH` ensures it imports this source tree. This
+integration route fails when the explicit runtime is absent, non-executable or cannot run Django; it never silently
+skips or installs dependencies. A passing `npm test` does not substitute for this route. Full supported-series and
+source-bound acceptance records additionally require their declared Python, browser, documentation and quality gates.
+
+## Documentation checks
+
+After the [development setup](#setup), run these commands from the repository root with an already prepared
+docs interpreter containing the versions locked in `docs/requirements.txt`:
+
+```bash
+python -m unittest tests.docs_navigation
+python -m mkdocs build --strict
+```
+
+The navigation check follows the configured MkDocs plugins from the root and requires every Markdown page to
+be reachable. Core pytest intentionally does not collect this docs-only module. Missing docs dependencies fail
+the command rather than skipping it. The existing docs CI job runs this check before the strict build.
+
 ## Run example application
 
 Now let's run the example application with the `bootstrap5` theme:

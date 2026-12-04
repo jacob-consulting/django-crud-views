@@ -419,7 +419,7 @@ in [Copied delete templates](../migrating-1.0.md#copied-delete-templates-with-in
 
 ### Protected-preview public surface
 
-The following inventory is the contract for copied templates and the Phase 7 stability reference:
+The following inventory is the contract for copied templates:
 
 | Public name | Contract |
 |---|---|

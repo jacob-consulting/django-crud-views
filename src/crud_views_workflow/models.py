@@ -9,8 +9,8 @@ class WorkflowInfo(models.Model):
     transition = models.CharField(_("Transition"), max_length=255)
     state_old = models.CharField(_("Old state"), max_length=255)
     state_new = models.CharField(_("New state"), max_length=255)
-    # NOSONAR S6553: NULL = no comment given, kept for existing rows
-    comment = models.TextField(_("Comment"), null=True, blank=True)
+    # NULL = no comment given, kept for existing rows.
+    comment = models.TextField(_("Comment"), null=True, blank=True)  # NOSONAR S6553
     user = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("Actor"), on_delete=models.SET_NULL, null=True)
     timestamp = models.DateTimeField(_("Timestamp"), auto_now_add=True)
     data = models.JSONField(_("Data"), default=dict, blank=True, null=True)

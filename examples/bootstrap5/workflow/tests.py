@@ -23,6 +23,21 @@ class CampaignWorkflowTest(WorkflowTestCase):
         self.assertContains(resp, "Spring Newsletter")
         self.assertContains(resp, "snippet-panels")
 
+    def test_list_defaults_to_name_order(self):
+        winter = Campaign.objects.create(name="Winter Newsletter")
+        autumn = Campaign.objects.create(name="Autumn Newsletter")
+        summer = Campaign.objects.create(name="Summer Newsletter")
+
+        response = self.client.get(reverse("campaign-list"))
+
+        self.assertEqual(response.status_code, 200)
+        records = list(response.context["table"].data)
+        self.assertEqual(records, [autumn, self.campaign, summer, winter])
+        self.assertEqual(
+            [record.name for record in records],
+            ["Autumn Newsletter", "Spring Newsletter", "Summer Newsletter", "Winter Newsletter"],
+        )
+
     def test_list_sort_by_state(self):
         error = Campaign.objects.create(name="Autumn Newsletter", state=CampaignState.ERROR)
         completed = Campaign.objects.create(name="Winter Newsletter", state=CampaignState.COMPLETED)

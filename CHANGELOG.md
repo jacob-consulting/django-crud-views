@@ -522,6 +522,10 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   pairs while allowing extraction-date and source-line changes. Completely unmarked new text
   still needs review; see the [translation workflow](docs/development/i18n.md).
 
+- **Naming-check diagnostics** (#436): `viewset.E002`, `E003`, `E200` and `E201` now identify the
+  class/context, attribute and rejected value alongside the existing naming rule. Missing attributes
+  report that they do not exist or are not set. Check IDs are unchanged.
+
 - **Shared Guardian object grants** (#385): package own-object and ancestor checks reuse loaded grants on the
   Python user while each destination keeps independent permission/state checks. Normal requests get fresh
   users; tests, shells or background work retaining a user should re-fetch it after permission changes to
@@ -583,6 +587,18 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 - **Translated list headers and property counts** (#437): the stock `Object` / `Action` headings
   now translate, and accordion badges correctly render singular and plural property counts
   (`Eigenschaft` / `Eigenschaften` in German).
+
+- **Workflow state sorting** (#436): the example, reference documentation and test-app tables now order
+  state badges by the stored `state` field, so sorting by state returns a page instead of a 500.
+
+- **Polymorphic form selection** (#436): create GET and POST requests with unknown or foreign content-type
+  IDs now return 404. A selected subtype absent from a configured form map returns 404 on both create and
+  update; missing or empty form maps remain configuration errors. The subtype picker is unchanged, so
+  configure forms for every subtype it offers.
+
+- **Example Campaign ordering** (#436): the ordinary list defaults to name order without pagination warnings.
+  The example's `0003_campaign_ordering` migration follows `0002_translatable_verbose_names` and changes
+  model options only, preserving the verbose names without changing stored data or the table layout.
 
 - **Experimental navigation dropdowns** (#423): dropdown links now use Bootstrap's own item styling,
   keeping their text readable inside a dark navbar. The separate `experimental-navigation-top:dropdown-link`

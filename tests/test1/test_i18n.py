@@ -1,8 +1,13 @@
 import gettext as gettext_mod
+import importlib
 import json
+import os
 import re
 import shutil
+import subprocess
 import sys
+import sysconfig
+import textwrap
 from pathlib import Path
 
 import pytest
@@ -57,6 +62,103 @@ def test_list_headers_german():
         assert entry.msgstr == german
         assert "templates/crud_views/view_list.content.html" in {path for path, _ in entry.occurrences}
         assert compiled.gettext(source) == german
+
+
+def test_object_detail_without_guardian():
+    # Follow the parent's source/installed mode; never import a sibling checkout.
+    packages = ("crud_views", "crud_views_object_detail")
+    origins = {name: Path(importlib.import_module(name).__file__).resolve().parent for name in packages}
+    installed = {Path(sysconfig.get_path(key)).resolve() for key in ("purelib", "platlib")}
+    for name, origin in origins.items():
+        assert origin == REPO / "src" / name or origin in {root / name for root in installed}, origin
+    env = {
+        **os.environ,
+        "PYTHONPATH": os.pathsep.join(dict.fromkeys(str(path.parent) for path in origins.values())),
+        "CV_ACCESS_RECORD_REQUESTS": "0",
+    }
+    env.pop("DJANGO_SETTINGS_MODULE", None)
+    code = textwrap.dedent("""
+        import gettext
+        import importlib
+        import json
+        import sys
+        from pathlib import Path
+        import polib
+        from django.conf import settings
+        from lxml import html
+
+        origins = json.loads(sys.argv[1])
+        for name, expected in origins.items():
+            actual = Path(importlib.import_module(name).__file__).resolve().parent
+            assert str(actual) == expected, (name, actual, expected)
+        settings.configure(
+            SECRET_KEY="isolated-object-detail-i18n",
+            INSTALLED_APPS=["django.contrib.auth", "django.contrib.contenttypes",
+                            "crud_views", "crud_views_object_detail"],
+            TEMPLATES=[{"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": True}],
+            USE_I18N=True, LANGUAGE_CODE="en",
+        )
+        import django
+        django.setup()
+        from django.apps import apps
+        from django.template import Context, Template
+        from django.test import override_settings
+        from django.utils.translation import override
+        from crud_views_object_detail.lib.resolvers import ResolvedGroup, ResolvedProperty
+
+        assert not apps.is_installed("guardian")
+        assert not apps.is_installed("crud_views_guardian")
+        template = Template("{% load crud_views_object_detail %}{% render_group group %}")
+        for language, headers in (("de", ["Eigenschaft", "Wert"]), ("en", ["Property", "Value"])):
+            for pack in ("accordion", "striped-rows", "table-inline"):
+                for count in (1, 2):
+                    group = ResolvedGroup(title="General", properties=[
+                        ResolvedProperty(path=f"name{i}", label="Name", value="<unsafe>", type="char")
+                        for i in range(count)
+                    ])
+                    with override(language), override_settings(CRUD_VIEWS_OBJECT_DETAIL_TEMPLATE_PACK_LAYOUT=pack):
+                        rendered = template.render(Context({"group": group}))
+                    document = html.fromstring(rendered)
+                    assert [th.text_content() for th in document.cssselect("thead th")] == headers, rendered
+                    assert "<unsafe>" in document.text_content()
+                    assert not document.cssselect("unsafe")
+                    if pack == "accordion":
+                        words = ("Eigenschaft", "Eigenschaften") if language == "de" else ("property", "properties")
+                        assert document.cssselect(".badge")[0].text_content() == f"{count} {words[count - 1]}"
+
+        directory = Path(origins["crud_views_object_detail"]) / "locale/de/LC_MESSAGES"
+        catalog = polib.pofile(str(directory / "django.po"))
+        binary = polib.mofile(str(directory / "django.mo"))
+        with (directory / "django.mo").open("rb") as stream:
+            compiled = gettext.GNUTranslations(stream)
+        for source, german in (("Property", "Eigenschaft"), ("Value", "Wert")):
+            entry = catalog.find(source)
+            assert entry is not None and not entry.obsolete and entry.translated()
+            assert entry.msgstr == binary.find(source).msgstr == compiled.gettext(source) == german
+            for pack in ("accordion", "striped-rows", "table-inline"):
+                assert f"templates/crud_views_object_detail/layouts/{pack}/group.html" in {
+                    path for path, _ in entry.occurrences
+                }
+        singular, plural = "%(count)s property", "%(count)s properties"
+        entry = catalog.find(singular)
+        assert entry is not None and not entry.obsolete and entry.translated()
+        assert entry.msgid_plural == binary.find(singular).msgid_plural == plural
+        expected = {0: "%(count)s Eigenschaft", 1: "%(count)s Eigenschaften"}
+        assert entry.msgstr_plural == binary.find(singular).msgstr_plural == expected
+        assert compiled.ngettext(singular, plural, 1) % {"count": 1} == "1 Eigenschaft"
+        assert compiled.ngettext(singular, plural, 2) % {"count": 2} == "2 Eigenschaften"
+        print("OBJECT_DETAIL_WITHOUT_GUARDIAN_OK", json.dumps(origins, sort_keys=True))
+    """)
+    result = subprocess.run(
+        [sys.executable, "-c", code, json.dumps({name: str(path) for name, path in origins.items()})],
+        cwd=REPO,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "OBJECT_DETAIL_WITHOUT_GUARDIAN_OK" in result.stdout
 
 
 @pytest.mark.django_db

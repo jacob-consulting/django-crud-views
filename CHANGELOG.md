@@ -756,6 +756,9 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Added
 
+- **Django 6.1 support** (#439): Django 6.1 joins the supported series alongside
+  Django 4.2, 5.2 and 6.0.
+
 - **Experimental navigation** (#423): opt-in `crud_views_experimental.navigation` ships in 1.0.0 with named
   static/dynamic menus, owner-rooted complete entity trees, explicit CRUD targets, scoped active selection,
   retained metadata and reusable HTML/data results. Applications own queries and destination choices;

@@ -6,6 +6,10 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Maintenance
 
+- **Downstream compatibility checks** (#441): run the Tabler and CoreUI suites
+  against source-changing core PRs, weekly and on demand, with installed-core
+  provenance and advisory failure reporting. Document failure triage and reproduction.
+
 - **SonarQube cleanup** (#426): simplify local control flow and test assertions while preserving
   public APIs, permission checks, query budgets and rendered output. Installed compatibility,
   browser and distribution checks cover the cleanup; no migration is required.

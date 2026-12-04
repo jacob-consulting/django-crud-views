@@ -5,17 +5,16 @@ current_phase: 08
 current_phase_name: Cut rc1 and launch the ecosystem
 current_plan: Not started
 status: planning
-stopped_at: "Phase 08 added for issue #449, ready to plan; waves 1–3 and manual launch steps recorded"
-last_updated: "2026-12-03T20:24:16.241Z"
+stopped_at: Phase 06.65 context gathered
+last_updated: "2026-12-04T07:51:35.704Z"
 last_activity: 2026-12-03
 last_activity_desc: "Phase 08 added for issue #449, ready to plan"
-state_head: d601b83ac90d4155bfae680594fe9dca5c68f7a7
+state_head: be63be4f0ad80d6d1168c4984faab5b3e10ea214
 progress:
   total_phases: 79
   completed_phases: 65
   total_plans: 388
   completed_plans: 388
-  percent: 82
 milestone_name: milestone
 ---
 
@@ -3489,6 +3488,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-03T04:53:04.747Z
-Stopped at: Phase 08 added for issue #449, ready to plan; waves 1–3 and manual launch steps recorded
-Resume file: None
+Last session: 2026-12-04T07:51:21.704Z
+Stopped at: Phase 06.65 context gathered
+Resume file: .planning/phases/06.65-run-the-tabler-and-coreui-test-suites-against-core-in-ci-dow/06.65-CONTEXT.md

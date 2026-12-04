@@ -480,3 +480,6 @@ def _button_class_key_messages(defaults) -> list[CheckMessage]:
             )
 
     return messages
+
+
+# Temporary source trigger for the phase 06.65 UAT canary replay.

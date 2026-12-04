@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 from django.core.checks import ERROR
-from django.urls import include, path
+from django.urls import include, path, reverse
 
 README = Path(__file__).resolve().parents[2] / "README.md"
 
@@ -41,10 +41,25 @@ def test_readme_system_checks():
 
 @pytest.mark.urls("tests.test1.test_readme_snippet")
 @pytest.mark.django_db
-def test_readme_minimal_list_renders(client_user_author_view, author_douglas_adams):
-    # Author "list" view registers at the ViewSet path "readme/"
-    response = client_user_author_view.get("/readme/")
+@pytest.mark.parametrize(
+    ("key", "permission"),
+    [("list", "view"), ("detail", "view"), ("create", "add"), ("update", "change"), ("delete", "delete")],
+)
+def test_readme_crud_pages_render(request, author_douglas_adams, key, permission):
+    client = request.getfixturevalue(f"client_user_author_{permission}")
+    kwargs = {"pk": author_douglas_adams.pk} if key in {"detail", "update", "delete"} else {}
+    response = client.get(reverse(cv_readme.get_router_name(key), kwargs=kwargs))
     assert response.status_code == 200
     content = response.content.decode()
-    assert author_douglas_adams.first_name in content
-    assert author_douglas_adams.last_name in content
+    if key in {"list", "detail", "delete"}:
+        assert author_douglas_adams.first_name in content
+        assert author_douglas_adams.last_name in content
+    if key in {"create", "update"}:
+        for field in ("first_name", "last_name"):
+            assert f'name="{field}"' in content
+            if key == "update":
+                assert f'value="{getattr(author_douglas_adams, field)}"' in content
+    if key == "delete":
+        assert str(author_douglas_adams) in content
+        assert re.search(r'<form\b[^>]*\bmethod="post"', content)
+        assert 'name="csrfmiddlewaretoken"' in content

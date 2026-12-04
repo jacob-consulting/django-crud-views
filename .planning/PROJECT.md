@@ -19,6 +19,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 ### Validated
 
 - ✓ Django 6.1 core/example CI, guarded example dependency resolution, rc-capable version tooling and current six-app security policy — Phase 06.63 (#439); four plans, 20/20 verified and three maintainer acceptance reviews passed. Regular matrices retain 4.2/5.2/6.1 under the approved amendment; latest-head CI follows the push.
+- ✓ Tabler and CoreUI run their complete theme-owned sessions against the selected core checkout as advisory PR checks, with installed-source provenance and contributor triage guidance — Phase 06.65 (#441); 11/11 verification, 2/2 human UAT and hosted green/red/green passed. Temporary replay PRs closed unmerged; shipping remains separate.
 
 - ✓ Earlier ordinary theme classes control the opt-in stock tree's visual defaults while stock Bootstrap geometry, independent ancestor styling and keyboard disclosure remain preserved — Phase 06.58 (#430); 2/2 plans, 9/9 must-haves, clean deep review and 24/24 UI audit. Existing class slots and paired migration guidance carry the change; shipping remains separate.
 
@@ -206,6 +207,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Regular matrices retain Django 4.2/5.2/6.1; retire 6.0 from regular CI while floor policy stays separate | Maintainer amendment after PR #452 acceptance; avoid duplicate regular 6.x coverage | Adopted — Phase 06.63 |
+| Run theme-owned sessions in two independent advisory jobs and preserve failed suite outcomes alongside installed-core provenance | Catch downstream contract breaks without blocking merges or copying theme setup into core | Validated Phase 06.65; hosted green/red/green, summary UAT and authenticated merge-box observation passed |
 | Keep overridable tree appearance in existing class slots and whole-selector :where() defaults, preserving structural and interaction rules | Let earlier ordinary theme classes control compact/plain presentation without new APIs or dimension settings; retain measured Bootstrap geometry through existing p-2 and mb-0 defaults | Validated Phase 06.58; original stock baseline, native keyboard behavior and strict source-bound focused/full reports pass |
 | Resolve one saved questionnaire tree from an explicit authorized root and the real flat view; keep request, source and destination permissions separate | Demonstrates the existing API with a bounded example while preserving nested routes and avoiding a shared package change | Validated Phase 06.57; request regressions and both human UAT checks pass |
 | Bundle experimental navigation in one explicitly enabled Django app and retain its experimental compatibility policy | Keep core-only startup inert and package ownership clear without a second release process | Validated Phase 06.56; installed-wheel omission/activation and classified inventory pass |
@@ -321,4 +323,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-04 after Phase 06.63 completion*
+*Last updated: 2026-12-04 after Phase 06.63 and Phase 06.65 completion*

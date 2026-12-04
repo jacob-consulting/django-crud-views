@@ -31,6 +31,7 @@
 - [Bulk actions](bulk_actions.md) — current-page selection on table and card views, submitted to registered action form views
 - [Link access](link_access.md) — decide permission and state for a link from caller-supplied objects
 - [Context Buttons](context_buttons.md) — context action buttons for navigation within and across viewsets
+- [Action menus](action_menus.md) — group actions into dropdown menus and button groups
 - [Breadcrumb](breadcrumb.md) — a Bootstrap breadcrumb following the ViewSet hierarchy
 - [ViewSet Navigation](navbar.md) — opt-in owner identity and section links across descendant pages
 - [Experimental navigation](../experimental/navigation.md) — named dynamic menus and complete entity trees, with reusable HTML/data results

@@ -20,6 +20,7 @@ nav:
     - Lists & tables:
         - card-list-view.md
         - ordered_view.md
+        - bulk_actions.md
     - Forms & formsets:
         - formsets.md
         - Conditional groups & formsets: conditional.md
@@ -29,6 +30,7 @@ nav:
         - action_view.md
         - link_access.md
         - context_buttons.md
+        - action_menus.md
         - navbar.md
         - breadcrumb.md
         - modals.md
@@ -37,6 +39,7 @@ nav:
         - polymorphic_view.md
         - guardian.md
         - resources.md
+        - manage.md
     - Theming:
         - templates.md
         - messages.md
@@ -44,4 +47,5 @@ nav:
         - assets.md
         - javascript.md
         - icons.md
+        - buttons.md
     - settings.md

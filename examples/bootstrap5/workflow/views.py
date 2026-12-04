@@ -33,7 +33,7 @@ class CampaignForm(CrispyModelForm):
 class CampaignTable(Table):
     id = LinkDetailColumn()
     name = tables.Column(attrs=Table.ca.w70)
-    state = tables.Column(verbose_name=_("state"), accessor="state_badge", attrs=Table.ca.w20)
+    state = tables.Column(verbose_name=_("state"), accessor="state_badge", order_by="state", attrs=Table.ca.w20)
 
 
 class CampaignListView(BreadcrumbMixin, ListViewTableMixin, ListViewPermissionRequired):

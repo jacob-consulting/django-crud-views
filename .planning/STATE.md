@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 08
-current_phase_name: Cut rc1 and launch the ecosystem
+current_phase: "06.65"
+current_phase_name: "Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441)"
 current_plan: Not started
-status: planning
+status: executing
 stopped_at: Phase 06.65 context gathered
-last_updated: "2026-12-04T07:51:35.704Z"
+last_updated: "2026-12-04T08:23:19.518Z"
 last_activity: 2026-12-03
 last_activity_desc: "Phase 08 added for issue #449, ready to plan"
-state_head: be63be4f0ad80d6d1168c4984faab5b3e10ea214
+state_head: fa634e4ad712b1ad82b8ead9e732168e0fa116b6
 progress:
   total_phases: 79
   completed_phases: 65
-  total_plans: 388
+  total_plans: 389
   completed_plans: 388
 milestone_name: milestone
 ---
@@ -32,10 +32,10 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 
 ## Current Position
 
-Phase: 08 — Cut rc1 and launch the ecosystem (#449)
+Phase: 06.65 (Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441)) — READY TO EXECUTE
 Current Plan: Not started
-Total Plans in Phase: 0
-Status: Ready to plan
+Total Plans in Phase: 1
+Status: Ready to execute
 Last activity: 2026-12-03 — Phase 08 added for issue #449, ready to plan
 
 Next: $gsd-plan-phase 08

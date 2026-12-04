@@ -2985,9 +2985,10 @@ Plans:
 4. The job never blocks a merge.
 **Out of scope:** AdminLTE, Extensions and making checks blocking (all remain in #434), plus theme-side test fixes.
 **Wave coordination:** Phase 06.63 updates the existing `CONTRIBUTING.md` matrix line; this phase adds a new section in separate hunks. Preserve all phases' entries if shared changelog headings conflict.
-**Plans:** 0 plans
+**Plans:** 0/1 plans executed
 
 Plans:
+- [ ] 06.65-01-PLAN.md
 - [ ] TBD (run $gsd-plan-phase 06.65 to break down)
 
 ### Phase 06.66: Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) (INSERTED)

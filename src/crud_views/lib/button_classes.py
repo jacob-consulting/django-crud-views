@@ -42,7 +42,7 @@ DEFAULT_BUTTON_CLASSES: dict[str, str | None] = {
     "card:secondary": "btn btn-secondary btn-sm",
     "card:tertiary": "btn btn-outline-secondary btn-sm",
     "card:danger": "btn btn-secondary btn-sm",
-    "context:container": "btn-group btn-group-lg",
+    "context:container-canary-broken": "btn-group btn-group-lg",
     "list:container": "btn-group btn-group-xs",
     "card:container": "d-flex gap-2",
     # container structure (#261): the items in a <ul class=container-list> (None: no list), each in an

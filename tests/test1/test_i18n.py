@@ -35,6 +35,14 @@ def test_object_detail_verbose_name_extracted():
     assert 'msgid "Crud Views Object Detail"' in _po("crud_views_object_detail")
 
 
+def test_unused_configuration_template_removed():
+    from django.template import TemplateDoesNotExist
+    from django.template.loader import get_template
+
+    with pytest.raises(TemplateDoesNotExist):
+        get_template("crud_views/shared/config.html")
+
+
 def test_list_headers_german():
     import polib
     from django.template.loader import render_to_string

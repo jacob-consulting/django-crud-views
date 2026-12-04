@@ -13,6 +13,7 @@ from django.core.exceptions import ValidationError
 from django.forms.models import BaseInlineFormSet, inlineformset_factory, modelform_factory
 from django.test import Client, RequestFactory, override_settings
 from django.urls import clear_url_caches, reverse
+from django.utils import translation
 
 from crud_views.lib.crispy import CrispyModelForm, CrispyViewMixin
 from crud_views.lib.formsets import FormSet, FormSetMixin, FormSets, InlineFormSet
@@ -293,6 +294,42 @@ def test_direct_all_valid_rejects_extra(policy_routes, policy_world):
     tree = runtime(policy_routes, policy_world, payload)
     assert tree.all_valid() is False
     assert tree.x_formsets[0].instance.non_form_errors().as_data()[0].code == "cv_additions_not_allowed"
+
+
+@pytest.mark.parametrize(
+    "code, english, german",
+    [
+        ("cv_invalid_row", "Invalid row.", "Ungültige Zeile."),
+        ("cv_additions_not_allowed", "Additions are not allowed.", "Das Hinzufügen ist nicht erlaubt."),
+    ],
+)
+def test_formset_policy_errors_german(policy_routes, policy_world, monkeypatch, code, english, german):
+    url, payload = editor(policy_routes, policy_world)
+    prefix = f"books-{policy_world.parent.pk}-0"
+    payload["name"] = "Must not save"
+    payload[f"{prefix}-0-title"] = "must not edit"
+    payload[f"siblings-{policy_world.parent.pk}-0-0-title"] = "sibling must not edit"
+    payload[f"books-notes-{policy_world.parent.pk}-0-0-{policy_world.book.pk}-0-0-note"] = "must not edit note"
+    if code == "cv_invalid_row":
+        payload[f"{prefix}-0-id"] = "bad-pk"
+    else:
+        payload[f"{prefix}-1-title"] = "forged extra"
+    before = {model: list(model.objects.order_by("pk").values()) for model in (Publisher, Book, BookNote)}
+    saves = observe_saves(monkeypatch)
+    policy = observe_policy(monkeypatch)
+    with translation.override("de"):
+        response = policy_routes.client.post(url, payload)
+        assert response.status_code == 200
+        tree = response.context["formsets"]
+        errors = tree.x_formsets[0].instance.non_form_errors().as_data()
+        assert [(error.code, error.messages) for error in errors] == [(code, [german])]
+        rendered = response.content.decode(response.charset)
+        assert german in rendered
+        assert english not in rendered
+        assert tree.all_valid() is False
+    assert policy
+    assert saves == []
+    assert {model: list(model.objects.order_by("pk").values()) for model in before} == before
 
 
 def test_reclean_edit_only_extra_stays_invalid(policy_routes, policy_world):

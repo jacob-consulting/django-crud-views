@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-crud-views\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 00:14-0600\n"
+"POT-Creation-Date: 2026-12-04 00:18-0600\n"
 "PO-Revision-Date: 2026-04-01 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
@@ -1227,12 +1227,10 @@ msgstr ""
 "weitere Objekte betreffen."
 
 #: templates/crud_views/view_list.content.html:5
-#| msgid "Object:"
 msgid "Object"
 msgstr "Objekt"
 
 #: templates/crud_views/view_list.content.html:6
-#| msgid "Actions"
 msgid "Action"
 msgstr "Aktion"
 

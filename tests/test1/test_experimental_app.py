@@ -8,6 +8,7 @@ import ast
 import gettext
 import os
 import re
+import shutil
 import subprocess
 import sys
 import textwrap
@@ -164,6 +165,25 @@ def test_navigation_catalogue_ownership():
     with (experimental / "django.mo").open("rb") as stream:
         compiled = gettext.GNUTranslations(stream)
     assert all(compiled.gettext(msgid) == german for msgid, german in MESSAGES.items())
+
+
+@pytest.mark.parametrize("change", ["timestamp", "source_lines"])
+def test_navigation_catalogue_ownership_accepts_extraction_only_changes(tmp_path, monkeypatch, change):
+    for package in ("crud_views", "crud_views_experimental"):
+        shutil.copytree(ROOT / "src" / package, tmp_path / "src" / package)
+    monkeypatch.setattr(sys.modules[__name__], "ROOT", tmp_path)
+    if change == "timestamp":
+        for package in ("crud_views", "crud_views_experimental"):
+            directory = ROOT / "src" / package / "locale/de/LC_MESSAGES"
+            catalog = polib.pofile(str(directory / "django.po"))
+            catalog.metadata.pop("POT-Creation-Date", None)
+            catalog.save_as_mofile(str(directory / "django.mo"))
+    else:
+        catalog = polib.pofile(str(ROOT / "src/crud_views_experimental/locale/de/LC_MESSAGES/django.po"))
+        for source in {path for entry in catalog for path, _ in entry.occurrences}:
+            path = ROOT / "src/crud_views_experimental" / source
+            path.write_text("\n\n" + path.read_text())
+    test_navigation_catalogue_ownership()
 
 
 @pytest.mark.parametrize("template", ["tree", "navbar"])

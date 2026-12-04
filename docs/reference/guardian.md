@@ -218,31 +218,22 @@ failing that page. A configured anonymous backing user still supplies object gra
 identity or an exception from a project hook still propagates. Top-level list hooks and protected request
 responses keep their existing anonymous behavior.
 
-### Measured list-row grant reuse
+### List-row grant reuse
 
-The historical stage-2 shared-grant measurement on Python 3.12.3 / Django 6.0.10 / django-guardian 3.5.2 with
-SQLite in-memory used a real Guardian Publisher list with Details/Edit/Delete per row and recorded these
-complete-response SQL counts. Each request had a fresh user and
-explicitly warmed permission vocabulary; row grants were not primed. Direct view grants showed Details, hid
-Edit/Delete and excluded an ungranted row in both versions (`tests/test1/test_guardian_checker_costs.py`).
+Row actions share the user's loaded object grants. The shared checker loads one user/group pair per row
+when needed, and subsequent actions for that row reuse it. Each action still checks its required permission
+and state independently: a Details grant does not authorize Edit or Delete. Different rows have separate
+grant loads; this is not a bulk `prefetch_perms` of all page rows.
 
-| Visible rows | Before shared grants | With shared grants | Checker user/group SELECTs, with shared grants |
-|---|---:|---:|---:|
-| 0 | 7 | 7 | 0 / 0 |
-| 1 | 14 | 10 | 1 / 1 |
-| 3 | 26 | 14 | 3 / 3 |
+Known ancestor gates run before row access and state. Repeated checks on the same Python user can reuse
+loaded ancestor and row grants while those gates still run. A normal next request starts with a distinct
+user/checker. Warming Django's model-permission cache does not load Guardian object grants.
 
-The shared checker loads one user/group pair per row instead of one pair per action. List filtering, model
-permission reads, actor/session work and manage-group lookup retain their separate costs. These are fixture
-query counts, not response-time or customer-site savings. `prefetch_perms` is excluded: loading all page rows'
-grants together would be a separate change considered against this row-action measurement. See the separate
+List filtering, model-permission reads, actor/session work and manage-group lookup have separate costs.
+Gate invocations are not fixed SQL counts, and cache state, database configuration and custom hooks affect
+query costs and timing. Grant reuse alone is not a whole-response budget or a latency guarantee. See
 [navbar](navbar.md#measured-costs) and [child-link](context_buttons.md#permission-cost-and-configuration-failures)
-measurements for their first-load and already-loaded conditions. Stage 3a's separate 276-cell consumer record
-adds known ancestor gates: for example, a cold Guardian three-row own-action render changes from 6 permission
-queries / 0 ancestor calls to 10 / 6 when allowed, and from 6 / 0 to 4 / 6 when the ancestor denies (own/state
-calls then drop to zero). ContentTypes are warm and the source guard runs outside that isolated capture.
-Repeating on the same user yields zero permission SQL while gates still run. These are different scopes from
-the full-response table above; see the [stage-3a consumer measurements](context_buttons.md#permission-cost-and-configuration-failures).
+guidance for their first-load and already-loaded conditions.
 
 ## Create Views
 
@@ -332,8 +323,8 @@ button keeps its real list view. See the [migration guidance](../migrating-1.0.m
 
 ### Known ancestry and Cancel
 
-Every known-parent create consumer now checks the aligned known higher ancestors. Navbar child items already
-used that ancestry on every page (D-55); page create controls now apply the same known higher gates. On a
+Every known-parent create consumer checks the aligned known higher ancestors. Navbar child items and page
+create controls apply the same known higher gates, including on the create target's own ViewSet page. On a
 BookNote list page, a stricter Publisher `change` requirement can therefore hide both its context create button
 and its navbar create item until that higher grant is present. No ancestor or membership lookup is added to
 decide an ordinary link. Unknown higher levels stay unchecked and never shift a farther object into their place.
@@ -553,12 +544,12 @@ if the Books child ViewSet declares
 `AncestorPolicy(read=AncestorPermissions(nearest="change", higher="view"))`, its Books action is hidden or
 disabled and that collection request returns 403. Grant `change` on Publisher A: the action becomes usable and
 the collection returns 200, even with no visible Books. A grant on Publisher B does not authorize Publisher A's
-link. Known higher ancestors are now evaluated while rendering too, aligned to the destination's declared
+link. Known higher ancestors are evaluated while rendering too, aligned to the destination's declared
 ancestry. Unknown levels stay `None`, are not fetched, and cannot be filled by an object from another level.
 
 This applies to the shipped `GuardianListViewPermissionRequired` and `GuardianCardListViewPermissionRequired`
 and compatible queryset compositions. A legal `GuardianQuerysetMixin` composition without
-`GuardianParentPermissionMixin` now checks its declared immediate-parent policy and known higher ancestors,
+`GuardianParentPermissionMixin` checks its declared immediate-parent policy and known higher ancestors,
 including at Cancel to its nested list. Its delegated `cv_has_access(user, None)` result and row filtering
 remain unchanged.
 
@@ -583,12 +574,12 @@ remains authoritative.
 
 #### Limits and configuration failures
 
-Stage 3a also routes context/parent/sibling buttons, view-key and row/card actions, navbar items, the permission-only
-filter, core Cancel and bulk toolbar through the shared private check; stage 3b includes Guardian Cancel and
-every known-parent create consumer. Parent gates precede own permission and
+Context/parent/sibling buttons, view-key and row/card actions, navbar items, the permission-only filter,
+core/Guardian Cancel, bulk toolbar and every known-parent create consumer use the shared private check.
+Parent gates precede own permission and
 state; the filter never evaluates state.
 
-Stage 4 [generated breadcrumbs](breadcrumb.md#generated-link-access) use the private full check (`_link_access`)
+[Generated breadcrumbs](breadcrumb.md#generated-link-access) use the private full check (`_link_access`)
 for non-active container and object destinations, including their known higher gates. Both denial outcomes
 keep the label with no built or resolved URL. Project prefixes and the active item are exempt. Each
 destination decides independently over reused Guardian grants; the [user-object grant lifetime](#object-grant-lifetime)
@@ -607,7 +598,7 @@ Breadcrumbs additionally supply their existing scoped label-loaded ancestors on 
 guarded construction reuses the exact guard instances with zero additional ancestor-row reads. Direct
 construction keeps one scoped read per required label ancestor and mismatch404, without access-only lookups.
 These read budgets exclude permission SQL and project hook/label work.
-With default policies, parent `view` without `change` now hides child write links whose requests already deny. Unknown
+With default policies, parent `view` without `change` hides child write links whose requests deny. Unknown
 higher levels can still leave visible links whose requests deny. The
 [parent-only non-create limitation](#parent-only-non-create-limitation) can instead hide an ordinary link whose
 request allows; Cancel omits its own hook while retaining actor, ancestor and state checks. Request authorization
@@ -617,12 +608,6 @@ A configuration error in the parent check — a required key missing from the pa
 authorization records on another database than `default` — raises `ImproperlyConfigured` while the **hosting page renders its child action**, because this collection
 rendering path invokes the parent helper. This configuration failure is preserved, not caught or converted to
 hidden/disabled output.
-
-[Issue #318](https://github.com/jacob-consulting/django-crud-views/issues/318) supersedes
-[#312](https://github.com/jacob-consulting/django-crud-views/issues/312) for the core declaration guard and this
-bounded collection-link correction, without resolving all earlier visibility gaps. The independently opt-in
-URL helper in [#314](https://github.com/jacob-consulting/django-crud-views/issues/314) remains separate. No public
-parent-access or general URL-resolution API is introduced by this correction.
 
 ### Custom child-view compositions
 

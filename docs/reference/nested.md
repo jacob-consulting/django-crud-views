@@ -578,7 +578,7 @@ active actor even under unprotected ancestry, before any create override. See
 [Guardian collection links](guardian.md#parent-to-child-collection-links).
 
 A user with Book `view` and Publisher `change`, but without Publisher `view`, can open Publisher update while
-the default Books list GET returns 403. Both child renderers now hide or disable that Books control according
+the default Books list GET returns 403. Both child renderers hide or disable that Books control according
 to the destination's setting, with no usable disabled URL. Grant Publisher `view` and the same parent's empty
 Books collection is accessible. Custom own denials and action-state policy still apply; state is asked only
 after permission passes. Nested Guardian create links use `cv_create_has_access` for their parent permission.
@@ -591,18 +591,14 @@ or membership lookup. Missing immediate-parent state denies, including on unguar
 Resource leaves, non-CRUD views and direct calls. Cancel alone uses the existing parent-hook resolver:
 guarded requests reuse the parent without SQL; an unguarded view retains its one lookup. Built-in missing rows
 mean unavailable, while custom-hook exceptions propagate. Higher Cancel ancestors come only from guard state.
-Core create state and parent-button objects now use guard state; put shared annotations/scope in the parent
+Core create state and parent-button objects use guard state; put shared annotations/scope in the parent
 ViewSet's `get_queryset()`, not a view's `cv_get_parent_object()` override.
 
 Each eligible plain child link invokes its immediate-parent policy plus reached higher gates, not necessarily
-one SQL query per gate. Historical stage-2 child cases, remeasured for stage 3a on Python 3.12.3 / Django 6.0.10 /
-django-guardian 3.5.2, give 6/4/2/0 SQL queries with a plain parent and 8/6/4/2 with a strict Guardian parent, for both
-renderers in fresh-cold/warm-cold/fresh-warm/warm-warm Django model-cache/vocabulary states. These first-load
-figures match the earlier historical Django 5.2/Guardian 3.5 totals. Each measured layer fetches a fresh user;
-a warm Django model cache does not mean loaded Guardian grants. Repeated links on the same Python user reuse
+one SQL query per gate. A warm Django model cache does not mean loaded Guardian grants. Repeated links on the same Python user reuse
 the same parent's loaded grants, while distinct parents have separate loads and destination permission/state
 decisions remain independent. See the canonical
-[measurement conditions and permission cost](context_buttons.md#permission-cost-and-configuration-failures) and
+[permission cost and configuration guidance](context_buttons.md#permission-cost-and-configuration-failures) and
 [Guardian grant lifetime](guardian.md#object-grant-lifetime), including retained users and normal fresh requests.
 
 Parent-policy configuration errors propagate as `ImproperlyConfigured` during host rendering: a required key
@@ -611,16 +607,16 @@ records routed away from `default`. The parent gate runs before own access, so m
 for an actor whose own access is denied; `provider="none"` retains its early
 helper bypass before these validations. These failures are not ordinary hidden/disabled denials.
 
-These historical two-level costs do not measure stage 3b; the linked stage-3a record separates gate calls,
-permission SQL and Cancel's parent lookup. Normal requests still receive fresh Python users/checkers.
+Gate calls, permission SQL and Cancel's parent lookup are separate costs. Cache state, database configuration
+and custom hooks affect actual SQL and timing. Normal requests receive fresh Python users/checkers.
 
 Request enforcement remains authoritative for unknown levels and membership. Guardian object/list/create
-Cancel now checks known higher ancestors with its actor rule and composition validation intact. Parent-only
+Cancel checks known higher ancestors with its actor rule and composition validation intact. Parent-only
 non-create Cancel omits `cv_has_access`, including custom overrides, but checks actor, higher/immediate gates
 and state. Ordinary links still ask that own hook: a `PermissionRequired` base can hide a link whose request
 allows because it asks child model permission; a plain base follows its ordinary own hook. See the
 [bounded parent-only limitation](guardian.md#parent-only-non-create-limitation).
-Navbar child items already used aligned ancestors on every page; page create controls now apply the same
+Navbar child items use aligned ancestors on every page; page create controls apply the same
 known higher gates. Each button follows its actual target without a key rewrite. See
 [known ancestry and Cancel](guardian.md#known-ancestry-and-cancel).
 A visible link can still lead to 403 or a queryset-based 404; URL construction proves no authorization.

@@ -1,6 +1,6 @@
 import nox
 
-DJANGO_VERSIONS = ["4.2", "5.2", "6.0"]
+DJANGO_VERSIONS = ["4.2", "5.2", "6.0", "6.1"]
 CORE_TEST_EXTRAS = ".[polymorphic,workflow,ordered,test]"
 
 # Both complete suites must exercise the freshly installed distribution. Cached
@@ -218,8 +218,25 @@ def examples(session, django):
     session.install(f"django~={django}.0")
     session.install("--only-binary=lxml", ".[all,test,examples]", "-r", "requirements/demo.txt")
 
+    import_env = {"PYTHONPATH": ""}
+    session.run(
+        "python",
+        "-c",
+        """
+import django, platform, sys
+
+requested = sys.argv[1]
+installed = django.get_version()
+print(f"examples: Python {platform.python_version()}; installed Django {installed}; requested series {requested}")
+if django.VERSION[:2] != tuple(map(int, requested.split("."))):
+    sys.exit(f"examples: installed Django {installed} does not match requested series {requested}")
+""",
+        django,
+        env=import_env,
+    )
+
     with session.chdir("./examples/bootstrap5"):
-        session.run("pytest", *session.posargs)
+        session.run("pytest", *session.posargs, env=import_env)
 
 
 @nox.session(python="3.13", venv_backend="uv")

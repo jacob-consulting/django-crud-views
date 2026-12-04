@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 2
+open_count: 0
 waived_count: 14
-fixed_count: 45
+fixed_count: 47
 total_count: 61
-last_updated: 2026-12-04T09:53:55.111Z
+last_updated: 2026-12-04T10:37:00.593Z
 ---
 
 # Broken Windows Ledger
@@ -74,8 +74,8 @@ last_updated: 2026-12-04T09:53:55.111Z
 | 57 | 06.59 | deviation | tests/test1/test_guardian_content_types.py | 31 | Plan25 ct_routes initially erased shipped registrations loaded by its first request; existing fixture dependency now preserves them, proven by original/current ordered request regression. | fixed |  | 2026-12-02T23:15:49.701Z | 2026-12-02T23:16:25.769Z |
 | 58 | 06.59 | deviation | .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/evidence/30-01.json |  | Plan30 task1 exact module command fails before Django configuration; proven directory collection with audited identical 244-nodeid four-module selection passes, original failure logs retained and shared conftest unchanged. | fixed |  | 2026-12-02T23:57:39.693Z | 2026-12-02T23:57:49.747Z |
 | 59 | 06.59 | deviation | .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime.md |  | Plan34 exact final-range whitespace check exposed six historical review-report EOF blank lines; independent reviewer normalized EOF only, refreshed hash references and final exact checks passed. | fixed |  | 2026-12-03T04:49:16.949Z | 2026-12-03T04:49:17.085Z |
-| 60 | 06.65 | unrun-verify | .github/workflows/downstream.yml |  | Pending authenticated observation of red-run uploaded job summaries; reporter steps and visible warning annotations verified. | open |  | 2026-12-04T09:53:55.022Z |  |
-| 61 | 06.65 | unrun-verify | .github/workflows/downstream.yml |  | Pending literal red-stage PR merge-box observation; successful effective-main-rule reads and MERGEABLE API evidence show nonrequired canaries. | open |  | 2026-12-04T09:53:55.111Z |  |
+| 60 | 06.65 | unrun-verify | .github/workflows/downstream.yml |  | Pending authenticated observation of red-run uploaded job summaries; reporter steps and visible warning annotations verified. | fixed |  | 2026-12-04T09:53:55.022Z | 2026-12-04T10:37:00.508Z |
+| 61 | 06.65 | unrun-verify | .github/workflows/downstream.yml |  | Pending literal red-stage PR merge-box observation; successful effective-main-rule reads and MERGEABLE API evidence show nonrequired canaries. | fixed |  | 2026-12-04T09:53:55.111Z | 2026-12-04T10:37:00.593Z |
 
 ````json
 [
@@ -814,10 +814,10 @@ last_updated: 2026-12-04T09:53:55.111Z
     "file": ".github/workflows/downstream.yml",
     "line": null,
     "description": "Pending authenticated observation of red-run uploaded job summaries; reporter steps and visible warning annotations verified.",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-12-04T09:53:55.022Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-04T10:37:00.508Z",
     "milestone": "v1.0"
   },
   {
@@ -827,10 +827,10 @@ last_updated: 2026-12-04T09:53:55.111Z
     "file": ".github/workflows/downstream.yml",
     "line": null,
     "description": "Pending literal red-stage PR merge-box observation; successful effective-main-rule reads and MERGEABLE API evidence show nonrequired canaries.",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-12-04T09:53:55.111Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-04T10:37:00.593Z",
     "milestone": "v1.0"
   }
 ]

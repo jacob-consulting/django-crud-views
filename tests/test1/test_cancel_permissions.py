@@ -81,7 +81,7 @@ COLLECTED_VALID = {
     "BulkPublisherDeleteView BulkPublisherLockedArchiveView",
     "s3file": "S3FileDeleteView",
     "publisher_formset": "PublisherFormSetCreateView PublisherFormSetUpdateView",
-    "readme": "ReadmeAuthorCreate ReadmeAuthorUpdate ReadmeAuthorDelete",
+    "readme": "AuthorCreate AuthorUpdate AuthorDelete",
 }
 COLLECTED_INVALID = {
     "profile_check": "_ProfileCreateView",

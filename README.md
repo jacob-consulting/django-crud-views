@@ -51,6 +51,7 @@ class AuthorList(ListViewTableMixin, ListViewPermissionRequired):
 
 class AuthorDetail(ObjectDetailViewPermissionRequired):
     cv_viewset = cv_author
+    cv_property_display = [{"title": "Author", "properties": ["first_name", "last_name"]}]
 
 
 class AuthorCreate(CreateViewPermissionRequired):

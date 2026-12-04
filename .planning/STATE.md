@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.63"
 current_phase_name: "Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)"
-current_plan: 3
+current_plan: 4
 status: executing
-stopped_at: Completed 06.63-02-PLAN.md
-last_updated: "2026-12-04T06:22:46.803Z"
+stopped_at: Completed 06.63-03-PLAN.md
+last_updated: "2026-12-04T06:31:54.138Z"
 last_activity: 2026-12-04
-last_activity_desc: Phase 06.63 Plan 02 complete; JavaScript prerequisites and genuine-error controls verified
-state_head: 661da24769964cd774e55425e269835075b40508
+last_activity_desc: Phase 06.63 Plan 03 complete; rc transitions, security policy and Django support metadata verified
+state_head: 94440f3bd729ab23240a24198bbd9e1be650fd0c
 progress:
   total_phases: 79
   completed_phases: 65
   total_plans: 392
-  completed_plans: 390
+  completed_plans: 391
 milestone_name: milestone
 ---
 
@@ -33,14 +33,21 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 ## Current Position
 
 Phase: 06.63 (Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)) — EXECUTING
-Current Plan: 3
+Current Plan: 4
 Total Plans in Phase: 4
-Status: Ready to execute Plan 03
-Last activity: 2026-12-04 — Phase 06.63 Plan 02 complete; JavaScript prerequisites and genuine-error controls verified
+Status: Ready to execute Plan 04
+Last activity: 2026-12-04 — Phase 06.63 Plan 03 complete; rc transitions, security policy and Django support metadata verified
 
 Next: $gsd-execute-phase 06.63
 
-Progress: [████████░░] 82% of phases complete (65/79); 390/392 planned plans executed
+Progress: [████████░░] 82% of phases complete (65/79); 391/392 planned plans executed
+
+### Phase 06.63 plan 03 — 2026-12-04
+
+- Exact reviewed rc parser/serializer and parts settings pass 0.30.0 → rc1 → rc2 → final → patch across all four configured files in scratch. Initial, tracer-feedback and final runs each passed eight dry-run/actual observations with bump-my-version 1.8.7; real version remains 0.30.0 and tag refs are unchanged.
+- SECURITY now supports 0.30.x and the latest 1.0.0 pre-release during the rc period, excludes versions below 0.30 and names all six apps. Private reporting is preserved. Django 6.1 classifier and the standard Added changelog bullet retain older series and neighboring entries.
+- Task commits bd9f7214 and 84e0f3df precede immediate SUMMARY 94440f3b. The summary preserves reproducible probe code, all eight outcomes and unchanged-state hashes after disposable-script cleanup. No implementation deviations or verification failures.
+- ROADMAP accepted 3/4; STATE advanced once to Plan04 and 391/392. Global progress refresh was not repeated for the legacy milestone layout; original state.json bytes and unrelated REQUIREMENTS remain preserved. Fresh archives and full matrix belong to Plan04; release operations remain Phase08.
 
 ### Phase 06.63 plan 02 — 2026-12-04
 
@@ -2820,6 +2827,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | Phase 06.59 P34 | 27min | 2 tasks | 89 files |
 | Phase 06.63 P01 | 5min | 2 tasks | 7 files |
 | Phase 06.63 P02 | 7min | 2 tasks | 2 files |
+| Phase 06.63 P03 | 5 min | 2 tasks | 3 files |
 
 | Phase 06.32 P01 | 22min | 3 tasks | 12 files |
 
@@ -3375,6 +3383,7 @@ Recent decisions affecting current work:
 - [Phase 06.59]: Preserve historical broad observations and separately verify changed release-note readers; retain literal gettext extraction as two individual exceptions. Local acceptance is ready for authorized publication while all 1,139 remote dispositions, fresh main gate and Phase 7 linkage remain pending.
 - [Phase 06.63]: Follow D-01–D-04; retain core recorder and floor behavior and keep the demo constraint in Render only
 - [Phase 06.63]: Follow D-05 presence semantics for CI and preserve inherited NODE_PATH for both Node processes
+- [Phase 06.63]: Follow D-02/D-06/D-07/D-08 exactly; retain real version 0.30.0 and defer final-release support policy.
 
 ### Pending Todos
 
@@ -3506,6 +3515,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-04T06:21:54.891Z
-Stopped at: Completed 06.63-02-PLAN.md
+Last session: 2026-12-04T06:31:40.755Z
+Stopped at: Completed 06.63-03-PLAN.md
 Resume file: None

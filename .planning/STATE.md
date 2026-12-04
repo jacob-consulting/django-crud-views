@@ -4,12 +4,12 @@ milestone: v1.0
 current_phase: "06.65"
 current_phase_name: "Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441)"
 current_plan: 1
-status: executing
-stopped_at: Executed 06.65-01; review and two hosted visual observations pending
-last_updated: "2026-12-04T09:56:54.484Z"
+status: Awaiting human verification
+stopped_at: Phase 06.65 verified human_needed (9/11); two UAT observations pending
+last_updated: "2026-12-04T10:14:51.912Z"
 last_activity: 2026-12-04
 last_activity_desc: Phase 06.65 execution started
-state_head: 1bc2c66e78787f527eb6a7421afc0859a0d01b76
+state_head: 0cbcfbef8c7c6163d39bf3df3ee1249eac1c6f78
 progress:
   total_phases: 79
   completed_phases: 65
@@ -32,15 +32,22 @@ See: .planning/PROJECT.md (updated 2026-12-02)
 
 ## Current Position
 
-Phase: 06.65 (Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441)) — EXECUTING
+Phase: 06.65 (Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441)) — AWAITING HUMAN VERIFICATION
 Current Plan: 1
 Total Plans in Phase: 1
-Status: Executing Phase 06.65
-Last activity: 2026-12-04 — Phase 06.65 execution started
+Status: Awaiting human verification
+Last activity: 2026-12-04 — Phase 06.65 implemented; clean review; 9/11 verification with two human observations pending
 
-Next: $gsd-plan-phase 08
+Next: $gsd-verify-work 06.65
 
-Progress: [████████░░] 82% of phases complete (65/79); 388/388 planned plans executed
+Progress: [████████░░] 82% of phases complete (65/79); 389/389 planned plans executed
+
+### Phase 06.65 executed — awaiting human verification (2026-12-04)
+
+- One plan executed; advisory Tabler/CoreUI workflow, contributor guidance and changelog committed. Local suites passed (Tabler 200; CoreUI 287 with one existing skip), as did hosted green/red/green acceptance automation.
+- Deep review is clean (0 findings); all five planned threat mitigations verified. Independent goal verification is `human_needed`, 9/11; no implementation blockers.
+- Two tests are saved in `06.65-UAT.md`: authenticated uploaded red summaries/guidance reconciliation and resolution of historical red merge-box observation. API/rules evidence already proves nonrequired checks; WINDOWS 60/61 preserve the observation gaps.
+- Verification PR #451 restored and closed unmerged; owned remote/local refs and clean temporary worktree removed. Implementation runtime and existing core CI remain byte-identical to baseline. Phase completion and next-phase advancement have not run.
 
 ### Phase 06.59 complete — 2026-12-03
 
@@ -3490,6 +3497,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-04T09:56:35.636Z
-Stopped at: Executed 06.65-01; review and two hosted visual observations pending
-Resume file: .planning/phases/06.65-run-the-tabler-and-coreui-test-suites-against-core-in-ci-dow/06.65-01-SUMMARY.md
+Last session: 2026-12-04T10:14:42.453Z
+Stopped at: Phase 06.65 verified human_needed (9/11); two UAT observations pending
+Resume file: .planning/phases/06.65-run-the-tabler-and-coreui-test-suites-against-core-in-ci-dow/06.65-UAT.md

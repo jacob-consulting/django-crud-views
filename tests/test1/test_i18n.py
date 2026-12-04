@@ -246,6 +246,56 @@ def test_workflow_required_comment_catalog():
         assert compiled._catalog[source] == translated
 
 
+def test_workflow_model_labels_german():
+    import polib
+
+    from crud_views_workflow.models import WorkflowInfo
+    from tests.lib.helper.i18n import catalogue_pair_errors
+
+    fields = {
+        "transition": ("Transition", "Übergang"),
+        "state_old": ("Old state", "Alter Zustand"),
+        "state_new": ("New state", "Neuer Zustand"),
+        "comment": ("Comment", "Kommentar"),
+        "user": ("Actor", "Akteur"),
+        "timestamp": ("Timestamp", "Zeitstempel"),
+        "data": ("Data", "Daten"),
+        "workflow_object_content_type": ("Workflow object content type", "Inhaltstyp des Workflow-Objekts"),
+        "workflow_object_pk": ("Workflow object primary key", "Primärschlüssel des Workflow-Objekts"),
+    }
+    labels = [
+        (WorkflowInfo._meta.verbose_name, "Workflow entry", "Workflow-Eintrag"),
+        (WorkflowInfo._meta.verbose_name_plural, "Workflow entries", "Workflow-Einträge"),
+        *((WorkflowInfo._meta.get_field(name).verbose_name, *values) for name, values in fields.items()),
+    ]
+    original_language = translation.get_language()
+    # Evaluate the same model metadata across language changes, without reimporting the model.
+    for language in ("en", "de", "en"):
+        with translation.override(language):
+            for label, english, german in labels:
+                assert str(label) == (german if language == "de" else english)
+        assert translation.get_language() == original_language
+
+    # Use this interpreter's owning app, whether pytest runs from source or an installed wheel.
+    package = Path(importlib.import_module("crud_views_workflow").__file__).resolve().parent
+    directory = package / "locale/de/LC_MESSAGES"
+    catalog = polib.pofile(str(directory / "django.po"))
+    binary = polib.mofile(str(directory / "django.mo"))
+    with (directory / "django.mo").open("rb") as stream:
+        compiled = gettext_mod.GNUTranslations(stream)
+    assert not catalogue_pair_errors(directory / "django.po", directory / "django.mo")
+    for _label, english, german in labels:
+        entry = catalog.find(english)
+        assert entry is not None, english
+        assert not entry.obsolete
+        assert "fuzzy" not in entry.flags
+        assert entry.msgstr == german
+        assert "models.py" in {path for path, _line in entry.occurrences}
+        compiled_entry = binary.find(english)
+        assert compiled_entry is not None, english
+        assert compiled_entry.msgstr == compiled.gettext(english) == german
+
+
 @pytest.mark.django_db
 @pytest.mark.parametrize("policy", ["NONE", "OPTIONAL", "REQUIRED"])
 @pytest.mark.parametrize("modal", [False, True])

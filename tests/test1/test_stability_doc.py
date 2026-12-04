@@ -266,3 +266,24 @@ def test_actual_unknown_import_reports_module_name_and_line_with_original_cause(
 def test_actual_prose_does_not_create_member_hook_or_template_imports():
     names = {name for _, name, _ in parse_import_declarations(POLICY.read_text())}
     assert not {"on_transition", "cv_form_valid", "cv_navbar", "ALLOWED", "LinkAccess.ALLOWED"} & names
+
+
+def test_policy_is_effective_from_one_and_states_django_support():
+    text = " ".join(POLICY.read_text().replace("**", "").split())
+    assert "This policy is effective from 1.0.0." in text
+    assert "0.14.0" not in text
+    assert "Django 4.2, 5.2, 6.0 and 6.1 are supported." in text
+    assert (
+        "A Django version that has reached upstream end of life may be dropped in a minor release, "
+        "with notice in the changelog."
+    ) in text
+
+
+def test_example_policy_is_user_facing_and_keeps_experimental_release_guarantees():
+    text = POLICY.read_text()
+    assert "### Example-only surfaces\n" in text
+    assert not re.search(r"\bPhase\s+\d|\bhandoff\b|\bhandover\b|public-surface freeze", text, re.IGNORECASE)
+    flat = " ".join(text.replace("**", "").split())
+    assert "A minor release may change these experimental APIs with changelog and migration guidance." in flat
+    assert "A patch release preserves compatibility." in flat
+    assert "Stable status requires explicit promotion by the maintainer." in flat

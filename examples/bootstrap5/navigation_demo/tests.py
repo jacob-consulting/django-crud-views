@@ -2,7 +2,9 @@
 
 import importlib
 import json
+import os
 import re
+import shutil
 import subprocess
 from collections import Counter
 from contextlib import contextmanager
@@ -1505,6 +1507,82 @@ def test_export_json_script_keeps_hostile_label_and_metadata_passive(client, mon
     assert not document.xpath("//img[@onerror]")
 
 
+def _require_node_and_jsdom(repo_root):
+    found_node = shutil.which("node")
+    missing = "Node executable is missing"
+    if found_node is not None:
+        node = str(Path(found_node).absolute())
+        resolver = r"""
+try {
+    require.resolve('jsdom');
+} catch (error) {
+    if (error.code === 'MODULE_NOT_FOUND' && error.message.split('\n')[0] === "Cannot find module 'jsdom'") {
+        process.exit(42);
+    }
+    throw error;
+}
+"""
+        run = subprocess.run([node, "-e", resolver], text=True, capture_output=True, timeout=10, cwd=repo_root)
+        if run.returncode == 0:
+            return node
+        if run.returncode != 42:
+            pytest.fail("jsdom resolver failed:\n" + run.stdout + run.stderr)
+        missing = "jsdom cannot be resolved"
+    message = f"{missing}; install a compatible Node version and run `npm ci` in the repository root."
+    if "CI" in os.environ:
+        pytest.fail(message)
+    pytest.skip(message)
+
+
+@pytest.mark.parametrize("ci", [None, "true", ""], ids=["local", "ci-true", "ci-empty"])
+@pytest.mark.parametrize("missing", ["node", "jsdom"])
+def test_js_prerequisite_missing(monkeypatch, tmp_path, ci, missing):
+    monkeypatch.delenv("CI", raising=False)
+    if ci is not None:
+        monkeypatch.setenv("CI", ci)
+    which = Mock(return_value=None if missing == "node" else str(tmp_path / "node"))
+    resolver = Mock(return_value=subprocess.CompletedProcess([], 42, "", ""))
+    monkeypatch.setattr(shutil, "which", which)
+    monkeypatch.setattr(subprocess, "run", resolver)
+    expected = pytest.skip.Exception if ci is None else pytest.fail.Exception
+    with pytest.raises(expected, match=r"npm ci.*repository root"):
+        _require_node_and_jsdom(tmp_path)
+    which.assert_called_once_with("node")
+    assert resolver.call_count == (0 if missing == "node" else 1)
+
+
+def test_js_prerequisite_unexpected_resolver_error(monkeypatch, tmp_path):
+    monkeypatch.delenv("CI", raising=False)
+    monkeypatch.setattr(shutil, "which", Mock(return_value=str(tmp_path / "node")))
+    result = subprocess.CompletedProcess([], 1, "", "phase-06.63-unexpected-resolver")
+    monkeypatch.setattr(subprocess, "run", Mock(return_value=result))
+    with pytest.raises(pytest.fail.Exception, match=re.escape("phase-06.63-unexpected-resolver")) as failure:
+        _require_node_and_jsdom(tmp_path)
+    assert "npm ci" not in str(failure.value)
+
+
+@pytest.mark.parametrize("relative", [False, True], ids=["absolute-node", "relative-node"])
+def test_js_prerequisite_resolved_executable_and_environment(monkeypatch, tmp_path, relative):
+    lookup_cwd = tmp_path / "lookup"
+    lookup_cwd.mkdir()
+    repo_root = tmp_path / "repo"
+    repo_root.mkdir()
+    monkeypatch.chdir(lookup_cwd)
+    monkeypatch.setenv("NODE_PATH", str(tmp_path / "custom_modules"))
+    absolute_node = str(lookup_cwd / "relative-bin/node")
+    which = Mock(return_value="relative-bin/node" if relative else absolute_node)
+    resolver = Mock(return_value=subprocess.CompletedProcess([], 0, "", ""))
+    monkeypatch.setattr(shutil, "which", which)
+    monkeypatch.setattr(subprocess, "run", resolver)
+    assert _require_node_and_jsdom(repo_root) == absolute_node
+    which.assert_called_once_with("node")
+    resolver.assert_called_once()
+    assert resolver.call_args.args[0][:2] == [absolute_node, "-e"]
+    assert resolver.call_args.kwargs["cwd"] == repo_root
+    assert resolver.call_args.kwargs["timeout"] == 10
+    assert "env" not in resolver.call_args.kwargs
+
+
 def test_export_script_consumes_real_page_and_empty_data_with_text_content(client):
     page_views()
     models, _ = demo_modules()
@@ -1516,6 +1594,7 @@ def test_export_script_consumes_real_page_and_empty_data_with_text_content(clien
     example_dir = Path(__file__).parent
     source = example_dir / "static/navigation_demo/export.js"
     assert source.is_file(), "The project-owned export consumer must exist"
+    node = _require_node_and_jsdom(example_dir.parents[2])
     runner = """
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
@@ -1537,7 +1616,7 @@ assert.equal(count.textContent, '0');
 dom.window.close();
 """
     run = subprocess.run(
-        ["node", "-e", runner, str(source)],
+        [node, "-e", runner, str(source)],
         input=response.content.decode(),
         text=True,
         capture_output=True,

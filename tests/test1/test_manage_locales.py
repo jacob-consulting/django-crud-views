@@ -13,6 +13,8 @@ from django.utils import translation
 from django.utils.translation import trans_real
 from django.utils.translation.template import templatize
 
+from tests.lib.helper.i18n import catalogue_pair_errors
+
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = {
     "crud_views": [
@@ -231,20 +233,9 @@ def test_manage_german_catalog_covers_sources(package):
 @pytest.mark.parametrize("package", SOURCES)
 def test_manage_compiled_catalog_matches_po_semantics(package):
     stem = ROOT / "src" / package / "locale/de/LC_MESSAGES/django"
+    errors = catalogue_pair_errors(stem.with_suffix(".po"), stem.with_suffix(".mo"))
+    assert not errors, errors
     catalog = polib.pofile(str(stem.with_suffix(".po")))
-    binary = polib.mofile(str(stem.with_suffix(".mo")))
-
-    def semantic(entry):
-        return (
-            entry.msgid,
-            entry.msgid_plural,
-            entry.msgctxt,
-            entry.msgstr,
-            tuple(sorted(entry.msgstr_plural.items())),
-        )
-
-    assert {semantic(entry) for entry in binary} == {semantic(entry) for entry in catalog.translated_entries()}
-    assert binary.metadata == catalog.metadata
     with stem.with_suffix(".mo").open("rb") as stream:
         compiled = gettext.GNUTranslations(stream)
     assert compiled.info()["language"] == "de"
@@ -370,6 +361,69 @@ def test_compiled_catalogue_rejects_incomplete_active_messages(contextual_catalo
     catalog.save_as_mofile(str(stem.with_suffix(".mo")))
     with pytest.raises(AssertionError):
         test_manage_compiled_catalog_matches_po_semantics("example")
+
+
+@pytest.mark.parametrize("suffix", [".po", ".mo"])
+@pytest.mark.parametrize("corrupt", [False, True])
+def test_catalogue_pair_reports_missing_or_corrupt_file(contextual_catalogue, suffix, corrupt):
+    stem, _ = contextual_catalogue
+    path = stem.with_suffix(suffix)
+    if corrupt:
+        path.write_bytes(b"not a catalogue\x00\xff")
+    else:
+        path.unlink()
+    errors = catalogue_pair_errors(stem.with_suffix(".po"), stem.with_suffix(".mo"))
+    assert errors
+    assert any(str(path) in error for error in errors)
+
+
+@pytest.mark.parametrize("suffix", [".po", ".mo"])
+def test_catalogue_pair_rejects_duplicate_identity(contextual_catalogue, suffix):
+    stem, catalog = contextual_catalogue
+    catalog.append(polib.POEntry(msgid="Open", msgctxt="verb", msgstr="Öffnen"))
+    if suffix == ".po":
+        catalog.save(str(stem.with_suffix(suffix)))
+    else:
+        catalog.save_as_mofile(str(stem.with_suffix(suffix)))
+    errors = catalogue_pair_errors(stem.with_suffix(".po"), stem.with_suffix(".mo"))
+    assert any("duplicate message identity" in error and "Open" in error for error in errors)
+
+
+@pytest.mark.parametrize(
+    "forms",
+    [
+        {},
+        {0: "%(count)s Zeile"},
+        {1: "%(count)s Zeilen"},
+        {0: "%(count)s Zeile", 1: ""},
+        {0: "%(count)s Zeile", 1: "%(count)s Zeilen", 2: "%(count)s Zeilen"},
+    ],
+)
+def test_catalogue_pair_requires_both_german_plural_slots(contextual_catalogue, forms):
+    stem, catalog = contextual_catalogue
+    catalog[2].msgstr_plural = forms
+    catalog.save(str(stem.with_suffix(".po")))
+    errors = catalogue_pair_errors(stem.with_suffix(".po"), stem.with_suffix(".mo"))
+    assert any("plural" in error and "%(count)s row" in error for error in errors)
+
+
+def test_catalogue_pair_ignores_obsolete_history_and_source_positions(contextual_catalogue):
+    stem, catalog = contextual_catalogue
+    catalog[0].occurrences = [("moved.py", "999")]
+    catalog.append(polib.POEntry(msgid="Retired", msgstr="", obsolete=True, flags=["fuzzy"]))
+    catalog.save(str(stem.with_suffix(".po")))
+    assert catalogue_pair_errors(stem.with_suffix(".po"), stem.with_suffix(".mo")) == []
+
+
+def test_catalogue_pair_distinguishes_absent_and_empty_context(contextual_catalogue):
+    stem, catalog = contextual_catalogue
+    catalog[0].msgctxt = None
+    catalog.save(str(stem.with_suffix(".po")))
+    catalog.save_as_mofile(str(stem.with_suffix(".mo")))
+    assert catalogue_pair_errors(stem.with_suffix(".po"), stem.with_suffix(".mo")) == []
+    catalog[0].msgctxt = ""
+    catalog.save(str(stem.with_suffix(".po")))
+    assert catalogue_pair_errors(stem.with_suffix(".po"), stem.with_suffix(".mo"))
 
 
 @pytest.mark.django_db

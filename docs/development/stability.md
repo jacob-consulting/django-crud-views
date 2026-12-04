@@ -2,7 +2,10 @@
 
 From release **1.0.0** on, django-crud-views follows [semantic versioning](https://semver.org/):
 breaking changes to the **public API** defined on this page only happen in major releases.
-This policy is effective as of 0.14.0 so that 1.0.0 can ship against a settled surface.
+This policy is effective from **1.0.0**.
+
+Django 4.2, 5.2, 6.0 and 6.1 are supported. A Django version that has reached upstream
+end of life may be dropped in a minor release, with notice in the changelog.
 
 ## The rule
 
@@ -436,7 +439,7 @@ unknown-key checks and default → theme → project precedence; no new registry
 Stable NavBar, breadcrumbs, link checker, request authorization and non-opt-in output are
 not reclassified by this experiment.
 
-### Example-only surfaces and Phase 7 handoff
+### Example-only surfaces
 
 The five example models are `PageDefinition`, `QuestionDefinition`,
 `QuestionnaireAnswer`, `PageAnswer` and `QuestionAnswer`; their migration, forms,
@@ -464,13 +467,6 @@ diagnostics observable without changing library logging policy. The app's
 `crud_views_experimental/locale/de/LC_MESSAGES` PO/MO pair owns library navigation labels;
 `examples/bootstrap5/locale/de/LC_MESSAGES` owns the catalogue, section and Help translations.
 Translation tests restore the caller's language. These catalogue additions do not create a new locale API.
-
-Phase 7 must retain this explicit tier when extending the broader stability guard. The
-bounded guard in `tests/test1/test_experimental_navigation_inventory.py` compares AST,
-file, template and browser discovery with the exact rows above in both directions. It also
-mutates real discovery inputs to reject unknown additions and rejects removed/stale rows.
-It does not claim that Phase 7's repository-wide public-surface freeze is finished. New
-surfaces require classification and policy review, never a generic prefix allowlist.
 
 ## Deprecation policy (post-1.0)
 

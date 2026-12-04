@@ -4,6 +4,7 @@ from functools import cached_property
 from django.contrib.contenttypes.models import ContentType
 from django.db.models import Model
 from django.forms import ModelForm
+from django.http import Http404
 from polymorphic.models import PolymorphicModel
 
 
@@ -51,7 +52,10 @@ class PolymorphicCrudViewMixin:
         Get the polymorphic model from polymorphic_ctype_id
         """
         polymorphic_ctype_id = self.polymorphic_ctype_id
-        content_type = ContentType.objects.get(id=polymorphic_ctype_id)
+        try:
+            content_type = ContentType.objects.get(id=polymorphic_ctype_id)
+        except ContentType.DoesNotExist as error:
+            raise Http404(f"No content type found for ID {polymorphic_ctype_id}") from error
         return content_type.model_class()
 
     @property

@@ -615,6 +615,19 @@ class TestSelectorLabelContract:
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize("method", ["get", "post"])
+def test_create_unknown_content_type_returns_404(client_user_vehicle_add: Client, method):
+    content_type_ids = set(ContentType.objects.values_list("pk", flat=True))
+    unknown_id = next(candidate for candidate in range(1, 32768) if candidate not in content_type_ids)
+    assert not ContentType.objects.filter(pk=unknown_id).exists()
+    client_user_vehicle_add.raise_request_exception = False
+
+    response = getattr(client_user_vehicle_add, method)(f"/vehicle/create/ct/{unknown_id}/")
+
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
 def test_create_car(client_user_vehicle_add: Client, cv_vehicle):
     """Creating a Car through the polymorphic create view."""
     car_ct = ContentType.objects.get_for_model(Car)

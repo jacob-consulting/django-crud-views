@@ -605,7 +605,7 @@ cv_campaign = ViewSet(
 class CampaignTable(Table):
     id = LinkDetailColumn()
     name = tables.Column()
-    state = tables.Column(accessor="state_badge")
+    state = tables.Column(accessor="state_badge", order_by="state")
 
 
 class CampaignListView(ListViewTableMixin, ListViewPermissionRequired):

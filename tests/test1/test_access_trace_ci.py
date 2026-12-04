@@ -168,7 +168,7 @@ def assert_suite_contract(calls, *, python, django, posargs):
 
 
 @pytest.mark.parametrize("python", ["3.12", "3.13", "3.14", "3.15"])
-@pytest.mark.parametrize("django", ["4.2", "5.2", "6.1"])
+@pytest.mark.parametrize("django", ["4.2", "5.2", "6.0", "6.1"])
 def test_nox_complete_off_on_runs_same_installed_origin(monkeypatch, python, django):
     # Neither an inherited source override nor inherited recording may leak into the normal run.
     monkeypatch.setenv("PYTHONPATH", "src:.")

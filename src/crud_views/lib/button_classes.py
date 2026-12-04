@@ -480,3 +480,6 @@ def _button_class_key_messages(defaults) -> list[CheckMessage]:
             )
 
     return messages
+
+
+# Temporary downstream canary acceptance: harmless source-path trigger.

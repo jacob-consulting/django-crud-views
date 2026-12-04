@@ -2988,10 +2988,13 @@ Plans:
 **Plans:** 0/3 plans executed
 
 Plans:
+**Wave 1**
 - [ ] 06.64-01-PLAN.md
 - [ ] 06.64-02-PLAN.md
-- [ ] 06.64-03-PLAN.md
 - [ ] TBD (run $gsd-plan-phase 06.64 to break down)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 06.64-03-PLAN.md
 
 ### Phase 06.65: Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) (INSERTED)
 

@@ -1,0 +1,112 @@
+SOURCE revision=b256489d8596b3ca79a576db5a1fe4d0f5560bbb; changed inputs=none; plan artifacts only
+COMMAND set -o pipefail && (
+date -u '+BEGIN package %Y-%m-%dT%H:%M:%SZ' &&
+.venv/bin/nox --reuse-venv=never --envdir .nox/phase-06.63-package --error-on-missing-interpreters -s package
+phase_run_status=$?
+date -u "+END package %Y-%m-%dT%H:%M:%SZ exit=$phase_run_status"
+exit "$phase_run_status"
+) 2>&1 | tee -a .planning/phases/06.63-prepare-packaging-ci-and-the-security-policy-for-1-0-0rc1-dj/evidence/package.log
+BEGIN package 2026-12-04T08:04:10Z
+nox > Running session package
+python_discovery._cache > not caching in untrusted directory /home/alex/.cache/nox
+python_discovery._cache > not caching in untrusted directory /home/alex/.cache/nox
+python_discovery._cache > not caching in untrusted directory /home/alex/.cache/nox
+nox > Creating virtual environment (uv) using python3.13 in .nox/phase-06.63-package/package
+nox > uv pip install build
+nox > python -m build --outdir .nox/phase-06.63-package/package/tmp/dist .
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - hatchling
+* Getting build dependencies for sdist...
+* Installed build dependency versions:
+  - hatchling==1.33.0
+* Building sdist...
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - hatchling
+* Getting build dependencies for wheel...
+* Installed build dependency versions:
+  - hatchling==1.33.0
+* Building wheel...
+Successfully built django_crud_views-0.30.0.tar.gz and django_crud_views-0.30.0-py3-none-any.whl
+nox > python scripts/check_dist.py .nox/phase-06.63-package/package/tmp/dist
+ok   django_crud_views-0.30.0.tar.gz
+ok   django_crud_views-0.30.0-py3-none-any.whl
+nox > python scripts/check_navigation_dist.py .nox/phase-06.63-package/package/tmp/dist
+ok   django_crud_views-0.30.0.tar.gz: all 19 experimental navigation members
+ok   django_crud_views-0.30.0-py3-none-any.whl: all 19 experimental navigation members
+nox > Session package was successful in 6 seconds.
+END package 2026-12-04T08:04:17Z exit=0
+SOURCE revision=b256489d8596b3ca79a576db5a1fe4d0f5560bbb; changed inputs=none; plan artifacts only
+COMMAND set -o pipefail && (
+date -u '+BEGIN archive-metadata %Y-%m-%dT%H:%M:%SZ' &&
+.venv/bin/python -c '
+from email import policy
+from email.parser import BytesParser
+from pathlib import Path, PurePosixPath
+import tarfile
+import zipfile
+root = Path(".nox/phase-06.63-package")
+wheels = list(root.glob("*/tmp/dist/*.whl"))
+sdists = list(root.glob("*/tmp/dist/*.tar.gz"))
+assert len(wheels) == len(sdists) == 1, (wheels, sdists)
+assert wheels[0].parent == sdists[0].parent, (wheels, sdists)
+with zipfile.ZipFile(wheels[0]) as archive:
+    members = [name for name in archive.namelist() if name.endswith(".dist-info/METADATA")]
+    assert len(members) == 1, members
+    wheel_metadata = archive.read(members[0])
+with tarfile.open(sdists[0], "r:gz") as archive:
+    members = [member for member in archive.getmembers() if member.isfile() and member.name.endswith("/PKG-INFO") and len(PurePosixPath(member.name).parts) == 2]
+    assert len(members) == 1, members
+    stream = archive.extractfile(members[0])
+    assert stream is not None
+    with stream:
+        sdist_metadata = stream.read()
+for path, raw in ((wheels[0], wheel_metadata), (sdists[0], sdist_metadata)):
+    metadata = BytesParser(policy=policy.default).parsebytes(raw)
+    assert metadata.get_all("Version") == ["0.30.0"], (path, metadata.get_all("Version"))
+    assert "Framework :: Django :: 6.1" in metadata.get_all("Classifier", []), path
+    print(f"PASS archive metadata: {path.name}; Version: 0.30.0; Classifier: Framework :: Django :: 6.1")
+'
+phase_run_status=$?
+date -u "+END archive-metadata %Y-%m-%dT%H:%M:%SZ exit=$phase_run_status"
+exit "$phase_run_status"
+) 2>&1 | tee -a .planning/phases/06.63-prepare-packaging-ci-and-the-security-policy-for-1-0-0rc1-dj/evidence/package.log
+BEGIN archive-metadata 2026-12-04T08:04:17Z
+PASS archive metadata: django_crud_views-0.30.0-py3-none-any.whl; Version: 0.30.0; Classifier: Framework :: Django :: 6.1
+PASS archive metadata: django_crud_views-0.30.0.tar.gz; Version: 0.30.0; Classifier: Framework :: Django :: 6.1
+END archive-metadata 2026-12-04T08:04:18Z exit=0
+SOURCE revision=b256489d8596b3ca79a576db5a1fe4d0f5560bbb; changed inputs=none; plan artifacts only
+COMMAND .venv/bin/ruff check noxfile.py tests/test1/test_access_trace_ci.py examples/bootstrap5/navigation_demo/tests.py && .venv/bin/ruff format --check noxfile.py tests/test1/test_access_trace_ci.py examples/bootstrap5/navigation_demo/tests.py && git diff --check 5ab442c7b00d9609925602dad04e616156adf6ed -- noxfile.py render.yaml .github/workflows/tests.yml .github/workflows/publish.yml CLAUDE.md CONTRIBUTING.md tests/test1/test_access_trace_ci.py examples/bootstrap5/navigation_demo/tests.py EXAMPLE-MANAGEMENT-COMMANDS.md pyproject.toml SECURITY.md CHANGELOG.md
+BEGIN changed-file-lint 2026-12-04T08:05:04Z
+All checks passed!
+3 files already formatted
+END changed-file-lint 2026-12-04T08:05:04Z exit=0
+BEGIN source-and-release-state 2026-12-04T08:05:50Z
+SOURCE revision=b256489d8596b3ca79a576db5a1fe4d0f5560bbb; changed inputs=none; plan artifacts only
+PASS Plan01: unchanged inputs at 5ae305a5737550207dc9f7d4401ef46e85073670: ['noxfile.py', 'render.yaml', '.github/workflows/tests.yml', '.github/workflows/publish.yml', 'CLAUDE.md', 'CONTRIBUTING.md', 'tests/test1/test_access_trace_ci.py']
+PASS Plan02: unchanged inputs at 55d42cd0: ['examples/bootstrap5/navigation_demo/tests.py', 'EXAMPLE-MANAGEMENT-COMMANDS.md', 'examples/bootstrap5/navigation_demo/static/navigation_demo/export.js', 'package.json', 'package-lock.json']
+PASS Plan03: unchanged inputs at 84e0f3df0cf5a04ba2a5cd1d6747530f60a0b98d: ['pyproject.toml', 'src/crud_views/__init__.py', 'docs/index.md', 'README.md', 'SECURITY.md', 'CHANGELOG.md']
+PASS unchanged nox tests function and decorators
+PASS unchanged nox crispy_floor function and decorators
+PASS unchanged requirements/demo.txt
+PASS unchanged package.json
+PASS unchanged package-lock.json
+PASS real version 0.30.0; uncapped Django dependency; unchanged tag refs SHA256=5d76b46600be8d643ee4063e444f3428453e60aaccbfca128f9946c83fb53529
+PASS prior isolated probes remain valid; no invalidated inputs; no matrix rerun needed
+END source-and-release-state 2026-12-04T08:05:51Z exit=0
+BEGIN remote-ci-observation 2026-12-04T08:05:51Z
+COMMAND gh run list --repo jacob-consulting/django-crud-views --commit 84e0f3df0cf5a04ba2a5cd1d6747530f60a0b98d --json databaseId,headSha,status,conclusion,url,workflowName,event --limit 20
+[]
+COMMAND gh pr list --repo jacob-consulting/django-crud-views --head gsd/phase-06.63 --state all --json number,url,headRefOid,state
+[]
+END remote-ci-observation 2026-12-04T08:05:51Z exit=0
+RECORD 2026-12-04T08:09:11Z evidence-audit preliminary check exit=1: unanchored PASS archive metadata substring count was 3 because the printed command contains the same text; actual result lines are 2. No matrix/archive command failed. Follow-up below anchors result lines.
+BEGIN evidence-audit 2026-12-04T08:09:11Z
+PASS matrix-py312.log: 2 previously completed sections
+PASS matrix-py313-315.log: 2 previously completed sections
+PASS retained-series.log: 1 previously completed sections
+PASS package.log: 5 previously completed sections
+PASS eight full sessions, both recorder modes, exact counts, four coverage gates, three retained samples, two actual metadata result lines, append-only prior evidence
+END evidence-audit 2026-12-04T08:09:11Z exit=0

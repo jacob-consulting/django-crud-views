@@ -1,0 +1,147 @@
+name: Downstream compatibility
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "pyproject.toml"
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  downstream:
+    name: Downstream (${{ matrix.theme }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    defaults:
+      run:
+        shell: bash
+        working-directory: theme
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      CORE_CHECKOUT: ${{ github.workspace }}/core
+      CORE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
+      CRUD_VIEWS_SPEC: ${{ github.workspace }}/core[workflow,polymorphic,guardian,ordered]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - theme: tabler
+            repository: jacob-consulting/django-crud-views-tabler
+    steps:
+      - name: Check out selected core
+        uses: actions/checkout@v7
+        with:
+          path: core
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Check out theme
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ matrix.repository }}
+          path: theme
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          allow-prereleases: true
+      - id: verify-core
+        name: Verify checkout revisions
+        run: |
+          actual_core_sha=$(git -C "$CORE_CHECKOUT" rev-parse HEAD)
+          printf 'Core checkout SHA: %s\n' "$actual_core_sha"
+          printf 'Theme checkout SHA: %s\n' "$(git rev-parse HEAD)"
+          test "$actual_core_sha" = "$CORE_SHA"
+          if [ -n "$PR_HEAD_SHA" ]; then
+            printf 'PR head SHA: %s\n' "$PR_HEAD_SHA"
+          else
+            printf 'Core SHA: %s\n' "$CORE_SHA"
+          fi
+      - id: guard
+        name: Require local core override
+        run: |
+          if ! grep -Fq 'CRUD_VIEWS_SPEC' noxfile.py; then
+            echo 'Missing CRUD_VIEWS_SPEC override' >&2
+            exit 1
+          fi
+      - id: bootstrap
+        name: Install theme CI tools
+        run: 'pip install --require-hashes --only-binary :all: -r .github/requirements/ci.txt'
+      - id: tests
+        name: Run theme suite
+        env:
+          NOX_ENVDIR: ${{ runner.temp }}/downstream-nox
+        run: |
+          if [ -d "$NOX_ENVDIR" ] && [ -n "$(ls -A "$NOX_ENVDIR")" ]; then
+            echo 'Expected a fresh downstream Nox environment directory' >&2
+            exit 1
+          fi
+          nox --envdir "$NOX_ENVDIR" -s "tests-3.13(django='6.1')"
+      - id: provenance
+        name: Report installed core
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        env:
+          NOX_ENVDIR: ${{ runner.temp }}/downstream-nox
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+
+          interpreters = list(Path(os.environ["NOX_ENVDIR"]).glob("*/bin/python"))
+          if len(interpreters) != 1 or not interpreters[0].is_file():
+              raise SystemExit("Expected one downstream session interpreter")
+          subprocess.run([str(interpreters[0]), "-I", "-c", """
+          import importlib.metadata as metadata
+          import json
+          import os
+          from pathlib import Path
+          import sysconfig
+          import crud_views
+
+          dist = metadata.distribution("django-crud-views")
+          origin = Path(crud_views.__file__).resolve()
+          direct = json.loads(dist.read_text("direct_url.json") or "{}")
+          print("Core import:", origin)
+          print("Core module version:", crud_views.__version__)
+          print("Core distribution version:", dist.version)
+          print("Core direct_url.json:", json.dumps(direct, sort_keys=True))
+          print("Core SHA:", os.environ["CORE_SHA"])
+          if os.environ.get("PR_HEAD_SHA"):
+              print("PR head SHA:", os.environ["PR_HEAD_SHA"])
+          assert crud_views.__version__ == dist.version, "Core versions differ"
+          assert any(origin.is_relative_to(Path(sysconfig.get_path(key)).resolve())
+                     for key in ("purelib", "platlib")), origin
+          assert direct.get("url") == Path(os.environ["CORE_CHECKOUT"]).resolve().as_uri(), direct
+          """], check=True)
+          PY
+      - id: report
+        name: Report theme result
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        env:
+          THEME: ${{ matrix.theme }}
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+          PROVENANCE_OUTCOME: ${{ steps.provenance.outcome }}
+        run: |
+          {
+            printf '### Downstream (%s)\n\n' "$THEME"
+            printf 'Core SHA: `%s`\n\n' "$CORE_SHA"
+            printf 'Theme suite: **%s**. Installed-core provenance: **%s**.\n\n' \
+              "$TEST_OUTCOME" "$PROVENANCE_OUTCOME"
+            if [ "$TEST_OUTCOME" = failure ]; then
+              printf '**Theme suite failed** (%s). See **Run theme suite** for details.\n\n' "$THEME"
+            fi
+            if [ "$PROVENANCE_OUTCOME" != success ]; then
+              printf '**Compatibility unverified:** installed-core provenance did not succeed.\n\n'
+            fi
+            printf 'Advisory during the release-candidate period; keep these checks outside required rules.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TEST_OUTCOME" = failure ]; then
+            printf '::warning title=Downstream (%s)::Theme suite failed (%s). See Run theme suite.\n' "$THEME" "$THEME"
+          fi

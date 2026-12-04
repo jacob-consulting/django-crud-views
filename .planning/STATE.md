@@ -5,11 +5,11 @@ current_phase: "06.65"
 current_phase_name: "Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441)"
 current_plan: 1
 status: executing
-stopped_at: Phase 06.65 context gathered
-last_updated: "2026-12-04T09:56:35.498Z"
+stopped_at: Executed 06.65-01; review and two hosted visual observations pending
+last_updated: "2026-12-04T09:56:54.484Z"
 last_activity: 2026-12-04
 last_activity_desc: Phase 06.65 execution started
-state_head: fa9fb98d89dc4178b838ec1100506b605d0ca002
+state_head: 1bc2c66e78787f527eb6a7421afc0859a0d01b76
 progress:
   total_phases: 79
   completed_phases: 65
@@ -3389,6 +3389,7 @@ None yet.
 - Phase 7: carry the Phase 6.1 additions (`form:cancel-tag` key, `Button(tag=...)` keyword, `cv_tag` leaf field, `crud_views.E365`) into the stability doc.
 - Phase 06.2 retained scope complete: CR-02–CR-04 transferred to Phase 6.3 / issue #282 and closed by its 2026-11-01 verification; AUTH-01/03/07 split recorded in ACCEPTANCE and REQUIREMENTS. AUTH-06 residual flag and IN-02/IN-03 transfer completed within 6.3 GUA-01 scope; broader Guardian identity compatibility remains in #286; WR-01 fixed in bd31992; IN-01/IN-04 closed with explicit rationale, IN-05 fixed with startup/runtime composition guards; canonical verification and UAT pass recorded after Playwright checked the final blocked-delete interaction.
 - Phase 06.7 complete: canonical verification and UAT passed; carry the dynamic Cancel helper/defaults/omission contract into Phase 7. Low query-visibility acceptance-record obligation remains open below the configured security threshold.
+- Phase 06.65: hosted green/red/green, warnings and nonrequired API policy proven; uploaded job-summary and literal red-stage merge-box observations pending signed-in review (WINDOWS 60/61).
 
 ### Quick Tasks Completed
 
@@ -3489,6 +3490,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-04T07:51:21.704Z
-Stopped at: Phase 06.65 context gathered
-Resume file: .planning/phases/06.65-run-the-tabler-and-coreui-test-suites-against-core-in-ci-dow/06.65-CONTEXT.md
+Last session: 2026-12-04T09:56:35.636Z
+Stopped at: Executed 06.65-01; review and two hosted visual observations pending
+Resume file: .planning/phases/06.65-run-the-tabler-and-coreui-test-suites-against-core-in-ci-dow/06.65-01-SUMMARY.md

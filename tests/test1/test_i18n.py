@@ -28,6 +28,35 @@ def test_object_detail_verbose_name_extracted():
     assert 'msgid "Crud Views Object Detail"' in _po("crud_views_object_detail")
 
 
+def test_list_headers_german():
+    import polib
+    from django.template.loader import render_to_string
+    from lxml import html
+
+    for language, headers in (("de", ["Objekt", "Aktion"]), ("en", ["Object", "Action"])):
+        with translation.override(language):
+            rendered = render_to_string(
+                "crud_views/view_list.content.html",
+                {"object_list": ["<unsafe>"], "view": {"cv_list_actions": []}},
+            )
+        table = html.fromstring(rendered)
+        assert [node.text_content() for node in table.cssselect("th")] == headers
+        assert table.cssselect("td")[0].text_content().strip() == "<unsafe>"
+        assert not table.cssselect("unsafe")
+
+    catalog = polib.pofile(str(CORE_DE / "django.po"))
+    with (CORE_DE / "django.mo").open("rb") as stream:
+        compiled = gettext_mod.GNUTranslations(stream)
+    for source, german in (("Object", "Objekt"), ("Action", "Aktion")):
+        entry = catalog.find(source)
+        assert entry is not None
+        assert not entry.obsolete
+        assert entry.translated()
+        assert entry.msgstr == german
+        assert "templates/crud_views/view_list.content.html" in {path for path, _ in entry.occurrences}
+        assert compiled.gettext(source) == german
+
+
 @pytest.mark.django_db
 @override_settings(
     LANGUAGE_CODE="de",

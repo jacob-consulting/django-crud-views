@@ -2928,11 +2928,11 @@ Plans:
 6. Changelog has Breaking for the rename and Added for re-exports; the migration guide contains the exact rename heading and import replacement.
 **Out of scope:** Other documented-but-unlisted API classification (06.66) and the theme surface (07).
 **Wave coordination:** This is the sole wave 1 editor of `stability.md` and `docs/migrating-1.0.md`. Phase 06.60 edits separate hunks in `tests/test1/app/views.py`. Preserve all phases' entries when resolving shared `CHANGELOG.md` headings.
-**Plans:** 0/3 plans executed
+**Plans:** 1/3 plans executed
 
 Plans:
 **Wave 1**
-- [ ] 06.62-01-PLAN.md
+- [x] 06.62-01-PLAN.md
 - [ ] TBD (run $gsd-plan-phase 06.62 to break down)
 
 **Wave 2** *(blocked on Wave 1 completion)*

@@ -1,6 +1,8 @@
 import gettext as gettext_mod
 import json
 import re
+import shutil
+import sys
 from pathlib import Path
 
 import pytest
@@ -222,12 +224,44 @@ def test_navigation_catalog_entries():
         assert sorted(re.findall(r"%\([^)]+\)s", entry.msgstr)) == sorted(re.findall(r"%\([^)]+\)s", msgid))
         assert compiled._catalog[msgid] == german
         for path in paths:
-            occurrences = [line for source, line in entry.occurrences if source == path]
-            assert occurrences, (msgid, path)
-            source_lines = (REPO / "src" / "crud_views_experimental" / path).read_text().splitlines()
-            # Django blocktranslate extracts the same msgid from its template variable.
-            source_text = msgid.replace("%(label)s", "{{ label }}") if path.endswith(".html") else msgid
-            assert all(source_text in source_lines[int(line) - 1] for line in occurrences)
+            assert path in {source for source, _ in entry.occurrences}, (msgid, path)
+            source = (REPO / "src" / "crud_views_experimental" / path).read_text()
+            if path.endswith(".html"):
+                if "%(label)s" in msgid:
+                    needle = re.escape(msgid.replace("%(label)s", "{{ label }}"))
+                    marked = rf"{{%\s*blocktranslate\b[^%]*%}}\s*{needle}\s*{{%\s*endblocktranslate\s*%}}"
+                else:
+                    marked = rf"""{{%\s*translate\s+["']{re.escape(msgid)}["']\s*%}}"""
+            else:
+                marked = rf"""gettext\(\s*["']{re.escape(msgid)}["']\s*\)"""
+            assert re.search(marked, source), (msgid, path)
+
+
+@pytest.mark.parametrize("change", ["line_movement", "wrong_path", "unmarked"])
+def test_navigation_catalog_entries_source_changes(tmp_path, monkeypatch, change):
+    import polib
+
+    package = tmp_path / "src/crud_views_experimental"
+    shutil.copytree(REPO / "src/crud_views_experimental", package)
+    directory = package / "locale/de/LC_MESSAGES"
+    source = package / "navigation/_resolver.py"
+    if change == "line_movement":
+        source.write_text("\n\n" + source.read_text())
+    elif change == "wrong_path":
+        catalog = polib.pofile(str(directory / "django.po"))
+        catalog.find("Navigation for %(object)s").occurrences = [("navigation/_render.py", "1")]
+        catalog.save(str(directory / "django.po"))
+    else:
+        source.write_text(
+            source.read_text().replace('gettext("Navigation for %(object)s")', '"Navigation for %(object)s"')
+        )
+    monkeypatch.setattr(sys.modules[__name__], "REPO", tmp_path)
+    monkeypatch.setattr(sys.modules[__name__], "EXPERIMENTAL_DE", directory)
+    if change == "line_movement":
+        test_navigation_catalog_entries()
+    else:
+        with pytest.raises(AssertionError):
+            test_navigation_catalog_entries()
 
 
 @pytest.mark.parametrize("template", ["tree.html", "navbar.html"])

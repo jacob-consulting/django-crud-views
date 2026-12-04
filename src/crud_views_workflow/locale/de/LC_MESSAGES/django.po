@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-06 03:22-0500\n"
+"POT-Creation-Date: 2026-12-04 00:30-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: German <de@li.org>\n"
@@ -17,45 +17,84 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/forms.py:20
-msgid "Process Workflow Step"
-msgstr "Workflow-Schritt verarbeiten"
-
-#: lib/forms.py:36
-msgid "Add your comment…"
-msgstr "Kommentar hinzufügen…"
-
-#: lib/execution.py:34
+#: lib/execution.py:39
 msgid "Comment is required for this transition"
 msgstr "Für diesen Übergang ist ein Kommentar erforderlich"
 
-#: templates/crud_views_workflow/widgets/transitions.html:8
-msgid "Comment required"
-msgstr "Kommentar erforderlich"
+#: lib/forms.py:27
+msgid "Process Workflow Step"
+msgstr "Workflow-Schritt verarbeiten"
 
-#: templates/crud_views_workflow/widgets/transitions.html:14
-msgid "* Comment required"
-msgstr "* Kommentar erforderlich"
+#: lib/forms.py:45
+msgid "Add your comment…"
+msgstr "Kommentar hinzufügen…"
 
-#: lib/views.py:15
+#: lib/views.py:16
 msgid "Process workflow"
 msgstr "Workflow verarbeiten"
 
-#: lib/views.py:31
+#: lib/views.py:32
 msgid "Successfully processed workflow step on “{{ object }}”"
 msgstr "Workflow-Schritt für »{{ object }}« erfolgreich verarbeitet"
 
-#: lib/views.py:33
+#: lib/views.py:34
 msgid "Process workflow step on “{{ object }}”"
 msgstr "Workflow-Schritt für »{{ object }}« verarbeiten"
 
-#: lib/views.py:37
+#: lib/views.py:38
 msgid "Select a possible workflow action to take"
 msgstr "Mögliche Workflow-Aktion auswählen"
 
-#: lib/views.py:39
+#: lib/views.py:40
 msgid "Please provide a comment for your workflow step"
 msgstr "Bitte geben Sie einen Kommentar für Ihren Workflow-Schritt ein"
+
+#: models.py:9 templates/crud_views_workflow/view_workflow.history.html:10
+msgid "Transition"
+msgstr "Übergang"
+
+#: models.py:10 templates/crud_views_workflow/view_workflow.history.html:12
+msgid "Old state"
+msgstr "Alter Zustand"
+
+#: models.py:11 templates/crud_views_workflow/view_workflow.history.html:13
+msgid "New state"
+msgstr "Neuer Zustand"
+
+#: models.py:13 templates/crud_views_workflow/view_workflow.history.html:14
+msgid "Comment"
+msgstr "Kommentar"
+
+#: models.py:14 templates/crud_views_workflow/view_workflow.history.html:11
+msgid "Actor"
+msgstr "Akteur"
+
+#: models.py:15 templates/crud_views_workflow/view_workflow.history.html:15
+msgid "Timestamp"
+msgstr "Zeitstempel"
+
+#: models.py:16
+msgid "Data"
+msgstr "Daten"
+
+#: models.py:18
+#| msgid "Workflow Action"
+msgid "Workflow object content type"
+msgstr "Inhaltstyp des Workflow-Objekts"
+
+#: models.py:20
+msgid "Workflow object primary key"
+msgstr "Primärschlüssel des Workflow-Objekts"
+
+#: models.py:24
+#| msgid "Workflow History"
+msgid "Workflow entry"
+msgstr "Workflow-Eintrag"
+
+#: models.py:25
+#| msgid "Workflow Action"
+msgid "Workflow entries"
+msgstr "Workflow-Einträge"
 
 #: templates/crud_views_workflow/view_workflow.action.html:7
 msgid "Workflow Action"
@@ -69,26 +108,10 @@ msgstr "Für den aktuellen Zustand sind keine Workflow-Schritte verfügbar."
 msgid "Workflow History"
 msgstr "Workflow-Verlauf"
 
-#: templates/crud_views_workflow/view_workflow.history.html:9
-msgid "Transition"
-msgstr "Übergang"
+#: templates/crud_views_workflow/widgets/transitions.html:8
+msgid "Comment required"
+msgstr "Kommentar erforderlich"
 
-#: templates/crud_views_workflow/view_workflow.history.html:10
-msgid "Actor"
-msgstr "Akteur"
-
-#: templates/crud_views_workflow/view_workflow.history.html:11
-msgid "Old state"
-msgstr "Alter Zustand"
-
-#: templates/crud_views_workflow/view_workflow.history.html:12
-msgid "New state"
-msgstr "Neuer Zustand"
-
-#: templates/crud_views_workflow/view_workflow.history.html:13
-msgid "Comment"
-msgstr "Kommentar"
-
-#: templates/crud_views_workflow/view_workflow.history.html:14
-msgid "Timestamp"
-msgstr "Zeitstempel"
+#: templates/crud_views_workflow/widgets/transitions.html:14
+msgid "* Comment required"
+msgstr "* Kommentar erforderlich"

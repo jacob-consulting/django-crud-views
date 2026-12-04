@@ -289,7 +289,7 @@ def test_no_empty_or_fuzzy_msgstr():
         # polib .translated() correctly handles plurals (msgstr[0..n]) and multi-line strings:
         untranslated = [e.msgid for e in po if not e.obsolete and not e.translated()]
         assert not untranslated, f"{pkg}/{loc}: untranslated {untranslated}"
-        fuzzy = [e.msgid for e in po if "fuzzy" in e.flags]
+        fuzzy = [e.msgid for e in po if not e.obsolete and "fuzzy" in e.flags]
         assert not fuzzy, f"{pkg}/{loc}: fuzzy entries render as English: {fuzzy}"
 
 

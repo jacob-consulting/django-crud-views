@@ -17,12 +17,12 @@ from crud_views.lib.resource import Resource, ResourceViewMixin
 from crud_views.lib.table import Table
 from crud_views.lib.views import (
     ActionViewPermissionRequired,
+    CustomFormViewPermissionRequired,
     DetailViewPermissionRequired,
     ListViewPermissionRequired,
     ListViewTableMixin,
     MessageMixin,
 )
-from crud_views.lib.views.form import CustomFormViewPermissionRequired
 from crud_views.lib.viewset import ViewSet
 
 #: pristine bucket content — FAKE_BUCKET is reset from this in tests

@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 4
+open_count: 2
 waived_count: 14
-fixed_count: 51
-total_count: 69
-last_updated: 2026-12-05T12:36:21.614Z
+fixed_count: 57
+total_count: 73
+last_updated: 2026-12-05T15:21:30.316Z
 ---
 
 # Broken Windows Ledger
@@ -80,10 +80,14 @@ last_updated: 2026-12-05T12:36:21.614Z
 | 63 | 06.61 | deviation | tests/test1/test_i18n.py |  | Task 3 adds template-removal regression to the existing plan-owned i18n module; verified and committed. | fixed |  | 2026-12-04T06:22:56.637Z | 2026-12-04T06:23:05.772Z |
 | 64 | 06.61 | deviation | tests/test1/test_migrations.py |  | Migration regression uses state dictionary field identities and a transactional SQLite fixture; all four migration tests and the 279-test workflow selection pass. | fixed |  | 2026-12-04T06:34:57.633Z | 2026-12-04T06:35:16.962Z |
 | 65 | 06.61 | deviation | noxfile.py |  | Resolved: collect i18n focused regressions from tests/test1 using module keywords to avoid pre-existing nested conftest loading before Django settings | fixed |  | 2026-12-04T06:57:29.274Z | 2026-12-04T06:57:48.968Z |
-| 66 | 06.67 | unrun-verify | .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md |  | Human readability review of the rendered checklist-first migration guide was deferred to end-of-phase UAT. | fixed | User explicitly replied "pass" after the port-9000 preview and requested HTTPS links were provided; 06.67-UAT.md records 1/1 passed. | 2026-12-05T12:27:23.489Z | 2026-12-05T13:19:50Z |
-| 67 | 06.67 | unmet-truth | .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md |  | Open integration obligation: remove migration CardAction exemption when 06.66 guard is integrated; actual guard absent at observed 4b7201aaca8c0fdcdfbf30f32fd7978e599f9c89. | open |  | 2026-12-05T12:27:23.573Z |  |
-| 68 | 06.67 | skipped-test | tests/test1/test_i18n_guard.py |  | Existing 28 real-checkout/gettext cases require CV_I18N_REAL=1 and were skipped in the ordinary full-suite acceptance; no gettext verification claimed. | open |  | 2026-12-05T12:36:21.528Z |  |
-| 69 | 06.67 | skipped-test | tests/test1/test_access_trace_user_fields.py | 51 | Existing UUID username/integer-PK collision case is inapplicable and skipped; no new skip directive introduced by 06.67. | open |  | 2026-12-05T12:36:21.614Z |  |
+| 66 | 06.66 | deviation | tests/test1/test_stability_doc.py |  | Updated the owner-diagnostic mutation to locate its exact moved header after approved declarations introduced multiple groups per module. | fixed |  | 2026-12-05T13:15:28.374Z | 2026-12-05T13:15:52.627Z |
+| 67 | 06.66 | deviation | tests/test1/test_delete_provenance.py |  | Task 02-02 characterizes already-implemented public execution semantics: nine focused cases passed before documentation edits; no runtime behavior change or fabricated RED evidence was needed. | fixed |  | 2026-12-05T13:53:38.872Z | 2026-12-05T13:54:59.889Z |
+| 68 | 06.66 | deviation | tests/test1/test_label_mode_docs.py |  | Updated two old FilterContextButton import-string assertions after canonicalizing the context-button reference; 16 label documentation tests pass. | fixed |  | 2026-12-05T14:04:56.835Z | 2026-12-05T14:05:30.767Z |
+| 69 | 06.66 | deviation | tests/test1/test_stability_doc.py |  | Restricted fragment import validation to crud_views statements after unrelated JavaScript import syntax failed; all fence labels remain scanned and the regression passes. | fixed |  | 2026-12-05T14:04:56.923Z | 2026-12-05T14:05:30.856Z |
+| 70 | 06.67 | unrun-verify | .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md |  | Human readability review passed in end-of-phase UAT. | fixed | User explicitly replied "pass"; see 06.67-UAT.md. Original phase-branch ID 66, remapped on wave integration. | 2026-12-05T12:27:23.489Z | 2026-12-05T13:19:50Z |
+| 71 | 06.67 | unmet-truth | .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md |  | Open integration obligation: remove migration CardAction exemption when 06.66 guard is integrated; actual guard absent at observed 4b7201aaca8c0fdcdfbf30f32fd7978e599f9c89. | fixed |  | 2026-12-05T12:27:23.573Z | 2026-12-05T15:21:30.316Z |
+| 72 | 06.67 | skipped-test | tests/test1/test_i18n_guard.py |  | Existing 28 real-checkout/gettext cases require CV_I18N_REAL=1 and were skipped in the ordinary full-suite acceptance; no gettext verification claimed. | open |  | 2026-12-05T12:36:21.528Z |  |
+| 73 | 06.67 | skipped-test | tests/test1/test_access_trace_user_fields.py | 51 | Existing UUID username/integer-PK collision case is inapplicable and skipped; no new skip directive introduced by 06.67. | open |  | 2026-12-05T12:36:21.614Z |  |
 
 ````json
 [
@@ -895,32 +899,84 @@ last_updated: 2026-12-05T12:36:21.614Z
   },
   {
     "id": 66,
-    "kind": "unrun-verify",
-    "phase": "06.67",
-    "file": ".planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md",
+    "kind": "deviation",
+    "phase": "06.66",
+    "file": "tests/test1/test_stability_doc.py",
     "line": null,
-    "description": "Human readability review of the rendered checklist-first migration guide remains pending at end of phase.",
-    "status": "open",
+    "description": "Updated the owner-diagnostic mutation to locate its exact moved header after approved declarations introduced multiple groups per module.",
+    "status": "fixed",
     "reason": "",
-    "recorded_at": "2026-12-05T12:27:23.489Z",
-    "resolved_at": null,
+    "recorded_at": "2026-12-05T13:15:28.374Z",
+    "resolved_at": "2026-12-05T13:15:52.627Z",
     "milestone": "v1.0"
   },
   {
     "id": 67,
+    "kind": "deviation",
+    "phase": "06.66",
+    "file": "tests/test1/test_delete_provenance.py",
+    "line": null,
+    "description": "Task 02-02 characterizes already-implemented public execution semantics: nine focused cases passed before documentation edits; no runtime behavior change or fabricated RED evidence was needed.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-05T13:53:38.872Z",
+    "resolved_at": "2026-12-05T13:54:59.889Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 68,
+    "kind": "deviation",
+    "phase": "06.66",
+    "file": "tests/test1/test_label_mode_docs.py",
+    "line": null,
+    "description": "Updated two old FilterContextButton import-string assertions after canonicalizing the context-button reference; 16 label documentation tests pass.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-05T14:04:56.835Z",
+    "resolved_at": "2026-12-05T14:05:30.767Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 69,
+    "kind": "deviation",
+    "phase": "06.66",
+    "file": "tests/test1/test_stability_doc.py",
+    "line": null,
+    "description": "Restricted fragment import validation to crud_views statements after unrelated JavaScript import syntax failed; all fence labels remain scanned and the regression passes.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-05T14:04:56.923Z",
+    "resolved_at": "2026-12-05T14:05:30.856Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 70,
+    "kind": "unrun-verify",
+    "phase": "06.67",
+    "file": ".planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md",
+    "line": null,
+    "description": "Human readability review passed in end-of-phase UAT.",
+    "status": "fixed",
+    "reason": "User explicitly replied \"pass\"; see 06.67-UAT.md. Original phase-branch ID 66, remapped on wave integration.",
+    "recorded_at": "2026-12-05T12:27:23.489Z",
+    "resolved_at": "2026-12-05T13:19:50Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 71,
     "kind": "unmet-truth",
     "phase": "06.67",
     "file": ".planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md",
     "line": null,
     "description": "Open integration obligation: remove migration CardAction exemption when 06.66 guard is integrated; actual guard absent at observed 4b7201aaca8c0fdcdfbf30f32fd7978e599f9c89.",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-12-05T12:27:23.573Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-05T15:21:30.316Z",
     "milestone": "v1.0"
   },
   {
-    "id": 68,
+    "id": 72,
     "kind": "skipped-test",
     "phase": "06.67",
     "file": "tests/test1/test_i18n_guard.py",
@@ -933,7 +989,7 @@ last_updated: 2026-12-05T12:36:21.614Z
     "milestone": "v1.0"
   },
   {
-    "id": 69,
+    "id": 73,
     "kind": "skipped-test",
     "phase": "06.67",
     "file": "tests/test1/test_access_trace_user_fields.py",

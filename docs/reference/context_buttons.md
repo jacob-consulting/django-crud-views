@@ -116,7 +116,7 @@ CRUD_VIEWS_CONTEXT_ACTIONS_LABEL_MODE = {"filter": "both"}
 ```
 
 ```python
-from crud_views.lib.view.buttons import FilterContextButton
+from crud_views.lib.view import FilterContextButton
 
 
 class AuthorListView(ListViewTableMixin, ListViewTableFilterMixin, ListViewPermissionRequired):
@@ -677,7 +677,7 @@ button in your own markup) rather than one key at a time, see
 
 ```python
 from crud_views.lib.view import ContextButton, ParentContextButton, ChildContextButton
-from crud_views.lib.view.buttons import FilterContextButton  # not re-exported by crud_views.lib.view
+from crud_views.lib.view import FilterContextButton
 from crud_views.lib.viewset import context_buttons_default
 ```
 

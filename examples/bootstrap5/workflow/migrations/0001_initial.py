@@ -3,7 +3,7 @@
 import django_fsm
 from django.db import migrations, models
 
-import crud_views_workflow.lib.mixins
+from crud_views_workflow.lib import WorkflowModelMixin
 
 
 class Migration(migrations.Migration):
@@ -40,6 +40,6 @@ class Migration(migrations.Migration):
                     ),
                 ),
             ],
-            bases=(crud_views_workflow.lib.mixins.WorkflowModelMixin, models.Model),
+            bases=(WorkflowModelMixin, models.Model),
         ),
     ]

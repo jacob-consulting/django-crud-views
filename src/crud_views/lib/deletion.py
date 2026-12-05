@@ -26,6 +26,17 @@ from django.db.models.deletion import (
     get_candidate_relations_to_delete,
 )
 
+__all__ = [
+    "DeleteInspection",
+    "DeletePreviewBoundary",
+    "DeletePreviewContribution",
+    "NativeDeleteBlocked",
+    "RelatedObjects",
+    "execute_deletion",
+    "inspect_deletion",
+    "merge_delete_preview",
+]
+
 
 class RelatedObjects(NamedTuple):
     tree: list
@@ -269,6 +280,9 @@ def merge_delete_preview(inspection, contributions, *, using):
 
 class _NativeDeleteBlocked(Exception):
     """A native collection blocker observed before any executable deletion extension."""
+
+
+NativeDeleteBlocked = _NativeDeleteBlocked
 
 
 def _native_parent_rows(objects, field, *, using):

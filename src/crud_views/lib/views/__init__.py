@@ -16,7 +16,7 @@ from .form import (
     CustomFormView,
     CustomFormViewPermissionRequired,
 )
-from .list import ListView, ListViewPermissionRequired
+from .list import ListView, ListViewFilterFormHelper, ListViewPermissionRequired
 from .manage import ManageView
 from .mixins import ListViewTableFilterMixin, ListViewTableMixin, MessageMixin
 from .update import UpdateView, UpdateViewPermissionRequired
@@ -38,6 +38,7 @@ __all__ = [
     "DetailView",
     "DetailViewPermissionRequired",
     "ListView",
+    "ListViewFilterFormHelper",
     "ListViewPermissionRequired",
     "ListViewTableFilterMixin",
     "ListViewTableMixin",

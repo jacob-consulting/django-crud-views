@@ -1,10 +1,10 @@
-from django.conf import settings
+from importlib import metadata
 
-import crud_views
+from django.conf import settings
 
 
 def project_info(request):  # NOSONAR S1172: Django context-processor signature
     return {
         "demo_mode": getattr(settings, "DEMO_MODE", False),
-        "crud_views_version": crud_views.__version__,
+        "crud_views_version": metadata.version("django-crud-views"),
     }

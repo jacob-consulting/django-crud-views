@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.contrib.contenttypes.models import ContentType
@@ -46,8 +47,6 @@ def ensure_developer_read_access(user) -> None:
     from django.contrib.auth.models import Group
     from django.core.management.base import CommandError
 
-    from crud_views.lib.settings import crud_views_settings
-
     # Deliberately explicit: adding an app must not silently expand this account's permissions.
     model_names = {
         "library": ("Author", "Book", "Contract"),  # card_view also uses Author
@@ -80,7 +79,7 @@ def ensure_developer_read_access(user) -> None:
     resource_perm = Permission.objects.get(content_type__app_label="resources", codename="view_s3file")
     allowed = {(ContentType.objects.get_for_model(model).pk, f"view_{model._meta.model_name}") for model in models}
     allowed.add((resource_perm.content_type_id, resource_perm.codename))
-    group, _ = Group.objects.get_or_create(name=crud_views_settings.manage_group)
+    group, _ = Group.objects.get_or_create(name=getattr(settings, "CRUD_VIEWS_MANAGE_GROUP", "CRUD_VIEWS_MANAGE"))
 
     # Fresh relation queries avoid both prefetched data and Django's user permission caches.
     def check(permissions, source):

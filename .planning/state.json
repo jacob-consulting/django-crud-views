@@ -371,7 +371,7 @@
     {
       "number": "06.66",
       "name": "Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89)",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "06.67",
@@ -381,7 +381,7 @@
     {
       "number": "06.68",
       "name": "Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444)",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "06.69",
@@ -411,8 +411,8 @@
   ],
   "next": {
     "command": "$gsd-progress --next",
-    "label": "Advance to the next step (plan phase 06.66)",
-    "reason": "Phase 06.66 is the next unfinished phase in this checkout; continue in its existing workspace"
+    "label": "Advance to the next step (plan phase 06.69)",
+    "reason": "Wave 2 implementation complete; ship Phase 06.67 before continuing wave 3."
   },
-  "updated_at": "2026-12-05T13:20:37.634Z"
+  "updated_at": "2026-12-05T15:19:55.815163+00:00"
 }

@@ -167,7 +167,7 @@ Use this mixin before your object-detail view base. It reads the actual request 
 `cv_modal` enables modal behavior and is not the request discriminator.
 
 ```python
-from crud_views.lib.view.base import cv_is_modal_request
+from crud_views.lib.view import cv_is_modal_request
 
 
 class AuthorIdentityMixin:

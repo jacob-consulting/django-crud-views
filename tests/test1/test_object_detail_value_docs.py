@@ -1,5 +1,6 @@
 """Execute the published object-detail value, composition and migration recipes."""
 
+import ast
 import re
 from collections import OrderedDict
 from pathlib import Path
@@ -170,6 +171,37 @@ def test_object_detail_value_docs_help_instructions(settings, project, view_poli
         None,
         "Used for invoices.",
         "Invoice guidance",
+    ]
+
+
+def test_internal_fixture_label_and_imports_are_explicit():
+    page = "docs/reference/object_detail_settings.md"
+    source = (ROOT / page).read_text(encoding="utf-8")
+    start = "<!-- object-detail-settings-fixture:start -->"
+    end = "<!-- object-detail-settings-fixture:end -->"
+    assert source.count(start) == source.count(end) == 1
+    before, marked = source.split(start)
+    region, after = marked.split(end)
+    assert "**internal** dependencies" in region
+    assert "implementation modules" in region
+    assert "cached-singleton references" in region
+    assert "test harness, not a production cache invalidation API" in region
+    assert "does not promise compatibility" in region
+    assert "\n## " not in region, "The exception must stay within the settings-fixture recipe"
+    blocks = re.findall(r"```python\n(.*?)\n```", region, re.S)
+    assert blocks == [recipe(page, "settings-fixture")]
+    assert region.count("```") == 2, "Only the fixture code fence belongs in this exception"
+    for statement in (
+        "from crud_views_object_detail.lib import conf",
+        "from crud_views_object_detail.templatetags import crud_views_object_detail as tags",
+    ):
+        assert blocks[0].splitlines().count(statement) == 1
+        assert statement not in before + after
+    imports = [ast.unparse(node) for node in ast.walk(ast.parse(blocks[0])) if isinstance(node, ast.ImportFrom)]
+    assert imports == [
+        "from crud_views_object_detail.lib import conf",
+        "from crud_views_object_detail.lib.conf import CrudViewsObjectDetailSettings",
+        "from crud_views_object_detail.templatetags import crud_views_object_detail as tags",
     ]
 
 

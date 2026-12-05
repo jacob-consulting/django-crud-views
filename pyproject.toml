@@ -81,6 +81,7 @@ test = [
     "django-guardian>=2.4",
     "polib",
     "django-pipeline",
+    "pyyaml",
 ]
 
 examples = [

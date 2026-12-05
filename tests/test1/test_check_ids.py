@@ -253,9 +253,14 @@ def _source_ids(root=ROOT):
 
 
 def _documented_ids(text):
+    # This page uses top-level pipe tables. Ignore HTML comments (including an
+    # unclosed one) without changing source line numbers, and ignore indented code.
+    text = re.sub(r"<!--.*?(?:-->|$)", lambda match: "\n" * match[0].count("\n"), text, flags=re.S)
     found = set()
     fence = None
     for line_number, line in enumerate(text.splitlines(), 1):
+        if line.expandtabs(4).startswith("    "):
+            continue
         stripped = line.strip()
         marker = re.match(r"(`{3,}|~{3,})", stripped)
         if marker:
@@ -392,6 +397,27 @@ def test_actual_reference_rejects_missing_and_stale_rows():
         "Missing documented ID: crud_views.W357",
         "Stale documented ID: crud_views.W999",
     ]
+
+
+@pytest.mark.parametrize("hidden_as", ["comment", "spaces", "tab"])
+def test_hidden_reference_inventory_is_empty(hidden_as):
+    text = REFERENCE.read_text()
+    if hidden_as == "comment":
+        text = "<!--\n" + text + "\n-->"
+    else:
+        prefix = "    " if hidden_as == "spaces" else "\t"
+        text = "\n".join(prefix + line for line in text.splitlines())
+    with pytest.raises(AssertionError, match="Empty documented inventory"):
+        _documented_ids(text)
+
+
+@pytest.mark.parametrize("closed", [True, False])
+def test_commented_reference_row_is_missing(closed):
+    text = REFERENCE.read_text()
+    row = next(line for line in text.splitlines() if line.startswith("| `crud_views.W357`"))
+    comment = "<!--\n" + row + ("\n-->" if closed else "")
+    text = text.replace(row, "") + "\n" + comment
+    assert _inventory_problems(_source_ids(), _documented_ids(text)) == ["Missing documented ID: crud_views.W357"]
 
 
 def _composed_fixture(tmp_path):

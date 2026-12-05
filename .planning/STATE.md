@@ -3,13 +3,13 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "07.2"
 current_phase_name: "Test the declared dependency floors in CI and document them (STAB-05) (#448)"
-current_plan: Not started
-status: executing
-stopped_at: Phase 07.2 planned and independently verified; ready to execute
-last_updated: "2026-12-05T17:14:08.255Z"
+current_plan: 1
+status: blocked
+stopped_at: Phase 07.2 plan 01 task 2 blocked by Pydantic floor/manual-session conflict
+last_updated: "2026-12-05T22:16:26.647Z"
 last_activity: 2026-12-05
-last_activity_desc: "Phase 07.2 planned: 3 plans, independent checker passed; ready to execute"
-state_head: 4fed24dbb0be0f30ba545367d4e04458990e54c6
+last_activity_desc: "Phase 07.2: task 1 committed; task 2 requires scope decision; plans 02/03 blocked"
+state_head: f3483bfe6526472a89ef0c8f911068f2ddf5e777
 progress:
   total_phases: 82
   completed_phases: 76
@@ -25,16 +25,16 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Review Phase 06.67 PR #461; phases 06.66/06.68 are merged and wave 3 is next.
+**Current focus:** Phase 07.2 — Test the declared dependency floors in CI and document them (STAB-05) (#448)
 
 ## Current Position
 
-Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — BLOCKED
+Current Plan: 01 — task 1 complete; task 2 blocked
 Total Plans in Phase: 3
-Status: Ready to execute
-Last activity: 2026-12-05 — Phase 07.2 planned: 3 plans, independent checker passed; ready to execute
-Next: $gsd-execute-phase 07.2
+Status: Blocked — awaiting Pydantic/manual-session scope decision
+Last activity: 2026-12-05 — Task 1 committed; full floor run failed; Pydantic scope conflict recorded
+Next: Resolve the plan 01 scope checkpoint, amend affected plans, then resume task 2; do not skip halted plan 01.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
@@ -95,6 +95,14 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
+- Phase 07.2 plan 01 is halted after task 1 (commits 4495e7c7/62c364ae). Both golden environments pass 60 tests.
+  The initial full candidate run failed: 117 failures, 19 collection errors, 19,629 passed, 43 skipped.
+  Pydantic 2.9.0 is the first focused-passing stable candidate; raising the package floor conflicts with the
+  preserved manage_report_floor pin of 2.2.1 (resolver confirmed). Decide whether to amend that pin or permit
+  bounded source compatibility work. No dependency floor is accepted, and Guardian/polymorphic investigation
+  plus both full passing runs remain outstanding. Plans 02/03 are blocked by halted 01. Evidence: 07.2-01-SUMMARY.md,
+  commit f3483bfe, WINDOWS entry 74. STAB-05 remains open; no hosted CI or phase-completion claim.
+
 - Phase 06.67 plan 01 is complete: full Python 21,445 passed (29 existing skips, six warnings), docs 833,
   JavaScript 584, browser 45, navigation 11 and Node contracts 13 passed; strict docs build passed.
   Independent verification passed 14/14 automated truths; the user explicitly passed human readability in 06.67-UAT.md.
@@ -118,9 +126,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T17:13:57.283Z
-Stopped at: Phase 07.2 planned and independently verified; ready to execute
-Resume file: .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-01-PLAN.md
+Last session: 2026-12-05T22:16:26.647Z
+Stopped at: Phase 07.2 plan 01 task 2 — awaiting scope decision
+Resume file: .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-01-SUMMARY.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

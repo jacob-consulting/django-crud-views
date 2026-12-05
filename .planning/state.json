@@ -381,7 +381,7 @@
     {
       "number": "06.68",
       "name": "Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444)",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "06.69",
@@ -412,7 +412,7 @@
   "next": {
     "command": "$gsd-progress --next",
     "label": "Advance to the next step (plan phase 06.67)",
-    "reason": "Phase 06.66 verified complete; Phase 06.67 remains ready to plan."
+    "reason": "Phase 06.66 verified; Phase 06.68 merged in PR #458; Phase 06.67 remains ready to plan."
   },
-  "updated_at": "2026-12-05T14:51:44.041Z"
+  "updated_at": "2026-12-05T15:00:32.735232+00:00"
 }

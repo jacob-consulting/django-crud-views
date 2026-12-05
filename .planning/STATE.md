@@ -12,10 +12,10 @@ last_activity_desc: Phase 06.66 complete, transitioned to Phase 06.67
 state_head: 281eaee9628be2fe507f7f2b0ab49347a5ef9f50
 progress:
   total_phases: 81
-  completed_phases: 74
-  total_plans: 415
-  completed_plans: 415
-  percent: 91
+  completed_phases: 75
+  total_plans: 416
+  completed_plans: 416
+  percent: 93
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,7 +26,7 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.66 verified and ready to ship; continue the assigned 06.67/06.68 wave 2 work.
+**Current focus:** Phase 06.66 verified and ready to ship; 06.68 merged in PR #458; continue the assigned 06.67 work.
 
 ## Current Position
 
@@ -35,18 +35,18 @@ Current Plan: Not started
 Total Plans in Phase: 0
 Status: Ready to plan
 Last activity: 2026-12-05 — Phase 06.66 complete, transitioned to Phase 06.67
-Next: `$gsd-ship` for verified Phase 06.66; continue 06.67 and 06.68 in their assigned workspaces.
+Next: `$gsd-ship` for verified Phase 06.66; continue 06.67 in its assigned workspace; 06.68 merged in PR #458.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
-Completed Phases: 74
-Progress: 74/81 active phases complete (91%); 415/415 retained plans have matching summaries.
+Completed Phases: 75
+Progress: 75/81 active phases complete (93%); 416/416 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
-- Wave 2: ship verified 06.66 API classification; 06.67 migration guide and 06.68 base-template/layout contract remain.
+- Wave 2: ship verified 06.66 API classification; 06.67 migration guide remains; 06.68 base-template/layout contract merged in PR #458.
 - Wave 3: 06.69 tutorial, 7 theme stability, 07.1 check IDs, 07.2 dependency floors.
 - Wave 4: 8 rc1 release and ecosystem launch.
 - Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
@@ -55,6 +55,11 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 - Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 
+- Phase 06.68: 1/1 plan, 6/6 must-haves, all four issue-local acceptance criteria and all three decisions verified.
+  Final implementation `29a1ebd5`: 21,486 tests passed, 29 existing skips, six existing warnings; four Django-series
+  focused pairs, strict docs and Ruff passed. CR-01 was fixed and independently re-reviewed; no open code findings.
+  Security 5/5 closed. Three optional UI advisories remain deferred; no browser/downstream-matrix claim.
+  Merged in PR #458 before the Phase 06.66 ship.
 - Rc1 wave 1: 06.60–06.65 complete; PRs #456, #455, #457, #452, #450 and #454 merged.
 - Phase 06.64: 3/3 plans, phase-branch verification 14/14 and maintainer UAT 5/5 passed.
   Final acceptance records were integrated locally after PR #450 merged; its main integration note preserves scope.
@@ -65,6 +70,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Accumulated Context
 
 ### Decisions
+
+- Phase 06.68 uses compiled literal-parent inspection with native loader origin history; inconclusive chains stay quiet.
 
 - Maintainability is a hard constraint. Use bounded changes and preserve each phase's accepted exclusions.
 - Keep future phase scopes and assignments from the approved rc1 roadmap, including 07.2's dependency floors.
@@ -83,6 +90,10 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 06.66]: Reuse the passing final suite while source stays unchanged; preserve all reported skips and warnings.
 
 ### Pending Todos and Concerns
+
+- Phase 06.68 completion-tool warnings are bookkeeping limitations: `project/base.html` and
+  `project/crud_views.html` are documented loader names, not shipped files; AC-01–AC-04 are issue #444 criteria,
+  verified against ROADMAP/CONTEXT rather than global REQUIREMENTS. No global requirement was reassigned.
 
 - Phase 06.66 has no verification gaps or outstanding human checks. GSD completion warnings are parser limits: example-relative command references in plan 04 summary, and local AC wording in ROADMAP rather than global REQ IDs. Both are accounted for in VERIFICATION; no STAB requirement was reassigned.
 - Retain phase-specific deferred reviews, security limitations and unexecuted runtime/downstream checks.

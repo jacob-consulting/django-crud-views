@@ -815,6 +815,10 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   database alias; the caller owns application checks and surrounding transactions. The public native-blocker
   exception is an identity-preserving alias of the existing exception, retaining its original cause and
   the propagation of custom-delete failures.
+- **Base template and layout contract** (#444): complete, copyable site base and CRUD layout recipes in the
+  [templates reference](docs/reference/templates.md), tested with a real stock list. Django system checks now
+  report `crud_views.W111` when the global layout's inspectable literal inheritance chain has no `cv_content`
+  block; inherited theme blocks are accepted, and unsupported or unreadable chains remain inconclusive.
 
 - **Django 6.1 support** (#439): Django 6.1 joins the supported series alongside
   Django 4.2, 5.2 and 6.0.

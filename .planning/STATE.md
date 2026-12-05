@@ -6,10 +6,10 @@ current_phase_name: "Restructure the 1.0 migration guide so upgraders start with
 current_plan: Not started
 status: planning
 stopped_at: Phase 06.66 complete, ready to plan Phase 06.67
-last_updated: "2026-12-05T14:51:44.018Z"
+last_updated: "2026-12-05T15:08:07.921Z"
 last_activity: 2026-12-05
-last_activity_desc: Phase 06.66 complete, transitioned to Phase 06.67
-state_head: 281eaee9628be2fe507f7f2b0ab49347a5ef9f50
+last_activity_desc: "Phase 06.66 shipped as PR #459"
+state_head: 53f9955ff86b3388d112908341d717137b49da7d
 progress:
   total_phases: 81
   completed_phases: 75
@@ -34,13 +34,13 @@ Phase: 06.67 — Restructure the 1.0 migration guide so upgraders start with the
 Current Plan: Not started
 Total Plans in Phase: 0
 Status: Ready to plan
-Last activity: 2026-12-05 — Phase 06.66 complete, transitioned to Phase 06.67
+Last activity: 2026-12-05 -- Phase 06.66 shipped as PR #459
 Next: `$gsd-ship` for verified Phase 06.66; continue 06.67 in its assigned workspace; 06.68 merged in PR #458.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 75
-Progress: 75/81 active phases complete (93%); 416/416 retained plans have matching summaries.
+Progress: 75/81 active phases complete ([█████████░] 93%); 416/416 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 

@@ -1,14 +1,172 @@
 """Docs-only navigation coverage; run with ``python -m unittest tests.docs_navigation``."""
 
+import re
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from markdown import Markdown
 from mkdocs.config import load_config
 from mkdocs.structure.files import get_files
 from mkdocs.structure.nav import get_navigation
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _migration_inventory(source, config):
+    """Use the publishing renderer for heading levels and unique IDs."""
+    parser = Markdown(extensions=config.markdown_extensions, extension_configs=config.mdx_configs)
+    rendered = parser.convert(source)
+
+    def flatten(tokens):
+        for token in tokens:
+            yield token
+            yield from flatten(token["children"])
+
+    return rendered, list(flatten(parser.toc_tokens))
+
+
+class _LeadingTocLinks(HTMLParser):
+    """Collect only local list links before the first rendered H2."""
+
+    def __init__(self):
+        super().__init__()
+        self.fragments = set()
+        self.list_item_depth = 0
+        self.before_h2 = True
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "h2":
+            self.before_h2 = False
+        if not self.before_h2:
+            return
+        if tag == "li":
+            self.list_item_depth += 1
+        if tag == "a" and self.list_item_depth:
+            href = dict(attrs).get("href", "")
+            if href.startswith("#") and len(href) > 1:
+                self.fragments.add(href[1:])
+
+    def handle_endtag(self, tag):
+        if self.before_h2 and tag == "li":
+            self.list_item_depth -= 1
+
+
+def _migration_navigation_problems(guide, changelog, config):
+    rendered, headings = _migration_inventory(guide, config)
+    ids = {heading["id"] for heading in headings}
+    h2_ids = {heading["id"] for heading in headings if heading["level"] == 2}
+    changelog_ids = set(re.findall(r"docs/migrating-1\.0\.md#([^\s)\]<>\"']+)", changelog))
+    toc = _LeadingTocLinks()
+    toc.feed(rendered)
+    problems = []
+    for label, inventory in (
+        ("heading", ids),
+        ("H2", h2_ids),
+        ("changelog link", changelog_ids),
+        ("leading TOC", toc.fragments),
+    ):
+        if not inventory:
+            problems.append(f"Empty {label} inventory")
+    for fragment in sorted(changelog_ids - ids):
+        problems.append(f"Unresolved changelog fragment: #{fragment}")
+    for fragment in sorted(h2_ids - toc.fragments):
+        problems.append(f"Missing leading TOC entry: #{fragment}")
+    for fragment in sorted(toc.fragments - ids):
+        problems.append(f"Unresolved leading TOC fragment: #{fragment}")
+    return problems
+
+
+class MigrationNavigationTests(unittest.TestCase):
+    def setUp(self):
+        self.config = load_config(config_file=str(ROOT / "mkdocs.yml"))
+
+    def test_repository_migration_links_and_toc(self):
+        problems = _migration_navigation_problems(
+            (ROOT / "docs/migrating-1.0.md").read_text(encoding="utf-8"),
+            (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"),
+            self.config,
+        )
+        self.assertEqual(problems, [])
+
+    def test_missing_changelog_fragment_is_reported(self):
+        guide = "- [One](#one)\n\n## One\n"
+        problems = _migration_navigation_problems(guide, "[Missing](docs/migrating-1.0.md#missing)", self.config)
+        self.assertEqual(problems, ["Unresolved changelog fragment: #missing"])
+
+    def test_missing_toc_entry_is_reported_despite_body_link(self):
+        guide = (
+            "[Two in an intro paragraph](#two)\n\n- [One](#one)\n\n"
+            "```markdown\n- [Two in a fence](#two)\n```\n\n"
+            "## One\n\n- [Two in the body](#two)\n\n## Two\n"
+        )
+        problems = _migration_navigation_problems(guide, "[One](docs/migrating-1.0.md#one)", self.config)
+        self.assertEqual(problems, ["Missing leading TOC entry: #two"])
+
+    def test_empty_inventories_are_rejected(self):
+        guide = "- [One](#one)\n\n## One\n"
+        changelog = "[One](docs/migrating-1.0.md#one)"
+        self.assertEqual(_migration_navigation_problems(guide, changelog, self.config), [])
+        for source, links, expected in (
+            ("", changelog, "Empty heading inventory"),
+            ("# One\n", changelog, "Empty H2 inventory"),
+            (guide, "", "Empty changelog link inventory"),
+            ("## One\n", changelog, "Empty leading TOC inventory"),
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, _migration_navigation_problems(source, links, self.config))
+
+    def test_renderer_owns_duplicate_and_fenced_heading_ids(self):
+        guide = (
+            "- [First](#same)\n- [Second](#same_1)\n\n## Same\n\n### Child\n\n```markdown\n## Fake\n```\n\n## Same\n"
+        )
+        rendered, headings = _migration_inventory(guide, self.config)
+        self.assertEqual([(h["level"], h["id"]) for h in headings], [(2, "same"), (3, "child"), (2, "same_1")])
+        self.assertIn('<h2 id="same_1">', rendered)
+        changelog = "[Second](docs/migrating-1.0.md#same_1) [Child](docs/migrating-1.0.md#child)"
+        self.assertEqual(_migration_navigation_problems(guide, changelog, self.config), [])
+        problems = _migration_navigation_problems(guide, changelog + " [Fake](docs/migrating-1.0.md#fake)", self.config)
+        self.assertEqual(problems, ["Unresolved changelog fragment: #fake"])
+
+    def test_entry_and_area_order(self):
+        guide = (ROOT / "docs/migrating-1.0.md").read_text(encoding="utf-8")
+        rendered, headings = _migration_inventory(guide, self.config)
+        h2s = [h["name"] for h in headings if h["level"] == 2]
+        self.assertEqual(h2s[:3], ["Who this is for", "Step zero: run the checks", "Silent breaks"])
+        self.assertEqual(h2s[-1], "Experimental navigation adoption")
+        areas = {
+            "Base template and settings": ["An app on the stock bootstrap5 theme", "Developer-only manage diagnostics"],
+            "Views and Python code": [
+                "Link access hooks",
+                "Child-link parent permissions",
+                "Resource manage registration",
+                "Numbered column custom renderers",
+                "Workflow validation and database alignment",
+                "Dynamic Cancel navigation",
+                "Conditional groups and formset lifecycle",
+                "Request authorization and Guardian configuration",
+                "Ordered-view permission class rename",
+            ],
+            "Templates and markup": [
+                "Ordinary formset row cards",
+                "Structured manage cards",
+                "Explicit header-icon suppression",
+                "Object-detail values and help",
+                "Action tooltips",
+                "Presentation contracts",
+                "Form ownership and theme adoption",
+                "Form buttons",
+            ],
+            "JavaScript": ["Modal adapter completed-hide lifecycle"],
+            "Downstream themes": ["A downstream theme"],
+            "Experimental": ["Experimental navigation adoption"],
+        }
+        expected = [heading for group in areas.values() for heading in group]
+        self.assertEqual([heading for heading in h2s if heading in expected], expected)
+        prefix = rendered.split("<h2", 1)[0]
+        labels = re.findall(r"<p><strong>([^<]+)</strong></p>", prefix)
+        self.assertEqual(labels, list(areas))
 
 
 def _reachable_sources(config_path, site_dir):

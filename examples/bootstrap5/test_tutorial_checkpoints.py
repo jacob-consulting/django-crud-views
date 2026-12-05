@@ -372,8 +372,32 @@ def assert_books_and_protection(client, reader):
     assert Author.objects.filter(pk=mary.pk).exists()
 
     for action, expected_order in (("up", [second.pk, first.pk]), ("down", [first.pk, second.pk])):
+        listing = client.get(listing_url)
+        assert listing.status_code == 200
+        document = html.fromstring(listing.content)
+        detail_url = reverse("book-detail", kwargs={"pk": second.pk})
+        rows = [
+            row for row in document.xpath("//tbody/tr")
+            if detail_url in {urlsplit(link).path for link in row.xpath(".//a/@href")}
+        ]
+        assert len(rows) == 1, "Missing rendered row for the second Book"
+        buttons = rows[0].xpath('.//button[@cv-key=$action]', action=action)
+        assert len(buttons) == 1, f"Missing rendered Book {action} button"
+        button = buttons[0]
+        assert "disabled" not in button.attrib
+        assert button.get("data-cv-action") == "submit-form"
+        target = button.get("data-cv-target")
+        assert target, f"Missing associated Book {action} form target"
+        forms = document.xpath('//form[@id=$target]', target=target)
+        assert len(forms) == 1, f"Missing associated Book {action} form"
+        form = forms[0]
+        assert form.get("method", "").lower() == "post"
+        assert form.get("action"), f"Missing Book {action} form destination"
+        destination = urljoin(listing_url, form.get("action"))
+        match = resolve(urlsplit(destination).path)
+        assert match.url_name == f"book-{action}" and str(match.kwargs["pk"]) == str(second.pk)
         before = list(Book.objects.filter(author=ursula).values_list("pk", "order"))
-        moved = client.post(reverse(f"book-{action}", kwargs={"pk": second.pk}))
+        moved = client.post(destination)
         assert moved.status_code == 302 and urlsplit(moved.url).path == listing_url
         assert client.get(moved.url).status_code == 200
         after = list(Book.objects.filter(author=ursula).values_list("pk", "order"))
@@ -392,18 +416,33 @@ def assert_books_and_protection(client, reader):
     assert detail.status_code == 200
     assert contract.title in detail.content.decode() and str(ursula) in detail.content.decode()
     protected_url = reverse("author-delete", kwargs={"pk": ursula.pk})
+    listing = client.get(reverse("author-list"), follow=True)
+    assert listing.status_code == 200
+    protected_link = action_link(listing, "delete", ursula.pk)
+    assert urlsplit(protected_link).path == protected_url
+    (delete_link,) = html.fromstring(listing.content).xpath(
+        '//a[@cv-key="delete" and @href=$url]', url=protected_link
+    )
+    assert delete_link.get("data-cv-modal") == "true", "Missing modal attribute on Ursula Delete link"
+    assert "data-cv-modal-size" in delete_link.attrib
     before = {model: list(model.objects.order_by("pk").values()) for model in (Author, Book, Contract)}
-    for method in ("get", "post"):
-        response = getattr(client, method)(protected_url, {"confirm": True} if method == "post" else {})
-        assert response.status_code == 200
-        assert b"<!DOCTYPE html>" in response.content
-        document = html.fromstring(response.content)
-        assert contract.title in document.text_content()
-        assert "Deletion is blocked" in document.text_content()
-        assert not document.xpath('//a[@href=$url]', url=contract_url)
-        assert not document.xpath('//a[contains(., $title)]', title=contract.title)
-        assert not document.xpath('//form[.//*[@name="confirm"]]')
-        assert {model: list(model.objects.order_by("pk").values()) for model in before} == before
+    for modal, destination in ((False, protected_url), (True, protected_link)):
+        for method in ("get", "post"):
+            response = getattr(client, method)(
+                destination, {"confirm": True} if method == "post" else {},
+                **({"HTTP_X_CV_MODAL": "true"} if modal else {}),
+            )
+            assert response.status_code == (422 if modal and method == "post" else 200)
+            assert (b"<!DOCTYPE html>" in response.content) == (not modal)
+            document = html.fromstring(response.content)
+            if modal:
+                assert len(document.xpath('//div[@class="modal-body"]')) == 1
+            assert contract.title in document.text_content()
+            assert "Deletion is blocked" in document.text_content()
+            assert not document.xpath('//a[@href=$url]', url=contract_url)
+            assert not document.xpath('//a[contains(., $title)]', title=contract.title)
+            assert not document.xpath('//form[.//*[@name="confirm"]]')
+            assert {model: list(model.objects.order_by("pk").values()) for model in before} == before
 
     unprotected_url = reverse("author-delete", kwargs={"pk": mary.pk})
     preview = client.get(unprotected_url)

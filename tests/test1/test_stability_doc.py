@@ -1396,6 +1396,26 @@ def inventory_text(family):
     return (ROOT / inventory_source(family)).read_text()
 
 
+STABLE_TEMPLATE_NAMES = {
+    "crud_views/modal/shell.html",
+    "crud_views/snippets/form_frame.html",
+    "crud_views/table/bootstrap5.html",
+    "crud_views/tags/alert.html",
+    "crud_views/tags/card.html",
+    "crud_views/tags/list_filter.html",
+    "crud_views/tags/list_filter.inner.html",
+    "crud_views/view_card.content.html",
+    "crud_views/tags/breadcrumb.html",
+}
+TEMPLATE_REFERENCE = "docs/reference/templates.md"
+
+
+def test_stable_template_inventory_matches_reference_and_stock_files():
+    check = globals().get("assert_stable_template_inventory")
+    assert callable(check), "Independent nine-template reference and stock-file guard is required"
+    check((ROOT / TEMPLATE_REFERENCE).read_text(), ROOT / "src/crud_views/templates")
+
+
 @pytest.mark.parametrize("family", ["icons", "classes", "workflow", "leaf", "locations", "tags"])
 def test_live_registry_inventories_reject_both_drift_directions(family):
     read = globals().get("read_registry_inventory")

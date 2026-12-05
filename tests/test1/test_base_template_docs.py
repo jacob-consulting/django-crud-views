@@ -4,7 +4,9 @@ import re
 from contextlib import contextmanager
 from copy import deepcopy
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
+import django_tables2 as tables
 import pytest
 from django.template import Context, Template
 from django.template.loader import get_template
@@ -156,6 +158,10 @@ def _template_overrides(settings, overrides):
         ),
         ("Card", ("object", "view", "request", "CSRF", "inline", "menu", "caller")),
         ("Breadcrumb", ("items", "title", "url", "final", "request", "view")),
+        ("Table", ("table", "request", "pagination", "footer", "django-tables2")),
+        ("Filter panel", ("cv_filter_pinned", "cv_filter_expanded", "filter", "view", "caller")),
+        ("Filter form", ("filter.form", "filter.form.helper", "optional", "GET", "cv_form_helper")),
+        ("Card list", ("object_list", "view", "request", "page_obj", "paginator", "is_paginated", "internal")),
     ],
 )
 def test_stable_template_context_is_documented(heading, terms):
@@ -295,3 +301,123 @@ def test_stable_breadcrumb_override_receives_items_without_caller_context(settin
             )
         )
     assert rendered == "Only|None|||"
+
+
+@pytest.mark.parametrize(("count", "paginate", "footer"), [(2, False, False), (2, True, True), (0, False, False)])
+def test_stable_table_context_uses_upstream_objects_and_request_links(settings, rf, count, paginate, footer):
+    request = rf.get("/table/?keep=one&keep=two&sort=name&page=1")
+    table = tables.Table(
+        [{"name": name} for name in ("Alpha", "Bravo")[:count]],
+        extra_columns=[("name", tables.Column(footer="Total" if footer else None))],
+        template_name="crud_views/table/bootstrap5.html",
+        attrs={"data-context": "table"},
+        empty_text="Empty table",
+    )
+    tables.RequestConfig(request, paginate={"per_page": 1} if paginate else False).configure(table)
+    tag = "{% load django_tables2 %}{% render_table table %}"
+    context = {"table": table, "request": request}
+    document = html.fromstring(Template(tag).render(Context(context)))
+    assert document.xpath('.//table[@data-context="table"]')
+    assert bool(document.xpath(".//tfoot")) is footer
+    assert bool(document.xpath('.//nav[@aria-label="pagination"]')) is paginate
+    if count:
+        rows = document.xpath(".//tbody/tr")
+        assert len(rows) == (1 if paginate else count)
+        assert "Alpha" in rows[0].text_content()
+    else:
+        assert "Empty table" in document.text_content()
+    sort_link = document.xpath(".//thead//a/@href")[0]
+    assert parse_qs(urlsplit(sort_link).query) == {"keep": ["one", "two"], "sort": ["-name"], "page": ["1"]}
+    if paginate:
+        next_link = document.xpath('.//li[contains(@class,"next")]/a/@href')[0]
+        assert parse_qs(urlsplit(next_link).query) == {"keep": ["one", "two"], "sort": ["name"], "page": ["2"]}
+
+    probe = "{{ table.columns|length }}|{{ table.rows|length }}|{{ request.path }}"
+    with _template_overrides(settings, {"crud_views/table/bootstrap5.html": probe}):
+        assert Template(tag).render(Context(context)).strip() == f"1|{count}|/table/"
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("state", ["pinned", "expanded", "collapsed"])
+@pytest.mark.parametrize("with_helper", [True, False])
+def test_stable_filter_context_and_independent_get_form(
+    settings, monkeypatch, cv_publisher, client_user_publisher_view, publisher_penguin, state, with_helper
+):
+    view_class = cv_publisher.get_view_class("list")
+    monkeypatch.setattr(view_class, "cv_filter_pinned", state == "pinned")
+    if not with_helper:
+        monkeypatch.setattr(view_class, "formhelper_class", None)
+    url = reverse(cv_publisher.get_router_name("list"))
+    if state == "expanded":
+        post = client_user_publisher_view.post(url, data='{"filter_expanded": true}', content_type="application/json")
+        assert post.status_code == 200
+    # Helper-free filters are possible at the producer boundary. A theme can render
+    # native fields instead of the stock inner template's explicit crispy helper call.
+    native_inner = '<form id="filter-form" method="get">{{ filter.form }}</form>'
+    overrides = {} if with_helper else {"crud_views/tags/list_filter.inner.html": native_inner}
+    with _template_overrides(settings, overrides):
+        response = client_user_publisher_view.get(url, {"name": publisher_penguin.name})
+        assert response.status_code == 200
+        data = response.context_data
+        assert data["cv_filter_pinned"] is (state == "pinned")
+        assert data["cv_filter_expanded"] is (state != "collapsed")
+        assert hasattr(data["filter"].form, "helper") is with_helper
+        context = {**data, "request": response.wsgi_request, "caller": "retained", "cv_form_helper": "page-helper"}
+        rendered = Template(
+            '{% load crud_views %}<form id="page-owner" method="post"></form>{% cv_render_filter %}'
+        ).render(Context(context))
+    document = html.fromstring(rendered)
+    assert rendered.count("<form ") == 2
+    form = document.xpath('.//form[@id="filter-form"]')[0]
+    assert form.get("method") == "get" and not form.xpath("ancestor::form | .//form")
+    assert form.xpath('.//input[@name="name"]/@value') == [publisher_penguin.name]
+    assert not form.xpath('.//input[@name="csrfmiddlewaretoken"]')
+    panel = document.xpath('.//*[@id="filter-pinned" or @id="filter-collapse"]')[0]
+    assert panel.get("id") == ("filter-pinned" if state == "pinned" else "filter-collapse")
+    if state != "pinned":
+        assert ("show" in panel.get("class").split()) is (state == "expanded")
+
+    probe = (
+        "{{ cv_filter_pinned }}|{{ cv_filter_expanded }}|{{ filter.form.name.value }}|"
+        "{{ view.cv_key }}|{{ caller }}|{{ cv_form_helper }}"
+    )
+    expected = f"{state == 'pinned'}|{state != 'collapsed'}|{publisher_penguin.name}|list|retained|page-helper"
+    for template_name in ("crud_views/tags/list_filter.html", "crud_views/tags/list_filter.inner.html"):
+        with _template_overrides(settings, {template_name: probe}):
+            output = Template("{% load crud_views %}{% cv_render_filter %}").render(Context(context))
+        assert expected in output
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("empty", [True, False], ids=["empty", "paginated"])
+def test_stable_card_list_context_from_real_view(
+    settings, monkeypatch, request, cv_author, client_user_author_view, empty
+):
+    if not empty:
+        request.getfixturevalue("author_douglas_adams")
+        request.getfixturevalue("author_terry_pratchett")
+    monkeypatch.setattr(cv_author.get_view_class("card"), "paginate_by", 1)
+    url = reverse(cv_author.get_router_name("card"))
+    response = client_user_author_view.get(url, {"keep": "query", "page": 1})
+    assert response.status_code == 200
+    data = response.context_data
+    assert len(data["object_list"]) == (0 if empty else 1)
+    assert data["is_paginated"] is not empty
+    document = html.fromstring(response.content)
+    if empty:
+        assert "No items found." in document.text_content()
+        assert not document.xpath('//nav[@aria-label="pagination"]')
+    else:
+        assert str(data["object_list"][0]) in document.text_content()
+        links = document.xpath('//nav[@aria-label="pagination"]//a[@href]/@href')
+        assert links and all(parse_qs(urlsplit(link).query) == {"keep": ["query"], "page": ["2"]} for link in links)
+
+    probe = (
+        '<article id="context-probe">{{ object_list|length }}|{{ view.cv_key }}|{{ request.path }}|'
+        "{{ page_obj.number }}|{{ paginator.num_pages }}|{{ is_paginated }}</article>"
+    )
+    with _template_overrides(settings, {"crud_views/view_card.content.html": probe}):
+        response = client_user_author_view.get(url, {"keep": "query", "page": 1})
+    assert response.status_code == 200
+    article = html.fromstring(response.content).xpath('//article[@id="context-probe"]')[0]
+    assert article.text_content() == f"{0 if empty else 1}|card|{url}|1|{1 if empty else 2}|{not empty}"

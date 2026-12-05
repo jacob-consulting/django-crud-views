@@ -9,15 +9,28 @@ from tests.test1.test_stability_doc import POLICY, parse_import_declarations
 
 def test_app_developer_reexports_preserve_identity():
     import crud_views.lib.table as table
+    import crud_views.lib.view as view
+    import crud_views.lib.views as views
     from crud_views.lib.table.columns import NaturalDayColumn, NaturalTimeColumn
+    from crud_views.lib.view.base import cv_is_modal_request
+    from crud_views.lib.view.buttons import FilterContextButton
+    from crud_views.lib.views.list import ListViewFilterFormHelper
 
-    for package, implementation in (
-        (table, NaturalDayColumn),
-        (table, NaturalTimeColumn),
+    policy_text = POLICY.read_text()
+    declarations = parse_import_declarations(policy_text)
+    for package, implementation, tier in (
+        (table, NaturalDayColumn, "stable"),
+        (table, NaturalTimeColumn, "stable"),
+        (view, FilterContextButton, "stable"),
+        (view, cv_is_modal_request, "provisional"),
+        (views, ListViewFilterFormHelper, "stable"),
     ):
         name = implementation.__name__
         assert name in package.__all__, f"{name} is missing from {package.__name__}.__all__"
         assert getattr(package, name, None) is implementation, f"{name} must preserve its defining identity"
+        matches = [line for path, declared, line in declarations if (path, declared) == (package.__name__, name)]
+        assert len(matches) == 1, f"{package.__name__}.{name} must have one canonical policy declaration"
+        assert f"({tier})" in policy_text.splitlines()[matches[0] - 1].lower()
 
 
 def test_list_reference_natural_columns_match_policy_and_package():

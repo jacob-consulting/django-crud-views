@@ -2852,22 +2852,23 @@ Plans:
 5. Add Fixed/Changed changelog entries; no breaking change or migration-guide entry.
 **Out of scope:** Reusable sortable workflow-state column (#435, 1.1.0) and generic system checks for sortable property columns.
 **Wave coordination:** Phase 06.62 also edits `tests/test1/app/views.py` in separate hunks. All wave 1 phases append to `CHANGELOG.md`; preserve both sides when resolving conflicts under shared headings.
-**Plans:** 1/4 plans executed
+**Plans:** 4/4 plans complete
 
 Plans:
 **Wave 1**
 - [x] 06.60-01-PLAN.md
-- [ ] 06.60-02-PLAN.md
-- [ ] 06.60-03-PLAN.md
+- [x] 06.60-02-PLAN.md
+- [x] 06.60-03-PLAN.md
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 06.60-04-PLAN.md
+- [x] 06.60-04-PLAN.md
 
 ### Phase 06.61: Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) (INSERTED)
 
 **Goal:** Every user-facing string in the six apps can be translated, the German catalogues cover all of them, and CI rejects untranslated strings and stale catalogues.
 **Source:** [Issue #437](https://github.com/jacob-consulting/django-crud-views/issues/437) — authoritative decisions and acceptance criteria; [rc1 wave plan](../superpowers/notes/2026-12-03-1.0.0rc1-wave-plan.md).
-**Requirements**: All five acceptance criteria in #437, preserved below.
+**Requirements**: None
+**Issue-local acceptance:** AC1–AC5 from #437, preserved below and verified in 06.61-VERIFICATION.md; no global requirement IDs apply.
 **Depends on:** No implementation prerequisites; follows Phase 06.60 in roadmap order. Runs in rc1 wave 1 alongside 06.60 and 06.62–06.65; complete before Phase 7.
 **Settled scope:**
 - Regenerate catalogues with `task msg-make`, translate, then `task msg-comp`, using `settings_i18n.py`; do not hand-edit `.po` files. Retain stale entries as obsolete (`#~`). Cover the formset errors and Guardian configuration explanations as well as object-detail strings.
@@ -2884,7 +2885,7 @@ Plans:
 5. Add Fixed/Changed changelog entries and a Removed entry for `shared/config.html`.
 **Out of scope:** New locales and example-app translations, unless a library change makes them stale.
 **Wave coordination:** Phase 06.63 also edits `noxfile.py` and `publish.yml` in separate hunks; append this session at the end and confine the workflow change to the lint job. All wave 1 phases append to `CHANGELOG.md`; preserve both sides when resolving shared-heading conflicts.
-**Plans:** 2/6 plans executed
+**Plans:** 6/6 plans complete
 
 Plans:
 **Wave 1**
@@ -2893,17 +2894,17 @@ Plans:
 **Wave 2** *(complete)*
 - [x] 06.61-02-PLAN.md
 
-**Wave 3** *(ready to execute)*
-- [ ] 06.61-03-PLAN.md
+**Wave 3**
+- [x] 06.61-03-PLAN.md
 
-**Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 06.61-04-PLAN.md
+**Wave 4** *(complete)*
+- [x] 06.61-04-PLAN.md
 
-**Wave 5** *(blocked on Wave 4 completion)*
-- [ ] 06.61-05-PLAN.md
+**Wave 5** *(complete)*
+- [x] 06.61-05-PLAN.md
 
-**Wave 6** *(blocked on Wave 5 completion)*
-- [ ] 06.61-06-PLAN.md
+**Wave 6** *(complete; independent phase verification pending)*
+- [x] 06.61-06-PLAN.md
 
 ### Phase 06.62: Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) (INSERTED)
 
@@ -2928,7 +2929,7 @@ Plans:
 6. Changelog has Breaking for the rename and Added for re-exports; the migration guide contains the exact rename heading and import replacement.
 **Out of scope:** Other documented-but-unlisted API classification (06.66) and the theme surface (07).
 **Wave coordination:** This is the sole wave 1 editor of `stability.md` and `docs/migrating-1.0.md`. Phase 06.60 edits separate hunks in `tests/test1/app/views.py`. Preserve all phases' entries when resolving shared `CHANGELOG.md` headings.
-**Plans:** 1/3 plans executed
+**Plans:** 3/3 plans complete
 
 Plans:
 **Wave 1**
@@ -2936,10 +2937,10 @@ Plans:
 - [ ] TBD (run $gsd-plan-phase 06.62 to break down)
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 06.62-02-PLAN.md
+- [x] 06.62-02-PLAN.md
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 06.62-03-PLAN.md
+- [x] 06.62-03-PLAN.md
 
 ### Phase 06.63: Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439) (INSERTED)
 
@@ -3404,9 +3405,9 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.57. Explicit navigation root on a flat question detail page (#428) | 2/2 | Complete | 2026-12-02 |
 | 06.58. Make stock experimental navigation tree styles easier for themes to override (#430) | 2/2 | Complete | 2026-12-02 |
 | 06.59. Resolve all SonarQube findings before Phase 07 (#426) | 36/36 | Complete | 2026-12-03 |
-| 06.60. Fix the 500s and unclear naming-check messages found in the 1.0.0rc1 review (#436) | 0/TBD | Not planned | - |
-| 06.61. Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) | 2/6 | In Progress | - |
-| 06.62. Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) | 0/TBD | Not planned | - |
+| 06.60. Fix the 500s and unclear naming-check messages found in the 1.0.0rc1 review (#436) | 4/4 | Complete | 2026-12-04 |
+| 06.61. Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) | 6/6 | Complete | 2026-12-04 |
+| 06.62. Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) | 3/3 | Complete | 2026-12-04 |
 | 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (#439) | 4/4 | Complete | 2026-12-04 |
 | 06.64. Fix the README quick start and make every reference page reachable (#440) | 3/3 | Awaiting verification | - |
 | 06.65. Run the Tabler and CoreUI test suites against core in CI (#441) | 0/TBD | Not planned | - |

@@ -2,8 +2,8 @@
 schema_version: 1
 open_count: 0
 waived_count: 14
-fixed_count: 47
-total_count: 61
+fixed_count: 51
+total_count: 65
 last_updated: 2026-12-04T10:37:00.593Z
 ---
 
@@ -76,6 +76,10 @@ last_updated: 2026-12-04T10:37:00.593Z
 | 59 | 06.59 | deviation | .planning/phases/06.59-resolve-all-sonarqube-findings-before-phase-07-426/06.59-REVIEW-runtime.md |  | Plan34 exact final-range whitespace check exposed six historical review-report EOF blank lines; independent reviewer normalized EOF only, refreshed hash references and final exact checks passed. | fixed |  | 2026-12-03T04:49:16.949Z | 2026-12-03T04:49:17.085Z |
 | 60 | 06.65 | unrun-verify | .github/workflows/downstream.yml |  | Pending authenticated observation of red-run uploaded job summaries; reporter steps and visible warning annotations verified. | fixed |  | 2026-12-04T09:53:55.022Z | 2026-12-04T10:37:00.508Z |
 | 61 | 06.65 | unrun-verify | .github/workflows/downstream.yml |  | Pending literal red-stage PR merge-box observation; successful effective-main-rule reads and MERGEABLE API evidence show nonrequired canaries. | fixed |  | 2026-12-04T09:53:55.111Z | 2026-12-04T10:37:00.593Z |
+| 62 | 06.61 | deviation | tests/test1/od/conftest.py |  | Direct nested pytest collection precedes Django setup; equivalent parent-directory selection ran all 192 assigned tests. | fixed |  | 2026-12-04T06:22:56.554Z | 2026-12-04T06:23:05.687Z |
+| 63 | 06.61 | deviation | tests/test1/test_i18n.py |  | Task 3 adds template-removal regression to the existing plan-owned i18n module; verified and committed. | fixed |  | 2026-12-04T06:22:56.637Z | 2026-12-04T06:23:05.772Z |
+| 64 | 06.61 | deviation | tests/test1/test_migrations.py |  | Migration regression uses state dictionary field identities and a transactional SQLite fixture; all four migration tests and the 279-test workflow selection pass. | fixed |  | 2026-12-04T06:34:57.633Z | 2026-12-04T06:35:16.962Z |
+| 65 | 06.61 | deviation | noxfile.py |  | Resolved: collect i18n focused regressions from tests/test1 using module keywords to avoid pre-existing nested conftest loading before Django settings | fixed |  | 2026-12-04T06:57:29.274Z | 2026-12-04T06:57:48.968Z |
 
 ````json
 [
@@ -831,6 +835,58 @@ last_updated: 2026-12-04T10:37:00.593Z
     "reason": "",
     "recorded_at": "2026-12-04T09:53:55.111Z",
     "resolved_at": "2026-12-04T10:37:00.593Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 62,
+    "kind": "deviation",
+    "phase": "06.61",
+    "file": "tests/test1/od/conftest.py",
+    "line": null,
+    "description": "Direct nested pytest collection precedes Django setup; equivalent parent-directory selection ran all 192 assigned tests.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-04T06:22:56.554Z",
+    "resolved_at": "2026-12-04T06:23:05.687Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 63,
+    "kind": "deviation",
+    "phase": "06.61",
+    "file": "tests/test1/test_i18n.py",
+    "line": null,
+    "description": "Task 3 adds template-removal regression to the existing plan-owned i18n module; verified and committed.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-04T06:22:56.637Z",
+    "resolved_at": "2026-12-04T06:23:05.772Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 64,
+    "kind": "deviation",
+    "phase": "06.61",
+    "file": "tests/test1/test_migrations.py",
+    "line": null,
+    "description": "Migration regression uses state dictionary field identities and a transactional SQLite fixture; all four migration tests and the 279-test workflow selection pass.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-04T06:34:57.633Z",
+    "resolved_at": "2026-12-04T06:35:16.962Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 65,
+    "kind": "deviation",
+    "phase": "06.61",
+    "file": "noxfile.py",
+    "line": null,
+    "description": "Resolved: collect i18n focused regressions from tests/test1 using module keywords to avoid pre-existing nested conftest loading before Django settings",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-04T06:57:29.274Z",
+    "resolved_at": "2026-12-04T06:57:48.968Z",
     "milestone": "v1.0"
   }
 ]

@@ -4,12 +4,12 @@ milestone: v1.0
 current_phase: 07
 current_phase_name: Theme-surface stability policy
 current_plan: 4
-status: executing
-stopped_at: Phase 07 planned; ready to execute four verified plans
-last_updated: "2026-12-05T17:51:35.699Z"
+status: awaiting_human_input
+stopped_at: Phase 07 task 07-04-03; local preparation verified, publication authorization and receipts pending
+last_updated: "2026-12-05T18:10:31.781Z"
 last_activity: 2026-12-05
-last_activity_desc: Phase 07 execution started
-state_head: 72cbb1ddd36daa293cae8f3f900064abe66484f5
+last_activity_desc: Phase 07 plans 01–03 complete; plan 04 tasks 1–2 verified; publication checkpoint pending
+state_head: f9d8aefdf3b57bf564496ad1cc69b8874e9028c8
 progress:
   total_phases: 82
   completed_phases: 76
@@ -25,21 +25,21 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07 — Theme-surface stability policy
+**Current focus:** Phase 07 — obtain publication authorization and receipts, then run phase review and verification.
 
 ## Current Position
 
-Phase: 07 (Theme-surface stability policy) — EXECUTING
+Phase: 07 (Theme-surface stability policy) — PUBLICATION CHECKPOINT
 Current Plan: 4
 Total Plans in Phase: 4
-Status: Ready to execute
-Last activity: 2026-12-05 — Phase 07 execution started
-Next: Run $gsd-execute-phase 07
+Status: Awaiting human input — task 07-04-03
+Last activity: 2026-12-05 — Three plans complete; final core and companion checks passed; publication pending
+Next: Review 07-DOWNSTREAM-HANDOFF.md and authorize publication or supply receipts; resume task 07-04-03, then run phase gates.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 76
-Progress: 76/81 active phases complete (94%); 417/421 retained plans have matching summaries.
+Progress: 76/81 active phases complete (94%); 420/421 retained plans complete. Plan 07-04 has a halted summary, not completion evidence.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -51,6 +51,14 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 07: plans 01–03 complete; plan 04 tasks 1–2 committed, task 07-04-03 awaits explicit publication
+  authorization and actual receipts. Core at f641496e: 21,870 passed, 29 skipped, six retained warnings;
+  strict docs and targeted Ruff passed. Subsequent commits only change requirements/evidence/tracking.
+  Tabler 7cecbc7a: 214 tests +126 subtests; CoreUI 1fb3ad4b: 302 tests +455 subtests; exact private-helper
+  scans return no matches. Tested isolated branches and apply-ready patches are recorded in
+  07-DOWNSTREAM-HANDOFF.md and 07-downstream-evidence.json. Core branch, companion PRs and issue #89
+  disposition are unpublished. Phase review, security verification and final goal verification remain pending.
 
 - Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 
@@ -118,9 +126,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T17:01:26.664Z
-Stopped at: Phase 07 planned; ready to execute four verified plans
-Resume file: .planning/phases/07-theme-surface-stability-policy/07-01-PLAN.md
+Last session: 2026-12-05T18:10:31.781Z
+Stopped at: Phase 07 task 07-04-03; publication authorization and actual receipts pending
+Resume file: .planning/phases/07-theme-surface-stability-policy/07-04-SUMMARY.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

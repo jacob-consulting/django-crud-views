@@ -391,7 +391,7 @@
     {
       "number": "7",
       "name": "Theme-surface stability policy (#446)",
-      "status": "in_progress"
+      "status": "awaiting_human_input"
     },
     {
       "number": "07.1",
@@ -410,9 +410,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 79 of 82 · 76% · executing"
+    "command": "$gsd-execute-phase 07",
+    "label": "Resume task 07-04-03 after publication authorization",
+    "reason": "Plans 01\u201303 complete; local core and companion verification passed; publication receipts and phase gates pending."
   },
-  "updated_at": "2026-12-05T17:51:35.719Z"
+  "updated_at": "2026-12-05T18:10:31.781Z"
 }

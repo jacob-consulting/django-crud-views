@@ -3481,7 +3481,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 1/1 | Complete    | 2026-12-05 |
 | 06.68. Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) | 1/1 | Complete    | 2026-12-05 |
 | 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 0/TBD | Not planned | - |
-| 7. Theme-surface stability policy (#446) | 3/4 | In Progress | - |
+| 7. Theme-surface stability policy (#446) | 3/4 | Publication checkpoint | - |
 | 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 0/TBD | Not planned | - |
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 0/TBD | Not planned | - |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 0/TBD | Not planned | - |

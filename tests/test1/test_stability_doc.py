@@ -1,8 +1,9 @@
-"""Check policy declarations, actual public exports and static consumer imports.
+"""Check policy declarations, exports, consumer imports and finite theme inventories.
 
 Plain imports check module paths only, not subsequent attribute access or data flow (D-10).
 Fragments use bounded import-statement extraction, not execution or a general Python lexer.
 Only literal top-level __all__ declarations identify public modules; dir() is not an API list.
+Registry comparisons use named reference tables and declared defaults, never merged app state.
 """
 
 import ast
@@ -1243,6 +1244,129 @@ def test_example_policy_is_user_facing_and_keeps_experimental_release_guarantees
     assert "Stable status requires explicit promotion by the maintainer." in flat
 
 
+CLASS_HEADER = "| Key | Default |"
+COMPLETE_CLASS_HEADER = "| Key | Complete default classes |"
+LOCATION_HEADER = "| Family | Locations | Second segment | Accepted shape |"
+TAG_HEADER = "| Library | Exact name | Kind | Classification |"
+# Only these finite tables are inventories. Examples, optional heading overrides and
+# experimental defaults have separate owners and must not enter the core comparison.
+INVENTORY_TABLES = {
+    "icons": [("## Default table", "| Name | Default | Used for |")],
+    "classes": [
+        ("## The class table", CLASS_HEADER),
+        ("### Breadcrumb classes", CLASS_HEADER),
+        ("### ViewSet Navigation classes", COMPLETE_CLASS_HEADER),
+        ("### Bulk selection classes", COMPLETE_CLASS_HEADER),
+    ],
+    "workflow": [("### Optional workflow defaults", COMPLETE_CLASS_HEADER)],
+    "leaf": [("### The leaf contract", "| Key | Meaning |")],
+    "locations": [("## The class table", LOCATION_HEADER)],
+    "tags": [
+        ("## `crud_views`: stable tags", TAG_HEADER),
+        ("## `crud_views`: provisional tags", TAG_HEADER),
+        ("## `crud_views`: stable filter", TAG_HEADER),
+        ("## `crud_views_formsets`: internal tag", TAG_HEADER),
+    ],
+}
+
+
+def inventory_source(family):
+    page = {"icons": "icons", "tags": "template_tags"}.get(family, "buttons")
+    return f"docs/reference/{page}.md"
+
+
+def inventory_rows(text, source, heading, header):
+    """Read one explicitly named table up to the next heading, retaining line numbers.
+
+    This deliberately supports the inventory pages' simple pipe tables only. A table
+    block must have its exact header, separator and whole rows; malformed candidates
+    cannot disappear into prose or an unrecognised adjacent table.
+    """
+    lines = text.splitlines()
+    starts = [i for i, line in enumerate(lines) if line == heading]
+    assert len(starts) == 1, f"{source}: expected one inventory section {heading!r}"
+    start = starts[0] + 1
+    end = next((i for i in range(start, len(lines)) if re.match(r"#{2,6} ", lines[i])), len(lines))
+    allowed = {header}
+    if heading == "## The class table":
+        allowed = {CLASS_HEADER, LOCATION_HEADER}
+    tables = {}
+    block = []
+    fence = None
+    for i in range(start, end + 1):
+        line = lines[i] if i < end else ""
+        if line.startswith(("```", "~~~")):
+            fence = None if fence == line[:3] else line[:3]
+            continue
+        if fence:
+            continue
+        if line.strip():
+            block.append((i + 1, line))
+            continue
+        if block and any("|" in row for _, row in block):
+            number, title = block[0]
+            assert title in allowed, f"{source}:{number}: malformed inventory table header {title!r}"
+            assert title not in tables, f"{source}:{number}: duplicate inventory table {title!r}"
+            columns = len(title.split("|")) - 2
+            assert len(block) > 2, f"{source}:{number}: empty inventory table"
+            assert re.fullmatch(r"\|(?:\s*:?-+:?\s*\|){" + str(columns) + r"}", block[1][1]), (
+                f"{source}:{block[1][0]}: malformed inventory separator"
+            )
+            rows = []
+            for row_number, row in block[2:]:
+                assert row.startswith("|") and row.endswith("|") and len(row.split("|")) == columns + 2, (
+                    f"{source}:{row_number}: malformed inventory row {row!r}"
+                )
+                rows.append((row_number, [cell.strip() for cell in row[1:-1].split("|")]))
+            tables[title] = rows
+        block = []
+    assert header in tables, f"{source}:{start}: missing inventory table {header!r}"
+    return tables[header]
+
+
+def read_registry_inventory(family, text):
+    """Map exact identities to source lines, validating before set comparison."""
+    source = inventory_source(family)
+    entries = {}
+    for heading, header in INVENTORY_TABLES[family]:
+        rows = inventory_rows(text, source, heading, header)
+        if family == "locations":
+            assert sorted(cells[0] for _, cells in rows) == [
+                "Action variants",
+                "Form kinds",
+                "Structural and utility slots",
+            ], f"{source}: malformed location families"
+        for line, cells in rows:
+            if family == "tags":
+                assert re.fullmatch(rf"`{IDENTIFIER}`", cells[0]) and re.fullmatch(rf"`{IDENTIFIER}`", cells[1]), (
+                    f"{source}:{line}: malformed tag identity"
+                )
+                assert cells[2] in {"tag", "filter"}, f"{source}:{line}: invalid tag kind {cells[2]!r}"
+                assert cells[3] in {"Stable", "Provisional", "Internal"}, (
+                    f"{source}:{line}: invalid tag tier {cells[3]!r}"
+                )
+                names = [(cells[0][1:-1], cells[1][1:-1], cells[2])]
+            else:
+                if family == "locations" and cells[0] == "Structural and utility slots":
+                    continue
+                cell = cells[1] if family == "locations" else cells[0]
+                token = IDENTIFIER if family == "leaf" else r"[a-z][a-z0-9:-]*"
+                separator = "," if family == "locations" else "/"
+                assert re.fullmatch(rf"`{token}`(?:\s*{separator}\s*`{token}`)*", cell), (
+                    f"{source}:{line}: malformed inventory names {cell!r}"
+                )
+                names = re.findall(r"`([^`]+)`", cell)
+            for name in names:
+                assert name not in entries, f"{source}:{line}: duplicate inventory name {name!r}"
+                entries[name] = line
+    return entries
+
+
+def assert_inventory_matches(family, documented, live):
+    missing, extra = sorted(live - documented.keys()), sorted(documented.keys() - live)
+    assert not missing and not extra, f"{inventory_source(family)}: missing={missing!r}; extra={extra!r}"
+
+
 def live_inventory(family):
     from crud_views.lib.button_classes import DEFAULT_BUTTON_CLASSES
     from crud_views.lib.icons import DEFAULT_ICONS
@@ -1269,8 +1393,7 @@ def live_inventory(family):
 
 
 def inventory_text(family):
-    page = {"icons": "icons", "tags": "template_tags"}.get(family, "buttons")
-    return (ROOT / f"docs/reference/{page}.md").read_text()
+    return (ROOT / inventory_source(family)).read_text()
 
 
 @pytest.mark.parametrize("family", ["icons", "classes", "workflow", "leaf", "locations", "tags"])
@@ -1292,3 +1415,143 @@ def test_live_registry_inventories_reject_both_drift_directions(family):
     lines[line - 1] = lines[line - 1].replace(f"`{name}`", "`invented`", 1)
     with pytest.raises(AssertionError, match=r"docs/reference/.*missing=.*extra=.*invented"):
         compare(family, read(family, "\n".join(lines)), live)
+
+
+@pytest.mark.parametrize("family", INVENTORY_TABLES)
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "missing-section",
+        "duplicate-section",
+        "empty-section",
+        "missing-table",
+        "duplicate-table",
+        "empty-table",
+        "separator",
+        "unquoted-name",
+        "partial-name",
+        "row-shape",
+        "duplicate-name",
+        "detached-row",
+        "missing-row",
+    ],
+)
+def test_registry_inventory_rejects_malformed_and_incomplete_tables(family, mutation):
+    text = inventory_text(family)
+    documented = read_registry_inventory(family, text)
+    heading, header = INVENTORY_TABLES[family][0]
+    lines = text.splitlines()
+    start = lines.index(heading)
+    end = next((i for i in range(start + 1, len(lines)) if re.match(r"#{2,6} ", lines[i])), len(lines))
+    table = lines.index(header, start, end)
+    row = table + 2
+    stop = next((i for i in range(row, end) if not lines[i].strip()), end)
+    if mutation == "missing-section":
+        del lines[start:end]
+    elif mutation == "duplicate-section":
+        lines[end:end] = [heading, ""]
+    elif mutation == "empty-section":
+        del lines[start + 1 : end]
+    elif mutation == "missing-table":
+        del lines[table:stop]
+    elif mutation == "duplicate-table":
+        lines[stop:stop] = ["", *lines[table:stop]]
+    elif mutation == "empty-table":
+        del lines[row:stop]
+    elif mutation == "separator":
+        lines[table + 1] = "| broken |"
+    elif mutation == "unquoted-name":
+        lines[row] = lines[row].replace("`", "", 2)
+    elif mutation == "partial-name":
+        lines[row] = lines[row].replace("`", "`!", 1)
+    elif mutation == "row-shape":
+        lines[row] += " extra |"
+    elif mutation == "duplicate-name":
+        lines[row:row] = [lines[row]]
+    elif mutation == "detached-row":
+        lines[stop:stop] = ["", lines[row]]
+    else:
+        del lines[row]
+    with pytest.raises(AssertionError, match=re.escape(inventory_source(family))):
+        parsed = read_registry_inventory(family, "\n".join(lines))
+        assert_inventory_matches(family, parsed, live_inventory(family))
+    # A rejected mutation must not poison the original or make every input fail.
+    assert_inventory_matches(family, documented, live_inventory(family))
+
+
+@pytest.mark.parametrize("family", INVENTORY_TABLES)
+def test_registry_inventory_rejects_removed_code_key(family):
+    documented = read_registry_inventory(family, inventory_text(family))
+    removed = sorted(documented)[0]
+    with pytest.raises(AssertionError, match=r"missing=\[\]; extra=\[") as failure:
+        assert_inventory_matches(family, documented, live_inventory(family) - {removed})
+    assert repr(removed) in str(failure.value)
+
+
+@pytest.mark.parametrize(("heading", "header"), [table for tables in INVENTORY_TABLES.values() for table in tables])
+def test_every_selected_inventory_section_is_required(heading, header):
+    family = next(family for family, tables in INVENTORY_TABLES.items() if (heading, header) in tables)
+    text = inventory_text(family).replace(heading, "## Renamed inventory section", 1)
+    with pytest.raises(AssertionError, match="expected one inventory section"):
+        read_registry_inventory(family, text)
+
+
+@pytest.mark.parametrize("family", INVENTORY_TABLES)
+def test_inventory_order_and_presentation_values_are_not_snapshots(family):
+    text = inventory_text(family)
+    lines = text.splitlines()
+    for heading, header in INVENTORY_TABLES[family]:
+        rows = inventory_rows(text, inventory_source(family), heading, header)
+        replacements = [lines[number - 1] for number, _ in rows][::-1]
+        for (number, _), replacement in zip(rows, replacements, strict=True):
+            if family in {"icons", "classes", "workflow", "leaf"}:
+                cells = replacement.split("|")
+                cells[2] = " A different presentation value or explanation "
+                replacement = "|".join(cells)
+            lines[number - 1] = replacement
+    assert_inventory_matches(family, read_registry_inventory(family, "\n".join(lines)), live_inventory(family))
+
+
+@pytest.mark.parametrize("family", ["icons", "classes", "workflow", "leaf", "locations"])
+def test_duplicate_names_inside_one_cell_are_rejected(family):
+    text = inventory_text(family)
+    documented = read_registry_inventory(family, text)
+    name = sorted(documented)[0]
+    lines = text.splitlines()
+    index = documented[name] - 1
+    separator = "," if family == "locations" else "/"
+    lines[index] = lines[index].replace(f"`{name}`", f"`{name}` {separator} `{name}`", 1)
+    with pytest.raises(AssertionError, match="duplicate inventory name"):
+        read_registry_inventory(family, "\n".join(lines))
+
+
+@pytest.mark.parametrize("replacement", ["", "stable", "Unknown"])
+def test_tag_catalogue_rejects_missing_or_unknown_tier(replacement):
+    text = inventory_text("tags").replace("| tag | Stable |", f"| tag | {replacement} |", 1)
+    with pytest.raises(AssertionError, match=r"docs/reference/template_tags.md:\d+: invalid tag tier"):
+        read_registry_inventory("tags", text)
+
+
+@pytest.mark.parametrize(("column", "replacement"), [(0, "`other`"), (2, "filter"), (2, "unknown")])
+def test_tag_library_and_kind_are_part_of_identity(column, replacement):
+    text = inventory_text("tags")
+    entries = read_registry_inventory("tags", text)
+    number = entries[("crud_views", "cv_data_prefix", "tag")]
+    lines = text.splitlines()
+    cells = lines[number - 1].split("|")
+    cells[column + 1] = f" {replacement} "
+    lines[number - 1] = "|".join(cells)
+    with pytest.raises(AssertionError, match=re.escape("docs/reference/template_tags.md")):
+        assert_inventory_matches("tags", read_registry_inventory("tags", "\n".join(lines)), live_inventory("tags"))
+
+
+def test_tag_duplicate_with_another_tier_is_still_a_duplicate():
+    text = inventory_text("tags").replace("`cv_actions_menu`", "`cv_data_prefix`", 1)
+    with pytest.raises(AssertionError, match=r"duplicate inventory name.*cv_data_prefix"):
+        read_registry_inventory("tags", text)
+
+
+def test_core_registry_inventory_excludes_experimental_and_example_defaults():
+    text = inventory_text("classes").replace("`experimental-navigation-top:wrapper`", "`invented:experimental`")
+    text += "\n## Example overrides\n\n| Key | Default |\n|---|---|\n| `invented:example` | anything |\n"
+    assert_inventory_matches("classes", read_registry_inventory("classes", text), live_inventory("classes"))

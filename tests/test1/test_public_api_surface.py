@@ -1,5 +1,47 @@
 """Curated public-API surface for core views and the workflow & polymorphic extensions."""
 
+import ast
+import importlib
+import re
+
+from tests.test1.test_stability_doc import POLICY, parse_import_declarations
+
+
+def test_app_developer_reexports_preserve_identity():
+    import crud_views.lib.table as table
+    from crud_views.lib.table.columns import NaturalDayColumn, NaturalTimeColumn
+
+    for package, implementation in (
+        (table, NaturalDayColumn),
+        (table, NaturalTimeColumn),
+    ):
+        name = implementation.__name__
+        assert name in package.__all__, f"{name} is missing from {package.__name__}.__all__"
+        assert getattr(package, name, None) is implementation, f"{name} must preserve its defining identity"
+
+
+def test_list_reference_natural_columns_match_policy_and_package():
+    from crud_views.lib.table.columns import NaturalDayColumn, NaturalTimeColumn
+
+    reference = POLICY.parents[1] / "reference/list_view.md"
+    implementations = {column.__name__: column for column in (NaturalDayColumn, NaturalTimeColumn)}
+    imports = [
+        (node.module, alias.name)
+        for fence in re.findall(r"```python\n(.*?)```", reference.read_text(), re.DOTALL)
+        for node in ast.walk(ast.parse(fence))
+        if isinstance(node, ast.ImportFrom)
+        for alias in node.names
+        if alias.name in implementations
+    ]
+    assert set(imports) == {("crud_views.lib.table", name) for name in implementations}
+    policy_text = POLICY.read_text()
+    declarations = parse_import_declarations(policy_text)
+    for module, name in imports:
+        matches = [line for path, declared, line in declarations if (path, declared) == (module, name)]
+        assert len(matches) == 1, f"{module}.{name} must have one canonical policy declaration"
+        assert "stable" in policy_text.splitlines()[matches[0] - 1].lower()
+        assert getattr(importlib.import_module(module), name, None) is implementations[name]
+
 
 def test_core_views_exports_every_name_in_all():
     import crud_views.lib.views as views

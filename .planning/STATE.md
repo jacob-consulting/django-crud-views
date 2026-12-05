@@ -1,22 +1,22 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-milestone_name: "1.0.0rc1 readiness"
 current_phase: "06.66"
-current_phase_name: "Classify the documented app-developer API in stability.md and guard it in three directions"
+current_phase_name: Classify the documented app-developer API in stability.md and guard it in three directions
 current_plan: 0
-status: "planning"
-stopped_at: "Rc1 wave 1 complete; wave 2 awaits discussion and planning"
-last_updated: "2026-12-05T10:46:22Z"
+status: planning
+stopped_at: Phase 06.66 context gathered
+last_updated: "2026-12-05T11:25:15.856Z"
 last_activity: 2026-12-05
-last_activity_desc: "Reconciled completed phases and remaining rc1 assignments; no future phase started"
-state_head: 4387ac41d0b7c9cea108a70dc4b5ac2454fa05bb
+last_activity_desc: Reconciled completed phases and remaining rc1 assignments; no future phase started
+state_head: 93f501b665eba5e271180d9d05009106ee2d0e46
 progress:
   total_phases: 81
   completed_phases: 73
   total_plans: 409
   completed_plans: 409
   percent: 90
+milestone_name: 1.0.0rc1 readiness
 ---
 
 # Project State
@@ -79,8 +79,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05
-Stopped at: Completed tracking reconciliation; next work is rc1 wave 2 discussion/planning.
-Resume file: None
+Last session: 2026-12-05T11:23:58.720Z
+Stopped at: Phase 06.66 context gathered
+Resume file: .planning/phases/06.66-classify-the-documented-app-developer-api-in-stability-md-an/06.66-CONTEXT.md
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

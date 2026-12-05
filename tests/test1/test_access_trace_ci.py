@@ -357,6 +357,13 @@ def assert_dependency_floor_contract(configurations, namespace, calls, environme
         )
     assert all("CV_MANAGE_SCHEMA_EXPORT_DIR" not in env for env in environments)
     assert all(env.get("TMPDIR") == os.environ.get("TMPDIR") for env in environments)
+    # Executing the captured diagnostic must reject a tooling-driven upgrade. Merely
+    # comparing it with the nox constant would also accept a weakened constant.
+    expected = json.loads(versions[4])
+    upgraded = {**expected, "pydantic": "9999"}
+    rejected = _run_floor_diagnostic(versions[3], expected, upgraded)
+    assert rejected.returncode != 0
+    assert "pydantic 9999 != declared floor" in rejected.stderr
 
 
 def test_dependency_floors_session(monkeypatch, tmp_path):

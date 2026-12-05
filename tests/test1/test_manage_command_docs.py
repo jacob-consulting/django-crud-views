@@ -152,9 +152,12 @@ def test_delivered_release_and_migration_guidance():
                     assert "cv_manage_view" in migration.split("## ViewSet configuration command", 1)[1]
     assert len(phase_entries) == 1
     assert phase_entries[0][0] == "Added"
-    for text in (reference("theme"), migration):
+    for text, issue_reference in (
+        (reference("theme"), "(#371)"),
+        (migration, "[#371](https://github.com/jacob-consulting/django-crud-views/issues/371)"),
+    ):
         assert "delivered `cv_manage_view` command" in text
-        assert "(#371)" in text
+        assert issue_reference in text
         assert "manage.md#cv_manage_view" in text
         assert "configuration-dump command (#371) is not included" not in text
     # The artifact is produced by plan05; only the final delivery check reads its existence.

@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 0
+open_count: 4
 waived_count: 14
 fixed_count: 51
-total_count: 65
-last_updated: 2026-12-04T10:37:00.593Z
+total_count: 69
+last_updated: 2026-12-05T12:36:21.614Z
 ---
 
 # Broken Windows Ledger
@@ -80,6 +80,10 @@ last_updated: 2026-12-04T10:37:00.593Z
 | 63 | 06.61 | deviation | tests/test1/test_i18n.py |  | Task 3 adds template-removal regression to the existing plan-owned i18n module; verified and committed. | fixed |  | 2026-12-04T06:22:56.637Z | 2026-12-04T06:23:05.772Z |
 | 64 | 06.61 | deviation | tests/test1/test_migrations.py |  | Migration regression uses state dictionary field identities and a transactional SQLite fixture; all four migration tests and the 279-test workflow selection pass. | fixed |  | 2026-12-04T06:34:57.633Z | 2026-12-04T06:35:16.962Z |
 | 65 | 06.61 | deviation | noxfile.py |  | Resolved: collect i18n focused regressions from tests/test1 using module keywords to avoid pre-existing nested conftest loading before Django settings | fixed |  | 2026-12-04T06:57:29.274Z | 2026-12-04T06:57:48.968Z |
+| 66 | 06.67 | unrun-verify | .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md |  | Human readability review of the rendered checklist-first migration guide remains pending at end of phase. | open |  | 2026-12-05T12:27:23.489Z |  |
+| 67 | 06.67 | unmet-truth | .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md |  | Open integration obligation: remove migration CardAction exemption when 06.66 guard is integrated; actual guard absent at observed 4b7201aaca8c0fdcdfbf30f32fd7978e599f9c89. | open |  | 2026-12-05T12:27:23.573Z |  |
+| 68 | 06.67 | skipped-test | tests/test1/test_i18n_guard.py |  | Existing 28 real-checkout/gettext cases require CV_I18N_REAL=1 and were skipped in the ordinary full-suite acceptance; no gettext verification claimed. | open |  | 2026-12-05T12:36:21.528Z |  |
+| 69 | 06.67 | skipped-test | tests/test1/test_access_trace_user_fields.py | 51 | Existing UUID username/integer-PK collision case is inapplicable and skipped; no new skip directive introduced by 06.67. | open |  | 2026-12-05T12:36:21.614Z |  |
 
 ````json
 [
@@ -887,6 +891,58 @@ last_updated: 2026-12-04T10:37:00.593Z
     "reason": "",
     "recorded_at": "2026-12-04T06:57:29.274Z",
     "resolved_at": "2026-12-04T06:57:48.968Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 66,
+    "kind": "unrun-verify",
+    "phase": "06.67",
+    "file": ".planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md",
+    "line": null,
+    "description": "Human readability review of the rendered checklist-first migration guide remains pending at end of phase.",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-05T12:27:23.489Z",
+    "resolved_at": null,
+    "milestone": "v1.0"
+  },
+  {
+    "id": 67,
+    "kind": "unmet-truth",
+    "phase": "06.67",
+    "file": ".planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md",
+    "line": null,
+    "description": "Open integration obligation: remove migration CardAction exemption when 06.66 guard is integrated; actual guard absent at observed 4b7201aaca8c0fdcdfbf30f32fd7978e599f9c89.",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-05T12:27:23.573Z",
+    "resolved_at": null,
+    "milestone": "v1.0"
+  },
+  {
+    "id": 68,
+    "kind": "skipped-test",
+    "phase": "06.67",
+    "file": "tests/test1/test_i18n_guard.py",
+    "line": null,
+    "description": "Existing 28 real-checkout/gettext cases require CV_I18N_REAL=1 and were skipped in the ordinary full-suite acceptance; no gettext verification claimed.",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-05T12:36:21.528Z",
+    "resolved_at": null,
+    "milestone": "v1.0"
+  },
+  {
+    "id": 69,
+    "kind": "skipped-test",
+    "phase": "06.67",
+    "file": "tests/test1/test_access_trace_user_fields.py",
+    "line": 51,
+    "description": "Existing UUID username/integer-PK collision case is inapplicable and skipped; no new skip directive introduced by 06.67.",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-05T12:36:21.614Z",
+    "resolved_at": null,
     "milestone": "v1.0"
   }
 ]

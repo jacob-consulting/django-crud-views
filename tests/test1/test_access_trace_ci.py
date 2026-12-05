@@ -3,6 +3,7 @@
 import json
 import os
 import platform
+import re
 import runpy
 import subprocess
 import sys
@@ -279,6 +280,99 @@ def _declared_floors():
         canonicalize_name(requirement.name): Version(next(iter(requirement.specifier)).version)
         for requirement in map(Requirement, declarations)
     }
+
+
+def _dependency_floor_section(text):
+    heading = "## Dependency floors\n"
+    assert text.count(heading) == 1, "Expected one Dependency floors section"
+    return re.split(r"^## ", text.split(heading)[1], maxsplit=1, flags=re.MULTILINE)[0]
+
+
+def _documented_dependency_floors(text):
+    rows = [line for line in _dependency_floor_section(text).splitlines() if line.startswith("|")]
+    assert len(rows) > 2, "Missing runtime minima table"
+    assert [cell.strip() for cell in rows[0].strip("|").split("|")] == ["Distribution", "Minimum", "Scope"]
+    assert re.fullmatch(r"\|[\s:|-]+\|", rows[1]), "Missing table separator"
+    floors = {}
+    for row in rows[2:]:
+        cells = [cell.strip().strip("`") for cell in row.strip("|").split("|")]
+        assert len(cells) == 3, f"Malformed runtime row: {row}"
+        name, minimum, scope = cells
+        name = canonicalize_name(name)
+        assert name not in floors, f"Duplicate runtime distribution: {name}"
+        floors[name] = (Version(minimum), frozenset(part.strip() for part in scope.split(",")))
+    return floors
+
+
+def _assert_dependency_floor_policy(text, namespace):
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    expected = namespace["_runtime_dependency_floors"](project)
+    documented = _documented_dependency_floors(text)
+    assert {name: version for name, (version, _) in documented.items()} == {
+        name: Version(version) for name, version in expected.items()
+    }, "Documented runtime minima differ from metadata"
+    groups = {"core": project["dependencies"]}
+    groups.update({extra: project["optional-dependencies"][extra] for extra in RUNTIME_EXTRAS})
+    for name, (_, scopes) in documented.items():
+        assert scopes == frozenset(
+            group
+            for group, declarations in groups.items()
+            if any(canonicalize_name(Requirement(item).name) == name for item in declarations)
+        ), f"Wrong runtime scope for {name}"
+    section = " ".join(_dependency_floor_section(text).split())
+    assert "Bootstrap **5.3.3** is the current template reference target" in section
+    assert "../reference/templates.md#site-base-template" in section
+    for path in ("docs/reference/templates.md", "examples/bootstrap5/project/templates/project/base.html"):
+        assets = re.findall(
+            r"bootstrap@([^/]+)/dist/(?:css/bootstrap.min.css|js/bootstrap.bundle.min.js)", (ROOT / path).read_text()
+        )
+        assert assets == ["5.3.3", "5.3.3"], f"Bootstrap reference assets changed in {path}"
+
+
+def test_dependency_floor_policy_matches_metadata(monkeypatch):
+    _assert_dependency_floor_policy((ROOT / "docs/development/stability.md").read_text(), nox_namespace(monkeypatch))
+
+
+def test_dependency_floor_policy_accepts_semantic_spelling_and_ignores_other_sections(monkeypatch):
+    text = (ROOT / "docs/development/stability.md").read_text()
+    for name, (minimum, scopes) in _documented_dependency_floors(text).items():
+        row = f"| {name} | {minimum} | {', '.join(sorted(scopes))} |"
+        assert row in text
+        text = text.replace(row, f"| {name.upper().replace('-', '_')} | {minimum}.0 | {', '.join(sorted(scopes))} |")
+    unrelated = "## Unrelated policy\n\n| pytest | 9999 | test |\n"
+    _assert_dependency_floor_policy(unrelated + text + "\n" + unrelated, nox_namespace(monkeypatch))
+
+
+@pytest.mark.parametrize("name", sorted(_declared_floors()))
+def test_dependency_floor_policy_rejects_missing_distribution(monkeypatch, name):
+    text = (ROOT / "docs/development/stability.md").read_text()
+    namespace = nox_namespace(monkeypatch)
+    _assert_dependency_floor_policy(text, namespace)
+    mutated = re.sub(rf"^\| {re.escape(name)} \|.*\n", "", text, flags=re.MULTILINE)
+    assert mutated != text
+    with pytest.raises(AssertionError, match="minima differ"):
+        _assert_dependency_floor_policy(mutated, namespace)
+
+
+@pytest.mark.parametrize("mutation", ["tool", "version", "duplicate", "scope", "bootstrap"])
+def test_dependency_floor_policy_rejects_drift(monkeypatch, mutation):
+    text = (ROOT / "docs/development/stability.md").read_text()
+    namespace = nox_namespace(monkeypatch)
+    _assert_dependency_floor_policy(text, namespace)
+    row = next(line for line in _dependency_floor_section(text).splitlines() if line.startswith("| django-guardian |"))
+    if mutation == "tool":
+        mutated = text.replace(row, row + "\n| pytest | 9999 | test |")
+    elif mutation == "version":
+        mutated = text.replace(row, "| django-guardian | 9999 | guardian |")
+    elif mutation == "duplicate":
+        mutated = text.replace(row, row + "\n" + row.replace("django-guardian", "Django_Guardian"))
+    elif mutation == "scope":
+        mutated = text.replace(row, row.replace("| guardian |", "| test |"))
+    else:
+        mutated = text.replace("Bootstrap **5.3.3**", "Bootstrap **5.2.0**")
+    assert mutated != text
+    with pytest.raises(AssertionError):
+        _assert_dependency_floor_policy(mutated, namespace)
 
 
 def _floor_session_calls(monkeypatch, tmp_path, *, posargs=(), on_call=None):

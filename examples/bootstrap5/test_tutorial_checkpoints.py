@@ -17,7 +17,7 @@ import pytest
 
 DOCS_DIR = Path(__file__).resolve().parents[2] / "docs/getting_started"
 # Grow explicitly with each implemented slice; the completed tutorial requires 1-6.
-REQUIRED_STAGES = (1, 2, 3)
+REQUIRED_STAGES = (1, 2, 3, 4)
 ALLOWED_PATHS = {
     "library/models.py",
     "library/views.py",
@@ -144,6 +144,7 @@ import crud_views
 import library
 from django.contrib.auth import get_user_model
 from django.test import Client
+from django.urls import NoReverseMatch, resolve, reverse
 from library.models import Author
 from lxml import html
 
@@ -217,6 +218,33 @@ def assert_author_crud(client):
     assert Author.objects.filter(first_name="Octavia", last_name="Butler").exists()
 
 
+def assert_author_detail(client, stage):
+    author = Author.objects.get(first_name="Octavia", last_name="Butler")
+    listing = client.get("/library/author/")
+    document = html.fromstring(listing.content)
+    (detail,) = document.xpath('//td[1]/a[contains(@href, $pk)]/@href', pk=str(author.pk))
+    assert urlsplit(detail).path == reverse("author-detail", kwargs={"pk": author.pk})
+    assert resolve(urlsplit(detail).path).kwargs["pk"] == author.pk
+    response = client.get(detail)
+    assert response.status_code == 200
+    text = html.fromstring(response.content).text_content()
+    for value in (str(author.pk), author.first_name, author.last_name, author.pseudonym):
+        assert value in text, value
+    if stage == 4:
+        from django.apps import apps
+
+        assert [model.__name__ for model in apps.get_app_config("library").get_models()] == ["Author"]
+        assert not Author._meta.related_objects
+        assert "Number of books" not in text
+        for name in ("book-list", "contract-detail"):
+            try:
+                reverse(name, kwargs={"pk": 1} if name == "contract-detail" else {})
+            except NoReverseMatch:
+                pass
+            else:
+                raise AssertionError(f"Part 4 prematurely exposes {name}")
+
+
 client = Client(HTTP_HOST="localhost")
 assert client.get("/").status_code == 200
 assert client.get("/admin/login/").status_code == 200
@@ -248,6 +276,8 @@ if stage >= 2:
     assert descending.content.index(b"Ursula") < descending.content.index(b"Octavia")
 if stage >= 3:
     assert_author_crud(client)
+if stage >= 4:
+    assert_author_detail(client, stage)
 print("CHECKPOINT-PAGES-OK")
 """
 

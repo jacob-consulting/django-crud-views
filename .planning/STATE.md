@@ -5,17 +5,16 @@ current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: Not started
 status: planning
-stopped_at: Phase 06.67 shipped as PR #461; review and CI pending
-last_updated: "2026-12-05T15:30:21.924Z"
+stopped_at: Phase 07.2 context gathered
+last_updated: "2026-12-05T16:15:31.396Z"
 last_activity: 2026-12-05
 last_activity_desc: "Phase 06.67 shipped as PR #461"
-state_head: 57735d1d8556658edb614c6246fa9264b5704fd5
+state_head: 9d08e546a7043f17920c637619b89ebdcd46a90a
 progress:
-  total_phases: 81
+  total_phases: 82
   completed_phases: 76
   total_plans: 417
   completed_plans: 417
-  percent: 94
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -119,9 +118,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T15:30:21.924Z
-Stopped at: Phase 06.67 shipped as PR #461; review and CI pending
-Resume file: None
+Last session: 2026-12-05T16:15:19.754Z
+Stopped at: Phase 07.2 context gathered
+Resume file: .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

@@ -180,28 +180,6 @@ independent grants; keep using `reader` for Part 6.
     Publisher `change`. The [executed nested example](../reference/nested.md#example-permissions-for-a-nested-book-viewset)
     shows these grants and the denials when either one is missing.
 
-### Optional finished-example reference
-
-The bundled demo has its own seeding function below. It is not part of this
-fresh project's setup; the shell instructions above are sufficient.
-
-<!-- cv-sync: library/seed.py -->
-```python
-def seed():
-    user_model = get_user_model()
-    for username in ("alice", "bob"):
-        user = user_model.objects.get(username=username)
-        grant_model_perms(user, Author)
-        grant_model_perms(user, Book)
-    for first, last, pseudonym, books in AUTHORS:
-        author, _ = Author.objects.get_or_create(first_name=first, last_name=last, defaults={"pseudonym": pseudonym})
-        for title, price in books:
-            Book.objects.get_or_create(title=title, author=author, defaults={"price": Decimal(price)})
-    author = Author.objects.get(first_name="Ursula", last_name="Le Guin")
-    Contract.objects.get_or_create(title="Earthsea publishing contract", author=author)
-    grant_model_perms(user_model.objects.get(username="alice"), Contract, actions=("view",))
-```
-
 Next: [Part 6 — A second model: ordering & breadcrumbs](tutorial-6-books.md)
 
 <details>

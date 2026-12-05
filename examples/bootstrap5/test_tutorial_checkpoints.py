@@ -5,6 +5,7 @@ Only the integration test consumes the session fixture, including its negative
 proof, so xdist builds each project once. All tutorial Django work runs in children.
 """
 
+import ast
 import os
 import re
 import shutil
@@ -297,6 +298,129 @@ def assert_author_permissions(client):
     return reader
 
 
+def assert_books_and_protection(client, reader):
+    from decimal import Decimal
+    from django.contrib.auth.models import Permission
+    from django.db import connection
+    from django.db.migrations.recorder import MigrationRecorder
+    from library.models import Book, Contract
+
+    survivor = Author.objects.get(pk="00000000-0000-0000-0000-000000000669")
+    assert (survivor.first_name, survivor.last_name) == ("Migration", "Survivor")
+    assert MigrationRecorder(connection).migration_qs.filter(app="library").count() == 2
+    codenames = ["view_book", "add_book", "change_book", "delete_book", "view_contract"]
+    reader.user_permissions.add(*Permission.objects.filter(
+        content_type__app_label="library", codename__in=codenames,
+    ))
+    reader = get_user_model().objects.get(pk=reader.pk)
+    expected = {f"library.{action}_author" for action in ("view", "add", "change", "delete")}
+    assert reader.get_all_permissions() == expected | {f"library.{name}" for name in codenames}
+    assert reader.is_active and reader.is_staff and not reader.is_superuser
+    assert client.session["_auth_user_id"] == str(reader.pk)
+    ursula = Author.objects.get(first_name="Ursula", last_name="Le Guin")
+    first = Book.objects.create(title="A Wizard of Earthsea", price="7.99", author=ursula)
+    second = Book.objects.create(title="The Dispossessed", price="9.99", author=ursula)
+    contract = Contract.objects.create(title="Earthsea publishing contract", author=ursula)
+    mary = Author.objects.create(first_name="Mary", last_name="Shelley")
+    cascade = Book.objects.create(title="Frankenstein", price="5.99", author=mary)
+    listing_url = reverse("book-list")
+    listing = client.get(listing_url)
+    assert listing.status_code == 200
+    document = html.fromstring(listing.content)
+    for book in (first, second, cascade):
+        assert book.title in document.text_content()
+        detail = action_link(listing, "detail", book.pk)
+        response = client.get(detail)
+        assert response.status_code == 200
+        text = html.fromstring(response.content).text_content()
+        assert book.title in text and str(book.author) in text and book.price in text
+    (home,) = document.xpath('//ol[contains(@class, "breadcrumb")]//a[normalize-space(.)="Home"]/@href')
+    assert home == reverse("home") == "/"
+    assert client.get(home).status_code == 200
+
+    create = action_link(listing, "create")
+    form_page = client.get(create)
+    assert form_page.status_code == 200
+    (form,) = html.fromstring(form_page.content).xpath('//form[.//*[@name="title"]]')
+    for name in ("title", "author", "price"):
+        assert form.xpath('.//*[@name=$name]', name=name)
+    created = client.post(urljoin(create, form.get("action") or create), {
+        "title": "Temporary notebook", "author": str(mary.pk), "price": "3.50",
+    })
+    assert created.status_code == 302 and client.get(created.url).status_code == 200
+    book = Book.objects.get(title="Temporary notebook", author=mary, price=Decimal("3.50"))
+    update = action_link(client.get(listing_url), "update", book.pk)
+    update_page = client.get(update)
+    assert update_page.status_code == 200
+    (form,) = html.fromstring(update_page.content).xpath('//form[.//*[@name="title"]]')
+    assert form.xpath('.//*[@name="title"]/@value') == ["Temporary notebook"]
+    assert form.xpath('.//*[@name="price"]/@value') == ["3.50"]
+    assert form.xpath('.//select[@name="author"]/option[@selected]/@value') == [str(mary.pk)]
+    updated = client.post(urljoin(update, form.get("action") or update), {
+        "title": "Revised notebook", "author": str(mary.pk), "price": "4.50",
+    })
+    assert updated.status_code == 302 and client.get(updated.url).status_code == 200
+    book.refresh_from_db()
+    assert (book.title, book.price, book.author_id) == ("Revised notebook", Decimal("4.50"), mary.pk)
+    delete = action_link(client.get(listing_url), "delete", book.pk)
+    delete_page = client.get(delete)
+    assert delete_page.status_code == 200 and book.title in delete_page.content.decode()
+    (form,) = html.fromstring(delete_page.content).xpath('//form[.//*[@name="confirm"]]')
+    deleted = client.post(urljoin(delete, form.get("action") or delete), {"confirm": True})
+    assert deleted.status_code == 302 and client.get(deleted.url).status_code == 200
+    assert not Book.objects.filter(pk=book.pk).exists()
+    assert Author.objects.filter(pk=mary.pk).exists()
+
+    for action, expected_order in (("up", [second.pk, first.pk]), ("down", [first.pk, second.pk])):
+        before = list(Book.objects.filter(author=ursula).values_list("pk", "order"))
+        moved = client.post(reverse(f"book-{action}", kwargs={"pk": second.pk}))
+        assert moved.status_code == 302 and urlsplit(moved.url).path == listing_url
+        assert client.get(moved.url).status_code == 200
+        after = list(Book.objects.filter(author=ursula).values_list("pk", "order"))
+        assert after != before and [pk for pk, order in after] == expected_order
+    detail = client.get(reverse("author-detail", kwargs={"pk": ursula.pk}))
+    assert detail.status_code == 200
+    document = html.fromstring(detail.content)
+    (count_value,) = document.xpath(
+        '//small[normalize-space(.)="Number of books (computed on the view)"]/parent::div'
+    )
+    assert count_value.text.strip() == str(ursula.book_set.count())
+    assert ursula.book_set.count() == 2
+
+    contract_url = reverse("contract-detail", kwargs={"pk": contract.pk})
+    detail = client.get(contract_url)
+    assert detail.status_code == 200
+    assert contract.title in detail.content.decode() and str(ursula) in detail.content.decode()
+    protected_url = reverse("author-delete", kwargs={"pk": ursula.pk})
+    before = {model: list(model.objects.order_by("pk").values()) for model in (Author, Book, Contract)}
+    for method in ("get", "post"):
+        response = getattr(client, method)(protected_url, {"confirm": True} if method == "post" else {})
+        assert response.status_code == 200
+        assert b"<!DOCTYPE html>" in response.content
+        document = html.fromstring(response.content)
+        assert contract.title in document.text_content()
+        assert "Deletion is blocked" in document.text_content()
+        assert not document.xpath('//a[@href=$url]', url=contract_url)
+        assert not document.xpath('//a[contains(., $title)]', title=contract.title)
+        assert not document.xpath('//form[.//*[@name="confirm"]]')
+        assert {model: list(model.objects.order_by("pk").values()) for model in before} == before
+
+    unprotected_url = reverse("author-delete", kwargs={"pk": mary.pk})
+    preview = client.get(unprotected_url)
+    assert preview.status_code == 200
+    document = html.fromstring(preview.content)
+    (link,) = document.xpath('//a[@href=$url]', url=reverse("book-detail", kwargs={"pk": cascade.pk}))
+    assert not any(key.startswith("data-cv-modal") for key in link.attrib)
+    assert b"<!DOCTYPE html>" in client.get(link.get("href")).content
+    assert document.xpath('//form[.//*[@name="confirm"]]')
+    assert client.post(unprotected_url, {"confirm": True}).status_code == 302
+    assert not Author.objects.filter(pk=mary.pk).exists()
+    assert not Book.objects.filter(pk=cascade.pk).exists()
+    assert Author.objects.filter(pk=ursula.pk).exists()
+    assert Book.objects.filter(author=ursula).count() == 2
+    assert Contract.objects.filter(pk=contract.pk).exists()
+
+
 client = Client(HTTP_HOST="localhost")
 assert client.get("/").status_code == 200
 assert client.get("/admin/login/").status_code == 200
@@ -332,6 +456,8 @@ if stage >= 4:
     assert_author_detail(client, stage)
 if stage >= 5:
     reader = assert_author_permissions(client)
+if stage == 6:
+    assert_books_and_protection(client, reader)
 print("CHECKPOINT-PAGES-OK")
 """
 
@@ -355,11 +481,32 @@ def checkpoint_projects(tmp_path_factory):
         for earlier, checkpoint in checkpoints.items():
             if earlier <= stage:
                 apply_checkpoint(project, checkpoint)
+                if "library/models.py" in checkpoint.files:
+                    require_clean_check(stage, run_child(project, stage, "manage.py", "check"))
+                    require_success(
+                        stage, run_child(project, stage, "manage.py", "makemigrations", "library", "--noinput")
+                    )
+                    require_success(stage, run_child(project, stage, "manage.py", "migrate", "--noinput"))
+                    if stage == 6 and earlier == 1:
+                        require_success(
+                            stage,
+                            run_child(
+                                project,
+                                stage,
+                                "manage.py",
+                                "shell",
+                                "-c",
+                                "from library.models import Author; Author.objects.create("
+                                "pk='00000000-0000-0000-0000-000000000669', "
+                                "first_name='Migration', last_name='Survivor')",
+                            ),
+                        )
         projects[stage] = project
     return projects
 
 
 def test_checkpoint_projects(checkpoint_projects, tmp_path):
+    assert tuple(checkpoint_projects) == (1, 2, 3, 4, 5, 6)
     for stage, project in checkpoint_projects.items():
         child = check_project(project, stage)
         require_success(stage, child)
@@ -379,6 +526,7 @@ def test_checkpoint_projects(checkpoint_projects, tmp_path):
     assert failed.returncode != 0, child_diagnostic(2, failed)
     assert "key detail not registered at author" in failed.stderr, child_diagnostic(2, failed)
     require_success(2, check_project(checkpoint_projects[2], 2))
+    print("CHECKPOINT-BUILDS: 6 fresh projects; 1 copied Part 2 mutation; clean Part 2 recheck")
 
 
 def marked(stage=1, path="library/views.py", code="value = 1\n", settings=False):
@@ -391,6 +539,83 @@ def test_extraction_published_stages():
     assert set(REQUIRED_STAGES) <= checkpoints.keys(), "Published tutorial is missing required runnable checkpoints"
     assert checkpoints[1].files.keys() == ALLOWED_PATHS
     assert checkpoints[1].settings
+    for stage in REQUIRED_STAGES:
+        markdown = next(text for name, text in tutorial_documents().items() if name.startswith(f"tutorial-{stage}-"))
+        assert markdown.count(f"<summary>Checkpoint: your project after Part {stage}</summary>") == 1
+        assert markdown.count("<details>") == markdown.count("</details>") == 1
+
+
+@pytest.mark.parametrize("missing", REQUIRED_STAGES)
+def test_extraction_requires_each_of_the_fixed_six_stages(missing):
+    documents = {
+        name: text for name, text in tutorial_documents().items() if not name.startswith(f"tutorial-{missing}-")
+    }
+    with pytest.raises(ValueError, match=rf"missing required stages \[{missing}\]"):
+        extract_checkpoints(documents)
+
+
+def test_published_checkpoints_keep_later_models_and_detail_out_of_early_parts():
+    checkpoints = extract_checkpoints(tutorial_documents())
+    for stage in range(1, 6):
+        code = "\n".join(checkpoints[stage].files.values())
+        assert not re.search(r"\b(Book|Contract|book_set|book_count|cv_book|cv_contract)\b", code)
+    for stage in (1, 2, 3):
+        code = checkpoints[stage].files["library/views.py"]
+        assert "UUIDLinkDetailColumn" not in code and "AuthorDetailView" not in code
+
+
+def test_tutorial_retains_substantive_original_source_sync_fragments():
+    from test_docs_sync import contains_contiguous, find_sync_blocks, significant_lines
+
+    expected = {
+        "library/models.py": ("Author", "Book", "Contract"),
+        "library/seed.py": ("seed",),
+        "project/views.py": ("BreadcrumbMixin",),
+        "library/views.py": (
+            "cv_author",
+            "AuthorForm",
+            "AuthorTable",
+            "AuthorFilter",
+            "AuthorFilterFormHelper",
+            "AuthorListView",
+            "AuthorCreateView",
+            "AuthorUpdateView",
+            "AuthorDeleteView",
+            "AuthorDetailView",
+            "cv_book",
+            "BookForm",
+            "BookTable",
+            "BookListView",
+            "BookUpView",
+            "BookDownView",
+            "cv_contract",
+            "ContractDetailView",
+        ),
+    }
+    blocks = [block for text in tutorial_documents().values() for block in find_sync_blocks(text)]
+    for path, names in expected.items():
+        source = (Path(__file__).parent / path).read_text()
+        for node in ast.parse(source).body:
+            name = node.targets[0].id if isinstance(node, ast.Assign) else getattr(node, "name", None)
+            if name in names:
+                end = node.end_lineno
+                if name == "AuthorUpdateView":
+                    # The original Part 3 fragment ends before the finished
+                    # example's origin-aware success setting, which stays intact.
+                    end = node.body[-2].end_lineno
+                complete = significant_lines("\n".join(source.splitlines()[node.lineno - 1 : end]))
+                assert any(
+                    target == path and contains_contiguous(significant_lines(code), complete) for target, code in blocks
+                ), (path, name)
+        assert set(names) <= {
+            node.targets[0].id if isinstance(node, ast.Assign) else getattr(node, "name", None)
+            for node in ast.parse(source).body
+        }
+    source = (Path(__file__).parent / "library/urls.py").read_text()
+    assert any(
+        target == "library/urls.py" and contains_contiguous(significant_lines(code), significant_lines(source))
+        for target, code in blocks
+    )
 
 
 @pytest.mark.parametrize(

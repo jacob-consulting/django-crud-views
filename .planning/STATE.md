@@ -4,12 +4,12 @@ milestone: v1.0
 current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: 5
-status: executing
+status: verifying
 stopped_at: Phase 06.69 planned and independently verified; five plans ready to execute
-last_updated: "2026-12-05T22:49:22.645Z"
+last_updated: "2026-12-05T23:15:05.884Z"
 last_activity: 2026-12-05
 last_activity_desc: Phase 06.69 execution started
-state_head: f3c715fe5ef2ae035ccd6b4cfd57710e38ab02cc
+state_head: bb7a50e958b9ddd6aed6beeb3357185c003ff9f8
 progress:
   total_phases: 82
   completed_phases: 76
@@ -32,7 +32,7 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 Phase: 06.69 (Make the tutorial runnable part by part, with a checkpoint test (#445)) — EXECUTING
 Current Plan: 5
 Total Plans in Phase: 5
-Status: Executing
+Status: Verifying
 Last activity: 2026-12-05 — Phase 06.69 execution started
 Next: Run $gsd-execute-phase 06.69.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.

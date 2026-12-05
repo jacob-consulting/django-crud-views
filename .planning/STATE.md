@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "07.2"
 current_phase_name: "Test the declared dependency floors in CI and document them (STAB-05) (#448)"
-current_plan: 1
+current_plan: 02 — task 1 complete; task 2 resumed
 status: executing
-stopped_at: Phase 07.2 plan 01 task 2 resumed after approved D-07 pin amendment
-last_updated: "2026-12-05T22:24:53.577Z"
+stopped_at: Phase 07.2 plan 01 complete; plan 02 starting
+last_updated: "2026-12-05T22:58:37.405Z"
 last_activity: 2026-12-05
-last_activity_desc: "User approved aligning manual Pydantic pin with proven minimum; resuming 07.2-01 task 2"
-state_head: f3483bfe6526472a89ef0c8f911068f2ddf5e777
+last_activity_desc: User approved aligning manual Pydantic pin with proven minimum; resuming 07.2-01 task 2
+state_head: ea608d714b63c3b14de667392ef20adeada3be0f
 progress:
   total_phases: 82
   completed_phases: 76
   total_plans: 420
-  completed_plans: 417
+  completed_plans: 418
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -30,11 +30,11 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 ## Current Position
 
 Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — EXECUTING
-Current Plan: 01 — task 1 complete; task 2 resumed
+Current Plan: 02 — task 1 complete; task 2 resumed
 Total Plans in Phase: 3
 Status: Executing — D-07 pin amendment approved
 Last activity: 2026-12-05 — Task 1 committed; full floor run failed; Pydantic scope conflict recorded
-Next: Complete plan 01 task 2 under the approved D-07 amendment, then execute plans 02/03.
+Next: Execute plan 02 fresh dependency-floor nox and CI session, then plan 03 policy and final evidence.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
@@ -96,6 +96,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 
 ### Pending Todos and Concerns
+
+- Phase 07.2 plan 01 complete (ea608d71): both candidate full runs passed 21,649 tests/43 existing skips, manual manage session 494 passed, strict docs passed. Five floor increases and approved Pydantic pin alignment committed. WINDOWS 74 closed; 72/73 and version-specific skips preserved. Plan 02 fresh declared-floor install and plan 03 final/hosted evidence remain.
 
 - Historical checkpoint, resolved by user option 1 on 2026-12-05: Phase 07.2 plan 01 halted after task 1 (commits 4495e7c7/62c364ae). Both golden environments pass 60 tests.
   The initial full candidate run failed: 117 failures, 19 collection errors, 19,629 passed, 43 skipped.

@@ -410,9 +410,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-execute-phase 07.2",
-    "label": "Continue phase 07.2 task 2",
-    "reason": "User approved D-07 Pydantic pin amendment; complete floor evidence before plans 02/03"
+    "command": "$gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 81 of 82 · 76% · executing"
   },
-  "updated_at": "2026-12-05T22:24:53.577Z"
+  "updated_at": "2026-12-05T22:58:37.424Z"
 }

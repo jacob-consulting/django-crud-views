@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 3
+open_count: 2
 waived_count: 14
-fixed_count: 57
+fixed_count: 58
 total_count: 74
-last_updated: 2026-12-05T22:11:33.148Z
+last_updated: 2026-12-05T22:58:52.962Z
 ---
 
 # Broken Windows Ledger
@@ -88,7 +88,7 @@ last_updated: 2026-12-05T22:11:33.148Z
 | 71 | 06.67 | unmet-truth | .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md |  | Open integration obligation: remove migration CardAction exemption when 06.66 guard is integrated; actual guard absent at observed 4b7201aaca8c0fdcdfbf30f32fd7978e599f9c89. | fixed |  | 2026-12-05T12:27:23.573Z | 2026-12-05T15:21:30.316Z |
 | 72 | 06.67 | skipped-test | tests/test1/test_i18n_guard.py |  | Existing 28 real-checkout/gettext cases require CV_I18N_REAL=1 and were skipped in the ordinary full-suite acceptance; no gettext verification claimed. | open |  | 2026-12-05T12:36:21.528Z |  |
 | 73 | 06.67 | skipped-test | tests/test1/test_access_trace_user_fields.py | 51 | Existing UUID username/integer-PK collision case is inapplicable and skipped; no new skip directive introduced by 06.67. | open |  | 2026-12-05T12:36:21.614Z |  |
-| 74 | 07.2 | unrun-verify | .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-01-PLAN.md |  | Plan 07.2-01 recorder-on full candidate-floor acceptance is unrun: recorder-off failed and a Pydantic >=2.9.0 candidate conflicts with the preserved manage_report_floor pin ==2.2.1. | open |  | 2026-12-05T22:11:33.148Z |  |
+| 74 | 07.2 | unrun-verify | .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-01-PLAN.md |  | Plan 07.2-01 recorder-on full candidate-floor acceptance is unrun: recorder-off failed and a Pydantic >=2.9.0 candidate conflicts with the preserved manage_report_floor pin ==2.2.1. | fixed |  | 2026-12-05T22:11:33.148Z | 2026-12-05T22:58:52.962Z |
 
 ````json
 [
@@ -1009,10 +1009,10 @@ last_updated: 2026-12-05T22:11:33.148Z
     "file": ".planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-01-PLAN.md",
     "line": null,
     "description": "Plan 07.2-01 recorder-on full candidate-floor acceptance is unrun: recorder-off failed and a Pydantic >=2.9.0 candidate conflicts with the preserved manage_report_floor pin ==2.2.1.",
-    "status": "open",
+    "status": "fixed",
     "reason": "",
     "recorded_at": "2026-12-05T22:11:33.148Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-05T22:58:52.962Z",
     "milestone": "v1.0"
   }
 ]

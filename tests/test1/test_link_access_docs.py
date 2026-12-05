@@ -461,9 +461,9 @@ def test_generated_breadcrumb_migration_contract():
         "per-view memoization",
     ):
         assert phrase in entry, phrase
-    assert "docs/migrating-1.0.md#generated-breadcrumbs-in-stage-4" in entry
+    assert "docs/migrating-1.0.md#generated-breadcrumb-links" in entry
     migration = MIGRATING_MD.read_text()
-    stage4 = _section(_section(migration, "## Link access hooks"), "### Generated breadcrumbs in stage 4")
+    stage4 = _section(_section(migration, "## Link access hooks"), "### Generated breadcrumb links")
     for phrase in (
         "exact registered target's permission and state hooks",
         "current ViewSet and every ancestor",
@@ -480,7 +480,7 @@ def test_generated_breadcrumb_migration_contract():
         "zero additional ancestor-row reads",
         "one parent-scoped read per required label ancestor",
         "mismatched Book/Publisher chain still raises 404",
-        "ordinary stage-3 consumers' guard ancestry",
+        "ordinary link consumers' guard ancestry",
         "Cancel's retained parent-hook path",
         "cv_breadcrumb_object_label(obj)",
         "parent ViewSet's get_queryset()",
@@ -499,11 +499,11 @@ def test_generated_breadcrumb_migration_contract():
     ):
         assert phrase in _flat(stage4), phrase
     assert "reference/breadcrumb.md#generated-link-access" in stage4
-    stage3 = _flat(_section(migration, "### Eight consumer changes in stage 3a"))
+    stage3 = _flat(_section(migration, "### Link-consumer changes"))
     for phrase in (
-        "For these stage-3 controls, higher objects come only from the ancestor guard",
-        "For these stage-3 controls, a nested target without a resolved parent is unavailable",
-        "Stage-4 direct breadcrumb builders retain their scoped label-loaded ancestors",
+        "For these controls, higher objects come only from the ancestor guard",
+        "For these controls, a nested target without a resolved parent is unavailable",
+        "Direct breadcrumb builders retain their scoped label-loaded ancestors",
     ):
         assert phrase in stage3, phrase
 
@@ -610,7 +610,7 @@ def test_generated_breadcrumb_reference_contract():
     ),
 )
 def test_link_access_migration_names_each_approved_consumer_change(change):
-    section = _flat(_section(MIGRATING_MD.read_text(), "### Eight consumer changes in stage 3a"))
+    section = _flat(_section(MIGRATING_MD.read_text(), "### Link-consumer changes"))
     assert change in section
 
 
@@ -654,7 +654,7 @@ def test_link_access_migration_bounds_create_overrides_and_parent_only_cancel():
         "ambiguous M2M own child denies",
         "explicit route-known M2M parent is accepted",
         "now checks its declared immediate-parent policy as well as known higher ancestors",
-        "Navbar child items already used aligned ancestors on every page (D-55)",
+        "Navbar child items already used aligned ancestors on every page",
         "page create controls now apply those same known higher gates",
         "Guardian object/list/create Cancel also checks known higher ancestors",
         "link can be hidden when the request allows",

@@ -21,8 +21,8 @@ ordered by release and issue.
 **Views and Python code**
 
 - [Link access hooks](#link-access-hooks)
-    - [Generated breadcrumbs in stage 4](#generated-breadcrumbs-in-stage-4)
-    - [Eight consumer changes in stage 3a](#eight-consumer-changes-in-stage-3a)
+    - [Generated breadcrumb links](#generated-breadcrumb-links)
+    - [Link-consumer changes](#link-consumer-changes)
 - [Child-link parent permissions](#child-link-parent-permissions)
 - [Resource manage registration](#resource-manage-registration)
 - [Numbered column custom renderers](#numbered-column-custom-renderers)
@@ -211,7 +211,7 @@ Your base template, settings, views, JavaScript, and the CSS and tests that sele
 - **If your base template uses `django_bootstrap5`:** crud_views no longer depends on `django-bootstrap5`, so it is
   no longer installed for you. Replace `{% bootstrap_messages %}` with `{% cv_messages %}` from the `crud_views` tag
   library; it renders the same `django.contrib.messages` queue as Bootstrap 5 alerts
-  ([Flash messages](reference/messages.md), #221). If you keep other tags such as `{% bootstrap_css %}` or
+  ([Flash messages](reference/messages.md), [#221](https://github.com/jacob-consulting/django-crud-views/issues/221)). If you keep other tags such as `{% bootstrap_css %}` or
   `{% bootstrap_javascript %}`, add `django-bootstrap5` to your own dependencies and keep `django_bootstrap5` in
   `INSTALLED_APPS`. Without either, `{% load django_bootstrap5 %}` raises `TemplateSyntaxError`.
 - **If you list crud_views' static files by hand** instead of rendering `{% cv_css %}` / `{% cv_js %}` or using
@@ -224,7 +224,7 @@ Your base template, settings, views, JavaScript, and the CSS and tests that sele
   or `{% include "crud_views/tags/icon.html" %}` [0.30]:** render the icon with `{% cv_icon "filter" %}`, or
   `{% cv_icon value css="me-2" %}` for any icon value ([Icons](reference/icons.md)).
 - **If your templates use the `cv_is_true`, `cv_is_false` or `cv_is_list` filters:** they are removed together with
-  the unused `crud_views/detail/` templates (#217).
+  the unused `crud_views/detail/` templates ([#217](https://github.com/jacob-consulting/django-crud-views/issues/217)).
 
 ### Settings
 
@@ -260,7 +260,7 @@ CRUD_VIEWS_ICONS = {k: BOOTSTRAP_ICONS[k] for k in ("boolean-true", "boolean-fal
 ### Views and Python code
 
 **If you override `cv_get_context()`:** it takes a keyword-only `location`, and every button path passes it. An
-override with the old signature raises `TypeError` on the first toolbar. Accept it and pass it on (#216):
+override with the old signature raises `TypeError` on the first toolbar. Accept it and pass it on ([#216](https://github.com/jacob-consulting/django-crud-views/issues/216)):
 
 ```python
 def cv_get_context(self, key=None, obj=None, user=None, request=None, *, location=None):
@@ -277,7 +277,7 @@ The other changes to views:
   (`"label"`, `"icon"` or `"both"`). Stray legacy context is harmless and unprojected; the obsolete guard is gone.
   Python `CardAction.no_label` is rejected on presence, including `False`; see the
   [replacement recipe](#removed-card-label-keyword).
-- **Card buttons show their icon next to their label** (#213). To get the 0.29 label-only buttons back on every card
+- **Card buttons show their icon next to their label** ([#213](https://github.com/jacob-consulting/django-crud-views/issues/213)). To get the 0.29 label-only buttons back on every card
   view of the project, set `CRUD_VIEWS_LABEL_MODE_DEFAULTS = {"card": "label"}` in your settings. For one view, set
   `cv_card_actions_label_mode = "label"` on the card view; for one button, `CardAction(label_mode="label")`
   ([Label mode](reference/card-list-view.md#label-mode)). An unknown value fails `viewset.E210`, an unknown setting
@@ -309,7 +309,7 @@ The other changes to views:
 
 ## Developer-only manage diagnostics
 
-Issue #361 / Roastery finding 25 / Phase 06.31 changes who may open core and Guardian manage pages.
+Issue [#361](https://github.com/jacob-consulting/django-crud-views/issues/361) changes who may open core and Guardian manage pages.
 Previously the setting could admit users without membership, and group membership could override `"no"`.
 Now every manage request requires an active, authenticated member of `CRUD_VIEWS_MANAGE_GROUP`
 (default `CRUD_VIEWS_MANAGE`). Staff and superusers must also join explicitly; DEBUG alone grants no access.
@@ -364,11 +364,11 @@ The reusable custom-form defaults are unchanged; copied example declarations sho
 
 ## Link access hooks
 
-Issue #407 narrows the object passed to the two public hooks before 1.0 freezes their contracts. Issue #412
-(stage 3a) moves the remaining package consumers to the same private check; #413 (stage 3b) removes the
-Guardian create, queryset-only and higher-ancestor Cancel exceptions described below. Issue #414 (stage 3c)
-publishes [check_link_access](reference/link_access.md) for a complete direct link decision with validated
-caller inputs. Issue #419 (stage 4) checks generated breadcrumb destinations as described below.
+Issue [#407](https://github.com/jacob-consulting/django-crud-views/issues/407) narrows the object passed to the two public hooks before 1.0 freezes their contracts. Issue [#412](https://github.com/jacob-consulting/django-crud-views/issues/412)
+moves the remaining package link consumers to the same private check; [#413](https://github.com/jacob-consulting/django-crud-views/issues/413) removes the Guardian create,
+queryset-only and higher-ancestor Cancel exceptions described below. Issue [#414](https://github.com/jacob-consulting/django-crud-views/issues/414) publishes
+[check_link_access](reference/link_access.md) for a complete direct link decision with validated caller inputs.
+Issue [#419](https://github.com/jacob-consulting/django-crud-views/issues/419) checks generated breadcrumb destinations as described below.
 There is no public accessor for resolved ancestors; callers supply the objects they have.
 `cv_has_access(user, obj)` receives only the target view's own object, or `None` for a list or create.
 `cv_action_enabled(user, obj)` receives the object the destination request uses: its own object for an object
@@ -388,7 +388,7 @@ The Guardian create hook, parent-only limitation and case without a resolved par
 | Non-child card action | Row → own or `None` | Row (parent for nested create) → request object | After permission |
 | `cv_context_has_permission` filter | Page → own or `None` | Not called → not called | Permission only |
 
-### Generated breadcrumbs in stage 4
+### Generated breadcrumb links
 
 Generated non-active container and object destinations now invoke the exact registered target's permission
 and state hooks through the private full check. This covers the current ViewSet and every ancestor.
@@ -407,7 +407,7 @@ Request authorization and membership checks remain authoritative; no request pol
 Guarded builds reuse the exact ancestor instances for labels and checks, with zero additional ancestor-row
 reads. Direct builder calls without guard state retain one parent-scoped read per required label ancestor
 and supply those same objects to the check; a mismatched Book/Publisher chain still raises 404. This is
-separate from ordinary stage-3 consumers' guard ancestry and Cancel's retained parent-hook path; Cancel's
+separate from ordinary link consumers' guard ancestry and Cancel's retained parent-hook path; Cancel's
 higher ancestors still come only from guard state. No ancestor is loaded solely to check a link.
 Permission SQL and project hooks/labels have separate costs; cached Guardian grants are reused while
 each destination's decision remains independent.
@@ -432,24 +432,24 @@ rendering-view ownership and the read budgets. Independent table columns (`LinkC
 DataPanel/DataView, site menus and general direct `cv_has_access` callers remain opt-in. Public checker
 arguments are unchanged, and there is still no public accessor for resolved ancestors.
 
-### Eight consumer changes in stage 3a
+### Link-consumer changes
 
 1. **Permission denial skips state.** Context/parent/sibling buttons, actions by view key (including table rows)
    and card own actions now follow parent gates, own permission, then state. Cancel, bulk and navbar owner
    items already used permission-first order. A denied context carries `cv_action_enabled=True`, meaning
    **not evaluated**. The permission-only filter never calls state, even when permission passes.
 2. **Nested targets check known ancestors.** Core and Guardian object/list targets check the immediate parent
-   and known higher ancestors under the destination's policy. Stage 3b extends this to every known-parent create
+   and known higher ancestors under the destination's policy. This now includes every known-parent create
    control and Guardian Cancel, preserving only the parent-only Cancel own-hook omission described below.
    With default policies, parent `view` without `change` removes child update/delete/create links and the bulk
    toolbar; the corresponding destination requests already return 403. Child controls start with their URL's
-   object/row parent. For these stage-3 controls, higher objects come only from the ancestor guard, aligned to the actual target; an unknown
+   object/row parent. For these controls, higher objects come only from the ancestor guard, aligned to the actual target; an unknown
    level stays `None`, unchecked, and never shifts another object into its place. No ancestor or membership lookup
-   is added to decide an ordinary link. Stage-4 breadcrumbs additionally use their existing scoped label-loaded ancestors.
-3. **Missing guard state denies nested links.** For these stage-3 controls, a nested target without a resolved parent is unavailable,
+   is added to decide an ordinary link. Generated breadcrumbs additionally use their existing scoped label-loaded ancestors.
+3. **Missing guard state denies nested links.** For these controls, a nested target without a resolved parent is unavailable,
    including on unguarded create/form pages, Resource leaves, non-CRUD views and direct calls. Nested list/object
    requests without guard state already raise before rendering. Among these controls, Cancel alone retains its
-   hook-based parent lookup. Stage-4 direct breadcrumb builders retain their scoped label-loaded ancestors.
+   hook-based parent lookup. Direct breadcrumb builders retain their scoped label-loaded ancestors.
 4. **Bulk toolbar eligibility uses the check directly.** It checks the same-ViewSet destination using guard state;
    it no longer calls the Cancel helper or a project parent hook to admit an action.
 5. **Bulk returns follow Cancel eligibility.** GET, warning-POST and the all-blocked page's Cancel can choose a
@@ -472,8 +472,8 @@ arguments are unchanged, and there is still no public accessor for resolved ance
 
 Malformed ancestor policy raises `ImproperlyConfigured` on the hosting page, including when own access would
 deny. A missing own permission key still denies. Gate counts and SQL can both change; see the attributed
-[stage-3a measurements](reference/context_buttons.md#permission-cost-and-configuration-failures). Earlier
-stage-1/2 receipts remain historical evidence, not a guarantee of unchanged cost.
+[link-consumer measurements](reference/context_buttons.md#permission-cost-and-configuration-failures). Earlier
+measurements from before the shared link checks remain historical evidence, not a guarantee of unchanged cost.
 
 ### Direct calls must supply the actor
 
@@ -599,7 +599,7 @@ Review your overrides:
 
 Each parent, sibling or custom button now retains its actual target's result. The ordinary permitted nested
 list create button keeps its real list-view argument. Navbar child items already used aligned ancestors on
-every page (D-55); page create controls now apply those same known higher gates. This is not a second navbar
+every page; page create controls now apply those same known higher gates. This is not a second navbar
 migration. Guardian object/list/create Cancel also checks known higher ancestors, with its existing actor rule
 and composition validation intact; its parent source remains the Cancel hook described above.
 
@@ -617,7 +617,7 @@ See [action state](reference/action_enabled.md), [context buttons](reference/con
 
 ## Child-link parent permissions
 
-Issue #380 changes existing plain nested pages: `ChildContextButton` and child `CardAction` now honor the
+Issue [#380](https://github.com/jacob-consulting/django-crud-views/issues/380) changes existing plain nested pages: `ChildContextButton` and child `CardAction` now honor the
 destination's immediate-parent permission policy and then its own access result. Controls previously visible
 can disappear or become disabled, following the target's existing hide/disable preference. Disabled controls
 have no usable URL. Guardian collections, including queryset-only compositions, check their declared parent
@@ -646,9 +646,9 @@ Review affected pages as follows:
    for denied and allowed users, including an empty collection. Independent custom access and action state
    still apply.
 
-Stage 3a also checks known higher ancestors, including with immediate `provider="none"`, and applies the same
+The shared link check also checks known higher ancestors, including with immediate `provider="none"`, and applies the same
 permission-first check to sibling links and ordinary row actions. Unknown higher levels are not looked up;
-stage 3b's Guardian gates and bounded parent-only limitation are detailed in [Link access hooks](#link-access-hooks).
+the Guardian gates and bounded parent-only limitation are detailed in [Link access hooks](#link-access-hooks).
 Each eligible plain child link invokes its immediate-parent policy and reuses known objects without another row fetch.
 SQL depends on Django model-permission/vocabulary caches and provider. A first Guardian check loads the parent's
 grants on the Python user; later links for that same parent reuse them, while distinct parents need separate
@@ -661,7 +661,7 @@ for the current and historical runtime/cache conditions,
 
 ## Resource manage registration
 
-Issue #372 automatically registers the shared `ManageView` for Resource ViewSets. A Resource ViewSet that
+Issue [#372](https://github.com/jacob-consulting/django-crud-views/issues/372) automatically registers the shared `ManageView` for Resource ViewSets. A Resource ViewSet that
 previously registered a later class with `cv_key="manage"` now hits the existing duplicate-key error: automatic
 registration owns that key. Remove the later duplicate registration and select an importable `ManageView`
 subclass through `manage_view_class` **before constructing** the Resource ViewSet. Keep the inherited developer
@@ -710,7 +710,7 @@ escaping behavior; audit those templates separately if they use `fields|safe`.
 
 ## Workflow validation and database alignment
 
-Workflow validation/execution (#322) adds `workflow_check_transition(self, name, *, user)`, public
+Workflow validation/execution ([#322](https://github.com/jacob-consulting/django-crud-views/issues/322)) adds `workflow_check_transition(self, name, *, user)`, public
 `run_transition(object, name, *, user, comment=None)` and opt-in `cv_transition_presentation="buttons"`.
 The [complete adoption recipe](reference/workflow_view.md#business-validation-and-native-transition-buttons)
 keeps existing form subclasses and the default page permission. These additive APIs do not require switching
@@ -880,7 +880,7 @@ Existing form leaf/label/escaping, Cancel links and modal completed-hide/focus c
 For contributor acceptance, run ordinary Node-only `npm test` **and** the required explicit-runtime
 [`npm run test:integration` command](reference/javascript.md#javascript-test-commands), with `CV_FRAGMENT_PYTHON`
 pointing to the prepared interpreter and checkout `PYTHONPATH`. Missing integration runtime is a failure, not a skip.
-This documentation is a repair handoff, not Phase 06.4 acceptance or human visual/storage-policy approval.
+These executable documentation checks do not establish human visual or application storage-policy approval.
 
 ### Conditional clearing and E312
 
@@ -942,7 +942,7 @@ fields on its own ViewSet. Top-level ViewSets do no ancestor work. The endpoint'
 its permission, Guardian object grant or list filter, actor rules, action state,
 forms and create attachment. An ancestor grant never replaces them, and they never replace an ancestor grant. The
 full contract is [Ancestor authorization](reference/nested.md#ancestor-authorization). Earlier claims that all
-local gates were unchanged are superseded for manage by Phase 06.31's
+local gates were unchanged are superseded for manage by
 [developer-only diagnostics](#developer-only-manage-diagnostics).
 
 Under the default settings a nested endpoint needs:
@@ -1064,7 +1064,7 @@ Each view keeps its own Book object gate as well: `change` on the Book for both 
 A nested manage page is Read: it requires normal ancestry AND an enabled manage mode AND active, authenticated
 membership in the configured manage group. There is no public setting-only path, and membership does not bypass
 ancestors or Guardian object grants. The page shows the declared ancestor policy, not whether another user can
-pass it. Phase 06.31 supersedes the earlier setting-or-group policy; follow
+pass it. The earlier setting-or-group policy is superseded; follow
 [developer-only diagnostics](#developer-only-manage-diagnostics) and
 [GuardianManageView](reference/guardian.md#guardianmanageview).
 
@@ -1583,7 +1583,7 @@ Nonempty discovered defaults are cached on the ViewSet for its process lifetime;
 Configure the resolver before startup. Changes to permissions or the resolver after discovery need a fresh
 ViewSet or process restart; runtime setting hot reload is not promised. The strict helper, per-view global
 fallback, object/group grants, active-superuser behavior and inactive denial remain unchanged for ordinary views.
-Earlier unchanged-manage-policy guidance is superseded by Phase 06.31's
+Earlier unchanged-manage-policy guidance is superseded by
 [developer-only diagnostics](#developer-only-manage-diagnostics).
 
 ### The Guardian manage page
@@ -1600,7 +1600,7 @@ view's own policy from `views.<key>.guardian_policy`:
 
 `effective_policy` is `"strict"`, `"global fallback"` or `"not applicable"`. `global_fallback_applicable` and the view's
 `cv_guardian_accept_global_perms` (`None` when not applicable) sit next to it. The earlier claim that page access
-was unchanged is superseded by Phase 06.31's [developer-only diagnostics](#developer-only-manage-diagnostics). See
+was unchanged is superseded by [developer-only diagnostics](#developer-only-manage-diagnostics). See
 [GuardianManageView](reference/guardian.md#guardianmanageview).
 
 ### Nested Guardian create access
@@ -1786,8 +1786,8 @@ and is unsupported for provenance. No broader Pydantic construction guarantee is
 The new `cv_get_requirement()` classmethod describes configuration, not a user's access. Describe custom
 `has_permission()` gates with the same method; arbitrary `dispatch()`/`get_object()` changes cannot be inferred.
 The existing manage admission, nested guards and optional-app boundaries remain unchanged. Resource support
-is described above; the opt-in another-user evaluator (#370) is documented in
-[Access check](reference/manage.md#access-check). The delivered `cv_manage_view` command (#371) provides
+is described above; the opt-in another-user evaluator ([#370](https://github.com/jacob-consulting/django-crud-views/issues/370)) is documented in
+[Access check](reference/manage.md#access-check). The delivered `cv_manage_view` command ([#371](https://github.com/jacob-consulting/django-crud-views/issues/371)) provides
 catalogue discovery, configuration inspection and generated schema output; see the
 [command reference](reference/manage.md#cv_manage_view). This additive command preserves page and access-trace
 contracts. Custom manage builders should preserve `super()` and complete export metadata as described in the
@@ -1835,7 +1835,7 @@ This change has no deprecation cycle or compatibility switch. See the complete
 
 ## Object-detail values and help
 
-Object-detail presentation (#327) changes three defaults: scalar model choices show readable
+Object-detail presentation ([#327](https://github.com/jacob-consulting/django-crud-views/issues/327)) changes three defaults: scalar model choices show readable
 labels instead of stored codes; automatic model help is hidden; and stock char/text/default
 leaves show the muted em dash for `""` as well as `None`. Rows, titles and explicit detail
 remain. Zero, False and whitespace-only strings are still values. No data migration is needed.
@@ -2028,11 +2028,17 @@ alongside `label_mode`, now raises a Pydantic validation error naming `label_mod
 Omit it to inherit, or choose the supported explicit mode:
 
 ```python
-from crud_views.lib.view.card import CardAction
+from crud_views.lib.view import CardAction
 
 action = CardAction(key="detail", label_mode="icon")
 inherited = CardAction(key="detail")
 ```
+
+The template-leaf flag `cv_label_visible` is replaced by `cv_label_mode`, with the supported values
+`"label"`, `"icon"` and `"both"`. Copied action leaves such as `crud_views/tags/button/action.html`
+must branch on `cv_label_mode` to choose visible text, an icon with a hidden label, or both. This is a
+template-leaf migration, separate from Python's rejected `no_label` keyword and the ignored
+`cv_no_label` context variable below.
 
 Before migration, copied leaves read `cv_no_label`. Use `cv_label_mode` in replacement
 leaves; within an existing action context (including its resolved access permission,
@@ -2059,7 +2065,7 @@ being removed. Existing card/action mode precedence remains intact.
   `cv.adapters` ([`cv.adapters`](reference/javascript.md#cvadapters)).
 - **Tooltips.** Icon-only buttons, the filter toggle, the card-order toggles and the formset controls carry
   `data-cv-tooltip`. With Bootstrap's JavaScript loaded they now show Bootstrap tooltips instead of the browser's
-  `title` tooltip (#202). To keep the browser tooltip: `cv.adapters.tooltip = {init() {}}`
+  `title` tooltip ([#202](https://github.com/jacob-consulting/django-crud-views/issues/202)). To keep the browser tooltip: `cv.adapters.tooltip = {init() {}}`
   ([Tooltips](reference/javascript.md#tooltips)).
 - **Dismissible alerts** close through `cv.adapters.alert`, called by `viewset.js` after `adapters.js`; with
   `{% cv_js %}` there is nothing to do. A script of yours that replaces the whole `cv.adapters` map after core loads
@@ -2073,7 +2079,7 @@ None of these raise anything. Check your stylesheets, your JavaScript selectors 
 - **Table sort icons [0.30]** are Font Awesome 6 (`table-sort-asc` = `fas:angles-up`, `table-sort-desc` =
   `fas:angles-down`), and ascending now points up.
 - **Icons [0.30]** render with `aria-hidden="true"`; the menu icons use `cv-icon-fw` instead of `fa-fw`.
-- **Card list pagination** (#241): the arrows are the `page-previous` / `page-next` icons followed or preceded by a
+- **Card list pagination** ([#241](https://github.com/jacob-consulting/django-crud-views/issues/241)): the arrows are the `page-previous` / `page-next` icons followed or preceded by a
   visually hidden "previous" / "next", not `&laquo;` / `&raquo;`. A disabled end is
   `<a class="page-link" aria-disabled="true">` without `href`, not a `<span>`. The current page carries
   `aria-current="page"`.
@@ -2082,7 +2088,7 @@ None of these raise anything. Check your stylesheets, your JavaScript selectors 
   `<span class="page-link">` in `li.active[aria-current="page"]` instead of a link. The missing direction is now
   rendered as a disabled `li` instead of being left out, and the `<nav>`'s label is the translated "pagination"
   instead of "Table navigation" ([Table pagination overrides](#table-pagination-overrides)).
-- **`hidden` instead of `d-none`** (#232): the filter toggle's icon spans and the hidden POST forms behind list and
+- **`hidden` instead of `d-none`** ([#232](https://github.com/jacob-consulting/django-crud-views/issues/232)): the filter toggle's icon spans and the hidden POST forms behind list and
   card actions use the `hidden` attribute. The filter toggle carries `aria-expanded`, `aria-controls="filter-collapse"`
   and `cv-key="filter"`.
 - **Buttons:** one attribute order for every button; card buttons carry `cv-key`; card POST actions render
@@ -2092,19 +2098,19 @@ None of these raise anything. Check your stylesheets, your JavaScript selectors 
 - **Form buttons:** the crispy form buttons are `<button>` elements instead of `<input>`
   ([Form buttons](#form-buttons)). The cancel button renders `btn btn-secondary` (was `btn btn btn-secondary`), the
   filter reset `btn btn-secondary` (was `btn btn-inverse btn btn-secondary`), and the Delete label is translated.
-- **Tooltip markup** (#202): the formset controls' `title` is the translated text of their `aria-label` ("Move up",
+- **Tooltip markup** ([#202](https://github.com/jacob-consulting/django-crud-views/issues/202)): the formset controls' `title` is the translated text of their `aria-label` ("Move up",
   "Move down", "Add row", "Delete row"), no longer `up` / `down` / `add` / `delete`. The object-detail
   property-detail button uses `title` instead of `data-bs-title`.
-- **Action tooltips** (#304): context/list icon titles use short captions, while full hidden captions remain;
+- **Action tooltips** ([#304](https://github.com/jacob-consulting/django-crud-views/issues/304)): context/list icon titles use short captions, while full hidden captions remain;
   context-menu native titles are removed. Update copied leaves and title assertions ([Action tooltips](#action-tooltips)).
-- **Alerts** (#250): the delete page's protection and related-objects alerts and the guardian manage page's config
+- **Alerts** ([#250](https://github.com/jacob-consulting/django-crud-views/issues/250)): the delete page's protection and related-objects alerts and the guardian manage page's config
   alert gain `role="alert"` and an icon before the heading.
 - **Alert close control:** the dismissible alert's close button carries `data-cv-alert-dismiss` instead of
   `data-bs-dismiss="alert"` ([Contract changes](#contract-changes-in-templates-you-still-override)).
-- **Empty button containers** (#265): a toolbar, list row or card whose actions are all hidden for the user renders
+- **Empty button containers** ([#265](https://github.com/jacob-consulting/django-crud-views/issues/265)): a toolbar, list row or card whose actions are all hidden for the user renders
   no container at all, so `[cv-list-container]` (or `cv-context-container`, `cv-card-container`) is not in every row
   any more. Selectors that expect it must handle its absence.
-- **Container label** (#266): the toolbar and list row `aria-label` is translated ("Aktionen" on a German page).
+- **Container label** ([#266](https://github.com/jacob-consulting/django-crud-views/issues/266)): the toolbar and list row `aria-label` is translated ("Aktionen" on a German page).
 
 ## Form ownership and theme adoption
 
@@ -2394,7 +2400,7 @@ the [form frame](reference/theme.md#framing-the-form-pages), the [alert frame](r
 
 Go through your theme's `templates/crud_views/` directory. Delete each of these copies:
 
-- **`tags/messages.html`** (#250). It is a loop over `tags/alert.html` now, and the dicts it receives have `level`
+- **`tags/messages.html`** ([#250](https://github.com/jacob-consulting/django-crud-views/issues/250)). It is a loop over `tags/alert.html` now, and the dicts it receives have `level`
   and `text` instead of `css_class` and `message`. A copy that reads the old keys renders `class="alert alert-"` with
   an empty body. Override `tags/alert.html` (box, icon, heading, close button), `snippets/alert/text.html` or
   `snippets/alert/list.html`, and register the colours as `alert:error`, `alert:warning`, `alert:success`,
@@ -2405,25 +2411,25 @@ Go through your theme's `templates/crud_views/` directory. Delete each of these 
 - **`tags/button_submit.html`, `tags/button_cancel.html`, `tags/button_delete.html`.** Nothing renders them any more;
   the form buttons come from crispy's `Submit`, `Button` and `Reset` and take their classes from the `form:*` keys
   ([Forms](reference/buttons.md#forms)).
-- **`tags/icon.html` [0.30]** and **`crud_views/detail/`** (#217). Nothing renders them.
+- **`tags/icon.html` [0.30]** and **`crud_views/detail/`** ([#217](https://github.com/jacob-consulting/django-crud-views/issues/217)). Nothing renders them.
 - **`view_create.content.html`, `view_update.content.html`, `view_custom_form.content.html`,
-  `view_delete.content.html`**, if you copied them to wrap the form in a card or similar (#239). They extend
+  `view_delete.content.html`**, if you copied them to wrap the form in a card or similar ([#239](https://github.com/jacob-consulting/django-crud-views/issues/239)). They extend
   `snippets/form_frame.html` now: override its `cv_form_frame` block instead
   ([Framing the form pages](reference/theme.md#framing-the-form-pages)). A 0.29 copy also misses two fixes: its
   `<form>` has no `enctype="multipart/form-data"`, so file fields upload nothing on create and custom-form pages
-  (#236), and the create copy renders `{{ form.media }}` twice (#191). The delete page's protection alert moved to
+  ([#236](https://github.com/jacob-consulting/django-crud-views/issues/236)), and the create copy renders `{{ form.media }}` twice ([#191](https://github.com/jacob-consulting/django-crud-views/issues/191)). The delete page's protection alert moved to
   `snippets/delete/protection_errors.html`.
-- **Copies made only to change a heading level** (#251): `tags/card.html`, `modal/content.html`,
+- **Copies made only to change a heading level** ([#251](https://github.com/jacob-consulting/django-crud-views/issues/251)): `tags/card.html`, `modal/content.html`,
   `crud_views_workflow/view_workflow.action.html` and `view_workflow.history.html`, and the object-detail
   `crud_views_object_detail/layouts/*/group.html`. Set `CRUD_VIEWS_HEADER_LEVEL` to the level of your
   `{% cv_header %}` instead. These headings then render one level below it and keep their look
   ([Heading levels](reference/templates.md#heading-levels)).
 - **Copies of `tags/button/action.html`, `tags/button/menu_item.html`, `tags/actions_menu_toggle.html` or
   `tags/context_action_filter.html` made only to put the icon class on the button itself** (an icon library that
-  paints `::before` on the button, #258). Register the library with `placement: "host"` instead; the stock leaves
+  paints `::before` on the button, [#258](https://github.com/jacob-consulting/django-crud-views/issues/258)). Register the library with `placement: "host"` instead; the stock leaves
   then add the icon's class to the button, and the `*:icon-host` button classes add a base class where a kind of
   button needs one ([Host placement](reference/icons.md#host-placement)).
-- **`snippets/pagination.html`**, if you overrode it only for the arrows (#241). Register the `page-previous` and
+- **`snippets/pagination.html`**, if you overrode it only for the arrows ([#241](https://github.com/jacob-consulting/django-crud-views/issues/241)). Register the `page-previous` and
   `page-next` icons instead. If you keep it for other markup, take over the accessible markup described under
   [CSS and tests](#css-and-tests-that-select-on-markup).
 
@@ -2470,8 +2476,8 @@ Register these from your theme's `AppConfig.ready()`; a project's own settings s
 
 - **Button classes:** `register_button_classes({...})` with `location:slot` keys, optionally
   `location:variant:mode` ([The class table](reference/buttons.md#the-class-table)). 1.0 adds the utility slots
-  `*:active`, `card:flex` and `*:hidden-label` (#227), the card keys `card:root`, `card:body`, `card:title` (#243),
-  the alert keys `alert:*` (#250), the `*:icon-host` keys for host-placed icons (#258), and the `form:*` keys for the
+  `*:active`, `card:flex` and `*:hidden-label` ([#227](https://github.com/jacob-consulting/django-crud-views/issues/227)), the card keys `card:root`, `card:body`, `card:title` ([#243](https://github.com/jacob-consulting/django-crud-views/issues/243)),
+  the alert keys `alert:*` ([#250](https://github.com/jacob-consulting/django-crud-views/issues/250)), the `*:icon-host` keys for host-placed icons ([#258](https://github.com/jacob-consulting/django-crud-views/issues/258)), and the `form:*` keys for the
   crispy buttons. A theme on a framework that spells
   `active` or `visually-hidden` differently registers its own words and overrides no leaf
   ([A theme recipe](reference/buttons.md#a-theme-recipe)).
@@ -2479,16 +2485,16 @@ Register these from your theme's `AppConfig.ready()`; a project's own settings s
   ([Registering icons from a theme](reference/icons.md#registering-icons-from-a-theme)). 1.0 adds the names
   `page-previous`, `page-next` and `message-success`, `message-info`, `message-warning`, `message-error`,
   `message-debug` ([Default table](reference/icons.md#default-table)), and the library keys `placement` and
-  `standalone` for an icon library that puts the icon class on the button itself (#258,
+  `standalone` for an icon library that puts the icon class on the button itself ([#258](https://github.com/jacob-consulting/django-crud-views/issues/258),
   [Host placement](reference/icons.md#host-placement)).
-- **The form frame:** `snippets/form_frame.html`, block `cv_form_frame` (#239).
-- **The card:** extend `tags/card.html` and fill `card_title`, `card_content` and `card_actions` (#243). A copy of
-  `view_card.content.html` misses the translated empty state, "No items found." (#246).
-- **The alert frame:** `tags/alert.html` and its two bodies (#250). Its close control carries
+- **The form frame:** `snippets/form_frame.html`, block `cv_form_frame` ([#239](https://github.com/jacob-consulting/django-crud-views/issues/239)).
+- **The card:** extend `tags/card.html` and fill `card_title`, `card_content` and `card_actions` ([#243](https://github.com/jacob-consulting/django-crud-views/issues/243)). A copy of
+  `view_card.content.html` misses the translated empty state, "No items found." ([#246](https://github.com/jacob-consulting/django-crud-views/issues/246)).
+- **The alert frame:** `tags/alert.html` and its two bodies ([#250](https://github.com/jacob-consulting/django-crud-views/issues/250)). Its close control carries
   `data-cv-alert-dismiss` ([Contract changes](#contract-changes-in-templates-you-still-override)); a styled copy
   starts from the [Custom alert frame](reference/theme.md#custom-alert-frame) recipe.
 - **Heading levels:** `CRUD_VIEWS_HEADER_LEVEL`, plus `{% cv_heading %}` for the headings in your theme's own
-  templates, so they follow the same setting (#251, [Heading levels](reference/templates.md#heading-levels)).
+  templates, so they follow the same setting ([#251](https://github.com/jacob-consulting/django-crud-views/issues/251), [Heading levels](reference/templates.md#heading-levels)).
 - **JavaScript:** `cv.adapters.modal`, `cv.adapters.tooltip`, `cv.adapters.collapse`, `cv.adapters.alert` and `cv.adapters.tab` replace
   Bootstrap's API for a theme on another framework ([`cv.adapters`](reference/javascript.md#cvadapters)).
   `alert.close(el)` is new: it closes a dismissible alert
@@ -2512,7 +2518,7 @@ Register these from your theme's `AppConfig.ready()`; a project's own settings s
   are gone: an old copy of an object-detail layout or type template fails with `TemplateSyntaxError`. Use
   `{% cv_icon group.icon css="me-2" %}` and `{% cv_icon "boolean-true" %}`.
 - **`fa-fw` [0.30]** in menu icons becomes `cv-icon-fw` from `crud_views/css/icons.css`.
-- **Host-placed icons** (#258). A leaf you still override renders today's markup for every library without
+- **Host-placed icons** ([#258](https://github.com/jacob-consulting/django-crud-views/issues/258)). A leaf you still override renders today's markup for every library without
   `placement: "host"`. To support a host library too, take over what the stock leaves do: append
   `{{ cv_icon_class }}` to the button's `class` when it is set, and render `{% cv_icon cv_icon %}` only when
   `cv_icon_inline` is true ([The leaf contract](reference/buttons.md#the-leaf-contract)). The menu toggle reads
@@ -2525,13 +2531,13 @@ Register these from your theme's `AppConfig.ready()`; a project's own settings s
   and `"menu-toggle"`. These two templates are still the ones to override for a framework with a different dropdown
   ([Templates that follow Bootstrap's DOM](reference/theme.md#templates-that-follow-bootstraps-dom)).
 - **The filter toggle** (`tags/context_action_filter.html`). Its context carries the resolved `cv_label_mode`
-  (#262), which decides whether the toggle has icons; a copy that ignores it renders the icon form in every mode.
+  ([#262](https://github.com/jacob-consulting/django-crud-views/issues/262)), which decides whether the toggle has icons; a copy that ignores it renders the icon form in every mode.
   The icon instructions below apply to the icon-bearing modes, `"icon"` and `"both"`. A 0.29 copy renders one
   `<i class="{{ cv_icon_action }}">`, and 0.29's `list.filter.js` swapped its Font Awesome classes. In 1.0
   `cv_icon_action` is the icon name `"filter"`, so that `<i>` is invisible, and the script toggles two marked spans
   instead: render `<span data-cv-filter-icon="open">{% cv_icon "filter" %}</span>` and
   `<span data-cv-filter-icon="close">{% cv_icon "filter-close" %}</span>`, and hide the inactive one with the
-  `hidden` attribute (#232). A 0.30 copy already has the two spans but hides them with `class="d-none"`: switch to
+  `hidden` attribute ([#232](https://github.com/jacob-consulting/django-crud-views/issues/232)). A 0.30 copy already has the two spans but hides them with `class="d-none"`: switch to
   `hidden`. In `"label"` mode the stock toggle renders its constant visible label without icon spans, host icon
   classes or `data-cv-filter-icon-*` attributes. In every mode render `aria-expanded` and
   `aria-controls="filter-collapse"`; the `#filter-collapse` id is a contract
@@ -2570,12 +2576,12 @@ Register these from your theme's `AppConfig.ready()`; a project's own settings s
   classes from the `object-detail:property-detail` key.
 - **Table sort icons [0.30]** in `table/bootstrap5.html`: `{% cv_icon "table-sort-asc" %}` and
   `{% cv_icon "table-sort-desc" %}` instead of Font Awesome 4 classes.
-- **Button container** (`tags/button/container.html`, #266): `cv_container_tag` is gone; the three logic templates
+- **Button container** (`tags/button/container.html`, [#266](https://github.com/jacob-consulting/django-crud-views/issues/266)): `cv_container_tag` is gone; the three logic templates
   no longer pass it. A copy of the container leaf that reads it renders `<>`: read `cv_layout.tag` and
   `cv_layout.label` from `{% cv_container_layout %}`, and render nothing when `cv_layout.empty`. A copy of
   `context_actions.html`, `columns/actions.html` or `card.html` that passed another tag sets
   `<location>:container-tag` instead ([Container element and label](reference/buttons.md#container-element-and-label)).
-- **Active state:** `snippets/card_order.html` and the leaves take `active` from the `*:active` keys (#227). A copy
+- **Active state:** `snippets/card_order.html` and the leaves take `active` from the `*:active` keys ([#227](https://github.com/jacob-consulting/django-crud-views/issues/227)). A copy
   with a hard-coded `active` keeps working.
 
 ### Table pagination overrides
@@ -2653,7 +2659,7 @@ this; its earlier migration is under [CSS and tests that select on markup](#css-
 
 ## Experimental navigation adoption
 
-Issue #423 ships **opt-in experimental navigation in 1.0.0**. Projects that have not adopted it need no navigation migration;
+Issue [#423](https://github.com/jacob-consulting/django-crud-views/issues/423) ships **opt-in experimental navigation in 1.0.0**. Projects that have not adopted it need no navigation migration;
 the stable `NavBar`, `check_link_access` and destination request gates keep their contracts. The example project
 deliberately adopts named `main` from its feature catalogue and a separate QuestionnaireAnswer → PageAnswer →
 QuestionAnswer tree. Its navbar shell, language/authentication controls and existing formsets demo remain.
@@ -2688,7 +2694,7 @@ maintainer decision; shipping in 1.0.0 or adding a recognized class key is not a
 
 ### Stock experimental tree style overrides
 
-Issue #430 lets ordinary theme classes control the stock tree's visual defaults even when the theme
+Issue [#430](https://github.com/jacob-consulting/django-crud-views/issues/430) lets ordinary theme classes control the stock tree's visual defaults even when the theme
 stylesheet loads before `navigation.css`. The whole visual selectors use `:where(...)`; the ordinary
 unlinked group's weight and underline now come from its class slot rather than a `li > span` CSS rule.
 
@@ -2722,7 +2728,7 @@ stable-promotion policy above continues to apply.
 
 ### Experimental navigation app move
 
-Issue #425 directly moves the pre-1.0 experimental surface. Existing experimental consumers must update every
+Issue [#425](https://github.com/jacob-consulting/django-crud-views/issues/425) directly moves the pre-1.0 experimental surface. Existing experimental consumers must update every
 import, named template override and static include; no aliases or compatibility shims retain the former paths.
 Core-only projects may continue to omit the app. Installing the distribution places its files on disk;
 `INSTALLED_APPS` activation enables the navigation checks, class defaults, tag discovery and German catalogue.

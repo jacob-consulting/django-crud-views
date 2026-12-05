@@ -1555,3 +1555,74 @@ def test_core_registry_inventory_excludes_experimental_and_example_defaults():
     text = inventory_text("classes").replace("`experimental-navigation-top:wrapper`", "`invented:experimental`")
     text += "\n## Example overrides\n\n| Key | Default |\n|---|---|\n| `invented:example` | anything |\n"
     assert_inventory_matches("classes", read_registry_inventory("classes", text), live_inventory("classes"))
+
+
+def test_css_token_names_and_fallback_behavior_have_distinct_tiers():
+    text = (ROOT / "docs/reference/theme.md").read_text()
+    section = text.split("## CSS tokens\n", 1)[1].split("\n## ", 1)[0]
+    flat = " ".join(section.split())
+    assert "The six token names and their token → Bootstrap property → literal fallback behavior are **stable**" in flat
+    assert "Literal fallback values are **presentation**" in flat
+    names = set(re.findall(r"^\| `(--cv-[a-z-]+)`", section, re.MULTILINE))
+    assert names == {
+        "--cv-secondary-color",
+        "--cv-secondary-text-emphasis",
+        "--cv-body-bg",
+        "--cv-border-color",
+        "--cv-border-radius",
+        "--cv-tertiary-bg",
+    }
+    assert "on every theme root" in flat
+    assert "theme.md#css-tokens" in POLICY.read_text()
+
+
+def test_browser_tiers_preserve_existing_behavior_limits():
+    text = (ROOT / "docs/reference/javascript.md").read_text()
+    assert "## Compatibility tiers\n" in text
+    section = text.split("## Compatibility tiers\n", 1)[1].split("\n## ", 1)[0]
+    for surface, tier in [
+        ("Adapters and factory", "Stable"),
+        ("Conditional, formset and object-detail initializers", "Stable"),
+        ("Events and modal IDs", "Stable"),
+        ("Documented core data attributes", "Stable"),
+        ("Legacy conditional/formset hooks and fragment transport", "Provisional"),
+        ("Exact diagnostic wording", "Internal"),
+        ("Individual asset paths", "Provisional"),
+    ]:
+        assert f"| {surface} | {tier} |" in section
+    for name in ["initConditional", "initFormsets", "initObjectDetailTabs"]:
+        assert f"`cv.{name}(root=document)`" in text
+    assert "`cv.bootstrapAdapters(ns)`" in text
+    assert "## Data attributes\n" in text
+    flat = " ".join(text.split())
+    for retained in [
+        "`hide` and `dispose` are optional",
+        "return idempotent unsubscribe",
+        "focus trap/inertness is released",
+        "DocumentFragment",
+        "schedules no retry",
+        "detail remains exactly `{prefix, rows}`",
+        "does not remove that dependency",
+        "Both asset paths, `cv.experimentalNavigation.init` and the five navigation-specific DOM markers "
+        "are experimental",
+    ]:
+        assert retained in flat
+
+
+def test_handoff_categories_link_projections_without_promoting_producers():
+    text = POLICY.read_text()
+    assert "### Earlier rendering contracts\n" in text
+    section = text.split("### Earlier rendering contracts\n", 1)[1].split("\n### ", 1)[0]
+    for link in [
+        "formsets.md#template-projection-and-native-controls",
+        "formsets.md#exact-json-projections",
+        "object_detail_layout_packs.md#template-projection-and-stable-targets",
+        "object_detail_badges.md#resolution-and-template-context",
+        "theme.md#copied-inner-form-template",
+    ]:
+        assert link in section
+    flat = " ".join(section.split())
+    assert "provisional" in flat
+    assert "private producer" in flat
+    assert "`CardAction.no_label` and `cv_no_label` remain removed" in flat
+    assert "Check-ID policy" in flat and "historical evidence" in flat

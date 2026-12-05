@@ -292,6 +292,324 @@ def test_actual_incomplete_fences_retain_imports_and_locations(page, start, modu
         )
 
 
+def consumer_fixture(tmp_path, sources):
+    """Use a real tracked source set so discovery and parsing are exercised together."""
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    for source, text in sources.items():
+        path = tmp_path / source
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+    subprocess.run(["git", "add", "--", *sources], cwd=tmp_path, check=True)
+    return [
+        item
+        for source, text, line, fragment in iter_consumer_sources(tmp_path)
+        for item in parse_consumer_imports(text, source, line, fragment)
+    ]
+
+
+def test_guard_rejects_unlisted_documented_import(tmp_path):
+    imports = consumer_fixture(
+        tmp_path,
+        {"docs/reference/added.md": "# Added\n\n```python\nfrom crud_views.lib.view import UnlistedName\n```\n"},
+    )
+    with pytest.raises(
+        AssertionError,
+        match=r"docs/reference/added.md:4: unlisted consumer import crud_views.lib.view.UnlistedName",
+    ):
+        assert_consumer_imports_listed(imports, parse_import_declarations(POLICY.read_text()), {})
+
+
+def test_guard_rejects_unlisted_public_export(monkeypatch):
+    from crud_views.lib import view
+
+    monkeypatch.setattr(view, "__all__", [*view.__all__, "UnlistedExport"])
+    exports = collect_public_exports(ROOT)
+    with pytest.raises(
+        AssertionError,
+        match=r"src/crud_views/lib/view/__init__.py:\d+: unlisted public export crud_views.lib.view.UnlistedExport",
+    ):
+        assert_public_exports_listed(exports, parse_import_declarations(POLICY.read_text()))
+
+
+def test_guard_rejects_nonexistent_policy_name():
+    text = POLICY.read_text().replace("`FilterContextButton`", "`NonexistentPolicyObject`", 1)
+    line = next(line for _, name, line in parse_import_declarations(text) if name == "NonexistentPolicyObject")
+    with pytest.raises(
+        AssertionError, match=rf"line {line}: cannot import crud_views.lib.view.NonexistentPolicyObject"
+    ) as error:
+        import_declarations(text)
+    assert isinstance(error.value.__cause__, AttributeError)
+
+
+@pytest.mark.parametrize(
+    "label", ["python", "bash", "", "django", "html", "html+django", "mermaid", "json", "js", "css", "text"]
+)
+@pytest.mark.parametrize("fence", ["```", "~~~~"])
+def test_every_fence_label_and_delimiter_is_scanned(tmp_path, label, fence):
+    imports = consumer_fixture(
+        tmp_path,
+        {
+            "docs/recipe.md": (
+                f"# Recipe\n\n    {fence}{label}\n    from crud_views.lib.view import ContextButton\n    {fence}\n"
+            )
+        },
+    )
+    assert imports == [("from", "crud_views.lib.view", "ContextButton", "docs/recipe.md", 4)]
+    assert_consumer_imports_listed(imports, parse_import_declarations(POLICY.read_text()), {})
+
+
+@pytest.mark.parametrize("fragment", [False, True])
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "from crud_views.lib.view import ContextButton as Button, CardAction as Action",
+        "from crud_views.lib.view import (\n    ContextButton as Button,\n    CardAction as Action,\n)",
+        "from crud_views.lib.view import ContextButton as Button, \\\n    CardAction as Action",
+        "from crud_views.lib.view import ContextButton as Button; from crud_views.lib.view import CardAction as Action",
+    ],
+)
+def test_aliases_multiline_and_continuations_keep_original_names(statement, fragment):
+    text = textwrap.indent(statement, "    ") + ('\n"properties": []\n' if fragment else "\n")
+    imports = parse_consumer_imports(text, "docs/recipe.md", 20, fragment)
+    assert imports == [
+        ("from", "crud_views.lib.view", "ContextButton", "docs/recipe.md", 20),
+        ("from", "crud_views.lib.view", "CardAction", "docs/recipe.md", 20),
+    ]
+
+
+@pytest.mark.parametrize("fragment", [False, True])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "# from crud_views.unknown import Hidden\n",
+        'example = "from crud_views.unknown import Hidden"\n',
+        'example = """\nfrom crud_views.unknown import Hidden\n"""\n',
+        "example = '''\nfrom crud_views.unknown import Hidden\n'''\n",
+        'example = r"""an escaped quote: \\"\nfrom crud_views.unknown import Hidden\n"""\n',
+    ],
+)
+def test_comments_and_string_content_are_not_imports(text, fragment):
+    text += '\n"properties": []\n' if fragment else ""
+    assert parse_consumer_imports(text, "docs/recipe.md", 30, fragment) == []
+
+
+@pytest.mark.parametrize("fragment", [False, True])
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "from crud_views.lib.view import *",
+        "from crud_views.lib.view import",
+        "from crud_views.lib.view import (ContextButton,",
+        "from crud_views.lib.view import ContextButton as",
+        "import crud_views.lib.view as",
+        "from crud_views.lib.view ContextButton",
+    ],
+)
+def test_wildcard_and_malformed_imports_fail_with_locations(statement, fragment):
+    text = statement + ('\n"properties": []\n' if fragment else "\n")
+    with pytest.raises(ValueError, match=r"docs/broken.md:40:.*(crud_views|invalid Python)"):
+        parse_consumer_imports(text, "docs/broken.md", 40, fragment)
+
+
+def test_other_languages_imports_do_not_hide_python_imports():
+    text = 'import * as bootstrap from "bootstrap";\nfrom crud_views.lib.view import Unknown\n'
+    imports = parse_consumer_imports(text, "docs/recipe.md", 10, fragment=True)
+    assert imports == [("from", "crud_views.lib.view", "Unknown", "docs/recipe.md", 11)]
+    with pytest.raises(AssertionError, match=r"docs/recipe.md:11:.*Unknown"):
+        assert_consumer_imports_listed(imports, parse_import_declarations(POLICY.read_text()), {})
+
+
+def test_consumer_snippets_are_never_executed(tmp_path):
+    sentinel = tmp_path / "executed"
+    text = f"from pathlib import Path\nPath({str(sentinel)!r}).touch()\nfrom crud_views.lib.view import ContextButton\n"
+    imports = consumer_fixture(
+        tmp_path,
+        {
+            "README.md": f"```python\n{text}```\n",
+            "docs/fragment.md": f'~~~text\n{text}\n"properties": []\n~~~\n',
+            "examples/app/views.py": text,
+        },
+    )
+    assert len(imports) == 3
+    assert_consumer_imports_listed(imports, parse_import_declarations(POLICY.read_text()), {})
+    assert not sentinel.exists()
+
+
+@pytest.mark.parametrize("module,name", sorted(PENDING_PHASE_07))
+def test_pending_names_are_exact_module_name_pairs(module, name):
+    declarations = parse_import_declarations(POLICY.read_text())
+    imports = parse_consumer_imports(f"from {module} import {name}", "docs/theme.md")
+    assert_consumer_imports_listed(imports, declarations, {})
+    for invalid_module, invalid_name in ((module + ".wrong", name), (module, "UnlistedSibling")):
+        imports = parse_consumer_imports(f"from {invalid_module} import {invalid_name}", "docs/theme.md")
+        with pytest.raises(
+            AssertionError,
+            match=re.escape(f"docs/theme.md:1: unlisted consumer import {invalid_module}.{invalid_name}"),
+        ):
+            assert_consumer_imports_listed(imports, declarations, {})
+
+
+@pytest.mark.parametrize("source,module,name", TEMPORARY_PATH_EXCEPTIONS)
+def test_temporary_import_exceptions_require_exact_file_module_and_name(source, module, name):
+    declarations = parse_import_declarations(POLICY.read_text())
+    imports = parse_consumer_imports(f"from {module} import {name}", source)
+    assert_consumer_imports_listed(imports, declarations, {})
+    for file, path, symbol in (
+        ("docs/wrong.md", module, name),
+        (source, module + ".wrong", name),
+        (source, module, "UnlistedSibling"),
+    ):
+        imports = parse_consumer_imports(f"from {path} import {symbol}", file)
+        with pytest.raises(AssertionError, match=re.escape(f"{file}:1: unlisted consumer import {path}.{symbol}")):
+            assert_consumer_imports_listed(imports, declarations, {})
+
+
+def settings_recipe(imports):
+    return f"{RECIPE_START}\n```python\n{imports}\n```\n{RECIPE_END}\n"
+
+
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "from crud_views_object_detail.lib import conf",
+        "from crud_views_object_detail.templatetags import crud_views_object_detail as tags",
+    ],
+)
+def test_internal_imports_require_the_exact_recipe_region(statement):
+    text = settings_recipe(statement)
+    ranges = recipe_ranges(text, RECIPE_SOURCE)
+    declarations = parse_import_declarations(POLICY.read_text())
+    imports = parse_consumer_imports(statement, RECIPE_SOURCE, 3)
+    assert_consumer_imports_listed(imports, declarations, ranges)
+    for source, line in ((RECIPE_SOURCE, 1), (RECIPE_SOURCE, 5), ("docs/wrong.md", 3)):
+        imports = parse_consumer_imports(statement, source, line)
+        with pytest.raises(AssertionError, match=re.escape(f"{source}:{line}: unlisted consumer import")):
+            assert_consumer_imports_listed(imports, declarations, ranges)
+
+
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "from crud_views_object_detail.lib import conf as settings",
+        "from crud_views_object_detail.templatetags import crud_views_object_detail",
+        "from crud_views_object_detail.templatetags import crud_views_object_detail as other",
+    ],
+)
+def test_recipe_aliases_cannot_change(statement):
+    with pytest.raises(ValueError, match=rf"{RECIPE_SOURCE}:3: unexpected recipe alias"):
+        parse_consumer_imports(statement, RECIPE_SOURCE, 3)
+
+
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "from crud_views_object_detail.lib import conf, UnlistedSibling",
+        "from crud_views_object_detail.templatetags import crud_views_object_detail as tags, UnlistedSibling",
+        "from crud_views_object_detail.lib.conf import crud_views_object_detail_settings",
+        "from crud_views_object_detail.templatetags.crud_views_object_detail import crud_views_object_detail_settings",
+        "from crud_views_object_detail.wrong import conf",
+    ],
+)
+def test_recipe_does_not_allow_extra_symbols_or_module_contents(statement):
+    ranges = recipe_ranges(settings_recipe(statement), RECIPE_SOURCE)
+    with pytest.raises(AssertionError, match=rf"{RECIPE_SOURCE}:3: unlisted consumer import"):
+        assert_consumer_imports_listed(
+            parse_consumer_imports(statement, RECIPE_SOURCE, 3), parse_import_declarations(POLICY.read_text()), ranges
+        )
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "",
+        RECIPE_START,
+        RECIPE_END,
+        RECIPE_END + "\n" + RECIPE_START,
+        RECIPE_START + "\n" + RECIPE_START + "\n" + RECIPE_END,
+        RECIPE_START + "\n" + RECIPE_END + "\n" + RECIPE_END,
+        "prefix " + RECIPE_START + "\n" + RECIPE_END,
+    ],
+)
+def test_recipe_markers_fail_closed(text):
+    with pytest.raises(ValueError, match=rf"{RECIPE_SOURCE}:.*marker pair"):
+        recipe_ranges(text, RECIPE_SOURCE)
+    assert recipe_ranges(settings_recipe(""), "docs/wrong.md") == {}
+
+
+@pytest.mark.parametrize("module", ["crud_views", "crud_views.lib", "crud_views.lib.view", "crud_views.lib.icons"])
+def test_plain_imports_validate_paths_without_attribute_analysis(module):
+    text = f"import {module} as alias\nalias.unlisted_attribute()\n"
+    imports = parse_consumer_imports(text, "docs/recipe.md")
+    assert imports == [("import", module, None, "docs/recipe.md", 1)]
+    assert_consumer_imports_listed(imports, parse_import_declarations(POLICY.read_text()), {})
+    with pytest.raises(AssertionError, match=rf"{module}.unlisted_attribute"):
+        assert_consumer_imports_listed(
+            parse_consumer_imports(f"from {module} import unlisted_attribute", "docs/recipe.md"),
+            parse_import_declarations(POLICY.read_text()),
+            {},
+        )
+
+
+@pytest.mark.parametrize(
+    "module", ["crud_views.lib.view.buttons", "crud_views.lib.icons.private", "crud_views.lib.settings"]
+)
+def test_unapproved_deep_module_imports_fail(module):
+    with pytest.raises(AssertionError, match=re.escape(f"docs/recipe.md:1: unlisted consumer module {module}")):
+        assert_consumer_imports_listed(
+            parse_consumer_imports(f"import {module}", "docs/recipe.md"),
+            parse_import_declarations(POLICY.read_text()),
+            {},
+        )
+
+
+def test_plain_module_location_exception_does_not_spread():
+    text = "import crud_views.lib.views.list"
+    declarations = parse_import_declarations(POLICY.read_text())
+    assert_consumer_imports_listed(
+        parse_consumer_imports(text, "examples/bootstrap5/library/views.py"), declarations, {}
+    )
+    with pytest.raises(AssertionError, match=r"docs/wrong.md:1:.*crud_views.lib.views.list"):
+        assert_consumer_imports_listed(parse_consumer_imports(text, "docs/wrong.md"), declarations, {})
+
+
+def test_only_named_test_and_historical_sources_are_excluded(tmp_path):
+    ignored = [
+        "CHANGELOG.md",
+        "docs/migrating-1.0.md",
+        "tests/test1/views.py",
+        "examples/app/tests.py",
+        "examples/app/test_views.py",
+        "examples/app/views_test.py",
+        "examples/app/tests/views.py",
+        "examples/app/test/views.py",
+        "docs/tests/example.md",
+    ]
+    included = ["README.md", "docs/guide.md", "examples/app/views.py", "examples/app/migrations/0001_initial.py"]
+    sources = dict.fromkeys(ignored + included, "from crud_views.unknown import Hidden\n")
+    sources = {source: f"```text\n{text}```\n" if source.endswith(".md") else text for source, text in sources.items()}
+    imports = consumer_fixture(tmp_path, sources)
+    assert {source for _, _, _, source, _ in imports} == set(included)
+    real_sources = {source for source, _, _, _ in iter_consumer_sources(ROOT)}
+    assert "examples/bootstrap5/workflow/migrations/0001_initial.py" in real_sources
+    assert not set(ignored) & real_sources
+
+
+def test_experimental_import_exclusion_is_an_exact_package_boundary():
+    text = "from crud_views_experimental.navigation import Unknown\nimport crud_views_experimental.private\n"
+    assert parse_consumer_imports(text, "docs/experiment.md") == []
+    with pytest.raises(AssertionError, match=r"crud_views_experimental_extra.Unknown"):
+        assert_consumer_imports_listed(
+            parse_consumer_imports("from crud_views_experimental_extra import Unknown", "docs/experiment.md"),
+            parse_import_declarations(POLICY.read_text()),
+            {},
+        )
+
+
+def test_unclosed_fence_cannot_disappear():
+    with pytest.raises(ValueError, match=r"docs/broken.md:2: unclosed code fence"):
+        list(iter_fences("# Heading\n```python\nfrom crud_views.lib.view import Unknown\n", "docs/broken.md"))
+
+
 def is_declaration_candidate(line):
     module_shape = re.search(r"—\s*`[^`\n]+\.[^`\n]+`|`[^`\n]+\.[^`\n]+`:$", line)
     prose_label = re.match(r"\*\*[^*]+\*\*:\s+\S", line)

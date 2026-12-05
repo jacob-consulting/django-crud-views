@@ -1241,3 +1241,54 @@ def test_example_policy_is_user_facing_and_keeps_experimental_release_guarantees
     assert "A minor release may change these experimental APIs with changelog and migration guidance." in flat
     assert "A patch release preserves compatibility." in flat
     assert "Stable status requires explicit promotion by the maintainer." in flat
+
+
+def live_inventory(family):
+    from crud_views.lib.button_classes import DEFAULT_BUTTON_CLASSES
+    from crud_views.lib.icons import DEFAULT_ICONS
+    from crud_views.lib.view.button_data import LEAF_KEYS, LOCATIONS
+    from crud_views.templatetags import crud_views, crud_views_formsets
+    from crud_views_workflow.apps import CrudViewsWorkflowConfig
+
+    return {
+        "icons": set(DEFAULT_ICONS),
+        "classes": set(DEFAULT_BUTTON_CLASSES),
+        "workflow": set(CrudViewsWorkflowConfig.crud_views_button_class_defaults),
+        "leaf": set(LEAF_KEYS),
+        "locations": set(LOCATIONS),
+        "tags": {
+            (library, name, kind)
+            for library, register in (
+                ("crud_views", crud_views.register),
+                ("crud_views_formsets", crud_views_formsets.register),
+            )
+            for kind, members in (("tag", register.tags), ("filter", register.filters))
+            for name in members
+        },
+    }[family]
+
+
+def inventory_text(family):
+    page = {"icons": "icons", "tags": "template_tags"}.get(family, "buttons")
+    return (ROOT / f"docs/reference/{page}.md").read_text()
+
+
+@pytest.mark.parametrize("family", ["icons", "classes", "workflow", "leaf", "locations", "tags"])
+def test_live_registry_inventories_reject_both_drift_directions(family):
+    read = globals().get("read_registry_inventory")
+    compare = globals().get("assert_inventory_matches")
+    assert callable(read) and callable(compare), "Finite inventory readers and bidirectional comparison are required"
+    text = inventory_text(family)
+    documented = read(family, text)
+    live = live_inventory(family)
+    compare(family, documented, live)
+    invented = ("crud_views", "invented", "tag") if family == "tags" else "invented"
+    with pytest.raises(AssertionError, match=r"docs/reference/.*missing=.*invented.*extra="):
+        compare(family, documented, live | {invented})
+    original = sorted(documented)[0]
+    line = documented[original]
+    name = original[1] if family == "tags" else original
+    lines = text.splitlines()
+    lines[line - 1] = lines[line - 1].replace(f"`{name}`", "`invented`", 1)
+    with pytest.raises(AssertionError, match=r"docs/reference/.*missing=.*extra=.*invented"):
+        compare(family, read(family, "\n".join(lines)), live)

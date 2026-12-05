@@ -5,9 +5,54 @@ crashing on get_template(None), an invalid CRUD_VIEWS_MANAGE_VIEWS_ENABLED
 value is reported, and repeated check runs do not accumulate duplicates.
 """
 
-import pytest
+from copy import deepcopy
 
-from crud_views.lib.settings import CrudViewsSettings
+import pytest
+from django.core.checks import Warning as CheckWarning
+from django.test import override_settings
+
+from crud_views.lib.settings import CrudViewsSettings, crud_views_settings
+
+
+def _layout_templates(settings, sources):
+    templates = deepcopy(settings.TEMPLATES)
+    templates[0]["APP_DIRS"] = False
+    templates[0]["OPTIONS"]["loaders"] = [
+        ("django.template.loaders.locmem.Loader", sources),
+        "django.template.loaders.app_directories.Loader",
+    ]
+    return templates
+
+
+def test_layout_without_cv_content_warns(settings):
+    with override_settings(TEMPLATES=_layout_templates(settings, {"layout.html": "{% block content %}{% endblock %}"})):
+        configured = CrudViewsSettings(extends="layout.html")
+        messages = configured.check_messages
+        assert messages == configured.check_messages
+    assert len(messages) == 1
+    warning = messages[0]
+    assert isinstance(warning, CheckWarning)
+    assert warning.id == "crud_views.W111"
+    assert "CRUD_VIEWS_EXTENDS" in warning.msg and "cv_content" in warning.msg and "empty" in warning.msg
+    for block in ("cv_content", "cv_filter", "cv_header", "cv_context", "cv_paragraph", "cv_breadcrumb", "cv_navbar"):
+        assert block in warning.hint
+    assert "docs/reference/templates.md" in warning.hint
+
+
+def test_layout_inherits_cv_content(settings):
+    sources = {"layout.html": '{% extends "parent.html" %}', "parent.html": "{% block cv_content %}{% endblock %}"}
+    with override_settings(TEMPLATES=_layout_templates(settings, sources)):
+        assert CrudViewsSettings(extends="layout.html").check_messages == []
+
+
+def test_w111_reaches_registered_system_check(settings, monkeypatch):
+    from crud_views.checks import check_viewsets
+
+    with override_settings(TEMPLATES=_layout_templates(settings, {"layout.html": "{% block content %}{% endblock %}"})):
+        monkeypatch.setattr(crud_views_settings, "extends", "layout.html")
+        warnings = [message for message in check_viewsets() if message.id == "crud_views.W111"]
+    assert len(warnings) == 1
+    assert isinstance(warnings[0], CheckWarning)
 
 
 def test_check_messages_are_idempotent():

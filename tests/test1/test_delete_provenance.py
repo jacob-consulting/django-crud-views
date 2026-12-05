@@ -10,7 +10,13 @@ from django.db.models.deletion import Collector, ProtectedError, RestrictedError
 from django.db.models.signals import post_delete, pre_delete
 from django.test.utils import isolate_apps
 
-from crud_views.lib.deletion import _DeleteCollector, _NativeDeleteBlocked, execute_deletion, inspect_deletion
+from crud_views.lib.deletion import (
+    NativeDeleteBlocked,
+    _DeleteCollector,
+    _NativeDeleteBlocked,
+    execute_deletion,
+    inspect_deletion,
+)
 
 
 @contextmanager
@@ -264,9 +270,13 @@ def test_native_restrict_outer_closure(graph, monkeypatch, external, custom):
     inspection = inspect_deletion(root, using="default")
     assert bool(inspection.related.protected) is external
     if external:
-        expected = RestrictedError if custom else _NativeDeleteBlocked
-        with pytest.raises(expected):
+        expected = RestrictedError if custom else NativeDeleteBlocked
+        with pytest.raises(expected) as caught:
             execute_deletion(root, using="default")
+        original = caught.value if custom else caught.value.__cause__
+        assert isinstance(original, RestrictedError)
+        assert set(original.restricted_objects) == {leaf}
+        assert not isinstance(original, NativeDeleteBlocked)
         assert graph.Leaf.objects.filter(pk=leaf.pk).exists()
     else:
         count, counts = execute_deletion(root, using="default")
@@ -342,6 +352,60 @@ def test_actual_custom_method_signature_dispatch(graph, monkeypatch, signature_k
         assert execute_deletion(root, using="default")[0] == 1
         assert events == (["default"] if signature_kind == "keyword" else [{"using": "default"}])
         assert root.pk is None
+
+
+@pytest.mark.django_db(transaction=True)
+def test_custom_model_result_is_returned_unchanged(graph, monkeypatch):
+    root = graph.Root.objects.create()
+    result = object()
+    aliases = []
+
+    def delete(self, *, using):
+        aliases.append(using)
+        assert models.Model.delete(self, using=using) == (1, {"app.Root": 1})
+        return result
+
+    monkeypatch.setattr(graph.Root, "delete", delete)
+    assert execute_deletion(root, using="default") is result
+    assert aliases == ["default"]
+    assert root.pk is None
+    assert not graph.Root.objects.exists()
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.parametrize("entrypoint", ["model", "callback"])
+@pytest.mark.parametrize("error_type", [ProtectedError, RestrictedError])
+def test_public_execution_preserves_custom_failure_identity(graph, monkeypatch, entrypoint, error_type):
+    root = graph.Root.objects.create()
+    child = graph.Custom.objects.create(root=root)
+    original = error_type("application failure", {child})
+    cause = RuntimeError("application cause")
+    aliases = []
+
+    def fail(using):
+        aliases.append(using)
+        raise original from cause
+
+    if entrypoint == "model":
+
+        def delete(self, *, using):
+            fail(using)
+
+        monkeypatch.setattr(graph.Root, "delete", delete)
+    else:
+
+        def callback(collector, field, objects, using):
+            fail(using)
+
+        monkeypatch.setattr(graph.Custom._meta.get_field("root").remote_field, "on_delete", callback)
+    with pytest.raises(error_type) as caught:
+        execute_deletion(root, using="default")
+    assert caught.value is original
+    assert caught.value.__cause__ is cause
+    assert not isinstance(caught.value, NativeDeleteBlocked)
+    assert aliases == ["default"]
+    assert graph.Root.objects.filter(pk=root.pk).exists()
+    assert graph.Custom.objects.filter(pk=child.pk).exists()
 
 
 @pytest.mark.django_db(transaction=True)

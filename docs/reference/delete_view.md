@@ -316,6 +316,8 @@ iterable of contributions (default `()`). It runs after inspection, including wh
 
 | Record | Fields |
 |---|---|
+| `RelatedObjects` named tuple | `tree`, `summary`, `protected` |
+| Frozen `DeleteInspection` | `related` (`RelatedObjects`), `boundaries` tuple; `complete` is true exactly when no boundaries remain |
 | Frozen `DeletePreviewBoundary` | `kind` (`"model_delete"`, `"on_delete"`, `"private_relation"`), `model`, `field_name` (possibly `None`), `using`, ordered `source_pks` tuple, `field_model` (declaring model; default `None` for `model_delete`) |
 | Frozen `DeletePreviewContribution` | `boundary`, `deleted` tuple of saved model instances (default `()`), `protected` tuple of saved model instances (default `()`), `complete` boolean (default `False`) |
 
@@ -361,6 +363,44 @@ Every delete context contains `delete_preview_incomplete` and `has_protected_obj
 unfiltered protected instances stay local. Preview keys (`related_objects`, `related_summary`,
 `related_summary_items`, `protected_objects`) exist only when display is enabled. Incomplete integer counts are
 qualified by the heading, not changed to strings. Aggregate model/count disclosure retains the policy above.
+
+#### Merging preview data in application code
+
+`merge_delete_preview(inspection, contributions, *, using)` returns a **new `DeleteInspection`** without
+changing the input inspection. It validates boundary-scoped contributions and saved records on the selected
+database, deduplicates related rows and keeps unresolved boundaries in their original order. Invalid contribution
+shapes, boundary descriptors or records raise `ValueError`, as detailed above. A contribution only resolves its
+own boundary when `complete=True`.
+
+The result is **unfiltered inspection data**, before permission projection: it is neither authorization nor
+display-ready template context. It may contain objects whose existence or labels the current user must not see.
+Normal theme templates consume the filtered view context; application flows must apply their own display checks
+before showing raw inspection data. Neither preview completeness nor an empty protected collection grants
+permission to delete.
+
+#### Executing deletion in application code
+
+`execute_deletion(target, *, using)` requires an **authorized, saved target** and an explicit database alias.
+The application owns authorization, business checks and surrounding transaction orchestration. The helper does
+not perform those checks, invoke preview providers or use inspection completeness as permission to delete.
+It does not replace the ordinary permission-gated view lifecycle.
+
+For native `Model.delete`, execution validates the target PK, refetches the same PK through the model's
+`_base_manager` on `using`, then collects and deletes from that database. On success it returns the collector's
+`(deleted_count, counts_by_model_label)` tuple and clears the caller's target PK. Refetching uses current stored
+join values; the selected target must still exist. The collector retains its own transaction behavior, including
+atomic signal/SQL execution where Django provides it; the application remains responsible for transactions
+covering its surrounding work.
+
+For an overridden model `delete`, execution calls `target.delete(using=using)` and returns **that method's result
+unchanged**. Custom methods need not return the native tuple; their writes and PK changes remain their own behavior.
+An incompatible or uninspectable custom signature raises Django's `ImproperlyConfigured` before the method runs.
+The method must accept the keyword `using`, directly or through forwarding `**kwargs`.
+
+Missing-target/refetch errors, database and converter failures, delete-signal errors and custom-method/callback
+errors propagate under the existing execution behavior. In particular, an application-raised `ProtectedError`
+or `RestrictedError` keeps its original exception object and cause; it is not automatically a native blocker.
+The only native-blocker translation is the collection boundary described next.
 
 #### Catching a native deletion blocker
 

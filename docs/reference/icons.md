@@ -389,8 +389,18 @@ if resolved is not None:
 Raw classes do not use a registered prefix; an unknown prefix still parses but has no renderer.
 
 `get_icon_renderer(prefix)` returns the resolved callable or `None`, and never calls the renderer.
+It returns `None` for an unknown prefix, a library entry that is not a dict, a noncallable renderer,
+or a renderer whose dotted-path import fails. An omitted `renderer` selects the built-in font callable,
+just like an explicit `"font"`; direct callables and imported callables retain their identity.
 A callable result does not validate the library's class configuration: even an invalid font-class
 format can resolve to the font renderer. Keep the existing system checks for configuration diagnostics.
+
+Lookup follows the same package → theme → project precedence as the library registry, with project
+settings replacing a whole library entry. Resolved renderers are cached, so a dotted path is imported
+once until that cache is refreshed. Registering icons or libraries refreshes the cache, as do Django
+`setting_changed` notifications for `CRUD_VIEWS_ICONS` or `CRUD_VIEWS_ICON_LIBRARIES` (including
+`override_settings` in tests). Register theme defaults during startup and treat returned registry dicts
+as read-only; mutating a dict does not send those notifications.
 
 ## Form buttons
 

@@ -804,6 +804,11 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Added
 
+- **Public icon renderer lookup** (#446): `crud_views.lib.icons.get_icon_renderer(prefix)` returns the
+  effective renderer callable or `None` without invoking it. Theme checks can pair it with the existing
+  `resolve_icon(value)` parser; lookup preserves registry precedence and caching and does not validate
+  a library's font-class configuration.
+
 - **App-developer convenience imports** (#442): import `NaturalDayColumn` and `NaturalTimeColumn`
   from `crud_views.lib.table`, `FilterContextButton` and `cv_is_modal_request` from `crud_views.lib.view`,
   and `ListViewFilterFormHelper` from `crud_views.lib.views`. These re-exports preserve the original

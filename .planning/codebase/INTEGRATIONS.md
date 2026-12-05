@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: cd1682930dec7d37a6dd27e261093896f6c23b42
+last_mapped_commit: 2f390b547a4b96f95518d50d3b2c92e1a117ee29
 last_mapped_at: 2026-12-05
 ---
 # External Integrations
@@ -17,10 +17,13 @@ last_mapped_at: 2026-12-05
 - django-polymorphic provides type selection and model-specific forms (`src/crud_views_polymorphic/lib/create_select.py`, `src/crud_views_polymorphic/lib/create.py`). Client: `polymorphic`; auth: Django permissions.
 - django-guardian supplies per-object checks and filtered listings (`src/crud_views_guardian/lib/permissions.py`, `src/crud_views_guardian/lib/views.py`). Client: `guardian`; auth: Django backends, no external token.
 - django-ordered-model supplies core ordered-view operations (`src/crud_views/lib/ordered.py`, `src/crud_views/lib/views/action_ordered.py`). Client: `ordered_model`; auth: host permission policy.
+- Integrate through the documented public surfaces: stable settings are host Django settings, while `crud_views_settings` is an internal singleton. Stable/provisional/internal declarations and the template-tag catalogue define the supported extension boundaries; dependency imports carry no public API promise (`docs/development/stability.md`, `docs/reference/settings.md`, `docs/reference/template_tags.md`).
+- The host supplies a site base and a CRUD layout selected by `CRUD_VIEWS_EXTENDS` (or per-ViewSet/per-view overrides). Provide the seven documented layout blocks, especially `cv_content`, and explicitly render `cv_css`, `cv_config`, `cv_js` and `cv_messages`. W111 warns only when the configured global fallback's readable literal Django inheritance chain demonstrably lacks `cv_content`; it is not a universal template audit (`docs/reference/templates.md`, `src/crud_views/lib/settings.py`, `tests/test1/test_base_template_docs.py`, `tests/test1/test_settings_checks.py`).
 
 **Browser assets and bundling:**
 - The example loads Bootstrap 5.3.3 from jsDelivr, Font Awesome 6.7.2 from cdnjs and jQuery 3.7.1 from code.jquery.com, with integrity attributes. These are example host choices, not Python package pins (`examples/bootstrap5/project/templates/project/base.html`). Auth: none.
 - Asset registration accepts local static paths/external URLs and integrity/crossorigin metadata; the registry itself makes no CDN requests (`src/crud_views/lib/assets.py`).
+- `cv_config` emits request configuration as CSP-safe DOM data attributes and supplies the modal shell; render it before `cv_js`. Host-owned Bootstrap/browser assets and optional theme adapters remain separate from package asset emission (`docs/reference/templates.md`, `docs/reference/settings.md`, `src/crud_views/static/crud_views/js/adapters.js`).
 - Optional django-pipeline integration supplies lazy local sources through `cv_sources()`; external URLs remain emitted separately. Keep sources lazy until app initialization completes (`src/crud_views/lib/pipeline.py`). Auth: none.
 - Generic extension vendoring uses stdlib `urllib.request` to download configured upstream assets into project static directories and writes a version stamp. No service is hardcoded and no authentication is built in (`src/crud_views/lib/vendor.py`).
 - Documentation loads Mermaid 11.4.1 from jsDelivr (`mkdocs.yml`, `docs/js/mermaid-init.js`).
@@ -81,6 +84,7 @@ last_mapped_at: 2026-12-05
 - Lint checks Ruff, wheel/sdist allowlists, navigation distribution contents and real GNU gettext (`.github/workflows/lint.yml`, `noxfile.py`). JS CI runs `npm test`; docs CI checks navigation and strict MkDocs builds (`.github/workflows/js.yml`, `.github/workflows/docs.yml`).
 - README startup smoke tests cover Ubuntu/macOS/Windows on Python 3.13 (`.github/workflows/readme-examples.yml`).
 - Advisory downstream checks run Tabler/CoreUI repositories against the selected local core checkout on Python 3.13/Django 6.1; provenance assertions prevent accidentally testing a published core (`.github/workflows/downstream.yml`).
+- App-developer integration contracts have tests for public re-exports, explicit API tiers, the template-tag catalogue, base-template recipes and migration-guide navigation. PyYAML is a test-extra dependency; documentation navigation checks also run directly under unittest in docs CI (`tests/test1/test_public_api_surface.py`, `tests/test1/test_stability_doc.py`, `tests/test1/test_template_tag_catalogue.py`, `tests/test1/test_base_template_docs.py`, `tests/docs_navigation.py`, `pyproject.toml`, `.github/workflows/docs.yml`).
 - Tag publication waits for Python tests, docs and lint/i18n, builds/validates artifacts and publishes via trusted publishing (`.github/workflows/publish.yml`).
 - Declared minimums live in `pyproject.toml`; focused `crispy_floor`/`manage_report_floor` nox gates are not selected in current CI. Comprehensive direct-floor CI and the documented Bootstrap target belong to Phase 07.2/STAB-05; ordinary matrix selection is not minimum-version coverage (`noxfile.py`, `.github/workflows/tests.yml`, `.planning/ROADMAP.md`).
 

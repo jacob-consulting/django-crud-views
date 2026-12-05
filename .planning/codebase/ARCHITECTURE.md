@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: cd1682930dec7d37a6dd27e261093896f6c23b42
+last_mapped_commit: 2f390b547a4b96f95518d50d3b2c92e1a117ee29
 last_mapped_at: 2026-12-05
 ---
 <!-- refreshed: 2026-12-05 -->
@@ -92,6 +92,15 @@ The distribution contains six Django apps under `src/`: `crud_views`, `crud_view
 - Contains: Full/content templates, snippets, template tags, browser event handlers and adapters.
 - Depends on: Django templates, tables2, crispy Bootstrap 5, icon/button/asset registries.
 - Used by: Consumer base templates and concrete CRUD pages; theme hooks live in `src/crud_views/lib/button_classes.py`, `src/crud_views/lib/icons.py`, `src/crud_views/lib/assets.py`.
+- Host ownership: The consumer supplies a site base for the HTML document/assets and a CRUD layout for heading/actions/content. Stock views override `cv_content`; the surrounding layout must expose that block in its inheritance chain (`docs/reference/templates.md`, `src/crud_views/templates/crud_views/view_create.html`).
+- Layout selection: `cv_extends_template` on the view takes precedence over `ViewSet.extends`, then `CRUD_VIEWS_EXTENDS`. `CrudView.get_context_data()` publishes the selected name as `cv_extends` (`src/crud_views/lib/view/base.py:443`).
+
+**Public contract and reference documentation:**
+- Purpose: Define which consumer extension points receive compatibility guarantees.
+- Location: `docs/development/stability.md`, `docs/reference/template_tags.md`, `docs/reference/`.
+- Contains: Canonical import paths, stable/provisional classifications, documented attributes/hooks, template blocks and tag contracts; unlisted names, dependency imports and private machinery are internal.
+- Depends on: Curated package exports and executable documentation checks in `tests/test1/test_stability_doc.py`, `tests/test1/test_public_api_surface.py`, `tests/test1/test_template_tag_catalogue.py`.
+- Used by: Application authors and maintainers selecting supported overrides. Stable API breaks require a major release under the 1.0 policy; provisional APIs may change in a minor release with migration guidance, while patch releases preserve compatibility (`docs/development/stability.md`).
 
 ## Data Flow
 
@@ -140,6 +149,9 @@ The distribution contains six Django apps under `src/`: `crud_views`, `crud_view
 
 **Public import boundaries:**
 - Import core concrete views from `crud_views.lib.views` and view support types from `crud_views.lib.view`; their export lists live in `src/crud_views/lib/views/__init__.py` and `src/crud_views/lib/view/__init__.py`.
+- Supported helper re-exports include stable `RedirectChildView`/`ListViewFilterFormHelper` from `crud_views.lib.views`, stable `FilterContextButton` from `crud_views.lib.view`, and stable `NaturalDayColumn`/`NaturalTimeColumn` from `crud_views.lib.table`. `cv_is_modal_request` is a provisional export from `crud_views.lib.view` (`src/crud_views/lib/views/__init__.py`, `src/crud_views/lib/view/__init__.py`, `src/crud_views/lib/table/__init__.py`, `docs/development/stability.md`).
+- Treat the documented policy as the compatibility boundary rather than assuming every reachable submodule name is public. `crud_views.lib.settings.crud_views_settings` is internal; applications configure documented Django settings. The dotted `CRUD_VIEWS_MANAGE_VIEW_CLASS` value `crud_views.lib.views.manage.ManageView` has an explicit compatibility exception, without a general promise for that submodule (`docs/development/stability.md`, `docs/reference/settings.md`).
+- Import the provisional deletion flow API from `crud_views.lib.deletion`: `inspect_deletion`, `DeleteInspection`, `RelatedObjects`, `DeletePreviewContribution`, `DeletePreviewBoundary`, `merge_delete_preview`, `execute_deletion`, `NativeDeleteBlocked`. Callers own authorization, database selection, application checks and surrounding transactions; preview completeness does not authorize deletion (`src/crud_views/lib/deletion.py`, `docs/reference/delete_view.md`).
 - Import `ViewSet`, `ParentViewSet`, `AncestorPolicy` and `AncestorPermissions` through `crud_views.lib.viewset`; the small policy values are implemented in `src/crud_views/lib/ancestor_policy.py`.
 - Import `Resource`/`ResourceViewMixin` from `crud_views.lib.resource`, link decisions from `crud_views.lib.link_access`, bulk behavior from `crud_views.lib.bulk`, and stable navbar types from `crud_views.lib.navbar` (matching paths under `src/`).
 - Workflow and object-detail convenience APIs resolve lazily through PEP 562 to preserve model/settings import safety; polymorphic convenience exports are eager (`src/crud_views_workflow/lib/__init__.py`, `src/crud_views_object_detail/lib/__init__.py`, `src/crud_views_polymorphic/lib/__init__.py`).
@@ -171,6 +183,7 @@ The distribution contains six Django apps under `src/`: `crud_views`, `crud_view
 - Location: `src/crud_views/templatetags/crud_views.py`, `src/crud_views/templatetags/crud_views_formsets.py`, `src/crud_views/lib/context_processor.py`.
 - Triggers: Consumer templates render tags and configured context processors.
 - Responsibilities: Produce context/actions/forms/assets and data attributes consumed by `src/crud_views/static/crud_views/js/`.
+- Host templates place `cv_css`, `cv_js`, `cv_config` and `cv_messages` explicitly. Stable layout blocks are `cv_content`, `cv_filter`, `cv_header`, `cv_context`, `cv_paragraph`, `cv_breadcrumb` and `cv_navbar`; follow the two-template recipe in `docs/reference/templates.md` and the tiers in `docs/reference/template_tags.md`.
 
 **Management commands:**
 - Location: `src/crud_views/management/commands/`.
@@ -186,6 +199,8 @@ The distribution contains six Django apps under `src/`: `crud_views`, `crud_view
 - **Authorization order:** Resolve and authorize parents before consuming child data; preserve cooperative dispatch/get_object/context bridges. Provider `none` skips an ancestor's permission gate, not relationship validation (`src/crud_views/lib/ancestors.py`).
 - **Guardian scope:** Endpoint global-permission fallback belongs on each Guardian view, while ancestor fallback belongs on each ancestor's policy. `GuardianViewSet.get_objects_for_user` remains strict (`src/crud_views_guardian/lib/viewset.py`, `src/crud_views_guardian/lib/mixins.py`).
 - **Persistence ownership:** Workflow audit records are package models; ordinary domain tables belong to consumer apps (`src/crud_views_workflow/models.py`, `examples/bootstrap5/library/models.py`).
+- **Layout diagnostics:** `crud_views.W111` only checks the global `CRUD_VIEWS_EXTENDS` fallback and only warns when a readable Django template's literal inheritance chain proves `cv_content` absent. It does not render templates or audit per-view/ViewSet overrides; dynamic/filter-based parents, unresolved parents and other template backends do not prove absence. Missing/unset global templates retain `crud_views.E100` (`src/crud_views/lib/settings.py`, `tests/test1/test_settings_checks.py`).
+- **Documentation compatibility:** Keep `docs/migrating-1.0.md` organized around checks and silent breaks, with functional heading fragments and a leading TOC covering its H2 sections. Documentation-only navigation checks use the publishing Markdown/MkDocs configuration; breaking changelog entries must update the guide (`tests/docs_navigation.py`, `mkdocs.yml`, `CLAUDE.md`).
 
 ## Anti-Patterns
 

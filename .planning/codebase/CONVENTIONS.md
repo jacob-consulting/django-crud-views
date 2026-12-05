@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: cd1682930dec7d37a6dd27e261093896f6c23b42
+last_mapped_commit: 2f390b547a4b96f95518d50d3b2c92e1a117ee29
 last_mapped_at: 2026-12-05
 ---
 # Coding Conventions
@@ -54,6 +54,8 @@ last_mapped_at: 2026-12-05
 
 - Let Ruff's `I` rules determine exact ordering; use `src/crud_views/lib/views/create.py` as a small example and `src/crud_views/lib/view/base.py` for larger modules.
 - Use `TYPE_CHECKING` and documented local imports when required by Django setup or circular dependencies (`src/crud_views/lib/view/base.py`, `src/crud_views/lib/view/label_mode.py`).
+- In app-facing documentation and examples, use the canonical imports declared in `docs/development/stability.md`. For example, import `FilterContextButton` and `cv_is_modal_request` from `crud_views.lib.view`, natural-day/time columns from `crud_views.lib.table`, and `ListViewFilterFormHelper` from `crud_views.lib.views` (`tests/test1/test_public_api_surface.py`).
+- Keep implementation imports distinct from public consumer guidance. Importable deep modules have no general stability promise; `crud_views.lib.views.manage.ManageView` is an explicit dotted-setting compatibility exception, with the setting default still `None` (`docs/development/stability.md`, `tests/test1/test_stability_doc.py`).
 
 **Path Aliases:**
 - No frontend alias layer is detected in `vitest.config.js` or `vitest.integration.config.js`. Python imports installed Django app packages from the `src/` layout (`pyproject.toml`).
@@ -66,6 +68,8 @@ last_mapped_at: 2026-12-05
 - Honor `CRUD_VIEWS_STRICT`, which defaults to `DEBUG`. `ignore_exception` re-raises in strict mode; otherwise it logs a warning and returns the declared fallback (`src/crud_views/lib/exceptions.py`).
 - Use Django domain/request exceptions, including `ImproperlyConfigured` and `Http404`, at their existing boundaries (`src/crud_views/lib/view/base.py`).
 - Express startup diagnostics through Django checks and package check abstractions (`src/crud_views/checks.py`, `src/crud_views/lib/check.py`).
+- Keep diagnostic conclusions bounded by what can be proved without running application behavior. The W111 layout check inspects Django template nodes and literal inheritance, preserves Django's selected engine and origin history, and declines to conclude when dynamic/filter expressions or unreadable ancestors occur (`src/crud_views/lib/settings.py`).
+- Preserve existing error boundaries: a missing initial layout reports E100 and an initial syntax error propagates; W111 is a warning only when a readable inheritance chain definitely lacks `cv_content` (`src/crud_views/lib/settings.py`, `tests/test1/test_settings_checks.py`).
 - Validate registry input before publishing state, following `register_label_mode_defaults` in `src/crud_views/lib/view/label_mode.py`.
 - Keep validation failures independent of persistence; rejected-post tests observe no saves in `tests/test1/test_formsets_validation_gate.py`.
 
@@ -84,6 +88,8 @@ last_mapped_at: 2026-12-05
 - Explain ownership, fallback precedence, startup timing, and bounded unsupported cases (`src/crud_views/lib/settings.py`, `src/crud_views/lib/view/label_mode.py`).
 - Document escaping boundaries and deliberate limits such as requirement descriptions avoiding dispatch inspection (`src/crud_views/lib/view/button_data.py`, `src/crud_views/lib/view/base.py`).
 - Maintainability is a hard project constraint: prefer the simplest bounded solution the developer can trace and own (`CLAUDE.md`, `superpowers/notes/2026-11-04-opt-in-url-helper-decision.md`).
+- Treat published examples as executable contracts where tests extract them: keep the complete site-base and CRUD-layout Django fences in `docs/reference/templates.md` usable verbatim (`tests/test1/test_base_template_docs.py`).
+- Preserve migration destinations and the leading TOC when editing `docs/migrating-1.0.md`; `tests/docs_navigation.py` derives real heading IDs with the publishing Markdown renderer and checks changelog fragments and all H2 entries.
 
 **JSDoc/TSDoc:**
 - Not applicable to Python; use docstrings for public hooks and helpers (`src/crud_views/lib/views/create.py`).
@@ -108,12 +114,16 @@ last_mapped_at: 2026-12-05
 **Exports:**
 - Keep implementations focused and maintain explicit `__all__` for supported aggregator exports (`src/crud_views/lib/views/__init__.py`).
 - Guard supported exports with `tests/test1/test_public_api_surface.py` and conditional extension surfaces with `tests/test1/test_conditional_exports.py`.
+- Declare each public Python name once at its canonical module in `docs/development/stability.md`, using the existing bold-label/em-dash/module header and backtick-name-list grammar. Unmarked declarations are stable; provisional groups require an explicit label. Hooks, member attributes, settings, and template contracts belong in prose or contract tables rather than import declarations (`tests/test1/test_stability_doc.py`).
+- Use literal top-level `__all__` declarations so the policy guard can discover exports statically. Re-exports must preserve the defining object's identity; do not introduce wrapper objects merely to expose canonical paths (`tests/test1/test_stability_doc.py`, `tests/test1/test_public_api_surface.py`).
+- Keep template contracts explicit: `cv_content`, `cv_filter`, `cv_header`, `cv_context`, `cv_paragraph`, `cv_breadcrumb`, `cv_navbar`, plus `cv_config`, `cv_css`, `cv_js`, and `cv_messages`, are stable non-Python contracts in `docs/development/stability.md` and `docs/reference/templates.md`.
 - Keep experimental navigation opt-in through its owning app in `INSTALLED_APPS` (`CLAUDE.md`, `src/crud_views_experimental/`).
 
 **Barrel Files:**
 - Re-export supported view/mixin classes from owning package `__init__.py` modules. Root `src/crud_views/__init__.py` holds the package version.
 - Preserve the six-app wheel package list (`pyproject.toml`).
 - Before 1.0.0, a `### Breaking` changelog entry also requires `docs/migrating-1.0.md`; version bumps synchronize `pyproject.toml`, `src/crud_views/__init__.py`, `docs/index.md`, and `README.md` (`CLAUDE.md`, `pyproject.toml`).
+- For migration edits, retain the first three H2 sections (`Who this is for`, `Step zero: run the checks`, `Silent breaks`), the area grouping, and experimental adoption last (`tests/docs_navigation.py`, `docs/migrating-1.0.md`).
 
 ---
 

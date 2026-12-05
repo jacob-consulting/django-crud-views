@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: cd1682930dec7d37a6dd27e261093896f6c23b42
+last_mapped_commit: 2f390b547a4b96f95518d50d3b2c92e1a117ee29
 last_mapped_at: 2026-12-05
 ---
 # Technology Stack
@@ -39,7 +39,7 @@ last_mapped_at: 2026-12-05
 
 **Testing:**
 - pytest, pytest-django, pytest-xdist, pytest-cov, pytest-mock, pytest-random-order and nox are test-extra dependencies without minimum versions (`pyproject.toml`, `noxfile.py`).
-- lxml/cssselect inspect rendered HTML; polib inspects catalogues. GNU gettext is installed by lint/release CI for real i18n checks (`pyproject.toml`, `.github/workflows/lint.yml`, `.github/workflows/publish.yml`).
+- lxml/cssselect inspect rendered HTML; polib inspects catalogues; PyYAML supports documentation/navigation contract tests. GNU gettext is installed by lint/release CI for real i18n checks (`pyproject.toml`, `tests/docs_navigation.py`, `.github/workflows/lint.yml`, `.github/workflows/publish.yml`).
 - Vitest ^5.1.0, jsdom ^31.0.0 and jQuery ~3.7.1 are dev dependencies (`package.json`). `vitest.config.js` selects `tests/js/**/*.test.js`; `vitest.integration.config.js` selects `tests/js-integration/**/*.test.js` separately.
 - Coverage includes all six packaged apps and enforces 88% overall (`pyproject.toml`).
 
@@ -79,10 +79,14 @@ Treat these as declared requirements, not proof that each floor runs in CI (`pyp
 
 **Environment:**
 - Configure the host's Django settings; the package does not require dotenv loading. Most core `CRUD_VIEWS_*` values are captured by a Pydantic singleton (`src/crud_views/lib/settings.py`).
-- Set a resolvable `CRUD_VIEWS_EXTENDS`; E100 reports absent or missing templates. Configure crispy Bootstrap packs and context processors using `examples/bootstrap5/project/settings.py` as the concrete integration example (`src/crud_views/lib/settings.py`).
+- Set a resolvable `CRUD_VIEWS_EXTENDS` to a CRUD layout, with `cv_content` in its inheritance chain; E100 reports absent/missing templates and W111 reports a provably missing content block in a readable literal Django-template chain. Dynamic parents, unreadable parents and non-Django backends are not proof of absence; the check does not render templates (`src/crud_views/lib/settings.py`, `tests/test1/test_settings_checks.py`).
+- Follow the two-template recipe: a site base owns HTML/assets/messages and a CRUD layout owns heading/actions/filter/content. The documented layout contract includes `cv_content`, `cv_filter`, `cv_header`, `cv_context`, `cv_paragraph`, `cv_breadcrumb` and `cv_navbar`; place `cv_config` before `cv_js` and emit `cv_css` and `cv_messages` explicitly (`docs/reference/templates.md`, `examples/bootstrap5/project/templates/project/base.html`, `examples/bootstrap5/project/templates/project/crud_views.html`).
+- Configure crispy Bootstrap packs and context processors using `examples/bootstrap5/project/settings.py`. Supply Bootstrap and default-icon Font Awesome assets through the host; neither browser library is a Python package dependency (`docs/reference/templates.md`).
 - Activate extensions explicitly through `INSTALLED_APPS`. Experimental navigation registers only when its app is installed; its raw navigation mapping/diagnostics are read at call time (`src/crud_views_experimental/apps.py`, `src/crud_views_experimental/navigation/_integration.py`, `src/crud_views_experimental/navigation/_diagnostics.py`).
 - Object-detail packs use `CRUD_VIEWS_OBJECT_DETAIL_*` settings (`src/crud_views_object_detail/lib/conf.py`). Theme apps override `crud_views/` templates through app ordering; `CRUD_VIEWS_THEME` is ignored with a warning (`src/crud_views/lib/settings.py`).
 - Developer maintainability is a hard project constraint: prefer explainable, bounded, opt-in integrations and account for hidden state and query costs (`CLAUDE.md`).
+- Use documented public import paths and stability tiers rather than treating dependency imports or implementation modules as extension APIs. The 1.0 policy explicitly distinguishes stable/provisional/internal names; examples include stable `ListViewFilterFormHelper`, `FilterContextButton`, `NaturalDayColumn` and `NaturalTimeColumn` re-exports, and provisional `cv_is_modal_request` (`docs/development/stability.md`, `src/crud_views/lib/views/__init__.py`, `src/crud_views/lib/view/__init__.py`, `src/crud_views/lib/table/__init__.py`, `tests/test1/test_public_api_surface.py`).
+- Use the checklist-first migration guide for upgrade requirements and silent rendering changes; its detailed anchors and migration recipes remain addressable. Template-tag tiers have a dedicated catalogue (`docs/migrating-1.0.md`, `docs/reference/template_tags.md`, `tests/docs_navigation.py`).
 
 **Build:**
 - Wheel packages: `src/crud_views`, `src/crud_views_experimental`, `src/crud_views_workflow`, `src/crud_views_polymorphic`, `src/crud_views_guardian`, `src/crud_views_object_detail` (`pyproject.toml`).

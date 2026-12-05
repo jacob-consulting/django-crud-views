@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: cd1682930dec7d37a6dd27e261093896f6c23b42
+last_mapped_commit: 2f390b547a4b96f95518d50d3b2c92e1a117ee29
 last_mapped_at: 2026-12-05
 ---
 # Codebase Structure
@@ -114,6 +114,9 @@ All Python distribution code lives under `src/`; repository-root directories wit
 - Purpose: Published tutorials, reference contracts and migration guidance.
 - Contains: `getting_started/`, `reference/`, `experimental/`, screenshots and theme material.
 - Key files: `docs/reference/request_lifecycle.md`, `docs/reference/nested.md`, `docs/reference/link_access.md`, `docs/reference/navbar.md`, `docs/experimental/navigation.md`, `docs/migrating-1.0.md`.
+- Consumer API policy: `docs/development/stability.md` declares canonical imports and stable/provisional/internal boundaries; `docs/reference/template_tags.md` is the tiered tag catalogue. Use these when deciding which names to expose or override.
+- Base-template recipes: `docs/reference/templates.md` specifies a project-owned site base and CRUD layout, stable layout blocks, and required host placement of asset/config/message tags. The global layout check lives in `src/crud_views/lib/settings.py`.
+- Migration entry point: `docs/migrating-1.0.md` starts with audience, checks and silent breaks, then groups changes by application area. `tests/docs_navigation.py` verifies published heading IDs, leading TOC coverage and changelog fragment targets with MkDocs' renderer.
 
 ## Key File Locations
 
@@ -122,6 +125,8 @@ All Python distribution code lives under `src/`; repository-root directories wit
 - `src/crud_views/lib/viewset/__init__.py`: ViewSet/ParentViewSet imports, registry and generated endpoints.
 - `src/crud_views/lib/views/__init__.py`: Curated core concrete view exports.
 - `src/crud_views/lib/view/__init__.py`: CrudView, ViewContext, context-button and variant exports.
+- `src/crud_views/lib/table/__init__.py`: Public table/column imports, including `NaturalDayColumn` and `NaturalTimeColumn`.
+- `src/crud_views/lib/deletion.py`: Provisional custom deletion flow API; keep application authorization and transaction ownership explicit.
 - `src/crud_views/templatetags/crud_views.py`: Rendering and presentation tags.
 - `src/crud_views/templatetags/crud_views_formsets.py`: Formset rendering tags.
 - `src/crud_views_experimental/navigation/__init__.py`: Experimental public declaration/resolution API.
@@ -131,6 +136,7 @@ All Python distribution code lives under `src/`; repository-root directories wit
 **Configuration:**
 - `pyproject.toml`: Package build, extras, Ruff, pytest and coverage configuration.
 - `src/crud_views/lib/settings.py`: Core settings; experimental named navigation settings are read by `src/crud_views_experimental/navigation/_integration.py`.
+- `src/crud_views/lib/settings.py`: `_layout_definitely_lacks_content()` supports global layout warning `crud_views.W111`; the `crud_views_settings` singleton is internal rather than an application configuration API.
 - `src/crud_views_object_detail/lib/conf.py`: Object-detail settings support.
 - `noxfile.py`, `taskfile.yaml`: Python environment matrix and commands.
 - `vitest.config.js`, `vitest.integration.config.js`, `package.json`: JavaScript verification configuration.
@@ -152,6 +158,9 @@ All Python distribution code lives under `src/`; repository-root directories wit
 **Testing:**
 - `tests/test1/test_crud.py`: Main CRUD behavior.
 - `tests/test1/test_public_api_surface.py`, `tests/test1/test_import_safety.py`: Public imports and Django initialization boundaries.
+- `tests/test1/test_stability_doc.py`, `tests/test1/test_template_tag_catalogue.py`: Canonical public declarations, API tiers, and tag documentation coverage.
+- `tests/test1/test_base_template_docs.py`, `tests/test1/test_settings_checks.py`: Rendered host template recipes and W111's inheritance boundaries.
+- `tests/docs_navigation.py`: Docs-only unittest coverage for migration guide navigation and published fragment compatibility; run with `python -m unittest tests.docs_navigation` in the docs environment.
 - `tests/test1/test_ancestor_authorization.py`, `tests/test1/test_ancestor_boundaries.py`, `tests/test1/test_ancestor_databases.py`: Nested authorization, scoping and supported database behavior.
 - `tests/test1/test_public_link_access.py`, `tests/test1/test_link_access_matrix.py`: Link contract and consumer parity.
 - `tests/test1/test_experimental_navigation.py`, `tests/test1/test_experimental_navigation_access.py`, `tests/test1/test_experimental_navigation_registry.py`: Navigation resolution/access/integration.
@@ -182,6 +191,7 @@ All Python distribution code lives under `src/`; repository-root directories wit
 
 **New Component/Module:**
 - Core CBV: Define it in `src/crud_views/lib/views/`, preserving the CrudView bridge and cooperative hooks, then expose supported concrete imports in `src/crud_views/lib/views/__init__.py`.
+- Consumer helper exports: Use the canonical package (`src/crud_views/lib/views/__init__.py`, `src/crud_views/lib/view/__init__.py`, `src/crud_views/lib/table/__init__.py`) and declare its tier/import in `docs/development/stability.md`. Preserve identity with the implementation symbol and cover it in `tests/test1/test_public_api_surface.py`.
 - View support type: Use `src/crud_views/lib/view/`; export public support types through its `__init__.py`.
 - Extension behavior: Keep it in the owning `src/crud_views_<extension>/lib/`; preserve lazy exports in workflow/object detail.
 - Experimental navigation behavior: Use `src/crud_views_experimental/navigation/`; preserve settings-safe public imports and explicit resolution.
@@ -194,10 +204,13 @@ All Python distribution code lives under `src/`; repository-root directories wit
 
 **Presentation and Browser Behavior:**
 - Core HTML: `src/crud_views/templates/crud_views/`; extension HTML stays in its extension template directory.
+- Host layout examples: Keep runnable project templates in `examples/bootstrap5/project/templates/project/`; keep reusable site-base/CRUD-layout recipes in `docs/reference/templates.md`. Stock content needs an inherited `cv_content` block, and W111 inspects only the configured global fallback (`src/crud_views/lib/settings.py`).
 - Shared rendering tags: `src/crud_views/templatetags/crud_views.py`; formset-specific tags: `crud_views_formsets.py` in the same directory.
 - CSS/JavaScript: `src/crud_views/static/crud_views/css/` and `js/`; asset delivery is declared via `src/crud_views/lib/assets.py`.
 - Preserve adapter/event/data configuration contracts in `src/crud_views/static/crud_views/js/adapters.js`, `src/crud_views/lib/data_prefix.py` and `src/crud_views/lib/js_config.py`.
 - Add meaningful JavaScript tests under `tests/js/` or `tests/js-integration/`; browser interactions belong under `tests/browser/`.
+- Public tags: Update the tiered catalogue in `docs/reference/template_tags.md` and policy in `docs/development/stability.md` when changing the consumer contract. Reference coverage does not promote an internal or provisional tag to stable.
+- Migration guidance: Keep changes in the relevant area of `docs/migrating-1.0.md`, maintain changelog fragment links and the leading TOC, and follow the breaking-entry rule in `CLAUDE.md`. Validate navigation using `tests/docs_navigation.py`.
 
 ## Special Directories
 

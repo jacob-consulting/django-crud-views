@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: cd1682930dec7d37a6dd27e261093896f6c23b42
+last_mapped_commit: 2f390b547a4b96f95518d50d3b2c92e1a117ee29
 last_mapped_at: 2026-12-05
 ---
 # Testing Patterns
@@ -25,6 +25,8 @@ pytest tests -n auto                           # Broad checkout selection
 pytest tests -n 4                              # Bounded parallel run
 pytest tests/test1/test_crud.py                  # Small focused selection
 pytest tests/test1/test_crud.py::test_create_author -v
+pytest tests/test1/test_stability_doc.py tests/test1/test_public_api_surface.py -n 4
+pytest tests/test1/test_base_template_docs.py tests/test1/test_settings_checks.py -n 4
 nox -s "tests-3.13(django='5.2')"               # Installed core, recorder off and on
 nox -s "examples-3.13(django='5.2')"            # Separate example suite
 pytest tests -n auto --cov --cov-report=term-missing --cov-report=html
@@ -99,6 +101,8 @@ def test_create_author(client_user_author_add: Client, cv_author):
 - `tests/conftest.py` scopes `AccessRecorder` only when `CV_ACCESS_RECORD_REQUESTS=1` and clears retained data in `finally`.
 - Assert database state as well as status codes; refresh updated objects and observe rejected submissions do not save (`tests/test1/test_crud.py`, `tests/test1/test_formsets_validation_gate.py`).
 - Protect query budgets with `django_assert_num_queries` and `CaptureQueriesContext` (`tests/test1/test_manage.py`, `tests/test1/test_public_link_access.py`).
+- For checker behavior, assert the diagnostic class, exact code, useful message/hint content, idempotence, and propagation through the registered system-check function (`tests/test1/test_settings_checks.py`).
+- For public API tests, assert object identity between defining modules and canonical re-exports, `__all__` membership, and documented tier rather than only successful imports (`tests/test1/test_public_api_surface.py`).
 
 ## Mocking
 
@@ -123,10 +127,12 @@ monkeypatch.setattr(icons_module, "import_string", counting)
 **What to Mock:**
 - Patch narrow import/rendering boundaries, controlled failures, registry state, and save observers (`tests/test1/test_icons_registry.py`, `tests/test1/test_formsets_validation_gate.py`).
 - Replace browser navigation/unsupported APIs in jsdom and restore spies/timers (`tests/js/helpers/load.js`, `tests/js/toggle.test.js`).
+- For template-check matrices, override `TEMPLATES` with real locmem loaders and real compiled nodes; use fail-on-access filters or properties to prove diagnostics never evaluate application code (`tests/test1/test_settings_checks.py`).
 
 **What NOT to Mock:**
 - Preserve real ORM, permission, routing, template, and form behavior in request tests (`tests/test1/test_crud.py`, `tests/test1/test_guardian_composition.py`).
 - Preserve real extraction/compilation in the dedicated gettext guard; pure catalogue fixtures are separate (`scripts/check_i18n.py`, `tests/test1/test_i18n_guard.py`).
+- Use the publishing Markdown extensions and MkDocs configuration to derive migration heading IDs; handcrafted slug logic would miss duplicate-heading suffixes and fenced-heading behavior (`tests/docs_navigation.py`).
 
 ## Fixtures and Factories
 
@@ -151,6 +157,8 @@ def client_user_author_view(client, user_author_view) -> Client:
 - Shared fixtures: `tests/test1/conftest.py`; local fixtures stay beside focused cases, such as `tests/test1/test_manage_report.py`.
 - Goldens: `tests/test1/golden/`. `tests/lib/helper/golden.py` normalizes whitespace and permits explicit `CV_UPDATE_GOLDEN` regeneration.
 - Form-button goldens instead compare raw UTF-8 response substrings with fixed UUIDs and no update-on-test mode; do not route them through the generic normalizer (`tests/test1/test_form_buttons_golden.py`).
+- Source-discovery guard fixtures create temporary Git repositories and explicitly track fixture files with `git add`; this exercises the actual `git ls-files` discovery boundary and excludes untracked material (`tests/test1/test_stability_doc.py`).
+- Base-template recipe tests extract exactly one nonempty Django fence under each named reference heading, preserve its whitespace, install both recipes in a locmem loader, and render a real authenticated Author list (`tests/test1/test_base_template_docs.py`).
 
 ## Coverage
 
@@ -171,6 +179,10 @@ coverage report
 **Unit Tests:**
 - Pure configuration, normalization, check, and helper tests live in focused modules such as `tests/test1/test_manage_report.py` and `tests/test1/test_resource.py`.
 - Vitest exercises shipped runtime scripts and DOM lifecycle contracts; unit/integration include globs are separate (`vitest.config.js`, `vitest.integration.config.js`).
+- Static API guards compare literal top-level `__all__` exports across the five nonexperimental packages against import declarations in `docs/development/stability.md`, then import every declared name. They reject undeclared exports, nonexistent names, duplicates, malformed declaration blocks, and misplaced package declarations (`tests/test1/test_stability_doc.py`).
+- The consumer guard scans tracked README/docs fences and non-test example Python sources. It parses imports with AST without executing snippets; bounded extraction handles incomplete fences while retaining source locations. Wildcards and malformed imports fail, and plain imports validate module paths without following later attribute access (`tests/test1/test_stability_doc.py`).
+- Preserve exact guard exclusions: historical `CHANGELOG.md`/`docs/migrating-1.0.md`, test sources, the experimental package boundary, exact pending theme API pairs, the single file/module/name exception for `examples/bootstrap5/library/views.py`, and the marked object-detail settings-fixture region. Exceptions must not expand to arbitrary modules or symbols (`tests/test1/test_stability_doc.py`).
+- W111 tests cover direct, nested and inherited blocks; plain/empty layouts; include-only and commented blocks; dynamic/filtered/non-string parents; missing/invalid ancestors; cycles; relative inheritance; same-name loader overrides; and multiple template engines. These cases prove the warning stays conservative and preserves initial E100/syntax-error behavior (`tests/test1/test_settings_checks.py`).
 
 **Integration Tests:**
 - Core matrix: Python 3.12/3.13/3.14/3.15 × Django 4.2/5.2/6.0/6.1, skipping Django 4.2 on Python 3.14/3.15. Active sessions run all `tests` with `-n auto`, first recorder off with coverage, then recorder on (`noxfile.py`, `.github/workflows/tests.yml`).
@@ -179,6 +191,8 @@ coverage report
 - Fragment round trips require explicit `CV_FRAGMENT_PYTHON`, execute Django to produce HTML, and exercise that HTML in jsdom. The ordinary JS CI job runs only `npm test`, not this integration config (`tests/js-integration/python.js`, `tests/js-integration/formset.test.js`, `.github/workflows/js.yml`).
 - Package checks build wheel/sdist and validate allowlists/navigation delivery (`noxfile.py`, `scripts/check_dist.py`, `scripts/check_navigation_dist.py`).
 - Docs CI runs `python -m unittest tests.docs_navigation` and `mkdocs build --strict`. README CI exercises install/migrate/seed/server readiness on Linux/macOS/Windows; keep documented commands and workflow blocks aligned (`.github/workflows/docs.yml`, `.github/workflows/readme-examples.yml`).
+- `tests/docs_navigation.py` is an explicit unittest module outside pytest's default filename discovery. Its migration guard renders with the actual MkDocs Markdown extensions, checks every changelog migration fragment, requires a leading list TOC entry for each H2, rejects empty inventories, and verifies checklist/area ordering. Run its explicit command when changing the guide or navigation (`.github/workflows/docs.yml`).
+- Base-template tests load the two published `docs/reference/templates.md` recipes verbatim, verify asset URLs/SRI against the example app, check configuration/CSS/JS/message ordering and layout blocks, and render real database rows through the stock list template. Keep these behavioral checks alongside literal documentation assertions (`tests/test1/test_base_template_docs.py`).
 - Downstream Tabler/CoreUI canaries run the selected core commit with Python 3.13/Django 6.1, require `CRUD_VIEWS_SPEC`, use fresh environments, verify installed-core provenance, and publish result summaries. They remain advisory via `continue-on-error: true`, triggered by selected PR paths, weekly, or manually (`.github/workflows/downstream.yml`).
 - Real i18n CI installs GNU gettext and runs `nox -s i18n` on Python 3.13/Django 5.2 (`.github/workflows/lint.yml`, `noxfile.py`).
 - The guard checks six German PO/MO pairs, extraction drift, flags, and runtime singular/plural/context semantics in a temporary source copy, without modifying original sources (`scripts/check_i18n.py`).

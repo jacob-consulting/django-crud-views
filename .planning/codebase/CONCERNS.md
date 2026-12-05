@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: cd1682930dec7d37a6dd27e261093896f6c23b42
+last_mapped_commit: 2f390b547a4b96f95518d50d3b2c92e1a117ee29
 last_mapped_at: 2026-12-05
 ---
 <!-- refreshed: 2026-12-05 -->
@@ -9,20 +9,14 @@ last_mapped_at: 2026-12-05
 
 ## Tech Debt
 
-**App-developer API classification and guard completeness — Phase 06.66:**
-- Issue: the policy has an import/parsing guard, but does not yet classify the complete taught app-developer surface or enforce exports → policy and documentation imports → policy.
-- Files: `docs/development/stability.md`, `tests/test1/test_stability_doc.py`, `src/crud_views/lib/table/__init__.py`, `src/crud_views/lib/view/__init__.py`, `src/crud_views/lib/views/__init__.py`, `.planning/ROADMAP.md`.
-- Impact: a working, documented import can lack an explicit stability tier. The existing guard proves only names declared by its policy grammar.
-- Fix approach: retain Phase 06.66 ownership of app-developer tiers, the core/formset tag catalogue, specified re-exports and the three-direction guard. Preserve migration/tutorial exemptions until their owning phases remove them; do not redesign APIs or classify theme names here.
-
-**Migration-guide information order — Phase 06.67:**
-- Issue: the guide opens with experimental navigation before the upgrade checklist and includes implementation-process wording.
-- Files: `docs/migrating-1.0.md`, `CHANGELOG.md`, `tests/test1/test_link_access_docs.py`, `tests/test1/test_experimental_navigation_docs.py`, `.planning/ROADMAP.md`.
-- Impact: adopters must search a large guide for mandatory changes; reordering can break changelog anchors and recipe extraction tests.
-- Fix approach: follow Phase 06.67's checklist-first order and grouped TOC. Preserve heading levels, anchors and protected-delete recipe markers except the two expressly approved heading renames; add anchor/TOC validation.
+**Remaining theme and tutorial API-guard exceptions:**
+- Issue: app-developer declarations, public exports and consumer imports have a three-direction guard, but a finite `PENDING_PHASE_07` set still exempts theme/extension imports. One exact file/module/name exception permits the tutorial example's deep `ListViewFilterFormHelper` import.
+- Files: `tests/test1/test_stability_doc.py`, `docs/development/stability.md`, `examples/bootstrap5/library/views.py`, `.planning/ROADMAP.md`.
+- Impact: theme names in that explicit pending set do not yet have the complete planned inventory/tier guarantees; the tutorial example still teaches a noncanonical helper location. This does not invalidate the app-developer classification or the core/formset template-tag catalogue in `docs/reference/template_tags.md`.
+- Fix approach: Phase 7 owns the theme inventories and removal of `PENDING_PHASE_07`; Phase 06.69 owns the single tutorial import exception. Extend the existing guard rather than adding another scanner. Preserve historical-source and bounded internal-recipe exclusions as intentional contracts.
 
 **Placeholder reporting command:**
-- Issue: the advertised report handler contains only `pass`.
+- Issue: the command's help promises a report, but its handler contains only `pass`.
 - Files: `src/crud_views/management/commands/crud_views_show.py`, `src/crud_views/management/commands/cv_manage_view.py`, `src/crud_views/management/commands/cv_access.py`.
 - Impact: invoking `crud_views_show` produces no report; the implemented diagnostic commands have separate names/contracts.
 - Fix approach: remove or implement the placeholder only for a demonstrated need; direct current diagnostic usage to the implemented commands.
@@ -85,6 +79,12 @@ last_mapped_at: 2026-12-05
 - Current mitigation: the mixin assigns parent scoping to application source methods and defaults `cv_atomic` to false.
 - Recommendations: authorize/scope source reads and design compensation for external writes where needed; do not extend ORM guarantees to remote systems.
 
+**Public deletion composition requires caller authorization:**
+- Risk: a custom flow can call `inspect_deletion` or `execute_deletion` and mistake complete inspection for permission to inspect/delete, or assume the helper supplies application checks and surrounding transactions.
+- Files: `src/crud_views/lib/deletion.py`, `docs/reference/delete_view.md`, `tests/test1/test_delete_provenance.py`.
+- Current mitigation: the provisional public contract assigns authorization, database selection, application checks and transaction ownership to the caller. `NativeDeleteBlocked` preserves identity with the private exception and native blocker provenance through `__cause__`.
+- Recommendations: authorize before inspection/execution, use explicit `using`, and preserve the ordinary view's filtered preview context. Catch the public native-blocker exception only for its documented case; do not treat arbitrary callback exceptions as native protection. This is a caller responsibility, not a demonstrated authorization bypass.
+
 **Project-owned breadcrumbs and Guardian anonymous identity configuration:**
 - Risk: custom/prefix breadcrumb builders can add unchecked URLs; a configured but missing anonymous identity can raise when its checker is reached.
 - Files: `src/crud_views/lib/breadcrumb.py`, `src/crud_views_guardian/lib/mixins.py`, `docs/reference/breadcrumb.md`, `docs/reference/guardian.md`, `tests/test1/test_breadcrumb_access.py`.
@@ -137,6 +137,18 @@ last_mapped_at: 2026-12-05
 - Safe modification: preserve config tags, absence-only fallbacks and placement precedence; supply adapters for different provider events. Keep trace recording at owning gates and update models/schema/docs together. Phase 7 owns the explicit theme/extension inventory and public icon-renderer work.
 - Test coverage: `tests/test1/test_data_prefix.py`, `tests/test1/test_js_config.py`, `tests/js/adapters.test.js`, `tests/test1/test_access_trace_contract.py`, `tests/test1/test_access_trace_grid.py`; arbitrary middleware/handler side effects and native provider behavior remain outside simulation evidence.
 
+**Documentation guards are deliberately bounded static contracts:**
+- Files: `tests/test1/test_stability_doc.py`, `tests/test1/test_template_tag_catalogue.py`, `tests/docs_navigation.py`, `docs/migrating-1.0.md`, `CHANGELOG.md`.
+- Why fragile: the API guard parses a finite declaration grammar, literal top-level `__all__` and imports in complete/incomplete fenced snippets. Plain imports validate module paths without tracing later attribute access. Migration navigation uses the publishing Markdown renderer to compare heading IDs, leading TOC entries and changelog fragments; recipe tests also depend on markers and headings.
+- Safe modification: retain rejection/mutation tests when changing scanner syntax. Keep historical migration/changelog import exclusions explicit. Add each new migration H2 to the grouped leading TOC and preserve inbound anchors; run the docs-navigation check when moving sections. Do not claim these static checks execute documentation snippets or prove arbitrary Python data flow.
+- Test coverage: `tests/test1/test_stability_doc.py` covers blockquoted fences, malformed imports, export/policy mutations and exact exception boundaries; `tests/docs_navigation.py` covers missing fragments, missing TOC entries, empty inventories and duplicate/fenced headings.
+
+**Layout warning proves absence only in inspectable inheritance chains:**
+- Files: `src/crud_views/lib/settings.py`, `docs/reference/templates.md`, `tests/test1/test_settings_checks.py`, `tests/test1/test_base_template_docs.py`.
+- Why fragile: `crud_views.W111` inspects compiled Django block declarations without rendering. Dynamic, filtered or non-string parent expressions, non-Django backends and unreadable ancestors are inconclusive; absence of a warning does not prove block reachability or complete layout behavior.
+- Safe modification: preserve literal-parent lookup through the selected engine and origin skip history, including relative and same-name inheritance. Preserve E100 for a missing initial layout and propagate initial syntax errors. Do not render templates or execute filters to make this bounded warning more exhaustive.
+- Test coverage: the inheritance matrix covers cycles, missing/broken ancestors, inherited content, filtered-parent non-evaluation, backend exclusions, engine selection and idempotence; copied base/layout documentation is extracted and render-tested in `tests/test1/test_base_template_docs.py`.
+
 ## Scaling Limits
 
 **Finite synchronous navigation trees:**
@@ -167,17 +179,11 @@ last_mapped_at: 2026-12-05
 
 ## Missing Critical Features
 
-**Layout-contract validation — Phase 06.68:**
-- Problem: E100 verifies that `CRUD_VIEWS_EXTENDS` loads, without checking its inheritance chain contains `cv_content`; reference prose lacks complete copy-paste base/layout templates.
-- Files: `src/crud_views/lib/settings.py`, `docs/reference/templates.md`, `.planning/ROADMAP.md`.
-- Blocks: unsuitable but loadable layouts can produce empty CRUD content without the planned warning.
-- Fix ownership: Phase 06.68 supplies both templates and `crud_views.W111`, respecting inherited blocks and the non-Django/nonliteral-parent exclusions. Phase 06.66 owns stable policy rows separately.
-
 **Remaining release-readiness contracts have explicit owners:**
-- Problem: API/theme inventories, check-ID policy, tutorial checkpoints and release validation are required work, not new architectural feature requests.
-- Files: `.planning/STATE.md`, `.planning/ROADMAP.md`, `docs/development/stability.md`, `src/crud_views/lib/check.py`, `src/crud_views/lib/view/label_mode.py`, `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/breadcrumb.py`, `src/crud_views/lib/viewset/__init__.py`.
-- Blocks: complete 1.0 contract/release-readiness claims. Ownership remains 06.66 APIs, 06.67 migration, 06.68 layouts, 06.69 tutorial, 7 theme stability, 07.1 check IDs, 07.2 dependency floors/STAB-05, and 8 release evidence/launch.
-- Fix ownership: preserve these scopes. Shared IDs such as E111/E210/W292 require condition-by-condition investigation in 07.1; repeated literals alone do not prove a collision. Phase 8 owns version/changelog cutting, wheel quick-start, crawl and ecosystem launch; no publication is implied here.
+- Problem: theme/extension inventories, public icon-renderer access, check-ID policy, tutorial checkpoints and release validation remain required work rather than new architectural feature requests.
+- Files: `.planning/STATE.md`, `.planning/ROADMAP.md`, `docs/development/stability.md`, `src/crud_views/lib/icons.py`, `src/crud_views/lib/check.py`, `src/crud_views/lib/view/label_mode.py`, `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/breadcrumb.py`, `src/crud_views/lib/viewset/__init__.py`.
+- Blocks: complete 1.0 contract/release-readiness claims. Ownership is 06.69 tutorial, 7 theme stability/public icon-renderer helper, 07.1 check IDs, 07.2 dependency floors/STAB-05, and 8 release evidence/launch.
+- Fix ownership: preserve these scopes and existing app-developer, migration and layout contracts. Shared IDs E111/E210/E211/W291/W292 require condition-by-condition investigation in 07.1; repeated literals alone do not prove a collision. Any reassigned condition needs migration guidance for `SILENCED_SYSTEM_CHECKS`, a Breaking changelog entry and a grouped-TOC entry. Phase 8 owns version/changelog cutting, wheel quick-start, crawl and ecosystem launch; no publication is implied here.
 
 ## Test Coverage Gaps
 

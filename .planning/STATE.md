@@ -1,22 +1,22 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-milestone_name: "1.0.0rc1 readiness"
 current_phase: "06.66"
-current_phase_name: "Classify the documented app-developer API in stability.md and guard it in three directions"
+current_phase_name: Classify the documented app-developer API in stability.md and guard it in three directions
 current_plan: 0
-status: "planning"
-stopped_at: "Rc1 wave 1 complete; wave 2 awaits discussion and planning"
-last_updated: "2026-12-05T10:46:22Z"
+status: planning
+stopped_at: Phase 06.67 context gathered
+last_updated: "2026-12-05T11:27:26.253Z"
 last_activity: 2026-12-05
-last_activity_desc: "Reconciled completed phases and remaining rc1 assignments; no future phase started"
-state_head: 4387ac41d0b7c9cea108a70dc4b5ac2454fa05bb
+last_activity_desc: Reconciled completed phases and remaining rc1 assignments; no future phase started
+state_head: 166e3606b677e1ee9a84fc207a61479613c99ee7
 progress:
   total_phases: 81
   completed_phases: 73
   total_plans: 409
   completed_plans: 409
   percent: 90
+milestone_name: 1.0.0rc1 readiness
 ---
 
 # Project State
@@ -40,7 +40,7 @@ Before creating a new phase worktree, refresh codebase maps on main if a PR has 
 
 Total Phases: 81
 Completed Phases: 73
-Progress: 73/81 active phases complete (90%); 409/409 retained plans have matching summaries.
+Progress: 73/81 active phases complete ([█████████░] 90%); 409/409 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -79,8 +79,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05
-Stopped at: Completed tracking reconciliation; next work is rc1 wave 2 discussion/planning.
-Resume file: None
+Last session: 2026-12-05T11:24:43.331Z
+Stopped at: Phase 06.67 context gathered
+Resume file: .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-CONTEXT.md
+
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

@@ -17,7 +17,7 @@ import pytest
 
 DOCS_DIR = Path(__file__).resolve().parents[2] / "docs/getting_started"
 # Grow explicitly with each implemented slice; the completed tutorial requires 1-6.
-REQUIRED_STAGES = (1, 2)
+REQUIRED_STAGES = (1, 2, 3)
 ALLOWED_PATHS = {
     "library/models.py",
     "library/views.py",
@@ -134,6 +134,7 @@ import os
 import sys
 import sysconfig
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 os.environ["DJANGO_SETTINGS_MODULE"] = "project.settings"
 import django
@@ -144,10 +145,77 @@ import library
 from django.contrib.auth import get_user_model
 from django.test import Client
 from library.models import Author
+from lxml import html
 
 origin = Path(crud_views.__file__).resolve()
 assert any(origin.is_relative_to(Path(sysconfig.get_path(key)).resolve()) for key in ("purelib", "platlib")), origin
 assert Path(library.__file__).resolve().is_relative_to(Path.cwd()), library.__file__
+
+
+def action_link(response, key, pk=None):
+    document = html.fromstring(response.content)
+    links = document.xpath('//a[@cv-key=$key]/@href', key=key)
+    if pk is not None:
+        links = [link for link in links if str(pk) in urlsplit(link).path]
+    assert links, (key, pk, response.content.decode())
+    return links[0]
+
+
+def author_form(client, url, fields, values=None):
+    response = client.get(url)
+    assert response.status_code == 200, url
+    document = html.fromstring(response.content)
+    (form,) = document.xpath('//form[.//*[@name=$field]]', field=fields[0])
+    assert form.get("method").lower() == "post"
+    for field in fields:
+        (control,) = form.xpath('.//*[@name=$field]', field=field)
+        if values is not None:
+            assert control.get("value", "") == values[field]
+    (cancel,) = form.xpath('.//*[@data-cv-cancel-url]')
+    destination = cancel.get("href") or cancel.get("data-cv-cancel-url")
+    assert urlsplit(destination).path == "/library/author/", destination
+    assert client.get(destination).status_code == 200
+    assert form.xpath('.//*[@type="submit"]')
+    return urljoin(url, form.get("action") or url)
+
+
+def assert_author_crud(client):
+    fields = ["first_name", "last_name", "pseudonym"]
+    values = {"first_name": "Mary", "last_name": "Shelley", "pseudonym": "M.S."}
+    before = Author.objects.count()
+    listing = client.get("/library/author/")
+    create = action_link(listing, "create")
+    target = author_form(client, create, fields)
+    created = client.post(target, values)
+    assert created.status_code == 302
+    assert urlsplit(created.url).path == "/library/author/", created.url
+    assert client.get(created.url).status_code == 200
+    author = Author.objects.get(**values)
+    assert Author.objects.count() == before + 1
+
+    listing = client.get("/library/author/")
+    update = action_link(listing, "update", author.pk)
+    target = author_form(client, update, fields, values)
+    values["first_name"] = "Mary Wollstonecraft"
+    updated = client.post(target, values)
+    assert updated.status_code == 302
+    assert urlsplit(updated.url).path == "/library/author/", updated.url
+    assert client.get(updated.url).status_code == 200
+    author.refresh_from_db()
+    assert all(getattr(author, key) == value for key, value in values.items())
+    assert Author.objects.count() == before + 1
+
+    listing = client.get("/library/author/")
+    delete = action_link(listing, "delete", author.pk)
+    target = author_form(client, delete, ["confirm"])
+    deleted = client.post(target, {"confirm": True})
+    assert deleted.status_code == 302
+    assert urlsplit(deleted.url).path == "/library/author/", deleted.url
+    assert client.get(deleted.url).status_code == 200
+    assert not Author.objects.filter(pk=author.pk).exists()
+    assert Author.objects.count() == before
+    assert Author.objects.filter(first_name="Octavia", last_name="Butler").exists()
+
 
 client = Client(HTTP_HOST="localhost")
 assert client.get("/").status_code == 200
@@ -178,6 +246,8 @@ if stage >= 2:
     assert ascending.status_code == descending.status_code == 200
     assert ascending.content.index(b"Octavia") < ascending.content.index(b"Ursula")
     assert descending.content.index(b"Ursula") < descending.content.index(b"Octavia")
+if stage >= 3:
+    assert_author_crud(client)
 print("CHECKPOINT-PAGES-OK")
 """
 

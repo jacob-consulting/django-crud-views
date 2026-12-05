@@ -3092,12 +3092,12 @@ via the PR #453 replay); WINDOWS 60/61 fixed. Shipped in PR #454.
 **Out of scope:** Theme/extension-author names and data-attribute policy (Phase 07), plus API redesign/renaming. `PENDING_PHASE_07` covers `register_data_prefix`, `register_js_namespace`, `register_tooltip_placements`, `register_label_mode_defaults`, icons/assets/vendor and `pipeline.cv_sources`, exactly as specified in #442.
 **Wave coordination:** Preserve 06.67's migration-guide and 06.69's cv-synced import ownership; 06.68 documents base-template usage while this phase owns policy rows. Keep all wave 2 changelog additions when resolving shared headings.
 **Approved planning amendments:** [Phase context](phases/06.66-classify-the-documented-app-developer-api-in-stability-md-an/06.66-CONTEXT.md), D-09–D-11: retain the exact internal settings-fixture recipe exception; bound plain imports to module-path validation and use distribution metadata for the example version; expose the eight-name provisional deletion API with an identity-preserving public native-blocker exception and explicit caller responsibilities. Preserve existing deletion behavior.
-**Plans:** 1/6 plans executed
+**Plans:** 2/6 plans executed
 
 Plans:
 **Wave 1**
 - [x] 06.66-01-PLAN.md
-- [ ] 06.66-03-PLAN.md
+- [x] 06.66-03-PLAN.md
 - [ ] 06.66-04-PLAN.md
 
 **Wave 2** *(blocked on Wave 1 completion)*
@@ -3466,7 +3466,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439) | 4/4 | Complete | 2026-12-04 |
 | 06.64. Fix the README quick start and make every reference page reachable (#440) | 3/3 | Complete | 2026-12-05 |
 | 06.65. Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) | 1/1 | Complete | 2026-12-04 |
-| 06.66. Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) | 1/6 | In Progress | - |
+| 06.66. Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) | 2/6 | In Progress | - |
 | 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 0/TBD | Not planned | - |
 | 06.68. Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) | 0/TBD | Not planned | - |
 | 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 0/TBD | Not planned | - |

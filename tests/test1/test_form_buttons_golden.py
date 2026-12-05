@@ -277,7 +277,14 @@ def _filter_region(client: Client) -> str:
 
 
 def _assert_filter_form_baseline(actual: bytes, expected: bytes):
-    assert actual == expected
+    """Accept only the canonical form or the two observed crispy-bootstrap5 2023.10 wrapper changes."""
+    label = b'<label\n                for="id_name" class="form-label">'
+    actions = b'<div\n     \n    class="mb-3  " \n    >'
+    assert expected.count(label) == 1
+    assert expected.count(actions) == 1
+    floor = expected.replace(label, b'<label for="id_name" class="form-label">')
+    floor = floor.replace(actions, b'<div class="mb-3">')
+    assert actual in (expected, floor)
 
 
 @pytest.mark.parametrize("floor_wrappers", [False, True], ids=["current", "floor"])
@@ -353,8 +360,10 @@ def test_filter_form_baseline_rejects_partial_wrapper_changes(before, after):
 
 @pytest.mark.django_db
 def test_filter_form_baseline(client_user_publisher_view, cv_publisher, publisher_penguin):
-    """The raw filter-form region of the real publisher list equals its committed golden."""
-    assert _filter_region(client_user_publisher_view).encode("utf-8") == (GOLDEN_DIR / "filter.html").read_bytes()
+    """The real publisher list matches the golden with only the two known wrapper spellings accepted."""
+    _assert_filter_form_baseline(
+        _filter_region(client_user_publisher_view).encode("utf-8"), (GOLDEN_DIR / "filter.html").read_bytes()
+    )
 
 
 FILTER_CONTROLS = ("name", "submit", "reset", "sort", "order", "dir")

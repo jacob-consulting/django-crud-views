@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.69"
-current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_phase: 07
+current_phase_name: Theme-surface stability policy
 current_plan: Not started
-status: planning
-stopped_at: Phase 07 context gathered
-last_updated: "2026-12-05T15:57:23.374Z"
+status: executing
+stopped_at: Phase 07 planned; ready to execute four verified plans
+last_updated: "2026-12-05T17:01:50.210Z"
 last_activity: 2026-12-05
-last_activity_desc: "Phase 06.67 shipped as PR #461"
-state_head: 737a7accfd18cc24b0cce9359feaf8de1a596c51
+last_activity_desc: Phase 07 planned; four plans independently verified
+state_head: 6e977643585aaa65b2de2a5f13d12d1833245644
 progress:
   total_phases: 82
   completed_phases: 76
-  total_plans: 417
+  total_plans: 421
   completed_plans: 417
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -25,21 +25,21 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Review Phase 06.67 PR #461; phases 06.66/06.68 are merged and wave 3 is next.
+**Current focus:** Execute Phase 07: four verified theme-surface stability plans.
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Phase: 07 (Theme-surface stability policy) — READY TO EXECUTE
 Current Plan: Not started
-Total Plans in Phase: 0
-Status: Ready to plan
-Last activity: 2026-12-05 -- Phase 06.67 shipped as PR #461
-Next: Review https://github.com/jacob-consulting/django-crud-views/pull/461 and merge after CI passes; then continue wave 3.
+Total Plans in Phase: 4
+Status: Ready to execute
+Last activity: 2026-12-05 — Phase 07 planned; four plans independently verified
+Next: Run $gsd-execute-phase 07
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 76
-Progress: 76/81 active phases complete ([█████████░] 94%); 417/417 retained plans have matching summaries.
+Progress: 76/81 active phases complete (94%); 417/421 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -118,9 +118,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T15:57:12.560Z
-Stopped at: Phase 07 context gathered
-Resume file: .planning/phases/07-theme-surface-stability-policy/07-CONTEXT.md
+Last session: 2026-12-05T17:01:26.664Z
+Stopped at: Phase 07 planned; ready to execute four verified plans
+Resume file: .planning/phases/07-theme-surface-stability-policy/07-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

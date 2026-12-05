@@ -25,7 +25,8 @@ integrated URL/access proposal and its follow-ups are not prerequisites or part 
 - **D-01:** The maintainer selected **"Capture the settled handoff unchanged"** (reply `1`). Preserve all
   five decisions and all five acceptance criteria in
   [issue #446](https://github.com/jacob-consulting/django-crud-views/issues/446), recorded locally in
-  `superpowers/notes/1.0.0rc1-issue-drafts/07.md`. This discussion adds no design decision or scope.
+  `superpowers/notes/1.0.0rc1-issue-drafts/07.md`. The initial capture added no design decision or scope;
+  during planning research, the maintainer approved the bounded inventory clarifications D-07 and D-08 below.
 - The published issue, reviewed local draft and current roadmap govern detailed scope. The wave plan's
   **Review outcome** makes the reviewed drafts authoritative over its historical phase sections.
   In particular, add only `get_icon_renderer(prefix)`; the older `split_icon_value` proposal is superseded
@@ -141,9 +142,29 @@ integrated URL/access proposal and its follow-ups are not prerequisites or part 
 - If new translatable strings are introduced, run `task msg-make`, translate and run `task msg-comp`.
   Broad pytest verification uses multiple workers per the repository instructions.
 
+### Approved research clarifications (2026-12-05)
+
+- **D-07 — CSS tokens:** The six names `--cv-secondary-color`, `--cv-secondary-text-emphasis`,
+  `--cv-body-bg`, `--cv-border-color`, `--cv-border-radius` and `--cv-tertiary-bg`, together with their
+  documented Bootstrap fallback behavior, are **stable**. Literal fallback values are **presentation**.
+  Preserve the documented token-to-Bootstrap-to-literal fallback behavior and theme-root ownership;
+  this classification does not authorize changing rendering or redesigning the token mechanism.
+- **D-08 — Earlier browser integration contracts:** `cv.initConditional(root=document)`,
+  `cv.initFormsets(root=document)`, `cv.initObjectDetailTabs(root=document)` and
+  `cv.bootstrapAdapters(ns)` are **stable** at their documented supported behavior and limits.
+  Legacy formset DOM hooks and the fragment request/response protocol are **provisional**.
+  The object-detail bundle key `crud_views_object_detail` is **stable**; individual asset paths,
+  including `crud_views_object_detail/js/tabs.js`, are **provisional**. Exact diagnostic warning wording
+  is **internal**, preserving the documented behavior. Provisional retains the approved minor-release
+  changelog/migration and patch-compatibility rule. These clarifications do not downgrade the already
+  stable documented events or `data-cv-*` attributes; the legacy DOM-hook classification covers the
+  older `cv-data-*` and `cv-form-*` integration hooks outside those stable categories.
+- The maintainer selected **"Adopt this classification"** (reply `1`) after research identified these
+  gaps. The alternative to make all documented browser contracts stable was not selected.
+
 ### Planning details
 
-No additional product choices were delegated or selected. Exact reference-section placement, bounded parser
+Beyond D-07 and D-08, no additional product choices were delegated or selected. Exact reference-section placement, bounded parser
 extensions, test organization and helper implementation remain research/planning details within the settled
 contract. Historical registry counts in the issue are evidence at its recorded revision; inspect current
 registries when implementing the guard. This context does not certify implementation, downstream delivery,
@@ -241,8 +262,9 @@ the documentation build or any test matrix.
 <specifics>
 ## Specific Ideas
 
-The maintainer chose to capture the already reviewed handoff unchanged. The issue's final single-helper
-decision takes precedence over the historical wave plan. No additional design alternatives were selected.
+The maintainer chose to capture the already reviewed handoff unchanged, then approved the research
+clarifications D-07 and D-08. The issue's final single-helper decision takes precedence over the historical
+wave plan. The two classification clarifications leave its other decisions and acceptance criteria unchanged.
 
 </specifics>
 

@@ -12,9 +12,12 @@ import keyword
 import re
 import subprocess
 import textwrap
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
+from django.template.loader import get_template
+from django.test import override_settings
 
 POLICY = Path(__file__).resolve().parents[2] / "docs/development/stability.md"
 PACKAGE_HEADINGS = {
@@ -1410,10 +1413,105 @@ STABLE_TEMPLATE_NAMES = {
 TEMPLATE_REFERENCE = "docs/reference/templates.md"
 
 
+def assert_stable_template_inventory(text, templates_root):
+    rows = inventory_rows(
+        text,
+        TEMPLATE_REFERENCE,
+        "## Stable theme template contexts",
+        "| Template | Entry point | Supplied context |",
+    )
+    documented = {}
+    for line, cells in rows:
+        assert re.fullmatch(r"`crud_views/[a-zA-Z0-9_./-]+\.html`", cells[0]) and all(cells[1:]), (
+            f"{TEMPLATE_REFERENCE}:{line}: malformed template context row"
+        )
+        name = cells[0][1:-1]
+        assert name not in documented, f"{TEMPLATE_REFERENCE}:{line}: duplicate template {name!r}"
+        documented[name] = line
+    missing = sorted(STABLE_TEMPLATE_NAMES - documented.keys())
+    extra = sorted(documented.keys() - STABLE_TEMPLATE_NAMES)
+    assert not missing and not extra, f"{TEMPLATE_REFERENCE}: missing={missing!r}; extra={extra!r}"
+    for name, line in documented.items():
+        assert (templates_root / name).is_file(), f"{TEMPLATE_REFERENCE}:{line}: missing stock template {name}"
+
+
 def test_stable_template_inventory_matches_reference_and_stock_files():
-    check = globals().get("assert_stable_template_inventory")
-    assert callable(check), "Independent nine-template reference and stock-file guard is required"
-    check((ROOT / TEMPLATE_REFERENCE).read_text(), ROOT / "src/crud_views/templates")
+    assert_stable_template_inventory((ROOT / TEMPLATE_REFERENCE).read_text(), ROOT / "src/crud_views/templates")
+
+
+@pytest.mark.parametrize("name", sorted(STABLE_TEMPLATE_NAMES))
+def test_stable_template_inventory_rejects_each_missing_reference_row(name):
+    text = (ROOT / TEMPLATE_REFERENCE).read_text()
+    row = next(line for line in text.splitlines() if line.startswith(f"| `{name}` |"))
+    with pytest.raises(AssertionError, match=rf"{TEMPLATE_REFERENCE}: missing=.*{re.escape(name)}"):
+        assert_stable_template_inventory(text.replace(row + "\n", "", 1), ROOT / "src/crud_views/templates")
+
+
+@pytest.mark.parametrize("name", sorted(STABLE_TEMPLATE_NAMES))
+def test_stable_template_inventory_rejects_missing_stock_even_with_loader_override(tmp_path, settings, name):
+    # Build a separate stock root with one omitted file; never mutate tracked source.
+    for present in STABLE_TEMPLATE_NAMES - {name}:
+        path = tmp_path / present
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("stock fixture", encoding="utf-8")
+    templates = deepcopy(settings.TEMPLATES)
+    templates[0]["APP_DIRS"] = False
+    templates[0]["OPTIONS"]["loaders"] = [
+        ("django.template.loaders.locmem.Loader", {name: "theme override"}),
+    ]
+    with override_settings(TEMPLATES=templates):
+        assert get_template(name).render({}) == "theme override"
+        with pytest.raises(
+            AssertionError, match=rf"{TEMPLATE_REFERENCE}:\d+: missing stock template {re.escape(name)}"
+        ):
+            assert_stable_template_inventory((ROOT / TEMPLATE_REFERENCE).read_text(), tmp_path)
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "duplicate",
+        "unknown",
+        "unquoted",
+        "partial-name",
+        "missing-entry",
+        "missing-context",
+        "empty",
+        "duplicate-section",
+    ],
+)
+def test_stable_template_inventory_rejects_malformed_reference_rows(mutation):
+    text = (ROOT / TEMPLATE_REFERENCE).read_text()
+    row = next(line for line in text.splitlines() if line.startswith("| `crud_views/modal/shell.html` |"))
+    cells = row.split("|")
+    changed = {
+        "duplicate": row + "\n" + row,
+        "unknown": row + "\n" + row.replace("modal/shell.html", "tags/unknown.html"),
+        "unquoted": row.replace("`crud_views/modal/shell.html`", "crud_views/modal/shell.html"),
+        "partial-name": row.replace("`crud_views/modal/shell.html`", "`crud_views/modal/shell.html` extra"),
+        "missing-entry": "|".join([*cells[:2], " ", *cells[3:]]),
+        "missing-context": "|".join([*cells[:3], " ", cells[-1]]),
+    }
+    if mutation == "empty":
+        text = re.sub(r"^\| `crud_views/[^`]+\.html` \|.*\n", "", text, flags=re.M)
+    elif mutation == "duplicate-section":
+        text += "\n## Stable theme template contexts\n"
+    else:
+        text = text.replace(row, changed[mutation], 1)
+    with pytest.raises(AssertionError, match=re.escape(TEMPLATE_REFERENCE)):
+        assert_stable_template_inventory(text, ROOT / "src/crud_views/templates")
+
+
+def test_stable_template_inventory_allows_row_order_and_separate_navbar_contracts():
+    text = (ROOT / TEMPLATE_REFERENCE).read_text()
+    rows = [
+        line for line in text.splitlines() if any(line.startswith(f"| `{name}` |") for name in STABLE_TEMPLATE_NAMES)
+    ]
+    assert len(rows) == 9
+    text = text.replace("\n".join(rows), "\n".join(reversed(rows)))
+    # The existing navbar table is outside the finite nine-template section.
+    assert "| `crud_views/tags/navbar.html` |" in text
+    assert_stable_template_inventory(text, ROOT / "src/crud_views/templates")
 
 
 @pytest.mark.parametrize("family", ["icons", "classes", "workflow", "leaf", "locations", "tags"])

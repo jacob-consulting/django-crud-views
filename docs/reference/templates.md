@@ -269,8 +269,12 @@ the caller's context, build a fresh request context, or pass only its own fragme
 |---|---|---|
 | `crud_views/modal/shell.html` | `cv_config` includes the shell | No required variables; see [Modal shell](#modal-shell). |
 | `crud_views/snippets/form_frame.html` | Inherited by stock form content | No required variables; see [Form frame](#form-frame). |
+| `crud_views/table/bootstrap5.html` | django-tables2 `render_table` | `table` and caller `request`; see [Table](#table). |
 | `crud_views/tags/alert.html` | `cv_alert`; also used for messages and deletion feedback | `alert` mapping; see [Alert](#alert). |
 | `crud_views/tags/card.html` | `cv_card object` | `object`, `view`, `request` and request context processors; see [Card](#card). |
+| `crud_views/tags/list_filter.html` | `cv_render_filter` on a filter-enabled view | `cv_filter_pinned`, `cv_filter_expanded`, inherited `filter` and `view`; see [Filter panel](#filter-panel). |
+| `crud_views/tags/list_filter.inner.html` | Included by the filter panel | `filter.form`, optional `filter.form.helper`, `view`; see [Filter form](#filter-form) for stock requirements. |
+| `crud_views/view_card.content.html` | Card-list view content | `object_list`, `view`, `request`, pagination inputs; see [Card list](#card-list). |
 | `crud_views/tags/breadcrumb.html` | `cv_breadcrumb` | Resolved `items`; see [Breadcrumb](#breadcrumb). |
 
 The [base/layout blocks](#what-to-put-in-it), [ViewSet Navigation context](#viewset-navigation-context)
@@ -318,6 +322,20 @@ must keep that body composition or deliberately replace it. Dismiss controls use
 their own context; they do not imply that arbitrary page keys are available. The mapping is a template
 contract, not a public alert-data constructor. See [messages](messages.md) for application usage.
 
+### Table
+
+The normal django-tables2 `render_table` entry point supplies `table`. Its bound columns, rows, attributes,
+cell rendering and ordering follow [django-tables2's table semantics](https://django-tables2.readthedocs.io/en/latest/pages/api-reference.html#django_tables2.tables.Table),
+not a separate package-owned schema. The caller's `request` is required for sorting and pagination query
+links, which retain unrelated GET parameters. Configure ordering/pagination through the existing table/view
+APIs; rendering this template does not configure them itself.
+
+Header and footer rendering are conditional on the table's settings and footer data. An empty table uses
+its optional `empty_text`. Pagination renders only when the table has a page and more than one page;
+`table.page` and `table.paginator` are therefore conditional inputs. Existing django-tables2 block names
+remain available. Preserve the guards inside `pagination.previous` and `pagination.next` when overriding
+them: those blocks also run at unavailable ends. See [list views](list_view.md).
+
 ### Card
 
 `cv_card object` selects the owning view's `cv_card_template` and supplies the rendered `object`, the
@@ -330,6 +348,48 @@ buttons and `menu` actions. Overrides can retain this composition and the existi
 constructing groups themselves. The filename/context promise does not expose a public action-group
 constructor or waive destination permission checks. See [card views](card-list-view.md) and
 [action menus](action_menus.md) for the existing action declarations and rendering behavior.
+
+### Filter panel
+
+The filter mixin supplies `cv_filter_pinned` and `cv_filter_expanded`. A pinned panel is always expanded;
+otherwise expansion follows the view's current filter state. `cv_render_filter` passes the flattened
+caller context, including `filter` and `view`, into the panel and its inner include. It does not create
+a new request context; request-dependent keys must already be present in the caller.
+
+The stock pinned branch uses `filter-pinned`. The unpinned branch uses `filter-collapse` and shows or
+hides that panel according to `cv_filter_expanded`. Preserve the existing
+[filter toggle contract](javascript.md#the-filter-toggle-contract) when changing its markup.
+
+### Filter form
+
+The inner fragment uses `filter.form` and the owning `view` for its filter heading, inheriting the panel's
+caller context. `filter.form.helper` is optional at the producer boundary: the mixin attaches one when
+`formhelper_class` is configured, and the form may supply its own. **The stock inner template explicitly
+passes that helper to crispy**, so stock rendering requires a compatible helper; it does not supply a
+missing one. A helper-free theme override can render `{{ filter.form }}` using Django's native fields.
+
+The fragment owns an independent `<form id="filter-form" method="get">`. Keep it outside page POST forms
+and use a non-wrapping GET helper (`form_tag=False`), such as the documented `ListViewFilterFormHelper`,
+with stock rendering. This helper belongs to the filter; it is not the page-owned `cv_form_helper` selected
+by `cv_render_form`. The page form/helper/CSRF contract does not transfer ownership to the filter or remove
+the GET wrapper. See [filter setup](list_view.md) and [page-owned helpers](theme.md#page-owned-form-helpers).
+
+### Card list
+
+A card-list view supplies `object_list`, its owning `view` and `request`. The fragment loops over the
+current page's objects, calling `cv_card` for each one; an empty list renders the translated empty-state
+message. The view's `cv_card_container_class` controls each card's column wrapper.
+
+`is_paginated` controls pagination. When true, `page_obj` and `paginator` describe the current page and
+available pages; links retain unrelated GET parameters from `request`. With pagination disabled those
+objects can be absent or `None`, and no pagination controls render. These are Django list-view objects,
+not a new pagination record format.
+
+The stock fragment delegates [ordering](card-list-view.md#ordering) and
+[bulk selection](bulk_actions.md#template-integration) to their existing contracts. Its bulk integration
+plumbing remains internal; the stable filename/context does not make every accessed view attribute public
+or let rendering authorize bulk submissions. Overrides that replace those integrations must retain their
+documented form ownership, controls and request checks.
 
 ### Breadcrumb
 

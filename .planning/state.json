@@ -381,7 +381,7 @@
     {
       "number": "06.68",
       "name": "Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444)",
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "number": "06.69",
@@ -410,9 +410,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-discuss-phase 06.66",
-    "label": "Discuss rc1 wave 2 API classification",
-    "reason": "Wave 1 is complete; 06.66–06.68 remain unplanned. Preserve 07.2 dependency-floor ownership."
+    "command": "$gsd-execute-phase 06.68",
+    "label": "Execute the reviewed Phase 06.68 plan",
+    "reason": "One plan in one wave is independently verified; implementation is pending. Other rc1 phase assignments remain unchanged."
   },
-  "updated_at": "2026-12-05T10:46:22Z"
+  "updated_at": "2026-12-05T12:00:04Z"
 }

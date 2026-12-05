@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.66"
-current_phase_name: Classify the documented app-developer API in stability.md and guard it in three directions
+current_phase: "06.68"
+current_phase_name: "Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444)"
 current_plan: 0
-status: planning
-stopped_at: Phase 06.68 context gathered
-last_updated: "2026-12-05T11:24:41.953Z"
+status: executing
+stopped_at: Phase 06.68 planning complete; ready to execute
+last_updated: "2026-12-05T11:59:34.466Z"
 last_activity: 2026-12-05
-last_activity_desc: Reconciled completed phases and remaining rc1 assignments; no future phase started
-state_head: 86d3746daa0efe72ba19c2139cb619f143e1b5f7
+last_activity_desc: Phase 06.68 planned and independently verified; implementation pending.
+state_head: 4c9d3172387e8ff71c7e6fb959cbc1acd19efdaa
 progress:
   total_phases: 81
   completed_phases: 73
-  total_plans: 409
+  total_plans: 410
   completed_plans: 409
   percent: 90
 milestone_name: 1.0.0rc1 readiness
@@ -26,21 +26,23 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Prepare rc1 wave 2; wave 1 implementation PRs are merged and accepted.
+**Current focus:** Execute the reviewed Phase 06.68 plan; preserve the other rc1 wave 2 assignments.
 
 ## Current Position
 
-Phase: 06.66 — next discussion/planning target; execution has not started.
+Phase: 06.68 (Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444)) — READY TO EXECUTE
 Current Plan: 0
-Total Plans in Phase: 0
-Status: Ready for discussion and planning; future phases retain their existing assignments.
-Last activity: 2026-12-05 — Reconciled phase completion, shipping records and cross-document counts.
-Next: `$gsd-discuss-phase 06.66`; 06.67 and 06.68 are parallel wave 2 work.
+Total Plans in Phase: 1
+Status: Ready to execute
+Last activity: 2026-12-05 — Phase 06.68 planned and independently verified; implementation pending.
+Next: $gsd-execute-phase 06.68
+
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 73
-Progress: 73/81 active phases complete (90%); 409/409 retained plans have matching summaries.
+Progress: 73/81 active phases complete (90%); 409/410 retained plans have matching summaries.
+
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -79,9 +81,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T11:24:31.326Z
-Stopped at: Phase 06.68 context gathered
-Resume file: .planning/phases/06.68-document-the-base-template-and-layout-contract-and-warn-on-l/06.68-CONTEXT.md
+Last session: 2026-12-05T11:59:23.767Z
+Stopped at: Phase 06.68 planning complete; ready to execute
+Resume file: .planning/phases/06.68-document-the-base-template-and-layout-contract-and-warn-on-l/06.68-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

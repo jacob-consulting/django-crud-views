@@ -326,6 +326,49 @@ def _migration_problems(guide, changelog):
     return problems
 
 
+def _policy_problems(text):
+    rule = _section(text, "The rule")
+    return [
+        f"Missing check-ID policy clause: {clause}"
+        for clause in (
+            "The system-check IDs",
+            "[check-ID reference](../reference/check_ids.md)",
+            "are stable",
+            "never renumbered",
+            "or reused",
+            "message wording is not part of this promise",
+        )
+        if clause not in rule
+    ]
+
+
+def test_stable_check_id_policy_is_explicit_and_linked():
+    assert _policy_problems((ROOT / "docs/development/stability.md").read_text()) == []
+
+
+@pytest.mark.parametrize(
+    "clause",
+    [
+        "The system-check IDs",
+        "[check-ID reference](../reference/check_ids.md)",
+        "are stable",
+        "never renumbered",
+        "or reused",
+        "message wording is not part of this promise",
+    ],
+)
+def test_stable_check_id_policy_rejects_missing_clause(clause):
+    text = (ROOT / "docs/development/stability.md").read_text()
+    assert not _policy_problems(text)
+    assert _policy_problems(text.replace(clause, "", 1)) == [f"Missing check-ID policy clause: {clause}"]
+
+
+def test_stable_check_id_policy_must_be_in_the_rule():
+    text = (ROOT / "docs/development/stability.md").read_text()
+    rule = "## The rule\n" + _section(text, "The rule")
+    assert _policy_problems(text.replace(rule, "") + "\n## Unrelated\n" + rule.removeprefix("## The rule\n"))
+
+
 def _fixture_source(tmp_path, source, name="crud_views/probe.py"):
     path = tmp_path / "src" / name
     path.parent.mkdir(parents=True, exist_ok=True)

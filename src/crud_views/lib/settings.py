@@ -35,7 +35,7 @@ def _layout_definitely_lacks_content(template) -> bool:
                 return True
             parent = parents[0]
             expression = parent.parent_name
-            if expression.is_var or expression.filters or not isinstance(expression.var, str):
+            if expression.is_var or expression.filters or not isinstance(expression.var, str) or not expression.var:
                 return False
             try:
                 # Django keeps the selected engine and origin skip history, including same-name overrides.

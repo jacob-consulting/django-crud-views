@@ -3186,14 +3186,14 @@ Plans:
 **Fallback:** If wave 3 timing requires deferral, the issue permits moving this work to 1.0.0 final. Rc1 then keeps 06.68's templates/W111 and adds a tutorial-index note that it shows the finished example and a step-by-step version is coming. No deferral is selected by this insertion.
 **Out of scope:** Restructuring the example app.
 **Wave coordination:** Runs alongside 07/07.1/07.2. Own the tutorial, its screenshots, the one library import/cv-sync update, checkpoint test and 06.66 guard-exemption removal; preserve shared changelog additions.
-**Plans:** 1/5 plans executed
+**Plans:** 2/5 plans executed
 
 Plans:
 **Wave 1**
 - [x] 06.69-01-PLAN.md
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 06.69-02-PLAN.md
+- [x] 06.69-02-PLAN.md
 
 **Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 06.69-03-PLAN.md
@@ -3482,7 +3482,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 06.66. Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) | 6/6 | Complete    | 2026-12-05 |
 | 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 1/1 | Complete    | 2026-12-05 |
 | 06.68. Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) | 1/1 | Complete    | 2026-12-05 |
-| 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 1/5 | In Progress | - |
+| 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 2/5 | In Progress | - |
 | 7. Theme-surface stability policy (#446) | 0/TBD | Not started | - |
 | 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 0/TBD | Not planned | - |
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 0/TBD | Not planned | - |

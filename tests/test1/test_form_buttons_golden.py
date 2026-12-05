@@ -276,6 +276,81 @@ def _filter_region(client: Client) -> str:
     return _extract_filter_form_region(response.content.decode("utf-8"))
 
 
+def _assert_filter_form_baseline(actual: bytes, expected: bytes):
+    assert actual == expected
+
+
+@pytest.mark.parametrize("floor_wrappers", [False, True], ids=["current", "floor"])
+def test_filter_form_baseline_known_wrappers(floor_wrappers):
+    expected = (GOLDEN_DIR / "filter.html").read_bytes()
+    actual = expected
+    if floor_wrappers:
+        actual = actual.replace(b'<label\n                for="id_name"', b'<label for="id_name"')
+        actual = actual.replace(b'<div\n     \n    class="mb-3  " \n    >', b'<div class="mb-3">')
+    _assert_filter_form_baseline(actual, expected)
+
+
+@pytest.mark.parametrize("floor_wrappers", [False, True], ids=["current", "floor"])
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        (b'type="text" name="name"', b'type="text"  name="name"'),
+        (b'name="submit"', b'name="changed-submit"'),
+        (b'value="Apply Filter"', b'value="Changed Filter"'),
+        (b"<span>Apply Filter</span>", b"<span>Apply  Filter</span>"),
+        (b'name="reset"', b'name="changed-reset"'),
+        (b'name="sort"', b'name="changed-sort"'),
+        (b'name="order"', b'name="changed-order"'),
+        (b'value="desc"', b'value="asc"'),
+        (b"Name contains", b"Name equals"),
+        (b'class="row "', b'class="row changed"'),
+        (b'method="get"', b'method="post"'),
+    ],
+    ids=[
+        "input-bytes",
+        "submit-name",
+        "submit-value",
+        "button-label",
+        "reset-name",
+        "sort-name",
+        "order-name",
+        "hidden-value",
+        "field-label",
+        "unrelated-wrapper",
+        "form-method",
+    ],
+)
+def test_filter_form_baseline_rejects_mutations(floor_wrappers, before, after):
+    expected = (GOLDEN_DIR / "filter.html").read_bytes()
+    actual = expected
+    if floor_wrappers:
+        actual = actual.replace(b'<label\n                for="id_name"', b'<label for="id_name"')
+        actual = actual.replace(b'<div\n     \n    class="mb-3  " \n    >', b'<div class="mb-3">')
+    assert actual.count(before) == 1
+    with pytest.raises(AssertionError):
+        _assert_filter_form_baseline(actual.replace(before, after), expected)
+    sort, order = _extract_controls(actual.decode("utf-8"), ("sort", "order"))
+    before_order = f"{sort} {order}".encode()
+    assert actual.count(before_order) == 1
+    with pytest.raises(AssertionError):
+        _assert_filter_form_baseline(actual.replace(before_order, f"{order} {sort}".encode()), expected)
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        (b'<label\n                for="id_name"', b'<label for="id_name"'),
+        (b'<div\n     \n    class="mb-3  " \n    >', b'<div class="mb-3">'),
+    ],
+    ids=["label-only", "actions-only"],
+)
+def test_filter_form_baseline_rejects_partial_wrapper_changes(before, after):
+    expected = (GOLDEN_DIR / "filter.html").read_bytes()
+    assert expected.count(before) == 1
+    with pytest.raises(AssertionError):
+        _assert_filter_form_baseline(expected.replace(before, after), expected)
+
+
 @pytest.mark.django_db
 def test_filter_form_baseline(client_user_publisher_view, cv_publisher, publisher_penguin):
     """The raw filter-form region of the real publisher list equals its committed golden."""

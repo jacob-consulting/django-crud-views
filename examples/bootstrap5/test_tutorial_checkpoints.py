@@ -7,6 +7,7 @@ proof, so xdist builds each project once. All tutorial Django work runs in child
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -16,7 +17,7 @@ import pytest
 
 DOCS_DIR = Path(__file__).resolve().parents[2] / "docs/getting_started"
 # Grow explicitly with each implemented slice; the completed tutorial requires 1-6.
-REQUIRED_STAGES = (1,)
+REQUIRED_STAGES = (1, 2)
 ALLOWED_PATHS = {
     "library/models.py",
     "library/views.py",
@@ -130,6 +131,7 @@ def require_clean_check(stage, child):
 
 PAGE_CHECK = r"""
 import os
+import sys
 import sysconfig
 from pathlib import Path
 
@@ -161,9 +163,21 @@ user.set_password("checkpoint-only-password")
 user.save()
 assert client.login(username=user.username, password="checkpoint-only-password")
 Author.objects.get_or_create(first_name="Ursula", last_name="Le Guin")
+stage = int(sys.argv[1])
+if stage >= 2:
+    Author.objects.get_or_create(first_name="Octavia", last_name="Butler", defaults={"pseudonym": "Junie"})
 response = client.get("/library/author/")
 assert response.status_code == 200
 assert "Ursula" in response.content.decode() and "Le Guin" in response.content.decode()
+if stage >= 2:
+    content = response.content.decode()
+    assert "<table" in content
+    assert "Octavia" in content and "Butler" in content and "Junie" in content
+    ascending = client.get("/library/author/?sort=first_name")
+    descending = client.get("/library/author/?sort=-first_name")
+    assert ascending.status_code == descending.status_code == 200
+    assert ascending.content.index(b"Octavia") < ascending.content.index(b"Ursula")
+    assert descending.content.index(b"Ursula") < descending.content.index(b"Octavia")
 print("CHECKPOINT-PAGES-OK")
 """
 
@@ -191,11 +205,26 @@ def checkpoint_projects(tmp_path_factory):
     return projects
 
 
-def test_checkpoint_projects(checkpoint_projects):
+def test_checkpoint_projects(checkpoint_projects, tmp_path):
     for stage, project in checkpoint_projects.items():
         child = check_project(project, stage)
         require_success(stage, child)
         assert "CHECKPOINT-PAGES-OK" in child.stdout, child_diagnostic(stage, child)
+
+    broken = tmp_path / "premature-detail"
+    shutil.copytree(checkpoint_projects[2], broken)
+    views_path = broken / "library/views.py"
+    views = views_path.read_text(encoding="utf-8")
+    plain_column = "id = tables.Column(attrs=Table.ca.ID)"
+    table_import = "from crud_views.lib.table import Table\n"
+    assert views.count(plain_column) == views.count(table_import) == 1
+    views = views.replace(table_import, "from crud_views.lib.table import Table, UUIDLinkDetailColumn\n")
+    views = views.replace(plain_column, "id = UUIDLinkDetailColumn(attrs=Table.ca.ID)")
+    views_path.write_text(views, encoding="utf-8")
+    failed = check_project(broken, 2)
+    assert failed.returncode != 0, child_diagnostic(2, failed)
+    assert "key detail not registered at author" in failed.stderr, child_diagnostic(2, failed)
+    require_success(2, check_project(checkpoint_projects[2], 2))
 
 
 def marked(stage=1, path="library/views.py", code="value = 1\n", settings=False):
@@ -247,6 +276,35 @@ def test_extraction_rejects_malformed_or_empty_blocks(markdown, message):
 def test_extraction_requires_stages_even_for_empty_input():
     with pytest.raises(ValueError, match="missing required stages"):
         extract_checkpoints({})
+
+
+def test_extraction_rejects_missing_later_stage():
+    with pytest.raises(ValueError, match=r"fixture\.md: missing required stages \[2\]"):
+        extract_checkpoints({"fixture.md": marked()}, required_stages=(1, 2))
+
+
+def test_extraction_preserves_text_and_applies_ordered_replacements_once(tmp_path):
+    original = 'label = "José 東京"  \r\n\r\n'
+    replacement = 'label = "Octavia"\n'
+    documents = {
+        "part-2.md": marked(2, code=replacement) + marked(2, code="SECOND = 2\n", settings=True),
+        "part-1.md": marked(code=original) + marked(code="FIRST = 1\n", settings=True),
+    }
+    checkpoints = extract_checkpoints(documents, required_stages=(1, 2))
+    assert list(checkpoints) == [1, 2]
+    assert checkpoints[1].files["library/views.py"] == original
+    (tmp_path / "project").mkdir()
+    settings = tmp_path / "project/settings.py"
+    settings.write_bytes(b"GENERATED = True\n")
+    for checkpoint in checkpoints.values():
+        apply_checkpoint(tmp_path, checkpoint)
+    assert (tmp_path / "library/views.py").read_bytes() == replacement.encode("utf-8")
+    assert settings.read_bytes() == b"GENERATED = True\n\nFIRST = 1\n\nSECOND = 2\n"
+
+
+def test_extraction_rejects_collisions_across_documents_in_same_stage():
+    with pytest.raises(ValueError, match=r"second\.md.*part-1.*duplicate path"):
+        extract_checkpoints({"first.md": marked(), "second.md": marked()})
 
 
 def test_check_rejects_w111_even_with_success_exit():

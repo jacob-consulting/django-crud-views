@@ -135,12 +135,12 @@
     },
     {
       "number": "06.20",
-      "name": "ViewSet `verbose_name` / `verbose_name_plural` override that every default label follows",
+      "name": "ViewSet verbose_name override that every default label follows",
       "status": "complete"
     },
     {
       "number": "06.21",
-      "name": "Snippet context exposes `view` and `parent_object`",
+      "name": "Snippet context exposes view and parent_object",
       "status": "complete"
     },
     {
@@ -155,7 +155,7 @@
     },
     {
       "number": "06.24",
-      "name": "Opt-in compact formsets: shared desktop headings and nested mobile cards (#347)",
+      "name": "Opt-in compact formsets",
       "status": "complete"
     },
     {
@@ -381,7 +381,7 @@
     {
       "number": "06.68",
       "name": "Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444)",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "06.69",
@@ -411,8 +411,8 @@
   ],
   "next": {
     "command": "$gsd-discuss-phase 06.66",
-    "label": "Discuss rc1 wave 2 API classification",
-    "reason": "Wave 1 is complete; 06.66–06.68 remain unplanned. Preserve 07.2 dependency-floor ownership."
+    "label": "Plan the next unfinished phase in its own workspace",
+    "reason": "Phase 06.68 verified; 74 of 81 active phases complete; other wave 2 assignments preserved"
   },
-  "updated_at": "2026-12-05T10:46:22Z"
+  "updated_at": "2026-12-05T12:58:37.013Z"
 }

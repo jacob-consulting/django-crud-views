@@ -97,7 +97,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.65: Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) (INSERTED)** - rc1 wave 1: non-blocking theme checks against the PR's core checkout. (completed 2026-12-04)
 - [ ] **Phase 06.66: Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) (INSERTED)** - rc1 wave 2: explicit API tiers, template-tag catalogue and export/docs guard.
 - [ ] **Phase 06.67: Restructure the 1.0 migration guide so upgraders start with the checklist (#443) (INSERTED)** - rc1 wave 2: checklist-first guide, grouped TOC and preserved links/tests.
-- [ ] **Phase 06.68: Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) (INSERTED)** - rc1 wave 2: copy-paste template docs and layout-chain warning.
+- [x] **Phase 06.68: Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) (INSERTED)** - rc1 wave 2: copy-paste template docs and layout-chain warning. (completed 2026-12-05)
 - [ ] **Phase 06.69: Make the tutorial runnable part by part, with a checkpoint test (#445) (INSERTED)** - rc1 wave 3: self-contained tutorial checkpoints, subprocess verification and current screenshots.
 - [ ] **Phase 7: Theme-surface stability policy (#446)** - rc1 wave 3: theme/extension tiers, public icon renderer and registry guards; check IDs/floors split to 07.1/07.2.
 - [ ] **Phase 07.1: Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) (INSERTED)** - rc1 wave 3: condition-unique check IDs, reference inventory and stable-ID policy.
@@ -3144,10 +3144,10 @@ Plans:
 4. `mkdocs build --strict` passes.
 **Out of scope:** Tutorial rewrite (06.69) and shipping a stock package layout.
 **Wave coordination:** Phase 06.66 lists the blocks/tags as stable while this phase documents them; use the existing base-template section rather than introducing a new anchor dependency. Preserve all wave 2 changelog entries when merging.
-**Plans:** 0 plans
+**Plans:** 1/1 plans complete
 
 Plans:
-- [ ] TBD (run $gsd-plan-phase 06.68 to break down)
+- [x] 06.68-01-PLAN.md — Document and render-test the template contract; add bounded W111 inheritance checks.
 
 ### Phase 06.69: Make the tutorial runnable part by part, with a checkpoint test (#445) (INSERTED)
 
@@ -3455,7 +3455,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 06.65. Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) | 1/1 | Complete | 2026-12-04 |
 | 06.66. Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) | 0/TBD | Not planned | - |
 | 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 0/TBD | Not planned | - |
-| 06.68. Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) | 0/TBD | Not planned | - |
+| 06.68. Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) | 1/1 | Complete    | 2026-12-05 |
 | 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 0/TBD | Not planned | - |
 | 7. Theme-surface stability policy (#446) | 0/TBD | Not started | - |
 | 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 0/TBD | Not planned | - |

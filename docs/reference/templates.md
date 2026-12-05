@@ -16,7 +16,7 @@ tags *you* place, so they stay silent until you do:
 | Tag | Put it | For |
 |---|---|---|
 | `{% cv_css %}` / `{% cv_js %}` | in `<head>` / before `</body>` | the [registered CSS and JS bundles](assets.md) |
-| `{% cv_config %}` | in `<head>`, before `{% cv_js %}` | the [JavaScript config and modal shell](javascript.md) |
+| `{% cv_config %}` | in `<body>`, before `{% cv_js %}` | the [JavaScript config and modal shell](javascript.md) |
 | `{% cv_messages %}` | top of the content area | [flash messages](messages.md), including the ones create, update, delete and action views emit themselves |
 | `{% cv_breadcrumb %}` | above the content | the [breadcrumb trail](breadcrumb.md) |
 | `{% cv_navbar %}` | before the existing view header/card | full opt-in [ViewSet Navigation](navbar.md) wrapper |
@@ -26,6 +26,103 @@ tags *you* place, so they stay silent until you do:
 These tags use `{% load crud_views %}` and render nothing when they have nothing to show, so they are
 safe to place unconditionally. Bootstrap's own CSS and JavaScript are not a Python dependency —
 load them in this template from a CDN or your own static files.
+
+Use two project-owned templates: a site base for the HTML document and assets, and a CRUD layout for the
+view's heading, actions and content. Save the recipes below in your project template directory under the
+loader names `project/base.html` and `project/crud_views.html`. Configure the global fallback to the CRUD layout:
+
+```python
+CRUD_VIEWS_EXTENDS = "project/crud_views.html"
+```
+
+### Site base template
+
+Save as `project/base.html`. Bootstrap provides the page styles and browser components; Font Awesome makes
+the default icons visible, including actions configured to show only an icon. See [assets](assets.md) for
+optional integrations and their extra dependencies, and [JavaScript setup](javascript.md) for configuration.
+
+```django
+{% load crud_views %}
+{% load i18n %}
+<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}My site{% endblock title %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer">
+    {% cv_css %}
+</head>
+<body>
+    <main class="container py-3">
+        {% cv_messages %}
+        {% block content %}{% endblock content %}
+    </main>
+    {% cv_config %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
+    {% cv_js %}
+</body>
+</html>
+```
+
+### CRUD layout template
+
+Save as `project/crud_views.html`. This layout fills the site's `content` block and supplies the blocks that
+stock CRUD templates override. The [page title recipe](#page-title-recipe) keeps the visible title overridable
+through `cv_header`, with context actions beside the heading.
+
+```django
+{% extends "project/base.html" %}
+{% load crud_views %}
+
+{% block content %}
+    {% block cv_breadcrumb %}{% cv_breadcrumb %}{% endblock cv_breadcrumb %}
+    {% block cv_navbar %}{% cv_navbar %}{% endblock cv_navbar %}
+    <div class="card">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                {% cv_heading_icon view.cv_get_header_icon location="page" as title_icon %}
+                {% cv_heading "header" level=1 size=3 class="mb-0" icon_class=title_icon.host_class %}
+                    {{ title_icon.inline_html }}
+                    {% block cv_header %}{% cv_header %}{% endblock cv_header %}
+                {% endcv_heading %}
+                {% block cv_context %}{% cv_context_actions object %}{% endblock cv_context %}
+            </div>
+            {% block cv_paragraph %}{% cv_paragraph %}{% endblock cv_paragraph %}
+        </div>
+        <div class="card-body">
+            {% block cv_filter %}{% endblock cv_filter %}
+            {% block cv_content %}{% endblock cv_content %}
+        </div>
+    </div>
+{% endblock content %}
+```
+
+Stock views fill `cv_content`; without that block in the layout's inheritance chain, the surrounding page
+can render while the view's table, form or detail content disappears. The other blocks give projects and
+views separate places to customize the layout:
+
+| Block | Purpose |
+|---|---|
+| `cv_content` | Main view content, such as a list table, form or object detail |
+| `cv_filter` | List filter area |
+| `cv_header` | Visible view title inside the heading |
+| `cv_context` | Context actions beside the heading |
+| `cv_paragraph` | Supporting text below the title |
+| `cv_breadcrumb` | Breadcrumb trail above the card |
+| `cv_navbar` | Optional ViewSet Navigation above the card |
+
+These declarations can be inherited. A project layout containing only
+`{% extends "crud_views_tabler/page.html" %}` or `{% extends "crud_views_coreui/page.html" %}` is valid
+when that theme page or one of its literal parents defines `cv_content`.
 
 ## Heading levels
 
@@ -254,6 +351,27 @@ it. Snippet texts are developer-set class attributes, and variable output stays 
 There is no `request` or `user` key: both are reachable as `view.request` and `view.request.user`.
 
 ## Validation
+
+An unset `CRUD_VIEWS_EXTENDS`, or a configured global template that cannot be found, produces
+`crud_views.E100`. If the loaded Django template and its inspectable inheritance chain define no
+`{% block cv_content %}`, checks report **Warning `crud_views.W111`**: views will render empty. The hint
+lists `cv_content`, `cv_filter`, `cv_header`, `cv_context`, `cv_paragraph`, `cv_breadcrumb` and `cv_navbar`.
+Only `cv_content` absence triggers this warning; it does not require every other block to be declared.
+
+The check inspects compiled block declarations and follows unfiltered string-literal `{% extends %}`
+parents using the selected Django engine and its normal loader origins. A declaration anywhere in that
+chain counts, including inherited theme blocks. A block supplied only by `{% include %}` does not count
+as inheritance, nor does the block name in text or a template comment.
+
+Inspection is inconclusive for non-Django backends, dynamic, filtered or non-string parent expressions,
+and ancestors that cannot be loaded or compiled. Those cases do not emit W111; the check never renders
+templates or evaluates parent expressions. Initial syntax errors keep Django's normal error behavior.
+Ordinary cyclic inheritance stops through Django's origin history; custom loaders generating an unlimited
+sequence of distinct origins are outside this inspection contract.
+
+No W111 warning does not prove that the declared block is reachable in the rendered page, or that all
+assets and layout regions are present. This check covers the global `CRUD_VIEWS_EXTENDS` only; it does
+not audit per-view or per-ViewSet layouts.
 
 If a ViewSet `extends` or a view `cv_extends_template` names a template that
 cannot be loaded, Django's system checks report it at startup

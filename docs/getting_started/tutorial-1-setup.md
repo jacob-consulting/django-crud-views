@@ -156,13 +156,13 @@ Next: [Part 2 — The list view](tutorial-2-list.md).
 <details>
 <summary>Checkpoint: your project after Part 1</summary>
 
-Every file below is a **complete replacement** at the shown path, relative to
-`library-tutorial/`. Keep the generated scaffold files that are not listed,
-including `manage.py`, `library/apps.py` and `project/settings.py`.
+<p>Every file below is a <strong>complete replacement</strong> at the shown path, relative to
+<code>library-tutorial/</code>. Keep the generated scaffold files that are not listed,
+including <code>manage.py</code>, <code>library/apps.py</code> and <code>project/settings.py</code>.
 Later checkpoints replace only the files they list; all other files and your
-database remain. Settings additions are separate and are appended once per part.
+database remain. Settings additions are separate and are appended once per part.</p>
 
-### `library/models.py`
+<h3><code>library/models.py</code></h3>
 
 <!-- cv-tutorial: part-1 library/models.py -->
 ```python
@@ -189,7 +189,7 @@ class Author(models.Model):
         return f"{self.first_name} {self.last_name}"
 ```
 
-### `library/views.py`
+<h3><code>library/views.py</code></h3>
 
 <!-- cv-tutorial: part-1 library/views.py -->
 ```python
@@ -206,7 +206,7 @@ class AuthorListView(BreadcrumbMixin, ListViewPermissionRequired):
     cv_viewset = cv_author
 ```
 
-### `library/urls.py`
+<h3><code>library/urls.py</code></h3>
 
 <!-- cv-tutorial: part-1 library/urls.py -->
 ```python
@@ -215,7 +215,7 @@ from library.views import cv_author
 urlpatterns = cv_author.urlpatterns
 ```
 
-### `project/views.py`
+<h3><code>project/views.py</code></h3>
 
 <!-- cv-tutorial: part-1 project/views.py -->
 ```python
@@ -232,7 +232,7 @@ class HomeView(generic.TemplateView):
     template_name = "project/home.html"
 ```
 
-### `project/urls.py`
+<h3><code>project/urls.py</code></h3>
 
 <!-- cv-tutorial: part-1 project/urls.py -->
 ```python
@@ -248,7 +248,7 @@ urlpatterns = [
 ]
 ```
 
-### `templates/project/base.html`
+<h3><code>templates/project/base.html</code></h3>
 
 <!-- cv-tutorial: part-1 templates/project/base.html -->
 ```django
@@ -283,7 +283,7 @@ urlpatterns = [
 </html>
 ```
 
-### `templates/project/crud_views.html`
+<h3><code>templates/project/crud_views.html</code></h3>
 
 <!-- cv-tutorial: part-1 templates/project/crud_views.html -->
 ```django
@@ -313,7 +313,7 @@ urlpatterns = [
 {% endblock content %}
 ```
 
-### `templates/project/home.html`
+<h3><code>templates/project/home.html</code></h3>
 
 <!-- cv-tutorial: part-1 templates/project/home.html -->
 ```django
@@ -328,7 +328,7 @@ urlpatterns = [
 {% endblock content %}
 ```
 
-### Append to `project/settings.py` once
+<h3>Append to <code>project/settings.py</code> once</h3>
 
 <!-- cv-tutorial-settings: part-1 -->
 ```python

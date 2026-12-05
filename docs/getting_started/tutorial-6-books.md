@@ -452,10 +452,10 @@ you start customizing.
 <details>
 <summary>Checkpoint: your project after Part 6</summary>
 
-Replace these three complete files and append the settings block once.
-Keep every other file, the existing migrations and database from Parts 1–5.
+<p>Replace these three complete files and append the settings block once.
+Keep every other file, the existing migrations and database from Parts 1–5.</p>
 
-### `library/models.py`
+<h3><code>library/models.py</code></h3>
 
 <!-- cv-tutorial: part-6 library/models.py -->
 ```python
@@ -508,7 +508,7 @@ class Contract(models.Model):
         return self.title
 ```
 
-### `library/views.py`
+<h3><code>library/views.py</code></h3>
 
 <!-- cv-tutorial: part-6 library/views.py -->
 ```python
@@ -701,7 +701,7 @@ class ContractDetailView(BreadcrumbMixin, ObjectDetailViewPermissionRequired):
     ]
 ```
 
-### `library/urls.py`
+<h3><code>library/urls.py</code></h3>
 
 <!-- cv-tutorial: part-6 library/urls.py -->
 ```python
@@ -710,7 +710,7 @@ from library.views import cv_author, cv_book, cv_contract
 urlpatterns = cv_author.urlpatterns + cv_book.urlpatterns + cv_contract.urlpatterns
 ```
 
-### Append to `project/settings.py` once
+<h3>Append to <code>project/settings.py</code> once</h3>
 
 <!-- cv-tutorial-settings: part-6 -->
 ```python

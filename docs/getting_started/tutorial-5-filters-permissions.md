@@ -185,10 +185,10 @@ Next: [Part 6 — A second model: ordering & breadcrumbs](tutorial-6-books.md)
 <details>
 <summary>Checkpoint: your project after Part 5</summary>
 
-Replace `library/views.py` with this complete file. Keep every other file,
-settings addition and the database from Parts 1–4.
+<p>Replace <code>library/views.py</code> with this complete file. Keep every other file,
+settings addition and the database from Parts 1–4.</p>
 
-### `library/views.py`
+<h3><code>library/views.py</code></h3>
 
 <!-- cv-tutorial: part-5 library/views.py -->
 ```python

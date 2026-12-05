@@ -81,10 +81,10 @@ Next: [Part 3 — Create, update, delete](tutorial-3-forms.md).
 <details>
 <summary>Checkpoint: your project after Part 2</summary>
 
-Replace only `library/views.py` with this complete file. Keep every other file,
-the settings additions and the database from Part 1. This part adds no settings.
+<p>Replace only <code>library/views.py</code> with this complete file. Keep every other file,
+the settings additions and the database from Part 1. This part adds no settings.</p>
 
-### `library/views.py`
+<h3><code>library/views.py</code></h3>
 
 <!-- cv-tutorial: part-2 library/views.py -->
 ```python

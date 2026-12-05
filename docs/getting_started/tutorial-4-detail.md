@@ -86,10 +86,10 @@ Next: [Part 5 — Filters & permissions](tutorial-5-filters-permissions.md)
 <details>
 <summary>Checkpoint: your project after Part 4</summary>
 
-Replace `library/views.py` with this complete file and append the settings block
-once. Keep every other file and the database from Parts 1–3.
+<p>Replace <code>library/views.py</code> with this complete file and append the settings block
+once. Keep every other file and the database from Parts 1–3.</p>
 
-### `library/views.py`
+<h3><code>library/views.py</code></h3>
 
 <!-- cv-tutorial: part-4 library/views.py -->
 ```python
@@ -172,7 +172,7 @@ class AuthorDeleteView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, DeleteVie
     cv_cancel_keys = ["list"]
 ```
 
-### Append to `project/settings.py` once
+<h3>Append to <code>project/settings.py</code> once</h3>
 
 <!-- cv-tutorial-settings: part-4 -->
 ```python

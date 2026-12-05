@@ -124,10 +124,10 @@ Next: [Part 4 — The detail view](tutorial-4-detail.md)
 <details>
 <summary>Checkpoint: your project after Part 3</summary>
 
-Replace only `library/views.py` with this complete file. Keep every other file,
-the settings additions and the database from Parts 1–2. This part adds no settings.
+<p>Replace only <code>library/views.py</code> with this complete file. Keep every other file,
+the settings additions and the database from Parts 1–2. This part adds no settings.</p>
 
-### `library/views.py`
+<h3><code>library/views.py</code></h3>
 
 <!-- cv-tutorial: part-3 library/views.py -->
 ```python

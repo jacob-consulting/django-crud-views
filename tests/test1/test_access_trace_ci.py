@@ -1,11 +1,13 @@
 """Execute nox's wiring with a recording session; never install or launch nox."""
 
+import json
 import os
 import platform
 import runpy
 import subprocess
 import sys
 import sysconfig
+import tomllib
 from contextlib import contextmanager, suppress
 from copy import deepcopy
 from pathlib import Path
@@ -13,6 +15,10 @@ from types import SimpleNamespace
 
 import django
 import pytest
+import yaml
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
+from packaging.version import Version
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -21,13 +27,24 @@ class SkippedSession(Exception):
     pass
 
 
-def nox_namespace(monkeypatch):
-    def identity(function):
-        return function
+def nox_namespace(monkeypatch, *, configurations=None, parametrizations=None):
+    def session(**options):
+        def decorate(function):
+            if configurations is not None:
+                configurations[function.__name__] = options
+            return function
 
-    monkeypatch.setitem(
-        sys.modules, "nox", SimpleNamespace(session=lambda **kwargs: identity, parametrize=lambda *args: identity)
-    )
+        return decorate
+
+    def parametrize(*args):
+        def decorate(function):
+            if parametrizations is not None:
+                parametrizations[function.__name__] = args
+            return function
+
+        return decorate
+
+    monkeypatch.setitem(sys.modules, "nox", SimpleNamespace(session=session, parametrize=parametrize))
     return runpy.run_path(str(ROOT / "noxfile.py"))
 
 
@@ -248,3 +265,120 @@ def test_workflow_labels_both_runs_and_preserves_coverage_accounting(monkeypatch
     assert "[tool.coverage.paths]" in config
     assert '"src/"' in config
     assert '"*/site-packages/"' in config
+
+
+RUNTIME_EXTRAS = ("workflow", "polymorphic", "ordered", "guardian")
+
+
+def _declared_floors():
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    declarations = project["dependencies"] + [
+        item for extra in RUNTIME_EXTRAS for item in project["optional-dependencies"][extra]
+    ]
+    return {
+        canonicalize_name(requirement.name): Version(next(iter(requirement.specifier)).version)
+        for requirement in map(Requirement, declarations)
+    }
+
+
+def _floor_session_calls(monkeypatch, tmp_path, *, posargs=()):
+    configurations = {}
+    namespace = nox_namespace(monkeypatch, configurations=configurations)
+    assert callable(namespace.get("dependency_floors")), "Missing executable dependency-floor session"
+    calls, environments = [], []
+
+    def record(kind):
+        def invoke(*args, **kwargs):
+            calls.append((kind, args, deepcopy(kwargs)))
+            environments.append({**os.environ, **kwargs.get("env", {})})
+            if kind == "error":
+                raise RuntimeError(args[0])
+
+        return invoke
+
+    session = SimpleNamespace(
+        python="3.12",
+        virtualenv=SimpleNamespace(location=str(tmp_path / "venv")),
+        create_tmp=lambda: str(tmp_path),
+        posargs=posargs,
+        install=record("install"),
+        run=record("run"),
+        error=record("error"),
+    )
+    namespace["dependency_floors"](session)
+    return configurations, namespace, calls, environments
+
+
+def assert_dependency_floor_contract(configurations, namespace, calls, environments, tmp_path):
+    assert configurations["dependency_floors"] == {"python": "3.12", "venv_backend": "uv", "default": False}
+    assert tuple(namespace["RUNTIME_FLOOR_EXTRAS"]) == RUNTIME_EXTRAS
+    assert [kind for kind, _, _ in calls] == ["install", "install", "run", "run", "run", "run", "run"]
+    assert calls[0][1:] == (("--resolution", "lowest-direct", ".[workflow,polymorphic,ordered,guardian]"), {})
+    _, tooling, options = calls[1]
+    assert options == {}
+    assert tooling[:2] == ("--only-binary=lxml", "--constraint")
+    assert tooling[3:] == (".[test]",)
+    constraints = Path(tooling[2])
+    assert constraints.is_relative_to(tmp_path)
+    pins = [Requirement(line) for line in constraints.read_text().splitlines()]
+    assert len(pins) == len(_declared_floors())
+    assert all(len(pin.specifier) == 1 and next(iter(pin.specifier)).operator == "==" for pin in pins)
+    assert {pin.name: Version(next(iter(pin.specifier)).version) for pin in pins} == _declared_floors()
+    assert [pin.name for pin in pins] == sorted(_declared_floors())
+    import_env = {"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": "0"}
+    assert calls[2] == (
+        "run",
+        ("uv", "pip", "check", "--python", str(tmp_path / "venv/bin/python")),
+        {"external": True, "env": import_env},
+    )
+    _, versions, options = calls[3]
+    assert versions[:4] == ("python", "-I", "-c", namespace["_DEPENDENCY_FLOOR_VERSIONS"])
+    assert len(versions) == 5
+    assert {name: Version(value) for name, value in json.loads(versions[4]).items()} == _declared_floors()
+    assert options == {"env": import_env}
+    assert calls[4] == ("run", ("python", "-I", "-c", namespace["_INSTALLED_PROJECT_ORIGIN"]), options)
+    workers = namespace["DEPENDENCY_FLOOR_WORKERS"]
+    assert workers == 4
+    for index, mode in ((5, "0"), (6, "1")):
+        assert calls[index] == (
+            "run",
+            ("pytest", "tests", "-n", str(workers), "--no-cov"),
+            {"env": {**import_env, "CV_ACCESS_RECORD_REQUESTS": mode}},
+        )
+    assert all("CV_MANAGE_SCHEMA_EXPORT_DIR" not in env for env in environments)
+
+
+def test_dependency_floors_session(monkeypatch, tmp_path):
+    monkeypatch.setenv("PYTHONPATH", "src:.")
+    monkeypatch.setenv("CV_ACCESS_RECORD_REQUESTS", "1")
+    monkeypatch.setenv("CV_MANAGE_SCHEMA_EXPORT_DIR", str(tmp_path / "already-populated"))
+    assert_dependency_floor_contract(*_floor_session_calls(monkeypatch, tmp_path), tmp_path)
+    assert os.environ["CV_MANAGE_SCHEMA_EXPORT_DIR"] == str(tmp_path / "already-populated")
+
+
+def _assert_dependency_floor_workflow(workflow):
+    # PyYAML follows YAML 1.1 and interprets an unquoted `on` key as True.
+    triggers = workflow.get("on", workflow.get(True))
+    assert set(triggers) == {"push", "pull_request"}
+    assert triggers == {"push": {"branches": ["main"]}, "pull_request": {"branches": ["main"]}}
+    assert "dependency-floors" in workflow["jobs"], "Missing blocking dependency-floors job"
+    job = workflow["jobs"]["dependency-floors"]
+    assert job["runs-on"] == "ubuntu-latest"
+    assert isinstance(job["timeout-minutes"], int) and job["timeout-minutes"] >= 20
+    assert job["env"] == {"FORCE_JAVASCRIPT_ACTIONS_TO_NODE24": True}
+    assert not job.get("continue-on-error") and "if" not in job
+    assert all(not step.get("continue-on-error") and "if" not in step for step in job["steps"])
+    actions = {step["uses"]: step for step in job["steps"] if "uses" in step}
+    assert set(actions) == {"actions/checkout@v7", "actions/setup-python@v7", "actions/setup-node@v7"}
+    assert actions["actions/setup-python@v7"]["with"]["python-version"] == "3.12"
+    assert actions["actions/setup-node@v7"]["with"] == {"node-version": 22, "cache": "npm"}
+    commands = [step["run"] for step in job["steps"] if "run" in step]
+    assert commands == [
+        "npm ci --ignore-scripts",
+        "pip install --require-hashes --only-binary :all: -r .github/requirements/ci.txt",
+        "nox -s dependency_floors",
+    ]
+
+
+def test_dependency_floors_workflow():
+    _assert_dependency_floor_workflow(yaml.safe_load((ROOT / ".github/workflows/tests.yml").read_text()))

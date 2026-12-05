@@ -1,7 +1,7 @@
 # API stability
 
 From release **1.0.0** on, django-crud-views follows [semantic versioning](https://semver.org/):
-breaking changes to the **public API** defined on this page only happen in major releases.
+breaking changes to the **stable public API** defined on this page only happen in major releases.
 This policy is effective from **1.0.0**.
 
 Django 4.2, 5.2, 6.0 and 6.1 are supported. A Django version that has reached upstream
@@ -19,6 +19,11 @@ The public API is the set of names listed below — the same names shown in the
 
 Internal APIs may change in any release without notice.
 
+Public declarations below are **stable** unless explicitly marked **provisional**.
+A minor release may change provisional APIs with changelog and migration guidance.
+A patch release preserves compatibility. Provisional APIs become stable only through
+explicit promotion by the maintainer.
+
 ## Public API
 
 ### `crud_views` (core)
@@ -28,6 +33,12 @@ Internal APIs may change in any release without notice.
 
 **View base** — `crud_views.lib.view`:
 `CrudView`, `CrudViewPermissionRequiredMixin`, `Variant`
+
+**Context buttons (stable)** — `crud_views.lib.view`:
+`FilterContextButton`
+
+**Modal requests (provisional)** — `crud_views.lib.view`:
+`cv_is_modal_request`
 
 **Button classes** — `crud_views.lib.button_classes`:
 `register_button_classes`, `get_button_classes`, `get_button_class`
@@ -44,6 +55,9 @@ Internal APIs may change in any release without notice.
 `CustomFormView`, `CustomFormViewPermissionRequired`, `CustomFormNoObjectView`,
 `CustomFormNoObjectViewPermissionRequired`, `CardListView`, `CardListViewPermissionRequired`, `ManageView`,
 `CreateViewParentMixin`, `ListViewTableMixin`, `ListViewTableFilterMixin`, `MessageMixin`
+
+**List filter helper (stable)** — `crud_views.lib.views`:
+`ListViewFilterFormHelper`
 
 `ManageView` enforces its manage group itself; it has no separate permission-required variant.
 The dotted setting value `crud_views.lib.views.manage.ManageView` remains valid for `CRUD_VIEWS_MANAGE_VIEW_CLASS`.
@@ -474,7 +488,7 @@ Translation tests restore the caller's language. These catalogue additions do no
 
 ## Deprecation policy (post-1.0)
 
-- Public-API breaking changes happen only in **major** releases.
+- Stable public-API breaking changes happen only in **major** releases.
 - A name slated for removal is deprecated first: it keeps working and emits a
   `DeprecationWarning` for the remainder of the current major cycle, and is removed no
   earlier than the next major release.

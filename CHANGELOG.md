@@ -804,6 +804,18 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Added
 
+- **App-developer convenience imports** (#442): import `NaturalDayColumn` and `NaturalTimeColumn`
+  from `crud_views.lib.table`, `FilterContextButton` and `cv_is_modal_request` from `crud_views.lib.view`,
+  and `ListViewFilterFormHelper` from `crud_views.lib.views`. These re-exports preserve the original
+  objects; the modal-request helper is provisional and the other four are stable under the API policy.
+- **Provisional deletion API** (#442): `crud_views.lib.deletion` exposes `inspect_deletion`,
+  `DeleteInspection`, `RelatedObjects`, `DeletePreviewContribution`, `DeletePreviewBoundary`,
+  `merge_delete_preview`, `execute_deletion` and `NativeDeleteBlocked` for custom application flows.
+  Preview merging does not grant authorization. Execution requires an authorized saved target and
+  database alias; the caller owns application checks and surrounding transactions. The public native-blocker
+  exception is an identity-preserving alias of the existing exception, retaining its original cause and
+  the propagation of custom-delete failures.
+
 - **Django 6.1 support** (#439): Django 6.1 joins the supported series alongside
   Django 4.2, 5.2 and 6.0.
 

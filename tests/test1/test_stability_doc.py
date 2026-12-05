@@ -785,6 +785,58 @@ def test_icon_reference_declarations_join_all_three_guard_directions():
     assert_consumer_imports_listed(imports, declarations, {})
 
 
+@pytest.mark.parametrize(
+    "page,module,names",
+    [
+        ("buttons", "crud_views.lib.button_classes", "register_button_classes get_button_classes get_button_class"),
+        ("theme", "crud_views.lib", "register_js_namespace register_tooltip_placements register_data_prefix"),
+        ("theme", "crud_views.lib.view.label_mode", "register_label_mode_defaults"),
+        ("assets", "crud_views.lib.assets", "Asset register_assets"),
+        ("assets", "crud_views.lib.vendor", "vendor VendorSpec check_vendored"),
+        ("assets", "crud_views.lib.pipeline", "cv_sources"),
+    ],
+)
+def test_remaining_theme_declarations_are_canonical(page, module, names):
+    declarations = collect_import_declarations(ROOT)
+    source = f"docs/reference/{page}.md"
+    expected = {(module, name) for name in names.split()}
+    assert {(owner, name) for owner, name, file, _ in declarations if file == source and owner == module} == expected
+    assert_declared_imports(declarations)
+    for owner, name in expected:
+        imports = parse_consumer_imports(f"from {owner} import {name}", "docs/theme.md")
+        assert_consumer_imports_listed(imports, declarations, {})
+        without = [item for item in declarations if item[:2] != (owner, name)]
+        with pytest.raises(AssertionError, match="unlisted consumer import"):
+            assert_consumer_imports_listed(imports, without, {})
+        with pytest.raises(AssertionError, match="unlisted public export"):
+            assert_public_exports_listed([(owner, name, "src/theme.py", 1)], without)
+
+
+def test_theme_policy_has_category_and_prefix_boundaries():
+    policy = POLICY.read_text()
+    category = policy.split("## Theme and extension API\n", 1)[1].split("## Public API\n", 1)[0]
+    for page in ("buttons", "theme", "assets", "icons"):
+        assert f"../reference/{page}.md#" in category
+    flat = " ".join(category.split())
+    assert "Minor releases may add keys but may not rename or remove them." in flat
+    assert "Default CSS class values and icon glyphs are presentation" in flat
+    assert "Core reserves `data-cv-*`" in flat
+    assert "`data-cv-typeahead-*`" in flat
+    assert "`_REGISTRY` and `_get_default_button_classes` remain internal" in flat
+    assert set(re.findall(r"`(data-cv-[a-z-]+)`", category)) == {
+        "data-cv-access-results",
+        "data-cv-access-row",
+        "data-cv-access-trace",
+        "data-cv-guardian-policy",
+        "data-cv-trace-outcome",
+        "data-cv-trace-result",
+        "data-cv-trace-summary",
+        "data-cv-url",
+    }
+    theme = (ROOT / "docs/reference/theme.md").read_text()
+    assert "[what a theme may rely on](../development/stability.md#theme-and-extension-api)" in theme
+
+
 def reference_fixture(tmp_path, text):
     for source, content in {
         "docs/development/stability.md": POLICY.read_text(),

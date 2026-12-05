@@ -90,7 +90,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [ ] **Phase 06.61: Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) (INSERTED)** - rc1 wave 1: complete library translations and enforce catalogue freshness in CI.
 - [ ] **Phase 06.62: Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) (INSERTED)** - rc1 wave 1: accurate public imports, ordered-down class rename and user-facing stability policy.
 - [x] **Phase 06.63: Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439) (INSERTED)** - rc1 wave 1: Django coverage, release-version tooling, demo pin and current security policy. (completed 2026-12-04)
-- [ ] **Phase 06.64: Fix the README quick start and make every reference page reachable (#440) (INSERTED)** - rc1 wave 1: execute the real quick start, cover documentation navigation and remove reference process wording.
+- [x] **Phase 06.64: Fix the README quick start and make every reference page reachable (#440) (INSERTED)** - rc1 wave 1: execute the real quick start, cover documentation navigation and remove reference process wording. (completed 2026-12-05)
 - [x] **Phase 06.65: Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) (INSERTED)** - rc1 wave 1: non-blocking theme checks against the PR's core checkout. (completed 2026-12-04)
 - [ ] **Phase 06.66: Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) (INSERTED)** - rc1 wave 2: explicit API tiers, template-tag catalogue and export/docs guard.
 - [ ] **Phase 06.67: Restructure the 1.0 migration guide so upgraders start with the checklist (#443) (INSERTED)** - rc1 wave 2: checklist-first guide, grouped TOC and preserved links/tests.
@@ -3000,8 +3000,8 @@ Plans:
 4. The `readme-examples` workflow remains green on all three operating systems.
 **Out of scope:** Migration-guide restructuring (06.67), base-template documentation (06.68), tutorial expansion (06.69) and `stability.md` (06.62/06.66).
 **Wave coordination:** No implementation-file overlap with other wave 1 phases is declared. All phases append to `CHANGELOG.md`; preserve both sides when resolving shared-heading conflicts.
-**Plans:** 3/3 plans executed
-**Acceptance:** All four issue acceptance criteria have evidence; three-OS README Examples run 47291294394 passed for PR #450. Four planned source-review confirmations remain in 06.64-UAT.md. Phase is not complete.
+**Plans:** 3/3 plans complete
+**Acceptance:** All four issue acceptance criteria have evidence; three-OS README Examples run 47291294394 passed for PR #450. All five UAT checks passed; phase-branch canonical verification passed (14/14). Phase completed 2026-12-05; PR #450 is merged. Final acceptance records were integrated locally after the squash merge.
 
 Plans:
 **Wave 1**
@@ -3409,7 +3409,7 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.61. Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) | 6/6 | Complete | 2026-12-04 |
 | 06.62. Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) | 3/3 | Complete | 2026-12-04 |
 | 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (#439) | 4/4 | Complete | 2026-12-04 |
-| 06.64. Fix the README quick start and make every reference page reachable (#440) | 3/3 | Awaiting verification | - |
+| 06.64. Fix the README quick start and make every reference page reachable (#440) | 3/3 | Complete | 2026-12-05 |
 | 06.65. Run the Tabler and CoreUI test suites against core in CI (#441) | 1/1 | Complete | 2026-12-04 |
 | 06.66. Classify the documented app-developer API and guard it in three directions (#442, #89) | 0/TBD | Not planned | - |
 | 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 0/TBD | Not planned | - |

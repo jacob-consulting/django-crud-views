@@ -140,9 +140,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-ship 06.63",
-    "label": "Continue PR #452 shipping",
-    "reason": "Phase 06.63 accepted and complete; amended matrix CI follows push"
+    "command": "$gsd-progress",
+    "label": "Review remaining roadmap work",
+    "reason": "Phase 06.64 acceptance records integrated locally; PR #450 already merged"
   },
-  "updated_at": "2026-12-04T13:34:12Z"
+  "updated_at": "2026-12-05T10:31:44Z"
 }

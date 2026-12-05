@@ -18,6 +18,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Executable README quick start, complete reference navigation and current reference prose — Phase 06.64 (#440); three plans, 14/14 verified and 5/5 UAT checks passed. Shipped in PR #450; final acceptance records integrated locally on 2026-12-05.
+
 - ✓ Stable public imports match stability.md's core list, and the ordered-down permission view is `OrderedDownViewPermissionRequired` (hard rename, migration-guide entry) — Phase 06.62 (#438); 3/3 plans, 13/13 must-haves verified. Shipped in PR #457.
 - ✓ All six apps ship complete German catalogues, remaining visible strings translate, and `nox -s i18n` guards catalogue freshness and rendering in PR and release lint — Phase 06.61 (#437); 6/6 plans, 18/18 must-haves verified. Shipped in PR #455.
 - ✓ Workflow state sorting, polymorphic unknown/foreign content types (404) and naming-check diagnostics fixed — Phase 06.60 (#436); 4/4 plans, 12/12 must-haves verified. Shipped in PR #456.
@@ -209,6 +211,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Execute the actual README declarations and inspect real MkDocs navigation; keep current reference guidance free of process history | Bounded tests protect published examples and discoverability without changing runtime behavior | Validated — Phase 06.64 |
 | Regular matrices retain Django 4.2/5.2/6.1; retire 6.0 from regular CI while floor policy stays separate | Maintainer amendment after PR #452 acceptance; avoid duplicate regular 6.x coverage | Superseded 2026-12-04: maintainer restored Django 6.0 to the regular matrices (all wave 1 PRs, now on main); 4.2/5.2/6.0/6.1 |
 | Run theme-owned sessions in two independent advisory jobs and preserve failed suite outcomes alongside installed-core provenance | Catch downstream contract breaks without blocking merges or copying theme setup into core | Validated Phase 06.65; hosted green/red/green, summary UAT and authenticated merge-box observation passed |
 | Keep overridable tree appearance in existing class slots and whole-selector :where() defaults, preserving structural and interaction rules | Let earlier ordinary theme classes control compact/plain presentation without new APIs or dimension settings; retain measured Bootstrap geometry through existing p-2 and mb-0 defaults | Validated Phase 06.58; original stock baseline, native keyboard behavior and strict source-bound focused/full reports pass |
@@ -326,4 +329,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-05 after rc1 wave 1 shipping (Phases 06.60–06.65; 06.64 human UAT pending)*
+*Last updated: 2026-12-05 after rc1 wave 1 shipping and Phase 06.64 UAT completion*

@@ -1,46 +1,56 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.63"
-current_phase_name: "Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)"
-current_plan: 4
+current_phase: "06.64"
+current_phase_name: "Fix the README quick start and make every reference page reachable (#440)"
+current_plan: 3
 status: "complete"
-stopped_at: "Phase 06.63 accepted and complete; push amended matrix to PR #452"
-last_updated: "2026-12-04T13:34:12Z"
-last_activity: 2026-12-04
-last_activity_desc: "Phase 06.63 accepted; 20/20 verified; regular matrix is 4.2/5.2/6.1"
-state_head: "fdf695abd211dbfe9ae3e1f8aae9c01d1e8ef191"
+stopped_at: "Phase 06.64 acceptance records integrated locally; PR #450 already merged"
+last_updated: "2026-12-05T10:31:44Z"
+last_activity: 2026-12-05
+last_activity_desc: "Phase 06.64 complete; 14/14 verified and UAT 5/5 passed"
+state_head: baf594b376f2a21a6f4ebf04d3f888212c6f35e8
 progress:
   total_phases: 79
-  completed_phases: 66
-  total_plans: 392
-  completed_plans: 392
+  completed_phases: 68
+  total_plans: 409
+  completed_plans: 409
+  percent: 86
 milestone_name: milestone
 ---
 
 Total Phases: 79
-Completed Phases: 66
+Completed Phases: 68
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-04)
+See: .planning/PROJECT.md (updated 2026-12-05)
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it — no public name changes twice.
-**Current focus:** Phase 06.63 — Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)
+**Current focus:** Phase 06.64 — complete; final acceptance records integrated into local main.
 
 ## Current Position
 
-Phase: 06.63 (Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)) — COMPLETE
-Current Plan: 4
-Total Plans in Phase: 4
-Status: Complete; 4/4 plans, 20/20 verified, 3/3 acceptance reviews passed
-Last activity: 2026-12-04 — Maintainer accepted PR #452 and requested regular matrix 4.2/5.2/6.1; amendment verified
+Phase: 06.64 (Fix the README quick start and make every reference page reachable (#440)) — COMPLETE
+Current Plan: 3
+Total Plans in Phase: 3
+Status: Complete; 3/3 plans, 14/14 verified, 5/5 UAT checks passed
+Last activity: 2026-12-05 — Completed UAT, refreshed canonical verification and marked Phase 06.64 complete
 
-Next: Push the amended matrix to PR #452 and check the new CI run; other rc-wave phases remain in their own worktrees
+Next: Review remaining roadmap work; PR #450 is already merged. This local squash commit has not been pushed.
 
-Progress: [████████░░] 84% of phases complete (66/79); 392/392 planned plans executed
+Progress: 68/79 roadmap checkboxes complete; 409/409 on-disk plans have summaries
+
+### Phase 06.64 acceptance — 2026-12-05
+
+- All five UAT checks passed. Fresh canonical verification passes 14/14 required behaviors and all four issue-local acceptance criteria, with no open human checks.
+- Fresh checks: 174 focused README/documentation tests, five navigation tests, strict MkDocs build and 34 CI-wiring tests passed. Incremental deep review found no new findings; ten security threats remain closed.
+- Earlier three-OS run 47291294394 remains historical accepted evidence. No fresh current-HEAD hosted run, full suite or full matrix is claimed.
+- The user retained phase 06.67 migration-description ownership and existing review follow-ups. No new backlog entries were created.
+- Phase-branch completion was scoped to 06.64. On integration, PR #450 was found already merged as b0a69feb; the final acceptance records were squash-merged locally, preserving main's other wave records. No push, issue closure or release was performed.
+- Canonical verification passed on the phase branch. Its covered-input fingerprint is stale against main's other merged changes; this integration does not claim a fresh whole-main verification.
 
 ### Phase 06.63 acceptance — 2026-12-04
 
@@ -2480,7 +2490,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 
 **Velocity:**
 
-- Total plans completed: 377
+- Total plans completed: 380
 
 - Total plans completed: 186
 - Average duration: -
@@ -2551,6 +2561,7 @@ The following dated checkpoints and accumulated decisions preserve execution his
 | 06.57 | 2 | - | - |
 | 06.58 | 2 | - | - |
 | 06.59 | 36 | - | - |
+| 06.64 | 3 | - | - |
 
 | 06.31 | 6 | - | - |
 | 06.32 | 1 | - | - |
@@ -3538,6 +3549,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-04T13:34:12Z
-Stopped at: Phase 06.63 accepted and complete; amended PR CI pending
+Last session: 2026-12-05T10:31:44Z
+Stopped at: Phase 06.64 acceptance records integrated locally; PR #450 already merged
 Resume file: None

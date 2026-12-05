@@ -3,19 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.66"
 current_phase_name: Classify the documented app-developer API in stability.md and guard it in three directions
-current_plan: 0
+current_plan: 2
 status: executing
-stopped_at: Phase 06.66 planning complete; execution not started
-last_updated: "2026-12-05T13:05:16.955Z"
+stopped_at: Completed 06.66-01-PLAN.md
+last_updated: "2026-12-05T13:20:16.739Z"
 last_activity: 2026-12-05
-last_activity_desc: "Phase 06.66 planned: six plans in four waves; independent review passed after two bounded corrections."
-state_head: 41d39d2904d50e3c4547398ab46f56f1fa5b1358
+last_activity_desc: Completed Phase 06.66 plan 01
+state_head: 75f7f559535ba3960d58863d3bbe846f6c393108
 progress:
-  total_phases: 81
+  total_phases: 82
   completed_phases: 73
   total_plans: 415
-  completed_plans: 409
-  percent: 90
+  completed_plans: 410
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,21 +25,21 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Prepare rc1 wave 2; wave 1 implementation PRs are merged and accepted.
+**Current focus:** Phase 06.66 — Classify the documented app-developer API in stability.md and guard it in three directions
 
 ## Current Position
 
-Phase: 06.66 (Classify the documented app-developer API in stability.md and guard it in three directions) — READY TO EXECUTE
-Current Plan: 0
+Phase: 06.66 (Classify the documented app-developer API in stability.md and guard it in three directions) — EXECUTING
+Current Plan: 2
 Total Plans in Phase: 6
-Status: Ready to execute
-Last activity: 2026-12-05 — Phase 06.66 planned: six plans in four waves; independent review passed after two bounded corrections.
+Status: Executing Phase 06.66
+Last activity: 2026-12-05 — Completed plan 06.66-01; 217 required tests passed
 Next: `$gsd-execute-phase 06.66`; 06.67 and 06.68 remain parallel wave 2 work.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 73
-Progress: 73/81 active phases complete (90%); 409/415 retained plans have matching summaries; six phase 06.66 plans await execution.
+Progress: 73/81 active phases complete (90%); 410/415 retained plans have matching summaries; five phase 06.66 plans await execution.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -67,6 +66,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Maintainability is a hard constraint. Use bounded changes and preserve each phase's accepted exclusions.
 - Keep future phase scopes and assignments from the approved rc1 roadmap, including 07.2's dependency floors.
 - Phase 7 inventories implemented contracts; use PROJECT decisions and the phase reports for detailed handoffs.
+- [Phase 06.66]: Preserve approved D-01–D-06 classifications and existing declaration grammar; no new API registry or export list.
+- [Phase 06.66]: Keep stable deprecation guarantees distinct from provisional minor-release changes and patch compatibility.
 
 ### Pending Todos and Concerns
 
@@ -79,8 +80,15 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T11:23:58.720Z
-Stopped at: Phase 06.66 planning complete; execution not started
-Resume file: .planning/phases/06.66-classify-the-documented-app-developer-api-in-stability-md-an/06.66-01-PLAN.md
+Last session: 2026-12-05T13:20:05.672Z
+Stopped at: Completed 06.66-01-PLAN.md
+Resume file: None
+
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.
+
+## Performance Metrics
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 06.66 P01 | 9min | 3 tasks | 8 files |

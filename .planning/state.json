@@ -135,12 +135,12 @@
     },
     {
       "number": "06.20",
-      "name": "ViewSet `verbose_name` / `verbose_name_plural` override that every default label follows",
+      "name": "ViewSet verbose_name override that every default label follows",
       "status": "complete"
     },
     {
       "number": "06.21",
-      "name": "Snippet context exposes `view` and `parent_object`",
+      "name": "Snippet context exposes view and parent_object",
       "status": "complete"
     },
     {
@@ -155,7 +155,7 @@
     },
     {
       "number": "06.24",
-      "name": "Opt-in compact formsets: shared desktop headings and nested mobile cards (#347)",
+      "name": "Opt-in compact formsets",
       "status": "complete"
     },
     {
@@ -371,7 +371,7 @@
     {
       "number": "06.66",
       "name": "Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89)",
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "number": "06.67",
@@ -410,9 +410,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-execute-phase 06.66",
-    "label": "Execute the six verified phase 06.66 plans",
-    "reason": "Planning passed: six plans in four waves cover five acceptance criteria and eleven decisions. Execution has not started."
+    "command": "$gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 75 of 82 · 73% · executing"
   },
-  "updated_at": "2026-12-05T13:03:23.999Z"
+  "updated_at": "2026-12-05T13:18:30.317Z"
 }

@@ -2,9 +2,9 @@
 schema_version: 1
 open_count: 0
 waived_count: 14
-fixed_count: 51
-total_count: 65
-last_updated: 2026-12-04T10:37:00.593Z
+fixed_count: 52
+total_count: 66
+last_updated: 2026-12-05T13:15:52.627Z
 ---
 
 # Broken Windows Ledger
@@ -80,6 +80,7 @@ last_updated: 2026-12-04T10:37:00.593Z
 | 63 | 06.61 | deviation | tests/test1/test_i18n.py |  | Task 3 adds template-removal regression to the existing plan-owned i18n module; verified and committed. | fixed |  | 2026-12-04T06:22:56.637Z | 2026-12-04T06:23:05.772Z |
 | 64 | 06.61 | deviation | tests/test1/test_migrations.py |  | Migration regression uses state dictionary field identities and a transactional SQLite fixture; all four migration tests and the 279-test workflow selection pass. | fixed |  | 2026-12-04T06:34:57.633Z | 2026-12-04T06:35:16.962Z |
 | 65 | 06.61 | deviation | noxfile.py |  | Resolved: collect i18n focused regressions from tests/test1 using module keywords to avoid pre-existing nested conftest loading before Django settings | fixed |  | 2026-12-04T06:57:29.274Z | 2026-12-04T06:57:48.968Z |
+| 66 | 06.66 | deviation | tests/test1/test_stability_doc.py |  | Updated the owner-diagnostic mutation to locate its exact moved header after approved declarations introduced multiple groups per module. | fixed |  | 2026-12-05T13:15:28.374Z | 2026-12-05T13:15:52.627Z |
 
 ````json
 [
@@ -887,6 +888,19 @@ last_updated: 2026-12-04T10:37:00.593Z
     "reason": "",
     "recorded_at": "2026-12-04T06:57:29.274Z",
     "resolved_at": "2026-12-04T06:57:48.968Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 66,
+    "kind": "deviation",
+    "phase": "06.66",
+    "file": "tests/test1/test_stability_doc.py",
+    "line": null,
+    "description": "Updated the owner-diagnostic mutation to locate its exact moved header after approved declarations introduced multiple groups per module.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-05T13:15:28.374Z",
+    "resolved_at": "2026-12-05T13:15:52.627Z",
     "milestone": "v1.0"
   }
 ]

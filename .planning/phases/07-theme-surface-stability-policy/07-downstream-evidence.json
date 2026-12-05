@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "status": "core-ready_external-pending",
+  "recorded_at": "2026-12-05T17:58:12.977337+00:00",
+  "core_sha": "f641496e010577a584a5906d574119e37934a6ce",
+  "core_checkout": "/home/alex/projects/workspaces/cv-phase-07/django-crud-views",
+  "core_branch": "gsd/phase-07",
+  "core_source": "/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src/crud_views/__init__.py",
+  "core_source_tree": "766e82bc7f202971e0da5b6e5d7ad0e60560ab7c",
+  "core_publication_status": "not_published",
+  "core_verification": {
+    "python": "/home/alex/projects/alex/django-crud-views/.venv/bin/python",
+    "python_version": "3.12.3",
+    "django_version": "6.1.2",
+    "command": "PYTHONPATH=\"$PWD/src\" /home/alex/projects/alex/django-crud-views/.venv/bin/python -m pytest tests -n 4",
+    "exit": 0,
+    "passed": 21870,
+    "skipped": 29,
+    "warnings": 6,
+    "duration_seconds": 708.36,
+    "log": "/tmp/cv-phase07-plan04-evidence/core-pytest.log",
+    "warning_categories": {
+      "UnorderedObjectListWarning": 2,
+      "RemovedInDjango2028Warning": 4
+    },
+    "skip_limit": "Individual skip reasons were not printed by the requested command; skips are not counted as coverage.",
+    "mkdocs_command": "PYTHONPATH=\"$PWD/src\" /home/alex/projects/alex/django-crud-views/.venv/bin/python -m mkdocs build --strict --site-dir /tmp/cv-phase07-plan04-evidence/site",
+    "mkdocs_exit": 0,
+    "mkdocs_duration_seconds": 1.47,
+    "ruff_check_exit": 0,
+    "ruff_format_exit": 0,
+    "unchanged_source_after_checks": true,
+    "preservation_reused": {
+      "source_sha": "81b4c6d82608a11ada9190dc51025758a1bf87e1",
+      "passed": 706,
+      "duration_seconds": 16.08,
+      "source_docs_tests_changelog_diff": "empty"
+    }
+  },
+  "themes": [
+    {
+      "name": "tabler",
+      "repository": "jacob-consulting/django-crud-views-tabler",
+      "base_sha": "082c188619f3435f68ae7e7d8a969a44572d1962",
+      "base_remote_confirmed_via": "gh api repos/jacob-consulting/django-crud-views-tabler/commits/main --jq .sha",
+      "head_sha": "7cecbc7a7b367194f31018fc387abfb07d24227a",
+      "branch": "agent-phase07-public-icons",
+      "checkout": "/tmp/cv-phase07-plan04-evidence/tabler",
+      "core_source": "/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src/crud_views/__init__.py",
+      "core_sha": "f641496e010577a584a5906d574119e37934a6ce",
+      "python": "/home/alex/projects/alex/django-crud-views-tabler/.venv/bin/python",
+      "python_version": "3.14.7",
+      "django_version": "6.1.2",
+      "provenance_verified": true,
+      "theme_source": "/tmp/cv-phase07-plan04-evidence/tabler/src/crud_views_tabler/__init__.py",
+      "baseline_scan": {
+        "checkout": "/tmp/cv-phase07-plan04-evidence/tabler",
+        "base_sha": "082c188619f3435f68ae7e7d8a969a44572d1962",
+        "branch": "agent-phase07-public-icons",
+        "scan_command": "git grep -nE \"_get_renderers|_icon_str\" -- src",
+        "scan_exit": 0,
+        "scan_stdout": "src/crud_views_tabler/checks.py:1:from crud_views.lib.icons import _get_renderers, _icon_str, get_icons\nsrc/crud_views_tabler/checks.py:12:    if _get_renderers().get(\"tabler\") is not render:\nsrc/crud_views_tabler/checks.py:15:        stripped = _icon_str(value)\n",
+        "scan_stderr": ""
+      },
+      "scan_command": "git grep -nE \"_get_renderers|_icon_str\" -- src",
+      "scan_exit": 1,
+      "scan_stdout": "",
+      "scan_stderr": "",
+      "checks_command": "PYTHONPATH=\"$PWD/src:/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src\" /home/alex/projects/alex/django-crud-views-tabler/.venv/bin/python -m pytest tests/crud_views_tabler --ds tests.crud_views_tabler.settings -n 2 -q && PYTHONPATH=\"$PWD/src:/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src\" /home/alex/projects/alex/django-crud-views-tabler/.venv/bin/python -m pytest tests/crispy_tabler --ds tests.crispy_tabler.settings -n 2 -q && PYTHONPATH=\"$PWD/src:/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src\" /home/alex/projects/alex/django-crud-views-tabler/.venv/bin/python -m pytest tests/django_tabler --ds tests.django_tabler.settings -n 2 -q",
+      "checks_exit": 0,
+      "checks": [
+        {
+          "command": "PYTHONPATH=\"$PWD/src:/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src\" /home/alex/projects/alex/django-crud-views-tabler/.venv/bin/python -m pytest tests/crud_views_tabler --ds tests.crud_views_tabler.settings -n 2 -q",
+          "exit": 0,
+          "log": "/tmp/cv-phase07-plan04-evidence/tabler-theme.log",
+          "stdout": "bringing up nodes...\nbringing up nodes...\n\n.................................................................uuuuuuu [ 46%]\nuuuuuu.uuuuu.uuu.uuuu...........................................uuuuu... [ 80%]\n...........uuuuuuuu......u....uu.....uu.uuu.                             [100%]\n142 passed, 46 subtests passed in 5.84s\n",
+          "log_sha256": "35b2354b7294065b8834b8a8942dcefabca6449bdee350f8ff21cad3006aaed3"
+        },
+        {
+          "command": "PYTHONPATH=\"$PWD/src:/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src\" /home/alex/projects/alex/django-crud-views-tabler/.venv/bin/python -m pytest tests/crispy_tabler --ds tests.crispy_tabler.settings -n 2 -q",
+          "exit": 0,
+          "log": "/tmp/cv-phase07-plan04-evidence/tabler-crispy.log",
+          "stdout": "bringing up nodes...\nbringing up nodes...\n\n....................................                                     [100%]\n36 passed in 0.84s\n",
+          "log_sha256": "ac45441a2590303ac3bed64cc7530858f75af7142e771bb302061e50661bf888"
+        },
+        {
+          "command": "PYTHONPATH=\"$PWD/src:/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src\" /home/alex/projects/alex/django-crud-views-tabler/.venv/bin/python -m pytest tests/django_tabler --ds tests.django_tabler.settings -n 2 -q",
+          "exit": 0,
+          "log": "/tmp/cv-phase07-plan04-evidence/tabler-shell.log",
+          "stdout": "bringing up nodes...\nbringing up nodes...\n\n.....uuuuu....uu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuu [ 33%]\nuuuuuuuuuuuuuuuu.....uuu....................                             [100%]\n36 passed, 80 subtests passed in 1.47s\n",
+          "log_sha256": "3c4eed95c28ad9f0ac135e388d585b79f559f3281cc6d6571090aa4491f410e7"
+        }
+      ],
+      "ruff_check_exit": 0,
+      "ruff_format_exit": 0,
+      "patch": "07-tabler-icons.patch",
+      "patch_apply_at_base_exit": 0,
+      "patch_reverse_at_head_exit": 0,
+      "publication_status": "pending",
+      "pr_url": null,
+      "published_head_sha": null,
+      "limits": [
+        "Source-bound local package suites; no installed-distribution or version-matrix certification.",
+        "No fresh demo/browser/assistive-technology test run.",
+        "Requires the core public icon lookup introduced in Phase 07 before merging or releasing this companion change."
+      ]
+    },
+    {
+      "name": "coreui",
+      "repository": "jacob-consulting/django-crud-views-coreui",
+      "base_sha": "c2f55b0bbfe299da3abfaa4c31acfd0783b7422a",
+      "base_remote_confirmed_via": "gh api repos/jacob-consulting/django-crud-views-coreui/commits/main --jq .sha",
+      "head_sha": "1fb3ad4bee53c25b5ad012150d01e0e38767a8d7",
+      "branch": "agent-phase07-public-icons",
+      "checkout": "/tmp/cv-phase07-plan04-evidence/coreui",
+      "core_source": "/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src/crud_views/__init__.py",
+      "core_sha": "f641496e010577a584a5906d574119e37934a6ce",
+      "python": "/home/alex/projects/alex/django-crud-views-coreui/.venv/bin/python",
+      "python_version": "3.14.7",
+      "django_version": "6.1.3",
+      "provenance_verified": true,
+      "theme_source": "/tmp/cv-phase07-plan04-evidence/coreui/src/crud_views_coreui/__init__.py",
+      "baseline_scan": {
+        "checkout": "/tmp/cv-phase07-plan04-evidence/coreui",
+        "base_sha": "c2f55b0bbfe299da3abfaa4c31acfd0783b7422a",
+        "branch": "agent-phase07-public-icons",
+        "scan_command": "git grep -nE \"_get_renderers|_icon_str\" -- src",
+        "scan_exit": 0,
+        "scan_stdout": "src/crud_views_coreui/checks.py:1:from crud_views.lib.icons import _get_renderers, _icon_str, get_icons\nsrc/crud_views_coreui/checks.py:13:    if _get_renderers().get(\"coreui\") is not render:\nsrc/crud_views_coreui/checks.py:16:        stripped = _icon_str(value)\n",
+        "scan_stderr": ""
+      },
+      "scan_command": "git grep -nE \"_get_renderers|_icon_str\" -- src",
+      "scan_exit": 1,
+      "scan_stdout": "",
+      "scan_stderr": "",
+      "checks_command": "PYTHONPATH=\"$PWD/src:/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src\" /home/alex/projects/alex/django-crud-views-coreui/.venv/bin/python -m pytest tests/crud_views_coreui --ds tests.crud_views_coreui.settings -n 2 -q && PYTHONPATH=\"$PWD/src:/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src\" /home/alex/projects/alex/django-crud-views-coreui/.venv/bin/python -m pytest tests/crispy_coreui --ds tests.crispy_coreui.settings -n 2 -q && PYTHONPATH=\"$PWD/src:/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src\" /home/alex/projects/alex/django-crud-views-coreui/.venv/bin/python -m pytest tests/django_coreui --ds tests.django_coreui.settings -n 2 -q",
+      "checks_exit": 0,
+      "checks": [
+        {
+          "command": "PYTHONPATH=\"$PWD/src:/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src\" /home/alex/projects/alex/django-crud-views-coreui/.venv/bin/python -m pytest tests/crud_views_coreui --ds tests.crud_views_coreui.settings -n 2 -q",
+          "exit": 0,
+          "log": "/tmp/cv-phase07-plan04-evidence/coreui-theme.log",
+          "stdout": "bringing up nodes...\nbringing up nodes...\n\n...............................................................uu..uuuuu [ 37%]\nuuuuuu.uuuuuuuuuuuuu.................................................... [ 66%]\n...u........................uuuuu..........uuuuuuuu......uuuuuuuuuuuuuuu [ 91%]\nuuu.uuu.uuuu.......uu.....uuu.uuu.                                       [100%]\n177 passed, 73 subtests passed in 6.14s\n",
+          "log_sha256": "2b394011237aea7ea5397401ce8f8f5b83b682f418d0128cfe3ab70544f7b3f7"
+        },
+        {
+          "command": "PYTHONPATH=\"$PWD/src:/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src\" /home/alex/projects/alex/django-crud-views-coreui/.venv/bin/python -m pytest tests/crispy_coreui --ds tests.crispy_coreui.settings -n 2 -q",
+          "exit": 0,
+          "log": "/tmp/cv-phase07-plan04-evidence/coreui-crispy.log",
+          "stdout": "bringing up nodes...\nbringing up nodes...\n\n.....................................                                    [100%]\n37 passed in 0.72s\n",
+          "log_sha256": "7625a3a81335fadcf40c493cb9a450c915f54c245d4a69b3d27ddc65c2073c68"
+        },
+        {
+          "command": "PYTHONPATH=\"$PWD/src:/home/alex/projects/workspaces/cv-phase-07/django-crud-views/src\" /home/alex/projects/alex/django-crud-views-coreui/.venv/bin/python -m pytest tests/django_coreui --ds tests.django_coreui.settings -n 2 -q",
+          "exit": 0,
+          "log": "/tmp/cv-phase07-plan04-evidence/coreui-shell.log",
+          "stdout": "bringing up nodes...\nbringing up nodes...\n\n.uuuuu.uuuuu........uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 12%]\nuuuuuuuuuuuuuuuuuuuuuuu............uuuuuuu........uuuuuuuuuuuu...uu...uu [ 42%]\nuuuuuuuuuuuu...uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 45%]\nuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuu [ 47%]\nuuuuuuuuuuuuu..uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 50%]\n..........uu..uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuu [ 64%]\nuuuuuu................................                                   [100%]\n88 passed, 382 subtests passed in 1.51s\n",
+          "log_sha256": "a86d152e03638a5645e11d58754b68c05a57b23aaaf54fc277c05d9822ac92a4"
+        }
+      ],
+      "ruff_check_exit": 0,
+      "ruff_format_exit": 0,
+      "patch": "07-coreui-icons.patch",
+      "patch_apply_at_base_exit": 0,
+      "patch_reverse_at_head_exit": 0,
+      "publication_status": "pending",
+      "pr_url": null,
+      "published_head_sha": null,
+      "limits": [
+        "Source-bound local package suites; no installed-distribution or version-matrix certification.",
+        "No fresh demo/browser/assistive-technology test run.",
+        "Requires the core public icon lookup introduced in Phase 07 before merging or releasing this companion change."
+      ]
+    }
+  ],
+  "issue89": {
+    "url": "https://github.com/jacob-consulting/django-crud-views/issues/89",
+    "observed_state": "OPEN",
+    "theme_closed": false,
+    "publication_status": "pending",
+    "receipt_url": null,
+    "prior_coverage_url": "https://github.com/jacob-consulting/django-crud-views/issues/89#issuecomment-7439547977",
+    "app_developer_pr": "https://github.com/jacob-consulting/django-crud-views/pull/459",
+    "app_developer_pr_merged": true
+  }
+}

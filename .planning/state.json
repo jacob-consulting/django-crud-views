@@ -410,9 +410,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-progress --next",
-    "label": "Advance to the next step (plan phase 06.69)",
-    "reason": "Wave 2 implementation complete; ship Phase 06.67 before continuing wave 3."
+    "command": "$gsd-execute-phase 06.69",
+    "label": "Execute Phase 06.69",
+    "reason": "Five plans independently verified; implementation has not started."
   },
-  "updated_at": "2026-12-05T15:19:55.815163+00:00"
+  "updated_at": "2026-12-05T17:09:34.325Z"
 }

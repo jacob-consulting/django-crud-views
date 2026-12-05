@@ -4,16 +4,16 @@ milestone: v1.0
 current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: Not started
-status: planning
-stopped_at: Phase 06.69 context gathered
-last_updated: "2026-12-05T16:07:51.334Z"
+status: executing
+stopped_at: Phase 06.69 planned and independently verified; five plans ready to execute
+last_updated: "2026-12-05T17:11:00.112Z"
 last_activity: 2026-12-05
-last_activity_desc: "Phase 06.67 shipped as PR #461"
-state_head: cf4ac473066e8326bf5290ec675b806bb9861c51
+last_activity_desc: Phase 06.69 planning complete; five plans verified
+state_head: 2ebdd60947de0a8ea7fc7b19cc6ec6c4bbb52e8d
 progress:
   total_phases: 81
   completed_phases: 76
-  total_plans: 417
+  total_plans: 422
   completed_plans: 417
   percent: 94
 milestone_name: 1.0.0rc1 readiness
@@ -26,21 +26,21 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Review Phase 06.67 PR #461; phases 06.66/06.68 are merged and wave 3 is next.
+**Current focus:** Phase 06.69 planning is complete; five verified plans are ready to execute.
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Phase: 06.69 (Make the tutorial runnable part by part, with a checkpoint test (#445)) — READY TO EXECUTE
 Current Plan: Not started
-Total Plans in Phase: 0
-Status: Ready to plan
-Last activity: 2026-12-05 -- Phase 06.67 shipped as PR #461
-Next: Review https://github.com/jacob-consulting/django-crud-views/pull/461 and merge after CI passes; then continue wave 3.
+Total Plans in Phase: 5
+Status: Ready to execute
+Last activity: 2026-12-05 — Phase 06.69 planning complete; five plans verified
+Next: Run $gsd-execute-phase 06.69.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 76
-Progress: 76/81 active phases complete ([█████████░] 94%); 417/417 retained plans have matching summaries.
+Progress: 76/81 active phases complete ([█████████░] 94%); 417/422 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -119,9 +119,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T16:07:40.111Z
-Stopped at: Phase 06.69 context gathered
-Resume file: .planning/phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-CONTEXT.md
+Last session: 2026-12-05T17:10:49.090Z
+Stopped at: Phase 06.69 planned and independently verified; five plans ready to execute
+Resume file: .planning/phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

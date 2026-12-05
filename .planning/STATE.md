@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "07.2"
 current_phase_name: "Test the declared dependency floors in CI and document them (STAB-05) (#448)"
-current_plan: 02 — task 1 complete; task 2 resumed
+current_plan: 03 — task 1 complete; task 2 resumed
 status: executing
-stopped_at: Phase 07.2 plan 01 complete; plan 02 starting
-last_updated: "2026-12-05T22:58:37.405Z"
+stopped_at: Phase 07.2 plans 01/02 complete; plan 03 starting
+last_updated: "2026-12-05T23:35:19.015Z"
 last_activity: 2026-12-05
 last_activity_desc: User approved aligning manual Pydantic pin with proven minimum; resuming 07.2-01 task 2
-state_head: ea608d714b63c3b14de667392ef20adeada3be0f
+state_head: 034f25b41eeab4718a3f556643542f4651caa126
 progress:
   total_phases: 82
   completed_phases: 76
   total_plans: 420
-  completed_plans: 418
+  completed_plans: 419
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -30,11 +30,11 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 ## Current Position
 
 Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — EXECUTING
-Current Plan: 02 — task 1 complete; task 2 resumed
+Current Plan: 03 — task 1 complete; task 2 resumed
 Total Plans in Phase: 3
 Status: Executing — D-07 pin amendment approved
 Last activity: 2026-12-05 — Task 1 committed; full floor run failed; Pydantic scope conflict recorded
-Next: Execute plan 02 fresh dependency-floor nox and CI session, then plan 03 policy and final evidence.
+Next: Execute plan 03 policy guards and final local/hosted evidence; retain STAB-05 pending actual hosted acceptance.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81

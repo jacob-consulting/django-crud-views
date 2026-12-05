@@ -714,6 +714,90 @@ def test_actual_policy_imports_every_declared_name():
     assert import_declarations(POLICY.read_text())
 
 
+def test_icon_reference_declarations_join_all_three_guard_directions():
+    collect = globals().get("collect_import_declarations")
+    assert callable(collect), "Reference declarations must join the existing policy collection"
+    declarations = collect(ROOT)
+    source = "docs/reference/icons.md"
+    icons = [item for item in declarations if item[2] == source]
+    assert {(module, name) for module, name, _, _ in icons} == {
+        ("crud_views.lib.icons", name)
+        for name in (
+            "Icon",
+            "BOOTSTRAP_ICONS",
+            "register_icons",
+            "register_icon_library",
+            "get_icons",
+            "get_libraries",
+            "resolve_icon",
+            "get_icon_renderer",
+        )
+    }
+    assert all((ROOT / source).read_text().splitlines()[line - 1].startswith("**") for _, _, _, line in icons)
+    globals()["assert_declared_imports"](declarations)
+    assert_public_exports_listed(
+        [("crud_views.lib.icons", "get_icon_renderer", "src/crud_views/lib/icons.py", 1)], declarations
+    )
+    imports = parse_consumer_imports("from crud_views.lib.icons import get_icon_renderer", "docs/theme.md")
+    assert_consumer_imports_listed(imports, declarations, {})
+
+
+def reference_fixture(tmp_path, text):
+    for source, content in {
+        "docs/development/stability.md": POLICY.read_text(),
+        "docs/reference/icons.md": text,
+    }.items():
+        path = tmp_path / source
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content)
+    return tmp_path
+
+
+def test_reference_guard_rejects_nonexistent_symbol_with_source_location(tmp_path):
+    collect = globals().get("collect_import_declarations")
+    assert callable(collect), "Reference declarations must join the existing policy collection"
+    source = "docs/reference/icons.md"
+    text = (ROOT / source).read_text().replace("`get_icon_renderer`", "`NonexistentIconLookup`", 1)
+    declarations = collect(reference_fixture(tmp_path, text))
+    line = next(line for _, name, _, line in declarations if name == "NonexistentIconLookup")
+    with pytest.raises(
+        AssertionError,
+        match=rf"{source}:{line}: cannot import crud_views.lib.icons.NonexistentIconLookup",
+    ) as error:
+        globals()["assert_declared_imports"](declarations)
+    assert isinstance(error.value.__cause__, AttributeError)
+
+
+@pytest.mark.parametrize("names", ["", "`get_icons`,", "`get_icons`, `get_icons`", "`get-icons`", "`class`"])
+def test_reference_guard_rejects_malformed_declarations(tmp_path, names):
+    collect = globals().get("collect_import_declarations")
+    assert callable(collect), "Reference declarations must join the existing policy collection"
+    text = f"# Icons\n\n## Public theme API\n\n**Icons (stable)** — `crud_views.lib.icons`:\n{names}\n"
+    with pytest.raises(ValueError, match=r"docs/reference/icons.md:.*line 5"):
+        collect(reference_fixture(tmp_path, text))
+
+
+def test_reference_guard_is_bounded_and_rejects_wrong_owner(tmp_path):
+    collect = globals().get("collect_import_declarations")
+    assert callable(collect), "Reference declarations must join the existing policy collection"
+    block = "**Icons (stable)** — `crud_views.lib.icons`:\n`get_icons`"
+    outside = "**Not a declaration** — `crud_views.unlisted`:\n`Ignored`"
+    text = f"# Icons\n\n{outside}\n\n## Public theme API\n\n{block}\n\n## Other\n\n{outside}\n"
+    declarations = collect(reference_fixture(tmp_path, text))
+    assert [name for _, name, source, _ in declarations if source == "docs/reference/icons.md"] == ["get_icons"]
+    text = text.replace("crud_views.lib.icons", "crud_views_guardian.lib.icons")
+    with pytest.raises(ValueError, match=r"docs/reference/icons.md:.*package owner"):
+        collect(reference_fixture(tmp_path, text))
+
+
+def test_reference_guard_rejects_duplicate_policy_names(tmp_path):
+    collect = globals().get("collect_import_declarations")
+    assert callable(collect), "Reference declarations must join the existing policy collection"
+    text = "## Public theme API\n\n**Views** — `crud_views.lib.views`:\n`ListView`\n"
+    with pytest.raises(ValueError, match=r"docs/reference/icons.md:3: duplicate name 'ListView'.*stability.md"):
+        collect(reference_fixture(tmp_path, text))
+
+
 def test_manage_setting_compatibility_is_explicit():
     text = " ".join(POLICY.read_text().split())
     assert (

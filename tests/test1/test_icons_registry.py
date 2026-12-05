@@ -113,6 +113,23 @@ def test_theme_library_registration():
     assert render_icon("tb:eye") == '<i class="ti ti-eye" aria-hidden="true"></i>'
 
 
+def test_theme_consumer_resolves_registered_renderer_without_calling_it():
+    calls = []
+
+    def renderer(name, *, css, config):
+        calls.append((name, css, config))
+        return format_html("<i>{}</i>", name)
+
+    register_icon_library("theme", renderer=renderer)
+    register_icons({"theme-detail": "theme:eye"})
+    resolved = resolve_icon("theme-detail")
+    assert resolved == ("theme", "eye")
+    lookup = getattr(icons_module, "get_icon_renderer", None)
+    assert callable(lookup), "The public renderer lookup must be available to theme consumers"
+    assert lookup(resolved[0]) is renderer
+    assert calls == []
+
+
 def test_bootstrap_preset_covers_exactly_default_names():
     assert BOOTSTRAP_ICONS.keys() == DEFAULT_ICONS.keys()
     assert all(v.startswith("bi:") for v in BOOTSTRAP_ICONS.values())

@@ -6,6 +6,11 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Maintenance
 
+- **Dependency-floor compatibility** (#448): add a blocking PR/main CI job that runs the complete
+  package suite with recording off and on at the declared runtime minima on Python 3.12 / Django 4.2.
+  The [stability policy](docs/development/stability.md#dependency-floors) lists the tested core and
+  optional-runtime floors and separately identifies Bootstrap 5.3.3 as the current template reference target.
+
 - **Downstream compatibility checks** (#441): run the Tabler and CoreUI suites
   against source-changing core PRs, weekly and on demand, with installed-core
   provenance and advisory failure reporting. Document failure triage and reproduction.

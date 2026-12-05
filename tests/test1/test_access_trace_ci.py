@@ -283,9 +283,9 @@ def _declared_floors():
 
 
 def _dependency_floor_section(text):
-    heading = "## Dependency floors\n"
-    assert text.count(heading) == 1, "Expected one Dependency floors section"
-    return re.split(r"^## ", text.split(heading)[1], maxsplit=1, flags=re.MULTILINE)[0]
+    sections = re.findall(r"^## Dependency floors\n(.*?)(?=^## |\Z)", text, flags=re.MULTILINE | re.DOTALL)
+    assert len(sections) == 1, "Expected one Dependency floors section"
+    return sections[0]
 
 
 def _documented_dependency_floors(text):
@@ -354,7 +354,7 @@ def test_dependency_floor_policy_rejects_missing_distribution(monkeypatch, name)
         _assert_dependency_floor_policy(mutated, namespace)
 
 
-@pytest.mark.parametrize("mutation", ["tool", "version", "duplicate", "scope", "bootstrap"])
+@pytest.mark.parametrize("mutation", ["tool", "version", "duplicate", "scope", "bootstrap", "heading"])
 def test_dependency_floor_policy_rejects_drift(monkeypatch, mutation):
     text = (ROOT / "docs/development/stability.md").read_text()
     namespace = nox_namespace(monkeypatch)
@@ -368,6 +368,8 @@ def test_dependency_floor_policy_rejects_drift(monkeypatch, mutation):
         mutated = text.replace(row, row + "\n" + row.replace("django-guardian", "Django_Guardian"))
     elif mutation == "scope":
         mutated = text.replace(row, row.replace("| guardian |", "| test |"))
+    elif mutation == "heading":
+        mutated = text.replace("## Dependency floors\n", "### Dependency floors\n")
     else:
         mutated = text.replace("Bootstrap **5.3.3**", "Bootstrap **5.2.0**")
     assert mutated != text

@@ -7,6 +7,52 @@ This policy is effective from **1.0.0**.
 Django 4.2, 5.2, 6.0 and 6.1 are supported. A Django version that has reached upstream
 end of life may be dropped in a minor release, with notice in the changelog.
 
+## Dependency floors
+
+The runtime minima below are declared in `pyproject.toml` and tested together on
+**Python 3.12 / Django 4.2**, using the exact Django patch version in the table.
+The `dependency_floors` nox session installs the package and its `workflow`, `polymorphic`,
+`ordered` and `guardian` extras at their lowest declared direct versions. It checks the
+installed versions and package origin, then runs the complete package suite (`tests/`)
+twice: with `CV_ACCESS_RECORD_REQUESTS=0` and with `CV_ACCESS_RECORD_REQUESTS=1`.
+The separate `dependency-floors` CI job runs on every pull request to `main` and every
+push to `main`; a failure fails the workflow normally.
+
+| Distribution | Minimum | Scope |
+| --- | --- | --- |
+| django | 4.2.8 | core |
+| pydantic | 2.9.0 | core |
+| python-box | 6.0.2 | core |
+| django-tables2 | 2.5.3 | core |
+| django-filter | 21.1 | core |
+| typing-extensions | 4.12.0 | core |
+| django-crispy-forms | 2.0 | core |
+| crispy-bootstrap5 | 2023.10 | core |
+| django-fsm-2 | 4.0.0 | workflow |
+| django-fsm-2-admin | 2.0.1 | workflow |
+| django-polymorphic | 4.6.0 | polymorphic |
+| django-ordered-model | 3.4.3 | ordered |
+| django-guardian | 3.3.1 | guardian |
+
+Scope names identify the core package or the optional runtime extra that declares the
+requirement. `django-guardian` remains in this promise even though it also appears in
+the test extra. Development, build, test and example-only tooling are outside this
+minimum-version promise. Test tools are resolved normally under exact runtime constraints
+so their installation cannot silently upgrade the versions being tested.
+
+This floor baseline is separate from the regular supported Python/Django matrix and its
+example-suite coverage. It does not test every runtime minimum against every supported
+Python/Django combination or run the Bootstrap example's separate suite. The manual
+`crispy_floor` session retains its targeted Django 4.2/6.0 checks and `format_html` audit.
+The manual `manage_report_floor` session tests Pydantic 2.9.0 on Django 5.2 and still
+requires a fresh `CV_MANAGE_SCHEMA_EXPORT_DIR`. Both retain their existing developer
+commands and remain outside CI.
+
+Bootstrap **5.3.3** is the current template reference target, as used in the
+[site base-template recipe](../reference/templates.md#site-base-template) and Bootstrap
+example. It is separate from the Python-package minima above: this floor job establishes
+neither a tested Bootstrap minimum nor compatibility with every Bootstrap 5.x release.
+
 ## The rule
 
 The public API is the set of names listed below — the same names shown in the

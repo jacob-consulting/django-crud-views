@@ -258,6 +258,92 @@ class FooListView(MySpecialBase, ListView): ...
     Point the override at a normal base template — one that extends your own
     site base (e.g. `{% extends "base.html" %}`) or none at all.
 
+## Stable theme template contexts
+
+These loader names and their documented contexts are **stable at 1.0** under the
+[theme compatibility policy](../development/stability.md#theme-and-extension-api).
+Override them through Django's normal template loaders. The entry point matters: a tag may preserve
+the caller's context, build a fresh request context, or pass only its own fragment data.
+
+| Template | Entry point | Supplied context |
+|---|---|---|
+| `crud_views/modal/shell.html` | `cv_config` includes the shell | No required variables; see [Modal shell](#modal-shell). |
+| `crud_views/snippets/form_frame.html` | Inherited by stock form content | No required variables; see [Form frame](#form-frame). |
+| `crud_views/tags/alert.html` | `cv_alert`; also used for messages and deletion feedback | `alert` mapping; see [Alert](#alert). |
+| `crud_views/tags/card.html` | `cv_card object` | `object`, `view`, `request` and request context processors; see [Card](#card). |
+| `crud_views/tags/breadcrumb.html` | `cv_breadcrumb` | Resolved `items`; see [Breadcrumb](#breadcrumb). |
+
+The [base/layout blocks](#what-to-put-in-it), [ViewSet Navigation context](#viewset-navigation-context)
+and [bulk template contracts](bulk_actions.md#template-integration) retain their existing promises separately.
+Other leaf-template contexts are provisional unless explicitly covered by an existing stable contract;
+minor changes require changelog and migration notes, and patch releases preserve compatibility. Stable
+filenames and inputs do not freeze default CSS values or icon glyphs, or publish private Python producers.
+
+### Modal shell
+
+The stock shell needs no context variables. It supplies the three stable IDs `cv-modal`,
+`cv-modal-dialog` and `cv-modal-content`; the content container starts empty and modal content is inserted
+later. Preserve these targets in an override and follow the [modal adapter contract](javascript.md#a-non-bootstrap-modal).
+The shell does not supply a view, form or request.
+
+### Form frame
+
+The stock frame needs no variables. Its `cv_form_frame` block contains `cv_form_body`; an extending
+template supplies the body, while a theme can wrap `{{ block.super }}` in the outer block. Inheritance
+retains the enclosing view context. The frame itself supplies no form, helper or CSRF token and renders
+nothing with an empty body. Keep [page-owned forms and selected helpers](theme.md#page-owned-form-helpers)
+under their existing ownership rules when adding wrappers.
+
+### Alert
+
+The frame receives one `alert` mapping. Through `cv_alert`, all of these fields are supplied:
+
+| Field | Meaning and optionality |
+|---|---|
+| `level` | Normalized `debug`, `info`, `success`, `warning` or `error`; unknown input becomes `info`. |
+| `icon_name` | Semantic message icon name derived from the normalized level. |
+| `heading` | Optional heading; empty by default. |
+| `text` | Optional body text; empty by default. |
+| `items` | Optional list body; an empty list by default. |
+| `body_template` | Body loader name; a supplied template takes precedence, otherwise nonempty items select the list body and empty items select the text body. |
+| `dismissible` | Boolean, false by default; enables the dismiss control. |
+| `extra_tags` | Extra frame classes, empty by default; escaped unconditionally. |
+
+The real `cv_alert` tag preserves caller context, so a custom body template can read application keys as
+well as `alert`. It restores any previous caller `alert` value afterward. Plain heading/text/items remain
+escaped even when the caller disables autoescaping; explicitly trusted Django safe values retain their
+usual meaning. Do not mark untrusted values safe. The frame includes `alert.body_template`, so an override
+must keep that body composition or deliberately replace it. Dismiss controls use the documented
+[alert adapter hook](javascript.md#dismissible-alerts). Other entry points, such as flash messages, supply
+their own context; they do not imply that arbitrary page keys are available. The mapping is a template
+contract, not a public alert-data constructor. See [messages](messages.md) for application usage.
+
+### Card
+
+`cv_card object` selects the owning view's `cv_card_template` and supplies the rendered `object`, the
+owning `view` and its `request`. It renders with that request so configured context processors run,
+including CSRF support for POST forms in the card. Arbitrary caller keys are not forwarded. A direct
+include must arrange its own context and cannot assume the tag ran those processors.
+
+The stock card locally resolves `group` through the card-action-group tag, then renders its `inline`
+buttons and `menu` actions. Overrides can retain this composition and the existing card blocks without
+constructing groups themselves. The filename/context promise does not expose a public action-group
+constructor or waive destination permission checks. See [card views](card-list-view.md) and
+[action menus](action_menus.md) for the existing action declarations and rendering behavior.
+
+### Breadcrumb
+
+`cv_breadcrumb` supplies `items`, an ordered sequence of resolved entries with `title` and optional
+`url` (normally `None` for a title-only entry). Missing/empty breadcrumbs supply an empty sequence and
+the stock fragment renders nothing. Earlier entries link only when a URL is present. The final entry
+always renders as current-page text with `aria-current="page"`, even if it has a URL; titles retain
+Django escaping.
+
+The inclusion tag supplies only this fragment data, with no promise of caller `request`, `view` or
+arbitrary application keys. It does not resolve permissions in the template. The existing
+[breadcrumb declarations and destination checks](breadcrumb.md) remain responsible for producing the
+trail; documenting resolved items does not publish private ancestry or permission helpers.
+
 <a id="object-navbar-context"></a>
 
 ## ViewSet Navigation context

@@ -5,11 +5,11 @@ current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: Not started
 status: planning
-stopped_at: Phase 06.67 complete; integrating merged wave 2 before shipping
-last_updated: "2026-12-05T15:19:55.815163+00:00"
+stopped_at: Phase 06.67 shipped as PR #461; review and CI pending
+last_updated: "2026-12-05T15:30:21.924Z"
 last_activity: 2026-12-05
-last_activity_desc: Phase 06.67 complete; integrating PRs #458 and #459 before shipping
-state_head: f9ff98603a4a5a4f52cc7d67387ec1711043f1c7
+last_activity_desc: "Phase 06.67 shipped as PR #461"
+state_head: 57735d1d8556658edb614c6246fa9264b5704fd5
 progress:
   total_phases: 81
   completed_phases: 76
@@ -26,7 +26,7 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Ship Phase 06.67 after integrating merged 06.66/06.68; wave 3 is next.
+**Current focus:** Review Phase 06.67 PR #461; phases 06.66/06.68 are merged and wave 3 is next.
 
 ## Current Position
 
@@ -34,8 +34,8 @@ Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test
 Current Plan: Not started
 Total Plans in Phase: 0
 Status: Ready to plan
-Last activity: 2026-12-05 — Phase 06.67 complete; integrating PRs #458 and #459 before shipping
-Next: Finish `$gsd-ship 06.67`; wave 3 can then proceed after the phase PR merges.
+Last activity: 2026-12-05 -- Phase 06.67 shipped as PR #461
+Next: Review https://github.com/jacob-consulting/django-crud-views/pull/461 and merge after CI passes; then continue wave 3.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
@@ -46,7 +46,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Remaining Work
 
-- Wave 2: 06.66 merged in PR #459 and 06.68 in PR #458; ship the completed 06.67 migration guide.
+- Wave 2: 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 shipped as PR #461, awaiting review/CI and merge.
 - Wave 3: 06.69 tutorial, 7 theme stability, 07.1 check IDs, 07.2 dependency floors.
 - Wave 4: 8 rc1 release and ecosystem launch.
 - Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
@@ -119,8 +119,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T15:19:55.815163+00:00
-Stopped at: Phase 06.67 complete; integrating merged wave 2 before shipping
+Last session: 2026-12-05T15:30:21.924Z
+Stopped at: Phase 06.67 shipped as PR #461; review and CI pending
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

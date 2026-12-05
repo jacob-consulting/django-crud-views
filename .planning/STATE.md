@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.69"
-current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_phase: "07.1"
+current_phase_name: "Make system check IDs unique, document them on a check-ID page, and declare them stable (#447)"
 current_plan: Not started
-status: planning
-stopped_at: Phase 07.1 context gathered
-last_updated: "2026-12-05T15:57:28.042Z"
+status: executing
+stopped_at: Phase 07.1 planned and checked; ready to execute
+last_updated: "2026-12-05T16:40:31.332Z"
 last_activity: 2026-12-05
-last_activity_desc: "Phase 06.67 shipped as PR #461"
-state_head: 30b81f4f552890b99919265294c05c0e7282f5f6
+last_activity_desc: Phase 07.1 planned; one plan, three tasks; independent review passed with no findings
+state_head: 8181e53e839c6af4bec8af8ac4a0fb94c00b579f
 progress:
   total_phases: 82
   completed_phases: 76
-  total_plans: 417
+  total_plans: 418
   completed_plans: 417
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -29,12 +29,12 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Phase: 07.1 (Make system check IDs unique, document them on a check-ID page, and declare them stable (#447)) — READY TO EXECUTE
 Current Plan: Not started
-Total Plans in Phase: 0
-Status: Ready to plan
-Last activity: 2026-12-05 -- Phase 06.67 shipped as PR #461
-Next: Review https://github.com/jacob-consulting/django-crud-views/pull/461 and merge after CI passes; then continue wave 3.
+Total Plans in Phase: 1
+Status: Ready to execute
+Last activity: 2026-12-05 — Phase 07.1 planned; one plan, three tasks; independent review passed with no findings
+Next: Run $gsd-execute-phase 07.1
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
@@ -118,9 +118,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T15:57:17.301Z
-Stopped at: Phase 07.1 context gathered
-Resume file: .planning/phases/07.1-make-system-check-ids-unique-document-them-on-a-check-id-pag/07.1-CONTEXT.md
+Last session: 2026-12-05T16:40:20.460Z
+Stopped at: Phase 07.1 planned and checked; ready to execute
+Resume file: .planning/phases/07.1-make-system-check-ids-unique-document-them-on-a-check-id-pag/07.1-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

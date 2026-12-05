@@ -1,7 +1,7 @@
 # API stability
 
 From release **1.0.0** on, django-crud-views follows [semantic versioning](https://semver.org/):
-breaking changes to the **stable public API** defined on this page only happen in major releases.
+breaking changes to the **stable public API** defined here and in the linked canonical inventories only happen in major releases.
 This policy is effective from **1.0.0**.
 
 Django 4.2, 5.2, 6.0 and 6.1 are supported. A Django version that has reached upstream
@@ -19,7 +19,7 @@ The public API is the set of names listed below and in the linked canonical inve
 
 Internal APIs may change in any release without notice.
 
-Public declarations below are **stable** unless explicitly marked **provisional**.
+Public declarations below and in the linked canonical inventories are **stable** unless explicitly marked otherwise.
 A minor release may change provisional APIs with changelog and migration guidance.
 A patch release preserves compatibility. Provisional APIs become stable only through
 explicit promotion by the maintainer.
@@ -29,6 +29,41 @@ explicit promotion by the maintainer.
 | Category | Tier | Canonical inventory |
 | --- | --- | --- |
 | Icon values, presets, registration and lookups | Stable | [Public icon API](../reference/icons.md#public-theme-api) |
+| Button-class registration and lookups | Stable | [Public button API](../reference/buttons.md#public-theme-api) |
+| Namespace, tooltip placement, data-prefix and label-floor registrations | Stable | [Public theme API](../reference/theme.md#public-theme-api) |
+| Asset registration, vendor helpers and pipeline sources | Stable | [Public asset API](../reference/assets.md#public-theme-api) |
+| Core and workflow class-key names | Stable | [Class table](../reference/buttons.md#the-class-table), including its breadcrumb, navbar, bulk and workflow tables |
+| Semantic icon-key names | Stable | [Default icon inventory](../reference/icons.md#default-table) |
+| Default CSS classes and icon glyphs | Presentation | Values in those class and icon tables |
+| Other leaf-template contexts | Provisional, except explicit stable contracts | [Button projections](../reference/buttons.md#the-leaf-contract), [form leaf](../reference/buttons.md#the-form-leaf-contract) and [template reference](../reference/templates.md) |
+| Object-detail bundle key / individual asset paths | Stable / Provisional | [Object-detail assets](../reference/assets.md#object-detail-tab-initialization-order) |
+
+Minor releases may add keys but may not rename or remove them. Default CSS class values and icon glyphs are presentation:
+they may change in a minor release with a changelog note. This does not make structural behavior arbitrary presentation:
+element selection, grouping, label resolution, escaping and authorization retain their documented contracts.
+Provisional contexts follow the minor-release changelog/migration and patch-compatibility rule above. Existing explicit
+stable template contracts, including the base/layout, navbar and bulk contracts below, keep their guarantees.
+Experimental navigation retains its exact separate inventory and opt-in app ownership below; its defaults are not core keys.
+
+`_REGISTRY` and `_get_default_button_classes` remain internal; theme tests use public
+`get_button_classes()` from the button reference. Public projections do not expose private producer classes,
+normalizers, traversal helpers or caches.
+
+### Data-attribute ownership
+
+Core reserves `data-cv-*`. Third-party apps may use an app-named sub-prefix such as `data-cv-typeahead-*`.
+The configured native provider prefix (for example `bs`) is independent of this ownership rule.
+Documented core attributes follow the [browser contract](../reference/javascript.md#data-attributes).
+The experimental markers retain their experimental tier. These eight undocumented attributes remain internal:
+
+- `data-cv-access-results`
+- `data-cv-access-row`
+- `data-cv-access-trace`
+- `data-cv-guardian-policy`
+- `data-cv-trace-outcome`
+- `data-cv-trace-result`
+- `data-cv-trace-summary`
+- `data-cv-url`
 
 ## Public API
 
@@ -52,9 +87,6 @@ explicit promotion by the maintainer.
 
 **Modal requests (provisional)** — `crud_views.lib.view`:
 `cv_is_modal_request`
-
-**Button classes** — `crud_views.lib.button_classes`:
-`register_button_classes`, `get_button_classes`, `get_button_class`
 
 **Tables (stable)** — `crud_views.lib.table`:
 `Table`, `LinkDetailColumn`, `UUIDLinkDetailColumn`, `LinkChildColumn`, `LinkDetailColumnMixin`,

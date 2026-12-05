@@ -30,22 +30,9 @@ NAMES = re.compile(rf"`{IDENTIFIER}`(?:\s*,\s*`{IDENTIFIER}`)*\.?")
 ROOT = POLICY.parents[2]
 REFERENCE_SECTIONS = {
     "docs/reference/icons.md": ("## Public theme API", "crud_views"),
-}
-PENDING_PHASE_07 = {
-    ("crud_views.lib", "register_data_prefix"),
-    ("crud_views.lib", "register_js_namespace"),
-    ("crud_views.lib", "register_tooltip_placements"),
-    ("crud_views.lib.view.label_mode", "register_label_mode_defaults"),
-    ("crud_views.lib.icons", "Icon"),
-    ("crud_views.lib.icons", "BOOTSTRAP_ICONS"),
-    ("crud_views.lib.icons", "register_icon_library"),
-    ("crud_views.lib.icons", "register_icons"),
-    ("crud_views.lib.assets", "Asset"),
-    ("crud_views.lib.assets", "register_assets"),
-    ("crud_views.lib.vendor", "VendorSpec"),
-    ("crud_views.lib.vendor", "vendor"),
-    ("crud_views.lib.vendor", "check_vendored"),
-    ("crud_views.lib.pipeline", "cv_sources"),
+    "docs/reference/buttons.md": ("## Public theme API", "crud_views"),
+    "docs/reference/theme.md": ("## Public theme API", "crud_views"),
+    "docs/reference/assets.md": ("## Public theme API", "crud_views"),
 }
 # (file, module, name) -> owner of the remaining canonical-import migration.
 TEMPORARY_PATH_EXCEPTIONS = {
@@ -225,14 +212,14 @@ def module_ancestors(module):
 
 def assert_consumer_imports_listed(imports, declarations, recipe_ranges):
     pairs = {(module, name) for module, name, *_ in declarations}
-    allowed_modules = set().union(*(module_ancestors(module) for module, _ in pairs | PENDING_PHASE_07))
+    allowed_modules = set().union(*(module_ancestors(module) for module, _ in pairs))
     for kind, module, name, source, line in imports:
         location_pairs = {(path, symbol) for file, path, symbol in TEMPORARY_PATH_EXCEPTIONS if file == source}
         start, end = recipe_ranges.get(RECIPE_SOURCE, (0, 0))
         if source == RECIPE_SOURCE and start < line < end:
             location_pairs |= RECIPE_IMPORT_ALIASES.keys()
         if kind == "from":
-            allowed = (module, name) in pairs | PENDING_PHASE_07 | location_pairs
+            allowed = (module, name) in pairs | location_pairs
         else:
             location_modules = set().union(*(module_ancestors(path) for path, _ in location_pairs))
             allowed = module in allowed_modules | location_modules
@@ -468,18 +455,20 @@ def test_consumer_snippets_are_never_executed(tmp_path):
     assert not sentinel.exists()
 
 
-@pytest.mark.parametrize("module,name", sorted(PENDING_PHASE_07))
-def test_pending_names_are_exact_module_name_pairs(module, name):
-    declarations = parse_import_declarations(POLICY.read_text())
-    imports = parse_consumer_imports(f"from {module} import {name}", "docs/theme.md")
-    assert_consumer_imports_listed(imports, declarations, {})
-    for invalid_module, invalid_name in ((module + ".wrong", name), (module, "UnlistedSibling")):
-        imports = parse_consumer_imports(f"from {invalid_module} import {invalid_name}", "docs/theme.md")
-        with pytest.raises(
-            AssertionError,
-            match=re.escape(f"docs/theme.md:1: unlisted consumer import {invalid_module}.{invalid_name}"),
-        ):
-            assert_consumer_imports_listed(imports, declarations, {})
+def test_reference_consumer_imports_require_exact_module_name_pairs():
+    declarations = collect_import_declarations(ROOT)
+    for module, name, source, _ in declarations:
+        if source not in REFERENCE_SECTIONS:
+            continue
+        imports = parse_consumer_imports(f"from {module} import {name}", "docs/theme.md")
+        assert_consumer_imports_listed(imports, declarations, {})
+        for invalid_module, invalid_name in ((module + ".wrong", name), (module, "UnlistedSibling")):
+            imports = parse_consumer_imports(f"from {invalid_module} import {invalid_name}", "docs/theme.md")
+            with pytest.raises(
+                AssertionError,
+                match=re.escape(f"docs/theme.md:1: unlisted consumer import {invalid_module}.{invalid_name}"),
+            ):
+                assert_consumer_imports_listed(imports, declarations, {})
 
 
 @pytest.mark.parametrize("source,module,name", TEMPORARY_PATH_EXCEPTIONS)
@@ -574,7 +563,7 @@ def test_plain_imports_validate_paths_without_attribute_analysis(module):
     text = f"import {module} as alias\nalias.unlisted_attribute()\n"
     imports = parse_consumer_imports(text, "docs/recipe.md")
     assert imports == [("import", module, None, "docs/recipe.md", 1)]
-    assert_consumer_imports_listed(imports, parse_import_declarations(POLICY.read_text()), {})
+    assert_consumer_imports_listed(imports, collect_import_declarations(ROOT), {})
     with pytest.raises(AssertionError, match=rf"{module}.unlisted_attribute"):
         assert_consumer_imports_listed(
             parse_consumer_imports(f"from {module} import unlisted_attribute", "docs/recipe.md"),
@@ -837,12 +826,13 @@ def test_theme_policy_has_category_and_prefix_boundaries():
     assert "[what a theme may rely on](../development/stability.md#theme-and-extension-api)" in theme
 
 
-def reference_fixture(tmp_path, text):
-    for source, content in {
+def reference_fixture(tmp_path, text, source="docs/reference/icons.md"):
+    for file, content in {
         "docs/development/stability.md": POLICY.read_text(),
-        "docs/reference/icons.md": text,
+        **{path: (ROOT / path).read_text() for path in REFERENCE_SECTIONS},
+        source: text,
     }.items():
-        path = tmp_path / source
+        path = tmp_path / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content)
     return tmp_path
@@ -891,6 +881,25 @@ def test_reference_guard_rejects_duplicate_policy_names(tmp_path):
     text = "## Public theme API\n\n**Views** — `crud_views.lib.views`:\n`ListView`\n"
     with pytest.raises(ValueError, match=r"docs/reference/icons.md:3: duplicate name 'ListView'.*stability.md"):
         collect(reference_fixture(tmp_path, text))
+
+
+@pytest.mark.parametrize("source", REFERENCE_SECTIONS)
+@pytest.mark.parametrize(
+    "mutation", ["missing-section", "duplicate-section", "empty-section", "wrong-owner", "duplicate"]
+)
+def test_each_reference_section_fails_closed(tmp_path, source, mutation):
+    text = (ROOT / source).read_text()
+    heading = REFERENCE_SECTIONS[source][0]
+    block = first_actual_block(text)
+    changed = {
+        "missing-section": text.replace(heading, "## Not the inventory", 1),
+        "duplicate-section": text + f"\n{heading}\n",
+        "empty-section": text.replace(heading, heading + "\n\n## End inventory", 1),
+        "wrong-owner": text.replace(block, block.replace("crud_views.", "crud_views_guardian.", 1), 1),
+        "duplicate": text.replace(block, block + "\n\n" + block, 1),
+    }[mutation]
+    with pytest.raises(ValueError, match=re.escape(source)):
+        collect_import_declarations(reference_fixture(tmp_path, changed, source))
 
 
 def test_manage_setting_compatibility_is_explicit():

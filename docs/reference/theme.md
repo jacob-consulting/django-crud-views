@@ -15,6 +15,19 @@ template override by name, resolved through Django's app template loader.
     The [Theme example](https://django-crud-views-demo.onrender.com/theming/) in the live demo points from here and, once it is live, to the
     Tabler theme demo — log in as `alice` / `alice`. See [Live demo](../getting_started/demo.md) for data resets and wake-up time.
 
+See [what a theme may rely on](../development/stability.md#theme-and-extension-api) for compatibility tiers
+and the canonical inventories. Registration does not promote experimental or private implementation details.
+
+## Public theme API
+
+These startup registrations are stable at the supported behavior and limits described below.
+
+**Browser integration (stable)** — `crud_views.lib`:
+`register_js_namespace`, `register_tooltip_placements`, `register_data_prefix`
+
+**Label-mode floors (stable)** — `crud_views.lib.view.label_mode`:
+`register_label_mode_defaults`
+
 ## How resolution works
 
 Every crud_views template lives under a `crud_views/` directory, e.g.

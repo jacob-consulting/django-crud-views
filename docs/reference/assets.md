@@ -43,7 +43,25 @@ Rules:
   (and jQuery-based extensions) load it anywhere before `DOMContentLoaded`.
   See [JavaScript](javascript.md#jquery).
 
+## Public theme API
+
+These declarations are stable under the [API stability policy](../development/stability.md#theme-and-extension-api),
+at their documented startup, lazy-resolution and validation boundaries.
+
+**Asset registration (stable)** — `crud_views.lib.assets`:
+`Asset`, `register_assets`
+
+**Vendor helpers (stable)** — `crud_views.lib.vendor`:
+`vendor`, `VendorSpec`, `check_vendored`
+
+**Pipeline sources (stable)** — `crud_views.lib.pipeline`:
+`cv_sources`
+
 ## Object-detail tab initialization order
+
+The object-detail bundle key `crud_views_object_detail` is **stable**. Individual asset paths, including
+`crud_views_object_detail/js/tabs.js`, are **provisional**: minor releases may change them with changelog and
+migration guidance; patch releases preserve compatibility. Prefer the registered bundle to a copied path list.
 
 Core `crud_views/js/adapters.js` must load before the registered object-detail `tabs.js` extension.
 For [startup registration](theme.md#javascript-namespace-and-tooltip-placements), render `#cv-config` and make the

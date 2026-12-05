@@ -5,13 +5,13 @@ current_phase: "06.67"
 current_phase_name: "Restructure the 1.0 migration guide so upgraders start with the checklist (#443)"
 current_plan: 1
 status: verifying
-stopped_at: Completed 06.67-01-PLAN.md; phase verification and human review pending
-last_updated: "2026-12-05T12:38:58.046Z"
+stopped_at: Phase 06.67 verified 14/14; one human UAT check pending
+last_updated: "2026-12-05T13:07:55.902Z"
 last_activity: 2026-12-05
-last_activity_desc: Plan 06.67-01 completed; phase verification and human review pending
-state_head: 6656deba6dc3aee06f1caa3acfbc8b1ff96814f4
+last_activity_desc: Phase 06.67 executed and independently verified; human UAT pending
+state_head: 01117498f2a807501b098053991598c1765baaae
 progress:
-  total_phases: 82
+  total_phases: 81
   completed_phases: 73
   total_plans: 410
   completed_plans: 410
@@ -29,12 +29,12 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 
 ## Current Position
 
-Phase: 06.67 (Restructure the 1.0 migration guide so upgraders start with the checklist (#443)) — VERIFYING
+Phase: 06.67 (Restructure the 1.0 migration guide so upgraders start with the checklist (#443)) — HUMAN UAT PENDING
 Current Plan: 1
 Total Plans in Phase: 1
-Status: Plan 06.67-01 complete — phase verification and human review pending
-Last activity: 2026-12-05 — Plan 06.67-01 completed with recorded automated acceptance
-Next: Continue phase verification and `$gsd-verify-work 06.67`; 06.66 and 06.68 remain parallel wave 2 work.
+Status: Plan 06.67-01 complete — 14/14 verified; one human UAT check pending
+Last activity: 2026-12-05 — Independent verification confirmed 14/14; WR-01 fixed; human UAT saved
+Next: `$gsd-verify-work 06.67` for the one human reading-route/readability check; 06.66 and 06.68 remain parallel wave 2 work.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
@@ -73,9 +73,12 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 - Phase 06.67 plan 01 is complete: full Python 21,445 passed (29 existing skips, six warnings), docs 833,
   JavaScript 584, browser 45, navigation 11 and Node contracts 13 passed; strict docs build passed.
-  Independent phase verification and human readability remain pending. Other future phases retain their assignments.
+  Independent verification passed 14/14 automated truths; human readability remains pending in 06.67-UAT.md.
+  WR-01 is fixed: nine affected tests and a refreshed 45-case browser run pass. Broad results precede only that
+  test-assertion correction. UI audit found inherited theme issues, no phase-introduced regression.
+  Other future phases retain their assignments.
 - Open integration obligation: remove migration CardAction exemption when the actual 06.66 guard is integrated;
-  guard absent at observed 06.66 revision 4b7201aaca8c0fdcdfbf30f32fd7978e599f9c89. WINDOWS 66–69 retain
+  guard still absent at verifier-observed 06.66 revision 41d39d2904d50e3c4547398ab46f56f1fa5b1358. WINDOWS 66–69 retain
   human/integration and existing skipped-test evidence limits; no implicit approval or waiver.
 - Retain phase-specific deferred reviews, security limitations and unexecuted runtime/downstream checks.
   In particular, 06.64's deferred docs-job timeout advisory and 06.67 migration-guide handoff remain recorded.
@@ -85,9 +88,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T12:38:47.053Z
-Stopped at: Completed 06.67-01-PLAN.md; phase verification and human review pending
-Resume file: None
+Last session: 2026-12-05T13:07:55.902Z
+Stopped at: Phase 06.67 verified 14/14; one human UAT check pending
+Resume file: .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-UAT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

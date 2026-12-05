@@ -292,11 +292,11 @@ The initial no-ID spec-less probe skip is superseded by a probe of these concret
 
 ### Stability policy (plan 4)
 
-- [ ] **STAB-01**: `docs/development/stability.md` lists the theme surface (icons, buttons, alerts, JavaScript adapters/events/DOM contract, theme hooks, leaf templates) with explicit names, no wildcards
-- [ ] **STAB-02**: Names are classified into stable / provisional / internal tiers
-- [ ] **STAB-03**: `tests/test1/test_stability_doc.py` checks both directions: every documented name exists, and every public theme name is documented
-- [ ] **STAB-04**: A public `is_library_renderer(prefix, callable)` (or equivalent) helper replaces the theme's need for `_get_renderers` / `_icon_str`
-- [ ] **STAB-05**: The stability doc lists dependency floors (crispy-forms, crispy-bootstrap5, django-tables2, Bootstrap)
+- [ ] **STAB-01**: `docs/development/stability.md` tiers the theme surface by category; names are listed once in the reference pages, with no wildcards
+- [ ] **STAB-02**: The tiers are stable / presentation / provisional / internal; provisional uses Phase 06.66's definition: minor releases may change it with changelog and migration notes, while patch releases preserve compatibility
+- [ ] **STAB-03**: Extend Phase 06.66's existing three-way guard in `tests/test1/test_stability_doc.py`: preserve policy/import/export checks; compare reference tables in both directions with `DEFAULT_ICONS`, `DEFAULT_BUTTON_CLASSES` plus workflow keys, `LEAF_KEYS`, `LOCATIONS` and registered template tags with their agreed tiers; verify all nine stable template files exist; empty and delete `PENDING_PHASE_07`
+- [ ] **STAB-04**: Add the public `get_icon_renderer(prefix)` lookup, equivalent to `_get_renderers().get(prefix)`; Tabler and CoreUI follow-up PRs use it and the existing public `resolve_icon(value)` instead of `_get_renderers` / `_icon_str` plus manual prefix splitting, with actual branch scan/check evidence and maintainer-approved delivery
+- [ ] **STAB-05**: Phase 07.2 verifies dependency floors (crispy-forms, crispy-bootstrap5, django-tables2, Bootstrap) and documents them in the stability policy
 - [ ] **STAB-06**: `theme.md` cross-references "what a theme may rely on"; theme part of #89 closed
 
 ### Header-icon suppression (inserted Phase 06.23, #329)

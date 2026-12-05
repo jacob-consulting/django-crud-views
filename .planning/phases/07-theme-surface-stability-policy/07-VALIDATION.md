@@ -42,7 +42,7 @@ PYTHONPATH="$PWD/src" "${CV_PHASE_PY:?Select the verified test interpreter}" -m 
 Documentation command:
 
 ```bash
-PYTHONPATH="$PWD/src" "${CV_PHASE_PY:?Select the verified test interpreter}" -m mkdocs build --strict --site-dir "${TMPDIR:-/tmp}/cv-0668-docs"
+PYTHONPATH="$PWD/src" "${CV_PHASE_PY:?Select the verified test interpreter}" -m mkdocs build --strict --site-dir "${TMPDIR:-/tmp}/cv-phase07-plan04-evidence/site"
 ```
 
 ## Sampling Rate
@@ -61,14 +61,14 @@ Final task mapping below is a plan, not an execution result. Each PLAN has the f
 
 | Task | Wave | Coverage / requirements | Verification | Threat Ref | Status |
 |---|---|---|---|---|---|
-| 07-01-01 | 1 | Consumer registration→parsing→lookup plus canonical declaration; STAB-01/02/03/04, D-01/02/03/05 | Import-origin probe; icon + stability suites, two workers; identical callable/no invocation and rejected nonexistent import | T-07-01, T-07-02 | Pending |
-| 07-01-02 | 1 | Lookup failure/cache/precedence cases and Added entry; STAB-04, D-03 | Existing icon suite, serial because tiny; identity/None/cache semantics and retained parser cases | T-07-01 | Pending |
+| 07-01-01 | 1 | Consumer registration→parsing→lookup plus canonical declaration; STAB-01/02/03/04, D-01/02/03/05 | Import-origin probe; icon + stability suites, two workers; identical callable/no invocation and rejected nonexistent import | T-07-01, T-07-02 | Locally verified; 07-01-SUMMARY.md and final core run below |
+| 07-01-02 | 1 | Lookup failure/cache/precedence cases and Added entry; STAB-04, D-03 | Existing icon suite, serial because tiny; identity/None/cache semantics and retained parser cases | T-07-01 | Locally verified; 07-01-SUMMARY.md and final core run below |
 | 07-02-01 | 2 | Canonical declarations, tiers, prefix rule, pending exemption removal, theme reliance link; STAB-01/02/03/06, D-02/04/05 | Stability + bulk docs + link docs + experimental inventory, two workers | T-07-02, T-07-04 | Locally verified; see 07-02 evidence below |
 | 07-02-02 | 2 | Exact icon/class/workflow/leaf/location/live-tag equality; STAB-03, D-05 | Stability + catalogue, two workers; missing/stale/untiered/malformed/duplicate mutations and valid controls | T-07-03 | Locally verified; see 07-02 evidence below |
 | 07-02-03 | 2 | CSS/browser tiers and every earlier handoff disposition; STAB-01/02, D-01/07/08 | Stability + conditional/presentation/theme-adoption docs + experimental inventory, two workers; source-row review | T-07-04, T-07-05 | Locally verified; source review recorded, human acceptance not inferred |
-| 07-03-01 | 3 | Five real template context contracts; STAB-01/02, AC-02 | Base-template + bulk docs, two workers; real escaping/request/CSRF/breadcrumb/frame/shell behavior | T-07-06, T-07-07 | Pending |
-| 07-03-02 | 3 | Four remaining contexts, exact nine names and direct stock existence; STAB-01/02/03, AC-01/02 | Base-template + stability + theme-adoption docs, two workers; masked missing-stock-file and reference-row mutations | T-07-07, T-07-08 | Pending |
-| 07-04-01 | 4 | D-06 wording/07.2 ownership; complete local regression/strict docs/Ruff; all five core requirements | Full pytest with four workers, strict MkDocs, changed-file Ruff; requirement diff review | T-07-03 through T-07-08 | Pending |
+| 07-03-01 | 3 | Five real template context contracts; STAB-01/02, AC-02 | Base-template + bulk docs, two workers; real escaping/request/CSRF/breadcrumb/frame/shell behavior | T-07-06, T-07-07 | Locally verified; 07-03-SUMMARY.md and final core run below |
+| 07-03-02 | 3 | Four remaining contexts, exact nine names and direct stock existence; STAB-01/02/03, AC-01/02 | Base-template + stability + theme-adoption docs, two workers; masked missing-stock-file and reference-row mutations | T-07-07, T-07-08 | Locally verified; 07-03-SUMMARY.md and final core run below |
+| 07-04-01 | 4 | D-06 wording/07.2 ownership; complete local regression/strict docs/Ruff; all five core requirements | Full pytest with four workers, strict MkDocs, changed-file Ruff; requirement diff review | T-07-03 through T-07-08 | Locally verified; external acceptance remains pending |
 | 07-04-02 | 4 | Concrete companion patches, scans/checks and prepared issue coverage; STAB-04/06, AC-03/05 | Actual companion commands and exact no-match scans; source-bound JSON/patch completeness check | T-07-09 | Pending |
 | 07-04-03 | 4 | Maintainer-owned external delivery; STAB-04/06, AC-03/05 | Blocking human-action checkpoint; published-state read-back and automated receipt assertions | T-07-09, T-07-10 | Pending |
 
@@ -82,7 +82,7 @@ Focused preservation command (run if equivalent final-source evidence is not alr
 PYTHONPATH="$PWD/src" "${CV_PHASE_PY:?Select the verified test interpreter}" -m pytest tests/test1/test_bulk_docs.py tests/test1/test_link_access_docs.py tests/test1/test_experimental_navigation_inventory.py tests/test1/test_conditional_migration_docs.py tests/test1/test_presentation_migration_docs.py tests/test1/test_theme_adoption_docs.py tests/test1/test_base_template_docs.py tests/test1/test_stability_doc.py tests/test1/test_template_tag_catalogue.py tests/test1/test_icons_registry.py -n 4 -q
 ```
 
-Failure means a retained policy/recipe/helper/catalogue assertion fails. Broad/strict commands inherit the already working 06.68 invocation; the historical docs output directory is intentionally reused, not a phase-acceptance claim. The actual source provenance probe in 07-01 is mandatory before tests.
+Failure means a retained policy/recipe/helper/catalogue assertion fails. Broad/strict commands inherit the already working invocation; execution uses a unique Phase 07 documentation output directory under the orchestrator's explicit instruction. The historical 06.68 output is not reused. The actual source provenance probe is mandatory before tests.
 
 ## Test-First Coverage Within the Owning Tasks
 
@@ -390,3 +390,49 @@ companion/issue delivery remain with their assigned later plans and owners.
 [workflow-body]: ../../../docs/reference/theme.md#copied-workflow-action-template
 [standalone]: ../../../docs/reference/theme.md#standalone-library-form-recipe
 [cancel]: ../../../docs/reference/buttons.md#cancel-links
+
+## 07-04 Final core execution evidence
+
+Recorded on 2026-12-05 against **`f641496e010577a584a5906d574119e37934a6ce`** on `gsd/phase-07`.
+Working directory: `/home/alex/projects/workspaces/cv-phase-07/django-crud-views`.
+Prepared interpreter: `/home/alex/projects/alex/django-crud-views/.venv/bin/python`, Python **3.12.3**,
+Django **6.1.2**. An assertion verified `crud_views.__file__` equals this worktree's
+`src/crud_views/__init__.py` before testing. `PYTHONPATH="$PWD/src"` binds every core test/build command.
+No package was installed or upgraded. Source, documentation, tests, changelog and migration guide were
+unchanged throughout this collection; subsequent plan-04 edits are requirement/evidence artifacts only.
+
+| Check | Actual result | Duration / evidence |
+| --- | --- | --- |
+| `PYTHONPATH="$PWD/src" "$CV_PHASE_PY" -m pytest tests -n 4` | **21,870 passed, 29 skipped, 6 warnings**, exit 0 | **708.36s (11m48s)**; `/tmp/cv-phase07-plan04-evidence/core-pytest.log` |
+| Final preservation selection listed above | Reused **706 passed**, no skips/warnings, at `81b4c6d8` | **16.08s**; 07-03-SUMMARY.md; `git diff 81b4c6d8 -- src docs tests CHANGELOG.md` is empty |
+| `PYTHONPATH="$PWD/src" "$CV_PHASE_PY" -m mkdocs build --strict --site-dir /tmp/cv-phase07-plan04-evidence/site` | Passed, exit 0, no strict build warning | **1.47s**; `mkdocs.log` beside the core log |
+| `"$CV_PHASE_PY" -m ruff check src/crud_views/lib/icons.py tests/test1/test_icons_registry.py tests/test1/test_stability_doc.py tests/test1/test_base_template_docs.py` | All checks passed, exit 0 | Not separately timed; executed once on final source |
+| Matching `ruff format --check` on the same four files | Four files already formatted, exit 0 | Not separately timed; executed once on final source |
+| Requirement wording and retained ownership | Only STAB-01 through STAB-05 text changed; all checkboxes, STAB-06 and traceability rows unchanged | Exact old/new assertions and diff review |
+| Documentation destinations used by the proposed issue body | Eight distinct current-source page/anchor pairs resolve in the strict build | No claim that unpublished GitHub source links already resolve |
+| `git diff --check` | Passed | No changed production messages or new translatable strings |
+
+The 29 skips are not passing coverage. This run's default summary does not enumerate individual skip
+reasons; none are inferred. Six warnings match the retained earlier suite categories: two
+`UnorderedObjectListWarning` reports from `test_campaign_list_sort_by_state[state]` / `[-state]`, and
+four `RemovedInDjango2028Warning` reports for the test `Book.from_db()` override lacking `fetch_mode`
+during `test_delete_collection_loader_error_propagates_unchanged` (ProtectedError/RestrictedError,
+False/True). No skip was added/suppressed and no unrelated warning cleanup was attempted.
+
+The Added `get_icon_renderer` entry was reviewed and retained unchanged, together with every existing
+changelog entry. No Breaking entry was added. Migration headings/anchors/checklist order, 07.1's check-ID
+ownership, 07.2's dependency floors and 06.69's tutorial exception remain intact. STAB-05 explicitly stays
+with 07.2; its floors are neither selected nor accepted here. No fresh JS/browser/assistive-technology,
+installed-distribution, supported-version matrix or hosted advisory-canary result is claimed.
+
+| Acceptance criterion | Local evidence | Outstanding acceptance |
+| --- | --- | --- |
+| AC-01: categories, prefix rule and negative guard cases | 07-01/02/03 summaries; all included in 21,870 passing tests; no `PENDING_PHASE_07` in the guard | Phase verification and human classification judgment remain separate |
+| AC-02: nine template contexts | 07-03 real render and independent stock-file tests; strict docs and full core pass | Phase verification remains separate |
+| AC-03: public lookup and actual companion branches | Core lookup/consumer/cache tests pass; downstream preparation is tracked in the separate handoff/evidence artifacts | Both published companion PR receipts required |
+| AC-04: STAB wording and owners | Exact D-06 diff plus unchanged checkbox/STAB-06/traceability assertions | Maintainer review; no global requirement checked off |
+| AC-05: reliance link, strict docs and issue #89 | Reliance link/reference guards and strict docs pass | Actual approved/published theme disposition required; #89 observed OPEN |
+
+This establishes **core-ready/external-pending**, not phase completion. The explicit 07-04-03 publication
+checkpoint remains blocking. Its receipt assertion is reserved for actual delivery/read-back; a draft,
+approval alone or an unrelated default-branch canary cannot satisfy it.

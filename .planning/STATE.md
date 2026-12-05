@@ -1,20 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.66"
-current_phase_name: Classify the documented app-developer API in stability.md and guard it in three directions
-current_plan: 6
-status: verifying
-stopped_at: Completed 06.66-06-PLAN.md; ready for phase review and verification
-last_updated: "2026-12-05T14:28:06.396Z"
+current_phase: "06.67"
+current_phase_name: "Restructure the 1.0 migration guide so upgraders start with the checklist (#443)"
+current_plan: Not started
+status: planning
+stopped_at: Phase 06.66 complete, ready to plan Phase 06.67
+last_updated: "2026-12-05T14:51:44.018Z"
 last_activity: 2026-12-05
-last_activity_desc: Completed Phase 06.66 plan 06; ready for review and verification
-state_head: 7215a3d857298098b20c57dd342f6f6b356b6a0b
+last_activity_desc: Phase 06.66 complete, transitioned to Phase 06.67
+state_head: 281eaee9628be2fe507f7f2b0ab49347a5ef9f50
 progress:
-  total_phases: 82
-  completed_phases: 73
+  total_phases: 81
+  completed_phases: 74
   total_plans: 415
   completed_plans: 415
+  percent: 91
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -25,32 +26,34 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.66 — Classify the documented app-developer API in stability.md and guard it in three directions
+**Current focus:** Phase 06.66 verified and ready to ship; continue the assigned 06.67/06.68 wave 2 work.
 
 ## Current Position
 
-Phase: 06.66 (Classify the documented app-developer API in stability.md and guard it in three directions) — READY FOR VERIFICATION
-Current Plan: 6
-Total Plans in Phase: 6
-Status: All plans executed — ready for independent phase review and verification
-Last activity: 2026-12-05 — Completed plan 06.66-06; 21,591 core tests passed, example/strict-docs gates passed and issue 89 coverage delivered
-Next: Independent review and verification for Phase 06.66; 06.67 and 06.68 remain parallel wave 2 work.
+Phase: 06.67 — Restructure the 1.0 migration guide so upgraders start with the checklist (#443)
+Current Plan: Not started
+Total Plans in Phase: 0
+Status: Ready to plan
+Last activity: 2026-12-05 — Phase 06.66 complete, transitioned to Phase 06.67
+Next: `$gsd-ship` for verified Phase 06.66; continue 06.67 and 06.68 in their assigned workspaces.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
-Completed Phases: 73
-Progress: 73/81 active phases complete (90%); 415/415 retained plans have matching summaries; Phase 06.66 awaits independent review and verification.
+Completed Phases: 74
+Progress: 74/81 active phases complete (91%); 415/415 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
-- Wave 2: 06.66 API classification, 06.67 migration guide, 06.68 base-template/layout contract.
+- Wave 2: ship verified 06.66 API classification; 06.67 migration guide and 06.68 base-template/layout contract remain.
 - Wave 3: 06.69 tutorial, 7 theme stability, 07.1 check IDs, 07.2 dependency floors.
 - Wave 4: 8 rc1 release and ecosystem launch.
 - Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 
 - Rc1 wave 1: 06.60–06.65 complete; PRs #456, #455, #457, #452, #450 and #454 merged.
 - Phase 06.64: 3/3 plans, phase-branch verification 14/14 and maintainer UAT 5/5 passed.
@@ -81,7 +84,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
-- No new execution blocker was established by this tracking audit; planning for future phases remains undone.
+- Phase 06.66 has no verification gaps or outstanding human checks. GSD completion warnings are parser limits: example-relative command references in plan 04 summary, and local AC wording in ROADMAP rather than global REQ IDs. Both are accounted for in VERIFICATION; no STAB requirement was reassigned.
 - Retain phase-specific deferred reviews, security limitations and unexecuted runtime/downstream checks.
   In particular, 06.64's deferred docs-job timeout advisory and 06.67 migration-guide handoff remain recorded.
 - Earlier advisory obligations, including Phase 4 Info findings and 06.7's query-visibility acceptance record,
@@ -90,8 +93,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T14:27:54.547Z
-Stopped at: Completed 06.66-06-PLAN.md; ready for phase review and verification
+Last session: 2026-12-05T14:53:09.978198+00:00
+Stopped at: Phase 06.66 complete, ready to plan Phase 06.67
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

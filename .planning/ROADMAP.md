@@ -95,7 +95,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.63: Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439) (INSERTED)** - rc1 wave 1: Django coverage, release-version tooling, demo pin and current security policy. (completed 2026-12-04)
 - [x] **Phase 06.64: Fix the README quick start and make every reference page reachable (#440) (INSERTED)** - rc1 wave 1: execute the real quick start, cover documentation navigation and remove reference process wording. (completed 2026-12-05)
 - [x] **Phase 06.65: Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) (INSERTED)** - rc1 wave 1: non-blocking theme checks against the PR's core checkout. (completed 2026-12-04)
-- [ ] **Phase 06.66: Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) (INSERTED)** - rc1 wave 2: explicit API tiers, template-tag catalogue and export/docs guard.
+- [x] **Phase 06.66: Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) (INSERTED)** - rc1 wave 2: explicit API tiers, template-tag catalogue and export/docs guard. (completed 2026-12-05)
 - [ ] **Phase 06.67: Restructure the 1.0 migration guide so upgraders start with the checklist (#443) (INSERTED)** - rc1 wave 2: checklist-first guide, grouped TOC and preserved links/tests.
 - [ ] **Phase 06.68: Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) (INSERTED)** - rc1 wave 2: copy-paste template docs and layout-chain warning.
 - [ ] **Phase 06.69: Make the tutorial runnable part by part, with a checkpoint test (#445) (INSERTED)** - rc1 wave 3: self-contained tutorial checkpoints, subprocess verification and current screenshots.
@@ -3092,7 +3092,7 @@ via the PR #453 replay); WINDOWS 60/61 fixed. Shipped in PR #454.
 **Out of scope:** Theme/extension-author names and data-attribute policy (Phase 07), plus API redesign/renaming. `PENDING_PHASE_07` covers `register_data_prefix`, `register_js_namespace`, `register_tooltip_placements`, `register_label_mode_defaults`, icons/assets/vendor and `pipeline.cv_sources`, exactly as specified in #442.
 **Wave coordination:** Preserve 06.67's migration-guide and 06.69's cv-synced import ownership; 06.68 documents base-template usage while this phase owns policy rows. Keep all wave 2 changelog additions when resolving shared headings.
 **Approved planning amendments:** [Phase context](phases/06.66-classify-the-documented-app-developer-api-in-stability-md-an/06.66-CONTEXT.md), D-09–D-11: retain the exact internal settings-fixture recipe exception; bound plain imports to module-path validation and use distribution metadata for the example version; expose the eight-name provisional deletion API with an identity-preserving public native-blocker exception and explicit caller responsibilities. Preserve existing deletion behavior.
-**Plans:** 6/6 plans executed
+**Plans:** 6/6 plans complete
 
 Plans:
 **Wave 1**
@@ -3466,7 +3466,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439) | 4/4 | Complete | 2026-12-04 |
 | 06.64. Fix the README quick start and make every reference page reachable (#440) | 3/3 | Complete | 2026-12-05 |
 | 06.65. Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) | 1/1 | Complete | 2026-12-04 |
-| 06.66. Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) | 6/6 | In Progress | - |
+| 06.66. Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) | 6/6 | Complete    | 2026-12-05 |
 | 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 0/TBD | Not planned | - |
 | 06.68. Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) | 0/TBD | Not planned | - |
 | 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 0/TBD | Not planned | - |

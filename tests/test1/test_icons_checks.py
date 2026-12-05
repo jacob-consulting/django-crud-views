@@ -1,4 +1,4 @@
-"""System checks crud_views.E350/E351/W352/W353 for the icon registry."""
+"""Icon registry checks, including independent prefix and semantic-alias warnings."""
 
 import pytest
 from django.test import override_settings
@@ -85,11 +85,40 @@ def test_w352_registered_prefix_ok():
         assert check_icons() == []
 
 
-def test_w352_name_to_name():
+def test_w357_name_to_name():
     with override_settings(CRUD_VIEWS_ICONS={"list": "detail"}):
         messages = check_icons()
-    assert ids(messages) == ["crud_views.W352"]
+    assert ids(messages) == ["crud_views.W357"]
     assert "detail" in messages[0].msg
+
+
+def test_icon_warning_conditions_are_independently_silenced():
+    with override_settings(CRUD_VIEWS_ICONS={"list": "zz:rows", "create": "detail"}):
+        messages = check_icons()
+    assert [(m.id, m.level, m.msg, m.hint, m.obj) for m in messages] == [
+        (
+            "crud_views.W352",
+            30,
+            "Icon 'list' = 'zz:rows' uses unregistered library prefix 'zz'.",
+            "Register the library in CRUD_VIEWS_ICON_LIBRARIES.",
+            None,
+        ),
+        (
+            "crud_views.W357",
+            30,
+            "Icon 'create' = 'detail' refers to another icon name; use 'prefix:name' or a raw class.",
+            "Use a 'prefix:name' value or a raw CSS class.",
+            None,
+        ),
+    ]
+    for silenced, expected in (
+        ([], [False, False]),
+        (["crud_views.W352"], [True, False]),
+        (["crud_views.W357"], [False, True]),
+        (["crud_views.W352", "crud_views.W357"], [True, True]),
+    ):
+        with override_settings(SILENCED_SYSTEM_CHECKS=silenced):
+            assert [message.is_silenced() for message in messages] == expected
 
 
 def test_w352_raw_class_ok():

@@ -36,8 +36,7 @@ Define a form, then a view with `cv_key` and `cv_path` set:
 from django.forms.fields import CharField
 from django.utils.translation import gettext as _
 from crud_views.lib.crispy import Column12, CrispyModelForm, CrispyViewMixin
-from crud_views.lib.views import MessageMixin
-from crud_views.lib.views.form import CustomFormViewPermissionRequired
+from crud_views.lib.views import CustomFormViewPermissionRequired, MessageMixin
 from crud_views.lib.viewset import ViewSet
 from .models import Author
 
@@ -127,7 +126,7 @@ class AuthorContactView(MessageMixin, CrispyViewMixin, CustomFormViewPermissionR
 Use `CustomFormNoObjectView` when the form is not tied to a specific model instance:
 
 ```python
-from crud_views.lib.views.form import CustomFormNoObjectViewPermissionRequired
+from crud_views.lib.views import CustomFormNoObjectViewPermissionRequired
 
 
 class SiteFeedbackView(CrispyViewMixin, CustomFormNoObjectViewPermissionRequired):
@@ -179,7 +178,7 @@ Extend the contact form example with `cv_permission = "contact"`:
 ```python
 from django.forms.fields import CharField
 from crud_views.lib.crispy import Column12, CrispyModelForm, CrispyViewMixin
-from crud_views.lib.views.form import CustomFormViewPermissionRequired
+from crud_views.lib.views import CustomFormViewPermissionRequired
 from crud_views.lib.viewset import ViewSet
 from myapp.models import Author
 

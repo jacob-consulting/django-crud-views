@@ -161,7 +161,7 @@ def _inventory():
         core.OrderedUpView,
         core.OrderedUpViewPermissionRequired,
         core.OrderedDownView,
-        core.OrderedUpDownPermissionRequired,
+        core.OrderedDownViewPermissionRequired,
         guardian.GuardianCreateViewPermissionRequired,
         guardian.GuardianUpdateViewPermissionRequired,
         guardian.GuardianDeleteViewPermissionRequired,

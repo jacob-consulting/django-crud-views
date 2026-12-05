@@ -1,4 +1,66 @@
-"""Issue #76: curated public-API surface for the workflow & polymorphic extensions."""
+"""Curated public-API surface for core views and the workflow & polymorphic extensions."""
+
+
+def test_core_views_exports_every_name_in_all():
+    import crud_views.lib.views as views
+
+    for name in views.__all__:
+        assert getattr(views, name, None) is not None, (
+            f"{name} is in __all__ but not resolvable from crud_views.lib.views"
+        )
+
+
+def test_core_form_and_manage_exports_preserve_identity():
+    import crud_views.lib.views as views
+    from crud_views.lib.views.form import (
+        CustomFormNoObjectView,
+        CustomFormNoObjectViewPermissionRequired,
+        CustomFormView,
+        CustomFormViewPermissionRequired,
+    )
+    from crud_views.lib.views.manage import ManageView
+
+    for implementation in (
+        CustomFormView,
+        CustomFormNoObjectView,
+        CustomFormViewPermissionRequired,
+        CustomFormNoObjectViewPermissionRequired,
+        ManageView,
+    ):
+        name = implementation.__name__
+        assert name in views.__all__, f"{name} is missing from crud_views.lib.views.__all__"
+        assert getattr(views, name, None) is implementation, f"{name} must preserve its defining class identity"
+
+
+def test_manage_class_dotted_setting_path_remains_valid():
+    from django.utils.module_loading import import_string
+
+    from crud_views.lib.settings import CrudViewsSettings
+    from crud_views.lib.views.manage import ManageView
+
+    assert import_string("crud_views.lib.views.manage.ManageView") is ManageView
+    assert CrudViewsSettings.model_fields["manage_view_class"].default is None
+
+
+def test_ordered_down_export_preserves_class_and_permission_contract():
+    from crud_views.lib.view import CrudViewPermissionRequiredMixin
+    from crud_views.lib.views import OrderedDownViewPermissionRequired
+    from crud_views.lib.views.action_ordered import OrderedDownView
+    from crud_views.lib.views.action_ordered import OrderedDownViewPermissionRequired as implementation
+
+    assert OrderedDownViewPermissionRequired is implementation
+    assert implementation.__bases__ == (CrudViewPermissionRequiredMixin, OrderedDownView)
+    assert implementation.cv_permission == "change"
+
+
+def test_ordered_down_former_name_not_exported():
+    import crud_views.lib.views as views
+    from crud_views.lib.views import action_ordered
+
+    former_name = "OrderedUp" + "DownPermissionRequired"
+    assert not hasattr(views, former_name)
+    assert not hasattr(action_ordered, former_name)
+    assert former_name not in views.__all__
 
 
 def test_polymorphic_lib_exports_every_name_in_all():

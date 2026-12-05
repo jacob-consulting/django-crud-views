@@ -13,7 +13,7 @@ from crud_views.lib.views import (
     ListViewTableFilterMixin,
     ListViewTableMixin,
     MessageMixin,
-    OrderedUpDownPermissionRequired,
+    OrderedDownViewPermissionRequired,
     OrderedUpViewPermissionRequired,
     UpdateViewPermissionRequired,
 )
@@ -167,7 +167,7 @@ class BookUpView(BreadcrumbMixin, MessageMixin, OrderedUpViewPermissionRequired)
     cv_message_template_code = _("Moved book “{{ object }}” up")
 
 
-class BookDownView(BreadcrumbMixin, MessageMixin, OrderedUpDownPermissionRequired):
+class BookDownView(BreadcrumbMixin, MessageMixin, OrderedDownViewPermissionRequired):
     cv_viewset = cv_book
     cv_message_template_code = _("Moved book “{{ object }}” down")
 

@@ -302,7 +302,7 @@ A service that opens `transaction.atomic(durable=True)` refuses to run inside an
 and raises `RuntimeError`. Turn the view's transaction off and let the service own it:
 
 ```python
-from crud_views.lib.views.form import CustomFormViewPermissionRequired
+from crud_views.lib.views import CustomFormViewPermissionRequired
 
 
 class ImportView(CustomFormViewPermissionRequired):

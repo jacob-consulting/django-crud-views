@@ -1,7 +1,7 @@
 from .action import ActionView, ActionViewPermissionRequired
 from .action_ordered import (
     OrderedDownView,
-    OrderedUpDownPermissionRequired,
+    OrderedDownViewPermissionRequired,
     OrderedUpView,
     OrderedUpViewPermissionRequired,
 )
@@ -10,7 +10,14 @@ from .child import RedirectChildView
 from .create import CreateView, CreateViewParentMixin, CreateViewPermissionRequired
 from .delete import DeleteView, DeleteViewPermissionRequired
 from .detail import DetailView, DetailViewPermissionRequired
+from .form import (
+    CustomFormNoObjectView,
+    CustomFormNoObjectViewPermissionRequired,
+    CustomFormView,
+    CustomFormViewPermissionRequired,
+)
 from .list import ListView, ListViewPermissionRequired
+from .manage import ManageView
 from .mixins import ListViewTableFilterMixin, ListViewTableMixin, MessageMixin
 from .update import UpdateView, UpdateViewPermissionRequired
 
@@ -22,6 +29,10 @@ __all__ = [
     "CreateView",
     "CreateViewParentMixin",
     "CreateViewPermissionRequired",
+    "CustomFormNoObjectView",
+    "CustomFormNoObjectViewPermissionRequired",
+    "CustomFormView",
+    "CustomFormViewPermissionRequired",
     "DeleteView",
     "DeleteViewPermissionRequired",
     "DetailView",
@@ -30,9 +41,10 @@ __all__ = [
     "ListViewPermissionRequired",
     "ListViewTableFilterMixin",
     "ListViewTableMixin",
+    "ManageView",
     "MessageMixin",
     "OrderedDownView",
-    "OrderedUpDownPermissionRequired",
+    "OrderedDownViewPermissionRequired",
     "OrderedUpView",
     "OrderedUpViewPermissionRequired",
     "RedirectChildView",

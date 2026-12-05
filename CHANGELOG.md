@@ -20,6 +20,10 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Breaking
 
+- **Ordered-view permission class rename** (#438): `OrderedUpDownPermissionRequired` is now
+  `OrderedDownViewPermissionRequired`. This is a direct pre-1.0 rename with no compatibility alias or error shim.
+  Update imports and subclasses using the [rename migration](docs/migrating-1.0.md#ordered-view-permission-class-rename).
+
 - **Experimental navigation tree styles** (#430): ordinary group appearance now belongs to
   `experimental-navigation-tree:group`, whose default is `fw-medium text-decoration-underline`.
   The list default is `list-unstyled mb-0`, and the toggle default is `btn btn-outline-secondary p-2`;
@@ -802,6 +806,10 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 - **Django 6.1 support** (#439): Django 6.1 joins the supported series alongside
   Django 4.2, 5.2 and 6.0.
+
+- **Public form and manage view exports** (#438): `CustomFormView`, `CustomFormNoObjectView`,
+  `CustomFormViewPermissionRequired`, `CustomFormNoObjectViewPermissionRequired` and `ManageView` are now
+  available from `crud_views.lib.views`, preserving the existing class objects and behavior.
 
 - **Experimental navigation** (#423): opt-in `crud_views_experimental.navigation` ships in 1.0.0 with named
   static/dynamic menus, owner-rooted complete entity trees, explicit CRUD targets, scoped active selection,

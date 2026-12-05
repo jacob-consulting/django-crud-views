@@ -296,8 +296,7 @@ required before the `POST` is accepted):
 
 ```python
 from crud_views.lib.crispy import CrispyDeleteForm, CrispyViewMixin
-from crud_views.lib.views import MessageMixin
-from crud_views.lib.views.form import CustomFormViewPermissionRequired
+from crud_views.lib.views import CustomFormViewPermissionRequired, MessageMixin
 
 
 class S3FileDeleteView(ResourceViewMixin, CrispyViewMixin, MessageMixin, CustomFormViewPermissionRequired):

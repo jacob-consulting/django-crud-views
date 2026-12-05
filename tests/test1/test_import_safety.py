@@ -230,6 +230,53 @@ FIRST_IMPORTS = [
 ]
 
 
+CORE_IMPORT_ENTRIES = [
+    "crud_views.lib.viewset",
+    "crud_views.lib.views",
+    "crud_views.lib.views.manage",
+    "crud_views.checks",
+]
+
+
+@pytest.mark.parametrize("first_module", CORE_IMPORT_ENTRIES)
+def test_core_form_and_manage_exports_in_fresh_import_orders(first_module):
+    code = textwrap.dedent(
+        f"""
+        from importlib import import_module
+
+        import django
+        from django.conf import settings
+
+        settings.configure(INSTALLED_APPS=["django.contrib.contenttypes", "django.contrib.auth"])
+        django.setup()
+
+        import_module({first_module!r})
+        for module in {CORE_IMPORT_ENTRIES!r}:
+            if module != {first_module!r}:
+                import_module(module)
+
+        from crud_views.lib import views
+        from crud_views.lib.views import form, manage
+
+        for implementation in (
+            form.CustomFormView,
+            form.CustomFormNoObjectView,
+            form.CustomFormViewPermissionRequired,
+            form.CustomFormNoObjectViewPermissionRequired,
+            manage.ManageView,
+        ):
+            name = implementation.__name__
+            assert name in views.__all__, name
+            assert getattr(views, name, None) is implementation, name
+
+        print("CORE-IMPORT-OK")
+        """
+    )
+    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=30)
+    assert result.returncode == 0, result.stderr
+    assert "CORE-IMPORT-OK" in result.stdout
+
+
 def test_object_detail_mapping_without_polymorphic(tmp_path):
     """Exact ordinary base/child/proxy mappings work with both optional packages absent."""
     app = tmp_path / "mappingapp"

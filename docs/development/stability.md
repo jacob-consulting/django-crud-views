@@ -2,7 +2,10 @@
 
 From release **1.0.0** on, django-crud-views follows [semantic versioning](https://semver.org/):
 breaking changes to the **public API** defined on this page only happen in major releases.
-This policy is effective as of 0.14.0 so that 1.0.0 can ship against a settled surface.
+This policy is effective from **1.0.0**.
+
+Django 4.2, 5.2, 6.0 and 6.1 are supported. A Django version that has reached upstream
+end of life may be dropped in a minor release, with notice in the changelog.
 
 ## The rule
 
@@ -24,16 +27,25 @@ Internal APIs may change in any release without notice.
 `ViewSet`, `ParentViewSet`
 
 **View base** — `crud_views.lib.view`:
-`CrudView`, `CrudViewPermissionRequiredMixin`, `Variant` (`crud_views.lib.view.variant`)
+`CrudView`, `CrudViewPermissionRequiredMixin`, `Variant`
 
 **Button classes** — `crud_views.lib.button_classes`:
 `register_button_classes`, `get_button_classes`, `get_button_class`
 
 **Views** — `crud_views.lib.views`:
-`ListView`, `DetailView`, `CreateView`, `UpdateView`, `DeleteView`,
-`ActionView`, `OrderedUpView`, `OrderedDownView`, `CustomFormView`, `CustomFormNoObjectView`,
-`CardListView`, `ManageView` — each with its `*PermissionRequired` variant — plus the mixins
+`ListView`, `ListViewPermissionRequired`, `DetailView`, `DetailViewPermissionRequired`,
+`CreateView`, `CreateViewPermissionRequired`, `UpdateView`, `UpdateViewPermissionRequired`,
+`DeleteView`, `DeleteViewPermissionRequired`, `ActionView`, `ActionViewPermissionRequired`,
+`OrderedUpView`, `OrderedUpViewPermissionRequired`, `OrderedDownView`, `OrderedDownViewPermissionRequired`,
+`CustomFormView`, `CustomFormViewPermissionRequired`, `CustomFormNoObjectView`,
+`CustomFormNoObjectViewPermissionRequired`, `CardListView`, `CardListViewPermissionRequired`, `ManageView`,
 `CreateViewParentMixin`, `ListViewTableMixin`, `ListViewTableFilterMixin`, `MessageMixin`
+
+`ManageView` enforces its manage group itself; it has no separate permission-required variant.
+The dotted setting value `crud_views.lib.views.manage.ManageView` remains valid for `CRUD_VIEWS_MANAGE_VIEW_CLASS`.
+Existing `crud_views.lib.views.form` and `crud_views.lib.views.manage` submodule imports
+continue to work but receive no general stability promise. The dotted setting value is a compatibility
+exception; the setting's default remains `None`.
 
 `DetailView` is the simple, template-driven detail view. Rich property-display detail
 (structured property groups, previously on `DetailView` via django-object-detail) lives in the
@@ -42,19 +54,24 @@ optional `crud_views_object_detail` app as `ObjectDetailView`
 
 **Crispy forms integration** — `crud_views.lib.crispy`:
 `CrispyViewMixin`, `CrispyModelForm`, `CrispyForm`, `CrispyDeleteForm`, `Submit`, `Button`, `Reset`,
-`Column1` … `Column12`
+`Column1`, `Column2`, `Column3`, `Column4`, `Column5`, `Column6`,
+`Column7`, `Column8`, `Column9`, `Column10`, `Column11`, `Column12`
 
 **Formsets (declaration surface)** — `crud_views.lib.formsets`:
-`FormSetMixin`, `FormSets`, `FormSet`, `InlineFormSet`, `Formsets`, `FormControl` — i.e.
-exactly the names exported by the package. The formsets machinery behind them (rendering
+`FormSetMixin`, `FormSets`, `FormSet`, `InlineFormSet`, `Formsets`, `FormControl`
+
+The formsets machinery behind them (rendering
 tree, per-formset plumbing) is internal, and stays internal in 1.0.
 
 **Resources** — `crud_views.lib.resource`:
 `Resource`, `ResourceViewMixin`
 
 **ViewSet Navigation** — `crud_views.lib.navbar`:
-`NavBar`, `NavItem`, `CrudViewNavBarMixin`, the per-view `cv_navbar` attachment, and the
-`{% cv_navbar %}`, `{% cv_navbar_identity %}` and `{% cv_navbar_items %}` tags in the `crud_views` tag library. The declaration fields and supported behavior in the
+`NavBar`, `NavItem`, `CrudViewNavBarMixin`
+
+The public surface also includes the per-view `cv_navbar` attachment and the
+`{% cv_navbar %}`, `{% cv_navbar_identity %}` and `{% cv_navbar_items %}` tags in the `crud_views` tag library.
+The declaration fields and supported behavior in the
 [ViewSet Navigation reference](../reference/navbar.md) are stable at 1.0 under this policy.
 The override contract includes exactly `crud_views/tags/navbar.html`,
 `crud_views/tags/navbar_identity.html`, and `crud_views/tags/navbar_items.html`, with the documented
@@ -74,7 +91,9 @@ There is no navbar-specific provisional exception: public breaking changes follo
 deprecation and migration policy below.
 
 **Bulk actions** — `crud_views.lib.bulk`:
-`BulkSelectionMixin`, `BulkFormViewPermissionRequired` and `BulkConfirmForm`; the attributes
+`BulkSelectionMixin`, `BulkFormViewPermissionRequired`, `BulkConfirmForm`
+
+The contract also includes the attributes
 `cv_bulk_actions`, `cv_bulk_max`, `cv_bulk_confirm` and `cv_bulk_objects`; the hooks
 `cv_bulk_has_permission(obj)` and `cv_bulk_check(obj)`; and the read-only property `cv_bulk_header`.
 The POST fields are `cv_bulk_ids`, `cv_bulk_blocked_ids` and `cv_bulk_stage`; the `cv_bulk_` prefix is reserved.
@@ -96,7 +115,9 @@ There is no bulk-specific provisional exception: public breaking changes follow 
 deprecation and migration policy below.
 
 **Link access** — `crud_views.lib.link_access`:
-`check_link_access`, `LinkAccess`, `LinkAccess.ALLOWED`, `LinkAccess.DENIED_PERMISSION` and
+`check_link_access`, `LinkAccess`
+
+The enum members are `LinkAccess.ALLOWED`, `LinkAccess.DENIED_PERMISSION` and
 `LinkAccess.DENIED_STATE`. The function takes positional-or-keyword `target` and `user`, with keyword-only
 `obj` and `known_ancestors`. `LinkAccess` is a regular enum: only `ALLOWED` is truthy.
 Both denial members are false, and members are not interchangeable with raw strings.
@@ -126,22 +147,36 @@ An override of `cv_form_valid_process` has no effect on a bulk destination; appl
 
 ### `crud_views_workflow`
 
-Public import path: `crud_views_workflow.lib` —
+**Workflow** — `crud_views_workflow.lib`:
 `WorkflowView`, `WorkflowViewPermissionRequired`, `WorkflowModelMixin`, `WorkflowForm`,
-`BadgeEnum`, `WorkflowComment`. The `WorkflowInfo` model stays at `crud_views_workflow.models`,
-and the `on_transition` hook is the documented overridable method on `WorkflowView` (it runs inside the transaction; `context["workflow_info"]` is available in `cv_on_commit`).
+`BadgeEnum`, `WorkflowComment`
+
+**Workflow history model** — `crud_views_workflow.models`:
+`WorkflowInfo`
+
+The `on_transition` hook is the documented overridable method on `WorkflowView`
+(it runs inside the transaction; `context["workflow_info"]` is available in `cv_on_commit`).
 
 ### `crud_views_polymorphic`
 
-Public import path: `crud_views_polymorphic.lib` —
-`PolymorphicCreateSelectView`, `PolymorphicCreateView`, `PolymorphicUpdateView`,
-`PolymorphicDeleteView`, `PolymorphicDetailView` — each with its `*PermissionRequired`
-variant — plus the `PolymorphicContentTypeForm` used by the create-select flow.
+**Polymorphic views and form** — `crud_views_polymorphic.lib`:
+`PolymorphicCreateSelectView`, `PolymorphicCreateSelectViewPermissionRequired`,
+`PolymorphicCreateView`, `PolymorphicCreateViewPermissionRequired`,
+`PolymorphicUpdateView`, `PolymorphicUpdateViewPermissionRequired`,
+`PolymorphicDeleteView`, `PolymorphicDeleteViewPermissionRequired`,
+`PolymorphicDetailView`, `PolymorphicDetailViewPermissionRequired`, `PolymorphicContentTypeForm`
+
+`PolymorphicContentTypeForm` is used by the create-select flow.
 
 ### `crud_views_guardian`
 
-`GuardianViewSet`, `GuardianManageView`, and the `Guardian*PermissionRequired` view variants
-(list, card list, detail, create, update, delete, action).
+**Guardian ViewSet** — `crud_views_guardian.lib.viewset`:
+`GuardianViewSet`
+
+**Guardian views** — `crud_views_guardian.lib.views`:
+`GuardianManageView`, `GuardianListViewPermissionRequired`, `GuardianCardListViewPermissionRequired`,
+`GuardianDetailViewPermissionRequired`, `GuardianCreateViewPermissionRequired`,
+`GuardianUpdateViewPermissionRequired`, `GuardianDeleteViewPermissionRequired`, `GuardianActionViewPermissionRequired`
 
 ## Experimental navigation
 
@@ -404,7 +439,7 @@ unknown-key checks and default → theme → project precedence; no new registry
 Stable NavBar, breadcrumbs, link checker, request authorization and non-opt-in output are
 not reclassified by this experiment.
 
-### Example-only surfaces and Phase 7 handoff
+### Example-only surfaces
 
 The five example models are `PageDefinition`, `QuestionDefinition`,
 `QuestionnaireAnswer`, `PageAnswer` and `QuestionAnswer`; their migration, forms,
@@ -432,13 +467,6 @@ diagnostics observable without changing library logging policy. The app's
 `crud_views_experimental/locale/de/LC_MESSAGES` PO/MO pair owns library navigation labels;
 `examples/bootstrap5/locale/de/LC_MESSAGES` owns the catalogue, section and Help translations.
 Translation tests restore the caller's language. These catalogue additions do not create a new locale API.
-
-Phase 7 must retain this explicit tier when extending the broader stability guard. The
-bounded guard in `tests/test1/test_experimental_navigation_inventory.py` compares AST,
-file, template and browser discovery with the exact rows above in both directions. It also
-mutates real discovery inputs to reject unknown additions and rejects removed/stale rows.
-It does not claim that Phase 7's repository-wide public-surface freeze is finished. New
-surfaces require classification and policy review, never a generic prefix allowlist.
 
 ## Deprecation policy (post-1.0)
 

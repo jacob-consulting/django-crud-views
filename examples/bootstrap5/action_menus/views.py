@@ -16,7 +16,7 @@ from crud_views.lib.views import (
     ListViewPermissionRequired,
     ListViewTableMixin,
     MessageMixin,
-    OrderedUpDownPermissionRequired,
+    OrderedDownViewPermissionRequired,
     OrderedUpViewPermissionRequired,
     UpdateViewPermissionRequired,
 )
@@ -151,7 +151,7 @@ class ChoreUpView(BreadcrumbMixin, MessageMixin, OrderedUpViewPermissionRequired
     cv_message_template_code = _("Moved chore “{{ object }}” up")
 
 
-class ChoreDownView(BreadcrumbMixin, MessageMixin, OrderedUpDownPermissionRequired):
+class ChoreDownView(BreadcrumbMixin, MessageMixin, OrderedDownViewPermissionRequired):
     cv_viewset = cv_chore
     cv_message_template_code = _("Moved chore “{{ object }}” down")
 

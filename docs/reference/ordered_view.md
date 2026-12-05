@@ -46,7 +46,7 @@ INSTALLED_APPS = [
 ```python
 from crud_views.lib.views import (
     OrderedUpViewPermissionRequired,
-    OrderedUpDownPermissionRequired,
+    OrderedDownViewPermissionRequired,
 )
 
 
@@ -54,7 +54,7 @@ class AuthorUpView(OrderedUpViewPermissionRequired):
     cv_viewset = cv_author
 
 
-class AuthorDownView(OrderedUpDownPermissionRequired):
+class AuthorDownView(OrderedDownViewPermissionRequired):
     cv_viewset = cv_author
 ```
 
@@ -76,7 +76,7 @@ class AuthorListView(ListViewTableMixin, ListViewPermissionRequired):
 | `OrderedUpView` | Moves the instance up in order (no permission check) |
 | `OrderedUpViewPermissionRequired` | Same, requires `change` permission |
 | `OrderedDownView` | Moves the instance down in order (no permission check) |
-| `OrderedUpDownPermissionRequired` | Same, requires `change` permission |
+| `OrderedDownViewPermissionRequired` | Same, requires `change` permission |
 
 ## Messages
 

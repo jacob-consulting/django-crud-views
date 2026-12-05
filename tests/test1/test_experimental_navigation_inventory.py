@@ -167,7 +167,7 @@ def test_inventory_has_explicit_lifecycle_and_release_policy():
         "../experimental/navigation.md",
         "minor release",
         "patch release",
-        "Phase 7",
+        "Example-only surfaces",
         "explicit promotion",
         "cv.adapters.collapse",
         "page_count",

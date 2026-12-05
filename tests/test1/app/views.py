@@ -20,7 +20,7 @@ from crud_views.lib.views import (
     ListViewTableFilterMixin,
     ListViewTableMixin,
     MessageMixin,
-    OrderedUpDownPermissionRequired,
+    OrderedDownViewPermissionRequired,
     OrderedUpViewPermissionRequired,
     UpdateViewPermissionRequired,
 )
@@ -126,7 +126,7 @@ class AuthorUpView(OrderedUpViewPermissionRequired):
     cv_viewset = cv_author
 
 
-class AuthorDownView(OrderedUpDownPermissionRequired):
+class AuthorDownView(OrderedDownViewPermissionRequired):
     cv_viewset = cv_author
 
 

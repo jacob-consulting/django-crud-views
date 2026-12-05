@@ -2674,3 +2674,23 @@ before injecting/showing a modal. See the complete [native-dialog recipe](refere
 The modal recovers focus lost during a 422 replacement and restores the opener after completed dismissal.
 If the opener is removed, disabled or hidden, a usable main landmark is preferred, then an external focusable
 control; the body is the last resort. Initial-show focus remains the adapter's responsibility.
+
+## Ordered-view permission class rename
+
+`OrderedUpDownPermissionRequired` is now `OrderedDownViewPermissionRequired`, matching the ordered-down
+action it provides. This is a direct pre-1.0 rename with no compatibility alias or error shim.
+
+Before:
+
+```python
+from crud_views.lib.views import OrderedUpDownPermissionRequired
+```
+
+After:
+
+```python
+from crud_views.lib.views import OrderedDownViewPermissionRequired
+```
+
+Update subclasses and other references to use `OrderedDownViewPermissionRequired`. Ordering behavior and
+the required `change` permission remain unchanged.

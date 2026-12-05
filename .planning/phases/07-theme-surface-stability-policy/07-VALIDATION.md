@@ -1,16 +1,16 @@
 ---
 phase: "07"
 slug: "theme-surface-stability-policy"
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: validated
+nyquist_compliant: true
+wave_0_complete: true
 created: "2026-12-05"
 ---
 
 # Phase 07 — Validation Strategy
 
-> Validation contract for execution. Research baselines are evidence of available infrastructure,
-> not acceptance of changes that have not been implemented.
+> Execution coverage audited on 2026-12-05. Source-bound results and actual publication receipts are
+> recorded below. Research baselines remain infrastructure evidence, not implementation acceptance.
 
 ## Test Infrastructure
 
@@ -57,7 +57,8 @@ PYTHONPATH="$PWD/src" "${CV_PHASE_PY:?Select the verified test interpreter}" -m 
 
 ## Per-Task Verification Map
 
-Final task mapping below is a plan, not an execution result. Each PLAN has the full command followed by an observable `fails_when`. Existing test files supply the harness; named new behavior/mutation cases must first fail and then pass during their owning task.
+The final task mapping below now records execution evidence. Each PLAN retains the full command and
+observable `fails_when`; the SUMMARY files record test-first and characterization results.
 
 | Task | Wave | Coverage / requirements | Verification | Threat Ref | Status |
 |---|---|---|---|---|---|
@@ -90,7 +91,7 @@ Failure means a retained policy/recipe/helper/catalogue assertion fails. Broad/s
 - 07-02-01: finite reference declaration tests; 07-02-02: section-bounded registry readers with missing/stale/untiered/malformed/duplicate mutations.
 - 07-02-03: D-07/D-08 category assertions and complete earlier-handoff disposition review.
 - 07-03-01/02: real context render tests, independent nine-name inventory and masked missing-stock-file mutation.
-- The existing suites are runnable infrastructure; all new cases are pending execution, not previously passing tests.
+- The SUMMARY files distinguish executed RED/GREEN cases from the already-green resolver characterization cases in 07-01-02.
 - No test framework installation or new browser harness is needed for this bounded phase.
 
 ## External and Manual Verifications
@@ -106,7 +107,9 @@ while required companion or issue evidence is missing. Do not fabricate downstre
 
 ## Multi-Source Coverage Audit
 
-`COVERED` means assigned to a concrete plan/task, never executed or accepted. Approved CONTEXT D-06 supersedes the older requirement wording. No required source item is intentionally omitted.
+This planning map assigns every source item to a concrete plan/task. Execution evidence in the per-task
+map and appended audits now verifies those assignments; the map alone is not a passing-test claim.
+Approved CONTEXT D-06 supersedes the older requirement wording. No required source item is omitted.
 
 | Source | ID / feature | Plan / task | Status |
 |---|---|---|---|
@@ -171,10 +174,16 @@ The assumption-delta outcome is **no-change**: generic roadmap wording does not 
 - [x] Each missing behavior check is assigned to its owning test-first task using the existing harness.
 - [x] Every automated plan command has an observable `<fails_when>` statement; no watch flags.
 - [x] Revision 1 observed validate-only results for all 14 exact automated commands: 14 `bash -n` passes and three embedded-Python `ast.parse` passes, with a record inside each owning verify block. These syntax checks executed no command body, application tests or builds and establish no implementation acceptance.
-- [ ] Focused feedback latency is measured against the 30-second target.
-- [ ] Execution evidence satisfies required coverage before `nyquist_compliant: true` is set.
+- [x] Focused feedback latency is measured against the 30-second target (final preservation: 706 tests in under 30 seconds; see 07-03-SUMMARY.md).
+- [x] All ten tasks have executable checks or verified external-action receipts; the five phase-owned STAB requirements have coverage.
 
-**Approval:** Pending execution evidence; this is a planning strategy.
+**Coverage audit:** Verified 2026-12-05. No missing test coverage identified. Source inspection confirms the
+lookup, bounded declaration/registry mutations, stock-template existence and escaping/request/form tests.
+Full core evidence (21,870 passed, 29 skipped, six warnings) remains current: `src`, `docs`, `tests` and
+CHANGELOG have no changes after tested `f641496e`. Both publication receipt assertions pass. The 108-row
+handoff inspection is recorded source review; no additional human aesthetic judgment is implied.
+STAB-05 remains owned by 07.2. Companion hosted test failures against old core main remain a merge
+dependency, not a passing hosted-matrix claim. Final phase goal verification is separate.
 
 ## 07-02 Earlier Handoff Disposition Review
 
@@ -489,3 +498,11 @@ workflows have only push/pull-request triggers and expose no core-source dispatc
 local `CRUD_VIEWS_SPEC` override. No existing bounded hosted source-override run is available.
 Core integration plus a successful ordinary companion CI rerun is a merge condition, recorded in
 [deferred-items.md](deferred-items.md); no merge, workflow redesign or dependency-floor change occurred.
+
+## Validation Audit 2026-12-05
+
+| Metric | Count |
+|---|---|
+| Gaps found | 0 |
+| Resolved | 0 |
+| Escalated | 0 |

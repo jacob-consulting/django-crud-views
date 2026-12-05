@@ -159,7 +159,8 @@ def test_delivered_release_and_migration_guidance():
         assert "delivered `cv_manage_view` command" in text
         assert issue_reference in text
         assert "manage.md#cv_manage_view" in text
-        assert "configuration-dump command (#371) is not included" not in text
+        normalized = text.replace("[#371](https://github.com/jacob-consulting/django-crud-views/issues/371)", "#371")
+        assert "configuration-dump command (#371) is not included" not in normalized
     # The artifact is produced by plan05; only the final delivery check reads its existence.
     assert (ROOT / "docs/reference/cv_manage_view.schema.json").is_file()
     assert "[complete generated JSON Schema](cv_manage_view.schema.json)" in reference("manage")

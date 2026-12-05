@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: 5
-status: verifying
-stopped_at: Phase 06.69 planned and independently verified; five plans ready to execute
-last_updated: "2026-12-05T23:15:05.884Z"
+status: Awaiting human verification
+stopped_at: Phase 06.69 executed (5/5); verification human_needed, awaiting hosted CI and five UAT entries
+last_updated: "2026-12-05T23:48:59.026133+00:00"
 last_activity: 2026-12-05
-last_activity_desc: Phase 06.69 execution started
-state_head: bb7a50e958b9ddd6aed6beeb3357185c003ff9f8
+last_activity_desc: Phase 06.69 local execution and reviews complete; acceptance pending
+state_head: cc843badf8050b43060b1b58d53f39afd4d67a70
 progress:
-  total_phases: 82
+  total_phases: 81
   completed_phases: 76
   total_plans: 422
-  completed_plans: 417
+  completed_plans: 422
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -25,21 +25,21 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+**Current focus:** Phase 06.69 implementation and reviews are complete; hosted CI and planned acceptance reviews remain.
 
 ## Current Position
 
-Phase: 06.69 (Make the tutorial runnable part by part, with a checkpoint test (#445)) — EXECUTING
-Current Plan: 5
+Phase: 06.69 (Make the tutorial runnable part by part, with a checkpoint test (#445)) — AWAITING ACCEPTANCE
+Current Plan: 5/5 executed
 Total Plans in Phase: 5
-Status: Verifying
-Last activity: 2026-12-05 — Phase 06.69 execution started
-Next: Run $gsd-execute-phase 06.69.
+Status: Awaiting human verification
+Last activity: 2026-12-05 — Phase 06.69 verified 29/30 truths; human_needed
+Next: Run $gsd-verify-work 06.69 for the saved acceptance checklist; AC-01 requires hosted CI evidence.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 76
-Progress: 76/81 active phases complete ([█████████░] 94%); 417/422 retained plans have matching summaries.
+Progress: 76/81 active phases complete ([█████████░] 94%); 422/422 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -51,6 +51,15 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 06.69: 5/5 plans executed; independent verification 29/30 truths and 19/19 decisions.
+  Core 21,637 passed/31 conditional or existing skips; examples 923 plus 350 subtests, with the
+  jsdom prerequisite skip closed by a targeted pass. All 14 supported checkpoint sessions passed
+  before the final test-only WR-01 fix; final affected checks passed on Django 4.2/5.2/6.1.
+  Independent reviewer closed WR-01; security 8/8 closed. UI 20/24 with three optional advisories.
+  UAT contains five pending entries: hosted CI plus four planned acceptance reviews, including two
+  explicit artifact-transparency/maintainability judgments. Browser evidence is already recorded;
+  no repeat walkthrough is requested. No public-index, hosted CI or phase-completion claim.
 
 - Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 
@@ -119,8 +128,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Session Continuity
 
 Last session: 2026-12-05T17:10:49.090Z
-Stopped at: Phase 06.69 planned and independently verified; five plans ready to execute
-Resume file: .planning/phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-01-PLAN.md
+Stopped at: Phase 06.69 executed (5/5); verification human_needed, awaiting hosted CI and five UAT entries
+Resume file: .planning/phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-UAT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

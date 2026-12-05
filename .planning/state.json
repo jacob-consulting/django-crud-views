@@ -410,9 +410,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 78 of 82 · 76% · executing"
+    "command": "$gsd-verify-work 06.69",
+    "label": "Complete phase 06.69 acceptance",
+    "reason": "5/5 plans executed; hosted CI and five saved UAT entries pending"
   },
-  "updated_at": "2026-12-05T21:58:45.149Z"
+  "updated_at": "2026-12-05T23:48:59.026133+00:00"
 }

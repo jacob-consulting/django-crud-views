@@ -3,19 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.67"
 current_phase_name: "Restructure the 1.0 migration guide so upgraders start with the checklist (#443)"
-current_plan: 0
-status: executing
-stopped_at: Phase 06.67 planned and verified; ready to execute
-last_updated: "2026-12-05T12:09:19.566Z"
+current_plan: 1
+status: verifying
+stopped_at: Completed 06.67-01-PLAN.md; phase verification and human review pending
+last_updated: "2026-12-05T12:38:58.046Z"
 last_activity: 2026-12-05
-last_activity_desc: Phase 06.67 planned and independently verified; ready to execute
-state_head: f9c65db088546c19b0876cdd23ccd2abc8796523
+last_activity_desc: Plan 06.67-01 completed; phase verification and human review pending
+state_head: 6656deba6dc3aee06f1caa3acfbc8b1ff96814f4
 progress:
-  total_phases: 81
+  total_phases: 82
   completed_phases: 73
   total_plans: 410
-  completed_plans: 409
-  percent: 90
+  completed_plans: 410
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,21 +25,21 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.67 is planned and ready to execute; wave 1 implementation PRs are merged and accepted.
+**Current focus:** Phase 06.67 — Restructure the 1.0 migration guide so upgraders start with the checklist (#443)
 
 ## Current Position
 
-Phase: 06.67 (Restructure the 1.0 migration guide so upgraders start with the checklist (#443)) — READY TO EXECUTE
-Current Plan: 0
+Phase: 06.67 (Restructure the 1.0 migration guide so upgraders start with the checklist (#443)) — VERIFYING
+Current Plan: 1
 Total Plans in Phase: 1
-Status: Ready to execute
-Last activity: 2026-12-05 — Planned Phase 06.67; one plan passed independent verification with no blockers or warnings.
-Next: `$gsd-execute-phase 06.67`; 06.66 and 06.68 remain parallel wave 2 work.
+Status: Plan 06.67-01 complete — phase verification and human review pending
+Last activity: 2026-12-05 — Plan 06.67-01 completed with recorded automated acceptance
+Next: Continue phase verification and `$gsd-verify-work 06.67`; 06.66 and 06.68 remain parallel wave 2 work.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 73
-Progress: 73/81 active phases complete ([█████████░] 90%); 409/410 retained plans have matching summaries.
+Progress: 73/81 active phases complete ([█████████░] 90%); 410/410 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -67,10 +66,17 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Maintainability is a hard constraint. Use bounded changes and preserve each phase's accepted exclusions.
 - Keep future phase scopes and assignments from the approved rc1 roadmap, including 07.2's dependency floors.
 - Phase 7 inventories implemented contracts; use PROJECT decisions and the phase reports for detailed handoffs.
+- [Phase 06.67]: Preserve every existing migration assertion and parameter case while aligning selectors with the approved order and issue links.
+- [Phase 06.67]: Keep the absent 06.66 documentation-import guard as an explicit integration obligation; no substitute guard or sibling mutation.
 
 ### Pending Todos and Concerns
 
-- Phase 06.67 planning passed; implementation and acceptance checks remain pending. Other future phases retain their assignments.
+- Phase 06.67 plan 01 is complete: full Python 21,445 passed (29 existing skips, six warnings), docs 833,
+  JavaScript 584, browser 45, navigation 11 and Node contracts 13 passed; strict docs build passed.
+  Independent phase verification and human readability remain pending. Other future phases retain their assignments.
+- Open integration obligation: remove migration CardAction exemption when the actual 06.66 guard is integrated;
+  guard absent at observed 06.66 revision 4b7201aaca8c0fdcdfbf30f32fd7978e599f9c89. WINDOWS 66–69 retain
+  human/integration and existing skipped-test evidence limits; no implicit approval or waiver.
 - Retain phase-specific deferred reviews, security limitations and unexecuted runtime/downstream checks.
   In particular, 06.64's deferred docs-job timeout advisory and 06.67 migration-guide handoff remain recorded.
 - Earlier advisory obligations, including Phase 4 Info findings and 06.7's query-visibility acceptance record,
@@ -79,9 +85,15 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T12:07:39.476Z
-Stopped at: Phase 06.67 planned and verified; ready to execute
-Resume file: .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-01-PLAN.md
+Last session: 2026-12-05T12:38:47.053Z
+Stopped at: Completed 06.67-01-PLAN.md; phase verification and human review pending
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.
+
+## Performance Metrics
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 06.67 P01 | 22 min | 3 tasks | 11 files |

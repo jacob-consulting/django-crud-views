@@ -68,9 +68,9 @@ Final task mapping below is a plan, not an execution result. Each PLAN has the f
 | 07-02-03 | 2 | CSS/browser tiers and every earlier handoff disposition; STAB-01/02, D-01/07/08 | Stability + conditional/presentation/theme-adoption docs + experimental inventory, two workers; source-row review | T-07-04, T-07-05 | Locally verified; source review recorded, human acceptance not inferred |
 | 07-03-01 | 3 | Five real template context contracts; STAB-01/02, AC-02 | Base-template + bulk docs, two workers; real escaping/request/CSRF/breadcrumb/frame/shell behavior | T-07-06, T-07-07 | Locally verified; 07-03-SUMMARY.md and final core run below |
 | 07-03-02 | 3 | Four remaining contexts, exact nine names and direct stock existence; STAB-01/02/03, AC-01/02 | Base-template + stability + theme-adoption docs, two workers; masked missing-stock-file and reference-row mutations | T-07-07, T-07-08 | Locally verified; 07-03-SUMMARY.md and final core run below |
-| 07-04-01 | 4 | D-06 wording/07.2 ownership; complete local regression/strict docs/Ruff; all five core requirements | Full pytest with four workers, strict MkDocs, changed-file Ruff; requirement diff review | T-07-03 through T-07-08 | Locally verified; external acceptance remains pending |
+| 07-04-01 | 4 | D-06 wording/07.2 ownership; complete local regression/strict docs/Ruff; all five core requirements | Full pytest with four workers, strict MkDocs, changed-file Ruff; requirement diff review | T-07-03 through T-07-08 | Locally verified; unchanged source evidence reused at publication |
 | 07-04-02 | 4 | Concrete companion patches, scans/checks and prepared issue coverage; STAB-04/06, AC-03/05 | Actual companion commands and exact no-match scans; source-bound JSON/patch completeness check | T-07-09 | Locally verified; 07-DOWNSTREAM-HANDOFF.md and 07-downstream-evidence.json |
-| 07-04-03 | 4 | Maintainer-owned external delivery; STAB-04/06, AC-03/05 | Blocking human-action checkpoint; published-state read-back and automated receipt assertions | T-07-09, T-07-10 | Awaiting explicit publication authorization and actual receipts; blocking-human |
+| 07-04-03 | 4 | Maintainer-owned external delivery; STAB-04/06, AC-03/05 | Explicit maintainer approval; published-state read-back and automated receipt assertions | T-07-09, T-07-10 | Publication verified; both PR heads/bodies and issue closure read back on 2026-12-05 |
 
 T-07-SC is reserved in every plan: no installation/upgrade is planned. ASVS level 1; high findings block. A missing downstream runtime is an explicit evidence blocker, not permission for an unreviewed install.
 
@@ -409,7 +409,7 @@ unchanged throughout this collection; subsequent plan-04 edits are requirement/e
 | `"$CV_PHASE_PY" -m ruff check src/crud_views/lib/icons.py tests/test1/test_icons_registry.py tests/test1/test_stability_doc.py tests/test1/test_base_template_docs.py` | All checks passed, exit 0 | Not separately timed; executed once on final source |
 | Matching `ruff format --check` on the same four files | Four files already formatted, exit 0 | Not separately timed; executed once on final source |
 | Requirement wording and retained ownership | Only STAB-01 through STAB-05 text changed; all checkboxes, STAB-06 and traceability rows unchanged | Exact old/new assertions and diff review |
-| Documentation destinations used by the proposed issue body | Eight distinct current-source page/anchor pairs resolve in the strict build | No claim that unpublished GitHub source links already resolve |
+| Documentation destinations used by the issue body | Eight distinct current-source page/anchor pairs resolve in the strict build | Published immutable source paths additionally verified through GitHub contents/blob identities |
 | `git diff --check` | Passed | No changed production messages or new translatable strings |
 
 The 29 skips are not passing coverage. This run's default summary does not enumerate individual skip
@@ -429,15 +429,15 @@ installed-distribution, supported-version matrix or hosted advisory-canary resul
 | --- | --- | --- |
 | AC-01: categories, prefix rule and negative guard cases | 07-01/02/03 summaries; all included in 21,870 passing tests; no `PENDING_PHASE_07` in the guard | Phase verification and human classification judgment remain separate |
 | AC-02: nine template contexts | 07-03 real render and independent stock-file tests; strict docs and full core pass | Phase verification remains separate |
-| AC-03: public lookup and actual companion branches | Core lookup/consumer/cache tests pass; downstream preparation is tracked in the separate handoff/evidence artifacts | Both published companion PR receipts required |
+| AC-03: public lookup and actual companion branches | Core lookup/consumer/cache tests pass; Tabler #13 and CoreUI #13 heads equal tested heads; exact scans/checks and receipts recorded below | Normal companion review/CI and merge coordination remain separate |
 | AC-04: STAB wording and owners | Exact D-06 diff plus unchanged checkbox/STAB-06/traceability assertions | Maintainer review; no global requirement checked off |
-| AC-05: reliance link, strict docs and issue #89 | Reliance link/reference guards and strict docs pass | Actual approved/published theme disposition required; #89 observed OPEN |
+| AC-05: reliance link, strict docs and issue #89 | Reliance link/reference guards and strict docs pass; exact approved theme coverage published; #89 read back CLOSED / COMPLETED | Independent phase verification remains separate |
 
-This establishes **core-ready/external-pending**, not phase completion. The explicit 07-04-03 publication
-checkpoint remains blocking. Its receipt assertion is reserved for actual delivery/read-back; a draft,
-approval alone or an unrelated default-branch canary cannot satisfy it.
+Core and required external delivery evidence are established. The explicit 07-04-03 publication
+checkpoint was resumed with maintainer approval and completed using actual GitHub read-back. Phase review,
+security and final goal verification remain separate; no default-branch canary substitutes for this proof.
 
-## 07-04 Downstream preparation and checkpoint
+## 07-04 Downstream preparation and publication receipts
 
 Tabler `7cecbc7a7b367194f31018fc387abfb07d24227a` and CoreUI
 `1fb3ad4bee53c25b5ad012150d01e0e38767a8d7`, each on an isolated local `agent-phase07-public-icons`
@@ -454,11 +454,26 @@ The [handoff](07-DOWNSTREAM-HANDOFF.md), [Tabler patch](07-tabler-icons.patch),
 contain full base/head identities, original scans, exact commands/output, complete PR bodies and the
 issue #89 coverage body. Their core artifact commit is `41be2484` (Task 2); Task 1 is `62c78e31`.
 Read-only GitHub inspection confirmed the companion bases against current main, the existing non-theme
-issue receipt and merged PR #459. #89 remains **OPEN**, and core `gsd/phase-07` was not published.
+issue receipt and merged PR #459. The maintainer then explicitly approved core publication, both prepared
+companion PRs and the exact issue coverage/closure, with no merge/release authorization.
 
-**Checkpoint:** task 07-04-03 requires the maintainer to authorize publication of the concrete branches,
-PR bodies and issue coverage/disposition, or supply actual PR/disposition links. Core publication must
-also be authorized if required to make the source links accessible. No push, PR creation, message or
-issue-state mutation occurred. Both `pr_url` / `published_head_sha` fields and the issue receipt remain
-null; `theme_closed` is false. Plan 07-04 is halted at its designed checkpoint, with 2/3 tasks complete.
-Global STAB checkboxes, state and roadmap completion remain unchanged and orchestrator-owned.
+| Published artifact | Actual receipt and read-back |
+| --- | --- |
+| Core `gsd/phase-07` | Initial published head `9d3456c46000c7939bb740be65a2d51275d3c38e`; all eight immutable source paths at `f641496e` match local Git blob SHAs |
+| [Tabler PR #13](https://github.com/jacob-consulting/django-crud-views-tabler/pull/13) | OPEN against main; head `7cecbc7a7b367194f31018fc387abfb07d24227a`; exact approved PR body verified |
+| [CoreUI PR #13](https://github.com/jacob-consulting/django-crud-views-coreui/pull/13) | OPEN against main; head `1fb3ad4bee53c25b5ad012150d01e0e38767a8d7`; exact approved PR body verified |
+| [Issue #89 coverage](https://github.com/jacob-consulting/django-crud-views/issues/89#issuecomment-7446272907) | Exact approved body verified; CLOSED / COMPLETED at `2026-12-05T22:02:46Z` |
+
+Publication used normal non-forced HTTPS pushes and temporary UTF-8 body files, without changing shared
+credentials/remotes. Duplicate PR/comment checks ran before creation. The issue's body and original two
+comments were unchanged before publication and closure; no unrelated remaining work was found.
+
+Both exact AC-03 scans were repeated and returned exit 1 with empty stdout/stderr. Both published heads
+equal the tested companion heads, and `git diff f641496e -- src docs tests CHANGELOG.md` remains empty
+in core. Existing suites, strict docs and Ruff results were therefore reused; evidence-only commits do
+not trigger a fresh broad-suite claim. The plan's local-preparation and actual-publication JSON assertions
+pass. Both isolated companion worktrees remain for review/CI. The default companion CI still consumes
+core main, so core merge/release coordination is a separate condition.
+
+All three plan tasks are complete. Global STAB completion, state, roadmap, phase review, security and
+goal verification remain orchestrator-owned. No PR was merged and no package was released.

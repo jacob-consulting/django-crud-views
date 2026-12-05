@@ -1,8 +1,19 @@
 # Phase 07 downstream delivery handoff
 
-Status: **local preparation verified; publication and issue disposition pending**. Task 07-04-03 is a
-`checkpoint:human-action` with `gate="blocking-human"`. No branch was pushed, PR opened, message posted,
-or issue state changed during preparation. Approval alone is not delivery evidence.
+Status: **publication and issue disposition verified** on 2026-12-05. The maintainer explicitly approved
+task 07-04-03's prepared publication actions. Both PR heads/bodies and issue #89's coverage/closed state
+were read back from GitHub. Phase review, security and goal verification remain separate.
+
+| Delivery | Verified receipt | Source / observed state |
+| --- | --- | --- |
+| Core branch | [gsd/phase-07](https://github.com/jacob-consulting/django-crud-views/tree/gsd/phase-07) | Initial published head `9d3456c46000c7939bb740be65a2d51275d3c38e`; tested source `f641496e` unchanged |
+| Tabler | [PR #13](https://github.com/jacob-consulting/django-crud-views-tabler/pull/13) | `7cecbc7a7b367194f31018fc387abfb07d24227a`; OPEN against main |
+| CoreUI | [PR #13](https://github.com/jacob-consulting/django-crud-views-coreui/pull/13) | `1fb3ad4bee53c25b5ad012150d01e0e38767a8d7`; OPEN against main |
+| Issue #89 | [Published coverage](https://github.com/jacob-consulting/django-crud-views/issues/89#issuecomment-7446272907) | CLOSED / COMPLETED at `2026-12-05T22:02:46Z` |
+
+All three exact approved bodies below were published from UTF-8 body files, then compared byte-for-byte
+with GitHub's returned bodies. Normal HTTPS pushes used a per-command credential helper; no force push,
+shared auth/remote changes, PR merge or release occurred. Both companion worktrees remain for review/CI.
 
 ## Reviewable changes and provenance
 
@@ -30,8 +41,8 @@ Core source: **`f641496e010577a584a5906d574119e37934a6ce`** on `gsd/phase-07`, r
 against that root and each isolated companion root before running tests. Later requirement/evidence-only
 commits do not change this tested runtime/docs/tests revision.
 
-**Publication prerequisite:** GitHub reports no `gsd/phase-07` branch as of preparation. Immutable core
-links in the proposed bodies below resolve only after authorized core publication. The companion changes
+**Publication verified:** The `gsd/phase-07` branch is published. GitHub's contents API returned matching
+Git blob identities for all eight immutable core source paths linked below. The companion changes
 require that core helper to be available before they merge or release; the existing companion Nox default
 still installs core `main`. Publishing these follow-ups does not certify ordinary companion CI against an
 older core. Coordinate core publication/merge or a source-bound `CRUD_VIEWS_SPEC` run. This handoff does
@@ -75,9 +86,12 @@ changed an existing worktree/index. Logs remain in `/tmp/cv-phase07-plan04-evide
 and hashes are also persisted in the JSON.
 
 These are source-bound local package results. No installed-wheel, full version matrix, new demo/browser,
-assistive-technology, hosted canary or published follow-up-branch result is implied.
+assistive-technology or hosted canary result is implied. Publication read-back confirms the tested heads
+are now the actual PR heads. Both exact scans were repeated before closure and still returned exit 1 with
+empty stdout/stderr. Existing package checks were reused because neither companion head nor tested core
+source changed; no new suite run is claimed for evidence-only core commits.
 
-## Proposed Tabler PR
+## Published Tabler PR
 
 Repository: `jacob-consulting/django-crud-views-tabler`; base: `main`; head: `agent-phase07-public-icons`.
 Title: **Use public core icon APIs in Tabler diagnostics**
@@ -107,7 +121,7 @@ See the [public lookup contract](https://github.com/jacob-consulting/django-crud
 ~~~
 <!-- tabler-pr-body:end -->
 
-## Proposed CoreUI PR
+## Published CoreUI PR
 
 Repository: `jacob-consulting/django-crud-views-coreui`; base: `main`; head: `agent-phase07-public-icons`.
 Title: **Use public core icon APIs in CoreUI diagnostics**
@@ -138,15 +152,16 @@ See the [public lookup contract](https://github.com/jacob-consulting/django-crud
 ~~~
 <!-- coreui-pr-body:end -->
 
-## Proposed issue #89 theme coverage and disposition
+## Published issue #89 theme coverage and disposition
 
-Read-only inspection found #89 **OPEN** with two comments. Its
+Inspection immediately before publication found #89 **OPEN** with the same two comments. Its
 [scope split](https://github.com/jacob-consulting/django-crud-views/issues/89#issuecomment-7389971934)
 requires both app-developer and theme/extension work. The
 [06.66 coverage receipt](https://github.com/jacob-consulting/django-crud-views/issues/89#issuecomment-7439547977)
 is present, and [PR #459](https://github.com/jacob-consulting/django-crud-views/pull/459) is merged
 (`3941cff8f4d92dae9231d72c1708a362a1926fb5`). No additional unresolved #89 scope was found in that snapshot.
-Read the live issue again before publishing; do not close unrelated new work.
+The live body and both earlier comments were checked again before closure and remained unchanged.
+The approved coverage below was the only added comment; the issue is now CLOSED / COMPLETED.
 
 <!-- issue89-body:start -->
 ~~~markdown
@@ -202,20 +217,19 @@ the separate core review/merge and wave-3 release obligations.
 ~~~
 <!-- issue89-body:end -->
 
-## Exact remaining action and continuation
+## Delivery verification and remaining coordination
 
-Obtain explicit authorization to publish these prepared changes and issue coverage, or the two actual
-companion PR links plus an issue-disposition receipt from the maintainer. Authorization must cover core
-branch publication if it is still absent. The executor can perform the authorized CLI actions; the user
-does not need to run commands. Do not merge PRs, publish releases, or alter unrelated issue scope.
+The approved core and companion publications are complete. Before creating PRs, GitHub was checked for
+existing matching heads; none existed. All remote branch names were absent and were created by normal
+non-forced pushes. PR read-back confirms both heads equal their tested revisions and both use `main` as
+base. Source trees remain unchanged, so the recorded package/core suite results remain applicable.
 
-After authorization, use a temporary UTF-8 body file containing only the text inside each corresponding
-`~~~markdown` block with `gh pr create --body-file` / `gh issue comment --body-file`. Read back each PR's
-head SHA and core identity. If either differs from this evidence, rerun the affected source-bound checks
-and exact scan before accepting it. Publish the exact issue coverage after both PRs and core links exist,
-then close #89 only if its remaining scope is still the two delivered halves. Read back the issue comment
-permalink and actual state. Store real PR URLs, published heads, issue receipt and observed state in JSON;
-the plan's receipt assertion must pass before changing `07-04-SUMMARY.md` to `status: complete`.
+The exact prepared issue body was published only after both PRs and core source links existed. Its body
+was read back before closing the issue with reason `completed`; a subsequent read verified CLOSED and
+COMPLETED, the closing timestamp and the exact comment permalink/body. The machine-readable receipt
+assertion covers these actual external outcomes; approval alone was not used as completion evidence.
 
-Until then, AC-03's publication requirement and AC-05's issue disposition remain open. Local preparation,
-approval, a default-branch canary and an unopened draft each fail to supply those external receipts.
+AC-03's publication and AC-05's issue disposition now have real receipts. Independent phase review,
+security and goal verification remain orchestrator-owned. The companion PRs still require normal review
+and core merge/release coordination because their default CI consumes core main. No PR was merged and no
+package was released. Preserve both isolated companion worktrees for review and any source-bound CI work.

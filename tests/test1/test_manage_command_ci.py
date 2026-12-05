@@ -60,7 +60,7 @@ def floor_calls(monkeypatch, tmp_path, *, export=True):
 def assert_floor_contract(configurations, namespace, calls, export_directory):
     assert configurations["manage_report_floor"] == {"python": "3.12", "venv_backend": "uv", "default": False}
     assert [kind for kind, _, _ in calls] == ["install", "run", "run"]
-    assert calls[0][1:] == (("django~=5.2.0", ".[polymorphic,workflow,ordered,test]", "pydantic==2.2.1"), {})
+    assert calls[0][1:] == (("django~=5.2.0", ".[polymorphic,workflow,ordered,test]", "pydantic==2.9.0"), {})
     _, probe, probe_options = calls[1]
     _, suite, suite_options = calls[2]
     assert probe[:2] == ("python", "-c")
@@ -88,7 +88,7 @@ def test_floor_wiring_rejects_weakened_verification(monkeypatch, tmp_path, mutat
     assert_floor_contract(configurations, namespace, calls, tmp_path)
     if mutation == "split_install":
         calls[0] = ("install", calls[0][1][:-1], {})
-        calls.insert(1, ("install", ("pydantic==2.2.1",), {}))
+        calls.insert(1, ("install", ("pydantic==2.9.0",), {}))
     elif mutation == "checkout":
         calls[2][2]["env"]["PYTHONPATH"] = "src:."
     elif mutation == "missing_exports":
@@ -101,7 +101,7 @@ def test_floor_wiring_rejects_weakened_verification(monkeypatch, tmp_path, mutat
         assert_floor_contract(configurations, namespace, calls, tmp_path)
 
 
-@pytest.mark.parametrize("version, location", [("2.2.1", "installed"), ("2.14.3", "installed"), ("2.2.1", "checkout")])
+@pytest.mark.parametrize("version, location", [("2.9.0", "installed"), ("2.14.3", "installed"), ("2.9.0", "checkout")])
 def test_floor_probe_checks_resolved_version_and_origin(monkeypatch, tmp_path, capsys, version, location):
     _, _, calls = floor_calls(monkeypatch, tmp_path)
     site = tmp_path / "site-packages"
@@ -124,7 +124,7 @@ def test_floor_probe_checks_resolved_version_and_origin(monkeypatch, tmp_path, c
     versions = {"pydantic": version, "django": "5.2.19", "typing-extensions": "4.15.0"}
     monkeypatch.setattr(importlib.metadata, "version", versions.__getitem__)
     probe = calls[1][1][2]
-    if version == "2.2.1" and location == "installed":
+    if version == "2.9.0" and location == "installed":
         exec(probe, {})
         output = capsys.readouterr().out
         assert str(origin) in output

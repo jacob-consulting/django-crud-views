@@ -9,7 +9,7 @@ formset).
 `FormSet.parent` and the values in `FormSet.children` are `FormSet` declarations, including
 instances of subclasses. A tree may mix base and subclass declarations; a subclass does not
 restrict related nodes to its own type. These fields validate nested declarations on every
-supported Pydantic version, including 2.2.1.
+supported Pydantic version, including 2.9.0.
 
 !!! example "Try it live"
     The [Formsets example](https://django-crud-views-demo.onrender.com/formsets/questionnaire/) and the

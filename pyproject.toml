@@ -25,12 +25,12 @@ classifiers = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "django (>=4.2.0)",
-    "pydantic (>=2.2.1)",
+    "django (>=4.2.8)",
+    "pydantic (>=2.9.0)",
     "python-box (>=6.0.2)",
     "django-tables2 (>=2.5.3)",
     "django-filter (>=21.1)",
-    "typing-extensions (>=4.7.1)",
+    "typing-extensions (>=4.12.0)",
     "django-crispy-forms (>=2.0)",
     "crispy-bootstrap5 (>=2023.10)",
 ]
@@ -43,7 +43,7 @@ workflow = [
 ]
 
 polymorphic = [
-    "django-polymorphic (>=3.1.0)",
+    "django-polymorphic (>=4.6.0)",
 ]
 
 ordered = [
@@ -51,7 +51,7 @@ ordered = [
 ]
 
 guardian = [
-    "django-guardian>=2.4",
+    "django-guardian>=3.3.1",
 ]
 
 all = [
@@ -78,7 +78,7 @@ test = [
     "pytest-xdist",
     "lxml",
     "cssselect",
-    "django-guardian>=2.4",
+    "django-guardian>=3.3.1",
     "polib",
     "django-pipeline",
     "pyyaml",

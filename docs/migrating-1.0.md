@@ -75,6 +75,22 @@ with the icon registry in 0.30.0: if you are already on 0.30.0, skip them.
 
 ## Step zero: run the checks
 
+**Refresh dependency constraints first** ([#448](https://github.com/jacob-consulting/django-crud-views/issues/448)).
+Update pinned requirements or lock files to satisfy these raised minimum versions:
+
+| Dependency | Previous minimum | New minimum | Applies to |
+|---|---|---|---|
+| Django | 4.2.0 | 4.2.8 | Core |
+| Pydantic | 2.2.1 | 2.9.0 | Core |
+| typing-extensions | 4.7.1 | 4.12.0 | Core; required by the tested Guardian version on Python 3.12 |
+| django-polymorphic | 3.1.0 | 4.6.0 | `polymorphic` extra |
+| django-guardian | 2.4 | 3.3.1 | `guardian` extra |
+
+Keep your selected extras when regenerating the lock file and reinstalling. The changes address migration
+diagnostics, lazy-label JSON schemas, polymorphic import/deletion behavior and Guardian permissions/query
+budgets; they add no upper bounds. The manual `manage_report_floor` command now uses Pydantic 2.9.0 and
+still requires a fresh `CV_MANAGE_SCHEMA_EXPORT_DIR` on Django 5.2.
+
 Upgrade, then run
 
 ```shell

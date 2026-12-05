@@ -82,20 +82,20 @@ import pydantic
 
 found = {name: metadata.version(name) for name in ("django", "pydantic", "typing-extensions")}
 print(f"manage_report_floor: python {platform.python_version()}; " + "; ".join(f"{n} {v}" for n, v in found.items()))
-assert found["pydantic"] == pydantic.__version__ == "2.2.1", found
+assert found["pydantic"] == pydantic.__version__ == "2.9.0", found
 assert found["django"].startswith("5.2."), found
 """
 
 
 @nox.session(python="3.12", venv_backend="uv", default=False)
 def manage_report_floor(session):
-    """Prove report behavior at Pydantic 2.2.1; independently check the exported corpus afterwards."""
+    """Prove report behavior at Pydantic 2.9.0; independently check the exported corpus afterwards."""
     import os
 
     directory = os.environ.get("CV_MANAGE_SCHEMA_EXPORT_DIR")
     if not directory:
         session.error("Create a fresh directory and set CV_MANAGE_SCHEMA_EXPORT_DIR before running this session")
-    session.install("django~=5.2.0", CORE_TEST_EXTRAS, "pydantic==2.2.1")
+    session.install("django~=5.2.0", CORE_TEST_EXTRAS, "pydantic==2.9.0")
     import_env = {"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": "0"}
     session.run("python", "-c", _MANAGE_FLOOR_VERSIONS + _INSTALLED_PROJECT_ORIGIN, env=import_env)
     session.run(

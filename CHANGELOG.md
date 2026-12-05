@@ -20,6 +20,26 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Breaking
 
+- **Django minimum** (#448): raised from **4.2.0 to 4.2.8** so workflow migration-drift checks retain the
+  pending-migration diagnostic. Refresh pinned constraints using the
+  [dependency upgrade instructions](docs/migrating-1.0.md#step-zero-run-the-checks).
+
+- **Pydantic minimum** (#448): raised from **2.2.1 to 2.9.0** for JSON-schema generation of lazy translated
+  labels. The manual `manage_report_floor` session follows this minimum while retaining Django 5.2 and
+  its fresh schema-export requirement. See the [dependency upgrade instructions](docs/migrating-1.0.md#step-zero-run-the-checks).
+
+- **typing-extensions minimum** (#448): raised from **4.7.1 to 4.12.0**, the minimum required by the tested
+  Guardian version on Python 3.12; the old exact pin cannot resolve with it. See the
+  [dependency upgrade instructions](docs/migrating-1.0.md#step-zero-run-the-checks).
+
+- **Polymorphic extra minimum** (#448): raised `django-polymorphic` from **3.1.0 to 4.6.0**. Version 3.1.0
+  imports undeclared `pkg_resources`; the earlier 4.x candidates also fail the polymorphic deletion-preview
+  contract. See the [dependency upgrade instructions](docs/migrating-1.0.md#step-zero-run-the-checks).
+
+- **Guardian extra minimum** (#448): raised `django-guardian` from **2.4 to 3.3.1** to preserve configured
+  content-type grants, UUID object permissions and the tested query budgets. See the
+  [dependency upgrade instructions](docs/migrating-1.0.md#step-zero-run-the-checks).
+
 - **Ordered-view permission class rename** (#438): `OrderedUpDownPermissionRequired` is now
   `OrderedDownViewPermissionRequired`. This is a direct pre-1.0 rename with no compatibility alias or error shim.
   Update imports and subclasses using the [rename migration](docs/migrating-1.0.md#ordered-view-permission-class-rename).

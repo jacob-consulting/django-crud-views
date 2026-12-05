@@ -3075,7 +3075,7 @@ via the PR #453 replay); WINDOWS 60/61 fixed. Shipped in PR #454.
 - Stable tables: `Table`, `LinkDetailColumn`, `UUIDLinkDetailColumn`, `LinkChildColumn`, `LinkDetailColumnMixin`, `ActionColumn`, `TableWithViewContext`, `UUIDColumn`, `NaturalDayColumn`, `NaturalTimeColumn`.
 - Stable object-detail surface: `ObjectDetailView` and its permission variant, `ObjectDetailMixin`, `PropertyConfig`, `PropertyGroupConfig`, `BadgeConfig`, `LinkConfig`, `x`, `cv_property_display`/`cv_object_detail_*`, four `CRUD_VIEWS_OBJECT_DETAIL_*` settings and the six-tag object-detail library.
 - Other stable names: `ContextButton`, `ChildContextButton`, `ParentContextButton`, `SiblingContextButton`, `FilterContextButton`, `CardAction`, `ViewContext`, `context_buttons_default`; `Breadcrumb`, `BreadcrumbItem`, `CrudViewBreadcrumbMixin`; `AncestorPolicy`, `AncestorPermissions`; `CompactLayout`, `CompactColumn`, `CompactWidgetCompatible`; `ListViewFilterFormHelper`, `RedirectChildView`, `ViewSetKeyFoundError`, `ViewSetNotFoundError`, `GuardianObjectPermissionMixin`, `GuardianParentPermissionMixin`.
-- Provisional: all ten conditional `__all__` names; `inspect_deletion`, `DeleteInspection`, `RelatedObjects`, `DeletePreviewContribution`, `DeletePreviewBoundary`; `run_transition`, `cv_is_modal_request`, `CrudViewsObjectDetailSettings`. The delete-view submodule path for `RelatedObjects` works but is not promised. Define provisional as minor-release changes with changelog/migration notes and patch compatibility, reusing the experimental rule.
+- Provisional: all ten conditional `__all__` names; `inspect_deletion`, `DeleteInspection`, `RelatedObjects`, `DeletePreviewContribution`, `DeletePreviewBoundary`, `merge_delete_preview`, `execute_deletion`, `NativeDeleteBlocked`; `run_transition`, `cv_is_modal_request`, `CrudViewsObjectDetailSettings`. The delete-view submodule path for `RelatedObjects` works but is not promised. Define provisional as minor-release changes with changelog/migration notes and patch compatibility, reusing the experimental rule.
 - Internal: `crud_views.lib.settings.crud_views_settings`; change the example seeding import to Django settings. If the guard discovers a documented name absent from #442's classification, stop and ask the maintainer instead of choosing a tier.
 - Add `docs/reference/template_tags.md` and its sidebar entry, listing every registered `crud_views` and `crud_views_formsets` tag with its tier. Existing reference-documented tags are stable; additionally document stable `cv_pagination`, `cv_render_list_action_form`, `cv_filter_header`, `cv_card`, `cv_card_action_group`.
 - Provisional tags: `cv_actions_menu`, `cv_card_action`, `cv_context_action`, `cv_language_selector`, `cv_list_action`, `cv_list_action_form`, `cv_list_action_group`, `cv_render_card_action`, `cv_render_context_action`, `cv_render_context_button`, `cv_render_filter`, `cv_render_list_action`, `cv_render_menu_item`, `cv_user_in_group`.
@@ -3091,10 +3091,23 @@ via the PR #453 replay); WINDOWS 60/61 fixed. Shipped in PR #454.
 5. `mkdocs build --strict` and the three policy-text test modules above pass.
 **Out of scope:** Theme/extension-author names and data-attribute policy (Phase 07), plus API redesign/renaming. `PENDING_PHASE_07` covers `register_data_prefix`, `register_js_namespace`, `register_tooltip_placements`, `register_label_mode_defaults`, icons/assets/vendor and `pipeline.cv_sources`, exactly as specified in #442.
 **Wave coordination:** Preserve 06.67's migration-guide and 06.69's cv-synced import ownership; 06.68 documents base-template usage while this phase owns policy rows. Keep all wave 2 changelog additions when resolving shared headings.
-**Plans:** 0 plans
+**Approved planning amendments:** [Phase context](phases/06.66-classify-the-documented-app-developer-api-in-stability-md-an/06.66-CONTEXT.md), D-09–D-11: retain the exact internal settings-fixture recipe exception; bound plain imports to module-path validation and use distribution metadata for the example version; expose the eight-name provisional deletion API with an identity-preserving public native-blocker exception and explicit caller responsibilities. Preserve existing deletion behavior.
+**Plans:** 0/6 plans executed
 
 Plans:
-- [ ] TBD (run $gsd-plan-phase 06.66 to break down)
+**Wave 1**
+- [ ] 06.66-01-PLAN.md
+- [ ] 06.66-03-PLAN.md
+- [ ] 06.66-04-PLAN.md
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 06.66-02-PLAN.md
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 06.66-05-PLAN.md
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 06.66-06-PLAN.md
 
 ### Phase 06.67: Restructure the 1.0 migration guide so upgraders start with the checklist (#443) (INSERTED)
 
@@ -3453,7 +3466,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439) | 4/4 | Complete | 2026-12-04 |
 | 06.64. Fix the README quick start and make every reference page reachable (#440) | 3/3 | Complete | 2026-12-05 |
 | 06.65. Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) | 1/1 | Complete | 2026-12-04 |
-| 06.66. Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) | 0/TBD | Not planned | - |
+| 06.66. Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) | 0/6 | Planned | - |
 | 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 0/TBD | Not planned | - |
 | 06.68. Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) | 0/TBD | Not planned | - |
 | 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 0/TBD | Not planned | - |

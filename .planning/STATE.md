@@ -4,16 +4,16 @@ milestone: v1.0
 current_phase: "06.66"
 current_phase_name: Classify the documented app-developer API in stability.md and guard it in three directions
 current_plan: 0
-status: planning
-stopped_at: Phase 06.66 context gathered
-last_updated: "2026-12-05T11:25:15.856Z"
+status: executing
+stopped_at: Phase 06.66 planning complete; execution not started
+last_updated: "2026-12-05T13:05:16.955Z"
 last_activity: 2026-12-05
-last_activity_desc: Reconciled completed phases and remaining rc1 assignments; no future phase started
-state_head: 93f501b665eba5e271180d9d05009106ee2d0e46
+last_activity_desc: "Phase 06.66 planned: six plans in four waves; independent review passed after two bounded corrections."
+state_head: 41d39d2904d50e3c4547398ab46f56f1fa5b1358
 progress:
   total_phases: 81
   completed_phases: 73
-  total_plans: 409
+  total_plans: 415
   completed_plans: 409
   percent: 90
 milestone_name: 1.0.0rc1 readiness
@@ -30,17 +30,17 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 
 ## Current Position
 
-Phase: 06.66 — next discussion/planning target; execution has not started.
+Phase: 06.66 (Classify the documented app-developer API in stability.md and guard it in three directions) — READY TO EXECUTE
 Current Plan: 0
-Total Plans in Phase: 0
-Status: Ready for discussion and planning; future phases retain their existing assignments.
-Last activity: 2026-12-05 — Reconciled phase completion, shipping records and cross-document counts.
-Next: `$gsd-discuss-phase 06.66`; 06.67 and 06.68 are parallel wave 2 work.
+Total Plans in Phase: 6
+Status: Ready to execute
+Last activity: 2026-12-05 — Phase 06.66 planned: six plans in four waves; independent review passed after two bounded corrections.
+Next: `$gsd-execute-phase 06.66`; 06.67 and 06.68 remain parallel wave 2 work.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 73
-Progress: 73/81 active phases complete (90%); 409/409 retained plans have matching summaries.
+Progress: 73/81 active phases complete (90%); 409/415 retained plans have matching summaries; six phase 06.66 plans await execution.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -80,7 +80,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Session Continuity
 
 Last session: 2026-12-05T11:23:58.720Z
-Stopped at: Phase 06.66 context gathered
-Resume file: .planning/phases/06.66-classify-the-documented-app-developer-api-in-stability-md-an/06.66-CONTEXT.md
+Stopped at: Phase 06.66 planning complete; execution not started
+Resume file: .planning/phases/06.66-classify-the-documented-app-developer-api-in-stability-md-an/06.66-01-PLAN.md
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

@@ -410,9 +410,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-discuss-phase 06.66",
-    "label": "Discuss rc1 wave 2 API classification",
-    "reason": "Wave 1 is complete; 06.66–06.68 remain unplanned. Preserve 07.2 dependency-floor ownership."
+    "command": "$gsd-execute-phase 06.66",
+    "label": "Execute the six verified phase 06.66 plans",
+    "reason": "Planning passed: six plans in four waves cover five acceptance criteria and eleven decisions. Execution has not started."
   },
-  "updated_at": "2026-12-05T10:46:22Z"
+  "updated_at": "2026-12-05T13:03:23.999Z"
 }

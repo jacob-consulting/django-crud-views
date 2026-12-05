@@ -1,8 +1,16 @@
-"""Import promises come from the policy itself, using its finite declaration grammar."""
+"""Check policy declarations, actual public exports and static consumer imports.
 
+Plain imports check module paths only, not subsequent attribute access or data flow (D-10).
+Fragments use bounded import-statement extraction, not execution or a general Python lexer.
+Only literal top-level __all__ declarations identify public modules; dir() is not an API list.
+"""
+
+import ast
 import importlib
 import keyword
 import re
+import subprocess
+import textwrap
 from pathlib import Path
 
 import pytest
@@ -19,6 +27,223 @@ IDENTIFIER = r"[A-Za-z_][A-Za-z_0-9]*"
 MODULE = rf"{IDENTIFIER}(?:\.{IDENTIFIER})+"
 HEADER = re.compile(rf"\*\*[^*\n]+\*\* — `({MODULE})`:")
 NAMES = re.compile(rf"`{IDENTIFIER}`(?:\s*,\s*`{IDENTIFIER}`)*\.?")
+ROOT = POLICY.parents[2]
+PENDING_PHASE_07 = {
+    ("crud_views.lib", "register_data_prefix"),
+    ("crud_views.lib", "register_js_namespace"),
+    ("crud_views.lib", "register_tooltip_placements"),
+    ("crud_views.lib.view.label_mode", "register_label_mode_defaults"),
+    ("crud_views.lib.icons", "Icon"),
+    ("crud_views.lib.icons", "BOOTSTRAP_ICONS"),
+    ("crud_views.lib.icons", "register_icon_library"),
+    ("crud_views.lib.icons", "register_icons"),
+    ("crud_views.lib.assets", "Asset"),
+    ("crud_views.lib.assets", "register_assets"),
+    ("crud_views.lib.vendor", "VendorSpec"),
+    ("crud_views.lib.vendor", "vendor"),
+    ("crud_views.lib.vendor", "check_vendored"),
+    ("crud_views.lib.pipeline", "cv_sources"),
+}
+# (file, module, name) -> owner; keep the redundant migration-guide record explicit.
+TEMPORARY_PATH_EXCEPTIONS = {
+    ("docs/migrating-1.0.md", "crud_views.lib.view.card", "CardAction"): "06.67",
+    ("examples/bootstrap5/library/views.py", "crud_views.lib.views.list", "ListViewFilterFormHelper"): "06.69",
+}
+HISTORICAL_SOURCES = {"CHANGELOG.md", "docs/migrating-1.0.md"}
+RECIPE_SOURCE = "docs/reference/object_detail_settings.md"
+RECIPE_START = "<!-- object-detail-settings-fixture:start -->"
+RECIPE_END = "<!-- object-detail-settings-fixture:end -->"
+RECIPE_IMPORT_ALIASES = {
+    ("crud_views_object_detail.lib", "conf"): None,
+    ("crud_views_object_detail.templatetags", "crud_views_object_detail"): "tags",
+}
+# Mask strings/comments before finding statement starts in incomplete fragments. Preserve
+# newlines and offsets, including multiline quoted examples that happen to contain imports.
+STRINGS_AND_COMMENTS = re.compile(
+    r"\"\"\"(?:\\[\s\S]|(?!\"\"\")[^\\])*\"\"\""
+    r"|'''(?:\\[\s\S]|(?!''')[^\\])*'''"
+    r"|\"(?:\\[\s\S]|[^\"\\\n])*\"|'(?:\\[\s\S]|[^'\\\n])*'|\#[^\n]*"
+)
+
+
+def tracked_paths(root):
+    output = subprocess.check_output(["git", "ls-files", "-z"], cwd=root, text=True)
+    return [Path(path) for path in output.split("\0") if path]
+
+
+def collect_public_exports(root):
+    """Return (module, actual exported name, source file, __all__ line) records."""
+    exports = []
+    for path in tracked_paths(root):
+        if path.suffix != ".py" or path.parts[0] != "src" or not path.parts[1].startswith("crud_views"):
+            continue
+        if path.parts[1] == "crud_views_experimental":
+            continue
+        tree = ast.parse((root / path).read_text(), filename=str(path))
+        for node in tree.body:
+            if not isinstance(node, (ast.Assign, ast.AnnAssign)):
+                continue
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            if not any(isinstance(target, ast.Name) and target.id == "__all__" for target in targets):
+                continue
+            literal = ast.literal_eval(node.value)
+            assert isinstance(literal, (list, tuple)) and all(isinstance(name, str) for name in literal), (
+                f"{path}:{node.lineno}: expected a literal public __all__ list"
+            )
+            parts = list(path.with_suffix("").parts[1:])
+            if parts[-1] == "__init__":
+                parts.pop()
+            module = ".".join(parts)
+            exports.extend(
+                (module, name, path.as_posix(), node.lineno) for name in importlib.import_module(module).__all__
+            )
+    return exports
+
+
+def assert_public_exports_listed(exports, declarations):
+    pairs = {(module, name) for module, name, _ in declarations}
+    for module, name, source, line in exports:
+        assert (module, name) in pairs, f"{source}:{line}: unlisted public export {module}.{name}"
+
+
+def iter_fences(text, source):
+    """Yield every fence, regardless of its language label, retaining file line offsets."""
+    opening = None
+    lines = text.splitlines(keepends=True)
+    for index, line in enumerate(lines):
+        if opening is None:
+            match = re.match(r"^\s*(`{3,}|~{3,})[^\n]*$", line)
+            if match:
+                opening, start = match[1], index + 1
+        elif re.fullmatch(rf"\s*{re.escape(opening[0])}{{{len(opening)},}}\s*", line):
+            yield source, "".join(lines[start:index]), start + 1, True
+            opening = None
+    if opening is not None:
+        raise ValueError(f"{source}:{start}: unclosed code fence")
+
+
+def iter_consumer_sources(root):
+    for path in tracked_paths(root):
+        source = path.as_posix()
+        if source == "docs/reference/context_buttons.md":
+            yield from iter_fences((root / path).read_text(), source)
+
+
+def fragment_import_trees(text, source, start_line):
+    """Isolate statement-start imports, including parenthesized/backslash continuations."""
+    masked = STRINGS_AND_COMMENTS.sub(lambda match: re.sub(r"[^\n]", " ", match[0]), text)
+    consumed = 0
+    for match in re.finditer(r"(?m)(?:^[ \t]*|;[ \t]*)(?:from|import)\b", masked):
+        begin = match.start()
+        if begin < consumed:
+            continue
+        # A semicolon belongs to the preceding statement, not this import.
+        if masked[begin] == ";":
+            begin += 1
+        end = masked.find("\n", begin)
+        end = len(masked) if end < 0 else end
+        while end < len(masked):
+            statement = masked[begin:end]
+            if statement.count("(") <= statement.count(")") and not statement.rstrip().endswith("\\"):
+                break
+            following = masked.find("\n", end + 1)
+            end = len(masked) if following < 0 else following
+        consumed = end
+        line = start_line + text.count("\n", 0, begin)
+        try:
+            yield ast.parse(textwrap.dedent(text[begin:end]).strip(), filename=source), line
+        except SyntaxError as error:
+            raise ValueError(f"{source}:{line}: malformed import statement: {text[begin:end].strip()}") from error
+
+
+def parse_consumer_imports(text, source, start_line=1, fragment=False):
+    """Return (kind, module, original name or None, source, line), never executing input."""
+    try:
+        trees = [(ast.parse(textwrap.dedent(text), filename=source), start_line)]
+    except SyntaxError as error:
+        if not fragment:
+            raise ValueError(f"{source}:{start_line + error.lineno - 1}: invalid Python source") from error
+        trees = fragment_import_trees(text, source, start_line)
+    imports = []
+    for tree, offset in trees:
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.Import, ast.ImportFrom)):
+                continue
+            for alias in node.names:
+                module = node.module or "" if isinstance(node, ast.ImportFrom) else alias.name
+                if not module.startswith("crud_views") or module.split(".")[0] == "crud_views_experimental":
+                    continue
+                line = offset + node.lineno - 1
+                name = alias.name if isinstance(node, ast.ImportFrom) else None
+                if name == "*":
+                    raise ValueError(f"{source}:{line}: wildcard import from {module} is not checked")
+                if isinstance(node, ast.ImportFrom) and node.level:
+                    raise ValueError(f"{source}:{line}: relative import from {module} is not canonical")
+                pair = (module, name)
+                if pair in RECIPE_IMPORT_ALIASES and alias.asname != RECIPE_IMPORT_ALIASES[pair]:
+                    raise ValueError(f"{source}:{line}: unexpected recipe alias for {module}.{name}")
+                imports.append(("from" if name is not None else "import", module, name, source, line))
+    return imports
+
+
+def recipe_ranges(text, source):
+    """Require exactly one ordered, whole-line marker pair in the one approved file."""
+    if source != RECIPE_SOURCE:
+        return {}
+    lines = text.splitlines()
+    if text.count(RECIPE_START) != 1 or text.count(RECIPE_END) != 1:
+        raise ValueError(f"{source}: expected exactly one settings-fixture marker pair")
+    if RECIPE_START not in lines or RECIPE_END not in lines or lines.index(RECIPE_START) >= lines.index(RECIPE_END):
+        raise ValueError(f"{source}: malformed settings-fixture marker pair")
+    return {source: (lines.index(RECIPE_START) + 1, lines.index(RECIPE_END) + 1)}
+
+
+def module_ancestors(module):
+    parts = module.split(".")
+    return {".".join(parts[:end]) for end in range(1, len(parts) + 1)}
+
+
+def assert_consumer_imports_listed(imports, declarations, recipe_ranges):
+    pairs = {(module, name) for module, name, _ in declarations}
+    allowed_modules = set().union(*(module_ancestors(module) for module, _ in pairs | PENDING_PHASE_07))
+    for kind, module, name, source, line in imports:
+        location_pairs = {(path, symbol) for file, path, symbol in TEMPORARY_PATH_EXCEPTIONS if file == source}
+        start, end = recipe_ranges.get(RECIPE_SOURCE, (0, 0))
+        if source == RECIPE_SOURCE and start < line < end:
+            location_pairs |= RECIPE_IMPORT_ALIASES.keys()
+        if kind == "from":
+            allowed = (module, name) in pairs | PENDING_PHASE_07 | location_pairs
+        else:
+            location_modules = set().union(*(module_ancestors(path) for path, _ in location_pairs))
+            allowed = module in allowed_modules | location_modules
+        assert allowed, (
+            f"{source}:{line}: unlisted consumer import {module}.{name}"
+            if name
+            else (f"{source}:{line}: unlisted consumer module {module}")
+        )
+
+
+def test_actual_public_exports_are_declared():
+    exports = collect_public_exports(ROOT)
+    assert exports
+    assert_public_exports_listed(exports, parse_import_declarations(POLICY.read_text()))
+
+
+def test_context_button_reference_matches_policy():
+    from crud_views.lib.view.buttons import FilterContextButton
+
+    declarations = parse_import_declarations(POLICY.read_text())
+    imports = [
+        item
+        for source, text, line, fragment in iter_consumer_sources(ROOT)
+        if source == "docs/reference/context_buttons.md"
+        for item in parse_consumer_imports(text, source, line, fragment)
+    ]
+    assert imports
+    assert_consumer_imports_listed(imports, declarations, {})
+    filters = [(module, name) for _, module, name, _, _ in imports if name == "FilterContextButton"]
+    assert filters == [("crud_views.lib.view", "FilterContextButton")] * 2
+    assert all(getattr(importlib.import_module(module), name) is FilterContextButton for module, name in filters)
 
 
 def is_declaration_candidate(line):

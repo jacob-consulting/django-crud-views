@@ -480,7 +480,8 @@ def test_filter_toggle_reference_contract():
     from crud_views.lib.view.buttons import FilterContextButton
 
     assert FilterContextButton().key == "filter"
-    assert "FilterContextButton" not in view_package.__all__
+    assert "FilterContextButton" in view_package.__all__
+    assert view_package.FilterContextButton is FilterContextButton
     imports = _section(text, "## Import Paths")
     assert "from crud_views.lib.view.buttons import FilterContextButton" in imports
 

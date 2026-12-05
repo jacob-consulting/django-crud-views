@@ -3,19 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
-current_plan: Not started
+current_plan: 2
 status: executing
 stopped_at: Phase 06.69 planned and independently verified; five plans ready to execute
-last_updated: "2026-12-05T17:11:00.112Z"
+last_updated: "2026-12-05T22:11:52.983Z"
 last_activity: 2026-12-05
-last_activity_desc: Phase 06.69 planning complete; five plans verified
-state_head: 2ebdd60947de0a8ea7fc7b19cc6ec6c4bbb52e8d
+last_activity_desc: Phase 06.69 execution started
+state_head: 73f63f2423a62a5ae44850b96bed2b6a44531738
 progress:
-  total_phases: 81
+  total_phases: 82
   completed_phases: 76
   total_plans: 422
   completed_plans: 417
-  percent: 94
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,15 +25,15 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.69 planning is complete; five verified plans are ready to execute.
+**Current focus:** Phase 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
 
 ## Current Position
 
-Phase: 06.69 (Make the tutorial runnable part by part, with a checkpoint test (#445)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 06.69 (Make the tutorial runnable part by part, with a checkpoint test (#445)) — EXECUTING
+Current Plan: 2
 Total Plans in Phase: 5
-Status: Ready to execute
-Last activity: 2026-12-05 — Phase 06.69 planning complete; five plans verified
+Status: Executing
+Last activity: 2026-12-05 — Phase 06.69 execution started
 Next: Run $gsd-execute-phase 06.69.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 

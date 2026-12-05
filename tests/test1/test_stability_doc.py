@@ -112,12 +112,20 @@ def iter_fences(text, source):
     lines = text.splitlines(keepends=True)
     for index, line in enumerate(lines):
         if opening is None:
-            match = re.match(r"^\s*(`{3,}|~{3,})[^\n]*$", line)
+            match = re.match(r"^((?:[ \t]*>[ \t]?)*)[ \t]*(`{3,}|~{3,})[^\n]*$", line)
             if match:
-                opening, start = match[1], index + 1
-        elif re.fullmatch(rf"\s*{re.escape(opening[0])}{{{len(opening)},}}\s*", line):
-            yield source, "".join(lines[start:index]), start + 1, True
-            opening = None
+                opening, start = match[2], index + 1
+                quote_depth = match[1].count(">")
+                body = []
+        else:
+            # Remove only the quote containers enclosing this fence, not Python content.
+            if quote_depth:
+                line = re.sub(rf"^(?:[ \t]*>[ \t]?){{{quote_depth}}}", "", line)
+            if re.fullmatch(rf"\s*{re.escape(opening[0])}{{{len(opening)},}}\s*", line):
+                yield source, "".join(body), start + 1, True
+                opening = None
+            else:
+                body.append(line)
     if opening is not None:
         raise ValueError(f"{source}:{start}: unclosed code fence")
 
@@ -317,6 +325,29 @@ def test_guard_rejects_unlisted_documented_import(tmp_path):
         match=r"docs/reference/added.md:4: unlisted consumer import crud_views.lib.view.UnlistedName",
     ):
         assert_consumer_imports_listed(imports, parse_import_declarations(POLICY.read_text()), {})
+
+
+@pytest.mark.parametrize("prefix", ["> ", ">> ", "> > "])
+@pytest.mark.parametrize("fence", ["```", "~~~~"])
+def test_blockquoted_fences_retain_imports_and_locations(tmp_path, prefix, fence):
+    imports = consumer_fixture(
+        tmp_path,
+        {
+            "docs/quoted.md": (
+                f"# Quoted\n\n{prefix}{fence}python\n"
+                f"{prefix}from crud_views.lib.view import ContextButton\n"
+                f"{prefix}from crud_views.lib.view import UnlistedName\n{prefix}{fence}\n"
+            )
+        },
+    )
+    assert imports == [
+        ("from", "crud_views.lib.view", "ContextButton", "docs/quoted.md", 4),
+        ("from", "crud_views.lib.view", "UnlistedName", "docs/quoted.md", 5),
+    ]
+    declarations = parse_import_declarations(POLICY.read_text())
+    assert_consumer_imports_listed(imports[:1], declarations, {})
+    with pytest.raises(AssertionError, match=r"docs/quoted.md:5: unlisted consumer import"):
+        assert_consumer_imports_listed(imports, declarations, {})
 
 
 def test_guard_rejects_unlisted_public_export(monkeypatch):

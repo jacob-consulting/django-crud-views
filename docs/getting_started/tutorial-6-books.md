@@ -113,6 +113,41 @@ they redirect back to the list) and require the `change` permission, same as
 `UpdateViewPermissionRequired`. See [OrderedView](../reference/ordered_view.md)
 for the plain (no-permission-check) variants and the default move messages.
 
+## Author detail with a book count
+
+With Book now related to Author, extend the simple detail page from
+[Part 4](tutorial-4-detail.md#the-view) using this complete class:
+
+<!-- cv-sync: library/views.py -->
+```python
+class AuthorDetailView(BreadcrumbMixin, ObjectDetailViewPermissionRequired):
+    cv_viewset = cv_author
+    cv_property_display = [
+        {
+            "title": _("Author"),
+            "icon": "fas:user",
+            "properties": [
+                "id",
+                "first_name",
+                "last_name",
+                "pseudonym",
+                {"path": "book_count", "detail": _("Number of books (computed on the view)")},
+            ],
+        },
+    ]
+
+    def book_count(self, instance):
+        # view-callable fallback: called when the path is not found on the model
+        return instance.book_set.count()
+```
+
+There's no `book_count` field or property on `Author`, so crud_views falls back
+to the same-named view method, `book_count(self, instance)`. It queries this
+Author's real reverse Book relation. The property grid combines that computed
+value with the Author's existing fields.
+
+![Author detail with a book count](assets/tutorial-author-detail.png)
+
 ## Breadcrumbs
 
 Every view in this tutorial has inherited `BreadcrumbMixin` since

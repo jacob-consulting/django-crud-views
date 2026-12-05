@@ -224,7 +224,7 @@ def assert_author_detail(client, stage):
     document = html.fromstring(listing.content)
     (detail,) = document.xpath('//td[1]/a[contains(@href, $pk)]/@href', pk=str(author.pk))
     assert urlsplit(detail).path == reverse("author-detail", kwargs={"pk": author.pk})
-    assert resolve(urlsplit(detail).path).kwargs["pk"] == author.pk
+    assert str(resolve(urlsplit(detail).path).kwargs["pk"]) == str(author.pk)
     response = client.get(detail)
     assert response.status_code == 200
     text = html.fromstring(response.content).text_content()

@@ -6,10 +6,10 @@ current_phase_name: "Classify the documented app-developer API in stability.md a
 current_plan: Not started
 status: planning
 stopped_at: Phase 06.68 complete, ready to plan Phase 06.66
-last_updated: "2026-12-05T12:58:36.990Z"
+last_updated: "2026-12-05T13:06:47.804Z"
 last_activity: 2026-12-05
-last_activity_desc: Phase 06.68 complete, transitioned to Phase 06.66
-state_head: e219e44ca208d05f9f370760cc361fc32af01d92
+last_activity_desc: "Phase 06.68 shipped as PR #458"
+state_head: 1eddd36ca5470e18c8e9e8a2d7a9cdaab84ec1aa
 progress:
   total_phases: 81
   completed_phases: 74
@@ -34,7 +34,7 @@ Phase: 06.66 — Classify the documented app-developer API in stability.md and g
 Current Plan: Not started
 Total Plans in Phase: 0
 Status: Ready to plan
-Last activity: 2026-12-05 — Phase 06.68 complete, transitioned to Phase 06.66
+Last activity: 2026-12-05 -- Phase 06.68 shipped as PR #458
 Next for this worktree: $gsd-ship 06.68
 Next unfinished roadmap phase: $gsd-discuss-phase 06.66 (in its own phase workspace).
 
@@ -42,7 +42,7 @@ Before creating a new phase worktree, refresh codebase maps on main if a PR has 
 
 Total Phases: 81
 Completed Phases: 74
-Progress: 74/81 active phases complete (91%); 410/410 retained plans have matching summaries.
+Progress: 74/81 active phases complete ([█████████░] 91%); 410/410 retained plans have matching summaries.
 
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.

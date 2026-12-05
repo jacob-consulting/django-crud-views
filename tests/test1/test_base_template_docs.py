@@ -1,4 +1,4 @@
-"""Load the two published templates verbatim and render a real stock list."""
+"""Execute the published layout recipes and stable theme template contexts."""
 
 import re
 from contextlib import contextmanager
@@ -6,11 +6,13 @@ from copy import deepcopy
 from pathlib import Path
 
 import pytest
+from django.template import Context, Template
 from django.template.loader import get_template
 from django.test import override_settings
-from django.urls import reverse
+from django.urls import resolve, reverse
 from lxml import html
 
+from crud_views.lib.breadcrumb import Breadcrumb, BreadcrumbItem
 from crud_views.lib.settings import CrudViewsSettings, crud_views_settings
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -129,3 +131,167 @@ def test_documented_templates_render_stock_list(
     table_content = " ".join(table.text_content() for table in tables)
     assert author_douglas_adams.first_name in table_content
     assert author_douglas_adams.last_name in table_content
+
+
+@contextmanager
+def _template_overrides(settings, overrides):
+    templates = deepcopy(settings.TEMPLATES)
+    templates[0]["APP_DIRS"] = False
+    templates[0]["OPTIONS"]["loaders"] = [
+        ("django.template.loaders.locmem.Loader", overrides),
+        "django.template.loaders.app_directories.Loader",
+    ]
+    with override_settings(TEMPLATES=templates):
+        yield
+
+
+@pytest.mark.parametrize(
+    ("heading", "terms"),
+    [
+        ("Modal shell", ("no context variables", "cv-modal", "cv-modal-dialog", "cv-modal-content")),
+        ("Form frame", ("cv_form_frame", "cv_form_body", "form", "helper", "CSRF")),
+        (
+            "Alert",
+            ("level", "icon_name", "heading", "text", "items", "body_template", "dismissible", "extra_tags", "caller"),
+        ),
+        ("Card", ("object", "view", "request", "CSRF", "inline", "menu", "caller")),
+        ("Breadcrumb", ("items", "title", "url", "final", "request", "view")),
+    ],
+)
+def test_stable_template_context_is_documented(heading, terms):
+    text = REFERENCE.read_text(encoding="utf-8")
+    assert "## Stable theme template contexts\n" in text
+    section = text.split("## Stable theme template contexts\n", 1)[1].split("\n## ", 1)[0]
+    assert f"### {heading}\n" in section
+    contract = section.split(f"### {heading}\n", 1)[1].split("\n### ", 1)[0]
+    for term in terms:
+        assert term in contract, f"{heading}: missing context/limit {term}"
+
+
+def test_stable_modal_shell_needs_no_context():
+    document = html.fromstring(get_template("crud_views/modal/shell.html").render({}))
+    assert set(document.xpath("descendant-or-self::*/@id")) == {"cv-modal", "cv-modal-dialog", "cv-modal-content"}
+    assert not document.xpath('//*[@id="cv-modal-content"]/*')
+
+
+def test_stable_form_frame_preserves_inherited_body(settings):
+    assert get_template("crud_views/snippets/form_frame.html").render({}).strip() == ""
+    overrides = {
+        "theme/frame.html": '{% extends "crud_views/snippets/form_frame.html" %}'
+        "{% block cv_form_frame %}<section>{{ block.super }}</section>{% endblock %}",
+        "project/form.html": '{% extends "theme/frame.html" %}{% block cv_form_body %}<p>{{ body }}</p>{% endblock %}',
+    }
+    with _template_overrides(settings, overrides):
+        rendered = get_template("project/form.html").render({"body": "<body>"})
+    assert rendered.strip() == "<section><p>&lt;body&gt;</p></section>"
+    assert "<form" not in rendered and "csrfmiddlewaretoken" not in rendered
+
+
+def test_stable_alert_tag_supplies_mapping_and_restores_caller_context(settings):
+    probe = (
+        "{{ alert.level }}|{{ alert.icon_name }}|{{ alert.heading }}|{{ alert.text }}|"
+        "{{ alert.items|join:',' }}|{{ alert.body_template }}|{{ alert.dismissible }}|"
+        "{{ alert.extra_tags }}|{{ caller }}"
+    )
+    context = Context({"caller": "caller-value", "alert": "outer-alert", "items": ["one", "two"]})
+    with _template_overrides(settings, {"crud_views/tags/alert.html": probe}):
+        rendered = Template(
+            '{% load crud_views %}{% cv_alert "warning" heading="Heading" text="Text" items=items '
+            'body_template="project/body.html" dismissible=True extra_tags="extra" %}'
+        ).render(context)
+    assert rendered == "warning|message-warning|Heading|Text|one,two|project/body.html|True|extra|caller-value"
+    assert context["alert"] == "outer-alert"
+
+
+@pytest.mark.parametrize("body", ["text", "items", "custom"])
+def test_stable_alert_stock_render_preserves_escaping_and_body_context(settings, body):
+    hostile = '<script>alert("unsafe")</script>'
+    argument = {
+        "text": "text=hostile",
+        "items": "items=items",
+        "custom": 'text=hostile body_template="project/alert_body.html"',
+    }[body]
+    with _template_overrides(settings, {"project/alert_body.html": "{{ caller }}: {{ alert.text }}"}):
+        rendered = Template(
+            '{% load crud_views %}{% autoescape off %}{% cv_alert "warning" heading=hostile '
+            + argument
+            + " dismissible=True %}{% endautoescape %}"
+        ).render(Context({"hostile": hostile, "items": [hostile], "caller": "body-context"}))
+    document = html.fromstring(rendered)
+    assert not document.xpath(".//script")
+    assert hostile in document.text_content()
+    assert document.xpath(".//button[@data-cv-alert-dismiss]")
+    if body == "items":
+        assert document.xpath(".//li")[0].text_content() == hostile
+    if body == "custom":
+        assert "body-context: " in document.text_content()
+
+
+@pytest.mark.django_db
+def test_stable_card_tag_passes_request_processors_and_csrf_without_caller_keys(
+    settings, rf, cv_author, user_author_view, author_douglas_adams
+):
+    request = rf.get(reverse(cv_author.get_router_name("card")))
+    request.resolver_match = resolve(request.path)
+    request.user = user_author_view
+    view = cv_author.get_view_class("card")()
+    view.setup(request)
+    context = Context({"object": author_douglas_adams, "view": view, "request": request, "caller": "private-value"})
+    tag = Template("{% load crud_views %}{% cv_card object %}")
+    stock = html.fromstring(tag.render(context))
+    assert str(author_douglas_adams) in stock.text_content()
+    assert stock.xpath(".//a[@href]")
+
+    probe = (
+        '<article data-object="{{ object.pk }}" data-view="{{ view.cv_key }}" '
+        'data-request="{{ request.path }}" data-user="{{ user.pk }}" data-caller="{{ caller }}">'
+        '<form method="post">{% csrf_token %}</form></article>'
+    )
+    with _template_overrides(settings, {"crud_views/tags/card.html": probe}):
+        document = html.fromstring(tag.render(context))
+    assert document.get("data-object") == str(author_douglas_adams.pk)
+    assert document.get("data-view") == "card"
+    assert document.get("data-request") == request.path
+    assert document.get("data-user") == str(user_author_view.pk)
+    assert document.get("data-caller") == ""
+    tokens = document.xpath('.//form[@method="post"]/input[@name="csrfmiddlewaretoken"]/@value')
+    assert len(tokens) == 1 and len(tokens[0]) == 64
+
+
+def test_stable_breadcrumb_tag_renders_empty_title_only_and_final_current_item(cv_author):
+    tag = Template("{% load crud_views %}{% cv_breadcrumb %}")
+    assert tag.render(Context({})).strip() == ""
+    assert tag.render(Context({"cv_breadcrumb": Breadcrumb()})).strip() == ""
+    route = cv_author.get_router_name("list")
+    breadcrumb = Breadcrumb(
+        items=(
+            BreadcrumbItem(title="Authors", url_name=route),
+            BreadcrumbItem(title="Title only"),
+            BreadcrumbItem(title="<Current>", url_name=route),
+        )
+    )
+    document = html.fromstring(tag.render(Context({"cv_breadcrumb": breadcrumb})))
+    items = document.xpath(".//li")
+    assert items[0].xpath("./a/@href") == [reverse(route)]
+    assert not items[1].xpath("./a") and items[1].text_content().strip() == "Title only"
+    assert items[2].get("aria-current") == "page" and not items[2].xpath("./a")
+    assert items[2].text_content() == "<Current>" and not items[2].xpath("./*")
+
+
+def test_stable_breadcrumb_override_receives_items_without_caller_context(settings, rf):
+    probe = "{{ items.0.title }}|{{ items.0.url }}|{{ request }}|{{ view }}|{{ caller }}"
+    with _template_overrides(
+        settings,
+        {"crud_views/tags/breadcrumb.html": probe},
+    ):
+        rendered = Template("{% load crud_views %}{% cv_breadcrumb %}").render(
+            Context(
+                {
+                    "cv_breadcrumb": Breadcrumb(items=(BreadcrumbItem(title="Only"),)),
+                    "request": rf.get("/private/"),
+                    "view": "private-view",
+                    "caller": "private-value",
+                }
+            )
+        )
+    assert rendered == "Only|None|||"

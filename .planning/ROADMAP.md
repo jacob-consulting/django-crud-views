@@ -100,7 +100,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.68: Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) (INSERTED)** - rc1 wave 2: copy-paste template docs and layout-chain warning. (completed 2026-12-05)
 - [ ] **Phase 06.69: Make the tutorial runnable part by part, with a checkpoint test (#445) (INSERTED)** - rc1 wave 3: self-contained tutorial checkpoints, subprocess verification and current screenshots.
 - [ ] **Phase 7: Theme-surface stability policy (#446)** - rc1 wave 3: theme/extension tiers, public icon renderer and registry guards; check IDs/floors split to 07.1/07.2.
-- [ ] **Phase 07.1: Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) (INSERTED)** - rc1 wave 3: condition-unique check IDs, reference inventory and stable-ID policy.
+- [x] **Phase 07.1: Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) (INSERTED)** - rc1 wave 3: condition-unique check IDs, reference inventory and stable-ID policy. (completed 2026-12-05)
 - [ ] **Phase 07.2: Test the declared dependency floors in CI and document them (STAB-05) (#448) (INSERTED)** - rc1 wave 3: CI-tested direct-dependency floors and documented Bootstrap target.
 - [ ] **Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)** - rc1 wave 4, alone: release PR, readiness evidence and ordered maintainer launch.
 
@@ -3286,7 +3286,7 @@ Phase 06.34 must also settle before this freeze; include its public access-trace
 4. The stable-ID policy is present and `mkdocs build --strict` passes.
 **Out of scope:** Changing messages or severities beyond moved IDs, and converting settings type errors into check messages (1.0-final work).
 **Wave coordination:** Phase 07 owns the remainder of `stability.md`; this phase adds its single check-ID line. Preserve all wave 3 changelog entries when resolving shared headings.
-**Plans:** 1/1 plans executed
+**Plans:** 1/1 plans complete
 
 Plans:
 - [x] 07.1-01-PLAN.md — Separate icon warning IDs, publish the guarded reference, and declare stable IDs
@@ -3471,7 +3471,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 06.68. Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) | 1/1 | Complete    | 2026-12-05 |
 | 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 0/TBD | Not planned | - |
 | 7. Theme-surface stability policy (#446) | 0/TBD | Not started | - |
-| 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 1/1 | In Progress | - |
+| 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 1/1 | Complete    | 2026-12-05 |
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 0/TBD | Not planned | - |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 0/TBD | Not planned | - |
 

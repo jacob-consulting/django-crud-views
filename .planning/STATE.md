@@ -1,18 +1,18 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "07.1"
-current_phase_name: "Make system check IDs unique, document them on a check-ID page, and declare them stable (#447)"
-current_plan: 1
-status: verifying
-stopped_at: Completed 07.1-01-PLAN.md; independent phase gates pending
-last_updated: "2026-12-05T17:09:45.445Z"
+current_phase: "06.69"
+current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_plan: Not started
+status: planning
+stopped_at: Phase 07.1 verified complete; ready to ship, roadmap next Phase 06.69
+last_updated: "2026-12-05T17:33:58.835Z"
 last_activity: 2026-12-05
-last_activity_desc: Phase 07.1 plan executed; independent gates pending
-state_head: faf4fbb1960c1fc2f66e131235ee78bd9c693b5b
+last_activity_desc: Phase 07.1 complete, transitioned to Phase 06.69
+state_head: e14f01469f385b1978413e9a6c2426f459ce3a8e
 progress:
   total_phases: 82
-  completed_phases: 76
+  completed_phases: 77
   total_plans: 418
   completed_plans: 418
 milestone_name: 1.0.0rc1 readiness
@@ -25,33 +25,38 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07.1 — Make system check IDs unique, document them on a check-ID page, and declare them stable (#447)
+**Current focus:** Phase 07.1 is verified and ready to ship; next roadmap work is Phase 06.69's runnable tutorial.
 
 ## Current Position
 
-Phase: 07.1 (Make system check IDs unique, document them on a check-ID page, and declare them stable (#447)) — VERIFYING
-Current Plan: 1
-Total Plans in Phase: 1
-Status: Plan execution complete — independent phase gates pending
-Last activity: 2026-12-05 — Phase 07.1 plan 01 executed and summarized
-Next: Complete independent code review, threat verification and phase verification for 07.1
+Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Current Plan: Not started
+Total Plans in Phase: 0
+Status: Ready to plan
+Last activity: 2026-12-05 — Phase 07.1 complete, transitioned to Phase 06.69
+Next: Ship Phase 07.1; continue wave 3 with Phase 06.69, 07 and 07.2 in their own workspaces.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
-Completed Phases: 76
-Progress: 76/81 active phases complete ([█████████░] 94%); 418/418 retained plans have matching summaries.
+Completed Phases: 77
+Progress: [█████████░] 94%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
 - Wave 2: 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 shipped as PR #461, awaiting review/CI and merge.
-- Wave 3: 06.69 tutorial, 7 theme stability, 07.1 check IDs, 07.2 dependency floors.
+- Wave 3: 07.1 check IDs verified and ready to ship; 06.69 tutorial, 7 theme stability and 07.2 dependency floors remain.
 - Wave 4: 8 rc1 release and ecosystem launch.
 - Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
 
 ## Accepted Work and Evidence Limits
 
+- Phase 07.1: 1/1 plan, 7/7 must-haves, four local acceptance criteria and four decisions verified.
+  Core 21,688 passed, 29 existing skips, six warnings; two later documentation/test-only review fixes
+  passed 93 affected tests, navigation, strict docs and Ruff, then independent re-review. Verifier's
+  fresh 26-case selection, navigation and strict build also passed. Security 5/5 closed; no human
+  checks or active findings. No matrix/downstream/browser claim; phase branch is not shipped.
 - Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 
 - Phase 06.68: 1/1 plan, 6/6 must-haves, all four issue-local acceptance criteria and all three decisions verified.
@@ -97,9 +102,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
-- Phase 07.1 plan 01 is executed: 21,688 core tests passed, 29 existing skips, six existing warnings;
-  guide 384, focused policy/preservation 366, navigation 11, strict docs and scoped Ruff passed.
-  SUMMARY and VALIDATION are committed; independent review and phase acceptance remain pending.
+- Phase 07.1 is verified complete. GSD completion warned that the ROADMAP Requirements prose is not
+  a global REQ-ID list; AC-01–AC-04 are intentionally issue-local and verified in the phase report.
+  No global STAB requirement was reassigned or marked complete.
   The progress SDK cannot recalculate the prose bar while STATE names v1.0 and ROADMAP has no milestone headings;
   only the verified plan-summary count was reconciled. Preserve existing milestone/phase structure for separate review.
 
@@ -126,8 +131,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T17:09:33.967Z
-Stopped at: Completed 07.1-01-PLAN.md; independent phase gates pending
+Last session: 2026-12-05T17:33:47.328Z
+Stopped at: Phase 07.1 verified complete; ready to ship, roadmap next Phase 06.69
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

@@ -396,7 +396,7 @@
     {
       "number": "07.1",
       "name": "Make system check IDs unique, document them on a check-ID page, and declare them stable (#447)",
-      "status": "in_progress"
+      "status": "complete"
     },
     {
       "number": "07.2",
@@ -411,8 +411,8 @@
   ],
   "next": {
     "command": "$gsd-progress --next",
-    "label": "Advance to the next step (verify)",
-    "reason": "Phase 80 of 82 · 76% · ready to verify"
+    "label": "Advance to the next step (plan phase 06.69)",
+    "reason": "Phase 78 of 82 — needs a plan"
   },
-  "updated_at": "2026-12-05T17:08:48.429Z"
+  "updated_at": "2026-12-05T17:32:38.478Z"
 }

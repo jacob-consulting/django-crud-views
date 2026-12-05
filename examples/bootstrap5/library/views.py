@@ -9,6 +9,7 @@ from crud_views.lib.table import LinkDetailColumn, Table, UUIDLinkDetailColumn
 from crud_views.lib.views import (
     CreateViewPermissionRequired,
     DeleteViewPermissionRequired,
+    ListViewFilterFormHelper,
     ListViewPermissionRequired,
     ListViewTableFilterMixin,
     ListViewTableMixin,
@@ -17,7 +18,6 @@ from crud_views.lib.views import (
     OrderedUpViewPermissionRequired,
     UpdateViewPermissionRequired,
 )
-from crud_views.lib.views.list import ListViewFilterFormHelper
 from crud_views.lib.viewset import ViewSet
 from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired
 from library.models import Author, Book, Contract

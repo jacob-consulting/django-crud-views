@@ -45,9 +45,7 @@ PENDING_PHASE_07 = {
     ("crud_views.lib.pipeline", "cv_sources"),
 }
 # (file, module, name) -> owner of the remaining canonical-import migration.
-TEMPORARY_PATH_EXCEPTIONS = {
-    ("examples/bootstrap5/library/views.py", "crud_views.lib.views.list", "ListViewFilterFormHelper"): "06.69",
-}
+TEMPORARY_PATH_EXCEPTIONS = {}
 HISTORICAL_SOURCES = {"CHANGELOG.md", "docs/migrating-1.0.md"}
 RECIPE_SOURCE = "docs/reference/object_detail_settings.md"
 RECIPE_START = "<!-- object-detail-settings-fixture:start -->"
@@ -592,14 +590,17 @@ def test_unapproved_deep_module_imports_fail(module):
         )
 
 
-def test_plain_module_location_exception_does_not_spread():
+@pytest.mark.parametrize("source", ["examples/bootstrap5/library/views.py", "docs/wrong.md"])
+def test_retired_helper_location_exception_rejects_deep_module(source):
     text = "import crud_views.lib.views.list"
     declarations = parse_import_declarations(POLICY.read_text())
+    with pytest.raises(
+        AssertionError, match=re.escape(f"{source}:1: unlisted consumer module crud_views.lib.views.list")
+    ):
+        assert_consumer_imports_listed(parse_consumer_imports(text, source), declarations, {})
     assert_consumer_imports_listed(
-        parse_consumer_imports(text, "examples/bootstrap5/library/views.py"), declarations, {}
+        parse_consumer_imports("from crud_views.lib.views import ListViewFilterFormHelper", source), declarations, {}
     )
-    with pytest.raises(AssertionError, match=r"docs/wrong.md:1:.*crud_views.lib.views.list"):
-        assert_consumer_imports_listed(parse_consumer_imports(text, "docs/wrong.md"), declarations, {})
 
 
 def test_only_named_test_and_historical_sources_are_excluded(tmp_path):

@@ -175,7 +175,7 @@ def author_form(client, url, fields, values=None):
     (cancel,) = form.xpath('.//*[@data-cv-cancel-url]')
     destination = cancel.get("href") or cancel.get("data-cv-cancel-url")
     assert urlsplit(destination).path == "/library/author/", destination
-    assert client.get(destination).status_code == 200
+    assert client.get(destination, follow=True).status_code == 200
     assert form.xpath('.//*[@type="submit"]')
     return urljoin(url, form.get("action") or url)
 
@@ -184,35 +184,35 @@ def assert_author_crud(client):
     fields = ["first_name", "last_name", "pseudonym"]
     values = {"first_name": "Mary", "last_name": "Shelley", "pseudonym": "M.S."}
     before = Author.objects.count()
-    listing = client.get("/library/author/")
+    listing = client.get("/library/author/", follow=True)
     create = action_link(listing, "create")
     target = author_form(client, create, fields)
     created = client.post(target, values)
     assert created.status_code == 302
     assert urlsplit(created.url).path == "/library/author/", created.url
-    assert client.get(created.url).status_code == 200
+    assert client.get(created.url, follow=True).status_code == 200
     author = Author.objects.get(**values)
     assert Author.objects.count() == before + 1
 
-    listing = client.get("/library/author/")
+    listing = client.get("/library/author/", follow=True)
     update = action_link(listing, "update", author.pk)
     target = author_form(client, update, fields, values)
     values["first_name"] = "Mary Wollstonecraft"
     updated = client.post(target, values)
     assert updated.status_code == 302
     assert urlsplit(updated.url).path == "/library/author/", updated.url
-    assert client.get(updated.url).status_code == 200
+    assert client.get(updated.url, follow=True).status_code == 200
     author.refresh_from_db()
     assert all(getattr(author, key) == value for key, value in values.items())
     assert Author.objects.count() == before + 1
 
-    listing = client.get("/library/author/")
+    listing = client.get("/library/author/", follow=True)
     delete = action_link(listing, "delete", author.pk)
     target = author_form(client, delete, ["confirm"])
     deleted = client.post(target, {"confirm": True})
     assert deleted.status_code == 302
     assert urlsplit(deleted.url).path == "/library/author/", deleted.url
-    assert client.get(deleted.url).status_code == 200
+    assert client.get(deleted.url, follow=True).status_code == 200
     assert not Author.objects.filter(pk=author.pk).exists()
     assert Author.objects.count() == before
     assert Author.objects.filter(first_name="Octavia", last_name="Butler").exists()
@@ -220,7 +220,7 @@ def assert_author_crud(client):
 
 def assert_author_detail(client, stage):
     author = Author.objects.get(first_name="Octavia", last_name="Butler")
-    listing = client.get("/library/author/")
+    listing = client.get("/library/author/", follow=True)
     document = html.fromstring(listing.content)
     (detail,) = document.xpath('//td[1]/a[contains(@href, $pk)]/@href', pk=str(author.pk))
     assert urlsplit(detail).path == reverse("author-detail", kwargs={"pk": author.pk})
@@ -243,6 +243,58 @@ def assert_author_detail(client, stage):
                 pass
             else:
                 raise AssertionError(f"Part 4 prematurely exposes {name}")
+
+
+def assert_author_permissions(client):
+    from django.contrib.auth.models import Permission
+
+    reader = get_user_model().objects.create_user(
+        username="reader", password="checkpoint-reader-password",
+        is_active=True, is_staff=True, is_superuser=False,
+    )
+    reader.user_permissions.set([
+        Permission.objects.get(content_type__app_label="library", codename="view_author")
+    ])
+    assert reader.is_active and reader.is_staff and not reader.is_superuser
+    assert reader.get_all_permissions() == {"library.view_author"}
+    client.logout()
+    login = client.post("/admin/login/?next=/library/author/", {
+        "username": "reader", "password": "checkpoint-reader-password", "next": "/library/author/",
+    })
+    assert login.status_code == 302 and login.url == "/library/author/"
+    create_url = reverse("author-create")
+    listing = client.get("/library/author/", follow=True)
+    assert listing.status_code == 200
+    assert create_url not in {
+        urlsplit(link).path for link in html.fromstring(listing.content).xpath("//a/@href")
+    }
+    assert client.get(create_url).status_code == 403
+    filtered = client.get("/library/author/", {"last_name": "GUIN"})
+    assert filtered.status_code == 200
+    rows = html.fromstring(filtered.content).xpath("//tbody//tr")
+    text = " ".join(row.text_content() for row in rows)
+    assert "Ursula" in text and "Le Guin" in text
+    assert "Octavia" not in text and "Butler" not in text
+
+    reader.user_permissions.add(
+        Permission.objects.get(content_type__app_label="library", codename="add_author")
+    )
+    reader = get_user_model().objects.get(pk=reader.pk)
+    assert reader.get_all_permissions() == {"library.view_author", "library.add_author"}
+    listing = client.get("/library/author/", follow=True)
+    create_link = action_link(listing, "create")
+    assert urlsplit(create_link).path == create_url
+    assert resolve(urlsplit(create_link).path).url_name == "author-create"
+    assert client.get(create_link).status_code == 200
+    assert client.get(create_url).status_code == 200
+    codenames = [f"{action}_author" for action in ("view", "add", "change", "delete")]
+    reader.user_permissions.add(*Permission.objects.filter(
+        content_type__app_label="library", codename__in=codenames,
+    ))
+    reader = get_user_model().objects.get(pk=reader.pk)
+    assert reader.get_all_permissions() == {f"library.{name}" for name in codenames}
+    assert not reader.is_superuser
+    return reader
 
 
 client = Client(HTTP_HOST="localhost")
@@ -278,6 +330,8 @@ if stage >= 3:
     assert_author_crud(client)
 if stage >= 4:
     assert_author_detail(client, stage)
+if stage >= 5:
+    reader = assert_author_permissions(client)
 print("CHECKPOINT-PAGES-OK")
 """
 

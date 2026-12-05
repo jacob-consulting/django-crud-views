@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "06.66"
 current_phase_name: Classify the documented app-developer API in stability.md and guard it in three directions
 current_plan: 6
-status: executing
-stopped_at: Completed 06.66-05-PLAN.md
-last_updated: "2026-12-05T14:08:11.634Z"
+status: verifying
+stopped_at: Completed 06.66-06-PLAN.md; ready for phase review and verification
+last_updated: "2026-12-05T14:28:06.396Z"
 last_activity: 2026-12-05
-last_activity_desc: Completed Phase 06.66 plan 05
-state_head: c92d3fca5ae2888fa9670a04c8883c39f0fee956
+last_activity_desc: Completed Phase 06.66 plan 06; ready for review and verification
+state_head: 7215a3d857298098b20c57dd342f6f6b356b6a0b
 progress:
   total_phases: 82
   completed_phases: 73
   total_plans: 415
-  completed_plans: 414
+  completed_plans: 415
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -29,17 +29,17 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 
 ## Current Position
 
-Phase: 06.66 (Classify the documented app-developer API in stability.md and guard it in three directions) — EXECUTING
+Phase: 06.66 (Classify the documented app-developer API in stability.md and guard it in three directions) — READY FOR VERIFICATION
 Current Plan: 6
 Total Plans in Phase: 6
-Status: Executing Phase 06.66
-Last activity: 2026-12-05 — Completed plan 06.66-05; 691 focused tests passed
-Next: `$gsd-execute-phase 06.66`; 06.67 and 06.68 remain parallel wave 2 work.
+Status: All plans executed — ready for independent phase review and verification
+Last activity: 2026-12-05 — Completed plan 06.66-06; 21,591 core tests passed, example/strict-docs gates passed and issue 89 coverage delivered
+Next: Independent review and verification for Phase 06.66; 06.67 and 06.68 remain parallel wave 2 work.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 73
-Progress: 73/81 active phases complete (90%); 414/415 retained plans have matching summaries; plan 06.66-06 awaits execution.
+Progress: 73/81 active phases complete (90%); 415/415 retained plans have matching summaries; Phase 06.66 awaits independent review and verification.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -76,6 +76,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 06.66]: Document raw preview data and caller-owned authorization, database choice and surrounding transactions separately from execution results.
 - [Phase 06.66]: Preserve the finite approved exception pairs and phase-owned locations; no new API classification.
 - [Phase 06.66]: Plain imports validate module paths only; incomplete fragments use bounded static statement extraction.
+- [Phase 06.66]: Retain issue 89 as open for Phase 07 and distinguish local execution acceptance from phase review and merge.
+- [Phase 06.66]: Reuse the passing final suite while source stays unchanged; preserve all reported skips and warnings.
 
 ### Pending Todos and Concerns
 
@@ -88,8 +90,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T14:07:59.735Z
-Stopped at: Completed 06.66-05-PLAN.md
+Last session: 2026-12-05T14:27:54.547Z
+Stopped at: Completed 06.66-06-PLAN.md; ready for phase review and verification
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -104,3 +106,4 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 06.66 P04 | 4min | 2 tasks | 4 files |
 | Phase 06.66 P02 | 5min | 2 tasks | 5 files |
 | Phase 06.66 P05 | 8min | 3 tasks | 7 files |
+| Phase 06.66 P06 | 15min | 2 tasks | 2 files |

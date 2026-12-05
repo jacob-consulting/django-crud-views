@@ -1,5 +1,95 @@
 """Curated public-API surface for core views and the workflow & polymorphic extensions."""
 
+import ast
+import importlib
+import re
+
+from tests.test1.test_stability_doc import POLICY, parse_import_declarations
+
+
+def test_deletion_public_exports_match_policy():
+    from dataclasses import is_dataclass
+
+    from crud_views.lib import deletion
+    from crud_views.lib.views import delete as delete_view
+
+    names = {
+        "inspect_deletion",
+        "DeleteInspection",
+        "RelatedObjects",
+        "DeletePreviewContribution",
+        "DeletePreviewBoundary",
+        "merge_delete_preview",
+        "execute_deletion",
+        "NativeDeleteBlocked",
+    }
+    assert set(getattr(deletion, "__all__", ())) == names
+    text = POLICY.read_text()
+    declarations = [
+        (name, line) for module, name, line in parse_import_declarations(text) if module == deletion.__name__
+    ]
+    assert {name for name, _ in declarations} == names
+    for name, line in declarations:
+        assert getattr(deletion, name, None) is not None
+        assert "(provisional)" in text.splitlines()[line - 1]
+    for name in ("RelatedObjects", "inspect_deletion", "merge_delete_preview", "execute_deletion"):
+        assert getattr(deletion, name) is getattr(delete_view, name)
+    assert deletion.NativeDeleteBlocked is deletion._NativeDeleteBlocked is delete_view._NativeDeleteBlocked
+    assert issubclass(deletion.RelatedObjects, tuple)
+    assert deletion.RelatedObjects._fields == ("tree", "summary", "protected")
+    for record in (deletion.DeleteInspection, deletion.DeletePreviewContribution, deletion.DeletePreviewBoundary):
+        assert is_dataclass(record)
+        assert record.__dataclass_params__.frozen
+
+
+def test_app_developer_reexports_preserve_identity():
+    import crud_views.lib.table as table
+    import crud_views.lib.view as view
+    import crud_views.lib.views as views
+    from crud_views.lib.table.columns import NaturalDayColumn, NaturalTimeColumn
+    from crud_views.lib.view.base import cv_is_modal_request
+    from crud_views.lib.view.buttons import FilterContextButton
+    from crud_views.lib.views.list import ListViewFilterFormHelper
+
+    policy_text = POLICY.read_text()
+    declarations = parse_import_declarations(policy_text)
+    for package, implementation, tier in (
+        (table, NaturalDayColumn, "stable"),
+        (table, NaturalTimeColumn, "stable"),
+        (view, FilterContextButton, "stable"),
+        (view, cv_is_modal_request, "provisional"),
+        (views, ListViewFilterFormHelper, "stable"),
+    ):
+        name = implementation.__name__
+        assert name in package.__all__, f"{name} is missing from {package.__name__}.__all__"
+        assert getattr(package, name, None) is implementation, f"{name} must preserve its defining identity"
+        matches = [line for path, declared, line in declarations if (path, declared) == (package.__name__, name)]
+        assert len(matches) == 1, f"{package.__name__}.{name} must have one canonical policy declaration"
+        assert f"({tier})" in policy_text.splitlines()[matches[0] - 1].lower()
+
+
+def test_list_reference_natural_columns_match_policy_and_package():
+    from crud_views.lib.table.columns import NaturalDayColumn, NaturalTimeColumn
+
+    reference = POLICY.parents[1] / "reference/list_view.md"
+    implementations = {column.__name__: column for column in (NaturalDayColumn, NaturalTimeColumn)}
+    imports = [
+        (node.module, alias.name)
+        for fence in re.findall(r"```python\n(.*?)```", reference.read_text(), re.DOTALL)
+        for node in ast.walk(ast.parse(fence))
+        if isinstance(node, ast.ImportFrom)
+        for alias in node.names
+        if alias.name in implementations
+    ]
+    assert set(imports) == {("crud_views.lib.table", name) for name in implementations}
+    policy_text = POLICY.read_text()
+    declarations = parse_import_declarations(policy_text)
+    for module, name in imports:
+        matches = [line for path, declared, line in declarations if (path, declared) == (module, name)]
+        assert len(matches) == 1, f"{module}.{name} must have one canonical policy declaration"
+        assert "stable" in policy_text.splitlines()[matches[0] - 1].lower()
+        assert getattr(importlib.import_module(module), name, None) is implementations[name]
+
 
 def test_core_views_exports_every_name_in_all():
     import crud_views.lib.views as views

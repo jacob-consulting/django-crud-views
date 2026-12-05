@@ -473,16 +473,17 @@ def test_filter_toggle_reference_contract():
         ast.parse(fence)
     assert 'CRUD_VIEWS_CONTEXT_ACTIONS_LABEL_MODE = {"filter": "both"}' in code
     assert 'FilterContextButton(label_mode="label")' in code
-    assert "from crud_views.lib.view.buttons import FilterContextButton" in code
+    assert "from crud_views.lib.view import FilterContextButton" in code
     assert 'FilterContextButton(key="search")' in section
     assert '{"search": "label"}' in section
     import crud_views.lib.view as view_package
     from crud_views.lib.view.buttons import FilterContextButton
 
     assert FilterContextButton().key == "filter"
-    assert "FilterContextButton" not in view_package.__all__
+    assert "FilterContextButton" in view_package.__all__
+    assert view_package.FilterContextButton is FilterContextButton
     imports = _section(text, "## Import Paths")
-    assert "from crud_views.lib.view.buttons import FilterContextButton" in imports
+    assert "from crud_views.lib.view import FilterContextButton" in imports
 
     # the captured setting map and the lazily read floor are told apart, with the existing-floor impact
     assert "read at startup" in flat

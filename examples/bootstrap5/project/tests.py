@@ -1,4 +1,6 @@
 import re
+from importlib import metadata
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
@@ -6,7 +8,6 @@ from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 from django.utils import translation
 
-import crud_views
 from project.features import FEATURES
 
 
@@ -49,7 +50,7 @@ class FooterTest(TestCase):
 
     def assert_footer(self, resp):
         self.assertContains(resp, 'id="site-footer"')
-        self.assertContains(resp, f"django-crud-views {crud_views.__version__}")
+        self.assertContains(resp, f"django-crud-views {metadata.version('django-crud-views')}")
         for url in self.LINKS:
             self.assertContains(resp, f'href="{url}"')
 
@@ -60,6 +61,19 @@ class FooterTest(TestCase):
     @override_settings(DEMO_MODE=True)
     def test_footer_on_demo(self):
         self.assert_footer(self.client.get(reverse("login")))
+
+    @override_settings(DEMO_MODE=True)
+    def test_project_info_uses_distribution_metadata(self):
+        from project.context_processors import project_info
+
+        with patch.object(metadata, "version", return_value="test-metadata-version") as installed_version:
+            self.assertEqual(
+                project_info(None),
+                {"demo_mode": True, "crud_views_version": "test-metadata-version"},
+            )
+            installed_version.assert_called_once_with("django-crud-views")
+            for name in ("home", "login"):
+                self.assert_footer(self.client.get(reverse(name)))
 
 
 class HomePageTest(TestCase):

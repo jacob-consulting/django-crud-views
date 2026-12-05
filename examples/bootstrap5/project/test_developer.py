@@ -137,7 +137,7 @@ class DeveloperSeedTest(TestCase):
         group.permissions.add(perm)
         other = get_user_model().objects.create_user(username="other")
         other.groups.add(group)
-        with patch.object(crud_views_settings, "manage_group", group.name):
+        with override_settings(CRUD_VIEWS_MANAGE_GROUP=group.name):
             call_command("seed", stdout=StringIO())
         self.assertEqual(set(group.user_set.values_list("username", flat=True)), {"developer", "other"})
         self.assertEqual(list(group.permissions.all()), [perm])
@@ -220,7 +220,7 @@ class DeveloperSeedTest(TestCase):
         assign_perm("guardian_demo.change_document", group, document)
 
         with (
-            patch.object(crud_views_settings, "manage_group", group.name),
+            override_settings(CRUD_VIEWS_MANAGE_GROUP=group.name),
             self.assertRaisesRegex(CommandError, "guardian_demo.Document.*change_document"),
         ):
             call_command("seed", stdout=StringIO())

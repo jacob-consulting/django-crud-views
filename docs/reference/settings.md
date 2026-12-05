@@ -204,6 +204,16 @@ Default context actions for CRUD views.
 | CRUD_VIEWS_CREATE_SELECT_CONTEXT_ACTIONS | Global switch | `List[str]` | `home, create_select`          |
 | CRUD_VIEWS_POLYMORPHIC_CREATE_CONTEXT_ACTIONS | Global switch | `List[str]` | `home`                    |
 
+### Context-button template
+
+| Key | Description | Type | Default |
+| --- | --- | --- | --- |
+| CRUD_VIEWS_CONTEXT_BUTTON_TEMPLATE | Default template for context buttons without a button-specific template. | `str` | `crud_views/tags/context_action.html` |
+
+The default follows the theme template path: `<theme_path>/tags/context_action.html`, normally
+`crud_views/tags/context_action.html`. A button's `template_code` takes precedence over its `template`,
+and either takes precedence over this setting. See [Context buttons](context_buttons.md).
+
 ## List Actions
 
 Default list actions for list view.
@@ -470,9 +480,20 @@ CRUD_VIEWS_ANCESTOR_WRITE_PERMISSIONS = {"nearest": "change", "higher": "change"
 
 ## Permission caching
 
-`ViewSet` derives its permission map (`view`, `add`, `change`, `delete`, plus custom model permissions) from the `Permission` table via the `default_permissions` property. This property is a `cached_property`: the database is queried once per `ViewSet` and the result is **cached for the lifetime of the process**.
+For model-backed views, `ViewSet.default_permissions` derives the permission vocabulary (`view`, `add`,
+`change`, `delete`, plus custom model permissions) from the model's `ContentType` and `Permission` rows.
+It is a property backed by `_default_permissions`, initially `None`. The first **nonempty** result is
+cached per `ViewSet` instance; later accesses reuse it without database queries. An **empty** result is
+not cached, so later accesses retry the lookup.
 
 Consequences:
 
-- Permissions added or renamed at runtime (e.g. via the admin) are not picked up until the process restarts.
+- After a nonempty vocabulary has been cached, permissions added or renamed at runtime (e.g. via the
+  admin) are not picked up by that instance. Normally, restarting the process creates fresh ViewSets.
+- If the tables exist but permission rows have not yet been created, a later access can find those rows
+  after they are created; the empty result does not persist until restart.
 - The first access requires migrations to have run (the `Permission` and `ContentType` tables must exist).
+
+This vocabulary cache stores permission names, not per-resource permission decisions for a user or
+object. Those access checks remain separate. Resource-backed ViewSets use their explicit
+`resource_permissions` mapping instead of this model vocabulary lookup.

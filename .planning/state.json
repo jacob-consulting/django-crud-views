@@ -371,7 +371,7 @@
     {
       "number": "06.66",
       "name": "Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89)",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "06.67",
@@ -410,9 +410,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-discuss-phase 06.66",
-    "label": "Plan the next unfinished phase in its own workspace",
-    "reason": "Phase 06.68 verified; 74 of 81 active phases complete; other wave 2 assignments preserved"
+    "command": "$gsd-progress --next",
+    "label": "Advance to the next step (plan phase 06.67)",
+    "reason": "Phase 06.66 verified; Phase 06.68 merged in PR #458; Phase 06.67 remains ready to plan."
   },
-  "updated_at": "2026-12-05T12:58:37.013Z"
+  "updated_at": "2026-12-05T15:00:32.735232+00:00"
 }

@@ -42,6 +42,7 @@ nav:
         - manage.md
     - Theming:
         - templates.md
+        - Template tags: template_tags.md
         - messages.md
         - theme.md
         - assets.md

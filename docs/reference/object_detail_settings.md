@@ -53,6 +53,13 @@ unsupported. This is startup configuration, not a live-reload API: the cached ac
 once per settings instance. Tests using runtime setting overrides need fresh singleton
 references in both modules (as well as the usual `settings` fixture or `override_settings`):
 
+<!-- object-detail-settings-fixture:start -->
+
+The implementation modules imported as `conf` and `tags`, and their cached-singleton references,
+are **internal** dependencies. This test-only recipe does not promise compatibility for those
+modules or their contents. `CrudViewsObjectDetailSettings` itself is provisional; see the
+[stability policy](../development/stability.md).
+
 <!-- object-detail-value-recipe: settings-fixture -->
 ```python
 import pytest
@@ -69,6 +76,8 @@ def fresh_object_detail_settings(monkeypatch):
 
 If a test changes settings more than once, refresh the singleton before resolving under the
 new setting. This fixture is a test harness, not a production cache invalidation API.
+
+<!-- object-detail-settings-fixture:end -->
 
 ## Icons
 

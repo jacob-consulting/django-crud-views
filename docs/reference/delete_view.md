@@ -289,8 +289,26 @@ protected)`. **Overrides are rejected immediately**, without calling them: `view
 
 ### Inspection and provider API
 
-Import `RelatedObjects`, `DeleteInspection`, `DeletePreviewBoundary` and `DeletePreviewContribution` from
-`crud_views.lib.deletion`. The old `RelatedObjects` import from `crud_views.lib.views.delete` still works.
+The following eight names are **provisional** public APIs at `crud_views.lib.deletion`, under the
+[stability policy](../development/stability.md). Minor releases may change them with changelog and migration
+guidance; patch releases preserve compatibility.
+
+```python
+from crud_views.lib.deletion import (
+    inspect_deletion,
+    DeleteInspection,
+    RelatedObjects,
+    DeletePreviewContribution,
+    DeletePreviewBoundary,
+    merge_delete_preview,
+    execute_deletion,
+    NativeDeleteBlocked,
+)
+```
+
+The old `crud_views.lib.views.delete.RelatedObjects` import still works and is the same object, but that
+submodule path has no stability promise. Use the canonical import above in application code.
+
 `inspect_deletion(target, *, using)` returns `DeleteInspection(related, boundaries)`; its `complete` property is true
 exactly when no boundaries remain. `merge_delete_preview(inspection, contributions, *, using)` validates and merges
 provider records. Normal views use these through `cv_get_delete_preview(self, boundaries, *, using)`, returning an
@@ -298,6 +316,8 @@ iterable of contributions (default `()`). It runs after inspection, including wh
 
 | Record | Fields |
 |---|---|
+| `RelatedObjects` named tuple | `tree`, `summary`, `protected` |
+| Frozen `DeleteInspection` | `related` (`RelatedObjects`), `boundaries` tuple; `complete` is true exactly when no boundaries remain |
 | Frozen `DeletePreviewBoundary` | `kind` (`"model_delete"`, `"on_delete"`, `"private_relation"`), `model`, `field_name` (possibly `None`), `using`, ordered `source_pks` tuple, `field_model` (declaring model; default `None` for `model_delete`) |
 | Frozen `DeletePreviewContribution` | `boundary`, `deleted` tuple of saved model instances (default `()`), `protected` tuple of saved model instances (default `()`), `complete` boolean (default `False`) |
 
@@ -343,6 +363,72 @@ Every delete context contains `delete_preview_incomplete` and `has_protected_obj
 unfiltered protected instances stay local. Preview keys (`related_objects`, `related_summary`,
 `related_summary_items`, `protected_objects`) exist only when display is enabled. Incomplete integer counts are
 qualified by the heading, not changed to strings. Aggregate model/count disclosure retains the policy above.
+
+#### Merging preview data in application code
+
+`merge_delete_preview(inspection, contributions, *, using)` returns a **new `DeleteInspection`** without
+changing the input inspection. It validates boundary-scoped contributions and saved records on the selected
+database, deduplicates related rows and keeps unresolved boundaries in their original order. Invalid contribution
+shapes, boundary descriptors or records raise `ValueError`, as detailed above. A contribution only resolves its
+own boundary when `complete=True`.
+
+The result is **unfiltered inspection data**, before permission projection: it is neither authorization nor
+display-ready template context. It may contain objects whose existence or labels the current user must not see.
+Normal theme templates consume the filtered view context; application flows must apply their own display checks
+before showing raw inspection data. Neither preview completeness nor an empty protected collection grants
+permission to delete.
+
+#### Executing deletion in application code
+
+`execute_deletion(target, *, using)` requires an **authorized, saved target** and an explicit database alias.
+The application owns authorization, business checks and surrounding transaction orchestration. The helper does
+not perform those checks, invoke preview providers or use inspection completeness as permission to delete.
+It does not replace the ordinary permission-gated view lifecycle.
+
+For native `Model.delete`, execution validates the target PK, refetches the same PK through the model's
+`_base_manager` on `using`, then collects and deletes from that database. On success it returns the collector's
+`(deleted_count, counts_by_model_label)` tuple and clears the caller's target PK. Refetching uses current stored
+join values; the selected target must still exist. The collector retains its own transaction behavior, including
+atomic signal/SQL execution where Django provides it; the application remains responsible for transactions
+covering its surrounding work.
+
+For an overridden model `delete`, execution calls `target.delete(using=using)` and returns **that method's result
+unchanged**. Custom methods need not return the native tuple; their writes and PK changes remain their own behavior.
+An incompatible or uninspectable custom signature raises Django's `ImproperlyConfigured` before the method runs.
+The method must accept the keyword `using`, directly or through forwarding `**kwargs`.
+
+Missing-target/refetch errors, database and converter failures, delete-signal errors and custom-method/callback
+errors propagate under the existing execution behavior. In particular, an application-raised `ProtectedError`
+or `RestrictedError` keeps its original exception object and cause; it is not automatically a native blocker.
+The only native-blocker translation is the collection boundary described next.
+
+#### Catching a native deletion blocker
+
+`NativeDeleteBlocked` is the same exception object as the existing private native-blocker exception.
+It wraps a native `ProtectedError` or `RestrictedError` observed during collection **before** an executable
+custom deletion callback has been entered. The original native blocker remains `__cause__`; this does not promise
+a new exception payload or message format. Once custom callback code has been entered, failures keep their
+original provenance and are not represented as native blocks.
+
+For an already authorized, saved target and an explicitly chosen database alias, a custom application flow can
+catch the public exception. The application supplies its permission/business checks and surrounding transaction:
+
+```python
+from django.db import transaction
+from crud_views.lib.deletion import NativeDeleteBlocked, execute_deletion
+
+# target is an authorized saved instance; using is the application's selected database alias.
+try:
+    with transaction.atomic(using=using):
+        result = execute_deletion(target, using=using)
+except NativeDeleteBlocked:
+    # Present a generic notice without disclosing unfiltered protected objects.
+    deletion_blocked = True
+```
+
+Catch outside the application's atomic block so its rollback has completed before handling the blocked outcome.
+Inspection completeness does not grant authorization. Normal theme templates continue using the filtered view
+context described above instead of these raw helpers.
 
 ### Custom related-object filters
 

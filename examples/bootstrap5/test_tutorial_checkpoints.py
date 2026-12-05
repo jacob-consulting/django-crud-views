@@ -1,0 +1,255 @@
+"""Execute the published tutorial files in independent, installed-package projects.
+
+This is a finite checkpoint format, not a general Markdown execution engine.
+Only the integration test consumes the session fixture, including its negative
+proof, so xdist builds each project once. All tutorial Django work runs in children.
+"""
+
+import os
+import re
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import pytest
+
+DOCS_DIR = Path(__file__).resolve().parents[2] / "docs/getting_started"
+# Grow explicitly with each implemented slice; the completed tutorial requires 1-6.
+REQUIRED_STAGES = (1,)
+ALLOWED_PATHS = {
+    "library/models.py",
+    "library/views.py",
+    "library/urls.py",
+    "project/views.py",
+    "project/urls.py",
+    "templates/project/base.html",
+    "templates/project/crud_views.html",
+    "templates/project/home.html",
+}
+MARKER_RE = re.compile(r"<!-- cv-tutorial(?P<settings>-settings)?: part-(?P<stage>[0-9]+)(?: (?P<path>\S+))? -->")
+
+
+@dataclass
+class Checkpoint:
+    files: dict[str, str] = field(default_factory=dict)
+    settings: str | None = None
+
+
+def extract_checkpoints(documents, required_stages=REQUIRED_STAGES):
+    """Return numerically ordered stages; reject bad input before any file writes."""
+    checkpoints = {}
+    for document, markdown in documents.items():
+        lines = markdown.splitlines(keepends=True)
+        index = 0
+        while index < len(lines):
+            line = lines[index]
+            index += 1
+            if "<!--" not in line or "cv-tutorial" not in line:
+                continue
+            label = f"{document}:{index} {line.strip()}"
+            marker = MARKER_RE.fullmatch(line.rstrip("\r\n"))
+            if marker is None:
+                raise ValueError(f"{label}: malformed checkpoint marker")
+            stage = int(marker["stage"])
+            path = marker["path"]
+            settings = bool(marker["settings"])
+            if marker["stage"] != str(stage) or stage not in range(1, 7):
+                raise ValueError(f"{label}: unsupported stage")
+            if (settings and path is not None) or (not settings and path not in ALLOWED_PATHS):
+                raise ValueError(f"{label}: unsupported path")
+            if index == len(lines) or not re.fullmatch(r"```(?:python|django|html)\r?\n", lines[index]):
+                raise ValueError(f"{label}: orphan marker; expected an immediate code fence")
+            index += 1
+            start = index
+            while index < len(lines) and lines[index].rstrip("\r\n") != "```":
+                if "<!--" in lines[index] and "cv-tutorial" in lines[index]:
+                    raise ValueError(f"{label}: nested marker or unclosed fence")
+                index += 1
+            if index == len(lines):
+                raise ValueError(f"{label}: unclosed fence")
+            code = "".join(lines[start:index])
+            index += 1
+            if not code.strip():
+                raise ValueError(f"{label}: empty fenced body")
+            checkpoint = checkpoints.setdefault(stage, Checkpoint())
+            if settings:
+                if checkpoint.settings is not None:
+                    raise ValueError(f"{label}: duplicate settings")
+                checkpoint.settings = code
+            else:
+                if path in checkpoint.files:
+                    raise ValueError(f"{label}: duplicate path")
+                checkpoint.files[path] = code
+    missing = set(required_stages) - checkpoints.keys()
+    if missing:
+        raise ValueError(
+            f"{', '.join(map(str, documents)) or 'tutorial corpus'}: missing required stages {sorted(missing)}"
+        )
+    return dict(sorted(checkpoints.items()))
+
+
+def tutorial_documents():
+    return {path.name: path.read_bytes().decode("utf-8") for path in sorted(DOCS_DIR.glob("tutorial-*.md"))}
+
+
+def apply_checkpoint(project, checkpoint):
+    for relative, code in checkpoint.files.items():
+        target = project / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(code.encode("utf-8"))
+    if checkpoint.settings is not None:
+        with (project / "project/settings.py").open("ab") as settings:
+            settings.write(b"\n" + checkpoint.settings.encode("utf-8"))
+
+
+def run_child(project, stage, *arguments):
+    env = os.environ.copy()
+    env.pop("DJANGO_SETTINGS_MODULE", None)
+    env.pop("PYTHONPATH", None)
+    command = [sys.executable, *arguments]
+    try:
+        child = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired as error:
+        pytest.fail(f"Part {stage}: {command!r} timed out\nstdout: {error.stdout}\nstderr: {error.stderr}")
+    return child
+
+
+def child_diagnostic(stage, child):
+    return f"Part {stage}: {child.args!r}\nexit: {child.returncode}\nstdout:\n{child.stdout}\nstderr:\n{child.stderr}"
+
+
+def require_success(stage, child):
+    assert child.returncode == 0, child_diagnostic(stage, child)
+
+
+def require_clean_check(stage, child):
+    require_success(stage, child)
+    assert "crud_views.W111" not in child.stdout + child.stderr, child_diagnostic(stage, child)
+
+
+PAGE_CHECK = r"""
+import os
+import sysconfig
+from pathlib import Path
+
+os.environ["DJANGO_SETTINGS_MODULE"] = "project.settings"
+import django
+django.setup()
+
+import crud_views
+import library
+from django.contrib.auth import get_user_model
+from django.test import Client
+from library.models import Author
+
+origin = Path(crud_views.__file__).resolve()
+assert any(origin.is_relative_to(Path(sysconfig.get_path(key)).resolve()) for key in ("purelib", "platlib")), origin
+assert Path(library.__file__).resolve().is_relative_to(Path.cwd()), library.__file__
+
+client = Client(HTTP_HOST="localhost")
+assert client.get("/").status_code == 200
+assert client.get("/admin/login/").status_code == 200
+anonymous = client.get("/library/author/")
+assert anonymous.status_code == 302
+assert anonymous.url == "/admin/login/?next=/library/author/"
+
+user, _ = get_user_model().objects.get_or_create(
+    username="tutorial-admin", defaults={"is_staff": True, "is_superuser": True}
+)
+user.set_password("checkpoint-only-password")
+user.save()
+assert client.login(username=user.username, password="checkpoint-only-password")
+Author.objects.get_or_create(first_name="Ursula", last_name="Le Guin")
+response = client.get("/library/author/")
+assert response.status_code == 200
+assert "Ursula" in response.content.decode() and "Le Guin" in response.content.decode()
+print("CHECKPOINT-PAGES-OK")
+"""
+
+
+def check_project(project, stage):
+    """The clean and deliberately broken projects use precisely this same path."""
+    require_clean_check(stage, run_child(project, stage, "manage.py", "check"))
+    require_success(stage, run_child(project, stage, "manage.py", "makemigrations", "library", "--noinput"))
+    require_success(stage, run_child(project, stage, "manage.py", "migrate", "--noinput"))
+    return run_child(project, stage, "-c", PAGE_CHECK, str(stage))
+
+
+@pytest.fixture(scope="session")
+def checkpoint_projects(tmp_path_factory):
+    checkpoints = extract_checkpoints(tutorial_documents())
+    projects = {}
+    for stage in REQUIRED_STAGES:
+        project = tmp_path_factory.mktemp(f"tutorial-part-{stage}")
+        require_success(stage, run_child(project, stage, "-m", "django", "startproject", "project", "."))
+        require_success(stage, run_child(project, stage, "-m", "django", "startapp", "library"))
+        for earlier, checkpoint in checkpoints.items():
+            if earlier <= stage:
+                apply_checkpoint(project, checkpoint)
+        projects[stage] = project
+    return projects
+
+
+def test_checkpoint_projects(checkpoint_projects):
+    for stage, project in checkpoint_projects.items():
+        child = check_project(project, stage)
+        require_success(stage, child)
+        assert "CHECKPOINT-PAGES-OK" in child.stdout, child_diagnostic(stage, child)
+
+
+def marked(stage=1, path="library/views.py", code="value = 1\n", settings=False):
+    marker = f"cv-tutorial-settings: part-{stage}" if settings else f"cv-tutorial: part-{stage} {path}"
+    return f"<!-- {marker} -->\n```python\n{code}```\n"
+
+
+def test_extraction_published_stages():
+    checkpoints = extract_checkpoints(tutorial_documents(), required_stages=())
+    assert set(REQUIRED_STAGES) <= checkpoints.keys(), "Published tutorial is missing required runnable checkpoints"
+    assert checkpoints[1].files.keys() == ALLOWED_PATHS
+    assert checkpoints[1].settings
+
+
+@pytest.mark.parametrize(
+    "path", ["/tmp/escape.py", "../escape.py", "library/../views.py", "project/settings.py", "other.py"]
+)
+def test_extraction_rejects_unsafe_or_unsupported_paths(path):
+    with pytest.raises(ValueError, match=r"fixture\.md.*part-1.*unsupported path"):
+        extract_checkpoints({"fixture.md": marked(path=path)})
+
+
+@pytest.mark.parametrize("stage", [0, 7, "01"])
+def test_extraction_rejects_unsupported_stages(stage):
+    with pytest.raises(ValueError, match="unsupported stage"):
+        extract_checkpoints({"fixture.md": marked(stage=stage)})
+
+
+@pytest.mark.parametrize(
+    "markdown, message",
+    [
+        (marked() + marked(), "duplicate path"),
+        (marked(settings=True) * 2, "duplicate settings"),
+        (marked(code=""), "empty fenced body"),
+        (marked(code=" \n\t\n"), "empty fenced body"),
+        (marked().replace("part-1", "part-one"), "malformed checkpoint marker"),
+        (marked().replace("-->\n", "-->\n\n"), "orphan marker"),
+        ("<!-- cv-tutorial: part-1 library/views.py -->\n", "orphan marker"),
+        (marked().rsplit("```", 1)[0], "unclosed fence"),
+        (marked().replace("value = 1", "<!-- cv-tutorial: part-2 library/views.py -->"), "nested marker"),
+        (marked(settings=True).replace("part-1", "part-1 project/settings.py"), "unsupported path"),
+    ],
+)
+def test_extraction_rejects_malformed_or_empty_blocks(markdown, message):
+    with pytest.raises(ValueError, match=message):
+        extract_checkpoints({"fixture.md": markdown})
+
+
+def test_extraction_requires_stages_even_for_empty_input():
+    with pytest.raises(ValueError, match="missing required stages"):
+        extract_checkpoints({})
+
+
+def test_check_rejects_w111_even_with_success_exit():
+    child = subprocess.CompletedProcess(["manage.py", "check"], 0, "", "Warning: crud_views.W111")
+    with pytest.raises(AssertionError, match=r"crud_views\.W111"):
+        require_clean_check(1, child)

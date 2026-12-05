@@ -506,3 +506,30 @@ Core integration plus a successful ordinary companion CI rerun is a merge condit
 | Gaps found | 0 |
 | Resolved | 0 |
 | Escalated | 0 |
+
+## Final review correction and regression gate
+
+The deep review found one stale inline recommendation of internal `render_icon` in the icon reference.
+Commit `49c2cdcc` removes only that sentence. Independent follow-up confirmed the approved eight-name
+icon inventory, public `cv_icon` example and public parsing/lookup recipe remain intact. The review is
+clean with zero open findings; the fixed finding remains in `07-REVIEW-DISPOSITION.md`.
+
+Fresh checks after the correction: stability and icon suites **444 passed** with two workers in
+**2.15s**, and strict MkDocs passed in **1.56s** at `/tmp/cv-phase07-review-docs`. Whitespace checks pass.
+The earlier assertions that all documentation was unchanged describe their historical checkpoints;
+this one-line correction is the only subsequent source/documentation/test/changelog difference.
+`git diff f641496e HEAD -- src tests` remains empty, so the **21,870 passed, 29 skipped, 6 warnings**
+full Python run remains applicable runtime/test regression evidence. It is not claimed as a fresh run.
+
+The regression gate inspected **75** prior verification reports. It identified **332** existing Python
+test-file references covered by that full `pytest tests -n 4` run, plus **14** JavaScript unit-test
+files. The resolved package command `npm test` (`vitest run`) ran once under the 600-second workflow
+bound: **14 files / 584 tests passed in 10.19s**, exit 0. Existing dependencies were temporarily
+linked from the prepared main checkout; the link was removed and no package installed or upgraded.
+The test output retains jsdom's unsupported-document-navigation diagnostics. Full output:
+`/tmp/cv-phase07-regression-js.log`; extracted prior-report paths:
+`/tmp/cv-phase07-regression-scope.json`.
+
+No new runtime template, CSS or JavaScript change warrants repeating prior browser/assistive-technology
+checks. The regression gate does not claim fresh browser, JS integration, distribution or multi-version
+matrix results. These limits and the companion hosted-CI dependency condition above remain in force.

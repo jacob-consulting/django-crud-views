@@ -3,11 +3,12 @@
 ## What This Is
 
 `django-crud-views` is a reusable Django package: CRUD class-based views grouped into ViewSets, Bootstrap 5 theme,
-plus five extension apps (object detail, workflow, polymorphic, guardian, and opt-in experimental navigation). This milestone lands the five ranked findings
-of the icons/buttons/theming concept review (`superpowers/notes/2026-10-24-icons-buttons-theme-concept-review.md`)
-before 1.0.0, following the phase plan in `superpowers/plans/2026-10-24-concept-review-followups.md`. The audience is
-package users and theme authors (e.g. a Tabler theme) who need a theme surface that is consistent, overridable and
-frozen at 1.0.0.
+plus five extension apps (object detail, workflow, polymorphic, guardian, and opt-in experimental navigation).
+The icons/buttons/theming implementation follow-ups are delivered; stability policy and release work remain.
+The milestone now follows the approved
+1.0.0rc1 readiness and release sequence in [ROADMAP.md](ROADMAP.md): finish the public API and documentation
+contracts, test dependency floors, then release core and the companion ecosystem. Package users and theme
+authors need a consistent, overridable surface whose compatibility promises are explicit before 1.0.0.
 
 ## Core Value
 
@@ -18,29 +19,34 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Fail closed for missing/falsy core permissions and preserve private Guardian child-parent link checks — Phase 06.11; shipped in [PR #321](https://github.com/jacob-consulting/django-crud-views/pull/321) on 2026-11-05. Acceptance is recorded in the PR; local planning artifacts are not retained.
+- ✓ Theme workflow badges through the class registry, share the form frame and contain history scrolling — Phase 06.12; shipped in [PR #323](https://github.com/jacob-consulting/django-crud-views/pull/323) on 2026-11-05. Acceptance is recorded in the PR; local planning artifacts are not retained.
+
+- ✓ SonarQube cleanup before the stability freeze — Phase 06.59 (#426); phase verification passed and shipped in PR #433.
+
 - ✓ Executable README quick start, complete reference navigation and current reference prose — Phase 06.64 (#440); three plans, 14/14 verified and 5/5 UAT checks passed. Shipped in PR #450; final acceptance records integrated locally on 2026-12-05.
 
 - ✓ Stable public imports match stability.md's core list, and the ordered-down permission view is `OrderedDownViewPermissionRequired` (hard rename, migration-guide entry) — Phase 06.62 (#438); 3/3 plans, 13/13 must-haves verified. Shipped in PR #457.
 - ✓ All six apps ship complete German catalogues, remaining visible strings translate, and `nox -s i18n` guards catalogue freshness and rendering in PR and release lint — Phase 06.61 (#437); 6/6 plans, 18/18 must-haves verified. Shipped in PR #455.
 - ✓ Workflow state sorting, polymorphic unknown/foreign content types (404) and naming-check diagnostics fixed — Phase 06.60 (#436); 4/4 plans, 12/12 must-haves verified. Shipped in PR #456.
-- ✓ Django 6.1 core/example CI, guarded example dependency resolution, rc-capable version tooling and current six-app security policy — Phase 06.63 (#439); four plans, 20/20 verified and three maintainer acceptance reviews passed. Regular matrices retained 4.2/5.2/6.1 under the approved amendment; Django 6.0 was restored before wave 1 shipping (see Key Decisions).
-- ✓ Tabler and CoreUI run their complete theme-owned sessions against the selected core checkout as advisory PR checks, with installed-source provenance and contributor triage guidance — Phase 06.65 (#441); 11/11 verification, 2/2 human UAT and hosted green/red/green passed. Temporary replay PRs closed unmerged; shipping remains separate.
+- ✓ Django 6.1 core/example CI, guarded example dependency resolution, rc-capable version tooling and current six-app security policy — Phase 06.63 (#439); four plans, 20/20 verified and three maintainer acceptance reviews passed. Regular matrices retained 4.2/5.2/6.1 under the approved amendment; Django 6.0 was restored before wave 1 shipping (see Key Decisions). Shipped in PR #452.
+- ✓ Tabler and CoreUI run their complete theme-owned sessions against the selected core checkout as advisory PR checks, with installed-source provenance and contributor triage guidance — Phase 06.65 (#441); 11/11 verification, 2/2 human UAT and hosted green/red/green passed. Temporary replay PRs closed unmerged; shipped in PR #454.
 
-- ✓ Earlier ordinary theme classes control the opt-in stock tree's visual defaults while stock Bootstrap geometry, independent ancestor styling and keyboard disclosure remain preserved — Phase 06.58 (#430); 2/2 plans, 9/9 must-haves, clean deep review and 24/24 UI audit. Existing class slots and paired migration guidance carry the change; shipping remains separate.
+- ✓ Earlier ordinary theme classes control the opt-in stock tree's visual defaults while stock Bootstrap geometry, independent ancestor styling and keyboard disclosure remain preserved — Phase 06.58 (#430); 2/2 plans, 9/9 must-haves, clean deep review and 24/24 UI audit. Existing class slots and paired migration guidance carry the change; shipped in PR #431.
 
-- ✓ Explicit-root/current-view navigation recipe and guarded flat question detail preserve questionnaire scope, current identity and sibling route families; checked comparison links and source-data permissions are documented — Phase 06.57 (#428); 2/2 plans and 2/2 human UAT checks passed. Shipping remains separate.
+- ✓ Explicit-root/current-view navigation recipe and guarded flat question detail preserve questionnaire scope, current identity and sibling route families; checked comparison links and source-data permissions are documented — Phase 06.57 (#428); 2/2 plans and 2/2 human UAT checks passed. Shipped in PR #429.
 
-- ✓ Experimental navigation lives in the optional `crud_views_experimental` app within the same distribution, with discoverable docs/example sections, owner navigation, saved-answer Preview, guarded per-instance Help and theme-configurable heading hierarchy — Phase 06.56 (#425); 8/8 plans, 24/24 technical truths and 3/3 human UAT checks passed. Shipping remains separate.
+- ✓ Experimental navigation lives in the optional `crud_views_experimental` app within the same distribution, with discoverable docs/example sections, owner navigation, saved-answer Preview, guarded per-instance Help and theme-configurable heading hierarchy — Phase 06.56 (#425); 8/8 plans, 24/24 technical truths and 3/3 human UAT checks passed. Shipped in PR #427.
 
 - ✓ Opt-in named menus and owner-rooted entity trees share explicit target access checks, retained HTML/data results, finite experimental theme slots and measured count-only diagnostics. The example uses a standard Bootstrap navbar and the accepted questionnaire split layout/list, with reusable A/B/C blueprints — Phase 06.55; canonical 82/82, UAT three checks, review findings resolved and security 34/34.
 
-- ✓ Generated non-active breadcrumb destinations respect target permission/state checks, retain denied titles without URLs and reuse guarded ancestor instances — Phase 06.54 (#419), stage 4. Three plans/seven tasks complete; 20/20 verified, AC1–AC5 and six decisions honored. Review found and closed a disabled-anonymous Guardian regression with a bounded default-hook correction. Current core20,499 and examples637+300 subtests pass; shipping to main follows separately.
+- ✓ Generated non-active breadcrumb destinations respect target permission/state checks, retain denied titles without URLs and reuse guarded ancestor instances — Phase 06.54 (#419), stage 4. Three plans/seven tasks complete; 20/20 verified, AC1–AC5 and six decisions honored. Review found and closed a disabled-anonymous Guardian regression with a bounded default-hook correction. Current core20,499 and examples637+300 subtests pass; shipped in PR #422.
 
-- ✓ Guardian create preserves concrete-compatible supplied-parent identity, and the public link checker requires exact own-ViewSet target registration — Phase 06.53 (#418). Three plans/seven tasks complete; 12/12 must-haves and AC1–AC6 verified, clean deep review, seven mitigations closed. Final core 20,441 and examples 637 plus 300 subtests pass. Integration targets `feature/link-access-check-design` before its merge to main and Phase 7.
+- ✓ Guardian create preserves concrete-compatible supplied-parent identity, and the public link checker requires exact own-ViewSet target registration — Phase 06.53 (#418). Three plans/seven tasks complete; 12/12 must-haves and AC1–AC6 verified, clean deep review, seven mitigations closed. Final core 20,441 and examples 637 plus 300 subtests pass. Integrated through PR #420 and shipped to main with the link-access feature in PR #421.
 
-- ✓ Stable opt-in `check_link_access` and `LinkAccess`, complete metadata-only caller validation, inherited core/Guardian decisions and three executable documented examples — Phase 06.52 (#414), stage 3c. All three plans/seven tasks and nine local acceptance criteria complete; 17/17 verified, clean deep review, nine threats closed, 20,397 core tests and 637 examples plus 300 subtests pass. Private consumers/request behavior and protected baselines remain unchanged; feature-branch integration remains separate.
+- ✓ Stable opt-in `check_link_access` and `LinkAccess`, complete metadata-only caller validation, inherited core/Guardian decisions and three executable documented examples — Phase 06.52 (#414), stage 3c. All three plans/seven tasks and nine local acceptance criteria complete; 17/17 verified, clean deep review, nine threats closed, 20,397 core tests and 637 examples plus 300 subtests pass. Private consumers/request behavior and protected baselines remain unchanged; shipped to main with the link-access feature in PR #421.
 
-- ✓ Nested Guardian links and Cancel honor declared parent and known higher-ancestor gates; create actor/parent admission precedes overrides, obsolete adapters are removed, and request authorization plus the documented parent-only limitation are preserved — Phase 06.51 (#413), stage 3b. All seven plans and eight acceptance criteria complete; 28/28 verified, clean deep review, 19 authored threats closed, 20,119 core tests and 637 examples plus 300 subtests pass. Stage 3c is complete in Phase 06.52; feature-branch integration remains separate.
+- ✓ Nested Guardian links and Cancel honor declared parent and known higher-ancestor gates; create actor/parent admission precedes overrides, obsolete adapters are removed, and request authorization plus the documented parent-only limitation are preserved — Phase 06.51 (#413), stage 3b. All seven plans and eight acceptance criteria complete; 28/28 verified, clean deep review, 19 authored threats closed, 20,119 core tests and 637 examples plus 300 subtests pass. Stage 3c is complete in Phase 06.52; shipped to main with the link-access feature in PR #421.
 
 - ✓ User-owned Guardian grant reuse with independent destination permission/state checks, explicit retained-user lifetime, measured list/navbar savings and preserved request/trace rules — Phase 06.49. Five plans/11 tasks complete; 21/21 truths and 9/9 decisions verified, deep review clean, 15 authored threats closed, full core 18,934 passed. Recorder-enabled CI, installed distribution and full version matrix remain uncertified.
 
@@ -160,12 +166,20 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 - ✓ Developer-only core/Guardian diagnostics, explicit group setup, bounded read-only demo developer and write-gated example actions; transactional seed conflict rollback and paired migration guidance — Phase 06.31; 21/21 verified, UAT 1/1 passed, clean independent re-review.
 - ✓ **6.32** Button-only workflow transition variants and icons through existing registries, with visible labels, exact fallbacks and preserved workflow behavior — Phase 06.32; canonical 7/7, decisions 9/9, clean deep review and security 6/6.
 
-- ✓ Remaining approved button, action, card, navbar, filter, core Cancel and bulk link consumers share private target-aligned checks, with retained Guardian seams, independent request authorization and paired migration guidance — Phase 06.50 (#412), stage 3a; 34/34 verified, nine acceptance criteria met. Stage 3b is completed by Phase 06.51; stage 3c is complete in Phase 06.52 and feature-branch merge remains separate.
+- ✓ Remaining approved button, action, card, navbar, filter, core Cancel and bulk link consumers share private target-aligned checks, with retained Guardian seams, independent request authorization and paired migration guidance — Phase 06.50 (#412), stage 3a; 34/34 verified, nine acceptance criteria met. Stage 3b is completed by Phase 06.51; stage 3c is complete in Phase 06.52; the feature shipped to main in PR #421.
 
 ### Active
 
-- [ ] **4** Theme surface in `docs/development/stability.md` (icons, buttons, alerts, JS, theme hooks) + guard test
-  `tests/test1/test_stability_doc.py`; closes the theme part of #89
+- [ ] Phase 06.66: Classify the app-developer API and extend the public-surface guard (#442, #89).
+- [ ] Phase 06.67: Put the migration checklist first while preserving links and coverage (#443).
+- [ ] Phase 06.68: Document base templates/layouts and add the missing-content warning (#444).
+- [ ] Phase 06.69: Make each tutorial checkpoint runnable and tested (#445).
+- [ ] Phase 7: Complete theme/extension stability tiers, the public icon renderer and registry guards (#446).
+- [ ] Phase 07.1: Make check IDs unique, documented and stable (#447).
+- [ ] Phase 07.2: Test and document dependency floors, including STAB-05 (#448).
+- [ ] Phase 8: Cut 1.0.0rc1 and coordinate the ecosystem launch (#449).
+
+These are roadmap assignments; implementation planning has not started. Wave 2 (06.66–06.68) is next.
 
 ### Out of Scope
 
@@ -173,18 +187,18 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 - E36x check for `container-tag` — tracked separately
 - #211 stale-override detection — tracked separately; #259 is now owned by Phase 6.5.
 - Publishing or pushing companion changes — Phase 06.6 authorized verified five-file delivery and a scoped local commit; unrelated settings and IDE metadata remain preserved.
-- The 1.0.0 version bump itself — follows after Phase 4
+- Final 1.0.0 release — follows the rc period; Phase 8 owns the 1.0.0rc1 cut and launch.
 
 ## Context
 
-- Brownfield: package at 0.30.0 with a large "Unreleased" CHANGELOG section heading to 1.0.0. Codebase map in
-  `.planning/codebase/`.
-- Source documents: the concept review note and the phase plan under `superpowers/`. The plan fixes scope, files,
-  tests and acceptance per phase; Phases 1B and 2 need their own spec (brainstorm) before implementation.
-- Dependency graph: 1A → 1B; 1A + 1C → 2 → 4; 3A, 3B independent but must land before 4. 1A and 1C can run in
-  parallel; 1B, 3A, 3B in parallel.
-- A downstream Tabler theme (`crud_views_tabler`) consumes the theme surface; it is the reference consumer for
-  Phase 4's "every imported name is documented" check.
+- Brownfield package approaching 1.0.0rc1, with the concept-review implementation follow-ups and rc1 wave 1 delivered.
+- [ROADMAP.md](ROADMAP.md) owns the current phase scope, dependencies and issue-local acceptance criteria;
+  [REQUIREMENTS.md](REQUIREMENTS.md) retains the original named requirements and their phase assignments.
+- Rc1 wave 1 implementation PRs #450, #452, #454, #455, #456 and #457 are merged. Phase 06.64's final
+  acceptance records were integrated locally after its implementation PR merged.
+- Tabler and CoreUI are reference consumers and run advisory canaries against the selected core checkout.
+- Phase reports retain their original evidence scope and source revisions. This tracking reconciliation
+  does not certify fresh whole-main tests or a complete dependency matrix.
 
 ## Constraints
 
@@ -252,11 +266,11 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 | Developer maintainability is a hard constraint on every decision | The developer must be able to explain, debug, and evolve the solution; bounded scope and incremental downstream adoption keep that ownership practical | Decided (2026-11-04; project-wide) |
 | Validate protected destinations after visibility filtering; preserve the shared URL hook and cascade behavior | Link only to certified same-row destinations; unavailable destinations remain readable text | Validated (Phase 06.9) |
 | Dynamic Cancel uses allowed origin, configured fallback, then permission omission; successful-save navigation stays independent | Preserve independent form captures and existing success behavior; copied templates use guarded cv_cancel_url | Validated (Phase 06.7) |
-| Group findings into phases by dependency, not rank order or one change | Reviewable units; #257 depends on 1A+1C; stability policy must be last | — Pending |
+| Group findings into phases by dependency, not rank order or one change | Reviewable units; #257 depended on 1A+1C; remaining work follows the rc1 waves | Applied in ROADMAP.md |
 | Option A: `form:<kind>:<mode>`; context/list/card retain variants | Independent finite vocabularies preserve W362 boundaries; form rendering and floors remain Phase 6 work | Validated (Phase 2) |
 | Label-mode defaults are a per-location floor with package → theme → project-setting precedence; explicit owner modes remain above it | Phase 06.6 D-15 adds register_label_mode_defaults without renaming existing owner APIs or merging their maps | Phase 1 contract extended by Phase 06.6 |
-| Phase 3 (Bootstrap leak fixes) is the droppable one if 1.0.0 ships early | Additive DOM changes with a one-line migration note each | — Pending |
-| Milestone limited to the five findings | Keep scope reviewable; other 1.0.0 items tracked separately | — Pending |
+| Original plan 3 Bootstrap fixes could be dropped for an early release | Earlier scope option for roadmap Phases 4 and 5 | Historical; both phases shipped |
+| Initial milestone limited to the five findings | Original scope kept the concept review bounded | Superseded by the approved rc1 roadmap, including Phases 06.60–8 |
 | Keep `cv_context_actions_label_mode` / `cv_context_action_label_mode` names; freeze as stable (LATER-02 → won't rename) | No renames before freeze; docs sharpen the distinction | Decided (Phase 1 discussion) |
 | `CardAction.no_label` / `cv_no_label` removed before 1.0 (LATER-01), outside Phase 1; Phase 7 lists it as "deprecated, removed in 1.0.0", never stable | Superseded by `label_mode="icon"` | Decided (Phase 1 discussion) |
 | E108 is an Error for unknown location keys and invalid modes; valid keys derive from `LOCATIONS` | Typos fail loudly; Phase 6's `"form"` extends it automatically | Decided (Phase 1 discussion) |
@@ -329,4 +343,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-05 after rc1 wave 1 shipping and Phase 06.64 UAT completion*
+*Last updated: 2026-12-05 — reconciled completed phases, merged PRs and remaining rc1 assignments*

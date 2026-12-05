@@ -84,23 +84,43 @@
       "status": "complete"
     },
     {
+      "number": "06.11",
+      "name": "Core permission and Guardian child-link visibility",
+      "status": "complete"
+    },
+    {
+      "number": "06.12",
+      "name": "Workflow presentation: themeable badges, shared form frame and history scrolling",
+      "status": "complete"
+    },
+    {
       "number": "6.13",
       "name": "Workflow permissions: opt-in per-transition access",
       "status": "complete"
     },
     {
-      "number": "6.13.1",
+      "number": "06.13.1",
       "name": "Workflow validation and execution",
       "status": "complete"
     },
     {
-      "number": "6.14",
+      "number": "06.14",
       "name": "Card template insertion blocks and cards-first ViewSets",
       "status": "complete"
     },
     {
-      "number": "6.15",
+      "number": "06.15",
       "name": "Polymorphic labels and per-model detail groups",
+      "status": "complete"
+    },
+    {
+      "number": "06.16",
+      "name": "Object-detail values and composition guidance",
+      "status": "complete"
+    },
+    {
+      "number": "06.17",
+      "name": "Object-detail accordion initial state and tab adapters",
       "status": "complete"
     },
     {
@@ -110,17 +130,22 @@
     },
     {
       "number": "06.19",
-      "name": "Table honours Meta.sequence and omits the Actions column for None",
+      "name": "Table honours Meta.sequence with explicit Meta column configuration",
       "status": "complete"
     },
     {
       "number": "06.20",
-      "name": "ViewSet verbose_name override that every default label follows",
+      "name": "ViewSet `verbose_name` / `verbose_name_plural` override that every default label follows",
       "status": "complete"
     },
     {
       "number": "06.21",
-      "name": "Snippet context exposes view and parent_object",
+      "name": "Snippet context exposes `view` and `parent_object`",
+      "status": "complete"
+    },
+    {
+      "number": "06.22",
+      "name": "Custom permissions: `Meta.permissions` recipe and startup check for `cv_permission` and ancestor pair keys",
       "status": "complete"
     },
     {
@@ -130,19 +155,264 @@
     },
     {
       "number": "06.24",
-      "name": "Opt-in compact formsets",
+      "name": "Opt-in compact formsets: shared desktop headings and nested mobile cards (#347)",
+      "status": "complete"
+    },
+    {
+      "number": "06.25",
+      "name": "Issue #349",
+      "status": "complete"
+    },
+    {
+      "number": "06.25.1",
+      "name": "Issue #346",
+      "status": "complete"
+    },
+    {
+      "number": "06.26",
+      "name": "Issue #351",
+      "status": "complete"
+    },
+    {
+      "number": "06.27",
+      "name": "Choice-driven conditional groups (#354)",
       "status": "complete"
     },
     {
       "number": "06.28",
       "name": "Tooltip recipe lifecycle safeguards (#355)",
       "status": "complete"
+    },
+    {
+      "number": "06.29",
+      "name": "Themeable column helpers (#356)",
+      "status": "complete"
+    },
+    {
+      "number": "06.30",
+      "name": "Queryset-driven conditional fields (#360)",
+      "status": "complete"
+    },
+    {
+      "number": "06.31",
+      "name": "Developer-only manage diagnostics (#361)",
+      "status": "complete"
+    },
+    {
+      "number": "06.32",
+      "name": "Workflow transition variant and icon metadata (#362)",
+      "status": "complete"
+    },
+    {
+      "number": "06.33",
+      "name": "Structured manage page (#366)",
+      "status": "complete"
+    },
+    {
+      "number": "06.34",
+      "name": "Access trace: cv_access command and manage page form (#370)",
+      "status": "complete"
+    },
+    {
+      "number": "06.35",
+      "name": "Resource manage pages with cv_access parity (#372)",
+      "status": "complete"
+    },
+    {
+      "number": "06.36",
+      "name": "ViewSet configuration CLI and versioned JSON contract (#371)",
+      "status": "complete"
+    },
+    {
+      "number": "06.37",
+      "name": "cv_access Pydantic JSON contract validation and schema (#375)",
+      "status": "complete"
+    },
+    {
+      "number": "06.39",
+      "name": "Immediate-parent permission checks for child links (#380)",
+      "status": "complete"
+    },
+    {
+      "number": "06.40",
+      "name": "Object navbar: opt-in section navigation (#381)",
+      "status": "complete"
+    },
+    {
+      "number": "06.40.1",
+      "name": "ViewSet Navigation: theme class keys and owner-heading layouts (#384)",
+      "status": "complete"
+    },
+    {
+      "number": "06.41",
+      "name": "Current-page bulk selection and action forms for table and card views (#387)",
+      "status": "complete"
+    },
+    {
+      "number": "06.42",
+      "name": "Theme-registered data-attribute prefix for templates and object-detail tabs (#391)",
+      "status": "complete"
+    },
+    {
+      "number": "06.43",
+      "name": "Breadcrumb class keys and accessible table sort state (#393)",
+      "status": "complete"
+    },
+    {
+      "number": "06.44",
+      "name": "CSS tokens for manage pages and formsets with Bootstrap fallbacks (#394)",
+      "status": "complete"
+    },
+    {
+      "number": "06.45",
+      "name": "Theme-registered JS namespace and tooltip placements (#398)",
+      "status": "complete"
+    },
+    {
+      "number": "06.46",
+      "name": "Bulk toolbar: show only actions the viewer can enter (#399)",
+      "status": "complete"
+    },
+    {
+      "number": "06.47",
+      "name": "Semantic variants for bulk toolbar buttons (#400)",
+      "status": "complete"
+    },
+    {
+      "number": "06.48",
+      "name": "Link access check as a private function; narrow obj in cv_has_access and cv_action_enabled (#407)",
+      "status": "complete"
+    },
+    {
+      "number": "06.49",
+      "name": "Reuse Guardian object grants across navigation checks (#385)",
+      "status": "complete"
+    },
+    {
+      "number": "06.50",
+      "name": "Move remaining link consumers to the shared link check - stage 3a (#412)",
+      "status": "complete"
+    },
+    {
+      "number": "06.51",
+      "name": "Remove retained Guardian link exceptions - stage 3b (#413)",
+      "status": "complete"
+    },
+    {
+      "number": "06.52",
+      "name": "Publish check_link_access as the documented way to decide a link - stage 3c (#414)",
+      "status": "complete"
+    },
+    {
+      "number": "06.53",
+      "name": "Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418)",
+      "status": "complete"
+    },
+    {
+      "number": "06.54",
+      "name": "Make generated breadcrumb links respect target access - stage 4 (#419)",
+      "status": "complete"
+    },
+    {
+      "number": "06.55",
+      "name": "Add experimental navigation with dynamic menus and entity trees - stage 5 (#423)",
+      "status": "complete"
+    },
+    {
+      "number": "06.56",
+      "name": "Give experimental features their own Django app and clarify questionnaire navigation (#425)",
+      "status": "complete"
+    },
+    {
+      "number": "06.57",
+      "name": "Document and demonstrate an explicit navigation root on a flat question detail page (#428)",
+      "status": "complete"
+    },
+    {
+      "number": "06.58",
+      "name": "Make stock experimental navigation tree styles easier for themes to override (#430)",
+      "status": "complete"
+    },
+    {
+      "number": "06.59",
+      "name": "Resolve all SonarQube findings before Phase 07 (#426)",
+      "status": "complete"
+    },
+    {
+      "number": "06.60",
+      "name": "Fix the 500s and unclear naming-check messages found in the 1.0.0rc1 review (#436)",
+      "status": "complete"
+    },
+    {
+      "number": "06.61",
+      "name": "Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437)",
+      "status": "complete"
+    },
+    {
+      "number": "06.62",
+      "name": "Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438)",
+      "status": "complete"
+    },
+    {
+      "number": "06.63",
+      "name": "Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439)",
+      "status": "complete"
+    },
+    {
+      "number": "06.64",
+      "name": "Fix the README quick start and make every reference page reachable (#440)",
+      "status": "complete"
+    },
+    {
+      "number": "06.65",
+      "name": "Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441)",
+      "status": "complete"
+    },
+    {
+      "number": "06.66",
+      "name": "Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89)",
+      "status": "pending"
+    },
+    {
+      "number": "06.67",
+      "name": "Restructure the 1.0 migration guide so upgraders start with the checklist (#443)",
+      "status": "pending"
+    },
+    {
+      "number": "06.68",
+      "name": "Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444)",
+      "status": "pending"
+    },
+    {
+      "number": "06.69",
+      "name": "Make the tutorial runnable part by part, with a checkpoint test (#445)",
+      "status": "pending"
+    },
+    {
+      "number": "7",
+      "name": "Theme-surface stability policy (#446)",
+      "status": "pending"
+    },
+    {
+      "number": "07.1",
+      "name": "Make system check IDs unique, document them on a check-ID page, and declare them stable (#447)",
+      "status": "pending"
+    },
+    {
+      "number": "07.2",
+      "name": "Test the declared dependency floors in CI and document them (STAB-05) (#448)",
+      "status": "pending"
+    },
+    {
+      "number": "8",
+      "name": "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)",
+      "status": "pending"
     }
   ],
   "next": {
-    "command": "$gsd-progress",
-    "label": "Review remaining roadmap work",
-    "reason": "Phase 06.64 acceptance records integrated locally; PR #450 already merged"
+    "command": "$gsd-discuss-phase 06.66",
+    "label": "Discuss rc1 wave 2 API classification",
+    "reason": "Wave 1 is complete; 06.66–06.68 remain unplanned. Preserve 07.2 dependency-floor ownership."
   },
-  "updated_at": "2026-12-05T10:31:44Z"
+  "updated_at": "2026-12-05T10:46:22Z"
 }

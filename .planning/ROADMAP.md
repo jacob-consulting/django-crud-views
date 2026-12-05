@@ -2,13 +2,14 @@
 
 ## Overview
 
-This milestone lands the five ranked findings of the icons/buttons/theming concept review before 1.0.0. It follows
-the phase plan in `superpowers/plans/2026-10-24-concept-review-followups.md`, one roadmap phase per plan phase and one
-branch/PR each. The work starts with two foundations that can run in parallel: a single label-mode floor (plan 1A) and
-the `form:*` key grammar (plan 1C). Three independent fixes follow in parallel: the filter toggle (1B), the alert
-dismiss adapter (3A) and table pagination (3B). Then comes the one large breaking change, form buttons through a
-crud_views leaf (plan 2). The milestone closes by freezing the whole theme surface in `stability.md` with a guard test
-(plan 4). The ordering exists so that no public theme name changes twice.
+This milestone covers the icons/buttons/theming concept-review follow-ups and the approved 1.0.0rc1 readiness
+and release sequence. The implementation follow-ups and rc1 wave 1 are delivered. The remaining eight phases
+complete public API/theme compatibility contracts, documentation, check IDs and dependency-floor coverage,
+then launch the release and companion ecosystem.
+
+The original design is retained in `superpowers/plans/2026-10-24-concept-review-followups.md`. Current phase
+sections and the rc1 waves in Progress govern the remaining work. The core aim remains unchanged: settle each
+public name once before 1.0.0 freezes it.
 
 ## Phases
 
@@ -35,18 +36,20 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 6.8: Action tooltips: short captions and visible-label suppression (INSERTED)** - #304: concise icon tooltips and no redundant generated tooltips on visible labels before the freeze (completed 2026-11-04)
 - [x] **Phase 6.9: Protected delete-preview object links (INSERTED)** - #307: link visible protected blockers when related-object linking is enabled (completed 2026-11-04)
 - [x] **Phase 6.10: Simplify protected-object previews and cap total displayed objects (INSERTED)** - #316: plain-text protected blockers and one shared preview display budget before the freeze (completed 2026-11-05)
+- [x] **Phase 06.11: Core permission and Guardian child-link visibility (INSERTED)** - shipped in PR #321; historical acceptance retained in the merged PR. (completed 2026-11-05)
+- [x] **Phase 06.12: Workflow presentation: themeable badges, shared form frame and history scrolling (INSERTED)** - shipped in PR #323; historical acceptance retained in the merged PR. (completed 2026-11-05)
 - [x] **Phase 6.13: Workflow permissions: opt-in per-transition access (INSERTED)** - #320: document and test the existing view-gated recipe while preserving the default change gate (completed 2026-11-05)
 - [x] **Phase 06.13.1: Workflow validation and execution (INSERTED)** - #322: business blockers, opt-in transition buttons, and a reusable execution helper (completed 2026-11-06)
 - [x] **Phase 06.14: Card template insertion blocks and cards-first ViewSets (INSERTED)** - #325: empty card blocks and tested cards-first navigation (completed 2026-11-06)
 - [x] **Phase 06.15: Polymorphic labels and per-model detail groups (INSERTED)** - #326: capitalize selector labels, validate model-specific groups, and adopt in tabler-test (completed 2026-11-06)
 - [x] **Phase 06.16: Object-detail values and composition guidance (INSERTED)** - #327: readable choices, explicit help-text policy, meaningful empty values, and correct mixin composition (completed 2026-11-06)
 - [x] **Phase 06.17: Object-detail accordion initial state and tab adapters (INSERTED)** - #328: open the first accordion group and initialize tabs through theme adapters (completed 2026-11-07)
-- [x] **Phase 06.18: Ancestor authorization for nested ViewSets (INSERTED)** - Shared ancestor enforcement under the approved design v2; planning pending. (completed 2026-11-09)
-- [x] **Phase 06.19: Table honours Meta.sequence and omits the Actions column for `cv_list_actions = None` (INSERTED)** - #337 (tabler-test finding 26): honour `Meta.sequence`, append `actions` last, omit the column for `cv_list_actions = None`; context gathered, planning pending. (completed 2026-11-09)
-- [x] **Phase 06.20: ViewSet `verbose_name` / `verbose_name_plural` override that every default label follows (INSERTED)** - #338 (tabler-test finding 28): two optional `LazyStr` fields resolved in `get_meta()`, independently for singular and plural; planning pending. (completed 2026-11-09)
-- [x] **Phase 06.21: Snippet context exposes `view` and `parent_object` (INSERTED)** - #339 (tabler-test finding 29): `cv_get_meta()` adds `view` and a lazy `parent_object` for header, paragraph, filter-header and message snippets; class-level labels unchanged; planning pending. (completed 2026-11-10)
-- [x] **Phase 06.22: Custom permissions: `Meta.permissions` recipe and startup check for `cv_permission` and ancestor pair keys (INSERTED)** - #341 (tabler-test finding 24): document the custom-permission recipe for custom form and action views; new static check `viewset.E269` verifies `cv_permission` and nested ancestor pair keys against the model's declared permissions on core ViewSets; Guardian documented as unsupported; planning pending. (completed 2026-11-10)
-- [x] **Phase 06.23: Explicit header-icon suppression with Icon constants (INSERTED)** - #329: readable per-view suppression, preserved default inheritance, and paired breaking-change/migration guidance; 2 plans verified, ready to execute. (completed 2026-11-10)
+- [x] **Phase 06.18: Ancestor authorization for nested ViewSets (INSERTED)** - Shared ancestor enforcement under the approved design v2. (completed 2026-11-09)
+- [x] **Phase 06.19: Table honours Meta.sequence with explicit Meta column configuration (INSERTED)** - #337: preserve declared Meta.sequence; configure the actions column with Meta.exclude. (completed 2026-11-09)
+- [x] **Phase 06.20: ViewSet `verbose_name` / `verbose_name_plural` override that every default label follows (INSERTED)** - #338 (tabler-test finding 28): two optional `LazyStr` fields resolved in `get_meta()`, independently for singular and plural. (completed 2026-11-09)
+- [x] **Phase 06.21: Snippet context exposes `view` and `parent_object` (INSERTED)** - #339 (tabler-test finding 29): `cv_get_meta()` adds `view` and a lazy `parent_object` for header, paragraph, filter-header and message snippets; class-level labels unchanged. (completed 2026-11-10)
+- [x] **Phase 06.22: Custom permissions: `Meta.permissions` recipe and startup check for `cv_permission` and ancestor pair keys (INSERTED)** - #341 (tabler-test finding 24): document the custom-permission recipe for custom form and action views; new static check `viewset.E269` verifies `cv_permission` and nested ancestor pair keys against the model's declared permissions on core ViewSets; Guardian documented as unsupported. (completed 2026-11-10)
+- [x] **Phase 06.23: Explicit header-icon suppression with Icon constants (INSERTED)** - #329: readable per-view suppression, preserved default inheritance, and paired breaking-change/migration guidance; complete and verified. (completed 2026-11-10)
 - [x] **Phase 06.24: Opt-in compact formsets: shared desktop headings and nested mobile cards (#347) (INSERTED)** - six plans complete; canonical verification and human grouping/focus UAT passed. (completed 2026-11-11)
 - [x] **Phase 06.25: Issue #349** (completed 2026-11-11)
 - [x] **Phase 06.25.1: Issue #346** (completed 2026-11-11)
@@ -86,9 +89,9 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.57: Document and demonstrate an explicit navigation root on a flat question detail page (#428) (INSERTED)** (completed 2026-12-02)
 - [x] **Phase 06.58: Make stock experimental navigation tree styles easier for themes to override (#430) (INSERTED)** (completed 2026-12-02)
 - [x] **Phase 06.59: Resolve all SonarQube findings before Phase 07 (#426) (INSERTED)** (completed 2026-12-03)
-- [ ] **Phase 06.60: Fix the 500s and unclear naming-check messages found in the 1.0.0rc1 review (#436) (INSERTED)** - rc1 wave 1: workflow sorting, polymorphic create 404s, contextual naming checks and example ordering.
-- [ ] **Phase 06.61: Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) (INSERTED)** - rc1 wave 1: complete library translations and enforce catalogue freshness in CI.
-- [ ] **Phase 06.62: Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) (INSERTED)** - rc1 wave 1: accurate public imports, ordered-down class rename and user-facing stability policy.
+- [x] **Phase 06.60: Fix the 500s and unclear naming-check messages found in the 1.0.0rc1 review (#436) (INSERTED)** - rc1 wave 1: workflow sorting, polymorphic create 404s, contextual naming checks and example ordering. (completed 2026-12-04)
+- [x] **Phase 06.61: Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) (INSERTED)** - rc1 wave 1: complete library translations and enforce catalogue freshness in CI. (completed 2026-12-04)
+- [x] **Phase 06.62: Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) (INSERTED)** - rc1 wave 1: accurate public imports, ordered-down class rename and user-facing stability policy. (completed 2026-12-04)
 - [x] **Phase 06.63: Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439) (INSERTED)** - rc1 wave 1: Django coverage, release-version tooling, demo pin and current security policy. (completed 2026-12-04)
 - [x] **Phase 06.64: Fix the README quick start and make every reference page reachable (#440) (INSERTED)** - rc1 wave 1: execute the real quick start, cover documentation navigation and remove reference process wording. (completed 2026-12-05)
 - [x] **Phase 06.65: Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) (INSERTED)** - rc1 wave 1: non-blocking theme checks against the PR's core checkout. (completed 2026-12-04)
@@ -108,6 +111,10 @@ The integrated URL/access phase was cancelled before implementation. Its plans a
 [retired archive](../superpowers/archive/2026-11-04-phase-06.10-object-derived-nested-urls-and-link-access-parity/README.md). The [maintainer decision](../superpowers/notes/2026-11-04-opt-in-url-helper-decision.md)
 supersedes the old integration and prerequisite assumptions. #312 remains a separate open bug issue; neither issue
 is a Phase 7 dependency. Phase 7 inventories the implemented surface only.
+
+### Phase 06.38: Bulk actions (#378) (SUPERSEDED)
+
+This placeholder was superseded by Phase 06.41. It is not an active roadmap phase and is excluded from completion counts; no implementation or acceptance is claimed for 06.38.
 
 ## Phase Details
 
@@ -138,7 +145,7 @@ for unknown keys.
 
   5. `grep -n '"both" if card\|or "icon"\|get(key, "icon")' src/crud_views/lib/view/*.py` returns nothing. Goldens
      stay byte-identical, and the docs state per-key merge vs whole-dict replacement for each knob.
-**Plans**: 5/5 plans complete (4 executed; 1 gap-closure plan ready)
+**Plans**: 5/5 plans complete, including gap closure
 
 Plans:
 **Wave 1**
@@ -650,7 +657,7 @@ Plans:
 
 - [x] 06.3-16-PLAN.md — Fresh three-series automated evidence
 
-**Wave 15** *(executed; human dispositions, UI-F01 and independent acceptance review remain pending)*
+**Wave 15** *(complete; final phase verification and UAT passed)*
 
 - [x] 06.3-17-PLAN.md — Human review and acceptance reconciliation
 
@@ -799,7 +806,7 @@ Plans:
 
 - [x] 06.4-26-PLAN.md — Replay canonical controls, reassess and rebind the final handoff
 
-**WR-05 execution result (2026-11-01):** Plans23–26/nine tasks complete. Checker67/Ruff/35controls/clean positive pass,17original gates retained; two independent14-probe reviews and14canonical observations close G6/WR-05. Canonical human_needed9/10, final handoff structurally valid/not-ready; H1/H2 and31flags remain. Security40/44closed with4highopen at independent snapshot. Two UAT checks pending; no Phase7 advancement. Next: `$gsd-verify-work 06.4`.
+**Historical WR-05 execution snapshot (2026-11-01; superseded by final completion below):** Plans23–26/nine tasks complete. Checker67/Ruff/35controls/clean positive pass,17original gates retained; two independent14-probe reviews and14canonical observations close G6/WR-05. Canonical human_needed9/10, final handoff structurally valid/not-ready; H1/H2 and31flags remain. Security40/44closed with4highopen at independent snapshot. Two UAT checks pending; no Phase7 advancement. Next: `$gsd-verify-work 06.4`.
 
 **WR-05 planning result (2026-11-01):** Plans 23–26 / nine tasks passed independent checking after one revision. Coverage: 11/11 requirements, 19/19 decisions. Canonical gaps_found, H1/H2, 31 flags and open security obligations remain explicit. Next: `$gsd-execute-phase 06.4 --gaps-only`.
 
@@ -1108,6 +1115,20 @@ Plans:
 
 **UI hint:** yes (plain-text protected blockers and truncated delete previews across full pages and modals).
 
+### Phase 06.11: Core permission and Guardian child-link visibility (INSERTED)
+
+**Goal:** Fail closed for missing/falsy core permissions and preserve private Guardian child-parent link checks.
+**Status:** Complete — shipped 2026-11-05 in [PR #321](https://github.com/jacob-consulting/django-crud-views/pull/321).
+**Acceptance evidence:** The merged PR records independent verification and maintainer acceptance. The clean PR excluded planning artifacts; this checkout retains only the phase directory placeholder. Local PLAN/SUMMARY counts are unavailable and are not reconstructed.
+**Plans:** Historical records not retained locally; excluded from the on-disk plan totals.
+
+### Phase 06.12: Workflow presentation: themeable badges, shared form frame and history scrolling (INSERTED)
+
+**Goal:** Theme workflow badges through the class registry, share the form frame and contain history scrolling.
+**Status:** Complete — shipped 2026-11-05 in [PR #323](https://github.com/jacob-consulting/django-crud-views/pull/323).
+**Acceptance evidence:** The merged PR records independent verification and maintainer acceptance. The clean PR excluded planning artifacts; this checkout retains only the phase directory placeholder. Local PLAN/SUMMARY counts are unavailable and are not reconstructed.
+**Plans:** Historical records not retained locally; excluded from the on-disk plan totals.
+
 ### Phase 06.13: Workflow permissions: document and test opt-in per-transition access (#320) (INSERTED)
 
 **Goal**: Document and regression-test an opt-in workflow page gated by view permission, with explicit
@@ -1363,7 +1384,7 @@ Separate builder discretion and deferred work; consult the historical ledger onl
 about genuine conflicts supported by new code evidence. Developer maintainability remains a hard constraint.
 Full ancestor-aware navigation, Resource ancestors, nondefault nested ORM/auth support, destination-parent or
 all-membership authorization, generic mutation engines and persistent authorization caches remain out of scope.
-This insertion assigns the phase; detailed planning and implementation remain pending.
+Implementation and phase verification are complete.
 **Plans:** 13/13 plans complete
 
 Plans:
@@ -1416,7 +1437,7 @@ Plans:
 
 - [x] 06.18-13-PLAN.md — Fail clearly and closed on a missing Guardian permission key (G-06.18-2)
 
-### Phase 06.19: Table honours Meta.sequence and omits the Actions column for `cv_list_actions = None` (#337) (INSERTED)
+### Phase 06.19: Table honours Meta.sequence with explicit Meta column configuration (#337) (INSERTED)
 
 **Goal (re-scoped 2026-11-09):** `crud_views.lib.table.Table` uses a subclass's declared `Meta.sequence` as written
 instead of overriding it; tables without one keep `actions` last. The actions column is configured through the
@@ -1429,7 +1450,9 @@ The embedded spec, review focus and "GSD handoff: decisions and context" section
 2026-11-09 to the `None` opt-out; `06.19-CONTEXT.md` D-10 to D-14 win over any residual `[]` wording.
 **Requirements**: TBD
 **Depends on:** Phase 06.18
-**Scope:** Two helpers on `Table` (`cv_default_sequence()` classmethod, `cv_exclude_actions(view)` staticmethod)
+**Superseded design (historical):** The scope, success criteria and planning handoff below describe the reverted convenience implementation, not the accepted final behavior. The re-scoped goal above and the final verification report govern completion.
+
+**Original scope:** Two helpers on `Table` (`cv_default_sequence()` classmethod, `cv_exclude_actions(view)` staticmethod)
 used by `Table.__init__`: a declared non-empty `Meta.sequence` is honoured with `actions` appended unless already
 named; no `Meta.sequence` keeps the historical `("...", "actions")` default; a caller `sequence` kwarg still wins.
 `cv_list_actions = None` on the owning view excludes `actions`, merged with `Meta.exclude` and any caller `exclude`
@@ -1457,7 +1480,7 @@ approved choices. Findings 27, 28 and 29 of the tabler-test roastery findings ar
 is additionally bound by the 2026-11-04 opt-in URL helper decision. Hiding the column when every configured action is
 inaccessible to the current user is out of scope by the project's maintainability rule. Downstream tabler-test
 cleanup (`OrderTableBase` sequence workaround, `AllOrdersTable.Meta.exclude`) is follow-up, not part of this phase.
-This insertion assigns the phase; detailed planning and implementation remain pending.
+Implementation and phase verification are complete.
 **Plans:** 2/2 plans complete
 
 Plans:
@@ -1507,7 +1530,7 @@ ViewSet (not a per-view attribute, not a setting), is final (no concatenation wi
 the parent ViewSet), and model-centric texts stay on the model. tabler-test findings 27 (#314, bound by the 2026-11-04
 opt-in URL helper decision) and 29 (Phase 06.21) are out of scope, as is removing the downstream
 `cv_header_template_code` workarounds (follow-up in tabler-test). No code dependency on Phase 06.19 beyond serial
-numbering. This insertion assigns the phase; detailed planning and implementation remain pending.
+numbering. Implementation and phase verification are complete.
 **Plans:** 3/3 plans complete
 
 Plans:
@@ -1562,8 +1585,7 @@ view. One level only (no `ancestors` list); no `request` or `user` keys. `### Ad
 **Planning handoff:** Carry the issue's decisions into context without reopening them: instance-rendered snippets
 only, `ViewContext.to_dict()` untouched, `parent_object` as a separate lazy key absent on top-level ViewSets, one
 level only. tabler-test findings 27 (#314) and 28 (Phase 06.20) are out of scope, as is restoring the richer demo
-texts (follow-up in tabler-test). This insertion assigns the phase; detailed planning and implementation remain
-pending.
+texts (follow-up in tabler-test). Implementation and phase verification are complete.
 **Plans:** 2/2 plans complete
 
 Plans:
@@ -1620,8 +1642,7 @@ stay. No new API; `### Added` changelog entry; not breaking.
 core `ViewSet` only with Guardian documented as unsupported; static derivation from `Meta`, not `Permission` rows;
 error, not warning; ancestor pair values covered; `E202` unchanged; no new API; not breaking. Out of scope: Guardian
 coverage of the check, verifying `Permission` rows exist, auto-deriving `cv_permission`, tabler-test findings 23
-(child tabs) and 25 (manage pages). This insertion assigns the phase; detailed planning and implementation remain
-pending.
+(child tabs) and 25 (manage pages). Implementation and phase verification are complete.
 **Plans:** 3/3 plans complete
 
 Plans:
@@ -1716,7 +1737,7 @@ legend-hook implementation (#346) and downstream Tabler adoption. Mockup control
 All eight acceptance groups in issue #347 remain authoritative; this list summarizes them for roadmap tooling.
 All six plans executed, including the requested compact questionnaire example and classic comparison.
 Refreshed verification covers the extended scope: 18/19 truths verified, no implementation gaps.
-Human grouping/focus review remains pending; no phase advancement.
+Human grouping/focus UAT passed; the phase is complete.
 **Plans:** 6/6 plans complete
 
 Plans:
@@ -2082,7 +2103,7 @@ Plans:
 4. Complete, partial and failed version-1 results validate against explicit Pydantic models and their generated schema. Unsupported, null, undeclared and unavailable values remain distinct; section failures preserve good data and produce the defined 0/1/2 exit behavior.
 5. Text/JSON semantic parity, force-color-safe JSON/schema, English/German output, valid subclass overrides, page contracts and normal query costs have regression coverage. Documentation and translations cover the full approved acceptance list; broad pytest runs use multiple workers.
 
-**Plans:** 8/8 plans complete — 7 executed; 1 gap-closure plan pending
+**Plans:** 8/8 plans complete, including gap closure
 
 **Acceptance:** Complete — canonical verification passed (9/9), all eight plans executed. Actual installed Pydantic2.2.1 contract suite420 plus40 Resource/import/formset checks pass; both schemas accept10/reject15. Four final source/installed normal/recorder suites each15673 passed with one existing skip, installed coverage98.19%. Review4 fixed/0 open; security21/21 closed. Seven runtime combinations remain unexecuted and Nyquist remains conservatively non-compliant for that limitation. See current VERIFICATION, ACCEPTANCE, VALIDATION and REVIEW-DISPOSITION.
 
@@ -2146,7 +2167,7 @@ Plans:
 **Wave 2**
 - [x] 06.39-02-PLAN.md — Consumer guidance, Breaking/migration/navbar handoff and supported-series acceptance evidence.
 
-Both plans executed; independent phase security/review/verifier gates remain pending.
+Both plans complete; independent review, security and canonical verification passed (11/11).
 
 ### Phase 06.40: Object navbar: opt-in section navigation (#381) (INSERTED)
 
@@ -2229,7 +2250,7 @@ Starts from the list, card and custom-form views on `main`; the phase 06.38 impl
 **Requirements**: None; the approved issue contract supplies phase acceptance criteria.
 **Depends on:** Phase 06.40
 **Ordering:** Complete before Phase 7 inventories/freezes the bulk classes, attributes, POST field names and class keys.
-**Plans:** 14/14 plans complete; native Cancel gap implemented, human UAT retest pending
+**Plans:** 14/14 plans complete; native Cancel gap closed and human UAT passed
 
 Plans:
 **Wave 1**
@@ -2600,7 +2621,7 @@ Plans:
 **Documentation:** Update the breadcrumb, link-access and Guardian references, the documentation test that excludes breadcrumbs, and the unreleased changelog. Any new Breaking entry must also update `docs/migrating-1.0.md`.
 **Acceptance:** Carry all five issue criteria into planning: a real Library edit request with allowed Home/Books neighbors, denied Book detail rendered as text and only Edit active, plus permission denial before the state hook; absent denied URLs in both built and resolved items, preserved prefixes/active self URLs/missing targets/custom object keys/card-only containers; nested object and collection target inputs with higher-ancestor Guardian denial; zero extra ancestor-row reads on a guarded Publisher → Book → BookNote detail request, separately measured from permission/hook costs, with direct-builder scoped reads, mismatched-chain 404 and memoized repeat preserved; updated references/changelog and focused regressions followed by the full suite with multiple pytest workers.
 **Out of scope:** Stage 5 site menus, request authorization, new public APIs and cross-request caching. Private helper layout and fixture setup remain planning decisions; direct-builder tests supply the intended request user explicitly.
-**Plans:** 3/3 plans complete in 3 sequential waves; converged after 2 external review cycles, with no unresolved HIGH or actionable non-HIGH findings. Main integration is verified at `e95459fb` (PR #421); builder, acceptance, documentation and final source gates are complete. Independent phase audits and verification remain pending.
+**Plans:** 3/3 plans complete in 3 sequential waves; converged after 2 external review cycles, with no unresolved HIGH or actionable non-HIGH findings. The prerequisite link-access feature merged at `e95459fb` (PR #421). Phase audits and canonical verification passed (20/20); this phase shipped in PR #422.
 
 Plans:
 **Wave 1**
@@ -2903,7 +2924,7 @@ Plans:
 **Wave 5** *(complete)*
 - [x] 06.61-05-PLAN.md
 
-**Wave 6** *(complete; independent phase verification pending)*
+**Wave 6** *(complete; independent phase verification passed, 18/18)*
 - [x] 06.61-06-PLAN.md
 
 ### Phase 06.62: Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) (INSERTED)
@@ -2934,7 +2955,9 @@ Plans:
 Plans:
 **Wave 1**
 - [x] 06.62-01-PLAN.md
-- [ ] TBD (run $gsd-plan-phase 06.62 to break down)
+- [x] 06.62-01-PLAN.md
+- [x] 06.62-02-PLAN.md
+- [x] 06.62-03-PLAN.md
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [x] 06.62-02-PLAN.md
@@ -2951,7 +2974,7 @@ Plans:
 **Settled scope:**
 - Maintainer amendment after PR #452 review: remove Django 6.0 from regular core/example and publication matrices; retain 4.2, 5.2 and 6.1. See `06.63-ACCEPTANCE.md` for the decision and verification.
 - Add Django 6.1 while retaining 4.2 and leaving the package dependency uncapped. Update `DJANGO_VERSIONS`, explicit core/example session lists in `tests.yml` and `publish.yml`, the classifier, and matrix text in `CLAUDE.md` and `CONTRIBUTING.md`. Cover Python 3.12–3.15 with no new 6.1 skip; retain the 4.2 skip for Python 3.14/3.15.
-- Leave `crispy_floor` on 4.2/6.0 and outside CI. Floor policy belongs to Phase 07 (STAB-05).
+- Leave `crispy_floor` on 4.2/6.0 and outside CI. Floor policy belongs to Phase 07.2 (STAB-05).
 - Pin Django only in the Render build: `pip install ".[all,examples]" "django>=6.1,<6.2" -r requirements/demo.txt`, with a comment to raise the range together with `DJANGO_VERSIONS`. Do not pin `requirements/demo.txt`, which is also installed by development and parametrized example sessions.
 - Skip the navigation-demo jsdom test locally if `node` or `jsdom` cannot be resolved, with a reason telling the developer to run `npm ci` in the repository root; fail instead when `CI` is set. Document `npm ci` in `EXAMPLE-MANAGEMENT-COMMANDS.md`.
 - During the rc period, `SECURITY.md` supports 0.30.x and the latest 1.0.0 pre-release, and marks versions below 0.30 unsupported. List all six apps; final-release transition policy is a later maintainer update.
@@ -2966,7 +2989,7 @@ Plans:
 **Out of scope:** CI floor sessions (Phase 07) and the actual version bump (Phase 08).
 **Wave coordination:** Phase 06.65 adds a separate `CONTRIBUTING.md` section while this phase updates its matrix line. Phase 06.61 appends the i18n session and changes the publish lint job; this phase edits the Django matrix in separate hunks. Preserve all phases' entries under shared `CHANGELOG.md` headings.
 **Plans:** 4/4 plans complete
-**Status:** Complete — 4/4 plans, 20/20 verified, 3/3 maintainer acceptance reviews passed. Prior PR CI evidence is recorded; amended-head CI follows push.
+**Status:** Complete — 4/4 plans, 20/20 verified, 3/3 maintainer acceptance reviews passed. Shipped in PR #452. Retained CI evidence is scoped to its recorded revisions; Django 6.0 was restored before wave 1 shipping.
 
 Plans:
 **Wave 1**
@@ -3318,8 +3341,16 @@ Plans:
 
 ## Progress
 
-**Execution Order:**
-Numeric order (1 → 2 → 3 → 4 → 5 → 6 → 6.1 → 6.2 → 6.3 → 6.4 → 6.5 → 6.6 → 6.7 → 6.8 → 6.9 → 6.10 → 6.13 → 6.13.1 → 6.14 → 6.15 → 6.16 → 6.17 → 6.18 → … → 6.29 → 6.32 → 7) is valid. With parallelization, run in waves:
+**Current rc1 execution order:** Respect the dependencies in each phase section; phases within a wave can run in parallel.
+
+| Rc1 wave | Phases | Status |
+|----------|--------|--------|
+| 1 | 06.60–06.65 | Complete; all six implementation PRs merged |
+| 2 | 06.66, 06.67, 06.68 | Not planned; next work |
+| 3 | 06.69, 7, 07.1, 07.2 | Not planned; follows wave 2 |
+| 4 | 8 | Not planned; release after all prerequisites |
+
+**Original execution waves (historical):** These record the earlier concept-review ordering; the current rc1 sequence above supersedes its final Phase 7 scheduling.
 
 | Wave | Phases | Notes |
 |------|--------|-------|
@@ -3345,77 +3376,90 @@ Numeric order (1 → 2 → 3 → 4 → 5 → 6 → 6.1 → 6.2 → 6.3 → 6.4 �
 | 20 | 06.32 (#362) | Workflow transition metadata and theme keys settle before the freeze; independent of 06.30/06.31 |
 | 21 | 7 (plan 4) | Needs 6.10, 4 and 5 merged and 6.13.1/6.15/6.18/06.24/06.32 contracts settled; last change before the 1.0.0 bump |
 
-Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
+Phases 4 and 5 were delivered; the earlier option to drop them no longer applies.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Label-mode defaults | 5/5 | Complete    | 2026-10-26 |
-| 2. Form key grammar | 1/1 | Complete    | 2026-10-26 |
-| 3. Filter toggle label mode | 2/2 | Complete    | 2026-10-26 |
-| 4. Alert dismiss adapter | 3/3 | Complete    | 2026-10-26 |
-| 5. Table pagination parity | 3/3 | Complete    | 2026-10-27 |
-| 6. Form-button leaf | 10/10 | Complete    | 2026-10-28 |
-| 6.1. Cancel form button as a link | 3/3 | Complete    | 2026-10-29 |
-| 6.2. Request authorization and write integrity | 9/9 | Complete    | 2026-10-30 |
-| 6.3. Delete protection and write-boundary integrity | 20/20 | Complete    | 2026-11-01 |
-| 6.4. Conditional and formset correctness/lifecycle | 26/26 | Complete    | 2026-11-02 |
-| 6.5. Remaining presentation contracts and decided cleanup | 9/9 | Complete    | 2026-11-02 |
-| 6.6. Theme-adoption seams from the Tabler sync | 10/10 | Complete    | 2026-11-03 |
-| 6.7. Dynamic cancel navigation and origin query state | 5/5 | Complete    | 2026-11-03 |
-| 6.8. Action tooltips: short captions and visible-label suppression | 3/3 | Complete    | 2026-11-04 |
-| 6.9. Protected delete-preview object links | 4/4 | Complete    | 2026-11-04 |
-| 6.10. Simplify protected-object previews and cap total displayed objects | 5/5 | Complete    | 2026-11-05 |
-| 6.13. Workflow permissions: opt-in per-transition access | 2/2 | Complete    | 2026-11-05 |
-| 6.13.1. Workflow validation and execution | 5/5 | Complete    | 2026-11-06 |
-| 6.14. Card template insertion blocks and cards-first ViewSets | 2/2 | Complete | 2026-11-06 |
-| 6.15. Polymorphic labels and per-model detail groups | 4/4 | Complete    | 2026-11-06 |
-| 06.18. Ancestor authorization for nested ViewSets | 13/13 | Complete    | 2026-11-09 |
-| 06.19. Table honours Meta.sequence and omits the Actions column for None | 2/2 | Complete    | 2026-11-09 |
-| 06.20. ViewSet verbose_name override that every default label follows | 3/3 | Complete    | 2026-11-09 |
-| 06.21. Snippet context exposes view and parent_object | 2/2 | Complete    | 2026-11-10 |
-| 06.23. Explicit header-icon suppression with Icon constants | 2/2 | Complete    | 2026-11-10 |
-| 06.24. Opt-in compact formsets | 6/6 | Complete    | 2026-11-11 |
-| 06.28. Tooltip recipe lifecycle safeguards (#355) | 1/1 | Complete    | 2026-11-12 |
-
-| 06.29. Themeable column helpers (#356) | 2/2 | Complete    | 2026-11-12 |
+| 1. Label-mode defaults | 5/5 | Complete | 2026-10-26 |
+| 2. Form key grammar | 1/1 | Complete | 2026-10-26 |
+| 3. Filter toggle label mode | 2/2 | Complete | 2026-10-26 |
+| 4. Alert dismiss adapter | 3/3 | Complete | 2026-10-26 |
+| 5. Table pagination parity | 3/3 | Complete | 2026-10-27 |
+| 6. Form-button leaf | 10/10 | Complete | 2026-10-28 |
+| 6.1. Cancel form button as a link | 3/3 | Complete | 2026-10-29 |
+| 6.2. Request authorization and write integrity | 9/9 | Complete | 2026-10-30 |
+| 6.3. Delete protection and write-boundary integrity | 20/20 | Complete | 2026-11-01 |
+| 6.4. Conditional and formset correctness/lifecycle | 26/26 | Complete | 2026-11-02 |
+| 6.5. Remaining presentation contracts and decided cleanup | 9/9 | Complete | 2026-11-02 |
+| 6.6. Theme-adoption seams from the Tabler sync | 10/10 | Complete | 2026-11-03 |
+| 6.7. Dynamic cancel navigation and origin query state | 5/5 | Complete | 2026-11-03 |
+| 6.8. Action tooltips: short captions and visible-label suppression | 3/3 | Complete | 2026-11-04 |
+| 6.9. Protected delete-preview object links | 4/4 | Complete | 2026-11-04 |
+| 6.10. Simplify protected-object previews and cap total displayed objects | 5/5 | Complete | 2026-11-05 |
+| 06.11. Core permission and Guardian child-link visibility | Not retained | Complete | 2026-11-05 |
+| 06.12. Workflow presentation: themeable badges, shared form frame and history scrolling | Not retained | Complete | 2026-11-05 |
+| 6.13. Workflow permissions: opt-in per-transition access | 2/2 | Complete | 2026-11-05 |
+| 06.13.1. Workflow validation and execution | 5/5 | Complete | 2026-11-06 |
+| 06.14. Card template insertion blocks and cards-first ViewSets | 2/2 | Complete | 2026-11-06 |
+| 06.15. Polymorphic labels and per-model detail groups | 4/4 | Complete | 2026-11-06 |
+| 06.16. Object-detail values and composition guidance | 3/3 | Complete | 2026-11-06 |
+| 06.17. Object-detail accordion initial state and tab adapters | 3/3 | Complete | 2026-11-07 |
+| 06.18. Ancestor authorization for nested ViewSets | 13/13 | Complete | 2026-11-09 |
+| 06.19. Table honours Meta.sequence with explicit Meta column configuration | 2/2 | Complete | 2026-11-09 |
+| 06.20. ViewSet verbose_name override that every default label follows | 3/3 | Complete | 2026-11-09 |
+| 06.21. Snippet context exposes view and parent_object | 2/2 | Complete | 2026-11-10 |
+| 06.22. Custom permissions: `Meta.permissions` recipe and startup check for `cv_permission` and ancestor pair keys | 3/3 | Complete | 2026-11-10 |
+| 06.23. Explicit header-icon suppression with Icon constants | 2/2 | Complete | 2026-11-10 |
+| 06.24. Opt-in compact formsets | 6/6 | Complete | 2026-11-11 |
+| 06.25. Issue #349 | 2/2 | Complete | 2026-11-11 |
+| 06.25.1. Issue #346 | 1/1 | Complete | 2026-11-11 |
+| 06.26. Issue #351 | 4/4 | Complete | 2026-11-11 |
+| 06.27. Choice-driven conditional groups (#354) | 5/5 | Complete | 2026-11-12 |
+| 06.28. Tooltip recipe lifecycle safeguards (#355) | 1/1 | Complete | 2026-11-12 |
+| 06.29. Themeable column helpers (#356) | 2/2 | Complete | 2026-11-12 |
 | 06.30. Queryset-driven conditional fields (#360) | 15/15 | Complete | 2026-11-13 |
-
 | 06.31. Developer-only manage diagnostics (#361) | 6/6 | Complete | 2026-11-13 |
 | 06.32. Workflow transition variant and icon metadata (#362) | 1/1 | Complete | 2026-11-13 |
-| 06.33. Structured manage page (#366) | 10/10 | Awaiting verification | - |
+| 06.33. Structured manage page (#366) | 10/10 | Complete | 2026-11-14 |
 | 06.34. Access trace: cv_access command and manage page form (#370) | 10/10 | Complete | 2026-11-15 |
+| 06.35. Resource manage pages with cv_access parity (#372) | 7/7 | Complete | 2026-11-15 |
+| 06.36. ViewSet configuration CLI and versioned JSON contract (#371) | 8/8 | Complete | 2026-11-16 |
+| 06.37. cv_access Pydantic JSON contract validation and schema (#375) | 4/4 | Complete | 2026-11-16 |
+| 06.39. Immediate-parent permission checks for child links (#380) | 2/2 | Complete | 2026-11-18 |
 | 06.40. Object navbar: opt-in section navigation (#381) | 9/9 | Complete | 2026-11-19 |
 | 06.40.1. ViewSet Navigation: theme class keys and owner-heading layouts (#384) | 2/2 | Complete | 2026-11-19 |
 | 06.41. Current-page bulk selection and action forms for table and card views (#387) | 14/14 | Complete | 2026-11-21 |
 | 06.42. Theme-registered data-attribute prefix for templates and object-detail tabs (#391) | 3/3 | Complete | 2026-11-21 |
 | 06.43. Breadcrumb class keys and accessible table sort state (#393) | 2/2 | Complete | 2026-11-21 |
-| 06.44. CSS tokens for manage pages and formsets (#394) | 2/2 | Complete | 2026-11-21 |
+| 06.44. CSS tokens for manage pages and formsets with Bootstrap fallbacks (#394) | 2/2 | Complete | 2026-11-21 |
 | 06.45. Theme-registered JS namespace and tooltip placements (#398) | 2/2 | Complete | 2026-11-21 |
-| 06.46. Bulk toolbar destination entry gates (#399) | 2/2 | Complete | 2026-11-22 |
+| 06.46. Bulk toolbar: show only actions the viewer can enter (#399) | 2/2 | Complete | 2026-11-22 |
 | 06.47. Semantic variants for bulk toolbar buttons (#400) | 3/3 | Complete | 2026-11-21 |
-| 06.48. Private link access and narrowed hook objects (#407) | 9/9 | Complete | 2026-11-23 |
+| 06.48. Link access check as a private function; narrow obj in cv_has_access and cv_action_enabled (#407) | 9/9 | Complete | 2026-11-23 |
 | 06.49. Reuse Guardian object grants across navigation checks (#385) | 5/5 | Complete | 2026-11-24 |
 | 06.50. Move remaining link consumers to the shared link check - stage 3a (#412) | 9/9 | Complete | 2026-11-25 |
 | 06.51. Remove retained Guardian link exceptions - stage 3b (#413) | 7/7 | Complete | 2026-11-25 |
 | 06.52. Publish check_link_access as the documented way to decide a link - stage 3c (#414) | 3/3 | Complete | 2026-11-26 |
 | 06.53. Fix Guardian create parent resolution for proxies and reject unregistered link targets (#418) | 3/3 | Complete | 2026-11-29 |
 | 06.54. Make generated breadcrumb links respect target access - stage 4 (#419) | 3/3 | Complete | 2026-11-29 |
-| 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 16/16 | In Progress | - |
+| 06.55. Add experimental navigation with dynamic menus and entity trees - stage 5 (#423) | 16/16 | Complete | 2026-12-01 |
 | 06.56. Give experimental features their own Django app and clarify questionnaire navigation (#425) | 8/8 | Complete | 2026-12-01 |
-| 06.57. Explicit navigation root on a flat question detail page (#428) | 2/2 | Complete | 2026-12-02 |
+| 06.57. Document and demonstrate an explicit navigation root on a flat question detail page (#428) | 2/2 | Complete | 2026-12-02 |
 | 06.58. Make stock experimental navigation tree styles easier for themes to override (#430) | 2/2 | Complete | 2026-12-02 |
 | 06.59. Resolve all SonarQube findings before Phase 07 (#426) | 36/36 | Complete | 2026-12-03 |
 | 06.60. Fix the 500s and unclear naming-check messages found in the 1.0.0rc1 review (#436) | 4/4 | Complete | 2026-12-04 |
 | 06.61. Complete the German catalogues, translate the remaining visible strings and guard them in CI (#437) | 6/6 | Complete | 2026-12-04 |
 | 06.62. Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) | 3/3 | Complete | 2026-12-04 |
-| 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (#439) | 4/4 | Complete | 2026-12-04 |
+| 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (Django 6.1, pre-release versions) (#439) | 4/4 | Complete | 2026-12-04 |
 | 06.64. Fix the README quick start and make every reference page reachable (#440) | 3/3 | Complete | 2026-12-05 |
-| 06.65. Run the Tabler and CoreUI test suites against core in CI (#441) | 1/1 | Complete | 2026-12-04 |
-| 06.66. Classify the documented app-developer API and guard it in three directions (#442, #89) | 0/TBD | Not planned | - |
+| 06.65. Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) | 1/1 | Complete | 2026-12-04 |
+| 06.66. Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) | 0/TBD | Not planned | - |
 | 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 0/TBD | Not planned | - |
-| 06.68. Document the base template/layout contract and warn without cv_content (#444) | 0/TBD | Not planned | - |
+| 06.68. Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) | 0/TBD | Not planned | - |
 | 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 0/TBD | Not planned | - |
-| 7. Theme-surface stability policy | 0/TBD | Not started | - |
-| 07.1. Make system check IDs unique, document them and declare them stable (#447) | 0/TBD | Not planned | - |
-| 07.2. Test the declared dependency floors in CI and document them (#448) | 0/TBD | Not planned | - |
-| 8. Cut 1.0.0rc1 and launch the ecosystem (#449) | 0/TBD | Not planned | - |
+| 7. Theme-surface stability policy (#446) | 0/TBD | Not started | - |
+| 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 0/TBD | Not planned | - |
+| 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 0/TBD | Not planned | - |
+| 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 0/TBD | Not planned | - |
+
+**Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

@@ -8,6 +8,9 @@ Sources: `superpowers/plans/2026-10-24-concept-review-followups.md`, `.planning/
 Global rule for every requirement: without new configuration, goldens under `tests/test1/golden/` stay byte-identical
 except where a requirement says the markup changes.
 
+Later issue-scoped phases retain their acceptance criteria in ROADMAP.md and phase artifacts. The six STAB
+requirements remain open; dependency floors (STAB-05) belong to Phase 07.2, with the other five owned by Phase 7.
+
 ## v1 Requirements
 
 ### Label-mode defaults (plan 1A)
@@ -492,7 +495,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STAB-02 | Phase 7 (plan 4) | Pending |
 | STAB-03 | Phase 7 (plan 4) | Pending |
 | STAB-04 | Phase 7 (plan 4) | Pending |
-| STAB-05 | Phase 7 (plan 4) | Pending |
+| STAB-05 | Phase 07.2 (#448) | Pending |
 | STAB-06 | Phase 7 (plan 4) | Pending |
 
 **Coverage:**
@@ -503,4 +506,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-10-25*
-*Last updated: 2026-11-07 — added ANCE-01–ANCE-08 for the approved Phase 06.18 contract; 134 active v1 requirements mapped*
+*Last updated: 2026-12-05 — retained the 134 named requirements and reconciled STAB-05 ownership with Phase 07.2; no acceptance statuses changed*

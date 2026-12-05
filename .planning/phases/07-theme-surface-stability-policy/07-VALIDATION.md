@@ -69,8 +69,8 @@ Final task mapping below is a plan, not an execution result. Each PLAN has the f
 | 07-03-01 | 3 | Five real template context contracts; STAB-01/02, AC-02 | Base-template + bulk docs, two workers; real escaping/request/CSRF/breadcrumb/frame/shell behavior | T-07-06, T-07-07 | Locally verified; 07-03-SUMMARY.md and final core run below |
 | 07-03-02 | 3 | Four remaining contexts, exact nine names and direct stock existence; STAB-01/02/03, AC-01/02 | Base-template + stability + theme-adoption docs, two workers; masked missing-stock-file and reference-row mutations | T-07-07, T-07-08 | Locally verified; 07-03-SUMMARY.md and final core run below |
 | 07-04-01 | 4 | D-06 wording/07.2 ownership; complete local regression/strict docs/Ruff; all five core requirements | Full pytest with four workers, strict MkDocs, changed-file Ruff; requirement diff review | T-07-03 through T-07-08 | Locally verified; external acceptance remains pending |
-| 07-04-02 | 4 | Concrete companion patches, scans/checks and prepared issue coverage; STAB-04/06, AC-03/05 | Actual companion commands and exact no-match scans; source-bound JSON/patch completeness check | T-07-09 | Pending |
-| 07-04-03 | 4 | Maintainer-owned external delivery; STAB-04/06, AC-03/05 | Blocking human-action checkpoint; published-state read-back and automated receipt assertions | T-07-09, T-07-10 | Pending |
+| 07-04-02 | 4 | Concrete companion patches, scans/checks and prepared issue coverage; STAB-04/06, AC-03/05 | Actual companion commands and exact no-match scans; source-bound JSON/patch completeness check | T-07-09 | Locally verified; 07-DOWNSTREAM-HANDOFF.md and 07-downstream-evidence.json |
+| 07-04-03 | 4 | Maintainer-owned external delivery; STAB-04/06, AC-03/05 | Blocking human-action checkpoint; published-state read-back and automated receipt assertions | T-07-09, T-07-10 | Awaiting explicit publication authorization and actual receipts; blocking-human |
 
 T-07-SC is reserved in every plan: no installation/upgrade is planned. ASVS level 1; high findings block. A missing downstream runtime is an explicit evidence blocker, not permission for an unreviewed install.
 
@@ -436,3 +436,29 @@ installed-distribution, supported-version matrix or hosted advisory-canary resul
 This establishes **core-ready/external-pending**, not phase completion. The explicit 07-04-03 publication
 checkpoint remains blocking. Its receipt assertion is reserved for actual delivery/read-back; a draft,
 approval alone or an unrelated default-branch canary cannot satisfy it.
+
+## 07-04 Downstream preparation and checkpoint
+
+Tabler `7cecbc7a7b367194f31018fc387abfb07d24227a` and CoreUI
+`1fb3ad4bee53c25b5ad012150d01e0e38767a8d7`, each on an isolated local `agent-phase07-public-icons`
+branch, use the public lookup/parser and preserve their existing warning messages/remapping guard.
+Their three tracked package-suite selections passed against the exact core source above: Tabler **214
+tests + 126 subtests**, CoreUI **302 tests + 455 subtests**, with no skips/warnings reported. Each includes
+14 new parser-boundary/semantic-value tests; the existing renderer-remapping regressions passed too.
+Both exact `git grep -nE "_get_renderers|_icon_str" -- src` scans returned **1** with empty stdout/stderr.
+Changed-file Ruff and patch application checks passed. These are local source-bound package checks,
+not an installed-distribution matrix or a hosted acceptance result.
+
+The [handoff](07-DOWNSTREAM-HANDOFF.md), [Tabler patch](07-tabler-icons.patch),
+[CoreUI patch](07-coreui-icons.patch) and [machine-readable evidence](07-downstream-evidence.json)
+contain full base/head identities, original scans, exact commands/output, complete PR bodies and the
+issue #89 coverage body. Their core artifact commit is `41be2484` (Task 2); Task 1 is `62c78e31`.
+Read-only GitHub inspection confirmed the companion bases against current main, the existing non-theme
+issue receipt and merged PR #459. #89 remains **OPEN**, and core `gsd/phase-07` was not published.
+
+**Checkpoint:** task 07-04-03 requires the maintainer to authorize publication of the concrete branches,
+PR bodies and issue coverage/disposition, or supply actual PR/disposition links. Core publication must
+also be authorized if required to make the source links accessible. No push, PR creation, message or
+issue-state mutation occurred. Both `pr_url` / `published_head_sha` fields and the issue receipt remain
+null; `theme_closed` is false. Plan 07-04 is halted at its designed checkpoint, with 2/3 tasks complete.
+Global STAB checkboxes, state and roadmap completion remain unchanged and orchestrator-owned.

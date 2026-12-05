@@ -3037,8 +3037,8 @@ Plans:
 Plans:
 - [x] 06.65-01-PLAN.md
 
-**Acceptance:** All three tasks' executable work is recorded; 2/3 are fully accepted. Independent review and
-the uploaded job-summary / literal red-stage merge-box observations remain pending (AC-03/AC-04; WINDOWS 60/61).
+**Status:** Complete — 1/1 plan, 11/11 verified, 2/2 human UAT passed (uploaded red-run summaries; red-stage merge box
+via the PR #453 replay); WINDOWS 60/61 fixed. Shipped in PR #454.
 
 ### Phase 06.66: Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) (INSERTED)
 
@@ -3410,7 +3410,7 @@ Droppable if 1.0.0 must ship early: Phases 4 and 5 (plan 3A/3B).
 | 06.62. Make stability.md's core list match the code and rename OrderedUpDownPermissionRequired (#438) | 3/3 | Complete | 2026-12-04 |
 | 06.63. Prepare packaging, CI and the security policy for 1.0.0rc1 (#439) | 4/4 | Complete | 2026-12-04 |
 | 06.64. Fix the README quick start and make every reference page reachable (#440) | 3/3 | Awaiting verification | - |
-| 06.65. Run the Tabler and CoreUI test suites against core in CI (#441) | 0/TBD | Not planned | - |
+| 06.65. Run the Tabler and CoreUI test suites against core in CI (#441) | 1/1 | Complete | 2026-12-04 |
 | 06.66. Classify the documented app-developer API and guard it in three directions (#442, #89) | 0/TBD | Not planned | - |
 | 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 0/TBD | Not planned | - |
 | 06.68. Document the base template/layout contract and warn without cv_content (#444) | 0/TBD | Not planned | - |

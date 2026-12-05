@@ -18,7 +18,10 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
-- ✓ Django 6.1 core/example CI, guarded example dependency resolution, rc-capable version tooling and current six-app security policy — Phase 06.63 (#439); four plans, 20/20 verified and three maintainer acceptance reviews passed. Regular matrices retain 4.2/5.2/6.1 under the approved amendment; latest-head CI follows the push.
+- ✓ Stable public imports match stability.md's core list, and the ordered-down permission view is `OrderedDownViewPermissionRequired` (hard rename, migration-guide entry) — Phase 06.62 (#438); 3/3 plans, 13/13 must-haves verified. Shipped in PR #457.
+- ✓ All six apps ship complete German catalogues, remaining visible strings translate, and `nox -s i18n` guards catalogue freshness and rendering in PR and release lint — Phase 06.61 (#437); 6/6 plans, 18/18 must-haves verified. Shipped in PR #455.
+- ✓ Workflow state sorting, polymorphic unknown/foreign content types (404) and naming-check diagnostics fixed — Phase 06.60 (#436); 4/4 plans, 12/12 must-haves verified. Shipped in PR #456.
+- ✓ Django 6.1 core/example CI, guarded example dependency resolution, rc-capable version tooling and current six-app security policy — Phase 06.63 (#439); four plans, 20/20 verified and three maintainer acceptance reviews passed. Regular matrices retained 4.2/5.2/6.1 under the approved amendment; Django 6.0 was restored before wave 1 shipping (see Key Decisions).
 - ✓ Tabler and CoreUI run their complete theme-owned sessions against the selected core checkout as advisory PR checks, with installed-source provenance and contributor triage guidance — Phase 06.65 (#441); 11/11 verification, 2/2 human UAT and hosted green/red/green passed. Temporary replay PRs closed unmerged; shipping remains separate.
 
 - ✓ Earlier ordinary theme classes control the opt-in stock tree's visual defaults while stock Bootstrap geometry, independent ancestor styling and keyboard disclosure remain preserved — Phase 06.58 (#430); 2/2 plans, 9/9 must-haves, clean deep review and 24/24 UI audit. Existing class slots and paired migration guidance carry the change; shipping remains separate.
@@ -200,13 +203,13 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 - **Docs**: Every public-surface change adds a CHANGELOG entry; a `### Breaking` entry also updates
   `docs/migrating-1.0.md`.
 - **Hygiene**: No downstream project names in any file; line length 120; double quotes.
-- **Regular test matrix**: Python 3.12–3.15 × Django 4.2/5.2/6.1. The separate crispy dependency-floor session retains 4.2/6.0 pending Phase 07.2.
+- **Regular test matrix**: Python 3.12–3.15 × Django 4.2/5.2/6.0/6.1. The separate crispy dependency-floor session retains 4.2/6.0 pending Phase 07.2.
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Regular matrices retain Django 4.2/5.2/6.1; retire 6.0 from regular CI while floor policy stays separate | Maintainer amendment after PR #452 acceptance; avoid duplicate regular 6.x coverage | Adopted — Phase 06.63 |
+| Regular matrices retain Django 4.2/5.2/6.1; retire 6.0 from regular CI while floor policy stays separate | Maintainer amendment after PR #452 acceptance; avoid duplicate regular 6.x coverage | Superseded 2026-12-04: maintainer restored Django 6.0 to the regular matrices (all wave 1 PRs, now on main); 4.2/5.2/6.0/6.1 |
 | Run theme-owned sessions in two independent advisory jobs and preserve failed suite outcomes alongside installed-core provenance | Catch downstream contract breaks without blocking merges or copying theme setup into core | Validated Phase 06.65; hosted green/red/green, summary UAT and authenticated merge-box observation passed |
 | Keep overridable tree appearance in existing class slots and whole-selector :where() defaults, preserving structural and interaction rules | Let earlier ordinary theme classes control compact/plain presentation without new APIs or dimension settings; retain measured Bootstrap geometry through existing p-2 and mb-0 defaults | Validated Phase 06.58; original stock baseline, native keyboard behavior and strict source-bound focused/full reports pass |
 | Resolve one saved questionnaire tree from an explicit authorized root and the real flat view; keep request, source and destination permissions separate | Demonstrates the existing API with a bounded example while preserving nested routes and avoiding a shared package change | Validated Phase 06.57; request regressions and both human UAT checks pass |
@@ -323,4 +326,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-04 after Phase 06.63 and Phase 06.65 completion*
+*Last updated: 2026-12-05 after rc1 wave 1 shipping (Phases 06.60–06.65; 06.64 human UAT pending)*

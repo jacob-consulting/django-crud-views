@@ -76,7 +76,9 @@ def navigate(page: Page, path: str) -> None:
 
 
 def expand_filter(page: Page) -> None:
-    page.locator("#cv-filter-toggle").click()
+    # Expanded state persists in the session across captures.
+    if page.locator("#cv-filter-toggle").get_attribute("aria-expanded") != "true":
+        page.locator("#cv-filter-toggle").click()
     expect(page.locator("#filter-form input[name=first_name]")).to_be_visible()
     expect(page.locator("#filter-form input[name=last_name]")).to_be_visible()
     page.wait_for_function(
@@ -161,7 +163,7 @@ def main() -> None:
                         if name == "tutorial-author-list":
                             ursula_row(page)
                         else:
-                            navigate(page, "/library/author/")
+                            navigate(page, "/library/author/?reset_filter=true")
                         expand_filter(page)
                         expect(card.locator("table tbody tr").first).to_be_visible()
                         capture(page, name, card if name == "tutorial-author-list" else None)
@@ -196,7 +198,9 @@ def main() -> None:
                         if name == "tutorial-author-detail":
                             expect(card.get_by_text("Ursula", exact=True)).to_be_visible()
                             expect(card.get_by_text("Book Count", exact=True)).to_be_visible()
-                            expect(card.get_by_text("2", exact=True)).to_be_visible()
+                            expect(
+                                card.get_by_text("2 Number of books (computed on the view)", exact=True)
+                            ).to_be_visible()
                             capture(page, name, card)
                         else:
                             form = card.locator("form")

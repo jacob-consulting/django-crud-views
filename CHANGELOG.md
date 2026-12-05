@@ -20,6 +20,11 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Breaking
 
+- **System check identifiers** (#447): the warning for an icon-table semantic-name alias moves from
+  `crud_views.W352` to `crud_views.W357`; unknown icon prefixes keep `crud_views.W352`.
+  Update condition-specific `SILENCED_SYSTEM_CHECKS` entries using the
+  [check-ID migration](docs/migrating-1.0.md#system-check-identifiers).
+
 - **Ordered-view permission class rename** (#438): `OrderedUpDownPermissionRequired` is now
   `OrderedDownViewPermissionRequired`. This is a direct pre-1.0 rename with no compatibility alias or error shim.
   Update imports and subclasses using the [rename migration](docs/migrating-1.0.md#ordered-view-permission-class-rename).

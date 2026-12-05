@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "07.1"
 current_phase_name: "Make system check IDs unique, document them on a check-ID page, and declare them stable (#447)"
-current_plan: Not started
-status: executing
-stopped_at: Phase 07.1 planned and checked; ready to execute
-last_updated: "2026-12-05T16:40:31.332Z"
+current_plan: 1
+status: verifying
+stopped_at: Completed 07.1-01-PLAN.md; independent phase gates pending
+last_updated: "2026-12-05T17:09:45.445Z"
 last_activity: 2026-12-05
-last_activity_desc: Phase 07.1 planned; one plan, three tasks; independent review passed with no findings
-state_head: 8181e53e839c6af4bec8af8ac4a0fb94c00b579f
+last_activity_desc: Phase 07.1 plan executed; independent gates pending
+state_head: faf4fbb1960c1fc2f66e131235ee78bd9c693b5b
 progress:
   total_phases: 82
   completed_phases: 76
   total_plans: 418
-  completed_plans: 417
+  completed_plans: 418
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -25,21 +25,21 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Review Phase 06.67 PR #461; phases 06.66/06.68 are merged and wave 3 is next.
+**Current focus:** Phase 07.1 — Make system check IDs unique, document them on a check-ID page, and declare them stable (#447)
 
 ## Current Position
 
-Phase: 07.1 (Make system check IDs unique, document them on a check-ID page, and declare them stable (#447)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 07.1 (Make system check IDs unique, document them on a check-ID page, and declare them stable (#447)) — VERIFYING
+Current Plan: 1
 Total Plans in Phase: 1
-Status: Ready to execute
-Last activity: 2026-12-05 — Phase 07.1 planned; one plan, three tasks; independent review passed with no findings
-Next: Run $gsd-execute-phase 07.1
+Status: Plan execution complete — independent phase gates pending
+Last activity: 2026-12-05 — Phase 07.1 plan 01 executed and summarized
+Next: Complete independent code review, threat verification and phase verification for 07.1
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 76
-Progress: 76/81 active phases complete ([█████████░] 94%); 417/417 retained plans have matching summaries.
+Progress: 76/81 active phases complete ([█████████░] 94%); 418/418 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -91,9 +91,17 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 06.66]: Plain imports validate module paths only; incomplete fragments use bounded static statement extraction.
 - [Phase 06.66]: Retain issue 89 as open for Phase 07 and distinguish local execution acceptance from phase review and merge.
 - [Phase 06.66]: Reuse the passing final suite while source stays unchanged; preserve all reported skips and warnings.
-
+- [Phase 07.1]: Retain E210/E211/W291/W292/E111 as same-condition contracts without changing predicates or granularity.
+- [Phase 07.1]: Resolve the W352 same-commit tie by retaining the source-first prefix branch and allocating free W357 to semantic aliases.
+- [Phase 07.1]: Keep check-ID discovery test-local, nonexecuting and limited to existing emission and composition forms.
 
 ### Pending Todos and Concerns
+
+- Phase 07.1 plan 01 is executed: 21,688 core tests passed, 29 existing skips, six existing warnings;
+  guide 384, focused policy/preservation 366, navigation 11, strict docs and scoped Ruff passed.
+  SUMMARY and VALIDATION are committed; independent review and phase acceptance remain pending.
+  The progress SDK cannot recalculate the prose bar while STATE names v1.0 and ROADMAP has no milestone headings;
+  only the verified plan-summary count was reconciled. Preserve existing milestone/phase structure for separate review.
 
 - Phase 06.67 plan 01 is complete: full Python 21,445 passed (29 existing skips, six warnings), docs 833,
   JavaScript 584, browser 45, navigation 11 and Node contracts 13 passed; strict docs build passed.
@@ -118,9 +126,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T16:40:20.460Z
-Stopped at: Phase 07.1 planned and checked; ready to execute
-Resume file: .planning/phases/07.1-make-system-check-ids-unique-document-them-on-a-check-id-pag/07.1-01-PLAN.md
+Last session: 2026-12-05T17:09:33.967Z
+Stopped at: Completed 07.1-01-PLAN.md; independent phase gates pending
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.
@@ -136,3 +144,4 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 06.66 P02 | 5min | 2 tasks | 5 files |
 | Phase 06.66 P05 | 8min | 3 tasks | 7 files |
 | Phase 06.66 P06 | 15min | 2 tasks | 2 files |
+| Phase 07.1 P01 | 23min | 3 tasks | 9 files |

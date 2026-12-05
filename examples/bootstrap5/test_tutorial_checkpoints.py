@@ -16,8 +16,8 @@ from pathlib import Path
 import pytest
 
 DOCS_DIR = Path(__file__).resolve().parents[2] / "docs/getting_started"
-# Grow explicitly with each implemented slice; the completed tutorial requires 1-6.
-REQUIRED_STAGES = (1, 2, 3, 4, 5)
+# This is the fixed tutorial corpus; never infer required stages from found markers.
+REQUIRED_STAGES = (1, 2, 3, 4, 5, 6)
 ALLOWED_PATHS = {
     "library/models.py",
     "library/views.py",

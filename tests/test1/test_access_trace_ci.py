@@ -281,7 +281,7 @@ def _declared_floors():
     }
 
 
-def _floor_session_calls(monkeypatch, tmp_path, *, posargs=()):
+def _floor_session_calls(monkeypatch, tmp_path, *, posargs=(), on_call=None):
     configurations = {}
     namespace = nox_namespace(monkeypatch, configurations=configurations)
     assert callable(namespace.get("dependency_floors")), "Missing executable dependency-floor session"
@@ -297,6 +297,8 @@ def _floor_session_calls(monkeypatch, tmp_path, *, posargs=()):
         def invoke(*args, **kwargs):
             calls.append((kind, args, deepcopy(kwargs)))
             environments.append({**os.environ, **session_env, **kwargs.get("env", {})})
+            if on_call is not None:
+                on_call(kind, args, kwargs)
             if kind == "error":
                 raise RuntimeError(args[0])
 
@@ -358,11 +360,16 @@ def assert_dependency_floor_contract(configurations, namespace, calls, environme
 
 
 def test_dependency_floors_session(monkeypatch, tmp_path):
+    export = tmp_path / "already-populated"
+    export.mkdir()
+    (export / "existing.json").write_text("{}")
     monkeypatch.setenv("PYTHONPATH", "src:.")
     monkeypatch.setenv("CV_ACCESS_RECORD_REQUESTS", "1")
-    monkeypatch.setenv("CV_MANAGE_SCHEMA_EXPORT_DIR", str(tmp_path / "already-populated"))
+    monkeypatch.setenv("CV_MANAGE_SCHEMA_EXPORT_DIR", str(export))
+    monkeypatch.setenv("TMPDIR", str(tmp_path / "caller-temporary-root"))
     assert_dependency_floor_contract(*_floor_session_calls(monkeypatch, tmp_path), tmp_path)
-    assert os.environ["CV_MANAGE_SCHEMA_EXPORT_DIR"] == str(tmp_path / "already-populated")
+    assert os.environ["CV_MANAGE_SCHEMA_EXPORT_DIR"] == str(export)
+    assert (export / "existing.json").read_text() == "{}"
 
 
 def _assert_dependency_floor_workflow(workflow):
@@ -391,3 +398,290 @@ def _assert_dependency_floor_workflow(workflow):
 
 def test_dependency_floors_workflow():
     _assert_dependency_floor_workflow(yaml.safe_load((ROOT / ".github/workflows/tests.yml").read_text()))
+
+
+def _floor_project():
+    # One unique dependency, repeated with equivalent spelling in every selected group.
+    return {
+        "dependencies": ["Base_Pkg>=1.0"],
+        "optional-dependencies": {extra: ["base-pkg>=1.0.0"] for extra in RUNTIME_EXTRAS},
+    }
+
+
+@pytest.mark.parametrize("case", ["singleton", "ordered", "reversed", "real"])
+def test_dependency_floors_metadata(monkeypatch, case):
+    namespace = nox_namespace(monkeypatch)
+    project = _floor_project()
+    expected = {"base-pkg": Version("1")}
+    if case in {"ordered", "reversed"}:
+        project["dependencies"] += ["Zeta>=2.4", "alpha.pkg>=4.2.0", "ALPHA_PKG>=4.2"]
+        expected.update({"zeta": Version("2.4.0"), "alpha-pkg": Version("4.2")})
+        if case == "reversed":
+            project["dependencies"].reverse()
+    if case == "real":
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+        expected = _declared_floors()
+    # Unselected tooling and recursive [all] declarations are outside this parser's scope.
+    project["optional-dependencies"].update({"test": ["unbounded"], "all": ["project[workflow]"]})
+    floors = namespace["_runtime_dependency_floors"](project)
+    assert {name: Version(value) for name, value in floors.items()} == expected
+    assert list(floors) == sorted(expected)
+
+
+@pytest.mark.parametrize("group", ["core", *RUNTIME_EXTRAS])
+@pytest.mark.parametrize("missing", [False, True])
+def test_dependency_floors_metadata_rejects_empty_groups_before_install(monkeypatch, tmp_path, group, missing):
+    project = _floor_project()
+    target, key = (project, "dependencies") if group == "core" else (project["optional-dependencies"], group)
+    if missing:
+        target.pop(key)
+    else:
+        target[key] = []
+    monkeypatch.setattr(tomllib, "loads", lambda text: {"project": project})
+    calls = []
+    with pytest.raises(ValueError, match=group):
+        _floor_session_calls(monkeypatch, tmp_path, on_call=lambda *args: calls.append(args))
+    assert calls == []
+
+
+@pytest.mark.parametrize(
+    "declaration",
+    [
+        "unbounded",
+        "pkg>1",
+        "pkg==1",
+        "pkg<2",
+        "pkg~=1.0",
+        "pkg>=1,<2",
+        "pkg>=1,>=2",
+        "pkg>=1,!=1.1",
+        "pkg[extra]>=1",
+        "pkg>=1; python_version>'3'",
+        "pkg @ https://example.invalid/pkg.whl",
+        "not a requirement",
+    ],
+)
+def test_dependency_floors_metadata_rejects_unsupported_declarations(monkeypatch, declaration):
+    project = _floor_project()
+    project["dependencies"] = [declaration]
+    with pytest.raises(ValueError) as failure:
+        nox_namespace(monkeypatch)["_runtime_dependency_floors"](project)
+    assert declaration in str(failure.value)
+
+
+def test_dependency_floors_metadata_rejects_conflicting_normalized_names(monkeypatch):
+    project = _floor_project()
+    project["optional-dependencies"]["guardian"] = ["BASE.PKG>=2"]
+    with pytest.raises(ValueError, match=r"conflicting floor.*BASE.PKG>=2"):
+        nox_namespace(monkeypatch)["_runtime_dependency_floors"](project)
+
+
+def _run_floor_diagnostic(probe, expected, installed, *, optimized=False):
+    # Control distribution metadata inside a real isolated interpreter. This exercises
+    # exit status even with -O, rather than looking for assertion source strings.
+    preamble = """
+import importlib.metadata as metadata
+import json, sys
+
+versions = json.loads(sys.argv[2])
+def installed_version(name):
+    if name not in versions:
+        raise metadata.PackageNotFoundError(name)
+    return versions[name]
+metadata.version = installed_version
+"""
+    return subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            *(["-O"] if optimized else []),
+            "-c",
+            preamble + probe,
+            json.dumps(expected),
+            json.dumps(installed),
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+
+
+@pytest.mark.parametrize("optimized", [False, True])
+@pytest.mark.parametrize("case", ["equivalent", "exact", "higher", "lower", "missing"])
+def test_dependency_floors_diagnostic(monkeypatch, tmp_path, optimized, case):
+    expected = {"django-guardian": "2.4", "django": "4.2.0"}
+    installed = {"django": "4.2", "django-guardian": "2.4.0"}
+    if case == "exact":
+        installed = expected.copy()
+    elif case in {"higher", "lower"}:
+        installed["django"] = "4.2.1" if case == "higher" else "4.1.9"
+    elif case == "missing":
+        installed.pop("django")
+    # -I must ignore these caller settings; -O above separately exercises optimized bytecode.
+    (tmp_path / "packaging.py").write_text('raise RuntimeError("shadow packaging")')
+    monkeypatch.setenv("PYTHONPATH", str(tmp_path))
+    monkeypatch.setenv("PYTHONOPTIMIZE", "1")
+    result = _run_floor_diagnostic(
+        nox_namespace(monkeypatch)["_DEPENDENCY_FLOOR_VERSIONS"], expected, installed, optimized=optimized
+    )
+    lines = result.stdout.splitlines()
+    assert lines[0] == f"dependency_floors: python {platform.python_version()}"
+    assert lines[1:] == [f"{name} {version}" for name, version in sorted(installed.items())]
+    if case in {"exact", "equivalent"}:
+        assert result.returncode == 0, result.stderr
+        assert result.stderr == ""
+    else:
+        assert result.returncode != 0
+        assert "django" in result.stderr
+        assert ("is not installed" if case == "missing" else "!= declared floor") in result.stderr
+
+
+@pytest.mark.parametrize("failure", ["tool_install", "upgraded_runtime"])
+def test_dependency_floors_stops_before_pytest_and_restores_environment(monkeypatch, tmp_path, failure):
+    monkeypatch.setenv("CV_MANAGE_SCHEMA_EXPORT_DIR", str(tmp_path))
+    calls = []
+
+    def invoke(kind, args, options):
+        calls.append((kind, args))
+        assert "CV_MANAGE_SCHEMA_EXPORT_DIR" not in os.environ
+        if failure == "tool_install" and kind == "install" and "--constraint" in args:
+            raise RuntimeError("resolver rejected conflicting runtime constraints")
+        if failure == "upgraded_runtime" and args[:3] == ("python", "-I", "-c") and len(args) == 5:
+            expected = json.loads(args[4])
+            result = _run_floor_diagnostic(args[3], expected, {**expected, "pydantic": "9999"})
+            result.check_returncode()
+
+    with pytest.raises((RuntimeError, subprocess.CalledProcessError)):
+        _floor_session_calls(monkeypatch, tmp_path, on_call=invoke)
+    assert all(args[0] != "pytest" for _, args in calls)
+    assert len(calls) == (2 if failure == "tool_install" else 4)
+    assert os.environ["CV_MANAGE_SCHEMA_EXPORT_DIR"] == str(tmp_path)
+
+
+def test_dependency_floors_rejects_selection_arguments_before_install(monkeypatch, tmp_path):
+    calls = []
+    with pytest.raises(RuntimeError, match="positional arguments are not supported"):
+        _floor_session_calls(monkeypatch, tmp_path, posargs=("-k", "subset"), on_call=lambda *args: calls.append(args))
+    assert [kind for kind, _, _ in calls] == ["error"]
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "missing_recorder",
+        "unconstrained_tools",
+        "corrupt_constraints",
+        "missing_extra",
+        "leaked_export",
+        "checkout",
+        "nonisolated_probe",
+        "missing_origin",
+        "narrowed",
+        "example",
+        "advisory_run",
+        "same_modes",
+        "disabled_version_check",
+    ],
+)
+def test_dependency_floors_reject_mutations(monkeypatch, tmp_path, mutation):
+    configurations, namespace, original_calls, original_environments = _floor_session_calls(monkeypatch, tmp_path)
+    assert_dependency_floor_contract(configurations, namespace, original_calls, original_environments, tmp_path)
+    calls, environments = deepcopy(original_calls), deepcopy(original_environments)
+    namespace = dict(namespace)
+    if mutation == "missing_recorder":
+        calls.pop()
+    elif mutation == "unconstrained_tools":
+        calls[1] = ("install", ("--only-binary=lxml", ".[test]"), {})
+    elif mutation == "corrupt_constraints":
+        path = Path(calls[1][1][2])
+        content = path.read_text()
+        first = content.splitlines()[0]
+        path.write_text(content.replace(first, first.split("==")[0] + "==9999"))
+    elif mutation == "missing_extra":
+        calls[0] = ("install", ("--resolution", "lowest-direct", ".[workflow,polymorphic,ordered]"), {})
+    elif mutation == "leaked_export":
+        environments[-1]["CV_MANAGE_SCHEMA_EXPORT_DIR"] = str(tmp_path)
+    elif mutation == "checkout":
+        calls[-1][2]["env"]["PYTHONPATH"] = "src"
+    elif mutation == "nonisolated_probe":
+        calls[3] = ("run", ("python", *calls[3][1][2:]), calls[3][2])
+    elif mutation == "missing_origin":
+        calls.pop(4)
+    elif mutation in {"narrowed", "example"}:
+        target = "tests/test1/test_access_trace.py" if mutation == "narrowed" else "examples/bootstrap5"
+        calls[-1] = ("run", ("pytest", target, *calls[-1][1][2:]), calls[-1][2])
+    elif mutation == "advisory_run":
+        calls[-1][2]["success_codes"] = [0, 1]
+    elif mutation == "same_modes":
+        calls[-1][2]["env"]["CV_ACCESS_RECORD_REQUESTS"] = "0"
+    else:
+        probe = namespace["_DEPENDENCY_FLOOR_VERSIONS"].replace(
+            "if Version(installed) != Version(minimum):", "if False:"
+        )
+        namespace["_DEPENDENCY_FLOOR_VERSIONS"] = probe
+        calls[3] = ("run", ("python", "-I", "-c", probe, calls[3][1][4]), calls[3][2])
+    with pytest.raises(AssertionError):
+        assert_dependency_floor_contract(configurations, namespace, calls, environments, tmp_path)
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    ["advisory_job", "advisory_step", "no_pr", "no_main", "conditional", "example", "manual", "short_timeout"],
+)
+def test_dependency_floors_workflow_rejects_mutations(mutation):
+    original = yaml.safe_load((ROOT / ".github/workflows/tests.yml").read_text())
+    _assert_dependency_floor_workflow(original)
+    workflow = deepcopy(original)
+    triggers, job = workflow.get("on", workflow.get(True)), workflow["jobs"]["dependency-floors"]
+    if mutation == "advisory_job":
+        job["continue-on-error"] = True
+    elif mutation == "advisory_step":
+        job["steps"][-1]["continue-on-error"] = True
+    elif mutation == "no_pr":
+        triggers.pop("pull_request")
+    elif mutation == "no_main":
+        triggers["push"]["branches"] = ["develop"]
+    elif mutation == "conditional":
+        job["if"] = "github.event_name == 'push'"
+    elif mutation in {"example", "manual"}:
+        job["steps"].append({"run": "nox -s " + ("examples" if mutation == "example" else "manage_report_floor")})
+    else:
+        job["timeout-minutes"] = 10
+    with pytest.raises(AssertionError):
+        _assert_dependency_floor_workflow(workflow)
+
+
+@pytest.mark.parametrize("django_series", ["4.2", "6.0"])
+def test_dependency_floors_retains_manual_crispy_contract(monkeypatch, django_series):
+    configurations, parametrizations = {}, {}
+    namespace = nox_namespace(monkeypatch, configurations=configurations, parametrizations=parametrizations)
+    assert configurations["crispy_floor"] == {"python": ["3.12"], "venv_backend": "uv"}
+    assert parametrizations["crispy_floor"] == ("django", ["4.2", "6.0"])
+    calls = []
+    session = SimpleNamespace(
+        install=lambda *args: calls.append(("install", args)),
+        run=lambda *args: calls.append(("run", args)),
+        posargs=("-q",),
+    )
+    namespace["crispy_floor"](session, django_series)
+    assert calls == [
+        (
+            "install",
+            (
+                f"django~={django_series}.0",
+                ".[polymorphic,workflow,ordered,test]",
+                "django-crispy-forms==2.0",
+                "crispy-bootstrap5==2023.10",
+            ),
+        ),
+        (
+            "run",
+            ("python", "-I", "-c", namespace["_FLOOR_VERSIONS"], json.dumps(namespace["CRISPY_FLOOR"]), django_series),
+        ),
+        ("run", ("python", "-I", "-c", namespace["_FORMAT_HTML_AUDIT"])),
+        (
+            "run",
+            ("pytest", *namespace["CRISPY_FLOOR_TESTS"], *namespace["CRISPY_FLOOR_DESELECT"], "-n", "auto", "-q"),
+        ),
+    ]

@@ -6,6 +6,10 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Maintenance
 
+- **Runnable tutorial checkpoints** (#445): build Parts 1–6 progressively in a fresh managed uv project,
+  with complete expandable files, explicit permission and data setup, and screenshots matching each lesson.
+  Installed-package checkpoint tests exercise every stage and reject a deliberately broken detail link.
+
 - **Downstream compatibility checks** (#441): run the Tabler and CoreUI suites
   against source-changing core PRs, weekly and on demand, with installed-core
   provenance and advisory failure reporting. Document failure triage and reproduction.

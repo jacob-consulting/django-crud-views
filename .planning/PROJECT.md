@@ -19,6 +19,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Checklist-first migration guide with grouped navigation, preserved anchors/recipes and executable documentation guards — Phase 06.67 (#443); 1/1 plan, 14/14 automated truths and 1/1 human UAT passed on 2026-12-05. The conditional 06.66 guard-exemption integration remains tracked separately.
+
 - ✓ Fail closed for missing/falsy core permissions and preserve private Guardian child-parent link checks — Phase 06.11; shipped in [PR #321](https://github.com/jacob-consulting/django-crud-views/pull/321) on 2026-11-05. Acceptance is recorded in the PR; local planning artifacts are not retained.
 - ✓ Theme workflow badges through the class registry, share the form frame and contain history scrolling — Phase 06.12; shipped in [PR #323](https://github.com/jacob-consulting/django-crud-views/pull/323) on 2026-11-05. Acceptance is recorded in the PR; local planning artifacts are not retained.
 
@@ -171,7 +173,6 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 ### Active
 
 - [ ] Phase 06.66: Classify the app-developer API and extend the public-surface guard (#442, #89).
-- [ ] Phase 06.67: Put the migration checklist first while preserving links and coverage (#443).
 - [ ] Phase 06.68: Document base templates/layouts and add the missing-content warning (#444).
 - [ ] Phase 06.69: Make each tutorial checkpoint runnable and tested (#445).
 - [ ] Phase 7: Complete theme/extension stability tiers, the public icon renderer and registry guards (#446).
@@ -179,7 +180,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 - [ ] Phase 07.2: Test and document dependency floors, including STAB-05 (#448).
 - [ ] Phase 8: Cut 1.0.0rc1 and coordinate the ecosystem launch (#449).
 
-These are roadmap assignments; implementation planning has not started. Wave 2 (06.66–06.68) is next.
+These are remaining roadmap assignments. Phase 06.67 is complete; 06.66 and 06.68 continue as parallel wave 2 work in their existing workspaces.
 
 ### Out of Scope
 
@@ -225,6 +226,7 @@ These are roadmap assignments; implementation planning has not started. Wave 2 (
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Reorder whole migration-guide sections and validate links through the configured publishing renderer, preserving assertions and recipes | Improves the upgrader route with bounded documentation changes and no new runtime abstraction | Validated — Phase 06.67; 14/14 automated truths and human reading-route acceptance passed |
 | Execute the actual README declarations and inspect real MkDocs navigation; keep current reference guidance free of process history | Bounded tests protect published examples and discoverability without changing runtime behavior | Validated — Phase 06.64 |
 | Regular matrices retain Django 4.2/5.2/6.1; retire 6.0 from regular CI while floor policy stays separate | Maintainer amendment after PR #452 acceptance; avoid duplicate regular 6.x coverage | Superseded 2026-12-04: maintainer restored Django 6.0 to the regular matrices (all wave 1 PRs, now on main); 4.2/5.2/6.0/6.1 |
 | Run theme-owned sessions in two independent advisory jobs and preserve failed suite outcomes alongside installed-core provenance | Catch downstream contract breaks without blocking merges or copying theme setup into core | Validated Phase 06.65; hosted green/red/green, summary UAT and authenticated merge-box observation passed |
@@ -343,4 +345,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-05 — reconciled completed phases, merged PRs and remaining rc1 assignments*
+*Last updated: 2026-12-05 — Phase 06.67 completed after explicit human UAT acceptance; remaining rc1 assignments preserved*

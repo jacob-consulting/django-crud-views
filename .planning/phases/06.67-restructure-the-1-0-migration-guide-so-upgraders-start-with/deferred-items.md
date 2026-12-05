@@ -14,5 +14,5 @@ Django 6.1.2. No runtime source, skip directive or warning filter was changed fo
 
 Evidence: `/tmp/cv-0667-full-pytest-final.log` (21,445 passed, 29 skipped, six warnings) and
 `/tmp/cv-0667-skip-provenance.log` (bounded skip-reason confirmation: 28 passed, 29 skipped).
-Phase-specific human readability and actual 06.66 guard integration obligations are tracked separately
-in `06.67-ACCEPTANCE.md` and WINDOWS entries 66 and 67.
+The human readability check passed explicitly on 2026-12-05 in `06.67-UAT.md`, closing WINDOWS entry 66.
+The actual 06.66 guard integration obligation remains open in `06.67-ACCEPTANCE.md` and WINDOWS entry 67.

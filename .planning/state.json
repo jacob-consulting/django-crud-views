@@ -376,7 +376,7 @@
     {
       "number": "06.67",
       "name": "Restructure the 1.0 migration guide so upgraders start with the checklist (#443)",
-      "status": "in_progress"
+      "status": "complete"
     },
     {
       "number": "06.68",
@@ -411,8 +411,8 @@
   ],
   "next": {
     "command": "$gsd-progress --next",
-    "label": "Advance to the next step (verify)",
-    "reason": "Phase 06.67 plan 1/1 completed; independent verification and human review pending"
+    "label": "Advance to the next step (plan phase 06.66)",
+    "reason": "Phase 06.66 is the next unfinished phase in this checkout; continue in its existing workspace"
   },
-  "updated_at": "2026-12-05T12:38:13.298Z"
+  "updated_at": "2026-12-05T13:20:37.634Z"
 }

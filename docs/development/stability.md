@@ -9,10 +9,10 @@ end of life may be dropped in a minor release, with notice in the changelog.
 
 ## The rule
 
-The public API is the set of names listed below — the same names shown in the
+The public API is the set of names listed below and in the linked canonical inventories in the
 [reference documentation](../reference/index.md). Everything else is internal:
 
-- any module or name not listed here,
+- any module or name not listed here or in those inventories,
 - all names prefixed with an underscore (`_`),
 - template internals (block structure and context variables not documented in the reference),
 - anything imported *by* django-crud-views from its dependencies.
@@ -23,6 +23,12 @@ Public declarations below are **stable** unless explicitly marked **provisional*
 A minor release may change provisional APIs with changelog and migration guidance.
 A patch release preserves compatibility. Provisional APIs become stable only through
 explicit promotion by the maintainer.
+
+## Theme and extension API
+
+| Category | Tier | Canonical inventory |
+| --- | --- | --- |
+| Icon values, presets, registration and lookups | Stable | [Public icon API](../reference/icons.md#public-theme-api) |
 
 ## Public API
 

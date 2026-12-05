@@ -28,6 +28,9 @@ MODULE = rf"{IDENTIFIER}(?:\.{IDENTIFIER})+"
 HEADER = re.compile(rf"\*\*[^*\n]+\*\* — `({MODULE})`:")
 NAMES = re.compile(rf"`{IDENTIFIER}`(?:\s*,\s*`{IDENTIFIER}`)*\.?")
 ROOT = POLICY.parents[2]
+REFERENCE_SECTIONS = {
+    "docs/reference/icons.md": ("## Public theme API", "crud_views"),
+}
 PENDING_PHASE_07 = {
     ("crud_views.lib", "register_data_prefix"),
     ("crud_views.lib", "register_js_namespace"),
@@ -100,7 +103,7 @@ def collect_public_exports(root):
 
 
 def assert_public_exports_listed(exports, declarations):
-    pairs = {(module, name) for module, name, _ in declarations}
+    pairs = {(module, name) for module, name, *_ in declarations}
     for module, name, source, line in exports:
         assert (module, name) in pairs, f"{source}:{line}: unlisted public export {module}.{name}"
 
@@ -221,7 +224,7 @@ def module_ancestors(module):
 
 
 def assert_consumer_imports_listed(imports, declarations, recipe_ranges):
-    pairs = {(module, name) for module, name, _ in declarations}
+    pairs = {(module, name) for module, name, *_ in declarations}
     allowed_modules = set().union(*(module_ancestors(module) for module, _ in pairs | PENDING_PHASE_07))
     for kind, module, name, source, line in imports:
         location_pairs = {(path, symbol) for file, path, symbol in TEMPORARY_PATH_EXCEPTIONS if file == source}
@@ -243,13 +246,13 @@ def assert_consumer_imports_listed(imports, declarations, recipe_ranges):
 def test_actual_public_exports_are_declared():
     exports = collect_public_exports(ROOT)
     assert exports
-    assert_public_exports_listed(exports, parse_import_declarations(POLICY.read_text()))
+    assert_public_exports_listed(exports, collect_import_declarations(ROOT))
 
 
 def test_context_button_reference_matches_policy():
     from crud_views.lib.view.buttons import FilterContextButton
 
-    declarations = parse_import_declarations(POLICY.read_text())
+    declarations = collect_import_declarations(ROOT)
     imports = [
         item
         for source, text, line, fragment in iter_consumer_sources(ROOT)
@@ -271,7 +274,7 @@ def test_actual_consumer_imports_match_policy():
     ]
     assert imports
     ranges = recipe_ranges((ROOT / RECIPE_SOURCE).read_text(), RECIPE_SOURCE)
-    assert_consumer_imports_listed(imports, parse_import_declarations(POLICY.read_text()), ranges)
+    assert_consumer_imports_listed(imports, collect_import_declarations(ROOT), ranges)
 
 
 @pytest.mark.parametrize(
@@ -653,8 +656,12 @@ def parse_import_declarations(text):
     if lines.count(start) != 1 or lines.count(end) != 1 or lines.index(start) >= lines.index(end):
         raise ValueError("Expected unique Public API / Experimental navigation section boundaries")
     index, stop = lines.index(start) + 1, lines.index(end)
-    owner = None
-    counts = dict.fromkeys(PACKAGE_HEADINGS.values(), 0)
+    return parse_declaration_blocks(lines, index, stop, PACKAGE_HEADINGS)
+
+
+def parse_declaration_blocks(lines, index, stop, headings, owner=None):
+    """Parse the same finite declaration grammar in a policy or explicitly owned reference section."""
+    counts = dict.fromkeys(headings.values() if headings else [owner], 0)
     declarations, seen = [], {}
     while index < stop:
         first = lines[index].strip()
@@ -663,7 +670,7 @@ def parse_import_declarations(text):
             index += 1
             continue
         if first.startswith("#"):
-            owner = PACKAGE_HEADINGS.get(first)
+            owner = headings.get(first)
             index += 1
             continue
         block = [first]
@@ -700,6 +707,41 @@ def parse_import_declarations(text):
     return declarations
 
 
+def collect_import_declarations(root):
+    """Return (module, name, source, header line) records from the finite declaration sources."""
+    source = "docs/development/stability.md"
+    try:
+        policy = parse_import_declarations((root / source).read_text())
+    except ValueError as error:
+        raise ValueError(f"{source}: {error}") from error
+    declarations = [(module, name, source, line) for module, name, line in policy]
+    for source, (heading, owner) in REFERENCE_SECTIONS.items():
+        lines = (root / source).read_text().splitlines()
+        if lines.count(heading) != 1:
+            raise ValueError(f"{source}: expected unique {heading} section")
+        start = lines.index(heading) + 1
+        stop = next((index for index in range(start, len(lines)) if lines[index].startswith("## ")), len(lines))
+        try:
+            reference = parse_declaration_blocks(lines, start, stop, {}, owner)
+        except ValueError as error:
+            raise ValueError(f"{source}: {error}") from error
+        declarations.extend((module, name, source, line) for module, name, line in reference)
+    seen = {}
+    for module, name, source, line in declarations:
+        if name in seen:
+            raise ValueError(f"{source}:{line}: duplicate name {name!r} in {module}; first declared at {seen[name]}")
+        seen[name] = f"{source}:{line}"
+    return declarations
+
+
+def assert_declared_imports(declarations):
+    for module, name, source, line in declarations:
+        try:
+            getattr(importlib.import_module(module), name)
+        except (ImportError, AttributeError) as error:
+            raise AssertionError(f"{source}:{line}: cannot import {module}.{name}: {error}") from error
+
+
 def import_declarations(text):
     declarations = parse_import_declarations(text)
     for module, name, line in declarations:
@@ -712,6 +754,7 @@ def import_declarations(text):
 
 def test_actual_policy_imports_every_declared_name():
     assert import_declarations(POLICY.read_text())
+    assert_declared_imports(collect_import_declarations(ROOT))
 
 
 def test_icon_reference_declarations_join_all_three_guard_directions():
@@ -734,7 +777,7 @@ def test_icon_reference_declarations_join_all_three_guard_directions():
         )
     }
     assert all((ROOT / source).read_text().splitlines()[line - 1].startswith("**") for _, _, _, line in icons)
-    globals()["assert_declared_imports"](declarations)
+    assert_declared_imports(declarations)
     assert_public_exports_listed(
         [("crud_views.lib.icons", "get_icon_renderer", "src/crud_views/lib/icons.py", 1)], declarations
     )
@@ -764,7 +807,7 @@ def test_reference_guard_rejects_nonexistent_symbol_with_source_location(tmp_pat
         AssertionError,
         match=rf"{source}:{line}: cannot import crud_views.lib.icons.NonexistentIconLookup",
     ) as error:
-        globals()["assert_declared_imports"](declarations)
+        assert_declared_imports(declarations)
     assert isinstance(error.value.__cause__, AttributeError)
 
 

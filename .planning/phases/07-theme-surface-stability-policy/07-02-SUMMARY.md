@@ -103,6 +103,12 @@ status: complete
 
 ## Task Commits
 
+**Task 1:** `3b7511d7` (RED), `fa31e49e` (GREEN).
+
+**Task 2:** `60080e0c` (RED), `89107564` (GREEN).
+
+**Task 3:** `90768d3b` (RED), `6fc7bba1` (GREEN).
+
 | Task | Name | Commit | Files |
 | --- | --- | --- | --- |
 | 07-02-01 | RED: canonical theme categories | `3b7511d7` | `tests/test1/test_stability_doc.py` |

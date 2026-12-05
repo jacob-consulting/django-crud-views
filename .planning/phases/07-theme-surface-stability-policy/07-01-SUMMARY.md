@@ -101,6 +101,10 @@ status: complete
 
 ## Task Commits
 
+**Task 1:** `c1bac731` (RED), `1c74eea2` (GREEN).
+
+**Task 2:** `7f69d5f9`.
+
 | Task | Commit | Description |
 |------|--------|-------------|
 | 07-01-01 | `c1bac731e99ba6e11e1bf8fe17c2141999b3eb02` | RED: public icon lookup and reference declaration tests |

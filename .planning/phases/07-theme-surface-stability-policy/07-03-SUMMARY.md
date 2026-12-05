@@ -102,6 +102,10 @@ status: complete
 
 ## Task Commits
 
+**Task 1:** `089f0970` (RED), `0eafc0d9` (GREEN).
+
+**Task 2:** `578c1424` (RED), `bdc52087` (GREEN), `81b4c6d8` (boundary assertion).
+
 | Task | Name | Commit | Files |
 | --- | --- | --- | --- |
 | 07-03-01 | RED: first five fragment context contracts | `089f0970` | `tests/test1/test_base_template_docs.py` |

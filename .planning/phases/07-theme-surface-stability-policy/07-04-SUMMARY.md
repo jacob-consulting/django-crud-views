@@ -97,6 +97,12 @@ condition is recorded below. No PR was merged and no package was released.
 
 ## Task Commits
 
+**Task 1:** `62c78e31`.
+
+**Task 2:** `41be2484` (core evidence; companion commits are recorded separately in the table).
+
+**Task 3:** `167ca6a8`.
+
 | Task | Result | Commit | Files |
 | --- | --- | --- | --- |
 | 07-04-01 | Agreed STAB wording and final core evidence | `62c78e31` | REQUIREMENTS.md; 07-VALIDATION.md |

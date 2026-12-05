@@ -4,11 +4,11 @@ milestone: v1.0
 current_phase: "07.2"
 current_phase_name: "Test the declared dependency floors in CI and document them (STAB-05) (#448)"
 current_plan: 1
-status: blocked
-stopped_at: Phase 07.2 plan 01 task 2 blocked by Pydantic floor/manual-session conflict
-last_updated: "2026-12-05T22:16:26.647Z"
+status: executing
+stopped_at: Phase 07.2 plan 01 task 2 resumed after approved D-07 pin amendment
+last_updated: "2026-12-05T22:24:53.577Z"
 last_activity: 2026-12-05
-last_activity_desc: "Phase 07.2: task 1 committed; task 2 requires scope decision; plans 02/03 blocked"
+last_activity_desc: "User approved aligning manual Pydantic pin with proven minimum; resuming 07.2-01 task 2"
 state_head: f3483bfe6526472a89ef0c8f911068f2ddf5e777
 progress:
   total_phases: 82
@@ -29,12 +29,12 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 
 ## Current Position
 
-Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — BLOCKED
-Current Plan: 01 — task 1 complete; task 2 blocked
+Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — EXECUTING
+Current Plan: 01 — task 1 complete; task 2 resumed
 Total Plans in Phase: 3
-Status: Blocked — awaiting Pydantic/manual-session scope decision
+Status: Executing — D-07 pin amendment approved
 Last activity: 2026-12-05 — Task 1 committed; full floor run failed; Pydantic scope conflict recorded
-Next: Resolve the plan 01 scope checkpoint, amend affected plans, then resume task 2; do not skip halted plan 01.
+Next: Complete plan 01 task 2 under the approved D-07 amendment, then execute plans 02/03.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
@@ -71,6 +71,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Decisions
 
+- [Phase 07.2, 2026-12-05]: User chose option 1: align manage_report_floor Pydantic pin/diagnostic and affected guards/docs with the proven package minimum; preserve Django 5.2, report selection and fresh export contract. No package-source compatibility changes.
+
 - Phase 06.68 uses compiled literal-parent inspection with native loader origin history; inconclusive chains stay quiet.
 
 - Maintainability is a hard constraint. Use bounded changes and preserve each phase's accepted exclusions.
@@ -95,7 +97,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
-- Phase 07.2 plan 01 is halted after task 1 (commits 4495e7c7/62c364ae). Both golden environments pass 60 tests.
+- Historical checkpoint, resolved by user option 1 on 2026-12-05: Phase 07.2 plan 01 halted after task 1 (commits 4495e7c7/62c364ae). Both golden environments pass 60 tests.
   The initial full candidate run failed: 117 failures, 19 collection errors, 19,629 passed, 43 skipped.
   Pydantic 2.9.0 is the first focused-passing stable candidate; raising the package floor conflicts with the
   preserved manage_report_floor pin of 2.2.1 (resolver confirmed). Decide whether to amend that pin or permit
@@ -127,7 +129,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Session Continuity
 
 Last session: 2026-12-05T22:16:26.647Z
-Stopped at: Phase 07.2 plan 01 task 2 — awaiting scope decision
+Stopped at: Phase 07.2 plan 01 task 2 — resumed with approved D-07 amendment
 Resume file: .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-01-SUMMARY.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

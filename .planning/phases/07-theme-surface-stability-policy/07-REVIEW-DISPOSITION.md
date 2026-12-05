@@ -9,14 +9,14 @@ findings:
     title: "Icon reference recommends a helper excluded from its public contract"
 open: 0
 total: 1
-recorded: 2026-12-05T22:19:07.570Z
+recorded: 2026-12-05T22:22:30.115Z
 ---
 
 # Phase 07: Code Review Disposition
 
 | Finding | Severity | Disposition | Source |
 |---------|----------|-------------|--------|
-| WR-01 | warning | fixed | 07-REVIEW-FIX.md |
+| WR-01 | warning | fixed | 07-REVIEW-FIX.md (not in the current review) |
 
 Dispositions: `open` (recorded, not yet triaged), `fixed`, `skipped`, `deferred`.
 Set `deferred` by hand and put the reason in the Source cell; both are preserved. A `|` in the reason is kept as prose and escaped on the next run.

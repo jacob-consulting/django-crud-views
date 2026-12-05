@@ -171,32 +171,68 @@ class ContractDetailView(BreadcrumbMixin, ObjectDetailViewPermissionRequired):
     ]
 ```
 
-This ViewSet only needs a detail view: the seed function supplies the Contract,
-and permitted users can visit `/library/contract/<contract-pk>/detail/` independently.
-AuthorDeleteView shows permitted protected labels as plain text without linking to this view. Create and apply
-the migration, then run the seed command. In the bundled project, the migration
-is already included:
+This ViewSet only needs a detail view. Permitted users can visit
+`/library/contract/<contract-pk>/detail/` independently.
+
+## Protected deletion with Contract
+
+Now that Books and Contracts exist, replace the simple Author delete view from
+[Part 3](tutorial-3-forms.md#delete-view) with the finished example's configuration:
+
+<!-- cv-sync: library/views.py -->
+```python
+class AuthorDeleteView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, DeleteViewPermissionRequired):
+    cv_viewset = cv_author
+    form_class = CrispyDeleteForm
+    cv_message_template_code = _("Deleted author “{{ object }}”")
+    # Books use CASCADE; publishing Contracts protect their Author from deletion.
+    # Permitted Contract labels are plain text; Book links open full detail pages from the modal.
+    # The default preview limit is 50; None is unlimited. See docs/reference/delete_view.md.
+    cv_show_related_objects = True
+    cv_link_related_objects = True
+    cv_modal = True
+    cv_cancel_keys = ["list", "detail"]
+```
+
+`CrispyDeleteForm` is a confirmation form: a checkbox the user must tick
+before the delete goes through, rendered with the same crispy styling as the
+other forms. `cv_show_related_objects = True` additionally lists the objects
+that will cascade-delete along with this author — useful here since deleting
+an author can take their books with it, and you want the user to see that
+before confirming. A publishing `Contract` instead protects its Author from
+deletion. `cv_link_related_objects` links displayed cascade Books to their
+detail pages; permitted Contract labels are always plain text. `cv_modal`
+makes the Delete action open in a modal. Following a Book link leaves the modal
+for a full detail page; visiting the delete URL directly still renders the
+full-page preview.
+
+The default `CRUD_VIEWS_DELETE_PREVIEW_LIMIT` is **50**, shared across protected
+labels first and then cascade entries, including the displayed author itself.
+Set `cv_delete_preview_limit` on a view to override it with a positive integer,
+or explicit `None` for unlimited display. Hidden labels consume no slots. A finite
+limit shows one shortening notice only when it omits visible entries. `None` can
+produce long pages and more cascade-link work. Neither policy bounds complete
+inspection or permission-filtering cost, nor changes deletion protection.
+
+### Compare the bundled demo accounts
+
+The bundled project's migration and seed command provide the finished exercise:
 
 ```bash
 python manage.py migrate
 python manage.py seed
 ```
 
-Sign in as `alice` / `alice`, filter Authors by last name `Guin`, and choose
-Ursula's Delete action. Her `Earthsea publishing contract` blocks deletion and
-appears as plain text in the modal. To compare the full-page
-preview, open `/library/author/<author-pk>/delete/` directly with Ursula's ID.
-Sign in as `bob` / `bob` to see the generic blocked notice without the Contract
-label or URL. The [Part 5 seed](tutorial-5-filters-permissions.md#permissions-in-practice)
-grants Alice only its view permission; both accounts keep their Author and Book
-permissions. Other seeded authors remain cascade examples: Book links open full
-detail pages, including from the delete modal.
+After seeding the final example, sign in as `alice` (password `alice`), filter
+the author list's last name by `Guin`, and open Ursula Le Guin's Delete action.
+The permitted `Earthsea publishing contract` label is plain text. Compare with
+`bob` (password `bob`): he lacks Contract view permission, so he sees a generic
+blocked notice without its name or link. Deletion stays blocked in every case.
+Other seeded authors still demonstrate Book cascades: Book links open a full page,
+including when followed from the delete modal. The Contract detail view remains
+independently available to permitted users; the protected preview never links to it.
 
-The default display budget is 50 across protected and cascade entries, with
-protected labels selected first. `cv_delete_preview_limit = None` shows every
-visible entry and can produce long pages and more cascade-link work. Neither
-policy limits complete inspection or visibility-filtering cost, nor changes
-deletion protection. See [Part 3](tutorial-3-forms.md#delete-view) for configuration.
+![Blocked Author delete modal](assets/tutorial-author-delete.png)
 
 ## Final urls
 

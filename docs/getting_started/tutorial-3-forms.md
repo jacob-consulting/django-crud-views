@@ -1,7 +1,12 @@
 # Part 3 — Create, update, delete
 
-With list and detail groundwork in place, let's add the write side: a shared
-crispy form, and the create, update, and delete views that use it.
+With the Author list working, add a shared crispy form and the create,
+update and delete views. Keep working in `library-tutorial/`, signed in as
+your Part 1 superuser.
+
+Replace `library/views.py` with the complete checkpoint at the end of this part.
+It includes every required import and retains the plain table and list view
+from Part 2. The following sections explain the additions.
 
 ## The form
 
@@ -52,8 +57,11 @@ class AuthorUpdateView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, UpdateVie
     cv_message_template_code = _("Updated author “{{ object }}”")
 ```
 
-Both inherit `BreadcrumbMixin` — that's the example project's breadcrumb
-adoption point, covered in Part 6; ignore it until then. `CrispyViewMixin`
+For this checkpoint, add `cv_success_keys = ["list"]` and
+`cv_cancel_keys = ["list"]` inside **both** classes. The complete file below
+includes these lines. Save and Cancel then return to the existing Author list.
+
+Both inherit your project's `BreadcrumbMixin`, introduced in Part 1. `CrispyViewMixin`
 doesn't render the form itself — it passes the view into the form's kwargs so
 `CrispyModelForm` can build its crispy helper and layout, and the actual
 rendering happens through that helper in the templates. `MessageMixin` adds a
@@ -69,58 +77,125 @@ The mixin only *queues* the message. Your base template decides where it
 appears, with `{% cv_messages %}` — see [Flash messages](../reference/messages.md).
 If you see no confirmation after saving, that tag is what's missing.
 
-![Author create view](assets/tutorial-author-create.png)
+The form content has three fields and Save/Cancel controls:
 
-![Author update view](assets/tutorial-author-update.png)
+![Author create form](assets/tutorial-author-create.png)
+
+![Author update form](assets/tutorial-author-update.png)
 
 ## Delete view
 
 Delete gets its own form class rather than `AuthorForm`:
 
-<!-- cv-sync: library/views.py -->
 ```python
 class AuthorDeleteView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, DeleteViewPermissionRequired):
     cv_viewset = cv_author
     form_class = CrispyDeleteForm
     cv_message_template_code = _("Deleted author “{{ object }}”")
-    # Books use CASCADE; publishing Contracts protect their Author from deletion.
-    # Permitted Contract labels are plain text; Book links open full detail pages from the modal.
-    # The default preview limit is 50; None is unlimited. See docs/reference/delete_view.md.
-    cv_show_related_objects = True
-    cv_link_related_objects = True
-    cv_modal = True
-    cv_cancel_keys = ["list", "detail"]
+    cv_success_keys = ["list"]
+    cv_cancel_keys = ["list"]
 ```
 
 `CrispyDeleteForm` is a confirmation form: a checkbox the user must tick
 before the delete goes through, rendered with the same crispy styling as the
-other forms. `cv_show_related_objects = True` additionally lists the objects
-that will cascade-delete along with this author — useful here since deleting
-an author can take their books with it, and you want the user to see that
-before confirming. A publishing `Contract` instead protects its Author from
-deletion; Part 6 adds this model and its detail view. `cv_link_related_objects`
-links displayed cascade Books to their detail pages; permitted Contract labels
-are always plain text. `cv_modal` makes the Delete action open in a modal.
-Following a Book link leaves the modal for a full detail page; visiting the delete URL directly
-still renders the full-page preview.
+other forms. This page deletes a single Author. Its success and Cancel
+destinations also stay on the list.
 
-The default `CRUD_VIEWS_DELETE_PREVIEW_LIMIT` is **50**, shared across protected
-labels first and then cascade entries, including the displayed author itself.
-Set `cv_delete_preview_limit` on a view to override it with a positive integer,
-or explicit `None` for unlimited display. Hidden labels consume no slots. A finite
-limit shows one shortening notice only when it omits visible entries. `None` can
-produce long pages and more cascade-link work. Neither policy bounds complete
-inspection or permission-filtering cost, nor changes deletion protection.
+## Try the forms
 
-After seeding the final example, sign in as `alice` (password `alice`), filter
-the author list's last name by `Guin`, and open Ursula Le Guin's Delete action.
-The permitted `Earthsea publishing contract` label is plain text. Compare with
-`bob` (password `bob`): he lacks Contract view permission, so he sees a generic
-blocked notice without its name or link. Deletion stays blocked in every case.
-Other seeded authors still demonstrate Book cascades: Book links open a full page,
-including when followed from the delete modal. The Contract detail view remains
-independently available to permitted users; the protected preview never links to it.
+Run `uv run python manage.py check`, then start
+`uv run python manage.py runserver` if needed. No model changed, so no migration
+is needed. From [the Author list](http://127.0.0.1:8000/library/author/):
 
-![Author delete view](assets/tutorial-author-delete.png)
+1. Choose **Create**, enter Mary / Shelley / M.S., and **Save**. The list shows
+   the new Author. The direct create URL is `/library/author/create/`.
+2. Choose that row's **Update** action. The existing values fill the form.
+   Change the first name to Mary Wollstonecraft and save; the list shows the change.
+3. Open **Create**, **Update** and **Delete** and try **Cancel** on each. Each
+   returns to the Author list without changing a row.
+4. Open Mary's **Delete** page, tick the confirmation checkbox and submit.
+   Mary disappears; keep Ursula and Octavia for the next parts.
+
+The object URLs are `/library/author/<author-uuid>/update/` and
+`/library/author/<author-uuid>/delete/`; the row actions supply the UUID for you.
 
 Next: [Part 4 — The detail view](tutorial-4-detail.md)
+
+<details>
+<summary>Checkpoint: your project after Part 3</summary>
+
+Replace only `library/views.py` with this complete file. Keep every other file,
+the settings additions and the database from Parts 1–2. This part adds no settings.
+
+### `library/views.py`
+
+<!-- cv-tutorial: part-3 library/views.py -->
+```python
+import django_tables2 as tables
+from crispy_forms.layout import Row
+from django.utils.translation import gettext_lazy as _
+
+from crud_views.lib.crispy import Column4, CrispyDeleteForm, CrispyModelForm, CrispyViewMixin
+from crud_views.lib.table import Table
+from crud_views.lib.views import (
+    CreateViewPermissionRequired,
+    DeleteViewPermissionRequired,
+    ListViewPermissionRequired,
+    ListViewTableMixin,
+    MessageMixin,
+    UpdateViewPermissionRequired,
+)
+from crud_views.lib.viewset import ViewSet
+from library.models import Author
+from project.views import BreadcrumbMixin
+
+
+cv_author = ViewSet(model=Author, name="author", icon_header="fa-regular fa-user")
+
+
+class AuthorForm(CrispyModelForm):
+    class Meta:
+        model = Author
+        fields = ["first_name", "last_name", "pseudonym"]
+
+    def get_layout_fields(self):
+        return Row(Column4("first_name"), Column4("last_name"), Column4("pseudonym"))
+
+
+class AuthorTable(Table):
+    id = tables.Column(attrs=Table.ca.ID)
+    first_name = tables.Column()
+    last_name = tables.Column()
+    pseudonym = tables.Column()
+
+
+class AuthorListView(BreadcrumbMixin, ListViewTableMixin, ListViewPermissionRequired):
+    cv_viewset = cv_author
+    table_class = AuthorTable
+
+
+class AuthorCreateView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, CreateViewPermissionRequired):
+    cv_viewset = cv_author
+    form_class = AuthorForm
+    cv_message_template_code = _("Created author “{{ object }}”")
+    cv_success_keys = ["list"]
+    cv_cancel_keys = ["list"]
+
+
+class AuthorUpdateView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, UpdateViewPermissionRequired):
+    cv_viewset = cv_author
+    form_class = AuthorForm
+    cv_message_template_code = _("Updated author “{{ object }}”")
+    cv_success_keys = ["list"]
+    cv_cancel_keys = ["list"]
+
+
+class AuthorDeleteView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, DeleteViewPermissionRequired):
+    cv_viewset = cv_author
+    form_class = CrispyDeleteForm
+    cv_message_template_code = _("Deleted author “{{ object }}”")
+    cv_success_keys = ["list"]
+    cv_cancel_keys = ["list"]
+```
+
+</details>

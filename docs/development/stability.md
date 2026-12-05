@@ -553,7 +553,7 @@ Translation tests restore the caller's language. These catalogue additions do no
 ## Deprecation policy (post-1.0)
 
 - Stable public-API breaking changes happen only in **major** releases.
-- A name slated for removal is deprecated first: it keeps working and emits a
+- A stable name slated for removal is deprecated first: it keeps working and emits a
   `DeprecationWarning` for the remainder of the current major cycle, and is removed no
   earlier than the next major release.
 - Every deprecation and removal is recorded in the CHANGELOG with a migration hint.

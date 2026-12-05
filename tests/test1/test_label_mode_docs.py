@@ -418,7 +418,7 @@ def test_card_migration_contract():
 
     # the migration guide: the same setting-first recipe and the same attribute disclosure
     views = _bullets(_section(MIGRATING_MD.read_text(), "### Views and Python code"))
-    recipe = [b for b in views if "(#213)" in b]
+    recipe = [b for b in views if "[#213](https://github.com/jacob-consulting/django-crud-views/issues/213)" in b]
     assert len(recipe) == 1
     recipe = recipe[0]
     setting = recipe.index('CRUD_VIEWS_LABEL_MODE_DEFAULTS = {"card": "label"}')

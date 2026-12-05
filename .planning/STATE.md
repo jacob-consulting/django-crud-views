@@ -1,21 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.67"
-current_phase_name: "Restructure the 1.0 migration guide so upgraders start with the checklist (#443)"
+current_phase: "06.69"
+current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: Not started
 status: planning
-stopped_at: Phase 06.66 complete, ready to plan Phase 06.67
-last_updated: "2026-12-05T15:08:07.921Z"
+stopped_at: Phase 06.67 shipped as PR #461; review and CI pending
+last_updated: "2026-12-05T15:30:21.924Z"
 last_activity: 2026-12-05
-last_activity_desc: "Phase 06.66 shipped as PR #459"
-state_head: 53f9955ff86b3388d112908341d717137b49da7d
+last_activity_desc: "Phase 06.67 shipped as PR #461"
+state_head: 57735d1d8556658edb614c6246fa9264b5704fd5
 progress:
   total_phases: 81
-  completed_phases: 75
-  total_plans: 416
-  completed_plans: 416
-  percent: 93
+  completed_phases: 76
+  total_plans: 417
+  completed_plans: 417
+  percent: 94
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,27 +26,27 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.66 verified and ready to ship; 06.68 merged in PR #458; continue the assigned 06.67 work.
+**Current focus:** Review Phase 06.67 PR #461; phases 06.66/06.68 are merged and wave 3 is next.
 
 ## Current Position
 
-Phase: 06.67 — Restructure the 1.0 migration guide so upgraders start with the checklist (#443)
+Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
 Current Plan: Not started
 Total Plans in Phase: 0
 Status: Ready to plan
-Last activity: 2026-12-05 -- Phase 06.66 shipped as PR #459
-Next: `$gsd-ship` for verified Phase 06.66; continue 06.67 in its assigned workspace; 06.68 merged in PR #458.
+Last activity: 2026-12-05 -- Phase 06.67 shipped as PR #461
+Next: Review https://github.com/jacob-consulting/django-crud-views/pull/461 and merge after CI passes; then continue wave 3.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
-Completed Phases: 75
-Progress: 75/81 active phases complete ([█████████░] 93%); 416/416 retained plans have matching summaries.
+Completed Phases: 76
+Progress: 76/81 active phases complete ([█████████░] 94%); 417/417 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
-- Wave 2: ship verified 06.66 API classification; 06.67 migration guide remains; 06.68 base-template/layout contract merged in PR #458.
+- Wave 2: 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 shipped as PR #461, awaiting review/CI and merge.
 - Wave 3: 06.69 tutorial, 7 theme stability, 07.1 check IDs, 07.2 dependency floors.
 - Wave 4: 8 rc1 release and ecosystem launch.
 - Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
@@ -64,6 +64,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 06.64: 3/3 plans, phase-branch verification 14/14 and maintainer UAT 5/5 passed.
   Final acceptance records were integrated locally after PR #450 merged; its main integration note preserves scope.
 - Phase 06.59 SonarQube cleanup shipped in PR #433; link-access work shipped in PR #421 and breadcrumbs in #422.
+- Phase 06.67: 1/1 plan, 14/14 automated truths and 1/1 human UAT passed on 2026-12-05; canonical verification passed.
 - Verification reports retain their recorded source revisions and limitations. Some fingerprints are stale on
   integrated main; this documentation reconciliation makes no fresh full-suite or full-matrix claim.
 
@@ -76,6 +77,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Maintainability is a hard constraint. Use bounded changes and preserve each phase's accepted exclusions.
 - Keep future phase scopes and assignments from the approved rc1 roadmap, including 07.2's dependency floors.
 - Phase 7 inventories implemented contracts; use PROJECT decisions and the phase reports for detailed handoffs.
+- [Phase 06.67]: Preserve every existing migration assertion and parameter case while aligning selectors with the approved order and issue links.
+- [Phase 06.67]: Remove only the obsolete migration CardAction exception from the actual merged 06.66 guard; preserve theme/tutorial exceptions.
+
 - [Phase 06.66]: Preserve approved D-01–D-06 classifications and existing declaration grammar; no new API registry or export list.
 - [Phase 06.66]: Keep stable deprecation guarantees distinct from provisional minor-release changes and patch compatibility.
 - [Phase 06.66]: Preserve the finite approved tag inventory; ongoing registry comparison remains Phase 07.
@@ -89,7 +93,18 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 06.66]: Retain issue 89 as open for Phase 07 and distinguish local execution acceptance from phase review and merge.
 - [Phase 06.66]: Reuse the passing final suite while source stays unchanged; preserve all reported skips and warnings.
 
+
 ### Pending Todos and Concerns
+
+- Phase 06.67 plan 01 is complete: full Python 21,445 passed (29 existing skips, six warnings), docs 833,
+  JavaScript 584, browser 45, navigation 11 and Node contracts 13 passed; strict docs build passed.
+  Independent verification passed 14/14 automated truths; the user explicitly passed human readability in 06.67-UAT.md.
+  WR-01 is fixed: nine affected tests and a refreshed 45-case browser run pass. Broad results precede only that
+  test-assertion correction. UI audit found inherited theme issues, no phase-introduced regression.
+  Other future phases retain their assignments.
+- Phase 06.66 integration is resolved after merging PR #459: only the obsolete migration CardAction
+  exception was removed; all 1,038 combined documentation/API checks pass. WINDOWS entries 70/71
+  (original phase-branch entries 66/67) are closed; 72/73 retain existing skipped-test evidence limits.
 
 - Phase 06.68 completion-tool warnings are bookkeeping limitations: `project/base.html` and
   `project/crud_views.html` are documented loader names, not shipped files; AC-01–AC-04 are issue #444 criteria,
@@ -104,8 +119,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T14:53:09.978198+00:00
-Stopped at: Phase 06.66 complete, ready to plan Phase 06.67
+Last session: 2026-12-05T15:30:21.924Z
+Stopped at: Phase 06.67 shipped as PR #461; review and CI pending
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -115,6 +130,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
+| Phase 06.67 P01 | 22 min | 3 tasks | 11 files |
 | Phase 06.66 P01 | 9min | 3 tasks | 8 files |
 | Phase 06.66 P03 | 4min | 2 tasks | 6 files |
 | Phase 06.66 P04 | 4min | 2 tasks | 4 files |

@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 0
+open_count: 2
 waived_count: 14
-fixed_count: 55
-total_count: 69
-last_updated: 2026-12-05T14:05:30.856Z
+fixed_count: 57
+total_count: 73
+last_updated: 2026-12-05T15:21:30.316Z
 ---
 
 # Broken Windows Ledger
@@ -84,6 +84,10 @@ last_updated: 2026-12-05T14:05:30.856Z
 | 67 | 06.66 | deviation | tests/test1/test_delete_provenance.py |  | Task 02-02 characterizes already-implemented public execution semantics: nine focused cases passed before documentation edits; no runtime behavior change or fabricated RED evidence was needed. | fixed |  | 2026-12-05T13:53:38.872Z | 2026-12-05T13:54:59.889Z |
 | 68 | 06.66 | deviation | tests/test1/test_label_mode_docs.py |  | Updated two old FilterContextButton import-string assertions after canonicalizing the context-button reference; 16 label documentation tests pass. | fixed |  | 2026-12-05T14:04:56.835Z | 2026-12-05T14:05:30.767Z |
 | 69 | 06.66 | deviation | tests/test1/test_stability_doc.py |  | Restricted fragment import validation to crud_views statements after unrelated JavaScript import syntax failed; all fence labels remain scanned and the regression passes. | fixed |  | 2026-12-05T14:04:56.923Z | 2026-12-05T14:05:30.856Z |
+| 70 | 06.67 | unrun-verify | .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md |  | Human readability review passed in end-of-phase UAT. | fixed | User explicitly replied "pass"; see 06.67-UAT.md. Original phase-branch ID 66, remapped on wave integration. | 2026-12-05T12:27:23.489Z | 2026-12-05T13:19:50Z |
+| 71 | 06.67 | unmet-truth | .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md |  | Open integration obligation: remove migration CardAction exemption when 06.66 guard is integrated; actual guard absent at observed 4b7201aaca8c0fdcdfbf30f32fd7978e599f9c89. | fixed |  | 2026-12-05T12:27:23.573Z | 2026-12-05T15:21:30.316Z |
+| 72 | 06.67 | skipped-test | tests/test1/test_i18n_guard.py |  | Existing 28 real-checkout/gettext cases require CV_I18N_REAL=1 and were skipped in the ordinary full-suite acceptance; no gettext verification claimed. | open |  | 2026-12-05T12:36:21.528Z |  |
+| 73 | 06.67 | skipped-test | tests/test1/test_access_trace_user_fields.py | 51 | Existing UUID username/integer-PK collision case is inapplicable and skipped; no new skip directive introduced by 06.67. | open |  | 2026-12-05T12:36:21.614Z |  |
 
 ````json
 [
@@ -943,6 +947,58 @@ last_updated: 2026-12-05T14:05:30.856Z
     "reason": "",
     "recorded_at": "2026-12-05T14:04:56.923Z",
     "resolved_at": "2026-12-05T14:05:30.856Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 70,
+    "kind": "unrun-verify",
+    "phase": "06.67",
+    "file": ".planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md",
+    "line": null,
+    "description": "Human readability review passed in end-of-phase UAT.",
+    "status": "fixed",
+    "reason": "User explicitly replied \"pass\"; see 06.67-UAT.md. Original phase-branch ID 66, remapped on wave integration.",
+    "recorded_at": "2026-12-05T12:27:23.489Z",
+    "resolved_at": "2026-12-05T13:19:50Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 71,
+    "kind": "unmet-truth",
+    "phase": "06.67",
+    "file": ".planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-ACCEPTANCE.md",
+    "line": null,
+    "description": "Open integration obligation: remove migration CardAction exemption when 06.66 guard is integrated; actual guard absent at observed 4b7201aaca8c0fdcdfbf30f32fd7978e599f9c89.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-05T12:27:23.573Z",
+    "resolved_at": "2026-12-05T15:21:30.316Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 72,
+    "kind": "skipped-test",
+    "phase": "06.67",
+    "file": "tests/test1/test_i18n_guard.py",
+    "line": null,
+    "description": "Existing 28 real-checkout/gettext cases require CV_I18N_REAL=1 and were skipped in the ordinary full-suite acceptance; no gettext verification claimed.",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-05T12:36:21.528Z",
+    "resolved_at": null,
+    "milestone": "v1.0"
+  },
+  {
+    "id": 73,
+    "kind": "skipped-test",
+    "phase": "06.67",
+    "file": "tests/test1/test_access_trace_user_fields.py",
+    "line": 51,
+    "description": "Existing UUID username/integer-PK collision case is inapplicable and skipped; no new skip directive introduced by 06.67.",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-05T12:36:21.614Z",
+    "resolved_at": null,
     "milestone": "v1.0"
   }
 ]

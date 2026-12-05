@@ -44,9 +44,8 @@ PENDING_PHASE_07 = {
     ("crud_views.lib.vendor", "check_vendored"),
     ("crud_views.lib.pipeline", "cv_sources"),
 }
-# (file, module, name) -> owner; keep the redundant migration-guide record explicit.
+# (file, module, name) -> owner of the remaining canonical-import migration.
 TEMPORARY_PATH_EXCEPTIONS = {
-    ("docs/migrating-1.0.md", "crud_views.lib.view.card", "CardAction"): "06.67",
     ("examples/bootstrap5/library/views.py", "crud_views.lib.views.list", "ListViewFilterFormHelper"): "06.69",
 }
 HISTORICAL_SOURCES = {"CHANGELOG.md", "docs/migrating-1.0.md"}

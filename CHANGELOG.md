@@ -81,7 +81,7 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   active-item URL data/self URLs, routing and request authorization are unchanged. Replacing `cv_breadcrumb_get()`
   without `super()` makes replacement checks project-owned; `super().cv_breadcrumb_get()` supplies already-decided
   library items. Context construction can invoke destination hooks even when a fragment omits breadcrumb markup;
-  normal `cv_breadcrumb()` calls retain per-view memoization. See [Generated breadcrumbs in stage 4](docs/migrating-1.0.md#generated-breadcrumbs-in-stage-4).
+  normal `cv_breadcrumb()` calls retain per-view memoization. See [Generated breadcrumb links](docs/migrating-1.0.md#generated-breadcrumb-links).
 
 - **Child-link parent permissions** (#380): plain nested destinations now check their immediate-parent policy
   when rendering `ChildContextButton` and child `CardAction` controls. Existing controls can hide or disable,
@@ -116,7 +116,7 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   Projects expecting unframed rows or overriding the shared row marker/template/CSS should follow
   the [migration guide](docs/migrating-1.0.md#ordinary-formset-row-cards).
 
-- **Developer-only manage diagnostics** (#361, Roastery finding 25, Phase 06.31): core and Guardian manage pages
+- **Developer-only manage diagnostics** (#361): core and Guardian manage pages
   now require an active, authenticated member of `CRUD_VIEWS_MANAGE_GROUP`, including staff and superusers.
   `CRUD_VIEWS_MANAGE_VIEWS_ENABLED` defaults to `"yes"` instead of `"debug_only"`; `"no"` is an unconditional
   hard off, while `"debug_only"` requires membership and `DEBUG=True`. Denied manage actions are hidden and

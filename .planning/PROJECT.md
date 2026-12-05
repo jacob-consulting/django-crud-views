@@ -19,7 +19,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
-- ✓ App-developer API tiers, canonical exports, provisional deletion composition, complete tag catalogue and three-direction guard — Phase 06.66 (#442, #89); six plans, 24/24 must-haves verified. Core 21,591 passed with 29 skips; example 18 tests plus 78 subtests and strict docs passed. One review warning fixed and independently verified; issue #89 remains open for Phase 7. Implemented on the phase branch, pending shipping.
+- ✓ Checklist-first migration guide with grouped navigation, preserved anchors/recipes and executable documentation guards — Phase 06.67 (#443); 1/1 plan, 14/14 automated truths and 1/1 human UAT passed on 2026-12-05. The 06.66 migration CardAction exemption was removed after integrating PR #459; 1,038 combined documentation/API checks pass.
+- ✓ App-developer API tiers, canonical exports, provisional deletion composition, complete tag catalogue and three-direction guard — Phase 06.66 (#442, #89); six plans, 24/24 must-haves verified. Core 21,591 passed with 29 skips; example 18 tests plus 78 subtests and strict docs passed. One review warning fixed and independently verified; issue #89 remains open for Phase 7. Merged in PR #459.
 - ✓ Complete, executable base/layout recipes and absence-only W111 for the configured global Django layout's literal inheritance chain — Phase 06.68 (#444); 6/6 verified, final core suite 21,486 passed, focused coverage on four Django series, strict docs and clean corrective code review. Merged in PR #458; three optional UI advisories remain deferred.
 
 - ✓ Fail closed for missing/falsy core permissions and preserve private Guardian child-parent link checks — Phase 06.11; shipped in [PR #321](https://github.com/jacob-consulting/django-crud-views/pull/321) on 2026-11-05. Acceptance is recorded in the PR; local planning artifacts are not retained.
@@ -173,14 +174,13 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Active
 
-- [ ] Phase 06.67: Put the migration checklist first while preserving links and coverage (#443).
 - [ ] Phase 06.69: Make each tutorial checkpoint runnable and tested (#445).
 - [ ] Phase 7: Complete theme/extension stability tiers, the public icon renderer and registry guards (#446).
 - [ ] Phase 07.1: Make check IDs unique, documented and stable (#447).
 - [ ] Phase 07.2: Test and document dependency floors, including STAB-05 (#448).
 - [ ] Phase 8: Cut 1.0.0rc1 and coordinate the ecosystem launch (#449).
 
-These are the remaining roadmap assignments. Phase 06.66 is verified and being shipped; Phase 06.68 merged in PR #458; 06.67 remains wave 2 work.
+Phase 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 is complete and being integrated for shipping. Wave 3 follows.
 
 ### Out of Scope
 
@@ -226,6 +226,7 @@ These are the remaining roadmap assignments. Phase 06.66 is verified and being s
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Reorder whole migration-guide sections and validate links through the configured publishing renderer, preserving assertions and recipes | Improves the upgrader route with bounded documentation changes and no new runtime abstraction | Validated — Phase 06.67; 14/14 automated truths and human reading-route acceptance passed |
 | Classify at canonical imports and statically guard consumer examples with exact exceptions; expose deletion helpers provisionally without changing execution | Keeps compatibility promises explicit and bounded while preserving existing runtime behavior | Validated — Phase 06.66, 24/24 must-haves |
 | Keep base/layout recipes project-owned and inspect only compiled literal inheritance with native loader origins | Copyable examples and a bounded warning preserve existing rendering paths without a new layout framework or expression evaluation | Validated — Phase 06.68; empty parent literals are inconclusive, and E100 remains unchanged |
 | Execute the actual README declarations and inspect real MkDocs navigation; keep current reference guidance free of process history | Bounded tests protect published examples and discoverability without changing runtime behavior | Validated — Phase 06.64 |
@@ -346,4 +347,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-05 — Phase 06.66 verified and Phase 06.68 merged; remaining rc1 assignments preserved*
+*Last updated: 2026-12-05 — reconciled completed rc1 wave 2 phases for Phase 06.67 shipping*

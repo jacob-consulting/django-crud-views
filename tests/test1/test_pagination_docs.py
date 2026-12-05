@@ -24,7 +24,7 @@ from tests.test1.test_table_template import (
 
 HEADING = "### Table pagination overrides"
 CONTRACT_HEADING = "### Contract changes in templates you still override"
-SILENT_HEADING = "## Silent breaks"
+NEXT_HEADING = "## Experimental navigation adoption"
 SETTING = re.compile(r'^DJANGO_TABLES2_TEMPLATE = "([^"]+)"$', re.MULTILINE)
 CHILD_PATH = re.compile(r"`([\w./-]+/templates/([\w./-]+\.html))`")
 EXTENDS = re.compile(r'{% extends "([^"]+)" %}')
@@ -35,10 +35,10 @@ OVERRIDE_ICONS = {"page-previous": "bi:arrow-left", "page-next": "bi:arrow-right
 
 def _migration_section() -> str:
     text = MIGRATING_MD.read_text(encoding="utf-8")
-    # placed after the complete contract-changes section and immediately before "## Silent breaks"
+    # Keep the recipe after the contract changes and at the end of the downstream-theme section.
     section = _section(text, HEADING)
-    assert text.index(CONTRACT_HEADING) < text.index(HEADING) < text.index(SILENT_HEADING)
-    assert text.index(HEADING) + len(HEADING) + len(section) == text.index(SILENT_HEADING)
+    assert text.index(CONTRACT_HEADING) < text.index(HEADING) < text.index(NEXT_HEADING)
+    assert text.index(HEADING) + len(HEADING) + len(section) == text.index(NEXT_HEADING)
     return section
 
 

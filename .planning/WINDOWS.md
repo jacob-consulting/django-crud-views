@@ -2,9 +2,9 @@
 schema_version: 1
 open_count: 0
 waived_count: 14
-fixed_count: 53
-total_count: 67
-last_updated: 2026-12-05T13:54:59.889Z
+fixed_count: 55
+total_count: 69
+last_updated: 2026-12-05T14:05:30.856Z
 ---
 
 # Broken Windows Ledger
@@ -82,6 +82,8 @@ last_updated: 2026-12-05T13:54:59.889Z
 | 65 | 06.61 | deviation | noxfile.py |  | Resolved: collect i18n focused regressions from tests/test1 using module keywords to avoid pre-existing nested conftest loading before Django settings | fixed |  | 2026-12-04T06:57:29.274Z | 2026-12-04T06:57:48.968Z |
 | 66 | 06.66 | deviation | tests/test1/test_stability_doc.py |  | Updated the owner-diagnostic mutation to locate its exact moved header after approved declarations introduced multiple groups per module. | fixed |  | 2026-12-05T13:15:28.374Z | 2026-12-05T13:15:52.627Z |
 | 67 | 06.66 | deviation | tests/test1/test_delete_provenance.py |  | Task 02-02 characterizes already-implemented public execution semantics: nine focused cases passed before documentation edits; no runtime behavior change or fabricated RED evidence was needed. | fixed |  | 2026-12-05T13:53:38.872Z | 2026-12-05T13:54:59.889Z |
+| 68 | 06.66 | deviation | tests/test1/test_label_mode_docs.py |  | Updated two old FilterContextButton import-string assertions after canonicalizing the context-button reference; 16 label documentation tests pass. | fixed |  | 2026-12-05T14:04:56.835Z | 2026-12-05T14:05:30.767Z |
+| 69 | 06.66 | deviation | tests/test1/test_stability_doc.py |  | Restricted fragment import validation to crud_views statements after unrelated JavaScript import syntax failed; all fence labels remain scanned and the regression passes. | fixed |  | 2026-12-05T14:04:56.923Z | 2026-12-05T14:05:30.856Z |
 
 ````json
 [
@@ -915,6 +917,32 @@ last_updated: 2026-12-05T13:54:59.889Z
     "reason": "",
     "recorded_at": "2026-12-05T13:53:38.872Z",
     "resolved_at": "2026-12-05T13:54:59.889Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 68,
+    "kind": "deviation",
+    "phase": "06.66",
+    "file": "tests/test1/test_label_mode_docs.py",
+    "line": null,
+    "description": "Updated two old FilterContextButton import-string assertions after canonicalizing the context-button reference; 16 label documentation tests pass.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-05T14:04:56.835Z",
+    "resolved_at": "2026-12-05T14:05:30.767Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 69,
+    "kind": "deviation",
+    "phase": "06.66",
+    "file": "tests/test1/test_stability_doc.py",
+    "line": null,
+    "description": "Restricted fragment import validation to crud_views statements after unrelated JavaScript import syntax failed; all fence labels remain scanned and the regression passes.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-05T14:04:56.923Z",
+    "resolved_at": "2026-12-05T14:05:30.856Z",
     "milestone": "v1.0"
   }
 ]

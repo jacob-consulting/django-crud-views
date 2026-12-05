@@ -2,9 +2,9 @@
 schema_version: 1
 open_count: 0
 waived_count: 14
-fixed_count: 52
-total_count: 66
-last_updated: 2026-12-05T13:15:52.627Z
+fixed_count: 53
+total_count: 67
+last_updated: 2026-12-05T13:54:59.889Z
 ---
 
 # Broken Windows Ledger
@@ -81,6 +81,7 @@ last_updated: 2026-12-05T13:15:52.627Z
 | 64 | 06.61 | deviation | tests/test1/test_migrations.py |  | Migration regression uses state dictionary field identities and a transactional SQLite fixture; all four migration tests and the 279-test workflow selection pass. | fixed |  | 2026-12-04T06:34:57.633Z | 2026-12-04T06:35:16.962Z |
 | 65 | 06.61 | deviation | noxfile.py |  | Resolved: collect i18n focused regressions from tests/test1 using module keywords to avoid pre-existing nested conftest loading before Django settings | fixed |  | 2026-12-04T06:57:29.274Z | 2026-12-04T06:57:48.968Z |
 | 66 | 06.66 | deviation | tests/test1/test_stability_doc.py |  | Updated the owner-diagnostic mutation to locate its exact moved header after approved declarations introduced multiple groups per module. | fixed |  | 2026-12-05T13:15:28.374Z | 2026-12-05T13:15:52.627Z |
+| 67 | 06.66 | deviation | tests/test1/test_delete_provenance.py |  | Task 02-02 characterizes already-implemented public execution semantics: nine focused cases passed before documentation edits; no runtime behavior change or fabricated RED evidence was needed. | fixed |  | 2026-12-05T13:53:38.872Z | 2026-12-05T13:54:59.889Z |
 
 ````json
 [
@@ -901,6 +902,19 @@ last_updated: 2026-12-05T13:15:52.627Z
     "reason": "",
     "recorded_at": "2026-12-05T13:15:28.374Z",
     "resolved_at": "2026-12-05T13:15:52.627Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 67,
+    "kind": "deviation",
+    "phase": "06.66",
+    "file": "tests/test1/test_delete_provenance.py",
+    "line": null,
+    "description": "Task 02-02 characterizes already-implemented public execution semantics: nine focused cases passed before documentation edits; no runtime behavior change or fabricated RED evidence was needed.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-05T13:53:38.872Z",
+    "resolved_at": "2026-12-05T13:54:59.889Z",
     "milestone": "v1.0"
   }
 ]

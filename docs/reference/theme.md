@@ -56,6 +56,11 @@ A theme app is an ordinary Django app:
 
 ## CSS tokens
 
+The six token names and their token → Bootstrap property → literal fallback behavior are **stable**.
+Literal fallback values are **presentation**: they may change in a minor release with a changelog note.
+This distinction preserves theme-root ownership and the fallback order; it does not permit removing a token
+or bypassing its Bootstrap fallback in a minor release. See [API stability](../development/stability.md#theme-and-extension-api).
+
 Manage pages and formsets consume these six tokens without declaring them upstream,
 including on `:root`. Each use retains its Bootstrap property and literal fallback:
 

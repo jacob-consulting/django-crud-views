@@ -37,6 +37,10 @@ explicit promotion by the maintainer.
 | Default CSS classes and icon glyphs | Presentation | Values in those class and icon tables |
 | Other leaf-template contexts | Provisional, except explicit stable contracts | [Button projections](../reference/buttons.md#the-leaf-contract), [form leaf](../reference/buttons.md#the-form-leaf-contract) and [template reference](../reference/templates.md) |
 | Object-detail bundle key / individual asset paths | Stable / Provisional | [Object-detail assets](../reference/assets.md#object-detail-tab-initialization-order) |
+| CSS token names and Bootstrap fallback behavior | Stable | [Six CSS tokens](../reference/theme.md#css-tokens); literal fallback values are presentation |
+| Browser adapters, factory, initializers, events, modal IDs and documented core data attributes | Stable | [Browser compatibility tiers](../reference/javascript.md#compatibility-tiers) and their linked exact inventories |
+| Legacy conditional/formset hooks and fragment transport | Provisional | [Legacy integration boundary](../reference/javascript.md#legacy-hooks-and-fragment-transport) |
+| Exact diagnostic warning wording | Internal | [Browser compatibility tiers](../reference/javascript.md#compatibility-tiers); documented failure and fallback behavior is retained |
 
 Minor releases may add keys but may not rename or remove them. Default CSS class values and icon glyphs are presentation:
 they may change in a minor release with a changelog note. This does not make structural behavior arbitrary presentation:
@@ -48,6 +52,31 @@ Experimental navigation retains its exact separate inventory and opt-in app owne
 `_REGISTRY` and `_get_default_button_classes` remain internal; theme tests use public
 `get_button_classes()` from the button reference. Public projections do not expose private producer classes,
 normalizers, traversal helpers or caches.
+
+### Earlier rendering contracts
+
+Existing rendering contracts retain their app and tag tiers. Conditional Python declarations remain provisional;
+the declared formset API, heading tags/class keys, object-detail configuration and tags, badge configuration,
+and theme label-floor registration keep their stable contracts. Their reference pages describe supported behavior
+and limits; classification does not broaden authorization, persistence, widget, backend or theme support.
+
+The following other-leaf projections are provisional, except for an explicit stable promise in the linked reference:
+
+| Projection | Canonical inventory and limits |
+| --- | --- |
+| Conditional wrappers | [Bound conditional context](../reference/conditional.md#copied-conditional-wrapper) |
+| Formset rendering data and native controls | [Formset projection](../reference/formsets.md#template-projection-and-native-controls) |
+| Formset/row JSON data | [Exact JSON projections](../reference/formsets.md#exact-json-projections); grammar metadata is distinct from authorized request identity |
+| Heading icon placement data | [Heading icons](../reference/icons.md#heading-icons) |
+| Object-detail component/group/value data | [Projection and stable targets](../reference/object_detail_layout_packs.md#template-projection-and-stable-targets), retaining documented identity input and target guarantees |
+| Badge rendering data | [Badge context](../reference/object_detail_badges.md#resolution-and-template-context); configuration stays stable and callbacks are not repeated by templates |
+| Selected page-form helper | [Copied inner form template](../reference/theme.md#copied-inner-form-template); page ownership of the outer form and CSRF remains intact |
+
+No projection promotes its private producer constructors, traversal, collision-scope transport, registry state,
+JavaScript controllers or ownership maps. The internal reclean regression recipe is not a persistence API.
+`CardAction.no_label` and `cv_no_label` remain removed; the retained singular/plural label-mode APIs are unchanged.
+Check-ID policy is separate from this theme classification. Past test counts, companion receipts and harness
+details are historical evidence, not public APIs or new browser, visual or assistive-technology acceptance.
 
 ### Data-attribute ownership
 

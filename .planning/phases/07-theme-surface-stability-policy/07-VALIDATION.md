@@ -63,9 +63,9 @@ Final task mapping below is a plan, not an execution result. Each PLAN has the f
 |---|---|---|---|---|---|
 | 07-01-01 | 1 | Consumer registration→parsing→lookup plus canonical declaration; STAB-01/02/03/04, D-01/02/03/05 | Import-origin probe; icon + stability suites, two workers; identical callable/no invocation and rejected nonexistent import | T-07-01, T-07-02 | Pending |
 | 07-01-02 | 1 | Lookup failure/cache/precedence cases and Added entry; STAB-04, D-03 | Existing icon suite, serial because tiny; identity/None/cache semantics and retained parser cases | T-07-01 | Pending |
-| 07-02-01 | 2 | Canonical declarations, tiers, prefix rule, pending exemption removal, theme reliance link; STAB-01/02/03/06, D-02/04/05 | Stability + bulk docs + link docs + experimental inventory, two workers | T-07-02, T-07-04 | Pending |
-| 07-02-02 | 2 | Exact icon/class/workflow/leaf/location/live-tag equality; STAB-03, D-05 | Stability + catalogue, two workers; missing/stale/untiered/malformed/duplicate mutations and valid controls | T-07-03 | Pending |
-| 07-02-03 | 2 | CSS/browser tiers and every earlier handoff disposition; STAB-01/02, D-01/07/08 | Stability + conditional/presentation/theme-adoption docs + experimental inventory, two workers; source-row review | T-07-04, T-07-05 | Pending |
+| 07-02-01 | 2 | Canonical declarations, tiers, prefix rule, pending exemption removal, theme reliance link; STAB-01/02/03/06, D-02/04/05 | Stability + bulk docs + link docs + experimental inventory, two workers | T-07-02, T-07-04 | Locally verified; see 07-02 evidence below |
+| 07-02-02 | 2 | Exact icon/class/workflow/leaf/location/live-tag equality; STAB-03, D-05 | Stability + catalogue, two workers; missing/stale/untiered/malformed/duplicate mutations and valid controls | T-07-03 | Locally verified; see 07-02 evidence below |
+| 07-02-03 | 2 | CSS/browser tiers and every earlier handoff disposition; STAB-01/02, D-01/07/08 | Stability + conditional/presentation/theme-adoption docs + experimental inventory, two workers; source-row review | T-07-04, T-07-05 | Locally verified; source review recorded, human acceptance not inferred |
 | 07-03-01 | 3 | Five real template context contracts; STAB-01/02, AC-02 | Base-template + bulk docs, two workers; real escaping/request/CSRF/breadcrumb/frame/shell behavior | T-07-06, T-07-07 | Pending |
 | 07-03-02 | 3 | Four remaining contexts, exact nine names and direct stock existence; STAB-01/02/03, AC-01/02 | Base-template + stability + theme-adoption docs, two workers; masked missing-stock-file and reference-row mutations | T-07-07, T-07-08 | Pending |
 | 07-04-01 | 4 | D-06 wording/07.2 ownership; complete local regression/strict docs/Ruff; all five core requirements | Full pytest with four workers, strict MkDocs, changed-file Ruff; requirement diff review | T-07-03 through T-07-08 | Pending |
@@ -175,3 +175,218 @@ The assumption-delta outcome is **no-change**: generic roadmap wording does not 
 - [ ] Execution evidence satisfies required coverage before `nyquist_compliant: true` is set.
 
 **Approval:** Pending execution evidence; this is a planning strategy.
+
+## 07-02 Earlier Handoff Disposition Review
+
+Source-based review performed on 2026-12-05 against the three complete handoffs below and the current
+published references. `R` identifies an original table row by source line; `P` identifies an original
+narrative paragraph by inclusive source lines. Headers/separators contain no independent contracts.
+Each source row and narrative paragraph has one disposition below. Mixed rows distinguish the public
+input from its projection or private producer. Historical counts and approval statuses remain historical;
+this review does not refresh browser/JS evidence or approve human visual/assistive-technology checks.
+
+The category policy is [Earlier rendering contracts][render-policy]. Provisional contracts retain minor
+changelog/migration and patch-compatibility requirements. Stable names retain their documented limits;
+presentation classification concerns literal styling, not permission, escaping or persistence behavior.
+Check-ID policy belongs to 07.1. Nine stable template inventories and existence checks belong to 07-03.
+These are plan contributions to STAB-01/02/03/06, not completion of phase acceptance or external delivery.
+
+### 06.4 conditional/formset handoff
+
+Source: [06.4-PUBLIC-SURFACE.md](../06.4-conditional-and-formset-correctness-lifecycle/06.4-PUBLIC-SURFACE.md).
+
+| Source lines | Contract and disposition | Canonical reference | Retained limit / evidence boundary |
+| --- | --- | --- | --- |
+| P3-7 | Handoff/reopened-plan status — evidence only | Source introduction | No old blanket PASS or completed human acceptance inferred. |
+| R13 | Conditional initializer — stable | [Initialization][js-init] | Supported roots, repeat/late calls and explicit retry only. |
+| R14 | Formset initializer — stable | [Initialization][js-init] | Actual owning-form isolation; jQuery remains required. |
+| R15 | Document, Element/root/owner, Fragment and repeat/late semantics — stable | [Initialization][js-init] | Loose fragment controls need actual form ancestry after insertion. |
+| R16 | Bound toggle field projection — provisional | [Conditional wrapper][conditional-wrapper] | Exact bound HTML name, escaped normally; no suffix matching. |
+| R17 | Conditional CSS/legend/inner projection — provisional | [Conditional wrapper][conditional-wrapper] | Generated inner content and escaping retained; private renderer not exposed. |
+| R18 | Formset bound main-form toggle projection — provisional | [Formset data][fs-data] | Owning main form's bound name, not a row-local inference. |
+| R19 | Older conditional DOM markers — provisional | [Legacy integration][js-legacy] | Bound names, ambiguity and ancestor composition retained. |
+| R20 | Exact warning text — internal; initializer recovery behavior — stable | [Initialization][js-init] | First unresolved unmanaged; previously bound retains last owned state; no field values logged. |
+| P22-27 | Initializer/native-state behavior — stable; old case/count receipts — evidence only | [Initialization][js-init] | No duplicate handlers; unsaved values, disabled ownership, reset and focus remain form-scoped. Python recipes do not execute JS. |
+| P31-32 | Renderer source attribution — internal producers / evidence only | [Formset data][fs-data] | Consumer data does not publish rendering-tree constructors. |
+| R36 | Formsets collection and basic formset data — provisional | [Formset data][fs-data] | Actual management/nonform-error/form data supplied for rendering only. |
+| R37 | Nested/rows-only/layout/conditional data — provisional | [Formset data][fs-data] | Omit enclosing wrappers together for row-only fragments. |
+| R38 | Row form/helper/identity/nested formsets — provisional | [Formset data][fs-data] | Actual row forms and helpers; no public save traversal. |
+| R39 | Projected capabilities — provisional; declared formset API retained stable | [Formset data][fs-data] | Client flags never grant persistence authority. |
+| R40 | Native DELETE/Add/Move eligibility — retained behavior of stable formset declarations; projection provisional | [Native controls][fs-controls] | Original bound row eligibility; absent DELETE does not suppress permitted Add/Move. |
+| R41 | Formset JSON data — provisional | [Exact JSON][fs-json] | Exact grammar metadata and coordinates, with normal attribute escaping. |
+| R42 | Row JSON data — provisional | [Exact JSON][fs-json] | Retain enum spelling; not an actual parent identity. |
+| P44-49 | JSON meaning and native row eligibility — provisional wire/data contract with retained server behavior | [Exact JSON][fs-json], [Native controls][fs-controls] | Integer/UUID grammar versus row enum; movement never changes initial/extra eligibility. |
+| R55 | Content/prefix/JSON legacy hooks — provisional | [Formset data][fs-data] | Exact prefixes and balanced wrappers remain required. |
+| R56 | Row/prefix/JSON legacy hooks — provisional | [Formset data][fs-data] | Each row retains its containing formset identity. |
+| R57 | Legacy native button action hooks — provisional | [Native controls][fs-controls] | Native non-submit buttons, labels and hidden/disabled/inert/ARIA/capability guards. |
+| R58 | Delete styling data attributes — stable | [Control classes][fs-classes] | Both class attributes required for recolouring; values are presentation. |
+| R59 | Modal loaded/unload events — stable | [Events][js-events] | Unload occurs while attached, before replacement; includes 422 flows. |
+| R60 | Row-added event/detail — stable | [Widget initialization][fs-widgets] | Exactly prefix/rows, bubbling once per outer row, nested rows included in that root. |
+| R61 | Fragment GET parameters and JSON response — provisional | [Fragment endpoint][fs-endpoint] | Existing exact wire shape retained; no new endpoint API. |
+| R62 | Authorized identity/ancestry — stable request enforcement; wire grammar provisional | [Fragment endpoint][fs-endpoint] | None is unsaved; integer/UUID only, no slug/custom-text guarantee. |
+| P64-66 | Deeper sibling/modal endpoint support — provisional protocol; historical repair evidence only | [Fragment endpoint][fs-endpoint] | Supersedes only old first-child limit; application filters choices, no broader Guardian guarantee. |
+| R72 | ConditionalGroup clearing declaration — provisional | [Conditional reference][conditional] | Supported native field matrix and explicit dictionary membership retained. |
+| R73 | Conditional file/image clearing — provisional behavior | [Conditional reference][conditional] | False/empty clears reference, None retains, stored bytes retained; image evidence is not decoding. |
+| R74 | Conditional behavior — provisional, retaining trusted-disabled and inherited validation | [Conditional reference][conditional] | No bypass of field, model, uniqueness or database invariants. |
+| R75 | E312/W320 transition — existing check behavior, policy owned by 07.1; runtime rejection retained | [Conditional reference][conditional] | Unsupported configuration still raises and names group/field; no new check-ID tier. |
+| R76 | E310/E311/W321 — existing check behavior, policy owned by 07.1 | [Conditional reference][conditional] | Nested/toggle/purge constraints unchanged. |
+| R77 | Active row validation — stable formset flow; exact wording internal | [Validation before saves][fs-validation] | Generic row errors, full-page 200/modal 422 and zero saves retained. |
+| R78 | Reclean policy enforcement — retained correctness; regression plumbing internal | [Validation before saves][fs-validation] | Reapply before any save across accepted adapters; no public traversal API. |
+| R79 | Inactive first-level skip/opt-in purge — provisional conditional behavior | [Conditional formsets][fs-conditional] | Managed queryset and atomic rollback retained; no per-row delete authorization added. |
+| P81-83 | Migration pairing/deployment guidance — evidence and upgrade guidance | [Migration guide][migration] | Existing breaking recipes remain executable; no deployment-infrastructure guarantee. |
+| P87-92 | Tree constructors/traversal, resolver/signal, JS maps/controllers/constants and reclean/state helpers — internal | [Rendering policy][render-policy], [Formset data][fs-data] | Template projections expose no constructors, test seams or persistence API. |
+| P94-99 | Stable form/cancel/adapter APIs and provisional leaves retain their boundaries; exclusions preserved | [Buttons][buttons], [Initialization][js-init], [Modal adapter][js-modal] | No A8/commit=False/A25/jQuery-port/custom backend certification; Pillow remains consuming-app prerequisite. |
+| P103-106 | JS and Python-backed integration commands — contributor evidence only | [JS test commands][js-tests] | Ordinary Node lane and explicit Python integration lane are distinct; neither was rerun here. |
+| P108-111 | Plan 10/18 receipts and source manifests — historical evidence only | Source required-evidence section | Old pending paths do not assert current existence or passing results. |
+| P113-118 | H1/H2 human/enforcement dispositions — historical acceptance evidence only | Source required-evidence section | No visual/AT approval, storage-hook guarantee, descriptor or waiver fabricated. |
+| P120-124 | Independent closure/AUTH-02 scope — evidence only with retained authorization limits | [Fragment endpoint][fs-endpoint], source closure paragraph | A19-only expansion; no broader Guardian/custom-PK coverage or current phase approval. |
+
+### 06.5 presentation handoff
+
+Source: [06.5-PUBLIC-SURFACE.md](../06.5-remaining-presentation-contracts-and-decided-cleanup/06.5-PUBLIC-SURFACE.md).
+
+| Source lines | Contract and disposition | Canonical reference | Retained limit / evidence boundary |
+| --- | --- | --- | --- |
+| P3-6 | Handoff and verification provenance — evidence only | Source introduction | Projections do not expose producers; automated runs do not approve human visual/AT judgments. |
+| P10-12 | Heading registry producer/test attribution — evidence only; registration stable | [Button API][button-api] | Source module helpers are not promoted wholesale. |
+| R16 | Six heading size keys — stable; literal classes presentation | [Heading styling][heading-style] | Visual size independent of semantic heading level. |
+| R17 | Shared heading host key — stable; default presentation | [Heading styling][heading-style] | Host contribution remains separately escaped. |
+| R18 | Shared heading inline key — stable; default presentation | [Heading styling][heading-style] | Inline contribution remains separately escaped. |
+| R19 | Page/modal/group optional host slots — stable supported keys | [Heading icons][heading-icons] | Optional overrides are not shipped default keys. |
+| R20 | Page/modal inline default keys — stable; empty defaults presentation | [Heading icons][heading-icons] | Explicit empty/None stops fallback. |
+| R21 | Optional group inline slot — stable supported key | [Heading icons][heading-icons] | Not added to the builtin default inventory. |
+| P23-24 | Heading resolution/escaping — retained stable lookup behavior | [Heading icons][heading-icons] | Project then theme then builtin, location/shared order, explicit suppression. |
+| R28 | Heading tag and documented options — stable | [Tag catalogue][tags], [Heading styling][heading-style] | Semantic level and explicit/implicit visual size remain independent. |
+| R29 | Heading-icon tag — stable; host/inline projection — provisional | [Heading icons][heading-icons], [Rendering policy][render-policy] | Supported page/modal/group locations; one rendered child and correct host ownership. |
+| R30 | Standalone header-icon tag — stable | [Tag catalogue][tags], [Heading icons][heading-icons] | Retained standalone behavior; host-aware recipe uses heading-icon tag. |
+| R31 | Header-icon hook and visible-title block — retained stable contracts | [Template reference][templates] | Old separate icon body block remains superseded. |
+| P33-37 | Heading recipes/migration — retained references; literal replacement classes presentation | [Heading icons][heading-icons], [Migration guide][migration] | Split-card uses group slots; no return to removed hardcoded styling. |
+| R43 | PropertyGroupConfig ID input — stable; ResolvedGroup projection — provisional | [Identity inputs][od-identity], [Object-detail projection][od-data] | Optional exact ASCII token, independent of title. |
+| R44 | View identity attribute/hook — stable; forwarded context — provisional | [Identity inputs][od-identity] | Request-aware hook and distinct component ownership retained. |
+| R45 | Object-detail tag/component_id input — stable | [Identity inputs][od-identity] | None omitted; invalid/duplicate supplied tokens still fail. |
+| R46 | Component fields/collection — provisional; explicit target guarantees retained | [Object-detail projection][od-data] | No public component constructor or global registry. |
+| R47 | Group presentation fields — provisional | [Object-detail projection][od-data] | Same projection passed to both object/group leaves; do not infer selection from a new loop. |
+| R48 | Group rendering tag — stable; presentation/component data — provisional | [Object-detail projection][od-data] | Enclosing context transported by supported tag, private collision transport not exposed. |
+| R49 | Resolved group/property/value context — provisional | [Object-detail projection][od-data] | Raw values/settings preserved; do not resolve fields or callbacks again. |
+| P51-56 | Stable identity input/target guarantees retained; selection projection provisional | [Object-detail projection][od-data], [Identity inputs][od-identity] | Explicit IDs survive translation/reorder; generated/positional limits remain. Old “accordions stay collapsed” is superseded by current documented first-open behavior, not restored. |
+| P58-62 | Collision boundary — retained input correctness; scope transport internal | [Collision boundary][od-collision] | One outer render scope; fresh untransported renders/responses require application uniqueness. |
+| P64-69 | Identity tests/migration/source links — evidence and guidance | [Object-detail projection][od-data], [Migration guide][migration] | No fresh browser or language-matrix acceptance inferred. |
+| R75 | Object-detail ownership marker — stable | [Object-detail tabs][js-tabs] | Unmarked layouts are untouched. |
+| R76 | Object-detail initializer — stable | [Object-detail tabs][js-tabs] | Supported roots, idempotency and explicit retry; no automatic retry scheduled. |
+| R77 | Modal lifecycle events — stable | [Events][js-events], [Object-detail tabs][js-tabs] | Dispose while attached before replacement, initialize loaded roots. |
+| R78 | Object-detail bundle key — stable; individual script path — provisional | [Object-detail assets][od-assets] | Filtered asset lists must include the extension; startup order retained. |
+| P80-87 | Stable tab initializer/adapter behavior retained; selection projection provisional; historical receipts evidence only | [Object-detail tabs][js-tabs], [Object-detail projection][od-data] | UI library owns activation, stock panel stop retained, unmarked native layouts untouched; no new native adapter. |
+| R93 | Semantic badge color/pill projection — provisional | [Badge context][od-badges] | One resolved callback result; no parsing Bootstrap classes to recover semantics. |
+| R94 | Existing badge CSS/label/raw value projection — provisional; config stable | [Badge context][od-badges] | Arbitrary theme colors and badge-before-explicit-template order retained. |
+| R95 | CardAction.no_label — removed | [Migration guide][migration], [Rendering policy][render-policy] | False/None/combined old key remains rejected, not a new provisional alias. |
+| R96 | cv_no_label context guard — removed | [Buttons][buttons], [Rendering policy][render-policy] | Stray key ignored and unprojected; use current label mode. |
+| R97 | Singular/plural context label-mode names — retained stable app API | [Action menus][actions] | Distinct existing meanings, no rename. |
+| P99-103 | Badge and alias recipes/evidence — retained guidance, historical evidence only | [Badge context][od-badges], [Migration guide][migration] | Additive semantics do not freeze Bootstrap bytes or revive aliases. |
+| P107-110 | Heading/identity/badge producer functions/dataclasses and JS ownership helpers — internal | [Rendering policy][render-policy] | Public data does not publish constructors or collision registry. |
+| P112-116 | Preservation/native recipe results — evidence only with retained behavior | [Rendering policy][render-policy], [Initialization][js-init] | Authorization, escaping, deletion and focus boundaries retained; no complete theme or AT certification. |
+| P118-123 | Original golden failure and authorized excluded rerun — historical evidence only | Source private-mechanisms section | Keep original failure and bounded rerun distinct; no fresh matrix or full acceptance claim. |
+
+### 06.6 adoption handoff
+
+Source: [06.6-PUBLIC-SURFACE.md](../06.6-theme-adoption-seams-from-the-tabler-sync/06.6-PUBLIC-SURFACE.md).
+
+| Source lines | Contract and disposition | Canonical reference | Retained limit / evidence boundary |
+| --- | --- | --- | --- |
+| P3-4 | Acceptance/stability handoff — evidence only | Source introduction | Historical automated and human records stay separate. |
+| P6-9 | Ignored IDE handling and UI-SPEC supersession — internal harness/evidence only | Source introduction | No general ignored-source exemption or shipped API. |
+| P13-18 | Label-floor registration — stable | [Theme defaults][theme-defaults] | Dict validation, copy, per-key later wins and atomic publication retained; use current documented locations. |
+| P20-25 | Label-floor precedence/validation — stable registration behavior; check IDs 07.1-owned | [Theme defaults][theme-defaults], [Settings][settings] | Package/theme/live-project precedence, higher owner modes, whole-owner maps and first-error authority remain. Historical four-location snapshot does not remove current bulk support. |
+| P27-31 | Label-mode implementation/tests/recipes — evidence and guidance | [Theme defaults][theme-defaults] | No promotion of private module helpers. |
+| P35-37 | Utility grammar/precedence — stable; old 88-key count historical | [Class table][class-table] | Base-only, no mode suffix, explicit empty/None preserved; current finite inventory is authoritative. |
+| R41 | Ordinary action group key — stable; default presentation | [Action groups][action-groups] | Supplements selected pack classes; does not rewrite a custom layout. |
+| R42 | Filter action group key — stable; default presentation | [Action groups][action-groups] | Independent group and trailing hidden inputs retained. |
+| R43 | Alert dismissible key — stable; default presentation | [Alert frame][alert-frame] | Dismissible frame only, semantic hook unchanged. |
+| R44 | Alert close key — stable; default presentation | [Alert frame][alert-frame] | Accessible native Close button and core adapter behavior retained. |
+| P46-49 | Group consumption/override semantics — retained stable registry behavior | [Action groups][action-groups] | Render-local escaping, source helper/layout unchanged, fully replaced groups must opt in. |
+| P51-54 | Crispy floor bridge — internal implementation | [Action groups][action-groups] | Exact audited provider/source boundary; other packs/loaders retain ownership, no universal pack promise. |
+| P56-58 | Alert semantics/core attribute — stable; classes presentation | [Alert frame][alert-frame], [Dismissible alerts][js-alerts] | Empty/None/whitespace behavior retained; exact historical default bytes are not frozen. |
+| P60-64 | Utility implementation/test receipts — evidence only | [Action groups][action-groups], [Alert frame][alert-frame] | No refreshed native browser record or private source promotion. |
+| P68-75 | Form rendering tag — stable; selected helper context — provisional; adaptation internal | [Selected helper][selected-helper] | Select once, nonwrapping fallback, preserve falsey/computed/source hooks and hidden identity; no copy/mutable-flag requirement. |
+| P77-81 | Stable view/tag behavior retains page form/CSRF ownership | [Page-owned helpers][page-helpers] | One outer owner/token, no-choice full-page workflow omits owner; sibling forms keep independent tokens. |
+| R85 | Stable form-render tag behavior retains wrapping helper rejection | [Page-owned helpers][page-helpers] | form_tag=True raises in both strict modes; set False. |
+| R86 | Stable form-render tag diagnostics retained; exact wording internal | [Page-owned helpers][page-helpers] | Non-strict warning, strict error; does not expose action values. |
+| R87 | Stable form-render tag behavior retains ordinary helper/layout/media settings | [Page-owned helpers][page-helpers] | No unused-wrapper warning for ordinary defaults. |
+| P89-93 | Diagnostic limits and static check boundary — retained behavior; exact text internal; IDs 07.1-owned | [Page-owned helpers][page-helpers] | Equal-to-default assignments not detectable; ignoring selected helper bypasses suppression; no new numbered check. |
+| P95-98 | Workflow template routing — retained supported behavior, other leaf context provisional | [Workflow body][workflow-body] | Full-page/modal origins distinct, modal replacement/focus unchanged; create/update remain nonmodal. |
+| P100-105 | Stable form API retains standalone wrapper/CSRF behavior | [Standalone forms][standalone] | Caller supplies wrapper; direct crispy retains token; application helpers and GET filter policy unchanged. |
+| P109-112 | Changelog/migration pairing — historical evidence and upgrade guidance | [Migration guide][migration] | Keep immediate tested migrations; no new breaking entry from tier annotation. |
+| P114-120 | Companion patch, settings commit and counts — historical evidence only | Source companion receipt | Not current companion adoption, override elimination or Phase 07 delivery acceptance. |
+| P122-125 | Stable Cancel API behavior retained; other leaf context provisional | [Cancel links][cancel] | None/absent native button preserves input; explicit empty performs same-URL GET without preservation promise. |
+| P129-138 | Private helpers/registry/bridge/harness — internal; spacing audit/UAT — historical evidence only | [Rendering policy][render-policy], [Action groups][action-groups] | No public helper constructors or universal inner-spacing guarantee; scoped human receipt is not a new browser/AT claim. |
+| P140-143 | Final runtime/source/exclusion receipts — historical evidence only | Source final paragraph | Independent security/code/UI/verification gates remain separate; no current phase acceptance inferred. |
+
+### Review outcome and execution evidence
+
+All source table rows and narrative paragraphs above were reviewed against their current reference owner.
+No source item is intentionally omitted. The two stale descriptive snapshots are explicitly reconciled:
+06.5's old collapsed-accordion statement yields to the current first-open recipe, and 06.6's historical
+registry/location counts do not remove later additions. No runtime behavior changed in this plan.
+Human completeness review remains available through the phase's external/manual verification row; this
+executor review does not claim human acceptance, phase completion, or external issue/companion delivery.
+
+07-02 task evidence (prepared Python 3.12.3 / Django 6.1.2, source bound to this worktree with
+`PYTHONPATH="$PWD/src"`; interpreter `/home/alex/projects/alex/django-crud-views/.venv/bin/python`):
+
+| Check | Observed result |
+| --- | --- |
+| Task 1 canonical-category RED | 7 expected assertion failures; GSD `RED_EVIDENCE_OK` |
+| Task 1 protected selection, two workers | 320 passed in 15.58s; additional 20 reference-section mutation cases passed in 1.21s |
+| Task 2 six-inventory RED | 6 expected assertion failures; GSD `RED_EVIDENCE_OK` |
+| Task 2 stability/catalogue selection, two workers | 330 passed in 2.25s |
+| Task 3 classification RED | 3 expected assertion failures; GSD `RED_EVIDENCE_OK` |
+| Task 3 stability/conditional/presentation/theme-adoption/experimental selection, two workers | 448 passed in 4.28s |
+| Strict MkDocs build | Passed in 1.57s; output `/tmp/cv-07-02-docs` |
+| Source-record accounting | 43 + 38 + 27 = 108 records; no missing, extra or duplicate dispositions |
+| Audit canonical links | 41 destinations exist and every named anchor resolves in built docs |
+| Changed guard Ruff and whitespace | Passed |
+
+No JavaScript runtime changed, so existing JS/browser receipts are preserved as historical evidence.
+Full repository/matrix checks, nine-template acceptance, human classification acceptance and external
+companion/issue delivery remain with their assigned later plans and owners.
+
+[render-policy]: ../../../docs/development/stability.md#earlier-rendering-contracts
+[js-init]: ../../../docs/reference/javascript.md#conditional-and-formset-initialization
+[js-legacy]: ../../../docs/reference/javascript.md#legacy-hooks-and-fragment-transport
+[js-events]: ../../../docs/reference/javascript.md#events
+[js-modal]: ../../../docs/reference/javascript.md#a-non-bootstrap-modal
+[js-tests]: ../../../docs/reference/javascript.md#javascript-test-commands
+[js-tabs]: ../../../docs/reference/javascript.md#object-detail-tabs
+[js-alerts]: ../../../docs/reference/javascript.md#dismissible-alerts
+[conditional-wrapper]: ../../../docs/reference/conditional.md#copied-conditional-wrapper
+[conditional]: ../../../docs/reference/conditional.md
+[fs-data]: ../../../docs/reference/formsets.md#template-projection-and-native-controls
+[fs-controls]: ../../../docs/reference/formsets.md#native-row-capability-recipe
+[fs-json]: ../../../docs/reference/formsets.md#exact-json-projections
+[fs-classes]: ../../../docs/reference/formsets.md#control-button-classes
+[fs-widgets]: ../../../docs/reference/formsets.md#initializing-widgets-in-added-rows
+[fs-endpoint]: ../../../docs/reference/formsets.md#the-ajax-template-endpoint
+[fs-validation]: ../../../docs/reference/formsets.md#validation-before-saves
+[fs-conditional]: ../../../docs/reference/formsets.md#conditional-formsets
+[migration]: ../../../docs/migrating-1.0.md
+[buttons]: ../../../docs/reference/buttons.md
+[button-api]: ../../../docs/reference/buttons.md#public-theme-api
+[class-table]: ../../../docs/reference/buttons.md#the-class-table
+[heading-style]: ../../../docs/reference/buttons.md#heading-styling
+[heading-icons]: ../../../docs/reference/icons.md#heading-icons
+[tags]: ../../../docs/reference/template_tags.md
+[templates]: ../../../docs/reference/templates.md
+[od-identity]: ../../../docs/reference/object_detail_configuration.md#component-and-group-identity
+[od-data]: ../../../docs/reference/object_detail_layout_packs.md#template-projection-and-stable-targets
+[od-collision]: ../../../docs/reference/object_detail_layout_packs.md#collision-detection-boundary
+[od-badges]: ../../../docs/reference/object_detail_badges.md#resolution-and-template-context
+[od-assets]: ../../../docs/reference/assets.md#object-detail-tab-initialization-order
+[actions]: ../../../docs/reference/action_menus.md
+[theme-defaults]: ../../../docs/reference/theme.md#register-theme-defaults
+[settings]: ../../../docs/reference/settings.md#label-mode-configuration
+[action-groups]: ../../../docs/reference/theme.md#action-group-classes
+[alert-frame]: ../../../docs/reference/theme.md#custom-alert-frame
+[selected-helper]: ../../../docs/reference/theme.md#copied-inner-form-template
+[page-helpers]: ../../../docs/reference/theme.md#page-owned-form-helpers
+[workflow-body]: ../../../docs/reference/theme.md#copied-workflow-action-template
+[standalone]: ../../../docs/reference/theme.md#standalone-library-form-recipe
+[cancel]: ../../../docs/reference/buttons.md#cancel-links

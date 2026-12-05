@@ -186,7 +186,6 @@ In templates use the tag, which resolves any icon value:
 ```
 
 `css` adds extra classes (spacing, colour, size). The tag is also available as `{% load crud_views_object_detail %}`.
-In Python use `crud_views.lib.icons.render_icon(value, css="")`.
 
 `get_icons()` and `get_libraries()` return the resolved, cached dicts. Do not mutate them.
 

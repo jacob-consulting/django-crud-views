@@ -7,6 +7,41 @@ import re
 from tests.test1.test_stability_doc import POLICY, parse_import_declarations
 
 
+def test_deletion_public_exports_match_policy():
+    from dataclasses import is_dataclass
+
+    from crud_views.lib import deletion
+    from crud_views.lib.views import delete as delete_view
+
+    names = {
+        "inspect_deletion",
+        "DeleteInspection",
+        "RelatedObjects",
+        "DeletePreviewContribution",
+        "DeletePreviewBoundary",
+        "merge_delete_preview",
+        "execute_deletion",
+        "NativeDeleteBlocked",
+    }
+    assert set(getattr(deletion, "__all__", ())) == names
+    text = POLICY.read_text()
+    declarations = [
+        (name, line) for module, name, line in parse_import_declarations(text) if module == deletion.__name__
+    ]
+    assert {name for name, _ in declarations} == names
+    for name, line in declarations:
+        assert getattr(deletion, name, None) is not None
+        assert "(provisional)" in text.splitlines()[line - 1]
+    for name in ("RelatedObjects", "inspect_deletion", "merge_delete_preview", "execute_deletion"):
+        assert getattr(deletion, name) is getattr(delete_view, name)
+    assert deletion.NativeDeleteBlocked is deletion._NativeDeleteBlocked is delete_view._NativeDeleteBlocked
+    assert issubclass(deletion.RelatedObjects, tuple)
+    assert deletion.RelatedObjects._fields == ("tree", "summary", "protected")
+    for record in (deletion.DeleteInspection, deletion.DeletePreviewContribution, deletion.DeletePreviewBoundary):
+        assert is_dataclass(record)
+        assert record.__dataclass_params__.frozen
+
+
 def test_app_developer_reexports_preserve_identity():
     import crud_views.lib.table as table
     import crud_views.lib.view as view

@@ -125,6 +125,32 @@ def graph():
 
 
 @pytest.mark.django_db(transaction=True)
+@pytest.mark.parametrize("handler,error_type", [(models.PROTECT, ProtectedError), (models.RESTRICT, RestrictedError)])
+def test_native_blocker_is_catchable_through_public_alias(graph, monkeypatch, handler, error_type):
+    from crud_views.lib import deletion
+
+    assert hasattr(deletion, "NativeDeleteBlocked"), "The native blocker needs its approved public import"
+    from crud_views.lib.deletion import NativeDeleteBlocked, execute_deletion
+
+    root = graph.Root.objects.create()
+    blocker = graph.Blocker.objects.create(root=root)
+    monkeypatch.setattr(graph.Blocker._meta.get_field("root").remote_field, "on_delete", handler)
+    with pytest.raises(NativeDeleteBlocked) as caught:
+        execute_deletion(root, using="default")
+    assert NativeDeleteBlocked is _NativeDeleteBlocked
+    assert isinstance(caught.value.__cause__, error_type)
+    blocked_objects = (
+        caught.value.__cause__.protected_objects
+        if error_type is ProtectedError
+        else caught.value.__cause__.restricted_objects
+    )
+    assert set(blocked_objects) == {blocker}
+    assert root.pk is not None
+    assert graph.Root.objects.filter(pk=root.pk).exists()
+    assert graph.Blocker.objects.filter(pk=blocker.pk).exists()
+
+
+@pytest.mark.django_db(transaction=True)
 @pytest.mark.parametrize("following", ["handler", "SET", "SET_DEFAULT", "private"])
 def test_native_protect_before_custom_stops(graph, monkeypatch, following):
     root = graph.Root.objects.create()

@@ -126,6 +126,17 @@
       "body_sha256": "b040a8e41f9cec218ad011a75849659c921ee6305fae8cd05950279c0226feaf",
       "publication_verification_command": "gh pr view 13 --repo jacob-consulting/django-crud-views-tabler --json number,url,state,headRefOid,headRefName,headRepository,baseRefName,body,title,isDraft,createdAt",
       "publication_scan_repeated": true,
+      "hosted_ci": {
+        "tests_run_url": "https://github.com/jacob-consulting/django-crud-views-tabler/actions/runs/47574547396",
+        "tests_conclusion": "FAILURE",
+        "failed_python_jobs": ["3.12", "3.13", "3.14", "3.15"],
+        "confirmed_cause": "The default Nox install uses core @main, which does not yet export get_icon_renderer; package-suite logs report ImportError for that name.",
+        "docs_conclusion": "SUCCESS",
+        "lint_conclusion": "SUCCESS",
+        "source_override_dispatch_available": false,
+        "dispatch_inspection": "Tracked tests.yml supports push(main) and pull_request(main) only; it has no workflow_dispatch, workflow_call or CRUD_VIEWS_SPEC input/env override. Nox accepts a local override, but no existing hosted test dispatch exposes it.",
+        "merge_condition": "Integrate the required public core helper, then rerun the ordinary companion CI before merging. No workflow redesign or merge performed."
+      },
       "limits": [
         "Source-bound local package suites; no installed-distribution or version-matrix certification.",
         "No fresh demo/browser/assistive-technology test run.",
@@ -200,6 +211,17 @@
       "body_sha256": "e1c9adc284a44b712325fb8e48d7be09b9f2316dd0e37baa1915222e33517e3a",
       "publication_verification_command": "gh pr view 13 --repo jacob-consulting/django-crud-views-coreui --json number,url,state,headRefOid,headRefName,headRepository,baseRefName,body,title,isDraft,createdAt",
       "publication_scan_repeated": true,
+      "hosted_ci": {
+        "tests_run_url": "https://github.com/jacob-consulting/django-crud-views-coreui/actions/runs/47574557935",
+        "tests_conclusion": "FAILURE",
+        "failed_python_jobs": ["3.12", "3.13", "3.14", "3.15"],
+        "confirmed_cause": "The default Nox install uses core @main, which does not yet export get_icon_renderer; package-suite logs report ImportError for that name.",
+        "docs_conclusion": "SUCCESS",
+        "lint_conclusion": "SUCCESS",
+        "source_override_dispatch_available": false,
+        "dispatch_inspection": "Tracked tests.yml supports push(main) and pull_request(main) only; it has no workflow_dispatch, workflow_call or CRUD_VIEWS_SPEC input/env override. Nox accepts a local override, but no existing hosted test dispatch exposes it.",
+        "merge_condition": "Integrate the required public core helper, then rerun the ordinary companion CI before merging. No workflow redesign or merge performed."
+      },
       "limits": [
         "Source-bound local package suites; no installed-distribution or version-matrix certification.",
         "No fresh demo/browser/assistive-technology test run.",

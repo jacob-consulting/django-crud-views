@@ -2,7 +2,7 @@
 phase: 07-theme-surface-stability-policy
 plan: "04"
 subsystem: documentation
-tags: [themes, stability, downstream, verification, checkpoint]
+tags: [themes, stability, downstream, verification, publication]
 requires:
   - phase: 07-03
     provides: Complete theme policy, public icon lookup, registry guards and nine template contexts
@@ -10,7 +10,7 @@ provides:
   - Corrected STAB wording with unchanged checkboxes and phase ownership
   - Final source-bound core regression and strict documentation evidence
   - Two committed companion patches with passing package suites and private-helper scans
-  - Complete proposed PR bodies and issue 89 coverage awaiting publication authorization
+  - Published Tabler/CoreUI PRs and issue 89 closure with exact-head and exact-body read-back
 affects: [phase-07-verification, tabler, coreui, issue-89]
 tech-stack:
   added: []
@@ -24,23 +24,25 @@ key-files:
     - .planning/phases/07-theme-surface-stability-policy/07-coreui-icons.patch
     - .planning/phases/07-theme-surface-stability-policy/07-downstream-evidence.json
     - .planning/phases/07-theme-surface-stability-policy/07-04-SUMMARY.md
+    - .planning/phases/07-theme-surface-stability-policy/deferred-items.md
   modified:
     - .planning/REQUIREMENTS.md
     - .planning/phases/07-theme-surface-stability-policy/07-VALIDATION.md
 key-decisions:
   - Preserve global requirement status until integrated and external acceptance is established.
   - Reuse prepared companion runtimes and explicit source paths without installing dependencies.
-  - Stop at the approved blocking-human publication gate after all reversible preparation.
+  - Publish only after explicit maintainer approval, then verify actual heads, bodies and issue disposition.
+  - Preserve hosted companion CI failures as a core-integration merge condition, distinct from source-bound local checks.
 requirements-completed: []
 requirements-contributed: [STAB-01, STAB-02, STAB-03, STAB-04, STAB-06]
-requirements-scope: No global requirement completion; external delivery and phase verification remain pending.
+requirements-scope: Plan contributions and external delivery complete; global requirement completion remains orchestrator-owned after phase verification.
 actuals:
-  tokens: 15271
-  tasks: 2
-  commits: 2
-commits: 2
+  tokens: 18047
+  tasks: 3
+  commits: 5
+commits: 5
 plan_head_before: f641496e010577a584a5906d574119e37934a6ce
-plan_head_after: 41be2484290b81392f418c89fb923fbea800d784
+plan_head_after: 167ca6a8fdba2ac15bc5c3d921d16288df15f468
 companion_commits:
   tabler: 7cecbc7a7b367194f31018fc387abfb07d24227a
   coreui: 1fb3ad4bee53c25b5ad012150d01e0e38767a8d7
@@ -66,27 +68,32 @@ coverage:
         status: pass
     human_judgment: false
   - id: D3
-    description: Publish companion follow-up PRs and dispose issue 89's theme remainder.
-    verification: []
-    human_judgment: true
-    rationale: Approved D-03 and task 07-04-03 require explicit maintainer authorization followed by actual published-state receipts.
-duration: 15min
+    description: Maintainer-approved companion PRs and issue 89 disposition have verified published receipts.
+    verification:
+      - kind: other
+        ref: 07-downstream-evidence.json published head/body fields and issue89 CLOSED/COMPLETED receipt
+        status: pass
+      - kind: other
+        ref: 07-04-03 exact automated publication-receipt assertion
+        status: pass
+    human_judgment: false
+duration: 22min
 started: 2026-12-05T17:52:29Z
 halted_at: 2026-12-05T18:07:23Z
-status: halted
-checkpoint_task: 07-04-03
-checkpoint_type: human-action
-checkpoint_gate: blocking-human
+resumed_publication_at: 2026-12-05T22:00:50Z
+completed: 2026-12-05
+status: complete
 ---
 
-# Phase 07 Plan 04: Core evidence and downstream publication checkpoint Summary
+# Phase 07 Plan 04: Core evidence and verified downstream publication Summary
 
-**Core passes 21,870 tests; both companion patches pass their package suites and exact scans, with complete publication bodies awaiting the approved human gate.**
+**Core source passes 21,870 tests; both tested companion heads are published as PR #13, and issue #89 is closed with the exact approved coverage.**
 
-This is a **halted execution record, not plan completion**. Tasks 1 and 2 are complete; task 3 has no
-publication authorization or delivery receipts. AC-03's companion publication and AC-05's issue disposition
-remain outstanding. All global STAB checkboxes are unchanged. STATE/state.json/ROADMAP and global acceptance
-remain with the orchestrator; this executor did not update them.
+All three plan tasks are complete. The blocking-human checkpoint was honored during preparation, then
+resumed after explicit maintainer approval. AC-03's companion publication and AC-05's issue disposition
+have actual receipts. STATE/state.json/ROADMAP, global STAB completion and independent phase gates remain
+with the orchestrator. Companion hosted tests currently fail against older core main; that separate merge
+condition is recorded below. No PR was merged and no package was released.
 
 ## Task Commits
 
@@ -96,14 +103,17 @@ remain with the orchestrator; this executor did not update them.
 | 07-04-02 | Reviewable patches, exact source/check evidence and complete publication bodies | `41be2484` | Handoff; two patches; evidence JSON |
 | 07-04-02 / Tabler | Public lookup/parser and 14 new regression cases | `7cecbc7a` in Tabler | checks.py; test_public_icon_checks.py |
 | 07-04-02 / CoreUI | Public lookup/parser and 14 new regression cases | `1fb3ad4b` in CoreUI | checks.py; test_public_icon_checks.py |
-| 07-04-03 | Awaiting authorization and actual receipts | None | External gate remains open |
+| 07-04-03 | Verified companion publication and issue closure | `167ca6a8` | Handoff; evidence JSON; validation |
 
-The two core task commits are measured from the persisted `gsd-plan-head-before-07-04` ledger.
-The halted-summary metadata commit follows that measurement. The two companion commits are separate
-repository measurements, not core ancestors. Actual size uses chars/4 over realized diffs: 55,227 core
-artifact characters (including the final validation update) + 2,922 Tabler + 2,932 CoreUI = 61,081,
-rounded up to **15,271 tokens**. This excludes the summary itself and is not a harness token count.
-Six core requirement/evidence files and four companion source/test files changed, plus this summary.
+The persisted `gsd-plan-head-before-07-04` ledger measures **five** core ancestors through `167ca6a8`:
+the three task commits, halted-summary commit `f9d8aefd`, and orchestrator checkpoint-tracking commit
+`9d3456c4`. This count is measured, not limited to task commits. Completion metadata follows this
+measurement. The two companion commits are separate repository measurements, not core ancestors.
+Actual size uses chars/4 over realized plan-owned diffs plus the new deferred record: 66,334 core artifact
+characters + 2,922 Tabler + 2,932 CoreUI = 72,188 / 4 = **18,047 tokens**. It excludes this self-report
+and orchestrator-owned tracking files and is not a harness token count. Seven core requirement/evidence
+files and four companion source/test files changed, plus this summary. Active recorded preparation and
+publication time is approximately 22 minutes, excluding the checkpoint wait.
 
 ## Accomplishments and Verification
 
@@ -132,9 +142,17 @@ Six core requirement/evidence files and four companion source/test files changed
   empty stderr**, compared with three baseline matches each. The two nonempty format patches pass
   forward checking using temporary indexes loaded with their bases and reverse checking at their heads.
   Changed-file Ruff and whitespace checks pass. The plan's local-preparation JSON/patch assertion passes.
-- The handoff includes complete PR titles/bodies, the full #89 coverage/disposition body, source links
-  and continuation steps. Eight distinct current-source page/anchor pairs resolve in the strict local
-  build. Read-only GitHub inspection confirmed the prior non-theme receipt, merged PR #459 and #89 OPEN.
+- After explicit maintainer approval, normal non-forced HTTPS pushes published core `gsd/phase-07`
+  initially at `9d3456c4` and both exact companion heads. The [Tabler PR #13](https://github.com/jacob-consulting/django-crud-views-tabler/pull/13)
+  and [CoreUI PR #13](https://github.com/jacob-consulting/django-crud-views-coreui/pull/13) were read back as
+  OPEN against main, with the expected SHAs and byte-for-byte approved bodies. Duplicate PR checks ran
+  first. GitHub returned matching blob identities for all eight immutable core source paths; documented
+  anchors already resolve in the strict local build. Both exact AC-03 scans were repeated and passed.
+- Live #89 scope still consisted of the same two delivered halves; its body and two prior comments
+  remained unchanged. The exact [approved theme coverage](https://github.com/jacob-consulting/django-crud-views/issues/89#issuecomment-7446272907)
+  was posted after core links and both PRs existed, read back, then the issue was closed with reason
+  completed. GitHub confirms **CLOSED / COMPLETED at 2026-12-05T22:02:46Z**. The local-preparation and
+  publication-receipt assertions both pass. No shared credentials/remotes or protected branches changed.
 
 Detailed commands, outputs and limits live in [07-VALIDATION.md](07-VALIDATION.md),
 [07-DOWNSTREAM-HANDOFF.md](07-DOWNSTREAM-HANDOFF.md) and
@@ -147,58 +165,57 @@ The 29 core skips are not passing coverage; the requested command did not enumer
 The six warnings are two Campaign `UnorderedObjectListWarning` reports and four test-model
 `Book.from_db()` `RemovedInDjango2028Warning` reports about `fetch_mode`. They match retained earlier
 categories and were not suppressed or repaired. These runs do not establish a supported-version matrix,
-installed-distribution, new example/browser/assistive-technology, hosted canary or published-branch result.
+installed-distribution, new example/browser/assistive-technology or hosted canary result. Publication
+read-back proves the actual PR heads match the source-bound results; it does not turn them into hosted
+matrix successes. Core `src`, `docs`, `tests` and CHANGELOG remain unchanged from `f641496e`.
 
 No runtime production message changed, so no translation extraction/compilation was needed. No new stub,
-TODO/FIXME, skipped test or runtime trust boundary was introduced. Null publication fields are deliberate
-checkpoint state, not implemented product placeholders. T-07-09 is addressed by exact base/head/core
-provenance and scans/checks; T-07-10 remains enforced by withholding every external mutation.
+TODO/FIXME, skipped test or runtime trust boundary was introduced. Publication fields now contain real
+receipts. T-07-09 is addressed by exact base/head/core provenance, scans/checks and published read-back;
+T-07-10 is addressed by explicit maintainer approval before every external publication action.
 
 ## Deviations from Plan
 
 - **[Rule 3 - Blocking] Unique strict-docs destination.** The orchestrator explicitly corrected the plan's
   inherited `/tmp/cv-0668-docs` destination to `/tmp/cv-phase07-plan04-evidence/site`; VALIDATION records
   the actual command. The source and strict behavior are unchanged.
-- **Authorized ownership split:** state/roadmap/global acceptance remain orchestrator-owned. This halted
-  record deliberately uses `requirements-completed: []` and does not advance phase completion.
+- **Authorized ownership split:** state/roadmap/global acceptance remain orchestrator-owned. This plan
+  record retains `requirements-completed: []` pending independent phase verification and global acceptance.
 
 No product or architectural deviation was required. The companion package selections follow tracked
 Taskfile/Nox suites using prepared source-bound runtimes; no install or substitute package was attempted.
 
 ## Issues Encountered
 
-An SSH `git ls-remote` inspection stalled and was terminated; GitHub's read-only API then confirmed each
-exact main base successfully. There was no authentication gate or remote mutation. Core `gsd/phase-07`
-is currently unpublished (GitHub branch 404), so the immutable policy links in the proposed bodies will
-resolve only after authorized core publication. The companion default CI consumes core main: merge/release
-coordination must make the new public helper available, or explicitly bind a check to the intended core.
-The local package evidence is not substituted for that separate hosted condition.
+An SSH `git ls-remote` inspection stalled during preparation; GitHub's read-only API confirmed each base.
+Publication successfully used bounded HTTPS commands with a per-command `gh` credential helper, without
+changing shared/global configuration. There was no authentication gate.
 
-## Checkpoint and Continuation
+## Deferred Issues
 
-**Task 07-04-03 — Obtain companion delivery and issue #89 disposition receipts**
+The newly triggered [Tabler Tests run](https://github.com/jacob-consulting/django-crud-views-tabler/actions/runs/47574547396)
+and [CoreUI Tests run](https://github.com/jacob-consulting/django-crud-views-coreui/actions/runs/47574557935)
+fail all four Python jobs. Their logs install core `@main`, then report `ImportError` for
+`get_icon_renderer`; the new helper has not yet been integrated there. Both docs and lint pass.
+The existing tracked Tests workflows provide no workflow_dispatch/workflow_call or core-source input;
+Nox's local `CRUD_VIEWS_SPEC` override is not exposed as a hosted dispatch. No unrelated demo dispatch,
+workflow redesign, dependency-floor change or merge was performed. Core integration and a successful
+ordinary companion CI rerun remain required before those PRs merge. This is recorded in
+[deferred-items.md](deferred-items.md), separately from the passing exact-source suites and delivery gate.
 
-**Type:** human-action. **Gate:** blocking-human. **Progress:** 2/3 tasks complete.
+## Next Phase Readiness
 
-Required next step: explicit authorization to publish the prepared companion branches/PR bodies and the
-issue #89 coverage/disposition, including core branch publication if needed for its source links; or actual
-maintainer-supplied PR and disposition links. No push, PR creation, comment or issue closure has occurred.
-
-After authorization, execute only the approved publication actions, read back both actual PR head SHAs,
-and record real URLs and source identities. Rerun scans/checks only if the published heads or core source
-changed. Recheck live #89 scope, post the approved body, perform the approved disposition and record its
-permalink/state. Both companion publication statuses must be `verified`, each published head must equal
-its tested head, and `issue89.theme_closed` must be true with a real receipt before the plan's receipt
-assertion can pass. Approval without publication does not complete this task.
-
-Preserve these local checkouts and branches for continuation. Resume at task 3; do not redo tasks 1/2.
-Change this summary to `status: complete` and let the orchestrator update global tracking only after
-the required external receipts exist. Independent phase review and verification remain separate.
+The external checkpoint is satisfied; phase review, security and goal verification can proceed. The
+orchestrator owns global tracking and requirement completion. Retain the two isolated companion
+worktrees for review/CI, and preserve the core integration merge condition above. Source-bound evidence
+was reused only after confirming unchanged files and published head identities. No merge or release was
+authorized or performed.
 
 ## Self-Check: PASSED
 
-All seven core artifacts exist. Both core task commits are ancestors of this branch; each companion
-commit is an ancestor of its own isolated branch. The persisted core ledger measures exactly two task
-commits. Local preparation assertions, source identity, clean companion checkouts, patch applicability
-and whitespace checks pass. This self-check covers the recorded 2/3-task preparation only; it does not
-approve the blocking-human gate or fabricate publication receipts.
+All eight core artifacts exist. All three core task commits and the two intervening metadata commits
+are ancestors of this branch; each companion commit is its clean isolated branch's HEAD. The persisted
+ledger measures five core commits through `167ca6a8`. Local preparation and publication assertions,
+source identity, exact published bodies/heads, issue CLOSED/COMPLETED read-back and whitespace checks
+pass. Both source-bound scans pass; prior broad tests are reused only on unchanged source. Hosted CI
+failures are explicitly retained above and are not represented as passing matrix evidence.

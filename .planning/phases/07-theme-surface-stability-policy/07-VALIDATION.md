@@ -477,3 +477,15 @@ core main, so core merge/release coordination is a separate condition.
 
 All three plan tasks are complete. Global STAB completion, state, roadmap, phase review, security and
 goal verification remain orchestrator-owned. No PR was merged and no package was released.
+
+### Observed hosted CI dependency condition
+
+The new [Tabler Tests run](https://github.com/jacob-consulting/django-crud-views-tabler/actions/runs/47574547396)
+and [CoreUI Tests run](https://github.com/jacob-consulting/django-crud-views-coreui/actions/runs/47574557935)
+failed their four Python jobs. Failed logs explicitly install core `@main` and report
+`ImportError: cannot import name 'get_icon_renderer'`. Docs and lint succeeded in both repositories.
+The source-bound local suites remain valid and distinct from these failures. Both tracked Tests
+workflows have only push/pull-request triggers and expose no core-source dispatch input, despite Nox's
+local `CRUD_VIEWS_SPEC` override. No existing bounded hosted source-override run is available.
+Core integration plus a successful ordinary companion CI rerun is a merge condition, recorded in
+[deferred-items.md](deferred-items.md); no merge, workflow redesign or dependency-floor change occurred.

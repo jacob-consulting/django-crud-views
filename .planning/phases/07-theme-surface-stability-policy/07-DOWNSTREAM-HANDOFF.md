@@ -233,3 +233,12 @@ AC-03's publication and AC-05's issue disposition now have real receipts. Indepe
 security and goal verification remain orchestrator-owned. The companion PRs still require normal review
 and core merge/release coordination because their default CI consumes core main. No PR was merged and no
 package was released. Preserve both isolated companion worktrees for review and any source-bound CI work.
+
+Post-publication CI confirms the recorded dependency condition. The [Tabler Tests run](https://github.com/jacob-consulting/django-crud-views-tabler/actions/runs/47574547396)
+and [CoreUI Tests run](https://github.com/jacob-consulting/django-crud-views-coreui/actions/runs/47574557935)
+fail all four Python jobs: their logs install core `@main`, then report `ImportError` for
+`get_icon_renderer`. Docs and lint pass in both repositories. Neither tracked Tests workflow exposes
+`workflow_dispatch`, `workflow_call` or a core-source input; the Nox environment override is local only.
+No unrelated demo dispatch, workflow redesign, dependency-floor change or merge was performed. These PRs
+have verified delivery and passing local checks against the intended source, but are **not merge-ready**
+until the required core helper is integrated and ordinary companion CI is rerun successfully.

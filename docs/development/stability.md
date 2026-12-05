@@ -98,6 +98,15 @@ tree, per-formset plumbing) is internal, and stays internal in 1.0.
 **ViewSet exceptions (stable)** — `crud_views.lib.exceptions`:
 `ViewSetKeyFoundError`, `ViewSetNotFoundError`
 
+**Deletion (provisional)** — `crud_views.lib.deletion`:
+`inspect_deletion`, `DeleteInspection`, `RelatedObjects`, `DeletePreviewContribution`,
+`DeletePreviewBoundary`, `merge_delete_preview`, `execute_deletion`, `NativeDeleteBlocked`
+
+These helpers support custom application flows under the
+[deletion API contract](../reference/delete_view.md#inspection-and-provider-api).
+The caller authorizes the target, selects the database and owns application checks and surrounding transactions.
+Preview completeness is not permission to delete; ordinary templates use the filtered view context.
+
 **Resources** — `crud_views.lib.resource`:
 `Resource`, `ResourceViewMixin`
 

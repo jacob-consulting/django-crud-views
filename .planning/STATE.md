@@ -5,16 +5,16 @@ current_phase: 07
 current_phase_name: Theme-surface stability policy
 current_plan: 4
 status: awaiting_human_input
-stopped_at: Phase 07 task 07-04-03; local preparation verified, publication authorization and receipts pending
-last_updated: "2026-12-05T18:10:31.781Z"
+stopped_at: Phase 07 verification 19/19 technical truths; two explicit human review checks pending
+last_updated: "2026-12-05T22:33:41Z"
 last_activity: 2026-12-05
-last_activity_desc: Phase 07 plans 01–03 complete; plan 04 tasks 1–2 verified; publication checkpoint pending
-state_head: f9d8aefdf3b57bf564496ad1cc69b8874e9028c8
+last_activity_desc: Phase 07 plans 4/4 complete; publication delivered; 19/19 technical truths verified; two human checks pending
+state_head: b681005ce156997c4fc473baf4e60a8421bc47c5
 progress:
   total_phases: 82
   completed_phases: 76
   total_plans: 421
-  completed_plans: 420
+  completed_plans: 421
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -25,21 +25,21 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07 — obtain publication authorization and receipts, then run phase review and verification.
+**Current focus:** Phase 07 — complete the two recorded human reviews with `$gsd-verify-work 07`.
 
 ## Current Position
 
-Phase: 07 (Theme-surface stability policy) — PUBLICATION CHECKPOINT
+Phase: 07 (Theme-surface stability policy) — HUMAN VERIFICATION
 Current Plan: 4
 Total Plans in Phase: 4
-Status: Awaiting human input — task 07-04-03
-Last activity: 2026-12-05 — Three plans complete; final core and companion checks passed; publication pending
-Next: Review 07-DOWNSTREAM-HANDOFF.md and authorize publication or supply receipts; resume task 07-04-03, then run phase gates.
+Status: Awaiting human input — two explicit plan reviews in 07-UAT.md
+Last activity: 2026-12-05 — Four plans complete; publication delivered; independent verification 19/19 technical truths
+Next: `$gsd-verify-work 07` — review the 108 handoff dispositions and final STAB wording; then complete phase tracking and ship core before rerunning companion CI.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 76
-Progress: 76/81 active phases complete (94%); 420/421 retained plans complete. Plan 07-04 has a halted summary, not completion evidence.
+Progress: 76/81 active phases complete (94%); 421/421 retained plans complete. Phase 07 remains pending two explicit human checks; all four summaries record completion.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -52,13 +52,18 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Accepted Work and Evidence Limits
 
-- Phase 07: plans 01–03 complete; plan 04 tasks 1–2 committed, task 07-04-03 awaits explicit publication
-  authorization and actual receipts. Core at f641496e: 21,870 passed, 29 skipped, six retained warnings;
-  strict docs and targeted Ruff passed. Subsequent commits only change requirements/evidence/tracking.
-  Tabler 7cecbc7a: 214 tests +126 subtests; CoreUI 1fb3ad4b: 302 tests +455 subtests; exact private-helper
-  scans return no matches. Tested isolated branches and apply-ready patches are recorded in
-  07-DOWNSTREAM-HANDOFF.md and 07-downstream-evidence.json. Core branch, companion PRs and issue #89
-  disposition are unpublished. Phase review, security verification and final goal verification remain pending.
+- Phase 07: 4/4 plans complete. Independent verification confirms 19/19 technical truths, eight locked
+  decisions honored, no implementation gaps and no behavior-unverified truths. Code review is clean
+  after the one-line icon-reference correction; all 11 security threats are closed. Two explicit plan
+  human checks remain in 07-UAT.md: semantic review of 108 handoff dispositions and final STAB wording.
+  Core at f641496e: 21,870 passed, 29 skipped, six retained warnings; runtime/tests are unchanged.
+  After the documentation fix, 444 focused tests and strict docs passed; regression JS 584 passed.
+  Verifier spot checks added 36 passing tests and a fresh strict docs build. No new browser/matrix claim.
+  Tabler PR #13 at 7cecbc7a (214 tests +126 subtests) and CoreUI PR #13 at 1fb3ad4b
+  (302 tests +455 subtests) are published with matching tested heads and no private-helper scan matches.
+  Issue #89 is CLOSED / COMPLETED with the approved coverage receipt. Hosted companion Python jobs
+  fail because they install core main without the new helper; core must integrate before rerun/merge.
+  Docs/lint pass in both companion repos. No PR was merged and no package released.
 
 - Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 
@@ -126,9 +131,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T18:10:31.781Z
-Stopped at: Phase 07 task 07-04-03; publication authorization and actual receipts pending
-Resume file: .planning/phases/07-theme-surface-stability-policy/07-04-SUMMARY.md
+Last session: 2026-12-05T22:33:41Z
+Stopped at: Phase 07 technical verification passed 19/19; two human reviews pending
+Resume file: .planning/phases/07-theme-surface-stability-policy/07-UAT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

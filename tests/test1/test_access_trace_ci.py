@@ -286,11 +286,17 @@ def _floor_session_calls(monkeypatch, tmp_path, *, posargs=()):
     namespace = nox_namespace(monkeypatch, configurations=configurations)
     assert callable(namespace.get("dependency_floors")), "Missing executable dependency-floor session"
     calls, environments = [], []
+    session_env = {}
+
+    def create_tmp():
+        # Match nox's real side effect: tests must not inherit this in-repository TMPDIR.
+        session_env["TMPDIR"] = str(tmp_path)
+        return str(tmp_path)
 
     def record(kind):
         def invoke(*args, **kwargs):
             calls.append((kind, args, deepcopy(kwargs)))
-            environments.append({**os.environ, **kwargs.get("env", {})})
+            environments.append({**os.environ, **session_env, **kwargs.get("env", {})})
             if kind == "error":
                 raise RuntimeError(args[0])
 
@@ -299,11 +305,13 @@ def _floor_session_calls(monkeypatch, tmp_path, *, posargs=()):
     session = SimpleNamespace(
         python="3.12",
         virtualenv=SimpleNamespace(location=str(tmp_path / "venv")),
-        create_tmp=lambda: str(tmp_path),
+        create_tmp=create_tmp,
+        env=session_env,
         posargs=posargs,
         install=record("install"),
         run=record("run"),
         error=record("error"),
+        log=lambda message: None,
     )
     namespace["dependency_floors"](session)
     return configurations, namespace, calls, environments
@@ -346,6 +354,7 @@ def assert_dependency_floor_contract(configurations, namespace, calls, environme
             {"env": {**import_env, "CV_ACCESS_RECORD_REQUESTS": mode}},
         )
     assert all("CV_MANAGE_SCHEMA_EXPORT_DIR" not in env for env in environments)
+    assert all(env.get("TMPDIR") == os.environ.get("TMPDIR") for env in environments)
 
 
 def test_dependency_floors_session(monkeypatch, tmp_path):

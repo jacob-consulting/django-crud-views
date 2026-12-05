@@ -63,7 +63,7 @@ from django.forms import modelform_factory
 
 from crud_views.lib.viewset import ViewSet
 from crud_views.lib.crispy import CrispyViewMixin
-from crud_views.lib.crispy.form import CrispyDeleteForm
+from crud_views.lib.crispy import CrispyDeleteForm
 from crud_views_object_detail.lib import ObjectDetailMixin, PropertyGroupConfig
 from crud_views_polymorphic.lib import (
     PolymorphicContentTypeForm,

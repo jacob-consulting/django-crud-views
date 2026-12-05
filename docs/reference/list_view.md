@@ -178,7 +178,7 @@ import django_filters
 from crispy_forms.layout import Layout, Row
 from crud_views.lib.crispy import Column4
 from crud_views.lib.views import ListViewTableMixin, ListViewTableFilterMixin, ListViewPermissionRequired
-from crud_views.lib.views.list import ListViewFilterFormHelper
+from crud_views.lib.views import ListViewFilterFormHelper
 
 
 class AuthorFilterFormHelper(ListViewFilterFormHelper):
@@ -229,7 +229,7 @@ from crispy_forms.layout import Layout, Row
 from django.utils.translation import gettext_lazy as _
 
 from crud_views.lib.crispy import Column4, Submit
-from crud_views.lib.views.list import ListViewFilterFormHelper
+from crud_views.lib.views import ListViewFilterFormHelper
 
 
 class SearchFilterFormHelper(ListViewFilterFormHelper):
@@ -252,7 +252,7 @@ inputs alone:
 from crispy_forms.layout import Layout, Row
 
 from crud_views.lib.crispy import Column4
-from crud_views.lib.views.list import ListViewFilterFormHelper
+from crud_views.lib.views import ListViewFilterFormHelper
 
 
 class NoButtonsFilterFormHelper(ListViewFilterFormHelper):

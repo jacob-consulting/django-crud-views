@@ -125,8 +125,14 @@ def iter_fences(text, source):
 def iter_consumer_sources(root):
     for path in tracked_paths(root):
         source = path.as_posix()
-        if source == "docs/reference/context_buttons.md":
+        if source in HISTORICAL_SOURCES or any(part in {"test", "tests"} for part in path.parts):
+            continue
+        if path.name == "tests.py" or path.name.startswith("test_") or path.name.endswith("_test.py"):
+            continue
+        if source == "README.md" or (path.parts[0] == "docs" and path.suffix == ".md"):
             yield from iter_fences((root / path).read_text(), source)
+        elif path.parts[0] == "examples" and path.suffix == ".py":
+            yield source, (root / path).read_text(), 1, False
 
 
 def fragment_import_trees(text, source, start_line):
@@ -149,6 +155,10 @@ def fragment_import_trees(text, source, start_line):
             following = masked.find("\n", end + 1)
             end = len(masked) if following < 0 else following
         consumed = end
+        # Other fence languages have their own import syntax (for example JS's
+        # `import * as bootstrap`). Only crud_views Python imports are this guard's input.
+        if not re.search(r"\bcrud_views\w*\b", masked[begin:end]):
+            continue
         line = start_line + text.count("\n", 0, begin)
         try:
             yield ast.parse(textwrap.dedent(text[begin:end]).strip(), filename=source), line
@@ -244,6 +254,42 @@ def test_context_button_reference_matches_policy():
     filters = [(module, name) for _, module, name, _, _ in imports if name == "FilterContextButton"]
     assert filters == [("crud_views.lib.view", "FilterContextButton")] * 2
     assert all(getattr(importlib.import_module(module), name) is FilterContextButton for module, name in filters)
+
+
+def test_actual_consumer_imports_match_policy():
+    imports = [
+        item
+        for source, text, line, fragment in iter_consumer_sources(ROOT)
+        for item in parse_consumer_imports(text, source, line, fragment)
+    ]
+    assert imports
+    ranges = recipe_ranges((ROOT / RECIPE_SOURCE).read_text(), RECIPE_SOURCE)
+    assert_consumer_imports_listed(imports, parse_import_declarations(POLICY.read_text()), ranges)
+
+
+@pytest.mark.parametrize(
+    "page,start,module,names",
+    [
+        ("object_detail_badges.md", 6, "crud_views_object_detail.lib", ["x", "BadgeConfig"]),
+        ("object_detail_configuration.md", 22, "crud_views_object_detail.lib", ["x"]),
+        ("object_detail_links.md", 6, "crud_views_object_detail.lib", ["x", "LinkConfig"]),
+        ("workflow_view.md", 645, "crud_views_workflow.lib", ["WorkflowComment"]),
+    ],
+)
+def test_actual_incomplete_fences_retain_imports_and_locations(page, start, module, names):
+    source = f"docs/reference/{page}"
+    text = next(text for file, text, line, _ in iter_consumer_sources(ROOT) if file == source and line == start)
+    with pytest.raises(SyntaxError):
+        ast.parse(text)
+    imports = parse_consumer_imports(text, source, start, fragment=True)
+    assert imports == [("from", module, name, source, start) for name in names]
+    changed = text.replace(f"import {names[0]}", "import UnlistedFragmentName", 1)
+    with pytest.raises(AssertionError, match=re.escape(f"{source}:{start}: unlisted consumer import")):
+        assert_consumer_imports_listed(
+            parse_consumer_imports(changed, source, start, fragment=True),
+            parse_import_declarations(POLICY.read_text()),
+            {},
+        )
 
 
 def is_declaration_candidate(line):

@@ -18,6 +18,25 @@ INSTALLED_APPS = [
 No extra `pip install` needed — it's part of `django-crud-views`. No
 migrations are required either.
 
+## Link the list to detail
+
+Once the detail view below is registered, replace Part 2's plain ID column with
+`UUIDLinkDetailColumn`. Add `from crud_views.lib.table import UUIDLinkDetailColumn`
+alongside the existing `Table` import in `library/views.py`:
+
+<!-- cv-sync: library/views.py -->
+```python
+class AuthorTable(Table):
+    id = UUIDLinkDetailColumn(attrs=Table.ca.ID)
+    first_name = tables.Column()
+    last_name = tables.Column()
+    pseudonym = tables.Column()
+```
+
+The column renders a link to the registered detail view. `attrs=Table.ca.ID`
+retains the identifier styling. For integer or slug primary keys, use
+`LinkDetailColumn` instead.
+
 ## The view
 
 `ObjectDetailViewPermissionRequired` renders `cv_property_display` — a list of

@@ -4,7 +4,7 @@ Everything so far has been one model. This part adds `Book` — a second
 `ViewSet`, nested under nothing but linked to `Author` via a plain foreign
 key — and shows off two features that only make sense once there's more than
 one view family in play: reorderable rows, and the breadcrumb trail that's
-been quietly following us since Part 3.
+been quietly following us since Part 1.
 
 ## The model
 

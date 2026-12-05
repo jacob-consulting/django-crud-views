@@ -1,50 +1,51 @@
 # Part 2 — The list view
 
-With the `Author` model and its `ViewSet` in place ([Part 1](tutorial-1-setup.md)),
-let's finish the list view. `ListViewTableMixin` gives you a sortable table,
-pagination, and permission-gated action buttons (detail/update/delete) for
-free — you supply the table columns and django-crud-views handles the rest.
+The populated Author list from [Part 1](tutorial-1-setup.md) is working.
+Now add a sortable table using `ListViewTableMixin`. Keep your existing project,
+database and superuser. All commands still run from `library-tutorial/`.
 
 ## The table
 
-`Table` extends django-tables2's `tables.Table`. Here's `AuthorTable`:
+Replace `library/views.py` with the complete checkpoint at the end of this part.
+It includes every import, the existing ViewSet, this table and the updated list view:
 
-<!-- cv-sync: library/views.py -->
 ```python
 class AuthorTable(Table):
-    id = UUIDLinkDetailColumn(attrs=Table.ca.ID)
+    id = tables.Column(attrs=Table.ca.ID)
     first_name = tables.Column()
     last_name = tables.Column()
     pseudonym = tables.Column()
 ```
 
-Three plain columns, plus `id`, which uses `UUIDLinkDetailColumn` instead of a
-regular column: it renders the primary key as a link to the row's detail
-view, and `attrs=Table.ca.ID` attaches the standard column attributes
-(alignment, width) crud_views uses for identifier columns. If your model has
-an integer or slug primary key instead, use `LinkDetailColumn` — the
-non-UUID equivalent — in the same spot.
+`Table` extends django-tables2's `tables.Table`. These are ordinary columns;
+the UUID is plain text. `attrs=Table.ca.ID` supplies the standard identifier
+column attributes. A detail-link column needs a registered detail view, which
+we introduce together with that column in [Part 4](tutorial-4-detail.md).
+For integer or slug keys, that later link column is `LinkDetailColumn`;
+for this UUID key it is `UUIDLinkDetailColumn`.
 
 ## The view
 
-For now, the list view just needs `table_class`:
-
 ```python
-class AuthorListView(ListViewTableMixin, ListViewPermissionRequired):
+class AuthorListView(BreadcrumbMixin, ListViewTableMixin, ListViewPermissionRequired):
     cv_viewset = cv_author
     table_class = AuthorTable
 ```
 
-This is enough to browse and sort authors. We'll add filtering — search
-boxes above the table — in Part 5; the final version of this view lands
-there.
+`table_class` selects the columns, and `ListViewTableMixin` supplies sorting
+and pagination. Keep `BreadcrumbMixin` first, as in Part 1.
+Action buttons become available as their sibling views are registered in later
+parts. Filtering arrives in Part 5.
 
 ## Permissions
 
-`ListViewPermissionRequired` is Django's `generic.ListView` combined with
-`PermissionRequiredMixin`: visiting the list view requires the `view`
-permission on `Author`. This is the mapping every crud_views operation
-follows:
+Continue signing in with your Part 1 superuser at
+[admin login](http://127.0.0.1:8000/admin/login/?next=/library/author/).
+The superuser has all model permissions; Part 5 demonstrates explicit grants
+with a staff account that is not a superuser.
+
+`ListViewPermissionRequired` requires Author's `view` permission. The operation
+mapping is:
 
 | Operation | Django permission |
 |-----------|--------------------|
@@ -53,25 +54,62 @@ follows:
 | update | `change` |
 | delete | `delete` |
 
-To try this out, either create a Django superuser (`python manage.py
-createsuperuser`) and log in, or run the bundled example project (`task
-run` from `examples/bootstrap5/`) and log in as the demo user `alice` /
-`alice`, who already has `view`/`add`/`change`/`delete` on `Author`.
-
 ## Seed some data
 
-If you're following along in your own project rather than the bundled
-example, create an author from the shell so there's something to see:
+Open `uv run python manage.py shell` and add a second, visibly different Author.
+The first call also makes this safe if you missed the Part 1 data step:
 
-```bash
-python manage.py shell -c "
+```python
 from library.models import Author
-Author.objects.create(first_name='Ursula', last_name='Le Guin')
-"
+
+Author.objects.get_or_create(first_name="Ursula", last_name="Le Guin")
+Author.objects.get_or_create(first_name="Octavia", last_name="Butler", defaults={"pseudonym": "Junie"})
 ```
 
-Visiting the list URL now shows a sortable, paginated table of authors:
+Exit the shell and run `uv run python manage.py check`. No model fields changed,
+so no new migration is needed. Start `uv run python manage.py runserver` if it
+is not already running.
 
-![Author list view](assets/tutorial-author-list.png)
+At [the Author list](http://127.0.0.1:8000/library/author/) you should see both
+rows. Click **First name** twice: the order changes between Octavia/Ursula and
+Ursula/Octavia. You can also visit `/library/author/?sort=first_name` and
+`/library/author/?sort=-first_name`. Neither the ID nor the name links to a
+detail page yet.
 
-Next: [Part 3 — Create, update, delete](tutorial-3-forms.md)
+Next: [Part 3 — Create, update, delete](tutorial-3-forms.md).
+
+<details>
+<summary>Checkpoint: your project after Part 2</summary>
+
+Replace only `library/views.py` with this complete file. Keep every other file,
+the settings additions and the database from Part 1. This part adds no settings.
+
+### `library/views.py`
+
+<!-- cv-tutorial: part-2 library/views.py -->
+```python
+import django_tables2 as tables
+
+from crud_views.lib.table import Table
+from crud_views.lib.views import ListViewPermissionRequired, ListViewTableMixin
+from crud_views.lib.viewset import ViewSet
+from library.models import Author
+from project.views import BreadcrumbMixin
+
+
+cv_author = ViewSet(model=Author, name="author", icon_header="fa-regular fa-user")
+
+
+class AuthorTable(Table):
+    id = tables.Column(attrs=Table.ca.ID)
+    first_name = tables.Column()
+    last_name = tables.Column()
+    pseudonym = tables.Column()
+
+
+class AuthorListView(BreadcrumbMixin, ListViewTableMixin, ListViewPermissionRequired):
+    cv_viewset = cv_author
+    table_class = AuthorTable
+```
+
+</details>

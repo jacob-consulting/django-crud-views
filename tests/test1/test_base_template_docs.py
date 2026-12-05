@@ -366,6 +366,13 @@ def test_stable_filter_context_and_independent_get_form(
         rendered = Template(
             '{% load crud_views %}<form id="page-owner" method="post"></form>{% cv_render_filter %}'
         ).render(Context(context))
+    if not with_helper:
+        # A missing explicit crispy helper leaves the stock GET wrapper empty;
+        # the native override above is what supplies fields in this case.
+        stock = html.fromstring(get_template("crud_views/tags/list_filter.inner.html").render(context))
+        stock_form = stock.xpath('.//form[@id="filter-form"]')[0]
+        assert stock_form.get("method") == "get"
+        assert not stock_form.xpath(".//input | .//select | .//textarea")
     document = html.fromstring(rendered)
     assert rendered.count("<form ") == 2
     form = document.xpath('.//form[@id="filter-form"]')[0]

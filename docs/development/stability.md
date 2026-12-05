@@ -31,11 +31,18 @@ explicit promotion by the maintainer.
 **ViewSets** — `crud_views.lib.viewset`:
 `ViewSet`, `ParentViewSet`
 
+**Context button defaults (stable)** — `crud_views.lib.viewset`:
+`context_buttons_default`
+
+**Ancestor configuration (stable)** — `crud_views.lib.viewset`:
+`AncestorPolicy`, `AncestorPermissions`
+
 **View base** — `crud_views.lib.view`:
 `CrudView`, `CrudViewPermissionRequiredMixin`, `Variant`
 
 **Context buttons (stable)** — `crud_views.lib.view`:
-`FilterContextButton`
+`ContextButton`, `ChildContextButton`, `ParentContextButton`, `SiblingContextButton`,
+`FilterContextButton`, `CardAction`, `ViewContext`
 
 **Modal requests (provisional)** — `crud_views.lib.view`:
 `cv_is_modal_request`
@@ -56,8 +63,8 @@ explicit promotion by the maintainer.
 `CustomFormNoObjectViewPermissionRequired`, `CardListView`, `CardListViewPermissionRequired`, `ManageView`,
 `CreateViewParentMixin`, `ListViewTableMixin`, `ListViewTableFilterMixin`, `MessageMixin`
 
-**List filter helper (stable)** — `crud_views.lib.views`:
-`ListViewFilterFormHelper`
+**App-developer view helpers (stable)** — `crud_views.lib.views`:
+`RedirectChildView`, `ListViewFilterFormHelper`
 
 `ManageView` enforces its manage group itself; it has no separate permission-required variant.
 The dotted setting value `crud_views.lib.views.manage.ManageView` remains valid for `CRUD_VIEWS_MANAGE_VIEW_CLASS`.
@@ -81,8 +88,21 @@ optional `crud_views_object_detail` app as `ObjectDetailView`
 The formsets machinery behind them (rendering
 tree, per-formset plumbing) is internal, and stays internal in 1.0.
 
+**Compact formsets (stable)** — `crud_views.lib.formsets`:
+`CompactLayout`, `CompactColumn`, `CompactWidgetCompatible`
+
+**Conditional forms (provisional)** — `crud_views.lib.conditional`:
+`ConditionalFormSet`, `ConditionalGroup`, `ConditionalGroupFormMixin`, `ConditionalGroupModelForm`,
+`ModelFieldToggle`, `QuerysetConditions`, `ToggleGroup`, `ToggleSource`, `UIFieldToggle`, `ValueToggle`
+
+**ViewSet exceptions (stable)** — `crud_views.lib.exceptions`:
+`ViewSetKeyFoundError`, `ViewSetNotFoundError`
+
 **Resources** — `crud_views.lib.resource`:
 `Resource`, `ResourceViewMixin`
+
+**Breadcrumbs (stable)** — `crud_views.lib.breadcrumb`:
+`Breadcrumb`, `BreadcrumbItem`, `CrudViewBreadcrumbMixin`
 
 **ViewSet Navigation** — `crud_views.lib.navbar`:
 `NavBar`, `NavItem`, `CrudViewNavBarMixin`
@@ -148,8 +168,20 @@ error, and the wording of error messages beyond their `check_link_access` prefix
 **Settings**: all `CRUD_VIEWS_*` settings documented in the
 [settings reference](../reference/settings.md).
 
-**Template tags**: the tags documented in the reference for the `crud_views` and
-`crud_views_formsets` tag libraries.
+The implementation singleton `crud_views.lib.settings.crud_views_settings` is internal;
+applications configure the documented Django settings instead.
+
+**Template tags**: the [template-tag catalogue](../reference/template_tags.md) lists the
+`crud_views` and `crud_views_formsets` libraries with their tiers. The explicit tiers on this page
+and in the catalogue are authoritative. Documenting a provisional or internal tag does not make it stable.
+
+**Base templates (stable)**: the following layout blocks and tags are stable; see the
+existing [base-template reference](../reference/templates.md#base-template) for their use.
+
+| Contract | Tier | Names |
+| --- | --- | --- |
+| Layout blocks | Stable | `cv_content`, `cv_filter`, `cv_header`, `cv_context`, `cv_paragraph`, `cv_breadcrumb`, `cv_navbar` |
+| Template tags | Stable | `cv_config`, `cv_css`, `cv_js`, `cv_messages` |
 
 **Declared attributes and hooks**: the documented `cv_*` class attributes of the classes
 above, and the documented overridable hooks — e.g. `cv_form_valid` (framework work step),
@@ -171,6 +203,9 @@ An override of `cv_form_valid_process` has no effect on a bulk destination; appl
 
 **Workflow history model** — `crud_views_workflow.models`:
 `WorkflowInfo`
+
+**Transition execution (provisional)** — `crud_views_workflow.lib`:
+`run_transition`
 
 The `on_transition` hook is the documented overridable method on `WorkflowView`
 (it runs inside the transaction; `context["workflow_info"]` is available in `cv_on_commit`).
@@ -195,6 +230,35 @@ The `on_transition` hook is the documented overridable method on `WorkflowView`
 `GuardianManageView`, `GuardianListViewPermissionRequired`, `GuardianCardListViewPermissionRequired`,
 `GuardianDetailViewPermissionRequired`, `GuardianCreateViewPermissionRequired`,
 `GuardianUpdateViewPermissionRequired`, `GuardianDeleteViewPermissionRequired`, `GuardianActionViewPermissionRequired`
+
+**Guardian permission mixins (stable)** — `crud_views_guardian.lib.mixins`:
+`GuardianObjectPermissionMixin`, `GuardianParentPermissionMixin`
+
+### `crud_views_object_detail`
+
+**Object detail (stable)** — `crud_views_object_detail.lib`:
+`ObjectDetailView`, `ObjectDetailViewPermissionRequired`, `ObjectDetailMixin`, `PropertyConfig`,
+`PropertyGroupConfig`, `BadgeConfig`, `LinkConfig`, `x`
+
+**Object-detail settings class (provisional)** — `crud_views_object_detail.lib.conf`:
+`CrudViewsObjectDetailSettings`
+
+**Object-detail configuration (stable)**: the documented attributes and ID hook, the four Django
+settings and the six tags in the `crud_views_object_detail` tag library are stable contracts.
+
+| Contract | Tier | Names |
+| --- | --- | --- |
+| Object-detail attributes | Stable | `cv_property_display`, `cv_object_detail_layout`, `cv_object_detail_show_help_text`, `cv_object_detail_id` |
+| Object-detail ID hook | Stable | `cv_get_object_detail_id` |
+| Object-detail settings | Stable | `CRUD_VIEWS_OBJECT_DETAIL_SHOW_HELP_TEXT`, `CRUD_VIEWS_OBJECT_DETAIL_TEMPLATE_PACK_LAYOUT`, `CRUD_VIEWS_OBJECT_DETAIL_TEMPLATE_PACK_TYPES`, `CRUD_VIEWS_OBJECT_DETAIL_PROPERTY_TEXT_NEWLINE` |
+| Object-detail tags | Stable | `render_object_detail`, `render_group`, `render_property`, `render_property_value`, `cv_icon`, `cv_button_class` |
+
+`cv_property_display` declares the property groups. `cv_object_detail_layout` and
+`cv_object_detail_show_help_text` override their settings for a view; `cv_object_detail_id` supplies
+the component token, and `cv_get_object_detail_id()` can choose it using the request.
+See the [object-detail view](../reference/object_detail_view.md),
+[configuration and ID hook](../reference/object_detail_configuration.md) and
+[settings reference](../reference/object_detail_settings.md) for supported behavior.
 
 ## Experimental navigation
 

@@ -13,6 +13,7 @@ PACKAGE_HEADINGS = {
     "### `crud_views_workflow`": "crud_views_workflow",
     "### `crud_views_polymorphic`": "crud_views_polymorphic",
     "### `crud_views_guardian`": "crud_views_guardian",
+    "### `crud_views_object_detail`": "crud_views_object_detail",
 }
 IDENTIFIER = r"[A-Za-z_][A-Za-z_0-9]*"
 MODULE = rf"{IDENTIFIER}(?:\.{IDENTIFIER})+"
@@ -120,7 +121,138 @@ def test_wrapped_declarations_stop_at_blank_lines_and_section_boundaries():
     text = sample_policy().replace("`Second`.\n\n", "`Second`.\n", 1)
     declarations = parse_import_declarations(text)
     assert declarations[:2] == [("crud_views.example", "First", 5), ("crud_views.example", "Second", 5)]
-    assert len(declarations) == 5
+    assert len(declarations) == len(PACKAGE_HEADINGS) + 1
+
+
+@pytest.mark.parametrize("tier", ["stable", "provisional"])
+def test_tier_labels_preserve_the_finite_declaration_grammar(tier):
+    text = sample_policy(f"**Things ({tier})** — `crud_views.example`:\n`First`, `Second`.")
+    assert parse_import_declarations(text)[:2] == [
+        ("crud_views.example", "First", 5),
+        ("crud_views.example", "Second", 5),
+    ]
+
+
+@pytest.mark.parametrize(
+    "block",
+    [
+        "**Things** — `crud_views.example` (provisional):\n`First`",
+        "**Things (stable)** — `crud_views.example`:\n`First` (stable)",
+        "**Things (stable)** — `crud_views.example`:\n`First`\n\n"
+        "**Other (provisional)** — `crud_views.other`:\n`First`",
+    ],
+)
+def test_tiers_do_not_hide_malformed_or_duplicate_declarations(block):
+    with pytest.raises(ValueError, match="line "):
+        parse_import_declarations(sample_policy(block))
+
+
+@pytest.mark.parametrize(
+    "label,module,names",
+    [
+        (
+            "Tables (stable)",
+            "crud_views.lib.table",
+            "Table LinkDetailColumn UUIDLinkDetailColumn LinkChildColumn LinkDetailColumnMixin "
+            "ActionColumn TableWithViewContext UUIDColumn NaturalDayColumn NaturalTimeColumn",
+        ),
+        (
+            "Context buttons (stable)",
+            "crud_views.lib.view",
+            "ContextButton ChildContextButton ParentContextButton SiblingContextButton FilterContextButton "
+            "CardAction ViewContext",
+        ),
+        ("Context button defaults (stable)", "crud_views.lib.viewset", "context_buttons_default"),
+        ("Ancestor configuration (stable)", "crud_views.lib.viewset", "AncestorPolicy AncestorPermissions"),
+        ("Breadcrumbs (stable)", "crud_views.lib.breadcrumb", "Breadcrumb BreadcrumbItem CrudViewBreadcrumbMixin"),
+        (
+            "Compact formsets (stable)",
+            "crud_views.lib.formsets",
+            "CompactLayout CompactColumn CompactWidgetCompatible",
+        ),
+        ("App-developer view helpers (stable)", "crud_views.lib.views", "RedirectChildView ListViewFilterFormHelper"),
+        ("ViewSet exceptions (stable)", "crud_views.lib.exceptions", "ViewSetKeyFoundError ViewSetNotFoundError"),
+        (
+            "Conditional forms (provisional)",
+            "crud_views.lib.conditional",
+            "ConditionalFormSet ConditionalGroup ConditionalGroupFormMixin ConditionalGroupModelForm "
+            "ModelFieldToggle QuerysetConditions ToggleGroup ToggleSource UIFieldToggle ValueToggle",
+        ),
+        ("Modal requests (provisional)", "crud_views.lib.view", "cv_is_modal_request"),
+        ("Transition execution (provisional)", "crud_views_workflow.lib", "run_transition"),
+        (
+            "Guardian permission mixins (stable)",
+            "crud_views_guardian.lib.mixins",
+            "GuardianObjectPermissionMixin GuardianParentPermissionMixin",
+        ),
+        (
+            "Object detail (stable)",
+            "crud_views_object_detail.lib",
+            "ObjectDetailView ObjectDetailViewPermissionRequired ObjectDetailMixin PropertyConfig "
+            "PropertyGroupConfig BadgeConfig LinkConfig x",
+        ),
+        (
+            "Object-detail settings class (provisional)",
+            "crud_views_object_detail.lib.conf",
+            "CrudViewsObjectDetailSettings",
+        ),
+    ],
+)
+def test_policy_classifies_app_developer_groups(label, module, names):
+    text = POLICY.read_text()
+    lines = text.splitlines()
+    header = f"**{label}** — `{module}`:"
+    declarations = parse_import_declarations(text)
+    assert {(path, name) for path, name, line in declarations if lines[line - 1] == header} == {
+        (module, name) for name in names.split()
+    }
+
+
+def test_policy_preserves_base_template_contract():
+    text = POLICY.read_text()
+    blocks = ["cv_content", "cv_filter", "cv_header", "cv_context", "cv_paragraph", "cv_breadcrumb", "cv_navbar"]
+    tags = ["cv_config", "cv_css", "cv_js", "cv_messages"]
+    for kind, names in (("Layout blocks", blocks), ("Template tags", tags)):
+        row = next(line for line in text.splitlines() if line.startswith(f"| {kind} |"))
+        assert "| Stable |" in row
+        assert re.findall(r"`([^`]+)`", row) == names
+    assert "../reference/templates.md#base-template" in text
+    assert not set(blocks + tags) & {name for _, name, _ in parse_import_declarations(text)}
+
+
+def test_object_detail_configuration_is_stable_without_python_declarations():
+    text = POLICY.read_text()
+    contracts = {
+        "Object-detail attributes": (
+            "cv_property_display cv_object_detail_layout cv_object_detail_show_help_text cv_object_detail_id"
+        ),
+        "Object-detail ID hook": "cv_get_object_detail_id",
+        "Object-detail settings": (
+            "CRUD_VIEWS_OBJECT_DETAIL_SHOW_HELP_TEXT CRUD_VIEWS_OBJECT_DETAIL_TEMPLATE_PACK_LAYOUT "
+            "CRUD_VIEWS_OBJECT_DETAIL_TEMPLATE_PACK_TYPES CRUD_VIEWS_OBJECT_DETAIL_PROPERTY_TEXT_NEWLINE"
+        ),
+        "Object-detail tags": (
+            "render_object_detail render_group render_property render_property_value cv_icon cv_button_class"
+        ),
+    }
+    declared = {name for _, name, _ in parse_import_declarations(text)}
+    for kind, names in contracts.items():
+        row = next(line for line in text.splitlines() if line.startswith(f"| {kind} |"))
+        assert "| Stable |" in row
+        assert re.findall(r"`([^`]+)`", row) == names.split()
+        assert not set(names.split()) & declared
+
+
+def test_tier_authority_does_not_promote_catalogued_or_internal_names():
+    text = " ".join(POLICY.read_text().replace("**", "").split())
+    assert "breaking changes to the stable public API" in text
+    assert "A minor release may change provisional APIs with changelog and migration guidance." in text
+    assert "A patch release preserves compatibility." in text
+    assert "../reference/template_tags.md" in text
+    assert "The explicit tiers on this page and in the catalogue are authoritative" in text
+    assert "Documenting a provisional or internal tag does not make it stable." in text
+    assert "crud_views.lib.settings.crud_views_settings` is internal" in text
+    assert "crud_views_settings" not in {name for _, name, _ in parse_import_declarations(POLICY.read_text())}
 
 
 def test_prose_labels_hooks_members_and_templates_are_not_import_declarations():
@@ -240,7 +372,8 @@ def test_actual_declaration_after_prose_requires_a_blank_separator(invalid_name)
 def test_actual_declarations_require_their_matching_package_owner(placement):
     text = POLICY.read_text()
     block = first_actual_block(text)
-    module = HEADER.fullmatch(block.splitlines()[0])[1]
+    header = block.splitlines()[0]
+    module = HEADER.fullmatch(header)[1]
     text = text.replace(block, "", 1)
     if placement == "before-packages":
         anchor, owner = "## Public API", None
@@ -250,9 +383,7 @@ def test_actual_declarations_require_their_matching_package_owner(placement):
         anchor, owner = "### `crud_views` (core)", None
         block = "### Other notes\n\n" + block
     text = text.replace(anchor, anchor + "\n\n" + block, 1)
-    line = next(
-        number for number, value in enumerate(text.splitlines(), 1) if HEADER.fullmatch(value) and module in value
-    )
+    line = text.splitlines().index(header) + 1
     with pytest.raises(
         ValueError, match=re.escape(f"line {line}: module {module} does not match package owner {owner!r}")
     ):

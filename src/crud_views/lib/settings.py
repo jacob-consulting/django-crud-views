@@ -5,8 +5,10 @@ from box import Box
 from django.conf import settings
 from django.core.checks import CheckMessage, Error
 from django.core.checks import Warning as CheckWarning
-from django.template import TemplateDoesNotExist
+from django.template import Context, TemplateDoesNotExist, TemplateSyntaxError
+from django.template.backends.django import Template as DjangoBackendTemplate
 from django.template.loader import get_template
+from django.template.loader_tags import BlockNode, ExtendsNode
 from pydantic import BaseModel, Field, StrictBool
 
 from crud_views.lib.ancestor_policy import (
@@ -19,6 +21,27 @@ from crud_views.lib.ancestor_policy import (
 
 def from_settings(name, default=None) -> Any:
     return getattr(settings, name, default)
+
+
+def _layout_definitely_lacks_content(template) -> bool:
+    """Prove block absence in a readable literal Django inheritance chain, without rendering."""
+    context = Context()
+    with context.bind_template(template):
+        while True:
+            if any(block.name == "cv_content" for block in template.nodelist.get_nodes_by_type(BlockNode)):
+                return False
+            parents = template.nodelist.get_nodes_by_type(ExtendsNode)
+            if not parents:
+                return True
+            parent = parents[0]
+            expression = parent.parent_name
+            if expression.is_var or expression.filters or not isinstance(expression.var, str):
+                return False
+            try:
+                # Django keeps the selected engine and origin skip history, including same-name overrides.
+                template = parent.find_template(expression.var, context)
+            except (TemplateDoesNotExist, TemplateSyntaxError):
+                return False
 
 
 # Experimental CRUD_VIEWS_NAVS is deliberately not a field of this startup
@@ -236,9 +259,24 @@ class CrudViewsSettings(BaseModel):
             messages.append(Error(id="crud_views.E100", msg="setting CRUD_VIEWS_EXTENDS is not set"))
         else:
             try:
-                get_template(self.extends)
+                template = get_template(self.extends)
             except TemplateDoesNotExist:
                 messages.append(Error(id="crud_views.E100", msg=f"template {self.extends} not found"))
+            else:
+                if isinstance(template, DjangoBackendTemplate) and _layout_definitely_lacks_content(template.template):
+                    messages.append(
+                        CheckWarning(
+                            id="crud_views.W111",
+                            msg=(
+                                f"CRUD_VIEWS_EXTENDS template {self.extends!r} defines no block cv_content "
+                                "in its inheritance chain; views will render empty."
+                            ),
+                            hint=(
+                                "Define layout blocks cv_content, cv_filter, cv_header, cv_context, cv_paragraph, "
+                                "cv_breadcrumb and cv_navbar (see docs/reference/templates.md)."
+                            ),
+                        )
+                    )
 
         if self.theme is not None:
             messages.append(

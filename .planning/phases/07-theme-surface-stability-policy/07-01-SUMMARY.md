@@ -101,11 +101,11 @@ status: complete
 
 ## Task Commits
 
-1. **07-01-01: Resolve a documented theme icon through the public lookup and existing guard**
-   - `c1bac731e99ba6e11e1bf8fe17c2141999b3eb02` — `test(07-01): cover public icon lookup and reference declarations` (RED)
-   - `1c74eea25a3fbc4e714504d8e47f1526966c7e12` — `feat(07-01): expose icon renderer lookup with canonical declarations` (GREEN)
-2. **07-01-02: Preserve lookup edge behavior and publish the addition**
-   - `7f69d5f92700aee327d318aa2576614bf3bcfa20` — `test(07-01): cover renderer lookup edge cases and cache behavior`
+| Task | Commit | Description |
+|------|--------|-------------|
+| 07-01-01 | `c1bac731e99ba6e11e1bf8fe17c2141999b3eb02` | RED: public icon lookup and reference declaration tests |
+| 07-01-01 | `1c74eea25a3fbc4e714504d8e47f1526966c7e12` | GREEN: public lookup and canonical declaration guard |
+| 07-01-02 | `7f69d5f92700aee327d318aa2576614bf3bcfa20` | Lookup edge cases, cache behavior, documentation and changelog |
 
 All commits ran the root/branch guards and normal Ruff hooks. No tracked files were deleted. The pre-existing orchestrator changes to `.planning/STATE.md` and `.planning/state.json` were preserved and excluded from these commits.
 

@@ -115,16 +115,9 @@ for the plain (no-permission-check) variants and the default move messages.
 
 ## Breadcrumbs
 
-Every view in this tutorial has inherited `BreadcrumbMixin` since Part 3,
-with a promise to explain it "in Part 6". Here it is — it's the example
-project's adoption point for `CrudViewBreadcrumbMixin`, defined once in
-`project/views.py` and inherited by every view in every example app:
-
-<!-- cv-sync: project/views.py -->
-```python
-class BreadcrumbMixin(CrudViewBreadcrumbMixin):
-    """Project-wide breadcrumb adoption point: every example view inherits this first."""
-```
+Every view in this tutorial has inherited `BreadcrumbMixin` since
+[Part 1](tutorial-1-setup.md#first-view-urls). It is the project's adoption point
+for `CrudViewBreadcrumbMixin`, defined once in `project/views.py`.
 
 `CrudViewBreadcrumbMixin` builds the trail from the ViewSet hierarchy —
 list/detail container, current object, current action — and renders it via

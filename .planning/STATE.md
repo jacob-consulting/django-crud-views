@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.66"
-current_phase_name: Classify the documented app-developer API in stability.md and guard it in three directions
+current_phase: "06.67"
+current_phase_name: "Restructure the 1.0 migration guide so upgraders start with the checklist (#443)"
 current_plan: 0
-status: planning
-stopped_at: Phase 06.67 context gathered
-last_updated: "2026-12-05T11:27:26.253Z"
+status: executing
+stopped_at: Phase 06.67 planned and verified; ready to execute
+last_updated: "2026-12-05T12:09:19.566Z"
 last_activity: 2026-12-05
-last_activity_desc: Reconciled completed phases and remaining rc1 assignments; no future phase started
-state_head: 166e3606b677e1ee9a84fc207a61479613c99ee7
+last_activity_desc: Phase 06.67 planned and independently verified; ready to execute
+state_head: f9c65db088546c19b0876cdd23ccd2abc8796523
 progress:
   total_phases: 81
   completed_phases: 73
-  total_plans: 409
+  total_plans: 410
   completed_plans: 409
   percent: 90
 milestone_name: 1.0.0rc1 readiness
@@ -26,21 +26,21 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Prepare rc1 wave 2; wave 1 implementation PRs are merged and accepted.
+**Current focus:** Phase 06.67 is planned and ready to execute; wave 1 implementation PRs are merged and accepted.
 
 ## Current Position
 
-Phase: 06.66 — next discussion/planning target; execution has not started.
+Phase: 06.67 (Restructure the 1.0 migration guide so upgraders start with the checklist (#443)) — READY TO EXECUTE
 Current Plan: 0
-Total Plans in Phase: 0
-Status: Ready for discussion and planning; future phases retain their existing assignments.
-Last activity: 2026-12-05 — Reconciled phase completion, shipping records and cross-document counts.
-Next: `$gsd-discuss-phase 06.66`; 06.67 and 06.68 are parallel wave 2 work.
+Total Plans in Phase: 1
+Status: Ready to execute
+Last activity: 2026-12-05 — Planned Phase 06.67; one plan passed independent verification with no blockers or warnings.
+Next: `$gsd-execute-phase 06.67`; 06.66 and 06.68 remain parallel wave 2 work.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 73
-Progress: 73/81 active phases complete ([█████████░] 90%); 409/409 retained plans have matching summaries.
+Progress: 73/81 active phases complete ([█████████░] 90%); 409/410 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -70,7 +70,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
-- No new execution blocker was established by this tracking audit; planning for future phases remains undone.
+- Phase 06.67 planning passed; implementation and acceptance checks remain pending. Other future phases retain their assignments.
 - Retain phase-specific deferred reviews, security limitations and unexecuted runtime/downstream checks.
   In particular, 06.64's deferred docs-job timeout advisory and 06.67 migration-guide handoff remain recorded.
 - Earlier advisory obligations, including Phase 4 Info findings and 06.7's query-visibility acceptance record,
@@ -79,9 +79,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T11:24:43.331Z
-Stopped at: Phase 06.67 context gathered
-Resume file: .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-CONTEXT.md
+Last session: 2026-12-05T12:07:39.476Z
+Stopped at: Phase 06.67 planned and verified; ready to execute
+Resume file: .planning/phases/06.67-restructure-the-1-0-migration-guide-so-upgraders-start-with/06.67-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

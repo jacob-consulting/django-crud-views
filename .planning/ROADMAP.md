@@ -3118,10 +3118,10 @@ Plans:
 4. `mkdocs build --strict` passes.
 **Out of scope:** Section rewrites beyond the authorized jargon/link/addition changes and requiring migration-guide links on changelog entries that currently lack them.
 **Wave coordination:** This phase owns the guide; coordinate the single guard-exemption removal with 06.66. Preserve every wave 2 changelog addition when resolving shared headings.
-**Plans:** 0 plans
+**Plans:** 0/1 plans executed
 
 Plans:
-- [ ] TBD (run $gsd-plan-phase 06.67 to break down)
+- [ ] 06.67-01-PLAN.md — Reorder the guide, preserve migration contracts, add navigation guards and run acceptance checks
 
 ### Phase 06.68: Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) (INSERTED)
 
@@ -3454,7 +3454,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 06.64. Fix the README quick start and make every reference page reachable (#440) | 3/3 | Complete | 2026-12-05 |
 | 06.65. Run the Tabler and CoreUI test suites against core in CI (downstream canary) (#441) | 1/1 | Complete | 2026-12-04 |
 | 06.66. Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) | 0/TBD | Not planned | - |
-| 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 0/TBD | Not planned | - |
+| 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 0/1 | Planned | - |
 | 06.68. Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) | 0/TBD | Not planned | - |
 | 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 0/TBD | Not planned | - |
 | 7. Theme-surface stability policy (#446) | 0/TBD | Not started | - |

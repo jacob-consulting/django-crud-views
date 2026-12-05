@@ -376,7 +376,7 @@
     {
       "number": "06.67",
       "name": "Restructure the 1.0 migration guide so upgraders start with the checklist (#443)",
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "number": "06.68",
@@ -410,9 +410,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-discuss-phase 06.66",
-    "label": "Discuss rc1 wave 2 API classification",
-    "reason": "Wave 1 is complete; 06.66–06.68 remain unplanned. Preserve 07.2 dependency-floor ownership."
+    "command": "$gsd-execute-phase 06.67",
+    "label": "Execute the verified Phase 06.67 plan",
+    "reason": "One plan with three tasks passed independent planning verification; implementation remains pending."
   },
-  "updated_at": "2026-12-05T10:46:22Z"
+  "updated_at": "2026-12-05T12:10:06.446Z"
 }

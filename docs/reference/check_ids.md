@@ -97,7 +97,7 @@ For the pre-1.0 icon alias split, see the [silencing migration](../migrating-1.0
 | `crud_views.E107` | A heading-level setting is invalid. |
 | `crud_views.E108` | The label-mode location-floor declaration is invalid. |
 | `crud_views.E109` | The global delete-preview limit is invalid. |
-| `crud_views.E300` | An ordered view requires an unavailable ordering dependency. |
+| `crud_views.E300` | An ordered view or ordering-enabled formset requires django-ordered-model, which is unavailable. |
 | `crud_views.E310` | Nested conditional formsets are unsupported. |
 | `crud_views.E311` | A conditional group names a missing toggle field. |
 | `crud_views.E312` | A conditional field has no supported automatic empty value. |

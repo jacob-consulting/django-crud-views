@@ -3,6 +3,8 @@ from .columns import (
     LinkChildColumn,
     LinkDetailColumn,
     LinkDetailColumnMixin,
+    NaturalDayColumn,
+    NaturalTimeColumn,
     UUIDColumn,
     UUIDLinkDetailColumn,
 )
@@ -13,6 +15,8 @@ __all__ = [
     "LinkChildColumn",
     "LinkDetailColumn",
     "LinkDetailColumnMixin",
+    "NaturalDayColumn",
+    "NaturalTimeColumn",
     "Table",
     "TableWithViewContext",
     "UUIDColumn",

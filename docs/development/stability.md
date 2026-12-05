@@ -32,6 +32,10 @@ Internal APIs may change in any release without notice.
 **Button classes** — `crud_views.lib.button_classes`:
 `register_button_classes`, `get_button_classes`, `get_button_class`
 
+**Tables (stable)** — `crud_views.lib.table`:
+`Table`, `LinkDetailColumn`, `UUIDLinkDetailColumn`, `LinkChildColumn`, `LinkDetailColumnMixin`,
+`ActionColumn`, `TableWithViewContext`, `UUIDColumn`, `NaturalDayColumn`, `NaturalTimeColumn`
+
 **Views** — `crud_views.lib.views`:
 `ListView`, `ListViewPermissionRequired`, `DetailView`, `DetailViewPermissionRequired`,
 `CreateView`, `CreateViewPermissionRequired`, `UpdateView`, `UpdateViewPermissionRequired`,

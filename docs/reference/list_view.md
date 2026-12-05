@@ -87,7 +87,7 @@ using `Table` (which extends django-tables2's `Table`):
 ```python
 import django_tables2 as tables
 from crud_views.lib.table import Table, UUIDLinkDetailColumn, LinkChildColumn
-from crud_views.lib.table.columns import NaturalTimeColumn, NaturalDayColumn
+from crud_views.lib.table import NaturalTimeColumn, NaturalDayColumn
 
 
 class AuthorTable(Table):

@@ -4,12 +4,12 @@ milestone: v1.0
 current_phase: "07.2"
 current_phase_name: "Test the declared dependency floors in CI and document them (STAB-05) (#448)"
 current_plan: "03"
-status: verifying
-stopped_at: Phase 07.2 all three plans implemented; final verification and hosted receipt pending
-last_updated: "2026-12-06T00:28:47Z"
+status: blocked
+stopped_at: Phase 07.2 verification found one external evidence gap; hosted CI receipt pending
+last_updated: "2026-12-06T00:36:41Z"
 last_activity: 2026-12-06
-last_activity_desc: Final complete floor suites passed after WR-01 fix; independent review has zero open findings
-state_head: df8ceb1c
+last_activity_desc: Verification recorded 16/18 truths; only AC1 and AC2 hosted confirmation remain open
+state_head: 49a454ba
 progress:
   total_phases: 82
   completed_phases: 76
@@ -29,12 +29,12 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 
 ## Current Position
 
-Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — VERIFYING
+Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — HOSTED EVIDENCE PENDING
 Current Plan: 03 — all three plans implemented and summarized
 Total Plans in Phase: 3
-Status: Final verification — hosted acceptance pending
-Last activity: 2026-12-06 — Final two-mode floor run passed; WR-01 fixed and independently re-reviewed
-Next: Finish verification and obtain a successful hosted dependency-floors job with all thirteen versions and both full recorder runs; retain STAB-05 pending that receipt.
+Status: Verification gaps_found — 16/18 truths verified; one grouped external evidence gap
+Last activity: 2026-12-06 — Final verifier confirmed local implementation and 19 focused checks; no new implementation gap
+Next: GSD routes to `$gsd-plan-phase 07.2 --gaps`. The only gap is a successful hosted dependency-floors receipt with all thirteen versions and both full recorder runs; obtain it through the authorized publication/CI path and re-verify. No implementation repair is currently prescribed. STAB-05 remains pending.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
@@ -126,9 +126,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-06T00:28:47Z
-Stopped at: Phase 07.2 final verification; all plans implemented, hosted receipt pending
-Resume file: .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-VALIDATION.md
+Last session: 2026-12-06T00:36:41Z
+Stopped at: Phase 07.2 verification gaps_found; all plans implemented, hosted receipt pending
+Resume file: .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-VERIFICATION.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

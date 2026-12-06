@@ -110,7 +110,7 @@ def test_active_and_flex_come_from_the_table(theme_layer):
     assert a.get("class") == "btn btn-outline-primary btn-lg is-active"
     card = _context_get(cv_location="card", cv_variant="primary", cv_flex=True)
     a = _one(render_to_string(ACTION_LEAF, card), "a")
-    assert a.get("class") == "btn btn-primary btn-sm is-current is-expanded"
+    assert a.get("class") == "btn btn-outline-primary btn-sm is-current is-expanded"
 
 
 def test_menu_item_active_comes_from_the_table(theme_layer):
@@ -126,7 +126,7 @@ def test_menu_item_active_comes_from_the_table(theme_layer):
         (
             "card:flex",
             {"cv_location": "card", "cv_variant": "primary", "cv_active": False, "cv_flex": True},
-            ["btn", "btn-primary", "btn-sm"],
+            ["btn", "btn-outline-primary", "btn-sm"],
         ),
     ],
 )

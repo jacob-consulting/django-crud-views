@@ -58,6 +58,20 @@ A single button can override the variant of its target:
 
 A value other than the four variants fails the system check `viewset.E209`.
 
+### Emphasis
+
+Variants remain semantic; the class table determines their visual emphasis by location. Repeated list and card
+actions are unfilled at rest. Keep `variant="primary"` for the lead action: stock cards give it a primary outline so that
+Details remains distinct from an ordinary action such as Edit. A container declares at most one primary action;
+declaring none is allowed. Native Bootstrap hover, focus and active states may fill outline buttons.
+
+Buttons filled at rest belong to page-level regions, including form submits and toolbars where a theme fills
+`context:primary`. The stock bulk toolbar is a deliberate exception: all its action variants use filled buttons.
+See [Bulk actions](bulk_actions.md).
+
+This is Presentation-tier guidance under the [API stability policy](../development/stability.md#theme-and-extension-api).
+The emphasis rule is not checked today.
+
 ## The class table
 
 The classes of a button are looked up by a `location:slot` key. The **location** says where the button sits; the
@@ -112,10 +126,10 @@ apply to the buttons a map, a context button, a target view or `CRUD_VIEWS_LABEL
 |---|---|
 | `context:primary` / `context:secondary` / `context:tertiary` / `context:danger` | `btn btn-outline-primary btn-lg` |
 | `list:primary` / `list:secondary` / `list:tertiary` / `list:danger` | `btn btn-outline-primary btn-xs` |
-| `card:primary` | `btn btn-primary btn-sm` |
-| `card:secondary` | `btn btn-secondary btn-sm` |
+| `card:primary` | `btn btn-outline-primary btn-sm` |
+| `card:secondary` | `btn btn-outline-secondary btn-sm` |
 | `card:tertiary` | `btn btn-outline-secondary btn-sm` |
-| `card:danger` | `btn btn-secondary btn-sm` |
+| `card:danger` | `btn btn-outline-secondary btn-sm` |
 | `context:container` | `btn-group btn-group-lg` |
 | `list:container` | `btn-group btn-group-xs` |
 | `card:container` | `d-flex gap-2` |
@@ -128,7 +142,7 @@ apply to the buttons a map, a context button, a target view or `CRUD_VIEWS_LABEL
 | `card:container-label` | `None` |
 | `context:menu-toggle` | `btn btn-outline-primary btn-lg` |
 | `list:menu-toggle` | `btn btn-outline-primary btn-xs` |
-| `card:menu-toggle` | `btn btn-secondary btn-sm` |
+| `card:menu-toggle` | `btn btn-outline-secondary btn-sm` |
 | `context:menu-wrapper` / `list:menu-wrapper` | `btn-group` |
 | `card:menu-wrapper` | `dropdown` |
 | `menu:item` | `dropdown-item` |
@@ -545,7 +559,7 @@ registrations), so list only what you change:
 ```python
 CRUD_VIEWS_BUTTON_CLASSES = {
     "form:filter-reset": "btn btn-outline-secondary",  # override a default
-    "card:primary": "btn btn-success btn-sm",
+    "card:primary": "btn btn-outline-success btn-sm",
     "list:danger": "btn btn-outline-danger btn-xs",
     "form:cancel": None,  # no classes at all
 }
@@ -559,7 +573,7 @@ CRUD_VIEWS_BUTTON_CLASSES = {
 A mode key set to `None` switches that mode off; it does not fall back to the base key.
 
 Layers merge per key before the mode fallback runs, so key specificity beats layer order. Given a
-theme that registers `card:tertiary:icon`, a project setting `"card:tertiary": "btn btn-sm btn-success"` recolours the
+theme that registers `card:tertiary:icon`, a project setting `"card:tertiary": "btn btn-sm btn-outline-success"` recolours the
 labelled tertiary card buttons and **not** the icon-only one — override `card:tertiary:icon` as well.
 
 Project entries win per key. `CRUD_VIEWS_FILTER_RESET_BUTTON_CSS_CLASS` was replaced by
@@ -587,8 +601,8 @@ class MyAppThemeConfig(AppConfig):
 
         register_button_classes(
             {
-                "card:primary": "button is-primary is-small",
-                "card:secondary": "button is-light is-small",
+                "card:primary": "button is-primary is-outlined is-small",
+                "card:secondary": "button is-dark is-outlined is-small",
                 "form:submit": "button is-primary",
             }
         )

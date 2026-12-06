@@ -148,5 +148,5 @@ def test_stock_card_output_unchanged(cv_author, author_douglas_adams):
     client = _client(cv_author, ["view", "change", "delete"])
     doc = html.fromstring(client.get("/author/card/").content)
     actions = doc.cssselect(".card.mb-3")[0].cssselect("a.btn")
-    assert "btn-secondary" in actions[1].get("class")
+    assert "btn-outline-secondary" in actions[1].get("class")
     assert "btn-outline-secondary" in actions[2].get("class")

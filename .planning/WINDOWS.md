@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 2
+open_count: 4
 waived_count: 14
-fixed_count: 60
-total_count: 76
-last_updated: 2026-12-06T08:41:31.262Z
+fixed_count: 61
+total_count: 79
+last_updated: 2026-12-06T19:49:45.858Z
 ---
 
 # Broken Windows Ledger
@@ -91,6 +91,9 @@ last_updated: 2026-12-06T08:41:31.262Z
 | 74 | 06.69 | skipped-test | tests/test1/test_stability_doc.py | 480 | Temporary import exception parametrization has no cases after the final 06.69 exception is removed; retired helper imports have explicit passing positive and negative guards. | fixed |  | 2026-12-05T22:34:40.828Z | 2026-12-06T08:04:47.251Z |
 | 75 | 07.2 | unrun-verify | .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-01-PLAN.md |  | Plan 07.2-01 recorder-on full candidate-floor acceptance is unrun: recorder-off failed and a Pydantic >=2.9.0 candidate conflicts with the preserved manage_report_floor pin ==2.2.1. | fixed |  | 2026-12-05T22:11:33.148Z | 2026-12-05T22:58:52.962Z |
 | 76 | 07.2 | unrun-verify | .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-VALIDATION.md |  | Issue #448 AC1 and AC2 hosted confirmation pending: exact c326260301b099247a99f44d510ebdef1847fd9a tests.yml query succeeded with no run. Require completed successful dependency-floors job, all thirteen versions and both recorder passes; local full evidence does not substitute. | fixed |  | 2026-12-06T00:24:52.632Z | 2026-12-06T08:41:31.262Z |
+| 77 | 07.3 | skipped-test | tests/test1/test_i18n_guard.py | 24 | Phase 07.3 ordinary full-suite run retains 28 opt-in real-checkout/gettext skips requiring CV_I18N_REAL=1; no gettext verification or new skip directive is claimed. | open |  | 2026-12-06T19:43:36.597Z |  |
+| 78 | 07.3 | skipped-test | tests/test1/test_access_trace_user_fields.py | 51 | Phase 07.3 retains the existing inapplicable UUID username/integer-PK collision skip; no new skip directive is introduced. | open |  | 2026-12-06T19:43:36.687Z |  |
+| 79 | 07.3 | deviation | tests/test1/test_action_menus_card.py |  | Plan 07.3-01 omitted six existing modules with stale card-class expectations; eight literal-only corrections preserve assertions and pass the final 22040-test full suite. | fixed |  | 2026-12-06T19:49:45.746Z | 2026-12-06T19:49:45.858Z |
 
 ````json
 [
@@ -1041,6 +1044,45 @@ last_updated: 2026-12-06T08:41:31.262Z
     "reason": "",
     "recorded_at": "2026-12-06T00:24:52.632Z",
     "resolved_at": "2026-12-06T08:41:31.262Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 77,
+    "kind": "skipped-test",
+    "phase": "07.3",
+    "file": "tests/test1/test_i18n_guard.py",
+    "line": 24,
+    "description": "Phase 07.3 ordinary full-suite run retains 28 opt-in real-checkout/gettext skips requiring CV_I18N_REAL=1; no gettext verification or new skip directive is claimed.",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-06T19:43:36.597Z",
+    "resolved_at": null,
+    "milestone": "v1.0"
+  },
+  {
+    "id": 78,
+    "kind": "skipped-test",
+    "phase": "07.3",
+    "file": "tests/test1/test_access_trace_user_fields.py",
+    "line": 51,
+    "description": "Phase 07.3 retains the existing inapplicable UUID username/integer-PK collision skip; no new skip directive is introduced.",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-06T19:43:36.687Z",
+    "resolved_at": null,
+    "milestone": "v1.0"
+  },
+  {
+    "id": 79,
+    "kind": "deviation",
+    "phase": "07.3",
+    "file": "tests/test1/test_action_menus_card.py",
+    "line": null,
+    "description": "Plan 07.3-01 omitted six existing modules with stale card-class expectations; eight literal-only corrections preserve assertions and pass the final 22040-test full suite.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-06T19:49:45.746Z",
+    "resolved_at": "2026-12-06T19:49:45.858Z",
     "milestone": "v1.0"
   }
 ]

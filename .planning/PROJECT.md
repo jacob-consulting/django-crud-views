@@ -20,6 +20,8 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Unfilled resting stock-card actions with a distinct primary lead, native interaction feedback, consistent emphasis guidance and a four-value restoration recipe — Phase 07.3 (#466); 1/1 plan, 8/8 technical truths and 2/2 human UAT checks passed. Core 22,040 passed with 29 inherited skips; 584 JavaScript tests, strict docs and review fixes verified. Ready to ship.
+
 - ✓ Condition-unique system check IDs, a guarded 114-ID reference and stable-ID policy — Phase 07.1 (#447); 1/1 plan, 7/7 must-haves and four local acceptance criteria verified. Full core 21,688 passed with 29 existing skips; two later documentation/test review fixes passed focused checks and independent re-review. Phase branch is ready to ship; no full-matrix or downstream claim.
 
 - ✓ Four-tier theme policy, canonical finite inventories, nine template contexts and public icon-renderer lookup — Phase 07 (#446); 4/4 plans, 19/19 technical truths and 2/2 human reviews passed. Core 21,870 tests and JavaScript 584 passed; review is clean and 11 security threats closed. Companion PRs are published and issue #89 closed. Core integration must precede companion CI rerun/merge; no release or merge is claimed.
@@ -229,6 +231,7 @@ Phase 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 is complete and being 
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Express stock-card emphasis through exactly four existing class-table values, retaining semantic variants and native hover/focus/active behavior | A bounded presentation change preserves APIs, markup, override mechanisms and the bulk-action exception | Validated — Phase 07.3; regression mutation evidence, real Bootstrap review and 2/2 human checks |
 | Keep shared IDs for the same condition; retain W352 for unknown prefixes and use W357 for semantic aliases | Independent silencing requires distinct conditions to have distinct IDs; the original same-commit tie is resolved by existing source order | Validated — Phase 07.1, with all reported collision decisions recorded |
 | Guard check IDs with a finite, nonexecuting test-local source reader and explicit reference rows | Protect completeness in both directions without runtime registries or optional-app imports; exclude hidden documentation rows | Validated — Phase 07.1, 114 IDs and negative controls; stable-ID promise excludes message wording |
 | Keep exact theme inventories in their canonical references, guard both registry directions and expose only one public icon lookup | Makes compatibility promises traceable without a second registry or new runtime validation; preserves rendering behavior and documented limits | Validated — Phase 07; 19/19 technical truths and 2/2 human reviews |
@@ -355,4 +358,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-06 — Phases 07, 07.1 and 07.2 complete; rc1 wave 3 implementation merged*
+*Last updated: 2026-12-06 — Phase 07.3 complete after technical verification and both human acceptance checks*

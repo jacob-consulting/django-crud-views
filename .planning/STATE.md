@@ -3,19 +3,19 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
-current_plan: Not started
-status: planning
-stopped_at: Phase 07.1 preparing to ship after integrating Phase 07; roadmap next Phase 06.69
-last_updated: "2026-12-06T15:35:49Z"
+current_plan: 5
+status: verifying
+stopped_at: Phase 07.3 complete, ready to verify Phase 06.69
+last_updated: "2026-12-06T20:41:22.010Z"
 last_activity: 2026-12-06
-last_activity_desc: Phase 07.1 integrated Phase 07 from PR 464 before shipping
-state_head: 1379bef2489cc7a3b1022e00d305d5a692d12501
+last_activity_desc: "Phase 07.3 shipped as PR #469"
+state_head: da1d0785477c3e25f2e7642a0efd09c4ce4aef12
 progress:
-  total_phases: 82
-  completed_phases: 78
-  total_plans: 422
-  completed_plans: 422
-  percent: 95
+  total_phases: 83
+  completed_phases: 80
+  total_plans: 432
+  completed_plans: 432
+  percent: 96
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -23,24 +23,25 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2026-12-06), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07.1 is verified and ready to ship; next roadmap work is Phase 06.69's runnable tutorial.
+**Current focus:** Phase 07.3 is complete and ready to ship. The next unfinished roadmap phase is 06.69 (tutorial verification).
 
 ## Current Position
 
 Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
-Current Plan: Not started
-Total Plans in Phase: TBD
-Status: Ready to plan
-Last activity: 2026-12-06 — Phase 07.1 integrated Phase 07 from PR #464 before shipping
-Next: Ship Phase 07.1; continue wave 3 with Phase 06.69 and 07.2 in their own workspaces.
+Current Plan: 5
+Total Plans in Phase: 5
+Status: Phase complete — ready for verification
+Last activity: 2026-12-06 -- Phase 07.3 shipped as PR #469
+Next: $gsd-ship 07.3
+Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 81
-Completed Phases: 78
-Progress: 78/81 active phases complete ([██████████] 96%); 422/422 retained plans complete. Phases 07 and 07.1 are complete.
+Total Phases: 83
+Completed Phases: 80
+Progress: [█████████░] 96% (GSD aggregate); 432/432 retained plans complete.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -52,6 +53,17 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - STAB-01, STAB-02, STAB-03, STAB-04 and STAB-06 are complete. STAB-05 remains pending under 07.2.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 07.3: 1/1 plan complete, 8/8 technical truths independently verified and 2/2 human acceptance checks passed
+  (stock-card appearance/interaction and emphasis/restoration documentation meaning). Final core suite:
+  22,040 passed, 29 existing skips, six warnings; 688 affected and 584 JavaScript tests passed; strict docs,
+  navigation and Ruff passed. Production is exactly four class strings; six omitted test modules required
+  eight expected-string corrections, expanding the audited product/test/docs scope to fifteen files.
+  Source-bound Bootstrap 5.3.3 desktop screenshots and computed-style/keyboard receipts are prepared.
+  Security 4/4 closed; UI audit 22/24 with inherited advisories deferred. Both code-review warnings were
+  fixed in 875ad6f5 and independently verified; final docs/navigation checks passed. UAT is complete with no issues.
+  Canonical verification is passed and validation is compliant. No matrix/downstream/gettext claim.
+  See 07.3-01-SUMMARY.md and 07.3-UAT.md; phase branch is ready to ship.
 
 - Phase 07.1: 1/1 plan, 7/7 must-haves, four local acceptance criteria and four decisions verified.
   Core 21,688 passed, 29 existing skips, six warnings; two later documentation/test-only review fixes
@@ -119,8 +131,16 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 07.1]: Retain E210/E211/W291/W292/E111 as same-condition contracts without changing predicates or granularity.
 - [Phase 07.1]: Resolve the W352 same-commit tie by retaining the source-first prefix branch and allocating free W357 to semantic aliases.
 - [Phase 07.1]: Keep check-ID discovery test-local, nonexecuting and limited to existing emission and composition forms.
+- [Phase 07.3]: Preserve the semantic primary lead and implement emphasis using exactly four existing class-table strings.
+- [Phase 07.3]: Correct omitted existing test expectations with eight literal-only replacements; retain every assertion and expand the audited product/test/docs allowlist from nine to fifteen files.
+- [Phase 07.3]: Retain human visual and documentation judgment for end-of-phase acceptance; automated evidence does not complete those judgments.
 
 ### Pending Todos and Concerns
+
+- Phase 07.3 is complete: 1/1 plan, 8/8 technical truths and 2/2 human checks passed.
+  The completion tool warned that ROADMAP Requirements prose is not a global REQ-ID list.
+  AC-01–AC-06 remain issue-local; no global requirement was reassigned or marked complete.
+  GSD aggregate progress retains the existing roadmap/milestone parser limitations.
 
 - Phase 07.1 is verified complete. GSD completion warned that the ROADMAP Requirements prose is not
   a global REQ-ID list; AC-01–AC-04 are intentionally issue-local and verified in the phase report.
@@ -152,10 +172,14 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   remain in their phase reports and the archived state; this reconciliation does not close them.
 - Health reports stale worktrees; leave their contents and branches intact.
 
+### Roadmap Evolution
+
+- Phase 07.3 inserted after Phase 7: Render stock card actions without filled buttons and document the emphasis rule (#466) (URGENT)
+
 ## Session Continuity
 
-Last session: 2026-12-06T15:35:49Z
-Stopped at: Phase 07.1 preparing to ship after integrating Phase 07; roadmap next Phase 06.69
+Last session: 2026-12-06T20:37:11Z
+Stopped at: Phase 07.3 complete, ready to verify Phase 06.69
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -173,3 +197,4 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 06.66 P05 | 8min | 3 tasks | 7 files |
 | Phase 06.66 P06 | 15min | 2 tasks | 2 files |
 | Phase 07.1 P01 | 23min | 3 tasks | 9 files |
+| Phase 07.3 P01 | 30min | 3 tasks | 15 files |

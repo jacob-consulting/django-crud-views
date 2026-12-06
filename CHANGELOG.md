@@ -449,7 +449,7 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   instead. An icon-only form button without a usable icon raises under `CRUD_VIEWS_STRICT`, otherwise it shows its
   label. See [Migrating to 1.0.0](docs/migrating-1.0.md#form-buttons).
 - `CardAction.variant` defaults to `None`, the target view's variant: a card action on a create view without an
-  explicit variant now renders `btn-primary`.
+  explicit variant uses the primary slot, currently rendered as `btn-outline-primary` by the stock card defaults.
 - `cv_actions_menu` no longer passes `cv_menu_wrapper_class` / `cv_toggle_class`; theme overrides of
   `actions_menu.html` / `actions_menu_toggle.html` use `{% cv_button_class %}`.
 - `tags/context_action.html`, `tags/list_action.html`, `tags/card_action.html` and `tags/actions_menu_item.html` are
@@ -550,8 +550,9 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Changed
 
-- **Card action emphasis** (#466): stock card actions now use unfilled outline buttons. Details keeps its
-  primary outline and remains distinct from ordinary actions such as Edit. See
+- **Card action emphasis** (#466): stock card actions now use outline buttons that are unfilled at rest.
+  Details keeps its primary outline and remains distinct from ordinary actions such as Edit. Native Bootstrap
+  hover, focus and active fill is unchanged. See
   [Button emphasis](docs/reference/buttons.md#emphasis) for the Presentation-tier guidance. To restore the
   previous appearance, set:
 

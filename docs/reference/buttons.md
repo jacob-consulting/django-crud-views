@@ -61,11 +61,11 @@ A value other than the four variants fails the system check `viewset.E209`.
 ### Emphasis
 
 Variants remain semantic; the class table determines their visual emphasis by location. Repeated list and card
-actions are unfilled. Keep `variant="primary"` for the lead action: stock cards give it a primary outline so that
+actions are unfilled at rest. Keep `variant="primary"` for the lead action: stock cards give it a primary outline so that
 Details remains distinct from an ordinary action such as Edit. A container declares at most one primary action;
-declaring none is allowed.
+declaring none is allowed. Native Bootstrap hover, focus and active states may fill outline buttons.
 
-Filled buttons belong to page-level regions, including form submits and toolbars where a theme fills
+Buttons filled at rest belong to page-level regions, including form submits and toolbars where a theme fills
 `context:primary`. The stock bulk toolbar is a deliberate exception: all its action variants use filled buttons.
 See [Bulk actions](bulk_actions.md).
 

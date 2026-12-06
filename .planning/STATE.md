@@ -5,16 +5,17 @@ current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: Not started
 status: planning
-stopped_at: Phase 07.1 verified complete; ready to ship, roadmap next Phase 06.69
-last_updated: "2026-12-05T17:33:58.835Z"
-last_activity: 2026-12-05
-last_activity_desc: Phase 07.1 complete, transitioned to Phase 06.69
-state_head: e14f01469f385b1978413e9a6c2426f459ce3a8e
+stopped_at: Phase 07.1 preparing to ship after integrating Phase 07; roadmap next Phase 06.69
+last_updated: "2026-12-06T15:35:49Z"
+last_activity: 2026-12-06
+last_activity_desc: Phase 07.1 integrated Phase 07 from PR 464 before shipping
+state_head: 1379bef2489cc7a3b1022e00d305d5a692d12501
 progress:
   total_phases: 82
-  completed_phases: 77
-  total_plans: 418
-  completed_plans: 418
+  completed_phases: 78
+  total_plans: 422
+  completed_plans: 422
+  percent: 95
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -31,24 +32,24 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 
 Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
 Current Plan: Not started
-Total Plans in Phase: 0
+Total Plans in Phase: TBD
 Status: Ready to plan
-Last activity: 2026-12-05 — Phase 07.1 complete, transitioned to Phase 06.69
-Next: Ship Phase 07.1; continue wave 3 with Phase 06.69, 07 and 07.2 in their own workspaces.
+Last activity: 2026-12-06 — Phase 07.1 integrated Phase 07 from PR #464 before shipping
+Next: Ship Phase 07.1; continue wave 3 with Phase 06.69 and 07.2 in their own workspaces.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
-Completed Phases: 77
-Progress: [█████████░] 94%
+Completed Phases: 78
+Progress: 78/81 active phases complete ([██████████] 96%); 422/422 retained plans complete. Phases 07 and 07.1 are complete.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
 - Wave 2: 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 shipped as PR #461, awaiting review/CI and merge.
-- Wave 3: 07.1 check IDs verified and ready to ship; 06.69 tutorial, 7 theme stability and 07.2 dependency floors remain.
+- Wave 3: Phase 07 merged as PR #464; 07.1 check IDs preparing to ship; 06.69 tutorial and 07.2 dependency floors remain.
 - Wave 4: 8 rc1 release and ecosystem launch.
-- Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
+- STAB-01, STAB-02, STAB-03, STAB-04 and STAB-06 are complete. STAB-05 remains pending under 07.2.
 
 ## Accepted Work and Evidence Limits
 
@@ -57,6 +58,22 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   passed 93 affected tests, navigation, strict docs and Ruff, then independent re-review. Verifier's
   fresh 26-case selection, navigation and strict build also passed. Security 5/5 closed; no human
   checks or active findings. No matrix/downstream/browser claim; phase branch is not shipped.
+
+- Phase 07: 4/4 plans complete. Independent verification confirms 19/19 technical truths, eight locked
+  decisions honored, no implementation gaps and no behavior-unverified truths. Code review is clean
+  after the one-line icon-reference correction; all 11 security threats are closed. Both explicit plan
+  human checks passed on 2026-12-06: semantic review of 108 handoff dispositions and final STAB wording.
+  Canonical verification is passed; 07-UAT.md records 2 passed, 0 issues, 0 pending.
+  Core at f641496e: 21,870 passed, 29 skipped, six retained warnings; runtime/tests are unchanged.
+  After the documentation fix, 444 focused tests and strict docs passed; regression JS 584 passed.
+  Verifier spot checks added 36 passing tests and a fresh strict docs build. No new browser/matrix claim.
+  Tabler PR #13 at 7cecbc7a (214 tests +126 subtests) and CoreUI PR #13 at 1fb3ad4b
+  (302 tests +455 subtests) are published with matching tested heads and no private-helper scan matches.
+  Issue #89 is CLOSED / COMPLETED with the approved coverage receipt. Hosted companion Python jobs
+  fail because they install core main without the new helper; core must integrate before rerun/merge.
+  Docs/lint pass in both companion repos. No PR was merged and no package released.
+
+  Phase 07 subsequently merged as PR #464 on 2026-12-06; the preceding results remain historical evidence.
 - Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 
 - Phase 06.68: 1/1 plan, 6/6 must-haves, all four issue-local acceptance criteria and all three decisions verified.
@@ -75,6 +92,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Accumulated Context
 
 ### Decisions
+
+- [Phase 07]: Keep exact names in canonical references and compare real registries in both directions; preserve stable, presentation, provisional and internal boundaries.
+- [Phase 07]: Add only the public icon lookup; use public parsing downstream and preserve all existing rendering/cache behavior.
 
 - Phase 06.68 uses compiled literal-parent inspection with native loader origin history; inconclusive chains stay quiet.
 
@@ -108,6 +128,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   The progress SDK cannot recalculate the prose bar while STATE names v1.0 and ROADMAP has no milestone headings;
   only the verified plan-summary count was reconciled. Preserve existing milestone/phase structure for separate review.
 
+- Phase 07 companion PRs require a successful ordinary CI rerun before merge now that core PR #464 is merged.
+- Phase 07 completion-tool warnings are parser limits: quoted Ruff commands were mistaken for paths, and the roadmap requirement note caused STAB-05 to be selected. Its checkbox and traceability status were restored to Pending under 07.2; only the five verified Phase 07 requirements are complete.
+
 - Phase 06.67 plan 01 is complete: full Python 21,445 passed (29 existing skips, six warnings), docs 833,
   JavaScript 584, browser 45, navigation 11 and Node contracts 13 passed; strict docs build passed.
   Independent verification passed 14/14 automated truths; the user explicitly passed human readability in 06.67-UAT.md.
@@ -131,8 +154,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T17:33:47.328Z
-Stopped at: Phase 07.1 verified complete; ready to ship, roadmap next Phase 06.69
+Last session: 2026-12-06T15:35:49Z
+Stopped at: Phase 07.1 preparing to ship after integrating Phase 07; roadmap next Phase 06.69
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

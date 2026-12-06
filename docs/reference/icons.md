@@ -13,6 +13,14 @@ The public module is `crud_views.lib.icons`.
     [Live demo](../getting_started/demo.md) for data resets and wake-up time.
     The [Theme example](https://django-crud-views-demo.onrender.com/theming/) points to how a theme restyles them.
 
+## Public theme API
+
+These declarations are stable under the [API stability policy](../development/stability.md).
+
+**Icons (stable)** — `crud_views.lib.icons`:
+`Icon`, `BOOTSTRAP_ICONS`, `register_icons`, `register_icon_library`,
+`get_icons`, `get_libraries`, `resolve_icon`, `get_icon_renderer`.
+
 ## Icon values
 
 Wherever the package accepts an icon (`cv_icon_action`, `cv_icon_header`, `ViewSet(icon_header=...)`, the `icon` of an
@@ -178,7 +186,6 @@ In templates use the tag, which resolves any icon value:
 ```
 
 `css` adds extra classes (spacing, colour, size). The tag is also available as `{% load crud_views_object_detail %}`.
-In Python use `crud_views.lib.icons.render_icon(value, css="")`.
 
 `get_icons()` and `get_libraries()` return the resolved, cached dicts. Do not mutate them.
 
@@ -360,6 +367,39 @@ CRUD_VIEWS_ICONS = {"detail": "svg:eye"}
 ```
 
 Extra keys in the library config (here `sprite`) are passed to the renderer in `config`.
+
+## Looking up a renderer
+
+Theme checks can parse an icon value and look up its registered renderer without rendering markup:
+
+```python
+from crud_views.lib.icons import get_icon_renderer, resolve_icon
+
+resolved = resolve_icon("detail")
+renderer = None
+if resolved is not None:
+    prefix, name = resolved
+    if prefix:
+        renderer = get_icon_renderer(prefix)
+```
+
+`resolve_icon(value)` returns `None` for empty values, `("", raw_class)` for raw classes, and
+`(prefix, name)` for prefixed values after one semantic lookup. It splits only on the first colon.
+Raw classes do not use a registered prefix; an unknown prefix still parses but has no renderer.
+
+`get_icon_renderer(prefix)` returns the resolved callable or `None`, and never calls the renderer.
+It returns `None` for an unknown prefix, a library entry that is not a dict, a noncallable renderer,
+or a renderer whose dotted-path import fails. An omitted `renderer` selects the built-in font callable,
+just like an explicit `"font"`; direct callables and imported callables retain their identity.
+A callable result does not validate the library's class configuration: even an invalid font-class
+format can resolve to the font renderer. Keep the existing system checks for configuration diagnostics.
+
+Lookup follows the same package → theme → project precedence as the library registry, with project
+settings replacing a whole library entry. Resolved renderers are cached, so a dotted path is imported
+once until that cache is refreshed. Registering icons or libraries refreshes the cache, as do Django
+`setting_changed` notifications for `CRUD_VIEWS_ICONS` or `CRUD_VIEWS_ICON_LIBRARIES` (including
+`override_settings` in tests). Register theme defaults during startup and treat returned registry dicts
+as read-only; mutating a dict does not send those notifications.
 
 ## Form buttons
 

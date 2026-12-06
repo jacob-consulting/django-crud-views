@@ -1,7 +1,7 @@
 # API stability
 
 From release **1.0.0** on, django-crud-views follows [semantic versioning](https://semver.org/):
-breaking changes to the **stable public API** defined on this page only happen in major releases.
+breaking changes to the **stable public API** defined here and in the linked canonical inventories only happen in major releases.
 This policy is effective from **1.0.0**.
 
 Django 4.2, 5.2, 6.0 and 6.1 are supported. A Django version that has reached upstream
@@ -9,22 +9,92 @@ end of life may be dropped in a minor release, with notice in the changelog.
 
 ## The rule
 
-The public API is the set of names listed below — the same names shown in the
+The public API is the set of names listed below and in the linked canonical inventories in the
 [reference documentation](../reference/index.md). Everything else is internal:
 
-- any module or name not listed here,
+- any module or name not listed here or in those inventories,
 - all names prefixed with an underscore (`_`),
 - template internals (block structure and context variables not documented in the reference),
 - anything imported *by* django-crud-views from its dependencies.
 
 Internal APIs may change in any release without notice.
 
-Public declarations below are **stable** unless explicitly marked **provisional**.
+Public declarations below and in the linked canonical inventories are **stable** unless explicitly marked otherwise.
 A minor release may change provisional APIs with changelog and migration guidance.
 A patch release preserves compatibility. Provisional APIs become stable only through
 explicit promotion by the maintainer.
 
 The system-check IDs in the [check-ID reference](../reference/check_ids.md) are stable: they are never renumbered or reused; message wording is not part of this promise.
+
+## Theme and extension API
+
+| Category | Tier | Canonical inventory |
+| --- | --- | --- |
+| Icon values, presets, registration and lookups | Stable | [Public icon API](../reference/icons.md#public-theme-api) |
+| Button-class registration and lookups | Stable | [Public button API](../reference/buttons.md#public-theme-api) |
+| Namespace, tooltip placement, data-prefix and label-floor registrations | Stable | [Public theme API](../reference/theme.md#public-theme-api) |
+| Asset registration, vendor helpers and pipeline sources | Stable | [Public asset API](../reference/assets.md#public-theme-api) |
+| Core and workflow class-key names | Stable | [Class table](../reference/buttons.md#the-class-table), including its breadcrumb, navbar, bulk and workflow tables |
+| Semantic icon-key names | Stable | [Default icon inventory](../reference/icons.md#default-table) |
+| Default CSS classes and icon glyphs | Presentation | Values in those class and icon tables |
+| Other leaf-template contexts | Provisional, except explicit stable contracts | [Button projections](../reference/buttons.md#the-leaf-contract), [form leaf](../reference/buttons.md#the-form-leaf-contract) and [template reference](../reference/templates.md) |
+| Object-detail bundle key / individual asset paths | Stable / Provisional | [Object-detail assets](../reference/assets.md#object-detail-tab-initialization-order) |
+| CSS token names and Bootstrap fallback behavior | Stable | [Six CSS tokens](../reference/theme.md#css-tokens); literal fallback values are presentation |
+| Browser adapters, factory, initializers, events, modal IDs and documented core data attributes | Stable | [Browser compatibility tiers](../reference/javascript.md#compatibility-tiers) and their linked exact inventories |
+| Legacy conditional/formset hooks and fragment transport | Provisional | [Legacy integration boundary](../reference/javascript.md#legacy-hooks-and-fragment-transport) |
+| Exact diagnostic warning wording | Internal | [Browser compatibility tiers](../reference/javascript.md#compatibility-tiers); documented failure and fallback behavior is retained |
+
+Minor releases may add keys but may not rename or remove them. Default CSS class values and icon glyphs are presentation:
+they may change in a minor release with a changelog note. This does not make structural behavior arbitrary presentation:
+element selection, grouping, label resolution, escaping and authorization retain their documented contracts.
+Provisional contexts follow the minor-release changelog/migration and patch-compatibility rule above. Existing explicit
+stable template contracts, including the base/layout, navbar and bulk contracts below, keep their guarantees.
+Experimental navigation retains its exact separate inventory and opt-in app ownership below; its defaults are not core keys.
+
+`_REGISTRY` and `_get_default_button_classes` remain internal; theme tests use public
+`get_button_classes()` from the button reference. Public projections do not expose private producer classes,
+normalizers, traversal helpers or caches.
+
+### Earlier rendering contracts
+
+Existing rendering contracts retain their app and tag tiers. Conditional Python declarations remain provisional;
+the declared formset API, heading tags/class keys, object-detail configuration and tags, badge configuration,
+and theme label-floor registration keep their stable contracts. Their reference pages describe supported behavior
+and limits; classification does not broaden authorization, persistence, widget, backend or theme support.
+
+The following other-leaf projections are provisional, except for an explicit stable promise in the linked reference:
+
+| Projection | Canonical inventory and limits |
+| --- | --- |
+| Conditional wrappers | [Bound conditional context](../reference/conditional.md#copied-conditional-wrapper) |
+| Formset rendering data and native controls | [Formset projection](../reference/formsets.md#template-projection-and-native-controls) |
+| Formset/row JSON data | [Exact JSON projections](../reference/formsets.md#exact-json-projections); grammar metadata is distinct from authorized request identity |
+| Heading icon placement data | [Heading icons](../reference/icons.md#heading-icons) |
+| Object-detail component/group/value data | [Projection and stable targets](../reference/object_detail_layout_packs.md#template-projection-and-stable-targets), retaining documented identity input and target guarantees |
+| Badge rendering data | [Badge context](../reference/object_detail_badges.md#resolution-and-template-context); configuration stays stable and callbacks are not repeated by templates |
+| Selected page-form helper | [Copied inner form template](../reference/theme.md#copied-inner-form-template); page ownership of the outer form and CSRF remains intact |
+
+No projection promotes its private producer constructors, traversal, collision-scope transport, registry state,
+JavaScript controllers or ownership maps. The internal reclean regression recipe is not a persistence API.
+`CardAction.no_label` and `cv_no_label` remain removed; the retained singular/plural label-mode APIs are unchanged.
+Check-ID policy is separate from this theme classification. Past test counts, companion receipts and harness
+details are historical evidence, not public APIs or new browser, visual or assistive-technology acceptance.
+
+### Data-attribute ownership
+
+Core reserves `data-cv-*`. Third-party apps may use an app-named sub-prefix such as `data-cv-typeahead-*`.
+The configured native provider prefix (for example `bs`) is independent of this ownership rule.
+Documented core attributes follow the [browser contract](../reference/javascript.md#data-attributes).
+The experimental markers retain their experimental tier. These eight undocumented attributes remain internal:
+
+- `data-cv-access-results`
+- `data-cv-access-row`
+- `data-cv-access-trace`
+- `data-cv-guardian-policy`
+- `data-cv-trace-outcome`
+- `data-cv-trace-result`
+- `data-cv-trace-summary`
+- `data-cv-url`
 
 ## Public API
 
@@ -48,9 +118,6 @@ The system-check IDs in the [check-ID reference](../reference/check_ids.md) are 
 
 **Modal requests (provisional)** — `crud_views.lib.view`:
 `cv_is_modal_request`
-
-**Button classes** — `crud_views.lib.button_classes`:
-`register_button_classes`, `get_button_classes`, `get_button_class`
 
 **Tables (stable)** — `crud_views.lib.table`:
 `Table`, `LinkDetailColumn`, `UUIDLinkDetailColumn`, `LinkChildColumn`, `LinkDetailColumnMixin`,

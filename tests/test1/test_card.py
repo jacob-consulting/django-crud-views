@@ -374,7 +374,7 @@ def test_card_actions_render(client_user_author_all_perms: Client, cv_author, au
     # "Details" button — primary, flex
     detail_btn = actions[0]
     assert "Details" in detail_btn.text_content()
-    assert "btn-primary" in detail_btn.get("class")
+    assert "btn-outline-primary" in detail_btn.get("class")
     assert "flex-grow-1" in detail_btn.get("class")
     pk = author_douglas_adams.pk
     assert f"/author/{pk}/detail/" in detail_btn.get("href")
@@ -382,7 +382,7 @@ def test_card_actions_render(client_user_author_all_perms: Client, cv_author, au
     # "Edit" button — secondary (default)
     edit_btn = actions[1]
     assert "Edit" in edit_btn.text_content()
-    assert "btn-secondary" in edit_btn.get("class")
+    assert "btn-outline-secondary" in edit_btn.get("class")
 
     # Delete button — icon-only, tertiary
     delete_btn = actions[2]

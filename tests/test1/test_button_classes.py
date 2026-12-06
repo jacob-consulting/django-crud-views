@@ -203,7 +203,12 @@ def test_default_table_is_complete():
     assert len(EXPECTED_KEYS) == 142
     assert set(DEFAULT_BUTTON_CLASSES) == EXPECTED_KEYS
     assert get_button_class("context", "primary") == "btn btn-outline-primary btn-lg"
-    assert get_button_class("card", "danger") == "btn btn-secondary btn-sm"
+    classes = get_button_classes()
+    assert classes["card:primary"] == "btn btn-outline-primary btn-sm"
+    assert classes["card:secondary"] == "btn btn-outline-secondary btn-sm"
+    assert classes["card:danger"] == "btn btn-outline-secondary btn-sm"
+    assert classes["card:menu-toggle"] == "btn btn-outline-secondary btn-sm"
+    assert classes["card:tertiary"] == "btn btn-outline-secondary btn-sm"
     assert get_button_class("menu", "item") == "dropdown-item"
     assert DEFAULT_BUTTON_CLASSES["conditional:legend"] == ""
     assert DEFAULT_BUTTON_CLASSES["formset:legend"] == ""
@@ -671,7 +676,7 @@ def test_tag_in_both_libraries_escapes():
 
 def test_tag_accepts_variables():
     tpl = Template("{% load crud_views %}{% cv_button_class cv_location cv_variant %}")
-    assert tpl.render(Context({"cv_location": "card", "cv_variant": "primary"})) == "btn btn-primary btn-sm"
+    assert tpl.render(Context({"cv_location": "card", "cv_variant": "primary"})) == "btn btn-outline-primary btn-sm"
 
 
 def test_mode_key_wins_when_present_else_base():

@@ -411,8 +411,8 @@
   ],
   "next": {
     "command": "$gsd-verify-work 06.69",
-    "label": "Complete phase 06.69 acceptance",
-    "reason": "5/5 plans executed; hosted CI and five saved UAT entries pending"
+    "label": "Inspect phase 06.69 hosted CI",
+    "reason": "5/5 plans executed; all four human reviews passed, PR authorized, hosted CI acceptance open"
   },
-  "updated_at": "2026-12-05T23:48:59.026133+00:00"
+  "updated_at": "2026-12-06T07:54:17.367625+00:00"
 }

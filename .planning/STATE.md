@@ -4,11 +4,11 @@ milestone: v1.0
 current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: 5
-status: Awaiting human verification
-stopped_at: Phase 06.69 executed (5/5); verification human_needed, awaiting hosted CI and five UAT entries
-last_updated: "2026-12-05T23:48:59.026133+00:00"
-last_activity: 2026-12-05
-last_activity_desc: Phase 06.69 local execution and reviews complete; acceptance pending
+status: Awaiting hosted CI
+stopped_at: Phase 06.69 UAT reviews passed (4/4); PR creation authorized, hosted CI acceptance open
+last_updated: "2026-12-06T07:54:17.367625+00:00"
+last_activity: 2026-12-06
+last_activity_desc: Phase 06.69 human acceptance passed; preparing authorized PR for hosted CI
 state_head: cc843badf8050b43060b1b58d53f39afd4d67a70
 progress:
   total_phases: 81
@@ -25,16 +25,16 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.69 implementation and reviews are complete; hosted CI and planned acceptance reviews remain.
+**Current focus:** Phase 06.69 implementation and human acceptance are complete; create the authorized PR and inspect hosted CI.
 
 ## Current Position
 
 Phase: 06.69 (Make the tutorial runnable part by part, with a checkpoint test (#445)) — AWAITING ACCEPTANCE
 Current Plan: 5/5 executed
 Total Plans in Phase: 5
-Status: Awaiting human verification
-Last activity: 2026-12-05 — Phase 06.69 verified 29/30 truths; human_needed
-Next: Run $gsd-verify-work 06.69 for the saved acceptance checklist; AC-01 requires hosted CI evidence.
+Status: Awaiting hosted CI
+Last activity: 2026-12-06 — Phase 06.69 human acceptance 4/4 passed; hosted CI open
+Next: Create the authorized phase 06.69 PR, inspect hosted CI and close AC-01 only with actual run evidence.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
@@ -57,9 +57,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   jsdom prerequisite skip closed by a targeted pass. All 14 supported checkpoint sessions passed
   before the final test-only WR-01 fix; final affected checks passed on Django 4.2/5.2/6.1.
   Independent reviewer closed WR-01; security 8/8 closed. UI 20/24 with three optional advisories.
-  UAT contains five pending entries: hosted CI plus four planned acceptance reviews, including two
-  explicit artifact-transparency/maintainability judgments. Browser evidence is already recorded;
-  no repeat walkthrough is requested. No public-index, hosted CI or phase-completion claim.
+  All four planned UAT acceptance reviews pass, including the separately recorded P-01/P-02
+  artifact-transparency/maintainability judgments. The user authorized PR creation; hosted CI
+  remains open. No public-index, hosted CI or phase-completion claim is made.
 
 - Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 

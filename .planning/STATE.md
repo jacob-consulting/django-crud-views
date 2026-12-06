@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "07.2"
 current_phase_name: "Test the declared dependency floors in CI and document them (STAB-05) (#448)"
-current_plan: 03 — task 1 complete; task 2 resumed
-status: executing
-stopped_at: Phase 07.2 plans 01/02 complete; plan 03 starting
-last_updated: "2026-12-05T23:35:19.015Z"
-last_activity: 2026-12-05
-last_activity_desc: User approved aligning manual Pydantic pin with proven minimum; resuming 07.2-01 task 2
-state_head: 034f25b41eeab4718a3f556643542f4651caa126
+current_plan: "03"
+status: verifying
+stopped_at: Phase 07.2 all three plans implemented; final verification and hosted receipt pending
+last_updated: "2026-12-06T00:28:47Z"
+last_activity: 2026-12-06
+last_activity_desc: Final complete floor suites passed after WR-01 fix; independent review has zero open findings
+state_head: df8ceb1c
 progress:
   total_phases: 82
   completed_phases: 76
   total_plans: 420
-  completed_plans: 419
+  completed_plans: 420
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -29,17 +29,17 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 
 ## Current Position
 
-Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — EXECUTING
-Current Plan: 03 — task 1 complete; task 2 resumed
+Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — VERIFYING
+Current Plan: 03 — all three plans implemented and summarized
 Total Plans in Phase: 3
-Status: Executing — D-07 pin amendment approved
-Last activity: 2026-12-05 — Task 1 committed; full floor run failed; Pydantic scope conflict recorded
-Next: Execute plan 03 policy guards and final local/hosted evidence; retain STAB-05 pending actual hosted acceptance.
+Status: Final verification — hosted acceptance pending
+Last activity: 2026-12-06 — Final two-mode floor run passed; WR-01 fixed and independently re-reviewed
+Next: Finish verification and obtain a successful hosted dependency-floors job with all thirteen versions and both full recorder runs; retain STAB-05 pending that receipt.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 76
-Progress: 76/81 active phases complete ([█████████░] 94%); 417/417 retained plans have matching summaries.
+Progress: 76/81 active phases complete ([█████████░] 94%); 420/420 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -51,6 +51,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 07.2: 3/3 plans implemented. Final source `c3262603` passed 21,735 tests with 43 existing skips in each recorder mode against all thirteen exact declared minima. Five evidence-backed floor increases, the approved manual Pydantic pin alignment, blocking CI job and matching policy are committed. Review WR-01 is fixed; independent re-review has zero open findings. Hosted CI evidence remains pending (WINDOWS 75), so this is not phase acceptance or STAB-05 completion.
 
 - Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 
@@ -97,15 +99,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
-- Phase 07.2 plan 01 complete (ea608d71): both candidate full runs passed 21,649 tests/43 existing skips, manual manage session 494 passed, strict docs passed. Five floor increases and approved Pydantic pin alignment committed. WINDOWS 74 closed; 72/73 and version-specific skips preserved. Plan 02 fresh declared-floor install and plan 03 final/hosted evidence remain.
+- Phase 07.2: AC1 and AC2's hosted confirmation remain open. The read-only query for source `c326260301b099247a99f44d510ebdef1847fd9a` succeeded with no matching run. Normal shipping must supply a successful hosted dependency-floors log; local evidence cannot substitute. WINDOWS 75 tracks this receipt. Existing WINDOWS 72/73 and the documented skips remain unchanged.
 
-- Historical checkpoint, resolved by user option 1 on 2026-12-05: Phase 07.2 plan 01 halted after task 1 (commits 4495e7c7/62c364ae). Both golden environments pass 60 tests.
-  The initial full candidate run failed: 117 failures, 19 collection errors, 19,629 passed, 43 skipped.
-  Pydantic 2.9.0 is the first focused-passing stable candidate; raising the package floor conflicts with the
-  preserved manage_report_floor pin of 2.2.1 (resolver confirmed). Decide whether to amend that pin or permit
-  bounded source compatibility work. No dependency floor is accepted, and Guardian/polymorphic investigation
-  plus both full passing runs remain outstanding. Plans 02/03 are blocked by halted 01. Evidence: 07.2-01-SUMMARY.md,
-  commit f3483bfe, WINDOWS entry 74. STAB-05 remains open; no hosted CI or phase-completion claim.
+- Resolved Phase 07.2 checkpoint: the initial candidate run failed with 117 failures and 19 collection errors. User option 1 authorized the manual Pydantic pin amendment on 2026-12-05; dependency probes and complete passing runs subsequently established the accepted local baseline. The original failures and checkpoint remain in 07.2-01-SUMMARY.md and commit `f3483bfe`; WINDOWS 74 is closed.
 
 - Phase 06.67 plan 01 is complete: full Python 21,445 passed (29 existing skips, six warnings), docs 833,
   JavaScript 584, browser 45, navigation 11 and Node contracts 13 passed; strict docs build passed.
@@ -130,9 +126,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T22:16:26.647Z
-Stopped at: Phase 07.2 plan 01 task 2 — resumed with approved D-07 amendment
-Resume file: .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-01-SUMMARY.md
+Last session: 2026-12-06T00:28:47Z
+Stopped at: Phase 07.2 final verification; all plans implemented, hosted receipt pending
+Resume file: .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-VALIDATION.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

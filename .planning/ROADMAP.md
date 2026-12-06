@@ -102,6 +102,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 7: Theme-surface stability policy (#446)** - rc1 wave 3: theme/extension tiers, public icon renderer and registry guards; check IDs/floors split to 07.1/07.2. (completed 2026-12-06)
 - [x] **Phase 07.1: Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) (INSERTED)** - rc1 wave 3: condition-unique check IDs, reference inventory and stable-ID policy. (completed 2026-12-05)
 - [x] **Phase 07.2: Test the declared dependency floors in CI and document them (STAB-05) (#448) (INSERTED)** - rc1 wave 3: CI-tested direct-dependency floors and documented Bootstrap target. (completed 2026-12-06)
+- [ ] **Phase 07.3: Render stock card actions without filled buttons and document the emphasis rule (#466) (INSERTED)** - Outline stock card actions and document semantic variants and emphasis guidance; optional before rc1.
 - [ ] **Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)** - rc1 wave 4, alone: release PR, readiness evidence and ordered maintainer launch.
 
 ## Backlog decisions
@@ -3350,6 +3351,33 @@ Plans:
 **Wave 4** *(blocked on Wave 3 completion)*
 - [x] 07.2-04-PLAN.md
 
+### Phase 07.3: Render stock card actions without filled buttons and document the emphasis rule (#466) (INSERTED)
+
+**Goal:** The stock card list renders no filled button inside a card, its lead action stays visually distinct, and the button reference states the emphasis rule for themes and projects.
+**Source:** [Issue #466](https://github.com/jacob-consulting/django-crud-views/issues/466). Its fixed decisions are planning inputs, not questions to reopen.
+**Requirements:** All six acceptance criteria in #466, preserved below; no new stable API or enforcement contract.
+**Depends on:** Phase 7
+**Scheduling:** Prefer landing before Phase 8's rc1 cut to keep the old pattern out of launch demos and references. This presentation change is neither breaking nor an rc1 blocker; Phase 8 gains no hard dependency.
+**Fixed scope:**
+- Change only four stock values: `card:primary` to `btn btn-outline-primary btn-sm`; `card:secondary`, `card:danger` and `card:menu-toggle` to `btn btn-outline-secondary btn-sm`. Keep `card:tertiary` and all non-card defaults unchanged.
+- Keep `variant="primary"` in card examples and demos. Variants remain semantic; the class table controls emphasis by location. Repeated list/card actions are unfilled; a container declares at most one primary, with none allowed. Filled buttons belong to page-level regions, including form submits and toolbars where a theme fills `context:primary`.
+- Add an Emphasis subsection under Variants in `docs/reference/buttons.md`, identify the stock bulk toolbar as the deliberate exception and link `bulk_actions.md`. The rule is Presentation-tier guidance, not checked today; do not change `stability.md` or promise it will never be checked.
+- Update the class table and the three filled-card customization examples in `buttons.md`/`theme.md`. Add a Changed changelog entry with the four-value setting that restores the old look; no Breaking entry or migration-guide edit.
+- Update existing literal assertions/card goldens and add one stock-card rendering regression test rejecting the `btn-primary` class token inside cards with a primary lead action.
+**Acceptance criteria:**
+1. `get_button_classes()` returns the four specified values; `card:tertiary` and every non-card key are unchanged.
+2. With real Bootstrap in a browser, `examples/bootstrap5/card_view` shows no filled button inside a card, and Details remains distinguishable from Edit.
+3. The new regression test fails when `card:primary` is restored to `btn btn-primary btn-sm`.
+4. The Emphasis subsection, class table and three customization examples agree with the rule; `mkdocs build --strict` passes.
+5. CHANGELOG has the Changed entry and restore setting; `docs/migrating-1.0.md` is untouched.
+6. The full suite passes; the diff touches no template and no Python outside `button_classes.py` and tests.
+**Out of scope:** Python APIs/class keys/markup, bulk buttons (#400 D-03), `form:delete`, enforcement/system checks (separate #467 for 1.1.0), rendered-page primary counts and theme-repository changes. Downstream theme class updates are separate work.
+**Coordination:** Preserve concurrent changelog additions. Wording, regression fixture/file and golden-update method remain implementation choices within #466's fixed decisions.
+**Plans:** 0/1 plans executed
+
+Plans:
+- [ ] 07.3-01-PLAN.md — Outline stock card actions, align emphasis documentation, and verify rendering and preservation.
+
 ### Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
 
 **Goal:** Publish rc1 from a verified main commit, align the themes, Extensions and skill releases, then announce it and start the at-least-six-week rc period.
@@ -3508,6 +3536,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 7. Theme-surface stability policy (#446) | 4/4 | Complete    | 2026-12-06 |
 | 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 1/1 | Complete    | 2026-12-05 |
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 4/4 | Complete    | 2026-12-06 |
+| 07.3. Render stock card actions without filled buttons and document the emphasis rule (#466) | 0/1 | Planned | - |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 0/TBD | Not planned | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

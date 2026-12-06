@@ -143,7 +143,8 @@ def dependency_floors(session):
     try:
         session.install("--resolution", "lowest-direct", f".[{','.join(RUNTIME_FLOOR_EXTRAS)}]")
         session.install("--only-binary=lxml", "--constraint", str(constraints), ".[test]")
-        import_env = {"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": "0"}
+        # A caller's pytest selection must not narrow either complete suite.
+        import_env = {"PYTHONPATH": "", "PYTEST_ADDOPTS": "", "CV_ACCESS_RECORD_REQUESTS": "0"}
         # The external uv comes from CI's hashed tools, not from test dependencies.
         interpreter = str(Path(session.virtualenv.location) / "bin" / "python")
         session.run("uv", "pip", "check", "--python", interpreter, external=True, env=import_env)

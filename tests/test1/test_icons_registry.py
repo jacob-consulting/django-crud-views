@@ -1,3 +1,5 @@
+from unittest.mock import Mock
+
 import pytest
 from django.test import override_settings
 from django.utils.html import format_html
@@ -7,6 +9,7 @@ from crud_views.lib.icons import (
     BOOTSTRAP_ICONS,
     DEFAULT_ICONS,
     Icon,
+    get_icon_renderer,
     get_icons,
     register_icon_library,
     register_icons,
@@ -111,6 +114,125 @@ def test_custom_renderer_dotted_path():
 def test_theme_library_registration():
     register_icon_library("tb", renderer="font", **{"class": "ti ti-{name}"})
     assert render_icon("tb:eye") == '<i class="ti ti-eye" aria-hidden="true"></i>'
+
+
+def test_theme_consumer_resolves_registered_renderer_without_calling_it():
+    calls = []
+
+    def renderer(name, *, css, config):
+        calls.append((name, css, config))
+        return format_html("<i>{}</i>", name)
+
+    register_icon_library("theme", renderer=renderer)
+    register_icons({"theme-detail": "theme:eye"})
+    resolved = resolve_icon("theme-detail")
+    assert resolved == ("theme", "eye")
+    lookup = getattr(icons_module, "get_icon_renderer", None)
+    assert callable(lookup), "The public renderer lookup must be available to theme consumers"
+    assert lookup(resolved[0]) is renderer
+    assert calls == []
+
+
+def test_renderer_lookup_resolves_dotted_callable_once_without_calling_it(monkeypatch):
+    renderer = Mock(wraps=xy_renderer)
+    monkeypatch.setattr("tests.test1.test_icons_registry.xy_renderer", renderer)
+    importer = Mock(wraps=icons_module.import_string)
+    monkeypatch.setattr(icons_module, "import_string", importer)
+    path = "tests.test1.test_icons_registry.xy_renderer"
+    with override_settings(CRUD_VIEWS_ICON_LIBRARIES={"xy": {"renderer": path}}):
+        assert get_icon_renderer("xy") is renderer
+        assert get_icon_renderer("xy") is renderer
+    importer.assert_called_once_with(path)
+    renderer.assert_not_called()
+
+
+@pytest.mark.parametrize("renderer_config", [{}, {"renderer": "font"}])
+@pytest.mark.parametrize("class_config", [{}, {"class": None}, {"class": 5}, {"class": "x-{unknown}"}])
+def test_renderer_lookup_does_not_validate_font_class(renderer_config, class_config):
+    with override_settings(CRUD_VIEWS_ICON_LIBRARIES={"xy": {**renderer_config, **class_config}}):
+        assert get_icon_renderer("xy") is icons_module.font_renderer
+
+
+@pytest.mark.parametrize("prefix", ["unknown", ""])
+def test_renderer_lookup_returns_none_for_unknown_prefix(prefix):
+    assert get_icon_renderer(prefix) is None
+
+
+@pytest.mark.parametrize(
+    "config",
+    [
+        None,
+        "font",
+        [],
+        {"renderer": None},
+        {"renderer": 5},
+        {"renderer": "os.sep"},
+        {"renderer": "no.such.module.render"},
+    ],
+)
+def test_renderer_lookup_returns_none_for_unusable_library(config):
+    with override_settings(CRUD_VIEWS_ICON_LIBRARIES={"xy": config}):
+        assert get_icon_renderer("xy") is None
+
+
+def test_renderer_lookup_handles_import_exceptions(monkeypatch):
+    monkeypatch.setattr(icons_module, "import_string", _boom)
+    with override_settings(CRUD_VIEWS_ICON_LIBRARIES={"xy": {"renderer": "some.module.render"}}):
+        assert get_icon_renderer("xy") is None
+
+
+def test_renderer_lookup_preserves_package_theme_project_precedence():
+    project_renderer = Mock()
+    with override_settings(CRUD_VIEWS_ICON_LIBRARIES={}):
+        assert get_icon_renderer("far") is icons_module.font_renderer
+        register_icon_library("far", renderer=xy_renderer)
+        assert get_icon_renderer("far") is xy_renderer
+        with override_settings(CRUD_VIEWS_ICON_LIBRARIES={"far": {"renderer": project_renderer}}):
+            assert get_icon_renderer("far") is project_renderer
+            register_icon_library("far", renderer="font")
+            assert get_icon_renderer("far") is project_renderer
+        assert get_icon_renderer("far") is icons_module.font_renderer
+    project_renderer.assert_not_called()
+
+
+def test_renderer_lookup_refreshes_after_library_registration():
+    assert get_icon_renderer("xy") is None
+    register_icon_library("xy", renderer=xy_renderer)
+    assert get_icon_renderer("xy") is xy_renderer
+    register_icon_library("xy", renderer="font")
+    assert get_icon_renderer("xy") is icons_module.font_renderer
+
+
+def test_renderer_lookup_refreshes_after_icon_registration_and_settings(monkeypatch):
+    importer = Mock(wraps=icons_module.import_string)
+    monkeypatch.setattr(icons_module, "import_string", importer)
+    path = "tests.test1.test_icons_registry.xy_renderer"
+    with override_settings(CRUD_VIEWS_ICON_LIBRARIES={"xy": {"renderer": path}}):
+        assert get_icon_renderer("xy") is xy_renderer
+        assert importer.call_count == 1
+        register_icons({"lookup-test": "xy:eye"})
+        assert get_icon_renderer("xy") is xy_renderer
+        assert importer.call_count == 2
+        with override_settings(CRUD_VIEWS_ICONS={"lookup-test": "xy:star"}):
+            assert get_icon_renderer("xy") is xy_renderer
+            assert importer.call_count == 3
+        assert get_icon_renderer("xy") is xy_renderer
+        assert importer.call_count == 4
+
+
+@pytest.mark.parametrize(
+    "value,expected",
+    [
+        (None, None),
+        ("", None),
+        (" \t\n", None),
+        ("fa-solid fa-truck", ("", "fa-solid fa-truck")),
+        ("  detail ", ("far", "eye")),
+        ("unknown:eye", ("unknown", "eye")),
+    ],
+)
+def test_public_consumer_parser_retains_empty_raw_and_semantic_values(value, expected):
+    assert resolve_icon(value) == expected
 
 
 def test_bootstrap_preset_covers_exactly_default_names():

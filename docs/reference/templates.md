@@ -258,6 +258,154 @@ class FooListView(MySpecialBase, ListView): ...
     Point the override at a normal base template — one that extends your own
     site base (e.g. `{% extends "base.html" %}`) or none at all.
 
+## Stable theme template contexts
+
+These loader names and their documented contexts are **stable at 1.0** under the
+[theme compatibility policy](../development/stability.md#theme-and-extension-api).
+Override them through Django's normal template loaders. The entry point matters: a tag may preserve
+the caller's context, build a fresh request context, or pass only its own fragment data.
+
+| Template | Entry point | Supplied context |
+|---|---|---|
+| `crud_views/modal/shell.html` | `cv_config` includes the shell | No required variables; see [Modal shell](#modal-shell). |
+| `crud_views/snippets/form_frame.html` | Inherited by stock form content | No required variables; see [Form frame](#form-frame). |
+| `crud_views/table/bootstrap5.html` | django-tables2 `render_table` | `table` and caller `request`; see [Table](#table). |
+| `crud_views/tags/alert.html` | `cv_alert`; also used for messages and deletion feedback | `alert` mapping; see [Alert](#alert). |
+| `crud_views/tags/card.html` | `cv_card object` | `object`, `view`, `request` and request context processors; see [Card](#card). |
+| `crud_views/tags/list_filter.html` | `cv_render_filter` on a filter-enabled view | `cv_filter_pinned`, `cv_filter_expanded`, inherited `filter` and `view`; see [Filter panel](#filter-panel). |
+| `crud_views/tags/list_filter.inner.html` | Included by the filter panel | `filter.form`, optional `filter.form.helper`, `view`; see [Filter form](#filter-form) for stock requirements. |
+| `crud_views/view_card.content.html` | Card-list view content | `object_list`, `view`, `request`, pagination inputs; see [Card list](#card-list). |
+| `crud_views/tags/breadcrumb.html` | `cv_breadcrumb` | Resolved `items`; see [Breadcrumb](#breadcrumb). |
+
+The [base/layout blocks](#what-to-put-in-it), [ViewSet Navigation context](#viewset-navigation-context)
+and [bulk template contracts](bulk_actions.md#template-integration) retain their existing promises separately.
+Other leaf-template contexts are provisional unless explicitly covered by an existing stable contract;
+minor changes require changelog and migration notes, and patch releases preserve compatibility. Stable
+filenames and inputs do not freeze default CSS values or icon glyphs, or publish private Python producers.
+
+### Modal shell
+
+The stock shell needs no context variables. It supplies the three stable IDs `cv-modal`,
+`cv-modal-dialog` and `cv-modal-content`; the content container starts empty and modal content is inserted
+later. Preserve these targets in an override and follow the [modal adapter contract](javascript.md#a-non-bootstrap-modal).
+The shell does not supply a view, form or request.
+
+### Form frame
+
+The stock frame needs no variables. Its `cv_form_frame` block contains `cv_form_body`; an extending
+template supplies the body, while a theme can wrap `{{ block.super }}` in the outer block. Inheritance
+retains the enclosing view context. The frame itself supplies no form, helper or CSRF token and renders
+nothing with an empty body. Keep [page-owned forms and selected helpers](theme.md#page-owned-form-helpers)
+under their existing ownership rules when adding wrappers.
+
+### Alert
+
+The frame receives one `alert` mapping. Through `cv_alert`, all of these fields are supplied:
+
+| Field | Meaning and optionality |
+|---|---|
+| `level` | Normalized `debug`, `info`, `success`, `warning` or `error`; unknown input becomes `info`. |
+| `icon_name` | Semantic message icon name derived from the normalized level. |
+| `heading` | Optional heading; empty by default. |
+| `text` | Optional body text; empty by default. |
+| `items` | Optional list body; an empty list by default. |
+| `body_template` | Body loader name; a supplied template takes precedence, otherwise nonempty items select the list body and empty items select the text body. |
+| `dismissible` | Boolean, false by default; enables the dismiss control. |
+| `extra_tags` | Extra frame classes, empty by default; escaped unconditionally. |
+
+The real `cv_alert` tag preserves caller context, so a custom body template can read application keys as
+well as `alert`. It restores any previous caller `alert` value afterward. Plain heading/text/items remain
+escaped even when the caller disables autoescaping; explicitly trusted Django safe values retain their
+usual meaning. Do not mark untrusted values safe. The frame includes `alert.body_template`, so an override
+must keep that body composition or deliberately replace it. Dismiss controls use the documented
+[alert adapter hook](javascript.md#dismissible-alerts). Other entry points, such as flash messages, supply
+their own context; they do not imply that arbitrary page keys are available. The mapping is a template
+contract, not a public alert-data constructor. See [messages](messages.md) for application usage.
+
+### Table
+
+The normal django-tables2 `render_table` entry point supplies `table`. Its bound columns, rows, attributes,
+cell rendering and ordering follow [django-tables2's table semantics](https://django-tables2.readthedocs.io/en/latest/pages/api-reference.html#django_tables2.tables.Table),
+not a separate package-owned schema. The caller's `request` is required for sorting and pagination query
+links, which retain unrelated GET parameters. Configure ordering/pagination through the existing table/view
+APIs; rendering this template does not configure them itself.
+
+Header and footer rendering are conditional on the table's settings and footer data. An empty table uses
+its optional `empty_text`. Pagination renders only when the table has a page and more than one page;
+`table.page` and `table.paginator` are therefore conditional inputs. Existing django-tables2 block names
+remain available. Preserve the guards inside `pagination.previous` and `pagination.next` when overriding
+them: those blocks also run at unavailable ends. See [list views](list_view.md).
+
+### Card
+
+`cv_card object` selects the owning view's `cv_card_template` and supplies the rendered `object`, the
+owning `view` and its `request`. It renders with that request so configured context processors run,
+including CSRF support for POST forms in the card. Arbitrary caller keys are not forwarded. A direct
+include must arrange its own context and cannot assume the tag ran those processors.
+
+The stock card locally resolves `group` through the card-action-group tag, then renders its `inline`
+buttons and `menu` actions. Overrides can retain this composition and the existing card blocks without
+constructing groups themselves. The filename/context promise does not expose a public action-group
+constructor or waive destination permission checks. See [card views](card-list-view.md) and
+[action menus](action_menus.md) for the existing action declarations and rendering behavior.
+
+### Filter panel
+
+The filter mixin supplies `cv_filter_pinned` and `cv_filter_expanded`. A pinned panel is always expanded;
+otherwise expansion follows the view's current filter state. `cv_render_filter` passes the flattened
+caller context, including `filter` and `view`, into the panel and its inner include. It does not create
+a new request context; request-dependent keys must already be present in the caller.
+
+The stock pinned branch uses `filter-pinned`. The unpinned branch uses `filter-collapse` and shows or
+hides that panel according to `cv_filter_expanded`. Preserve the existing
+[filter toggle contract](javascript.md#the-filter-toggle-contract) when changing its markup.
+
+### Filter form
+
+The inner fragment uses `filter.form` and the owning `view` for its filter heading, inheriting the panel's
+caller context. `filter.form.helper` is optional at the producer boundary: the mixin attaches one when
+`formhelper_class` is configured, and the form may supply its own. **The stock inner template explicitly
+passes that helper to crispy**, so rendering fields with the stock inner template requires a compatible
+helper; it does not supply a missing one. Without that attribute, rendering may raise a missing-variable
+error or produce no fields, depending on the crispy-forms version. A helper-free theme override can render
+`{{ filter.form }}` using Django's native fields.
+
+The fragment owns an independent `<form id="filter-form" method="get">`. Keep it outside page POST forms
+and use a non-wrapping GET helper (`form_tag=False`), such as the documented `ListViewFilterFormHelper`,
+with stock rendering. This helper belongs to the filter; it is not the page-owned `cv_form_helper` selected
+by `cv_render_form`. The page form/helper/CSRF contract does not transfer ownership to the filter or remove
+the GET wrapper. See [filter setup](list_view.md) and [page-owned helpers](theme.md#page-owned-form-helpers).
+
+### Card list
+
+A card-list view supplies `object_list`, its owning `view` and `request`. The fragment loops over the
+current page's objects, calling `cv_card` for each one; an empty list renders the translated empty-state
+message. The view's `cv_card_container_class` controls each card's column wrapper.
+
+`is_paginated` controls pagination. When true, `page_obj` and `paginator` describe the current page and
+available pages; links retain unrelated GET parameters from `request`. With pagination disabled those
+objects can be absent or `None`, and no pagination controls render. These are Django list-view objects,
+not a new pagination record format.
+
+The stock fragment delegates [ordering](card-list-view.md#ordering) and
+[bulk selection](bulk_actions.md#template-integration) to their existing contracts. Its bulk integration
+plumbing remains internal; the stable filename/context does not make every accessed view attribute public
+or let rendering authorize bulk submissions. Overrides that replace those integrations must retain their
+documented form ownership, controls and request checks.
+
+### Breadcrumb
+
+`cv_breadcrumb` supplies `items`, an ordered sequence of resolved entries with `title` and optional
+`url` (normally `None` for a title-only entry). Missing/empty breadcrumbs supply an empty sequence and
+the stock fragment renders nothing. Earlier entries link only when a URL is present. The final entry
+always renders as current-page text with `aria-current="page"`, even if it has a URL; titles retain
+Django escaping.
+
+The inclusion tag supplies only this fragment data, with no promise of caller `request`, `view` or
+arbitrary application keys. It does not resolve permissions in the template. The existing
+[breadcrumb declarations and destination checks](breadcrumb.md) remain responsible for producing the
+trail; documenting resolved items does not publish private ancestry or permission helpers.
+
 <a id="object-navbar-context"></a>
 
 ## ViewSet Navigation context

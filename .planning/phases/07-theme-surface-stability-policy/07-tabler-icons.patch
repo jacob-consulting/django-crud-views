@@ -1,0 +1,89 @@
+From 7cecbc7a7b367194f31018fc387abfb07d24227a Mon Sep 17 00:00:00 2001
+From: Alexander Jacob <alexander.jacob@jacob-consulting.de>
+Date: Sat, 5 Dec 2026 17:56:41 +0000
+Subject: [PATCH] fix(07-04): use public core icon APIs in Tabler checks
+
+---
+ src/crud_views_tabler/checks.py               | 10 ++---
+ .../test_public_icon_checks.py                | 40 +++++++++++++++++++
+ 2 files changed, 45 insertions(+), 5 deletions(-)
+ create mode 100644 tests/crud_views_tabler/test_public_icon_checks.py
+
+diff --git a/src/crud_views_tabler/checks.py b/src/crud_views_tabler/checks.py
+index 337bf59..eba5387 100644
+--- a/src/crud_views_tabler/checks.py
++++ b/src/crud_views_tabler/checks.py
+@@ -1,4 +1,4 @@
+-from crud_views.lib.icons import _get_renderers, _icon_str, get_icons
++from crud_views.lib.icons import get_icon_renderer, get_icons, resolve_icon
+ from django.core.checks import CheckMessage, Tags, Warning, register
+ 
+ from crud_views_tabler.icons import render
+@@ -9,13 +9,13 @@ from django_tabler.icons import ICONS
+ def check_tabler_icons(app_configs=None, **kwargs) -> list[CheckMessage]:
+     """Warn when a ``tabler:`` icon value has no SVG path in ``django_tabler.icons.ICONS``."""
+     messages: list[CheckMessage] = []
+-    if _get_renderers().get("tabler") is not render:
++    if get_icon_renderer("tabler") is not render:
+         return messages  # the project remapped the prefix to another renderer
+     for key, value in get_icons().items():
+-        stripped = _icon_str(value)
+-        if stripped is None or not stripped.startswith("tabler:"):
++        resolved = resolve_icon(value)
++        if resolved is None or resolved[0] != "tabler":
+             continue
+-        name = stripped.split(":", 1)[1]
++        _, name = resolved
+         if name not in ICONS:
+             messages.append(
+                 Warning(
+diff --git a/tests/crud_views_tabler/test_public_icon_checks.py b/tests/crud_views_tabler/test_public_icon_checks.py
+new file mode 100644
+index 0000000..c8a6ca4
+--- /dev/null
++++ b/tests/crud_views_tabler/test_public_icon_checks.py
+@@ -0,0 +1,40 @@
++"""Theme diagnostics follow core's public icon parsing and renderer lookup."""
++
++import pytest
++from django.test import override_settings
++
++from crud_views_tabler.checks import check_tabler_icons
++
++
++@pytest.mark.parametrize(
++    ("value", "warns"),
++    [
++        (None, False),
++        ("", False),
++        ("   ", False),
++        (5, False),
++        ("raw-icon-class", False),
++        ("far:eye", False),
++        ("unknown:missing", False),
++        ("tabler:user", False),
++        (" tabler:user ", False),
++        ("tabler:does-not-exist", True),
++        (" tabler:does-not-exist ", True),
++        ("tabler:", True),
++        ("tabler:missing:part", True),
++    ],
++)
++def test_icon_value_diagnostics(value, warns):
++    with override_settings(CRUD_VIEWS_ICONS={"probe": value}):
++        messages = check_tabler_icons()
++    assert len(messages) == int(warns)
++    if warns:
++        assert messages[0].id == "crud_views_tabler.W001"
++        assert f"Icon 'probe' = {value!r}:" in messages[0].msg
++
++
++def test_semantic_value_uses_public_resolution():
++    with override_settings(CRUD_VIEWS_ICONS={"probe": "target", "target": "tabler:does-not-exist"}):
++        messages = check_tabler_icons()
++    assert len(messages) == 2
++    assert any("Icon 'probe' = 'target':" in message.msg for message in messages)
+-- 
+2.43.0
+
+

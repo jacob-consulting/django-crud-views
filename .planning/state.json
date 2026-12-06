@@ -391,7 +391,7 @@
     {
       "number": "7",
       "name": "Theme-surface stability policy (#446)",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "07.1",
@@ -412,7 +412,7 @@
   "next": {
     "command": "$gsd-progress --next",
     "label": "Advance to the next step (plan phase 06.69)",
-    "reason": "Wave 2 implementation complete; ship Phase 06.67 before continuing wave 3."
+    "reason": "Phase 78 of 82 — needs a plan"
   },
-  "updated_at": "2026-12-05T15:19:55.815163+00:00"
+  "updated_at": "2026-12-06T08:01:19.625Z"
 }

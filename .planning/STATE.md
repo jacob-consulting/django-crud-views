@@ -3,17 +3,17 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "07.2"
 current_phase_name: "Test the declared dependency floors in CI and document them (STAB-05) (#448)"
-current_plan: "03"
-status: blocked
-stopped_at: Phase 07.2 verification found one external evidence gap; hosted CI receipt pending
-last_updated: "2026-12-06T00:36:41Z"
+current_plan: "04"
+status: ready_to_execute
+stopped_at: Phase 07.2 gap plan 04 checked and ready; hosted CI receipt remains pending
+last_updated: "2026-12-06T07:52:56.889Z"
 last_activity: 2026-12-06
-last_activity_desc: Verification recorded 16/18 truths; only AC1 and AC2 hosted confirmation remain open
-state_head: 49a454ba
+last_activity_desc: Gap plan 04 passed independent review after one revision; all requirements and 12 decisions covered
+state_head: 977a42aa904768161189eaf9eb62dfb8821255e1
 progress:
   total_phases: 82
   completed_phases: 76
-  total_plans: 420
+  total_plans: 421
   completed_plans: 420
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -29,17 +29,17 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 
 ## Current Position
 
-Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — HOSTED EVIDENCE PENDING
-Current Plan: 03 — all three plans implemented and summarized
-Total Plans in Phase: 3
-Status: Verification gaps_found — 16/18 truths verified; one grouped external evidence gap
-Last activity: 2026-12-06 — Final verifier confirmed local implementation and 19 focused checks; no new implementation gap
-Next: GSD routes to `$gsd-plan-phase 07.2 --gaps`. The only gap is a successful hosted dependency-floors receipt with all thirteen versions and both full recorder runs; obtain it through the authorized publication/CI path and re-verify. No implementation repair is currently prescribed. STAB-05 remains pending.
+Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — READY TO EXECUTE
+Current Plan: 04 — hosted evidence gap closure; implementation plans 01–03 complete
+Total Plans in Phase: 4
+Status: Ready to execute gap plan 04; phase acceptance and STAB-05 remain pending
+Last activity: 2026-12-06 — Plan 04 passed independent review with zero findings; six commands validated, 12/12 decisions and all 13 coverage items accounted for
+Next: `$gsd-execute-phase 07.2 --gaps-only` runs plan 04: prepare/publish the phase branch and draft PR, collect the exact hosted floor-job receipt, and hand it to independent reverification. No source repair is currently prescribed. Planning performed no push or PR creation.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
 Completed Phases: 76
-Progress: 76/81 active phases complete ([█████████░] 94%); 420/420 retained plans have matching summaries.
+Progress: 76/81 active phases complete ([█████████░] 94%); 420/421 retained plans have matching summaries; gap plan 07.2-04 is ready.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -52,7 +52,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Accepted Work and Evidence Limits
 
-- Phase 07.2: 3/3 plans implemented. Final source `c3262603` passed 21,735 tests with 43 existing skips in each recorder mode against all thirteen exact declared minima. Five evidence-backed floor increases, the approved manual Pydantic pin alignment, blocking CI job and matching policy are committed. Review WR-01 is fixed; independent re-review has zero open findings. Hosted CI evidence remains pending (WINDOWS 75), so this is not phase acceptance or STAB-05 completion.
+- Phase 07.2: All three implementation plans are complete; the fourth plan closes hosted evidence only. Final source `c3262603` passed 21,735 tests with 43 existing skips in each recorder mode against all thirteen exact declared minima. Five evidence-backed floor increases, the approved manual Pydantic pin alignment, blocking CI job and matching policy are committed. Review WR-01 is fixed; independent re-review has zero open findings. Hosted CI evidence remains pending (WINDOWS 75), so this is not phase acceptance or STAB-05 completion.
 
 - Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 
@@ -99,7 +99,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
-- Phase 07.2: AC1 and AC2's hosted confirmation remain open. The read-only query for source `c326260301b099247a99f44d510ebdef1847fd9a` succeeded with no matching run. Normal shipping must supply a successful hosted dependency-floors log; local evidence cannot substitute. WINDOWS 75 tracks this receipt. Existing WINDOWS 72/73 and the documented skips remain unchanged.
+- Phase 07.2: AC1 and AC2's hosted confirmation remain open. The read-only query for source `c326260301b099247a99f44d510ebdef1847fd9a` succeeded with no matching run. Plan 04 supplies an explicit pre-acceptance draft-PR trigger because normal shipping requires passed verification first. Local evidence cannot substitute for the successful hosted job. WINDOWS 75 tracks this receipt; existing WINDOWS 72/73 and the documented skips remain unchanged. The prior 16/18 verification remains historical; adding plan 04 changes its covered planning inputs, so execute-phase must regenerate it after the receipt.
 
 - Resolved Phase 07.2 checkpoint: the initial candidate run failed with 117 failures and 19 collection errors. User option 1 authorized the manual Pydantic pin amendment on 2026-12-05; dependency probes and complete passing runs subsequently established the accepted local baseline. The original failures and checkpoint remain in 07.2-01-SUMMARY.md and commit `f3483bfe`; WINDOWS 74 is closed.
 
@@ -126,9 +126,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-06T00:36:41Z
-Stopped at: Phase 07.2 verification gaps_found; all plans implemented, hosted receipt pending
-Resume file: .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-VERIFICATION.md
+Last session: 2026-12-06T07:52:56Z
+Stopped at: Phase 07.2 gap planning complete; plan 04 ready for execution
+Resume file: .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-04-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

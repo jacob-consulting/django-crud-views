@@ -503,7 +503,7 @@ def icon_check_messages() -> list[CheckMessage]:
                 DjangoWarning(
                     f"Icon {key!r} = {value!r} refers to another icon name; use 'prefix:name' or a raw class.",
                     hint="Use a 'prefix:name' value or a raw CSS class.",
-                    id="crud_views.W352",
+                    id="crud_views.W357",
                 )
             )
 

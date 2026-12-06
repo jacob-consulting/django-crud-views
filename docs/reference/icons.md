@@ -30,7 +30,7 @@ order:
 1. **Semantic name** - no colon and present in the resolved icon table (`"detail"`, `"person"`). The table value is
    looked up and then read as either a `prefix:name` value or, when it has no colon, a raw CSS class. Only one lookup
    step is made: a table entry pointing to
-   another semantic name is not followed (system check `crud_views.W352` flags it).
+   another semantic name is not followed (system check `crud_views.W357` flags it).
 2. **`prefix:name`** - `prefix` is looked up in the library registry and its renderer receives `name`
    (`far:eye`, `bi:person`, `xy:rocket`).
 3. **Raw CSS class** - anything else without a colon (`"fa-solid fa-truck"`) renders as `<i class="...">`.
@@ -498,7 +498,8 @@ register the same key, the one whose `ready()` runs later wins, which is the one
 | `crud_views.E354` | error | a library with the `font` renderer has no `class` entry, or its `class` is not a valid format string, or a host library's `standalone` is not a valid format string with `{name_class}` |
 | `crud_views.E355` | error | a library config is not a dict, its `renderer` is neither `font`, a dotted path nor a callable, its `placement` is neither `element` nor `host`, or `host` is used without the `font` renderer |
 | `crud_views.E356` | error | a `CRUD_VIEWS_ICONS` value, `cv_icon_action` or `cv_icon_header` is neither a str nor `None` |
-| `crud_views.W352` | warning | a `CRUD_VIEWS_ICONS` entry uses an unregistered library prefix, or points to another semantic name |
+| `crud_views.W352` | warning | a `CRUD_VIEWS_ICONS` entry uses an unregistered library prefix |
+| `crud_views.W357` | warning | a `CRUD_VIEWS_ICONS` entry points to another semantic name; alias chaining is unsupported |
 | `crud_views.W353` | warning | `cv_icon_action`, `cv_icon_header` or `ViewSet.icon_header` uses an unregistered library prefix |
 | `viewset.W246` | warning | an object detail group `icon` uses an unregistered library prefix |
 

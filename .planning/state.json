@@ -396,7 +396,7 @@
     {
       "number": "07.1",
       "name": "Make system check IDs unique, document them on a check-ID page, and declare them stable (#447)",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "07.2",

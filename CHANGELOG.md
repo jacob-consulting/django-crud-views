@@ -29,6 +29,11 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Breaking
 
+- **System check identifiers** (#447): the warning for an icon-table semantic-name alias moves from
+  `crud_views.W352` to `crud_views.W357`; unknown icon prefixes keep `crud_views.W352`.
+  Update condition-specific `SILENCED_SYSTEM_CHECKS` entries using the
+  [check-ID migration](docs/migrating-1.0.md#system-check-identifiers).
+
 - **Django minimum** (#448): raised from **4.2.0 to 4.2.8** so workflow migration-drift checks retain the
   pending-migration diagnostic. Refresh pinned constraints using the
   [dependency upgrade instructions](docs/migrating-1.0.md#step-zero-run-the-checks).

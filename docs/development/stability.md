@@ -70,6 +70,8 @@ A minor release may change provisional APIs with changelog and migration guidanc
 A patch release preserves compatibility. Provisional APIs become stable only through
 explicit promotion by the maintainer.
 
+The system-check IDs in the [check-ID reference](../reference/check_ids.md) are stable: they are never renumbered or reused; message wording is not part of this promise.
+
 ## Theme and extension API
 
 | Category | Tier | Canonical inventory |

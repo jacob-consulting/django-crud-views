@@ -17,6 +17,7 @@ ordered by release and issue.
     - [Settings](#settings)
     - [Views and Python code](#views-and-python-code)
 - [Developer-only manage diagnostics](#developer-only-manage-diagnostics)
+- [System check identifiers](#system-check-identifiers)
 
 **Views and Python code**
 
@@ -122,7 +123,7 @@ when the module that builds it is imported: see
 [The GuardianViewSet global-permission key](#the-guardianviewset-global-permission-key).
 
 The new features bring their own checks. They only fire on a misconfigured new setting or attribute, so an upgraded
-project that uses none of them never sees them: `crud_views.E351`, `E354`, `E355`, `E356`, `W352`, `W353`
+project that uses none of them never sees them: `crud_views.E351`, `E354`, `E355`, `E356`, `W352`, `W353`, `W357`
 ([icon libraries](reference/icons.md)), `crud_views.E361`, `W362` ([button classes](reference/buttons.md)),
 `viewset.E209` ([variants](reference/buttons.md)), `viewset.E210` ([card label mode](reference/card-list-view.md)),
 `crud_views.E106`, `viewset.E211`, `W291` ([toolbar and row label modes](reference/action_menus.md)),
@@ -377,6 +378,25 @@ requires `flash_messages.add_notice`. Both GET and POST are gated. Alice/Bob ret
 may read permitted surfaces and inspect diagnostics but cannot execute these actions or open the composer.
 The reusable custom-form defaults are unchanged; copied example declarations should carry their explicit
 `cv_permission` values. See [custom forms](reference/custom_form_view.md).
+
+## System check identifiers
+
+Issue [#447](https://github.com/jacob-consulting/django-crud-views/issues/447) separates two icon warnings so
+each condition can be silenced independently. The checks keep their existing messages, severity and behavior.
+
+| Condition | Old ID | New ID |
+|---|---|---|
+| A `CRUD_VIEWS_ICONS` entry points to another semantic name (unsupported alias chaining) | `crud_views.W352` | `crud_views.W357` |
+
+Update `SILENCED_SYSTEM_CHECKS` according to the condition you intended to silence:
+
+- **Aliases only:** replace `crud_views.W352` with `crud_views.W357`.
+- **Unknown prefixes only:** keep `crud_views.W352`.
+- **Both conditions:** retain `crud_views.W352` and add `crud_views.W357`.
+
+For example, silencing both now uses `SILENCED_SYSTEM_CHECKS = ["crud_views.W352", "crud_views.W357"]`.
+To fix an alias, give the entry a concrete `prefix:name` value or raw CSS class; to fix an unknown prefix,
+correct the prefix or register its library. See [icon values and checks](reference/icons.md).
 
 ## Link access hooks
 

@@ -428,8 +428,8 @@ class LibrarySeedTest(TestCase):
         response = self.client.get(reverse("author-list"))
         for instruction in ("Alice", "Bob", "Ursula", "Guin", "full page", "Contract.author"):
             self.assertContains(response, instruction)
-        tutorial = (Path(__file__).resolve().parents[3] / "docs/getting_started/tutorial-3-forms.md").read_text()
-        exercise = tutorial.split("After seeding the final example", 1)[1]
+        tutorial = (Path(__file__).resolve().parents[3] / "docs/getting_started/tutorial-6-books.md").read_text()
+        exercise = tutorial.split("## Protected deletion with Contract", 1)[1]
         for teaching in (html.fromstring(response.content).text_content(), exercise):
             self.assertIn("plain text", teaching)
             self.assertIn("Book links", teaching)

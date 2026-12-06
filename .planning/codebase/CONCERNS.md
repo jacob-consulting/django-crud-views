@@ -1,19 +1,19 @@
 ---
-last_mapped_commit: 2f390b547a4b96f95518d50d3b2c92e1a117ee29
-last_mapped_at: 2026-12-05
+last_mapped_commit: 5358f51f1d9cf2a4ab89e95e8a1f2166b0079c4d
+last_mapped_at: 2026-12-06
 ---
-<!-- refreshed: 2026-12-05 -->
+<!-- refreshed: 2026-12-06 -->
 # Codebase Concerns
 
-**Analysis Date:** 2026-12-05
+**Analysis Date:** 2026-12-06
 
 ## Tech Debt
 
-**Remaining theme and tutorial API-guard exceptions:**
-- Issue: app-developer declarations, public exports and consumer imports have a three-direction guard, but a finite `PENDING_PHASE_07` set still exempts theme/extension imports. One exact file/module/name exception permits the tutorial example's deep `ListViewFilterFormHelper` import.
-- Files: `tests/test1/test_stability_doc.py`, `docs/development/stability.md`, `examples/bootstrap5/library/views.py`, `.planning/ROADMAP.md`.
-- Impact: theme names in that explicit pending set do not yet have the complete planned inventory/tier guarantees; the tutorial example still teaches a noncanonical helper location. This does not invalidate the app-developer classification or the core/formset template-tag catalogue in `docs/reference/template_tags.md`.
-- Fix approach: Phase 7 owns the theme inventories and removal of `PENDING_PHASE_07`; Phase 06.69 owns the single tutorial import exception. Extend the existing guard rather than adding another scanner. Preserve historical-source and bounded internal-recipe exclusions as intentional contracts.
+**Developer maintainability bounds any cleanup:**
+- Issue: shared view, formset and authorization paths have many interacting extension contracts; abstraction changes impose developer and runtime costs even when tests pass.
+- Files: `CLAUDE.md`, `src/crud_views/lib/view/base.py`, `src/crud_views/lib/formsets/formsets.py`, `src/crud_views/lib/viewset/__init__.py`.
+- Impact: sweeping refactors can make registration, dispatch and save behavior harder to trace without establishing a functional benefit. File size alone is not a defect.
+- Fix approach: preserve proven paths, prefer bounded opt-in additions and justify extra state, queries and abstractions against a demonstrated requirement.
 
 **Placeholder reporting command:**
 - Issue: the command's help promises a report, but its handler contains only `pass`.
@@ -35,7 +35,7 @@ last_mapped_at: 2026-12-05
 
 **Docs CI lacks a job timeout:**
 - Issue: the docs job has no explicit `timeout-minutes`.
-- Files: `.github/workflows/docs.yml`, `.planning/STATE.md`.
+- Files: `.github/workflows/docs.yml`.
 - Impact: a stalled installation/build can consume the platform default duration; this is a retained advisory, not a failing documentation gate.
 - Fix approach: add a bounded timeout during appropriate CI maintenance; retain navigation validation and strict MkDocs building.
 
@@ -43,14 +43,14 @@ last_mapped_at: 2026-12-05
 
 **Boolean detail values lack a text alternative:**
 - Symptoms: true/false property values render only a decorative icon; assistive technology receives no Yes/No value.
-- Files: `src/crud_views_object_detail/templates/crud_views_object_detail/types/default/boolean.html`, `src/crud_views_object_detail/templatetags/crud_views_object_detail.py`, `src/crud_views/lib/icons.py`, `.planning/phases/06.57-document-and-demonstrate-an-explicit-navigation-root-on-a-fl/06.57-UI-REVIEW.md`.
+- Files: `src/crud_views_object_detail/templates/crud_views_object_detail/types/default/boolean.html`, `src/crud_views_object_detail/templatetags/crud_views_object_detail.py`, `src/crud_views/lib/icons.py`.
 - Trigger: stock boolean rendering delegates to `render_icon`, which emits `aria-hidden="true"`; the value template supplies no alternative. Null renders a dash.
-- Workaround: override the boolean template with translated visible or visually hidden text. Verify true, false and null together. This source-confirmed presentation defect is deferred F6, not an unaccepted navigation criterion.
+- Workaround: override the boolean template with translated visible or visually hidden text. Verify true, false and null together. This is a source-confirmed presentation defect, not a newly executed browser finding.
 
 **Shared modal has no title association:**
 - Symptoms: the shell supplies no accessible label/title association; its dynamic visible title has no linked ID.
-- Files: `src/crud_views/templates/crud_views/modal/shell.html`, `src/crud_views/templates/crud_views/modal/content.html`, `src/crud_views/static/crud_views/js/modal.js`, `.planning/phases/06.56-give-experimental-features-their-own-django-app-and-clarify/06.56-UAT.md`.
-- Trigger: open a stock CRUD modal through the shared shell. The inherited unnamed-dialog limitation is explicitly recorded in accepted UAT.
+- Files: `src/crud_views/templates/crud_views/modal/shell.html`, `src/crud_views/templates/crud_views/modal/content.html`, `src/crud_views/static/crud_views/js/modal.js`.
+- Trigger: open a stock CRUD modal through the shared shell; the default templates and lifecycle do not establish an accessible name.
 - Workaround: use a bounded shared-template/lifecycle override associating the title with the dialog. Preserve focus restoration, Close/Escape and repeated content replacement.
 
 ## Security Considerations
@@ -93,6 +93,12 @@ last_mapped_at: 2026-12-05
 
 ## Performance Bottlenecks
 
+**Deletion preview truncation does not bound relation discovery:**
+- Problem: a small visible preview can still require traversal and materialization of the full inspectable related-object graph.
+- Files: `src/crud_views/lib/deletion.py`, `src/crud_views/lib/views/delete.py`, `tests/test1/test_delete_preview_limit.py`.
+- Cause: `_cv_inspect_deletion()` builds the inspection before `_cv_select_delete_preview()` limits rendered nodes; hidden previews also retain protection inspection.
+- Improvement path: measure query/memory costs on representative cascades and distinguish display caps from traversal caps. Preserve protection/completeness semantics in any bounded optimization; no measured latency regression is established here.
+
 **Explicit navigation resolution builds a full recursive result:**
 - Problem: each resolution repeats providers, label coercion, access checks and metadata hooks; per-node application hooks may query.
 - Files: `src/crud_views_experimental/navigation/_resolver.py`, `src/crud_views_experimental/navigation/_diagnostics.py`, `docs/experimental/navigation.md`.
@@ -109,7 +115,7 @@ last_mapped_at: 2026-12-05
 
 **Central views and authorization composition:**
 - Files: `src/crud_views/lib/view/base.py`, `src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/ancestor_db.py`, `src/crud_views_guardian/lib/mixins.py`, `src/crud_views_guardian/lib/views.py`.
-- Why fragile: metaclass registration, MRO, dispatch, parent resolution and ordinary/Guardian permissions meet in shared classes. The base view is roughly 1,370 lines; size alone does not demonstrate a defect.
+- Why fragile: metaclass registration, MRO, dispatch, parent resolution and ordinary/Guardian permissions meet in shared classes. Size alone does not demonstrate a defect.
 - Safe modification: preserve exact registration, actor/gate order, missing-immediate-parent denial and separate own/parent objects. Keep ordinary links supplied-ancestry-only and Cancel's documented exceptions. Extract only when maintainability justifies it under `CLAUDE.md`.
 - Test coverage: `tests/test1/test_authorization_matrix.py`, `tests/test1/test_public_link_access.py`, `tests/test1/test_link_cancel.py`, `tests/test1/test_guardian_composition.py`, `tests/test1/test_guardian_child_link_visibility.py`; arbitrary downstream overrides remain uncertified.
 
@@ -134,14 +140,26 @@ last_mapped_at: 2026-12-05
 **Theme configuration and diagnostic contracts:**
 - Files: `src/crud_views/lib/data_prefix.py`, `src/crud_views/lib/js_config.py`, `src/crud_views/static/crud_views/js/adapters.js`, `src/crud_views/lib/access_trace_runner.py`, `src/crud_views/lib/access_trace_export.py`, `docs/reference/theme.md`, `docs/reference/manage.md`.
 - Why fragile: copied templates must align with registries/configuration/adapter events; diagnostic schemas have versioned field/literal promises and traces use synthetic GETs with stubbed handlers.
-- Safe modification: preserve config tags, absence-only fallbacks and placement precedence; supply adapters for different provider events. Keep trace recording at owning gates and update models/schema/docs together. Phase 7 owns the explicit theme/extension inventory and public icon-renderer work.
-- Test coverage: `tests/test1/test_data_prefix.py`, `tests/test1/test_js_config.py`, `tests/js/adapters.test.js`, `tests/test1/test_access_trace_contract.py`, `tests/test1/test_access_trace_grid.py`; arbitrary middleware/handler side effects and native provider behavior remain outside simulation evidence.
+- Safe modification: preserve config tags, absence-only fallbacks and placement precedence; supply adapters for different provider events. Keep trace recording at owning gates and update models/schema/docs together. Follow the finite theme inventories and public `get_icon_renderer` entry point rather than deep-importing internals.
+- Test coverage: `tests/test1/test_stability_doc.py`, `tests/test1/test_data_prefix.py`, `tests/test1/test_js_config.py`, `tests/js/adapters.test.js`, `tests/test1/test_access_trace_contract.py`, `tests/test1/test_access_trace_grid.py`; arbitrary middleware/handler side effects and native provider behavior remain outside simulation evidence.
 
 **Documentation guards are deliberately bounded static contracts:**
 - Files: `tests/test1/test_stability_doc.py`, `tests/test1/test_template_tag_catalogue.py`, `tests/docs_navigation.py`, `docs/migrating-1.0.md`, `CHANGELOG.md`.
 - Why fragile: the API guard parses a finite declaration grammar, literal top-level `__all__` and imports in complete/incomplete fenced snippets. Plain imports validate module paths without tracing later attribute access. Migration navigation uses the publishing Markdown renderer to compare heading IDs, leading TOC entries and changelog fragments; recipe tests also depend on markers and headings.
 - Safe modification: retain rejection/mutation tests when changing scanner syntax. Keep historical migration/changelog import exclusions explicit. Add each new migration H2 to the grouped leading TOC and preserve inbound anchors; run the docs-navigation check when moving sections. Do not claim these static checks execute documentation snippets or prove arbitrary Python data flow.
 - Test coverage: `tests/test1/test_stability_doc.py` covers blockquoted fences, malformed imports, export/policy mutations and exact exception boundaries; `tests/docs_navigation.py` covers missing fragments, missing TOC entries, empty inventories and duplicate/fenced headings.
+
+**Check-ID inventory guards have a finite source grammar:**
+- Files: `tests/test1/test_check_ids.py`, `docs/reference/check_ids.md`, `docs/development/stability.md`, `docs/migrating-1.0.md`.
+- Why fragile: the nonexecuting AST reader supports explicit emission and forwarding forms and compares the source ID set with explicit reference rows. Unsupported expressions must extend the reader rather than silently disappear.
+- Safe modification: preserve rejection of unresolved expressions and duplicate documented rows. An inventory match does not mechanically prove that distinct conditions never reuse an ID or that historical IDs were never reassigned; review meaning and silencing implications separately. Stable IDs must not be renumbered/reused; the icon-alias split has explicit migration guidance.
+- Test coverage: mutation fixtures exercise missing/stale/hidden rows, callback connections, unsupported expressions, malformed documentation and policy clauses. Repeated literals alone do not establish collisions.
+
+**Tutorial checkpoints are executable but deliberately bounded:**
+- Files: `examples/bootstrap5/test_tutorial_checkpoints.py`, `docs/getting_started/tutorial-1-setup.md`, `docs/getting_started/tutorial-6-books.md`, `examples/bootstrap5/test_docs_sync.py`, `noxfile.py`.
+- Why fragile: the runner accepts a fixed six-stage corpus, allowlisted paths and immediate fenced checkpoint bodies; replacements must represent the intended cumulative project state.
+- Safe modification: update published checkpoint blocks with tutorial edits; retain six fresh projects, ordered migrations, package-origin assertions, per-child 60-second timeout diagnostics and the premature-detail mutation/clean recheck.
+- Test coverage: isolated subprocess checks/migrations, rendered page/action behavior and data survival execute through the example matrix. This certifies marked checkpoints, not arbitrary Markdown fragments, shell walkthrough commands or browser interaction.
 
 **Layout warning proves absence only in inspectable inheritance chains:**
 - Files: `src/crud_views/lib/settings.py`, `docs/reference/templates.md`, `tests/test1/test_settings_checks.py`, `tests/test1/test_base_template_docs.py`.
@@ -165,11 +183,17 @@ last_mapped_at: 2026-12-05
 
 ## Dependencies at Risk
 
-**Dependency floors need complete CI evidence — Phase 07.2/STAB-05:**
-- Risk: regular nox sessions resolve compatible versions rather than proving all direct-dependency floors together. Existing crispy/Pydantic floor sessions have narrower coverage; `manage_report_floor` is manual.
-- Files: `pyproject.toml`, `noxfile.py`, `.github/workflows/tests.yml`, `docs/development/stability.md`, `.planning/ROADMAP.md`.
-- Impact: passing the normal matrix does not prove the oldest permitted dependency set. No newly broken floor is established here.
-- Migration plan: Phase 07.2 owns lowest-direct full-suite CI evidence, resolved versions and the Bootstrap target. Raise floors only with failing-test justification; preserve or deliberately incorporate existing floor coverage. Do not add speculative upper bounds.
+**Dependency compatibility evidence has a defined baseline:**
+- Risk: the exact runtime-floor set is exercised on Python 3.12/Django 4.2.8; this does not prove every dependency minimum against every supported Python/Django combination or the separate example suite.
+- Files: `pyproject.toml`, `noxfile.py`, `.github/workflows/tests.yml`, `docs/development/stability.md`.
+- Impact: compatibility claims must distinguish the complete regular matrix from the exact-minima baseline. No broken declared minimum is established by this inspection.
+- Migration plan: retain blocking `dependency-floors` CI, exact resolved-version checks, installed-distribution origin checks and complete `tests/` runs with recorder off/on. Keep the targeted crispy and manual Pydantic-report gates available; raise a floor only with concrete incompatibility evidence. Do not add speculative upper bounds.
+
+**Bootstrap compatibility is tied to a reference target:**
+- Risk: Bootstrap 5.3.3 is the frontend reference, not a tested minimum or a promise for every Bootstrap 5.x release.
+- Files: `docs/development/stability.md`, `docs/reference/templates.md`, `.github/workflows/downstream.yml`, `tests/js/adapters.test.js`.
+- Impact: alternative frontend versions/providers can differ in native event and focus behavior even when Python dependency-floor tests pass.
+- Migration plan: obtain targeted browser evidence before claiming broader frontend compatibility and review advisory downstream results when adapters or copied markup change.
 
 **Django collector internals:**
 - Risk: deletion relies on internal `Collector` behavior.
@@ -179,19 +203,12 @@ last_mapped_at: 2026-12-05
 
 ## Missing Critical Features
 
-**Remaining release-readiness contracts have explicit owners:**
-- Problem: theme/extension inventories, public icon-renderer access, check-ID policy, tutorial checkpoints and release validation remain required work rather than new architectural feature requests.
-- Files: `.planning/STATE.md`, `.planning/ROADMAP.md`, `docs/development/stability.md`, `src/crud_views/lib/icons.py`, `src/crud_views/lib/check.py`, `src/crud_views/lib/view/label_mode.py`, `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/breadcrumb.py`, `src/crud_views/lib/viewset/__init__.py`.
-- Blocks: complete 1.0 contract/release-readiness claims. Ownership is 06.69 tutorial, 7 theme stability/public icon-renderer helper, 07.1 check IDs, 07.2 dependency floors/STAB-05, and 8 release evidence/launch.
-- Fix ownership: preserve these scopes and existing app-developer, migration and layout contracts. Shared IDs E111/E210/E211/W291/W292 require condition-by-condition investigation in 07.1; repeated literals alone do not prove a collision. Any reassigned condition needs migration guidance for `SILENCED_SYSTEM_CHECKS`, a Breaking changelog entry and a grouped-TOC entry. Phase 8 owns version/changelog cutting, wheel quick-start, crawl and ecosystem launch; no publication is implied here.
+**No additional missing release contract established by this source inspection:**
+- Problem: executable tutorial checkpoints, complete runtime-floor CI, finite theme/extension inventories, public icon-renderer lookup and stable check-ID policy/reference/guards are present. These are not missing-feature findings.
+- Files: `examples/bootstrap5/test_tutorial_checkpoints.py`, `noxfile.py`, `.github/workflows/tests.yml`, `tests/test1/test_stability_doc.py`, `src/crud_views/lib/icons.py`, `tests/test1/test_check_ids.py`, `docs/development/stability.md`, `docs/reference/check_ids.md`.
+- Blocks: source inspection alone cannot establish release-commit validation or publication readiness; keep those claims tied to actual test/build/browser/CI artifacts. Do not infer unfinished features from old planning labels.
 
 ## Test Coverage Gaps
-
-**Tutorial lacks six independent project checkpoints:**
-- What's not tested: creating a clean project incrementally from each tutorial part, then checks/migrations and promised page loads in isolated subprocesses.
-- Files: `docs/getting_started/tutorial-1-setup.md`, `docs/getting_started/tutorial-2-list.md`, `docs/getting_started/tutorial-6-books.md`, `examples/bootstrap5/test_docs_sync.py`, `.planning/ROADMAP.md`.
-- Risk: synchronized finished-example snippets do not establish that each intermediate tutorial state runs.
-- Priority: assigned Phase 06.69; retain the distinct README quick-start and documentation-navigation checks.
 
 **Database-specific concurrency:**
 - What's not tested: PostgreSQL-specific locking/concurrent bulk updates and general concurrent workflow-transition guarantees. Default/shard test databases are in-memory SQLite.
@@ -207,10 +224,10 @@ last_mapped_at: 2026-12-05
 
 **Mapping is source inspection, not fresh verification:**
 - What's not tested: this refresh does not rerun core/example matrices, floors, JavaScript/browser suites, builds or remote CI.
-- Files: `.planning/STATE.md`, `.planning/ROADMAP.md`, `noxfile.py`, `.github/workflows/tests.yml`, `.github/workflows/js.yml`, `.github/workflows/downstream.yml`.
-- Risk: accepted evidence retains its own revision/lane. Invalid polymorphic selection responses are covered by `tests/test1/test_polymorphic.py`; `examples/bootstrap5/workflow/models.py` declares default ordering. Neither belongs in the current defect backlog.
-- Priority: retain source/environment/artifact evidence with claims; Phase 8 owns release-commit readiness. Do not reopen accepted SonarQube cleanup or invent a new phase merely to refresh this map.
+- Files: `noxfile.py`, `.github/workflows/tests.yml`, `.github/workflows/js.yml`, `.github/workflows/downstream.yml`.
+- Risk: implemented safeguards and test definitions demonstrate intended coverage, not their execution result at this revision.
+- Priority: attach revision/environment/artifact evidence to completion and release claims; run only checks appropriate to the actual change.
 
 ---
 
-*Concerns audit: 2026-12-05*
+*Concerns audit: 2026-12-06*

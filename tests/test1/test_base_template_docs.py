@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import django_tables2 as tables
 import pytest
-from django.template import Context, Template
+from django.template import Context, Template, VariableDoesNotExist
 from django.template.loader import get_template
 from django.test import override_settings
 from django.urls import resolve, reverse
@@ -367,12 +367,17 @@ def test_stable_filter_context_and_independent_get_form(
             '{% load crud_views %}<form id="page-owner" method="post"></form>{% cv_render_filter %}'
         ).render(Context(context))
     if not with_helper:
-        # A missing explicit crispy helper leaves the stock GET wrapper empty;
-        # the native override above is what supplies fields in this case.
-        stock = html.fromstring(get_template("crud_views/tags/list_filter.inner.html").render(context))
-        stock_form = stock.xpath('.//form[@id="filter-form"]')[0]
-        assert stock_form.get("method") == "get"
-        assert not stock_form.xpath(".//input | .//select | .//textarea")
+        # Stock rendering requires the explicit helper: crispy 2.5 raises on its
+        # absence, while 2.7 renders no fields. The native override supplies them.
+        try:
+            stock_rendered = get_template("crud_views/tags/list_filter.inner.html").render(context)
+        except VariableDoesNotExist as error:
+            assert "Failed lookup for key [helper]" in str(error)
+        else:
+            stock = html.fromstring(stock_rendered)
+            stock_form = stock.xpath('.//form[@id="filter-form"]')[0]
+            assert stock_form.get("method") == "get"
+            assert not stock_form.xpath(".//input | .//select | .//textarea")
     document = html.fromstring(rendered)
     assert rendered.count("<form ") == 2
     form = document.xpath('.//form[@id="filter-form"]')[0]

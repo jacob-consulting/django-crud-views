@@ -366,8 +366,9 @@ The inner fragment uses `filter.form` and the owning `view` for its filter headi
 caller context. `filter.form.helper` is optional at the producer boundary: the mixin attaches one when
 `formhelper_class` is configured, and the form may supply its own. **The stock inner template explicitly
 passes that helper to crispy**, so rendering fields with the stock inner template requires a compatible
-helper; it does not supply a missing one. Without that attribute, crispy renders no fields inside the
-stock GET wrapper. A helper-free theme override can render `{{ filter.form }}` using Django's native fields.
+helper; it does not supply a missing one. Without that attribute, rendering may raise a missing-variable
+error or produce no fields, depending on the crispy-forms version. A helper-free theme override can render
+`{{ filter.form }}` using Django's native fields.
 
 The fragment owns an independent `<form id="filter-form" method="get">`. Keep it outside page POST forms
 and use a non-wrapping GET helper (`form_tag=False`), such as the documented `ListViewFilterFormHelper`,

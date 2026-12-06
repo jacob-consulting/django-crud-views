@@ -431,7 +431,7 @@ def assert_dependency_floor_contract(configurations, namespace, calls, environme
     assert all(len(pin.specifier) == 1 and next(iter(pin.specifier)).operator == "==" for pin in pins)
     assert {pin.name: Version(next(iter(pin.specifier)).version) for pin in pins} == _declared_floors()
     assert [pin.name for pin in pins] == sorted(_declared_floors())
-    import_env = {"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": "0"}
+    import_env = {"PYTHONPATH": "", "PYTEST_ADDOPTS": "", "CV_ACCESS_RECORD_REQUESTS": "0"}
     assert calls[2] == (
         "run",
         ("uv", "pip", "check", "--python", str(tmp_path / "venv/bin/python")),
@@ -446,6 +446,7 @@ def assert_dependency_floor_contract(configurations, namespace, calls, environme
     workers = namespace["DEPENDENCY_FLOOR_WORKERS"]
     assert workers == 4
     for index, mode in ((5, "0"), (6, "1")):
+        assert environments[index]["PYTEST_ADDOPTS"] == ""
         assert calls[index] == (
             "run",
             ("pytest", "tests", "-n", str(workers), "--no-cov"),
@@ -467,10 +468,13 @@ def test_dependency_floors_session(monkeypatch, tmp_path):
     export.mkdir()
     (export / "existing.json").write_text("{}")
     monkeypatch.setenv("PYTHONPATH", "src:.")
+    selection = "-k test_dependency_floor_policy_matches_metadata -q"
+    monkeypatch.setenv("PYTEST_ADDOPTS", selection)
     monkeypatch.setenv("CV_ACCESS_RECORD_REQUESTS", "1")
     monkeypatch.setenv("CV_MANAGE_SCHEMA_EXPORT_DIR", str(export))
     monkeypatch.setenv("TMPDIR", str(tmp_path / "caller-temporary-root"))
     assert_dependency_floor_contract(*_floor_session_calls(monkeypatch, tmp_path), tmp_path)
+    assert os.environ["PYTEST_ADDOPTS"] == selection
     assert os.environ["CV_MANAGE_SCHEMA_EXPORT_DIR"] == str(export)
     assert (export / "existing.json").read_text() == "{}"
 

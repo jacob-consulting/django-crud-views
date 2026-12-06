@@ -1,9 +1,10 @@
 # Getting started
 
-The tutorial builds a small library application — authors and their books — step by step.
-It is the `library/` app of the example project that ships in the repository, so every
-code block you see is real, tested code: a CI check verifies the tutorial matches the
-example source.
+The tutorial builds a small library application — authors and their books — in a fresh
+managed uv project. Each part ends with complete checkpoint files for that stage.
+Checkpoint tests execute these progressive projects; a separate source-sync check keeps
+marked finished-example fragments aligned with the bundled `library/` app. Intermediate
+code can therefore work before all the finished example's features have been introduced.
 
 !!! example "Try it live"
     The [Library example](https://django-crud-views-demo.onrender.com/library/author/) in the live demo shows this in

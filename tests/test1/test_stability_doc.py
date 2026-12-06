@@ -38,10 +38,6 @@ REFERENCE_SECTIONS = {
     "docs/reference/theme.md": ("## Public theme API", "crud_views"),
     "docs/reference/assets.md": ("## Public theme API", "crud_views"),
 }
-# (file, module, name) -> owner of the remaining canonical-import migration.
-TEMPORARY_PATH_EXCEPTIONS = {
-    ("examples/bootstrap5/library/views.py", "crud_views.lib.views.list", "ListViewFilterFormHelper"): "06.69",
-}
 HISTORICAL_SOURCES = {"CHANGELOG.md", "docs/migrating-1.0.md"}
 RECIPE_SOURCE = "docs/reference/object_detail_settings.md"
 RECIPE_START = "<!-- object-detail-settings-fixture:start -->"
@@ -218,7 +214,7 @@ def assert_consumer_imports_listed(imports, declarations, recipe_ranges):
     pairs = {(module, name) for module, name, *_ in declarations}
     allowed_modules = set().union(*(module_ancestors(module) for module, _ in pairs))
     for kind, module, name, source, line in imports:
-        location_pairs = {(path, symbol) for file, path, symbol in TEMPORARY_PATH_EXCEPTIONS if file == source}
+        location_pairs = set()
         start, end = recipe_ranges.get(RECIPE_SOURCE, (0, 0))
         if source == RECIPE_SOURCE and start < line < end:
             location_pairs |= RECIPE_IMPORT_ALIASES.keys()
@@ -475,21 +471,6 @@ def test_reference_consumer_imports_require_exact_module_name_pairs():
                 assert_consumer_imports_listed(imports, declarations, {})
 
 
-@pytest.mark.parametrize("source,module,name", TEMPORARY_PATH_EXCEPTIONS)
-def test_temporary_import_exceptions_require_exact_file_module_and_name(source, module, name):
-    declarations = parse_import_declarations(POLICY.read_text())
-    imports = parse_consumer_imports(f"from {module} import {name}", source)
-    assert_consumer_imports_listed(imports, declarations, {})
-    for file, path, symbol in (
-        ("docs/wrong.md", module, name),
-        (source, module + ".wrong", name),
-        (source, module, "UnlistedSibling"),
-    ):
-        imports = parse_consumer_imports(f"from {path} import {symbol}", file)
-        with pytest.raises(AssertionError, match=re.escape(f"{file}:1: unlisted consumer import {path}.{symbol}")):
-            assert_consumer_imports_listed(imports, declarations, {})
-
-
 def settings_recipe(imports):
     return f"{RECIPE_START}\n```python\n{imports}\n```\n{RECIPE_END}\n"
 
@@ -588,14 +569,18 @@ def test_unapproved_deep_module_imports_fail(module):
         )
 
 
-def test_plain_module_location_exception_does_not_spread():
+@pytest.mark.parametrize("source", ["examples/bootstrap5/library/views.py", "docs/wrong.md"])
+def test_retired_helper_location_exception_rejects_deep_module(source):
     text = "import crud_views.lib.views.list"
     declarations = parse_import_declarations(POLICY.read_text())
+    imports = parse_consumer_imports(text, source)
+    with pytest.raises(
+        AssertionError, match=re.escape(f"{source}:1: unlisted consumer module crud_views.lib.views.list")
+    ):
+        assert_consumer_imports_listed(imports, declarations, {})
     assert_consumer_imports_listed(
-        parse_consumer_imports(text, "examples/bootstrap5/library/views.py"), declarations, {}
+        parse_consumer_imports("from crud_views.lib.views import ListViewFilterFormHelper", source), declarations, {}
     )
-    with pytest.raises(AssertionError, match=r"docs/wrong.md:1:.*crud_views.lib.views.list"):
-        assert_consumer_imports_listed(parse_consumer_imports(text, "docs/wrong.md"), declarations, {})
 
 
 def test_only_named_test_and_historical_sources_are_excluded(tmp_path):

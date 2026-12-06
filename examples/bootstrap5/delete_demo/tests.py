@@ -145,7 +145,7 @@ class BlockedCasesTest(DeleteDemoTestCase):
 
     def test_demo_and_tutorials_teach_plain_blockers_and_cascade_links(self):
         docs = Path(__file__).resolve().parents[3] / "docs/getting_started"
-        for name in ("demo.md", "tutorial-5-filters-permissions.md", "tutorial-6-books.md"):
+        for name in ("demo.md", "tutorial-6-books.md"):
             text = (docs / name).read_text()
             self.assertIn("plain text", text, name)
             self.assertIn("Book links", text, name)

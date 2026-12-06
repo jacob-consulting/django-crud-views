@@ -3,19 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
-current_plan: Not started
-status: planning
-stopped_at: Phase 07 complete, ready to plan Phase 06.69
-last_updated: "2026-12-06T08:06:35.165Z"
+current_plan: 5
+status: Awaiting hosted CI
+stopped_at: Phase 06.69 UAT reviews passed (4/4); PR #462 open, hosted CI acceptance pending
+last_updated: "2026-12-06T07:55:35.124308+00:00"
 last_activity: 2026-12-06
-last_activity_desc: "Phase 07 shipped as PR #464"
-state_head: bea4a46ee316ecd978f85522e618b7c8843168a3
+last_activity_desc: Phase 06.69 human acceptance passed; PR #462 opened for hosted CI
+state_head: cc843badf8050b43060b1b58d53f39afd4d67a70
 progress:
-  total_phases: 82
-  completed_phases: 77
-  total_plans: 421
-  completed_plans: 421
-  percent: 94
+  total_phases: 81
+  completed_phases: 76
+  total_plans: 422
+  completed_plans: 422
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,46 +25,41 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Ship completed Phase 07; Phase 06.69 is the next unplanned roadmap phase.
+**Current focus:** Phase 06.69 implementation and human acceptance are complete; inspect hosted CI on [PR #462](https://github.com/jacob-consulting/django-crud-views/pull/462).
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
-Current Plan: Not started
-Total Plans in Phase: TBD
-Status: Ready to plan
-Last activity: 2026-12-06 -- Phase 07 shipped as PR #464
-Next: `$gsd-ship 07` for this phase branch. Core must integrate before companion CI rerun/merge. Separately, Phase 06.69 is ready for discussion/planning in its own workspace.
+Phase: 06.69 (Make the tutorial runnable part by part, with a checkpoint test (#445)) — AWAITING ACCEPTANCE
+Current Plan: 5/5 executed
+Total Plans in Phase: 5
+Status: Awaiting hosted CI
+Last activity: 2026-12-06 — Phase 06.69 opened as PR #462; human acceptance 4/4 passed, hosted CI open
+Next: Inspect hosted CI on PR #462 (https://github.com/jacob-consulting/django-crud-views/pull/462) and close AC-01 only with actual run evidence.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
-Completed Phases: 77
-Progress: 77/81 active phases complete ([█████████░] 94%); 421/421 retained plans complete. Phase 07 technical verification and both human reviews passed.
+Completed Phases: 76
+Progress: 76/81 active phases complete ([█████████░] 94%); 422/422 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
 - Wave 2: 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 shipped as PR #461, awaiting review/CI and merge.
-- Wave 3: Phase 07 theme stability is complete and ready to ship; 06.69 tutorial, 07.1 check IDs and 07.2 dependency floors remain.
+- Wave 3: 06.69 tutorial, 7 theme stability, 07.1 check IDs, 07.2 dependency floors.
 - Wave 4: 8 rc1 release and ecosystem launch.
-- STAB-01, STAB-02, STAB-03, STAB-04 and STAB-06 are complete. STAB-05 remains pending under 07.2.
+- Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
 
 ## Accepted Work and Evidence Limits
 
-- Phase 07: 4/4 plans complete. Independent verification confirms 19/19 technical truths, eight locked
-  decisions honored, no implementation gaps and no behavior-unverified truths. Code review is clean
-  after the one-line icon-reference correction; all 11 security threats are closed. Both explicit plan
-  human checks passed on 2026-12-06: semantic review of 108 handoff dispositions and final STAB wording.
-  Canonical verification is passed; 07-UAT.md records 2 passed, 0 issues, 0 pending.
-  Core at f641496e: 21,870 passed, 29 skipped, six retained warnings; runtime/tests are unchanged.
-  After the documentation fix, 444 focused tests and strict docs passed; regression JS 584 passed.
-  Verifier spot checks added 36 passing tests and a fresh strict docs build. No new browser/matrix claim.
-  Tabler PR #13 at 7cecbc7a (214 tests +126 subtests) and CoreUI PR #13 at 1fb3ad4b
-  (302 tests +455 subtests) are published with matching tested heads and no private-helper scan matches.
-  Issue #89 is CLOSED / COMPLETED with the approved coverage receipt. Hosted companion Python jobs
-  fail because they install core main without the new helper; core must integrate before rerun/merge.
-  Docs/lint pass in both companion repos. No PR was merged and no package released.
+- Phase 06.69: 5/5 plans executed; independent verification 29/30 truths and 19/19 decisions.
+  Core 21,637 passed/31 conditional or existing skips; examples 923 plus 350 subtests, with the
+  jsdom prerequisite skip closed by a targeted pass. All 14 supported checkpoint sessions passed
+  before the final test-only WR-01 fix; final affected checks passed on Django 4.2/5.2/6.1.
+  Independent reviewer closed WR-01; security 8/8 closed. UI 20/24 with three optional advisories.
+  All four planned UAT acceptance reviews pass, including the separately recorded P-01/P-02
+  artifact-transparency/maintainability judgments. The user authorized PR creation; hosted CI
+  remains open. No public-index, hosted CI or phase-completion claim is made.
 
 - Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 
@@ -85,9 +79,6 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Accumulated Context
 
 ### Decisions
-
-- [Phase 07]: Keep exact names in canonical references and compare real registries in both directions; preserve stable, presentation, provisional and internal boundaries.
-- [Phase 07]: Add only the public icon lookup; use public parsing downstream and preserve all existing rendering/cache behavior.
 
 - Phase 06.68 uses compiled literal-parent inspection with native loader origin history; inconclusive chains stay quiet.
 
@@ -113,9 +104,6 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
-- Phase 07 companion PRs require core integration and a successful ordinary CI rerun before merge.
-- Phase 07 completion-tool warnings are parser limits: quoted Ruff commands were mistaken for paths, and the roadmap requirement note caused STAB-05 to be selected. Its checkbox and traceability status were restored to Pending under 07.2; only the five verified Phase 07 requirements are complete.
-
 - Phase 06.67 plan 01 is complete: full Python 21,445 passed (29 existing skips, six warnings), docs 833,
   JavaScript 584, browser 45, navigation 11 and Node contracts 13 passed; strict docs build passed.
   Independent verification passed 14/14 automated truths; the user explicitly passed human readability in 06.67-UAT.md.
@@ -139,9 +127,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-06T08:02:56Z
-Stopped at: Phase 07 complete; ready to ship core and plan Phase 06.69 separately
-Resume file: None
+Last session: 2026-12-05T17:10:49.090Z
+Stopped at: Phase 06.69 executed (5/5); verification human_needed, awaiting hosted CI and five UAT entries
+Resume file: .planning/phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-UAT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

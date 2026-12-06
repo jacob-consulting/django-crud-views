@@ -2,9 +2,12 @@
 
 Usage (from the repo root):
 
-    cd examples/bootstrap5
-    env -u VIRTUAL_ENV uv run --with playwright playwright install chromium   # once
-    env -u VIRTUAL_ENV uv run --with playwright python ../../scripts/generate_screenshots.py
+    uv pip install --python .venv/bin/python playwright                     # once
+    .venv/bin/python -m playwright install chromium                        # once
+    .venv/bin/python scripts/generate_screenshots.py
+    .venv/bin/python scripts/generate_screenshots.py --only tutorial-author-list
+
+Use an environment with the installed package and the example dependencies.
 
 Boots the seeded dev server on a scratch port, logs in as the demo user
 ``alice`` and captures the tutorial pages into docs/getting_started/assets/.
@@ -12,12 +15,15 @@ Re-run whenever the UI changes; commit the PNGs like normal files.
 Also captures readme-hero.png, the README's hero image.
 """
 
+import argparse
+import struct
 import subprocess
+import sys
 import time
 import urllib.request
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Locator, Page, expect, sync_playwright
 
 PORT = 8123
 BASE = f"http://127.0.0.1:{PORT}"
@@ -31,6 +37,18 @@ STATIC_PAGES = [
     ("tutorial-author-create", "/library/author/create/"),
     ("tutorial-book-list", "/library/book/"),
 ]
+CAPTURES = [name for name, _ in STATIC_PAGES] + [
+    "readme-hero",
+    "tutorial-author-detail",
+    "tutorial-author-update",
+    "tutorial-author-delete",
+]
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", nargs="+", choices=CAPTURES, help="Capture only these existing output stems")
+    return parser.parse_args()
 
 
 def wait_for_server(timeout: float = 30.0) -> None:
@@ -46,12 +64,142 @@ def wait_for_server(timeout: float = 30.0) -> None:
 
 def manage(*args: str) -> list[str]:
     """Command line for an examples-project management command."""
-    return ["uv", "run", "manage.py", *args]
+    return [sys.executable, "manage.py", *args]
+
+
+def navigate(page: Page, path: str) -> None:
+    response = page.goto(f"{BASE}{path}")
+    if response is None or response.status != 200:
+        raise RuntimeError(f"Expected HTTP 200 for {path}; got {response.status if response else 'no response'}")
+    page.wait_for_load_state("networkidle")
+    page.evaluate("document.fonts.ready")
+
+
+def expand_filter(page: Page) -> None:
+    # Expanded state persists in the session across captures.
+    if page.locator("#cv-filter-toggle").get_attribute("aria-expanded") != "true":
+        page.locator("#cv-filter-toggle").click()
+    expect(page.locator("#filter-form input[name=first_name]")).to_be_visible()
+    expect(page.locator("#filter-form input[name=last_name]")).to_be_visible()
+    page.wait_for_function(
+        "document.querySelector('#filter-collapse').classList.contains('show') "
+        "&& !document.querySelector('#filter-collapse').classList.contains('collapsing')"
+    )
+
+
+def ursula_row(page: Page) -> Locator:
+    # Filtering is needed because the seeded Author table spans several pages.
+    navigate(page, "/library/author/?last_name=Guin")
+    row = page.locator("table tbody tr").filter(has=page.get_by_role("cell", name="Ursula", exact=True))
+    expect(row).to_have_count(1)
+    expect(row.get_by_role("cell", name="Le Guin", exact=True)).to_be_visible()
+    return row
+
+
+def capture(page: Page, name: str, target: Locator | None = None, *, breadcrumb: bool = False) -> None:
+    """Capture real content, retaining the Book breadcrumb when it teaches navigation."""
+    page.mouse.move(0, 0)
+    page.evaluate("document.activeElement.blur()")
+    expect(page.locator(".tooltip:visible")).to_have_count(0)
+    output = ASSETS_DIR / f"{name}.png"
+    if target is None:
+        page.screenshot(path=output)
+    else:
+        expect(target).to_be_visible()
+        if breadcrumb:
+            trail = page.locator("main .breadcrumb")
+            expect(trail.get_by_role("link", name="Home", exact=True)).to_be_visible()
+            page.evaluate("window.scrollTo(0, 0)")
+            card_box, trail_box = target.bounding_box(), trail.bounding_box()
+            if not card_box or not trail_box:
+                raise RuntimeError(f"Missing card/breadcrumb bounds for {name} at {page.url}")
+            page.screenshot(
+                path=output,
+                full_page=True,
+                clip={
+                    "x": card_box["x"],
+                    "y": trail_box["y"],
+                    "width": card_box["width"],
+                    "height": card_box["y"] + card_box["height"] - trail_box["y"],
+                },
+            )
+        else:
+            target.screenshot(path=output)
+    data = output.read_bytes()
+    if len(data) <= 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or not all(struct.unpack(">II", data[16:24])):
+        raise RuntimeError(f"Empty or invalid capture: {output}")
+    print(f"captured {name}.png  ({page.url})", flush=True)
+
+
+def capture_author_page(page: Page, name: str) -> None:
+    """Capture the Author form or detail state after following its real entry point."""
+    card = page.locator("main > .card")
+    if name == "tutorial-author-create":
+        navigate(page, "/library/author/create/")
+    else:
+        row = ursula_row(page)
+        action = "Update" if name == "tutorial-author-update" else "Show"
+        row.get_by_role("link", name=f"{action} Author “Ursula Le Guin”", exact=False).click()
+        page.wait_for_load_state("networkidle")
+    if name == "tutorial-author-detail":
+        expect(card.get_by_text("Ursula", exact=True)).to_be_visible()
+        expect(card.get_by_text("Book Count", exact=True)).to_be_visible()
+        expect(card.get_by_text("2 Number of books (computed on the view)", exact=True)).to_be_visible()
+        capture(page, name, card)
+    else:
+        form = card.locator("form")
+        for field in ("first_name", "last_name", "pseudonym"):
+            expect(form.locator(f"[name={field}]")).to_be_visible()
+        if name == "tutorial-author-update":
+            expect(form.locator("[name=first_name]")).to_have_value("Ursula")
+            expect(form.locator("[name=last_name]")).to_have_value("Le Guin")
+        expect(form.get_by_role("button", name="Save", exact=True)).to_be_visible()
+        expect(form.get_by_role("link", name="Cancel", exact=True)).to_be_visible()
+        capture(page, name, card.locator(":scope > .card-body"))
+
+
+def capture_page(page: Page, name: str) -> None:
+    """Prepare one of the fixed screenshot targets and capture its settled state."""
+    card = page.locator("main > .card")
+    if name == "tutorial-home":
+        navigate(page, "/")
+        capture(page, name)
+    elif name in {"tutorial-author-list", "readme-hero"}:
+        if name == "tutorial-author-list":
+            ursula_row(page)
+        else:
+            navigate(page, "/library/author/?reset_filter=true")
+        expand_filter(page)
+        expect(card.locator("table tbody tr").first).to_be_visible()
+        capture(page, name, card if name == "tutorial-author-list" else None)
+    elif name == "tutorial-book-list":
+        navigate(page, "/library/book/")
+        expect(card.get_by_role("cell", name="A Wizard of Earthsea", exact=True)).to_be_visible()
+        expect(card.get_by_role("cell", name="Stanisław Lem", exact=True)).to_be_visible()
+        expect(card.get_by_role("button", name="Move Book up", exact=True).first).to_be_visible()
+        expect(card.get_by_role("button", name="Move Book down", exact=True).first).to_be_visible()
+        capture(page, name, card, breadcrumb=True)
+    elif name == "tutorial-author-delete":
+        row = ursula_row(page)
+        row.get_by_role("link", name="Delete Author “Ursula Le Guin”", exact=True).click()
+        dialog = page.locator("#cv-modal-dialog")
+        expect(dialog).to_be_visible()
+        expect(dialog.get_by_text("Ursula Le Guin", exact=True)).to_be_visible()
+        expect(dialog.get_by_text("Earthsea publishing contract", exact=True)).to_be_visible()
+        expect(dialog.get_by_text("Deletion is blocked by protected relationships:")).to_be_visible()
+        expect(dialog.get_by_role("link", name="Earthsea publishing contract")).to_have_count(0)
+        expect(dialog.locator("form, input[type=submit], button[type=submit]")).to_have_count(0)
+        capture(page, name, dialog)
+        dialog.get_by_role("button", name="Close", exact=True).click()
+        expect(dialog).not_to_be_visible()
+    else:
+        capture_author_page(page, name)
 
 
 def main() -> None:
-    subprocess.run(manage("migrate"), cwd=EXAMPLES_DIR, check=True)
-    subprocess.run(manage("seed"), cwd=EXAMPLES_DIR, check=True)
+    selected = parse_args().only or CAPTURES
+    subprocess.run(manage("migrate"), cwd=EXAMPLES_DIR, check=True, timeout=120)
+    subprocess.run(manage("seed"), cwd=EXAMPLES_DIR, check=True, timeout=120)
     server = subprocess.Popen(manage("runserver", f"127.0.0.1:{PORT}", "--noreload"), cwd=EXAMPLES_DIR)
     try:
         wait_for_server()
@@ -59,57 +207,31 @@ def main() -> None:
         with sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": 1280, "height": 800})
+            page.set_default_timeout(10000)
+            page.set_default_navigation_timeout(30000)
 
-            page.goto(f"{BASE}/login/")
+            navigate(page, "/login/")
             page.fill("input[name=username]", "alice")
             page.fill("input[name=password]", "alice")
-            page.click("input[type=submit], button[type=submit]")
+            page.get_by_role("button", name="Log In", exact=True).click()
             page.wait_for_load_state("networkidle")
+            expect(page.locator("nav").get_by_text("alice", exact=True)).to_be_visible()
 
-            for name, path in STATIC_PAGES:
-                page.goto(f"{BASE}{path}")
-                page.wait_for_load_state("networkidle")
-                page.screenshot(path=ASSETS_DIR / f"{name}.png")
-                print(f"captured {name}.png  ({path})")
-
-            # readme-hero: author list with the filter form expanded, so the hero shows
-            # table + filter form + context buttons + breadcrumb trail all at once
-            page.goto(f"{BASE}/library/author/")
-            page.wait_for_load_state("networkidle")
-            page.click("#cv-filter-toggle")
-            page.wait_for_selector("#filter-form input[name=first_name]", state="visible")
-            # the toggle drives a Bootstrap collapse; wait for its height transition to
-            # finish so the screenshot isn't captured mid-animation
-            page.wait_for_function(
-                "document.querySelector('#filter-collapse').classList.contains('show') "
-                "&& !document.querySelector('#filter-collapse').classList.contains('collapsing')"
-            )
-            page.screenshot(path=ASSETS_DIR / "readme-hero.png")
-            print("captured readme-hero.png  (/library/author/, filter expanded)")
-
-            # move the pointer off the filter toggle so its :hover state doesn't leak
-            # onto whatever element sits at the same coordinates on the next pages
-            page.mouse.move(0, 0)
-
-            # object pages: derive the first author's detail URL from the list table
-            page.goto(f"{BASE}/library/author/")
-            detail_href = page.locator("table tbody a").first.get_attribute("href")
-            if not detail_href:
-                raise RuntimeError("no detail link found on the author list page")
-            for name, path in [
-                ("tutorial-author-detail", detail_href),
-                ("tutorial-author-update", detail_href.replace("/detail/", "/update/")),
-                ("tutorial-author-delete", detail_href.replace("/detail/", "/delete/")),
-            ]:
-                page.goto(f"{BASE}{path}")
-                page.wait_for_load_state("networkidle")
-                page.screenshot(path=ASSETS_DIR / f"{name}.png")
-                print(f"captured {name}.png  ({path})")
+            for name in selected:
+                print(f"Preparing {name}", flush=True)
+                try:
+                    capture_page(page, name)
+                except Exception as error:
+                    raise RuntimeError(f"Capture {name} failed at {page.url}: {error}") from error
 
             browser.close()
     finally:
         server.terminate()
-        server.wait(timeout=10)
+        try:
+            server.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            server.kill()
+            server.wait(timeout=10)
 
 
 if __name__ == "__main__":

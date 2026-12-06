@@ -113,7 +113,8 @@ def run_child(project, stage, *arguments):
     try:
         child = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=60)
     except subprocess.TimeoutExpired as error:
-        pytest.fail(f"Part {stage}: {command!r} timed out\nstdout: {error.stdout}\nstderr: {error.stderr}")
+        error.add_note(f"Part {stage}: {command!r} timed out\nstdout: {error.stdout}\nstderr: {error.stderr}")
+        raise
     return child
 
 
@@ -600,7 +601,8 @@ def test_published_checkpoints_keep_later_models_and_detail_out_of_early_parts()
         assert not re.search(r"\b(Book|Contract|book_set|book_count|cv_book|cv_contract)\b", code)
     for stage in (1, 2, 3):
         code = checkpoints[stage].files["library/views.py"]
-        assert "UUIDLinkDetailColumn" not in code and "AuthorDetailView" not in code
+        assert "UUIDLinkDetailColumn" not in code
+        assert "AuthorDetailView" not in code
 
 
 def test_tutorial_retains_substantive_original_source_sync_fragments():
@@ -661,14 +663,16 @@ def test_tutorial_retains_substantive_original_source_sync_fragments():
     "path", ["/tmp/escape.py", "../escape.py", "library/../views.py", "project/settings.py", "other.py"]
 )
 def test_extraction_rejects_unsafe_or_unsupported_paths(path):
+    documents = {"fixture.md": marked(path=path)}
     with pytest.raises(ValueError, match=r"fixture\.md.*part-1.*unsupported path"):
-        extract_checkpoints({"fixture.md": marked(path=path)})
+        extract_checkpoints(documents)
 
 
 @pytest.mark.parametrize("stage", [0, 7, "01"])
 def test_extraction_rejects_unsupported_stages(stage):
+    documents = {"fixture.md": marked(stage=stage)}
     with pytest.raises(ValueError, match="unsupported stage"):
-        extract_checkpoints({"fixture.md": marked(stage=stage)})
+        extract_checkpoints(documents)
 
 
 @pytest.mark.parametrize(
@@ -697,8 +701,9 @@ def test_extraction_requires_stages_even_for_empty_input():
 
 
 def test_extraction_rejects_missing_later_stage():
+    documents = {"fixture.md": marked()}
     with pytest.raises(ValueError, match=r"fixture\.md: missing required stages \[2\]"):
-        extract_checkpoints({"fixture.md": marked()}, required_stages=(1, 2))
+        extract_checkpoints(documents, required_stages=(1, 2))
 
 
 def test_extraction_preserves_text_and_applies_ordered_replacements_once(tmp_path):
@@ -721,11 +726,28 @@ def test_extraction_preserves_text_and_applies_ordered_replacements_once(tmp_pat
 
 
 def test_extraction_rejects_collisions_across_documents_in_same_stage():
+    documents = {"first.md": marked(), "second.md": marked()}
     with pytest.raises(ValueError, match=r"second\.md.*part-1.*duplicate path"):
-        extract_checkpoints({"first.md": marked(), "second.md": marked()})
+        extract_checkpoints(documents)
 
 
 def test_check_rejects_w111_even_with_success_exit():
     child = subprocess.CompletedProcess(["manage.py", "check"], 0, "", "Warning: crud_views.W111")
     with pytest.raises(AssertionError, match=r"crud_views\.W111"):
         require_clean_check(1, child)
+
+
+def test_child_timeout_preserves_exception_and_stage_output(tmp_path, monkeypatch):
+    timeout = subprocess.TimeoutExpired(["manage.py", "check"], 60, output="partial output", stderr="child error")
+
+    def time_out(*args, **kwargs):
+        raise timeout
+
+    monkeypatch.setattr(subprocess, "run", time_out)
+    with pytest.raises(subprocess.TimeoutExpired) as caught:
+        run_child(tmp_path, 3, "manage.py", "check")
+    assert caught.value is timeout
+    diagnostic = "\n".join(caught.value.__notes__)
+    assert "Part 3" in diagnostic
+    assert "partial output" in diagnostic
+    assert "child error" in diagnostic

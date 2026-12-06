@@ -131,6 +131,71 @@ def capture(page: Page, name: str, target: Locator | None = None, *, breadcrumb:
     print(f"captured {name}.png  ({page.url})", flush=True)
 
 
+def capture_author_page(page: Page, name: str) -> None:
+    """Capture the Author form or detail state after following its real entry point."""
+    card = page.locator("main > .card")
+    if name == "tutorial-author-create":
+        navigate(page, "/library/author/create/")
+    else:
+        row = ursula_row(page)
+        action = "Update" if name == "tutorial-author-update" else "Show"
+        row.get_by_role("link", name=f"{action} Author “Ursula Le Guin”", exact=False).click()
+        page.wait_for_load_state("networkidle")
+    if name == "tutorial-author-detail":
+        expect(card.get_by_text("Ursula", exact=True)).to_be_visible()
+        expect(card.get_by_text("Book Count", exact=True)).to_be_visible()
+        expect(card.get_by_text("2 Number of books (computed on the view)", exact=True)).to_be_visible()
+        capture(page, name, card)
+    else:
+        form = card.locator("form")
+        for field in ("first_name", "last_name", "pseudonym"):
+            expect(form.locator(f"[name={field}]")).to_be_visible()
+        if name == "tutorial-author-update":
+            expect(form.locator("[name=first_name]")).to_have_value("Ursula")
+            expect(form.locator("[name=last_name]")).to_have_value("Le Guin")
+        expect(form.get_by_role("button", name="Save", exact=True)).to_be_visible()
+        expect(form.get_by_role("link", name="Cancel", exact=True)).to_be_visible()
+        capture(page, name, card.locator(":scope > .card-body"))
+
+
+def capture_page(page: Page, name: str) -> None:
+    """Prepare one of the fixed screenshot targets and capture its settled state."""
+    card = page.locator("main > .card")
+    if name == "tutorial-home":
+        navigate(page, "/")
+        capture(page, name)
+    elif name in {"tutorial-author-list", "readme-hero"}:
+        if name == "tutorial-author-list":
+            ursula_row(page)
+        else:
+            navigate(page, "/library/author/?reset_filter=true")
+        expand_filter(page)
+        expect(card.locator("table tbody tr").first).to_be_visible()
+        capture(page, name, card if name == "tutorial-author-list" else None)
+    elif name == "tutorial-book-list":
+        navigate(page, "/library/book/")
+        expect(card.get_by_role("cell", name="A Wizard of Earthsea", exact=True)).to_be_visible()
+        expect(card.get_by_role("cell", name="Stanisław Lem", exact=True)).to_be_visible()
+        expect(card.get_by_role("button", name="Move Book up", exact=True).first).to_be_visible()
+        expect(card.get_by_role("button", name="Move Book down", exact=True).first).to_be_visible()
+        capture(page, name, card, breadcrumb=True)
+    elif name == "tutorial-author-delete":
+        row = ursula_row(page)
+        row.get_by_role("link", name="Delete Author “Ursula Le Guin”", exact=True).click()
+        dialog = page.locator("#cv-modal-dialog")
+        expect(dialog).to_be_visible()
+        expect(dialog.get_by_text("Ursula Le Guin", exact=True)).to_be_visible()
+        expect(dialog.get_by_text("Earthsea publishing contract", exact=True)).to_be_visible()
+        expect(dialog.get_by_text("Deletion is blocked by protected relationships:")).to_be_visible()
+        expect(dialog.get_by_role("link", name="Earthsea publishing contract")).to_have_count(0)
+        expect(dialog.locator("form, input[type=submit], button[type=submit]")).to_have_count(0)
+        capture(page, name, dialog)
+        dialog.get_by_role("button", name="Close", exact=True).click()
+        expect(dialog).not_to_be_visible()
+    else:
+        capture_author_page(page, name)
+
+
 def main() -> None:
     selected = parse_args().only or CAPTURES
     subprocess.run(manage("migrate"), cwd=EXAMPLES_DIR, check=True, timeout=120)
@@ -155,63 +220,7 @@ def main() -> None:
             for name in selected:
                 print(f"Preparing {name}", flush=True)
                 try:
-                    card = page.locator("main > .card")
-                    if name == "tutorial-home":
-                        navigate(page, "/")
-                        capture(page, name)
-                    elif name in {"tutorial-author-list", "readme-hero"}:
-                        if name == "tutorial-author-list":
-                            ursula_row(page)
-                        else:
-                            navigate(page, "/library/author/?reset_filter=true")
-                        expand_filter(page)
-                        expect(card.locator("table tbody tr").first).to_be_visible()
-                        capture(page, name, card if name == "tutorial-author-list" else None)
-                    elif name == "tutorial-book-list":
-                        navigate(page, "/library/book/")
-                        expect(card.get_by_role("cell", name="A Wizard of Earthsea", exact=True)).to_be_visible()
-                        expect(card.get_by_role("cell", name="Stanisław Lem", exact=True)).to_be_visible()
-                        expect(card.get_by_role("button", name="Move Book up", exact=True).first).to_be_visible()
-                        expect(card.get_by_role("button", name="Move Book down", exact=True).first).to_be_visible()
-                        capture(page, name, card, breadcrumb=True)
-                    elif name == "tutorial-author-delete":
-                        row = ursula_row(page)
-                        row.get_by_role("link", name="Delete Author “Ursula Le Guin”", exact=True).click()
-                        dialog = page.locator("#cv-modal-dialog")
-                        expect(dialog).to_be_visible()
-                        expect(dialog.get_by_text("Ursula Le Guin", exact=True)).to_be_visible()
-                        expect(dialog.get_by_text("Earthsea publishing contract", exact=True)).to_be_visible()
-                        expect(dialog.get_by_text("Deletion is blocked by protected relationships:")).to_be_visible()
-                        expect(dialog.get_by_role("link", name="Earthsea publishing contract")).to_have_count(0)
-                        expect(dialog.locator("form, input[type=submit], button[type=submit]")).to_have_count(0)
-                        capture(page, name, dialog)
-                        dialog.get_by_role("button", name="Close", exact=True).click()
-                        expect(dialog).not_to_be_visible()
-                    else:
-                        if name == "tutorial-author-create":
-                            navigate(page, "/library/author/create/")
-                        else:
-                            row = ursula_row(page)
-                            action = "Update" if name == "tutorial-author-update" else "Show"
-                            row.get_by_role("link", name=f"{action} Author “Ursula Le Guin”", exact=False).click()
-                            page.wait_for_load_state("networkidle")
-                        if name == "tutorial-author-detail":
-                            expect(card.get_by_text("Ursula", exact=True)).to_be_visible()
-                            expect(card.get_by_text("Book Count", exact=True)).to_be_visible()
-                            expect(
-                                card.get_by_text("2 Number of books (computed on the view)", exact=True)
-                            ).to_be_visible()
-                            capture(page, name, card)
-                        else:
-                            form = card.locator("form")
-                            for field in ("first_name", "last_name", "pseudonym"):
-                                expect(form.locator(f"[name={field}]")).to_be_visible()
-                            if name == "tutorial-author-update":
-                                expect(form.locator("[name=first_name]")).to_have_value("Ursula")
-                                expect(form.locator("[name=last_name]")).to_have_value("Le Guin")
-                            expect(form.get_by_role("button", name="Save", exact=True)).to_be_visible()
-                            expect(form.get_by_role("link", name="Cancel", exact=True)).to_be_visible()
-                            capture(page, name, card.locator(":scope > .card-body"))
+                    capture_page(page, name)
                 except Exception as error:
                     raise RuntimeError(f"Capture {name} failed at {page.url}: {error}") from error
 

@@ -6,10 +6,10 @@ current_phase_name: "Make the tutorial runnable part by part, with a checkpoint 
 current_plan: 5
 status: verifying
 stopped_at: Phase 07.3 complete, ready to verify Phase 06.69
-last_updated: "2026-12-06T20:36:19.360Z"
+last_updated: "2026-12-06T20:41:22.010Z"
 last_activity: 2026-12-06
-last_activity_desc: Phase 07.3 complete, transitioned to Phase 06.69
-state_head: 1baa44b6e5acf264b44c0cc545a5a671cd39188d
+last_activity_desc: "Phase 07.3 shipped as PR #469"
+state_head: da1d0785477c3e25f2e7642a0efd09c4ce4aef12
 progress:
   total_phases: 83
   completed_phases: 80
@@ -34,7 +34,7 @@ Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test
 Current Plan: 5
 Total Plans in Phase: 5
 Status: Phase complete — ready for verification
-Last activity: 2026-12-06 — Phase 07.3 complete, transitioned to Phase 06.69
+Last activity: 2026-12-06 -- Phase 07.3 shipped as PR #469
 Next: $gsd-ship 07.3
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.

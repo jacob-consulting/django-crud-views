@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "07.3"
 current_phase_name: "Render stock card actions without filled buttons and document the emphasis rule (#466)"
-current_plan: Not started
-status: executing
-stopped_at: Phase 07.3 planning complete; independent verification passed; ready to execute
-last_updated: "2026-12-06T19:15:53.742Z"
+current_plan: 1
+status: verifying
+stopped_at: Completed 07.3-01-PLAN.md; phase verification and human visual/docs acceptance pending
+last_updated: "2026-12-06T19:53:59.680Z"
 last_activity: 2026-12-06
-last_activity_desc: "Phase 07.3 planning complete: one plan, three tasks; independent verification passed."
-state_head: 313861b815dae2fa2475a18bf63f4c3cfd1576d4
+last_activity_desc: Phase 07.3 plan executed; verification and human visual/docs acceptance pending
+state_head: 7697e0d05583d9b6b451e70946d92dc451c75b09
 progress:
   total_phases: 83
   completed_phases: 79
   total_plans: 432
-  completed_plans: 431
+  completed_plans: 432
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -25,16 +25,16 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07.3 is planned and ready to execute; all six issue #466 acceptance criteria and six decisions are covered.
+**Current focus:** Phase 07.3 plan executed; independent verification and human visual/docs acceptance remain pending.
 
 ## Current Position
 
-Phase: 07.3 (Render stock card actions without filled buttons and document the emphasis rule (#466)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 07.3 (Render stock card actions without filled buttons and document the emphasis rule (#466)) — AWAITING VERIFICATION
+Current Plan: 1
 Total Plans in Phase: 1
-Status: Ready to execute
-Last activity: 2026-12-06 — Phase 07.3 planning complete: one plan, three tasks; independent verification passed.
-Next: $gsd-execute-phase 07.3
+Status: Plan execution complete; phase verification and human visual/docs acceptance pending
+Last activity: 2026-12-06 — Phase 07.3 plan executed with passing final regression and prepared browser evidence
+Next: Independent phase verification/reviews, then $gsd-verify-work 07.3
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
@@ -51,6 +51,14 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - STAB-01, STAB-02, STAB-03, STAB-04 and STAB-06 are complete. STAB-05 remains pending under 07.2.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 07.3: 1/1 plan executed; phase acceptance remains pending independent gates and two human checks
+  (stock-card appearance/interaction and emphasis/restoration documentation meaning). Final core suite:
+  22,040 passed, 29 existing skips, six warnings; 688 affected and 584 JavaScript tests passed; strict docs,
+  navigation and Ruff passed. Production is exactly four class strings; six omitted test modules required
+  eight expected-string corrections, expanding the audited product/test/docs scope to fifteen files.
+  Source-bound Bootstrap 5.3.3 desktop screenshots and computed-style/keyboard receipts are prepared.
+  No matrix/downstream/gettext claim. See 07.3-01-SUMMARY.md; VALIDATION remains auditor-owned.
 
 - Phase 07.1: 1/1 plan, 7/7 must-haves, four local acceptance criteria and four decisions verified.
   Core 21,688 passed, 29 existing skips, six warnings; two later documentation/test-only review fixes
@@ -118,8 +126,16 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 07.1]: Retain E210/E211/W291/W292/E111 as same-condition contracts without changing predicates or granularity.
 - [Phase 07.1]: Resolve the W352 same-commit tie by retaining the source-first prefix branch and allocating free W357 to semantic aliases.
 - [Phase 07.1]: Keep check-ID discovery test-local, nonexecuting and limited to existing emission and composition forms.
+- [Phase 07.3]: Preserve the semantic primary lead and implement emphasis using exactly four existing class-table strings.
+- [Phase 07.3]: Correct omitted existing test expectations with eight literal-only replacements; retain every assertion and expand the audited product/test/docs allowlist from nine to fifteen files.
+- [Phase 07.3]: Retain human visual and documentation judgment for end-of-phase acceptance; automated evidence does not complete those judgments.
 
 ### Pending Todos and Concerns
+
+- Phase 07.3 plan progress is 1/1 and ROADMAP remains In Progress. The progress SDK again declined the
+  global prose-bar recalculation because STATE names v1.0 while ROADMAP has no milestone headings.
+  Preserve that existing structure; the SDK updated the verified plan-summary count to 432/432.
+  AC-01–AC-06 remain issue-local; no global requirement was reassigned or marked complete.
 
 - Phase 07.1 is verified complete. GSD completion warned that the ROADMAP Requirements prose is not
   a global REQ-ID list; AC-01–AC-04 are intentionally issue-local and verified in the phase report.
@@ -157,9 +173,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-06T19:15:41.992Z
-Stopped at: Phase 07.3 planning complete; independent verification passed; ready to execute
-Resume file: .planning/phases/07.3-render-stock-card-actions-without-filled-buttons-and-documen/07.3-01-PLAN.md
+Last session: 2026-12-06T19:53:48.025Z
+Stopped at: Completed 07.3-01-PLAN.md; phase verification and human visual/docs acceptance pending
+Resume file: .planning/phases/07.3-render-stock-card-actions-without-filled-buttons-and-documen/07.3-01-SUMMARY.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.
@@ -176,3 +192,4 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 06.66 P05 | 8min | 3 tasks | 7 files |
 | Phase 06.66 P06 | 15min | 2 tasks | 2 files |
 | Phase 07.1 P01 | 23min | 3 tasks | 9 files |
+| Phase 07.3 P01 | 30min | 3 tasks | 15 files |

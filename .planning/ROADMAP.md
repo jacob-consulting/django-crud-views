@@ -3373,10 +3373,10 @@ Plans:
 6. The full suite passes; the diff touches no template and no Python outside `button_classes.py` and tests.
 **Out of scope:** Python APIs/class keys/markup, bulk buttons (#400 D-03), `form:delete`, enforcement/system checks (separate #467 for 1.1.0), rendered-page primary counts and theme-repository changes. Downstream theme class updates are separate work.
 **Coordination:** Preserve concurrent changelog additions. Wording, regression fixture/file and golden-update method remain implementation choices within #466's fixed decisions.
-**Plans:** 0/1 plans executed
+**Plans:** 1/1 plans executed
 
 Plans:
-- [ ] 07.3-01-PLAN.md — Outline stock card actions, align emphasis documentation, and verify rendering and preservation.
+- [x] 07.3-01-PLAN.md — Outline stock card actions, align emphasis documentation, and verify rendering and preservation.
 
 ### Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
 
@@ -3536,7 +3536,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 7. Theme-surface stability policy (#446) | 4/4 | Complete    | 2026-12-06 |
 | 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 1/1 | Complete    | 2026-12-05 |
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 4/4 | Complete    | 2026-12-06 |
-| 07.3. Render stock card actions without filled buttons and document the emphasis rule (#466) | 0/1 | Planned | - |
+| 07.3. Render stock card actions without filled buttons and document the emphasis rule (#466) | 1/1 | In Progress | - |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 0/TBD | Not planned | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

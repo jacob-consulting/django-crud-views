@@ -401,7 +401,7 @@
     {
       "number": "07.2",
       "name": "Test the declared dependency floors in CI and document them (STAB-05) (#448)",
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "number": "8",
@@ -414,5 +414,5 @@
     "label": "Advance to the next step",
     "reason": "Phase 81 of 82 · 76% · executing"
   },
-  "updated_at": "2026-12-05T23:35:19.035Z"
+  "updated_at": "2026-12-06T07:55:02.597Z"
 }

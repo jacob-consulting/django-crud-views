@@ -4,7 +4,7 @@ milestone: v1.0
 current_phase: "07.2"
 current_phase_name: "Test the declared dependency floors in CI and document them (STAB-05) (#448)"
 current_plan: "04"
-status: ready_to_execute
+status: ready to execute
 stopped_at: Phase 07.2 gap plan 04 checked and ready; hosted CI receipt remains pending
 last_updated: "2026-12-06T07:52:56.889Z"
 last_activity: 2026-12-06
@@ -32,7 +32,7 @@ See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQ
 Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — READY TO EXECUTE
 Current Plan: 04 — hosted evidence gap closure; implementation plans 01–03 complete
 Total Plans in Phase: 4
-Status: Ready to execute gap plan 04; phase acceptance and STAB-05 remain pending
+Status: Ready to execute
 Last activity: 2026-12-06 — Plan 04 passed independent review with zero findings; six commands validated, 12/12 decisions and all 13 coverage items accounted for
 Next: `$gsd-execute-phase 07.2 --gaps-only` runs plan 04: prepare/publish the phase branch and draft PR, collect the exact hosted floor-job receipt, and hand it to independent reverification. No source repair is currently prescribed. Planning performed no push or PR creation.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.

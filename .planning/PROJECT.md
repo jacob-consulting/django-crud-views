@@ -21,6 +21,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 ### Validated
 
 - ✓ Four-tier theme policy, canonical finite inventories, nine template contexts and public icon-renderer lookup — Phase 07 (#446); 4/4 plans, 19/19 technical truths and 2/2 human reviews passed. Core 21,870 tests and JavaScript 584 passed; review is clean and 11 security threats closed. Companion PRs are published and issue #89 closed. Core integration must precede companion CI rerun/merge; no release or merge is claimed.
+- ✓ Declared core/four-extra runtime minima tested in a separate blocking CI job and documented with the Bootstrap 5.3.3 template reference target — Phase 07.2 (#448), STAB-05; 4/4 plans, independent 19/19, hosted job 146006277419 passed both complete recorder modes (21,735 passed/43 skipped each). Draft PR #463; not merged.
 
 - ✓ Checklist-first migration guide with grouped navigation, preserved anchors/recipes and executable documentation guards — Phase 06.67 (#443); 1/1 plan, 14/14 automated truths and 1/1 human UAT passed on 2026-12-05. The 06.66 migration CardAction exemption was removed after integrating PR #459; 1,038 combined documentation/API checks pass.
 - ✓ App-developer API tiers, canonical exports, provisional deletion composition, complete tag catalogue and three-direction guard — Phase 06.66 (#442, #89); six plans, 24/24 must-haves verified. Core 21,591 passed with 29 skips; example 18 tests plus 78 subtests and strict docs passed. One review warning fixed and independently verified; issue #89 was left open for Phase 7 and is now closed by that phase. Merged in PR #459.
@@ -179,7 +180,6 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 - [ ] Phase 06.69: Make each tutorial checkpoint runnable and tested (#445).
 - [ ] Phase 07.1: Make check IDs unique, documented and stable (#447).
-- [ ] Phase 07.2: Test and document dependency floors, including STAB-05 (#448).
 - [ ] Phase 8: Cut 1.0.0rc1 and coordinate the ecosystem launch (#449).
 
 Phase 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 is complete and being integrated for shipping. Wave 3 follows.
@@ -222,13 +222,15 @@ Phase 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 is complete and being 
 - **Docs**: Every public-surface change adds a CHANGELOG entry; a `### Breaking` entry also updates
   `docs/migrating-1.0.md`.
 - **Hygiene**: No downstream project names in any file; line length 120; double quotes.
-- **Regular test matrix**: Python 3.12–3.15 × Django 4.2/5.2/6.0/6.1. The separate crispy dependency-floor session retains 4.2/6.0 pending Phase 07.2.
+- **Regular test matrix**: Python 3.12–3.15 × Django 4.2/5.2/6.0/6.1. The separate manual crispy session retains 4.2/6.0; the declared runtime-floor CI job uses Python 3.12/Django 4.2.8 and both recorder modes (Phase 07.2).
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Keep exact theme inventories in their canonical references, guard both registry directions and expose only one public icon lookup | Makes compatibility promises traceable without a second registry or new runtime validation; preserves rendering behavior and documented limits | Validated — Phase 07; 19/19 technical truths and 2/2 human reviews |
+| Derive exact runtime constraints from inclusive lower bounds, then verify installed versions/origin before both full recorder suites | One bounded opt-in nox session tests all thirteen core/four-extra floors without changing package runtime paths | Validated — Phase 07.2; successful source-bound hosted job and 19/19 independent verification |
+| Raise minima only from reproduced failures and ascending passing candidates; align the manual Pydantic pin under the approved amendment | Keeps the declared baseline truthful while preserving manual Django 5.2 selection and fresh exports | Validated — five separately disclosed increases, paired migration guidance and manual 494-test receipt |
 | Reorder whole migration-guide sections and validate links through the configured publishing renderer, preserving assertions and recipes | Improves the upgrader route with bounded documentation changes and no new runtime abstraction | Validated — Phase 06.67; 14/14 automated truths and human reading-route acceptance passed |
 | Classify at canonical imports and statically guard consumer examples with exact exceptions; expose deletion helpers provisionally without changing execution | Keeps compatibility promises explicit and bounded while preserving existing runtime behavior | Validated — Phase 06.66, 24/24 must-haves |
 | Keep base/layout recipes project-owned and inspect only compiled literal inheritance with native loader origins | Copyable examples and a bounded warning preserve existing rendering paths without a new layout framework or expression evaluation | Validated — Phase 06.68; empty parent literals are inconclusive, and E100 remains unchanged |
@@ -350,4 +352,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-06 — Phase 07 completed after both human reviews passed*
+*Last updated: 2026-12-06 — Phases 07 and 07.2 complete; 07.1 remains in wave 3*

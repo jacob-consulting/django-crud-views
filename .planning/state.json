@@ -401,7 +401,7 @@
     {
       "number": "07.2",
       "name": "Test the declared dependency floors in CI and document them (STAB-05) (#448)",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "8",

@@ -101,7 +101,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [ ] **Phase 06.69: Make the tutorial runnable part by part, with a checkpoint test (#445) (INSERTED)** - rc1 wave 3: self-contained tutorial checkpoints, subprocess verification and current screenshots.
 - [x] **Phase 7: Theme-surface stability policy (#446)** - rc1 wave 3: theme/extension tiers, public icon renderer and registry guards; check IDs/floors split to 07.1/07.2. (completed 2026-12-06)
 - [ ] **Phase 07.1: Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) (INSERTED)** - rc1 wave 3: condition-unique check IDs, reference inventory and stable-ID policy.
-- [ ] **Phase 07.2: Test the declared dependency floors in CI and document them (STAB-05) (#448) (INSERTED)** - rc1 wave 3: CI-tested direct-dependency floors and documented Bootstrap target.
+- [x] **Phase 07.2: Test the declared dependency floors in CI and document them (STAB-05) (#448) (INSERTED)** - rc1 wave 3: CI-tested direct-dependency floors and documented Bootstrap target. (completed 2026-12-06)
 - [ ] **Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)** - rc1 wave 4, alone: release PR, readiness evidence and ordered maintainer launch.
 
 ## Backlog decisions
@@ -3319,7 +3319,8 @@ Plans:
 
 **Goal:** Every declared dependency floor is tested in CI and documented in the stability policy, including the Bootstrap version targeted by the templates.
 **Source:** [Issue #448](https://github.com/jacob-consulting/django-crud-views/issues/448) — authoritative decisions and acceptance criteria; [rc1 wave plan](../superpowers/notes/2026-12-03-1.0.0rc1-wave-plan.md), P3(a).
-**Requirements:** STAB-05; all three acceptance criteria in #448, preserved below.
+**Requirements:** STAB-05
+**Issue-local acceptance:** All three criteria in #448, preserved below.
 **Depends on:** Nothing
 **Execution ordering:** Rc1 wave 3 after wave 2, alongside 06.69, 07 and 07.1. No additional implementation prerequisite is stated in #448; numeric placement after 07.1 does not impose a sequential dependency.
 **Settled scope:**
@@ -3334,10 +3335,20 @@ Plans:
 3. The stability policy lists the floors, including Bootstrap.
 **Out of scope:** Raising floors without a failing-test justification and adding upper bounds.
 **Wave coordination:** This phase owns the policy's floors section while Phase 07 owns the remainder except 07.1's check-ID line. Preserve all wave 3 changelog additions under shared headings. Implementation files are `noxfile.py`, the selected CI workflow, `pyproject.toml`, `stability.md` and `CHANGELOG.md`.
-**Plans:** 0 plans
+**Plans:** 4/4 plans complete; independent verification passed 19/19 on 2026-12-06. Hosted dependency-floors job [146006277419](https://github.com/jacob-consulting/django-crud-views/actions/runs/47625608412/job/146006277419) passed; draft PR [#463](https://github.com/jacob-consulting/django-crud-views/pull/463).
 
 Plans:
-- [ ] TBD (run $gsd-plan-phase 07.2 to break down)
+**Wave 1**
+- [x] 07.2-01-PLAN.md
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 07.2-02-PLAN.md
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [x] 07.2-03-PLAN.md
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [x] 07.2-04-PLAN.md
 
 ### Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
 
@@ -3384,7 +3395,7 @@ Plans:
 |----------|--------|--------|
 | 1 | 06.60–06.65 | Complete; all six implementation PRs merged |
 | 2 | 06.66, 06.67, 06.68 | 06.66 and 06.68 merged; 06.67 complete and being shipped |
-| 3 | 06.69, 7, 07.1, 07.2 | Not planned; follows wave 2 |
+| 3 | 06.69, 7, 07.1, 07.2 | 07.2 complete (draft PR #463); 06.69/7/07.1 remain |
 | 4 | 8 | Not planned; release after all prerequisites |
 
 **Original execution waves (historical):** These record the earlier concept-review ordering; the current rc1 sequence above supersedes its final Phase 7 scheduling.
@@ -3496,7 +3507,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 5/5 | In Progress | - |
 | 7. Theme-surface stability policy (#446) | 4/4 | Complete    | 2026-12-06 |
 | 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 0/TBD | Not planned | - |
-| 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 0/TBD | Not planned | - |
+| 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 4/4 | Complete    | 2026-12-06 |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 0/TBD | Not planned | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

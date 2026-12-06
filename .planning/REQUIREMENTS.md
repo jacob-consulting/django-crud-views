@@ -9,7 +9,8 @@ Global rule for every requirement: without new configuration, goldens under `tes
 except where a requirement says the markup changes.
 
 Later issue-scoped phases retain their acceptance criteria in ROADMAP.md and phase artifacts. Phase 07
-completed STAB-01, STAB-02, STAB-03, STAB-04 and STAB-06; dependency floors (STAB-05) remain pending in Phase 07.2.
+completed STAB-01, STAB-02, STAB-03, STAB-04 and STAB-06; Phase 07.2 completed dependency floors (STAB-05),
+verified 19/19 with hosted evidence on 2026-12-06.
 
 ## v1 Requirements
 
@@ -296,7 +297,7 @@ The initial no-ID spec-less probe skip is superseded by a probe of these concret
 - [x] **STAB-02**: The tiers are stable / presentation / provisional / internal; provisional uses Phase 06.66's definition: minor releases may change it with changelog and migration notes, while patch releases preserve compatibility
 - [x] **STAB-03**: Extend Phase 06.66's existing three-way guard in `tests/test1/test_stability_doc.py`: preserve policy/import/export checks; compare reference tables in both directions with `DEFAULT_ICONS`, `DEFAULT_BUTTON_CLASSES` plus workflow keys, `LEAF_KEYS`, `LOCATIONS` and registered template tags with their agreed tiers; verify all nine stable template files exist; empty and delete `PENDING_PHASE_07`
 - [x] **STAB-04**: Add the public `get_icon_renderer(prefix)` lookup, equivalent to `_get_renderers().get(prefix)`; Tabler and CoreUI follow-up PRs use it and the existing public `resolve_icon(value)` instead of `_get_renderers` / `_icon_str` plus manual prefix splitting, with actual branch scan/check evidence and maintainer-approved delivery
-- [ ] **STAB-05**: Phase 07.2 verifies dependency floors (crispy-forms, crispy-bootstrap5, django-tables2, Bootstrap) and documents them in the stability policy
+- [x] **STAB-05**: Phase 07.2 verified dependency floors (crispy-forms, crispy-bootstrap5, django-tables2, Bootstrap) and documents them in the stability policy
 - [x] **STAB-06**: `theme.md` cross-references "what a theme may rely on"; theme part of #89 closed
 
 ### Header-icon suppression (inserted Phase 06.23, #329)
@@ -495,7 +496,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STAB-02 | Phase 7 (plan 4) | Complete |
 | STAB-03 | Phase 7 (plan 4) | Complete |
 | STAB-04 | Phase 7 (plan 4) | Complete |
-| STAB-05 | Phase 07.2 (#448) | Pending |
+| STAB-05 | Phase 07.2 (#448) | Complete |
 | STAB-06 | Phase 7 (plan 4) | Complete |
 
 **Coverage:**
@@ -506,4 +507,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-10-25*
-*Last updated: 2026-12-06 — Phase 07 verification and both human reviews passed; five phase-owned STAB requirements complete, STAB-05 remains pending under Phase 07.2*
+*Last updated: 2026-12-06 — STAB-01–04 and STAB-06 complete in Phase 07; STAB-05 complete in Phase 07.2*

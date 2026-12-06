@@ -40,3 +40,23 @@ jobs:
           files: ${{ steps.coverage-files.outputs.files }}
           disable_search: true
           flags: py${{ matrix.python-version }}
+
+  dependency-floors:
+    runs-on: ubuntu-latest
+    # Fresh local install plus both runs: 9.6 min on four workers; allow slower CI runners.
+    timeout-minutes: 30
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: 'pip install --require-hashes --only-binary :all: -r .github/requirements/ci.txt'
+      - name: Runtime floors (full suite, recorder off and on)
+        run: nox -s dependency_floors

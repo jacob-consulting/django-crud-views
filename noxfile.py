@@ -59,6 +59,112 @@ def tests(session, django):
     )
 
 
+RUNTIME_FLOOR_EXTRAS = ("workflow", "polymorphic", "ordered", "guardian")
+# Two complete candidate runs took about five minutes each on four workers.
+DEPENDENCY_FLOOR_WORKERS = 4
+
+
+def _runtime_dependency_floors(project):
+    """Read our bounded runtime declarations; unsupported metadata must fail loudly."""
+    from packaging.requirements import Requirement
+    from packaging.utils import canonicalize_name
+    from packaging.version import Version
+
+    groups = {"core": project.get("dependencies")}
+    extras = project.get("optional-dependencies", {})
+    groups.update({extra: extras.get(extra) for extra in RUNTIME_FLOOR_EXTRAS})
+    floors = {}
+    for group, declarations in groups.items():
+        if not declarations:
+            raise ValueError(f"dependency_floors: missing or empty runtime group {group!r}")
+        for declaration in declarations:
+            requirement = Requirement(declaration)
+            bounds = list(requirement.specifier)
+            if (
+                requirement.url
+                or requirement.marker
+                or requirement.extras
+                or len(bounds) != 1
+                or bounds[0].operator != ">="
+            ):
+                raise ValueError(f"dependency_floors: expected one inclusive >= floor in {declaration!r}")
+            name, version = canonicalize_name(requirement.name), bounds[0].version
+            if name in floors and Version(floors[name]) != Version(version):
+                raise ValueError(f"dependency_floors: conflicting floor in {declaration!r} (already {floors[name]})")
+            floors[name] = version
+    return dict(sorted(floors.items()))
+
+
+_DEPENDENCY_FLOOR_VERSIONS = """
+import importlib.metadata as metadata
+import json, platform, sys
+from packaging.version import Version
+
+expected = json.loads(sys.argv[1])
+print(f"dependency_floors: python {platform.python_version()}")
+errors = []
+for name, minimum in sorted(expected.items()):
+    try:
+        installed = metadata.version(name)
+    except metadata.PackageNotFoundError:
+        errors.append(f"{name} is not installed (expected {minimum})")
+        continue
+    print(f"{name} {installed}")
+    if Version(installed) != Version(minimum):
+        errors.append(f"{name} {installed} != declared floor {minimum}")
+if errors:
+    sys.exit("dependency_floors: " + "; ".join(errors))
+"""
+
+
+@nox.session(python="3.12", venv_backend="uv", default=False)
+def dependency_floors(session):
+    """Run all package tests twice at the declared core and optional runtime minima."""
+    import json
+    import os
+    import tomllib
+    from pathlib import Path
+
+    if session.posargs:
+        session.error("dependency_floors runs all tests in both recorder modes; positional arguments are not supported")
+    project = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]
+    floors = _runtime_dependency_floors(project)
+    # create_tmp also sets TMPDIR; preserve pytest's external temporary roots for
+    # the repository-provenance tests rather than moving them inside this checkout.
+    original_env = session.env.copy()
+    constraints = Path(session.create_tmp()) / "runtime-floors.txt"
+    session.env.clear()
+    session.env.update(original_env)
+    constraints.write_text("".join(f"{name}=={version}\n" for name, version in floors.items()), encoding="utf-8")
+
+    # Each complete suite must get its own pytest-managed schema corpus. Restore
+    # the caller's override even if installation or verification fails.
+    export_directory = os.environ.pop("CV_MANAGE_SCHEMA_EXPORT_DIR", None)
+    try:
+        session.install("--resolution", "lowest-direct", f".[{','.join(RUNTIME_FLOOR_EXTRAS)}]")
+        session.install("--only-binary=lxml", "--constraint", str(constraints), ".[test]")
+        # A caller's pytest selection must not narrow either complete suite.
+        import_env = {"PYTHONPATH": "", "PYTEST_ADDOPTS": "", "CV_ACCESS_RECORD_REQUESTS": "0"}
+        # The external uv comes from CI's hashed tools, not from test dependencies.
+        interpreter = str(Path(session.virtualenv.location) / "bin" / "python")
+        session.run("uv", "pip", "check", "--python", interpreter, external=True, env=import_env)
+        session.run("python", "-I", "-c", _DEPENDENCY_FLOOR_VERSIONS, json.dumps(floors), env=import_env)
+        session.run("python", "-I", "-c", _INSTALLED_PROJECT_ORIGIN, env=import_env)
+        for mode in ("0", "1"):
+            session.log(f"dependency_floors: CV_ACCESS_RECORD_REQUESTS={mode}")
+            session.run(
+                "pytest",
+                "tests",
+                "-n",
+                str(DEPENDENCY_FLOOR_WORKERS),
+                "--no-cov",
+                env={**import_env, "CV_ACCESS_RECORD_REQUESTS": mode},
+            )
+    finally:
+        if export_directory is not None:
+            os.environ["CV_MANAGE_SCHEMA_EXPORT_DIR"] = export_directory
+
+
 # The declared floors in pyproject.toml ("django-crispy-forms (>=2.0)", "crispy-bootstrap5 (>=2023.10)"). The pins are
 # installed in the same resolver transaction as the project and its extras, so nothing can upgrade them.
 CRISPY_FLOOR = {"django-crispy-forms": "2.0", "crispy-bootstrap5": "2023.10"}
@@ -82,20 +188,20 @@ import pydantic
 
 found = {name: metadata.version(name) for name in ("django", "pydantic", "typing-extensions")}
 print(f"manage_report_floor: python {platform.python_version()}; " + "; ".join(f"{n} {v}" for n, v in found.items()))
-assert found["pydantic"] == pydantic.__version__ == "2.2.1", found
+assert found["pydantic"] == pydantic.__version__ == "2.9.0", found
 assert found["django"].startswith("5.2."), found
 """
 
 
 @nox.session(python="3.12", venv_backend="uv", default=False)
 def manage_report_floor(session):
-    """Prove report behavior at Pydantic 2.2.1; independently check the exported corpus afterwards."""
+    """Prove report behavior at Pydantic 2.9.0; independently check the exported corpus afterwards."""
     import os
 
     directory = os.environ.get("CV_MANAGE_SCHEMA_EXPORT_DIR")
     if not directory:
         session.error("Create a fresh directory and set CV_MANAGE_SCHEMA_EXPORT_DIR before running this session")
-    session.install("django~=5.2.0", CORE_TEST_EXTRAS, "pydantic==2.2.1")
+    session.install("django~=5.2.0", CORE_TEST_EXTRAS, "pydantic==2.9.0")
     import_env = {"PYTHONPATH": "", "CV_ACCESS_RECORD_REQUESTS": "0"}
     session.run("python", "-c", _MANAGE_FLOOR_VERSIONS + _INSTALLED_PROJECT_ORIGIN, env=import_env)
     session.run(

@@ -10,6 +10,11 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   with complete expandable files, explicit permission and data setup, and screenshots matching each lesson.
   Installed-package checkpoint tests exercise every stage and reject a deliberately broken detail link.
 
+- **Dependency-floor compatibility** (#448): add a blocking PR/main CI job that runs the complete
+  package suite with recording off and on at the declared runtime minima on Python 3.12 / Django 4.2.
+  The [stability policy](docs/development/stability.md#dependency-floors) lists the tested core and
+  optional-runtime floors and separately identifies Bootstrap 5.3.3 as the current template reference target.
+
 - **Downstream compatibility checks** (#441): run the Tabler and CoreUI suites
   against source-changing core PRs, weekly and on demand, with installed-core
   provenance and advisory failure reporting. Document failure triage and reproduction.
@@ -23,6 +28,26 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   browser and distribution checks cover the cleanup; no migration is required.
 
 ### Breaking
+
+- **Django minimum** (#448): raised from **4.2.0 to 4.2.8** so workflow migration-drift checks retain the
+  pending-migration diagnostic. Refresh pinned constraints using the
+  [dependency upgrade instructions](docs/migrating-1.0.md#step-zero-run-the-checks).
+
+- **Pydantic minimum** (#448): raised from **2.2.1 to 2.9.0** for JSON-schema generation of lazy translated
+  labels. The manual `manage_report_floor` session follows this minimum while retaining Django 5.2 and
+  its fresh schema-export requirement. See the [dependency upgrade instructions](docs/migrating-1.0.md#step-zero-run-the-checks).
+
+- **typing-extensions minimum** (#448): raised from **4.7.1 to 4.12.0**, the minimum required by the tested
+  Guardian version on Python 3.12; the old exact pin cannot resolve with it. See the
+  [dependency upgrade instructions](docs/migrating-1.0.md#step-zero-run-the-checks).
+
+- **Polymorphic extra minimum** (#448): raised `django-polymorphic` from **3.1.0 to 4.6.0**. Version 3.1.0
+  imports undeclared `pkg_resources`; the earlier 4.x candidates also fail the polymorphic deletion-preview
+  contract. See the [dependency upgrade instructions](docs/migrating-1.0.md#step-zero-run-the-checks).
+
+- **Guardian extra minimum** (#448): raised `django-guardian` from **2.4 to 3.3.1** to preserve configured
+  content-type grants, UUID object permissions and the tested query budgets. See the
+  [dependency upgrade instructions](docs/migrating-1.0.md#step-zero-run-the-checks).
 
 - **Ordered-view permission class rename** (#438): `OrderedUpDownPermissionRequired` is now
   `OrderedDownViewPermissionRequired`. This is a direct pre-1.0 rename with no compatibility alias or error shim.

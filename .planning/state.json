@@ -412,7 +412,7 @@
   "next": {
     "command": "$gsd-verify-work 06.69",
     "label": "Inspect phase 06.69 hosted CI",
-    "reason": "5/5 plans executed; all four human reviews passed, PR authorized, hosted CI acceptance open"
+    "reason": "PR #462 opened; all four human reviews passed, hosted CI acceptance remains open"
   },
-  "updated_at": "2026-12-06T07:54:17.367625+00:00"
+  "updated_at": "2026-12-06T07:55:35.124308+00:00"
 }

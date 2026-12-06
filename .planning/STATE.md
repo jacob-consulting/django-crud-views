@@ -5,10 +5,10 @@ current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: 5
 status: Awaiting hosted CI
-stopped_at: Phase 06.69 UAT reviews passed (4/4); PR creation authorized, hosted CI acceptance open
-last_updated: "2026-12-06T07:54:17.367625+00:00"
+stopped_at: Phase 06.69 UAT reviews passed (4/4); PR #462 open, hosted CI acceptance pending
+last_updated: "2026-12-06T07:55:35.124308+00:00"
 last_activity: 2026-12-06
-last_activity_desc: Phase 06.69 human acceptance passed; preparing authorized PR for hosted CI
+last_activity_desc: Phase 06.69 human acceptance passed; PR #462 opened for hosted CI
 state_head: cc843badf8050b43060b1b58d53f39afd4d67a70
 progress:
   total_phases: 81
@@ -25,7 +25,7 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.69 implementation and human acceptance are complete; create the authorized PR and inspect hosted CI.
+**Current focus:** Phase 06.69 implementation and human acceptance are complete; inspect hosted CI on [PR #462](https://github.com/jacob-consulting/django-crud-views/pull/462).
 
 ## Current Position
 
@@ -33,8 +33,8 @@ Phase: 06.69 (Make the tutorial runnable part by part, with a checkpoint test (#
 Current Plan: 5/5 executed
 Total Plans in Phase: 5
 Status: Awaiting hosted CI
-Last activity: 2026-12-06 — Phase 06.69 human acceptance 4/4 passed; hosted CI open
-Next: Create the authorized phase 06.69 PR, inspect hosted CI and close AC-01 only with actual run evidence.
+Last activity: 2026-12-06 — Phase 06.69 opened as PR #462; human acceptance 4/4 passed, hosted CI open
+Next: Inspect hosted CI on PR #462 (https://github.com/jacob-consulting/django-crud-views/pull/462) and close AC-01 only with actual run evidence.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81

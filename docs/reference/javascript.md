@@ -4,6 +4,59 @@ crud_views ships a handful of classic scripts (no modules, no build step, no inl
 CSP). Core pages need **neither jQuery nor a global named `bootstrap`**: every call into a UI library goes through
 a small adapter object on `cv.adapters`, pre-filled with a Bootstrap 5 default.
 
+## Compatibility tiers
+
+The [stability policy](../development/stability.md#theme-and-extension-api) applies to these existing contracts
+at their documented supported behavior and limits:
+
+| Surface | Tier | Canonical inventory |
+| --- | --- | --- |
+| Adapters and factory | Stable | [Exact adapter methods](#cvadapters) and [Bootstrap adapter factory](#bootstrap-under-another-name) |
+| Conditional, formset and object-detail initializers | Stable | [Conditional/formset initialization](#conditional-and-formset-initialization) and [object-detail initialization](#object-detail-tabs) |
+| Events and modal IDs | Stable | [Events](#events) and [modal shell IDs](#a-non-bootstrap-modal) |
+| Documented core data attributes | Stable | [Data attributes](#data-attributes) and the linked contracts |
+| Legacy conditional/formset hooks and fragment transport | Provisional | [Legacy hooks and fragment transport](#legacy-hooks-and-fragment-transport) |
+| Exact diagnostic wording | Internal | Failure, logging, fallback and recovery behavior remains as documented below; applications must not depend on warning text |
+| Individual asset paths | Provisional | [Script inventory](#what-the-scripts-need); the [object-detail bundle key](assets.md#object-detail-tab-initialization-order) is stable |
+
+Minor releases may change provisional integration contracts with changelog and migration guidance;
+patch releases preserve compatibility. Optional tooltip methods remain optional. Stable adapters retain their
+current error/fallback behavior, modal unsubscribe and completed-hide/focus-release ownership. Stable initializers
+retain the supported roots, repeat/late initialization and explicit retry limits below. No automatic retry,
+arbitrary provider compatibility or new keyboard fallback is implied.
+The [namespace, placement and data-prefix registrations](theme.md#public-theme-api) are stable too.
+Experimental navigation retains its separately documented experimental assets, initializer and markers.
+
+## Data attributes
+
+Documented core attributes are stable at the exact names and behavior in these inventories:
+
+| Use | Canonical inventory |
+| --- | --- |
+| Action/modal activation and disabled reasons | [Action leaves](buttons.md#the-leaf-contract), [form leaves](buttons.md#the-form-leaf-contract), [disabled actions](inaccessible_actions.md#what-disabled-renders), [modal dismissal](#a-non-bootstrap-modal) |
+| Tooltip ownership and location | [Tooltips](#tooltips) |
+| Filter icon state | [Filter toggle contract](#the-filter-toggle-contract) |
+| Alert dismissal | [Dismissible alerts](#dismissible-alerts) |
+| Formset delete styling | [Formset control classes](buttons.md#formsets) |
+| Object-detail tab ownership | [Object-detail tabs](#object-detail-tabs) |
+| Bulk selection | [Bulk toolbar markers](#bulk-selection-toolbar) |
+| Manage rows and default disclosure | [Manage class registration](theme.md#manage-class-registration) |
+
+The [eight internal attributes and prefix ownership rule](../development/stability.md#data-attribute-ownership)
+remain separate. Experimental navigation markers keep their experimental tier. A native provider's registered
+data prefix is independent of the reserved core prefix; changing it does not rename core attributes or events.
+
+## Legacy hooks and fragment transport
+
+The older `cv-data-*` and `cv-form-*` conditional/formset integration hooks are **provisional**.
+Their exact inventories remain in [conditional metadata](#queryset-conditional-metadata) and
+[native formset hooks](formsets.md#template-projection-and-native-controls). The formset
+[fragment GET parameters and JSON response](formsets.md#the-ajax-template-endpoint) are also provisional.
+This includes their documented wire shapes, without relaxing permission/ancestry checks, integer/UUID limits,
+owning-form isolation, native DELETE eligibility, escaped JSON or server validation before saves.
+The stable events and documented core data attributes above retain their tiers.
+Private controllers, owner/baseline maps, rendering constructors and collision-scope transport remain internal.
+
 ## What the scripts need
 
 The scripts render in this order from `{% cv_js %}` (and `cv_sources("js")` for django-pipeline):

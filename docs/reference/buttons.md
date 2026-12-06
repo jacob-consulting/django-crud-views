@@ -13,6 +13,15 @@ The public module is `crud_views.lib.button_classes`.
     [Live demo](../getting_started/demo.md) for data resets and wake-up time.
     The [Theme example](https://django-crud-views-demo.onrender.com/theming/) points to how a theme restyles them.
 
+## Public theme API
+
+These declarations are stable under the [API stability policy](../development/stability.md#theme-and-extension-api).
+Core and workflow key names in the tables below are stable; default CSS class strings are presentation.
+Structural values retain their documented semantics. Experimental navigation defaults keep their separate tier.
+
+**Button classes (stable)** — `crud_views.lib.button_classes`:
+`register_button_classes`, `get_button_classes`, `get_button_class`
+
 ## Variants
 
 A variant says how prominent or dangerous an action is, independent of the theme. The four values are the members of

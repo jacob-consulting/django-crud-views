@@ -386,12 +386,12 @@
     {
       "number": "06.69",
       "name": "Make the tutorial runnable part by part, with a checkpoint test (#445)",
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "number": "7",
       "name": "Theme-surface stability policy (#446)",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "07.1",
@@ -410,9 +410,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-progress --next",
-    "label": "Advance to the next step (plan phase 06.69)",
-    "reason": "Phase 78 of 82 — needs a plan"
+    "command": "$gsd-verify-work 06.69",
+    "label": "Inspect phase 06.69 hosted CI",
+    "reason": "PR #462 opened; all four human reviews passed, hosted CI acceptance remains open"
   },
-  "updated_at": "2026-12-06T08:41:31.419Z"
+  "updated_at": "2026-12-06T07:55:35.124308+00:00"
 }

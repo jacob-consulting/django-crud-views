@@ -3,19 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
-current_plan: Not started
-status: planning
-stopped_at: Phase 07.2 complete, ready to plan Phase 06.69
-last_updated: "2026-12-06T08:40:25.994Z"
+current_plan: 5
+status: Awaiting hosted CI
+stopped_at: Phase 06.69 UAT reviews passed (4/4); PR #462 open, hosted CI acceptance pending
+last_updated: "2026-12-06T07:55:35.124308+00:00"
 last_activity: 2026-12-06
-last_activity_desc: Phase 07.2 complete, transitioned to Phase 06.69
-state_head: 3bb6cae355efaf9e04ffef6900f9b2e5928389fa
+last_activity_desc: Phase 06.69 human acceptance passed; PR #462 opened for hosted CI
+state_head: cc843badf8050b43060b1b58d53f39afd4d67a70
 progress:
-  total_phases: 82
-  completed_phases: 77
-  total_plans: 421
-  completed_plans: 421
-  percent: 94
+  total_phases: 81
+  completed_phases: 76
+  total_plans: 422
+  completed_plans: 422
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,34 +25,41 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+**Current focus:** Phase 06.69 implementation and human acceptance are complete; inspect hosted CI on [PR #462](https://github.com/jacob-consulting/django-crud-views/pull/462).
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
-Current Plan: Not started
-Total Plans in Phase: 0
-Status: Ready to plan
-Last activity: 2026-12-06 — Phase 07.2 complete, transitioned to Phase 06.69
-Next: Phase 07.2 is complete and draft PR #463 is ready for its shipping/review workflow. Phase 06.69 is the next pending roadmap phase; 7 and 07.1 remain parallel prerequisites for release. No next phase was started.
+Phase: 06.69 (Make the tutorial runnable part by part, with a checkpoint test (#445)) — AWAITING ACCEPTANCE
+Current Plan: 5/5 executed
+Total Plans in Phase: 5
+Status: Awaiting hosted CI
+Last activity: 2026-12-06 — Phase 06.69 opened as PR #462; human acceptance 4/4 passed, hosted CI open
+Next: Inspect hosted CI on PR #462 (https://github.com/jacob-consulting/django-crud-views/pull/462) and close AC-01 only with actual run evidence.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
-Completed Phases: 77
-Progress: 77/81 active phases complete ([██████████] 95%); all 421 retained plans have matching summaries.
+Completed Phases: 76
+Progress: 76/81 active phases complete ([█████████░] 94%); 422/422 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
 - Wave 2: 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 shipped as PR #461, awaiting review/CI and merge.
-- Wave 3: 07.2 dependency floors complete in draft PR #463; 06.69 tutorial, 7 theme stability and 07.1 check IDs remain.
+- Wave 3: 06.69 tutorial, 7 theme stability, 07.1 check IDs, 07.2 dependency floors.
 - Wave 4: 8 rc1 release and ecosystem launch.
-- STAB-05 is complete in 07.2. Five named STAB requirements remain open with Phase 7.
+- Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
 
 ## Accepted Work and Evidence Limits
 
-- Phase 07.2: 4/4 plans complete; independent verification passed 19/19, all 12 decisions honored, no human items or open review/security findings. Actual hosted run 47625608412 attempt 1/job 146006277419 passed at source-equivalent published head 59d9c325: all thirteen exact floors, each recorder mode 21,778 collected / 21,735 passed / 43 skipped / 73 warnings, four workers, job 21m02s. STAB-05 and WINDOWS 75 are closed. Five justified floor increases, paired migration guidance and the approved manual Pydantic amendment remain recorded. Draft PR #463 is open; no merge or release. The receipt proves the floor job, not the whole supported-version matrix, browser or real-gettext coverage. WINDOWS 72/73 remain unchanged.
+- Phase 06.69: 5/5 plans executed; independent verification 29/30 truths and 19/19 decisions.
+  Core 21,637 passed/31 conditional or existing skips; examples 923 plus 350 subtests, with the
+  jsdom prerequisite skip closed by a targeted pass. All 14 supported checkpoint sessions passed
+  before the final test-only WR-01 fix; final affected checks passed on Django 4.2/5.2/6.1.
+  Independent reviewer closed WR-01; security 8/8 closed. UI 20/24 with three optional advisories.
+  All four planned UAT acceptance reviews pass, including the separately recorded P-01/P-02
+  artifact-transparency/maintainability judgments. The user authorized PR creation; hosted CI
+  remains open. No public-index, hosted CI or phase-completion claim is made.
 
 - Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 
@@ -73,10 +79,6 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Accumulated Context
 
 ### Decisions
-
-- [Phase 07.2, 2026-12-06]: Bind hosted acceptance to immutable PR/head/base/run/attempt/job/checkout and full-log evidence; local or unrelated workflow success cannot substitute. Keep Bootstrap 5.3.3 as a separate template target and test tooling outside the runtime minima promise.
-
-- [Phase 07.2, 2026-12-05]: User chose option 1: align manage_report_floor Pydantic pin/diagnostic and affected guards/docs with the proven package minimum; preserve Django 5.2, report selection and fresh export contract. No package-source compatibility changes.
 
 - Phase 06.68 uses compiled literal-parent inspection with native loader origin history; inconclusive chains stay quiet.
 
@@ -102,10 +104,6 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
-- Phase 07.2 hosted gap resolved: exact PR/head/base/attempt/job/checkout/log evidence independently verified; WINDOWS 75 fixed. The prior 16/18 result and empty query are historical. The completion helper could not parse prose on the ROADMAP requirements line; split it into canonical STAB-05 and issue-local criteria, then explicitly marked STAB-05 in both checkbox and traceability. No requirement was reassigned.
-
-- Resolved Phase 07.2 checkpoint: the initial candidate run failed with 117 failures and 19 collection errors. User option 1 authorized the manual Pydantic pin amendment on 2026-12-05; dependency probes and complete passing runs subsequently established the accepted local baseline. The original failures and checkpoint remain in 07.2-01-SUMMARY.md and commit `f3483bfe`; WINDOWS 74 is closed.
-
 - Phase 06.67 plan 01 is complete: full Python 21,445 passed (29 existing skips, six warnings), docs 833,
   JavaScript 584, browser 45, navigation 11 and Node contracts 13 passed; strict docs build passed.
   Independent verification passed 14/14 automated truths; the user explicitly passed human readability in 06.67-UAT.md.
@@ -129,9 +127,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-06T08:41:31Z
-Stopped at: Phase 07.2 complete, draft PR #463 open; Phase 06.69 is next pending
-Resume file: None
+Last session: 2026-12-05T17:10:49.090Z
+Stopped at: Phase 06.69 executed (5/5); verification human_needed, awaiting hosted CI and five UAT entries
+Resume file: .planning/phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-UAT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

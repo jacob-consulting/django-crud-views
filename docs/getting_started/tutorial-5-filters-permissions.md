@@ -4,6 +4,18 @@ With list, forms, and detail in place, let's finish the list view: add search
 filters above the table, then look at how crud_views enforces permissions
 throughout the views we've already built.
 
+Continue in `library-tutorial/`. Replace `library/views.py` with the complete
+checkpoint below, retaining the other Part 4 files. No settings change or
+migration is needed. The additions to its imports are:
+
+```python
+import django_filters
+from crispy_forms.layout import Layout, Row
+
+from crud_views.lib.crispy import Column4
+from crud_views.lib.views import ListViewFilterFormHelper, ListViewTableFilterMixin
+```
+
 ## The filter
 
 `AuthorFilter` is a plain django-filter `FilterSet` — nothing crud_views-specific:
@@ -51,76 +63,230 @@ class AuthorListView(BreadcrumbMixin, ListViewTableMixin, ListViewTableFilterMix
 
 `ListViewTableFilterMixin` renders `filterset_class` as a form above the
 table and applies it to the queryset; `formhelper_class` is the crispy
-helper that lays that form out. `BreadcrumbMixin` is still the forward
-reference from Part 3 — it's covered in Part 6.
+helper that lays that form out. `BreadcrumbMixin` remains the project adoption
+point introduced in Part 1.
 
-## Permissions in practice
+## Try filtering
 
-Every crud_views view we've written uses a `*PermissionRequired` variant —
-`ListViewPermissionRequired`, `CreateViewPermissionRequired`,
-`UpdateViewPermissionRequired`, `DeleteViewPermissionRequired` — and each one
-maps to a single Django permission: list/detail → `view`, create → `add`,
-update → `change`, delete → `delete`.
+Run `uv run python manage.py check`, then `uv run python manage.py runserver`
+if it is not already running. Ursula Le Guin and Octavia Butler from earlier
+parts provide matching and excluded rows. If you removed either, open
+`uv run python manage.py shell` and restore them:
 
 ```python
-ListViewPermissionRequired  # requires "view" permission
-CreateViewPermissionRequired  # requires "add" permission
-UpdateViewPermissionRequired  # requires "change" permission
-DeleteViewPermissionRequired  # requires "delete" permission
+from library.models import Author
+
+Author.objects.get_or_create(first_name="Ursula", last_name="Le Guin")
+Author.objects.get_or_create(first_name="Octavia", last_name="Butler", defaults={"pseudonym": "Junie"})
+exit()
 ```
 
-This isn't just a server-side gate. A user without `library.add_author`
-never sees the "create" button on the list view or the context buttons — the
-button is hidden, not just disabled, because crud_views checks the
-permission before rendering it. If that user navigates straight to the
-create URL anyway, Django's `PermissionRequiredMixin` returns a 403.
-
-!!! note "Nested ViewSets check their ancestors too"
-    The tutorial's ViewSets are all top-level. When a ViewSet is nested under a parent — say a Book ViewSet under
-    a Publisher ViewSet — every request also checks the Publisher first, in addition to the Book permission
-    above: Book reads (list, detail) need Publisher `view`, and Book editors (create, update, delete) need
-    Publisher `change`. The [executed nested example](../reference/nested.md#example-permissions-for-a-nested-book-viewset)
-    shows these grants and the denials when either one is missing.
-
-The bundled example grants permissions during seeding, in `library/seed.py`:
-
-<!-- cv-sync: library/seed.py -->
-```python
-def seed():
-    user_model = get_user_model()
-    for username in ("alice", "bob"):
-        user = user_model.objects.get(username=username)
-        grant_model_perms(user, Author)
-        grant_model_perms(user, Book)
-    for first, last, pseudonym, books in AUTHORS:
-        author, _ = Author.objects.get_or_create(first_name=first, last_name=last, defaults={"pseudonym": pseudonym})
-        for title, price in books:
-            Book.objects.get_or_create(title=title, author=author, defaults={"price": Decimal(price)})
-    author = Author.objects.get(first_name="Ursula", last_name="Le Guin")
-    Contract.objects.get_or_create(title="Earthsea publishing contract", author=author)
-    grant_model_perms(user_model.objects.get(username="alice"), Contract, actions=("view",))
-```
-
-`grant_model_perms` is a small project-level helper (`project/seeding.py`)
-that assigns all four Django model permissions — `view`, `add`, `change`,
-`delete` — for a model to a user. Both demo users, `alice` and `bob`, get
-full `Author` and `Book` permissions this way. The final example also seeds one
-`Earthsea publishing contract` for Ursula Le Guin and grants only Alice its
-`view` permission via `actions=("view",)`. Import `Contract` alongside `Author`
-and `Book` in `library/seed.py`; Part 6 defines this protected relationship and
-its detail view. Alice sees the permitted Contract label as plain text in the blocked delete preview;
-Bob sees the generic notice without the Contract title or URL, and its direct
-detail URL returns 403. Both users are prevented from deleting Ursula.
-Other authors demonstrate cascades: Book links still open full detail pages,
-including from delete modals. The default display limit is 50; explicit
-`cv_delete_preview_limit = None` shows every visible entry. Unlimited display can
-make long pages and require more cascade-link work. These display choices change
-neither complete inspection and visibility-filtering cost nor deletion protection.
-
-To see the create button disappear and the 403 for
-yourself, create a superuser (`python manage.py createsuperuser`), revoke one of alice's permissions in
-the Django admin at `/admin/`, and log in as alice again.
+Open [the Author list](http://127.0.0.1:8000/library/author/), expand the filter,
+enter `Guin` in **Last name**, and apply it. Ursula remains; Octavia disappears.
+Reset the filter to see both again.
 
 ![Author list view with filters](assets/tutorial-author-list.png)
 
+## Permissions in practice
+
+Each `*PermissionRequired` view checks a Django model permission. Controls
+for unavailable destinations are hidden; direct requests still enforce the
+same permission.
+
+| Page/action | Required permission |
+| --- | --- |
+| List and detail | `library.view_author` |
+| Create | `library.add_author` |
+| Update | `library.change_author` |
+| Delete | `library.delete_author` |
+
+### Sign in with view permission only
+
+In another terminal in `library-tutorial/`, start
+`uv run python manage.py shell` and paste:
+
+```python
+from getpass import getpass
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
+
+reader = get_user_model().objects.create_user(
+    username="reader",
+    password=getpass("Choose a password for reader: "),
+    is_active=True,
+    is_staff=True,
+    is_superuser=False,
+)
+reader.user_permissions.set([Permission.objects.get(content_type__app_label="library", codename="view_author")])
+exit()
+```
+
+Choose your own password when prompted. The user manager hashes it. Staff
+status admits this active account through Django's admin login; it does not
+grant model permissions. A superuser would bypass this exercise.
+
+Log out of the Part 1 superuser using the admin's **Log out** control, or
+open a private browser window. Sign in as `reader` at
+[admin login with the Author list destination](http://127.0.0.1:8000/admin/login/?next=/library/author/).
+The list and detail pages work, but **Create** is absent. Visit
+[the Create URL directly](http://127.0.0.1:8000/library/author/create/):
+the response is **403 Forbidden**.
+
+### Add Create permission
+
+Open a new `uv run python manage.py shell` session:
+
+```python
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
+
+reader = get_user_model().objects.get(username="reader")
+reader.user_permissions.add(Permission.objects.get(content_type__app_label="library", codename="add_author"))
+exit()
+```
+
+Reload the Author list to make a fresh request: **Create** now appears.
+Follow it, or visit the direct Create URL again; the form returns **200**.
+Django caches permissions on a user instance. Fresh browser requests use a
+fresh instance; if checking `has_perm()` in the same shell after changing
+grants, re-fetch the user from the database first.
+
+### Finish with Author CRUD access
+
+For the next part, give the same account all four Author permissions.
+Open `uv run python manage.py shell`:
+
+```python
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
+
+reader = get_user_model().objects.get(username="reader")
+reader.user_permissions.add(
+    *Permission.objects.filter(
+        content_type__app_label="library",
+        codename__in=["view_author", "add_author", "change_author", "delete_author"],
+    )
+)
+exit()
+```
+
+Reload the list to see Update and Delete too. The table above explains their
+independent grants; keep using `reader` for Part 6.
+
+!!! note "Nested ViewSets check their ancestors too"
+    The tutorial's ViewSets are all top-level. When a ViewSet is nested under a parent — say a Book ViewSet under
+    a Publisher ViewSet — every request also checks the Publisher first, in addition to the Book permission:
+    Book reads (list, detail) need Publisher `view`, and Book editors (create, update, delete) need
+    Publisher `change`. The [executed nested example](../reference/nested.md#example-permissions-for-a-nested-book-viewset)
+    shows these grants and the denials when either one is missing.
+
 Next: [Part 6 — A second model: ordering & breadcrumbs](tutorial-6-books.md)
+
+<details>
+<summary>Checkpoint: your project after Part 5</summary>
+
+<p>Replace <code>library/views.py</code> with this complete file. Keep every other file,
+settings addition and the database from Parts 1–4.</p>
+
+<h3><code>library/views.py</code></h3>
+
+<!-- cv-tutorial: part-5 library/views.py -->
+```python
+import django_filters
+import django_tables2 as tables
+from crispy_forms.layout import Layout, Row
+from django.utils.translation import gettext_lazy as _
+
+from crud_views.lib.crispy import Column4, CrispyDeleteForm, CrispyModelForm, CrispyViewMixin
+from crud_views.lib.table import Table, UUIDLinkDetailColumn
+from crud_views.lib.views import (
+    CreateViewPermissionRequired,
+    DeleteViewPermissionRequired,
+    ListViewFilterFormHelper,
+    ListViewPermissionRequired,
+    ListViewTableFilterMixin,
+    ListViewTableMixin,
+    MessageMixin,
+    UpdateViewPermissionRequired,
+)
+from crud_views.lib.viewset import ViewSet
+from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired
+from library.models import Author
+from project.views import BreadcrumbMixin
+
+
+cv_author = ViewSet(model=Author, name="author", icon_header="fa-regular fa-user")
+
+
+class AuthorForm(CrispyModelForm):
+    class Meta:
+        model = Author
+        fields = ["first_name", "last_name", "pseudonym"]
+
+    def get_layout_fields(self):
+        return Row(Column4("first_name"), Column4("last_name"), Column4("pseudonym"))
+
+
+class AuthorFilter(django_filters.FilterSet):
+    first_name = django_filters.CharFilter(lookup_expr="icontains")
+    last_name = django_filters.CharFilter(lookup_expr="icontains")
+
+    class Meta:
+        model = Author
+        fields = ["first_name", "last_name"]
+
+
+class AuthorFilterFormHelper(ListViewFilterFormHelper):
+    layout = Layout(Row(Column4("first_name"), Column4("last_name")))
+
+
+class AuthorTable(Table):
+    id = UUIDLinkDetailColumn(attrs=Table.ca.ID)
+    first_name = tables.Column()
+    last_name = tables.Column()
+    pseudonym = tables.Column()
+
+
+class AuthorListView(BreadcrumbMixin, ListViewTableMixin, ListViewTableFilterMixin, ListViewPermissionRequired):
+    cv_viewset = cv_author
+    table_class = AuthorTable
+    filterset_class = AuthorFilter
+    formhelper_class = AuthorFilterFormHelper
+
+
+class AuthorDetailView(BreadcrumbMixin, ObjectDetailViewPermissionRequired):
+    cv_viewset = cv_author
+    cv_property_display = [
+        {
+            "title": _("Author"),
+            "icon": "fas:user",
+            "properties": ["id", "first_name", "last_name", "pseudonym"],
+        },
+    ]
+
+
+class AuthorCreateView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, CreateViewPermissionRequired):
+    cv_viewset = cv_author
+    form_class = AuthorForm
+    cv_message_template_code = _("Created author “{{ object }}”")
+    cv_success_keys = ["list"]
+    cv_cancel_keys = ["list"]
+
+
+class AuthorUpdateView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, UpdateViewPermissionRequired):
+    cv_viewset = cv_author
+    form_class = AuthorForm
+    cv_message_template_code = _("Updated author “{{ object }}”")
+    cv_success_keys = ["list"]
+    cv_cancel_keys = ["list"]
+
+
+class AuthorDeleteView(BreadcrumbMixin, CrispyViewMixin, MessageMixin, DeleteViewPermissionRequired):
+    cv_viewset = cv_author
+    form_class = CrispyDeleteForm
+    cv_message_template_code = _("Deleted author “{{ object }}”")
+    cv_success_keys = ["list"]
+    cv_cancel_keys = ["list"]
+```
+
+</details>

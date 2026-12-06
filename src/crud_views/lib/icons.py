@@ -191,6 +191,11 @@ def _get_renderers() -> dict[str, Callable | None]:
     return renderers
 
 
+def get_icon_renderer(prefix: str) -> Callable | None:
+    """Return the resolved renderer for prefix, or None when unavailable, without calling it."""
+    return _get_renderers().get(prefix)
+
+
 def _icon_str(value: object) -> str | None:
     """``value`` stripped when it is a str with non-whitespace content, else None (None, "", "  ", 5, ...)."""
     if isinstance(value, str):

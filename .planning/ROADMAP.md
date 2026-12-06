@@ -99,7 +99,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.67: Restructure the 1.0 migration guide so upgraders start with the checklist (#443) (INSERTED)** - rc1 wave 2: checklist-first guide, grouped TOC and preserved links/tests. (completed 2026-12-05)
 - [x] **Phase 06.68: Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) (INSERTED)** - rc1 wave 2: copy-paste template docs and layout-chain warning. (completed 2026-12-05)
 - [ ] **Phase 06.69: Make the tutorial runnable part by part, with a checkpoint test (#445) (INSERTED)** - rc1 wave 3: self-contained tutorial checkpoints, subprocess verification and current screenshots.
-- [ ] **Phase 7: Theme-surface stability policy (#446)** - rc1 wave 3: theme/extension tiers, public icon renderer and registry guards; check IDs/floors split to 07.1/07.2.
+- [x] **Phase 7: Theme-surface stability policy (#446)** - rc1 wave 3: theme/extension tiers, public icon renderer and registry guards; check IDs/floors split to 07.1/07.2. (completed 2026-12-06)
 - [ ] **Phase 07.1: Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) (INSERTED)** - rc1 wave 3: condition-unique check IDs, reference inventory and stable-ID policy.
 - [x] **Phase 07.2: Test the declared dependency floors in CI and document them (STAB-05) (#448) (INSERTED)** - rc1 wave 3: CI-tested direct-dependency floors and documented Bootstrap target. (completed 2026-12-06)
 - [ ] **Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)** - rc1 wave 4, alone: release PR, readiness evidence and ordered maintainer launch.
@@ -3186,10 +3186,23 @@ Plans:
 **Fallback:** If wave 3 timing requires deferral, the issue permits moving this work to 1.0.0 final. Rc1 then keeps 06.68's templates/W111 and adds a tutorial-index note that it shows the finished example and a step-by-step version is coming. No deferral is selected by this insertion.
 **Out of scope:** Restructuring the example app.
 **Wave coordination:** Runs alongside 07/07.1/07.2. Own the tutorial, its screenshots, the one library import/cv-sync update, checkpoint test and 06.66 guard-exemption removal; preserve shared changelog additions.
-**Plans:** 0 plans
+**Plans:** 5/5 plans executed
 
 Plans:
-- [ ] TBD (run $gsd-plan-phase 06.69 to break down)
+**Wave 1**
+- [x] 06.69-01-PLAN.md
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 06.69-02-PLAN.md
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [x] 06.69-03-PLAN.md
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [x] 06.69-04-PLAN.md
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [x] 06.69-05-PLAN.md
 
 ### Phase 7: Theme-surface stability policy
 
@@ -3263,7 +3276,18 @@ Phase 06.34 must also settle before this freeze; include its public access-trace
 5. `theme.md` links what a theme may rely on, the theme part of #89 is closed, and `mkdocs build --strict` passes.
 **Out of scope:** Check IDs (07.1), floors (07.2), AdminLTE architecture, blocking canaries (#434) and registry redesign.
 **Wave coordination:** This phase owns the policy except 07.1's check-ID line and 07.2's floors section. Preserve all wave 3 changelog additions and the existing bulk/link-access/experimental-inventory policy tests. For new translatable strings, run `task msg-make`, translate and `task msg-comp`.
-**Plans:** 0 plans — run `$gsd-plan-phase 07`
+**Plans:** 4/4 plans complete; technical verification 19/19 and human UAT 2/2 passed on 2026-12-06. Ready for `$gsd-ship 07`.
+**Wave 1**
+- [x] 07-01-PLAN.md
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 07-02-PLAN.md
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [x] 07-03-PLAN.md
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [x] 07-04-PLAN.md
 **UI hint:** no (policy, tests and a bounded Python helper)
 
 ### Phase 07.1: Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) (INSERTED)
@@ -3480,8 +3504,8 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 06.66. Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) | 6/6 | Complete    | 2026-12-05 |
 | 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 1/1 | Complete    | 2026-12-05 |
 | 06.68. Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) | 1/1 | Complete    | 2026-12-05 |
-| 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 0/TBD | Not planned | - |
-| 7. Theme-surface stability policy (#446) | 0/TBD | Not started | - |
+| 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 5/5 | In Progress | - |
+| 7. Theme-surface stability policy (#446) | 4/4 | Complete    | 2026-12-06 |
 | 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 0/TBD | Not planned | - |
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 4/4 | Complete    | 2026-12-06 |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 0/TBD | Not planned | - |

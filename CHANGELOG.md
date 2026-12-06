@@ -6,6 +6,10 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Maintenance
 
+- **Runnable tutorial checkpoints** (#445): build Parts 1–6 progressively in a fresh managed uv project,
+  with complete expandable files, explicit permission and data setup, and screenshots matching each lesson.
+  Installed-package checkpoint tests exercise every stage and reject a deliberately broken detail link.
+
 - **Dependency-floor compatibility** (#448): add a blocking PR/main CI job that runs the complete
   package suite with recording off and on at the declared runtime minima on Python 3.12 / Django 4.2.
   The [stability policy](docs/development/stability.md#dependency-floors) lists the tested core and
@@ -828,6 +832,11 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
   does (#231).
 
 ### Added
+
+- **Public icon renderer lookup** (#446): `crud_views.lib.icons.get_icon_renderer(prefix)` returns the
+  effective renderer callable or `None` without invoking it. Theme checks can pair it with the existing
+  `resolve_icon(value)` parser; lookup preserves registry precedence and caching and does not validate
+  a library's font-class configuration.
 
 - **App-developer convenience imports** (#442): import `NaturalDayColumn` and `NaturalTimeColumn`
   from `crud_views.lib.table`, `FilterContextButton` and `cv_is_modal_request` from `crud_views.lib.view`,

@@ -15,6 +15,19 @@ template override by name, resolved through Django's app template loader.
     The [Theme example](https://django-crud-views-demo.onrender.com/theming/) in the live demo points from here and, once it is live, to the
     Tabler theme demo — log in as `alice` / `alice`. See [Live demo](../getting_started/demo.md) for data resets and wake-up time.
 
+See [what a theme may rely on](../development/stability.md#theme-and-extension-api) for compatibility tiers
+and the canonical inventories. Registration does not promote experimental or private implementation details.
+
+## Public theme API
+
+These startup registrations are stable at the supported behavior and limits described below.
+
+**Browser integration (stable)** — `crud_views.lib`:
+`register_js_namespace`, `register_tooltip_placements`, `register_data_prefix`
+
+**Label-mode floors (stable)** — `crud_views.lib.view.label_mode`:
+`register_label_mode_defaults`
+
 ## How resolution works
 
 Every crud_views template lives under a `crud_views/` directory, e.g.
@@ -42,6 +55,11 @@ A theme app is an ordinary Django app:
    [Assets](assets.md) — if your theme needs its own).
 
 ## CSS tokens
+
+The six token names and their token → Bootstrap property → literal fallback behavior are **stable**.
+Literal fallback values are **presentation**: they may change in a minor release with a changelog note.
+This distinction preserves theme-root ownership and the fallback order; it does not permit removing a token
+or bypassing its Bootstrap fallback in a minor release. See [API stability](../development/stability.md#theme-and-extension-api).
 
 Manage pages and formsets consume these six tokens without declaring them upstream,
 including on `:root`. Each use retains its Bootstrap property and literal fallback:

@@ -51,7 +51,7 @@ def test_card_same_variant_different_modes_get_different_classes(author_douglas_
     client = _client([(cv_author, ("view", "add", "change", "delete"))])
     with override_settings(CRUD_VIEWS_BUTTON_CLASSES={"card:secondary:icon": "btn btn-sm btn-icon x-icon"}):
         card = _card(client, reverse(cv_author.get_router_name("card")))
-    assert _inline(card, "detail").get("class") == "btn btn-secondary btn-sm"
+    assert _inline(card, "detail").get("class") == "btn btn-outline-secondary btn-sm"
     assert _inline(card, "update").get("class") == "btn btn-sm btn-icon x-icon"
 
 

@@ -110,7 +110,7 @@ _RAW_DEFAULT_COMPONENTS = {
         '<div class="dropdown">\n'
         "    \n"
         "\n"
-        '<button type="button" class="btn btn-secondary btn-sm dropdown-toggle cv-menu-toggle"\n'
+        '<button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle cv-menu-toggle"\n'
         '        data-bs-toggle="dropdown" aria-expanded="false" aria-label="More actions"\n'
         "        >\n"
         '    <i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span class="visually-hidden">More actions</span>\n'

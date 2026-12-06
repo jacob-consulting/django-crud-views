@@ -68,7 +68,7 @@ def test_host_label_mode(location):
 
 def test_host_both_mode_without_icon():
     a = render(ACTION_LEAF, "card", cv_label_mode="both", cv_icon_action=None)
-    assert a.get("class") == "btn btn-secondary btn-sm"
+    assert a.get("class") == "btn btn-outline-secondary btn-sm"
     assert inner(a) == "<span>Details</span>"
 
 

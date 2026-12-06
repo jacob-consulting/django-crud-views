@@ -1,20 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "07.3"
-current_phase_name: "Render stock card actions without filled buttons and document the emphasis rule (#466)"
-current_plan: 1
+current_phase: "06.69"
+current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_plan: 5
 status: verifying
-stopped_at: Phase 07.3 verified 8/8 technical truths; two human UAT checks pending
-last_updated: "2026-12-06T20:20:07Z"
+stopped_at: Phase 07.3 complete, ready to verify Phase 06.69
+last_updated: "2026-12-06T20:36:19.360Z"
 last_activity: 2026-12-06
-last_activity_desc: Phase 07.3 verification complete; review findings fixed; awaiting two human UAT checks
-state_head: 7697e0d05583d9b6b451e70946d92dc451c75b09
+last_activity_desc: Phase 07.3 complete, transitioned to Phase 06.69
+state_head: 1baa44b6e5acf264b44c0cc545a5a671cd39188d
 progress:
   total_phases: 83
-  completed_phases: 79
+  completed_phases: 80
   total_plans: 432
   completed_plans: 432
+  percent: 96
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -22,24 +23,25 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2026-12-06), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07.3 is implemented and independently verified; two human UAT checks remain pending.
+**Current focus:** Phase 07.3 is complete and ready to ship. The next unfinished roadmap phase is 06.69 (tutorial verification).
 
 ## Current Position
 
-Phase: 07.3 (Render stock card actions without filled buttons and document the emphasis rule (#466)) — AWAITING HUMAN ACCEPTANCE
-Current Plan: 1
-Total Plans in Phase: 1
-Status: 8/8 technical truths verified; two human UAT checks pending
-Last activity: 2026-12-06 — Phase 07.3 verified; both review warnings fixed; human UAT saved
-Next: $gsd-verify-work 07.3
+Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Current Plan: 5
+Total Plans in Phase: 5
+Status: Phase complete — ready for verification
+Last activity: 2026-12-06 — Phase 07.3 complete, transitioned to Phase 06.69
+Next: $gsd-ship 07.3
+Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 81
-Completed Phases: 78
-Progress: 78/81 active phases complete ([██████████] 96%); 422/422 retained plans complete. Phases 07 and 07.1 are complete.
+Total Phases: 83
+Completed Phases: 80
+Progress: [█████████░] 96% (GSD aggregate); 432/432 retained plans complete.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -52,15 +54,16 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Accepted Work and Evidence Limits
 
-- Phase 07.3: 1/1 plan executed, 8/8 technical truths independently verified; phase acceptance awaits two human checks
+- Phase 07.3: 1/1 plan complete, 8/8 technical truths independently verified and 2/2 human acceptance checks passed
   (stock-card appearance/interaction and emphasis/restoration documentation meaning). Final core suite:
   22,040 passed, 29 existing skips, six warnings; 688 affected and 584 JavaScript tests passed; strict docs,
   navigation and Ruff passed. Production is exactly four class strings; six omitted test modules required
   eight expected-string corrections, expanding the audited product/test/docs scope to fifteen files.
   Source-bound Bootstrap 5.3.3 desktop screenshots and computed-style/keyboard receipts are prepared.
   Security 4/4 closed; UI audit 22/24 with inherited advisories deferred. Both code-review warnings were
-  fixed in 875ad6f5 and independently verified; final docs/navigation checks passed. UAT has two pending items.
-  No matrix/downstream/gettext claim. See 07.3-01-SUMMARY.md; VALIDATION remains auditor-owned.
+  fixed in 875ad6f5 and independently verified; final docs/navigation checks passed. UAT is complete with no issues.
+  Canonical verification is passed and validation is compliant. No matrix/downstream/gettext claim.
+  See 07.3-01-SUMMARY.md and 07.3-UAT.md; phase branch is ready to ship.
 
 - Phase 07.1: 1/1 plan, 7/7 must-haves, four local acceptance criteria and four decisions verified.
   Core 21,688 passed, 29 existing skips, six warnings; two later documentation/test-only review fixes
@@ -134,10 +137,10 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
-- Phase 07.3 plan progress is 1/1 and ROADMAP remains In Progress. The progress SDK again declined the
-  global prose-bar recalculation because STATE names v1.0 while ROADMAP has no milestone headings.
-  Preserve that existing structure; the SDK updated the verified plan-summary count to 432/432.
+- Phase 07.3 is complete: 1/1 plan, 8/8 technical truths and 2/2 human checks passed.
+  The completion tool warned that ROADMAP Requirements prose is not a global REQ-ID list.
   AC-01–AC-06 remain issue-local; no global requirement was reassigned or marked complete.
+  GSD aggregate progress retains the existing roadmap/milestone parser limitations.
 
 - Phase 07.1 is verified complete. GSD completion warned that the ROADMAP Requirements prose is not
   a global REQ-ID list; AC-01–AC-04 are intentionally issue-local and verified in the phase report.
@@ -175,9 +178,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-06T19:53:48.025Z
-Stopped at: Phase 07.3 verified; two human UAT checks pending
-Resume file: .planning/phases/07.3-render-stock-card-actions-without-filled-buttons-and-documen/07.3-01-SUMMARY.md
+Last session: 2026-12-06T20:37:11Z
+Stopped at: Phase 07.3 complete, ready to verify Phase 06.69
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

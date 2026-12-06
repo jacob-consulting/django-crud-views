@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 2
+open_count: 3
 waived_count: 14
 fixed_count: 58
-total_count: 74
-last_updated: 2026-12-05T22:58:52.962Z
+total_count: 75
+last_updated: 2026-12-06T00:24:52.632Z
 ---
 
 # Broken Windows Ledger
@@ -89,6 +89,7 @@ last_updated: 2026-12-05T22:58:52.962Z
 | 72 | 06.67 | skipped-test | tests/test1/test_i18n_guard.py |  | Existing 28 real-checkout/gettext cases require CV_I18N_REAL=1 and were skipped in the ordinary full-suite acceptance; no gettext verification claimed. | open |  | 2026-12-05T12:36:21.528Z |  |
 | 73 | 06.67 | skipped-test | tests/test1/test_access_trace_user_fields.py | 51 | Existing UUID username/integer-PK collision case is inapplicable and skipped; no new skip directive introduced by 06.67. | open |  | 2026-12-05T12:36:21.614Z |  |
 | 74 | 07.2 | unrun-verify | .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-01-PLAN.md |  | Plan 07.2-01 recorder-on full candidate-floor acceptance is unrun: recorder-off failed and a Pydantic >=2.9.0 candidate conflicts with the preserved manage_report_floor pin ==2.2.1. | fixed |  | 2026-12-05T22:11:33.148Z | 2026-12-05T22:58:52.962Z |
+| 75 | 07.2 | unrun-verify | .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-VALIDATION.md |  | Issue #448 AC1 and AC2 hosted confirmation pending: exact c326260301b099247a99f44d510ebdef1847fd9a tests.yml query succeeded with no run. Require completed successful dependency-floors job, all thirteen versions and both recorder passes; local full evidence does not substitute. | open |  | 2026-12-06T00:24:52.632Z |  |
 
 ````json
 [
@@ -1013,6 +1014,19 @@ last_updated: 2026-12-05T22:58:52.962Z
     "reason": "",
     "recorded_at": "2026-12-05T22:11:33.148Z",
     "resolved_at": "2026-12-05T22:58:52.962Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 75,
+    "kind": "unrun-verify",
+    "phase": "07.2",
+    "file": ".planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-VALIDATION.md",
+    "line": null,
+    "description": "Issue #448 AC1 and AC2 hosted confirmation pending: exact c326260301b099247a99f44d510ebdef1847fd9a tests.yml query succeeded with no run. Require completed successful dependency-floors job, all thirteen versions and both recorder passes; local full evidence does not substitute.",
+    "status": "open",
+    "reason": "",
+    "recorded_at": "2026-12-06T00:24:52.632Z",
+    "resolved_at": null,
     "milestone": "v1.0"
   }
 ]

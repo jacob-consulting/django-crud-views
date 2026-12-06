@@ -8,8 +8,8 @@ Sources: `superpowers/plans/2026-10-24-concept-review-followups.md`, `.planning/
 Global rule for every requirement: without new configuration, goldens under `tests/test1/golden/` stay byte-identical
 except where a requirement says the markup changes.
 
-Later issue-scoped phases retain their acceptance criteria in ROADMAP.md and phase artifacts. The six STAB
-requirements remain open; dependency floors (STAB-05) belong to Phase 07.2, with the other five owned by Phase 7.
+Later issue-scoped phases retain their acceptance criteria in ROADMAP.md and phase artifacts. Dependency floors (STAB-05) are complete in Phase 07.2, verified 19/19 with actual hosted evidence on
+2026-12-06. The other five STAB requirements remain open and owned by Phase 7.
 
 ## v1 Requirements
 
@@ -296,7 +296,7 @@ The initial no-ID spec-less probe skip is superseded by a probe of these concret
 - [ ] **STAB-02**: Names are classified into stable / provisional / internal tiers
 - [ ] **STAB-03**: `tests/test1/test_stability_doc.py` checks both directions: every documented name exists, and every public theme name is documented
 - [ ] **STAB-04**: A public `is_library_renderer(prefix, callable)` (or equivalent) helper replaces the theme's need for `_get_renderers` / `_icon_str`
-- [ ] **STAB-05**: The stability doc lists dependency floors (crispy-forms, crispy-bootstrap5, django-tables2, Bootstrap)
+- [x] **STAB-05**: The stability doc lists dependency floors (crispy-forms, crispy-bootstrap5, django-tables2, Bootstrap)
 - [ ] **STAB-06**: `theme.md` cross-references "what a theme may rely on"; theme part of #89 closed
 
 ### Header-icon suppression (inserted Phase 06.23, #329)
@@ -495,7 +495,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STAB-02 | Phase 7 (plan 4) | Pending |
 | STAB-03 | Phase 7 (plan 4) | Pending |
 | STAB-04 | Phase 7 (plan 4) | Pending |
-| STAB-05 | Phase 07.2 (#448) | Pending |
+| STAB-05 | Phase 07.2 (#448) | Complete |
 | STAB-06 | Phase 7 (plan 4) | Pending |
 
 **Coverage:**
@@ -506,4 +506,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-10-25*
-*Last updated: 2026-12-05 — retained the 134 named requirements and reconciled STAB-05 ownership with Phase 07.2; no acceptance statuses changed*
+*Last updated: 2026-12-06 — STAB-05 complete after Phase 07.2 hosted evidence and independent 19/19 verification; other assignments preserved*

@@ -1,20 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "07.2"
-current_phase_name: "Test the declared dependency floors in CI and document them (STAB-05) (#448)"
-current_plan: 4
-status: executing
-stopped_at: Phase 07.2 gap plan 04 checked and ready; hosted CI receipt remains pending
-last_updated: "2026-12-06T07:57:09.454Z"
+current_phase: "06.69"
+current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_plan: Not started
+status: planning
+stopped_at: Phase 07.2 complete, ready to plan Phase 06.69
+last_updated: "2026-12-06T08:40:25.994Z"
 last_activity: 2026-12-06
-last_activity_desc: Phase 07.2 execution started
-state_head: 17b5d6bae2b822c9bb69143924621a78980ba6f3
+last_activity_desc: Phase 07.2 complete, transitioned to Phase 06.69
+state_head: 3bb6cae355efaf9e04ffef6900f9b2e5928389fa
 progress:
   total_phases: 82
-  completed_phases: 76
+  completed_phases: 77
   total_plans: 421
-  completed_plans: 420
+  completed_plans: 421
+  percent: 94
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -25,34 +26,34 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07.2 — Test the declared dependency floors in CI and document them (STAB-05) (#448)
+**Current focus:** Phase 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
 
 ## Current Position
 
-Phase: 07.2 (Test the declared dependency floors in CI and document them (STAB-05) (#448)) — EXECUTING
-Current Plan: 4
-Total Plans in Phase: 4
-Status: Executing Phase 07.2
-Last activity: 2026-12-06 — Phase 07.2 execution started
-Next: `$gsd-execute-phase 07.2 --gaps-only` runs plan 04: prepare/publish the phase branch and draft PR, collect the exact hosted floor-job receipt, and hand it to independent reverification. No source repair is currently prescribed. Planning performed no push or PR creation.
+Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Current Plan: Not started
+Total Plans in Phase: 0
+Status: Ready to plan
+Last activity: 2026-12-06 — Phase 07.2 complete, transitioned to Phase 06.69
+Next: Phase 07.2 is complete and draft PR #463 is ready for its shipping/review workflow. Phase 06.69 is the next pending roadmap phase; 7 and 07.1 remain parallel prerequisites for release. No next phase was started.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
-Completed Phases: 76
-Progress: 76/81 active phases complete ([█████████░] 94%); 420/421 retained plans have matching summaries; gap plan 07.2-04 is ready.
+Completed Phases: 77
+Progress: 77/81 active phases complete ([██████████] 95%); all 421 retained plans have matching summaries.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
 - Wave 2: 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 shipped as PR #461, awaiting review/CI and merge.
-- Wave 3: 06.69 tutorial, 7 theme stability, 07.1 check IDs, 07.2 dependency floors.
+- Wave 3: 07.2 dependency floors complete in draft PR #463; 06.69 tutorial, 7 theme stability and 07.1 check IDs remain.
 - Wave 4: 8 rc1 release and ecosystem launch.
-- Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
+- STAB-05 is complete in 07.2. Five named STAB requirements remain open with Phase 7.
 
 ## Accepted Work and Evidence Limits
 
-- Phase 07.2: All three implementation plans are complete; the fourth plan closes hosted evidence only. Final source `c3262603` passed 21,735 tests with 43 existing skips in each recorder mode against all thirteen exact declared minima. Five evidence-backed floor increases, the approved manual Pydantic pin alignment, blocking CI job and matching policy are committed. Review WR-01 is fixed; independent re-review has zero open findings. Hosted CI evidence remains pending (WINDOWS 75), so this is not phase acceptance or STAB-05 completion.
+- Phase 07.2: 4/4 plans complete; independent verification passed 19/19, all 12 decisions honored, no human items or open review/security findings. Actual hosted run 47625608412 attempt 1/job 146006277419 passed at source-equivalent published head 59d9c325: all thirteen exact floors, each recorder mode 21,778 collected / 21,735 passed / 43 skipped / 73 warnings, four workers, job 21m02s. STAB-05 and WINDOWS 75 are closed. Five justified floor increases, paired migration guidance and the approved manual Pydantic amendment remain recorded. Draft PR #463 is open; no merge or release. The receipt proves the floor job, not the whole supported-version matrix, browser or real-gettext coverage. WINDOWS 72/73 remain unchanged.
 
 - Phase 06.66: 6/6 plans, 24/24 verified, review WR-01 fixed, zero open security threats. Core 21,591 passed/29 skipped on Python 3.12.3 and Django 6.1.2; example 18 plus 78 subtests and strict docs passed. The later test-only guard fix passed 217 focused tests and independent verifier checks. No matrix/downstream claim; phase branch is not shipped.
 
@@ -72,6 +73,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Accumulated Context
 
 ### Decisions
+
+- [Phase 07.2, 2026-12-06]: Bind hosted acceptance to immutable PR/head/base/run/attempt/job/checkout and full-log evidence; local or unrelated workflow success cannot substitute. Keep Bootstrap 5.3.3 as a separate template target and test tooling outside the runtime minima promise.
 
 - [Phase 07.2, 2026-12-05]: User chose option 1: align manage_report_floor Pydantic pin/diagnostic and affected guards/docs with the proven package minimum; preserve Django 5.2, report selection and fresh export contract. No package-source compatibility changes.
 
@@ -99,7 +102,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
-- Phase 07.2: AC1 and AC2's hosted confirmation remain open. The read-only query for source `c326260301b099247a99f44d510ebdef1847fd9a` succeeded with no matching run. Plan 04 supplies an explicit pre-acceptance draft-PR trigger because normal shipping requires passed verification first. Local evidence cannot substitute for the successful hosted job. WINDOWS 75 tracks this receipt; existing WINDOWS 72/73 and the documented skips remain unchanged. The prior 16/18 verification remains historical; adding plan 04 changes its covered planning inputs, so execute-phase must regenerate it after the receipt.
+- Phase 07.2 hosted gap resolved: exact PR/head/base/attempt/job/checkout/log evidence independently verified; WINDOWS 75 fixed. The prior 16/18 result and empty query are historical. The completion helper could not parse prose on the ROADMAP requirements line; split it into canonical STAB-05 and issue-local criteria, then explicitly marked STAB-05 in both checkbox and traceability. No requirement was reassigned.
 
 - Resolved Phase 07.2 checkpoint: the initial candidate run failed with 117 failures and 19 collection errors. User option 1 authorized the manual Pydantic pin amendment on 2026-12-05; dependency probes and complete passing runs subsequently established the accepted local baseline. The original failures and checkpoint remain in 07.2-01-SUMMARY.md and commit `f3483bfe`; WINDOWS 74 is closed.
 
@@ -126,9 +129,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-06T07:52:56Z
-Stopped at: Phase 07.2 gap planning complete; plan 04 ready for execution
-Resume file: .planning/phases/07.2-test-the-declared-dependency-floors-in-ci-and-document-them/07.2-04-PLAN.md
+Last session: 2026-12-06T08:41:31Z
+Stopped at: Phase 07.2 complete, draft PR #463 open; Phase 06.69 is next pending
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

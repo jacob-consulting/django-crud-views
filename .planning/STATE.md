@@ -5,10 +5,10 @@ current_phase: "07.3"
 current_phase_name: "Render stock card actions without filled buttons and document the emphasis rule (#466)"
 current_plan: 1
 status: verifying
-stopped_at: Completed 07.3-01-PLAN.md; phase verification and human visual/docs acceptance pending
-last_updated: "2026-12-06T19:53:59.680Z"
+stopped_at: Phase 07.3 verified 8/8 technical truths; two human UAT checks pending
+last_updated: "2026-12-06T20:20:07Z"
 last_activity: 2026-12-06
-last_activity_desc: Phase 07.3 plan executed; verification and human visual/docs acceptance pending
+last_activity_desc: Phase 07.3 verification complete; review findings fixed; awaiting two human UAT checks
 state_head: 7697e0d05583d9b6b451e70946d92dc451c75b09
 progress:
   total_phases: 83
@@ -25,16 +25,16 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07.3 plan executed; independent verification and human visual/docs acceptance remain pending.
+**Current focus:** Phase 07.3 is implemented and independently verified; two human UAT checks remain pending.
 
 ## Current Position
 
-Phase: 07.3 (Render stock card actions without filled buttons and document the emphasis rule (#466)) — AWAITING VERIFICATION
+Phase: 07.3 (Render stock card actions without filled buttons and document the emphasis rule (#466)) — AWAITING HUMAN ACCEPTANCE
 Current Plan: 1
 Total Plans in Phase: 1
-Status: Plan execution complete; phase verification and human visual/docs acceptance pending
-Last activity: 2026-12-06 — Phase 07.3 plan executed with passing final regression and prepared browser evidence
-Next: Independent phase verification/reviews, then $gsd-verify-work 07.3
+Status: 8/8 technical truths verified; two human UAT checks pending
+Last activity: 2026-12-06 — Phase 07.3 verified; both review warnings fixed; human UAT saved
+Next: $gsd-verify-work 07.3
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
@@ -52,12 +52,14 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Accepted Work and Evidence Limits
 
-- Phase 07.3: 1/1 plan executed; phase acceptance remains pending independent gates and two human checks
+- Phase 07.3: 1/1 plan executed, 8/8 technical truths independently verified; phase acceptance awaits two human checks
   (stock-card appearance/interaction and emphasis/restoration documentation meaning). Final core suite:
   22,040 passed, 29 existing skips, six warnings; 688 affected and 584 JavaScript tests passed; strict docs,
   navigation and Ruff passed. Production is exactly four class strings; six omitted test modules required
   eight expected-string corrections, expanding the audited product/test/docs scope to fifteen files.
   Source-bound Bootstrap 5.3.3 desktop screenshots and computed-style/keyboard receipts are prepared.
+  Security 4/4 closed; UI audit 22/24 with inherited advisories deferred. Both code-review warnings were
+  fixed in 875ad6f5 and independently verified; final docs/navigation checks passed. UAT has two pending items.
   No matrix/downstream/gettext claim. See 07.3-01-SUMMARY.md; VALIDATION remains auditor-owned.
 
 - Phase 07.1: 1/1 plan, 7/7 must-haves, four local acceptance criteria and four decisions verified.
@@ -174,7 +176,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Session Continuity
 
 Last session: 2026-12-06T19:53:48.025Z
-Stopped at: Completed 07.3-01-PLAN.md; phase verification and human visual/docs acceptance pending
+Stopped at: Phase 07.3 verified; two human UAT checks pending
 Resume file: .planning/phases/07.3-render-stock-card-actions-without-filled-buttons-and-documen/07.3-01-SUMMARY.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

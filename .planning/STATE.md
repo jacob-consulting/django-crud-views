@@ -1,21 +1,20 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.69"
-current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_phase: "07.3"
+current_phase_name: Render stock card actions without filled buttons and document the emphasis rule
 current_plan: Not started
 status: planning
-stopped_at: Phase 07.1 preparing to ship after integrating Phase 07; roadmap next Phase 06.69
-last_updated: "2026-12-06T15:35:49Z"
+stopped_at: Phase 07.3 context gathered
+last_updated: "2026-12-06T18:33:01.514Z"
 last_activity: 2026-12-06
-last_activity_desc: Phase 07.1 integrated Phase 07 from PR 464 before shipping
-state_head: 1379bef2489cc7a3b1022e00d305d5a692d12501
+last_activity_desc: "Inserted Phase 07.3 after Phase 7 for issue #466"
+state_head: c0c1fc4f5c769f2e16bd3a645e13f9bbf2864da2
 progress:
-  total_phases: 82
-  completed_phases: 78
-  total_plans: 422
-  completed_plans: 422
-  percent: 95
+  total_phases: 83
+  completed_phases: 79
+  total_plans: 431
+  completed_plans: 431
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,16 +25,16 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07.1 is verified and ready to ship; next roadmap work is Phase 06.69's runnable tutorial.
+**Current focus:** Phase 07.3 is inserted and ready for planning; fixed scope and acceptance criteria come from issue #466.
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Phase: 07.3 — Render stock card actions without filled buttons and document the emphasis rule (#466)
 Current Plan: Not started
-Total Plans in Phase: TBD
+Total Plans in Phase: 0
 Status: Ready to plan
-Last activity: 2026-12-06 — Phase 07.1 integrated Phase 07 from PR #464 before shipping
-Next: Ship Phase 07.1; continue wave 3 with Phase 06.69 and 07.2 in their own workspaces.
+Last activity: 2026-12-06 — Inserted Phase 07.3 after Phase 7 for issue #466
+Next: $gsd-plan-phase 07.3
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
@@ -152,11 +151,15 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   remain in their phase reports and the archived state; this reconciliation does not close them.
 - Health reports stale worktrees; leave their contents and branches intact.
 
+### Roadmap Evolution
+
+- Phase 07.3 inserted after Phase 7: Render stock card actions without filled buttons and document the emphasis rule (#466) (URGENT)
+
 ## Session Continuity
 
-Last session: 2026-12-06T15:35:49Z
-Stopped at: Phase 07.1 preparing to ship after integrating Phase 07; roadmap next Phase 06.69
-Resume file: None
+Last session: 2026-12-06T18:32:49.548Z
+Stopped at: Phase 07.3 context gathered
+Resume file: .planning/phases/07.3-render-stock-card-actions-without-filled-buttons-and-documen/07.3-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

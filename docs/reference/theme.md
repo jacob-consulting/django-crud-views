@@ -475,7 +475,7 @@ def ready(self):
 
     register_button_classes(
         {
-            "card:primary": "button is-primary is-small",
+            "card:primary": "button is-primary is-outlined is-small",
             "form:submit": "button is-primary",
             "bulk:primary": "button is-primary",
             "bulk:secondary": "button is-secondary",

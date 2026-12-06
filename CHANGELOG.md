@@ -550,6 +550,20 @@ Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 
 ### Changed
 
+- **Card action emphasis** (#466): stock card actions now use unfilled outline buttons. Details keeps its
+  primary outline and remains distinct from ordinary actions such as Edit. See
+  [Button emphasis](docs/reference/buttons.md#emphasis) for the Presentation-tier guidance. To restore the
+  previous appearance, set:
+
+  ```python
+  CRUD_VIEWS_BUTTON_CLASSES = {
+      "card:primary": "btn btn-primary btn-sm",
+      "card:secondary": "btn btn-secondary btn-sm",
+      "card:danger": "btn btn-secondary btn-sm",
+      "card:menu-toggle": "btn btn-secondary btn-sm",
+  }
+  ```
+
 - **Workflow display metadata** (#437): `WorkflowInfo` now has translated field labels and the
   display names "Workflow entry" / "Workflow entries" ("Workflow-Eintrag" / "Workflow-Einträge"
   in German). The user field is labelled "Actor" / "Akteur". Migration `0003` records this

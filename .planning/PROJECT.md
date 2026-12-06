@@ -4,7 +4,8 @@
 
 `django-crud-views` is a reusable Django package: CRUD class-based views grouped into ViewSets, Bootstrap 5 theme,
 plus five extension apps (object detail, workflow, polymorphic, guardian, and opt-in experimental navigation).
-The icons/buttons/theming implementation follow-ups are delivered; stability policy and release work remain.
+The icons/buttons/theming follow-ups and theme-surface stability policy are delivered; check-ID stability,
+dependency floors and release work remain.
 The milestone now follows the approved
 1.0.0rc1 readiness and release sequence in [ROADMAP.md](ROADMAP.md): finish the public API and documentation
 contracts, test dependency floors, then release core and the companion ecosystem. Package users and theme
@@ -19,8 +20,10 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Four-tier theme policy, canonical finite inventories, nine template contexts and public icon-renderer lookup — Phase 07 (#446); 4/4 plans, 19/19 technical truths and 2/2 human reviews passed. Core 21,870 tests and JavaScript 584 passed; review is clean and 11 security threats closed. Companion PRs are published and issue #89 closed. Core integration must precede companion CI rerun/merge; no release or merge is claimed.
+
 - ✓ Checklist-first migration guide with grouped navigation, preserved anchors/recipes and executable documentation guards — Phase 06.67 (#443); 1/1 plan, 14/14 automated truths and 1/1 human UAT passed on 2026-12-05. The 06.66 migration CardAction exemption was removed after integrating PR #459; 1,038 combined documentation/API checks pass.
-- ✓ App-developer API tiers, canonical exports, provisional deletion composition, complete tag catalogue and three-direction guard — Phase 06.66 (#442, #89); six plans, 24/24 must-haves verified. Core 21,591 passed with 29 skips; example 18 tests plus 78 subtests and strict docs passed. One review warning fixed and independently verified; issue #89 remains open for Phase 7. Merged in PR #459.
+- ✓ App-developer API tiers, canonical exports, provisional deletion composition, complete tag catalogue and three-direction guard — Phase 06.66 (#442, #89); six plans, 24/24 must-haves verified. Core 21,591 passed with 29 skips; example 18 tests plus 78 subtests and strict docs passed. One review warning fixed and independently verified; issue #89 was left open for Phase 7 and is now closed by that phase. Merged in PR #459.
 - ✓ Complete, executable base/layout recipes and absence-only W111 for the configured global Django layout's literal inheritance chain — Phase 06.68 (#444); 6/6 verified, final core suite 21,486 passed, focused coverage on four Django series, strict docs and clean corrective code review. Merged in PR #458; three optional UI advisories remain deferred.
 
 - ✓ Fail closed for missing/falsy core permissions and preserve private Guardian child-parent link checks — Phase 06.11; shipped in [PR #321](https://github.com/jacob-consulting/django-crud-views/pull/321) on 2026-11-05. Acceptance is recorded in the PR; local planning artifacts are not retained.
@@ -175,7 +178,6 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 ### Active
 
 - [ ] Phase 06.69: Make each tutorial checkpoint runnable and tested (#445).
-- [ ] Phase 7: Complete theme/extension stability tiers, the public icon renderer and registry guards (#446).
 - [ ] Phase 07.1: Make check IDs unique, documented and stable (#447).
 - [ ] Phase 07.2: Test and document dependency floors, including STAB-05 (#448).
 - [ ] Phase 8: Cut 1.0.0rc1 and coordinate the ecosystem launch (#449).
@@ -187,7 +189,7 @@ Phase 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 is complete and being 
 - Renaming the `cv_context_actions_label_mode` / `cv_context_action_label_mode` pair — rejected, not deferred: both names stay stable (Phase 1 decision, LATER-02 won't rename)
 - E36x check for `container-tag` — tracked separately
 - #211 stale-override detection — tracked separately; #259 is now owned by Phase 6.5.
-- Publishing or pushing companion changes — Phase 06.6 authorized verified five-file delivery and a scoped local commit; unrelated settings and IDE metadata remain preserved.
+- Unrelated companion changes, merges and releases — Phase 07 explicitly authorized the prepared public-icon branches/PRs and issue #89 disposition; unrelated settings and IDE metadata remain preserved.
 - Final 1.0.0 release — follows the rc period; Phase 8 owns the 1.0.0rc1 cut and launch.
 
 ## Context
@@ -226,6 +228,7 @@ Phase 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 is complete and being 
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Keep exact theme inventories in their canonical references, guard both registry directions and expose only one public icon lookup | Makes compatibility promises traceable without a second registry or new runtime validation; preserves rendering behavior and documented limits | Validated — Phase 07; 19/19 technical truths and 2/2 human reviews |
 | Reorder whole migration-guide sections and validate links through the configured publishing renderer, preserving assertions and recipes | Improves the upgrader route with bounded documentation changes and no new runtime abstraction | Validated — Phase 06.67; 14/14 automated truths and human reading-route acceptance passed |
 | Classify at canonical imports and statically guard consumer examples with exact exceptions; expose deletion helpers provisionally without changing execution | Keeps compatibility promises explicit and bounded while preserving existing runtime behavior | Validated — Phase 06.66, 24/24 must-haves |
 | Keep base/layout recipes project-owned and inspect only compiled literal inheritance with native loader origins | Copyable examples and a bounded warning preserve existing rendering paths without a new layout framework or expression evaluation | Validated — Phase 06.68; empty parent literals are inconclusive, and E100 remains unchanged |
@@ -347,4 +350,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-05 — reconciled completed rc1 wave 2 phases for Phase 06.67 shipping*
+*Last updated: 2026-12-06 — Phase 07 completed after both human reviews passed*

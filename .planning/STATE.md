@@ -1,20 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 07
-current_phase_name: Theme-surface stability policy
-current_plan: 4
-status: awaiting_human_input
-stopped_at: Phase 07 verification 19/19 technical truths; two explicit human review checks pending
-last_updated: "2026-12-05T22:33:41Z"
-last_activity: 2026-12-05
-last_activity_desc: Phase 07 plans 4/4 complete; publication delivered; 19/19 technical truths verified; two human checks pending
-state_head: b681005ce156997c4fc473baf4e60a8421bc47c5
+current_phase: "06.69"
+current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_plan: Not started
+status: planning
+stopped_at: Phase 07 complete, ready to plan Phase 06.69
+last_updated: "2026-12-06T08:02:56Z"
+last_activity: 2026-12-06
+last_activity_desc: Phase 07 complete, transitioned to Phase 06.69
+state_head: cf775d5e319f9c5a07053c8334adab5af3c0181b
 progress:
   total_phases: 82
-  completed_phases: 76
+  completed_phases: 77
   total_plans: 421
   completed_plans: 421
+  percent: 94
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -25,37 +26,38 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07 — complete the two recorded human reviews with `$gsd-verify-work 07`.
+**Current focus:** Ship completed Phase 07; Phase 06.69 is the next unplanned roadmap phase.
 
 ## Current Position
 
-Phase: 07 (Theme-surface stability policy) — HUMAN VERIFICATION
-Current Plan: 4
-Total Plans in Phase: 4
-Status: Awaiting human input — two explicit plan reviews in 07-UAT.md
-Last activity: 2026-12-05 — Four plans complete; publication delivered; independent verification 19/19 technical truths
-Next: `$gsd-verify-work 07` — review the 108 handoff dispositions and final STAB wording; then complete phase tracking and ship core before rerunning companion CI.
+Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Current Plan: Not started
+Total Plans in Phase: TBD
+Status: Ready to plan
+Last activity: 2026-12-06 — Phase 07 complete, transitioned to Phase 06.69
+Next: `$gsd-ship 07` for this phase branch. Core must integrate before companion CI rerun/merge. Separately, Phase 06.69 is ready for discussion/planning in its own workspace.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 81
-Completed Phases: 76
-Progress: 76/81 active phases complete (94%); 421/421 retained plans complete. Phase 07 remains pending two explicit human checks; all four summaries record completion.
+Completed Phases: 77
+Progress: 77/81 active phases complete (95%); 421/421 retained plans complete. Phase 07 technical verification and both human reviews passed.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
 - Wave 2: 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 shipped as PR #461, awaiting review/CI and merge.
-- Wave 3: 06.69 tutorial, 7 theme stability, 07.1 check IDs, 07.2 dependency floors.
+- Wave 3: Phase 07 theme stability is complete and ready to ship; 06.69 tutorial, 07.1 check IDs and 07.2 dependency floors remain.
 - Wave 4: 8 rc1 release and ecosystem launch.
-- Six named STAB requirements remain open. STAB-05 stays assigned to 07.2; the other five stay with Phase 7.
+- STAB-01, STAB-02, STAB-03, STAB-04 and STAB-06 are complete. STAB-05 remains pending under 07.2.
 
 ## Accepted Work and Evidence Limits
 
 - Phase 07: 4/4 plans complete. Independent verification confirms 19/19 technical truths, eight locked
   decisions honored, no implementation gaps and no behavior-unverified truths. Code review is clean
-  after the one-line icon-reference correction; all 11 security threats are closed. Two explicit plan
-  human checks remain in 07-UAT.md: semantic review of 108 handoff dispositions and final STAB wording.
+  after the one-line icon-reference correction; all 11 security threats are closed. Both explicit plan
+  human checks passed on 2026-12-06: semantic review of 108 handoff dispositions and final STAB wording.
+  Canonical verification is passed; 07-UAT.md records 2 passed, 0 issues, 0 pending.
   Core at f641496e: 21,870 passed, 29 skipped, six retained warnings; runtime/tests are unchanged.
   After the documentation fix, 444 focused tests and strict docs passed; regression JS 584 passed.
   Verifier spot checks added 36 passing tests and a fresh strict docs build. No new browser/matrix claim.
@@ -84,6 +86,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Decisions
 
+- [Phase 07]: Keep exact names in canonical references and compare real registries in both directions; preserve stable, presentation, provisional and internal boundaries.
+- [Phase 07]: Add only the public icon lookup; use public parsing downstream and preserve all existing rendering/cache behavior.
+
 - Phase 06.68 uses compiled literal-parent inspection with native loader origin history; inconclusive chains stay quiet.
 
 - Maintainability is a hard constraint. Use bounded changes and preserve each phase's accepted exclusions.
@@ -108,6 +113,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
+- Phase 07 companion PRs require core integration and a successful ordinary CI rerun before merge.
+- Phase 07 completion-tool warnings are parser limits: quoted Ruff commands were mistaken for paths, and the roadmap requirement note caused STAB-05 to be selected. Its checkbox and traceability status were restored to Pending under 07.2; only the five verified Phase 07 requirements are complete.
+
 - Phase 06.67 plan 01 is complete: full Python 21,445 passed (29 existing skips, six warnings), docs 833,
   JavaScript 584, browser 45, navigation 11 and Node contracts 13 passed; strict docs build passed.
   Independent verification passed 14/14 automated truths; the user explicitly passed human readability in 06.67-UAT.md.
@@ -131,9 +139,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-05T22:33:41Z
-Stopped at: Phase 07 technical verification passed 19/19; two human reviews pending
-Resume file: .planning/phases/07-theme-surface-stability-policy/07-UAT.md
+Last session: 2026-12-06T08:02:56Z
+Stopped at: Phase 07 complete; ready to ship core and plan Phase 06.69 separately
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

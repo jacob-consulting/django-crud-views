@@ -839,6 +839,32 @@ class NavigationCatalogueTest(TestCase):
 
 @override_settings(CRUD_VIEWS_NAVIGATION_DIAGNOSTICS="off")
 class NavigationShellTest(TestCase):
+    def test_public_theming_root_link_and_gallery_are_stable(self):
+        from lxml import html
+
+        expected_images = [
+            "/static/theming/coreui-order-detail.png",
+            "/static/theming/coreui-orders-overview.png",
+            "/static/theming/tabler-order-detail.png",
+            "/static/theming/tabler-orders-overview.png",
+        ]
+        for _ in range(2):
+            home = self.client.get(reverse("home"))
+            nav = html.fromstring(home.content).xpath('//nav[@data-cv-experimental-navigation="top"]')[0]
+            links = nav.xpath('.//a[@href="/theming/"]')
+            self.assertEqual(len(links), 1)
+            self.assertEqual(nav.xpath('./ul/li/a[@href="/theming/"]'), links)
+            self.assertEqual(links[0].text_content().strip(), "Theming")
+            self.assertEqual(nav.xpath("./ul/li[last()]/@data-cv-experimental-node"), ["theming-index"])
+            self.assertEqual(nav.xpath('./ul/li[@data-cv-experimental-node="ui"]//a[@href="/theming/"]'), [])
+            page = self.client.get(links[0].get("href"))
+            self.assertEqual(page.status_code, 200)
+            document = html.fromstring(page.content)
+            self.assertEqual(document.xpath('//*[@id="theme-showcase"]//img/@src'), expected_images)
+            current_nav = navbar_html(page)
+            self.assertEqual(active_nav_groups(current_nav), [])
+            self.assertEqual(active_nav_items(current_nav), ["/theming/"])
+
     def test_navigation_shell_resolves_main_once_and_preserves_controls(self):
         from dataclasses import replace
         from unittest.mock import Mock

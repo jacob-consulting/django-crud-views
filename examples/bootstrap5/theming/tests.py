@@ -6,6 +6,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.staticfiles import finders
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import translation
 from lxml import html
 from project.features import DocRef
 
@@ -179,6 +180,97 @@ class ThemePageTest(TestCase):
         banner = page.get_element_by_id("demo-banner")
         self.assertEqual(banner.xpath(".//code/text()"), ["alice/alice", "bob/bob", "developer/developer"])
         self.assertNotIn("alex", banner.text_content())
+
+    def test_german_showcase(self):
+        self.client.logout()
+        # LocaleMiddleware changes the active language; restore it for later tests.
+        with translation.override(translation.get_language()):
+            response = self.client.get(reverse("theming-index"), HTTP_ACCEPT_LANGUAGE="de")
+        self.assertEqual(response.status_code, 200)
+        page = html.fromstring(response.content.decode(response.charset))
+        self.assertEqual(page.get("lang"), "de")
+        self.assertEqual(
+            page.xpath("normalize-space(//h1)"), "Entdecken Sie, was Sie mit django-crud-views bauen können"
+        )
+        introductions = " ".join(" ".join(p.text_content().split()) for p in page.xpath("//main/p"))
+        self.assertIn("Acme Roasters ist ein fiktives Unternehmen für Spezialitätenkaffee", introductions)
+        self.assertIn("Kunden, Produkte, Qualitätsverkostungen, Röstung und Versand", introductions)
+        self.assertIn("Erkunden Sie diese Geschäftsanwendung in zwei Themes", introductions)
+        self.assertEqual(page.xpath('normalize-space(//nav[@aria-label="breadcrumb"]//li[last()])'), "Gestaltung")
+        gallery = page.get_element_by_id("theme-showcase")
+        self.assertEqual(
+            gallery.xpath(".//figcaption/text()"),
+            [
+                "CoreUI — Bestelldetails",
+                "CoreUI — Bestellübersicht",
+                "Tabler — Bestelldetails",
+                "Tabler — Bestellübersicht",
+            ],
+        )
+        self.assertEqual(
+            gallery.xpath(".//img/@src"),
+            [
+                "/static/theming/coreui-order-detail.png",
+                "/static/theming/coreui-orders-overview.png",
+                "/static/theming/tabler-order-detail.png",
+                "/static/theming/tabler-orders-overview.png",
+            ],
+        )
+        for theme, section in zip(("CoreUI", "Tabler"), gallery.xpath("./section"), strict=True):
+            self.assertIn(
+                f"Erkunden Sie Acme Roasters mit einer {theme}-Oberfläche",
+                section.xpath(".//p")[0].text_content(),
+            )
+            self.assertIn("angepassten Formularen, Navigation, Schaltflächen und Symbolen", section.text_content())
+            self.assertEqual(
+                [" ".join(a.text_content().split()) for a in section.xpath('.//a[starts-with(@href, "https://")]')],
+                [f"{theme}-Demo ausprobieren", "Auf GitHub erkunden"],
+            )
+            for image, meaning in zip(section.xpath(".//img"), ("Bestelldetails", "Bestellübersicht"), strict=True):
+                self.assertIn(meaning, image.get("alt"))
+                self.assertEqual(image.getparent().get("href"), image.get("src"))
+            self.assertIn("Bücherstube & Kaffee", section.xpath(".//img/@alt")[0])
+            self.assertIn("Status Bestätigt und Workflow-Aktionen", section.xpath(".//img/@alt")[0])
+            self.assertIn("Statusfilter", section.xpath(".//img/@alt")[1])
+        self.assertEqual(
+            gallery.xpath('.//a[starts-with(@href, "https://")]/@href'),
+            [
+                "https://django-crud-views-coreui-demo.onrender.com/",
+                "https://github.com/jacob-consulting/django-crud-views-coreui",
+                "https://django-crud-views-tabler-demo.onrender.com/",
+                "https://github.com/jacob-consulting/django-crud-views-tabler",
+            ],
+        )
+        learning = page.get_element_by_id("theme-learning")
+        learning_text = " ".join(learning.text_content().split())
+        for meaning in (
+            "Mehr als nur Gestaltung",
+            "Workflows",
+            "Berechtigungen",
+            "verschachtelte Datensätze",
+            "bearbeitbare Formulare",
+            "Show code",
+        ):
+            self.assertIn(meaning, learning_text)
+        self.assertIn("Für die CoreUI- und Tabler-Demos", learning_text)
+        self.assertIn("Benutzernamen alex und dem Passwort demo", learning_text)
+        self.assertIn("Render benötigt nach Inaktivität möglicherweise eine Minute zum Aufwachen", learning_text)
+        self.assertIn("Die Demodaten werden zurückgesetzt", learning_text)
+        references = page.get_element_by_id("theme-references")
+        reference_text = " ".join(references.text_content().split())
+        for meaning in (
+            "Ein eigenes Theme erstellen",
+            "Geschäftsanwendungen",
+            "Vorlagen",
+            "Formulare",
+            "Schaltflächen",
+            "Symbole",
+            "Browser-Integration",
+        ):
+            self.assertIn(meaning, reference_text)
+        self.assertEqual(
+            references.xpath(".//a/text()"), ["Eigene Themes", "Basis-Template", "Schaltflächen", "Symbole"]
+        )
 
 
 class ThemeAssetTests(TestCase):

@@ -142,3 +142,95 @@ def test_invalid_cli_limits_fail_before_setup(arguments):
     with pytest.raises(SystemExit) as error:
         crawl.main(arguments)
     assert error.value.code == 2
+
+
+class PageGraph:
+    """Finite read-only graph; browser behavior is covered by the manual harness."""
+
+    def __init__(self):
+        self.url = "http://example.test/"
+        self._crawl_session = self
+        self.origin = "http://example.test"
+        self.complete = True
+        self.findings = []
+        self.graph = {
+            "/": ["/one#first", "/one#second", "/two?x=1", "/two?x=2", "/admin/", "https://elsewhere/"],
+            "/one": ["/three"],
+            "/three": ["/four"],
+            "/four": ["/five"],
+        }
+
+    def navigate(self, url, parent=None, depth=0):
+        self.url = url
+
+    def evaluate(self, expression):
+        links = self.graph.get(self.url.removeprefix(self.origin), [])
+        return {
+            "links": [crawl.urljoin(self.url, link) for link in links],
+            "text": "",
+            "teaching": "",
+            "title": "Example",
+            "traceback": False,
+        }
+
+    def add(self, category, message, **kwargs):
+        self.findings.append(crawl._finding("alice", self.url, category, message))
+
+    def fail(self, message, url=None):
+        self.complete = False
+        self.add("protocol", message)
+
+
+def test_breadth_first_depth_three_preserves_queries_and_deduplicates_fragments():
+    page = PageGraph()
+    row = crawl.crawl_pages(page, page.url, actor="alice", max_depth=3, max_pages=20)
+    assert [item["url"].removeprefix(page.origin) for item in row["visited"]] == [
+        "/",
+        "/one",
+        "/two?x=1",
+        "/two?x=2",
+        "/three",
+        "/four",
+    ]
+    assert [item["depth"] for item in row["visited"]] == [0, 1, 1, 1, 2, 3]
+    assert row["visited"][-1]["parent_url"] == page.origin + "/three"
+    assert row["complete"]
+
+
+def test_page_cap_reports_incomplete_traversal():
+    page = PageGraph()
+    row = crawl.crawl_pages(page, page.url, actor="alice", max_depth=3, max_pages=1)
+    assert len(row["visited"]) == 1
+    assert not row["complete"]
+    assert any("page" in finding["message"].lower() for finding in page.findings)
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://localhost:8123/%61dmin/",
+        "http://localhost:8123/safe/%2e%2e/admin/",
+        "http://localhost:8123/%2561dmin/",
+        "http://localhost:8123/a%2flogout/",
+        "http://localhost:8123/a%5cadmin/",
+        "http://@localhost:8123/",
+        "http://localhost:8123/%00/",
+        "http://localhost:8123:99/",
+        "http://localhost:8123/\nadmin/",
+    ],
+)
+def test_ambiguous_and_normalized_forbidden_urls_are_rejected(url):
+    assert not crawl.allowed_navigation(url, "http://localhost:8123")
+
+
+@pytest.mark.parametrize(
+    "url,origin",
+    [
+        ("http://EXAMPLE.test:80/ok?x=1#fragment", "http://example.test"),
+        ("https://example.test/ok", "https://example.test:443"),
+        ("http://[::1]:8000/ok", "http://[::1]:8000"),
+        ("http://localhost:8123/administrator/", "http://localhost:8123"),
+    ],
+)
+def test_origin_normalization_preserves_safe_urls(url, origin):
+    assert crawl.allowed_navigation(url, origin)

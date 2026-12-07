@@ -5,6 +5,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -118,6 +119,63 @@ def test_failed_provisioning_removes_temporary_data(monkeypatch, exception):
     with pytest.raises(type(exception)), crawl._example_server("abc", 1):
         pytest.fail("must not yield after failed setup")
     assert storage and not storage[0].exists()
+
+
+@pytest.mark.parametrize("stage", ["migrate", "seed", "runserver"])
+def test_setup_failure_preserves_bounded_stderr_without_seed_credentials(stage, monkeypatch, capsys, tmp_path):
+    run, popen, check_output = subprocess.run, subprocess.Popen, subprocess.check_output
+    children, storage = [], []
+    cause = f"OperationalError: deliberate {stage} failure"
+    credential = "seed-password-do-not-report"
+    failure = [
+        sys.executable,
+        "-c",
+        f"import sys; sys.stderr.write('old-stderr-marker\\n' + 'x' * 5000 + '\\n' + {cause!r} + '\\n'); "
+        f"sys.stderr.flush(); print({credential!r}, flush=True); sys.exit(3)",
+    ]
+
+    def provision(command, **kwargs):
+        if "manage.py" not in command[1]:
+            return run(command, **kwargs)
+        if command[2] == stage:
+            try:
+                return run(failure, **kwargs)
+            except subprocess.CalledProcessError as error:
+                raise subprocess.CalledProcessError(error.returncode, command) from error
+        return subprocess.CompletedProcess(command, 0)
+
+    def launch(command, *args, **kwargs):
+        child = popen(failure if "runserver" in command else command, *args, **kwargs)
+        if kwargs.get("env", {}).get("DJANGO_SETTINGS_MODULE") == "crawl_settings":
+            children.append(child)
+            storage.append(Path(kwargs["env"]["PYTHONPATH"].split(crawl.os.pathsep)[-1]))
+        return child
+
+    def output(command, **kwargs):
+        if command[1] == "-c":
+            return json.dumps([(actor, credential, False) for actor in crawl.ACTORS])
+        return check_output(command, **kwargs)
+
+    def unexpected_browser():
+        pytest.fail("failed setup must not launch a browser")
+
+    monkeypatch.setitem(sys.modules, "playwright.sync_api", SimpleNamespace(sync_playwright=unexpected_browser))
+    monkeypatch.setattr(crawl.subprocess, "run", provision)
+    monkeypatch.setattr(crawl.subprocess, "Popen", launch)
+    monkeypatch.setattr(crawl.subprocess, "check_output", output)
+    report_path = tmp_path / "failure.json"
+    assert crawl.main(["--report", str(report_path)]) == 2
+    captured = capsys.readouterr()
+    receipt = json.loads(captured.out)
+    assert json.loads(report_path.read_text()) == receipt
+    assert not receipt["complete"] and receipt["exit_code"] == 2
+    assert children and all(child.poll() is not None for child in children)
+    assert storage and all(not path.exists() for path in storage)
+    message = receipt["findings"][-1]["message"]
+    assert cause in message
+    assert len(message) < 4500
+    assert "old-stderr-marker" not in message
+    assert credential not in captured.out + captured.err
 
 
 @pytest.mark.parametrize(

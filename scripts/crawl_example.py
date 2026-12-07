@@ -171,15 +171,17 @@ Path({str(receipt_path)!r}).write_text(json.dumps({{
         )
         command = [sys.executable, str(ROOT / "examples/bootstrap5/manage.py")]
         child = None
-        with (scratch / "server.log").open("w+") as log:
+        ready = False
+        # Seed stdout contains demo passwords; never include it in diagnostics.
+        with (scratch / "server.stderr").open("w+b") as stderr:
             try:
                 for args in (("migrate", "--noinput"), ("seed",)):
                     subprocess.run(
                         command + list(args),
                         env=environment,
                         cwd=ROOT,
-                        stdout=log,
-                        stderr=log,
+                        stdout=subprocess.DEVNULL,
+                        stderr=stderr,
                         check=True,
                         timeout=max(120, timeout),
                     )
@@ -192,6 +194,7 @@ Path({str(receipt_path)!r}).write_text(json.dumps({{
                     ],
                     env=environment,
                     cwd=ROOT,
+                    stderr=stderr,
                     text=True,
                     timeout=timeout,
                 )
@@ -207,8 +210,8 @@ Path({str(receipt_path)!r}).write_text(json.dumps({{
                     [*command, "runserver", f"127.0.0.1:{port}", "--noreload"],
                     env=environment,
                     cwd=ROOT,
-                    stdout=log,
-                    stderr=log,
+                    stdout=subprocess.DEVNULL,
+                    stderr=stderr,
                 )
                 deadline = time.monotonic() + timeout
                 opener = build_opener(ProxyHandler({}))
@@ -229,7 +232,19 @@ Path({str(receipt_path)!r}).write_text(json.dumps({{
                     if time.monotonic() >= deadline:
                         raise RuntimeError("Owned server readiness timed out")
                     time.sleep(0.05)
+                ready = True
                 yield origin, accounts, runtime
+            except Exception as error:
+                _stop_child(child)
+                child = None
+                if not ready:
+                    stderr.flush()
+                    stderr.seek(0, os.SEEK_END)
+                    stderr.seek(max(0, stderr.tell() - 4096))
+                    diagnostic = stderr.read().decode("utf-8", errors="replace").strip()
+                    if diagnostic:
+                        raise RuntimeError(f"{error}\nSetup stderr (last 4096 bytes):\n{diagnostic}") from error
+                raise
             finally:
                 _stop_child(child)
 

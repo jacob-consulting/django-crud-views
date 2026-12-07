@@ -12,6 +12,8 @@ The child imports this checkout's src, regardless of the installed core version.
 Only ordinary links in this example are covered, not arbitrary websites, delayed
 interactions, form submission, or every application state. Each actor gets a new
 nonpersistent context. No user browser profile or checkout database is used.
+Redirected passive assets and extra browser windows are reported as incomplete;
+the example's pinned passive assets are fetched and executed normally.
 Exit 0: complete, no 5xx/JavaScript errors; 1: those errors; 2: incomplete/setup.
 All helpers are private developer tooling, not a supported package API.
 """
@@ -28,7 +30,7 @@ import sys
 import tempfile
 import time
 import tomllib
-from collections import Counter
+from collections import Counter, deque
 from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import unquote, urldefrag, urljoin, urlsplit
@@ -41,9 +43,15 @@ REDIRECTS = {301, 302, 303, 307, 308}
 
 def _origin(url):
     parsed = urlsplit(url)
-    if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username or parsed.password:
+    if (
+        parsed.scheme not in {"http", "https"}
+        or not parsed.hostname
+        or parsed.username is not None
+        or parsed.password is not None
+    ):
         raise ValueError("Not an ordinary HTTP origin")
-    return parsed.scheme, parsed.hostname.lower(), parsed.port or (443 if parsed.scheme == "https" else 80)
+    port = parsed.port if parsed.port is not None else (443 if parsed.scheme == "https" else 80)
+    return parsed.scheme, parsed.hostname.lower(), port
 
 
 def _path(url):
@@ -237,6 +245,7 @@ class _Session:
         self.url, self.parent, self.depth = origin + "/", None, 0
         self.chain = []
         self.pending = None
+        self.deadline = time.monotonic() + timeout
         page.set_default_timeout(timeout * 1000)
         page.context.route("**/*", self._route)
         page.on("response", self._response)
@@ -296,6 +305,14 @@ class _Session:
             self.fail("Blocked document navigation", url)
             route.abort()
             return
+        if document and request.frame.page != self.page:
+            self.fail("Additional browser window is outside this crawl", url)
+            route.abort()
+            return
+        if not document and _origin(url) == _origin(self.origin) and not allowed_navigation(url, self.origin):
+            self.fail("Blocked resource route", url)
+            route.abort()
+            return
         if login:
             self.login_post = False
         if document:
@@ -305,7 +322,7 @@ class _Session:
                 return
             self.chain.append(url)
         try:
-            response = route.fetch(max_redirects=0, timeout=self.timeout * 1000)
+            response = route.fetch(max_redirects=0, timeout=self.remaining())
             if response.status in REDIRECTS:
                 target = urldefrag(urljoin(url, response.headers.get("location", "")))[0]
                 if not allowed_navigation(target, self.origin):
@@ -327,20 +344,31 @@ class _Session:
 
     def settle(self):
         for _ in range(11):
-            self.page.wait_for_load_state("load", timeout=self.timeout * 1000)
-            self.page.wait_for_timeout(100)
+            self.page.wait_for_load_state("networkidle", timeout=self.remaining())
             if self.pending is None:
                 return
             target, self.pending = self.pending, None
-            self.page.goto(target, wait_until="load")
+            self.page.goto(target, wait_until="load", timeout=self.remaining())
         raise RuntimeError("Redirect hop limit")
+
+    def remaining(self):
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise RuntimeError("Navigation timed out")
+        return remaining * 1000
 
     def navigate(self, url, parent=None, depth=0):
         self.url, self.parent, self.depth, self.chain, self.pending = url, parent, depth, [], None
-        self.page.goto(url, wait_until="load")
-        self.settle()
-        if not allowed_navigation(self.page.url, self.origin):
-            raise RuntimeError("Unexpected final document URL")
+        self.deadline = time.monotonic() + self.timeout
+        first_finding = len(self.findings)
+        try:
+            self.page.goto(url, wait_until="load", timeout=self.remaining())
+            self.settle()
+            if not allowed_navigation(self.page.url, self.origin):
+                raise RuntimeError("Unexpected final document URL")
+        finally:
+            for finding in self.findings[first_finding:]:
+                finding.update(final_url=self.page.url, redirect_chain=list(self.chain))
 
 
 def _login(session, password):
@@ -348,6 +376,7 @@ def _login(session, password):
     session.page.locator('[name="username"]').fill(session.actor)
     session.page.locator('[name="password"]').fill(password)
     session.chain = []
+    session.deadline = time.monotonic() + session.timeout
     session.login_post = True
     try:
         session.page.locator('[name="login"]').click()
@@ -363,12 +392,58 @@ def _login(session, password):
 
 def crawl_pages(page, start_url: str, *, actor: str, max_depth: int, max_pages: int) -> dict:
     session = page._crawl_session
-    session.navigate(start_url)
-    return {
-        "actor": actor,
-        "visited": [{"url": start_url, "final_url": page.url, "parent_url": None, "depth": 0}],
-        "complete": session.complete,
-    }
+    if not allowed_navigation(start_url, session.origin):
+        session.fail("Forbidden crawl start", start_url)
+        return {"actor": actor, "visited": [], "complete": False}
+    queue = deque([(urldefrag(start_url)[0], None, 0)])
+    seen, visited = set(), []
+    while queue:
+        url, parent, depth = queue.popleft()
+        if url in seen or not allowed_navigation(url, session.origin):
+            continue
+        if len(visited) >= max_pages:
+            session.fail("Page cap exhausted with unvisited links", url)
+            break
+        seen.add(url)
+        try:
+            session.navigate(url, parent, depth)
+            final_url = urldefrag(page.url)[0]
+            seen.add(final_url)
+            visited.append({"url": url, "final_url": final_url, "parent_url": parent, "depth": depth})
+            snapshot = page.evaluate("""() => {
+                const body = document.body.cloneNode(true);
+                const teaching = body.querySelector('#snippet-panels');
+                const teachingText = teaching?.textContent || '';
+                teaching?.remove();
+                body.querySelectorAll('script, style').forEach(node => node.remove());
+                return {
+                    links: Array.from(document.querySelectorAll('a[href]:not([download])'), a => a.href),
+                    text: body.textContent, teaching: teachingText, title: document.title,
+                    traceback: !!document.querySelector('#traceback, .traceback')
+                };
+            }""")
+            _template_findings(session, snapshot)
+            if not session.complete:
+                break
+            if depth < max_depth:
+                for link in snapshot["links"]:
+                    target = urldefrag(urljoin(final_url, link))[0]
+                    if target not in seen and allowed_navigation(target, session.origin):
+                        queue.append((target, final_url, depth + 1))
+        except Exception as error:
+            session.fail(f"Navigation failed: {error}", url)
+            break
+    return {"actor": actor, "visited": visited, "complete": session.complete}
+
+
+def _template_findings(session, snapshot):
+    markers = ("{%", "{{", "TemplateSyntaxError", "TemplateDoesNotExist", "VariableDoesNotExist")
+    if any(marker in snapshot["teaching"] for marker in markers):
+        session.add("teaching-source", "Template source inside #snippet-panels")
+    if snapshot["traceback"] and any(marker in snapshot["title"] for marker in markers[2:]):
+        session.add("template-error", "Rendered Django technical template error")
+    elif any(marker in snapshot["text"] for marker in markers):
+        session.add("template-marker", "Uncertain template remnant outside #snippet-panels")
 
 
 def _positive(value):
@@ -376,6 +451,26 @@ def _positive(value):
     if not 0 < number < float("inf"):
         raise argparse.ArgumentTypeError("must be positive and finite")
     return number
+
+
+def _crawl_actor(browser, origin, actor, password, *, timeout, max_depth, max_pages):
+    context = browser.new_context(service_workers="block")
+    session = None
+    findings = []
+    try:
+        page = context.new_page()
+        session = _Session(page, origin, actor, timeout)
+        page._crawl_session = session
+        _login(session, password)
+        row = crawl_pages(page, origin + "/", actor=actor, max_depth=max_depth, max_pages=max_pages)
+    except Exception as error:
+        row = {"actor": actor, "visited": [], "complete": False}
+        findings.append(_finding(actor, origin, "execution", str(error)))
+    finally:
+        if session:
+            findings.extend(session.findings)
+        context.close()
+    return row, findings
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -399,24 +494,28 @@ def main(argv: list[str] | None = None) -> int:
                 browser = playwright.chromium.launch()
                 try:
                     for actor in dict.fromkeys(args.user or ACTORS):
-                        context = browser.new_context(service_workers="block")
-                        session = None
-                        try:
-                            page = context.new_page()
-                            session = _Session(page, origin, actor, args.timeout)
-                            page._crawl_session = session
-                            _login(session, accounts[actor])
-                            row = crawl_pages(
-                                page, origin + "/", actor=actor, max_depth=args.max_depth, max_pages=args.max_pages
-                            )
-                            report["actors"].append(row)
-                        except Exception as error:
-                            report["actors"].append({"actor": actor, "visited": [], "complete": False})
-                            report["findings"].append(_finding(actor, origin, "execution", str(error)))
-                        finally:
-                            if session:
-                                report["findings"].extend(session.findings)
-                            context.close()
+                        print(
+                            f"Crawling {actor} (depth {args.max_depth}, cap {args.max_pages})...",
+                            file=sys.stderr,
+                            flush=True,
+                        )
+                        row, findings = _crawl_actor(
+                            browser,
+                            origin,
+                            actor,
+                            accounts[actor],
+                            timeout=args.timeout,
+                            max_depth=args.max_depth,
+                            max_pages=args.max_pages,
+                        )
+                        report["actors"].append(row)
+                        report["findings"].extend(findings)
+                        print(
+                            f"{actor}: {len(row['visited'])} pages, complete={row['complete']}, "
+                            f"{len(findings)} findings",
+                            file=sys.stderr,
+                            flush=True,
+                        )
                 finally:
                     browser.close()
         report["complete"] = bool(report["actors"]) and all(row["complete"] for row in report["actors"])
@@ -424,11 +523,20 @@ def main(argv: list[str] | None = None) -> int:
         report["findings"].append(_finding(None, "", "setup", str(error) or "Interrupted"))
     _finish(report)
     if args.report:
-        args.report.write_text(json.dumps(report, indent=2) + "\n")
+        try:
+            args.report.write_text(json.dumps(report, indent=2) + "\n")
+        except OSError as error:
+            report["complete"] = False
+            report["findings"].append(_finding(None, "", "setup", f"Cannot write report: {error}"))
+            _finish(report)
     print(json.dumps(report, indent=2))
     return report["exit_code"]
 
 
+def _interrupt(_signum, _frame):
+    raise KeyboardInterrupt
+
+
 if __name__ == "__main__":
-    signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
+    signal.signal(signal.SIGTERM, _interrupt)
     raise SystemExit(main())

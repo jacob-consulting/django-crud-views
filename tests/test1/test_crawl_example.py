@@ -234,3 +234,48 @@ def test_ambiguous_and_normalized_forbidden_urls_are_rejected(url):
 )
 def test_origin_normalization_preserves_safe_urls(url, origin):
     assert crawl.allowed_navigation(url, origin)
+
+
+def test_literal_zero_port_is_not_the_default_port():
+    assert not crawl.allowed_navigation("http://example.test:0/", "http://example.test")
+
+
+@pytest.mark.parametrize(
+    "text,teaching,title,traceback,categories",
+    [
+        ("ordinary", "{% teaching %}", "Page", False, {"teaching-source"}),
+        ("{{ escaped }}", "{% teaching %}", "Page", False, {"teaching-source", "template-marker"}),
+        ("failure", "", "TemplateSyntaxError at /", True, {"template-error"}),
+        ("TemplateDoesNotExist", "", "Page", False, {"template-marker"}),
+    ],
+)
+def test_template_classification_excludes_only_the_teaching_region(text, teaching, title, traceback, categories):
+    page = PageGraph()
+    crawl._template_findings(page, {"text": text, "teaching": teaching, "title": title, "traceback": traceback})
+    assert {finding["category"] for finding in page.findings} == categories
+
+
+def test_new_actor_traversal_does_not_inherit_visited_state():
+    page = PageGraph()
+    first = crawl.crawl_pages(page, page.origin + "/", actor="alice", max_depth=3, max_pages=20)
+    second = crawl.crawl_pages(page, page.origin + "/", actor="bob", max_depth=3, max_pages=20)
+    assert first["visited"] == second["visited"]
+    assert first["actor"] != second["actor"]
+
+
+def test_forbidden_start_cannot_return_a_complete_empty_crawl():
+    page = PageGraph()
+    row = crawl.crawl_pages(page, page.origin + "/admin/", actor="alice", max_depth=3, max_pages=20)
+    assert not row["complete"]
+    assert row["visited"] == []
+
+
+def test_report_write_failure_returns_incomplete_exit_two(tmp_path, monkeypatch, capsys):
+    def failed_setup(*_):
+        raise RuntimeError("Intentional setup failure")
+
+    monkeypatch.setattr(crawl, "_example_server", failed_setup)
+    assert crawl.main(["--report", str(tmp_path)]) == 2
+    receipt = json.loads(capsys.readouterr().out)
+    assert not receipt["complete"]
+    assert "Cannot write report" in receipt["findings"][-1]["message"]

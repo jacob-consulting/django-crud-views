@@ -404,15 +404,25 @@
       "status": "complete"
     },
     {
+      "number": "07.3",
+      "name": "Render stock card actions without filled buttons and document the emphasis rule (#466)",
+      "status": "complete"
+    },
+    {
+      "number": "07.4",
+      "name": "Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)",
+      "status": "pending"
+    },
+    {
       "number": "8",
       "name": "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)",
       "status": "pending"
     }
   ],
   "next": {
-    "command": "$gsd-verify-work 06.69",
-    "label": "Inspect phase 06.69 hosted CI",
-    "reason": "PR #462 opened; all four human reviews passed, hosted CI acceptance remains open"
+    "command": "$gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 83 of 84 · executing"
   },
-  "updated_at": "2026-12-06T07:55:35.124308+00:00"
+  "updated_at": "2026-12-07T10:02:27.096Z"
 }

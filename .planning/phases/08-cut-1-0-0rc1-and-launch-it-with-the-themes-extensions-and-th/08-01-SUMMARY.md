@@ -91,12 +91,12 @@ status: complete
 
 ## Task Commits
 
-1. **08-01-01: Carry supplied release text through the shared parser and real validators**
+1. **Task 1: Carry supplied release text through the shared parser and real validators**
    - `7d6425d2` — `test(08-01): cover renamed releases and parser boundaries` (RED)
    - `462b784c` — `feat(08-01): select current release through shared parser` (GREEN)
-2. **08-01-02: Migrate access, ancestry, deletion and experimental release checks**
+2. **Task 2: Migrate access, ancestry, deletion and experimental release checks**
    - `4397ce51` — `test(08-01): migrate access and migration release checks`
-3. **08-01-03: Complete caller migration and audit intentional heading text**
+3. **Task 3: Complete caller migration and audit intentional heading text**
    - `2184b788` — `test(08-01): finish release selector migration`
 
 The summary is committed separately with `docs(08-01): complete release-independent changelog tests plan`. All task commits ran normal Ruff check/format hooks and contained no file deletions.

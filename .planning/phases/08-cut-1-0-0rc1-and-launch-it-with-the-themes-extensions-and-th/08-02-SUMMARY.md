@@ -99,10 +99,10 @@ status: complete
 
 ## Task Commits
 
-1. **08-02-01: Prove one isolated seeded login and rendered page end to end**
+1. **Task 1: Prove one isolated seeded login and rendered page end to end**
    - `72a5b42e` — `test(08-02): specify the initial crawl navigation boundary` (RED)
    - `a3a61bdb` — `feat(08-02): prove an isolated seeded browser crawl` (GREEN)
-2. **08-02-02: Expand to all actors and depth three with adversarial browser controls**
+2. **Task 2: Expand to all actors and depth three with adversarial browser controls**
    - `5ae5b7f0` — `test(08-02): specify bounded breadth-first traversal` (RED)
    - `315cb19d` — `feat(08-02): crawl every actor with bounded browser diagnostics` (GREEN)
 

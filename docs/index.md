@@ -86,4 +86,4 @@ API only happen in major releases, and deprecations are announced ahead of remov
 
 # Version
 
-Current version: 0.30.0
+Current version: 1.0.0rc1

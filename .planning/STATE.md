@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "07.4"
 current_phase_name: "Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)"
-current_plan: 1
+current_plan: 2
 status: executing
-stopped_at: Phase 07.4 plan 01 Task 1 committed; tracer human review required before Task 2
-last_updated: "2026-12-07T10:14:38.387Z"
+stopped_at: Completed 07.4-01-PLAN.md; plan 02 next; final phase review pending
+last_updated: "2026-12-07T10:43:27.474Z"
 last_activity: 2026-12-07
 last_activity_desc: Phase 07.4 execution started
-state_head: 3204d7a3f1eb67b89cec8341193f51f653f00dfe
+state_head: 911106ec11f905b628e9ad4909d9e93cab971a72
 progress:
   total_phases: 84
   completed_phases: 80
   total_plans: 435
-  completed_plans: 432
+  completed_plans: 433
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -30,9 +30,9 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-06), [ROADMAP.md](ROADMAP.md) and 
 ## Current Position
 
 Phase: 07.4 (Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)) — EXECUTING
-Current Plan: 1
+Current Plan: 2
 Total Plans in Phase: 3
-Status: Executing Phase 07.4
+Status: Ready to execute
 Last activity: 2026-12-07 — Phase 07.4 execution started
 Next: $gsd-execute-phase 07.4
 Next unfinished phase: $gsd-verify-work 06.69
@@ -40,7 +40,7 @@ Before creating a new phase worktree, refresh codebase maps on main if a PR has 
 
 Total Phases: 84
 Completed Phases: 80
-Progress: [█████████░] 95% (GSD aggregate); 432/435 retained plans complete.
+Progress: [█████████░] 95% (GSD aggregate); 433/435 retained plans complete.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -133,8 +133,16 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 07.3]: Preserve the semantic primary lead and implement emphasis using exactly four existing class-table strings.
 - [Phase 07.3]: Correct omitted existing test expectations with eight literal-only replacements; retain every assertion and expand the audited product/test/docs allowlist from nine to fifteen files.
 - [Phase 07.3]: Retain human visual and documentation judgment for end-of-phase acceptance; automated evidence does not complete those judgments.
+- [Phase 07.4]: Keep four canonical real order captures with matched business identity/state and disclose reseeded history-time differences in the manual receipt.
+- [Phase 07.4]: Keep the approved detail captures through demo reseeding and recheck business identity/state through actual list links.
+- [Phase 07.4]: Export only the four canonical PNGs; retain the manual refresh receipt beside the example outside the static directory.
 
 ### Pending Todos and Concerns
+
+- Phase 07.4 plan 01 is complete (1/3 plans): six focused tests and six subtests pass; tracer approved.
+  Plans 02/03 and final four-image/receipt/layout human review remain pending. The progress SDK retains
+  its known milestone-heading limitation; only this plan's count and phase-row status were reconciled.
+  AC-01–AC-08 remain issue-local; global STAB requirements, Phase 06.69 and Phase 8 gates are unchanged.
 
 - Phase 07.3 is complete: 1/1 plan, 8/8 technical truths and 2/2 human checks passed.
   The completion tool warned that ROADMAP Requirements prose is not a global REQ-ID list.
@@ -178,9 +186,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-07T10:14:26.262Z
-Stopped at: Phase 07.4 plan 01 Task 1 committed; tracer human review required before Task 2
-Resume file: .planning/phases/07.4-showcase-coreui-and-tabler-with-screenshots-in-the-theming-d/07.4-01-CHECKPOINT.md
+Last session: 2026-12-07T10:42:20.011Z
+Stopped at: Completed 07.4-01-PLAN.md; plan 02 next; final phase review pending
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.
@@ -198,3 +206,4 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 06.66 P06 | 15min | 2 tasks | 2 files |
 | Phase 07.1 P01 | 23min | 3 tasks | 9 files |
 | Phase 07.3 P01 | 30min | 3 tasks | 15 files |
+| Phase 07.4 P01 | 10min continuation | 3 tasks | 9 files |

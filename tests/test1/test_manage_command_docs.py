@@ -15,6 +15,7 @@ from django.urls import get_resolver
 from crud_views.lib import check
 from crud_views.lib.viewset import _REGISTRY, ViewSet
 from tests.test1.app.models import Author
+from tests.test1.changelog import current_release_section
 from tests.test1.test_manage_command import SECTIONS, invoke, isolated_catalogue
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -137,7 +138,7 @@ def test_documented_section_inventory_and_boundaries():
 
 
 def test_delivered_release_and_migration_guidance():
-    changelog = (ROOT / "CHANGELOG.md").read_text().split("## Unreleased\n", 1)[1].split("\n## ", 1)[0]
+    changelog = current_release_section()
     migration = (ROOT / "docs/migrating-1.0.md").read_text()
     # Restrict classification to this issue's entry, preserving unrelated historical breaking entries.
     phase_entries = []

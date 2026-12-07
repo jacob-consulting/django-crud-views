@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.test1.changelog import current_release_section
+
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = ROOT / "docs/reference/check_ids.md"
 NAMESPACES = {"viewset", "crud_views", "crud_views_guardian", "crud_views_workflow"}
@@ -305,7 +307,7 @@ def _section(text, heading, level=2):
 def _migration_problems(guide, changelog):
     problems = []
     section = _section(guide, "System check identifiers")
-    breaking = _section(_section(changelog, "Unreleased"), "Breaking", 3)
+    breaking = _section(current_release_section(changelog), "Breaking", 3)
     entry = next((entry for entry in breaking.split("\n- ") if "**System check identifiers**" in entry), "")
     for clause in ("crud_views.W352", "crud_views.W357", "docs/migrating-1.0.md#system-check-identifiers"):
         if clause not in entry:
@@ -520,6 +522,35 @@ def test_helper_qualification_change_is_not_silently_assumed(tmp_path):
 
 def test_alias_migration_is_in_correct_sections():
     assert _migration_problems((ROOT / "docs/migrating-1.0.md").read_text(), (ROOT / "CHANGELOG.md").read_text()) == []
+
+
+def test_alias_migration_accepts_renamed_release_and_rejects_mutation():
+    guide = (ROOT / "docs/migrating-1.0.md").read_text()
+    changelog = (ROOT / "CHANGELOG.md").read_text()
+    renamed = re.sub(r"^## .+$", lambda match: match[0] + " (renamed for test)", changelog, count=1, flags=re.MULTILINE)
+    assert renamed != changelog
+    assert _migration_problems(guide, renamed) == []
+    mutated = renamed.replace("**System check identifiers**", "**Unrelated change**")
+    assert mutated != renamed
+    assert _migration_problems(guide, mutated) == [
+        "Missing alias Breaking clause: crud_views.W352",
+        "Missing alias Breaking clause: crud_views.W357",
+        "Missing alias Breaking clause: docs/migrating-1.0.md#system-check-identifiers",
+    ]
+
+
+@pytest.mark.parametrize("heading", [None, "## 1.0.0rc1 — 2026-12-07"], ids=["existing", "rc1"])
+def test_alias_migration_rename_regression_is_release_independent(monkeypatch, heading):
+    read_text = Path.read_text
+    changelog = (ROOT / "CHANGELOG.md").read_text()
+    if heading is not None:
+        changelog = re.sub(r"^## .+$", heading, changelog, count=1, flags=re.MULTILINE)
+
+    def read_fixture(path, *args, **kwargs):
+        return changelog if path == ROOT / "CHANGELOG.md" else read_text(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", read_fixture)
+    test_alias_migration_accepts_renamed_release_and_rejects_mutation()
 
 
 @pytest.mark.parametrize("mutation", ["breaking", "guide", "alias", "prefix", "both", "section-order", "toc-group"])

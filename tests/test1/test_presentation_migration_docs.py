@@ -13,6 +13,7 @@ from lxml import html
 from crud_views_object_detail.lib.conf import crud_views_object_detail_settings
 from crud_views_object_detail.lib.config import parse_property_display
 from crud_views_object_detail.lib.resolvers import ResolvedGroup, ResolvedProperty, resolve_all
+from tests.test1.changelog import current_release_section
 from tests.test1.od.test_badge_semantics import template_settings
 from tests.test1.od_app.models import Report
 from tests.test1.test_heading_docs import recipe
@@ -251,7 +252,7 @@ def test_published_filtered_object_detail_assets():
 
 
 def test_current_release_and_migration_claims_are_paired():
-    unreleased = (ROOT / "CHANGELOG.md").read_text().split("## Unreleased", 1)[1].split("\n## ", 1)[0]
+    unreleased = current_release_section()
     migration = MIGRATION.read_text()
     for title, anchor in (
         ("Heading hosts and sizing", "heading-hosts-and-sizing"),

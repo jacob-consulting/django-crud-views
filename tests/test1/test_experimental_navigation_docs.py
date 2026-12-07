@@ -22,6 +22,7 @@ from crud_views.lib.views import DetailView, UpdateView
 from crud_views.lib.viewset import ViewSet
 from crud_views_experimental import navigation as api
 from tests.test1.app.models import Car, Vehicle
+from tests.test1.changelog import current_release_section
 from tests.test1.test_ancestor_authorization import isolated_routes
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -606,7 +607,7 @@ def test_documented_questionnaire_example_narrative(document):
 def test_documented_direct_app_migration_and_current_adoption():
     migration = (ROOT / "docs/migrating-1.0.md").read_text().split("## Experimental navigation adoption", 1)[1]
     migration = migration.split("## Link access hooks", 1)[0]
-    unreleased = (ROOT / "CHANGELOG.md").read_text().split("## Unreleased\n", 1)[1].split("\n## ", 1)[0]
+    unreleased = current_release_section()
     breaking = unreleased.split("### Breaking\n", 1)[1].split("\n### ", 1)[0]
     added = unreleased.split("- **Experimental navigation** (#423):", 1)[1].split("\n- ", 1)[0]
     for text in (migration, breaking):

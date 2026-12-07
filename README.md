@@ -201,4 +201,4 @@ is `task dev && task run` from the repository root.
 Full tutorial and reference: <https://django-crud-views.readthedocs.io/en/latest/>
 
 ## Current version
-Current version: 0.30.0
+Current version: 1.0.0rc1

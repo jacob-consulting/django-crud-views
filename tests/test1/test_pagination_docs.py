@@ -9,8 +9,9 @@ from lxml import html
 
 from crud_views.lib.button_classes import get_button_class
 from crud_views.lib.icons import get_icons
+from tests.test1.changelog import current_release_section
 from tests.test1.test_alerts import TEMPLATE_FENCE
-from tests.test1.test_label_mode_docs import CHANGELOG_MD, MIGRATING_MD, _section
+from tests.test1.test_label_mode_docs import MIGRATING_MD, _section
 from tests.test1.test_table_template import (
     TABLE_TEMPLATE,
     _assert_pagination_accessibility,
@@ -165,7 +166,7 @@ def test_documented_pagination_direction_overrides(page, previous, next_):
 
 def test_pagination_breaking_entry_links_migration():
     """The CHANGELOG Breaking entry names the guarded page-number calls and links the migration section."""
-    breaking = _section(_section(CHANGELOG_MD.read_text(encoding="utf-8"), "## Unreleased"), "### Breaking")
+    breaking = _section(current_release_section(), "### Breaking")
     (entry,) = [item for item in re.split(r"^- ", breaking, flags=re.MULTILINE) if item.startswith("Table pagination")]
     assert "docs/migrating-1.0.md#table-pagination-overrides" in entry
     for name in ("pagination:hidden-label", "table.page.has_previous", "table.page.has_next", "EmptyPage"):

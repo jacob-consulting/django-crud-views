@@ -24,6 +24,7 @@ from crud_views_guardian.lib.views import GuardianListViewPermissionRequired
 from crud_views_guardian.lib.viewset import GuardianViewSet
 from tests.test1 import test_manage_docs
 from tests.test1.app.models import Book, Publisher
+from tests.test1.changelog import current_release_section
 from tests.test1.test_ancestor_authorization import _url, _user, isolated_routes
 from tests.test1.test_manage_docs import ANCHORS, heading_anchors
 from tests.test1.test_manage_requirements import register
@@ -325,7 +326,7 @@ def test_operational_boundaries_and_reference_links():
             assert "omitting the parent filter" in text
             assert "context-time parent scoping" in text
             assert "nested-list database" in text
-    release = (ROOT / "CHANGELOG.md").read_text().split("## Unreleased", 1)[1].split("\n## ", 1)[0]
+    release = current_release_section()
     added = release.split("### Added", 1)[1].split("\n### ", 1)[0]
     assert "cv_access" in added
     assert "CRUD_VIEWS_MANAGE_ACCESS_TRACE" in added
@@ -481,7 +482,7 @@ def test_documented_vocabularies_are_closed_sets():
 
 
 def test_access_trace_contract_release_entry():
-    changelog = (ROOT / "CHANGELOG.md").read_text().split("## Unreleased\n", 1)[1].split("\n## ", 1)[0]
+    changelog = current_release_section()
     entries = []
     for part in re.split(r"^### ", changelog, flags=re.M)[1:]:
         heading, body = part.split("\n", 1)

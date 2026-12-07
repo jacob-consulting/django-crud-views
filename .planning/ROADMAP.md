@@ -3441,12 +3441,12 @@ Plans:
 2. The Read the Docs version and GitHub pre-release exist, and the demo runs rc1.
 3. Compatible theme releases, the Extensions result and skill plugin `1.0.0-rc.1` are complete before announcement.
 **Out of scope:** Final 1.0.0 and its later classifier, SECURITY.md, stable-link and backlog changes after the rc period.
-**Plans:** 0/4 plans executed
+**Plans:** 2/4 plans executed
 
 Plans:
 **Wave 1**
-- [ ] 08-01-PLAN.md
-- [ ] 08-02-PLAN.md
+- [x] 08-01-PLAN.md
+- [x] 08-02-PLAN.md
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 08-03-PLAN.md
@@ -3577,6 +3577,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 4/4 | Complete    | 2026-12-06 |
 | 07.3. Render stock card actions without filled buttons and document the emphasis rule (#466) | 1/1 | Complete    | 2026-12-06 |
 | 07.4. Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) | 3/3 | Complete    | 2026-12-07 |
-| 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 0/4 | Planned | - |
+| 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 2/4 | In Progress | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

@@ -8,10 +8,11 @@ from crud_views.lib.link_access import LinkAccess
 from crud_views.lib.viewset import AncestorPolicy
 from tests.test1 import test_link_access as private_link_tests
 from tests.test1.app.models import Publisher
+from tests.test1.changelog import current_release_section
 from tests.test1.test_ancestor_authorization import _user
 from tests.test1.test_ancestor_docs import _fence
 from tests.test1.test_ancestor_helpers import _grant
-from tests.test1.test_label_mode_docs import CHANGELOG_MD, DOCS, MIGRATING_MD, _anchors, _flat, _section
+from tests.test1.test_label_mode_docs import DOCS, MIGRATING_MD, _anchors, _flat, _section
 
 core_targets = private_link_tests.core_targets
 data = private_link_tests.data
@@ -147,7 +148,7 @@ def test_public_documented_examples(core_targets, helpers, data, monkeypatch, ex
 
 
 def test_link_access_breaking_entry_names_both_hooks_and_links_the_migration_anchor():
-    breaking = _section(_section(CHANGELOG_MD.read_text(), "## Unreleased"), "### Breaking")
+    breaking = _section(current_release_section(), "### Breaking")
     heading = "- **Link access hooks**"
     assert breaking.count(heading) == 1
     entry = breaking[breaking.index(heading) :]
@@ -245,7 +246,7 @@ def test_issue418_migration_and_release():
     provider_none = access.split('AncestorPolicy(provider="none")', 1)[1]
     for phrase in ("supplied parent priority", "declared model fitting solely as a child", "same concrete model"):
         assert phrase in provider_none, phrase
-    unreleased = _section(CHANGELOG_MD.read_text(), "## Unreleased")
+    unreleased = current_release_section()
     fixed = _section(unreleased, "### Fixed")
     for heading, phrases in (
         (
@@ -275,7 +276,7 @@ def test_issue418_migration_and_release():
 
 
 def test_public_checker_added_entry():
-    unreleased = _section(CHANGELOG_MD.read_text(), "## Unreleased")
+    unreleased = current_release_section()
     added = _section(unreleased, "### Added")
     heading = "- **Public link access**"
     assert added.count(heading) == 1
@@ -440,7 +441,7 @@ def test_documentation_public_checker_claims():
 
 
 def test_generated_breadcrumb_migration_contract():
-    breaking = _section(_section(CHANGELOG_MD.read_text(), "## Unreleased"), "### Breaking")
+    breaking = _section(current_release_section(), "### Breaking")
     entry = _flat(breaking.split("- **Link access hooks**", 1)[1].split("\n- **", 1)[0])
     for phrase in (
         "#419 stage 4",

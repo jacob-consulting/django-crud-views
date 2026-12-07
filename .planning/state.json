@@ -416,13 +416,13 @@
     {
       "number": "8",
       "name": "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)",
-      "status": "pending"
+      "status": "in_progress"
     }
   ],
   "next": {
-    "command": "$gsd-verify-work 06.69",
-    "label": "Resume tutorial verification",
-    "reason": "Phase 07.4 complete; Phase 06.69 verification remains pending"
+    "command": "$gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 84 of 84 · executing"
   },
-  "updated_at": "2026-12-07T11:58:00.108Z"
+  "updated_at": "2026-12-07T17:34:13.968Z"
 }

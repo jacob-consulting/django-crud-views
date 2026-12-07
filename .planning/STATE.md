@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: 08
 current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
-current_plan: Not started
+current_plan: 3
 status: executing
-stopped_at: Phase 08 plans verified; ready to execute four plans across three waves
-last_updated: "2026-12-07T16:23:45.575Z"
+stopped_at: Phase 08 wave 1 complete; review before untagged rc1 cut
+last_updated: "2026-12-07T17:34:27.265Z"
 last_activity: 2026-12-07
-last_activity_desc: "Planned Phase 08: four verified plans across three waves; implementation and launch pending"
-state_head: 9a150d98c95b7ab6336788efc138aec44bd5aea4
+last_activity_desc: Phase 08 wave 1 verified; 2/4 plans complete; reviewing before the rc1 cut
+state_head: 3292b3020cb6d93ffe86b01744c8706ea2ec1c5f
 progress:
   total_phases: 84
   completed_phases: 81
   total_plans: 439
-  completed_plans: 435
+  completed_plans: 437
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -29,11 +29,11 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-07), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08 (Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 08 (Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)) — EXECUTING
+Current Plan: 3
 Total Plans in Phase: 4
 Status: Ready to execute
-Last activity: 2026-12-07 - Planned Phase 08: four verified plans across three waves; implementation and launch pending
+Last activity: 2026-12-07 — Phase 08 wave 1 verified; 2/4 plans complete; reviewing before the rc1 cut
 Next: $gsd-execute-phase 8
 Next unfinished phase: $gsd-execute-phase 8
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
@@ -52,6 +52,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - STAB-01, STAB-02, STAB-03, STAB-04 and STAB-06 are complete. STAB-05 remains pending under 07.2.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 08 wave 1: plans 08-01 and 08-02 are complete on gsd/phase-08 in
+  /home/alex/projects/workspaces/cv-phase-08/django-crud-views. Combined integration:
+  565 Python tests and 584 JavaScript tests passed; wheel/sdist build and archive checks passed.
+  The manual crawl completed 3,389 visits with zero 5xx/JavaScript errors; retained diagnostics
+  and source limits are in 08-02-SUMMARY.md. Schema/UI gates passed; codebase-map drift is
+  advisory and remains for the next main refresh per CLAUDE.md. No version cut or release tag yet.
 
 - Phase 07.4: 3/3 plans complete; canonical verification passed after all 3 human UAT checks passed.
   The initial verifier established 21/24 truths; maintainer acceptance resolves the remaining capture
@@ -199,9 +206,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-07T16:23:33.278Z
-Stopped at: Phase 08 plans verified; ready to execute four plans across three waves
-Resume file: .planning/phases/08-cut-1-0-0rc1-and-launch-it-with-the-themes-extensions-and-th/08-01-PLAN.md
+Last session: 2026-12-07T17:34:14.157Z
+Stopped at: Phase 08 wave 1 complete; review before untagged rc1 cut
+Resume file: .planning/phases/08-cut-1-0-0rc1-and-launch-it-with-the-themes-extensions-and-th/08-03-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

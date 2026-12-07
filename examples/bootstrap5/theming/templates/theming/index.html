@@ -17,8 +17,9 @@
             <div class="card h-100">
                 <div class="card-body">
                     <h2 id="theme-coreui-heading" class="h3">CoreUI</h2>
+                    <p>{% translate "Explore Acme Roasters with a CoreUI interface, themed forms, navigation, buttons, and icons." %}</p>
                     {% static "theming/coreui-order-detail.png" as coreui_detail %}
-                    <figure class="figure w-100 mb-0">
+                    <figure class="figure w-100">
                         <a href="{{ coreui_detail }}">
                             <img src="{{ coreui_detail }}" class="figure-img img-fluid rounded border"
                                  width="1440" height="1100"
@@ -26,6 +27,49 @@
                         </a>
                         <figcaption class="figure-caption">{% translate "CoreUI — Order detail" %}</figcaption>
                     </figure>
+                    {% static "theming/coreui-orders-overview.png" as coreui_overview %}
+                    <figure class="figure w-100">
+                        <a href="{{ coreui_overview }}">
+                            <img src="{{ coreui_overview }}" class="figure-img img-fluid rounded border"
+                                 width="1440" height="1100"
+                                 alt="{% translate 'CoreUI Acme Roasters orders overview with an orders table, customer and total columns, a status filter, and order management controls.' %}">
+                        </a>
+                        <figcaption class="figure-caption">{% translate "CoreUI — Orders overview" %}</figcaption>
+                    </figure>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="https://django-crud-views-coreui-demo.onrender.com/" class="btn btn-primary">{% translate "Try the CoreUI demo" %}</a>
+                        <a href="https://github.com/jacob-consulting/django-crud-views-coreui" class="btn btn-outline-secondary">{% translate "Explore on GitHub" %}</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="theme-tabler" class="col-12 col-lg-6" aria-labelledby="theme-tabler-heading">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 id="theme-tabler-heading" class="h3">Tabler</h2>
+                    <p>{% translate "Explore Acme Roasters with a Tabler interface, themed forms, navigation, buttons, and icons." %}</p>
+                    {% static "theming/tabler-order-detail.png" as tabler_detail %}
+                    <figure class="figure w-100">
+                        <a href="{{ tabler_detail }}">
+                            <img src="{{ tabler_detail }}" class="figure-img img-fluid rounded border"
+                                 width="1440" height="1100"
+                                 alt="{% translate 'Tabler Acme Roasters order detail for Bücherstube & Kaffee, showing line items, delivery, Confirmed status and workflow actions.' %}">
+                        </a>
+                        <figcaption class="figure-caption">{% translate "Tabler — Order detail" %}</figcaption>
+                    </figure>
+                    {% static "theming/tabler-orders-overview.png" as tabler_overview %}
+                    <figure class="figure w-100">
+                        <a href="{{ tabler_overview }}">
+                            <img src="{{ tabler_overview }}" class="figure-img img-fluid rounded border"
+                                 width="1440" height="1100"
+                                 alt="{% translate 'Tabler Acme Roasters orders overview with an orders table, customer and total columns, a status filter, and order management controls.' %}">
+                        </a>
+                        <figcaption class="figure-caption">{% translate "Tabler — Orders overview" %}</figcaption>
+                    </figure>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="https://django-crud-views-tabler-demo.onrender.com/" class="btn btn-primary">{% translate "Try the Tabler demo" %}</a>
+                        <a href="https://github.com/jacob-consulting/django-crud-views-tabler" class="btn btn-outline-secondary">{% translate "Explore on GitHub" %}</a>
+                    </div>
                 </div>
             </div>
         </section>

@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "07.4"
 current_phase_name: "Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)"
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: Completed 07.4-01-PLAN.md; plan 02 next; final phase review pending
-last_updated: "2026-12-07T10:43:27.474Z"
+stopped_at: Completed 07.4-02-PLAN.md; plan 03 next; final phase review pending
+last_updated: "2026-12-07T11:01:51.993Z"
 last_activity: 2026-12-07
-last_activity_desc: Phase 07.4 execution started
-state_head: 911106ec11f905b628e9ad4909d9e93cab971a72
+last_activity_desc: Phase 07.4 plan 02 complete; plan 03 next
+state_head: 39c3fb2cec03e4b7c6939fbcc8edfa5e2ef064ea
 progress:
   total_phases: 84
   completed_phases: 80
   total_plans: 435
-  completed_plans: 433
+  completed_plans: 434
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -30,17 +30,17 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-06), [ROADMAP.md](ROADMAP.md) and 
 ## Current Position
 
 Phase: 07.4 (Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)) — EXECUTING
-Current Plan: 2
+Current Plan: 3
 Total Plans in Phase: 3
 Status: Ready to execute
-Last activity: 2026-12-07 — Phase 07.4 execution started
+Last activity: 2026-12-07 — Phase 07.4 plan 02 complete; plan 03 next
 Next: $gsd-execute-phase 07.4
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 84
 Completed Phases: 80
-Progress: [█████████░] 95% (GSD aggregate); 433/435 retained plans complete.
+Progress: [█████████░] 95% (GSD aggregate); 434/435 retained plans complete.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -136,12 +136,18 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 07.4]: Keep four canonical real order captures with matched business identity/state and disclose reseeded history-time differences in the manual receipt.
 - [Phase 07.4]: Keep the approved detail captures through demo reseeding and recheck business identity/state through actual list links.
 - [Phase 07.4]: Export only the four canonical PNGs; retain the manual refresh receipt beside the example outside the static directory.
+- [Phase 07.4]: Promote only the existing Theming URL node after the root groups; retain English catalogue fields and UI home grouping.
+- [Phase 07.4]: Keep downstream alex/demo instructions within the showcase while preserving the shared upstream account banner.
+- [Phase 07.4]: Apply generated showcase translations without absorbing unrelated extraction drift; preserve the repository deterministic MO format.
 
 ### Pending Todos and Concerns
 
-- Phase 07.4 plan 01 is complete (1/3 plans): six focused tests and six subtests pass; tracer approved.
-  Plans 02/03 and final four-image/receipt/layout human review remain pending. The progress SDK retains
-  its known milestone-heading limitation; only this plan's count and phase-row status were reconciled.
+- Phase 07.4 plans 01/02 are complete (2/3 plans): four canonical captures, one root Theming link,
+  learning/demo guidance and German visitor copy. Final affected integration passed 129 tests with four
+  workers; plan 01 tracer approval stands. Plan 03 and final four-image/receipt/layout/semantic human review
+  remain pending. The progress SDK retains its known milestone-heading limitation; only the verified plan
+  count was reconciled. Example-wide extraction exposed 103 unrelated untranslated/fuzzy messages, deferred
+  without changing prior unrelated catalogue content; see plan 02 summary and deferred-items.md.
   AC-01–AC-08 remain issue-local; global STAB requirements, Phase 06.69 and Phase 8 gates are unchanged.
 
 - Phase 07.3 is complete: 1/1 plan, 8/8 technical truths and 2/2 human checks passed.
@@ -186,8 +192,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-07T10:42:20.011Z
-Stopped at: Completed 07.4-01-PLAN.md; plan 02 next; final phase review pending
+Last session: 2026-12-07T11:01:40.206Z
+Stopped at: Completed 07.4-02-PLAN.md; plan 03 next; final phase review pending
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -207,3 +213,4 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 07.1 P01 | 23min | 3 tasks | 9 files |
 | Phase 07.3 P01 | 30min | 3 tasks | 15 files |
 | Phase 07.4 P01 | 10min continuation | 3 tasks | 9 files |
+| Phase 07.4 P02 | 13min | 3 tasks | 7 files |

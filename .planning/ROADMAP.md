@@ -3397,14 +3397,14 @@ Plans:
 - Update the obsolete Tabler placeholder, catalogue/navigation integration, relevant tests and translations using existing conventions. Keep implementation bounded to the existing Bootstrap example and docs; no theme registry, runtime theme switching, embedded demos, new UI dependencies or downstream changes.
 **Acceptance:** Public access and a single top-level destination; approved copy and all four external links; the same four real captures in both locations; readable desktop/mobile layouts, alt text and enlargement; locally served assets and capture notes; accurate explanations/access guidance; no stale placeholder/reference wording; relevant example tests and strict docs build passing plus human visual review. See #470 for the full checkable criteria.
 **Left to the builder:** Exact spacing/breakpoints, representative seeded order, image format and paths, and simple shared capture/asset handling. The screenshot count, screen choices, lead image and documentation reuse are settled.
-**Plans:** 1/3 plans executed; planning complete and independently verified.
+**Plans:** 2/3 plans executed; planning complete and independently verified.
 
 Plans:
 **Wave 1**
 - [x] 07.4-01-PLAN.md — Real captures, public gallery and shared local assets.
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 07.4-02-PLAN.md — Root navigation, learning guidance and German translations.
+- [x] 07.4-02-PLAN.md — Root navigation, learning guidance and German translations.
 
 **Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 07.4-03-PLAN.md — Documentation gallery, publication checks and final acceptance.
@@ -3568,7 +3568,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 1/1 | Complete    | 2026-12-05 |
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 4/4 | Complete    | 2026-12-06 |
 | 07.3. Render stock card actions without filled buttons and document the emphasis rule (#466) | 1/1 | Complete    | 2026-12-06 |
-| 07.4. Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) | 1/3 | In Progress | - |
+| 07.4. Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) | 2/3 | In Progress | - |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 0/TBD | Not planned | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

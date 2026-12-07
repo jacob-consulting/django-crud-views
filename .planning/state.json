@@ -411,7 +411,7 @@
     {
       "number": "07.4",
       "name": "Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)",
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "number": "8",
@@ -424,5 +424,5 @@
     "label": "Advance to the next step",
     "reason": "Phase 83 of 84 · executing"
   },
-  "updated_at": "2026-12-07T10:41:53.329Z"
+  "updated_at": "2026-12-07T11:00:37.194Z"
 }

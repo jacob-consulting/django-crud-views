@@ -4,7 +4,7 @@ from struct import unpack
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.staticfiles import finders
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from lxml import html
 from project.features import DocRef
@@ -129,6 +129,56 @@ class ThemePageTest(TestCase):
         self.assertContains(resp, 'id="example-about"')
         self.assertContains(resp, 'id="snippet-panels"')
         self.assertContains(resp, 'aria-label="breadcrumb"')
+
+    @override_settings(DEMO_MODE=True)
+    def test_learning_and_demo_guidance(self):
+        self.client.logout()
+        page = html.fromstring(self.get().content)
+        self.assertEqual(
+            page.xpath("//main/section/h2/text()"),
+            ["Look beyond the theme", "Build your own theme"],
+        )
+        gallery = page.get_element_by_id("theme-showcase")
+        learning = page.get_element_by_id("theme-learning")
+        references = page.get_element_by_id("theme-references")
+        self.assertIn(gallery, learning.xpath("preceding::*"))
+        self.assertIn(learning, references.xpath("preceding::*"))
+        for panel_id in ("example-about", "snippet-panels"):
+            self.assertIn(references, page.get_element_by_id(panel_id).xpath("preceding::*"))
+        learning_text = " ".join(learning.text_content().split())
+        for subject in ("workflows", "permissions", "nested records", "editable forms", "Show code"):
+            self.assertIn(subject, learning_text)
+        reference_text = " ".join(references.text_content().split())
+        for subject in (
+            "business applications",
+            "django-crud-views",
+            "templates",
+            "forms",
+            "buttons",
+            "icons",
+            "browser integration",
+        ):
+            self.assertIn(subject, reference_text)
+        self.assertEqual(
+            references.xpath(".//a/@href"),
+            [
+                "https://django-crud-views.readthedocs.io/en/stable/reference/theme/",
+                "https://django-crud-views.readthedocs.io/en/stable/reference/templates/",
+                "https://django-crud-views.readthedocs.io/en/stable/reference/buttons/",
+                "https://django-crud-views.readthedocs.io/en/stable/reference/icons/",
+            ],
+        )
+        guidance = page.get_element_by_id("theme-demo-guidance")
+        self.assertIn(guidance, learning.iterdescendants())
+        self.assertEqual(
+            " ".join(guidance.text_content().split()),
+            "For the CoreUI and Tabler demos, sign in with username alex and password demo.",
+        )
+        self.assertEqual(guidance.xpath("./code/text()"), ["alex", "demo"])
+        self.assertIn("Render may take a minute to wake after inactivity. Demo data resets.", learning_text)
+        banner = page.get_element_by_id("demo-banner")
+        self.assertEqual(banner.xpath(".//code/text()"), ["alice/alice", "bob/bob", "developer/developer"])
+        self.assertNotIn("alex", banner.text_content())
 
 
 class ThemeAssetTests(TestCase):

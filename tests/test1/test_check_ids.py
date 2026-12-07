@@ -522,6 +522,21 @@ def test_alias_migration_is_in_correct_sections():
     assert _migration_problems((ROOT / "docs/migrating-1.0.md").read_text(), (ROOT / "CHANGELOG.md").read_text()) == []
 
 
+def test_alias_migration_accepts_renamed_release_and_rejects_mutation():
+    guide = (ROOT / "docs/migrating-1.0.md").read_text()
+    changelog = (ROOT / "CHANGELOG.md").read_text()
+    renamed = re.sub(r"^## .+$", "## 1.0.0rc1 — 2026-12-07", changelog, count=1, flags=re.MULTILINE)
+    assert renamed != changelog
+    assert _migration_problems(guide, renamed) == []
+    mutated = renamed.replace("**System check identifiers**", "**Unrelated change**")
+    assert mutated != renamed
+    assert _migration_problems(guide, mutated) == [
+        "Missing alias Breaking clause: crud_views.W352",
+        "Missing alias Breaking clause: crud_views.W357",
+        "Missing alias Breaking clause: docs/migrating-1.0.md#system-check-identifiers",
+    ]
+
+
 @pytest.mark.parametrize("mutation", ["breaking", "guide", "alias", "prefix", "both", "section-order", "toc-group"])
 def test_alias_migration_negative_controls(mutation):
     guide = (ROOT / "docs/migrating-1.0.md").read_text()

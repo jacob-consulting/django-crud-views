@@ -5,11 +5,11 @@ current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: 5
 status: verifying
-stopped_at: Phase 07.3 complete, ready to verify Phase 06.69
-last_updated: "2026-12-06T20:41:22.010Z"
+stopped_at: Phase 07.4 context gathered; Phase 06.69 tutorial verification remains active
+last_updated: "2026-12-07T08:27:19.572Z"
 last_activity: 2026-12-06
 last_activity_desc: "Phase 07.3 shipped as PR #469"
-state_head: da1d0785477c3e25f2e7642a0efd09c4ce4aef12
+state_head: 7e317aafd4285149d49e6b553bec6909da292c93
 progress:
   total_phases: 83
   completed_phases: 80
@@ -178,9 +178,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-06T20:37:11Z
-Stopped at: Phase 07.3 complete, ready to verify Phase 06.69
-Resume file: None
+Last session: 2026-12-07T08:27:07.953Z
+Stopped at: Phase 07.4 context gathered; Phase 06.69 tutorial verification remains active
+Resume file: .planning/phases/07.4-showcase-coreui-and-tabler-with-screenshots-in-the-theming-d/07.4-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

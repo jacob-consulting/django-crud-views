@@ -1,4 +1,5 @@
 from pathlib import Path
+from struct import unpack
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -128,3 +129,49 @@ class ThemePageTest(TestCase):
         self.assertContains(resp, 'id="example-about"')
         self.assertContains(resp, 'id="snippet-panels"')
         self.assertContains(resp, 'aria-label="breadcrumb"')
+
+
+class ThemeAssetTests(TestCase):
+    def test_canonical_captures(self):
+        names = (
+            "coreui-order-detail.png",
+            "coreui-orders-overview.png",
+            "tabler-order-detail.png",
+            "tabler-orders-overview.png",
+        )
+        source = settings.BASE_DIR.parent.parent / "docs/assets/theming"
+        self.assertEqual(sorted(path.name for path in source.iterdir()), sorted(names))
+        response = self.client.get(reverse("theming-index"))
+        self.assertEqual(response.status_code, 200)
+        gallery = html.fromstring(response.content).get_element_by_id("theme-showcase")
+        images = gallery.xpath(".//figure/a/img")
+        expected_urls = [f"/static/theming/{name}" for name in names]
+        self.assertEqual([image.get("src") for image in images], expected_urls)
+        self.assertEqual([image.getparent().get("href") for image in images], expected_urls)
+        for image, name in zip(images, names, strict=True):
+            with self.subTest(capture=name):
+                canonical = source / name
+                data = canonical.read_bytes()
+                self.assertGreater(len(data), 45)
+                self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(unpack(">I4s", data[8:16]), (13, b"IHDR"))
+                self.assertEqual(unpack(">II", data[16:24]), (1440, 1100))
+                self.assertEqual(data[-12:], b"\x00\x00\x00\x00IEND\xaeB\x60\x82")
+                for url in (image.get("src"), image.getparent().get("href")):
+                    discovered = finders.find(url.removeprefix("/static/"))
+                    self.assertIsNotNone(discovered)
+                    self.assertEqual(Path(discovered).resolve(), canonical.resolve())
+                    self.assertEqual(Path(discovered).read_bytes(), data)
+
+    def test_capture_receipt_is_kept_with_example(self):
+        receipt = settings.BASE_DIR / "theming/CAPTURES.md"
+        self.assertTrue(receipt.is_file(), "The canonical captures need their manual refresh receipt")
+        note = receipt.read_text()
+        for name in (
+            "coreui-order-detail.png",
+            "coreui-orders-overview.png",
+            "tabler-order-detail.png",
+            "tabler-orders-overview.png",
+        ):
+            self.assertIn(name, note)
+        self.assertIsNone(finders.find("theming/CAPTURES.md"))

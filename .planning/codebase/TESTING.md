@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 5358f51f1d9cf2a4ab89e95e8a1f2166b0079c4d
-last_mapped_at: 2026-12-06
+last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_at: 2026-12-07
 ---
 # Testing Patterns
 
-**Analysis Date:** 2026-12-06
+**Analysis Date:** 2026-12-07
 
 ## Test Framework
 
@@ -106,6 +106,7 @@ def test_create_author(client_user_author_add: Client, cv_author):
 - Parameterize compatibility matrices with meaningful dimensions, following page/modal branches in `tests/test1/test_theme_form_requests.py`.
 - Use raw HTML inspection when parser repair would hide invalid nesting: `tests/test1/test_theme_form_ownership.py` uses `HTMLParser` to detect nested forms.
 - Use lxml CSS/XPath checks for rendered semantics and template origins, following `tests/test1/test_theme_form_requests.py`.
+- Check CSS tokens with `.split()` when asserting exact class membership: `tests/test1/test_card.py::test_stock_card_actions_are_unfilled` inspects every rendered object card, requires one detail action, rejects the filled `btn-primary` token across card descendants, and requires `btn-outline-primary` on the lead action.
 
 ## Mocking
 
@@ -154,6 +155,7 @@ def client_user_author_view(client, user_author_view) -> Client:
 - Shared Python fixture functions: `tests/test1/conftest.py`; reusable helpers: `tests/lib/helper/`; feature-local fixtures remain beside tests.
 - Normalized pagination goldens use `tests/lib/helper/golden.py::check_golden`; `CV_UPDATE_GOLDEN` explicitly enables rewriting.
 - Form-button goldens under `tests/test1/golden/form_buttons/` use exact UTF-8 response substrings and no update-on-test mode, defined in `tests/test1/test_form_buttons_golden.py`. Do not normalize these bytes through a DOM serializer.
+- Card action snapshots in `tests/test1/golden/action_menus/cards_author_full.html`, `tests/test1/golden/action_menus/cards_author_disabled.html`, and `tests/test1/golden/action_menus/cards_publisher_child.html` pin outline classes alongside permission-disabled controls, POST action forms, and child links. Review these fixtures with the semantic assertions in `tests/test1/test_card.py` and `tests/test1/test_action_menus_card.py` when changing stock button presentation.
 
 ## Coverage
 
@@ -176,9 +178,11 @@ pytest tests -n auto --cov --cov-report=html
 - Pure configuration, declaration, documentation, AST, and normalization tests live beside request tests in `tests/test1/`; examples include `tests/test1/test_check_ids.py` and `tests/test1/test_settings_checks.py`.
 - Vitest covers shipped scripts, DOM lifecycle, adapters, navigation, forms, and CSS token contracts in `tests/js/`, using `tests/js/helpers/load.js`.
 - Check-ID inventory tests in `tests/test1/test_check_ids.py` parse supported source emission forms without execution, require exact documented ID sets, reject duplicate/malformed/hidden rows, and include mutation controls. Preserve stable IDs according to `docs/development/stability.md`.
+- `tests/test1/test_button_classes.py::test_default_table_is_complete` checks the exact 142-key inventory and the primary, secondary, tertiary, danger, and menu-toggle card defaults. Its autouse `_isolate_registry` fixture snapshots/restores theme registrations and resets class caches before and after each test.
 
 **Integration Tests:**
 - Real request and permission tests cover CRUD, parent relationships, Guardian, polymorphism, workflow, bulk actions, delete boundaries, and access tracing in `tests/test1/`.
+- Stock card presentation is covered through real requests in `tests/test1/test_card.py` and menu rendering in `tests/test1/test_action_menus_card.py`; supporting leaf/mode/variant contracts live in `tests/test1/test_button_leaves.py`, `tests/test1/test_button_class_label_mode.py`, `tests/test1/test_icon_host_leaves.py`, and `tests/test1/test_variants.py`. `tests/test1/test_data_prefix.py` also pins the raw card menu-toggle markup.
 - `tests/test1/test_theme_form_ownership.py` proves helper adaptation, ownership, hidden fields, and CSRF round trips; `tests/test1/test_theme_form_requests.py` proves page/modal template provenance and enforced-CSRF writes.
 - `tests/test1/test_theme_adoption_docs.py` executes documented renderers/migration recipes. Theme compatibility also has dedicated label/action tests in `tests/test1/test_theme_label_modes.py` and `tests/test1/test_theme_action_groups.py`.
 - `tests/js-integration/js-config.test.js` and `tests/js-integration/formset.test.js` consume actual Python-rendered fragments. `tests/js-integration/python.js` requires a usable absolute `CV_FRAGMENT_PYTHON`; these tests are separate from `npm test`.
@@ -229,4 +233,4 @@ with pytest.raises(ValueError, match=rf"missing required stages \\[{missing}\\]"
 
 ---
 
-*Testing analysis: 2026-12-06*
+*Testing analysis: 2026-12-07*

@@ -1404,11 +1404,6 @@ msgstr "Siehe:"
 msgid "References to documentation"
 msgstr "Verweise auf die Dokumentation"
 
-#: project/templates/project/snippet_panels.html:29
-#: theming/templates/theming/index.html:29
-msgid "(opens in a new tab)"
-msgstr "(öffnet in einem neuen Tab)"
-
 #: project/templates/registration/login.html:5
 #: project/templates/registration/login.html:11
 msgid "Log in"
@@ -1468,60 +1463,6 @@ msgstr "Zeitstempel von »{{ object }}« aktualisiert"
 #: resources/views.py:120
 msgid "Touch failed for “{{ object }}”"
 msgstr "Touch für »{{ object }}« fehlgeschlagen"
-
-#: theming/templates/theming/index.html:13 theming/views.py:27
-msgid "Theme"
-msgstr "Theme"
-
-#: theming/templates/theming/index.html:14
-msgid ""
-"A theme restyles every crud_views page by overriding templates, buttons and "
-"icons."
-msgstr ""
-"Ein Theme gestaltet jede crud_views-Seite um, indem es Templates, Buttons "
-"und Icons überschreibt."
-
-#: theming/templates/theming/index.html:17
-msgid "Where it is documented"
-msgstr "Wo es dokumentiert ist"
-
-#: theming/templates/theming/index.html:24
-msgid "A second theme: Tabler"
-msgstr "Ein zweites Theme: Tabler"
-
-#: theming/templates/theming/index.html:25
-msgid ""
-"The same views, restyled with Tabler instead of Bootstrap 5 — a theme app "
-"that overrides templates, button classes and icons and swaps the JavaScript "
-"adapters."
-msgstr ""
-"Dieselben Views, gestaltet mit Tabler statt Bootstrap 5 — eine Theme-App, "
-"die Templates, Button-Klassen und Icons überschreibt und die JavaScript-"
-"Adapter austauscht."
-
-#: theming/templates/theming/index.html:28
-msgid "Open the Tabler theme demo"
-msgstr "Tabler-Theme-Demo öffnen"
-
-#: theming/templates/theming/index.html:33
-msgid "The Tabler theme demo is coming soon."
-msgstr "Die Tabler-Theme-Demo folgt in Kürze."
-
-#: theming/views.py:14
-msgid "Custom themes"
-msgstr "Eigene Themes"
-
-#: theming/views.py:15
-msgid "Base template"
-msgstr "Basis-Template"
-
-#: theming/views.py:16
-msgid "Buttons"
-msgstr "Buttons"
-
-#: theming/views.py:17
-msgid "Icons"
-msgstr "Icons"
 
 #: workflow/models.py:9
 msgid "Draft"
@@ -1658,7 +1599,7 @@ msgid_plural "Owner assigned to %(count)s documents."
 msgstr[0] "Eigentümer %(count)s Dokument zugewiesen."
 msgstr[1] "Eigentümer %(count)s Dokumenten zugewiesen."
 
-#: project/navigation.py:25
+#: project/navigation.py:33
 msgid "Main navigation"
 msgstr "Hauptnavigation"
 
@@ -1926,6 +1867,179 @@ msgstr ""
 "Vergleichen Sie die verschachtelte und die flache Route: Öffnen Sie dieselbe"
 " Antwort nur mit ihrem Primärschlüssel."
 
+#: project/templates/project/snippet_panels.html:29
+msgid "(opens in a new tab)"
+msgstr "(öffnet in einem neuen Tab)"
+
+#: theming/templates/theming/index.html:9
+msgid "See what you can build with django-crud-views"
+msgstr "Entdecken Sie, was Sie mit django-crud-views bauen können"
+
+#: theming/templates/theming/index.html:10
+msgid ""
+"Acme Roasters is a fictional specialty coffee company that sources green "
+"coffee, roasts it in batches, and sells coffee through orders and "
+"subscriptions. Its back-office application brings together customers, "
+"products, quality tasting, roasting, and shipping."
+msgstr ""
+"Acme Roasters ist ein fiktives Unternehmen für Spezialitätenkaffee, das "
+"Rohkaffee bezieht, ihn in Chargen röstet und Kaffee über Bestellungen und "
+"Abonnements verkauft. Seine Verwaltungsanwendung vereint Kunden, Produkte, "
+"Qualitätsverkostungen, Röstung und Versand."
+
+#: theming/templates/theming/index.html:13
+msgid ""
+"Explore this business application in two themes—and inspect the source to "
+"see how it works."
+msgstr ""
+"Erkunden Sie diese Geschäftsanwendung in zwei Themes – und sehen Sie im "
+"Quellcode nach, wie sie funktioniert."
+
+#: theming/templates/theming/index.html:20
+msgid ""
+"Explore Acme Roasters with a CoreUI interface, themed forms, navigation, "
+"buttons, and icons."
+msgstr ""
+"Erkunden Sie Acme Roasters mit einer CoreUI-Oberfläche, angepassten "
+"Formularen, Navigation, Schaltflächen und Symbolen."
+
+#: theming/templates/theming/index.html:26
+msgid ""
+"CoreUI Acme Roasters order detail for Bücherstube & Kaffee, showing line "
+"items, delivery, Confirmed status and workflow actions."
+msgstr ""
+"CoreUI-Bestelldetails von Acme Roasters für Bücherstube & Kaffee mit "
+"Bestellpositionen, Lieferung, Status Bestätigt und Workflow-Aktionen."
+
+#: theming/templates/theming/index.html:28
+msgid "CoreUI — Order detail"
+msgstr "CoreUI — Bestelldetails"
+
+#: theming/templates/theming/index.html:35
+msgid ""
+"CoreUI Acme Roasters orders overview with an orders table, customer and "
+"total columns, a status filter, and order management controls."
+msgstr ""
+"CoreUI-Bestellübersicht von Acme Roasters mit einer Bestelltabelle, Spalten "
+"für Kunden und Gesamtbeträge, einem Statusfilter und Bedienelementen zur "
+"Bestellverwaltung."
+
+#: theming/templates/theming/index.html:37
+msgid "CoreUI — Orders overview"
+msgstr "CoreUI — Bestellübersicht"
+
+#: theming/templates/theming/index.html:40
+msgid "Try the CoreUI demo"
+msgstr "CoreUI-Demo ausprobieren"
+
+#: theming/templates/theming/index.html:41
+#: theming/templates/theming/index.html:71
+msgid "Explore on GitHub"
+msgstr "Auf GitHub erkunden"
+
+#: theming/templates/theming/index.html:50
+msgid ""
+"Explore Acme Roasters with a Tabler interface, themed forms, navigation, "
+"buttons, and icons."
+msgstr ""
+"Erkunden Sie Acme Roasters mit einer Tabler-Oberfläche, angepassten "
+"Formularen, Navigation, Schaltflächen und Symbolen."
+
+#: theming/templates/theming/index.html:56
+msgid ""
+"Tabler Acme Roasters order detail for Bücherstube & Kaffee, showing line "
+"items, delivery, Confirmed status and workflow actions."
+msgstr ""
+"Tabler-Bestelldetails von Acme Roasters für Bücherstube & Kaffee mit "
+"Bestellpositionen, Lieferung, Status Bestätigt und Workflow-Aktionen."
+
+#: theming/templates/theming/index.html:58
+msgid "Tabler — Order detail"
+msgstr "Tabler — Bestelldetails"
+
+#: theming/templates/theming/index.html:65
+msgid ""
+"Tabler Acme Roasters orders overview with an orders table, customer and "
+"total columns, a status filter, and order management controls."
+msgstr ""
+"Tabler-Bestellübersicht von Acme Roasters mit einer Bestelltabelle, Spalten "
+"für Kunden und Gesamtbeträge, einem Statusfilter und Bedienelementen zur "
+"Bestellverwaltung."
+
+#: theming/templates/theming/index.html:67
+msgid "Tabler — Orders overview"
+msgstr "Tabler — Bestellübersicht"
+
+#: theming/templates/theming/index.html:70
+#| msgid "Open the Tabler theme demo"
+msgid "Try the Tabler demo"
+msgstr "Tabler-Demo ausprobieren"
+
+#: theming/templates/theming/index.html:79
+msgid "Look beyond the theme"
+msgstr "Mehr als nur Gestaltung"
+
+#: theming/templates/theming/index.html:80
+msgid ""
+"Follow orders through workflows, see how permissions shape available "
+"actions, explore nested records, and try editable forms. Open the Show code "
+"panels in the CoreUI and Tabler demos to inspect the views behind these "
+"example screens."
+msgstr ""
+"Verfolgen Sie Bestellungen durch Workflows, sehen Sie, wie Berechtigungen "
+"die verfügbaren Aktionen bestimmen, erkunden Sie verschachtelte Datensätze "
+"und testen Sie bearbeitbare Formulare. Öffnen Sie in den CoreUI- und Tabler-"
+"Demos die Bereiche „Show code“, um die Views hinter diesen Beispielseiten zu"
+" untersuchen."
+
+#: theming/templates/theming/index.html:83
+msgid ""
+"For the CoreUI and Tabler demos, sign in with username <code>alex</code> and"
+" password <code>demo</code>."
+msgstr ""
+"Für die CoreUI- und Tabler-Demos melden Sie sich mit dem Benutzernamen "
+"<code>alex</code> und dem Passwort <code>demo</code> an."
+
+#: theming/templates/theming/index.html:85
+msgid "Render may take a minute to wake after inactivity. Demo data resets."
+msgstr ""
+"Render benötigt nach Inaktivität möglicherweise eine Minute zum Aufwachen. "
+"Die Demodaten werden zurückgesetzt."
+
+#: theming/templates/theming/index.html:89
+msgid "Build your own theme"
+msgstr "Ein eigenes Theme erstellen"
+
+#: theming/templates/theming/index.html:90
+msgid ""
+"These example business applications use django-crud-views. Their theme apps "
+"adapt templates, forms, buttons, icons, and browser integration."
+msgstr ""
+"Diese beispielhaften Geschäftsanwendungen verwenden django-crud-views. Ihre "
+"Theme-Apps passen Vorlagen, Formulare, Schaltflächen, Symbole und die "
+"Browser-Integration an."
+
+#: theming/views.py:9
+msgid "Custom themes"
+msgstr "Eigene Themes"
+
+#: theming/views.py:10
+msgid "Base template"
+msgstr "Basis-Template"
+
+#: theming/views.py:11
+msgid "Buttons"
+msgstr "Schaltflächen"
+
+#: theming/views.py:12
+msgid "Icons"
+msgstr "Symbole"
+
+#: theming/views.py:22
+#| msgid "Theme"
+msgid "Theming"
+msgstr "Gestaltung"
+
 #~ msgid ""
 #~ "Save your current edit, then reopen the question from the tree when you are "
 #~ "ready to continue."
@@ -1996,3 +2110,28 @@ msgstr ""
 
 #~ msgid "NEW"
 #~ msgstr "NEU"
+
+#~ msgid ""
+#~ "A theme restyles every crud_views page by overriding templates, buttons and "
+#~ "icons."
+#~ msgstr ""
+#~ "Ein Theme gestaltet jede crud_views-Seite um, indem es Templates, Buttons "
+#~ "und Icons überschreibt."
+
+#~ msgid "Where it is documented"
+#~ msgstr "Wo es dokumentiert ist"
+
+#~ msgid "A second theme: Tabler"
+#~ msgstr "Ein zweites Theme: Tabler"
+
+#~ msgid ""
+#~ "The same views, restyled with Tabler instead of Bootstrap 5 — a theme app "
+#~ "that overrides templates, button classes and icons and swaps the JavaScript "
+#~ "adapters."
+#~ msgstr ""
+#~ "Dieselben Views, gestaltet mit Tabler statt Bootstrap 5 — eine Theme-App, "
+#~ "die Templates, Button-Klassen und Icons überschreibt und die JavaScript-"
+#~ "Adapter austauscht."
+
+#~ msgid "The Tabler theme demo is coming soon."
+#~ msgstr "Die Tabler-Theme-Demo folgt in Kürze."

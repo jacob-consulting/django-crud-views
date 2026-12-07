@@ -148,6 +148,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
+STATICFILES_DIRS = [("theming", BASE_DIR.parent.parent / "docs" / "assets" / "theming")]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

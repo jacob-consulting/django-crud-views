@@ -675,7 +675,7 @@ PREEXISTING_NAVIGATION = {
         ("gadget-list", "Label Modes & Icons", "gadget", "list"),
         ("notice-compose", "Messages", "notice", "compose"),
         ("lockable_ticket-list", "Disabled Actions", "lockable_ticket", "list"),
-        ("theming-index", "Theme", None, None),
+        ("theming-index", "Theming", None, None),
         ("navbar-demo-home", "ViewSet Navigation", None, None),
     ],
     "extensions": [
@@ -771,12 +771,20 @@ class NavigationCatalogueTest(TestCase):
         with patch.object(link_access, "check_link_access", wraps=link_access.check_link_access) as checker:
             result = main_navigation.resolve(context, name="main")
         self.assertEqual(result.label, "Main navigation")
-        self.assertEqual([node.id for node in result.nodes], [*PREEXISTING_NAVIGATION, "experimental"])
+        self.assertEqual([node.id for node in result.nodes], [*PREEXISTING_NAVIGATION, "experimental", "theming-index"])
         for group in result.nodes:
+            if group.id == "theming-index":
+                self.assertEqual((group.url, group.label), (reverse("theming-index"), "Theming"))
+                self.assertFalse(group.children)
+                continue
             baseline = [node for node in group.children if node.id != "questionnaire_answer-list"]
             self.assertEqual(
                 [(n.url, n.label) for n in baseline],
-                [(reverse(name), label) for name, label, _, _ in PREEXISTING_NAVIGATION.get(group.id, [])],
+                [
+                    (reverse(name), label)
+                    for name, label, _, _ in PREEXISTING_NAVIGATION.get(group.id, [])
+                    if name != "theming-index"
+                ],
             )
         expected = [
             (viewset, key) for rows in PREEXISTING_NAVIGATION.values() for _, _, viewset, key in rows if viewset
@@ -799,7 +807,7 @@ class NavigationCatalogueTest(TestCase):
 
         def links(actor):
             result = main_navigation.resolve(self.context(actor), name="main")
-            return {node.id: node for group in result.nodes for node in group.children}
+            return {node.id: node for root in result.nodes for node in (root.children or (root,))}
 
         # Shared Guardian policy deliberately permits its anonymous top-level collection link.
         self.assertEqual(
@@ -830,7 +838,7 @@ class NavigationCatalogueTest(TestCase):
             ("navbar_customer-create", {"navbar_tenant_pk": 91}, None),
         ):
             result = main_navigation.resolve(self.context(admin, route, **kwargs), name="main")
-            nodes = [node for group in result.nodes for node in group.children]
+            nodes = [node for root in result.nodes for node in (root.children or (root,))]
             self.assertEqual([n.id for n in nodes if n.active or n.active_ancestor], [selected] if selected else [])
             if selected:
                 node = next(n for n in nodes if n.id == selected)
@@ -839,6 +847,32 @@ class NavigationCatalogueTest(TestCase):
 
 @override_settings(CRUD_VIEWS_NAVIGATION_DIAGNOSTICS="off")
 class NavigationShellTest(TestCase):
+    def test_public_theming_root_link_and_gallery_are_stable(self):
+        from lxml import html
+
+        expected_images = [
+            "/static/theming/coreui-order-detail.png",
+            "/static/theming/coreui-orders-overview.png",
+            "/static/theming/tabler-order-detail.png",
+            "/static/theming/tabler-orders-overview.png",
+        ]
+        for _ in range(2):
+            home = self.client.get(reverse("home"))
+            nav = html.fromstring(home.content).xpath('//nav[@data-cv-experimental-navigation="top"]')[0]
+            links = nav.xpath('.//a[@href="/theming/"]')
+            self.assertEqual(len(links), 1)
+            self.assertEqual(nav.xpath('./ul/li/a[@href="/theming/"]'), links)
+            self.assertEqual(links[0].text_content().strip(), "Theming")
+            self.assertEqual(nav.xpath("./ul/li[last()]/@data-cv-experimental-node"), ["theming-index"])
+            self.assertEqual(nav.xpath('./ul/li[@data-cv-experimental-node="ui"]//a[@href="/theming/"]'), [])
+            page = self.client.get(links[0].get("href"))
+            self.assertEqual(page.status_code, 200)
+            document = html.fromstring(page.content)
+            self.assertEqual(document.xpath('//*[@id="theme-showcase"]//img/@src'), expected_images)
+            current_nav = navbar_html(page)
+            self.assertEqual(active_nav_groups(current_nav), [])
+            self.assertEqual(active_nav_items(current_nav), ["/theming/"])
+
     def test_navigation_shell_resolves_main_once_and_preserves_controls(self):
         from dataclasses import replace
         from unittest.mock import Mock
@@ -970,7 +1004,8 @@ def nav_group_ids(markup):
     from lxml import html
 
     return html.fromstring(markup).xpath(
-        '//nav[@data-cv-experimental-navigation="top"]/ul/li/@data-cv-experimental-node'
+        '//nav[@data-cv-experimental-navigation="top"]/ul/li[button[@data-bs-toggle="dropdown"]]'
+        "/@data-cv-experimental-node"
     )
 
 
@@ -1055,7 +1090,7 @@ class NavGroupsTest(TestCase):
         for feature in FEATURES:
             with self.subTest(app=feature.app):
                 nav = navbar_html(self.client.get(reverse(feature.url_name)))
-                self.assertEqual(active_nav_groups(nav), [feature.group])
+                self.assertEqual(active_nav_groups(nav), [] if feature.app == "theming" else [feature.group])
                 self.assertEqual(nav.count('aria-current="true"'), 0)
                 self.assertEqual(active_nav_items(nav), [reverse(feature.url_name)])
                 self.assertEqual(nav.count('aria-current="page"'), 1)

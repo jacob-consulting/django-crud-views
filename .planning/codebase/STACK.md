@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 5358f51f1d9cf2a4ab89e95e8a1f2166b0079c4d
-last_mapped_at: 2026-12-06
+last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_at: 2026-12-07
 ---
 # Technology Stack
 
-**Analysis Date:** 2026-12-06
+**Analysis Date:** 2026-12-07
 
 ## Languages
 
@@ -86,6 +86,7 @@ last_mapped_at: 2026-12-06
 - Host selects crispy/table template packs; example uses `bootstrap5` and `django_tables2/bootstrap5.html` (`examples/bootstrap5/project/settings.py`).
 - Theme selection uses same-name templates and Django app order; `CRUD_VIEWS_THEME` is ignored with W110 (`src/crud_views/lib/settings.py`, `docs/reference/theme.md`).
 - Use startup registration in `AppConfig.ready()` for assets, semantic icons, classes, label defaults and browser integration (`src/crud_views/lib/assets.py`, `src/crud_views/lib/icons.py`, `src/crud_views/lib/button_classes.py`, `src/crud_views/lib/view/label_mode.py`).
+- Stock card primary actions use `btn btn-outline-primary btn-sm`; secondary, tertiary, danger and menu-toggle slots use `btn btn-outline-secondary btn-sm`. Configure overrides per `location:slot` through `CRUD_VIEWS_BUTTON_CLASSES`; variants retain their semantic meaning independently of visual emphasis (`src/crud_views/lib/button_classes.py`, `docs/reference/buttons.md`).
 - Stable browser exports are `register_js_namespace`, `register_tooltip_placements`, and `register_data_prefix`; defaults are Bootstrap namespace and `bs` prefix (`src/crud_views/lib/__init__.py`, `src/crud_views/lib/js_config.py`, `src/crud_views/lib/data_prefix.py`, `docs/reference/theme.md`).
 - Six CSS tokens expose stock fallback chains; theme roots own token mappings (`docs/reference/theme.md`, `src/crud_views/static/crud_views/css/`).
 - Follow the developer-maintainability constraint: bounded, explainable, opt-in integrations with explicit runtime/query costs (`CLAUDE.md`).
@@ -114,4 +115,4 @@ last_mapped_at: 2026-12-06
 
 ---
 
-*Stack analysis: 2026-12-06*
+*Stack analysis: 2026-12-07*

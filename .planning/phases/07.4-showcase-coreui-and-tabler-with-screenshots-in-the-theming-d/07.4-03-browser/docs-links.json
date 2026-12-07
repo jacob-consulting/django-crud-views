@@ -1,0 +1,58 @@
+[
+  {
+    "filename": "coreui-order-detail.png",
+    "mode": "pointer",
+    "url": "http://127.0.0.1:9048/assets/theming/coreui-order-detail.png",
+    "width": 1440,
+    "height": 1100
+  },
+  {
+    "filename": "coreui-order-detail.png",
+    "mode": "keyboard",
+    "url": "http://127.0.0.1:9048/assets/theming/coreui-order-detail.png",
+    "width": 1440,
+    "height": 1100
+  },
+  {
+    "filename": "coreui-orders-overview.png",
+    "mode": "pointer",
+    "url": "http://127.0.0.1:9048/assets/theming/coreui-orders-overview.png",
+    "width": 1440,
+    "height": 1100
+  },
+  {
+    "filename": "coreui-orders-overview.png",
+    "mode": "keyboard",
+    "url": "http://127.0.0.1:9048/assets/theming/coreui-orders-overview.png",
+    "width": 1440,
+    "height": 1100
+  },
+  {
+    "filename": "tabler-order-detail.png",
+    "mode": "pointer",
+    "url": "http://127.0.0.1:9048/assets/theming/tabler-order-detail.png",
+    "width": 1440,
+    "height": 1100
+  },
+  {
+    "filename": "tabler-order-detail.png",
+    "mode": "keyboard",
+    "url": "http://127.0.0.1:9048/assets/theming/tabler-order-detail.png",
+    "width": 1440,
+    "height": 1100
+  },
+  {
+    "filename": "tabler-orders-overview.png",
+    "mode": "pointer",
+    "url": "http://127.0.0.1:9048/assets/theming/tabler-orders-overview.png",
+    "width": 1440,
+    "height": 1100
+  },
+  {
+    "filename": "tabler-orders-overview.png",
+    "mode": "keyboard",
+    "url": "http://127.0.0.1:9048/assets/theming/tabler-orders-overview.png",
+    "width": 1440,
+    "height": 1100
+  }
+]

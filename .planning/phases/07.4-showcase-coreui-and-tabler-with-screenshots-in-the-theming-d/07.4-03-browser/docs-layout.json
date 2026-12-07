@@ -1,0 +1,76 @@
+[
+  {
+    "url": "http://127.0.0.1:9048/reference/theme/",
+    "width": 1440,
+    "height": 1100,
+    "documentWidth": 1425,
+    "clientWidth": 1425,
+    "images": [
+      {
+        "src": "http://127.0.0.1:9048/assets/theming/coreui-order-detail.png",
+        "loaded": true,
+        "w": 696,
+        "h": 532,
+        "alt": "CoreUI Acme Roasters order detail for B\u00fccherstube & Kaffee, showing line items, Confirmed status and workflow actions"
+      },
+      {
+        "src": "http://127.0.0.1:9048/assets/theming/coreui-orders-overview.png",
+        "loaded": true,
+        "w": 696,
+        "h": 532,
+        "alt": "CoreUI Acme Roasters orders overview with the orders table, status filter and management actions"
+      },
+      {
+        "src": "http://127.0.0.1:9048/assets/theming/tabler-order-detail.png",
+        "loaded": true,
+        "w": 696,
+        "h": 532,
+        "alt": "Tabler Acme Roasters order detail for B\u00fccherstube & Kaffee, showing line items, Confirmed status and workflow actions"
+      },
+      {
+        "src": "http://127.0.0.1:9048/assets/theming/tabler-orders-overview.png",
+        "loaded": true,
+        "w": 696,
+        "h": 532,
+        "alt": "Tabler Acme Roasters orders overview with the orders table, status filter and management actions"
+      }
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:9048/reference/theme/",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 375,
+    "clientWidth": 375,
+    "images": [
+      {
+        "src": "http://127.0.0.1:9048/assets/theming/coreui-order-detail.png",
+        "loaded": true,
+        "w": 323,
+        "h": 247,
+        "alt": "CoreUI Acme Roasters order detail for B\u00fccherstube & Kaffee, showing line items, Confirmed status and workflow actions"
+      },
+      {
+        "src": "http://127.0.0.1:9048/assets/theming/coreui-orders-overview.png",
+        "loaded": true,
+        "w": 323,
+        "h": 247,
+        "alt": "CoreUI Acme Roasters orders overview with the orders table, status filter and management actions"
+      },
+      {
+        "src": "http://127.0.0.1:9048/assets/theming/tabler-order-detail.png",
+        "loaded": true,
+        "w": 323,
+        "h": 247,
+        "alt": "Tabler Acme Roasters order detail for B\u00fccherstube & Kaffee, showing line items, Confirmed status and workflow actions"
+      },
+      {
+        "src": "http://127.0.0.1:9048/assets/theming/tabler-orders-overview.png",
+        "loaded": true,
+        "w": 323,
+        "h": 247,
+        "alt": "Tabler Acme Roasters orders overview with the orders table, status filter and management actions"
+      }
+    ]
+  }
+]

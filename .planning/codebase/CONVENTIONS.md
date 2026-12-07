@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 5358f51f1d9cf2a4ab89e95e8a1f2166b0079c4d
-last_mapped_at: 2026-12-06
+last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_at: 2026-12-07
 ---
 # Coding Conventions
 
-**Analysis Date:** 2026-12-06
+**Analysis Date:** 2026-12-07
 
 ## Naming Patterns
 
@@ -44,6 +44,12 @@ last_mapped_at: 2026-12-06
 - `RUF012` is ignored for `tests/**`, `examples/**`, and `**/migrations/*`; production mutable class attributes still require deliberate ownership under `pyproject.toml`.
 - Use narrow, explained suppressions, such as the registry-triggering `# noqa: F401` import in `tests/test1/test_bulk_checks.py`.
 - `task check` applies Ruff fixes in `taskfile.yaml`; CI's lint commands are read-only in `.github/workflows/lint.yml`.
+
+**Presentation and semantic variants:**
+- Keep action variants semantic and resolve appearance through `src/crud_views/lib/button_classes.py`; use theme registrations or `CRUD_VIEWS_BUTTON_CLASSES` for class overrides, following `docs/reference/buttons.md` and `docs/reference/theme.md`.
+- Keep repeated stock list/card actions unfilled at rest. In `src/crud_views/lib/button_classes.py`, `card:primary` uses `btn btn-outline-primary btn-sm`; secondary, tertiary, danger, and menu-toggle use `btn btn-outline-secondary btn-sm`. Preserve the lead action's primary variant, as documented in `docs/reference/buttons.md`.
+- Follow `docs/reference/buttons.md` when declaring emphasis: a container declares at most one primary action and may declare none; no system check enforces this presentation guidance. Form submits and the stock bulk toolbar retain their filled defaults in `src/crud_views/lib/button_classes.py`.
+- Treat core/workflow class key names and structural semantics as the stable theme API; default CSS strings belong to the presentation tier, following `docs/reference/buttons.md`.
 
 ## Import Organization
 
@@ -119,4 +125,4 @@ last_mapped_at: 2026-12-06
 
 ---
 
-*Convention analysis: 2026-12-06*
+*Convention analysis: 2026-12-07*

@@ -1,0 +1,100 @@
+[
+  {
+    "url": "http://127.0.0.1:9047/theming/",
+    "width": 1440,
+    "height": 1100,
+    "documentWidth": 1425,
+    "clientWidth": 1425,
+    "language": "de",
+    "headline": "Entdecken Sie, was Sie mit django-crud-views bauen k\u00f6nnen",
+    "captions": [
+      "CoreUI \u2014 Bestelldetails",
+      "CoreUI \u2014 Bestell\u00fcbersicht",
+      "Tabler \u2014 Bestelldetails",
+      "Tabler \u2014 Bestell\u00fcbersicht"
+    ],
+    "images": [
+      {
+        "loaded": true,
+        "w": 600,
+        "h": 458
+      },
+      {
+        "loaded": true,
+        "w": 600,
+        "h": 458
+      },
+      {
+        "loaded": true,
+        "w": 600,
+        "h": 458
+      },
+      {
+        "loaded": true,
+        "w": 600,
+        "h": 458
+      }
+    ],
+    "sections": [
+      {
+        "x": 52.5,
+        "y": 270.390625,
+        "w": 660
+      },
+      {
+        "x": 712.5,
+        "y": 270.390625,
+        "w": 660
+      }
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:9047/theming/",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 375,
+    "clientWidth": 375,
+    "language": "de",
+    "headline": "Entdecken Sie, was Sie mit django-crud-views bauen k\u00f6nnen",
+    "captions": [
+      "CoreUI \u2014 Bestelldetails",
+      "CoreUI \u2014 Bestell\u00fcbersicht",
+      "Tabler \u2014 Bestelldetails",
+      "Tabler \u2014 Bestell\u00fcbersicht"
+    ],
+    "images": [
+      {
+        "loaded": true,
+        "w": 315,
+        "h": 241
+      },
+      {
+        "loaded": true,
+        "w": 315,
+        "h": 241
+      },
+      {
+        "loaded": true,
+        "w": 315,
+        "h": 241
+      },
+      {
+        "loaded": true,
+        "w": 315,
+        "h": 241
+      }
+    ],
+    "sections": [
+      {
+        "x": 0,
+        "y": 464.921875,
+        "w": 375
+      },
+      {
+        "x": 0,
+        "y": 1305.9375,
+        "w": 375
+      }
+    ]
+  }
+]

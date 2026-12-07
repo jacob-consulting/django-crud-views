@@ -1,41 +1,46 @@
 {% extends "project/base.html" %}
 
-{% load crud_views example_tags i18n %}
+{% load crud_views example_tags i18n static %}
 
 {% block content %}
 
-    {% example_about %}
-
     {% cv_breadcrumb %}
 
-    <div class="card">
-        <div class="card-header">
-            <h1 class="h3 mb-0"><i class="fa-solid fa-swatchbook" aria-hidden="true"></i> {% translate "Theme" %}</h1>
-            <p class="text-body-secondary mb-0 mt-2">{% translate "A theme restyles every crud_views page by overriding templates, buttons and icons." %}</p>
-        </div>
-        <div class="card-body">
-            <h2 class="h5">{% translate "Where it is documented" %}</h2>
-            <ul>
-                {% for title, url in doc_links %}
-                    <li><a href="{{ url }}" target="_blank" rel="noopener">{{ title }}</a></li>
-                {% endfor %}
-            </ul>
+    <h1 class="h2">{% translate "See what you can build with django-crud-views" %}</h1>
+    <p>{% blocktranslate trimmed %}Acme Roasters is a fictional specialty coffee company that sources green coffee,
+        roasts it in batches, and sells coffee through orders and subscriptions. Its back-office application brings
+        together customers, products, quality tasting, roasting, and shipping.{% endblocktranslate %}</p>
+    <p>{% translate "Explore this business application in two themes—and inspect the source to see how it works." %}</p>
 
-            <h2 class="h5 mt-4">{% translate "A second theme: Tabler" %}</h2>
-            <p>{% translate "The same views, restyled with Tabler instead of Bootstrap 5 — a theme app that overrides templates, button classes and icons and swaps the JavaScript adapters." %}</p>
-            {% if tabler_demo_url %}
-                <a id="tabler-demo-link" class="btn btn-primary" href="{{ tabler_demo_url }}" target="_blank" rel="noopener">
-                    {% translate "Open the Tabler theme demo" %}
-                    <i class="fa-solid fa-arrow-up-right-from-square small" aria-hidden="true"></i><span class="visually-hidden">{% translate "(opens in a new tab)" %}</span></a>
-            {% else %}
-                <div id="tabler-demo-coming-soon" class="alert alert-secondary mb-0">
-                    <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
-                    {% translate "The Tabler theme demo is coming soon." %}
+    <div id="theme-showcase" class="row g-4 mb-4">
+        <section id="theme-coreui" class="col-12 col-lg-6" aria-labelledby="theme-coreui-heading">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 id="theme-coreui-heading" class="h3">CoreUI</h2>
+                    {% static "theming/coreui-order-detail.png" as coreui_detail %}
+                    <figure class="figure w-100 mb-0">
+                        <a href="{{ coreui_detail }}">
+                            <img src="{{ coreui_detail }}" class="figure-img img-fluid rounded border"
+                                 width="1440" height="1100"
+                                 alt="{% translate 'CoreUI Acme Roasters order detail for Bücherstube & Kaffee, showing line items, delivery, Confirmed status and workflow actions.' %}">
+                        </a>
+                        <figcaption class="figure-caption">{% translate "CoreUI — Order detail" %}</figcaption>
+                    </figure>
                 </div>
-            {% endif %}
-        </div>
+            </div>
+        </section>
     </div>
 
+    <section class="mb-4" aria-labelledby="theme-references-heading">
+        <h2 id="theme-references-heading" class="h5">{% translate "Where it is documented" %}</h2>
+        <ul>
+            {% for title, url in doc_links %}
+                <li><a href="{{ url }}" target="_blank" rel="noopener">{{ title }}</a></li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    {% example_about %}
     {% snippet_panels %}
 
 {% endblock content %}

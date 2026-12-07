@@ -675,7 +675,7 @@ PREEXISTING_NAVIGATION = {
         ("gadget-list", "Label Modes & Icons", "gadget", "list"),
         ("notice-compose", "Messages", "notice", "compose"),
         ("lockable_ticket-list", "Disabled Actions", "lockable_ticket", "list"),
-        ("theming-index", "Theme", None, None),
+        ("theming-index", "Theming", None, None),
         ("navbar-demo-home", "ViewSet Navigation", None, None),
     ],
     "extensions": [
@@ -771,12 +771,20 @@ class NavigationCatalogueTest(TestCase):
         with patch.object(link_access, "check_link_access", wraps=link_access.check_link_access) as checker:
             result = main_navigation.resolve(context, name="main")
         self.assertEqual(result.label, "Main navigation")
-        self.assertEqual([node.id for node in result.nodes], [*PREEXISTING_NAVIGATION, "experimental"])
+        self.assertEqual([node.id for node in result.nodes], [*PREEXISTING_NAVIGATION, "experimental", "theming-index"])
         for group in result.nodes:
+            if group.id == "theming-index":
+                self.assertEqual((group.url, group.label), (reverse("theming-index"), "Theming"))
+                self.assertFalse(group.children)
+                continue
             baseline = [node for node in group.children if node.id != "questionnaire_answer-list"]
             self.assertEqual(
                 [(n.url, n.label) for n in baseline],
-                [(reverse(name), label) for name, label, _, _ in PREEXISTING_NAVIGATION.get(group.id, [])],
+                [
+                    (reverse(name), label)
+                    for name, label, _, _ in PREEXISTING_NAVIGATION.get(group.id, [])
+                    if name != "theming-index"
+                ],
             )
         expected = [
             (viewset, key) for rows in PREEXISTING_NAVIGATION.values() for _, _, viewset, key in rows if viewset
@@ -799,7 +807,7 @@ class NavigationCatalogueTest(TestCase):
 
         def links(actor):
             result = main_navigation.resolve(self.context(actor), name="main")
-            return {node.id: node for group in result.nodes for node in group.children}
+            return {node.id: node for root in result.nodes for node in (root.children or (root,))}
 
         # Shared Guardian policy deliberately permits its anonymous top-level collection link.
         self.assertEqual(
@@ -830,7 +838,7 @@ class NavigationCatalogueTest(TestCase):
             ("navbar_customer-create", {"navbar_tenant_pk": 91}, None),
         ):
             result = main_navigation.resolve(self.context(admin, route, **kwargs), name="main")
-            nodes = [node for group in result.nodes for node in group.children]
+            nodes = [node for root in result.nodes for node in (root.children or (root,))]
             self.assertEqual([n.id for n in nodes if n.active or n.active_ancestor], [selected] if selected else [])
             if selected:
                 node = next(n for n in nodes if n.id == selected)
@@ -996,7 +1004,8 @@ def nav_group_ids(markup):
     from lxml import html
 
     return html.fromstring(markup).xpath(
-        '//nav[@data-cv-experimental-navigation="top"]/ul/li/@data-cv-experimental-node'
+        '//nav[@data-cv-experimental-navigation="top"]/ul/li[button[@data-bs-toggle="dropdown"]]'
+        "/@data-cv-experimental-node"
     )
 
 
@@ -1081,7 +1090,7 @@ class NavGroupsTest(TestCase):
         for feature in FEATURES:
             with self.subTest(app=feature.app):
                 nav = navbar_html(self.client.get(reverse(feature.url_name)))
-                self.assertEqual(active_nav_groups(nav), [feature.group])
+                self.assertEqual(active_nav_groups(nav), [] if feature.app == "theming" else [feature.group])
                 self.assertEqual(nav.count('aria-current="true"'), 0)
                 self.assertEqual(active_nav_items(nav), [reverse(feature.url_name)])
                 self.assertEqual(nav.count('aria-current="page"'), 1)

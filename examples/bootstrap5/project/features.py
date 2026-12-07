@@ -808,16 +808,17 @@ FEATURES: list[Feature] = [
     Feature(
         app="theming",
         group="ui",
-        title="Theme",
-        description="Restyle every page by overriding templates, buttons and icons — with a second theme to try.",
+        title="Theming",
+        description="Explore the Acme Roasters example application in CoreUI and Tabler, with screenshots and source.",
         about=(
-            "Everything you see is the bootstrap5 theme that ships with crud_views; a theme is just an app whose "
-            "templates, button classes and icons win over the stock ones. This page has no CRUD of its own: it "
-            "points to the reference pages and to the Tabler theme demo, the same views restyled by a theme app."
+            "Acme Roasters is a fictional business application using django-crud-views. This public showcase "
+            "compares its CoreUI and Tabler order screens and links to the live examples, source and theme references. "
+            "Theme apps adapt templates, forms, buttons, icons and browser integration; this gallery uses the "
+            "existing Bootstrap shell and local screenshots."
         ),
         look_at=(
-            "ThemeIndexView in views.py: a plain TemplateView that supplies its own breadcrumb, "
-            "and TABLER_DEMO_URL, the one constant that switches the placeholder to the demo link."
+            "ThemeIndexView in views.py supplies the breadcrumb and documentation links; templates/theming/index.html "
+            "renders the gallery, and project/settings.py maps the canonical captures into Django static files."
         ),
         url_name="theming-index",
         icon="fa-solid fa-swatchbook",

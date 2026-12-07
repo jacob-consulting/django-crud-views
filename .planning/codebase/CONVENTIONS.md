@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
 last_mapped_at: 2026-12-07
 ---
 # Coding Conventions
@@ -93,6 +93,8 @@ last_mapped_at: 2026-12-07
 - Explain compatibility constraints, state lifetime, and ownership boundaries, following `src/crud_views/lib/view/label_mode.py` and installed-package provenance comments in `noxfile.py`.
 - Explain non-obvious isolation, such as restoring both settings singleton references in `tests/test1/od/conftest.py`.
 - Synchronize behavioral documentation: `tests/test1/test_theme_adoption_docs.py` executes theme/migration recipes, and `examples/bootstrap5/test_tutorial_checkpoints.py` executes marked tutorial code.
+- Keep feature summaries and product boundaries aligned between `README.md` and `docs/index.md`: views, tables and forms are explicitly declared; the host owns layout/navigation; output is server-rendered HTML. Link the CoreUI/Tabler companion themes as downstream examples rather than bundled themes.
+- Keep showcase copy translatable with `translate`/`blocktranslate`, descriptive image alt text, captions and full-size links, following `examples/bootstrap5/theming/templates/theming/index.html`. Reuse canonical images for both docs and example rendering, and keep capture receipts outside the image directory (`examples/bootstrap5/theming/CAPTURES.md`, `examples/bootstrap5/project/settings.py`).
 - Until 1.0, pair a new `### Breaking` entry in `CHANGELOG.md` with `docs/migrating-1.0.md`, as required by `CLAUDE.md`.
 
 **JSDoc/TSDoc:**

@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
 last_mapped_at: 2026-12-07
 ---
 <!-- refreshed: 2026-12-07 -->
@@ -174,6 +174,8 @@ examples/bootstrap5/project/templates/project/crud_views.html
 
 ## Architectural Constraints
 
+- **Product boundary:** Declare each view, table and form in the host app; pages render server-side HTML inside the host's base template and site navigation remains host-owned. The opt-in experimental navigation helper is explicitly separate (`README.md`, `docs/index.md`, `docs/reference/templates.md`).
+- **Showcase boundary:** `examples/bootstrap5/theming/views.py::ThemeIndexView` is a public `TemplateView` with its own breadcrumb and documentation links, not a ViewSet. Its template stays inside the Bootstrap shell and renders local screenshots of downstream CoreUI/Tabler applications; it does not activate either theme (`examples/bootstrap5/theming/templates/theming/index.html`, `examples/bootstrap5/project/features.py`).
 - **Threading:** ViewSet registration uses `_REGISTRY_LOCK`; registry readers snapshot under that lock. Views use synchronous Django request hooks (`src/crud_views/lib/viewset/__init__.py`, `src/crud_views/checks.py`).
 - **Global state:** Treat settings and theme registrations as startup-owned. Registries live in `src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/assets.py`, `src/crud_views/lib/icons.py`, `src/crud_views/lib/button_classes.py`; namespace/prefix/label floors live in `src/crud_views/lib/js_config.py`, `src/crud_views/lib/data_prefix.py`, `src/crud_views/lib/view/label_mode.py`.
 - **Import boundaries:** Keep `src/crud_views/lib/resource.py` independent of the ViewSet package, including `viewset.path_regs`; importing a submodule executes the package initializer and creates a cycle. `ParentViewSet.viewset` uses a local import in `src/crud_views/lib/viewset/parentviewset.py`.

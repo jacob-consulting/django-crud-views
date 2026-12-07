@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
 last_mapped_at: 2026-12-07
 ---
 # External Integrations
@@ -27,6 +27,7 @@ last_mapped_at: 2026-12-07
   - Auth: configured action permissions.
 
 **Themes and browser assets:**
+- CoreUI and Tabler companion repositories and Render demos are linked from `README.md`, `docs/index.md`, `docs/reference/theme.md` and `examples/bootstrap5/theming/templates/theming/index.html`. The public `/theming/` gallery serves local captures; downstream login, warm-up and data resets are separate from the Bootstrap demo. Capture provenance and manual refresh limits belong in `examples/bootstrap5/theming/CAPTURES.md`.
 - Bootstrap — stock theme and component adapter namespace; example loads Bootstrap 5.3.3 from jsDelivr (`src/crud_views/static/crud_views/js/adapters.js`, `examples/bootstrap5/project/templates/project/base.html`).
 - Font Awesome — stock semantic icons use `fas:`/`far:` identifiers; example loads 6.7.2 from cdnjs (`src/crud_views/lib/icons.py`, `examples/bootstrap5/project/templates/project/base.html`).
 - jQuery — example loads 3.7.1 from code.jquery.com for formsets; core pages do not require it (`examples/bootstrap5/project/templates/project/base.html`).
@@ -54,6 +55,7 @@ last_mapped_at: 2026-12-07
 - Nested ancestor authorization has an explicit default-database boundary; inspect the guard before attempting sharded nested ViewSets (`src/crud_views/lib/ancestor_db.py`).
 
 **File Storage:**
+- The example maps the `theming` static prefix directly to the four canonical images in `docs/assets/theming/` through `examples/bootstrap5/project/settings.py::STATICFILES_DIRS`; MkDocs consumes those same images from `docs/reference/theme.md`. Keep capture notes in `examples/bootstrap5/theming/CAPTURES.md`, outside the exported image directory.
 - Host Django storage/staticfiles backends; package assets/templates ship in the distribution (`src/crud_views/static/`, `pyproject.toml`).
 - Demo uses `FileSystemStorage` and WhiteNoise `CompressedManifestStaticFilesStorage` with collected static assets (`examples/bootstrap5/project/settings_demo.py`, `render.yaml`).
 - Vendored files belong in a project directory on `STATICFILES_DIRS`, not installed package directories (`src/crud_views/lib/vendor.py`).

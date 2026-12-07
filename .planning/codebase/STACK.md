@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
 last_mapped_at: 2026-12-07
 ---
 # Technology Stack
@@ -35,6 +35,7 @@ last_mapped_at: 2026-12-07
 - Django >=4.2.8 — CBVs, ORM, auth, sessions, messages, templates, checks and staticfiles (`src/crud_views/lib/views/`, `src/crud_views/checks.py`, `pyproject.toml`).
 - Pydantic >=2.9.0 — typed ViewSet registries, settings and report schemas (`src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/settings.py`, `src/crud_views/lib/manage_report.py`).
 - Bootstrap 5 — stock theme delivered by core; example host loads Bootstrap 5.3.3 (`src/crud_views/templates/`, `examples/bootstrap5/project/templates/project/base.html`).
+- CoreUI and Tabler are separate downstream theme applications linked from `README.md`, `docs/index.md` and `docs/reference/theme.md`; the Bootstrap example showcases their captured screens without switching its own theme (`examples/bootstrap5/theming/templates/theming/index.html`).
 - Six wheel package targets are declared in `pyproject.toml`; extras install optional dependencies while `INSTALLED_APPS` activates Django applications:
   - `crud_views`: ViewSets, CRUD/actions, nested authorization, tables, forms, formsets, bulk operations and diagnostics (`src/crud_views/apps.py`, `src/crud_views/lib/`).
   - `crud_views_object_detail`: property-grid detail rendering and tabs; app label `cvod` (`src/crud_views_object_detail/apps.py`, `src/crud_views_object_detail/lib/`).

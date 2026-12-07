@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
 last_mapped_at: 2026-12-07
 ---
 <!-- refreshed: 2026-12-07 -->
@@ -118,6 +118,12 @@ last_mapped_at: 2026-12-07
 - Improvement path: override detail lookup with a source-native key operation for expensive/large sources. No measured latency regression or universal capacity target is established.
 
 ## Fragile Areas
+
+**Showcase captures require deliberate manual maintenance:**
+- Files: `examples/bootstrap5/theming/CAPTURES.md`, `examples/bootstrap5/theming/templates/theming/index.html`, `examples/bootstrap5/project/settings.py`, `docs/reference/theme.md`, `docs/reference/templates.md`, `tests/docs_navigation.py`.
+- Why fragile: the example requires the source checkout's `docs/assets/theming/` directory, and published screenshots are fixed captures of independently resetting downstream demos. The recorded application revisions are unknown; UI framework footer versions do not establish deployment commits.
+- Safe modification: retain exactly four canonical PNGs, sharing preview/full-size links and the docs/example source directory. Refresh manually using matching displayed business records and the recorded viewport/language/theme conditions; preserve real interface differences and update the receipt. Keep receipts and interim files outside the static directory; no capture scheduler is part of this design.
+- Test coverage: `examples/bootstrap5/theming/tests.py` covers public access, translations, inventory/dimensions and manifest static collection; `examples/bootstrap5/project/tests.py` covers navigation placement; `tests/docs_navigation.py` covers the built gallery and inbound anchors. These tests do not verify current downstream availability, screenshot freshness or full visual parity.
 
 **Central views and authorization composition:**
 - Files: `src/crud_views/lib/view/base.py`, `src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/ancestor_db.py`, `src/crud_views_guardian/lib/mixins.py`, `src/crud_views_guardian/lib/views.py`.

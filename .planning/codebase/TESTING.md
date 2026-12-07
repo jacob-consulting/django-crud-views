@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
 last_mapped_at: 2026-12-07
 ---
 # Testing Patterns
@@ -181,6 +181,9 @@ pytest tests -n auto --cov --cov-report=html
 - `tests/test1/test_button_classes.py::test_default_table_is_complete` checks the exact 142-key inventory and the primary, secondary, tertiary, danger, and menu-toggle card defaults. Its autouse `_isolate_registry` fixture snapshots/restores theme registrations and resets class caches before and after each test.
 
 **Integration Tests:**
+- `examples/bootstrap5/theming/tests.py::ThemePageTest` checks anonymous gallery access, translated copy, breadcrumb/chrome order, downstream guidance, canonical PNG inventory/dimensions and isolated manifest static collection. Preserve `override_settings`, temporary storage and cache restoration when extending those checks.
+- `examples/bootstrap5/project/tests.py::test_public_theming_root_link_and_gallery_are_stable` checks the root Theming navigation link, active selection and gallery images for public and authenticated requests.
+- `tests/docs_navigation.py::ThemeGalleryDocsTests` builds MkDocs strictly into a temporary directory, parses the published HTML, checks the four local full-size image targets against canonical bytes, preserves reference heading inventories and rejects missing/external/outside targets. Run with `python -m unittest tests.docs_navigation`; these checks do not contact downstream demos or certify visual parity.
 - Real request and permission tests cover CRUD, parent relationships, Guardian, polymorphism, workflow, bulk actions, delete boundaries, and access tracing in `tests/test1/`.
 - Stock card presentation is covered through real requests in `tests/test1/test_card.py` and menu rendering in `tests/test1/test_action_menus_card.py`; supporting leaf/mode/variant contracts live in `tests/test1/test_button_leaves.py`, `tests/test1/test_button_class_label_mode.py`, `tests/test1/test_icon_host_leaves.py`, and `tests/test1/test_variants.py`. `tests/test1/test_data_prefix.py` also pins the raw card menu-toggle markup.
 - `tests/test1/test_theme_form_ownership.py` proves helper adaptation, ownership, hidden fields, and CSRF round trips; `tests/test1/test_theme_form_requests.py` proves page/modal template provenance and enforced-CSRF writes.

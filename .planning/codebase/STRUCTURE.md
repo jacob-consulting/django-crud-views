@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
 last_mapped_at: 2026-12-07
 ---
 # Codebase Structure
@@ -105,6 +105,8 @@ django-crud-views/
 - Contains: `project/` shell/settings/routes/seeding; feature apps such as `library/`, `nested/`, `guardian_demo/`, `workflow/`, `formsets/`, `queryset_conditional/`, `navigation_demo/` and `theming/`.
 - Key files: `examples/bootstrap5/manage.py`, `examples/bootstrap5/project/settings.py`, `examples/bootstrap5/project/urls.py`, `examples/bootstrap5/library/views.py`.
 - Keep example-only models/providers/layout decisions in their feature app; `examples/bootstrap5/project/navigation.py` and `examples/bootstrap5/project/features.py` own demo catalogue integration.
+- `examples/bootstrap5/theming/views.py`, `templates/theming/index.html`, `urls.py` and `tests.py` own the public `/theming/` showcase. `examples/bootstrap5/project/navigation.py` promotes its catalogue entry to a trailing root link; preserve existing navigation order and public access.
+- Keep the four canonical gallery PNGs in `docs/assets/theming/`; `examples/bootstrap5/project/settings.py` exposes this directory through the `theming` static prefix. Store capture provenance and manual refresh instructions in `examples/bootstrap5/theming/CAPTURES.md`, outside the static directory. `docs/reference/theme.md` embeds the same images; `docs/reference/templates.md` links to the gallery.
 
 **`docs/getting_started/`:**
 - Purpose: The published tutorial's authoritative checkpoint source.

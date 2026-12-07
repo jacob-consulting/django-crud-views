@@ -60,6 +60,69 @@ class ThemePageTest(TestCase):
         for page in ("reference/theme.md", "reference/templates.md", "reference/buttons.md", "reference/icons.md"):
             self.assertContains(resp, DocRef(page=page, label="x").url, msg_prefix=page)
 
+    def test_theme_gallery(self):
+        self.client.logout()
+        page = html.fromstring(self.get().content)
+        gallery = page.get_element_by_id("theme-showcase")
+        sections = gallery.xpath("./section")
+        self.assertEqual([section.get("id") for section in sections], ["theme-coreui", "theme-tabler"])
+        self.assertEqual(len(gallery.xpath(".//img")), 4)
+        self.assertIn(page.xpath("//h1")[0], gallery.xpath("preceding::*"))
+        for paragraph in page.xpath("//main/p")[:2]:
+            self.assertIn(paragraph, gallery.xpath("preceding::*"))
+
+        expected = (
+            (
+                "CoreUI",
+                "Explore Acme Roasters with a CoreUI interface, themed forms, navigation, buttons, and icons.",
+                "https://django-crud-views-coreui-demo.onrender.com/",
+                "https://github.com/jacob-consulting/django-crud-views-coreui",
+                ("coreui-order-detail.png", "coreui-orders-overview.png"),
+            ),
+            (
+                "Tabler",
+                "Explore Acme Roasters with a Tabler interface, themed forms, navigation, buttons, and icons.",
+                "https://django-crud-views-tabler-demo.onrender.com/",
+                "https://github.com/jacob-consulting/django-crud-views-tabler",
+                ("tabler-order-detail.png", "tabler-orders-overview.png"),
+            ),
+        )
+        for section, (theme, introduction, demo, source, filenames) in zip(sections, expected, strict=True):
+            with self.subTest(theme=theme):
+                heading = section.xpath(".//h2")[0]
+                self.assertEqual(heading.text_content(), theme)
+                intro = section.xpath(".//p")[0]
+                self.assertEqual(" ".join(intro.text_content().split()), introduction)
+                self.assertIn(heading, intro.xpath("preceding::*"))
+                figures = section.xpath(".//figure")
+                self.assertEqual(len(figures), 2)
+                for figure, filename, screen in zip(
+                    figures, filenames, ("Order detail", "Orders overview"), strict=True
+                ):
+                    self.assertIn(intro, figure.xpath("preceding::*"))
+                    self.assertEqual(figure.xpath("normalize-space(./figcaption)"), f"{theme} — {screen}")
+                    images = figure.xpath("./a/img")
+                    self.assertEqual(len(images), 1)
+                    image = images[0]
+                    self.assertEqual(image.get("src"), f"/static/theming/{filename}")
+                    self.assertEqual(image.getparent().get("href"), image.get("src"))
+                    self.assertNotEqual(image.getparent().get("tabindex"), "-1")
+                    alt = image.get("alt", "")
+                    for meaning in (theme, "Acme Roasters", screen.lower()):
+                        self.assertIn(meaning, alt)
+                    if screen == "Order detail":
+                        for meaning in ("Bücherstube & Kaffee", "line items", "Confirmed", "actions"):
+                            self.assertIn(meaning, alt)
+                    else:
+                        for meaning in ("table", "filter", "management"):
+                            self.assertIn(meaning, alt)
+                links = {link.get("href"): " ".join(link.text_content().split()) for link in section.xpath(".//a")}
+                self.assertEqual(links[demo], f"Try the {theme} demo")
+                self.assertEqual(links[source], "Explore on GitHub")
+                self.assertEqual(len(links), 4)
+        for panel_id in ("example-about", "snippet-panels"):
+            self.assertIn(gallery, page.get_element_by_id(panel_id).xpath("preceding::*"))
+
     def test_feature_chrome(self):
         resp = self.get()
         self.assertContains(resp, 'id="example-about"')

@@ -84,9 +84,25 @@ cross-linked, and access gated by Django's permission system.
 - **Skip the CRUD boilerplate** — one ViewSet replaces a pile of near-identical class-based views and `urls.py` entries.
 - **Views that know their siblings** — automatic cross-linking that respects Django's permission system; no hand-written `reverse()` wiring.
 - **Your app, your control** — your templates, URLs and permissions; built on Django's generic class-based views, not locked inside `/admin`.
-- **Batteries included** — sortable, filterable, paginated tables ([django-tables2](https://django-tables2.readthedocs.io/en/latest/), [django-filter](https://django-filter.readthedocs.io/en/stable/)), crispy forms ([django-crispy-forms](https://django-crispy-forms.readthedocs.io/en/latest/)), breadcrumbs, formsets, and nested parent/child URLs.
-- **Grows with your app** — optional extensions for workflows ([django-fsm-2](https://github.com/django-commons/django-fsm-2)), polymorphic models ([django-polymorphic](https://django-polymorphic.readthedocs.io/en/stable/)), per-object permissions ([django-guardian](https://django-guardian.readthedocs.io/)), ordering ([django-ordered-model](https://github.com/django-ordered-model/django-ordered-model)) and [non-ORM resources](https://django-crud-views.readthedocs.io/en/latest/reference/resources/).
-- **Pluggable themes** — `bootstrap5` ships as the default; [bring your own theme](https://django-crud-views.readthedocs.io/en/latest/reference/theme/).
+- **Batteries included** — sortable, filterable, paginated tables
+  ([django-tables2](https://django-tables2.readthedocs.io/en/latest/),
+  [django-filter](https://django-filter.readthedocs.io/en/stable/)) or [card lists](https://django-crud-views.readthedocs.io/en/latest/reference/card-list-view/),
+  crispy forms ([django-crispy-forms](https://django-crispy-forms.readthedocs.io/en/latest/)) and formsets,
+  [modals](https://django-crud-views.readthedocs.io/en/latest/reference/modals/), [bulk actions](https://django-crud-views.readthedocs.io/en/latest/reference/bulk_actions/),
+  [action menus](https://django-crud-views.readthedocs.io/en/latest/reference/action_menus/), breadcrumbs and [object navigation](https://django-crud-views.readthedocs.io/en/latest/reference/navbar/),
+  and nested parent/child URLs.
+- **Grows with your app** — optional extensions for [rich detail pages](https://django-crud-views.readthedocs.io/en/latest/reference/object_detail_view/),
+  workflows ([django-fsm-2](https://github.com/django-commons/django-fsm-2)), polymorphic models
+  ([django-polymorphic](https://django-polymorphic.readthedocs.io/en/stable/)),
+  per-object permissions ([django-guardian](https://django-guardian.readthedocs.io/)),
+  ordering ([django-ordered-model](https://github.com/django-ordered-model/django-ordered-model))
+  and [non-ORM resources](https://django-crud-views.readthedocs.io/en/latest/reference/resources/).
+- **Pluggable themes** — `bootstrap5` ships as the default; the
+  [CoreUI](https://github.com/jacob-consulting/django-crud-views-coreui)
+  ([demo](https://django-crud-views-coreui-demo.onrender.com/)) and
+  [Tabler](https://github.com/jacob-consulting/django-crud-views-tabler)
+  ([demo](https://django-crud-views-tabler-demo.onrender.com/)) themes show what a full theme looks like, or
+  [bring your own](https://django-crud-views.readthedocs.io/en/latest/reference/theme/).
 - **Fails early** — Django system checks validate your configuration at startup.
 
 ## Install
@@ -171,10 +187,14 @@ These instructions are CI-tested on Linux, macOS and Windows.
 If you use [uv](https://docs.astral.sh/uv/) and [task](https://taskfile.dev/), the shortcut
 is `task dev && task run` from the repository root.
 
-## What it is not
+## What it does not do
 
-- a replacement for Django's admin interface
-- a complete page building system with navigations and lots of widgets
+- **Generate a UI from model registration** — unlike Django's admin, you declare each view, table and form.
+  That is the point: they live in your app, under your control.
+- **Own your site layout** — pages render inside your base template, and site-wide navigation stays yours
+  (an opt-in [experimental navigation](https://django-crud-views.readthedocs.io/en/latest/experimental/navigation/) helper exists).
+- **Serve an API or a single-page app** — it renders server-side HTML; pair it with Django REST framework
+  if you need an API.
 
 ## Documentation
 

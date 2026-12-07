@@ -50,17 +50,23 @@ keeps this page and the tutorial in sync with the example project.
   generic class-based views, not locked inside `/admin`.
 - **Batteries included** — sortable, filterable, paginated tables
   ([django-tables2](https://django-tables2.readthedocs.io/en/latest/),
-  [django-filter](https://django-filter.readthedocs.io/en/stable/)), crispy forms
-  ([django-crispy-forms](https://django-crispy-forms.readthedocs.io/en/latest/)),
-  breadcrumbs, formsets, and nested parent/child URLs.
-- **Grows with your app** — optional extensions for workflows
-  ([django-fsm-2](https://github.com/django-commons/django-fsm-2)), polymorphic models
+  [django-filter](https://django-filter.readthedocs.io/en/stable/)) or [card lists](reference/card-list-view.md),
+  crispy forms ([django-crispy-forms](https://django-crispy-forms.readthedocs.io/en/latest/)) and formsets,
+  [modals](reference/modals.md), [bulk actions](reference/bulk_actions.md),
+  [action menus](reference/action_menus.md), breadcrumbs and [object navigation](reference/navbar.md),
+  and nested parent/child URLs.
+- **Grows with your app** — optional extensions for [rich detail pages](reference/object_detail_view.md),
+  workflows ([django-fsm-2](https://github.com/django-commons/django-fsm-2)), polymorphic models
   ([django-polymorphic](https://django-polymorphic.readthedocs.io/en/stable/)),
   per-object permissions ([django-guardian](https://django-guardian.readthedocs.io/)),
   ordering ([django-ordered-model](https://github.com/django-ordered-model/django-ordered-model))
-  and non-ORM resources.
-- **Pluggable themes** — `bootstrap5` ships as the default;
-  [bring your own theme](reference/theme.md).
+  and [non-ORM resources](reference/resources.md).
+- **Pluggable themes** — `bootstrap5` ships as the default; the
+  [CoreUI](https://github.com/jacob-consulting/django-crud-views-coreui)
+  ([demo](https://django-crud-views-coreui-demo.onrender.com/)) and
+  [Tabler](https://github.com/jacob-consulting/django-crud-views-tabler)
+  ([demo](https://django-crud-views-tabler-demo.onrender.com/)) themes show what a full theme looks like, or
+  [bring your own](reference/theme.md).
 - **Fails early** — Django system checks validate your configuration at startup.
 
 ## API stability
@@ -69,10 +75,14 @@ From 1.0.0 on, django-crud-views follows [semantic versioning](https://semver.or
 [documented public API surface](development/stability.md): breaking changes to the public
 API only happen in major releases, and deprecations are announced ahead of removal.
 
-## What it is not
+## What it does not do
 
-- a replacement for Django's admin interface
-- a complete page building system with navigations and lots of widgets
+- **Generate a UI from model registration** — unlike Django's admin, you declare each view, table and form.
+  That is the point: they live in your app, under your control.
+- **Own your site layout** — pages render inside your base template, and site-wide navigation stays yours
+  (an opt-in [experimental navigation](experimental/navigation.md) helper exists).
+- **Serve an API or a single-page app** — it renders server-side HTML; pair it with Django REST framework
+  if you need an API.
 
 # Version
 

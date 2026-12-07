@@ -8,7 +8,7 @@ status: verifying
 stopped_at: Phase 07.4 complete with 3/3 human UAT checks passed; ready to ship. Phase 06.69 verification remains pending.
 last_updated: "2026-12-07T12:03:36.737Z"
 last_activity: 2026-12-07
-last_activity_desc: "Phase 07.4 shipped as PR #471; codebase-map refresh inclusion accepted by maintainer"
+last_activity_desc: "Completed quick task 261207-k35: Refresh README and landing page features and scope (#472)"
 state_head: 5e1c128113806651237cc0080856045018a0a9e5
 progress:
   total_phases: 84
@@ -33,7 +33,7 @@ Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test
 Current Plan: 5
 Total Plans in Phase: 5
 Status: Phase 06.69 awaiting verification; Phase 07.4 complete
-Last activity: 2026-12-07 -- Phase 07.4 shipped as PR #471; codebase-map refresh inclusion accepted by maintainer
+Last activity: 2026-12-07 - Completed quick task 261207-k35: Refresh README and landing page features and scope (#472)
 Next: $gsd-verify-work 06.69
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
@@ -221,3 +221,9 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 07.3 P01 | 30min | 3 tasks | 15 files |
 | Phase 07.4 P01 | 10min continuation | 3 tasks | 9 files |
 | Phase 07.4 P02 | 13min | 3 tasks | 7 files |
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 261207-k35 | Refresh README and landing page features and scope (#472) | 2026-12-07 | 7429fe8e | [261207-k35-update-readme-and-landing-page-scope-and](./quick/261207-k35-update-readme-and-landing-page-scope-and/) |

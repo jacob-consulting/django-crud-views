@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.test1.changelog import current_release_section
+
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = ROOT / "docs/reference/check_ids.md"
 NAMESPACES = {"viewset", "crud_views", "crud_views_guardian", "crud_views_workflow"}
@@ -305,7 +307,7 @@ def _section(text, heading, level=2):
 def _migration_problems(guide, changelog):
     problems = []
     section = _section(guide, "System check identifiers")
-    breaking = _section(_section(changelog, "Unreleased"), "Breaking", 3)
+    breaking = _section(current_release_section(changelog), "Breaking", 3)
     entry = next((entry for entry in breaking.split("\n- ") if "**System check identifiers**" in entry), "")
     for clause in ("crud_views.W352", "crud_views.W357", "docs/migrating-1.0.md#system-check-identifiers"):
         if clause not in entry:

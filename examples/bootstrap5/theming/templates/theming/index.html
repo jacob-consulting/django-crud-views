@@ -75,8 +75,20 @@
         </section>
     </div>
 
-    <section class="mb-4" aria-labelledby="theme-references-heading">
-        <h2 id="theme-references-heading" class="h5">{% translate "Where it is documented" %}</h2>
+    <section id="theme-learning" class="mb-4" aria-labelledby="theme-learning-heading">
+        <h2 id="theme-learning-heading" class="h3">{% translate "Look beyond the theme" %}</h2>
+        <p>{% blocktranslate trimmed %}Follow orders through workflows, see how permissions shape available actions,
+            explore nested records, and try editable forms. Open the Show code panels in the CoreUI and Tabler demos
+            to inspect the views behind these example screens.{% endblocktranslate %}</p>
+        <p id="theme-demo-guidance">{% blocktranslate trimmed %}For the CoreUI and Tabler demos, sign in with username
+            <code>alex</code> and password <code>demo</code>.{% endblocktranslate %}</p>
+        <p class="small text-body-secondary">{% translate "Render may take a minute to wake after inactivity. Demo data resets." %}</p>
+    </section>
+
+    <section id="theme-references" class="mb-4" aria-labelledby="theme-references-heading">
+        <h2 id="theme-references-heading" class="h3">{% translate "Build your own theme" %}</h2>
+        <p>{% blocktranslate trimmed %}These example business applications use django-crud-views. Their theme apps adapt
+            templates, forms, buttons, icons, and browser integration.{% endblocktranslate %}</p>
         <ul>
             {% for title, url in doc_links %}
                 <li><a href="{{ url }}" target="_blank" rel="noopener">{{ title }}</a></li>

@@ -5,13 +5,242 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import unquote, urlsplit
 
 from markdown import Markdown
+from mkdocs.commands.build import build
 from mkdocs.config import load_config
 from mkdocs.structure.files import get_files
 from mkdocs.structure.nav import get_navigation
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class _ThemeReferencePage(HTMLParser):
+    """Inspect the published reference, keeping the introductory gallery separate."""
+
+    def __init__(self, source):
+        super().__init__()
+        self.headings = []
+        self.links = []
+        self.images = []
+        self.paragraphs = []
+        self.in_gallery = False
+        self.href = None
+        self.paragraph = None
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self.headings.append(attrs.get("id"))
+            if tag == "h2":
+                self.in_gallery = attrs.get("id") == "acme-roasters-showcase"
+        if tag == "a":
+            self.href = attrs.get("href")
+            self.links.append(self.href)
+        if self.in_gallery and tag == "img":
+            self.images.append((attrs, self.href))
+        if self.in_gallery and tag == "p":
+            self.paragraph = []
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.href = None
+        if tag == "p" and self.paragraph is not None:
+            self.paragraphs.append(" ".join("".join(self.paragraph).split()))
+            self.paragraph = None
+
+    def handle_data(self, data):
+        if self.paragraph is not None:
+            self.paragraph.append(data)
+
+
+class ThemeGalleryDocsTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.output = TemporaryDirectory()
+        cls.addClassCleanup(cls.output.cleanup)
+        cls.site = Path(cls.output.name)
+        config = load_config(config_file=str(ROOT / "mkdocs.yml"), site_dir=str(cls.site), strict=True)
+        build(config)
+        cls.theme_path = cls.site / "reference/theme/index.html"
+        cls.templates_path = cls.site / "reference/templates/index.html"
+        cls.theme = _ThemeReferencePage(cls.theme_path.read_text(encoding="utf-8"))
+        cls.templates = _ThemeReferencePage(cls.templates_path.read_text(encoding="utf-8"))
+
+    def local_file(self, page, url):
+        parsed = urlsplit(url)
+        self.assertFalse(parsed.scheme or parsed.netloc or parsed.query, url)
+        self.assertTrue(parsed.path, url)
+        path = (page.parent / unquote(parsed.path)).resolve()
+        self.assertTrue(path.is_relative_to(self.site), url)
+        if path.is_dir():
+            path /= "index.html"
+        self.assertTrue(path.is_file(), url)
+        return path
+
+    def test_built_gallery(self):
+        gallery = self.theme
+        self.assertEqual(len(gallery.images), 4)
+        expected = (
+            ("coreui-order-detail.png", "CoreUI — Order detail"),
+            ("coreui-orders-overview.png", "CoreUI — Orders overview"),
+            ("tabler-order-detail.png", "Tabler — Order detail"),
+            ("tabler-orders-overview.png", "Tabler — Orders overview"),
+        )
+        for (image, href), (filename, caption) in zip(gallery.images, expected, strict=True):
+            with self.subTest(filename=filename):
+                canonical = ROOT / "docs/assets/theming" / filename
+                self.assertEqual(image["src"], href)
+                for url in (image["src"], href):
+                    published = self.local_file(self.theme_path, url)
+                    self.assertEqual(published, self.site / "assets/theming" / filename)
+                    self.assertEqual(published.read_bytes(), canonical.read_bytes())
+                self.assertIn(caption, gallery.paragraphs)
+                for meaning in (caption.split(" — ")[0], "Acme Roasters", caption.split(" — ")[1].lower()):
+                    self.assertIn(meaning, image["alt"])
+        captions = [text for text in gallery.paragraphs if " — " in text]
+        self.assertEqual(captions, [caption for _, caption in expected])
+        for text in (
+            "Acme Roasters is a fictional specialty coffee company that sources green coffee, roasts it in batches, "
+            "and sells coffee through orders and subscriptions. Its back-office application brings together customers, "
+            "products, quality tasting, roasting, and shipping.",
+            "Explore this business application in two themes—and inspect the source to see how it works.",
+            "Explore Acme Roasters with a CoreUI interface, themed forms, navigation, buttons, and icons.",
+            "Explore Acme Roasters with a Tabler interface, themed forms, navigation, buttons, and icons.",
+        ):
+            self.assertIn(text, gallery.paragraphs)
+        for url in (
+            "https://django-crud-views-coreui-demo.onrender.com/",
+            "https://github.com/jacob-consulting/django-crud-views-coreui",
+            "https://django-crud-views-tabler-demo.onrender.com/",
+            "https://github.com/jacob-consulting/django-crud-views-tabler",
+            "https://django-crud-views-demo.onrender.com/theming/",
+        ):
+            self.assertIn(url, gallery.links)
+        copy = " ".join(gallery.paragraphs)
+        for meaning in (
+            "workflows",
+            "permissions",
+            "nested records",
+            "editable forms",
+            "Show code",
+            "alex",
+            "demo",
+            "Render",
+            "resets",
+            "templates",
+            "buttons",
+            "icons",
+            "browser integration",
+        ):
+            self.assertIn(meaning, copy)
+        self.assertLess(gallery.headings.index("acme-roasters-showcase"), gallery.headings.index("public-theme-api"))
+        for path in (self.theme_path, self.templates_path):
+            self.assertNotIn("once it is live", path.read_text(encoding="utf-8"))
+
+    def test_reference_anchors(self):
+        # Independent publishing-renderer inventory taken before the showcase edit (f4f60d61).
+        theme_ids = [
+            "custom-themes-bring-your-own-theme",
+            "public-theme-api",
+            "how-resolution-works",
+            "what-a-theme-app-must-provide",
+            "css-tokens",
+            "javascript",
+            "data-attribute-prefix",
+            "javascript-namespace-and-tooltip-placements",
+            "experimental-navigation-overrides",
+            "templates-and-render-context",
+            "finite-class-slots",
+            "stock-renderer-and-browser-boundaries",
+            "installed_apps-ordering-the-one-rule-that-matters",
+            "icons",
+            "buttons",
+            "themeable-column-helpers",
+            "column-theme-registration",
+            "column-project-overrides",
+            "column-ownership-boundaries",
+            "theme-label-defaults",
+            "register-theme-defaults",
+            "heading-presentation",
+            "native-heading-class-table",
+            "worked-example-restyle-the-buttons",
+            "custom-form-button-templates",
+            "cancel-links-in-custom-form-button-templates",
+            "framing-the-form-pages",
+            "workflow-transition-widget",
+            "optional-workflow-classes",
+            "page-owned-form-helpers",
+            "computed-helper-recipe",
+            "page-owned-form-recipe",
+            "copied-inner-form-template",
+            "copied-workflow-action-template",
+            "wrapper-diagnostics",
+            "standalone-library-form-recipe",
+            "action-group-classes",
+            "custom-action-group-opt-in",
+            "alerts",
+            "custom-alert-frame",
+            "templates-that-follow-bootstraps-dom",
+            "disabled-actions-in-overridden-templates",
+            "authorized-data-in-overridden-templates",
+            "viewset-navigation-templates",
+            "navbar-class-registration",
+            "breadcrumb-class-registration",
+            "structured-manage-contracts",
+            "manage-blocks",
+            "prepared-manage-context",
+            "manage-identity-fields",
+            "manage-presentation-fields",
+            "access-trace-mapping",
+            "access-trace-rows",
+            "request-free-manage-builders",
+            "configuration-export-customization",
+            "requirement-descriptions",
+            "shared-access-trace-partial",
+            "legacy-manage-context-and-includes",
+            "manage-class-registration",
+        ]
+        templates_ids = [
+            "base-template",
+            "what-to-put-in-it",
+            "site-base-template",
+            "crud-layout-template",
+            "heading-levels",
+            "page-title-recipe",
+            "modal-title-recipe",
+            "migrating-copied-heading-templates",
+            "resolution-order",
+            "per-viewset",
+            "per-view",
+            "shared-base-via-a-mixin",
+            "stable-theme-template-contexts",
+            "modal-shell",
+            "form-frame",
+            "alert",
+            "table",
+            "card",
+            "filter-panel",
+            "filter-form",
+            "card-list",
+            "breadcrumb",
+            "viewset-navigation-context",
+            "snippet-variables",
+            "validation",
+        ]
+        self.assertEqual([heading for heading in self.theme.headings if heading in theme_ids], theme_ids)
+        self.assertEqual(self.templates.headings, templates_ids)
+        links = [url for url in self.templates.links if urlsplit(url).fragment == "acme-roasters-showcase"]
+        self.assertEqual(len(links), 1)
+        self.assertEqual(self.local_file(self.templates_path, links[0]), self.theme_path)
+        self.assertIn(urlsplit(links[0]).fragment, self.theme.headings)
+
+    def test_bad_gallery_targets_are_rejected(self):
+        for url in ("../../assets/theming/missing.png", "https://example.com/image.png", "../../../outside.png"):
+            with self.subTest(url=url), self.assertRaises(AssertionError):
+                self.local_file(self.theme_path, url)
 
 
 def _migration_inventory(source, config):

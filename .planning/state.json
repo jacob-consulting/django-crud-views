@@ -420,9 +420,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 83 of 84 · executing"
+    "command": "$gsd-verify-work 07.4",
+    "label": "Complete final human verification",
+    "reason": "Phase 07.4 implementation complete; three UAT checks pending"
   },
-  "updated_at": "2026-12-07T11:00:37.194Z"
+  "updated_at": "2026-12-07T11:50:51.657Z"
 }

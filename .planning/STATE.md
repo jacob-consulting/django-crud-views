@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "07.4"
 current_phase_name: "Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)"
 current_plan: 3
-status: executing
-stopped_at: Completed 07.4-02-PLAN.md; plan 03 next; final phase review pending
-last_updated: "2026-12-07T11:01:51.993Z"
+status: Awaiting human verification for Phase 07.4
+stopped_at: Phase 07.4 all 3 plans implemented; final verification human_needed; 3 UAT checks pending
+last_updated: "2026-12-07T11:50:28.017Z"
 last_activity: 2026-12-07
-last_activity_desc: Phase 07.4 plan 02 complete; plan 03 next
-state_head: 39c3fb2cec03e4b7c6939fbcc8edfa5e2ef064ea
+last_activity_desc: Phase 07.4 all 3 plans implemented; final verification human_needed; 3 UAT checks pending
+state_head: cec66fb826faf8ff4b1998b9d0e6eb2b8c664875
 progress:
   total_phases: 84
   completed_phases: 80
   total_plans: 435
-  completed_plans: 434
+  completed_plans: 435
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -29,18 +29,18 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-06), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 07.4 (Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)) — EXECUTING
+Phase: 07.4 (Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)) — HUMAN VERIFICATION PENDING
 Current Plan: 3
 Total Plans in Phase: 3
-Status: Ready to execute
-Last activity: 2026-12-07 — Phase 07.4 plan 02 complete; plan 03 next
-Next: $gsd-execute-phase 07.4
+Status: Awaiting human verification for Phase 07.4
+Last activity: 2026-12-07 — Phase 07.4 all 3 plans implemented; final verification human_needed; 3 UAT checks pending
+Next: $gsd-verify-work 07.4
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 84
 Completed Phases: 80
-Progress: [█████████░] 95% (GSD aggregate); 434/435 retained plans complete.
+Progress: [█████████░] 95% (GSD aggregate); 435/435 retained plans complete.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -52,6 +52,14 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - STAB-01, STAB-02, STAB-03, STAB-04 and STAB-06 are complete. STAB-05 remains pending under 07.2.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 07.4: 3/3 plans implemented; final verification is human_needed with 21/24 truths verified.
+  Three final UAT checks remain: complete capture provenance, desktop/mobile/German readability,
+  and application/demo wording. The earlier detail tracer approval remains recorded.
+  Final example suite: 929 passed, 1 skipped; bounded reference checks: 187 passed; docs: 14 passed.
+  Strict build, manifest publishing and browser mechanics passed. Code review has no findings;
+  security 10/10 closed; UI audit 19/24 with nonblocking advisories. No full core/matrix claim.
+  See 07.4-VERIFICATION.md and 07.4-UAT.md. Phase is not complete and has not shipped.
 
 - Phase 07.3: 1/1 plan complete, 8/8 technical truths independently verified and 2/2 human acceptance checks passed
   (stock-card appearance/interaction and emphasis/restoration documentation meaning). Final core suite:
@@ -192,9 +200,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-07T11:01:40.206Z
-Stopped at: Completed 07.4-02-PLAN.md; plan 03 next; final phase review pending
-Resume file: None
+Last session: 2026-12-07T11:50:15.128Z
+Stopped at: Phase 07.4 all 3 plans implemented; final verification human_needed; 3 UAT checks pending
+Resume file: .planning/phases/07.4-showcase-coreui-and-tabler-with-screenshots-in-the-theming-d/07.4-UAT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

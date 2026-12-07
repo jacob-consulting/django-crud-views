@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 5358f51f1d9cf2a4ab89e95e8a1f2166b0079c4d
-last_mapped_at: 2026-12-06
+last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_at: 2026-12-07
 ---
-<!-- refreshed: 2026-12-06 -->
+<!-- refreshed: 2026-12-07 -->
 # Codebase Concerns
 
-**Analysis Date:** 2026-12-06
+**Analysis Date:** 2026-12-07
 
 ## Tech Debt
 
@@ -38,6 +38,12 @@ last_mapped_at: 2026-12-06
 - Files: `.github/workflows/docs.yml`.
 - Impact: a stalled installation/build can consume the platform default duration; this is a retained advisory, not a failing documentation gate.
 - Fix approach: add a bounded timeout during appropriate CI maintenance; retain navigation validation and strict MkDocs building.
+
+**Documentation tests couple release assertions to the Unreleased heading:**
+- Issue: several changelog assertions select a literal `Unreleased` section, including helper calls without the `## ` prefix.
+- Files: `tests/test1/test_bulk_docs.py`, `tests/test1/test_check_ids.py`, `tests/test1/test_pagination_docs.py`, `tests/test1/test_access_trace_docs.py`, `tests/test1/test_label_mode_docs.py`, `CHANGELOG.md`, `superpowers/notes/1.0.0rc1-issue-drafts/08.md`.
+- Impact: naming the release section can fail documentation tests independently of the documented package behavior. Searching only for `## Unreleased` misses some callers.
+- Fix approach: centralize selection of the current release section and migrate actual heading lookups when preparing a release. Preserve the label-mode test's intentional in-memory heading rename; it tests release-independent behavior rather than performing a literal lookup.
 
 ## Known Bugs
 
@@ -143,6 +149,12 @@ last_mapped_at: 2026-12-06
 - Safe modification: preserve config tags, absence-only fallbacks and placement precedence; supply adapters for different provider events. Keep trace recording at owning gates and update models/schema/docs together. Follow the finite theme inventories and public `get_icon_renderer` entry point rather than deep-importing internals.
 - Test coverage: `tests/test1/test_stability_doc.py`, `tests/test1/test_data_prefix.py`, `tests/test1/test_js_config.py`, `tests/js/adapters.test.js`, `tests/test1/test_access_trace_contract.py`, `tests/test1/test_access_trace_grid.py`; arbitrary middleware/handler side effects and native provider behavior remain outside simulation evidence.
 
+**Button emphasis is a presentation convention rather than an enforced invariant:**
+- Files: `src/crud_views/lib/button_classes.py`, `docs/reference/buttons.md`, `docs/reference/theme.md`, `CHANGELOG.md`, `tests/test1/test_button_classes.py`, `tests/test1/test_card.py`, `tests/test1/test_action_menus_card.py`.
+- Why fragile: stock card actions and menu toggles use outline classes, but theme/project and mode-specific overrides can change visual emphasis. The documented at-most-one-primary rule is not checked; semantic `primary` does not universally mean a filled button.
+- Safe modification: preserve primary versus secondary card outlines, keep repeated list/card actions unfilled at rest, and treat bulk toolbar fill as the documented exception. Apply class changes through the location/slot table and review mode-specific overrides; native hover, focus and active fill remains Bootstrap behavior.
+- Test coverage: default-table assertions, rendered card checks and action-menu golden fixtures cover stock classes. They do not prove arbitrary custom CSS, primary-action cardinality or native browser interaction states. Use consumer-specific visual evidence when changing those contracts.
+
 **Documentation guards are deliberately bounded static contracts:**
 - Files: `tests/test1/test_stability_doc.py`, `tests/test1/test_template_tag_catalogue.py`, `tests/docs_navigation.py`, `docs/migrating-1.0.md`, `CHANGELOG.md`.
 - Why fragile: the API guard parses a finite declaration grammar, literal top-level `__all__` and imports in complete/incomplete fenced snippets. Plain imports validate module paths without tracing later attribute access. Migration navigation uses the publishing Markdown renderer to compare heading IDs, leading TOC entries and changelog fragments; recipe tests also depend on markers and headings.
@@ -230,4 +242,4 @@ last_mapped_at: 2026-12-06
 
 ---
 
-*Concerns audit: 2026-12-06*
+*Concerns audit: 2026-12-07*

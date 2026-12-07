@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 5358f51f1d9cf2a4ab89e95e8a1f2166b0079c4d
-last_mapped_at: 2026-12-06
+last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_at: 2026-12-07
 ---
-<!-- refreshed: 2026-12-06 -->
+<!-- refreshed: 2026-12-07 -->
 # Architecture
 
-**Analysis Date:** 2026-12-06
+**Analysis Date:** 2026-12-07
 
 ## System Overview
 
@@ -140,6 +140,8 @@ examples/bootstrap5/project/templates/project/crud_views.html
 - Purpose: Convert target access, state, labels, variants and icons into rendering data.
 - Examples: `src/crud_views/lib/view/buttons.py`, `src/crud_views/lib/view/button_data.py`, `src/crud_views/lib/view/action_menu.py`.
 - Pattern: Resolve in Python, render through theme leaf templates; hiding/disabling an action does not authorize requests.
+- Keep semantic variants separate from visual emphasis: `src/crud_views/lib/button_classes.py` resolves `location:slot[:mode]` through defaults, theme registrations and project settings. Stock card actions use primary or secondary outlines, including the menu toggle; retain `primary` for the lead Details action rather than changing its variant to obtain an unfilled button (`docs/reference/buttons.md`).
+- Follow the Presentation-tier emphasis guidance in `docs/reference/buttons.md`: repeated list/card actions are unfilled at rest, with at most one primary action per container; native Bootstrap interaction states may fill outlines. Page-level controls may be filled, and stock bulk actions deliberately are. This guidance has no system-check enforcement; rendered-card coverage lives in `tests/test1/test_card.py`.
 
 **Optional provider apps:**
 - Rich details: `src/crud_views_object_detail/lib/mixins.py` resolves property/group configuration; layouts live under `src/crud_views_object_detail/templates/crud_views_object_detail/layouts/`.
@@ -214,4 +216,4 @@ examples/bootstrap5/project/templates/project/crud_views.html
 
 ---
 
-*Architecture analysis: 2026-12-06*
+*Architecture analysis: 2026-12-07*

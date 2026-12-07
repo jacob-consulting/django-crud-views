@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 5358f51f1d9cf2a4ab89e95e8a1f2166b0079c4d
-last_mapped_at: 2026-12-06
+last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_at: 2026-12-07
 ---
 # Codebase Structure
 
-**Analysis Date:** 2026-12-06
+**Analysis Date:** 2026-12-07
 
 ## Directory Layout
 
@@ -129,6 +129,7 @@ django-crud-views/
 - `src/crud_views/lib/settings.py`: `CRUD_VIEWS_*` settings adapter and singleton.
 - `src/crud_views/lib/assets.py`, `src/crud_views/lib/pipeline.py`: Asset registration and optional pipeline source integration.
 - `src/crud_views/lib/icons.py`, `src/crud_views/lib/button_classes.py`: Semantic icons and class-key registration/lookup.
+- `src/crud_views/lib/button_classes.py`: Stock card outline classes and layered `location:slot[:mode]` lookup; `docs/reference/buttons.md` owns semantic-variant and visual-emphasis guidance.
 - `src/crud_views/lib/js_config.py`, `src/crud_views/lib/data_prefix.py`: Startup browser namespace/placement/prefix settings.
 - `src/crud_views/lib/view/label_mode.py`: Theme label floors and resolution.
 - `mkdocs.yml`: Documentation structure/build configuration.
@@ -157,6 +158,7 @@ django-crud-views/
 - `tests/test1/conftest.py`: Programmatic Django settings and shared fixtures.
 - `tests/test1/app/models.py`, `tests/test1/app/views.py`, `tests/test1/project/urls.py`: Core test application declarations and routing.
 - `tests/lib/helper/`: User, Guardian, form, icon and HTML helpers.
+- `tests/test1/test_button_classes.py`, `tests/test1/test_card.py`: Class-table defaults and rendered card emphasis; `tests/test1/golden/action_menus/` stores action-menu markup snapshots.
 - `tests/js/`, `tests/js-integration/`: Browser-runtime unit and rendered-markup integration tests.
 - `tests/browser/`: Browser scenarios, fixtures, local Django servers and evidence tooling.
 - `examples/bootstrap5/test_tutorial_checkpoints.py`: Fixed-format tutorial extraction and child-process installed-package verification.
@@ -194,6 +196,7 @@ django-crud-views/
 - Shared helpers: Add focused modules under `src/crud_views/lib/`; keep `src/crud_views/lib/resource.py` a leaf with no ViewSet imports.
 - Test helpers: `tests/lib/helper/`; do not move example-specific behavior into the distribution.
 - Theme integrations: Use public registration APIs in `src/crud_views/lib/assets.py`, `icons.py`, `button_classes.py`, `__init__.py` and `view/label_mode.py`; place theme overrides in the theme app's `templates/crud_views/`.
+- Action emphasis: Change class-table defaults or theme/project overrides through `src/crud_views/lib/button_classes.py`; follow `docs/reference/buttons.md` and `docs/reference/theme.md`. Preserve semantic variants and verify both slot values in `tests/test1/test_button_classes.py` and rendered card actions in `tests/test1/test_card.py`.
 - Client behavior: `src/crud_views/static/crud_views/js/`; put UI-library calls in `adapters.js` and keep documented initializer/config contracts in `docs/reference/javascript.md`.
 - Tutorial edits: Change marked fences in `docs/getting_started/tutorial-*.md` and update `examples/bootstrap5/test_tutorial_checkpoints.py` only when the fixed checkpoint contract requires it.
 
@@ -226,4 +229,4 @@ django-crud-views/
 
 ---
 
-*Structure analysis: 2026-12-06*
+*Structure analysis: 2026-12-07*

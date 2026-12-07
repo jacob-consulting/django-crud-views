@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 5358f51f1d9cf2a4ab89e95e8a1f2166b0079c4d
-last_mapped_at: 2026-12-06
+last_mapped_commit: 20b2c5bc50ab4d22f797bdc26cf49257618e4851
+last_mapped_at: 2026-12-07
 ---
 # External Integrations
 
-**Analysis Date:** 2026-12-06
+**Analysis Date:** 2026-12-07
 
 ## APIs & External Services
 
@@ -34,6 +34,7 @@ last_mapped_at: 2026-12-06
 - Theme apps precede core in `INSTALLED_APPS` and replace same-name `crud_views/` templates; omitted overrides use stock templates (`docs/reference/theme.md`, `src/crud_views/templates/`).
 - Startup browser registration uses `register_js_namespace`, `register_tooltip_placements`, `register_data_prefix` exported from `crud_views.lib`; this is startup configuration, not concurrent theme switching (`src/crud_views/lib/__init__.py`, `src/crud_views/lib/js_config.py`, `src/crud_views/lib/data_prefix.py`).
 - Theme icons, class defaults and label-mode floors use dedicated registries; six `--cv-*` CSS tokens preserve Bootstrap fallback chains (`src/crud_views/lib/icons.py`, `src/crud_views/lib/button_classes.py`, `src/crud_views/lib/view/label_mode.py`, `docs/reference/theme.md`).
+- Theme button emphasis is Presentation-tier guidance: repeated list/card actions are unfilled at rest, and each container declares at most one semantic primary action, with none allowed. Preserve the lead card action's distinct primary outline; Bootstrap hover/focus/active states may fill outlines. Filled buttons belong to page-level regions, with the stock bulk toolbar explicitly using filled action variants. This guidance has no system-check enforcement (`docs/reference/buttons.md`, `src/crud_views/lib/button_classes.py`).
 - django-pipeline — optional bundling; `cv_sources('js'/'css')` returns lazy local registry paths, excluding CDN assets; `CRUD_VIEWS_ASSETS_BUNDLED` controls direct local emission (`src/crud_views/lib/pipeline.py`, `src/crud_views/lib/settings.py`).
 - Vendoring helper — extension commands may download declared files through `urllib.request` into project-owned static directories and stamp the version (`src/crud_views/lib/vendor.py`).
 
@@ -133,4 +134,4 @@ last_mapped_at: 2026-12-06
 
 ---
 
-*Integration audit: 2026-12-06*
+*Integration audit: 2026-12-07*

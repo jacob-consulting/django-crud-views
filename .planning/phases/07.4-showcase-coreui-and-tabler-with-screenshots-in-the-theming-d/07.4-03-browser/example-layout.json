@@ -1,0 +1,106 @@
+[
+  {
+    "url": "http://127.0.0.1:9047/theming/",
+    "width": 1440,
+    "height": 1100,
+    "documentWidth": 1425,
+    "clientWidth": 1425,
+    "language": "en",
+    "images": [
+      {
+        "src": "http://127.0.0.1:9047/static/theming/coreui-order-detail.png",
+        "loaded": true,
+        "w": 600,
+        "h": 458
+      },
+      {
+        "src": "http://127.0.0.1:9047/static/theming/coreui-orders-overview.png",
+        "loaded": true,
+        "w": 600,
+        "h": 458
+      },
+      {
+        "src": "http://127.0.0.1:9047/static/theming/tabler-order-detail.png",
+        "loaded": true,
+        "w": 600,
+        "h": 458
+      },
+      {
+        "src": "http://127.0.0.1:9047/static/theming/tabler-orders-overview.png",
+        "loaded": true,
+        "w": 600,
+        "h": 458
+      }
+    ],
+    "sections": [
+      {
+        "x": 52.5,
+        "y": 270.390625,
+        "w": 660
+      },
+      {
+        "x": 712.5,
+        "y": 270.390625,
+        "w": 660
+      }
+    ],
+    "projectLinks": [
+      "https://django-crud-views-coreui-demo.onrender.com/",
+      "https://github.com/jacob-consulting/django-crud-views-coreui",
+      "https://django-crud-views-tabler-demo.onrender.com/",
+      "https://github.com/jacob-consulting/django-crud-views-tabler"
+    ]
+  },
+  {
+    "url": "http://127.0.0.1:9047/theming/",
+    "width": 390,
+    "height": 844,
+    "documentWidth": 375,
+    "clientWidth": 375,
+    "language": "en",
+    "images": [
+      {
+        "src": "http://127.0.0.1:9047/static/theming/coreui-order-detail.png",
+        "loaded": true,
+        "w": 315,
+        "h": 241
+      },
+      {
+        "src": "http://127.0.0.1:9047/static/theming/coreui-orders-overview.png",
+        "loaded": true,
+        "w": 315,
+        "h": 241
+      },
+      {
+        "src": "http://127.0.0.1:9047/static/theming/tabler-order-detail.png",
+        "loaded": true,
+        "w": 315,
+        "h": 241
+      },
+      {
+        "src": "http://127.0.0.1:9047/static/theming/tabler-orders-overview.png",
+        "loaded": true,
+        "w": 315,
+        "h": 241
+      }
+    ],
+    "sections": [
+      {
+        "x": 0,
+        "y": 411.28125,
+        "w": 375
+      },
+      {
+        "x": 0,
+        "y": 1252.296875,
+        "w": 375
+      }
+    ],
+    "projectLinks": [
+      "https://django-crud-views-coreui-demo.onrender.com/",
+      "https://github.com/jacob-consulting/django-crud-views-coreui",
+      "https://django-crud-views-tabler-demo.onrender.com/",
+      "https://github.com/jacob-consulting/django-crud-views-tabler"
+    ]
+  }
+]

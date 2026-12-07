@@ -28,6 +28,7 @@ from crud_views.lib import check as check_module
 from crud_views.lib.deletion import DeletePreviewContribution, RelatedObjects, inspect_deletion
 from crud_views.lib.views import DeleteView, DetailViewPermissionRequired, ListViewPermissionRequired
 from crud_views.lib.viewset import _REGISTRY, _REGISTRY_LOCK, ViewSet
+from tests.test1.changelog import current_release_section
 from tests.test1.test_label_mode_docs import DOCS, FENCE, ROOT, _anchors, _section
 
 MIGRATION = DOCS / "migrating-1.0.md"
@@ -825,7 +826,7 @@ def test_documented_guardian_key_recipe_and_exact_diagnostic(recipes, monkeypatc
 
 
 def test_delete_breaking_entries_have_matching_migration_contracts():
-    unreleased = _section((ROOT / "CHANGELOG.md").read_text(), "## Unreleased")
+    unreleased = current_release_section()
     breaking = _section(unreleased, "### Breaking")
     for heading in ("Protected delete-preview entries", "Delete previews and protected objects"):
         passages = re.findall(rf"^- \*\*{re.escape(heading)}[^\n]*\n(?:[ ]{{2}}[^\n]*\n)*", unreleased, re.MULTILINE)

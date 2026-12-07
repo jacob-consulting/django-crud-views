@@ -40,7 +40,8 @@ import tests.test1.project.urls  # noqa: F401 - registers the shared app ViewSet
 from crud_views.lib import check as check_module
 from crud_views.lib.viewset import _REGISTRY, _REGISTRY_LOCK, AncestorPermissions, AncestorPolicy, ViewSet
 from tests.test1.app.models import Author, Book, BookNote, Publisher
-from tests.test1.test_label_mode_docs import CHANGELOG_MD, DOCS, FENCE, MIGRATING_MD, _anchors, _flat, _section
+from tests.test1.changelog import current_release_section
+from tests.test1.test_label_mode_docs import DOCS, FENCE, MIGRATING_MD, _anchors, _flat, _section
 
 NESTED_MD = DOCS / "reference" / "nested.md"
 SETTINGS_MD = DOCS / "reference" / "settings.md"
@@ -836,7 +837,7 @@ def test_migrated_action_without_its_entry_fails_check_and_request(migrated, boo
 
 
 def _ancestor_breaking_entry() -> str:
-    breaking = _section(_section(CHANGELOG_MD.read_text(), "## Unreleased"), "### Breaking")
+    breaking = _section(current_release_section(), "### Breaking")
     heading = "- **Ancestor authorization for nested ViewSets.**"
     assert breaking.count(heading) == 1
     entry = breaking[breaking.index(heading) :]
@@ -975,7 +976,7 @@ def test_custom_permission_recipe_is_cross_linked():
     assert "cv_permission" in _section(CUSTOM_FORM_MD.read_text(), "## Configuration")
     assert "example-permissions-for-a-nested-book-viewset" in _anchors(NESTED_MD)
     assert "configured-content-type-defaults" in _anchors(GUARDIAN_MD)
-    unreleased = _section(CHANGELOG_MD.read_text(), "## Unreleased")
+    unreleased = current_release_section()
     added = _section(unreleased, "### Added")
     assert "issues/341" in added
     assert "docs/reference/custom_form_view.md#a-permission-of-its-own" in added

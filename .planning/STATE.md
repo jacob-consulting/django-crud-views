@@ -1,21 +1,20 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.69"
-current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
-current_plan: 5
-status: verifying
-stopped_at: Phase 07.4 context gathered; Phase 06.69 tutorial verification remains active
-last_updated: "2026-12-07T08:27:19.572Z"
-last_activity: 2026-12-06
-last_activity_desc: "Phase 07.3 shipped as PR #469"
-state_head: 7e317aafd4285149d49e6b553bec6909da292c93
+current_phase: "07.4"
+current_phase_name: "Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)"
+current_plan: 0
+status: executing
+stopped_at: Phase 07.4 planned; Phase 06.69 tutorial verification and Phase 8 release gates remain pending
+last_updated: "2026-12-07T09:24:38.511Z"
+last_activity: 2026-12-07
+last_activity_desc: Phase 07.4 planning complete — 3 plans independently verified; implementation pending
+state_head: 1c63b77ac3bd56838b5c7a24359d941199c64c43
 progress:
-  total_phases: 83
+  total_phases: 84
   completed_phases: 80
-  total_plans: 432
+  total_plans: 435
   completed_plans: 432
-  percent: 96
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,22 +25,22 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-06), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07.3 is complete and ready to ship. The next unfinished roadmap phase is 06.69 (tutorial verification).
+**Current focus:** Phase 07.4 is planned and ready to execute. Phase 06.69 tutorial verification and Phase 8 release gates remain pending.
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
-Current Plan: 5
-Total Plans in Phase: 5
-Status: Phase complete — ready for verification
-Last activity: 2026-12-06 -- Phase 07.3 shipped as PR #469
-Next: $gsd-ship 07.3
+Phase: 07.4 (Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)) — READY TO EXECUTE
+Current Plan: 0
+Total Plans in Phase: 3
+Status: Ready to execute
+Last activity: 2026-12-07 — Phase 07.4 planning complete; three plans independently verified
+Next: $gsd-execute-phase 07.4
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 83
+Total Phases: 84
 Completed Phases: 80
-Progress: [█████████░] 96% (GSD aggregate); 432/432 retained plans complete.
+Progress: [█████████░] 95% (GSD aggregate); 432/435 retained plans complete.
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -175,12 +174,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ### Roadmap Evolution
 
 - Phase 07.3 inserted after Phase 7: Render stock card actions without filled buttons and document the emphasis rule (#466) (URGENT)
+- Phase 07.4 inserted after Phase 07.3: Showcase CoreUI and Tabler in the docs and public Theming page (#470); approved GSD handover includes the same four Orders/Order detail screenshots in both locations. Phase 06.69 remains the active verification task.
 
 ## Session Continuity
 
-Last session: 2026-12-07T08:27:07.953Z
-Stopped at: Phase 07.4 context gathered; Phase 06.69 tutorial verification remains active
-Resume file: .planning/phases/07.4-showcase-coreui-and-tabler-with-screenshots-in-the-theming-d/07.4-CONTEXT.md
+Last session: 2026-12-07T09:24:26.617Z
+Stopped at: Phase 07.4 planned; Phase 06.69 tutorial verification and Phase 8 release gates remain pending
+Resume file: .planning/phases/07.4-showcase-coreui-and-tabler-with-screenshots-in-the-theming-d/07.4-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

@@ -103,6 +103,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 07.1: Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) (INSERTED)** - rc1 wave 3: condition-unique check IDs, reference inventory and stable-ID policy. (completed 2026-12-05)
 - [x] **Phase 07.2: Test the declared dependency floors in CI and document them (STAB-05) (#448) (INSERTED)** - rc1 wave 3: CI-tested direct-dependency floors and documented Bootstrap target. (completed 2026-12-06)
 - [x] **Phase 07.3: Render stock card actions without filled buttons and document the emphasis rule (#466) (INSERTED)** - Outline stock card actions and document semantic variants and emphasis guidance; optional before rc1. (completed 2026-12-06)
+- [ ] **Phase 07.4: Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) (INSERTED)** - Public Theming showcase and matching documentation gallery, with Orders and Order detail screenshots for both themes.
 - [ ] **Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)** - rc1 wave 4, alone: release PR, readiness evidence and ordered maintainer launch.
 
 ## Backlog decisions
@@ -3378,6 +3379,36 @@ Plans:
 Plans:
 - [x] 07.3-01-PLAN.md — Outline stock card actions, align emphasis documentation, and verify rendering and preservation.
 
+### Phase 07.4: Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) (INSERTED)
+
+**Goal:** Visitors discover CoreUI and Tabler through a public Theming showcase and the custom-theme reference, both introducing Acme Roasters and displaying the same four screenshots with source and live-demo links.
+**Source:** [Issue #470 — GSD handover](https://github.com/jacob-consulting/django-crud-views/issues/470#gsd-handover); [local issue text](../superpowers/notes/1.0.0rc1-issue-drafts/07.4.md). The maintainer approved the screenshot showcase on 2026-12-07. Carry all eight fixed decisions and acceptance criteria into planning without reopening them absent a concrete conflict.
+**Requirements:** All eight acceptance criteria in #470; documentation and example presentation only, with no new theme API contract.
+**Depends on:** Phase 7
+**Scheduling:** After 07.3 and before Phase 8 in the phase 7 sequence. Preserve ongoing 06.69 tutorial verification and Phase 8's existing release gates.
+**Fixed scope:**
+- Reuse `/theming/` and `theming-index`; make the showcase public and promote it to a direct top-level **Theming** item, replacing **UI → Theme**. Keep the home-page catalogue entry discoverable and update its copy.
+- Lead with **See what you can build with django-crud-views**, the exact approved two-sentence Acme Roasters introduction in #470, and the invitation to explore both themes and their source.
+- Give CoreUI and Tabler equal prominence, side by side on desktop and stacked on mobile, with introductions, **Try the CoreUI/Tabler demo** and **Explore on GitHub** actions linking the four URLs in #470.
+- Capture two real screenshots per theme: populated **Order detail** as the lead and **Orders overview** as the supporting image. Use the same seeded order/state, matching viewport sizes and colour modes; do not substitute dashboard images or stage new app functionality.
+- Show all four images in both the example and `docs/reference/theme.md`, with captions, meaningful alt text and full-size links; no carousel or tabs. Serve optimized repository assets with each site and retain a manual capture note.
+- Add **Look beyond the theme** and **Build your own theme** explanations, downstream Show code guidance, existing theme/template/button/icon reference links, demo credentials and concise Render wake-up/reset information. Keep introductory content ahead of developer/source panels.
+- Put the compact documentation showcase near the start of `theme.md`; replace stale future-demo wording in `theme.md` and `templates.md`, with the latter linking to the showcase. Preserve technical-reference anchors.
+- Update the obsolete Tabler placeholder, catalogue/navigation integration, relevant tests and translations using existing conventions. Keep implementation bounded to the existing Bootstrap example and docs; no theme registry, runtime theme switching, embedded demos, new UI dependencies or downstream changes.
+**Acceptance:** Public access and a single top-level destination; approved copy and all four external links; the same four real captures in both locations; readable desktop/mobile layouts, alt text and enlargement; locally served assets and capture notes; accurate explanations/access guidance; no stale placeholder/reference wording; relevant example tests and strict docs build passing plus human visual review. See #470 for the full checkable criteria.
+**Left to the builder:** Exact spacing/breakpoints, representative seeded order, image format and paths, and simple shared capture/asset handling. The screenshot count, screen choices, lead image and documentation reuse are settled.
+**Plans:** 0/3 plans executed; planning complete and independently verified.
+
+Plans:
+**Wave 1**
+- [ ] 07.4-01-PLAN.md — Real captures, public gallery and shared local assets.
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 07.4-02-PLAN.md — Root navigation, learning guidance and German translations.
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 07.4-03-PLAN.md — Documentation gallery, publication checks and final acceptance.
+
 ### Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
 
 **Goal:** Publish rc1 from a verified main commit, align the themes, Extensions and skill releases, then announce it and start the at-least-six-week rc period.
@@ -3537,6 +3568,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 1/1 | Complete    | 2026-12-05 |
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 4/4 | Complete    | 2026-12-06 |
 | 07.3. Render stock card actions without filled buttons and document the emphasis rule (#466) | 1/1 | Complete    | 2026-12-06 |
+| 07.4. Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) | 0/3 | Not planned | - |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 0/TBD | Not planned | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

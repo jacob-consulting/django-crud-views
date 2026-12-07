@@ -1,18 +1,18 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "07.4"
-current_phase_name: "Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)"
-current_plan: 3
-status: Awaiting human verification for Phase 07.4
-stopped_at: Phase 07.4 all 3 plans implemented; final verification human_needed; 3 UAT checks pending
-last_updated: "2026-12-07T11:50:28.017Z"
+current_phase: "06.69"
+current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_plan: 5
+status: verifying
+stopped_at: Phase 07.4 complete with 3/3 human UAT checks passed; ready to ship. Phase 06.69 verification remains pending.
+last_updated: "2026-12-07T11:57:25.512Z"
 last_activity: 2026-12-07
-last_activity_desc: Phase 07.4 all 3 plans implemented; final verification human_needed; 3 UAT checks pending
-state_head: cec66fb826faf8ff4b1998b9d0e6eb2b8c664875
+last_activity_desc: Phase 07.4 complete, transitioned to Phase 06.69
+state_head: dedc1504816d9bec6dd9e4e276bcfce8195181af
 progress:
   total_phases: 84
-  completed_phases: 80
+  completed_phases: 81
   total_plans: 435
   completed_plans: 435
 milestone_name: 1.0.0rc1 readiness
@@ -22,25 +22,25 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md) (updated 2026-12-06), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2026-12-07), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07.4 — Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)
+**Current focus:** Phase 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
 
 ## Current Position
 
-Phase: 07.4 (Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)) — HUMAN VERIFICATION PENDING
-Current Plan: 3
-Total Plans in Phase: 3
-Status: Awaiting human verification for Phase 07.4
-Last activity: 2026-12-07 — Phase 07.4 all 3 plans implemented; final verification human_needed; 3 UAT checks pending
-Next: $gsd-verify-work 07.4
+Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Current Plan: 5
+Total Plans in Phase: 5
+Status: Phase 06.69 awaiting verification; Phase 07.4 complete
+Last activity: 2026-12-07 — Phase 07.4 complete, transitioned to Phase 06.69
+Next: $gsd-verify-work 06.69
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 84
-Completed Phases: 80
-Progress: [█████████░] 95% (GSD aggregate); 435/435 retained plans complete.
+Completed Phases: 81
+Progress: [█████████░] 96%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -53,13 +53,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Accepted Work and Evidence Limits
 
-- Phase 07.4: 3/3 plans implemented; final verification is human_needed with 21/24 truths verified.
-  Three final UAT checks remain: complete capture provenance, desktop/mobile/German readability,
-  and application/demo wording. The earlier detail tracer approval remains recorded.
+- Phase 07.4: 3/3 plans complete; canonical verification passed after all 3 human UAT checks passed.
+  The initial verifier established 21/24 truths; maintainer acceptance resolves the remaining capture
+  provenance, desktop/mobile/German usability and semantic checks. Earlier tracer approval is retained.
   Final example suite: 929 passed, 1 skipped; bounded reference checks: 187 passed; docs: 14 passed.
   Strict build, manifest publishing and browser mechanics passed. Code review has no findings;
   security 10/10 closed; UI audit 19/24 with nonblocking advisories. No full core/matrix claim.
-  See 07.4-VERIFICATION.md and 07.4-UAT.md. Phase is not complete and has not shipped.
+  See 07.4-VERIFICATION.md and 07.4-UAT.md. Phase branch is ready to ship; no PR or release yet.
 
 - Phase 07.3: 1/1 plan complete, 8/8 technical truths independently verified and 2/2 human acceptance checks passed
   (stock-card appearance/interaction and emphasis/restoration documentation meaning). Final core suite:
@@ -150,13 +150,12 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Pending Todos and Concerns
 
-- Phase 07.4 plans 01/02 are complete (2/3 plans): four canonical captures, one root Theming link,
-  learning/demo guidance and German visitor copy. Final affected integration passed 129 tests with four
-  workers; plan 01 tracer approval stands. Plan 03 and final four-image/receipt/layout/semantic human review
-  remain pending. The progress SDK retains its known milestone-heading limitation; only the verified plan
-  count was reconciled. Example-wide extraction exposed 103 unrelated untranslated/fuzzy messages, deferred
-  without changing prior unrelated catalogue content; see plan 02 summary and deferred-items.md.
+- Phase 07.4 acceptance is complete with no UAT issues. Existing example-wide gettext extraction
+  drift (103 unrelated untranslated/fuzzy messages) remains outside scope; see deferred-items.md.
+  The completion tool's two relative-file warnings refer to existing examples/bootstrap5/theming files.
   AC-01–AC-08 remain issue-local; global STAB requirements, Phase 06.69 and Phase 8 gates are unchanged.
+  No global requirement was reassigned by completion; the prose Requirements line intentionally names
+  issue-local acceptance rather than REQ-IDs.
 
 - Phase 07.3 is complete: 1/1 plan, 8/8 technical truths and 2/2 human checks passed.
   The completion tool warned that ROADMAP Requirements prose is not a global REQ-ID list.
@@ -200,9 +199,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-07T11:50:15.128Z
-Stopped at: Phase 07.4 all 3 plans implemented; final verification human_needed; 3 UAT checks pending
-Resume file: .planning/phases/07.4-showcase-coreui-and-tabler-with-screenshots-in-the-theming-d/07.4-UAT.md
+Last session: 2026-12-07T11:57:12.843Z
+Stopped at: Phase 07.4 complete with 3/3 human UAT checks passed; ready to ship. Phase 06.69 verification remains pending.
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

@@ -411,7 +411,7 @@
     {
       "number": "07.4",
       "name": "Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470)",
-      "status": "in_progress"
+      "status": "complete"
     },
     {
       "number": "8",
@@ -420,9 +420,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-verify-work 07.4",
-    "label": "Complete final human verification",
-    "reason": "Phase 07.4 implementation complete; three UAT checks pending"
+    "command": "$gsd-verify-work 06.69",
+    "label": "Resume tutorial verification",
+    "reason": "Phase 07.4 complete; Phase 06.69 verification remains pending"
   },
-  "updated_at": "2026-12-07T11:50:51.657Z"
+  "updated_at": "2026-12-07T11:58:00.108Z"
 }

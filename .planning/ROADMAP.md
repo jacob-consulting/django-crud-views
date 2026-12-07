@@ -103,7 +103,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 07.1: Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) (INSERTED)** - rc1 wave 3: condition-unique check IDs, reference inventory and stable-ID policy. (completed 2026-12-05)
 - [x] **Phase 07.2: Test the declared dependency floors in CI and document them (STAB-05) (#448) (INSERTED)** - rc1 wave 3: CI-tested direct-dependency floors and documented Bootstrap target. (completed 2026-12-06)
 - [x] **Phase 07.3: Render stock card actions without filled buttons and document the emphasis rule (#466) (INSERTED)** - Outline stock card actions and document semantic variants and emphasis guidance; optional before rc1. (completed 2026-12-06)
-- [ ] **Phase 07.4: Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) (INSERTED)** - Public Theming showcase and matching documentation gallery, with Orders and Order detail screenshots for both themes.
+- [x] **Phase 07.4: Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) (INSERTED)** - Public Theming showcase and matching documentation gallery, with Orders and Order detail screenshots for both themes. (completed 2026-12-07)
 - [ ] **Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)** - rc1 wave 4, alone: release PR, readiness evidence and ordered maintainer launch.
 
 ## Backlog decisions
@@ -3397,7 +3397,7 @@ Plans:
 - Update the obsolete Tabler placeholder, catalogue/navigation integration, relevant tests and translations using existing conventions. Keep implementation bounded to the existing Bootstrap example and docs; no theme registry, runtime theme switching, embedded demos, new UI dependencies or downstream changes.
 **Acceptance:** Public access and a single top-level destination; approved copy and all four external links; the same four real captures in both locations; readable desktop/mobile layouts, alt text and enlargement; locally served assets and capture notes; accurate explanations/access guidance; no stale placeholder/reference wording; relevant example tests and strict docs build passing plus human visual review. See #470 for the full checkable criteria.
 **Left to the builder:** Exact spacing/breakpoints, representative seeded order, image format and paths, and simple shared capture/asset handling. The screenshot count, screen choices, lead image and documentation reuse are settled.
-**Plans:** 3/3 plans executed; planning complete and independently verified.
+**Plans:** 3/3 plans complete; planning complete and independently verified.
 
 Plans:
 **Wave 1**
@@ -3568,7 +3568,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 1/1 | Complete    | 2026-12-05 |
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 4/4 | Complete    | 2026-12-06 |
 | 07.3. Render stock card actions without filled buttons and document the emphasis rule (#466) | 1/1 | Complete    | 2026-12-06 |
-| 07.4. Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) | 3/3 | In Progress | - |
+| 07.4. Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) | 3/3 | Complete    | 2026-12-07 |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 0/TBD | Not planned | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

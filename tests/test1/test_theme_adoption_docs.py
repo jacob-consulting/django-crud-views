@@ -15,6 +15,7 @@ from crud_views.lib import button_classes as bc
 from crud_views.lib.crispy import Column2, Column4, Column6, Column12
 from crud_views.lib.view.label_mode import default_label_mode, register_label_mode_defaults
 from crud_views_experimental.apps import CrudViewsExperimentalConfig
+from tests.test1.changelog import current_release_section
 from tests.test1.test_crispy_columns import render_column
 from tests.test1.test_form_frame import THEME_FRAME, _theme_templates
 from tests.test1.test_heading_docs import recipe
@@ -237,7 +238,7 @@ def test_column_guidance_links_and_additive_release():
         assert f"({prefix}theme.md#themeable-column-helpers)" in section
         assert "configurable Bootstrap default" in section or "Configurable Bootstrap default" in section
         assert "`Row`" in section
-    unreleased = (ROOT / "CHANGELOG.md").read_text().split("## Unreleased", 1)[1].split("\n## ", 1)[0]
+    unreleased = current_release_section()
     added = unreleased.split("### Added", 1)[1].split("\n### ", 1)[0]
     assert "**Themeable column helpers** (#356)" in added
     assert "form:column-1` through `form:column-12" in added
@@ -548,7 +549,7 @@ def test_custom_actions_recipe(kind):
 
 
 def test_breaking_migration_pair():
-    unreleased = (ROOT / "CHANGELOG.md").read_text().split("## Unreleased", 1)[1].split("\n## ", 1)[0]
+    unreleased = current_release_section()
     migration = MIGRATION.read_text()
     for title, anchor in (
         ("Page-owned forms and helpers", "page-owned-forms-and-helpers"),

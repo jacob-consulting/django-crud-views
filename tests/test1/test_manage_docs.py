@@ -13,6 +13,7 @@ from lxml import html
 from crud_views.lib.settings import crud_views_settings
 from crud_views.lib.views.manage import ManageView
 from crud_views_guardian.lib.views import GuardianManageView
+from tests.test1.changelog import current_release_section
 from tests.test1.test_form_frame import _theme_templates
 from tests.test1.test_heading_docs import recipe
 
@@ -163,7 +164,7 @@ def test_published_legacy_guardian_include_remains_usable(client, cv_guardian_au
 
 
 def test_manage_breaking_change_has_paired_migration():
-    release = (ROOT / "CHANGELOG.md").read_text().split("## Unreleased", 1)[1].split("\n## ", 1)[0]
+    release = current_release_section()
     breaking = release.split("### Breaking", 1)[1].split("\n### ", 1)[0]
     assert "**Structured manage cards** (#366)" in breaking
     assert "docs/migrating-1.0.md#structured-manage-cards" in breaking
@@ -177,7 +178,7 @@ def test_resource_manage_guidance_and_migration():
     manage = REFERENCE.read_text()
     resources = (ROOT / "docs/reference/resources.md").read_text()
     migration = (ROOT / "docs/migrating-1.0.md").read_text()
-    release = (ROOT / "CHANGELOG.md").read_text().split("## Unreleased", 1)[1].split("\n## ", 1)[0]
+    release = current_release_section()
     for obsolete in (
         "Resource, no manage page",
         "No Resource manage route is introduced",

@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.69"
-current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
-current_plan: 5
-status: verifying
-stopped_at: "Phase 08 context gathered; settled issue #449 handoff captured unchanged"
-last_updated: "2026-12-07T15:24:43.897Z"
+current_phase: 08
+current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
+current_plan: Not started
+status: executing
+stopped_at: Phase 08 plans verified; ready to execute four plans across three waves
+last_updated: "2026-12-07T16:23:45.575Z"
 last_activity: 2026-12-07
-last_activity_desc: "Completed quick task 261207-k35: Refresh README and landing page features and scope (#472)"
-state_head: c35dca394a14310e0fa95a55017858511ea12143
+last_activity_desc: "Planned Phase 08: four verified plans across three waves; implementation and launch pending"
+state_head: 9a150d98c95b7ab6336788efc138aec44bd5aea4
 progress:
   total_phases: 84
   completed_phases: 81
-  total_plans: 435
+  total_plans: 439
   completed_plans: 435
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -25,17 +25,17 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-07), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+**Current focus:** Phase 08 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
-Current Plan: 5
-Total Plans in Phase: 5
-Status: Phase 06.69 awaiting verification; Phase 07.4 complete
-Last activity: 2026-12-07 - Completed quick task 261207-k35: Refresh README and landing page features and scope (#472)
-Next: $gsd-verify-work 06.69
-Next unfinished phase: $gsd-verify-work 06.69
+Phase: 08 (Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)) — READY TO EXECUTE
+Current Plan: Not started
+Total Plans in Phase: 4
+Status: Ready to execute
+Last activity: 2026-12-07 - Planned Phase 08: four verified plans across three waves; implementation and launch pending
+Next: $gsd-execute-phase 8
+Next unfinished phase: $gsd-execute-phase 8
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 84
@@ -199,9 +199,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-07T15:24:31.422Z
-Stopped at: Phase 08 context gathered; settled issue #449 handoff captured unchanged
-Resume file: .planning/phases/08-cut-1-0-0rc1-and-launch-it-with-the-themes-extensions-and-th/08-CONTEXT.md
+Last session: 2026-12-07T16:23:33.278Z
+Stopped at: Phase 08 plans verified; ready to execute four plans across three waves
+Resume file: .planning/phases/08-cut-1-0-0rc1-and-launch-it-with-the-themes-extensions-and-th/08-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

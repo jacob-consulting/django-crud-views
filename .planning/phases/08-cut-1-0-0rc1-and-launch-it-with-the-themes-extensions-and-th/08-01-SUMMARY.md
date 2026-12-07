@@ -182,3 +182,11 @@ Shared STATE.md, ROADMAP.md, REQUIREMENTS.md and state.json remain owned by the 
 ## Self-Check: PASSED
 
 Both created Python files and this summary exist. All four recorded task commits are ancestors of HEAD; the evaluation-scope resolver independently identifies the same four commits. All task verification commands passed, the caller/assertion audit is complete, and the final whitespace check passed.
+
+## Review Correction — CR-01 (2026-12-07)
+
+The independent review found that Task 1's new regression renamed every first heading to a fixed dated rc1 heading. Once the real release used that same heading, its changed-input assertion failed before reaching the migration validator. The test now appends a synthetic suffix to the matched heading, making the input distinct for every release while retaining all validator and mutation-rejection assertions.
+
+Added a two-case control that calls the actual regression function with the existing changelog and an in-memory `## 1.0.0rc1 — 2026-12-07` heading. Before the fix, the rc1 case failed at the intended changed-input assertion: **1 failed, 1 passed in 0.26s**, exit 1. After the fix, `PYTHONPATH=src .venv/bin/python -m pytest tests/test1/test_changelog.py tests/test1/test_check_ids.py -n4 -q` passed **74 tests in 2.80s**. RED and GREEN logs/JUnit are retained under `.gsd/tdd-evidence/08-01/review-cr01-{red,green}.{log,xml}`.
+
+Correction scope is limited to `tests/test1/test_check_ids.py` and this appended evidence. No changelog, parser, production code, existing Task labels or shared planning state changed. The original task metrics above describe the original execution; this review correction is an additional atomic follow-up. The independent review artifact remains unchanged for recheck.

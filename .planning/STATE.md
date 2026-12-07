@@ -5,11 +5,11 @@ current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: 5
 status: verifying
-stopped_at: Phase 07.4 complete with 3/3 human UAT checks passed; ready to ship. Phase 06.69 verification remains pending.
-last_updated: "2026-12-07T12:03:36.737Z"
+stopped_at: "Phase 08 context gathered; settled issue #449 handoff captured unchanged"
+last_updated: "2026-12-07T15:24:43.897Z"
 last_activity: 2026-12-07
 last_activity_desc: "Completed quick task 261207-k35: Refresh README and landing page features and scope (#472)"
-state_head: 5e1c128113806651237cc0080856045018a0a9e5
+state_head: c35dca394a14310e0fa95a55017858511ea12143
 progress:
   total_phases: 84
   completed_phases: 81
@@ -199,9 +199,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-07T11:57:12.843Z
-Stopped at: Phase 07.4 complete with 3/3 human UAT checks passed; ready to ship. Phase 06.69 verification remains pending.
-Resume file: None
+Last session: 2026-12-07T15:24:31.422Z
+Stopped at: Phase 08 context gathered; settled issue #449 handoff captured unchanged
+Resume file: .planning/phases/08-cut-1-0-0rc1-and-launch-it-with-the-themes-extensions-and-th/08-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

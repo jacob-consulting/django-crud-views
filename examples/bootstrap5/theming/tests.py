@@ -1,9 +1,13 @@
 from pathlib import Path
 from struct import unpack
+from tempfile import TemporaryDirectory
+from urllib.parse import unquote, urlsplit
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.staticfiles import finders
+from django.core.files.storage import storages
+from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import translation
@@ -274,6 +278,50 @@ class ThemePageTest(TestCase):
 
 
 class ThemeAssetTests(TestCase):
+    def test_manifest_collection_preserves_capture_bytes(self):
+        names = (
+            "coreui-order-detail.png",
+            "coreui-orders-overview.png",
+            "tabler-order-detail.png",
+            "tabler-orders-overview.png",
+        )
+        source = settings.BASE_DIR.parent.parent / "docs/assets/theming"
+        original_root, original_storages, original_debug = settings.STATIC_ROOT, settings.STORAGES, settings.DEBUG
+        # Match settings_demo.py without loading its unrelated host/auth/secret settings.
+        production_storages = {
+            **settings.STORAGES,
+            "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+        }
+        with TemporaryDirectory() as output:
+            with override_settings(STATIC_ROOT=output, DEBUG=False, STORAGES=production_storages):
+                call_command("collectstatic", interactive=False, verbosity=0)
+                # Reload the manifest from disk rather than relying on collectstatic's in-memory map.
+                storage = type(storages["staticfiles"])()
+                self.assertEqual(Path(storage.location), Path(output))
+                self.assertTrue((Path(output) / "staticfiles.json").is_file())
+                response = self.client.get(reverse("theming-index"))
+                self.assertEqual(response.status_code, 200)
+                images = html.fromstring(response.content).get_element_by_id("theme-showcase").xpath(".//figure/a/img")
+                self.assertEqual(len(images), 4)
+                for image, name in zip(images, names, strict=True):
+                    with self.subTest(capture=name):
+                        static_name = f"theming/{name}"
+                        hashed_name = storage.stored_name(static_name)
+                        self.assertNotEqual(hashed_name, static_name)
+                        for url in (image.get("src"), image.getparent().get("href")):
+                            self.assertEqual(url, storage.url(static_name))
+                            parsed = urlsplit(url)
+                            self.assertFalse(parsed.scheme or parsed.netloc or parsed.query or parsed.fragment)
+                            self.assertEqual(unquote(parsed.path), settings.STATIC_URL + hashed_name)
+                            collected = (Path(output) / hashed_name).resolve()
+                            self.assertTrue(collected.is_relative_to(Path(output)))
+                            self.assertEqual(collected.read_bytes(), (source / name).read_bytes())
+            self.assertEqual(settings.STATIC_ROOT, original_root)
+            self.assertEqual(settings.STORAGES, original_storages)
+            self.assertEqual(settings.DEBUG, original_debug)
+            self.assertEqual(storages.backends, original_storages)
+        self.assertFalse(Path(output).exists())
+
     def test_canonical_captures(self):
         names = (
             "coreui-order-detail.png",

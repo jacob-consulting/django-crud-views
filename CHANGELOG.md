@@ -1,6 +1,6 @@
 # Django CRUD Views - Changelog
 
-## Unreleased
+## 1.0.0rc1 — 2026-12-07
 
 Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).
 

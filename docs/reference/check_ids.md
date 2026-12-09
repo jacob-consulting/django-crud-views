@@ -9,7 +9,6 @@ The tables cover all four supported namespaces, including checks from optional a
 does not determine the namespace: object-detail, polymorphic and workflow helpers also emit `viewset.*`.
 Experimental navigation retains its [separate inventory and policy](../development/stability.md#experimental-navigation).
 For the pre-1.0 icon alias split, see the [silencing migration](../migrating-1.0.md#system-check-identifiers).
-IDs that extension packages emit in core's namespaces are [reserved](#reserved-for-extensions) and documented by those packages.
 
 ## ViewSet and view configuration
 
@@ -144,15 +143,3 @@ IDs that extension packages emit in core's namespaces are [reserved](#reserved-f
 |---|---|
 | `crud_views_workflow.E001` | The django-fsm module is unavailable. |
 | `crud_views_workflow.E002` | The django-fsm admin module is unavailable. |
-
-## Reserved for extensions
-
-These IDs belong to extension packages that are named as if they lived in django-crud-views, so they can move into
-it without changes for projects that use them. Core never assigns them to its own checks. Each extension documents
-its checks; the `crud_views_widget_*` apps are maintained in
-[django-crud-views-extensions](https://django-crud-views-extensions.readthedocs.io/en/stable/reference/datetimepicker/checks/).
-
-| ID | Extension | Meaning |
-|---|---|---|
-| `crud_views.E332` | `crud_views_widget_datetimepicker` | `SOURCE` is `"vendored"` but `VENDOR_DIR` is not set. |
-| `crud_views.E333` | `crud_views_widget_datetimepicker` | `SOURCE` is neither `"cdn"` nor `"vendored"`. |

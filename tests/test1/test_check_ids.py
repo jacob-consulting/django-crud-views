@@ -260,7 +260,6 @@ def _documented_ids(text):
     text = re.sub(r"<!--.*?(?:-->|$)", lambda match: "\n" * match[0].count("\n"), text, flags=re.S)
     found = set()
     fence = None
-    reserved = False
     for line_number, line in enumerate(text.splitlines(), 1):
         if line.expandtabs(4).startswith("    "):
             continue
@@ -272,11 +271,7 @@ def _documented_ids(text):
             elif stripped.startswith(fence):
                 fence = None
             continue
-        if not fence and re.match(r"#{1,2} ", stripped):
-            # Extension reservations are not core checks; _reserved_ids reads them.
-            reserved = stripped == f"## {RESERVED_HEADING}"
-            continue
-        if fence or reserved or not stripped.startswith("|"):
+        if fence or not stripped.startswith("|"):
             continue
         cells = [cell.strip() for cell in stripped.split("|")[1:-1]]
         if cells == ["ID", "Meaning"] or (cells and all(re.fullmatch(r":?-+:?", cell) for cell in cells)):
@@ -301,35 +296,6 @@ def _inventory_problems(source_ids, documented_ids):
     problems.extend(f"Missing documented ID: {code}" for code in sorted(source_ids - documented_ids))
     problems.extend(f"Stale documented ID: {code}" for code in sorted(documented_ids - source_ids))
     return problems
-
-
-RESERVED_HEADING = "Reserved for extensions"
-
-
-def _reserved_ids(text):
-    """IDs in core namespaces that extension packages emit; core never assigns them."""
-    found = set()
-    for line in _section(text, RESERVED_HEADING).splitlines():
-        stripped = line.strip()
-        if not stripped.startswith("|"):
-            continue
-        cells = [cell.strip() for cell in stripped.split("|")[1:-1]]
-        if cells == ["ID", "Extension", "Meaning"] or (cells and all(re.fullmatch(r":?-+:?", c) for c in cells)):
-            continue
-        assert stripped.endswith("|") and len(cells) == 3, f"Malformed reserved row: {line}"
-        match = re.fullmatch(r"`([^`]+)`", cells[0])
-        assert match and FULL_ID.fullmatch(match[1]), f"Malformed reserved row: {line}"
-        assert cells[1], f"Blank extension for {match[1]}"
-        assert cells[2], f"Blank meaning for {match[1]}"
-        assert match[1] not in found, f"Duplicate reserved ID: {match[1]}"
-        found.add(match[1])
-    return found
-
-
-def _reservation_problems(source_ids, documented_ids, reserved_ids):
-    return [f"Reserved ID emitted by core: {code}" for code in sorted(reserved_ids & source_ids)] + [
-        f"Reserved ID documented as core: {code}" for code in sorted(reserved_ids & documented_ids)
-    ]
 
 
 def _section(text, heading, level=2):
@@ -378,8 +344,6 @@ def _policy_problems(text):
             "never renumbered",
             "or reused",
             "message wording is not part of this promise",
-            "reserved for extensions",
-            "never assigned to core checks",
         )
         if clause not in rule
     ]
@@ -398,8 +362,6 @@ def test_stable_check_id_policy_is_explicit_and_linked():
         "never renumbered",
         "or reused",
         "message wording is not part of this promise",
-        "reserved for extensions",
-        "never assigned to core checks",
     ],
 )
 def test_stable_check_id_policy_rejects_missing_clause(clause):
@@ -708,60 +670,3 @@ def test_document_rows_are_explicit_and_order_independent():
 def test_malformed_reference_rows_fail(text, diagnostic):
     with pytest.raises(AssertionError, match=diagnostic):
         _documented_ids(text)
-
-
-# Extension reservations: IDs in core's namespaces that an extension package emits. Core never assigns them.
-
-RESERVED_SECTION = """## Reserved for extensions
-
-| ID | Extension | Meaning |
-|---|---|---|
-| `crud_views.E901` | `some_extension` | First reserved condition. |
-"""
-
-
-def test_extension_reservations_are_listed():
-    assert _reserved_ids(REFERENCE.read_text()) == {"crud_views.E332", "crud_views.E333"}
-
-
-def test_current_source_respects_reservations():
-    text = REFERENCE.read_text()
-    assert _reservation_problems(_source_ids(), _documented_ids(text), _reserved_ids(text)) == []
-
-
-def test_reserved_rows_are_not_core_rows():
-    text = "| ID | Meaning |\n|---|---|\n| `viewset.E001` | Core condition |\n\n" + RESERVED_SECTION
-    assert _documented_ids(text) == {"viewset.E001"}
-    assert _reserved_ids(text) == {"crud_views.E901"}
-
-
-def test_core_emitting_a_reserved_id_is_rejected(tmp_path):
-    _fixture_source(tmp_path, 'from django.core.checks import Error\nError("bad", id="crud_views.E332")\n')
-    reserved = _reserved_ids(REFERENCE.read_text())
-    assert _reservation_problems(_source_ids(tmp_path), set(), reserved) == [
-        "Reserved ID emitted by core: crud_views.E332"
-    ]
-
-
-def test_core_row_for_a_reserved_id_is_rejected():
-    text = REFERENCE.read_text()
-    core_row = "| `crud_views.E332` | Hijacked by core. |\n"
-    text = text.replace("| `crud_views.E330` |", core_row + "| `crud_views.E330` |", 1)
-    assert _reservation_problems(set(), _documented_ids(text), _reserved_ids(text)) == [
-        "Reserved ID documented as core: crud_views.E332"
-    ]
-
-
-@pytest.mark.parametrize(
-    "row, diagnostic",
-    [
-        ("| `crud_views.E902` | Meaning only |", "Malformed reserved row"),
-        ("| `crud_views.E902` | | Meaning |", "Blank extension"),
-        ("| `crud_views.E902` | `ext` | |", "Blank meaning"),
-        ("| `crud_views.E901` | `ext` | Again |", "Duplicate reserved ID"),
-        ("| `experimental_navigation.E001` | `ext` | Meaning |", "Malformed reserved row"),
-    ],
-)
-def test_malformed_reserved_rows_fail(row, diagnostic):
-    with pytest.raises(AssertionError, match=diagnostic):
-        _reserved_ids(RESERVED_SECTION + row + "\n")

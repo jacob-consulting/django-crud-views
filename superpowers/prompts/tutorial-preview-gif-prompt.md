@@ -18,10 +18,11 @@ the preview rules, and the Part N storyboard below; the other storyboards are co
 Read `CLAUDE.md`, the Part N tutorial page in `docs/getting_started/`, and
 `examples/bootstrap5/test_tutorial_checkpoints.py` before choosing implementation details.
 
-Build the Part N project from the tutorial's own checkpoint blocks: use `tutorial_documents()`,
-`extract_checkpoints()` and `apply_checkpoint()` from that test module (apply Parts 1…N in order, as its
-`checkpoint_projects` fixture does) into a temporary workspace. Run `manage.py check` (no issues, no
-`crud_views.W111`), migrate, and seed data exactly as the Part N page (and earlier pages) instruct. Never edit
+Build the Part N project from the tutorial's own checkpoint blocks, as that test module's
+`checkpoint_projects` fixture does: in a temporary workspace run `django-admin startproject project .` and
+`startapp library`, then apply Parts 1…N in order with `tutorial_documents()`, `extract_checkpoints()` and
+`apply_checkpoint()`. Run `manage.py check` (no issues, no `crud_views.W111`), `makemigrations library`,
+`migrate`, and seed data exactly as the Part N page (and earlier pages) instruct. Never edit
 the checkpoint code to make a scene work; if the page's code cannot produce the storyboard, report it.
 
 Authenticate the browser with a Django session cookie created outside the recording (superuser unless the

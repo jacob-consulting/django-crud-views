@@ -4,6 +4,8 @@ The populated Author list from [Part 1](tutorial-1-setup.md) is working.
 Now add a sortable table using `ListViewTableMixin`. Keep your existing project,
 database and superuser. All commands still run from `library-tutorial/`.
 
+![Preview: what this part builds](assets/tutorial-2-preview.gif)
+
 ## The table
 
 Replace `library/views.py` with the complete checkpoint at the end of this part.

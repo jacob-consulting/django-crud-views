@@ -6,6 +6,8 @@ key — and shows off two features that only make sense once there's more than
 one view family in play: reorderable rows, and the breadcrumb trail that's
 been quietly following us since Part 1.
 
+![Preview: what this part builds](assets/tutorial-6-preview.gif)
+
 ## The model
 
 Reordering needs the `ordered` extra:

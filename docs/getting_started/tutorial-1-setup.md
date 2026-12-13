@@ -5,6 +5,8 @@ filtering, permissions and Books in Parts 2–6. The finished
 [Library example](https://django-crud-views-demo.onrender.com/library/author/)
 shows where we're heading; you do not need its source or seed command to follow along.
 
+![Preview: what this part builds](assets/tutorial-1-preview.gif)
+
 > **Prerequisites:** basic Django knowledge and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 > This tutorial targets the release containing the documented APIs. For an unreleased checkout,
 > use a distribution built from that checkout; an older published package may not contain them.

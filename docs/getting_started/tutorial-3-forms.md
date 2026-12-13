@@ -4,6 +4,8 @@ With the Author list working, add a shared crispy form and the create,
 update and delete views. Keep working in `library-tutorial/`, signed in as
 your Part 1 superuser.
 
+![Preview: what this part builds](assets/tutorial-3-preview.gif)
+
 Replace `library/views.py` with the complete checkpoint at the end of this part.
 It includes every required import and retains the plain table and list view
 from Part 2. The following sections explain the additions.

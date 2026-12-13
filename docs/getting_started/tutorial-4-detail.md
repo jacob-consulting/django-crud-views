@@ -5,6 +5,8 @@ Use `crud_views_object_detail`, the configuration-driven object-detail app
 that ships in the same distribution. Continue in `library-tutorial/`, using
 your existing superuser and Author rows.
 
+![Preview: what this part builds](assets/tutorial-4-preview.gif)
+
 ## Install
 
 Append the separately marked settings block in the checkpoint below to

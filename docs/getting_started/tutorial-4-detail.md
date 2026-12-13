@@ -18,9 +18,9 @@ imports, linked table and detail view described below.
 
 ## Link the list to detail
 
-Once the detail view below is registered, replace Part 2's plain ID column with
-`UUIDLinkDetailColumn`. Add `from crud_views.lib.table import UUIDLinkDetailColumn`
-alongside the existing `Table` import in `library/views.py`:
+Once the detail view below is registered, replace Part 2's `UUIDColumn` with
+`UUIDLinkDetailColumn`, which renders the same short UUID as a link. Change the
+import in `library/views.py` to `from crud_views.lib.table import Table, UUIDLinkDetailColumn`:
 
 <!-- cv-sync: library/views.py -->
 ```python

@@ -136,7 +136,7 @@ from crispy_forms.layout import Row
 from django.utils.translation import gettext_lazy as _
 
 from crud_views.lib.crispy import Column4, CrispyDeleteForm, CrispyModelForm, CrispyViewMixin
-from crud_views.lib.table import Table
+from crud_views.lib.table import Table, UUIDColumn
 from crud_views.lib.views import (
     CreateViewPermissionRequired,
     DeleteViewPermissionRequired,
@@ -163,7 +163,7 @@ class AuthorForm(CrispyModelForm):
 
 
 class AuthorTable(Table):
-    id = tables.Column(attrs=Table.ca.ID)
+    id = UUIDColumn(attrs=Table.ca.ID)
     first_name = tables.Column()
     last_name = tables.Column()
     pseudonym = tables.Column()

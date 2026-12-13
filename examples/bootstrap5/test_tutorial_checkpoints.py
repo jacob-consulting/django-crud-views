@@ -556,8 +556,8 @@ def test_checkpoint_projects(checkpoint_projects, tmp_path):
     shutil.copytree(checkpoint_projects[2], broken)
     views_path = broken / "library/views.py"
     views = views_path.read_text(encoding="utf-8")
-    plain_column = "id = tables.Column(attrs=Table.ca.ID)"
-    table_import = "from crud_views.lib.table import Table\n"
+    plain_column = "id = UUIDColumn(attrs=Table.ca.ID)"
+    table_import = "from crud_views.lib.table import Table, UUIDColumn\n"
     assert views.count(plain_column) == views.count(table_import) == 1
     views = views.replace(table_import, "from crud_views.lib.table import Table, UUIDLinkDetailColumn\n")
     views = views.replace(plain_column, "id = UUIDLinkDetailColumn(attrs=Table.ca.ID)")

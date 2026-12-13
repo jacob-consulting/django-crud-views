@@ -11,15 +11,16 @@ It includes every import, the existing ViewSet, this table and the updated list 
 
 ```python
 class AuthorTable(Table):
-    id = tables.Column(attrs=Table.ca.ID)
+    id = UUIDColumn(attrs=Table.ca.ID)
     first_name = tables.Column()
     last_name = tables.Column()
     pseudonym = tables.Column()
 ```
 
-`Table` extends django-tables2's `tables.Table`. These are ordinary columns;
-the UUID is plain text. `attrs=Table.ca.ID` supplies the standard identifier
-column attributes. A detail-link column needs a registered detail view, which
+`Table` extends django-tables2's `tables.Table`. `UUIDColumn` shows the first
+block of each UUID, with the full value on hover; it is plain text, not a link.
+`attrs=Table.ca.ID` keeps the identifier column narrow. The other columns are
+ordinary django-tables2 columns. A detail-link column needs a registered detail view, which
 we introduce together with that column in [Part 4](tutorial-4-detail.md).
 For integer or slug keys, that later link column is `LinkDetailColumn`;
 for this UUID key it is `UUIDLinkDetailColumn`.
@@ -90,7 +91,7 @@ the settings additions and the database from Part 1. This part adds no settings.
 ```python
 import django_tables2 as tables
 
-from crud_views.lib.table import Table
+from crud_views.lib.table import Table, UUIDColumn
 from crud_views.lib.views import ListViewPermissionRequired, ListViewTableMixin
 from crud_views.lib.viewset import ViewSet
 from library.models import Author
@@ -101,7 +102,7 @@ cv_author = ViewSet(model=Author, name="author", icon_header="fa-regular fa-user
 
 
 class AuthorTable(Table):
-    id = tables.Column(attrs=Table.ca.ID)
+    id = UUIDColumn(attrs=Table.ca.ID)
     first_name = tables.Column()
     last_name = tables.Column()
     pseudonym = tables.Column()

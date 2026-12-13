@@ -4,6 +4,8 @@ With list, forms, and detail in place, let's finish the list view: add search
 filters above the table, then look at how crud_views enforces permissions
 throughout the views we've already built.
 
+![Preview: what this part builds](assets/tutorial-5-preview.gif)
+
 Continue in `library-tutorial/`. Replace `library/views.py` with the complete
 checkpoint below, retaining the other Part 4 files. No settings change or
 migration is needed. The additions to its imports are:

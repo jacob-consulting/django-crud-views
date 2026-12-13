@@ -5,6 +5,8 @@ filtering, permissions and Books in Parts 2–6. The finished
 [Library example](https://django-crud-views-demo.onrender.com/library/author/)
 shows where we're heading; you do not need its source or seed command to follow along.
 
+![Preview: what this part builds](assets/tutorial-1-preview.gif)
+
 > **Prerequisites:** basic Django knowledge and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 > This tutorial targets the release containing the documented APIs. For an unreleased checkout,
 > use a distribution built from that checkout; an older published package may not contain them.
@@ -38,8 +40,8 @@ django-crispy-forms and crispy-bootstrap5. Part 6 adds the `ordered` extra.
 Keep the generated `project/settings.py`, including Django's auth, session and
 CSRF middleware. **Append the settings additions in the checkpoint below once**;
 do not replace the generated file. They register `library` and the rendering
-apps, point Django at `templates/`, select the Bootstrap 5 crispy pack and set
-`LOGIN_URL = "admin:login"`.
+apps, point Django at `templates/`, select the Bootstrap 5 crispy pack and the
+crud_views Bootstrap 5 table template, and set `LOGIN_URL = "admin:login"`.
 
 `CRUD_VIEWS_EXTENDS = "project/crud_views.html"` selects your CRUD layout.
 Copy both complete templates from the checkpoint into
@@ -343,6 +345,7 @@ INSTALLED_APPS += [
 TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+DJANGO_TABLES2_TEMPLATE = "crud_views/table/bootstrap5.html"
 CRUD_VIEWS_EXTENDS = "project/crud_views.html"
 LOGIN_URL = "admin:login"
 ```

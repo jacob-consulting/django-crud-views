@@ -4,6 +4,8 @@ With the Author list working, add a shared crispy form and the create,
 update and delete views. Keep working in `library-tutorial/`, signed in as
 your Part 1 superuser.
 
+![Preview: what this part builds](assets/tutorial-3-preview.gif)
+
 Replace `library/views.py` with the complete checkpoint at the end of this part.
 It includes every required import and retains the plain table and list view
 from Part 2. The following sections explain the additions.
@@ -136,7 +138,7 @@ from crispy_forms.layout import Row
 from django.utils.translation import gettext_lazy as _
 
 from crud_views.lib.crispy import Column4, CrispyDeleteForm, CrispyModelForm, CrispyViewMixin
-from crud_views.lib.table import Table
+from crud_views.lib.table import Table, UUIDColumn
 from crud_views.lib.views import (
     CreateViewPermissionRequired,
     DeleteViewPermissionRequired,
@@ -163,7 +165,7 @@ class AuthorForm(CrispyModelForm):
 
 
 class AuthorTable(Table):
-    id = tables.Column(attrs=Table.ca.ID)
+    id = UUIDColumn(attrs=Table.ca.ID)
     first_name = tables.Column()
     last_name = tables.Column()
     pseudonym = tables.Column()

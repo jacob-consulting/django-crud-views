@@ -11,7 +11,7 @@
 [![Reliability](https://sonarcloud.io/api/project_badges/measure?project=jacob-consulting_django-crud-views&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=jacob-consulting_django-crud-views)
 [![Maintainability](https://sonarcloud.io/api/project_badges/measure?project=jacob-consulting_django-crud-views&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=jacob-consulting_django-crud-views)
 
-![The example app's author list: sortable filtered table, permission-aware buttons and breadcrumbs](https://raw.githubusercontent.com/jacob-consulting/django-crud-views/main/docs/getting_started/assets/readme-hero.png)
+![From model to working pages: list, filter, create and update an author with django-crud-views](https://raw.githubusercontent.com/jacob-consulting/django-crud-views/main/docs/getting_started/assets/readme-demo.gif)
 
 **Stop hand-writing the same list, detail, create, update and delete views for every model.**
 Define your model, register a `ViewSet`, and Django CRUD Views generates the pages, wires up

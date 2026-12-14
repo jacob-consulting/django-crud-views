@@ -5,6 +5,8 @@ model.** Define your model, register a `ViewSet`, and Django CRUD Views generate
 pages, wires up every URL, and cross-links the views — using *your* templates and *your*
 permissions, right inside your own app.
 
+![From model to working pages: list, filter, create and update an author with django-crud-views](getting_started/assets/readme-demo.gif)
+
 **Try it live:** the [public demo](https://django-crud-views-demo.onrender.com/) runs the example project —
 the current seed offers `alice` / `alice`, `bob` / `bob`, and `developer/developer` for read access and developer
 diagnostics without write permissions. See [the full demo account guide](getting_started/demo.md), including the

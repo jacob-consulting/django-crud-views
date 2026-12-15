@@ -36,6 +36,10 @@ explicit cross-runtime tracer is selected.
 npm test
 ```
 
+The example project's navigation export test (`examples/bootstrap5/navigation_demo/tests.py`) uses the same
+locked jsdom, so run `npm ci` from the repository root before running the example tests. If Node or jsdom cannot
+be resolved, that test skips locally and fails when the `CI` environment variable is set.
+
 The real Django fragment/FormData/POST bridge is a **separate required acceptance command**:
 
 ```bash

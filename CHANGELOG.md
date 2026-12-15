@@ -1,5 +1,12 @@
 # Django CRUD Views - Changelog
 
+## Unreleased
+
+### Fixed
+
+- **Default model managers** (#481): core and Guardian ViewSets use the configured default manager,
+  supporting renamed managers and respecting filtered defaults while preserving explicitly supplied Guardian querysets.
+
 ## 1.0.0rc1 — 2026-12-07
 
 Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).

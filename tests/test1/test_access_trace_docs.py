@@ -326,7 +326,7 @@ def test_operational_boundaries_and_reference_links():
             assert "omitting the parent filter" in text
             assert "context-time parent scoping" in text
             assert "nested-list database" in text
-    release = current_release_section()
+    release = current_release_section(version="1.0.0rc1")
     added = release.split("### Added", 1)[1].split("\n### ", 1)[0]
     assert "cv_access" in added
     assert "CRUD_VIEWS_MANAGE_ACCESS_TRACE" in added
@@ -482,7 +482,7 @@ def test_documented_vocabularies_are_closed_sets():
 
 
 def test_access_trace_contract_release_entry():
-    changelog = current_release_section()
+    changelog = current_release_section(version="1.0.0rc1")
     entries = []
     for part in re.split(r"^### ", changelog, flags=re.M)[1:]:
         heading, body = part.split("\n", 1)

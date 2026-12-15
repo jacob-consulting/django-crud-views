@@ -252,7 +252,7 @@ def test_published_filtered_object_detail_assets():
 
 
 def test_current_release_and_migration_claims_are_paired():
-    unreleased = current_release_section()
+    unreleased = current_release_section(version="1.0.0rc1")
     migration = MIGRATION.read_text()
     for title, anchor in (
         ("Heading hosts and sizing", "heading-hosts-and-sizing"),

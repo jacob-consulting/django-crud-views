@@ -307,7 +307,7 @@ def _section(text, heading, level=2):
 def _migration_problems(guide, changelog):
     problems = []
     section = _section(guide, "System check identifiers")
-    breaking = _section(current_release_section(changelog), "Breaking", 3)
+    breaking = _section(current_release_section(changelog, version="1.0.0rc1"), "Breaking", 3)
     entry = next((entry for entry in breaking.split("\n- ") if "**System check identifiers**" in entry), "")
     for clause in ("crud_views.W352", "crud_views.W357", "docs/migrating-1.0.md#system-check-identifiers"):
         if clause not in entry:

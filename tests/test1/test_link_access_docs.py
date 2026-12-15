@@ -148,7 +148,7 @@ def test_public_documented_examples(core_targets, helpers, data, monkeypatch, ex
 
 
 def test_link_access_breaking_entry_names_both_hooks_and_links_the_migration_anchor():
-    breaking = _section(current_release_section(), "### Breaking")
+    breaking = _section(current_release_section(version="1.0.0rc1"), "### Breaking")
     heading = "- **Link access hooks**"
     assert breaking.count(heading) == 1
     entry = breaking[breaking.index(heading) :]
@@ -246,7 +246,7 @@ def test_issue418_migration_and_release():
     provider_none = access.split('AncestorPolicy(provider="none")', 1)[1]
     for phrase in ("supplied parent priority", "declared model fitting solely as a child", "same concrete model"):
         assert phrase in provider_none, phrase
-    unreleased = current_release_section()
+    unreleased = current_release_section(version="1.0.0rc1")
     fixed = _section(unreleased, "### Fixed")
     for heading, phrases in (
         (
@@ -276,7 +276,7 @@ def test_issue418_migration_and_release():
 
 
 def test_public_checker_added_entry():
-    unreleased = current_release_section()
+    unreleased = current_release_section(version="1.0.0rc1")
     added = _section(unreleased, "### Added")
     heading = "- **Public link access**"
     assert added.count(heading) == 1
@@ -441,7 +441,7 @@ def test_documentation_public_checker_claims():
 
 
 def test_generated_breadcrumb_migration_contract():
-    breaking = _section(current_release_section(), "### Breaking")
+    breaking = _section(current_release_section(version="1.0.0rc1"), "### Breaking")
     entry = _flat(breaking.split("- **Link access hooks**", 1)[1].split("\n- **", 1)[0])
     for phrase in (
         "#419 stage 4",

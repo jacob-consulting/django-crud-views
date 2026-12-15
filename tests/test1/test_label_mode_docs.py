@@ -9,6 +9,7 @@ from django.test import override_settings
 from lxml import html as lxml_html
 
 from crud_views.lib.view import label_mode
+from tests.test1.changelog import current_release_section
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
@@ -411,7 +412,7 @@ def test_card_migration_contract():
     assert changelog.startswith("# Django CRUD Views - Changelog\n\n## ")
     _card_release_contract(changelog)
     # the release keeps passing once it is named and an empty Unreleased section opens above it (in memory only)
-    top = re.search(r"^## .+\n", changelog, re.MULTILINE).group(0)
+    top = re.search(r"^## 1\.0\.0rc1(?: — [^\n]+)?\n", changelog, re.MULTILINE).group(0)
     renamed = changelog.replace(top, "## Unreleased\n\n## 1.0.0\n", 1)
     assert renamed != changelog
     _card_release_contract(renamed)
@@ -876,7 +877,7 @@ def test_migration_e108_location_inventory():
 
 def test_form_buttons_breaking_entry_pairs_with_migration():
     changelog = CHANGELOG_MD.read_text()
-    release = re.split(r"^## ", changelog, flags=re.MULTILINE)[1]
+    release = current_release_section(changelog, version="1.0.0rc1")
     entries = [b for b in _bullets(_subsection(release, "### Breaking")) if b.startswith("- **Form buttons**")]
     assert len(entries) == 1
     entry = _flat(entries[0])

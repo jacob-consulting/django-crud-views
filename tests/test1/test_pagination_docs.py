@@ -166,7 +166,7 @@ def test_documented_pagination_direction_overrides(page, previous, next_):
 
 def test_pagination_breaking_entry_links_migration():
     """The CHANGELOG Breaking entry names the guarded page-number calls and links the migration section."""
-    breaking = _section(current_release_section(), "### Breaking")
+    breaking = _section(current_release_section(version="1.0.0rc1"), "### Breaking")
     (entry,) = [item for item in re.split(r"^- ", breaking, flags=re.MULTILINE) if item.startswith("Table pagination")]
     assert "docs/migrating-1.0.md#table-pagination-overrides" in entry
     for name in ("pagination:hidden-label", "table.page.has_previous", "table.page.has_next", "EmptyPage"):

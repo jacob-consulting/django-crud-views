@@ -164,7 +164,7 @@ def test_published_legacy_guardian_include_remains_usable(client, cv_guardian_au
 
 
 def test_manage_breaking_change_has_paired_migration():
-    release = current_release_section()
+    release = current_release_section(version="1.0.0rc1")
     breaking = release.split("### Breaking", 1)[1].split("\n### ", 1)[0]
     assert "**Structured manage cards** (#366)" in breaking
     assert "docs/migrating-1.0.md#structured-manage-cards" in breaking
@@ -178,7 +178,7 @@ def test_resource_manage_guidance_and_migration():
     manage = REFERENCE.read_text()
     resources = (ROOT / "docs/reference/resources.md").read_text()
     migration = (ROOT / "docs/migrating-1.0.md").read_text()
-    release = current_release_section()
+    release = current_release_section(version="1.0.0rc1")
     for obsolete in (
         "Resource, no manage page",
         "No Resource manage route is introduced",

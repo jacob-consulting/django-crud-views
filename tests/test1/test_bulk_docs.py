@@ -510,7 +510,7 @@ def test_bulk_message_reference_and_added_changelog():
     messages = (ROOT / "docs/reference/messages.md").read_text()
     assert "crud_views/snippets/message/bulk.html" in messages
     assert "bulk_actions.md#result-message-and-return" in messages
-    text = current_release_section()
+    text = current_release_section(version="1.0.0rc1")
     added = text.split("### Added\n", 1)[1].split("\n### ", 1)[0]
     for name in ("(#387)", "BulkSelectionMixin", "BulkFormViewPermissionRequired", "docs/reference/bulk_actions.md"):
         assert name in added
@@ -703,7 +703,7 @@ def test_bulk_section_78_deliverables():
         "messages.md",
     ):
         assert "bulk_actions.md" in (ROOT / "docs/reference" / page).read_text()
-    added = current_release_section().split("### Added\n", 1)[1]
+    added = current_release_section(version="1.0.0rc1").split("### Added\n", 1)[1]
     assert "(#387)" in added.split("\n### ", 1)[0]
     assert 'msgid "Select this page"' in (ROOT / "src/crud_views/locale/de/LC_MESSAGES/django.po").read_text()
     assert "cv_bulk_has_permission" in (ROOT / "src/crud_views_guardian/locale/de/LC_MESSAGES/django.po").read_text()
@@ -733,7 +733,7 @@ def test_bulk_modules_remain_in_maintained_crispy_floor_selection():
 
 
 def test_bulk_variant_release_note():
-    unreleased = current_release_section()
+    unreleased = current_release_section(version="1.0.0rc1")
     added = unreleased.split("### Added\n", 1)[1].split("\n### ", 1)[0]
     entries = re.split(r"\n(?=- \*\*)", added)
     (entry,) = [entry for entry in entries if "**Current-page bulk selection and action forms** (#387)" in entry]

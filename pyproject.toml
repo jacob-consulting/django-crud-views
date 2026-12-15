@@ -1,7 +1,7 @@
 [project]
 name = "django-crud-views"
 version = "1.0.0rc1"
-description = "Django Crud Views"
+description = "CRUD class-based views for Django, grouped into ViewSets: tables, filters, forms, permissions and pluggable themes"
 authors = [
     { name = "Alexander Jacob", email = "alexander.jacob@jacob-consulting.de" }
 ]

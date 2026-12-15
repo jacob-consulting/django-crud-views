@@ -1,4 +1,18 @@
-# Live demo
+# Live demos
+
+Three public demos run django-crud-views. Each opens in the browser; there is nothing to install.
+
+| Demo | What it shows | Sign in |
+|---|---|---|
+| [Default demo](https://django-crud-views-demo.onrender.com/) | The example project in the stock Bootstrap 5 theme: one small app per feature, each page with the code behind it. | `alice` / `alice`, `bob` / `bob` or `developer` / `developer` |
+| [CoreUI demo](https://django-crud-views-coreui-demo.onrender.com/) | Acme Roasters, the back office of a fictional coffee company, in the [CoreUI theme](https://github.com/jacob-consulting/django-crud-views-coreui). | `alex`, `sam` or `kim`, password `demo` |
+| [Tabler demo](https://django-crud-views-tabler-demo.onrender.com/) | The same Acme Roasters application in the [Tabler theme](https://github.com/jacob-consulting/django-crud-views-tabler). | `alex`, `sam` or `kim`, password `demo` |
+
+All three run on free hosting: the first request after a pause can take about a minute, and the data resets.
+The Acme Roasters sign-in page offers its demo accounts. For screenshots of both themes, see the
+[Acme Roasters showcase](../reference/theme.md#acme-roasters-showcase).
+
+## Default demo
 
 The example project runs as a public demo at
 **[django-crud-views-demo.onrender.com](https://django-crud-views-demo.onrender.com/)**.

@@ -13,6 +13,8 @@ Boots the seeded dev server on a scratch port, logs in as the demo user
 ``alice`` and captures the tutorial pages into docs/getting_started/assets/.
 Re-run whenever the UI changes; commit the PNGs like normal files.
 Also captures readme-hero.png, the README's hero image.
+Also captures demo-bootstrap5-book-list.png, the Bootstrap 5 tile of the
+live-demo row in the README and on the docs home page.
 """
 
 import argparse
@@ -29,6 +31,9 @@ PORT = 8123
 BASE = f"http://127.0.0.1:{PORT}"
 EXAMPLES_DIR = Path(__file__).resolve().parents[1] / "examples" / "bootstrap5"
 ASSETS_DIR = Path(__file__).resolve().parents[1] / "docs" / "getting_started" / "assets"
+VIEWPORT = {"width": 1280, "height": 800}
+#: Matches the theme captures in docs/assets/theming/.
+DEMO_TILE_VIEWPORT = {"width": 1440, "height": 1100}
 
 #: (output name, path) -- pages reachable by direct URL
 STATIC_PAGES = [
@@ -42,6 +47,7 @@ CAPTURES = [name for name, _ in STATIC_PAGES] + [
     "tutorial-author-detail",
     "tutorial-author-update",
     "tutorial-author-delete",
+    "demo-bootstrap5-book-list",
 ]
 
 
@@ -158,10 +164,38 @@ def capture_author_page(page: Page, name: str) -> None:
         capture(page, name, card.locator(":scope > .card-body"))
 
 
+def capture_demo_tile(page: Page, name: str) -> None:
+    """Capture the full Books list viewport at the size of the theme captures, then restore the viewport."""
+    page.set_viewport_size(DEMO_TILE_VIEWPORT)
+    try:
+        navigate(page, "/library/book/")
+        card = page.locator("main > .card")
+        expect(page.locator("nav").get_by_role("link", name="Theming")).to_be_visible()
+        expect(card.get_by_role("cell", name="A Wizard of Earthsea", exact=True)).to_be_visible()
+        expect(card.get_by_role("cell", name="Ted Chiang", exact=True)).to_be_visible()
+        expect(card.locator("table tbody tr")).to_have_count(10)
+        if page.evaluate("document.documentElement.lang") != "en":
+            raise RuntimeError(f"Expected an English page for {name}")
+        if page.evaluate("window.scrollY") != 0:
+            raise RuntimeError(f"Expected scroll position 0 for {name}")
+        box = card.locator(".pagination").bounding_box()
+        if not box or box["y"] + box["height"] > DEMO_TILE_VIEWPORT["height"]:
+            raise RuntimeError(f"Expected the pagination inside the viewport for {name}; got {box}")
+        capture(page, name)
+        size = struct.unpack(">II", (ASSETS_DIR / f"{name}.png").read_bytes()[16:24])
+        expected = (DEMO_TILE_VIEWPORT["width"], DEMO_TILE_VIEWPORT["height"])
+        if size != expected:
+            raise RuntimeError(f"Expected {name}.png to be {expected}; got {size}")
+    finally:
+        page.set_viewport_size(VIEWPORT)
+
+
 def capture_page(page: Page, name: str) -> None:
     """Prepare one of the fixed screenshot targets and capture its settled state."""
     card = page.locator("main > .card")
-    if name == "tutorial-home":
+    if name == "demo-bootstrap5-book-list":
+        capture_demo_tile(page, name)
+    elif name == "tutorial-home":
         navigate(page, "/")
         capture(page, name)
     elif name in {"tutorial-author-list", "readme-hero"}:
@@ -206,7 +240,7 @@ def main() -> None:
         ASSETS_DIR.mkdir(parents=True, exist_ok=True)
         with sync_playwright() as p:
             browser = p.chromium.launch()
-            page = browser.new_page(viewport={"width": 1280, "height": 800})
+            page = browser.new_page(viewport=VIEWPORT)
             page.set_default_timeout(10000)
             page.set_default_navigation_timeout(30000)
 

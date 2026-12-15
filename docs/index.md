@@ -7,6 +7,15 @@ permissions, right inside your own app.
 
 ![From model to working pages: list, filter, create and update an author with django-crud-views](getting_started/assets/readme-demo.gif)
 
+**See it live in three themes**
+
+| [![Bootstrap 5: the Books list of the Library example in the default demo](getting_started/assets/demo-bootstrap5-book-list.png)](https://django-crud-views-demo.onrender.com/) | [![CoreUI: the Acme Roasters orders overview](assets/theming/coreui-orders-overview.png)](https://django-crud-views-coreui-demo.onrender.com/) | [![Tabler: the Acme Roasters orders overview](assets/theming/tabler-orders-overview.png)](https://django-crud-views-tabler-demo.onrender.com/) |
+|:---:|:---:|:---:|
+| **Bootstrap 5** — Feature tour | **CoreUI** — Acme Roasters | **Tabler** — Acme Roasters |
+
+Each picture opens a live demo. The demos run on free hosting, so the first request can take a minute.
+Sign-in details are on the [Live demos](getting_started/demo.md) page.
+
 **Try it live:** the [public demo](https://django-crud-views-demo.onrender.com/) runs the example project —
 the current seed offers `alice` / `alice`, `bob` / `bob`, and `developer/developer` for read access and developer
 diagnostics without write permissions. See [the full demo account guide](getting_started/demo.md), including the

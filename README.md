@@ -13,6 +13,15 @@
 
 ![From model to working pages: list, filter, create and update an author with django-crud-views](https://raw.githubusercontent.com/jacob-consulting/django-crud-views/main/docs/getting_started/assets/readme-demo.gif)
 
+**See it live in three themes**
+
+| [![Bootstrap 5: the Books list of the Library example in the default demo](https://raw.githubusercontent.com/jacob-consulting/django-crud-views/main/docs/getting_started/assets/demo-bootstrap5-book-list.png)](https://django-crud-views-demo.onrender.com/) | [![CoreUI: the Acme Roasters orders overview](https://raw.githubusercontent.com/jacob-consulting/django-crud-views/main/docs/assets/theming/coreui-orders-overview.png)](https://django-crud-views-coreui-demo.onrender.com/) | [![Tabler: the Acme Roasters orders overview](https://raw.githubusercontent.com/jacob-consulting/django-crud-views/main/docs/assets/theming/tabler-orders-overview.png)](https://django-crud-views-tabler-demo.onrender.com/) |
+|:---:|:---:|:---:|
+| **Bootstrap 5** — Feature tour | **CoreUI** — Acme Roasters | **Tabler** — Acme Roasters |
+
+Each picture opens a live demo. The demos run on free hosting, so the first request can take a minute.
+Sign-in details are on the [Live demos](https://django-crud-views.readthedocs.io/en/latest/getting_started/demo/) page.
+
 **Stop hand-writing the same list, detail, create, update and delete views for every model.**
 Define your model, register a `ViewSet`, and Django CRUD Views generates the pages, wires up
 every URL, and cross-links the views — using *your* templates and *your* permissions, right

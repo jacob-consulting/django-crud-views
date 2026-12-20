@@ -5,7 +5,7 @@ from functools import wraps
 
 import pytest
 from django.contrib.contenttypes.models import ContentType
-from django.contrib.messages import get_messages
+from django.contrib.messages import ERROR, get_messages
 from django.core.exceptions import ValidationError
 from django.db import connections, transaction
 from django.db.models import QuerySet
@@ -266,6 +266,42 @@ def test_view_terminal_conflict(
         )
         assert notice in document.text_content()
         assert not document.cssselect('form.cv-form, input[name="csrfmiddlewaretoken"]')
+
+
+def test_update_redirect(client_user_campaign_change, user_campaign_change, campaign_new, monkeypatch):
+    original_name = campaign_new.name
+    url = reverse(views.cv_guarded_campaign.get_router_name("update"), args=[campaign_new.pk])
+
+    def activate_winner(view, context):
+        assert view.object.state == CampaignState.NEW
+        assert context["form"].instance is view.object
+        winner = GuardedCampaign.objects.get(pk=view.object.pk)
+        run_transition(winner, "wf_activate", user=view.request.user)
+
+    monkeypatch.setattr(views.GuardedCampaignUpdateView, "cv_post_hook", activate_winner)
+    client_user_campaign_change.raise_request_exception = False
+    response = client_user_campaign_change.post(f"{url}?source=list", {"name": "Stale edit"})
+    assert response.status_code == 302
+    assert response["Location"] == url
+
+    fresh = client_user_campaign_change.get(response["Location"])
+    assert fresh.status_code == 200
+    assert fresh.context["object"].state == CampaignState.ACTIVE
+    (message,) = get_messages(fresh.wsgi_request)
+    assert message.level == ERROR
+    assert str(message) == "This object was changed in the meantime."
+    document = html.fromstring(fresh.content.decode(fresh.charset))
+    (name,) = document.cssselect('input[name="name"]')
+    assert name.get("value") == original_name
+
+    stored = Campaign.objects.get(pk=campaign_new.pk)
+    assert stored.name == original_name
+    assert stored.state == CampaignState.ACTIVE
+    info = WorkflowInfo.objects.get()
+    assert info.transition == "wf_activate"
+    assert info.user_id == user_campaign_change.pk
+    assert info.workflow_object_content_type_id == ContentType.objects.get_for_model(Campaign).pk
+    assert info.workflow_object_pk == str(campaign_new.pk)
 
 
 @pytest.mark.usefixtures("refuse_success")

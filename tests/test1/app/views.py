@@ -670,6 +670,23 @@ class GuardedCampaignWorkflowView(CrispyViewMixin, MessageMixin, WorkflowViewPer
     cv_cancel_key = None
 
 
+class GuardedCampaignUpdateForm(CrispyModelForm):
+    class Meta:
+        model = GuardedCampaign
+        fields = ["name"]
+
+    def get_layout_fields(self):
+        return Row(Column4("name"))
+
+
+class GuardedCampaignUpdateView(CrispyViewMixin, MessageMixin, UpdateViewPermissionRequired):
+    cv_viewset = cv_guarded_campaign
+    form_class = GuardedCampaignUpdateForm
+    cv_context_actions = ["workflow"]
+    cv_success_key = "workflow"
+    cv_cancel_key = None
+
+
 cv_workflowrequest = ViewSet(model=WorkflowRequest, name="workflowrequest")
 
 

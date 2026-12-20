@@ -504,6 +504,10 @@ deletion or tenant scope, into an override of the ancestor **ViewSet's** `get_qu
 excludes is a 404 for every descendant, even for a user with a grant. A `get_queryset` override on one of the
 ancestor's *views* (its list or detail view) is not used, and no ancestor view is dispatched.
 
+Without such an override the ancestor queryset starts from the ancestor model's default manager. An ancestor row
+that manager hides, a soft-deleted one for example, is therefore a 404 for every descendant as well. See
+[Querysets and model managers](querysets.md).
+
 On success the resolved ancestors are kept for this request only. `cv_get_parent_object()`, the
 `CreateViewParentMixin` attachment, parent-based action state checks and the shipped parent helpers reuse the
 resolved immediate parent: the same row, primary key and database. That holds even when the immediate parent

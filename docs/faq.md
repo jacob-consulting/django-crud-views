@@ -377,6 +377,16 @@ Set `cv_atomic = False` on the view. To change the boundary instead (another dat
 The [hook reference](reference/request_lifecycle.md#hook-reference) lists every overridable method
 with its phase (outside, in the transaction, after the commit) and what it is meant for.
 
+## Which model manager do the views use?
+
+The views read through the model's default manager, `Model._default_manager`. It need not be called
+`objects`. A filtering default manager, such as a soft-delete manager, is honoured: hidden rows are
+not listed and their URLs answer 404. To read other rows, override `get_queryset` on the view or the
+ViewSet; the Guardian helper `get_objects_for_user` takes an explicit `qs`. See
+[Querysets and model managers](reference/querysets.md),
+[Using a different queryset](reference/querysets.md#using-a-different-queryset) and
+[Starting queryset of the helper](reference/guardian.md#starting-queryset-of-the-helper).
+
 ## Why did my context button disappear? (check E255)
 
 Since 0.24.2 a context button whose target view is not registered is skipped at render time

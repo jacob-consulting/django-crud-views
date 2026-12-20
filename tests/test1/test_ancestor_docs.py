@@ -837,7 +837,7 @@ def test_migrated_action_without_its_entry_fails_check_and_request(migrated, boo
 
 
 def _ancestor_breaking_entry() -> str:
-    breaking = _section(current_release_section(), "### Breaking")
+    breaking = _section(current_release_section(version="1.0.0rc1"), "### Breaking")
     heading = "- **Ancestor authorization for nested ViewSets.**"
     assert breaking.count(heading) == 1
     entry = breaking[breaking.index(heading) :]
@@ -976,7 +976,7 @@ def test_custom_permission_recipe_is_cross_linked():
     assert "cv_permission" in _section(CUSTOM_FORM_MD.read_text(), "## Configuration")
     assert "example-permissions-for-a-nested-book-viewset" in _anchors(NESTED_MD)
     assert "configured-content-type-defaults" in _anchors(GUARDIAN_MD)
-    unreleased = current_release_section()
+    unreleased = current_release_section(version="1.0.0rc1")
     added = _section(unreleased, "### Added")
     assert "issues/341" in added
     assert "docs/reference/custom_form_view.md#a-permission-of-its-own" in added

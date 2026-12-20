@@ -170,7 +170,7 @@ class GuardianViewSet(ViewSet):
         from crud_views_guardian.lib.mixins import _guardian_inactive_actor
 
         permission = self._resolve_permission_key(perm)
-        qs = qs if qs is not None else self.model.objects.all()
+        qs = qs if qs is not None else self.model._default_manager.all()
         if _guardian_inactive_actor(user):
             return qs.none()
         return get_objects_for_user(

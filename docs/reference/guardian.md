@@ -147,6 +147,31 @@ The shared `STRICT_HELPER_POLICY` is a `MappingProxyType` over an unexposed lite
 Manage context exposes detached `dict` copies; editing one response cannot change helper authority or later
 responses. This prevents accidental mapping/context mutation, not arbitrary monkeypatching of application modules.
 
+### Starting queryset of the helper
+
+The full signature is `get_objects_for_user(user, perm, qs=None)`. The `qs` argument decides which rows the helper
+starts from:
+
+- **`qs` omitted or `None`**: the helper starts from the model's default manager and adds neither a parent filter
+  nor the ViewSet ordering. Rows that a filtering default manager hides are not returned, for an active superuser
+  too: "every object" means every object of the starting queryset.
+- **A queryset supplied**: that queryset is used unchanged. It keeps its manager, its filters and its ordering,
+  including rows the default manager would hide and an empty result.
+
+The strict policy is the same in both cases.
+
+```python
+# default manager: rows it hides are not returned
+books = cv_book.get_objects_for_user(request.user, "view")
+
+# supplied queryset: used as given, including rows the default manager hides
+books = cv_book.get_objects_for_user(request.user, "view", qs=Book.all_objects.filter(publisher=publisher))
+```
+
+The Guardian views do not take a `qs`: list views filter the ViewSet queryset by object permission, and object views
+load the object through it before they check the permission. Releases up to 1.0.0rc1 used `Model.objects` for the
+fallback, see [What the ViewSet queryset contains](querysets.md#what-the-viewset-queryset-contains).
+
 ### Permission key diagnostics
 
 `assign_perm`, `remove_perm` and `get_objects_for_user` accept exact configured **string** keys from

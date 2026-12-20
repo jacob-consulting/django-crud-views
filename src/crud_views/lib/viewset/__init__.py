@@ -349,11 +349,11 @@ class ViewSet(BaseModel):
                 attribute = edge.get_attribute() if attribute is None else f"{attribute}__{edge.get_attribute()}"
                 q_kwargs[f"{attribute}__pk"] = view.kwargs[edge.get_pk_name()]
 
-            queryset = self.model.objects.filter(Q(**q_kwargs))
+            queryset = self.model._default_manager.filter(Q(**q_kwargs))
 
         else:
             # default queryset
-            queryset = self.model.objects.all()
+            queryset = self.model._default_manager.all()
 
         # add ordering
         if self.ordering:

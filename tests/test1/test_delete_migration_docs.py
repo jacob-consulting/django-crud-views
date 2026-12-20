@@ -826,7 +826,7 @@ def test_documented_guardian_key_recipe_and_exact_diagnostic(recipes, monkeypatc
 
 
 def test_delete_breaking_entries_have_matching_migration_contracts():
-    unreleased = current_release_section()
+    unreleased = current_release_section(version="1.0.0rc1")
     breaking = _section(unreleased, "### Breaking")
     for heading in ("Protected delete-preview entries", "Delete previews and protected objects"):
         passages = re.findall(rf"^- \*\*{re.escape(heading)}[^\n]*\n(?:[ ]{{2}}[^\n]*\n)*", unreleased, re.MULTILINE)

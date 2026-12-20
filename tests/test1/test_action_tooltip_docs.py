@@ -12,6 +12,7 @@ from crud_views.lib.view import CardAction, ContextButton
 from crud_views.lib.view.button_data import cv_button_data
 from crud_views.lib.view.visibility import cv_resolve_action
 from tests.test1.app.views import AuthorDetailView, AuthorUpdateView, cv_author
+from tests.test1.changelog import current_release_section
 from tests.test1.test_action_label_mode_render import AUTHOR_FULL, AUTHOR_VIEW, _client, _detail_view
 from tests.test1.test_label_mode_docs import _row, _section
 
@@ -229,7 +230,7 @@ def test_copied_action_missing_icon_uses_effective_visible_mode(author_douglas_a
 
 def test_paired_migration_and_both_scan_paths():
     migration = (ROOT / "docs/migrating-1.0.md").read_text()
-    changelog = (ROOT / "CHANGELOG.md").read_text().split("### Breaking", 1)[1].split("### ", 1)[0]
+    changelog = current_release_section(version="1.0.0rc1").split("### Breaking", 1)[1].split("### ", 1)[0]
     assert "docs/migrating-1.0.md#action-tooltips" in changelog
     for heading in ("### CSS and tests that select on markup", "## Silent breaks"):
         checklist = _section(migration, heading)

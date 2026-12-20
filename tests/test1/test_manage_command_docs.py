@@ -138,7 +138,7 @@ def test_documented_section_inventory_and_boundaries():
 
 
 def test_delivered_release_and_migration_guidance():
-    changelog = current_release_section()
+    changelog = current_release_section(version="1.0.0rc1")
     migration = (ROOT / "docs/migrating-1.0.md").read_text()
     # Restrict classification to this issue's entry, preserving unrelated historical breaking entries.
     phase_entries = []

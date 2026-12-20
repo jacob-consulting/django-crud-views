@@ -7,6 +7,7 @@ nav:
         - update_view.md
         - delete_view.md
         - custom_form_view.md
+        - querysets.md
         - nested.md
         - Request lifecycle & transactions: request_lifecycle.md
     - Object detail:

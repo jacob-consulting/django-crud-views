@@ -6,10 +6,10 @@ current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and 
 current_plan: 3
 status: executing
 stopped_at: Phase 08 wave 1 complete; review before untagged rc1 cut
-last_updated: "2026-12-07T17:34:27.265Z"
-last_activity: 2026-12-07
-last_activity_desc: Phase 08 wave 1 verified; 2/4 plans complete; reviewing before the rc1 cut
-state_head: 3292b3020cb6d93ffe86b01744c8706ea2ec1c5f
+last_updated: "2026-12-20T09:42:28.086Z"
+last_activity: 2026-12-15
+last_activity_desc: "Completed quick task 261215-iuw; default model managers fixed and verified (#481)"
+state_head: c63b31205ca93833d8a2e601e325d1db7316d2d4
 progress:
   total_phases: 84
   completed_phases: 81
@@ -33,7 +33,7 @@ Phase: 08 (Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill 
 Current Plan: 3
 Total Plans in Phase: 4
 Status: Ready to execute
-Last activity: 2026-12-07 — Phase 08 wave 1 verified; 2/4 plans complete; reviewing before the rc1 cut
+Last activity: 2026-12-20 — Completed quick task 261220-d4p: Document the default model manager fix (issue 481)
 Next: $gsd-execute-phase 8
 Next unfinished phase: $gsd-execute-phase 8
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
@@ -231,6 +231,8 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 
 ### Quick Tasks Completed
 
-| # | Description | Date | Commit | Directory |
-|---|-------------|------|--------|-----------|
-| 261207-k35 | Refresh README and landing page features and scope (#472) | 2026-12-07 | 7429fe8e | [261207-k35-update-readme-and-landing-page-scope-and](./quick/261207-k35-update-readme-and-landing-page-scope-and/) |
+| # | Description | Date | Commit | Status | Directory |
+|---|-------------|------|--------|--------|-----------|
+| 261207-k35 | Refresh README and landing page features and scope (#472) | 2026-12-07 | 7429fe8e | — | [261207-k35-update-readme-and-landing-page-scope-and](./quick/261207-k35-update-readme-and-landing-page-scope-and/) |
+| 261215-iuw | Honor default model managers in core and Guardian ViewSets (#481) | 2026-12-15 | aa45cd33 | Verified | [261215-iuw-fix-issue-481-default-model-managers](./quick/261215-iuw-fix-issue-481-default-model-managers/) |
+| 261220-d4p | Document the default model manager fix (issue 481) | 2026-12-20 | c63b3120 | — | [261220-d4p-document-the-default-model-manager-fix-i](./quick/261220-d4p-document-the-default-model-manager-fix-i/) |

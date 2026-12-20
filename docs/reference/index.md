@@ -8,6 +8,7 @@
 - [UpdateView](update_view.md) — update existing model instances with forms
 - [DeleteView](delete_view.md) — delete model instances with confirmation
 - [CustomFormView](custom_form_view.md) — a custom form attached to (or independent of) an existing object
+- [Querysets and model managers](querysets.md) — the model's default manager behind every ViewSet queryset, and `get_queryset` overrides on a view or a ViewSet
 - [Nested ViewSets](nested.md) — parent/child ViewSets with nested URLs and auto-filtered querysets
 - [Ancestor authorization](nested.md#ancestor-authorization) — the ancestor permissions every nested request checks: `AncestorPolicy`, `AncestorPermissions` and the `CRUD_VIEWS_ANCESTOR_*` settings
 

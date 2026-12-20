@@ -607,7 +607,7 @@ def test_documented_questionnaire_example_narrative(document):
 def test_documented_direct_app_migration_and_current_adoption():
     migration = (ROOT / "docs/migrating-1.0.md").read_text().split("## Experimental navigation adoption", 1)[1]
     migration = migration.split("## Link access hooks", 1)[0]
-    unreleased = current_release_section()
+    unreleased = current_release_section(version="1.0.0rc1")
     breaking = unreleased.split("### Breaking\n", 1)[1].split("\n### ", 1)[0]
     added = unreleased.split("- **Experimental navigation** (#423):", 1)[1].split("\n- ", 1)[0]
     for text in (migration, breaking):

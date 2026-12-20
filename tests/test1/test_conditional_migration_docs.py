@@ -22,6 +22,7 @@ from crud_views.lib.crispy import CrispyModelForm
 from crud_views.lib.formsets import FormSet, FormSets, InlineFormSet
 from tests.test1.app.models import Author, Book, Profile, Publisher, UUIDFragmentRow
 from tests.test1.app.models import ConditionalPersistenceRecord as Record
+from tests.test1.changelog import current_release_section
 
 ROOT = Path(__file__).resolve().parents[2]
 CONDITIONAL = ROOT / "docs/reference/conditional.md"
@@ -184,7 +185,7 @@ def test_reference_evidence_and_example_comments_remain_explicit():
 
 
 def test_breaking_changes_pair_migration_recipes_and_public_inventory():
-    changelog = (ROOT / "CHANGELOG.md").read_text().split("### Breaking", 1)[1].split("\n### ", 1)[0]
+    changelog = current_release_section(version="1.0.0rc1").split("### Breaking", 1)[1].split("\n### ", 1)[0]
     migration = (ROOT / "docs/migrating-1.0.md").read_text()
     assert "the wrong index. That is a known limitation" not in migration
     changes = {

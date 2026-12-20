@@ -238,7 +238,7 @@ def test_column_guidance_links_and_additive_release():
         assert f"({prefix}theme.md#themeable-column-helpers)" in section
         assert "configurable Bootstrap default" in section or "Configurable Bootstrap default" in section
         assert "`Row`" in section
-    unreleased = current_release_section()
+    unreleased = current_release_section(version="1.0.0rc1")
     added = unreleased.split("### Added", 1)[1].split("\n### ", 1)[0]
     assert "**Themeable column helpers** (#356)" in added
     assert "form:column-1` through `form:column-12" in added
@@ -549,7 +549,7 @@ def test_custom_actions_recipe(kind):
 
 
 def test_breaking_migration_pair():
-    unreleased = current_release_section()
+    unreleased = current_release_section(version="1.0.0rc1")
     migration = MIGRATION.read_text()
     for title, anchor in (
         ("Page-owned forms and helpers", "page-owned-forms-and-helpers"),

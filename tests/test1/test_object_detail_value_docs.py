@@ -24,6 +24,7 @@ from crud_views_object_detail.lib.resolvers import ResolvedProperty, resolve_all
 from crud_views_object_detail.templatetags import crud_views_object_detail as tags
 from crud_views_polymorphic.lib import PolymorphicDetailViewPermissionRequired
 from tests.test1.app.models import Vehicle
+from tests.test1.changelog import current_release_section
 from tests.test1.od.test_badge_semantics import render, template_settings
 from tests.test1.od_app.models import ChoiceValue, Info
 from tests.test1.test_badge_docs import published_template
@@ -331,7 +332,7 @@ def test_object_detail_value_docs_restore_raw_choice():
 
 
 def test_object_detail_value_docs_paired_migration():
-    changelog = (ROOT / "CHANGELOG.md").read_text().split("### Breaking", 1)[1].split("### ", 1)[0]
+    changelog = current_release_section(version="1.0.0rc1").split("### Breaking", 1)[1].split("### ", 1)[0]
     migration = (ROOT / "docs/migrating-1.0.md").read_text().split("## Object-detail values and help", 1)[1]
     migration = migration.split("\n## ", 1)[0]
     for text in [changelog, migration]:

@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "07.5"
 current_phase_name: "Report concurrent workflow transitions as refusals (#483)"
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: Completed 07.5-01-PLAN.md
-last_updated: "2026-12-20T21:02:27.056Z"
+stopped_at: Completed 07.5-02-PLAN.md
+last_updated: "2026-12-20T21:09:59.387Z"
 last_activity: 2026-12-20
 last_activity_desc: Phase 07.5 execution started
-state_head: 4fd08b2989d43eba8eced22431b6cc539a2a2319
+state_head: 727ac1be22298393d985df0d6626f49472d29c50
 progress:
   total_phases: 85
   completed_phases: 81
   total_plans: 443
-  completed_plans: 438
+  completed_plans: 439
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -30,7 +30,7 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-07), [ROADMAP.md](ROADMAP.md) and 
 ## Current Position
 
 Phase: 07.5 (Report concurrent workflow transitions as refusals (#483)) — EXECUTING
-Current Plan: 2
+Current Plan: 3
 Total Plans in Phase: 4
 Status: Ready to execute
 Last activity: 2026-12-20 — Phase 07.5 execution started
@@ -158,6 +158,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 07.4]: Apply generated showcase translations without absorbing unrelated extraction drift; preserve the repository deterministic MO format.
 - [Phase 07.5]: Convert ConcurrentTransition only at the engine save and preserve the original cause for diagnostics.
 - [Phase 07.5]: Use a guarded test proxy with shared routing and preserve the four-query baseline for ordinary Campaign saves.
+- [Phase 07.5]: Keep state comparison opt-in on the Bootstrap Campaign model and leave WorkflowModelMixin independent.
+- [Phase 07.5]: Remove state_increment before the API freeze and leave state_version counters to their owning projects.
 
 ### Pending Todos and Concerns
 
@@ -211,8 +213,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-20T21:02:08.750Z
-Stopped at: Completed 07.5-01-PLAN.md
+Last session: 2026-12-20T21:09:41.618Z
+Stopped at: Completed 07.5-02-PLAN.md
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -234,6 +236,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 07.4 P01 | 10min continuation | 3 tasks | 9 files |
 | Phase 07.4 P02 | 13min | 3 tasks | 7 files |
 | Phase 07.5 P01 | 6min | 2 tasks | 9 files |
+| Phase 07.5 P02 | 4min | 2 tasks | 5 files |
 
 ### Quick Tasks Completed
 

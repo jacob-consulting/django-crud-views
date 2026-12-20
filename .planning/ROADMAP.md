@@ -104,6 +104,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 07.2: Test the declared dependency floors in CI and document them (STAB-05) (#448) (INSERTED)** - rc1 wave 3: CI-tested direct-dependency floors and documented Bootstrap target. (completed 2026-12-06)
 - [x] **Phase 07.3: Render stock card actions without filled buttons and document the emphasis rule (#466) (INSERTED)** - Outline stock card actions and document semantic variants and emphasis guidance; optional before rc1. (completed 2026-12-06)
 - [x] **Phase 07.4: Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) (INSERTED)** - Public Theming showcase and matching documentation gallery, with Orders and Order detail screenshots for both themes. (completed 2026-12-07)
+- [ ] **Phase 07.5: Report concurrent workflow transitions as refusals (#483) (INSERTED)** - Handle django-fsm save conflicts, document the opt-in mixin and remove `state_increment()` before 1.0.0 final.
 - [ ] **Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)** - rc1 wave 4, alone: release PR, readiness evidence and ordered maintainer launch.
 
 ## Backlog decisions
@@ -3409,6 +3410,40 @@ Plans:
 **Wave 3** *(blocked on Wave 2 completion)*
 - [x] 07.4-03-PLAN.md — Documentation gallery, publication checks and final acceptance.
 
+### Phase 07.5: Report concurrent workflow transitions as refusals (#483) (INSERTED)
+
+**Goal:** When django-fsm detects a concurrent state change, the workflow form explains the conflict and the winning transition keeps its state and history. Projects can opt in with `ConcurrentTransitionMixin` without a migration.
+**Source:** [Issue #483 — GSD handover](https://github.com/jacob-consulting/django-crud-views/issues/483#gsd-handover). The 13 decisions are settled. Proceed directly to planning.
+**Requirements:** All nine acceptance criteria in #483.
+**Depends on:** Phase 7
+**Scheduling:** Land before 1.0.0 final. Phase 8's rc1 release gates stay unchanged.
+**Fixed scope:**
+- In `_run_transition`, import `ConcurrentTransition` lazily and catch it only around `object.save(using=using)`. Raise `_WorkflowRefusal` immediately with the original cause and no intervening query. Reuse the view's existing rollback and form redisplay path.
+- Use a guarded `Campaign` proxy and two instances of one row on SQLite to exercise conflicts without threads. Keep the existing unguarded fixtures and tests.
+- Leave locking to django-fsm. Exclude new settings, checks, row locks, version columns, core form-view changes, PostgreSQL CI and external skill edits. `run_transition` stays provisional.
+
+**Success Criteria** (issue #483):
+
+1. A guarded conflict shows “This object was changed in the meantime.” on `transition` with fresh choices, HTTP 200 on a page and 422 in a modal. The losing request adds no history, success message or `cv_on_commit` callback.
+2. `run_transition` raises `ValidationError` with code `concurrent_transition` and preserves the original cause. Only the winner's state and single history record remain.
+3. Unguarded models retain their behavior and query counts. Both transitions still run and existing workflow tests pass unchanged.
+4. Other save errors and all transition-method and hook exceptions, including their own `ConcurrentTransition`, still propagate.
+5. The workflow reference recommends the mixin in Basic Usage and explains its guarantees and all limits in decision 7 under Concurrent transitions. Update the refusal rules, link from the request lifecycle and verify the project-side form save example.
+6. The Bootstrap example's `Campaign` puts `ConcurrentTransitionMixin` first.
+7. Remove `WorkflowModelMixin.state_increment()` before the API freeze and guard its absence in the public API test.
+8. Record the removal, behavior change and documentation addition in the changelog. Cover both caller migrations in `docs/migrating-1.0.md` per decision 12.
+9. Include the new message in the German workflow catalogue.
+
+**Plans:** 3 plans
+
+Plans:
+**Wave 1**
+- [ ] 07.5-01-PLAN.md — Report guarded save conflicts on the workflow form and helper, test rollback and translate the message (wave 1).
+- [ ] 07.5-02-PLAN.md — Opt the Bootstrap Campaign into state comparison and remove the unused model method (wave 1).
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 07.5-03-PLAN.md — Test the project update recipe and publish the concurrency limits, release notes and migration steps (wave 2).
+
 ### Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
 
 **Goal:** Publish rc1 from a verified main commit, align the themes, Extensions and skill releases, then announce it and start the at-least-six-week rc period.
@@ -3577,6 +3612,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 4/4 | Complete    | 2026-12-06 |
 | 07.3. Render stock card actions without filled buttons and document the emphasis rule (#466) | 1/1 | Complete    | 2026-12-06 |
 | 07.4. Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) | 3/3 | Complete    | 2026-12-07 |
+| 07.5. Report concurrent workflow transitions as refusals (#483) | 0/3 | Planned | - |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 2/4 | In Progress | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

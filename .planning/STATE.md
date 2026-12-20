@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 08
-current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
-current_plan: 3
+current_phase: "07.5"
+current_phase_name: "Report concurrent workflow transitions as refusals (#483)"
+current_plan: 1
 status: executing
-stopped_at: Phase 07.5 context gathered
-last_updated: "2026-12-20T12:38:56.588Z"
+stopped_at: Phase 07.5 plans drafted for cross-AI review
+last_updated: "2026-12-20T13:23:14.608Z"
 last_activity: 2026-12-20
-last_activity_desc: "Completed quick task 261215-iuw; default model managers fixed and verified (#481)"
-state_head: 4fe0006cf027575bb2c7057026af5b4c250317b3
+last_activity_desc: "Phase 07.5 planned in two waves, awaiting external review"
+state_head: 3789be819ca80eeb3b8191bec859d8b38be7a98e
 progress:
   total_phases: 85
   completed_phases: 81
-  total_plans: 439
+  total_plans: 442
   completed_plans: 437
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -25,17 +25,17 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-07), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 08 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
+**Current focus:** Phase 07.5 — Report concurrent workflow transitions as refusals (#483)
 
 ## Current Position
 
-Phase: 08 (Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)) — EXECUTING
-Current Plan: 3
-Total Plans in Phase: 4
+Phase: 07.5 (Report concurrent workflow transitions as refusals (#483)) — READY TO EXECUTE
+Current Plan: 1
+Total Plans in Phase: 3
 Status: Ready to execute
-Last activity: 2026-12-20 — Completed quick task 261220-d4p: Document the default model manager fix (issue 481)
-Next: $gsd-plan-phase 07.5
-Next unfinished phase: $gsd-plan-phase 07.5
+Last activity: 2026-12-20 — Phase 07.5 planned in two waves, awaiting external review
+Next: $gsd-plan-review-convergence 07.5
+Next unfinished phase: $gsd-plan-review-convergence 07.5
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 85
@@ -45,6 +45,8 @@ Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are 
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
+
+- Phase 08 resumes at 08-03 in its existing worktree after wave 1. Its release gates are unchanged.
 
 - Wave 2: 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 shipped as PR #461, awaiting review/CI and merge.
 - Wave 3: Phase 07 merged as PR #464; 07.1 check IDs preparing to ship; 06.69 tutorial and 07.2 dependency floors remain.
@@ -208,8 +210,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Session Continuity
 
 Last session: 2026-12-20T12:38:39.183Z
-Stopped at: Phase 07.5 context gathered
-Resume file: .planning/phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-CONTEXT.md
+Stopped at: Phase 07.5 plans drafted for cross-AI review
+Resume file: .planning/phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

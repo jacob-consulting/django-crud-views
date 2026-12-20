@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "07.5"
 current_phase_name: "Report concurrent workflow transitions as refusals (#483)"
 current_plan: 4
-status: executing
-stopped_at: Completed 07.5-03-PLAN.md
-last_updated: "2026-12-20T21:21:08.839Z"
+status: verifying
+stopped_at: Completed 07.5-04-PLAN.md
+last_updated: "2026-12-20T21:32:34.055Z"
 last_activity: 2026-12-20
 last_activity_desc: Phase 07.5 execution started
-state_head: 31258c4b3c850c6d1579ac0cae0fc6840366be9a
+state_head: 5b4935949ce60f26b314ed6ee3e093bb15805fe6
 progress:
   total_phases: 85
   completed_phases: 81
   total_plans: 443
-  completed_plans: 440
+  completed_plans: 441
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -32,7 +32,7 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-07), [ROADMAP.md](ROADMAP.md) and 
 Phase: 07.5 (Report concurrent workflow transitions as refusals (#483)) — EXECUTING
 Current Plan: 4
 Total Plans in Phase: 4
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-12-20 — Phase 07.5 execution started
 Next: $gsd-execute-phase 07.5
 Next unfinished phase: $gsd-execute-phase 07.5
@@ -162,6 +162,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 07.5]: Remove state_increment before the API freeze and leave state_version counters to their owning projects.
 - [Phase 07.5]: Render the conflict from the bound transition field and preserve validation timing and Cancel eligibility.
 - [Phase 07.5]: Keep recovery for ordinary edits in the project view and redirect to the edit path after rollback.
+- [Phase 07.5]: Document the opt-in state comparison alongside its limits and distinguish workflow refusals from ordinary save conflicts.
+- [Phase 07.5]: Compile the published override without registering a view and compare its syntax tree with the tested method.
 
 ### Pending Todos and Concerns
 
@@ -215,8 +217,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-20T21:20:50.373Z
-Stopped at: Completed 07.5-03-PLAN.md
+Last session: 2026-12-20T21:32:15.277Z
+Stopped at: Completed 07.5-04-PLAN.md
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -240,6 +242,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 07.5 P01 | 6min | 2 tasks | 9 files |
 | Phase 07.5 P02 | 4min | 2 tasks | 5 files |
 | Phase 07.5 P03 | 6min | 2 tasks | 7 files |
+| Phase 07.5 P04 | 6min | 2 tasks | 9 files |
 
 ### Quick Tasks Completed
 

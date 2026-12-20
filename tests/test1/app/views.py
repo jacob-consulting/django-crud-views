@@ -1,9 +1,13 @@
 import django_filters
 import django_tables2 as tables
 from crispy_forms.layout import Layout, Row
+from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.forms import modelform_factory
 from django.forms.fields import CharField
+from django.shortcuts import redirect
+from django.utils.translation import gettext as _
+from django_fsm import ConcurrentTransition
 
 from crud_views.lib.crispy import Column4, Column6, Column12, CrispyDeleteForm, CrispyModelForm, CrispyViewMixin
 from crud_views.lib.crispy.form import CrispyForm
@@ -685,6 +689,13 @@ class GuardedCampaignUpdateView(CrispyViewMixin, MessageMixin, UpdateViewPermiss
     cv_context_actions = ["workflow"]
     cv_success_key = "workflow"
     cv_cancel_key = None
+
+    def post(self, request, *args, **kwargs):
+        try:
+            return super().post(request, *args, **kwargs)
+        except ConcurrentTransition:
+            messages.error(request, _("This object was changed in the meantime."))
+            return redirect(request.path)
 
 
 cv_workflowrequest = ViewSet(model=WorkflowRequest, name="workflowrequest")

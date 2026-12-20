@@ -16,5 +16,8 @@
     </form>
 {% else %}
     {% translate "There are no workflow steps available from the current state." %}
+    {% if form.is_bound and form.transition.errors and form.transition.errors.as_data.0.code == "concurrent_transition" %}
+        {% include "crud_views_workflow/transition_conflict.html" with field=form.transition only %}
+    {% endif %}
 {% endif %}
 {% endblock %}

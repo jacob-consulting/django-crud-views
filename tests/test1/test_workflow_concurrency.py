@@ -181,6 +181,94 @@ def test_view_conflict(
 
 
 @pytest.mark.usefixtures("refuse_success")
+@pytest.mark.parametrize("modal", [True, False], ids=["modal", "page"])
+@pytest.mark.parametrize("language,presentation", [("en", "radio"), ("en", "buttons"), ("de", "radio")])
+def test_view_terminal_conflict(
+    client_user_campaign_change, campaign_active, monkeypatch, language, presentation, modal
+):
+    seen = {}
+
+    def race(view, context):
+        seen["form"] = context["form"]
+        seen["object"] = view.object
+        assert view.object.state == CampaignState.ACTIVE
+        assert Campaign.objects.filter(pk=view.object.pk).update(state=CampaignState.SUCCESS) == 1
+
+    view_class = views.GuardedCampaignWorkflowView
+    monkeypatch.setattr(view_class, "cv_modal", modal)
+    monkeypatch.setattr(view_class, "cv_transition_presentation", presentation)
+    monkeypatch.setattr(view_class, "cv_post_hook", race)
+    url = reverse(views.cv_guarded_campaign.get_router_name("workflow"), args=[campaign_active.pk])
+    raw_comment = "  Abbrechen und später prüfen  "
+    raw_extra = "  zusätzliche Daten  "
+    message = (
+        "Dieses Objekt wurde inzwischen geändert." if language == "de" else "This object was changed in the meantime."
+    )
+    with override(language):
+        response = client_user_campaign_change.post(
+            url,
+            {"transition": "wf_cancel_active", "comment": raw_comment, "extra": raw_extra},
+            headers={"X-CV-Modal": "true"} if modal else {},
+        )
+        assert response.status_code == (422 if modal else 200)
+        template = (
+            "crud_views/view_custom_form.content.html" if modal else "crud_views_workflow/view_workflow.action.html"
+        )
+        assert template in [item.name for item in response.templates]
+        form = response.context["form"]
+        assert form is seen["form"]
+        assert form.is_bound
+        assert form.data["comment"] == raw_comment
+        assert form.data["extra"] == raw_extra
+        assert form.errors == {"transition": [message]}
+        assert form.has_error("transition", "concurrent_transition")
+
+    fresh = response.context["object"]
+    assert fresh is not seen["object"]
+    assert fresh.state == CampaignState.SUCCESS
+    assert response.context["has_workflow_choices"] is False
+    field = form.fields["transition"]
+    assert not list(field.choices)
+    if presentation == "buttons":
+        assert not field.widget.actions
+    assert Campaign.objects.get(pk=campaign_active.pk).state == CampaignState.SUCCESS
+    assert not WorkflowInfo.objects.exists()
+    assert not list(get_messages(response.wsgi_request))
+
+    document = html.fromstring(response.content.decode(response.charset))
+    assert document.text_content().count(message) == 1
+    assert not document.cssselect('[name="transition"], form.cv-form [type="submit"]')
+    if modal and presentation == "buttons":
+        (group,) = document.cssselect('.is-invalid[role="group"]')
+        (feedback,) = document.cssselect(".invalid-feedback")
+        error_id = f"error_1_{form['transition'].auto_id}"
+        assert error_id in group.get("aria-describedby", "").split()
+        assert document.get_element_by_id(error_id).text_content().strip() == message
+        _assert_descriptions(document, [form])
+    else:
+        (feedback,) = document.cssselect('.alert-danger[role="alert"]')
+    assert feedback.text_content().strip() == message
+    if modal:
+        (owner,) = document.cssselect("form.cv-form")
+        (extra,) = owner.cssselect('input[name="extra"]')
+        assert extra.get("value") == raw_extra
+        assert extra in feedback.xpath("following::input")
+        (comment,) = owner.cssselect('input[type="hidden"][name="comment"]')
+        assert comment.get("value") == raw_comment
+        (cancel,) = owner.cssselect("button")
+        assert cancel.get("name") == "reset"
+        assert cancel.get("type") == "button"
+    else:
+        notice = (
+            "Für den aktuellen Zustand sind keine Workflow-Schritte verfügbar."
+            if language == "de"
+            else "There are no workflow steps available from the current state."
+        )
+        assert notice in document.text_content()
+        assert not document.cssselect('form.cv-form, input[name="csrfmiddlewaretoken"]')
+
+
+@pytest.mark.usefixtures("refuse_success")
 def test_view_old_page(client_user_campaign_change, campaign_new, guarded_url):
     Campaign.objects.filter(pk=campaign_new.pk).update(state=CampaignState.ACTIVE)
     response = client_user_campaign_change.post(

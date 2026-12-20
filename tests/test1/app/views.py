@@ -48,7 +48,18 @@ from crud_views_polymorphic.lib.create_select import PolymorphicContentTypeForm
 from crud_views_polymorphic.lib.delete import PolymorphicDeleteViewPermissionRequired
 from crud_views_workflow.lib.forms import WorkflowForm
 from crud_views_workflow.lib.views import WorkflowViewPermissionRequired
-from tests.test1.app.models import Author, Book, Campaign, Car, Genre, Publisher, Truck, Vehicle, WorkflowRequest
+from tests.test1.app.models import (
+    Author,
+    Book,
+    Campaign,
+    Car,
+    Genre,
+    GuardedCampaign,
+    Publisher,
+    Truck,
+    Vehicle,
+    WorkflowRequest,
+)
 
 cv_author = ViewSet(model=Author, name="author", icon_header="fa-regular fa-user")
 
@@ -636,6 +647,27 @@ class CampaignWorkflowView(CrispyViewMixin, MessageMixin, WorkflowViewPermission
     cv_context_actions = ["list", "detail", "workflow"]
     cv_viewset = cv_campaign
     form_class = CampaignWorkflowForm
+
+
+cv_guarded_campaign = ViewSet(model=GuardedCampaign, name="guarded_campaign")
+
+
+class GuardedCampaignWorkflowForm(WorkflowForm):
+    extra = CharField()
+
+    class Meta(WorkflowForm.Meta):
+        model = GuardedCampaign
+
+    def get_layout_fields(self):
+        return (*super().get_layout_fields(), Row(Column4("extra")))
+
+
+class GuardedCampaignWorkflowView(CrispyViewMixin, MessageMixin, WorkflowViewPermissionRequired):
+    cv_viewset = cv_guarded_campaign
+    form_class = GuardedCampaignWorkflowForm
+    cv_context_actions = ["workflow"]
+    cv_success_key = "workflow"
+    cv_cancel_key = None
 
 
 cv_workflowrequest = ViewSet(model=WorkflowRequest, name="workflowrequest")

@@ -158,8 +158,11 @@ def test_view_conflict(
     (fresh,) = reloads
     assert response.context["object"] is fresh
     assert fresh.state == CampaignState.ACTIVE
-    assert document.xpath('//textarea[@name="comment"]/text()') == [raw_comment]
-    assert document.xpath('//input[@name="extra"]/@value') == [raw_extra]
+    (comment,) = document.cssselect('textarea[name="comment"]')
+    (extra,) = document.cssselect('input[name="extra"]')
+    # lxml retains the initial newline from Django's textarea template.
+    assert comment.text_content().removeprefix("\n") == raw_comment
+    assert extra.get("value") == raw_extra
     expected = ["wf_cancel_active", "wf_done"]
     field = form.fields["transition"]
     assert sorted(name for name, _ in field.choices) == expected

@@ -1,7 +1,10 @@
 from django.contrib.auth import get_user_model
+from django.db import models
 from django.test import TestCase
 from django.urls import reverse
+from django_fsm import ConcurrentTransitionMixin
 
+from crud_views_workflow.lib import WorkflowModelMixin
 from crud_views_workflow.models import WorkflowInfo
 from workflow.models import Campaign, CampaignState
 
@@ -17,6 +20,9 @@ class WorkflowTestCase(TestCase):
 
 
 class CampaignWorkflowTest(WorkflowTestCase):
+    def test_guarded_campaign_base_order(self):
+        self.assertEqual(Campaign.__bases__, (ConcurrentTransitionMixin, WorkflowModelMixin, models.Model))
+
     def test_list_renders_with_snippets(self):
         resp = self.client.get(reverse("campaign-list"))
         self.assertEqual(resp.status_code, 200)

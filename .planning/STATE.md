@@ -5,13 +5,13 @@ current_phase: 08
 current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
 current_plan: 3
 status: executing
-stopped_at: Phase 08 wave 1 complete; review before untagged rc1 cut
-last_updated: "2026-12-20T09:42:28.086Z"
-last_activity: 2026-12-15
+stopped_at: Phase 07.5 context gathered
+last_updated: "2026-12-20T12:38:56.588Z"
+last_activity: 2026-12-20
 last_activity_desc: "Completed quick task 261215-iuw; default model managers fixed and verified (#481)"
-state_head: c63b31205ca93833d8a2e601e325d1db7316d2d4
+state_head: 4fe0006cf027575bb2c7057026af5b4c250317b3
 progress:
-  total_phases: 84
+  total_phases: 85
   completed_phases: 81
   total_plans: 439
   completed_plans: 437
@@ -34,13 +34,13 @@ Current Plan: 3
 Total Plans in Phase: 4
 Status: Ready to execute
 Last activity: 2026-12-20 — Completed quick task 261220-d4p: Document the default model manager fix (issue 481)
-Next: $gsd-execute-phase 8
-Next unfinished phase: $gsd-execute-phase 8
+Next: $gsd-plan-phase 07.5
+Next unfinished phase: $gsd-plan-phase 07.5
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 84
+Total Phases: 85
 Completed Phases: 81
-Progress: [█████████░] 96%
+Progress: [█████████░] 95%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -203,12 +203,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 - Phase 07.3 inserted after Phase 7: Render stock card actions without filled buttons and document the emphasis rule (#466) (URGENT)
 - Phase 07.4 inserted after Phase 07.3: Showcase CoreUI and Tabler in the docs and public Theming page (#470); approved GSD handover includes the same four Orders/Order detail screenshots in both locations. Phase 06.69 remains the active verification task.
+- Phase 07.5 inserted after Phase 07: Report concurrent workflow transitions as refusals (#483) (URGENT)
 
 ## Session Continuity
 
-Last session: 2026-12-07T17:34:14.157Z
-Stopped at: Phase 08 wave 1 complete; review before untagged rc1 cut
-Resume file: .planning/phases/08-cut-1-0-0rc1-and-launch-it-with-the-themes-extensions-and-th/08-03-PLAN.md
+Last session: 2026-12-20T12:38:39.183Z
+Stopped at: Phase 07.5 context gathered
+Resume file: .planning/phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

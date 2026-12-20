@@ -3434,15 +3434,18 @@ Plans:
 8. Record the removal, behavior change and documentation addition in the changelog. Cover both caller migrations in `docs/migrating-1.0.md` per decision 12.
 9. Include the new message in the German workflow catalogue.
 
-**Plans:** 3 plans
+**Plans:** 4 plans
 
 Plans:
 **Wave 1**
-- [ ] 07.5-01-PLAN.md — Report guarded save conflicts on the workflow form and helper, test rollback and translate the message (wave 1).
+- [ ] 07.5-01-PLAN.md — Report guarded save conflicts through the helper and workflow form, verify refreshed actions and translate the message (wave 1).
 - [ ] 07.5-02-PLAN.md — Opt the Bootstrap Campaign into state comparison and remove the unused model method (wave 1).
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 07.5-03-PLAN.md — Test the project update recipe and publish the concurrency limits, release notes and migration steps (wave 2).
+- [ ] 07.5-03-PLAN.md — Show conflicts when no workflow actions remain and test the project update recipe (wave 2).
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 07.5-04-PLAN.md — Publish the tested recipe, concurrency limits, release notes and migration steps, then run the integrated checks (wave 3).
 
 ### Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
 
@@ -3612,7 +3615,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 4/4 | Complete    | 2026-12-06 |
 | 07.3. Render stock card actions without filled buttons and document the emphasis rule (#466) | 1/1 | Complete    | 2026-12-06 |
 | 07.4. Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) | 3/3 | Complete    | 2026-12-07 |
-| 07.5. Report concurrent workflow transitions as refusals (#483) | 0/3 | Planned | - |
+| 07.5. Report concurrent workflow transitions as refusals (#483) | 0/4 | Planned | - |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 2/4 | In Progress | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

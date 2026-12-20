@@ -276,7 +276,7 @@
           },
           "astra-review": {
             "cli": "codex",
-            "model": "gpt-6-astra"
+            "model": "gpt-6.3-astra"
           },
           "grok-review": {
             "cli": "opencode",
@@ -308,58 +308,58 @@
       "blueprints": {
         "xhigh": {
           "session": {
-            "model": "gpt-6-astra",
+            "model": "gpt-6.3-astra",
             "effort": "xhigh"
           },
           "phases": {
             "planning": {
-              "model": "gpt-6-astra",
+              "model": "gpt-6.3-astra",
               "effort": "xhigh"
             },
             "discuss": {
-              "model": "gpt-6-astra",
+              "model": "gpt-6.3-astra",
               "effort": "xhigh"
             },
             "research": {
-              "model": "gpt-6-astra",
+              "model": "gpt-6.3-astra",
               "effort": "xhigh"
             },
             "execution": {
-              "model": "gpt-6-astra",
+              "model": "gpt-6.3-astra",
               "effort": "xhigh"
             },
             "verification": {
-              "model": "gpt-6-astra",
+              "model": "gpt-6.3-astra",
               "effort": "xhigh"
             }
           },
           "agents": {
             "gsd-nyquist-auditor": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "high"
             },
             "gsd-integration-checker": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "high"
             },
             "gsd-pattern-mapper": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-doc-verifier": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-research-synthesizer": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "high"
             },
             "gsd-codebase-mapper": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-intel-updater": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-doc-classifier": {
@@ -395,58 +395,58 @@
         },
         "high": {
           "session": {
-            "model": "gpt-6-astra",
+            "model": "gpt-6.3-astra",
             "effort": "high"
           },
           "phases": {
             "planning": {
-              "model": "gpt-6-astra",
+              "model": "gpt-6.3-astra",
               "effort": "high"
             },
             "discuss": {
-              "model": "gpt-6-astra",
+              "model": "gpt-6.3-astra",
               "effort": "high"
             },
             "research": {
-              "model": "gpt-6-astra",
+              "model": "gpt-6.3-astra",
               "effort": "high"
             },
             "execution": {
-              "model": "gpt-6-astra",
+              "model": "gpt-6.3-astra",
               "effort": "xhigh"
             },
             "verification": {
-              "model": "gpt-6-astra",
+              "model": "gpt-6.3-astra",
               "effort": "high"
             }
           },
           "agents": {
             "gsd-nyquist-auditor": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "high"
             },
             "gsd-integration-checker": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "high"
             },
             "gsd-pattern-mapper": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-doc-verifier": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-research-synthesizer": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "high"
             },
             "gsd-codebase-mapper": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-intel-updater": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-doc-classifier": {
@@ -482,58 +482,58 @@
         },
         "medium": {
           "session": {
-            "model": "gpt-6.1-sol",
+            "model": "gpt-6.2-sol",
             "effort": "medium"
           },
           "phases": {
             "planning": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "discuss": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "research": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "execution": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "verification": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             }
           },
           "agents": {
             "gsd-nyquist-auditor": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "high"
             },
             "gsd-integration-checker": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "high"
             },
             "gsd-pattern-mapper": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-doc-verifier": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-research-synthesizer": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "high"
             },
             "gsd-codebase-mapper": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-intel-updater": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-doc-classifier": {
@@ -596,31 +596,31 @@
           },
           "agents": {
             "gsd-nyquist-auditor": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "high"
             },
             "gsd-integration-checker": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "high"
             },
             "gsd-pattern-mapper": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-doc-verifier": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-research-synthesizer": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "high"
             },
             "gsd-codebase-mapper": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-intel-updater": {
-              "model": "gpt-6.1-sol",
+              "model": "gpt-6.2-sol",
               "effort": "medium"
             },
             "gsd-doc-classifier": {
@@ -663,7 +663,7 @@
           },
           "astra-review": {
             "cli": "codex",
-            "model": "gpt-6-astra"
+            "model": "gpt-6.3-astra"
           },
           "grok-review": {
             "cli": "opencode",

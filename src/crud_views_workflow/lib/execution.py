@@ -8,7 +8,7 @@ from .enums import WorkflowComment
 
 
 class _WorkflowRefusal(ValidationError):
-    """An expected refusal originating only from business or comment validation."""
+    """A business rule, a missing required comment or a conflict during the engine's save."""
 
     def __init__(self, *, field, error):
         self.field = field
@@ -60,6 +60,7 @@ def run_transition(object, name, *, user, comment=None):
 def _run_transition(object, name, *, user, comment=None, using, on_transition=None):
     # Keep model imports lazy so the public helper can be imported during app setup.
     from django.contrib.contenttypes.models import ContentType
+    from django_fsm import ConcurrentTransition
 
     from ..models import WorkflowInfo
 
@@ -86,7 +87,13 @@ def _run_transition(object, name, *, user, comment=None, using, on_transition=No
         comment = _check_transition_comment(policy, comment)
         state_old = object.state
         data = getattr(object, name)(by=user, comment=comment)
-        object.save(using=using)
+        try:
+            object.save(using=using)
+        except ConcurrentTransition as conflict:
+            raise _WorkflowRefusal(
+                field="transition",
+                error=ValidationError(_("This object was changed in the meantime."), code="concurrent_transition"),
+            ) from conflict
         content_type = ContentType.objects.db_manager(using).get_for_model(object)
         # Scalar FK values avoid consulting a history router while constructing
         # an unsaved WorkflowInfo; both identities already belong to this alias.

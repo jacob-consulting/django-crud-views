@@ -117,9 +117,7 @@ No failures occurred in any verification run.
 
 - Page placement: answered by the user before execution. The separate page `docs/reference/querysets.md` under Core
   views is approved.
-- Wording and emphasis: not reviewed by a person in this run. To read the result, run `task docs` and open
-  `http://localhost:8001/reference/querysets/`, the "Starting queryset of the helper" section of the Guardian page and
-  the new FAQ entry.
+- Wording and emphasis: approved by the user on 2026-12-20 after reading the served docs (port 9000).
 
 ## Deviations from Plan
 

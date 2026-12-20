@@ -208,6 +208,7 @@ def test_workflow_lib_names_resolve_to_the_same_objects_as_deep_paths():
     assert WorkflowComment is _comment
     assert WorkflowForm is _form
     assert WorkflowModelMixin is _mixin
+    assert not hasattr(WorkflowModelMixin, "state_increment")
     assert WorkflowView is _view
     assert WorkflowViewPermissionRequired is _view_perm
 

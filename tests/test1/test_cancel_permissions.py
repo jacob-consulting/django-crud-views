@@ -55,6 +55,7 @@ VALID_FORMS = {
     "book_bc": "BookBcUpdateView",
     "campaign": "CampaignWorkflowView",
     "genre": "GenreCreateView",
+    "guarded_campaign": "GuardedCampaignWorkflowView",
     "guardian_author": "GuardianAuthorCreateView GuardianAuthorUpdateView GuardianAuthorDeleteView",
     "guardian_author_origin": "GuardianAuthorOriginUpdateView",
     "guardian_book": "GuardianBookCreateView GuardianBookUpdateView GuardianBookDeleteView",

@@ -132,3 +132,42 @@ def test_unreleased_default_manager_fix_keeps_published_release_accessible():
     assert "filtered" in release
     assert "Guardian" in release
     assert "### Maintenance\n" in current_release_section(version="1.0.0rc1")
+
+
+def test_unreleased_workflow_conflicts_cover_483():
+    def subsection(text, heading):
+        return text.split(f"### {heading}\n", 1)[1].split("\n### ", 1)[0]
+
+    release = current_release_section(version="Unreleased")
+    removed = subsection(release, "Removed")
+    assert "(#483)" in removed
+    assert "WorkflowModelMixin.state_increment()" in removed
+    changed = subsection(release, "Changed")
+    assert "(#483)" in changed
+    for term in ("run_transition", "concurrent_transition", "workflow form", "modal", "view_workflow.action.html"):
+        assert term in changed
+    assert "docs/migrating-1.0.md#workflow-validation-and-database-alignment" in changed
+    added = subsection(release, "Added")
+    assert "(#483)" in added
+    assert "ConcurrentTransitionMixin" in added
+
+    docs = Path(__file__).resolve().parents[2] / "docs"
+    migration = (docs / "migrating-1.0.md").read_text(encoding="utf-8")
+    workflow = migration.split("## Workflow validation and database alignment\n", 1)[1]
+    workflow = workflow.split("\n## Dynamic Cancel navigation\n", 1)[0]
+    renderers = " ".join(subsection(workflow, "Optional buttons and custom renderers").split())
+    assert "Errors from the transition/save/history/`on_transition` itself still propagate" not in renderers
+    assert "There is no stale-object concurrency guarantee" not in renderers
+    saves = subsection(workflow, "Concurrent workflow saves")
+    for term in ("ConcurrentTransition", "run_transition", "ValidationError", "concurrent_transition"):
+        assert term in saves
+    removal = subsection(workflow, "Removed state increment")
+    assert "state_increment()" in removal
+    assert "state_version" in removal
+
+    reference = (docs / "reference/workflow_view.md").read_text(encoding="utf-8")
+    conflicts = reference.split("## Concurrent transitions\n", 1)[1].split("\n## ", 1)[0]
+    assert '"concurrent_transition"' in conflicts
+    lifecycle = (docs / "reference/request_lifecycle.md").read_text(encoding="utf-8")
+    checks = lifecycle.split("**Checks do not lock rows.**", 1)[1].split("\n- ", 1)[0]
+    assert "(workflow_view.md#concurrent-transitions)" in checks

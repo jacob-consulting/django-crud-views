@@ -1,12 +1,15 @@
 """Execute the published theme and ownership migrations through real renderers."""
 
+import ast
+import inspect
 import re
 import subprocess
 import sys
+import textwrap
 from pathlib import Path
 
 import pytest
-from django.core.exceptions import ImproperlyConfigured
+from django.core.exceptions import ImproperlyConfigured, ValidationError
 from django.template import Context, Template
 from django.test import RequestFactory, override_settings
 from lxml import html
@@ -15,6 +18,8 @@ from crud_views.lib import button_classes as bc
 from crud_views.lib.crispy import Column2, Column4, Column6, Column12
 from crud_views.lib.view.label_mode import default_label_mode, register_label_mode_defaults
 from crud_views_experimental.apps import CrudViewsExperimentalConfig
+from crud_views_workflow.lib import WorkflowForm
+from tests.test1.app.views import GuardedCampaignUpdateView
 from tests.test1.changelog import current_release_section
 from tests.test1.test_crispy_columns import render_column
 from tests.test1.test_form_frame import THEME_FRAME, _theme_templates
@@ -29,6 +34,7 @@ THEME = ROOT / "docs/reference/theme.md"
 MIGRATION = ROOT / "docs/migrating-1.0.md"
 WORKFLOW = ROOT / "docs/reference/workflow_view.md"
 BUTTONS = ROOT / "docs/reference/buttons.md"
+WORKFLOW_RECIPES = [(THEME, "### Copied workflow action template"), (MIGRATION, "### Workflow action body")]
 
 
 def test_experimental_class_reference_is_explicit_and_complete():
@@ -314,9 +320,7 @@ def test_standalone_library_form_recipe():
 
 @pytest.mark.parametrize("choices", [False, True])
 @pytest.mark.parametrize("modal", [False, True])
-@pytest.mark.parametrize(
-    "path,section", [(THEME, "### Copied workflow action template"), (MIGRATION, "### Workflow action body")]
-)
+@pytest.mark.parametrize("path,section", WORKFLOW_RECIPES)
 def test_copied_workflow_recipe(choices, modal, path, section):
     hostile = '<img src=x onerror="bad"> & literal'
     context = _context(_python("### Computed helper recipe")["ContactForm"](initial={"name": hostile}))
@@ -342,6 +346,51 @@ def test_copied_workflow_recipe(choices, modal, path, section):
         assert "csrfmiddlewaretoken" not in output
         assert not region.cssselect("h5, button, input")
         assert "There are no workflow steps available" in region.text_content()
+
+
+@pytest.mark.parametrize("path,section", WORKFLOW_RECIPES)
+@pytest.mark.parametrize("code", ["concurrent_transition", "invalid_choice"])
+def test_copied_workflow_recipe_terminal(path, section, code):
+    message = "This object was changed in the meantime."
+    conflict = code == "concurrent_transition"
+    form = WorkflowForm(
+        cv_view=None,
+        data={"transition": "wf_activate"},
+        choices=[("wf_activate", "Activate")] if conflict else [],
+        transition_comments={},
+    )
+    if conflict:
+        assert form.is_valid()
+        form.add_error("transition", ValidationError(message, code=code))
+        form._workflow_set_choices([], {})
+    else:
+        assert not form.is_valid()
+    assert form.has_error("transition", code)
+
+    context = _context(form)
+    context["has_workflow_choices"] = False
+    output = Template(recipe(path, section)).render(context)
+    tree = html.fragment_fromstring(output, create_parent="div")
+    assert "There are no workflow steps available from the current state." in tree.text_content()
+    assert "csrfmiddlewaretoken" not in output
+    assert not tree.cssselect("form, button, input, select, textarea")
+    if conflict:
+        (alert,) = tree.cssselect('.alert-danger[role="alert"]')
+        assert alert.text_content().strip() == message
+        assert tree.text_content().count(message) == 1
+    else:
+        assert not tree.cssselect('[role="alert"]')
+        assert message not in tree.text_content()
+
+
+def test_workflow_update_recipe():
+    source = recipe(WORKFLOW, "### Recover a full-page update", "python")
+    compile(source, str(WORKFLOW), "exec")
+    (view,) = [node for node in ast.parse(source).body if isinstance(node, ast.ClassDef)]
+    assert view.name == "CampaignUpdateView"
+    (post,) = [node for node in view.body if isinstance(node, ast.FunctionDef) and node.name == "post"]
+    tested = textwrap.dedent(inspect.getsource(GuardedCampaignUpdateView.post))
+    assert ast.dump(post) == ast.dump(ast.parse(tested).body[0])
 
 
 def test_workflow_presentation_docs():

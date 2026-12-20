@@ -9,10 +9,29 @@
   the rows that `objects` hid, in lists and at object URLs. See
   [Default model managers](docs/migrating-1.0.md#default-model-managers).
 
+### Removed
+
+- **Workflow counter** (#483) — Removed `WorkflowModelMixin.state_increment()`. Projects that supplied
+  their own `state_version` field must remove those calls or maintain the increment locally.
+
+### Changed
+
+- **Concurrent workflow saves** (#483) — If django-fsm refuses the engine's save, the workflow form shows a
+  transition error with refreshed choices on the page (200) or in the modal (422). The provisional
+  `run_transition` helper raises Django `ValidationError` with code `concurrent_transition`. Refresh copied
+  `view_workflow.action.html` templates so the message remains visible when no steps remain. See
+  [Workflow validation and database alignment](docs/migrating-1.0.md#workflow-validation-and-database-alignment).
+
 ### Fixed
 
 - **Default model managers** (#481): core and Guardian ViewSets use the configured default manager,
   supporting renamed managers and respecting filtered defaults while preserving explicitly supplied Guardian querysets.
+
+### Added
+
+- **Workflow guidance** (#483) — [Concurrent transitions](docs/reference/workflow_view.md#concurrent-transitions)
+  explains how to opt into `ConcurrentTransitionMixin`, what the state comparison covers and how to recover
+  a full-page edit after a conflict.
 
 ## 1.0.0rc1 — 2026-12-07
 

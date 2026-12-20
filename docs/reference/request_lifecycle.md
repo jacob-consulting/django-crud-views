@@ -33,8 +33,9 @@ Each handler has three phases:
 3. **Successful response:** register `cv_on_commit(context)` for the selected database and redirect. Under
    `ATOMIC_REQUESTS`, the callback runs when the surrounding request commits, after the view returns.
 
-Workflow expected business/comment refusals unwind the write boundaries before bound redisplay. They do not reach
-the success hook, redirect or commit callback. Other execution errors propagate after rollback.
+Workflow refusals for business rules, required comments or a concurrent transition at save time unwind
+the write boundaries before bound redisplay. They skip the success hook, redirect and commit callback.
+Other execution errors propagate after rollback.
 
 ## Call chains
 
@@ -63,10 +64,16 @@ get_object → get_context_data → cv_post_hook → cv_form_is_valid
   invalid or expected refusal: cv_form_invalid_hook → cv_form_invalid
 ```
 
-Only business-hook and required-comment refusals become transition/comment field errors. Exceptions from the
-transition, save, history or `on_transition` (including their `ValidationError`) retain ordinary propagation.
-Fresh reload avoids reusing mutated protected-FSM state; raw bound custom/comment values remain available.
-Normal invalid responses are 200 and modal invalid responses are 422. See
+Business refusals attach to `transition` and missing required comments to `comment`. A `ConcurrentTransition`
+escaping the engine's `object.save()` adds “This object was changed in the meantime.” to `transition`.
+This includes conflicts from an overridden save or a signal receiver saving another row. The provisional
+`run_transition` helper raises Django `ValidationError` with code `"concurrent_transition"` for this refusal.
+Other save errors propagate, as do exceptions from the transition method, history or `on_transition`,
+including their own `ConcurrentTransition` or `ValidationError`.
+
+After rollback the view reloads through the scoped queryset on the selected database. This avoids reusing
+mutated protected-FSM state. The same bound form retains raw comment and custom values and gets fresh choices.
+The losing attempt writes no history. Invalid pages return 200 and invalid modals return 422. See
 [workflow execution](workflow_view.md#standalone-execution-and-refusal-behavior).
 
 ### Delete views
@@ -151,7 +158,7 @@ of the transition.
 
 Success messages (`MessageMixin`, action messages) are queued inside the transaction. If a later
 hook raises, the write is rolled back but the message may still be shown on the next page.
-An expected workflow business/comment refusal occurs before the success hook and queues no success message.
+Workflow business, required-comment and save-conflict refusals all precede the success hook and queue no success message.
 
 ## Transactions
 
@@ -418,6 +425,8 @@ their own instance-hinted, pinned selectors described above, and on a nested Vie
 - **Checks do not lock rows.** Delete protection (`cv_check_delete_protection`) runs before the
   transaction; the workflow permission check runs inside it but against an object loaded without a
   row lock (no `select_for_update`). Two concurrent requests can both pass the check.
+  An optional state comparison can detect [concurrent transitions](workflow_view.md#concurrent-transitions)
+  when saving. It does not guard other fields or recheck permissions.
 - **Inner blocks are always atomic.** Formset saves and workflow transitions keep their own
   `atomic()` even with `cv_atomic = False`.
 

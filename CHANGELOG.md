@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Breaking
+
+- **Default model managers** (#481): ViewSet querysets and the Guardian helper fallback read the model's default
+  manager instead of `Model.objects`. A model whose filtered `objects` manager is not its default manager now shows
+  the rows that `objects` hid, in lists and at object URLs. See
+  [Default model managers](docs/migrating-1.0.md#default-model-managers).
+
 ### Fixed
 
 - **Default model managers** (#481): core and Guardian ViewSets use the configured default manager,

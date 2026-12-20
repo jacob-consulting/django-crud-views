@@ -25,6 +25,7 @@ ordered by release and issue.
     - [Generated breadcrumb links](#generated-breadcrumb-links)
     - [Link-consumer changes](#link-consumer-changes)
 - [Child-link parent permissions](#child-link-parent-permissions)
+- [Default model managers](#default-model-managers)
 - [Resource manage registration](#resource-manage-registration)
 - [Numbered column custom renderers](#numbered-column-custom-renderers)
 - [Workflow validation and database alignment](#workflow-validation-and-database-alignment)
@@ -177,6 +178,8 @@ about these.
   explicit concrete-compatible parent first, or a declared-model foreign-key own child fitting solely as a child.
   Pass `folder.parent` explicitly for a Folder's containing row. Package controls use the request-resolved URL parent, and the
   documented filter and object-only denials remain ([Nested Guardian create access](#nested-guardian-create-access)).
+- [ ] A model whose filtered `objects` manager is not its default manager shows the rows that `objects` hid, in
+  lists and at object URLs ([Default model managers](#default-model-managers)).
 - [ ] A custom `cv_filter_related_objects` that returns `related.protected` unfiltered shows labels the user may not
   view ([Delete previews and protected objects](#delete-previews-and-protected-objects)).
 
@@ -694,6 +697,72 @@ See [measured costs and configuration failures](reference/context_buttons.md#per
 for the current and historical runtime/cache conditions,
 [Guardian grant lifetime](reference/guardian.md#object-grant-lifetime) and
 [the request boundary](reference/nested.md#visible-links-and-buttons).
+
+## Default model managers
+
+Issue [#481](https://github.com/jacob-consulting/django-crud-views/issues/481) changes the manager every ViewSet
+queryset starts from: `ViewSet.get_queryset()` reads the model's default manager, `Model._default_manager`, where it
+read `Model.objects` before. `GuardianViewSet.get_objects_for_user()` does the same when no `qs` is passed. Django
+picks the default manager as the one named by `Meta.default_manager_name`, otherwise the first manager declared on
+the model, otherwise the automatic `objects`.
+
+For most models `objects` is the default manager and nothing changes. Where the two differ, the views show different
+rows and raise nothing:
+
+| The model has | Before | Now |
+|---|---|---|
+| A filtered `objects` and an unfiltered default manager | Only the rows of `objects` | Every row of the default manager: rows that `objects` hid are listed, and their detail, update, delete and action URLs resolve |
+| An unfiltered `objects` and a filtered default manager | Every row | Only the rows of the default manager; the URL of a hidden row answers 404 |
+| No manager named `objects` | `AttributeError` | The rows of the default manager |
+
+The first row needs a review before you upgrade, because it can expose rows such as soft-deleted records. It arises
+without `Meta.default_manager_name` too: a manager declared on the model class itself comes before the managers it
+inherits from an abstract base class. Here `all_objects` is the default manager of `Book`:
+
+```python
+from django.db import models
+
+
+class ActiveManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(deleted_at__isnull=True)
+
+
+class SoftDeleteModel(models.Model):
+    deleted_at = models.DateTimeField(null=True, blank=True)
+
+    objects = ActiveManager()
+
+    class Meta:
+        abstract = True
+
+
+class Book(SoftDeleteModel):
+    title = models.CharField(max_length=200)
+
+    all_objects = models.Manager()
+```
+
+To list the models whose default manager is not `objects`, run this in `manage.py shell`:
+
+```python
+from django.apps import apps
+
+for model in apps.get_models():
+    if model._default_manager.name != "objects":
+        print(model._meta.label, model._default_manager.name)
+```
+
+For each listed model that has a ViewSet, decide which rows its views should show:
+
+- **Keep the rows of `objects` everywhere:** make it the default manager with `default_manager_name = "objects"` in
+  the model's `Meta`. Django itself then uses that manager wherever it reads the default manager.
+- **Keep them in the views only:** override `get_queryset` on a `ViewSet` subclass and build the queryset from
+  `objects`. That queryset carries neither the parent filter nor the ViewSet ordering; see
+  [Reading through another manager](reference/querysets.md#reading-through-another-manager). For the Guardian helper,
+  pass the queryset as `qs`; see
+  [Starting queryset of the helper](reference/guardian.md#starting-queryset-of-the-helper).
+- **Accept the rows of the default manager:** change nothing.
 
 ## Resource manage registration
 

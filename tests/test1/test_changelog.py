@@ -122,6 +122,9 @@ def test_current_release_section_version_is_keyword_only():
 def test_unreleased_default_manager_fix_keeps_published_release_accessible():
     release = current_release_section()
     assert release == current_release_section(version="Unreleased")
+    breaking = release.split("### Breaking\n", 1)[1].split("\n### ", 1)[0]
+    assert "(#481)" in breaking
+    assert "docs/migrating-1.0.md#default-model-managers" in breaking
     assert "### Fixed\n" in release
     assert "(#481)" in release
     assert "configured default manager" in release

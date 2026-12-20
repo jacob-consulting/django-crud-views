@@ -22,8 +22,15 @@ A [Resource](resources.md) ViewSet has no queryset; calling `ViewSet.get_queryse
 
 !!! note "Changed after 1.0.0rc1"
     Releases up to and including 1.0.0rc1 always read `Model.objects`. A model without a manager of that name failed
-    with `AttributeError`. A model with an unfiltered `objects` manager and a different default manager showed rows
-    the default manager hides; those rows are no longer listed or reachable. See
+    with `AttributeError`. Where `objects` and the default manager differ, the rows change in one of two directions:
+
+    - **Fewer rows:** `objects` is unfiltered and the default manager filters. Rows the default manager hides are no
+      longer listed or reachable.
+    - **More rows:** `objects` filters and the default manager does not. Rows that `objects` hid are now listed, and
+      their detail, update, delete and action URLs resolve.
+
+    See [Default model managers](../migrating-1.0.md#default-model-managers) in the migration guide for how to find
+    affected models and keep the earlier rows, and
     [issue 481](https://github.com/jacob-consulting/django-crud-views/issues/481).
 
 ## Relying on the default manager

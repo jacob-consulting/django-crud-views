@@ -16,8 +16,9 @@
 
 ### Changed
 
-- **Concurrent workflow saves** (#483) — If django-fsm refuses the engine's save, the workflow form shows a
-  transition error with refreshed choices on the page (200) or in the modal (422). The provisional
+- **Concurrent workflow saves** (#483) — If django-fsm refuses the engine's save and the scoped reload succeeds,
+  the workflow form shows a transition error with refreshed choices on the page (200) or in the modal (422).
+  Objects that have left the scoped queryset still return 404. The provisional
   `run_transition` helper raises Django `ValidationError` with code `concurrent_transition`. Refresh copied
   `view_workflow.action.html` templates so the message remains visible when no steps remain. See
   [Workflow validation and database alignment](docs/migrating-1.0.md#workflow-validation-and-database-alignment).

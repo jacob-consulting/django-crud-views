@@ -112,6 +112,9 @@ class Campaign(ConcurrentTransitionMixin, WorkflowModelMixin, models.Model):
 
 ### 2. Define the ViewSet and views
 
+This ViewSet registers only the workflow view. After a successful transition it returns to the same
+page. Set `cv_cancel_key` to a registered sibling key if you add a Cancel destination later.
+
 ```python
 from crud_views.lib.crispy import CrispyViewMixin
 from crud_views.lib.views import MessageMixin
@@ -128,7 +131,9 @@ class CampaignWorkflowForm(WorkflowForm):
 
 
 class CampaignWorkflowView(CrispyViewMixin, MessageMixin, WorkflowView):
-    cv_context_actions = ["list", "detail", "workflow"]
+    cv_context_actions = ["workflow"]
+    cv_success_key = "workflow"
+    cv_cancel_key = None
     cv_viewset = cv_campaign
     form_class = CampaignWorkflowForm
 ```
@@ -137,6 +142,8 @@ class CampaignWorkflowView(CrispyViewMixin, MessageMixin, WorkflowView):
 
 ```python
 # urls.py
+from .views import cv_campaign
+
 urlpatterns = cv_campaign.urlpatterns
 ```
 
@@ -154,14 +161,16 @@ from the URL `pk` parameter, render the transition form, and process the selecte
 Authenticated users without the required permission receive a 403; anonymous users are redirected to
 the login page.
 
-Use `WorkflowViewPermissionRequired` for production views:
+For production, replace the view class above with this permission-checked version.
 
 ```python
 from crud_views_workflow.lib import WorkflowViewPermissionRequired
 
 
 class CampaignWorkflowView(CrispyViewMixin, MessageMixin, WorkflowViewPermissionRequired):
-    cv_context_actions = ["list", "detail", "workflow"]
+    cv_context_actions = ["workflow"]
+    cv_success_key = "workflow"
+    cv_cancel_key = None
     cv_viewset = cv_campaign
     form_class = CampaignWorkflowForm
 ```
@@ -593,11 +602,11 @@ came from this object, an overridden save or a signal receiver saving another gu
 propagate. So do exceptions from the transition method, history writes or `on_transition`, including their own
 `ConcurrentTransition` or `ValidationError`.
 
-After an execution refusal the write transactions unwind. The view reloads the object through the scoped
-queryset on the selected database and refreshes the choices on the same bound form. It retains raw comment
-and custom input. The refused attempt commits no state or history and produces no success message, redirect
-or success commit callback. With choices, users see the refreshed controls. Invalid pages return 200 and
-invalid modals return 422.
+After an execution refusal the write transactions unwind. The refused attempt commits no state or history
+and produces no success message, redirect or success commit callback. The view reloads the object through
+the scoped queryset on the selected database. If the winning transition moves the object outside that
+queryset, the normal 404 response applies. When the reload succeeds, the view refreshes the choices on
+the same bound form and retains raw comment and custom input. The page returns 200 and the modal returns 422.
 
 If the winning state leaves no choices, the page shows the conflict alongside the no-steps notice. It omits
 the action form and posted values from the HTML. The modal keeps its generic form with a visible error,
@@ -663,7 +672,10 @@ Keep these limits in mind when choosing the guard.
   can then record history for it.
 - This behavior assumes default isolation, including PostgreSQL Read Committed. Under stricter isolation
   the database may raise a serialization error, which propagates.
-- Load the state column on guarded models. Deferring it costs an extra query per instance.
+- Load every FSM field on the initial lookup and on the scoped reload. Include them in `only()` and keep
+  them out of `defer()`. The guard reads them during construction, before Django sets the instance's
+  database alias. A deferred field can cost an extra query per instance or load state from the wrong
+  database. Guarded multi-database querysets with deferred FSM fields are unsupported.
 
 The losing transition method has already run. Leave saving to the engine. Both django-fsm signals,
 `pre_transition` and `post_transition`, can fire before a losing save, even though the view's

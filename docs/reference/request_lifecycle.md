@@ -72,8 +72,9 @@ Other save errors propagate, as do exceptions from the transition method, histor
 including their own `ConcurrentTransition` or `ValidationError`.
 
 After rollback the view reloads through the scoped queryset on the selected database. This avoids reusing
-mutated protected-FSM state. The same bound form retains raw comment and custom values and gets fresh choices.
-The losing attempt writes no history. Invalid pages return 200 and invalid modals return 422. See
+mutated protected-FSM state. If the object has left that queryset, the view returns 404. On a successful
+reload the same bound form retains raw comment and custom values and gets fresh choices. The page returns
+200 and the modal returns 422. The losing attempt writes no history. See
 [workflow execution](workflow_view.md#standalone-execution-and-refusal-behavior).
 
 ### Delete views

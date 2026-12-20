@@ -270,7 +270,7 @@ def test_actual_consumer_imports_match_policy():
         ("object_detail_badges.md", 6, "crud_views_object_detail.lib", ["x", "BadgeConfig"]),
         ("object_detail_configuration.md", 22, "crud_views_object_detail.lib", ["x"]),
         ("object_detail_links.md", 6, "crud_views_object_detail.lib", ["x", "LinkConfig"]),
-        ("workflow_view.md", 756, "crud_views_workflow.lib", ["WorkflowComment"]),
+        ("workflow_view.md", 768, "crud_views_workflow.lib", ["WorkflowComment"]),
     ],
 )
 def test_actual_incomplete_fences_retain_imports_and_locations(page, start, module, names):

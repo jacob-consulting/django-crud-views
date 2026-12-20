@@ -844,6 +844,10 @@ that database, retaining every existing authorization, tenant, parent and object
 previously loaded inputs. DeleteView's separate support for a differently loaded target is unchanged and does not
 apply to workflow.
 
+With `ConcurrentTransitionMixin`, load every FSM field on both the initial lookup and the scoped reload.
+Include those fields in `only()` and keep them out of `defer()`. Deferring them on a guarded multi-database
+queryset is unsupported because the guard can read state from the wrong database during construction.
+
 For programmatic use, establish both saved inputs on the intended write database through application-authorized
 queries before calling the helper:
 
@@ -890,8 +894,9 @@ submit control in tree order when enabled; it does not skip a disabled first con
 for a newline.
 
 If a business rule blocks a step, a required comment is missing or the save detects a conflict during
-execution, the write blocks unwind before the view adds field errors. The attempt leaves no history, success
-message, redirect or success callback. Only `ConcurrentTransition` escaping the engine's `object.save()`
+execution, the write blocks unwind. The view adds field errors on a successful scoped reload. An object
+that has left the scoped queryset yields a 404. The attempt leaves no history, success message, redirect
+or success callback. Only `ConcurrentTransition` escaping the engine's `object.save()`
 becomes a conflict refusal.
 Other save errors propagate. Exceptions from transition methods, history writes and `on_transition` also
 propagate, including their own `ValidationError` or `ConcurrentTransition`. Use the selected database for

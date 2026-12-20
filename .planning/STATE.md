@@ -5,11 +5,11 @@ current_phase: "07.5"
 current_phase_name: "Report concurrent workflow transitions as refusals (#483)"
 current_plan: 4
 status: verifying
-stopped_at: Completed 07.5-04-PLAN.md
-last_updated: "2026-12-20T21:32:34.055Z"
+stopped_at: Phase 07.5 awaits human verification, starting at UAT item 1
+last_updated: "2026-12-20T22:29:26.855Z"
 last_activity: 2026-12-20
-last_activity_desc: Phase 07.5 execution started
-state_head: 5b4935949ce60f26b314ed6ee3e093bb15805fe6
+last_activity_desc: Phase 07.5 verified 21/21 technical checks and saved four pending UAT items
+state_head: c77afefc45be2949d6ea7ccc421a822f4c0abe22
 progress:
   total_phases: 85
   completed_phases: 81
@@ -29,13 +29,13 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-07), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 07.5 (Report concurrent workflow transitions as refusals (#483)) — EXECUTING
+Phase: 07.5 (Report concurrent workflow transitions as refusals (#483)) — VERIFYING
 Current Plan: 4
 Total Plans in Phase: 4
-Status: Phase complete — ready for verification
-Last activity: 2026-12-20 — Phase 07.5 execution started
-Next: $gsd-execute-phase 07.5
-Next unfinished phase: $gsd-execute-phase 07.5
+Status: Verifying phase 07.5
+Last activity: 2026-12-20 — Phase 07.5 verified 21/21 technical checks and saved four pending UAT items
+Next: $gsd-verify-work 07.5
+Next unfinished phase: $gsd-verify-work 07.5
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 85
@@ -45,6 +45,11 @@ Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are 
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
+
+- Phase 07.5 has four pending [maintainer checks](phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-UAT.md)
+  covering the German message, terminal forms, adoption guide and release notes. All four plans ran.
+  The verifier confirmed 21/21 technical checks, and all three review findings are fixed.
+  The concurrency tests used stale SQLite instances. Live contention and screen-reader behavior remain untested.
 
 - Phase 08 resumes at 08-03 in its existing worktree after wave 1. Its release gates are unchanged.
 
@@ -217,9 +222,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-20T21:32:15.277Z
-Stopped at: Completed 07.5-04-PLAN.md
-Resume file: None
+Last session: 2026-12-20T22:29:08.031Z
+Stopped at: Phase 07.5 awaits human verification, starting at UAT item 1
+Resume file: .planning/phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-UAT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

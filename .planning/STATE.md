@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "07.5"
 current_phase_name: "Report concurrent workflow transitions as refusals (#483)"
-current_plan: 1
+current_plan: 2
 status: executing
-stopped_at: Phase 07.5 plans converged after five review cycles
-last_updated: "2026-12-20T16:33:52.988Z"
+stopped_at: Completed 07.5-01-PLAN.md
+last_updated: "2026-12-20T21:02:27.056Z"
 last_activity: 2026-12-20
-last_activity_desc: Phase 07.5 review converged with four plans in three waves
-state_head: 384d9368fa2f9ea757e43f48f151ca50b2cd5e30
+last_activity_desc: Phase 07.5 execution started
+state_head: 4fd08b2989d43eba8eced22431b6cc539a2a2319
 progress:
   total_phases: 85
   completed_phases: 81
   total_plans: 443
-  completed_plans: 437
+  completed_plans: 438
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -29,11 +29,11 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-07), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 07.5 (Report concurrent workflow transitions as refusals (#483)) — READY TO EXECUTE
-Current Plan: 1
+Phase: 07.5 (Report concurrent workflow transitions as refusals (#483)) — EXECUTING
+Current Plan: 2
 Total Plans in Phase: 4
 Status: Ready to execute
-Last activity: 2026-12-20 — Phase 07.5 review converged with four plans in three waves
+Last activity: 2026-12-20 — Phase 07.5 execution started
 Next: $gsd-execute-phase 07.5
 Next unfinished phase: $gsd-execute-phase 07.5
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
@@ -156,6 +156,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 07.4]: Promote only the existing Theming URL node after the root groups; retain English catalogue fields and UI home grouping.
 - [Phase 07.4]: Keep downstream alex/demo instructions within the showcase while preserving the shared upstream account banner.
 - [Phase 07.4]: Apply generated showcase translations without absorbing unrelated extraction drift; preserve the repository deterministic MO format.
+- [Phase 07.5]: Convert ConcurrentTransition only at the engine save and preserve the original cause for diagnostics.
+- [Phase 07.5]: Use a guarded test proxy with shared routing and preserve the four-query baseline for ordinary Campaign saves.
 
 ### Pending Todos and Concerns
 
@@ -209,9 +211,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-20T16:33:53.183Z
-Stopped at: Phase 07.5 plans converged after five review cycles
-Resume file: .planning/phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-01-PLAN.md
+Last session: 2026-12-20T21:02:08.750Z
+Stopped at: Completed 07.5-01-PLAN.md
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.
@@ -231,6 +233,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 07.3 P01 | 30min | 3 tasks | 15 files |
 | Phase 07.4 P01 | 10min continuation | 3 tasks | 9 files |
 | Phase 07.4 P02 | 13min | 3 tasks | 7 files |
+| Phase 07.5 P01 | 6min | 2 tasks | 9 files |
 
 ### Quick Tasks Completed
 

@@ -4,12 +4,12 @@ milestone: v1.0
 current_phase: "08.1"
 current_phase_name: "Check access on built-in table links by default (#487)"
 current_plan: Not started
-status: planned
-stopped_at: Phase 08.1 planned for review
-last_updated: "2026-12-21T11:32:32.275Z"
+status: Ready to execute
+stopped_at: Phase 08.1 plans revised after review
+last_updated: "2026-12-21T12:06:29.282Z"
 last_activity: 2026-12-21
-last_activity_desc: Phase 08.1 planned for review
-state_head: 0f1d4142cf6756149915389e19d5757a0824ec1a
+last_activity_desc: Phase 08.1 plans revised after review
+state_head: aa22561bf44835d688a1d65bf0c9f39f94393cf8
 progress:
   total_phases: 86
   completed_phases: 82
@@ -226,7 +226,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Session Continuity
 
 Last session: 2026-12-21T11:32:14.281Z
-Stopped at: Phase 08.1 planned for review
+Stopped at: Phase 08.1 plans revised after review
 Resume file: .planning/phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

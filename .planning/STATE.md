@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.1"
 current_phase_name: "Check access on built-in table links by default (#487)"
-current_plan: Not started
-status: Ready to execute
-stopped_at: Phase 08.1 manual review complete, awaiting Phase 8
-last_updated: "2026-12-21T14:22:31.423Z"
+current_plan: 2
+status: executing
+stopped_at: Completed 08.1-01-PLAN.md
+last_updated: "2026-12-21T14:50:42.624Z"
 last_activity: 2026-12-21
-last_activity_desc: Phase 08.1 manual plan review complete
-state_head: 073b7a5430bcc0d29295e83f22cdcbcc4f83fd78
+last_activity_desc: Phase 08.1 plan 01 completed and verified
+state_head: fed24ddd6789b2e0657e1ddb40d961fc28e4cb54
 progress:
   total_phases: 86
   completed_phases: 82
   total_plans: 446
-  completed_plans: 441
+  completed_plans: 442
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -25,16 +25,16 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-21), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 08.1 — Plans for #487 reviewed and awaiting Phase 8
+**Current focus:** Phase 08.1 — Check access on built-in table links by default (#487)
 
 ## Current Position
 
-Phase: 08.1 (Check access on built-in table links by default (#487)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 08.1 (Check access on built-in table links by default (#487)) — EXECUTING
+Current Plan: 2
 Total Plans in Phase: 3
-Status: Ready to execute
-Last activity: 2026-12-21 — Phase 08.1 manual plan review complete
-Next: $gsd-execute-phase 08.1 after Phase 8 completes
+Status: Executing Phase 08.1
+Last activity: 2026-12-21 — Phase 08.1 plan 01 completed and verified
+Next: Continue $gsd-execute-phase 08.1 with plan 02 for child links and nested destinations
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -47,7 +47,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Remaining Work
 
 - Phase 08.1 covers #487 for 1.0.0rc2. The [manual review](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-REVIEWS.md#manual-close-out-after-cycle-5) closed all seven final findings.
-  Execution depends on Phase 8. None of the three plans has run.
+  The core rc1 prerequisite is present. Plan 01 checked detail links and passed the full core suite.
+  Plans 02 and 03 cover child links, nested targets, query measurements and upgrade guidance.
 
 - Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483 and #487
   changelog checks to the dated release together. Keep #339 scoped to 1.0.0rc1.
@@ -172,6 +173,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 07.5]: Keep recovery for ordinary edits in the project view and redirect to the edit path after rollback.
 - [Phase 07.5]: Document the opt-in state comparison alongside its limits and distinguish workflow refusals from ordinary save conflicts.
 - [Phase 07.5]: Compile the published override without registering a view and compare its syntax tree with the tested method.
+- [Phase 08.1]: Check the registered detail after URL resolution so reversal errors and access hook exceptions remain visible.
+- [Phase 08.1]: Keep check_access=True on the mixin as a fallback for inherited get_url callbacks that bypass its initializer.
 
 ### Pending Todos and Concerns
 
@@ -226,9 +229,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-21T14:22:12.979Z
-Stopped at: Phase 08.1 manual review complete, awaiting Phase 8
-Resume file: .planning/phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-01-PLAN.md
+Last session: 2026-12-21T14:50:24.770Z
+Stopped at: Completed 08.1-01-PLAN.md
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.
@@ -252,6 +255,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 07.5 P02 | 4min | 2 tasks | 5 files |
 | Phase 07.5 P03 | 6min | 2 tasks | 7 files |
 | Phase 07.5 P04 | 6min | 2 tasks | 9 files |
+| Phase 08.1 P01 | 20min | 2 tasks | 2 files |
 
 ### Quick Tasks Completed
 

@@ -426,7 +426,7 @@
     {
       "number": "08.1",
       "name": "Check access on built-in table links by default (#487)",
-      "status": "pending"
+      "status": "in_progress"
     }
   ],
   "next": {
@@ -434,5 +434,5 @@
     "label": "Advance to the next step",
     "reason": "Phase 86 of 86 · executing"
   },
-  "updated_at": "2026-12-21T13:49:39.095Z"
+  "updated_at": "2026-12-21T14:49:30.161Z"
 }

@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: d7ccbe432b8f85a12713c7d02024cd793a77759d
+last_mapped_commit: 029b368864e50278c434dca43c12572290164b1d
 last_mapped_at: 2026-12-21
 ---
 # Testing Patterns
@@ -25,6 +25,7 @@ pytest tests -n 4                                # Bounded parallel run for shar
 pytest tests/test1/test_crud.py                   # Tiny focused selection
 pytest tests/test1/test_crud.py::test_create_author -v
 pytest tests/test1/test_workflow_concurrency.py -n 4
+pytest tests/test1/test_table_link_access.py tests/test1/test_link_access_docs.py -n 4
 pytest tests -n auto --cov --cov-report=term-missing
 nox -s "tests-3.12(django='5.2')"                  # Installed package; recorder off and on
 nox -s dependency_floors                         # Complete suites at runtime minima
@@ -110,6 +111,7 @@ def test_create_author(client_user_author_add: Client, cv_author):
 - Use raw HTML inspection when parser repair would hide invalid nesting: `tests/test1/test_theme_form_ownership.py` uses `HTMLParser` to detect nested forms.
 - Use lxml CSS/XPath checks for rendered semantics and template origins, following `tests/test1/test_theme_form_requests.py`.
 - Check CSS tokens with `.split()` when asserting exact class membership: `tests/test1/test_card.py::test_stock_card_actions_are_unfilled` inspects every rendered object card, requires one detail action, rejects the filled `btn-primary` token across card descendants, and requires `btn-outline-primary` on the lead action.
+- Use `TableWithViewContext` with explicit columns and already loaded rows to isolate rendering. `tests/test1/test_table_link_access.py` binds the host and actor, renders the real django-tables2 template, and parses the cells with lxml. Check visible text, anchor destination or absence, UUID title and hook call order.
 
 ## Mocking
 
@@ -136,8 +138,8 @@ def isolate_label_mode_warnings(monkeypatch):
 - Use narrow hooks to set up stale workflow state deterministically. `tests/test1/test_workflow_concurrency.py` changes the stored state after object load and spies on the scoped reload while keeping the real FSM save, transaction, and response paths active.
 - Unit-test developer-tool traversal with the in-memory `PageGraph` fixture and stub process boundaries for cleanup and setup failures, following `tests/test1/test_crawl_example.py`.
 
-**What NOT to Mock:**
-- Preserve real model writes, Django responses, templates, and crispy rendering for integration contracts, following `tests/test1/test_crud.py` and `tests/test1/test_theme_form_requests.py`.
+**Real integration boundaries:**
+- Preserve real model writes, Django responses, templates, and crispy rendering for integration contracts, following `tests/test1/test_crud.py` and `tests/test1/test_theme_form_requests.py`. For table columns, keep the bound column, template engine and URL reversal active. Wrap real hooks when counting calls and use a failing sentinel for paths that must be skipped, following `tests/test1/test_table_link_access.py`.
 - Use installed package code in distribution tests rather than allowing checkout imports, as enforced by `noxfile.py`.
 
 ## Fixtures and Factories
@@ -203,6 +205,12 @@ pytest tests -n auto --cov --cov-report=html
 - Tutorial Django work runs in child processes with cleared `PYTHONPATH`/`DJANGO_SETTINGS_MODULE`, installed-package provenance assertions, migrations, clean system checks, permission/page/CRUD assertions, and stage-specific diagnostics in `examples/bootstrap5/test_tutorial_checkpoints.py`.
 - The tutorial harness rejects `crud_views.W111` even on exit 0, verifies migration data survival, and mutates a copied Part 2 project to introduce an unregistered detail link, then rechecks the clean original in `examples/bootstrap5/test_tutorial_checkpoints.py`.
 
+**Table link and migration regressions:**
+- In `tests/test1/test_table_link_access.py`, mix allowed and denied rows and cover both permission and state refusal in both display modes. Detail and UUID columns preserve their text formatting without a link. Child columns render an empty cell or the disabled leaf. Compare each destination with the corresponding context/card action. Nested cases verify the exact actor, row, resolved ancestor objects and gate order, including a URL-kwargs-only negative control.
+- Exercise a project's custom `get_url`, independent `linkify`, inherited constructors, UUID templates and child `template_code`/`template_name`. In `tests/test1/test_table_link_access.py`, reverse row order, interleave checked and unchecked instances, rerender after a state change, and check bound-column restoration after a template failure. Empty tables and `as_values()` get separate controls.
+- Use both strict settings to distinguish missing detail registration, missing child keys and unexpected hook/reversal errors. `tests/test1/test_table_link_access.py` also checks the explicit `check_access=False` compatibility path with requestless rendering and zero extra queries on prepared rows.
+- `tests/test1/test_link_access_docs.py::test_table_link_migration` selects the leading release via `tests/test1/changelog.py` and requires exactly one issue #487 breaking entry, a matching `docs/migrating-1.0.md` anchor in the contents and silent-break checklist, and the per-column opt-out. `test_table_link_references` checks constructor, template context and stability claims across the reference pages and parses the documented subclass example.
+
 **E2E Tests:**
 - Real-browser harnesses in `tests/browser/` cover theme adoption, cancellation, modals, workflow validation, conditional formsets, and other feature acceptance.
 - `tests/browser/theme-adoption.cjs` checks companion runtime/configuration, owns its acceptance processes, records assertions and cleanup, and declares Chromium-only automated scope; its configuration tests live in `tests/browser/theme-adoption-config.test.cjs`.
@@ -232,7 +240,12 @@ with pytest.raises(ValueError, match=rf"missing required stages \\[{missing}\\]"
 - Test both strict exceptions and non-strict fallback/warnings, following `tests/test1/test_form_button_checks.py`.
 - `tests/test1/test_workflow_concurrency.py::test_propagate_conflict` injects errors at individual execution stages, checks exception identity, and verifies that rollback restores the original row and removes any attempted history write. Scope expected conflict conversion to the engine save.
 - Use negative controls that prove the guard detects malformed input, unsupported expressions, missing documentation, and deliberate broken projects, following `tests/test1/test_check_ids.py` and `examples/bootstrap5/test_tutorial_checkpoints.py`.
-- Query-cost tests in `tests/test1/test_ancestor_costs.py` assert attribution and prohibited repeated work across provider/depth/mode matrices rather than substituting a broad fixed budget.
+
+**Query Testing:**
+- `tests/test1/test_ancestor_costs.py` uses `CaptureQueriesContext` and wrapping spies to isolate dispatch guard, ancestor and rendering work across provider, depth, operation, mode, and cold/warm permission metadata. Its top-level control verifies zero ancestor traversal or queries.
+- `tests/test1/test_table_link_access.py::test_rendered_table_queries` prepares two Publisher rows and warms discovery separately. Measure template rendering with child or detail alone and both column orders, then repeat against the same actor and rows. Assert rendered decisions and classify SQL alongside hook-call assertions.
+- In that table fixture, warm core and action-primed Guardian add zero queries. Cold Guardian adds two user and two group grant queries across the two distinct rows, including the refused row. Both columns reuse those reads in either order. The opt-out and repeated render add zero queries. The fixture rejects list-filter SQL and unexpected calls, and records the backend versions and SQL categories through `record_property`.
+- `tests/test1/test_table_link_access.py::test_nested_table_queries` primes metadata and object grants and spies on ancestor lookups. The rendered nested cells add zero SQL and receive the already-known ancestors. `tests/test1/test_workflow_concurrency.py` uses `django_assert_num_queries(4)` to pin the warm workflow helper without the concurrency mixin.
 
 **Matrix and Compatibility Gates:**
 - `.github/workflows/tests.yml` runs Python 3.12/3.13/3.14/3.15 with Django 4.2/5.2/6.0/6.1 through `noxfile.py`. Django 4.2 with Python 3.14/3.15 is explicitly skipped.
@@ -243,7 +256,7 @@ with pytest.raises(ValueError, match=rf"missing required stages \\[{missing}\\]"
 - `noxfile.py::crispy_floor` pins django-crispy-forms 2.0 and crispy-bootstrap5 2023.10, checks resolved versions, audits `format_html` escaping/call signatures, and runs the named form/theme/bulk compatibility selection on Django 4.2 and 6.0.
 - The crispy gate deselects only `tests/test1/test_form_buttons_golden.py::test_filter_form_baseline`, because that entire raw region includes version-dependent pack whitespace; leaf-owned controls retain exact comparison through `test_filter_form_controls_match_golden`, as documented in `noxfile.py`.
 - `noxfile.py::manage_report_floor` is an explicit manual Pydantic 2.9.0 gate, requires a fresh `CV_MANAGE_SCHEMA_EXPORT_DIR`, and runs selected report/command/export/trace tests with four workers; it is not invoked by `.github/workflows/tests.yml`.
-- `.github/workflows/js.yml` runs unit JavaScript tests on Node 22. `.github/workflows/lint.yml` runs packaging and real-gettext sessions in addition to Ruff; `noxfile.py::i18n` rejects empty/skipped/error/failure real-tool reports.
+- `.github/workflows/tests.yml` installs Node 22 for export-consumer checks in the separate example suite. `.github/workflows/js.yml` runs unit JavaScript tests on Node 22. `.github/workflows/lint.yml` runs packaging and real-gettext sessions in addition to Ruff. `noxfile.py::i18n` rejects empty, skipped, error, and failure reports from the real-tool test selection.
 - `noxfile.py::package` builds wheel and sdist and runs `scripts/check_dist.py` plus `scripts/check_navigation_dist.py`; the distribution allowlist is configured in `pyproject.toml`.
 
 ---

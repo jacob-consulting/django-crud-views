@@ -1,5 +1,5 @@
 ---
-last_mapped_commit: d7ccbe432b8f85a12713c7d02024cd793a77759d
+last_mapped_commit: 029b368864e50278c434dca43c12572290164b1d
 last_mapped_at: 2026-12-21
 ---
 # Coding Conventions
@@ -51,6 +51,12 @@ last_mapped_at: 2026-12-21
 - Follow `docs/reference/buttons.md` when declaring emphasis: a container declares at most one primary action and may declare none; no system check enforces this presentation guidance. Form submits and the stock bulk toolbar retain their filled defaults in `src/crud_views/lib/button_classes.py`.
 - Treat core/workflow class key names and structural semantics as the stable theme API; default CSS strings belong to the presentation tier, following `docs/reference/buttons.md`.
 
+**Table cell rendering:**
+- Compose detail columns with `LinkDetailColumnMixin` before the django-tables2 base. Let `super().get_url(...)` determine the destination and preserve `None` in wrapper hooks. Independent `linkify` callables own their URL and access decisions. Follow `src/crud_views/lib/table/columns.py` and the example in `docs/reference/list_view.md`.
+- Bind the table to a host view with `request.user` for checked rendering. Use the private shared link-access path in `src/crud_views/lib/link_access.py` to check ancestors, own permission, then state. Pass the original row and already-resolved ancestors where appropriate. Preserve the target's separate request-side authorization.
+- Keep checked child template state local to the rendered cell. Copy the column and merge fresh `extra_context`, and restore the bound column's fields in `finally`. See `_render_child_cell` and `_bind_template_cell` in `src/crud_views/lib/table/columns.py`.
+- Keep refused detail content readable as an unlinked ID or short UUID with the full UUID in its title. For refused child cells, use the target's hide/disable policy and the escaped `src/crud_views/templates/crud_views/columns/child_disabled.html` leaf. `docs/development/stability.md` classifies `check_access` as a stable constructor option and the disabled-child override and its context as provisional.
+
 ## Import Organization
 
 **Order:**
@@ -79,6 +85,7 @@ last_mapped_at: 2026-12-21
 - Keep unknown icon prefixes (`crud_views.W352`) and unsupported aliases (`crud_views.W357`) independently diagnosable and silenciable, following `tests/test1/test_icons_checks.py`.
 - In `src/crud_views_workflow/lib/execution.py`, handle `ConcurrentTransition` at the engine's object save. The public `run_transition` helper raises Django `ValidationError` with code `concurrent_transition`. In the view, attach the error to the transition field, reload through the scoped queryset on the selected database alias after the write boundaries unwind, and refresh choices on the bound form (`src/crud_views_workflow/lib/views.py`). Let unexpected errors from transition bodies, history writes, and hooks propagate.
 - Render the terminal conflict message even when no transition choices remain. Follow `src/crud_views_workflow/lib/forms.py` for radio layouts and `src/crud_views_workflow/templates/crud_views_workflow/view_workflow.action.html` for button layouts. Reuse the escaped alert in `src/crud_views_workflow/templates/crud_views_workflow/transition_conflict.html` and keep the translated message in sync with `src/crud_views_workflow/locale/de/LC_MESSAGES/django.po` and `src/crud_views_workflow/locale/de/LC_MESSAGES/django.mo`.
+- Keep detail lookup fallback scoped to `_detail_destination` in `src/crud_views/lib/table/columns.py`. A missing detail registration follows strict mode. `NoReverseMatch` and failures inside permission or state hooks propagate. A checked child with a reversible URL and missing view key raises `ViewSetKeyFoundError` in either strict setting.
 
 ## Logging
 
@@ -95,9 +102,9 @@ last_mapped_at: 2026-12-21
 - Explain compatibility constraints, state lifetime, and ownership boundaries, following `src/crud_views/lib/view/label_mode.py` and installed-package provenance comments in `noxfile.py`.
 - Explain non-obvious isolation, such as restoring both settings singleton references in `tests/test1/od/conftest.py`.
 - Synchronize behavioral documentation: `tests/test1/test_theme_adoption_docs.py` executes theme/migration recipes, and `examples/bootstrap5/test_tutorial_checkpoints.py` executes marked tutorial code.
-- Keep feature summaries and product boundaries aligned between `README.md` and `docs/index.md`: views, tables and forms are explicitly declared; the host owns layout/navigation; output is server-rendered HTML. Link the CoreUI/Tabler companion themes as downstream examples rather than bundled themes.
+- Keep feature summaries aligned between `README.md` and `docs/index.md`. Declare views, tables, and forms explicitly. The host owns layout and navigation, and the package renders HTML on the server. Link to the downstream CoreUI and Tabler companion themes.
 - Keep showcase copy translatable with `translate`/`blocktranslate`, descriptive image alt text, captions and full-size links, following `examples/bootstrap5/theming/templates/theming/index.html`. Reuse canonical images for both docs and example rendering, and keep capture receipts outside the image directory (`examples/bootstrap5/theming/CAPTURES.md`, `examples/bootstrap5/project/settings.py`).
-- Until 1.0, pair a new `### Breaking` entry in `CHANGELOG.md` with `docs/migrating-1.0.md`, as required by `CLAUDE.md`.
+- Until 1.0, pair a new `### Breaking` entry in `CHANGELOG.md` with `docs/migrating-1.0.md`, as required by `CLAUDE.md`. Follow the built-in table link entry for an actionable compatibility option, a linked migration subsection, a checklist item, and examples of changed output. `tests/test1/test_link_access_docs.py` verifies these references.
 - Keep pending changes in the first level-two release section of `CHANGELOG.md`. Use `tests/test1/changelog.py::current_release_section` for documentation assertions. Select a published release by exact `version=` when the assertion belongs to it, following `tests/test1/test_check_ids.py`.
 
 **JSDoc/TSDoc:**

@@ -1,5 +1,6 @@
 """Migration guidance for narrowed hooks and shared consumers before the 1.0 freeze."""
 
+import ast
 import re
 
 import pytest
@@ -467,6 +468,103 @@ def test_table_link_migration():
             "The destination still authorizes each request",
         ):
             assert phrase in _flat(guide), phrase
+
+
+def test_table_link_references():
+    def require(section, *phrases):
+        prose = _flat(section)
+        for phrase in phrases:
+            assert phrase in prose, phrase
+
+    reference = DOCS / "reference"
+    list_page = reference / "list_view.md"
+    columns = _section(list_page.read_text(), "### Column Types")
+    require(
+        columns,
+        "LinkChildColumn, LinkDetailColumn and UUIDLinkDetailColumn all require "
+        "table.view bound to a request with request.user",
+        "keyword-only check_access=True",
+        "stable constructor option",
+        "check_access=False",
+        "registered detail view",
+        "short UUID",
+        "full UUID",
+        "without an actions column",
+        "NoReverseMatch",
+        "ViewSetKeyFoundError",
+        "as_values()",
+        "linkify",
+        "mixin first",
+        "consume check_access",
+    )
+    example = _fence(list_page, "### Column Types")
+    ast.parse(example)
+    require(
+        example,
+        "from crud_views.lib.table import LinkDetailColumnMixin",
+        "(LinkDetailColumnMixin, tables.Column)",
+        "url = super().get_url(table, record, **kwargs) if url is None: return None return url +",
+        "check_access=False",
+    )
+
+    leaf = "crud_views/columns/child_disabled.html"
+    snippets = _section((reference / "templates.md").read_text(), "## Snippet variables")
+    child = snippets.split("- A `LinkChildColumn` template", 1)[1]
+    require(
+        child,
+        "view",
+        "parent_object",
+        "object",
+        "record",
+        "verbose_name_plural",
+        "hide",
+        "disable",
+        "template_code",
+        "template_name",
+        leaf,
+        'url=""',
+        '<span data-cv-disabled="{{ cv_disabled_reason }}">{{ verbose_name_plural }}</span>',
+        "permission",
+        "state",
+        "extra_context",
+        "get_context_data",
+        "provisional",
+    )
+    policy = (DOCS / "development/stability.md").read_text()
+    tables = policy.split("**Tables (stable)**", 1)[1].split("**Views**", 1)[0]
+    require(
+        tables,
+        "check_access is a stable constructor option",
+        leaf,
+        "override and its context, including cv_disabled_reason, are provisional",
+    )
+
+    card = _section((reference / "card-list-view.md").read_text(), "## Child ViewSet Actions")
+    assert "still renders without this permission check" not in _flat(card)
+    require(
+        card,
+        "LinkChildColumn",
+        "same registered child destination",
+        "check_access=False",
+        "ChildContextButton.get_context",
+        "cv_get_card_action_data",
+        "raise ViewSetKeyFoundError",
+        "toolbar catches",
+        "omits the button",
+    )
+    for path in (LINK_ACCESS_MD, reference / "guardian.md"):
+        links = _section(path.read_text(), "### Built-in table links")
+        require(
+            links,
+            "LinkChildColumn",
+            "LinkDetailColumn",
+            "UUIDLinkDetailColumn",
+            "check_access=True",
+            "check_access=False",
+            "own permission",
+            "state",
+            "The destination still authorizes each request",
+        )
 
 
 def test_documentation_public_checker_claims():

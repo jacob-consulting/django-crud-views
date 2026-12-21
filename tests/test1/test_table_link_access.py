@@ -1,6 +1,7 @@
 """Built-in table links follow the target action even without an actions column."""
 
 from inspect import Parameter, signature
+from types import SimpleNamespace
 from unittest.mock import Mock
 from urllib.parse import urlsplit
 
@@ -19,16 +20,26 @@ from crud_views.lib.table import (
     LinkDetailColumnMixin,
     TableWithViewContext,
     UUIDLinkDetailColumn,
+    columns,
 )
+from crud_views.lib.view import CardAction, ChildContextButton
 from crud_views.lib.view.visibility import cv_resolve_action
+from crud_views.lib.viewset import AncestorPermissions, AncestorPolicy
+from crud_views_guardian.lib.views import GuardianCardListViewPermissionRequired
 from tests.lib.helper.guardian import user_guardian_object_perm
+from tests.test1 import test_ancestor_helpers as ancestor_helpers
 from tests.test1 import test_guardian_child_link_visibility as child_links
-from tests.test1.app.models import Author, Publisher
+from tests.test1.app.models import Author, Book, Publisher
 from tests.test1.app.views import AuthorListView, PublisherBcNodetailListView, PublisherListView
+from tests.test1.test_ancestor_authorization import _user
 
 pytestmark = pytest.mark.django_db
 links = child_links.links
 plain_links = child_links.plain_links
+helpers = ancestor_helpers.helpers
+data = ancestor_helpers.data
+lookups = ancestor_helpers.lookups
+provider_calls = ancestor_helpers.provider_calls
 
 
 def _list_host(cls, actor):
@@ -628,3 +639,95 @@ def test_child_compatibility_hook_errors(plain_links, publisher_penguin, user_bo
     monkeypatch.setattr(plain_links.list, hook, Mock(side_effect=RuntimeError("child hook failed")))
     with pytest.raises(RuntimeError, match="child hook failed"):
         _render_cells(_child_table(host, [publisher_penguin], "book"))
+
+
+def _book_host(cls, actor, helpers, publisher):
+    host = ancestor_helpers._bound(cls, actor, **{helpers.pub.vs.name + "_pk": publisher.pk})
+    host.request.resolver_match = SimpleNamespace(url_name=host.cv_viewset.get_router_name(host.cv_key))
+    return host
+
+
+@pytest.mark.parametrize("can_change", [False, True])
+def test_nested_parity(helpers, data, lookups, provider_calls, can_change, monkeypatch):
+    books = [data.book, Book.objects.create(title="Restaurant", publisher=data.penguin)]
+    note = helpers.note
+    policy = AncestorPolicy(cascade=True, read=AncestorPermissions(nearest="view", higher="change"))
+    monkeypatch.setattr(note.vs, "ancestor_policy", policy)
+    monkeypatch.setattr(note.vs, "inaccessible_actions", "disable")
+    actor = _user("editor" if can_change else "reader")
+    ancestor_helpers._grant(actor, helpers.pub, "view", data.penguin)
+    for book in books:
+        ancestor_helpers._grant(actor, helpers.book, "view", book)
+    if can_change:
+        ancestor_helpers._grant(actor, helpers.pub, "change", data.penguin)
+
+    class BookCard(GuardianCardListViewPermissionRequired):
+        cv_viewset = helpers.book.vs
+
+    host = _book_host(helpers.book.List, actor, helpers, data.penguin)
+    card = _book_host(BookCard, actor, helpers, data.penguin)
+    for view in (host, card):
+        assert view._cv_ancestor_guard() is None
+    publisher = host.cv_get_parent_object()
+    assert publisher == data.penguin
+    lookups.clear()
+    provider_calls.clear()
+
+    # Observe the column's calls before either control can add its own checks.
+    access = Mock(wraps=columns._link_access)
+    own = Mock(wraps=note.List.cv_has_access)
+    enabled = Mock(side_effect=lambda user, obj: obj is books[0])
+    monkeypatch.setattr(columns, "_link_access", access)
+    monkeypatch.setattr(note.List, "cv_has_access", own)
+    monkeypatch.setattr(note.List, "cv_action_enabled", enabled)
+    children = _render_cells(_child_table(host, books, note.vs.name))
+    expected = []
+    for book, check in zip(books, access.call_args_list, strict=True):
+        assert check.args[0] is note.List and check.args[1] is actor
+        assert check.kwargs["obj"] is None and check.kwargs["rendering_view"] is None
+        parent, higher = check.kwargs["known_ancestors"]
+        assert parent is book and higher is publisher
+        expected.append((helpers.pub.vs.name, "app.change_publisher", publisher))
+        if can_change:
+            expected.append((helpers.book.vs.name, "app.view_book", book))
+    assert provider_calls == expected
+    assert all(call[2] is gate[2] for call, gate in zip(provider_calls, expected, strict=True))
+    reached = books if can_change else []
+    for book, permission, state in zip(reached, own.call_args_list, enabled.call_args_list, strict=True):
+        assert permission.args == (actor, None)
+        assert state.args[0] is actor and state.args[1] is book
+
+    access.reset_mock()
+    details = _render_cells(TableWithViewContext(books, view=host, extra_columns=[("id", LinkDetailColumn())]))
+    for book, check in zip(books, access.call_args_list, strict=True):
+        assert check.args[0] is helpers.book.Detail and check.args[1] is actor
+        assert check.kwargs["obj"] is book and check.kwargs["rendering_view"] is host
+        assert check.kwargs["known_ancestors"][0] is publisher
+    assert lookups == []
+
+    button = ChildContextButton(key="children", child_name=note.vs.name)
+    action = CardAction(child_name=note.vs.name, label="Book notes")
+    assert host.cv_get_context_button("detail") is None
+    reasons = (None, "state") if can_change else ("permission", "permission")
+    for book, (child,), (detail_cell,), reason in zip(books, children, details, reasons, strict=True):
+        url = host.cv_get_child_url(note.vs.name, "list", book)
+        _assert_child_cell(child, "Book notes", url, "disable", reason)
+        context = button.get_context(host.cv_get_view_context(object=book))
+        _assert_action(cv_resolve_action(context), url, "disable", reason)
+        _assert_action(cv_resolve_action(card.cv_get_card_action_data(action, book, actor)), url, "disable", reason)
+
+        detail_url = host.cv_get_url("detail", obj=book)
+        detail_action = cv_resolve_action(host.cv_get_context("detail", obj=book, user=actor, location="list"))
+        assert not detail_action["cv_disabled"]
+        assert urlsplit(detail_action["cv_url"]).path == urlsplit(detail_url).path
+        _assert_detail_cell(detail_cell, book, detail_url)
+    assert lookups == []
+
+    # URL kwargs alone cannot supply an authorized, already-resolved parent.
+    unguarded = _book_host(helpers.book.List, actor, helpers, data.penguin)
+    monkeypatch.setattr(unguarded, "cv_get_parent_object", _unexpected_call)
+    monkeypatch.setattr(Book, "publisher", property(_unexpected_call))
+    table = TableWithViewContext(books, view=unguarded, extra_columns=[("id", LinkDetailColumn())])
+    for book, (cell,) in zip(books, _render_cells(table), strict=True):
+        _assert_detail_cell(cell, book, None)
+    assert lookups == []

@@ -13,12 +13,22 @@ from django.urls import NoReverseMatch, resolve, reverse
 from lxml import html
 
 from crud_views.lib.exceptions import ViewSetKeyFoundError
-from crud_views.lib.table import LinkDetailColumn, LinkDetailColumnMixin, TableWithViewContext, UUIDLinkDetailColumn
+from crud_views.lib.table import (
+    LinkChildColumn,
+    LinkDetailColumn,
+    LinkDetailColumnMixin,
+    TableWithViewContext,
+    UUIDLinkDetailColumn,
+)
 from crud_views.lib.view.visibility import cv_resolve_action
+from tests.lib.helper.guardian import user_guardian_object_perm
+from tests.test1 import test_guardian_child_link_visibility as child_links
 from tests.test1.app.models import Author, Publisher
 from tests.test1.app.views import AuthorListView, PublisherBcNodetailListView, PublisherListView
 
 pytestmark = pytest.mark.django_db
+links = child_links.links
+plain_links = child_links.plain_links
 
 
 def _list_host(cls, actor):
@@ -262,3 +272,102 @@ def test_detail_compatibility_hook_errors(strict, hook, error, settings, monkeyp
     unchecked = LinkDetailColumn(check_access=False)
     ((cell,),) = _render_cells(TableWithViewContext([publisher_penguin], view=host, extra_columns=[("id", unchecked)]))
     _assert_detail_cell(cell, publisher_penguin, host.cv_get_url("detail", obj=publisher_penguin))
+
+
+def _child_table(host, rows, name, key="list", **kwargs):
+    child = LinkChildColumn(name, key, **kwargs)
+    return TableWithViewContext(rows, view=host, extra_columns=[("children", child)])
+
+
+def test_child_parity_denial_publisher_only(plain_links, user_publisher_view, publisher_penguin, monkeypatch):
+    host = _list_host(PublisherListView, user_publisher_view)
+    monkeypatch.setattr(plain_links.list, "cv_inaccessible_actions", "hide")
+    ((cell,),) = _render_cells(_child_table(host, [publisher_penguin], plain_links.child.name))
+    for renderer in ("context", "card"):
+        assert child_links.rendered_data(plain_links, renderer, user_publisher_view, publisher_penguin) is None
+    assert cell.xpath(".//a/@href") == []
+    assert not len(cell) and not cell.text_content().strip()
+
+
+def _assert_action(action, url, mode, reason):
+    if reason is None:
+        assert action["cv_url"] == url
+        assert not action["cv_disabled"]
+    elif mode == "disable":
+        assert action["cv_disabled"]
+        assert action["cv_disabled_reason"] == reason
+        assert action["cv_url"] is None
+    else:
+        assert action is None
+
+
+def _assert_child_cell(cell, label, url, mode, reason):
+    _assert_link(cell, url if reason is None else None)
+    if reason is None:
+        assert cell.text_content().strip() == label
+        assert not cell.xpath(".//*[@data-cv-disabled]")
+    elif mode == "disable":
+        (span,) = cell
+        assert span.tag == "span" and not len(span)
+        assert span.get("data-cv-disabled") == reason
+        assert cell.text_content().strip() == label
+    else:
+        assert not len(cell) and not cell.text_content().strip()
+
+
+@pytest.fixture
+def publishers(publisher_penguin, publisher_harpercollins):
+    return [publisher_penguin, publisher_harpercollins]
+
+
+@pytest.mark.parametrize("reason", ["permission", "state"])
+@pytest.mark.parametrize("mode", ["hide", "disable"])
+def test_child_parity_denial(links, publishers, user_a, reason, mode, monkeypatch):
+    allowed, denied = publishers
+    for row in publishers:
+        user_guardian_object_perm(user_a, links.parent, "view", row)
+        if row is allowed or reason == "state":
+            user_guardian_object_perm(user_a, links.parent, "change", row)
+
+    host = child_links.bound(links.card, user_a)
+    target = links.target_card
+    monkeypatch.setattr(links.card, "cv_inaccessible_actions", "hide" if mode == "disable" else "disable")
+    monkeypatch.setattr(target, "cv_inaccessible_actions", mode)
+    calls = []
+    permission = target._cv_link_permission
+    own = target.cv_has_access
+
+    def parent_gate(user, obj, parent_obj, *, rendering_view):
+        assert user is user_a and obj is None and rendering_view is None
+        assert parent_obj is allowed or parent_obj is denied
+        calls.append(("parent", parent_obj))
+        return permission(user, obj, parent_obj, rendering_view=rendering_view)
+
+    def own_gate(user, obj):
+        assert user is user_a and obj is None
+        calls.append(("own", obj))
+        return own(user, obj)
+
+    def enabled(user, obj):
+        assert user is user_a and (obj is allowed or obj is denied)
+        calls.append(("state", obj))
+        return obj is allowed
+
+    monkeypatch.setattr(target, "_cv_link_permission", parent_gate)
+    monkeypatch.setattr(target, "cv_has_access", own_gate)
+    monkeypatch.setattr(target, "cv_action_enabled", enabled)
+    columns = [("id", LinkDetailColumn()), ("books", LinkChildColumn(links.child.name, "card"))]
+    cells = _render_cells(TableWithViewContext(publishers, view=host, extra_columns=columns))
+    expected = [("parent", allowed), ("own", None), ("state", allowed), ("parent", denied)]
+    if reason == "state":
+        expected.extend([("own", None), ("state", denied)])
+    assert calls == expected
+
+    for row, (detail_cell, child_cell) in zip(publishers, cells, strict=True):
+        refusal = None if row is allowed else reason
+        url = child_links.child_url(links, "card", row)
+        _assert_detail_cell(detail_cell, row, host.cv_get_url("detail", obj=row))
+        _assert_child_cell(child_cell, "Books", url, mode, refusal)
+        for renderer in ("context", "card"):
+            action = child_links.rendered_data(links, renderer, user_a, row, key="card")
+            _assert_action(action, url, mode, refusal)

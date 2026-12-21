@@ -400,7 +400,8 @@ def child_templates(settings):
     normal = '<a href="{{ url }}">{{ normal_call }}|' + context + "</a>"
     disabled = (
         "{{ disabled_call }}|{{ cv_disabled_reason }}|"
-        '{% if url == "" %}empty{% else %}{{ url|default:"missing" }}{% endif %}|' + context
+        '{% if url == "" %}empty{% else %}{{ url|default:"missing" }}{% endif %}|'
+        "{{ column.current_record.pk }}|{{ column.current_value }}|" + context
     )
     templates = {"project.html": normal, "crud_views/columns/child_disabled.html": disabled}
     backend = settings.TEMPLATES[0]
@@ -444,7 +445,7 @@ def test_child_template(plain_links, publishers, user_book_view, child_templates
                 assert cell.text_content().strip() == f"normal|{context}"
             elif mode == "disable":
                 _assert_link(cell, None)
-                assert cell.text_content().strip() == f"disabled|{reason}|empty|{context}"
+                assert cell.text_content().strip() == f"disabled|{reason}|empty|{row.pk}||{context}"
             else:
                 assert not len(cell) and not cell.text_content().strip()
         assert column.template_name == options.get("template_name")

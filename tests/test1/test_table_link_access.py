@@ -1,17 +1,22 @@
 """Built-in table links follow the target action even without an actions column."""
 
+from inspect import Parameter, signature
+from unittest.mock import Mock
 from urllib.parse import urlsplit
 
+import django_tables2 as tables
 import pytest
+from django.contrib.auth.models import AnonymousUser
 from django.template import RequestContext, Template
 from django.test import RequestFactory
-from django.urls import resolve, reverse
+from django.urls import NoReverseMatch, resolve, reverse
 from lxml import html
 
-from crud_views.lib.table import LinkDetailColumn, TableWithViewContext, UUIDLinkDetailColumn
+from crud_views.lib.exceptions import ViewSetKeyFoundError
+from crud_views.lib.table import LinkDetailColumn, LinkDetailColumnMixin, TableWithViewContext, UUIDLinkDetailColumn
 from crud_views.lib.view.visibility import cv_resolve_action
-from tests.test1.app.models import Author
-from tests.test1.app.views import AuthorListView, PublisherListView
+from tests.test1.app.models import Author, Publisher
+from tests.test1.app.views import AuthorListView, PublisherBcNodetailListView, PublisherListView
 
 pytestmark = pytest.mark.django_db
 
@@ -41,14 +46,18 @@ def detail(request, user_a):
     return _list_host(AuthorListView, user_a), UUIDLinkDetailColumn, rows
 
 
-def _assert_detail_cell(cell, row, url):
-    assert cell.text_content().strip() == str(row.pk).split("-")[0]
-    if isinstance(row, Author):
-        assert cell.xpath(".//span/@title") == [str(row.pk)]
+def _assert_link(cell, url):
     if url is None:
         assert not cell.xpath(".//a")
     else:
         assert cell.xpath(".//a/@href") == [url]
+
+
+def _assert_detail_cell(cell, row, url):
+    assert cell.text_content().strip() == str(row.pk).split("-")[0]
+    if isinstance(row, Author):
+        assert cell.xpath(".//span/@title") == [str(row.pk)]
+    _assert_link(cell, url)
 
 
 @pytest.mark.parametrize("mode", ["hide", "disable"])
@@ -92,3 +101,164 @@ def test_detail_denial(detail, mode, reason, monkeypatch):
             assert action["cv_url"] is None
         else:
             assert action is None
+
+
+def test_detail_compatibility_constructor():
+    for column in (LinkDetailColumn, UUIDLinkDetailColumn):
+        parameters = signature(column).parameters
+        assert "check_access" in parameters
+        assert parameters["check_access"].kind is Parameter.KEYWORD_ONLY
+        assert parameters["check_access"].default is True
+        assert column().check_access is True
+        assert column(check_access=False).check_access is False
+
+
+def _unexpected_call(*args, **kwargs):
+    pytest.fail("This path should bypass the destination check")
+
+
+@pytest.mark.parametrize("strict", [False, True])
+@pytest.mark.parametrize("reason", ["permission", "state"])
+def test_detail_compatibility(detail, strict, reason, settings, monkeypatch):
+    settings.CRUD_VIEWS_STRICT = strict
+    host, column, rows = detail
+    allowed, denied = rows
+    target = host.cv_viewset.get_view_class("detail")
+    monkeypatch.setattr(target, "cv_has_access", lambda user, obj: obj is allowed or reason != "permission")
+    monkeypatch.setattr(target, "cv_action_enabled", lambda user, obj: obj is allowed or reason != "state")
+
+    class InheritedDetailColumn(LinkDetailColumnMixin, tables.Column):
+        def __init__(self):
+            tables.Column.__init__(self, accessor="pk")
+
+    class TaggedDetailColumn(LinkDetailColumnMixin, tables.Column):
+        def get_url(self, table, record, **kwargs):
+            url = super().get_url(table, record, **kwargs)
+            return None if url is None else url + "?source=table"
+
+    class DetailTable(TableWithViewContext):
+        checked = column(accessor="pk")
+        opted_out = column(accessor="pk", check_access=False)
+        inherited = InheritedDetailColumn()
+        tagged = TaggedDetailColumn(accessor="pk")
+        tagged_opt_out = TaggedDetailColumn(accessor="pk", check_access=False)
+
+    forward = DetailTable(rows, view=host)
+    backward = DetailTable(rows[::-1], view=host)
+    for bound in forward.columns:
+        other = backward.columns[bound.name]
+        assert bound.column is not other.column
+        for copy in (bound.column, other.column):
+            assert copy.link.url.__self__ is copy
+            assert getattr(copy, "check_access", None) is (bound.name not in {"opted_out", "tagged_opt_out"})
+
+    for table, records in ((forward, rows), (backward, rows[::-1])):
+        for row, cells in zip(records, _render_cells(table), strict=True):
+            checked, opted_out, inherited, tagged, tagged_opt_out = cells
+            url = host.cv_get_url("detail", obj=row)
+            checked_url = url if row is allowed else None
+            tagged_url = url + "?source=table"
+            _assert_detail_cell(checked, row, checked_url)
+            _assert_detail_cell(opted_out, row, url)
+            for cell in (inherited, tagged, tagged_opt_out):
+                assert cell.text_content().strip() == str(row.pk)
+            _assert_link(inherited, checked_url)
+            _assert_link(tagged, tagged_url if row is allowed else None)
+            _assert_link(tagged_opt_out, tagged_url)
+
+    tagged = forward.columns["tagged"].column
+    assert tagged.get_url(forward, denied) is None
+    assert tagged.get_url(forward, allowed) == host.cv_get_url("detail", obj=allowed) + "?source=table"
+    unchecked = forward.columns["tagged_opt_out"].column
+    assert unchecked.get_url(forward, denied) == host.cv_get_url("detail", obj=denied) + "?source=table"
+
+    monkeypatch.setattr(host, "cv_get_url", _unexpected_call)
+    monkeypatch.setattr(target, "cv_has_access", _unexpected_call)
+    monkeypatch.setattr(target, "cv_action_enabled", _unexpected_call)
+    assert _render_cells(DetailTable([], view=host)) == []
+
+
+def test_detail_compatibility_bypass(detail, monkeypatch, django_assert_num_queries, settings, tmp_path):
+    host, column, rows = detail
+    target = host.cv_viewset.get_view_class("detail")
+    monkeypatch.setattr(target, "cv_has_access", _unexpected_call)
+    monkeypatch.setattr(target, "cv_action_enabled", _unexpected_call)
+    if column is LinkDetailColumn:
+        unchecked = column("Identifier", "pk", check_access=False)
+        assert unchecked.verbose_name == "Identifier"
+    else:
+        (tmp_path / "identifier.html").write_text("<b>{{ uuid_short }}</b>")
+        settings.TEMPLATES = [{**settings.TEMPLATES[0], "DIRS": [tmp_path]}]
+        unchecked = column("identifier.html", accessor="pk", check_access=False)
+    independent = column(accessor="pk", linkify=lambda record: f"/project/{record.pk}/")
+    table = TableWithViewContext(rows, view=host, extra_columns=[("legacy", unchecked), ("project", independent)])
+    with django_assert_num_queries(0):
+        cells = _render_cells(table)
+    for row, (legacy, project) in zip(rows, cells, strict=True):
+        _assert_link(legacy, host.cv_get_url("detail", obj=row))
+        assert legacy.text_content().strip() == str(row.pk).split("-")[0]
+        if column is UUIDLinkDetailColumn:
+            assert legacy.xpath(".//b/text()") == [str(row.pk).split("-")[0]]
+        _assert_detail_cell(project, row, f"/project/{row.pk}/")
+
+
+def test_detail_compatibility_requestless(detail, monkeypatch):
+    bound, column, rows = detail
+    host = type(bound)()
+    host.kwargs = {}
+    row = rows[0]
+    target = host.cv_viewset.get_view_class("detail")
+    monkeypatch.setattr(target, "cv_has_access", _unexpected_call)
+    monkeypatch.setattr(target, "cv_action_enabled", _unexpected_call)
+    table = TableWithViewContext(rows, view=host)
+    url = host.cv_get_url("detail", obj=row)
+    monkeypatch.setattr(host, "cv_get_url", Mock(wraps=host.cv_get_url))
+    with pytest.raises(AttributeError, match="request"):
+        column().get_url(table, row)
+    host.cv_get_url.assert_called_once_with("detail", obj=row)
+    assert column(check_access=False).get_url(table, row) == url
+
+
+@pytest.mark.parametrize("strict", [False, True])
+@pytest.mark.parametrize("check_access", [False, True])
+def test_detail_compatibility_errors(strict, check_access, settings, monkeypatch, publisher_penguin, caplog):
+    settings.CRUD_VIEWS_STRICT = strict
+    missing = _list_host(PublisherBcNodetailListView, AnonymousUser())
+    columns = [("id", LinkDetailColumn(check_access=check_access))]
+    table = TableWithViewContext([publisher_penguin], view=missing, extra_columns=columns)
+    if strict:
+        with pytest.raises(ViewSetKeyFoundError):
+            _render_cells(table)
+    else:
+        ((cell,),) = _render_cells(table)
+        _assert_detail_cell(cell, publisher_penguin, None)
+        assert "ignoring exception" in caplog.text
+
+    host = _list_host(PublisherListView, AnonymousUser())
+    target = host.cv_viewset.get_view_class("detail")
+    permission = Mock(return_value=False)
+    monkeypatch.setattr(target, "cv_has_access", permission)
+    invalid = TableWithViewContext([Publisher(pk="bad")], view=host, extra_columns=columns)
+    with pytest.raises(NoReverseMatch):
+        _render_cells(invalid)
+    permission.assert_not_called()
+
+
+@pytest.mark.parametrize("strict", [False, True])
+@pytest.mark.parametrize("hook", ["cv_has_access", "cv_action_enabled"])
+@pytest.mark.parametrize("error", [ViewSetKeyFoundError, RuntimeError])
+def test_detail_compatibility_hook_errors(strict, hook, error, settings, monkeypatch, publisher_penguin):
+    settings.CRUD_VIEWS_STRICT = strict
+    host = _list_host(PublisherListView, AnonymousUser())
+    target = host.cv_viewset.get_view_class("detail")
+    monkeypatch.setattr(target, "cv_has_access", lambda user, obj: True)
+    monkeypatch.setattr(target, hook, Mock(side_effect=error("hook failed")))
+    table = TableWithViewContext([publisher_penguin], view=host, extra_columns=[("id", LinkDetailColumn())])
+    with pytest.raises(error, match="hook failed"):
+        _render_cells(table)
+
+    monkeypatch.setattr(target, "cv_has_access", _unexpected_call)
+    monkeypatch.setattr(target, "cv_action_enabled", _unexpected_call)
+    unchecked = LinkDetailColumn(check_access=False)
+    ((cell,),) = _render_cells(TableWithViewContext([publisher_penguin], view=host, extra_columns=[("id", unchecked)]))
+    _assert_detail_cell(cell, publisher_penguin, host.cv_get_url("detail", obj=publisher_penguin))

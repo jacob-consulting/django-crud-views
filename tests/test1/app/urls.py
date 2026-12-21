@@ -12,6 +12,7 @@ from tests.test1.app.views import (
     cv_campaign,
     cv_contract,
     cv_genre,
+    cv_guarded_campaign,
     cv_guardian_author,
     cv_guardian_author_origin,
     cv_guardian_book,
@@ -60,6 +61,7 @@ urlpatterns += cv_genre.urlpatterns
 urlpatterns += cv_contract.urlpatterns
 urlpatterns += cv_vehicle.urlpatterns
 urlpatterns += cv_campaign.urlpatterns
+urlpatterns += cv_guarded_campaign.urlpatterns
 urlpatterns += cv_workflowrequest.urlpatterns
 urlpatterns += cv_guardian_author.urlpatterns
 urlpatterns += cv_guardian_publisher.urlpatterns

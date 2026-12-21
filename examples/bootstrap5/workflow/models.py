@@ -1,6 +1,6 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
-from django_fsm import FSMField, transition
+from django_fsm import ConcurrentTransitionMixin, FSMField, transition
 
 from crud_views_workflow.lib import BadgeEnum, WorkflowComment, WorkflowModelMixin
 
@@ -13,7 +13,7 @@ class CampaignState(models.TextChoices):
     ERROR = "error", _("Error")
 
 
-class Campaign(WorkflowModelMixin, models.Model):
+class Campaign(ConcurrentTransitionMixin, WorkflowModelMixin, models.Model):
     STATE_CHOICES = CampaignState
     STATE_BADGES = {
         CampaignState.DRAFT: BadgeEnum.LIGHT,

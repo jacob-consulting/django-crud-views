@@ -3,12 +3,13 @@
 import re
 from pathlib import Path
 
+from tests.test1.changelog import current_release_section
+
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES = ROOT / "docs/reference/templates.md"
 MESSAGES = ROOT / "docs/reference/messages.md"
 NESTED = ROOT / "docs/reference/nested.md"
 BREADCRUMB = ROOT / "docs/reference/breadcrumb.md"
-CHANGELOG = ROOT / "CHANGELOG.md"
 MIGRATING = ROOT / "docs/migrating-1.0.md"
 PARENT_HEADER = 'cv_header_template_code = _("New department for {{ parent_object }}")'
 SECTION = "## Snippet variables"
@@ -74,7 +75,7 @@ def test_nested_docs_show_parent_object_header_in_an_unmarked_fence():
 
 
 def test_changelog_records_339_as_added_not_breaking():
-    text = CHANGELOG.read_text()
+    text = current_release_section(version="1.0.0rc1")
     added = text.split("\n### Added\n", 1)[1]
     added = re.split(r"\n#{2,3} ", added, maxsplit=1)[0]
     assert "issues/339" in added

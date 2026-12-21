@@ -1,6 +1,6 @@
 from uuid import uuid4
 
-from crispy_forms.layout import Row
+from crispy_forms.layout import Field, Row
 from django.core.exceptions import ImproperlyConfigured
 from django.forms import CharField, ChoiceField, RadioSelect
 from django.forms.widgets import Textarea
@@ -50,8 +50,12 @@ class WorkflowForm(CrispyForm):
     def get_layout_fields(self):
         # Keep wrapping local to the stock opt-in layout, including field labels/help.
         attrs = {"style": "overflow-wrap: anywhere;"} if self._workflow_presentation == "buttons" else {}
+        transition = "transition"
+        if self._workflow_terminal_radio_conflict():
+            # Crispy normally displays radio errors alongside the last option.
+            transition = Field("transition", template="crud_views_workflow/transition_conflict.html")
         comment = "comment" if self.fields["comment"].widget.is_hidden else Row(Column8("comment", **attrs))
-        return Row(Column8("transition", **attrs)), comment
+        return Row(Column8(transition, **attrs)), comment
 
     def __init__(self, *args, choices: list[tuple[str, str]], transition_comments: dict, **kwargs):
         super().__init__(*args, **kwargs)
@@ -66,12 +70,22 @@ class WorkflowForm(CrispyForm):
         self._workflow_set_choices(choices, transition_comments)
         self.fields["transition"].widget.use_fieldset = False
 
+    def _workflow_terminal_radio_conflict(self):
+        return (
+            self._workflow_presentation == "radio"
+            and self.is_bound
+            and not self.fields["transition"].choices
+            and self._errors is not None  # Reading the helper must not trigger validation.
+            and self.has_error("transition", "concurrent_transition")
+        )
+
     def get_form_actions(self):
         if self._workflow_presentation == "buttons":
             self._workflow_prepare_descriptions()
-            cancel = self.get_cancel_button()
-            return _ThemedFormActions(*([cancel] if cancel is not None else []))
-        return super().get_form_actions()
+        elif not self._workflow_terminal_radio_conflict():
+            return super().get_form_actions()
+        cancel = self.get_cancel_button()
+        return _ThemedFormActions(*([cancel] if cancel is not None else []))
 
     def get_cancel_button_kwargs(self):
         kwargs = super().get_cancel_button_kwargs()

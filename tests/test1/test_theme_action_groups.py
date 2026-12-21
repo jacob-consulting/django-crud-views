@@ -6,12 +6,14 @@ import re
 from copy import deepcopy
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import pytest
 from crispy_forms.bootstrap import FormActions
 from crispy_forms.layout import HTML, Layout
 from django import forms
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.template import Context, Template
 from django.template.loader import get_template
 from django.test import RequestFactory, override_settings
@@ -21,6 +23,8 @@ from lxml import html
 from crud_views.lib import button_classes as bc
 from crud_views.lib.crispy import CrispyDeleteForm, CrispyForm
 from crud_views.lib.views.list import ListViewFilterFormHelper
+from crud_views_workflow.lib.enums import WorkflowComment
+from tests.test1.app.views import GuardedCampaignWorkflowForm
 
 FLOOR_SOURCE = """<div{% if formactions.attrs %} {{ formactions.flat_attrs }}{% endif %} class="mb-3">
     {% if label_class %}
@@ -73,6 +77,53 @@ def test_standalone_custom_cancel_kwargs_without_view(form_class):
     assert control.get("data-cv-cancel-url") == "/back/"
     assert control.get("type") == "button"
     assert control.text_content().strip() == "Cancel"
+
+
+def test_workflow_terminal_radio_layout_before_validation(monkeypatch):
+    monkeypatch.setattr(GuardedCampaignWorkflowForm, "get_cancel_button_kwargs", OrdinaryForm.get_cancel_button_kwargs)
+    form = GuardedCampaignWorkflowForm(
+        cv_view=None,
+        choices=[],
+        transition_comments={},
+        data={"transition": "wf_cancel_active", "extra": "Valid input"},
+    )
+    with patch.object(form, "full_clean", wraps=form.full_clean) as full_clean:
+        assert form.helper.layout
+        full_clean.assert_not_called()
+        assert form._errors is None
+        assert not form.is_valid()
+        full_clean.assert_called_once_with()
+        assert form.has_error("transition", "invalid_choice")
+
+
+@pytest.mark.parametrize("cancel", [True, False], ids=["cancel", "no-cancel"])
+def test_workflow_terminal_radio_layout(monkeypatch, cancel):
+    monkeypatch.setattr(GuardedCampaignWorkflowForm, "get_cancel_button_kwargs", OrdinaryForm.get_cancel_button_kwargs)
+    if not cancel:
+        monkeypatch.setattr(GuardedCampaignWorkflowForm, "get_cancel_button", lambda self: None)
+    form = GuardedCampaignWorkflowForm(
+        cv_view=None,
+        choices=[("wf_cancel_active", "Cancel")],
+        transition_comments={"wf_cancel_active": WorkflowComment.REQUIRED},
+        data={"transition": "wf_cancel_active", "comment": "Reason", "extra": "Valid input"},
+    )
+    assert form.is_valid()
+    message = mark_safe("<em data-audit>loss</em> & conflict")
+    form.add_error("transition", ValidationError(message, code="concurrent_transition"))
+    form._workflow_set_choices([], {})
+
+    template = Template("{% load crispy_forms_tags %}{% crispy workflow_form workflow_form.helper %}")
+    for outer in ({}, {"form": OrdinaryForm(None)}):
+        context = Context({"workflow_form": form, "csrf_token": "test", **outer})
+        document = html.fragment_fromstring(template.render(context), create_parent="div")
+        assert document.text_content().count(message) == 1
+        assert not document.cssselect("[data-audit]")
+        (alert,) = document.cssselect('.alert-danger[role="alert"]')
+        assert alert.text_content().strip() == message
+        (extra,) = document.cssselect('input[name="extra"]')
+        assert extra in alert.xpath("following::input")
+        assert not document.cssselect('[type="submit"], [name="transition"]')
+        assert [button.get("name") for button in document.cssselect("button")] == (["reset"] if cancel else [])
 
 
 def render_group(group, **context):

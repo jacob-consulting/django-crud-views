@@ -139,6 +139,9 @@ unknown key is ignored. An invalid mode raises `ValueError` in strict mode (`CRU
 A clean `check` is not the end: some changes render differently and raise nothing. They are collected under
 [Silent breaks](#silent-breaks).
 
+System checks also miss old [workflow conflict handlers](#concurrent-workflow-saves),
+[calls to `state_increment()`](#removed-state-increment) and [copied workflow templates](#workflow-action-body).
+
 ## Silent breaks
 
 - [ ] Short action titles replace full context/list icon titles, and context-menu native titles are removed;
@@ -185,6 +188,8 @@ about these.
 
 **In a theme, or in project template overrides:**
 
+- [ ] An older `view_workflow.action.html` copy can hide a save conflict when no steps remain.
+  Update the [workflow action body](#workflow-action-body).
 - [ ] A `tags/messages.html` copy renders `class="alert alert-"` with an empty body
   ([Templates to delete](#templates-to-delete)).
 - [ ] A `tags/alert.html` copy with `data-bs-dismiss="alert"` closes only through Bootstrap's JavaScript and ignores
@@ -839,6 +844,10 @@ that database, retaining every existing authorization, tenant, parent and object
 previously loaded inputs. DeleteView's separate support for a differently loaded target is unchanged and does not
 apply to workflow.
 
+With `ConcurrentTransitionMixin`, load every FSM field on both the initial lookup and the scoped reload.
+Include those fields in `only()` and keep them out of `defer()`. Deferring them on a guarded multi-database
+queryset is unsupported because the guard can read state from the wrong database during construction.
+
 For programmatic use, establish both saved inputs on the intended write database through application-authorized
 queries before calling the helper:
 
@@ -884,10 +893,36 @@ translated legend. The widget owns no form/CSRF token. Native Enter on a single-
 submit control in tree order when enabled; it does not skip a disabled first control. The stock textarea uses Enter
 for a newline.
 
-Expected business/comment refusals now render field errors after write rollback, without success effects. Errors
-from the transition/save/history/`on_transition` itself still propagate, even if they are `ValidationError`.
-Follow-up writes must use the selected database; external effects belong after commit. There is no stale-object
-concurrency guarantee. Direct decorated calls still bypass the helper's validation, save and history contract.
+If a business rule blocks a step, a required comment is missing or the save detects a conflict during
+execution, the write blocks unwind. The view adds field errors on a successful scoped reload. An object
+that has left the scoped queryset yields a 404. The attempt leaves no history, success message, redirect
+or success callback. Only `ConcurrentTransition` escaping the engine's `object.save()`
+becomes a conflict refusal.
+Other save errors propagate. Exceptions from transition methods, history writes and `on_transition` also
+propagate, including their own `ValidationError` or `ConcurrentTransition`. Use the selected database for
+follow-up writes and defer external effects until commit. Direct decorated calls still bypass the helper's
+validation, save and history contract.
+
+### Concurrent workflow saves
+
+If you caught `django_fsm.ConcurrentTransition` around the provisional `run_transition` helper, change the
+save-conflict handler to catch `django.core.exceptions.ValidationError`. Handle the refusal only when
+`getattr(error, "code", None) == "concurrent_transition"` and re-raise unrelated errors. A list of
+validation errors may lack a top-level code. Ordinary saves outside the engine still expose the original
+`ConcurrentTransition`.
+
+To detect competing transitions, opt into `ConcurrentTransitionMixin` on your model. It compares the
+loaded state at save time. A full save can still overwrite edits when the state stays the same. See
+[Concurrent transitions](reference/workflow_view.md#concurrent-transitions) for the limits, helper example
+and full-page update handler. If you copied the [workflow action body](#workflow-action-body), update
+its empty branch so the refusal stays visible.
+
+### Removed state increment
+
+Projects that supplied a `state_version` field could call `WorkflowModelMixin.state_increment()`.
+The package never supplied that field and has removed the method. Remove calls to `state_increment()`
+or implement the increment in your own project if you still need a counter. The optional state comparison
+uses the existing workflow state and neither reads nor increments a project-specific counter.
 
 ## Dynamic Cancel navigation
 
@@ -2289,7 +2324,11 @@ Replace a copied `crud_views/tags/form.html` with this inner body. The selected 
 
 In a copied `crud_views_workflow/view_workflow.action.html`, remove the unused `crispy_forms_tags` load and retain
 the heading, non-form errors, branch and outer token while replacing the direct crispy call. Extend the shared
-frame and fill `cv_form_body` around the entire choices/empty branch to receive theme framing:
+frame and fill `cv_form_body` around the entire choices/empty branch to receive theme framing.
+
+An older empty branch showing only the no-steps notice hides the conflict when another user takes the
+last available step. Include the bound transition error after the notice for this case. An ordinary
+empty page still shows just the notice.
 
 ```django
 {% extends "crud_views/snippets/form_frame.html" %}
@@ -2304,6 +2343,9 @@ frame and fill `cv_form_body` around the entire choices/empty branch to receive 
     </form>
 {% else %}
     {% translate "There are no workflow steps available from the current state." %}
+    {% if form.is_bound and form.transition.errors and form.transition.errors.as_data.0.code == "concurrent_transition" %}
+        {% include "crud_views_workflow/transition_conflict.html" with field=form.transition only %}
+    {% endif %}
 {% endif %}
 {% endblock %}
 ```

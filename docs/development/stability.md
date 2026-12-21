@@ -40,10 +40,13 @@ the test extra. Development, build, test and example-only tooling are outside th
 minimum-version promise. Test tools are resolved normally under exact runtime constraints
 so their installation cannot silently upgrade the versions being tested.
 
-This floor baseline is separate from the regular supported Python/Django matrix and its
+This Django 4.2 baseline is separate from the regular supported Python/Django matrix and its
 example-suite coverage. It does not test every runtime minimum against every supported
-Python/Django combination or run the Bootstrap example's separate suite. The manual
-`crispy_floor` session retains its targeted Django 4.2/6.0 checks and `format_html` audit.
+Python/Django combination or run the Bootstrap example's separate suite. On Django 6.0 and
+6.1, `django-fsm-2` 4.0.0 can fail when saving a
+[workflow model](../reference/workflow_view.md#basic-usage) guarded by `ConcurrentTransitionMixin`.
+
+The manual `crispy_floor` session retains its targeted Django 4.2/6.0 checks and `format_html` audit.
 The manual `manage_report_floor` session tests Pydantic 2.9.0 on Django 5.2 and still
 requires a fresh `CV_MANAGE_SCHEMA_EXPORT_DIR`. Both retain their existing developer
 commands and remain outside CI.

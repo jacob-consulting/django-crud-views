@@ -20,6 +20,9 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Phase 07.5 (#483) reports guarded workflow save conflicts on pages and in modals, preserves the
+  winning transition and its history, and documents both caller migrations. All nine issue criteria,
+  21 technical checks and four maintainer checks passed. See the [acceptance record](phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-UAT.md).
 - ✓ Public CoreUI/Tabler showcase and matching documentation gallery, four canonical real captures, root navigation and German visitor copy — Phase 07.4 (#470); 3/3 plans, 21 automated/inspection truths and 3/3 human acceptance checks passed. Example 929, bounded reference 187 and docs 14 tests passed; code review clean and security 10/10 closed. Phase branch is ready to ship; no full core/matrix claim.
 
 - ✓ Unfilled resting stock-card actions with a distinct primary lead, native interaction feedback, consistent emphasis guidance and a four-value restoration recipe — Phase 07.3 (#466); 1/1 plan, 8/8 technical truths and 2/2 human UAT checks passed. Core 22,040 passed with 29 inherited skips; 584 JavaScript tests, strict docs and review fixes verified. Ready to ship.
@@ -233,6 +236,8 @@ Phase 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 is complete and being 
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Catch `ConcurrentTransition` only at the workflow engine save | Reuse rollback and form validation while preserving unrelated exceptions and unguarded query counts | Validated in Phase 07.5 with stale SQLite instances |
+| Keep state comparison opt-in and leave counters and ordinary edit recovery to projects | A state comparison can miss same-state overwrites. Projects choose how to recover unsaved edits. | Phase 07.5 removed `state_increment()` and documented the provisional helper and update recipe |
 | Reuse four canonical real captures through native Django staticfiles and MkDocs links, with a manual provenance receipt outside the exported directory | Keeps both publications consistent without a capture service, new theme API or downstream changes | Validated — Phase 07.4; both publishing paths and all three human acceptance checks passed |
 | Express stock-card emphasis through exactly four existing class-table values, retaining semantic variants and native hover/focus/active behavior | A bounded presentation change preserves APIs, markup, override mechanisms and the bulk-action exception | Validated — Phase 07.3; regression mutation evidence, real Bootstrap review and 2/2 human checks |
 | Keep shared IDs for the same condition; retain W352 for unknown prefixes and use W357 for semantic aliases | Independent silencing requires distinct conditions to have distinct IDs; the original same-commit tie is resolved by existing source order | Validated — Phase 07.1, with all reported collision decisions recorded |
@@ -361,4 +366,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-07 — Phase 07.4 complete after technical verification and all three human acceptance checks*
+*Last updated: 2026-12-21 — Phase 07.5 complete after technical verification and maintainer acceptance*

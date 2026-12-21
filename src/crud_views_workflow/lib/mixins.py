@@ -22,9 +22,6 @@ class WorkflowModelMixin:
     STATE_BADGE_DEFAULT: BadgeEnum = BadgeEnum.INFO
     COMMENT_DEFAULT: WorkflowComment = WorkflowComment.NONE
 
-    def state_increment(self):
-        self.state_version += 1
-
     def get_state_name(self, state) -> str:
         assert self.STATE_CHOICES, "STATE_CHOICES must be defined"
         if not state:

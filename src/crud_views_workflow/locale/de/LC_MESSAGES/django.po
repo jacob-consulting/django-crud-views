@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 00:30-0600\n"
+"POT-Creation-Date: 2026-12-20 14:55-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: German <de@li.org>\n"
@@ -20,6 +20,10 @@ msgstr ""
 #: lib/execution.py:39
 msgid "Comment is required for this transition"
 msgstr "Für diesen Übergang ist ein Kommentar erforderlich"
+
+#: lib/execution.py:95
+msgid "This object was changed in the meantime."
+msgstr "Dieses Objekt wurde inzwischen geändert."
 
 #: lib/forms.py:27
 msgid "Process Workflow Step"

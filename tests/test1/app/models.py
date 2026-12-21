@@ -2,7 +2,7 @@ import uuid
 
 from django.db import models
 from django.utils.translation import gettext as _
-from django_fsm import FSMField, transition
+from django_fsm import ConcurrentTransitionMixin, FSMField, transition
 from guardian.models import GroupObjectPermissionBase, UserObjectPermissionBase
 from ordered_model.models import OrderedModel
 from polymorphic.models import PolymorphicModel
@@ -179,6 +179,11 @@ class Campaign(WorkflowModelMixin, models.Model):
     )
     def wf_cancel_active(self, request=None, by=None, comment=None):
         pass
+
+
+class GuardedCampaign(ConcurrentTransitionMixin, Campaign):
+    class Meta:
+        proxy = True
 
 
 class WorkflowRequestState(models.TextChoices):

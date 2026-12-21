@@ -39,12 +39,21 @@ python manage.py migrate
 
 ### 1. Define the model
 
-Mix `WorkflowModelMixin` into your model and define FSM transitions using django-fsm-2:
+When several users or processes can change the state, put django-fsm-2's `ConcurrentTransitionMixin` first.
+It compares the loaded state at save time. It adds no column and needs no migration. A single writer can
+omit it. Putting `models.Model` before the mixin can silently hide its `save` and `_do_update` methods.
+See [Concurrent transitions](#concurrent-transitions) for the limits and how to handle other saves.
+
+On Django 6.0 and 6.1, the declared minimum `django-fsm-2` 4.0.0 can raise a `TypeError` on a guarded save
+because its `_do_update` signature differs from Django's. The
+[upstream changelog](https://github.com/django-commons/django-fsm-2/blob/main/CHANGELOG.rst) lists Django 6.0
+support in 4.1.0 and Django 6.1 support in 4.3.0. Our local checks did not establish minimum versions.
+They skipped 4.1.0 and found that 4.2.4 also worked with Django 6.1.2.
 
 ```python
 from django.db import models
 from django.utils.translation import gettext_lazy as _
-from django_fsm import FSMField, transition
+from django_fsm import ConcurrentTransitionMixin, FSMField, transition
 
 from crud_views_workflow.lib import BadgeEnum, WorkflowComment, WorkflowModelMixin
 
@@ -57,7 +66,7 @@ class CampaignState(models.TextChoices):
     ERROR = "error", _("Error")
 
 
-class Campaign(WorkflowModelMixin, models.Model):
+class Campaign(ConcurrentTransitionMixin, WorkflowModelMixin, models.Model):
     STATE_CHOICES = CampaignState
     STATE_BADGES = {
         CampaignState.NEW: BadgeEnum.LIGHT,
@@ -103,6 +112,9 @@ class Campaign(WorkflowModelMixin, models.Model):
 
 ### 2. Define the ViewSet and views
 
+This ViewSet registers only the workflow view. After a successful transition it returns to the same
+page. Set `cv_cancel_key` to a registered sibling key if you add a Cancel destination later.
+
 ```python
 from crud_views.lib.crispy import CrispyViewMixin
 from crud_views.lib.views import MessageMixin
@@ -119,7 +131,9 @@ class CampaignWorkflowForm(WorkflowForm):
 
 
 class CampaignWorkflowView(CrispyViewMixin, MessageMixin, WorkflowView):
-    cv_context_actions = ["list", "detail", "workflow"]
+    cv_context_actions = ["workflow"]
+    cv_success_key = "workflow"
+    cv_cancel_key = None
     cv_viewset = cv_campaign
     form_class = CampaignWorkflowForm
 ```
@@ -128,6 +142,8 @@ class CampaignWorkflowView(CrispyViewMixin, MessageMixin, WorkflowView):
 
 ```python
 # urls.py
+from .views import cv_campaign
+
 urlpatterns = cv_campaign.urlpatterns
 ```
 
@@ -145,14 +161,16 @@ from the URL `pk` parameter, render the transition form, and process the selecte
 Authenticated users without the required permission receive a 403; anonymous users are redirected to
 the login page.
 
-Use `WorkflowViewPermissionRequired` for production views:
+For production, replace the view class above with this permission-checked version.
 
 ```python
 from crud_views_workflow.lib import WorkflowViewPermissionRequired
 
 
 class CampaignWorkflowView(CrispyViewMixin, MessageMixin, WorkflowViewPermissionRequired):
-    cv_context_actions = ["list", "detail", "workflow"]
+    cv_context_actions = ["workflow"]
+    cv_success_key = "workflow"
+    cv_cancel_key = None
     cv_viewset = cv_campaign
     form_class = CampaignWorkflowForm
 ```
@@ -174,7 +192,8 @@ guidance for core apps and the base template, add `requests_app` to `INSTALLED_A
 ### Model and transition rules
 
 In `requests_app/models.py`, both transitions start from `NEW`, so their different availability for users
-comes from their permission rules:
+comes from their permission rules. This `WorkflowRequest` example omits the optional state comparison.
+For multiple writers, use the base classes in [Basic Usage](#basic-usage).
 
 ```python
 from django.db import models
@@ -334,8 +353,9 @@ covered by the isolated `WorkflowRequest` regression fixture, with a fresh `NEW`
 In the basic variant, a page viewer with no permitted steps sees:
 “There are no workflow steps available from the current state.” Applicable application access checks
 must still pass. The controlled execution-recheck test first establishes an offered, valid choice and
-then makes the model's recheck return false during the actual POST. It proves this rejection path,
-without establishing concurrent permission-revocation or race protection.
+then makes the model's recheck return false during the actual POST. That check uses the loaded instance.
+It cannot guard against concurrent permission changes. A [state comparison](#concurrent-transitions)
+can detect a competing transition at save time.
 
 ### Optional: disable the action and deny no-step requests
 
@@ -372,6 +392,7 @@ and execution may call it repeatedly. It receives no comment; comment requiremen
 
 This example belongs in an installed `orders` app with workflow installed as above. The two actions start in the
 same state; Confirm reads existing model data, while Cancel requires a comment. Make and apply the app migrations.
+This `Order` example omits the optional guard. For multiple writers, follow [Basic Usage](#basic-usage).
 
 ```python
 # orders/models.py
@@ -536,11 +557,18 @@ def get_layout_fields(self):
 ```
 
 This keeps the chosen transition widget and stock comment layout. The application owns any use of `extra` beyond
-ordinary form validation; `run_transition` does not accept arbitrary form fields. A `get_submit_button()` override
-remains usable in radio mode. A replaced `get_form_actions()` or helper must implement button mode's no-generic-submit
-contract itself and preserve eligible Cancel. Do not clear custom layouts to suppress the submit slot. Fully replaced
-renderers must retain the [widget contract](theme.md#workflow-transition-widget); previously rendered/cached custom
-HTML bypasses the normal bound-form refresh.
+ordinary form validation. `run_transition` does not accept arbitrary form fields.
+
+When a conflict leaves no choices, a radio form shows an alert in the transition slot in place of the empty
+control and its label. Here `extra` comes before the alert because the example prepends it. Appended fields
+follow the alert. Layouts that bypass `super().get_layout_fields()` must display the bound transition error
+themselves.
+
+With available radio choices you can still override `get_submit_button()`. If you replace `get_form_actions()`
+or the helper, omit the generic Submit in button mode and on a radio conflict with no choices. Keep only an
+eligible Cancel in that action group. If `get_cancel_button()` returns `None`, show no action buttons there.
+Keep custom layouts intact and preserve the [widget contract](theme.md#workflow-transition-widget).
+Previously rendered or cached HTML bypasses the normal bound-form refresh.
 
 Enter in a single-line custom input can activate the **first submit control in tree order**, when enabled, and send
 that control's valid transition name without a button click. The browser does not skip a disabled first submit to
@@ -557,7 +585,7 @@ from crud_views_workflow.lib import run_transition
 info = run_transition(object, "wf_confirm", user=actor, comment="  Reviewed  ")
 ```
 
-The public signature is `run_transition(object, name, *, user, comment=None)` and the result is the saved
+The provisional helper `run_transition(object, name, *, user, comment=None)` returns the saved
 `WorkflowInfo`. `user` is required. Availability/permission is rechecked before business checks or method dispatch;
 unknown, wrong-state or unauthorized names raise Django `SuspiciousOperation`. Business and required-comment
 refusals raise `ValidationError`. Only single/list business messages are supported.
@@ -567,19 +595,27 @@ calls its method with `by=user, comment=comment`, saves the object, and records 
 normalized comment, returned JSON data, content type and stringified object PK. Model methods called directly
 do **not** automatically use this hook, save the object or record history; use the helper or supported view path.
 
-The view attaches business messages to `transition` and missing-comment errors to `comment`. Only refusals from
-these checks become bound invalid responses. A late expected refusal unwinds the write transactions, fetches a fresh
-object through the scoped queryset, refreshes choices on the same bound form and preserves raw comment/custom input.
-It produces no success redirect/message, state/history write or success commit callback. Invalid pages return 200;
-invalid modals return 422. Exceptions from transition methods, save/history operations or `on_transition` propagate
-after rollback, **including their own `ValidationError`**; they are not reclassified as friendly business errors.
+The view attaches business messages to `transition` and missing-comment errors to `comment`. A third refusal
+occurs if `django_fsm.ConcurrentTransition` escapes the engine's `object.save(using=using)`. The view adds
+“This object was changed in the meantime.” to `transition`. The engine cannot tell whether the exception
+came from this object, an overridden save or a signal receiver saving another guarded row. Other save errors
+propagate. So do exceptions from the transition method, history writes or `on_transition`, including their own
+`ConcurrentTransition` or `ValidationError`.
+
+After an execution refusal the write transactions unwind. The refused attempt commits no state or history
+and produces no success message, redirect or success commit callback. The view reloads the object through
+the scoped queryset on the selected database. If the winning transition moves the object outside that
+queryset, the normal 404 response applies. When the reload succeeds, the view refreshes the choices on
+the same bound form and retains raw comment and custom input. The page returns 200 and the modal returns 422.
+
+If the winning state leaves no choices, the page shows the conflict alongside the no-steps notice. It omits
+the action form and posted values from the HTML. The modal keeps its generic form with a visible error,
+hidden comment and no available transitions. Radio mode replaces the empty control and label with an alert
+in the transition slot. Button mode keeps the error linked to the group. Ordinary empty GETs are unchanged.
 
 The workflow engine has its own atomic boundary even with `cv_atomic=False`. `on_transition` executes inside that
-boundary; successful view callbacks receive `context["workflow_info"]` in `cv_on_commit`. Application follow-up writes
-must use the selected database. External calls cannot be rolled back: defer them until commit. If standalone execution
-fails after mutating an instance, database rollback does not restore that Python object. Fetch a fresh instance through
-your authorized/scoped queryset before reuse, particularly with a protected FSM field. There is no row lock or guarantee
-against concurrent stale-object transitions, and no cross-database or external-side-effect atomicity.
+boundary. Successful view callbacks receive `context["workflow_info"]` in `cv_on_commit`. Application follow-up
+writes must use the selected database. The transaction cannot roll back external calls or writes elsewhere.
 
 ### Supported workflow databases
 
@@ -599,6 +635,93 @@ split-storage diagnostics are promised.
 Earlier unbound workflow managers could work with suitable split-read/write routing, so this is a compatibility
 restriction. Follow the [workflow database migration](../migrating-1.0.md#workflow-validation-and-database-alignment).
 It is distinct from DeleteView's supported differently loaded target behavior, not a universal same-alias rule.
+
+## Concurrent transitions
+
+Submitting an old page loads a fresh object on POST. A step that has disappeared can fail ordinary choice
+validation. A different race occurs when two requests load the same state before either writes. Both can pass
+the checks on their loaded instances. With [the optional mixin](#basic-usage), django-fsm compares the stored
+state with the loaded state when saving. The engine reports a failed comparison as a refusal. This comparison
+does not lock the row or recheck authorization.
+
+The provisional `run_transition` helper reports a save conflict as Django `ValidationError` with code
+`"concurrent_transition"`. If you handle several kinds of validation errors, check the code and re-raise
+unrelated errors. A list of errors may lack a top-level code. Here `authorized_campaigns` is the queryset
+scoped to the actor on the selected database.
+
+```python
+from django.core.exceptions import ValidationError
+
+from crud_views_workflow.lib import run_transition
+
+try:
+    info = run_transition(campaign, "wf_activate", user=actor)
+except ValidationError as error:
+    if getattr(error, "code", None) != "concurrent_transition":
+        raise
+    campaign = authorized_campaigns.get(pk=campaign.pk)
+```
+
+Keep these limits in mind when choosing the guard.
+
+- A full save can overwrite another edit to the name if the state stayed the same. Conversely, an unguarded
+  name-only form can save its stale copy of the state over a winning transition.
+- A round trip from A → B → A can pass the comparison. Two `target=None` transitions can both succeed.
+- `QuerySet.update()`, `bulk_update()`, raw SQL and deletes bypass the comparison. A missing primary key
+  in the database need not cause a conflict. A stale full save can reinsert a deleted row and the engine
+  can then record history for it.
+- This behavior assumes default isolation, including PostgreSQL Read Committed. Under stricter isolation
+  the database may raise a serialization error, which propagates.
+- Load every FSM field on the initial lookup and on the scoped reload. Include them in `only()` and keep
+  them out of `defer()`. The guard reads them during construction, before Django sets the instance's
+  database alias. A deferred field can cost an extra query per instance or load state from the wrong
+  database. Guarded multi-database querysets with deferred FSM fields are unsupported.
+
+The losing transition method has already run. Leave saving to the engine. Both django-fsm signals,
+`pre_transition` and `post_transition`, can fire before a losing save, even though the view's
+`on_transition` hook never runs for that attempt. Writes in the transaction roll back, but the Python
+instance keeps its changes. Fetch a fresh instance through your authorized queryset before reuse, especially
+with a protected state field. Defer external effects such as email to [`cv_on_commit`](request_lifecycle.md#side-effects-after-commit).
+
+### Recover a full-page update
+
+Ordinary saves outside the workflow engine can still raise `ConcurrentTransition`. For example, another
+user might activate a campaign while you edit its name. The Bootstrap example shows the model declaration.
+Its name-only `CampaignUpdateView` omits this project-specific handler and can surface an unhandled conflict.
+
+Add this `post` override to your existing full-page update view. Keep its `cv_viewset` registration,
+`form_class` for the name-only model form and navigation settings. Enable Django messages and display them
+on the edit page. Use this approach only when the model save is the sole source of `ConcurrentTransition`
+in `super().post()`. The handler would also catch that exception from a hook.
+
+```python
+from django.contrib import messages
+from django.shortcuts import redirect
+from django.utils.translation import gettext as _
+from django_fsm import ConcurrentTransition
+
+from crud_views.lib.crispy import CrispyViewMixin
+from crud_views.lib.views import MessageMixin, UpdateViewPermissionRequired
+
+
+class CampaignUpdateView(CrispyViewMixin, MessageMixin, UpdateViewPermissionRequired):
+    def post(self, request, *args, **kwargs):
+        try:
+            return super().post(request, *args, **kwargs)
+        except ConcurrentTransition:
+            messages.error(request, _("This object was changed in the meantime."))
+            return redirect(request.path)
+```
+
+Keep the default `cv_atomic = True`. The view transaction or savepoint unwinds before the handler runs,
+including under `ATOMIC_REQUESTS`. Setting `cv_atomic = False` removes that guarantee. An enclosing transaction
+still has its own outcome.
+
+The 302 redirect to `request.path` reloads the current row by GET and shows one error. It discards the
+unsaved name and the query string, including the captured origin and Cancel token (by default `cv_from`
+and `cv_from_cancel`). Cancel then uses its configured `cv_cancel_key` fallback. Stock `UpdateView` does
+not support modals. A modal fetch would follow the redirect and could receive a 200 page instead of the
+expected modal response.
 
 ## WorkflowModelMixin
 
@@ -661,7 +784,9 @@ def wf_cancel_new(self, ...):
 | `WorkflowComment.REQUIRED` | Retain the shared textarea; choosing this action requires non-whitespace input. The action stays enabled before comment entry. |
 
 When a transition does not include `comment` in its `custom` dict, `WorkflowModelMixin.COMMENT_DEFAULT`
-is used as the fallback. Override it on your model class to change the default for all such transitions:
+is used as the fallback. Override it on your model class to change the default for all such transitions.
+This `Campaign` excerpt focuses on `WorkflowComment` and omits the optional guard. For multiple
+writers keep the base classes from [Basic Usage](#basic-usage).
 
 ```python
 class Campaign(WorkflowModelMixin, models.Model):
@@ -744,12 +869,15 @@ keep the wrapper local so wide history does not scroll the action form or widen 
 
 The action template extends `crud_views/snippets/form_frame.html` and fills `cv_form_body` inside `cv_form_frame`.
 Stock framing adds no decoration. With choices, both the heading and the page-owned form are inside the frame,
-with one CSRF input and the existing crispy renderer. With no choices, only the no-transitions message is framed:
-no action heading, form, CSRF input or controls. History remains outside that frame. See the complete
+with one CSRF input and the existing crispy renderer. With no choices the frame shows the no-steps notice
+without an action heading, form, CSRF input or controls. A bound save conflict adds one alert beside the
+notice. Posted values stay on the bound form, outside the page HTML. History remains outside that frame. See the complete
 [copied action recipe](theme.md#copied-workflow-action-template).
 
-Supported workflow modals keep `crud_views/view_custom_form.content.html`, including its generic no-choice form;
-unavailable transitions still reject on submission. Do not reroute them to the full-page workflow content.
+Supported workflow modals keep `crud_views/view_custom_form.content.html`, including its generic no-choice form.
+After a conflict with no choices the 422 form shows the transition error and hides the comment. The radio
+alert takes the place of the control and label. Buttons retain linked field feedback. Unavailable transitions
+still reject on submission. Do not reroute modals to the full-page workflow content.
 The shared theme frame retains ownership of its modal decoration rules. Permissions, transition validation,
 execution and history queries are unaffected by these presentation hooks.
 

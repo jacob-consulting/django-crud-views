@@ -841,10 +841,10 @@ handling stay upstream's. A modal request carries the `X-CV-Modal: true` header;
 {% endblock %}
 ```
 
-Workflow fills `cv_form_body` around its complete choices/empty branch: both the “Workflow Action” heading and
-actionable form are inside the frame. With no choices, the frame contains only the existing no-transitions
-message, without a heading, form, CSRF input or controls. The workflow form keeps its implicit current-page
-target. History stays before and outside the action frame; only its table is wrapped for local scrolling.
+Workflow fills `cv_form_body` around both branches. The “Workflow Action” heading and actionable form sit
+inside the frame. With no choices, the frame shows the no-steps notice without a heading, form, CSRF input
+or controls. A bound save conflict adds one alert beside the notice. The workflow form keeps its implicit
+current-page target. History stays before and outside the action frame. Only its table scrolls locally.
 An empty history omits the whole history section. Wrapper and table classes are independent registry keys.
 
 ### Workflow transition widget
@@ -1031,7 +1031,9 @@ No rendered-HTML rewriting or global crispy-template override repairs such copie
 
 Migrate a copied `crud_views_workflow/view_workflow.action.html` from direct crispy to the same boundary, retaining
 the full-page branch and implicit current-page target. Extend the shared frame around both branches and remove
-its unused `crispy_forms_tags` load:
+its unused `crispy_forms_tags` load. An older copy showing only the no-steps notice hides a refusal when a
+competing transition leaves no choices. Include the bound conflict after the notice. An empty GET or an
+unrelated choice error still shows just the notice.
 
 ```django
 {% extends "crud_views/snippets/form_frame.html" %}
@@ -1046,6 +1048,9 @@ its unused `crispy_forms_tags` load:
     </form>
 {% else %}
     {% translate "There are no workflow steps available from the current state." %}
+    {% if form.is_bound and form.transition.errors and form.transition.errors.as_data.0.code == "concurrent_transition" %}
+        {% include "crud_views_workflow/transition_conflict.html" with field=form.transition only %}
+    {% endif %}
 {% endif %}
 {% endblock %}
 ```

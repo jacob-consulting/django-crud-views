@@ -342,6 +342,23 @@ def test_workflow_required_comment_catalog():
         assert compiled._catalog[source] == translated
 
 
+def test_workflow_conflict_catalog():
+    import polib
+
+    package = Path(importlib.import_module("crud_views_workflow").__file__).resolve().parent
+    directory = package / "locale/de/LC_MESSAGES"
+    english = "This object was changed in the meantime."
+    german = "Dieses Objekt wurde inzwischen geändert."
+    entry = polib.pofile(str(directory / "django.po")).find(english)
+    assert entry is not None
+    assert not entry.obsolete
+    assert "fuzzy" not in entry.flags
+    assert any(path == "lib/execution.py" for path, _ in entry.occurrences)
+    assert entry.msgstr == german
+    with (directory / "django.mo").open("rb") as stream:
+        assert gettext_mod.GNUTranslations(stream).gettext(english) == german
+
+
 def test_workflow_model_labels_german():
     import polib
 

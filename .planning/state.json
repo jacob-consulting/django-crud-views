@@ -414,6 +414,11 @@
       "status": "complete"
     },
     {
+      "number": "07.5",
+      "name": "Report concurrent workflow transitions as refusals (#483)",
+      "status": "complete"
+    },
+    {
       "number": "8",
       "name": "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)",
       "status": "in_progress"
@@ -421,8 +426,8 @@
   ],
   "next": {
     "command": "$gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 84 of 84 · executing"
+    "label": "Advance to the next step (verify)",
+    "reason": "Phase 78 of 85 · 96% · ready to verify"
   },
-  "updated_at": "2026-12-07T17:34:13.968Z"
+  "updated_at": "2026-12-21T07:15:15.787Z"
 }

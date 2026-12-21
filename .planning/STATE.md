@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "08.1"
 current_phase_name: "Check access on built-in table links by default (#487)"
 current_plan: 3
-status: executing
-stopped_at: Completed 08.1-02-PLAN.md
-last_updated: "2026-12-21T15:17:46.771Z"
+status: verifying
+stopped_at: Completed 08.1-03-PLAN.md
+last_updated: "2026-12-21T15:45:34.286Z"
 last_activity: 2026-12-21
-last_activity_desc: Phase 08.1 plan 02 completed and verified
-state_head: 249691ad7282b3e686b64e9a473d2aaa3ff0fbc0
+last_activity_desc: Phase 08.1 plan 03 completed and ready for phase verification
+state_head: 49bdd56aff4b5a0ac8d5c05b8125fa05281d1171
 progress:
   total_phases: 86
   completed_phases: 82
   total_plans: 446
-  completed_plans: 443
+  completed_plans: 444
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -29,12 +29,12 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-21), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.1 (Check access on built-in table links by default (#487)) — EXECUTING
+Phase: 08.1 (Check access on built-in table links by default (#487)) — VERIFYING
 Current Plan: 3
 Total Plans in Phase: 3
-Status: Executing Phase 08.1
-Last activity: 2026-12-21 — Phase 08.1 plan 02 completed and verified
-Next: Continue $gsd-execute-phase 08.1 with plan 03 for query measurements and upgrade guidance
+Status: Verifying Phase 08.1
+Last activity: 2026-12-21 — Phase 08.1 plan 03 completed and ready for phase verification
+Next: Continue $gsd-execute-phase 08.1 with phase verification
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -47,8 +47,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Remaining Work
 
 - Phase 08.1 covers #487 for 1.0.0rc2. The [manual review](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-REVIEWS.md#manual-close-out-after-cycle-5) closed all seven final findings.
-  The core rc1 prerequisite is present. Plans 01 and 02 checked detail and child links, including
-  nested targets. Both passed the full core suite. Plan 03 covers query measurements and upgrade guidance.
+  The core rc1 prerequisite is present. All three plans passed the full core suite. The final plan
+  measured table queries and documented migration from rc1. Phase verification remains pending.
 
 - Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483 and #487
   changelog checks to the dated release together. Keep #339 scoped to 1.0.0rc1.
@@ -177,6 +177,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.1]: Keep check_access=True on the mixin as a fallback for inherited get_url callbacks that bypass its initializer.
 - [Phase 08.1]: Use a shallow column copy for checked child templates and mask the disabled destination with an explicit empty URL.
 - [Phase 08.1]: Treat check_access as stable and the disabled child template override and context as provisional.
+- [Phase 08.1]: Measure rendered table costs separately from metadata discovery and queryset filtering using the same actor and rows in each pair.
+- [Phase 08.1]: Document the per-column opt-out alongside the destination's independent request and membership checks.
 
 ### Pending Todos and Concerns
 
@@ -231,8 +233,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-21T15:17:28.537Z
-Stopped at: Completed 08.1-02-PLAN.md
+Last session: 2026-12-21T15:45:15.900Z
+Stopped at: Completed 08.1-03-PLAN.md
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -259,6 +261,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 07.5 P04 | 6min | 2 tasks | 9 files |
 | Phase 08.1 P01 | 20min | 2 tasks | 2 files |
 | Phase 08.1 P02 | 21min | 3 tasks | 6 files |
+| Phase 08.1 P03 | 23min | 3 tasks | 9 files |
 
 ### Quick Tasks Completed
 

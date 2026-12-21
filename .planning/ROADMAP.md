@@ -106,6 +106,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 07.4: Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) (INSERTED)** - Public Theming showcase and matching documentation gallery, with Orders and Order detail screenshots for both themes. (completed 2026-12-07)
 - [x] **Phase 07.5: Report concurrent workflow transitions as refusals (#483) (INSERTED)** - Handle django-fsm save conflicts, document the opt-in mixin and remove `state_increment()` before 1.0.0 final. (completed 2026-12-21)
 - [ ] **Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)** - rc1 wave 4, alone: release PR, readiness evidence and ordered maintainer launch.
+- [x] **Phase 08.1: Check access on built-in table links by default (#487) (INSERTED)** - For 1.0.0rc2, make child and detail links match their actions and keep denied detail values readable. (completed 2026-12-21)
 
 ## Backlog decisions
 
@@ -3492,6 +3493,40 @@ Plans:
 **Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 08-04-PLAN.md
 
+### Phase 08.1: Check access on built-in table links by default (#487) (INSERTED)
+
+**Goal:** For 1.0.0rc2, show the same child and detail links in a table as the corresponding actions would offer to the same user for each row. Keep the row's data readable when access is denied.
+**Source:** [Issue #487 — approved GSD handover](https://github.com/jacob-consulting/django-crud-views/issues/487#gsd-handover), 2026-12-21. Carry D-01–D-10 into planning. Reopen a decision only if a concrete conflict appears.
+**Requirements:** All six [acceptance criteria in #487](https://github.com/jacob-consulting/django-crud-views/issues/487#acceptance-criteria).
+**Depends on:** Phase 8
+
+**Fixed scope**
+
+- **D-01–D-03** Give `LinkChildColumn`, `LinkDetailColumn` and `UUIDLinkDetailColumn` a keyword-only `check_access=True`. Follow the action's rendering-view rules even when no action is configured. Use `_known_link_ancestors` and `_link_access` to check known ancestors, then target permission, then state. Skip state on permission denial. Leave request authorization, URL helpers, project-generated links and the parent permission hook in #488 outside this phase.
+- **D-04–D-05** In `LinkChildColumn.render()`, resolve the child name and key like the child card action. Pass `obj=None` and `immediate_parent=record` so the collection state hook receives the row. In `LinkDetailColumnMixin.get_url()`, check the registered detail view with the row as its object and the hosting view's known ancestors. Return `None` on denial so django-tables2 keeps the formatted value.
+- **D-06–D-07** On child denial, skip the normal template and use the target's `cv_get_inaccessible_actions()`. For `hide`, render nothing. For `disable`, render `crud_views/columns/child_disabled.html` with the usual child context including `record` and `verbose_name_plural`, plus `cv_disabled_reason` and no destination URL. Use Django template overrides and omit a per-column disabled-template option.
+
+**Success Criteria** (D-08–D-10 and issue #487):
+
+1. In a table with allowed and denied rows, including a nested target, child links match `ChildContextButton` and the child `CardAction`. Detail links match the detail row action.
+2. Neither permission nor state denial produces an anchor in either mode. Detail cells preserve their values, including the short UUID and full UUID title. Disabled child cells show the plural label in a span with `data-cv-disabled="permission"` or `data-cv-disabled="state"`.
+3. Test both `template_code` and `template_name` for allowed and denied child cells and a downstream override of the disabled template. No denied cell receives a previous row's URL.
+4. With `check_access=False`, each column retains rc1 rendering, including custom templates, with no access check or extra query. Preserve existing URL generation and missing-view behaviour.
+5. Measure incremental queries per rendered row for core and Guardian, including rows whose grants another action already loaded. Reuse the row, known ancestors and existing Guardian grants without fetching ancestors or adding a decision cache.
+6. Document defaults, opt-out and template overrides in `docs/reference/list_view.md` and `templates.md`. Update the exceptions in `link_access.md`, `card-list-view.md` and `guardian.md`. Include `check_access=False` in both the `### Breaking` entry in `CHANGELOG.md` and `docs/migrating-1.0.md` before 1.0 final.
+
+**Plans:** 3/3 plans complete
+
+Plans:
+**Wave 1**
+- [x] 08.1-01-PLAN.md — Check detail and UUID links while preserving values, inheritance and opt-out (wave 1)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 08.1-02-PLAN.md — Match child controls and isolate disabled template context on each row (wave 2)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [x] 08.1-03-PLAN.md — Measure rendered query costs and publish tested reference and migration guidance (wave 3)
+
 ## Progress
 
 **Current rc1 execution order:** Respect the dependencies in each phase section; phases within a wave can run in parallel.
@@ -3617,5 +3652,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 07.4. Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) | 3/3 | Complete    | 2026-12-07 |
 | 07.5. Report concurrent workflow transitions as refusals (#483) | 4/4 | Complete    | 2026-12-21 |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 2/4 | In Progress | - |
+| 08.1. Check access on built-in table links by default (#487) | 3/3 | Complete    | 2026-12-21 |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

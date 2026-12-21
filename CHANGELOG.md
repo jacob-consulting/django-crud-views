@@ -8,6 +8,10 @@
   manager instead of `Model.objects`. A model whose filtered `objects` manager is not its default manager now shows
   the rows that `objects` hid, in lists and at object URLs. See
   [Default model managers](docs/migrating-1.0.md#default-model-managers).
+- **Built-in table links** (#487) — Child, detail and UUID detail columns now check access by default.
+  Refused detail values stay readable. Refused child cells hide the link or show a disabled label.
+  Set `check_access=False` on an individual column to restore rc1 rendering. See
+  [Built-in table links](docs/migrating-1.0.md#built-in-table-links).
 
 ### Removed
 

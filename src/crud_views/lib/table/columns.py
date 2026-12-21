@@ -1,7 +1,11 @@
+from contextlib import contextmanager
+from copy import copy
+
 import django_tables2 as tables
 from django_tables2 import Column
 
 from crud_views.lib.exceptions import ViewSetKeyFoundError, ignore_exception
+from crud_views.lib.link_access import _LINK_ALLOWED, _known_link_ancestors, _link_access
 from crud_views.lib.table.attrs import ColAttr
 from crud_views.lib.viewset import ViewSet
 
@@ -25,10 +29,32 @@ class ActionColumn(tables.TemplateColumn):
         return super().render(table=table, **kwargs)
 
 
+@contextmanager
+def _bind_template_cell(bound, column, record):
+    # BoundRow.items() leaves the previous cell's HTML in place until render returns.
+    # Templates reach the same binding via "column" and "table.columns.<name>".
+    previous_column, previous_value = bound.column, bound.current_value
+    missing = object()
+    previous_record = getattr(bound, "current_record", missing)
+    try:
+        bound.column, bound.current_record, bound.current_value = column, record, ""
+        yield
+    finally:
+        bound.column, bound.current_value = previous_column, previous_value
+        if previous_record is missing:
+            del bound.current_record
+        else:
+            bound.current_record = previous_record
+
+
 class LinkChildColumn(tables.TemplateColumn):
-    def __init__(self, name: str, key: str = "list", **extra):
+    # Keep inherited render checked even when a subclass initializes TemplateColumn directly.
+    check_access = True
+
+    def __init__(self, name: str, key: str = "list", *, check_access=True, **extra):
         self.name = name
         self.key = key
+        self.check_access = check_access
         if "orderable" not in extra:
             extra["orderable"] = False
         if "template_code" not in extra and "template_name" not in extra:
@@ -36,18 +62,76 @@ class LinkChildColumn(tables.TemplateColumn):
         super().__init__(**extra)
 
     def render(self, table, record, **kwargs):
-
+        host = table.view
         viewset = ViewSet.get_viewset(self.name)
-        data = viewset.get_meta(table.view.cv_get_view_context())
-        data.update({"url": table.view.cv_get_child_url(self.name, self.key, record)})
-        self.extra_context.update(data)
-        return super().render(table=table, record=record, **kwargs)
+        data = viewset.get_meta(host.cv_get_view_context())
+        data["url"] = host.cv_get_child_url(self.name, self.key, record)
+        if not self.check_access:
+            self.extra_context.update(data)
+            return super().render(table=table, record=record, **kwargs)
+
+        target = viewset.get_view_class(self.key)
+        known = _known_link_ancestors(target, host, immediate_parent=record)
+        outcome = _link_access(
+            target,
+            host.request.user,
+            obj=None,
+            known_ancestors=known,
+            rendering_view=host if host.cv_viewset is target.cv_viewset else None,
+        )
+        if outcome != _LINK_ALLOWED and target.cv_get_inaccessible_actions() != "disable":
+            return ""
+        return self._render_child_cell(table, record, data, outcome, **kwargs)
+
+    def _render_child_cell(self, table, record, data, outcome, **kwargs):
+        # Both TemplateColumn versions read these attributes at render time and prefer inline code.
+        # Keep template selection and the destination local to this cell.
+        cell = copy(self)
+        cell.extra_context = {**self.extra_context, **data}
+        if outcome != _LINK_ALLOWED:
+            cell.template_code = None
+            cell.template_name = "crud_views/columns/child_disabled.html"
+            cell.extra_context.update(record=record, cv_disabled_reason=outcome, url="")
+
+        kwargs["column"] = cell
+        with _bind_template_cell(kwargs["bound_column"], cell, record):
+            return super(LinkChildColumn, cell).render(table=table, record=record, **kwargs)
+
+
+@ignore_exception(ViewSetKeyFoundError)
+def _detail_destination(host, record, check_access):
+    """Keep missing-view handling local to lookup so errors in access hooks propagate."""
+    url = host.cv_get_url("detail", obj=record)
+    target = host.cv_viewset.get_view_class("detail") if check_access else None
+    return url, target
 
 
 class LinkDetailColumnMixin:
-    @ignore_exception(ViewSetKeyFoundError)
+    # Subclasses that initialize Column directly still inherit a checked get_url.
+    check_access = True
+
+    def __init__(self, *args, check_access=True, **kwargs):
+        self.check_access = check_access
+        super().__init__(*args, **kwargs)
+
     def get_url(self, table, record, **kwargs):
-        return table.view.cv_get_url("detail", obj=record)
+        host = table.view
+        destination = _detail_destination(host, record, self.check_access)
+        if destination is None:
+            return None
+        url, target = destination
+        if not self.check_access:
+            return url
+
+        known = _known_link_ancestors(target, host)
+        outcome = _link_access(
+            target,
+            host.request.user,
+            obj=record,
+            known_ancestors=known,
+            rendering_view=host if host.cv_viewset is target.cv_viewset else None,
+        )
+        return url if outcome == _LINK_ALLOWED else None
 
 
 class LinkDetailColumn(LinkDetailColumnMixin, Column):
@@ -67,7 +151,11 @@ class UUIDColumn(tables.TemplateColumn):
 
 
 class UUIDLinkDetailColumn(LinkDetailColumnMixin, UUIDColumn):
-    pass
+    def render(self, table, value, **kwargs):
+        if not self.check_access:
+            return super().render(table=table, value=value, **kwargs)
+        with _bind_template_cell(kwargs["bound_column"], self, kwargs["record"]):
+            return super().render(table=table, value=value, **kwargs)
 
 
 class NaturalTimeColumn(tables.TemplateColumn):

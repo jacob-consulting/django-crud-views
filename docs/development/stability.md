@@ -172,6 +172,11 @@ The experimental markers retain their experimental tier. These eight undocumente
 `Table`, `LinkDetailColumn`, `UUIDLinkDetailColumn`, `LinkChildColumn`, `LinkDetailColumnMixin`,
 `ActionColumn`, `TableWithViewContext`, `UUIDColumn`, `NaturalDayColumn`, `NaturalTimeColumn`
 
+`check_access` is a stable constructor option on `LinkDetailColumn`, `UUIDLinkDetailColumn` and
+`LinkChildColumn`. You can override `crud_views/columns/child_disabled.html` to customize disabled
+child cells. Under the policy for other leaf templates, this override and its context, including
+`cv_disabled_reason`, are provisional.
+
 **Views** — `crud_views.lib.views`:
 `ListView`, `ListViewPermissionRequired`, `DetailView`, `DetailViewPermissionRequired`,
 `CreateView`, `CreateViewPermissionRequired`, `UpdateView`, `UpdateViewPermissionRequired`,

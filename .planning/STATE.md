@@ -5,17 +5,17 @@ current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: 5
 status: verifying
-stopped_at: Phase 07.5 complete, ready to verify Phase 06.69
-last_updated: "2026-12-21T07:20:00.448Z"
+stopped_at: Phase 08.1 complete, ready to verify Phase 06.69
+last_updated: "2026-12-21T17:58:13.672Z"
 last_activity: 2026-12-21
-last_activity_desc: "Phase 07.5 shipped as PR #496"
-state_head: a2af79953932e15648599542c4a8c1bcb2b366b8
+last_activity_desc: "Phase 08.1 shipped as PR #497"
+state_head: 7eeafef6857d2239fd2766547cf3c320c356bc16
 progress:
-  total_phases: 85
-  completed_phases: 82
-  total_plans: 443
-  completed_plans: 441
-  percent: 96
+  total_phases: 86
+  completed_phases: 83
+  total_plans: 446
+  completed_plans: 444
+  percent: 97
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -34,26 +34,35 @@ Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test
 Current Plan: 5
 Total Plans in Phase: 5
 Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
-Last activity: 2026-12-21 -- Phase 07.5 shipped as PR #496
-Next: $gsd-ship 07.5
+Last activity: 2026-12-21 -- Phase 08.1 shipped as PR #497
+Next: $gsd-ship 08.1
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 85
-Completed Phases: 82
-Progress: [█████████░] 96%
+Total Phases: 86 (85 active)
+Completed Phases: 83
+Progress: [█████████░] 97% (83 of 85 active phases)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
-- Phase 07.5 is ready for a pull request. At the next release cut, move the #481 and #483 changelog
-  checks together and keep #339 scoped to 1.0.0rc1.
+- Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483 and #487
+  changelog checks to the dated release together. Keep #339 scoped to 1.0.0rc1.
 - Phase 06.69 merged in PR #462. Its acceptance record still needs hosted CI evidence.
 - The separate Phase 08 worktree records the 08-04 maintainer launch checkpoint. Consult that
   worktree before resuming release work. Its release gates are unchanged.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 08.1 (#487) passed all [19 technical checks](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-VERIFICATION.md)
+  and all [three maintainer checks](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-UAT.md) on 2026-12-21.
+  The maintainer accepted inherited callback guidance, the opt-out and request boundary, and
+  stock table readability at three widths. The captures preceded the custom override fixes.
+  Tests on django-tables2 2.5.3 and 3.0.1 covered repeated renders after denial. All seven code
+  review findings and eight threats are closed. The final targeted rerun passed 161 tests.
+  GSD treated brace-expanded package paths as literal names. All five files were present.
+  AC-01 through AC-06 belong to #487, so global requirement assignments remain unchanged.
 
 - Phase 07.5 (#483) passed 21/21 technical checks and all four [maintainer checks](phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-UAT.md).
   All three review findings were fixed. Security review closed all ten threats. The verification
@@ -170,6 +179,11 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 07.5]: Keep recovery for ordinary edits in the project view and redirect to the edit path after rollback.
 - [Phase 07.5]: Document the opt-in state comparison alongside its limits and distinguish workflow refusals from ordinary save conflicts.
 - [Phase 07.5]: Compile the published override without registering a view and compare its syntax tree with the tested method.
+- [Phase 08.1] Check the registered destination after reversal and keep request authorization independent.
+- [Phase 08.1] An inherited `get_url` stays checked when a subclass bypasses the mixin initializer.
+- [Phase 08.1] Isolate checked template values during rendering and mask disabled child URLs.
+- [Phase 08.1] Keep `check_access` stable and the disabled child template override and context provisional.
+- [Phase 08.1] Measure table rendering separately from metadata and queryset filtering.
 
 ### Pending Todos and Concerns
 
@@ -220,11 +234,12 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 07.3 inserted after Phase 7: Render stock card actions without filled buttons and document the emphasis rule (#466) (URGENT)
 - Phase 07.4 inserted after Phase 07.3: Showcase CoreUI and Tabler in the docs and public Theming page (#470); approved GSD handover includes the same four Orders/Order detail screenshots in both locations. Phase 06.69 remains the active verification task.
 - Phase 07.5 inserted after Phase 07: Report concurrent workflow transitions as refusals (#483) (URGENT)
+- Phase 08.1 inserted after Phase 8: Check access on built-in table links by default (#487) (URGENT)
 
 ## Session Continuity
 
-Last session: 2026-12-21T07:15:15.757Z
-Stopped at: Phase 07.5 complete, ready to verify Phase 06.69
+Last session: 2026-12-21T17:47:52.529Z
+Stopped at: Phase 08.1 complete, ready to verify Phase 06.69
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -249,6 +264,9 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 07.5 P02 | 4min | 2 tasks | 5 files |
 | Phase 07.5 P03 | 6min | 2 tasks | 7 files |
 | Phase 07.5 P04 | 6min | 2 tasks | 9 files |
+| Phase 08.1 P01 | 20min | 2 tasks | 2 files |
+| Phase 08.1 P02 | 21min | 3 tasks | 6 files |
+| Phase 08.1 P03 | 23min | 3 tasks | 9 files |
 
 ### Quick Tasks Completed
 

@@ -104,11 +104,64 @@ class AuthorTable(Table):
 
 | Column | Description |
 |--------|-------------|
-| `UUIDLinkDetailColumn` | UUID primary key rendered as a link to the detail view |
-| `LinkDetailColumn` | Integer primary key rendered as a link to the detail view |
-| `LinkChildColumn` | Link to a child ViewSet's list view |
+| `UUIDLinkDetailColumn` | Short UUID with a full title and a link when detail is available |
+| `LinkDetailColumn` | Integer primary key with a link when detail is available |
+| `LinkChildColumn` | Link to the configured child destination, usually its list |
 | `NaturalDayColumn` | Date rendered as natural day (e.g. "today", "yesterday") |
 | `NaturalTimeColumn` | DateTime rendered as natural time (e.g. "2 hours ago") |
+
+With the default keyword-only `check_access=True`, `LinkChildColumn`, `LinkDetailColumn` and
+`UUIDLinkDetailColumn` all require `table.view` bound to a request with `request.user`. Requestless
+hosts are unsupported for checks. Each destination checks known ancestors, its own permission and
+then state for each row, even without an actions column. Permission denial skips state.
+
+- Detail checks the registered detail view with the row, even if a custom button shares its key.
+  A refusal leaves the ID or short UUID readable, with the full UUID in the title. Django may
+  localize an unlinked integer, displaying `13000` as `13,000`. Use `LinkDetailColumn(localize=False)`
+  when users need to copy the exact digits. A nested detail needs its guard-resolved immediate
+  parent. URL arguments alone leave the value unlinked.
+  Rendering does no parent lookup.
+- `LinkChildColumn("book", key="card")` targets the Book card view with the row as parent. The
+  default key is `"list"`, with the usual card fallback. On refusal the child target chooses an
+  empty cell (`hide`) or a disabled plural label (`disable`). See the
+  [disabled template override](templates.md#snippet-variables).
+
+`check_access` is a stable constructor option. Set `check_access=False` on an individual column to
+restore rc1 rendering, for example `LinkChildColumn("book", check_access=False)`. Reversal errors
+still propagate. An unrouted child key raises `NoReverseMatch`. If the URL reverses but the child
+view is unregistered, the checked column raises `ViewSetKeyFoundError` in either strict setting.
+The opt-out keeps the rc1 link in that case. The destination still authorizes each request.
+
+On django-tables2 2.5.3 and 3.0.1, the stock Books cell exported `Books` on allow, an empty string
+on hide and `Books` on disable through `as_values()`. Check your own exports if you customize the cell.
+
+Custom columns that inherit `LinkDetailColumnMixin.get_url` inherit the check. Put the mixin first
+so its initializer can consume `check_access` before django-tables2's `Column` runs. When decorating
+URLs, return `None` unchanged on denial.
+
+```python
+import django_tables2 as tables
+from crud_views.lib.table import LinkDetailColumnMixin, Table
+
+
+class TaggedDetailColumn(LinkDetailColumnMixin, tables.Column):
+    def get_url(self, table, record, **kwargs):
+        url = super().get_url(table, record, **kwargs)
+        if url is None:
+            return None
+        return url + "?source=table"
+
+
+class PublisherTable(Table):
+    id = TaggedDetailColumn()
+
+
+class LegacyPublisherTable(Table):
+    id = TaggedDetailColumn(check_access=False)
+```
+
+An independent `linkify` callback bypasses `get_url`. Your project owns those links and can use
+[check_link_access](link_access.md) to decide whether to offer them.
 
 ### Column order and the actions column
 

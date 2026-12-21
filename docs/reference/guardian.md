@@ -610,9 +610,9 @@ keep the label with no built or resolved URL. Project prefixes and the active it
 destination decides independently over reused Guardian grants; the [user-object grant lifetime](#object-grant-lifetime)
 is unchanged. Reached configuration errors and project hook exceptions propagate during construction.
 
-General direct `cv_has_access(user, child)` calls, independent table
-columns, site menus, DataPanel/DataView and other off-page callers do not gain this check.
-In particular, `LinkChildColumn` remains outside it. Supplying an explicit parent works for M2M rendering
+General direct `cv_has_access(user, child)` calls, independent table columns and project link callbacks,
+site menus, DataPanel/DataView and other off-page callers do not gain this check.
+Supplying an explicit parent works for M2M rendering
 without inferring ancestry or proving child membership; matching model types likewise does not establish a
 parent relationship. Projects can opt-in to [check_link_access](link_access.md) for complete direct link
 decisions; these independent consumers do not adopt it automatically. There is no public accessor for resolved ancestors.
@@ -633,6 +633,33 @@ A configuration error in the parent check — a required key missing from the pa
 authorization records on another database than `default` — raises `ImproperlyConfigured` while the **hosting page renders its child action**, because this collection
 rendering path invokes the parent helper. This configuration failure is preserved, not caught or converted to
 hidden/disabled output.
+
+### Built-in table links
+
+`LinkChildColumn`, `LinkDetailColumn` and `UUIDLinkDetailColumn` check access by default
+(`check_access=True`). A child collection uses the row as its immediate parent. Detail uses the row
+as its own object. Each destination checks known ancestors and own permission before state, even
+when another action has already loaded grants. Only the grants are reused. The
+[parent-only non-create limitation](#parent-only-non-create-limitation) still applies.
+The destination still authorizes each request. The framework checks parent membership for
+nested ORM rows. If the child is a Resource, your
+[Resource loader](resources.md#ancestor-authorization-of-a-resource-leaf) must restrict results
+to the URL parent.
+
+Filtering a list with `get_objects_for_user` does not populate the Python user's
+`ObjectPermissionChecker`. Budget for the first check of each distinct visible row.
+We measured two preloaded Publishers with warm metadata on Django 6.1.2 with django-tables2 3.0.1
+and Django 4.2.30 with django-tables2 2.5.3, both using Guardian 3.5.2. The actor could view and
+change only the first Publisher. The Books collection required change on its parent.
+
+- With cold grants, the first column added one user and one group query per distinct Publisher,
+  including the refused row. Detail and Books together added four queries in either order.
+- Once a matching action had checked the same objects on the same Python user, the columns added
+  zero extra queries. A repeat render also added none. Warm core model permissions added zero extra queries.
+
+These figures exclude setup, filtering and project hooks. Setting
+[`check_access=False` on a column](list_view.md#column-types) skips that column's checks and any
+grant reads they would trigger. Other actions and columns still make their own decisions.
 
 ### Custom child-view compositions
 

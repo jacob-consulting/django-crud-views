@@ -216,6 +216,7 @@ def test_link_child_column_inherits_hosting_page_context(publisher_penguin, supp
     view = _make_view(PublisherListView)
     column = LinkChildColumn(
         name="book",
+        check_access=False,
         template_code=("[V:{{ view.cv_key }}][P:{{ parent_object }}][O:{{ object }}][VN:{{ verbose_name_plural }}]"),
     )
     table = TableWithViewContext([publisher_penguin], view=view, extra_columns=[("books", column)])

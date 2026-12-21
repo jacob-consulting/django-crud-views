@@ -1,3 +1,5 @@
+from copy import copy
+
 import django_tables2 as tables
 from django_tables2 import Column
 
@@ -27,9 +29,13 @@ class ActionColumn(tables.TemplateColumn):
 
 
 class LinkChildColumn(tables.TemplateColumn):
-    def __init__(self, name: str, key: str = "list", **extra):
+    # Keep inherited render checked even when a subclass initializes TemplateColumn directly.
+    check_access = True
+
+    def __init__(self, name: str, key: str = "list", *, check_access=True, **extra):
         self.name = name
         self.key = key
+        self.check_access = check_access
         if "orderable" not in extra:
             extra["orderable"] = False
         if "template_code" not in extra and "template_name" not in extra:
@@ -37,12 +43,37 @@ class LinkChildColumn(tables.TemplateColumn):
         super().__init__(**extra)
 
     def render(self, table, record, **kwargs):
-
+        host = table.view
         viewset = ViewSet.get_viewset(self.name)
-        data = viewset.get_meta(table.view.cv_get_view_context())
-        data.update({"url": table.view.cv_get_child_url(self.name, self.key, record)})
-        self.extra_context.update(data)
-        return super().render(table=table, record=record, **kwargs)
+        data = viewset.get_meta(host.cv_get_view_context())
+        data["url"] = host.cv_get_child_url(self.name, self.key, record)
+        if not self.check_access:
+            self.extra_context.update(data)
+            return super().render(table=table, record=record, **kwargs)
+
+        target = viewset.get_view_class(self.key)
+        known = _known_link_ancestors(target, host, immediate_parent=record)
+        outcome = _link_access(
+            target,
+            host.request.user,
+            obj=None,
+            known_ancestors=known,
+            rendering_view=host if host.cv_viewset is target.cv_viewset else None,
+        )
+        if outcome != _LINK_ALLOWED and target.cv_get_inaccessible_actions() != "disable":
+            return ""
+        return self._render_child_cell(table, record, data, outcome, **kwargs)
+
+    def _render_child_cell(self, table, record, data, outcome, **kwargs):
+        # Both TemplateColumn versions read these attributes at render time and prefer inline code.
+        # Keep template selection and the destination local to this cell.
+        cell = copy(self)
+        cell.extra_context = {**self.extra_context, **data}
+        if outcome != _LINK_ALLOWED:
+            cell.template_code = None
+            cell.template_name = "crud_views/columns/child_disabled.html"
+            cell.extra_context.update(record=record, cv_disabled_reason=outcome, url="")
+        return super(LinkChildColumn, cell).render(table=table, record=record, **kwargs)
 
 
 @ignore_exception(ViewSetKeyFoundError)

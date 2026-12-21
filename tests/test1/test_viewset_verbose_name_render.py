@@ -163,14 +163,15 @@ def test_success_message_delivery_and_alert_follow_override(monkeypatch):
 
 
 @pytest.mark.django_db
-def test_link_child_column_follows_override(client_user_publisher_view, publisher_penguin, monkeypatch):
+def test_link_child_column_follows_override(publisher_penguin, monkeypatch):
     _override(monkeypatch)
 
     class BooksTable(PublisherTable):
         books = LinkChildColumn("book")
 
     monkeypatch.setattr(PublisherListView, "table_class", BooksTable)
-    response = client_user_publisher_view.get(reverse(cv_publisher.get_router_name("list")))
+    client = _client([(cv_publisher, ("view",)), (cv_book, ("view",))])
+    response = client.get(reverse(cv_publisher.get_router_name("list")))
     assert response.status_code == 200
     (link,) = lxml_html.fromstring(response.content).xpath("//td/a[contains(@href, '/book/')]")
     assert link.text_content().strip() == "Volumes"

@@ -1,15 +1,21 @@
 """Built-in table links follow the target action even without an actions column."""
 
+from collections import Counter
 from inspect import Parameter, signature
 from types import SimpleNamespace
 from unittest.mock import Mock
 from urllib.parse import urlsplit
 
+import django
 import django_tables2 as tables
+import guardian
 import pytest
 from django.contrib.auth.models import AnonymousUser
+from django.contrib.contenttypes.models import ContentType
+from django.db import connection
 from django.template import RequestContext, Template
 from django.test import RequestFactory
+from django.test.utils import CaptureQueriesContext
 from django.urls import NoReverseMatch, resolve, reverse
 from lxml import html
 
@@ -32,6 +38,7 @@ from tests.test1 import test_guardian_child_link_visibility as child_links
 from tests.test1.app.models import Author, Book, Publisher
 from tests.test1.app.views import AuthorListView, PublisherBcNodetailListView, PublisherListView
 from tests.test1.test_ancestor_authorization import _user
+from tests.test1.test_guardian_checker_costs import list_sql_category
 
 pytestmark = pytest.mark.django_db
 links = child_links.links
@@ -731,3 +738,153 @@ def test_nested_parity(helpers, data, lookups, provider_calls, can_change, monke
     for book, (cell,) in zip(books, _render_cells(table), strict=True):
         _assert_detail_cell(cell, book, None)
     assert lookups == []
+
+
+def _measure_table_queries(table):
+    with CaptureQueriesContext(connection) as capture:
+        cells = _render_cells(table)
+    queries = Counter(list_sql_category(query["sql"]) for query in capture)
+    assert queries["list_filter"] == queries["other"] == 0, capture.captured_queries
+    return cells, queries
+
+
+def _prime_other_action(host, routes, rows, first):
+    actor = host.request.user
+    for row in rows:
+        if first == "books":
+            action = cv_resolve_action(host.cv_get_context("detail", obj=row, user=actor, location="list"))
+        else:
+            action = child_links.rendered_data(routes, "context", actor, row)
+        assert (action is not None and not action["cv_disabled"]) == (row is rows[0])
+    assert hasattr(actor, "_cv_guardian_checker")
+
+
+def _assert_target_checks(target, actor, rows, state_rows):
+    permission, state = target._cv_link_permission, target.cv_action_enabled
+    for row, call in zip(rows, permission.call_args_list, strict=True):
+        assert call.args[0] is actor
+        assert call.args[1] is (row if target.cv_object else None)
+        assert call.args[2] is (None if target.cv_object else row)
+    for row, call in zip(state_rows, state.call_args_list, strict=True):
+        assert call.args[0] is actor and call.args[1] is row
+    permission.reset_mock()
+    state.reset_mock()
+
+
+@pytest.mark.parametrize("order", [("books",), ("id",), ("books", "id"), ("id", "books")], ids="-".join)
+@pytest.mark.parametrize("grants", ["core", "cold", "action-primed"])
+def test_rendered_table_queries(
+    request, grants, order, publishers, lookups, django_user_model, monkeypatch, record_property
+):
+    allowed, denied = publishers
+    if grants == "core":
+        routes = request.getfixturevalue("plain_links")
+        actor = request.getfixturevalue("user_book_view")
+        assert actor.has_perms(["app.view_book", "app.view_publisher"])
+        host = _list_host(PublisherListView, actor)
+    else:
+        routes = request.getfixturevalue("links")
+        assert routes.child.ancestor_policy == child_links.CHANGE_READ
+        actor = request.getfixturevalue("user_a")
+        for key in ("view", "change"):
+            user_guardian_object_perm(actor, routes.parent, key, allowed)
+        actor = django_user_model.objects.get(pk=actor.pk)
+        assert actor.is_active and not hasattr(actor, "_cv_guardian_checker")
+        host = child_links.bound(routes.card, actor)
+
+    def table(checked):
+        fields = {
+            "books": LinkChildColumn(routes.child.name, check_access=checked),
+            "id": LinkDetailColumn(check_access=checked),
+        }
+        return TableWithViewContext(publishers, view=host, extra_columns=[(name, fields[name]) for name in order])
+
+    child_links.reset_discovery(routes)
+    with CaptureQueriesContext(connection) as discovery:
+        _ = routes.parent.permissions, routes.child.permissions
+    _render_cells(table(False))  # Prime routes and templates without touching object grants.
+    if grants == "action-primed":
+        _prime_other_action(host, routes, publishers, order[0])
+
+    targets = {"books": routes.list, "id": routes.parent.get_view_class("detail")}
+    for target in targets.values():
+        monkeypatch.setattr(target, "_cv_link_permission", Mock(wraps=target._cv_link_permission))
+        monkeypatch.setattr(target, "cv_action_enabled", Mock(side_effect=lambda user, obj: obj is allowed))
+        monkeypatch.setattr(target, "cv_inaccessible_actions", "hide")
+
+    lookups.clear()
+    if grants == "cold":
+        assert not hasattr(actor, "_cv_guardian_checker")
+    off, on = table(False), table(True)
+    results = {}
+    reason = "state" if grants == "core" else "permission"
+    for stage, current in (("off", off), ("on", on), ("repeat", on)):
+        checked = stage != "off"
+        cells, queries = _measure_table_queries(current)
+        assert lookups == []
+        if grants == "cold" and not checked:
+            assert not hasattr(actor, "_cv_guardian_checker")
+        for row, row_cells in zip(publishers, cells, strict=True):
+            refused = checked and row is denied
+            for name, cell in zip(order, row_cells, strict=True):
+                if name == "books":
+                    url = child_links.child_url(routes, "list", row)
+                    _assert_child_cell(cell, "Books", url, "hide", reason if refused else None)
+                else:
+                    _assert_detail_cell(cell, row, None if refused else host.cv_get_url("detail", obj=row))
+
+        for name, target in targets.items():
+            reached = publishers if checked and name in order else []
+            _assert_target_checks(target, actor, reached, reached if grants == "core" else reached[:1])
+        results[stage] = queries
+
+    child_links.report_measurement(
+        record_property,
+        provider="core" if grants == "core" else "guardian",
+        versions=[django.get_version(), tables.__version__, guardian.get_version()],
+        grants=grants,
+        order=order,
+        rows=len(publishers),
+        discovery=Counter(list_sql_category(query["sql"]) for query in discovery),
+        categories=results,
+        totals={stage: counts.total() for stage, counts in results.items()},
+        delta_per_row=(results["on"].total() - results["off"].total()) / len(publishers),
+    )
+    assert not results["off"] and not results["repeat"]
+    expected = {"checker_user_grants": 2, "checker_group_grants": 2} if grants == "cold" else {}
+    assert results["on"] == expected
+
+
+def test_nested_table_queries(helpers, data, lookups, monkeypatch):
+    actor = _user("nested-cost")
+    book = data.book
+    ancestor_helpers._grant(actor, helpers.pub, "view", data.penguin)
+    ancestor_helpers._grant(actor, helpers.book, "view", book)
+    host = _book_host(helpers.book.List, actor, helpers, data.penguin)
+    assert host._cv_ancestor_guard() is None
+    publisher = host.cv_get_parent_object()
+    ContentType.objects.get_for_models(Publisher, Book, helpers.note.vs.model)
+    _ = helpers.pub.vs.permissions, helpers.book.vs.permissions, helpers.note.vs.permissions
+    action = cv_resolve_action(host.cv_get_context("detail", obj=book, user=actor, location="list"))
+    assert action and not action["cv_disabled"]
+
+    access = Mock(wraps=columns._link_access)
+    monkeypatch.setattr(columns, "_link_access", access)
+    lookups.clear()
+    for checked in (False, True):
+        fields = [
+            ("id", LinkDetailColumn(check_access=checked)),
+            ("notes", LinkChildColumn(helpers.note.vs.name, check_access=checked)),
+        ]
+        table = TableWithViewContext([book], view=host, extra_columns=fields)
+        ((detail_cell, notes_cell),), queries = _measure_table_queries(table)
+        assert not queries and not lookups
+        _assert_detail_cell(detail_cell, book, host.cv_get_url("detail", obj=book))
+        url = host.cv_get_child_url(helpers.note.vs.name, "list", book)
+        _assert_child_cell(notes_cell, "Book notes", url, "hide", None)
+        if not checked:
+            access.assert_not_called()
+    detail, notes = access.call_args_list
+    assert detail.kwargs["obj"] is book and detail.kwargs["known_ancestors"][0] is publisher
+    parent, higher = notes.kwargs["known_ancestors"]
+    assert parent is book and higher is publisher

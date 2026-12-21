@@ -265,6 +265,22 @@ def test_detail_compatibility_bypass(detail, monkeypatch, django_assert_num_quer
         _assert_detail_cell(project, row, f"/project/{row.pk}/")
 
 
+@pytest.mark.parametrize("check_access", [True, False])
+def test_detail_compatibility_uuid_renderer(author_douglas_adams, user_a, monkeypatch, check_access):
+    class ProjectUUIDColumn(columns.UUIDColumn):
+        def render(self, **kwargs):
+            return super().render(**kwargs)
+
+    class ProjectLink(UUIDLinkDetailColumn, ProjectUUIDColumn):
+        pass
+
+    host = _list_host(AuthorListView, user_a)
+    monkeypatch.setattr(host.cv_viewset.get_view_class("detail"), "cv_has_access", lambda user, obj: False)
+    row = author_douglas_adams
+    table = TableWithViewContext([row], view=host, extra_columns=[("id", ProjectLink(check_access=check_access))])
+    _assert_detail_cell(_render_cells(table)[0][0], row, None if check_access else host.cv_get_url("detail", obj=row))
+
+
 def test_detail_compatibility_requestless(detail, monkeypatch):
     bound, column, rows = detail
     host = type(bound)()

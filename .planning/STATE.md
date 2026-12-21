@@ -5,11 +5,11 @@ current_phase: "08.1"
 current_phase_name: "Check access on built-in table links by default (#487)"
 current_plan: 3
 status: verifying
-stopped_at: Completed 08.1-03-PLAN.md
-last_updated: "2026-12-21T15:45:34.286Z"
+stopped_at: Phase 08.1 awaiting three human checks in $gsd-verify-work 08.1
+last_updated: "2026-12-21T16:51:37.013Z"
 last_activity: 2026-12-21
-last_activity_desc: Phase 08.1 plan 03 completed and ready for phase verification
-state_head: 49bdd56aff4b5a0ac8d5c05b8125fa05281d1171
+last_activity_desc: Phase 08.1 passed 19/19 technical checks and awaits human verification
+state_head: e963f68b7fd3315f6d308573b517b1532d258b1d
 progress:
   total_phases: 86
   completed_phases: 82
@@ -33,8 +33,8 @@ Phase: 08.1 (Check access on built-in table links by default (#487)) — VERIFYI
 Current Plan: 3
 Total Plans in Phase: 3
 Status: Verifying Phase 08.1
-Last activity: 2026-12-21 — Phase 08.1 plan 03 completed and ready for phase verification
-Next: Continue $gsd-execute-phase 08.1 with phase verification
+Last activity: 2026-12-21 — Phase 08.1 passed 19/19 technical checks and awaits human verification
+Next: $gsd-verify-work 08.1 for the two documentation judgments and table readability
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -47,8 +47,10 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Remaining Work
 
 - Phase 08.1 covers #487 for 1.0.0rc2. The [manual review](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-REVIEWS.md#manual-close-out-after-cycle-5) closed all seven final findings.
-  The core rc1 prerequisite is present. All three plans passed the full core suite. The final plan
-  measured table queries and documented migration from rc1. Phase verification remains pending.
+  The core rc1 prerequisite is present. All three plans executed and all seven code review findings
+  were fixed. The [verification report](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-VERIFICATION.md)
+  covers all six issue criteria. The [three human checks](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-UAT.md)
+  cover inherited callbacks, opt-out guidance and legibility across widths.
 
 - Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483 and #487
   changelog checks to the dated release together. Keep #339 scoped to 1.0.0rc1.
@@ -233,8 +235,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-21T15:45:15.900Z
-Stopped at: Completed 08.1-03-PLAN.md
+Last session: 2026-12-21T16:51:37.013Z
+Stopped at: Phase 08.1 awaiting three human checks in $gsd-verify-work 08.1
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

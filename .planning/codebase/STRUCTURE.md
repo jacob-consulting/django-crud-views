@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: d7ccbe432b8f85a12713c7d02024cd793a77759d
-last_mapped_at: 2026-12-21
+last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
+last_mapped_at: 2026-12-07
 ---
 # Codebase Structure
 
-**Analysis Date:** 2026-12-21
+**Analysis Date:** 2026-12-07
 
 ## Directory Layout
 
@@ -58,7 +58,7 @@ django-crud-views/
 
 **`src/crud_views/lib/viewset/`:**
 - Purpose: Own collection declarations and their global identity/routing.
-- Contains: Pydantic `ViewSet`, `ParentViewSet`, PK regex inventory and the default-manager queryset shared by ORM views and ancestor lookup.
+- Contains: Pydantic `ViewSet`, `ParentViewSet`, PK regex inventory.
 - Key files: `src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/viewset/parentviewset.py`, `src/crud_views/lib/viewset/path_regs.py`.
 
 **`src/crud_views/lib/view/`:**
@@ -95,7 +95,7 @@ django-crud-views/
 
 **Optional apps under `src/`:**
 - `src/crud_views_object_detail/`: Configuration/resolution/presentation in `lib/`, named layout packs and property-type templates in `templates/crud_views_object_detail/`, tabs asset registered by `apps.py`.
-- `src/crud_views_workflow/`: Transition policy and atomic execution in `src/crud_views_workflow/lib/execution.py`, refusal redisplay in `src/crud_views_workflow/lib/views.py` and `src/crud_views_workflow/lib/forms.py`, and the terminal-state conflict message in `src/crud_views_workflow/templates/crud_views_workflow/transition_conflict.html`. Audit storage lives in `src/crud_views_workflow/models.py` and `src/crud_views_workflow/migrations/`, with startup checks in `src/crud_views_workflow/checks.py`.
+- `src/crud_views_workflow/`: Forms, model mixins, execution and presentation in `lib/`; audit storage in `models.py` and `migrations/`; startup checks in `checks.py`.
 - `src/crud_views_polymorphic/`: Separate `lib/create_select.py`, `lib/create.py`, `lib/update.py`, `lib/detail.py`, `lib/delete.py` view modules.
 - `src/crud_views_guardian/`: `lib/viewset.py`, `lib/mixins.py`, `lib/permissions.py`, `lib/ancestors.py` and `lib/views.py`; Guardian-specific checks live in `checks.py`.
 - `src/crud_views_experimental/`: Pure navigation declaration/result records in `navigation/__init__.py`, private resolver/render/integration modules alongside them, separate templates/static assets and app-owned check registration in `apps.py`.
@@ -110,14 +110,9 @@ django-crud-views/
 
 **`docs/getting_started/`:**
 - Purpose: The published tutorial's authoritative checkpoint source.
-- Contains: `tutorial-1-setup.md` through `tutorial-6-books.md`, overview/demo guidance, and tutorial previews and screenshots in `docs/getting_started/assets/`.
+- Contains: `tutorial-1-setup.md` through `tutorial-6-books.md`, overview/demo guidance and checked-in screenshots.
 - Key files: `docs/getting_started/tutorial-1-setup.md`, `docs/getting_started/tutorial-6-books.md`, `examples/bootstrap5/test_tutorial_checkpoints.py`.
 - The checkpoint test reads `<!-- cv-tutorial: part-N path -->` and settings markers immediately before fenced blocks, accepts a fixed path allowlist and requires all six stages. It materializes independent installed-package projects; there is no separate checked-in tutorial project directory.
-
-**`scripts/`:**
-- Purpose: Maintainer tooling for distribution checks, documentation assets and example verification.
-- Key files: `scripts/check_dist.py`, `scripts/generate_screenshots.py`, `scripts/crawl_example.py`.
-- The example crawler provisions a disposable copy of the demo data and exercises ordinary links with Chromium. Its Python boundary checks live in `tests/test1/test_crawl_example.py`, and browser cases live in `scripts/test_crawl_example_browser.py`.
 
 ## Key File Locations
 
@@ -145,7 +140,6 @@ django-crud-views/
 
 **Core Logic:**
 - `src/crud_views/lib/view/base.py`: Shared endpoint lifecycle and permissions.
-- `src/crud_views/lib/viewset/__init__.py`, `src/crud_views_guardian/lib/viewset.py`: Default-manager queryset construction and Guardian's object-permission queryset helper. `docs/reference/querysets.md` explains where to add overrides and how to preserve ancestor scope.
 - `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/ancestor_db.py`: Nested authorization, relation scoping and database constraints.
 - `src/crud_views/lib/views/mixins.py`: Form processing, messages, table/filter/session behavior.
 - `src/crud_views/lib/views/delete.py`, `src/crud_views/lib/deletion.py`: Delete execution and protected/restricted dependency presentation.
@@ -167,9 +161,6 @@ django-crud-views/
 - `tests/test1/app/models.py`, `tests/test1/app/views.py`, `tests/test1/project/urls.py`: Core test application declarations and routing.
 - `tests/lib/helper/`: User, Guardian, form, icon and HTML helpers.
 - `tests/test1/test_button_classes.py`, `tests/test1/test_card.py`: Class-table defaults and rendered card emphasis; `tests/test1/golden/action_menus/` stores action-menu markup snapshots.
-- `tests/test1/test_default_managers.py`: Core and Guardian row visibility, nested scope and ordering for models with custom managers.
-- `tests/test1/test_workflow_concurrency.py`: Guarded and unguarded saves, transactional refusal handling and refreshed workflow presentation.
-- `tests/test1/changelog.py`, `tests/test1/test_changelog.py`: Shared release-section reader and changelog regression checks.
 - `tests/js/`, `tests/js-integration/`: Browser-runtime unit and rendered-markup integration tests.
 - `tests/browser/`: Browser scenarios, fixtures, local Django servers and evidence tooling.
 - `examples/bootstrap5/test_tutorial_checkpoints.py`: Fixed-format tutorial extraction and child-process installed-package verification.
@@ -199,8 +190,6 @@ django-crud-views/
 **New Component/Module:**
 - Concrete CBV: `src/crud_views/lib/views/<operation>.py`; expose intended public names through `src/crud_views/lib/views/__init__.py`.
 - Shared view hooks/action data: `src/crud_views/lib/view/`; preserve the registration behavior in `src/crud_views/lib/view/meta.py`.
-- ORM row scope: Override `get_queryset` on one view for a local filter or on a `ViewSet` subclass for shared visibility. Keep shared core defaults in `src/crud_views/lib/viewset/__init__.py` and provider filtering in `src/crud_views_guardian/lib/`. Consult `docs/reference/querysets.md` for nested and bulk scope.
-- Workflow execution: Keep model and comment validation, save and audit behavior in `src/crud_views_workflow/lib/execution.py`; keep bound-form redisplay in `src/crud_views_workflow/lib/views.py`, `src/crud_views_workflow/lib/forms.py` and the workflow templates.
 - Permission provider integration: Keep provider logic in `src/crud_views_guardian/lib/` and checks in `src/crud_views_guardian/checks.py` when Guardian owns it.
 - Experimental navigation: Keep declarations/resolution/rendering in `src/crud_views_experimental/navigation/`; retain explicit app installation and experimental tier.
 - Object-detail layout: Add group/property/optional object templates under `src/crud_views_object_detail/templates/crud_views_object_detail/layouts/<layout>/`; consult `docs/reference/object_detail_layout_packs.md`.
@@ -226,7 +215,7 @@ django-crud-views/
 - Committed: Catalogs include tracked PO/MO pairs; see `docs/development/i18n.md`.
 
 **`docs/getting_started/assets/` and `docs/reference/screenshots/`:**
-- Purpose: Published screenshots and GIFs. The shared demo animation at `docs/getting_started/assets/readme-demo.gif` is used by `README.md` and `docs/index.md`, and `docs/getting_started/assets/tutorial-*-preview.gif` files belong to the six tutorial checkpoints.
+- Purpose: Published screenshot assets consumed by documentation.
 - Generated: Captured image artifacts.
 - Committed: Yes.
 
@@ -242,4 +231,4 @@ django-crud-views/
 
 ---
 
-*Structure analysis: 2026-12-21*
+*Structure analysis: 2026-12-07*

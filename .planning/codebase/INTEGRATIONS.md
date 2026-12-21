@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: d7ccbe432b8f85a12713c7d02024cd793a77759d
-last_mapped_at: 2026-12-21
+last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
+last_mapped_at: 2026-12-07
 ---
 # External Integrations
 
-**Analysis Date:** 2026-12-21
+**Analysis Date:** 2026-12-07
 
 ## APIs & External Services
 
@@ -19,7 +19,6 @@ last_mapped_at: 2026-12-21
 - django-fsm-2 / django-fsm-2-admin — optional workflow state transitions and administration (`src/crud_views_workflow/lib/views.py`, `src/crud_views_workflow/lib/execution.py`).
   - SDK/Client: `django_fsm`; install `workflow` extra and activate the workflow app (`pyproject.toml`).
   - Auth: Django permissions and transition checks, no remote credentials.
-  - Opt into `ConcurrentTransitionMixin` on the model for conflict detection. On a conflict during the engine's save, `run_transition()` raises Django `ValidationError` with code `concurrent_transition`, and workflow views reload the scoped object and display the refusal (`src/crud_views_workflow/lib/execution.py`, `src/crud_views_workflow/lib/views.py`, `docs/reference/workflow_view.md`).
 - django-polymorphic — optional typed CRUD and content-type selection (`src/crud_views_polymorphic/lib/create_select.py`, `src/crud_views_polymorphic/lib/utils.py`).
   - SDK/Client: `polymorphic`; install `polymorphic` extra (`pyproject.toml`).
   - Auth: Django permissions.
@@ -28,7 +27,7 @@ last_mapped_at: 2026-12-21
   - Auth: configured action permissions.
 
 **Themes and browser assets:**
-- `README.md` and `docs/index.md` link illustrated previews to the live Bootstrap 5, CoreUI and Tabler Render demos. Demo account details and hosted version caveats live in `docs/getting_started/demo.md`. The Bootstrap example's `/theming/` gallery serves local captures for the companion themes, with capture provenance in `examples/bootstrap5/theming/CAPTURES.md` and links in `examples/bootstrap5/theming/templates/theming/index.html`.
+- CoreUI and Tabler companion repositories and Render demos are linked from `README.md`, `docs/index.md`, `docs/reference/theme.md` and `examples/bootstrap5/theming/templates/theming/index.html`. The public `/theming/` gallery serves local captures; downstream login, warm-up and data resets are separate from the Bootstrap demo. Capture provenance and manual refresh limits belong in `examples/bootstrap5/theming/CAPTURES.md`.
 - Bootstrap — stock theme and component adapter namespace; example loads Bootstrap 5.3.3 from jsDelivr (`src/crud_views/static/crud_views/js/adapters.js`, `examples/bootstrap5/project/templates/project/base.html`).
 - Font Awesome — stock semantic icons use `fas:`/`far:` identifiers; example loads 6.7.2 from cdnjs (`src/crud_views/lib/icons.py`, `examples/bootstrap5/project/templates/project/base.html`).
 - jQuery — example loads 3.7.1 from code.jquery.com for formsets; core pages do not require it (`examples/bootstrap5/project/templates/project/base.html`).
@@ -50,8 +49,7 @@ last_mapped_at: 2026-12-21
 - Consumer-selected Django database; no server or database driver is imposed by core (`pyproject.toml`, `src/crud_views/lib/viewset/__init__.py`).
   - Connection: host `DATABASES`; no package database env var (`src/crud_views/lib/settings.py`).
   - Client: Django ORM/model/queryset APIs (`src/crud_views/lib/views/`, `src/crud_views/lib/ancestors.py`).
-  - Top-level and nested `ViewSet.get_queryset()` start from `Model._default_manager`. Guardian uses the same default when `get_objects_for_user()` receives no explicit queryset. Choose the default through model manager order or `Meta.default_manager_name` (`src/crud_views/lib/viewset/__init__.py`, `src/crud_views_guardian/lib/viewset.py`, `docs/reference/querysets.md`).
-- `WorkflowInfo` stores actor, transition, old and new state, timestamp, comment, JSON data and a generic object reference. The transition engine saves the target and writes its history within the same transaction on the selected write alias, so a save conflict leaves no audit record for the refused transition (`src/crud_views_workflow/models.py`, `src/crud_views_workflow/migrations/`, `src/crud_views_workflow/lib/execution.py`).
+- Workflow history uses host storage through `WorkflowInfo`: actor, transition, old/new state, timestamp, comment, JSON data and generic object reference (`src/crud_views_workflow/models.py`, `src/crud_views_workflow/migrations/`).
 - Guardian object permissions use its database models and checker APIs (`src/crud_views_guardian/lib/viewset.py`, `src/crud_views_guardian/lib/permissions.py`).
 - Examples use SQLite; tests configure default and shard in-memory SQLite databases (`examples/bootstrap5/project/settings.py`, `tests/test1/conftest.py`).
 - Nested ancestor authorization has an explicit default-database boundary; inspect the guard before attempting sharded nested ViewSets (`src/crud_views/lib/ancestor_db.py`).
@@ -134,9 +132,8 @@ last_mapped_at: 2026-12-21
 **Outgoing:**
 - Demo workflow calls Render deploy/restart endpoints at `https://api.render.com/v1` and polls the configured demo URL (`.github/workflows/demo.yml`).
 - Vendoring helper downloads caller-configured files; browsers load host-configured CDN assets (`src/crud_views/lib/vendor.py`, `src/crud_views/lib/assets.py`, `examples/bootstrap5/project/templates/project/base.html`).
-- Consumers can register external side effects in `cv_on_commit()`. Workflow views pass `context["workflow_info"]` to this hook on the selected database alias after commit, and expose `on_transition()` for database follow-ups inside the transaction (`src/crud_views/lib/view/base.py`, `src/crud_views_workflow/lib/views.py`).
 - Package-level outgoing business webhooks or payment/messaging clients: not detected (`pyproject.toml`, `src/crud_views/lib/`).
 
 ---
 
-*Integration audit: 2026-12-21*
+*Integration audit: 2026-12-07*

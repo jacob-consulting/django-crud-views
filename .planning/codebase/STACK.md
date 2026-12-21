@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: d7ccbe432b8f85a12713c7d02024cd793a77759d
-last_mapped_at: 2026-12-21
+last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
+last_mapped_at: 2026-12-07
 ---
 # Technology Stack
 
-**Analysis Date:** 2026-12-21
+**Analysis Date:** 2026-12-07
 
 ## Languages
 
@@ -27,7 +27,7 @@ last_mapped_at: 2026-12-21
 - uv creates development environments, installs Python dependencies and backs Nox sessions; a uv version is not specified in `taskfile.yaml` or `noxfile.py`.
 - pip installs hashed CI/docs requirements and deployment dependencies (`.github/requirements/ci.txt`, `docs/requirements.txt`, `render.yaml`).
 - npm manages the private JS test project; `package-lock.json` is present and CI uses `npm ci --ignore-scripts` (`package.json`, `.github/workflows/js.yml`).
-- `.gitignore` excludes the local `uv.lock` from version control. Runtime minima live in `pyproject.toml`, and hashed CI and docs requirements pin their respective tool environments (`.github/requirements/ci.txt`, `docs/requirements.txt`).
+- Python project-wide lockfile: no `uv.lock` detected. Runtime minima are declared in `pyproject.toml`; hashed CI/docs files pin their separate tool environments.
 
 ## Frameworks
 
@@ -52,7 +52,7 @@ last_mapped_at: 2026-12-21
 - Coverage includes all six apps, maps installed site-packages files to `src/` and enforces 88% overall coverage (`pyproject.toml`).
 
 **Build/Dev:**
-- Hatchling builds the wheel and source distribution. The checkout declares version `1.0.0rc1` (`pyproject.toml`, `src/crud_views/__init__.py`).
+- Hatchling — wheel/sdist backend; package version 0.30.0 (`pyproject.toml`, `src/crud_views/__init__.py`).
 - Go Task v3 syntax — setup, formatting, build, tests, examples and gettext tasks (`taskfile.yaml`).
 - Ruff >=0.17,<0.18 — formatting/linting, 120-column lines, double quotes; CI input narrows the floor to >=0.17.4 (`pyproject.toml`, `.github/requirements/ci.in`).
 - pre-commit runs Ruff formatting; bump-my-version synchronizes metadata, README and docs and creates version commits/tags (`.pre-commit-config.yaml`, `pyproject.toml`).
@@ -69,7 +69,7 @@ last_mapped_at: 2026-12-21
 - `typing-extensions >=4.12.0` — typing support for schema/model code (`src/crud_views/lib/manage_report.py`, `pyproject.toml`).
 
 **Infrastructure:**
-- The `workflow` extra installs `django-fsm-2 >=4.0.0` and `django-fsm-2-admin >=2.0.1`. Import from `django_fsm` and opt into `ConcurrentTransitionMixin` on the consumer model to detect conflicting saves (`pyproject.toml`, `src/crud_views_workflow/lib/execution.py`, `docs/reference/workflow_view.md`).
+- `workflow`: `django-fsm-2 >=4.0.0`, `django-fsm-2-admin >=2.0.1`; Python imports use `django_fsm` (`pyproject.toml`, `src/crud_views_workflow/lib/views.py`).
 - `polymorphic`: `django-polymorphic >=4.6.0` (`pyproject.toml`, `src/crud_views_polymorphic/lib/create_select.py`).
 - `ordered`: `django-ordered-model >=3.4.3` (`pyproject.toml`, `src/crud_views/lib/ordered.py`).
 - `guardian`: `django-guardian >=3.3.1`; also directly included in test dependencies (`pyproject.toml`, `src/crud_views_guardian/lib/permissions.py`).
@@ -84,7 +84,7 @@ last_mapped_at: 2026-12-21
 - Supply `CRUD_VIEWS_EXTENDS` with a resolvable host layout; Django checks validate layout existence and configuration (`src/crud_views/lib/settings.py`, `src/crud_views/checks.py`).
 - Object-detail options use `CRUD_VIEWS_OBJECT_DETAIL_*` (`src/crud_views_object_detail/lib/conf.py`).
 - Experimental `CRUD_VIEWS_NAVS`, navigation diagnostics and label-mode default floors use call-time settings reads (`src/crud_views_experimental/navigation/_integration.py`, `src/crud_views_experimental/navigation/_diagnostics.py`, `src/crud_views/lib/view/label_mode.py`).
-- The host selects the crispy and table templates. The Bootstrap example sets `CRISPY_TEMPLATE_PACK = "bootstrap5"` and `DJANGO_TABLES2_TEMPLATE = "crud_views/table/bootstrap5.html"` (`examples/bootstrap5/project/settings.py`, `docs/getting_started/tutorial-1-setup.md`).
+- Host selects crispy/table template packs; example uses `bootstrap5` and `django_tables2/bootstrap5.html` (`examples/bootstrap5/project/settings.py`).
 - Theme selection uses same-name templates and Django app order; `CRUD_VIEWS_THEME` is ignored with W110 (`src/crud_views/lib/settings.py`, `docs/reference/theme.md`).
 - Use startup registration in `AppConfig.ready()` for assets, semantic icons, classes, label defaults and browser integration (`src/crud_views/lib/assets.py`, `src/crud_views/lib/icons.py`, `src/crud_views/lib/button_classes.py`, `src/crud_views/lib/view/label_mode.py`).
 - Stock card primary actions use `btn btn-outline-primary btn-sm`; secondary, tertiary, danger and menu-toggle slots use `btn btn-outline-secondary btn-sm`. Configure overrides per `location:slot` through `CRUD_VIEWS_BUTTON_CLASSES`; variants retain their semantic meaning independently of visual emphasis (`src/crud_views/lib/button_classes.py`, `docs/reference/buttons.md`).
@@ -116,4 +116,4 @@ last_mapped_at: 2026-12-21
 
 ---
 
-*Stack analysis: 2026-12-21*
+*Stack analysis: 2026-12-07*

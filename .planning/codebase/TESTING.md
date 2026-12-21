@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: d7ccbe432b8f85a12713c7d02024cd793a77759d
-last_mapped_at: 2026-12-21
+last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
+last_mapped_at: 2026-12-07
 ---
 # Testing Patterns
 
-**Analysis Date:** 2026-12-21
+**Analysis Date:** 2026-12-07
 
 ## Test Framework
 
@@ -24,7 +24,6 @@ pytest tests -n auto                             # Package suite in current envi
 pytest tests -n 4                                # Bounded parallel run for shared resources
 pytest tests/test1/test_crud.py                   # Tiny focused selection
 pytest tests/test1/test_crud.py::test_create_author -v
-pytest tests/test1/test_workflow_concurrency.py -n 4
 pytest tests -n auto --cov --cov-report=term-missing
 nox -s "tests-3.12(django='5.2')"                  # Installed package; recorder off and on
 nox -s dependency_floors                         # Complete suites at runtime minima
@@ -44,7 +43,6 @@ CV_FRAGMENT_PYTHON=/absolute/path/to/python npm run test:integration
 - The example session in `noxfile.py` invokes pytest without an explicit worker flag; append `-- -n 4` when running a broad example suite locally.
 - Python watch mode is not configured in `pyproject.toml`; use focused reruns. `npm run test:watch` is configured in `package.json`.
 - Local cached checks against checkout code can use `PYTHONPATH=src`; installed-distribution validation must use nox's cleared `PYTHONPATH` and provenance checks in `noxfile.py`.
-- Run the full suite from the checkout. The `pyproject.toml` sdist allowlist includes `tests/` and omits `scripts/`, but `tests/test1/test_crawl_example.py` loads `scripts/crawl_example.py` during collection.
 
 ## Test File Organization
 
@@ -55,7 +53,6 @@ CV_FRAGMENT_PYTHON=/absolute/path/to/python npm run test:integration
 - Object-detail tests and their isolation fixtures live in `tests/test1/od/` with models in `tests/test1/od_app/`.
 - Demo acceptance tests live in `examples/bootstrap5/`, with `examples/bootstrap5/pytest.ini` selecting `project.settings`; run these separately from the package project.
 - Standalone browser acceptance scripts and servers live in `tests/browser/`.
-- Crawler logic tests are in `tests/test1/test_crawl_example.py`. Manual Chromium controls live beside the developer script in `scripts/test_crawl_example_browser.py`.
 
 **Naming:**
 - Use `test_<behavior>.py` and `test_<observable_result>` Python functions, following `tests/test1/test_crud.py`.
@@ -133,8 +130,6 @@ def isolate_label_mode_warnings(monkeypatch):
 **What to Mock:**
 - Patch settings, isolated registry state, specific failure hooks, and browser facilities absent from jsdom; follow `tests/test1/test_bulk_checks.py`, `tests/test1/test_theme_form_ownership.py`, and `tests/js/helpers/load.js`.
 - Spy on real permission/query boundaries when proving cost attribution, following `tests/test1/test_ancestor_costs.py`; keep the original implementation executing.
-- Use narrow hooks to set up stale workflow state deterministically. `tests/test1/test_workflow_concurrency.py` changes the stored state after object load and spies on the scoped reload while keeping the real FSM save, transaction, and response paths active.
-- Unit-test developer-tool traversal with the in-memory `PageGraph` fixture and stub process boundaries for cleanup and setup failures, following `tests/test1/test_crawl_example.py`.
 
 **What NOT to Mock:**
 - Preserve real model writes, Django responses, templates, and crispy rendering for integration contracts, following `tests/test1/test_crud.py` and `tests/test1/test_theme_form_requests.py`.
@@ -153,7 +148,6 @@ def client_user_author_view(client, user_author_view) -> Client:
 
 - Compose model, permission-user, and logged-in-client fixtures rather than duplicating setup; use `cv_<model>`, `user_<model>_<permission>`, and `client_user_<model>_<permission>` from `tests/test1/conftest.py`.
 - `tests/test1/app/models.py` provides UUID Author, integer Publisher, nested Book, polymorphic Vehicle, and workflow Campaign examples.
-- Model metadata regressions can use an isolated unmanaged test model over an existing table. `tests/test1/test_default_managers.py` uses `isolate_apps` with the Book table and cleans up registered ViewSets and the ContentType cache.
 - Fixed identifiers stabilize exact output, such as `AUTHOR_PK` in `tests/test1/test_form_buttons_golden.py`.
 - JavaScript tests build focused DOM fixtures and dispatch real events; follow `tests/js/toggle.test.js`.
 
@@ -184,7 +178,6 @@ pytest tests -n auto --cov --cov-report=html
 - Pure configuration, declaration, documentation, AST, and normalization tests live beside request tests in `tests/test1/`; examples include `tests/test1/test_check_ids.py` and `tests/test1/test_settings_checks.py`.
 - Vitest covers shipped scripts, DOM lifecycle, adapters, navigation, forms, and CSS token contracts in `tests/js/`, using `tests/js/helpers/load.js`.
 - Check-ID inventory tests in `tests/test1/test_check_ids.py` parse supported source emission forms without execution, require exact documented ID sets, reject duplicate/malformed/hidden rows, and include mutation controls. Preserve stable IDs according to `docs/development/stability.md`.
-- Test release-specific documentation through `tests/test1/changelog.py::current_release_section`. `tests/test1/test_changelog.py` covers first-heading and exact-version selection, in-memory input, malformed headings, and the active manager and workflow entries. `tests/test1/test_check_ids.py` confirms the published `1.0.0rc1` migration entry remains testable when the first release heading changes.
 - `tests/test1/test_button_classes.py::test_default_table_is_complete` checks the exact 142-key inventory and the primary, secondary, tertiary, danger, and menu-toggle card defaults. Its autouse `_isolate_registry` fixture snapshots/restores theme registrations and resets class caches before and after each test.
 
 **Integration Tests:**
@@ -192,9 +185,6 @@ pytest tests -n auto --cov --cov-report=html
 - `examples/bootstrap5/project/tests.py::test_public_theming_root_link_and_gallery_are_stable` checks the root Theming navigation link, active selection and gallery images for public and authenticated requests.
 - `tests/docs_navigation.py::ThemeGalleryDocsTests` builds MkDocs strictly into a temporary directory, parses the published HTML, checks the four local full-size image targets against canonical bytes, preserves reference heading inventories and rejects missing/external/outside targets. Run with `python -m unittest tests.docs_navigation`; these checks do not contact downstream demos or certify visual parity.
 - Real request and permission tests cover CRUD, parent relationships, Guardian, polymorphism, workflow, bulk actions, delete boundaries, and access tracing in `tests/test1/`.
-- `tests/test1/test_default_managers.py` asserts ordered result rows for renamed and filtered default managers, with and without a parent scope. Guardian cases cover omitted, `None`, filtered, unfiltered, and empty querysets.
-- `tests/test1/test_workflow_concurrency.py` uses `django_db(transaction=True)` to exercise stale-instance saves and real rollback, including a helper call within an outer transaction. Its request cases check page and modal responses, same-alias scoped reloads, preserved bound data, refreshed choices, and skipped success hooks. Cases without the FSM mixin retain the warm-cache four-query helper path.
-- `tests/test1/test_theme_action_groups.py` covers terminal radio layout and verifies that helper access does not trigger validation. `tests/test1/test_theme_adoption_docs.py` executes the terminal template recipes. `tests/test1/test_i18n.py` checks the German conflict string in both shipped catalogs.
 - Stock card presentation is covered through real requests in `tests/test1/test_card.py` and menu rendering in `tests/test1/test_action_menus_card.py`; supporting leaf/mode/variant contracts live in `tests/test1/test_button_leaves.py`, `tests/test1/test_button_class_label_mode.py`, `tests/test1/test_icon_host_leaves.py`, and `tests/test1/test_variants.py`. `tests/test1/test_data_prefix.py` also pins the raw card menu-toggle markup.
 - `tests/test1/test_theme_form_ownership.py` proves helper adaptation, ownership, hidden fields, and CSRF round trips; `tests/test1/test_theme_form_requests.py` proves page/modal template provenance and enforced-CSRF writes.
 - `tests/test1/test_theme_adoption_docs.py` executes documented renderers/migration recipes. Theme compatibility also has dedicated label/action tests in `tests/test1/test_theme_label_modes.py` and `tests/test1/test_theme_action_groups.py`.
@@ -207,7 +197,6 @@ pytest tests -n auto --cov --cov-report=html
 - Real-browser harnesses in `tests/browser/` cover theme adoption, cancellation, modals, workflow validation, conditional formsets, and other feature acceptance.
 - `tests/browser/theme-adoption.cjs` checks companion runtime/configuration, owns its acceptance processes, records assertions and cleanup, and declares Chromium-only automated scope; its configuration tests live in `tests/browser/theme-adoption-config.test.cjs`.
 - Browser harnesses are separate entry points; neither `vitest.config.js` nor the `npm test` script collects `tests/browser/`.
-- `scripts/test_crawl_example_browser.py` runs manual real-Chromium controls against a local fixture for `scripts/crawl_example.py`. Use the isolated Playwright setup in the crawler's module docstring, then run `/tmp/crud-crawl/bin/python scripts/test_crawl_example_browser.py --report /tmp/controls.json` to record the controls. The normal `pytest tests` run collects only the crawler's pure tests in `tests/test1/test_crawl_example.py`.
 
 ## Common Patterns
 
@@ -230,7 +219,6 @@ with pytest.raises(ValueError, match=rf"missing required stages \\[{missing}\\]"
 ```
 
 - Test both strict exceptions and non-strict fallback/warnings, following `tests/test1/test_form_button_checks.py`.
-- `tests/test1/test_workflow_concurrency.py::test_propagate_conflict` injects errors at individual execution stages, checks exception identity, and verifies that rollback restores the original row and removes any attempted history write. Scope expected conflict conversion to the engine save.
 - Use negative controls that prove the guard detects malformed input, unsupported expressions, missing documentation, and deliberate broken projects, following `tests/test1/test_check_ids.py` and `examples/bootstrap5/test_tutorial_checkpoints.py`.
 - Query-cost tests in `tests/test1/test_ancestor_costs.py` assert attribution and prohibited repeated work across provider/depth/mode matrices rather than substituting a broad fixed budget.
 
@@ -248,4 +236,4 @@ with pytest.raises(ValueError, match=rf"missing required stages \\[{missing}\\]"
 
 ---
 
-*Testing analysis: 2026-12-21*
+*Testing analysis: 2026-12-07*

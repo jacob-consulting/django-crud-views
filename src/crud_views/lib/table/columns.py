@@ -73,6 +73,12 @@ class LinkChildColumn(tables.TemplateColumn):
             cell.template_code = None
             cell.template_name = "crud_views/columns/child_disabled.html"
             cell.extra_context.update(record=record, cv_disabled_reason=outcome, url="")
+            # BoundRow.items() updates these fields only after render returns. An override
+            # reading column.current_value would otherwise see the previous row's link.
+            bound = copy(kwargs["bound_column"])
+            bound.current_record = record
+            bound.current_value = ""
+            kwargs["bound_column"] = bound
         return super(LinkChildColumn, cell).render(table=table, record=record, **kwargs)
 
 

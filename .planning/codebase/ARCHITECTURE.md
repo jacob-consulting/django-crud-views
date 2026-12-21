@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
-last_mapped_at: 2026-12-07
+last_mapped_commit: d7ccbe432b8f85a12713c7d02024cd793a77759d
+last_mapped_at: 2026-12-21
 ---
-<!-- refreshed: 2026-12-07 -->
+<!-- refreshed: 2026-12-21 -->
 # Architecture
 
-**Analysis Date:** 2026-12-07
+**Analysis Date:** 2026-12-21
 
 ## System Overview
 
@@ -44,6 +44,7 @@ examples/bootstrap5/project/templates/project/crud_views.html
 | Database boundary | Enforce default-database boundary for nested ORM requests | `src/crud_views/lib/ancestor_db.py` |
 | Permission mixin | Django model permission and action-enabled checks | `src/crud_views/lib/view/base.py` |
 | Form pipeline | Validate, run transactional write hooks, schedule commit callback and redirect | `src/crud_views/lib/views/mixins.py` |
+| Workflow engine | Validate transition availability, apply model rules and persist the state and audit row on one database alias | `src/crud_views_workflow/lib/execution.py` |
 | Formsets | Nested forms, authorized fragments, validation and persistence | `src/crud_views/lib/formsets/mixins.py`, `src/crud_views/lib/formsets/formsets.py` |
 | Conditional forms | Server-side visibility, cleaning and required-value policy | `src/crud_views/lib/conditional/group.py`, `src/crud_views/lib/conditional/queryset.py` |
 | Link checker | Bounded target-access decision with supplied known ancestors | `src/crud_views/lib/link_access.py` |
@@ -96,10 +97,10 @@ examples/bootstrap5/project/templates/project/crud_views.html
 ### Primary Request Path
 
 1. Import model-specific declarations, construct the ViewSet and register its classes (`examples/bootstrap5/library/views.py`, `src/crud_views/lib/view/meta.py:15`).
-2. Read `ViewSet.urlpatterns` after declarations load; generate regex paths and `view_class.as_view()` callbacks (`src/crud_views/lib/viewset/__init__.py:449`).
+2. Read `ViewSet.urlpatterns` after declarations load to generate regex paths and `view_class.as_view()` callbacks (`src/crud_views/lib/viewset/__init__.py:447`).
 3. Dispatch through the ancestor guard; permission-required views run ancestry before Django's local permission dispatch (`src/crud_views/lib/view/base.py:343`, `src/crud_views/lib/view/base.py:1263`).
-4. Resolve parent-scoped querysets and validate object membership. Nested list contexts reapply scoping before pagination/rendering (`src/crud_views/lib/view/base.py:296`, `src/crud_views/lib/view/base.py:319`).
-5. Add `cv_extends`, compute action/context data, and render page/content templates (`src/crud_views/lib/view/base.py:443`, `src/crud_views/templates/crud_views/view_create.html:1`).
+4. Build ORM reads from the model's `_default_manager`, apply all URL ancestor PK filters for nested ViewSets, then apply configured ordering. Ancestor lookup calls each ancestor's own ViewSet queryset, and nested child lookups and list contexts reapply relationship scoping (`src/crud_views/lib/viewset/__init__.py:335`, `src/crud_views/lib/ancestors.py:447`, `src/crud_views/lib/view/base.py:293`, `src/crud_views/lib/view/base.py:319`).
+5. Add `cv_extends`, compute action/context data, and render page/content templates (`src/crud_views/lib/view/base.py:319`, `src/crud_views/templates/crud_views/view_create.html:1`).
 
 ### Valid Form POST
 
@@ -107,6 +108,12 @@ examples/bootstrap5/project/templates/project/crud_views.html
 2. Validate through `cv_form_is_valid`; cooperative formset/conditional mixins contribute their checks (`src/crud_views/lib/formsets/mixins.py`, `src/crud_views/lib/conditional/group.py`).
 3. Run `cv_form_valid` and `cv_form_valid_hook` inside `cv_get_atomic`; register `cv_on_commit` on the same database alias (`src/crud_views/lib/views/mixins.py`, `src/crud_views/lib/view/base.py`).
 4. Return a normal success redirect, or modal `204` with `X-CV-Redirect`; invalid modal forms return `422` content (`src/crud_views/lib/views/mixins.py`).
+
+### Workflow Transition POST
+
+1. `WorkflowView.post()` reads the scoped object, checks nested routing and validates a form based on the actor's current choices. Select the workflow write alias once for the view's processing, transition engine and commit callback (`src/crud_views_workflow/lib/views.py`).
+2. The transition engine checks availability, business rules and the comment policy inside an atomic block. It executes the transition method, saves the object and writes `WorkflowInfo` on the selected alias (`src/crud_views_workflow/lib/execution.py`, `src/crud_views_workflow/models.py`).
+3. If the engine's object save raises `ConcurrentTransition`, the engine raises a refusal with field `transition` and code `concurrent_transition`. After rollback, the view rereads the object through its scoped queryset on the write alias and rebuilds the choices on the bound form. Terminal states still show the error through `src/crud_views_workflow/templates/crud_views_workflow/transition_conflict.html` (`src/crud_views_workflow/lib/execution.py`, `src/crud_views_workflow/lib/views.py`, `src/crud_views_workflow/lib/forms.py`).
 
 ### Startup Checks
 
@@ -130,6 +137,10 @@ examples/bootstrap5/project/templates/project/crud_views.html
 - Purpose: Describe parent relations separately from selected ancestor permission gates.
 - Examples: `src/crud_views/lib/viewset/parentviewset.py`, `src/crud_views/lib/ancestor_policy.py`, `src/crud_views/lib/ancestors.py`.
 - Pattern: Bounded ancestor walk, request-local resolved state, scoped child reads and explicit custom-endpoint requirements.
+
+**ORM queryset and Guardian scope:**
+- Purpose: Keep shared row visibility in the ViewSet queryset and endpoint-specific refinements in the view queryset (`src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/view/base.py`).
+- Pattern: Filter `super().get_queryset(...)` to narrow rows. A ViewSet override also affects ancestor lookup and bulk destination scope. Guardian variants add their permission scope, and `GuardianViewSet.get_objects_for_user()` uses `_default_manager.all()` when no queryset is supplied. Pass a queryset explicitly to retain caller-defined filters and ordering (`src/crud_views_guardian/lib/mixins.py`, `src/crud_views_guardian/lib/viewset.py`, `docs/reference/querysets.md`).
 
 **Resource:**
 - Purpose: Render non-ORM rows through list/detail/custom action paths.
@@ -181,6 +192,7 @@ examples/bootstrap5/project/templates/project/crud_views.html
 - **Import boundaries:** Keep `src/crud_views/lib/resource.py` independent of the ViewSet package, including `viewset.path_regs`; importing a submodule executes the package initializer and creates a cycle. `ParentViewSet.viewset` uses a local import in `src/crud_views/lib/viewset/parentviewset.py`.
 - **Registration order:** Declare every endpoint before first reading cached `urlpatterns`; register globally unique ViewSet names and unique view keys (`src/crud_views/lib/viewset/__init__.py`).
 - **Database scope:** Nested ORM/auth/write paths enforce `default`; top-level writes use Django routers (`src/crud_views/lib/ancestor_db.py`, `src/crud_views/lib/view/base.py`).
+- **Workflow concurrency:** Put django-fsm-2's `ConcurrentTransitionMixin` first in the model's bases to opt in to guarded saves. Keep irreversible side effects out of the transition's transaction and defer them until commit (`examples/bootstrap5/workflow/models.py`, `src/crud_views_workflow/lib/execution.py`, `docs/reference/workflow_view.md`).
 - **Theme ownership:** Use same-name template overrides before `crud_views` in `INSTALLED_APPS`; base-template selection is a separate `cv_extends` mechanism (`docs/reference/theme.md`, `src/crud_views/lib/view/base.py`).
 - **Public surfaces:** Stable registrations, class/icon keys, CSS token fallback behavior and documented browser contracts have canonical inventories; private producers and provisional leaf projections do not inherit that tier (`docs/development/stability.md`, `docs/reference/buttons.md`, `docs/reference/javascript.md`).
 - **Experimental boundary:** Core installation does not enable navigation integration; explicitly install `crud_views_experimental` (`src/crud_views_experimental/apps.py`, `docs/experimental/navigation.md`).
@@ -208,6 +220,7 @@ examples/bootstrap5/project/templates/project/crud_views.html
 - Registry/key errors use explicit exceptions and `cv_raise`; strictness is centralized (`src/crud_views/lib/exceptions.py`).
 - Missing/wrong-parent objects raise `Http404`; invalid structural declarations raise `ImproperlyConfigured` (`src/crud_views/lib/view/base.py`, `src/crud_views/lib/ancestors.py`).
 - Form validation rerenders errors; deletion/workflow modules own operation-specific refusals (`src/crud_views/lib/deletion.py`, `src/crud_views_workflow/lib/execution.py`).
+- `run_transition()` exposes engine refusals as Django `ValidationError`. Let conflicts outside the engine's object save propagate through the normal error path (`src/crud_views_workflow/lib/execution.py`, `tests/test1/test_workflow_concurrency.py`).
 
 ## Cross-Cutting Concerns
 
@@ -218,4 +231,4 @@ examples/bootstrap5/project/templates/project/crud_views.html
 
 ---
 
-*Architecture analysis: 2026-12-07*
+*Architecture analysis: 2026-12-21*

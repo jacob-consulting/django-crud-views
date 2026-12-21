@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
-last_mapped_at: 2026-12-07
+last_mapped_commit: d7ccbe432b8f85a12713c7d02024cd793a77759d
+last_mapped_at: 2026-12-21
 ---
-<!-- refreshed: 2026-12-07 -->
+<!-- refreshed: 2026-12-21 -->
 # Codebase Concerns
 
-**Analysis Date:** 2026-12-07
+**Analysis Date:** 2026-12-21
 
 ## Tech Debt
 
@@ -39,12 +39,6 @@ last_mapped_at: 2026-12-07
 - Impact: a stalled installation/build can consume the platform default duration; this is a retained advisory, not a failing documentation gate.
 - Fix approach: add a bounded timeout during appropriate CI maintenance; retain navigation validation and strict MkDocs building.
 
-**Documentation tests couple release assertions to the Unreleased heading:**
-- Issue: several changelog assertions select a literal `Unreleased` section, including helper calls without the `## ` prefix.
-- Files: `tests/test1/test_bulk_docs.py`, `tests/test1/test_check_ids.py`, `tests/test1/test_pagination_docs.py`, `tests/test1/test_access_trace_docs.py`, `tests/test1/test_label_mode_docs.py`, `CHANGELOG.md`, `superpowers/notes/1.0.0rc1-issue-drafts/08.md`.
-- Impact: naming the release section can fail documentation tests independently of the documented package behavior. Searching only for `## Unreleased` misses some callers.
-- Fix approach: centralize selection of the current release section and migrate actual heading lookups when preparing a release. Preserve the label-mode test's intentional in-memory heading rename; it tests release-independent behavior rather than performing a literal lookup.
-
 ## Known Bugs
 
 **Boolean detail values lack a text alternative:**
@@ -58,6 +52,12 @@ last_mapped_at: 2026-12-07
 - Files: `src/crud_views/templates/crud_views/modal/shell.html`, `src/crud_views/templates/crud_views/modal/content.html`, `src/crud_views/static/crud_views/js/modal.js`.
 - Trigger: open a stock CRUD modal through the shared shell; the default templates and lifecycle do not establish an accessible name.
 - Workaround: use a bounded shared-template/lifecycle override associating the title with the dialog. Preserve focus restoration, Close/Escape and repeated content replacement.
+
+**Stock table links can lead to destinations that refuse the request:**
+- Symptoms: a readable row or its related collection can show a link even when the actor lacks access to the destination.
+- Files: `src/crud_views/lib/table/columns.py`, `src/crud_views/templates/crud_views/columns/child.html`, `src/crud_views/lib/view/base.py`, `docs/reference/link_access.md`.
+- Trigger: `LinkDetailColumn` and `UUIDLinkDetailColumn` reverse the sibling detail URL through `cv_get_url`. `LinkChildColumn` reverses the child URL through `cv_get_child_url` and supplies it to the cell template. These URL helpers perform reversal without a destination access check.
+- Workaround: use plain cells or render links with the documented access checker in application code. Preserve independent destination authorization and queryset scoping.
 
 ## Security Considerations
 
@@ -131,6 +131,18 @@ last_mapped_at: 2026-12-07
 - Safe modification: preserve exact registration, actor/gate order, missing-immediate-parent denial and separate own/parent objects. Keep ordinary links supplied-ancestry-only and Cancel's documented exceptions. Extract only when maintainability justifies it under `CLAUDE.md`.
 - Test coverage: `tests/test1/test_authorization_matrix.py`, `tests/test1/test_public_link_access.py`, `tests/test1/test_link_cancel.py`, `tests/test1/test_guardian_composition.py`, `tests/test1/test_guardian_child_link_visibility.py`; arbitrary downstream overrides remain uncertified.
 
+**Model manager choice controls the reachable row set:**
+- Files: `src/crud_views/lib/viewset/__init__.py`, `src/crud_views_guardian/lib/viewset.py`, `src/crud_views/lib/deletion.py`, `docs/reference/querysets.md`, `docs/migrating-1.0.md`.
+- Why fragile: ViewSet querysets and Guardian's implicit queryset start with `_default_manager`. The application's manager declaration or `Meta.default_manager_name` can hide or expose rows when it differs from `objects`. Descendant ancestor lookups and bulk scope use the ViewSet queryset. Deletion of related rows uses Django's base-manager semantics.
+- Safe modification: preserve parent filtering and explicit ordering. Preserve explicit Guardian querysets as supplied, including empty ones, and keep permission checks at their owning gates. Review migration guidance when the managers differ.
+- Test coverage: `tests/test1/test_default_managers.py` exercises a named filtered default, nested scoping and ordering, plus Guardian grants and supplied querysets.
+
+**Workflow conflict recovery is tied to the engine save boundary:**
+- Files: `src/crud_views_workflow/lib/execution.py`, `src/crud_views_workflow/lib/forms.py`, `src/crud_views_workflow/templates/crud_views_workflow/transition_conflict.html`, `docs/reference/workflow_view.md`.
+- Why fragile: django-fsm state comparison is opt-in. The engine converts `ConcurrentTransition` escaping the object's save to a refusal, and the view rolls back before reloading through its scoped queryset. The transition method and django-fsm signals can run before the save, so external effects and the in-memory instance can outlive a rollback. A generic full-page update can surface a guarded save conflict outside this engine.
+- Safe modification: keep conversion at the engine's save boundary and preserve propagation from transition methods, audit writes and hooks. Load all guarded FSM fields, including on scoped reload. Preserve bound input when choices remain, the terminal page and modal treatments, and the documented on-commit side-effect contract.
+- Test coverage: `tests/test1/test_workflow_concurrency.py` covers saved-state comparison, rollback and error provenance, page/modal recovery, terminal states and the unguarded path.
+
 **Deletion collector adaptation and trusted preview extensions:**
 - Files: `src/crud_views/lib/deletion.py`, `src/crud_views/lib/views/delete.py`, `tests/test1/test_delete_preview_limit.py`, `tests/test1/test_polymorphic.py`.
 - Why fragile: `_DeleteCollector.collect` adapts Django internals while preview inspection intentionally avoids application callbacks; native protection and callback failure have different provenance.
@@ -162,9 +174,10 @@ last_mapped_at: 2026-12-07
 - Test coverage: default-table assertions, rendered card checks and action-menu golden fixtures cover stock classes. They do not prove arbitrary custom CSS, primary-action cardinality or native browser interaction states. Use consumer-specific visual evidence when changing those contracts.
 
 **Documentation guards are deliberately bounded static contracts:**
-- Files: `tests/test1/test_stability_doc.py`, `tests/test1/test_template_tag_catalogue.py`, `tests/docs_navigation.py`, `docs/migrating-1.0.md`, `CHANGELOG.md`.
+- Files: `tests/test1/test_stability_doc.py`, `tests/test1/test_template_tag_catalogue.py`, `tests/test1/changelog.py`, `tests/test1/test_changelog.py`, `tests/docs_navigation.py`, `docs/migrating-1.0.md`, `CHANGELOG.md`.
 - Why fragile: the API guard parses a finite declaration grammar, literal top-level `__all__` and imports in complete/incomplete fenced snippets. Plain imports validate module paths without tracing later attribute access. Migration navigation uses the publishing Markdown renderer to compare heading IDs, leading TOC entries and changelog fragments; recipe tests also depend on markers and headings.
 - Safe modification: retain rejection/mutation tests when changing scanner syntax. Keep historical migration/changelog import exclusions explicit. Add each new migration H2 to the grouped leading TOC and preserve inbound anchors; run the docs-navigation check when moving sections. Do not claim these static checks execute documentation snippets or prove arbitrary Python data flow.
+- Release sections: select the first level-two release body or an exact named release through `current_release_section`. Use the named form for historical migration assertions that must survive a newly opened development section. Keep mutation and heading-rename coverage.
 - Test coverage: `tests/test1/test_stability_doc.py` covers blockquoted fences, malformed imports, export/policy mutations and exact exception boundaries; `tests/docs_navigation.py` covers missing fragments, missing TOC entries, empty inventories and duplicate/fenced headings.
 
 **Check-ID inventory guards have a finite source grammar:**
@@ -229,10 +242,16 @@ last_mapped_at: 2026-12-07
 ## Test Coverage Gaps
 
 **Database-specific concurrency:**
-- What's not tested: PostgreSQL-specific locking/concurrent bulk updates and general concurrent workflow-transition guarantees. Default/shard test databases are in-memory SQLite.
-- Files: `tests/test1/conftest.py`, `src/crud_views/lib/bulk/__init__.py`, `src/crud_views_workflow/lib/execution.py`, `tests/test1/test_workflow_execution.py`, `docs/reference/bulk_actions.md`.
-- Risk: transactions/fresh eligibility do not imply row locking or stronger cross-request transition guarantees.
-- Priority: application-dependent; add database-specific evidence when required. This is an evidence boundary, not a newly reproduced race.
+- What's not tested: concurrent writes on PostgreSQL, including bulk locking and workflow behavior at stricter isolation. The workflow conflict tests exercise stale instances and a controlled interleaving on SQLite, the configured backend for both aliases.
+- Files: `tests/test1/conftest.py`, `tests/test1/test_workflow_concurrency.py`, `src/crud_views/lib/bulk/__init__.py`, `docs/reference/bulk_actions.md`, `docs/reference/workflow_view.md`.
+- Risk: a transaction and fresh eligibility checks provide a narrower contract than locking. The opt-in workflow comparison checks the stored state and can miss same-state updates or an intervening return to the original state. Stricter isolation may raise a database serialization error.
+- Priority: application-dependent. Add backend-specific evidence when changing database or isolation guarantees.
+
+**Example crawler exercises a bounded browser surface:**
+- What's not tested: delayed interactions, form submission and the full application state space. The crawler follows ordinary links in disposable authenticated example contexts.
+- Files: `scripts/crawl_example.py`, `scripts/test_crawl_example_browser.py`, `tests/test1/test_crawl_example.py`.
+- Risk: a complete crawl supports claims about visited pages and observed HTTP/JavaScript failures. It does not certify edit flows or interaction states. Incomplete runs have a distinct status and receipt.
+- Priority: use the targeted browser controls and manual crawl when changing crawler behavior. Use focused interaction tests for behavior outside its scope.
 
 **Downstream canaries are advisory; browser evidence is bounded:**
 - What's not tested: universal native Tabler/CoreUI behavior, arbitrary copied themes or all browser/assistive-technology combinations.
@@ -248,4 +267,4 @@ last_mapped_at: 2026-12-07
 
 ---
 
-*Concerns audit: 2026-12-07*
+*Concerns audit: 2026-12-21*

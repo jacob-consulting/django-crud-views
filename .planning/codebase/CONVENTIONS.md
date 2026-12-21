@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 10b5dcf653e62f8f9958dd7b90b41d4f83809e47
-last_mapped_at: 2026-12-07
+last_mapped_commit: d7ccbe432b8f85a12713c7d02024cd793a77759d
+last_mapped_at: 2026-12-21
 ---
 # Coding Conventions
 
-**Analysis Date:** 2026-12-07
+**Analysis Date:** 2026-12-21
 
 ## Naming Patterns
 
@@ -77,6 +77,8 @@ last_mapped_at: 2026-12-07
 - Keep startup diagnostics in `src/crud_views/checks.py` and document IDs in `docs/reference/check_ids.md`. The policy in `docs/development/stability.md` forbids renumbering or reusing stable IDs; wording is outside that promise.
 - Extend feature tests and `docs/reference/check_ids.md` for a new check. `tests/test1/test_check_ids.py` compares exact source/reference inventories, rejects duplicate documentation rows, and fails unsupported source expressions through a bounded, nonexecuting AST reader.
 - Keep unknown icon prefixes (`crud_views.W352`) and unsupported aliases (`crud_views.W357`) independently diagnosable and silenciable, following `tests/test1/test_icons_checks.py`.
+- In `src/crud_views_workflow/lib/execution.py`, handle `ConcurrentTransition` at the engine's object save. The public `run_transition` helper raises Django `ValidationError` with code `concurrent_transition`. In the view, attach the error to the transition field, reload through the scoped queryset on the selected database alias after the write boundaries unwind, and refresh choices on the bound form (`src/crud_views_workflow/lib/views.py`). Let unexpected errors from transition bodies, history writes, and hooks propagate.
+- Render the terminal conflict message even when no transition choices remain. Follow `src/crud_views_workflow/lib/forms.py` for radio layouts and `src/crud_views_workflow/templates/crud_views_workflow/view_workflow.action.html` for button layouts. Reuse the escaped alert in `src/crud_views_workflow/templates/crud_views_workflow/transition_conflict.html` and keep the translated message in sync with `src/crud_views_workflow/locale/de/LC_MESSAGES/django.po` and `src/crud_views_workflow/locale/de/LC_MESSAGES/django.mo`.
 
 ## Logging
 
@@ -96,6 +98,7 @@ last_mapped_at: 2026-12-07
 - Keep feature summaries and product boundaries aligned between `README.md` and `docs/index.md`: views, tables and forms are explicitly declared; the host owns layout/navigation; output is server-rendered HTML. Link the CoreUI/Tabler companion themes as downstream examples rather than bundled themes.
 - Keep showcase copy translatable with `translate`/`blocktranslate`, descriptive image alt text, captions and full-size links, following `examples/bootstrap5/theming/templates/theming/index.html`. Reuse canonical images for both docs and example rendering, and keep capture receipts outside the image directory (`examples/bootstrap5/theming/CAPTURES.md`, `examples/bootstrap5/project/settings.py`).
 - Until 1.0, pair a new `### Breaking` entry in `CHANGELOG.md` with `docs/migrating-1.0.md`, as required by `CLAUDE.md`.
+- Keep pending changes in the first level-two release section of `CHANGELOG.md`. Use `tests/test1/changelog.py::current_release_section` for documentation assertions. Select a published release by exact `version=` when the assertion belongs to it, following `tests/test1/test_check_ids.py`.
 
 **JSDoc/TSDoc:**
 - Python uses ordinary triple-quoted docstrings, including state contracts and unsupported cases in `src/crud_views/lib/view/label_mode.py`.
@@ -107,6 +110,7 @@ last_mapped_at: 2026-12-07
 
 **Parameters:**
 - Preserve Django CBV signatures and cooperative `super()` composition; `CreateViewParentMixin.cv_form_valid` in `src/crud_views/lib/views/create.py` attaches parents around saving according to relationship type.
+- Extend ViewSet query scope through `super().get_queryset(view)` so the model's `_default_manager`, ancestor filters, and ViewSet ordering carry through. Extend one view through `super().get_queryset()`. `src/crud_views_guardian/lib/viewset.py` preserves a supplied `qs` and uses `_default_manager` for the default scope. See `src/crud_views/lib/viewset/__init__.py` and `docs/reference/querysets.md`.
 - Use explicit keyword configuration for check/settings helpers, following `label_mode_check` in `src/crud_views/lib/view/label_mode.py`.
 - Keep form ownership explicit; `tests/test1/test_theme_form_ownership.py` checks helper hooks, copying, hidden fields, and owner precedence.
 
@@ -127,4 +131,4 @@ last_mapped_at: 2026-12-07
 
 ---
 
-*Convention analysis: 2026-12-07*
+*Convention analysis: 2026-12-21*

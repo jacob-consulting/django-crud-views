@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from copy import copy
 
 import django_tables2 as tables
@@ -26,6 +27,24 @@ class ActionColumn(tables.TemplateColumn):
     def render(self, table, **kwargs):
         self.extra_context["view"] = table.view
         return super().render(table=table, **kwargs)
+
+
+@contextmanager
+def _bind_template_cell(bound, column, record):
+    # BoundRow.items() leaves the previous cell's HTML in place until render returns.
+    # Templates reach the same binding via "column" and "table.columns.<name>".
+    previous_column, previous_value = bound.column, bound.current_value
+    missing = object()
+    previous_record = getattr(bound, "current_record", missing)
+    try:
+        bound.column, bound.current_record, bound.current_value = column, record, ""
+        yield
+    finally:
+        bound.column, bound.current_value = previous_column, previous_value
+        if previous_record is missing:
+            del bound.current_record
+        else:
+            bound.current_record = previous_record
 
 
 class LinkChildColumn(tables.TemplateColumn):
@@ -74,22 +93,9 @@ class LinkChildColumn(tables.TemplateColumn):
             cell.template_name = "crud_views/columns/child_disabled.html"
             cell.extra_context.update(record=record, cv_disabled_reason=outcome, url="")
 
-        # BoundRow.items() leaves the previous row's HTML in place until render returns.
-        # Both "column" and "table.columns.<name>" expose this same binding to templates.
-        bound = kwargs["bound_column"]
-        previous_column, previous_value = bound.column, bound.current_value
-        missing = object()
-        previous_record = getattr(bound, "current_record", missing)
-        try:
-            kwargs["column"] = bound.column = cell
-            bound.current_record, bound.current_value = record, ""
+        kwargs["column"] = cell
+        with _bind_template_cell(kwargs["bound_column"], cell, record):
             return super(LinkChildColumn, cell).render(table=table, record=record, **kwargs)
-        finally:
-            bound.column, bound.current_value = previous_column, previous_value
-            if previous_record is missing:
-                del bound.current_record
-            else:
-                bound.current_record = previous_record
 
 
 @ignore_exception(ViewSetKeyFoundError)
@@ -145,7 +151,11 @@ class UUIDColumn(tables.TemplateColumn):
 
 
 class UUIDLinkDetailColumn(LinkDetailColumnMixin, UUIDColumn):
-    pass
+    def render(self, table, value, **kwargs):
+        if not self.check_access:
+            return super().render(table, value, **kwargs)
+        with _bind_template_cell(kwargs["bound_column"], self, kwargs["record"]):
+            return super().render(table, value, **kwargs)
 
 
 class NaturalTimeColumn(tables.TemplateColumn):

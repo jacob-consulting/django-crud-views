@@ -1,19 +1,19 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.69"
-current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
-current_plan: 5
-status: verifying
-stopped_at: Phase 08.1 context gathered
-last_updated: "2026-12-21T10:59:42.558Z"
+current_phase: "08.1"
+current_phase_name: "Check access on built-in table links by default (#487)"
+current_plan: Not started
+status: planned
+stopped_at: Phase 08.1 planned for review
+last_updated: "2026-12-21T11:32:32.275Z"
 last_activity: 2026-12-21
-last_activity_desc: "Phase 07.5 shipped as PR #496"
-state_head: 882f8058300d63899e2c80c8a5706b28637eb429
+last_activity_desc: Phase 08.1 planned for review
+state_head: 0f1d4142cf6756149915389e19d5757a0824ec1a
 progress:
   total_phases: 86
   completed_phases: 82
-  total_plans: 443
+  total_plans: 446
   completed_plans: 441
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -25,16 +25,16 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-21), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.69 — Verify hosted CI for the tutorial checkpoints (#445)
+**Current focus:** Phase 08.1 — Review the three table link plans for #487
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
-Current Plan: 5
-Total Plans in Phase: 5
-Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
-Last activity: 2026-12-21 -- Phase 07.5 shipped as PR #496
-Next: $gsd-plan-phase 08.1
+Phase: 08.1 (Check access on built-in table links by default (#487)) — READY TO EXECUTE
+Current Plan: Not started
+Total Plans in Phase: 3
+Status: Ready to execute
+Last activity: 2026-12-21 — Phase 08.1 planning complete
+Next: $gsd-plan-review-convergence 08.1 --max-cycles 5
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -45,6 +45,8 @@ Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are 
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
+
+- Phase 08.1 covers #487 for 1.0.0rc2. Execution depends on Phase 8. None of its three plans has run.
 
 - Phase 07.5 is ready for a pull request. At the next release cut, move the #481 and #483 changelog
   checks together and keep #339 scoped to 1.0.0rc1.
@@ -223,8 +225,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-21T10:59:25.022Z
-Stopped at: Phase 08.1 context gathered
+Last session: 2026-12-21T11:32:14.281Z
+Stopped at: Phase 08.1 planned for review
 Resume file: .planning/phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

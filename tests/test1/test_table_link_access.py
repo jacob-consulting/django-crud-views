@@ -17,6 +17,7 @@ from django.template import RequestContext, Template
 from django.test import RequestFactory
 from django.test.utils import CaptureQueriesContext
 from django.urls import NoReverseMatch, resolve, reverse
+from django.utils import translation
 from lxml import html
 
 from crud_views.lib.exceptions import ViewSetKeyFoundError, ViewSetNotFoundError
@@ -129,6 +130,19 @@ def test_detail_denial(detail, mode, reason, monkeypatch):
             assert action["cv_url"] is None
         else:
             assert action is None
+
+
+def test_detail_denial_integer_formatting(settings, user_a, monkeypatch):
+    settings.USE_THOUSAND_SEPARATOR = True
+    host = _list_host(PublisherListView, user_a)
+    monkeypatch.setattr(host.cv_viewset.get_view_class("detail"), "cv_has_access", lambda user, obj: False)
+    row = Publisher(pk=13000)
+    fields = [("id", LinkDetailColumn()), ("exact", LinkDetailColumn(accessor="id", localize=False))]
+    with translation.override("en"):
+        ((localized, exact),) = _render_cells(TableWithViewContext([row], view=host, extra_columns=fields))
+    _assert_link(localized, None)
+    assert localized.text_content().strip() == "13,000"
+    _assert_detail_cell(exact, row, None)
 
 
 def test_detail_compatibility_constructor():

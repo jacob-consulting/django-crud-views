@@ -466,6 +466,8 @@ def test_table_link_migration():
             "either order",
             "zero extra queries",
             "The destination still authorizes each request",
+            "Resource loader",
+            "resources.md#ancestor-authorization-of-a-resource-leaf",
         ):
             assert phrase in _flat(guide), phrase
 
@@ -487,6 +489,7 @@ def test_table_link_references():
         "stable constructor option",
         "check_access=False",
         "registered detail view",
+        "LinkDetailColumn(localize=False)",
         "short UUID",
         "full UUID",
         "without an actions column",
@@ -563,6 +566,8 @@ def test_table_link_references():
             "own permission",
             "state",
             "The destination still authorizes each request",
+            "Resource loader",
+            "resources.md#ancestor-authorization-of-a-resource-leaf",
         )
 
 

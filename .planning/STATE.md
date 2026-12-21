@@ -6,10 +6,10 @@ current_phase_name: "Check access on built-in table links by default (#487)"
 current_plan: Not started
 status: Ready to execute
 stopped_at: Phase 08.1 plans revised after review
-last_updated: "2026-12-21T12:06:29.282Z"
+last_updated: "2026-12-21T12:33:28.220Z"
 last_activity: 2026-12-21
 last_activity_desc: Phase 08.1 plans revised after review
-state_head: aa22561bf44835d688a1d65bf0c9f39f94393cf8
+state_head: 609b2c9adce212f5a95b5a7afa45576f13e10ab3
 progress:
   total_phases: 86
   completed_phases: 82

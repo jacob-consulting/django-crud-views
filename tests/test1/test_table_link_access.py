@@ -12,7 +12,7 @@ from django.test import RequestFactory
 from django.urls import NoReverseMatch, resolve, reverse
 from lxml import html
 
-from crud_views.lib.exceptions import ViewSetKeyFoundError
+from crud_views.lib.exceptions import ViewSetKeyFoundError, ViewSetNotFoundError
 from crud_views.lib.table import (
     LinkChildColumn,
     LinkDetailColumn,
@@ -371,3 +371,260 @@ def test_child_parity_denial(links, publishers, user_a, reason, mode, monkeypatc
         for renderer in ("context", "card"):
             action = child_links.rendered_data(links, renderer, user_a, row, key="card")
             _assert_action(action, url, mode, refusal)
+
+
+@pytest.fixture
+def child_templates(settings):
+    context = (
+        "{{ view.cv_key }}|{{ parent_object.pk }}|{{ object }}|{{ row_counter }}|{{ record.pk }}|"
+        "{{ sentinel }}|{{ viewset.name }}|{{ verbose_name_plural }}"
+    )
+    normal = '<a href="{{ url }}">{{ normal_call }}|' + context + "</a>"
+    disabled = (
+        "{{ disabled_call }}|{{ cv_disabled_reason }}|"
+        '{% if url == "" %}empty{% else %}{{ url|default:"missing" }}{% endif %}|' + context
+    )
+    templates = {"project.html": normal, "crud_views/columns/child_disabled.html": disabled}
+    backend = settings.TEMPLATES[0]
+    loaders = [
+        ("django.template.loaders.locmem.Loader", templates),
+        "django.template.loaders.app_directories.Loader",
+    ]
+    settings.TEMPLATES = [{**backend, "APP_DIRS": False, "OPTIONS": {**backend.get("OPTIONS", {}), "loaders": loaders}}]
+    return {"template_code": normal, "template_name": "project.html"}
+
+
+@pytest.mark.parametrize("option", ["template_code", "template_name"])
+@pytest.mark.parametrize("reason", ["permission", "state"])
+@pytest.mark.parametrize("mode", ["hide", "disable"])
+def test_child_template(plain_links, publishers, user_book_view, child_templates, option, reason, mode, monkeypatch):
+    allowed = publishers[0]
+    host = _list_host(PublisherListView, user_book_view)
+    target = plain_links.list
+    monkeypatch.setattr(target, "cv_inaccessible_actions", mode)
+    monkeypatch.setattr(
+        target, "_cv_link_permission", lambda user, obj, parent, **kw: parent is allowed or reason == "state"
+    )
+    monkeypatch.setattr(target, "cv_action_enabled", lambda user, obj: obj is allowed)
+    extras = {"url": "/configured/", "sentinel": "project", "verbose_name_plural": "stale"}
+    options = {option: child_templates[option]}
+    table = _child_table(host, publishers, "book", extra_context=extras.copy(), **options)
+    column = table.columns["children"].column
+    configured = column.extra_context
+    parent = {"parent_object": allowed} if reason == "state" else {}
+
+    for offset in (0, 2):
+        normal = Mock(spec=[], return_value="normal")
+        disabled = Mock(spec=[], return_value="disabled")
+        cells = _render_cells(table, **parent, url="/ambient/", normal_call=normal, disabled_call=disabled)
+        normal.assert_called_once_with()
+        assert disabled.call_count == int(mode == "disable")
+        for counter, (row, (cell,)) in enumerate(zip(table.data, cells, strict=True), start=offset):
+            context = f"list|{allowed.pk if parent else ''}|None|{counter}|{row.pk}|project|book|Books"
+            if row is allowed:
+                _assert_link(cell, child_links.child_url(plain_links, "list", row))
+                assert cell.text_content().strip() == f"normal|{context}"
+            elif mode == "disable":
+                _assert_link(cell, None)
+                assert cell.text_content().strip() == f"disabled|{reason}|empty|{context}"
+            else:
+                assert not len(cell) and not cell.text_content().strip()
+        assert column.template_name == options.get("template_name")
+        assert column.template_code == options.get("template_code")
+        assert column.extra_context is configured and configured == extras
+        table.data.data.reverse()
+
+
+def test_child_template_escaping(plain_links, user_publisher_view, publisher_penguin, monkeypatch):
+    label = "Books & <em>Volumes</em>"
+    monkeypatch.setattr(plain_links.child, "verbose_name_plural", label)
+    monkeypatch.setattr(plain_links.list, "cv_inaccessible_actions", "disable")
+    host = _list_host(PublisherListView, user_publisher_view)
+    ((cell,),) = _render_cells(_child_table(host, [publisher_penguin], "book"))
+    _assert_child_cell(cell, label, None, "disable", "permission")
+
+
+@pytest.mark.parametrize("mode", ["hide", "disable"])
+def test_child_compatibility_values(plain_links, publishers, user_book_view, mode, monkeypatch):
+    host = _list_host(PublisherListView, user_book_view)
+    monkeypatch.setattr(plain_links.list, "cv_inaccessible_actions", mode)
+    monkeypatch.setattr(plain_links.list, "cv_action_enabled", lambda user, obj: obj is publishers[0])
+    table = _child_table(host, publishers, "book")
+    _, allowed, denied = table.as_values()
+    assert allowed == ["Books"]
+    assert denied == (["Books"] if mode == "disable" else [""])
+
+
+def test_child_compatibility_callable(plain_links, publisher_penguin, user_book_view, monkeypatch):
+    host = _list_host(PublisherListView, user_book_view)
+    calls = []
+
+    def extras(**kwargs):
+        calls.append(kwargs)
+        return {}
+
+    for checked, error in ((True, TypeError), (False, AttributeError)):
+        table = _child_table(host, [publisher_penguin], "book", check_access=checked, extra_context=extras)
+        with pytest.raises(error):
+            _render_cells(table)
+    monkeypatch.setattr(plain_links.list, "cv_action_enabled", lambda user, obj: False)
+    monkeypatch.setattr(plain_links.list, "cv_inaccessible_actions", "hide")
+    ((hidden,),) = _render_cells(_child_table(host, [publisher_penguin], "book", extra_context=extras))
+    assert not len(hidden) and not hidden.text_content().strip()
+    assert calls == []
+
+
+def test_child_compatibility_inherited(plain_links, publishers, user_book_view, monkeypatch):
+    rendered = []
+
+    class CooperativeRenderer(tables.TemplateColumn):
+        def render(self, **kwargs):
+            rendered.append(self)
+            return super().render(**kwargs)
+
+    class InheritedColumn(LinkChildColumn, CooperativeRenderer):
+        def __init__(self):
+            self.name = "book"
+            self.key = "list"
+            tables.TemplateColumn.__init__(self, template_name="crud_views/columns/child.html")
+
+    allowed = publishers[0]
+    host = _list_host(PublisherListView, user_book_view)
+    monkeypatch.setattr(plain_links.list, "cv_action_enabled", lambda user, obj: obj is allowed)
+    monkeypatch.setattr(plain_links.list, "cv_inaccessible_actions", "hide")
+    table = TableWithViewContext(publishers, view=host, extra_columns=[("books", InheritedColumn())])
+    ((linked,), (hidden,)) = _render_cells(table)
+    url = child_links.child_url(plain_links, "list", allowed)
+    _assert_child_cell(linked, "Books", url, "hide", None)
+    _assert_child_cell(hidden, "Books", None, "hide", "state")
+    (copy,) = rendered
+    assert copy is not table.columns["books"].column
+    assert copy.extra_context["url"] == url
+
+
+def test_child_compatibility_requestless(plain_links, publisher_penguin):
+    host = PublisherListView()
+    host.kwargs = {}
+    checked = _child_table(host, [publisher_penguin], "book")
+    with pytest.raises(AttributeError, match="request"):
+        next(iter(checked.rows)).get_cell("children")
+    unchecked = _child_table(host, [publisher_penguin], "book", check_access=False)
+    anchor = html.fromstring(next(iter(unchecked.rows)).get_cell("children"))
+    assert anchor.get("href") == child_links.child_url(plain_links, "list", publisher_penguin)
+
+
+@pytest.mark.parametrize("option", [None, "template_code", "template_name"])
+def test_child_compatibility_bypass(
+    plain_links, publishers, user_a, child_templates, option, monkeypatch, django_assert_num_queries
+):
+    flag = signature(LinkChildColumn).parameters["check_access"]
+    assert flag.kind is Parameter.KEYWORD_ONLY and flag.default is True
+    host = _list_host(PublisherListView, user_a)
+    options = {option: child_templates[option]} if option else {}
+    table = _child_table(host, publishers, "book", "list", check_access=False, **options)
+    monkeypatch.setattr(plain_links.list, "_cv_link_permission", _unexpected_call)
+    monkeypatch.setattr(plain_links.list, "cv_action_enabled", _unexpected_call)
+    monkeypatch.setattr(type(plain_links.child), "get_view_class", _unexpected_call)
+    marker = Mock(spec=[], return_value="opt-out")
+    with django_assert_num_queries(0):
+        cells = _render_cells(table, normal_call=marker, disabled_call=_unexpected_call)
+    assert marker.call_count == (len(publishers) if option else 0)
+    for row, (cell,) in zip(publishers, cells, strict=True):
+        url = child_links.child_url(plain_links, "list", row)
+        _assert_link(cell, url)
+        if option:
+            assert cell.text_content().strip().startswith("opt-out|list|")
+        else:
+            assert cell.text_content().strip() == "Books"
+            assert cell.xpath("./a/@title") == ["Go to Books"]
+    monkeypatch.setattr(host, "cv_get_child_url", _unexpected_call)
+    assert _render_cells(_child_table(host, [], "book")) == []
+
+
+def test_child_compatibility_copies(plain_links, publishers, user_book_view, user_a, monkeypatch):
+    template = '<a href="{{ url }}">{{ label }}|{{ view.request.user.username }}</a>'
+
+    class BooksTable(TableWithViewContext):
+        checked = LinkChildColumn("book", template_code=template, extra_context={"label": "checked"})
+        legacy = LinkChildColumn("book", template_code=template, extra_context={"label": "legacy"}, check_access=False)
+
+    other_rows = [Publisher(pk=81), Publisher(pk=82)]
+    allowed = [publishers[0], other_rows[0]]
+    monkeypatch.setattr(plain_links.list, "_cv_link_permission", lambda user, obj, parent, **kw: parent in allowed)
+    monkeypatch.setattr(plain_links.list, "cv_inaccessible_actions", "hide")
+    first = BooksTable(publishers, view=_list_host(PublisherListView, user_book_view))
+    second = BooksTable(other_rows[::-1], view=_list_host(PublisherListView, user_a))
+    for name in ("checked", "legacy"):
+        left = first.columns[name].column
+        right = second.columns[name].column
+        assert left is not right and left.extra_context is not right.extra_context
+
+    for table in (first, second):
+        for bound in table.columns:
+            assert bound.column.check_access is (bound.name == "checked")
+            assert bound.column.extra_context == {"label": bound.name}
+        cells = _render_cells(table)
+        for row, (checked, legacy) in zip(table.data, cells, strict=True):
+            username = table.view.request.user.username
+            url = child_links.child_url(plain_links, "list", row)
+            _assert_link(legacy, url)
+            assert legacy.text_content().strip() == f"legacy|{username}"
+            _assert_link(checked, url if row in allowed else None)
+            assert checked.text_content().strip() == (f"checked|{username}" if row in allowed else "")
+        assert table.columns["checked"].column.extra_context == {"label": "checked"}
+
+
+def test_child_compatibility_card_fallback(links, user_a, publisher_penguin, monkeypatch):
+    monkeypatch.delitem(links.child._views, "list")
+    user_guardian_object_perm(user_a, links.parent, "change", publisher_penguin)
+    host = child_links.bound(links.card, user_a)
+    enabled = Mock(return_value=True)
+    monkeypatch.setattr(links.target_card, "cv_action_enabled", enabled)
+    ((cell,),) = _render_cells(_child_table(host, [publisher_penguin], links.child.name))
+    enabled.assert_called_once_with(user_a, publisher_penguin)
+    _assert_link(cell, child_links.child_url(links, "card", publisher_penguin))
+
+
+@pytest.mark.parametrize("strict", [False, True])
+@pytest.mark.parametrize("checked", [False, True])
+def test_child_compatibility_errors(plain_links, publisher_penguin, user_a, strict, checked, settings):
+    settings.CRUD_VIEWS_STRICT = strict
+    host = _list_host(PublisherListView, user_a)
+    with pytest.raises(ViewSetNotFoundError):
+        _render_cells(_child_table(host, [publisher_penguin], "unknown", check_access=checked))
+    with pytest.raises(NoReverseMatch):
+        _render_cells(_child_table(host, [publisher_penguin], "book", "unknown", check_access=checked))
+
+
+@pytest.mark.parametrize("strict", [False, True])
+def test_child_compatibility_unregistered_card(links, user_a, publisher_penguin, strict, monkeypatch, settings):
+    settings.CRUD_VIEWS_STRICT = strict
+    row = publisher_penguin
+    button, action = child_links.configure(links, key="card")
+    host = child_links.bound(links.detail, user_a, row)
+    card = child_links.bound(links.card, user_a)
+    url = child_links.child_url(links, "card", row)
+    monkeypatch.delitem(links.child._views, "card")
+    monkeypatch.setattr(links.target_card, "_cv_link_permission", _unexpected_call)
+    monkeypatch.setattr(links.list, "_cv_link_permission", _unexpected_call)
+    assert host.cv_get_child_url(links.child.name, "card", row) == url
+    with pytest.raises(ViewSetKeyFoundError):
+        _render_cells(_child_table(host, [row], links.child.name, "card"))
+    ((cell,),) = _render_cells(_child_table(host, [row], links.child.name, "card", check_access=False))
+    _assert_child_cell(cell, "Books", url, "hide", None)
+    assert cell.xpath("./a/@title") == ["Go to Books"]
+
+    with pytest.raises(ViewSetKeyFoundError):
+        button.get_context(host.cv_get_view_context(object=row))
+    with pytest.raises(ViewSetKeyFoundError):
+        card.cv_get_card_action_data(action, row, user_a)
+    assert host.cv_get_context_button("children") is button
+    assert host.cv_get_context_buttons(keys=["children"], obj=row) == []
+
+
+@pytest.mark.parametrize("hook", ["cv_has_access", "cv_action_enabled"])
+def test_child_compatibility_hook_errors(plain_links, publisher_penguin, user_book_view, hook, monkeypatch):
+    host = _list_host(PublisherListView, user_book_view)
+    monkeypatch.setattr(plain_links.list, hook, Mock(side_effect=RuntimeError("child hook failed")))
+    with pytest.raises(RuntimeError, match="child hook failed"):
+        _render_cells(_child_table(host, [publisher_penguin], "book"))

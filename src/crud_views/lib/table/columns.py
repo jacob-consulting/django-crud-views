@@ -73,13 +73,23 @@ class LinkChildColumn(tables.TemplateColumn):
             cell.template_code = None
             cell.template_name = "crud_views/columns/child_disabled.html"
             cell.extra_context.update(record=record, cv_disabled_reason=outcome, url="")
-            # BoundRow.items() updates these fields only after render returns. An override
-            # reading column.current_value would otherwise see the previous row's link.
-            bound = copy(kwargs["bound_column"])
-            bound.current_record = record
-            bound.current_value = ""
-            kwargs["bound_column"] = bound
-        return super(LinkChildColumn, cell).render(table=table, record=record, **kwargs)
+
+        # BoundRow.items() leaves the previous row's HTML in place until render returns.
+        # Both "column" and "table.columns.<name>" expose this same binding to templates.
+        bound = kwargs["bound_column"]
+        previous_column, previous_value = bound.column, bound.current_value
+        missing = object()
+        previous_record = getattr(bound, "current_record", missing)
+        try:
+            kwargs["column"] = bound.column = cell
+            bound.current_record, bound.current_value = record, ""
+            return super(LinkChildColumn, cell).render(table=table, record=record, **kwargs)
+        finally:
+            bound.column, bound.current_value = previous_column, previous_value
+            if previous_record is missing:
+                del bound.current_record
+            else:
+                bound.current_record = previous_record
 
 
 @ignore_exception(ViewSetKeyFoundError)

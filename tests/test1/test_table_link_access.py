@@ -411,11 +411,14 @@ def child_templates(settings):
         "{{ view.cv_key }}|{{ parent_object.pk }}|{{ object }}|{{ row_counter }}|{{ record.pk }}|"
         "{{ sentinel }}|{{ viewset.name }}|{{ verbose_name_plural }}"
     )
-    normal = '<a href="{{ url }}">{{ normal_call }}|' + context + "</a>"
+    normal = (
+        '<a href="{{ url }}" data-extra="{{ column.column.extra_context.url }}">{{ normal_call }}|' + context + "</a>"
+    )
     disabled = (
         "{{ disabled_call }}|{{ cv_disabled_reason }}|"
         '{% if url == "" %}empty{% else %}{{ url|default:"missing" }}{% endif %}|'
-        "{{ column.current_record.pk }}|{{ column.current_value }}|" + context
+        "{{ column.current_record.pk }}|{{ column.current_value }}|{{ column.column.extra_context.url }}|"
+        "{{ table.columns.children.current_record.pk }}|{{ table.columns.children.current_value }}|" + context
     )
     templates = {"project.html": normal, "crud_views/columns/child_disabled.html": disabled}
     backend = settings.TEMPLATES[0]
@@ -456,16 +459,49 @@ def test_child_template(plain_links, publishers, user_book_view, child_templates
             context = f"list|{allowed.pk if parent else ''}|None|{counter}|{row.pk}|project|book|Books"
             if row is allowed:
                 _assert_link(cell, child_links.child_url(plain_links, "list", row))
+                assert cell.xpath(".//a/@data-extra") == cell.xpath(".//a/@href")
                 assert cell.text_content().strip() == f"normal|{context}"
             elif mode == "disable":
                 _assert_link(cell, None)
-                assert cell.text_content().strip() == f"disabled|{reason}|empty|{row.pk}||{context}"
+                assert cell.text_content().strip() == f"disabled|{reason}|empty|{row.pk}|||{row.pk}||{context}"
             else:
                 assert not len(cell) and not cell.text_content().strip()
         assert column.template_name == options.get("template_name")
         assert column.template_code == options.get("template_code")
         assert column.extra_context is configured and configured == extras
         table.data.data.reverse()
+
+
+def test_child_template_state_change(plain_links, user_book_view, publisher_penguin, child_templates, monkeypatch):
+    shared = {"sentinel": "project"}
+
+    class BooksTable(TableWithViewContext):
+        children = LinkChildColumn("book", extra_context=shared)
+        legacy = LinkChildColumn("book", extra_context=shared, check_access=False)
+
+    table = BooksTable([publisher_penguin], view=_list_host(PublisherListView, user_book_view))
+    url = child_links.child_url(plain_links, "list", publisher_penguin)
+    ((checked, legacy),) = _render_cells(table)
+    _assert_link(checked, url)
+    _assert_link(legacy, url)
+    monkeypatch.setattr(plain_links.list, "cv_action_enabled", lambda user, obj: False)
+    monkeypatch.setattr(plain_links.list, "cv_inaccessible_actions", "disable")
+    ((checked, legacy),) = _render_cells(table)
+    _assert_link(legacy, url)
+    _assert_link(checked, None)
+    assert url not in checked.text_content()
+
+
+def test_child_template_restores_binding_on_error(
+    plain_links, user_publisher_view, publisher_penguin, child_templates, monkeypatch
+):
+    monkeypatch.setattr(plain_links.list, "cv_inaccessible_actions", "disable")
+    table = _child_table(_list_host(PublisherListView, user_publisher_view), [publisher_penguin], "book")
+    bound = table.columns["children"]
+    original = vars(bound).copy()
+    with pytest.raises(RuntimeError, match="broken override"):
+        _render_cells(table, disabled_call=Mock(spec=[], side_effect=RuntimeError("broken override")))
+    assert vars(bound) == original
 
 
 def test_child_template_escaping(plain_links, user_publisher_view, publisher_penguin, monkeypatch):

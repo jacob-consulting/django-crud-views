@@ -20,6 +20,10 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Phase 08.1 (#487) aligns built-in child and detail links with row actions. Refused IDs remain
+  readable, and each column can opt into rc1 rendering. All six issue criteria, 19 technical checks
+  and three [maintainer checks](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-UAT.md) passed.
+
 - ✓ Phase 07.5 (#483) reports guarded workflow save conflicts on pages and in modals, preserves the
   winning transition and its history, and documents both caller migrations. All nine issue criteria,
   21 technical checks and four maintainer checks passed. See the [acceptance record](phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-UAT.md).
@@ -236,6 +240,8 @@ Phase 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 is complete and being 
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Check built-in table links through the same destination hooks as actions | Keep links consistent for each row and reuse known ancestors and grants. Destination views still authorize requests. | Phase 08.1 verified both supported table versions with the stable per-column `check_access=False` opt-out |
+| Isolate template values for each checked child or UUID cell | A repeated render can otherwise reuse an earlier anchor after denial | Phase 08.1 verified both bound column lookups and restoration after exceptions |
 | Catch `ConcurrentTransition` only at the workflow engine save | Reuse rollback and form validation while preserving unrelated exceptions and unguarded query counts | Validated in Phase 07.5 with stale SQLite instances |
 | Keep state comparison opt-in and leave counters and ordinary edit recovery to projects | A state comparison can miss same-state overwrites. Projects choose how to recover unsaved edits. | Phase 07.5 removed `state_increment()` and documented the provisional helper and update recipe |
 | Reuse four canonical real captures through native Django staticfiles and MkDocs links, with a manual provenance receipt outside the exported directory | Keeps both publications consistent without a capture service, new theme API or downstream changes | Validated — Phase 07.4; both publishing paths and all three human acceptance checks passed |
@@ -366,4 +372,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-21 — Phase 07.5 complete after technical verification and maintainer acceptance*
+*Last updated: 2026-12-21 — Phase 08.1 complete after technical verification and maintainer acceptance*

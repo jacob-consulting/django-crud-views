@@ -426,13 +426,13 @@
     {
       "number": "08.1",
       "name": "Check access on built-in table links by default (#487)",
-      "status": "in_progress"
+      "status": "complete"
     }
   ],
   "next": {
     "command": "$gsd-progress --next",
     "label": "Advance to the next step (verify)",
-    "reason": "Phase 86 of 86 · ready to verify"
+    "reason": "Phase 78 of 86 · 97% · ready to verify"
   },
-  "updated_at": "2026-12-21T15:44:12.642Z"
+  "updated_at": "2026-12-21T17:47:18.924Z"
 }

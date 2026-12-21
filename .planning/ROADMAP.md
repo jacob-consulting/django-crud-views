@@ -106,7 +106,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 07.4: Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) (INSERTED)** - Public Theming showcase and matching documentation gallery, with Orders and Order detail screenshots for both themes. (completed 2026-12-07)
 - [x] **Phase 07.5: Report concurrent workflow transitions as refusals (#483) (INSERTED)** - Handle django-fsm save conflicts, document the opt-in mixin and remove `state_increment()` before 1.0.0 final. (completed 2026-12-21)
 - [ ] **Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)** - rc1 wave 4, alone: release PR, readiness evidence and ordered maintainer launch.
-- [ ] **Phase 08.1: Check access on built-in table links by default (#487) (INSERTED)** - For 1.0.0rc2, make child and detail links match their actions and keep denied detail values readable.
+- [x] **Phase 08.1: Check access on built-in table links by default (#487) (INSERTED)** - For 1.0.0rc2, make child and detail links match their actions and keep denied detail values readable. (completed 2026-12-21)
 
 ## Backlog decisions
 
@@ -3515,7 +3515,7 @@ Plans:
 5. Measure incremental queries per rendered row for core and Guardian, including rows whose grants another action already loaded. Reuse the row, known ancestors and existing Guardian grants without fetching ancestors or adding a decision cache.
 6. Document defaults, opt-out and template overrides in `docs/reference/list_view.md` and `templates.md`. Update the exceptions in `link_access.md`, `card-list-view.md` and `guardian.md`. Include `check_access=False` in both the `### Breaking` entry in `CHANGELOG.md` and `docs/migrating-1.0.md` before 1.0 final.
 
-**Plans:** 3/3 plans executed
+**Plans:** 3/3 plans complete
 
 Plans:
 **Wave 1**
@@ -3652,6 +3652,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 07.4. Showcase CoreUI and Tabler with screenshots in the theming docs and example app (#470) | 3/3 | Complete    | 2026-12-07 |
 | 07.5. Report concurrent workflow transitions as refusals (#483) | 4/4 | Complete    | 2026-12-21 |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 2/4 | In Progress | - |
-| 08.1. Check access on built-in table links by default (#487) | 3/3 | In Progress | - |
+| 08.1. Check access on built-in table links by default (#487) | 3/3 | Complete    | 2026-12-21 |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

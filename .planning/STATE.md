@@ -1,20 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "08.1"
-current_phase_name: "Check access on built-in table links by default (#487)"
-current_plan: 3
+current_phase: "06.69"
+current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_plan: 5
 status: verifying
-stopped_at: Phase 08.1 awaiting three human checks in $gsd-verify-work 08.1
-last_updated: "2026-12-21T16:51:37.013Z"
+stopped_at: Phase 08.1 complete, ready to verify Phase 06.69
+last_updated: "2026-12-21T17:47:18.895Z"
 last_activity: 2026-12-21
-last_activity_desc: Phase 08.1 passed 19/19 technical checks and awaits human verification
-state_head: e963f68b7fd3315f6d308573b517b1532d258b1d
+last_activity_desc: Phase 08.1 complete, transitioned to Phase 06.69
+state_head: 9ec593e287e812d27a9e91d4aa8376afd1abb36d
 progress:
   total_phases: 86
-  completed_phases: 82
+  completed_phases: 83
   total_plans: 446
   completed_plans: 444
+  percent: 97
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -25,32 +26,26 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-21), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 08.1 — Check access on built-in table links by default (#487)
+**Current focus:** Phase 06.69 — Verify hosted CI for the tutorial checkpoints (#445)
 
 ## Current Position
 
-Phase: 08.1 (Check access on built-in table links by default (#487)) — VERIFYING
-Current Plan: 3
-Total Plans in Phase: 3
-Status: Verifying Phase 08.1
-Last activity: 2026-12-21 — Phase 08.1 passed 19/19 technical checks and awaits human verification
-Next: $gsd-verify-work 08.1 for the two documentation judgments and table readability
+Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Current Plan: 5
+Total Plans in Phase: 5
+Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
+Last activity: 2026-12-21 — Phase 08.1 complete, transitioned to Phase 06.69
+Next: $gsd-ship 08.1
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 86 (85 active)
-Completed Phases: 82
-Progress: [█████████░] 96% (82 of 85 active phases)
+Completed Phases: 83
+Progress: [█████████░] 97% (83 of 85 active phases)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
-
-- Phase 08.1 covers #487 for 1.0.0rc2. The [manual review](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-REVIEWS.md#manual-close-out-after-cycle-5) closed all seven final findings.
-  The core rc1 prerequisite is present. All three plans executed and all seven code review findings
-  were fixed. The [verification report](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-VERIFICATION.md)
-  covers all six issue criteria. The [three human checks](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-UAT.md)
-  cover inherited callbacks, opt-out guidance and legibility across widths.
 
 - Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483 and #487
   changelog checks to the dated release together. Keep #339 scoped to 1.0.0rc1.
@@ -59,6 +54,15 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   worktree before resuming release work. Its release gates are unchanged.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 08.1 (#487) passed all [19 technical checks](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-VERIFICATION.md)
+  and all [three maintainer checks](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-UAT.md) on 2026-12-21.
+  The maintainer accepted inherited callback guidance, the opt-out and request boundary, and
+  stock table readability at three widths. The captures preceded the custom override fixes.
+  Tests on django-tables2 2.5.3 and 3.0.1 covered repeated renders after denial. All seven code
+  review findings and eight threats are closed. The final targeted rerun passed 161 tests.
+  GSD treated brace-expanded package paths as literal names. All five files were present.
+  AC-01 through AC-06 belong to #487, so global requirement assignments remain unchanged.
 
 - Phase 07.5 (#483) passed 21/21 technical checks and all four [maintainer checks](phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-UAT.md).
   All three review findings were fixed. Security review closed all ten threats. The verification
@@ -175,12 +179,11 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 07.5]: Keep recovery for ordinary edits in the project view and redirect to the edit path after rollback.
 - [Phase 07.5]: Document the opt-in state comparison alongside its limits and distinguish workflow refusals from ordinary save conflicts.
 - [Phase 07.5]: Compile the published override without registering a view and compare its syntax tree with the tested method.
-- [Phase 08.1]: Check the registered detail after URL resolution so reversal errors and access hook exceptions remain visible.
-- [Phase 08.1]: Keep check_access=True on the mixin as a fallback for inherited get_url callbacks that bypass its initializer.
-- [Phase 08.1]: Use a shallow column copy for checked child templates and mask the disabled destination with an explicit empty URL.
-- [Phase 08.1]: Treat check_access as stable and the disabled child template override and context as provisional.
-- [Phase 08.1]: Measure rendered table costs separately from metadata discovery and queryset filtering using the same actor and rows in each pair.
-- [Phase 08.1]: Document the per-column opt-out alongside the destination's independent request and membership checks.
+- [Phase 08.1] Check the registered destination after reversal and keep request authorization independent.
+- [Phase 08.1] An inherited `get_url` stays checked when a subclass bypasses the mixin initializer.
+- [Phase 08.1] Isolate checked template values during rendering and mask disabled child URLs.
+- [Phase 08.1] Keep `check_access` stable and the disabled child template override and context provisional.
+- [Phase 08.1] Measure table rendering separately from metadata and queryset filtering.
 
 ### Pending Todos and Concerns
 
@@ -235,8 +238,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-21T16:51:37.013Z
-Stopped at: Phase 08.1 awaiting three human checks in $gsd-verify-work 08.1
+Last session: 2026-12-21T17:47:52.529Z
+Stopped at: Phase 08.1 complete, ready to verify Phase 06.69
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

@@ -418,7 +418,8 @@ def test_table_link_migration():
     release = current_release_section()
     assert release.count("(#487)") == 1
     breaking = _section(release, "### Breaking")
-    entries = [item for item in _bullets(breaking) if "(#487)" in item]
+    # Only indented continuation lines belong to this entry.
+    entries = re.findall(r"^- .*\(#487\).*(?:\n  .*)*", breaking, re.MULTILINE)
     assert len(entries) == 1
     assert "check_access=False" in entries[0]
     assert "(docs/migrating-1.0.md#built-in-table-links)" in entries[0]
@@ -429,12 +430,11 @@ def test_table_link_migration():
     assert any(item.startswith("- [ ]") and link in item for item in _bullets(_section(migration, "## Silent breaks")))
     section = _section(migration, "### Built-in table links")
     assert section.strip() and section in _section(migration, "## Link access hooks")
+    for name in ("LinkChildColumn", "LinkDetailColumn", "UUIDLinkDetailColumn"):
+        assert f"`{name}`" in section
     for phrase in (
         "check_access=True",
         "check_access=False",
-        "LinkChildColumn",
-        "LinkDetailColumn",
-        "UUIDLinkDetailColumn",
         "LinkDetailColumnMixin.get_url",
         "full UUID",
         "URL arguments alone",
@@ -554,11 +554,10 @@ def test_table_link_references():
     )
     for path in (LINK_ACCESS_MD, reference / "guardian.md"):
         links = _section(path.read_text(), "### Built-in table links")
+        for name in ("LinkChildColumn", "LinkDetailColumn", "UUIDLinkDetailColumn"):
+            assert f"`{name}`" in links, path
         require(
             links,
-            "LinkChildColumn",
-            "LinkDetailColumn",
-            "UUIDLinkDetailColumn",
             "check_access=True",
             "check_access=False",
             "own permission",

@@ -12,7 +12,7 @@ from tests.test1.changelog import current_release_section
 from tests.test1.test_ancestor_authorization import _user
 from tests.test1.test_ancestor_docs import _fence
 from tests.test1.test_ancestor_helpers import _grant
-from tests.test1.test_label_mode_docs import DOCS, MIGRATING_MD, _anchors, _flat, _section
+from tests.test1.test_label_mode_docs import DOCS, MIGRATING_MD, _anchors, _bullets, _flat, _section
 
 core_targets = private_link_tests.core_targets
 data = private_link_tests.data
@@ -413,6 +413,62 @@ def test_public_checker_migration_pointers(path, heading, marker, link):
     assert "bounded" in flat or "direct-hook bounds" in flat, (path, heading, flat)
 
 
+def test_table_link_migration():
+    release = current_release_section()
+    assert release.count("(#487)") == 1
+    breaking = _section(release, "### Breaking")
+    entries = [item for item in _bullets(breaking) if "(#487)" in item]
+    assert len(entries) == 1
+    assert "check_access=False" in entries[0]
+    assert "(docs/migrating-1.0.md#built-in-table-links)" in entries[0]
+
+    migration = MIGRATING_MD.read_text()
+    link = "[Built-in table links](#built-in-table-links)"
+    assert "    - " + link in migration.split("\n## ", 1)[0].splitlines()
+    assert any(item.startswith("- [ ]") and link in item for item in _bullets(_section(migration, "## Silent breaks")))
+    section = _section(migration, "### Built-in table links")
+    assert section.strip() and section in _section(migration, "## Link access hooks")
+    for phrase in (
+        "check_access=True",
+        "check_access=False",
+        "LinkChildColumn",
+        "LinkDetailColumn",
+        "UUIDLinkDetailColumn",
+        "LinkDetailColumnMixin.get_url",
+        "full UUID",
+        "URL arguments alone",
+        "no parent lookup",
+        "checked column raises ViewSetKeyFoundError",
+        "either strict setting",
+        "keeps the rc1 link",
+        "ChildContextButton.get_context",
+        "cv_get_card_action_data",
+        "toolbar catches",
+        "omits the button",
+    ):
+        assert phrase in _flat(section), phrase
+
+    guardian = _section((DOCS / "reference/guardian.md").read_text(), "### Built-in table links")
+    for guide in (section, guardian):
+        for phrase in (
+            "two preloaded Publishers",
+            "warm metadata",
+            "Django 6.1.2",
+            "django-tables2 3.0.1",
+            "Django 4.2.30",
+            "django-tables2 2.5.3",
+            "Guardian 3.5.2",
+            "get_objects_for_user",
+            "ObjectPermissionChecker",
+            "one user and one group",
+            "per distinct",
+            "either order",
+            "zero extra queries",
+            "The destination still authorizes each request",
+        ):
+            assert phrase in _flat(guide), phrase
+
+
 def test_documentation_public_checker_claims():
     obsolete = re.compile(
         r"\bno public (?:link )?checker\b"
@@ -428,10 +484,13 @@ def test_documentation_public_checker_claims():
     assert not offending, offending
     for path in (MIGRATING_MD, DOCS / "reference/guardian.md", DOCS / "reference/nested.md"):
         assert "no public accessor for resolved ancestors" in _flat(path.read_text()), path
-    guardian = _flat(_section((DOCS / "reference/guardian.md").read_text(), "#### Limits and configuration failures"))
-    for phrase in ("independent table columns", "LinkChildColumn", "DataPanel/DataView", "site menus"):
-        assert phrase in guardian, phrase
-    assert "opt-in" in guardian
+    guardian = (DOCS / "reference/guardian.md").read_text()
+    limits = _section(guardian, "#### Limits and configuration failures")
+    direct = limits.split("\n\nGeneral direct", 1)[1].split("\n\n", 1)[0]
+    for phrase in ("independent table columns", "DataPanel/DataView", "site menus", "opt-in"):
+        assert phrase in _flat(direct), phrase
+    assert "LinkChildColumn" not in direct
+    assert "LinkChildColumn" in _section(guardian, "### Built-in table links")
     filter_section = _section(
         (DOCS / "reference/context_buttons.md").read_text(),
         "### `cv_context_has_permission` — gate surrounding markup",
@@ -494,12 +553,14 @@ def test_generated_breadcrumb_migration_contract():
         "modal/content fragment omits breadcrumb markup",
         "per-view memoization",
         "explicit cv_breadcrumb_get() calls rebuild",
-        "LinkChildColumn",
+        "Independent table columns",
         "DataPanel/DataView, site menus",
         "remain opt-in",
     ):
         assert phrase in _flat(stage4), phrase
     assert "reference/breadcrumb.md#generated-link-access" in stage4
+    assert "LinkChildColumn" not in stage4
+    assert "LinkChildColumn" in _section(migration, "### Built-in table links")
     stage3 = _flat(_section(migration, "### Link-consumer changes"))
     for phrase in (
         "For these controls, higher objects come only from the ancestor guard",
@@ -584,8 +645,10 @@ def test_generated_breadcrumb_reference_contract():
         guardian.split("\n\nGeneral direct", 1)[1].split("\n\nOrdinary generated", 1)[0],
     ):
         assert "breadcrumbs" not in exclusions.lower()
-        for phrase in ("table columns", "LinkChildColumn", "DataPanel/DataView", "site menus", "opt-in"):
+        assert "LinkChildColumn" not in exclusions
+        for phrase in ("table columns", "callbacks", "DataPanel/DataView", "site menus", "opt-in"):
             assert phrase in _flat(exclusions), phrase
+    assert "LinkChildColumn" in _section(link_page, "### Built-in table links")
     for phrase in (
         "Ordinary generated consumers still need known guard ancestry",
         "Cancel retains its hook-based parent path",

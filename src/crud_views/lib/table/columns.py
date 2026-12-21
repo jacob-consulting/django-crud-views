@@ -54,7 +54,12 @@ def _detail_destination(host, record, check_access):
 
 
 class LinkDetailColumnMixin:
+    # Subclasses that initialize Column directly still inherit a checked get_url.
     check_access = True
+
+    def __init__(self, *args, check_access=True, **kwargs):
+        self.check_access = check_access
+        super().__init__(*args, **kwargs)
 
     def get_url(self, table, record, **kwargs):
         host = table.view

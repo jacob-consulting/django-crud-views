@@ -23,6 +23,7 @@ ordered by release and issue.
 
 - [Link access hooks](#link-access-hooks)
     - [Generated breadcrumb links](#generated-breadcrumb-links)
+    - [Built-in table links](#built-in-table-links)
     - [Link-consumer changes](#link-consumer-changes)
 - [Child-link parent permissions](#child-link-parent-permissions)
 - [Default model managers](#default-model-managers)
@@ -177,6 +178,8 @@ about these.
 - [ ] Review overrides that read the parent or page object from `obj`, `cv_has_access` overrides on a nested
   Guardian create or queryset-only Guardian composition, and `cv_get_parent_object()` overrides on a nested
   Guardian child list view ([Link access hooks](#link-access-hooks)).
+- [ ] Check tables with a restricted user. Refused detail links become text and refused child cells can
+  skip a custom template ([Built-in table links](#built-in-table-links)).
 - [ ] On a nested Guardian create, `cv_has_access` denies every argument; use `cv_create_has_access` for an
   explicit concrete-compatible parent first, or a declared-model foreign-key own child fitting solely as a child.
   Pass `folder.parent` explicitly for a Folder's containing row. Package controls use the request-resolved URL parent, and the
@@ -472,9 +475,44 @@ configuration/hook exceptions, which propagate. Normal `cv_breadcrumb()` calls r
 explicit `cv_breadcrumb_get()` calls rebuild. There is no fragment-dependent suppression or new decision cache.
 
 See [Generated link access](reference/breadcrumb.md#generated-link-access) for target-aligned inputs,
-rendering-view ownership and the read budgets. Independent table columns (`LinkChildColumn` included),
+rendering-view ownership and the read budgets. Independent table columns and project link callbacks,
 DataPanel/DataView, site menus and general direct `cv_has_access` callers remain opt-in. Public checker
 arguments are unchanged, and there is still no public accessor for resolved ancestors.
+
+### Built-in table links
+
+After rc1, `LinkChildColumn`, `LinkDetailColumn` and `UUIDLinkDetailColumn` default to the keyword-only
+`check_access=True`. Bind `table.view` to a request with `request.user`. Check two rows with different
+permissions or states, even if the table has no actions column.
+
+- A refused detail keeps the ID or short UUID as text, with the full UUID in its title. Subclasses
+  inheriting `LinkDetailColumnMixin.get_url` also inherit the check. Preserve a `None` result when
+  wrapping it. Projects own independent `linkify` callbacks.
+- A refused child skips your normal `template_code` or `template_name`. The child target chooses an
+  empty cell (`hide`) or an unlinked plural label (`disable`). To customize that label, override
+  [`crud_views/columns/child_disabled.html`](reference/templates.md#snippet-variables).
+
+To restore rc1 rendering, set `check_access=False` on the affected column, for example
+`LinkChildColumn("book", check_access=False)`. This skips the column's checks and their queries.
+If a child URL reverses but its view key has no registration, the checked column raises
+`ViewSetKeyFoundError` in either strict setting. The opt-out keeps the rc1 link. Direct calls to
+`ChildContextButton.get_context` and `cv_get_card_action_data` also raise `ViewSetKeyFoundError`.
+The toolbar catches the lookup error and omits the button. Register the target to enable checked links.
+
+Each destination checks known ancestors and its own permission before state. A nested detail outside a
+guarded request lacks a resolved immediate parent. URL arguments alone cannot supply that object, so the
+ID stays unlinked and rendering makes no parent lookup. The [parent-only Guardian limitation](#parent-only-guardian-limitation)
+still applies. The destination still authorizes each request and checks membership, even with the opt-out.
+
+**Query cost.** With two preloaded Publishers and warm metadata, we measured Django 6.1.2 with
+django-tables2 3.0.1 and Django 4.2.30 with django-tables2 2.5.3, both using Guardian 3.5.2.
+Warm core permissions added zero extra queries. Cold Guardian grants added one user and one group
+query per distinct Publisher, including the refused row. Both columns shared those four reads in
+either order. After a matching action loaded grants for the same Python user and rows, the columns
+added zero extra queries. Filtering with `get_objects_for_user` does not populate that user's
+`ObjectPermissionChecker`. These figures exclude setup, filtering and project hooks.
+See [Guardian table costs](reference/guardian.md#built-in-table-links) and
+[column examples](reference/list_view.md#column-types).
 
 ### Link-consumer changes
 

@@ -145,8 +145,8 @@ special handling for that shape.
 The permission-only function stays private. Templates can use
 [`cv_context_has_permission`](context_buttons.md#cv_context_has_permission-gate-surrounding-markup)
 for permission-only decisions; it never evaluates state. Use this public full checker when custom Python
-code needs both permission and state. Independent table columns (`LinkChildColumn` included), DataPanel/DataView,
-site menus and general direct `cv_has_access` callers do not automatically adopt it; project use is opt-in.
+code needs both permission and state. Independent table columns and project link callbacks, DataPanel/DataView,
+site menus and general direct `cv_has_access` callers remain opt-in.
 
 ### Generated breadcrumbs
 
@@ -155,6 +155,20 @@ for non-active container and object destinations. Both denial outcomes retain th
 built and resolved data. Project prefixes and the active item are exempt. The builder supplies guard-resolved
 ancestors or its existing scoped label-loaded ancestors; the public checker still loads no objects and has
 no rendering-view argument. Independent consumers listed above remain opt-in.
+
+### Built-in table links
+
+`LinkChildColumn`, `LinkDetailColumn` and `UUIDLinkDetailColumn` use the private full check by default
+(`check_access=True`). For each row and destination, known ancestor gates precede own permission.
+Permission denial skips state. A child collection receives the row as its immediate parent and state
+input, and `None` as its own object. Detail uses the row as its own object and for state. Both use
+the hosting view's guard for any remaining ancestors. A missing immediate parent denies a nested
+detail link without a lookup.
+
+The child target controls whether a refused cell is empty or shows a disabled label. Refused detail
+values stay readable. Inheriting `LinkDetailColumnMixin.get_url` includes the check.
+Set [`check_access=False` on one column](list_view.md#column-types) to skip it. The destination
+still authorizes each request and checks membership regardless of link visibility.
 
 ## Object target
 

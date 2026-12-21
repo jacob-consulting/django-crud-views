@@ -2,6 +2,7 @@ import django_tables2 as tables
 from django_tables2 import Column
 
 from crud_views.lib.exceptions import ViewSetKeyFoundError, ignore_exception
+from crud_views.lib.link_access import _LINK_ALLOWED, _known_link_ancestors, _link_access
 from crud_views.lib.table.attrs import ColAttr
 from crud_views.lib.viewset import ViewSet
 
@@ -44,10 +45,35 @@ class LinkChildColumn(tables.TemplateColumn):
         return super().render(table=table, record=record, **kwargs)
 
 
+@ignore_exception(ViewSetKeyFoundError)
+def _detail_destination(host, record, check_access):
+    """Keep missing-view handling local to lookup so errors in access hooks propagate."""
+    url = host.cv_get_url("detail", obj=record)
+    target = host.cv_viewset.get_view_class("detail") if check_access else None
+    return url, target
+
+
 class LinkDetailColumnMixin:
-    @ignore_exception(ViewSetKeyFoundError)
+    check_access = True
+
     def get_url(self, table, record, **kwargs):
-        return table.view.cv_get_url("detail", obj=record)
+        host = table.view
+        destination = _detail_destination(host, record, self.check_access)
+        if destination is None:
+            return None
+        url, target = destination
+        if not self.check_access:
+            return url
+
+        known = _known_link_ancestors(target, host)
+        outcome = _link_access(
+            target,
+            host.request.user,
+            obj=record,
+            known_ancestors=known,
+            rendering_view=host if host.cv_viewset is target.cv_viewset else None,
+        )
+        return url if outcome == _LINK_ALLOWED else None
 
 
 class LinkDetailColumn(LinkDetailColumnMixin, Column):

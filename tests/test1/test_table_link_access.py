@@ -84,9 +84,9 @@ def _assert_link(cell, url):
 
 def _assert_detail_cell(cell, row, url):
     assert cell.text_content().strip() == str(row.pk).split("-")[0]
+    _assert_link(cell, url)
     if isinstance(row, Author):
         assert cell.xpath(".//span/@title") == [str(row.pk)]
-    _assert_link(cell, url)
 
 
 @pytest.mark.parametrize("mode", ["hide", "disable"])
@@ -130,6 +130,27 @@ def test_detail_denial(detail, mode, reason, monkeypatch):
             assert action["cv_url"] is None
         else:
             assert action is None
+
+
+@pytest.mark.parametrize("mode", ["hide", "disable"])
+@pytest.mark.parametrize("hook", ["cv_has_access", "cv_action_enabled"])
+def test_uuid_override_after_denial(author_douglas_adams, user_a, settings, tmp_path, monkeypatch, mode, hook):
+    (tmp_path / "identifier.html").write_text(
+        '<span title="{{ value }}">'
+        "{{ column.current_value|default:table.columns.id.current_value|default:uuid_short }}</span>"
+    )
+    settings.TEMPLATES = [{**settings.TEMPLATES[0], "DIRS": [tmp_path]}]
+    host = _list_host(AuthorListView, user_a)
+    target = host.cv_viewset.get_view_class("detail")
+    monkeypatch.setattr(target, "cv_inaccessible_actions", mode)
+    monkeypatch.setattr(target, "cv_has_access", lambda user, obj: True)
+    monkeypatch.setattr(target, "cv_action_enabled", lambda user, obj: True)
+    row = author_douglas_adams
+    table = TableWithViewContext([row], view=host, extra_columns=[("id", UUIDLinkDetailColumn("identifier.html"))])
+    _assert_detail_cell(_render_cells(table)[0][0], row, host.cv_get_url("detail", obj=row))
+
+    monkeypatch.setattr(target, hook, lambda user, obj: False)
+    _assert_detail_cell(_render_cells(table)[0][0], row, None)
 
 
 def test_detail_denial_integer_formatting(settings, user_a, monkeypatch):

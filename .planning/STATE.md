@@ -6,10 +6,10 @@ current_phase_name: "Check access on built-in table links by default (#487)"
 current_plan: Not started
 status: Ready to execute
 stopped_at: Phase 08.1 plans revised after review
-last_updated: "2026-12-21T12:33:28.220Z"
+last_updated: "2026-12-21T13:09:51.514Z"
 last_activity: 2026-12-21
 last_activity_desc: Phase 08.1 plans revised after review
-state_head: 609b2c9adce212f5a95b5a7afa45576f13e10ab3
+state_head: 66b3e3eb5578f3c6cfed440d686236d65dcd749c
 progress:
   total_phases: 86
   completed_phases: 82
@@ -48,8 +48,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 - Phase 08.1 covers #487 for 1.0.0rc2. Execution depends on Phase 8. None of its three plans has run.
 
-- Phase 07.5 is ready for a pull request. At the next release cut, move the #481 and #483 changelog
-  checks together and keep #339 scoped to 1.0.0rc1.
+- Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483 and #487
+  changelog checks to the dated release together. Keep #339 scoped to 1.0.0rc1.
 - Phase 06.69 merged in PR #462. Its acceptance record still needs hosted CI evidence.
 - The separate Phase 08 worktree records the 08-04 maintainer launch checkpoint. Consult that
   worktree before resuming release work. Its release gates are unchanged.

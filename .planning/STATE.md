@@ -5,17 +5,16 @@ current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: 5
 status: verifying
-stopped_at: Phase 07.5 complete, ready to verify Phase 06.69
-last_updated: "2026-12-21T07:20:00.448Z"
+stopped_at: Phase 08.1 context gathered
+last_updated: "2026-12-21T10:59:42.558Z"
 last_activity: 2026-12-21
 last_activity_desc: "Phase 07.5 shipped as PR #496"
-state_head: a2af79953932e15648599542c4a8c1bcb2b366b8
+state_head: 882f8058300d63899e2c80c8a5706b28637eb429
 progress:
-  total_phases: 85
+  total_phases: 86
   completed_phases: 82
   total_plans: 443
   completed_plans: 441
-  percent: 96
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -35,13 +34,13 @@ Current Plan: 5
 Total Plans in Phase: 5
 Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
 Last activity: 2026-12-21 -- Phase 07.5 shipped as PR #496
-Next: $gsd-ship 07.5
+Next: $gsd-plan-phase 08.1
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 85
+Total Phases: 86 (85 active)
 Completed Phases: 82
-Progress: [█████████░] 96%
+Progress: [█████████░] 96% (82 of 85 active phases)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -220,12 +219,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 07.3 inserted after Phase 7: Render stock card actions without filled buttons and document the emphasis rule (#466) (URGENT)
 - Phase 07.4 inserted after Phase 07.3: Showcase CoreUI and Tabler in the docs and public Theming page (#470); approved GSD handover includes the same four Orders/Order detail screenshots in both locations. Phase 06.69 remains the active verification task.
 - Phase 07.5 inserted after Phase 07: Report concurrent workflow transitions as refusals (#483) (URGENT)
+- Phase 08.1 inserted after Phase 8: Check access on built-in table links by default (#487) (URGENT)
 
 ## Session Continuity
 
-Last session: 2026-12-21T07:15:15.757Z
-Stopped at: Phase 07.5 complete, ready to verify Phase 06.69
-Resume file: None
+Last session: 2026-12-21T10:59:25.022Z
+Stopped at: Phase 08.1 context gathered
+Resume file: .planning/phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

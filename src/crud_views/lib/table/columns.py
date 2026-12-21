@@ -153,9 +153,9 @@ class UUIDColumn(tables.TemplateColumn):
 class UUIDLinkDetailColumn(LinkDetailColumnMixin, UUIDColumn):
     def render(self, table, value, **kwargs):
         if not self.check_access:
-            return super().render(table, value, **kwargs)
+            return super().render(table=table, value=value, **kwargs)
         with _bind_template_cell(kwargs["bound_column"], self, kwargs["record"]):
-            return super().render(table, value, **kwargs)
+            return super().render(table=table, value=value, **kwargs)
 
 
 class NaturalTimeColumn(tables.TemplateColumn):

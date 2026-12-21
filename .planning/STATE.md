@@ -5,11 +5,11 @@ current_phase: "08.1"
 current_phase_name: "Check access on built-in table links by default (#487)"
 current_plan: Not started
 status: Ready to execute
-stopped_at: Phase 08.1 plans revised after review
-last_updated: "2026-12-21T13:49:39.072Z"
+stopped_at: Phase 08.1 manual review complete, awaiting Phase 8
+last_updated: "2026-12-21T14:22:31.423Z"
 last_activity: 2026-12-21
-last_activity_desc: Phase 08.1 plans revised after review
-state_head: d37e76ef4decef59365480176874be600f8f3002
+last_activity_desc: Phase 08.1 manual plan review complete
+state_head: 073b7a5430bcc0d29295e83f22cdcbcc4f83fd78
 progress:
   total_phases: 86
   completed_phases: 82
@@ -25,7 +25,7 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-21), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 08.1 — Review the three table link plans for #487
+**Current focus:** Phase 08.1 — Plans for #487 reviewed and awaiting Phase 8
 
 ## Current Position
 
@@ -33,8 +33,8 @@ Phase: 08.1 (Check access on built-in table links by default (#487)) — READY T
 Current Plan: Not started
 Total Plans in Phase: 3
 Status: Ready to execute
-Last activity: 2026-12-21 — Phase 08.1 planning complete
-Next: $gsd-plan-review-convergence 08.1 --max-cycles 5
+Last activity: 2026-12-21 — Phase 08.1 manual plan review complete
+Next: $gsd-execute-phase 08.1 after Phase 8 completes
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -46,7 +46,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Remaining Work
 
-- Phase 08.1 covers #487 for 1.0.0rc2. Execution depends on Phase 8. None of its three plans has run.
+- Phase 08.1 covers #487 for 1.0.0rc2. The [manual review](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-REVIEWS.md#manual-close-out-after-cycle-5) closed all seven final findings.
+  Execution depends on Phase 8. None of the three plans has run.
 
 - Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483 and #487
   changelog checks to the dated release together. Keep #339 scoped to 1.0.0rc1.
@@ -225,9 +226,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-21T11:32:14.281Z
-Stopped at: Phase 08.1 plans revised after review
-Resume file: .planning/phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-CONTEXT.md
+Last session: 2026-12-21T14:22:12.979Z
+Stopped at: Phase 08.1 manual review complete, awaiting Phase 8
+Resume file: .planning/phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

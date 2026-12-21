@@ -116,8 +116,10 @@ hosts are unsupported for checks. Each destination checks known ancestors, its o
 then state for each row, even without an actions column. Permission denial skips state.
 
 - Detail checks the registered detail view with the row, even if a custom button shares its key.
-  A refusal leaves the ID or short UUID readable, with the full UUID in the title. A nested detail
-  needs its guard-resolved immediate parent. URL arguments alone leave the value unlinked.
+  A refusal leaves the ID or short UUID readable, with the full UUID in the title. Django may
+  localize an unlinked integer, displaying `13000` as `13,000`. Use `LinkDetailColumn(localize=False)`
+  when users need to copy the exact digits. A nested detail needs its guard-resolved immediate
+  parent. URL arguments alone leave the value unlinked.
   Rendering does no parent lookup.
 - `LinkChildColumn("book", key="card")` targets the Book card view with the row as parent. The
   default key is `"list"`, with the usual card fallback. On refusal the child target chooses an

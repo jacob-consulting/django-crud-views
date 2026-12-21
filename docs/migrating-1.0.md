@@ -502,7 +502,10 @@ The toolbar catches the lookup error and omits the button. Register the target t
 Each destination checks known ancestors and its own permission before state. A nested detail outside a
 guarded request lacks a resolved immediate parent. URL arguments alone cannot supply that object, so the
 ID stays unlinked and rendering makes no parent lookup. The [parent-only Guardian limitation](#parent-only-guardian-limitation)
-still applies. The destination still authorizes each request and checks membership, even with the opt-out.
+still applies. The destination still authorizes each request, even with the opt-out. For nested ORM
+rows, the framework checks parent membership. For a nested Resource, your
+[Resource loader](reference/resources.md#ancestor-authorization-of-a-resource-leaf) must restrict
+results to the URL parent.
 
 **Query cost.** With two preloaded Publishers and warm metadata, we measured Django 6.1.2 with
 django-tables2 3.0.1 and Django 4.2.30 with django-tables2 2.5.3, both using Guardian 3.5.2.

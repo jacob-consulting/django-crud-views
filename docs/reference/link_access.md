@@ -168,7 +168,9 @@ detail link without a lookup.
 The child target controls whether a refused cell is empty or shows a disabled label. Refused detail
 values stay readable. Inheriting `LinkDetailColumnMixin.get_url` includes the check.
 Set [`check_access=False` on one column](list_view.md#column-types) to skip it. The destination
-still authorizes each request and checks membership regardless of link visibility.
+still authorizes each request regardless of link visibility. The framework checks parent membership
+for nested ORM rows. For a nested Resource, your
+[Resource loader](resources.md#ancestor-authorization-of-a-resource-leaf) must enforce that restriction.
 
 ## Object target
 

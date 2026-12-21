@@ -507,8 +507,9 @@ provisional. The stock template autoescapes the label.
 <span data-cv-disabled="{{ cv_disabled_reason }}">{{ verbose_name_plural }}</span>
 ```
 
-Existing `[data-cv-disabled]` selectors also match these spans. Scope
-[button-specific styles](inaccessible_actions.md) to buttons if needed.
+Existing `[data-cv-disabled]` selectors also match these spans. To keep the label at its normal
+contrast, scope [button-specific styles](inaccessible_actions.md) such as reduced opacity to
+`button[data-cv-disabled="state"]`.
 Pass a mapping for `extra_context`. Callable extras are unsupported. On versions that provide
 `get_context_data`, a project override can reintroduce a URL and owns any links it adds.
 Use [`check_access=False` on the column](list_view.md#column-types) to keep rendering the normal

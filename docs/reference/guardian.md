@@ -641,7 +641,10 @@ hidden/disabled output.
 as its own object. Each destination checks known ancestors and own permission before state, even
 when another action has already loaded grants. Only the grants are reused. The
 [parent-only non-create limitation](#parent-only-non-create-limitation) still applies.
-The destination still authorizes each request and checks membership.
+The destination still authorizes each request. The framework checks parent membership for
+nested ORM rows. If the child is a Resource, your
+[Resource loader](resources.md#ancestor-authorization-of-a-resource-leaf) must restrict results
+to the URL parent.
 
 Filtering a list with `get_objects_for_user` does not populate the Python user's
 `ObjectPermissionChecker`. Budget for the first check of each distinct visible row.

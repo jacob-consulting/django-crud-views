@@ -316,7 +316,15 @@ immediate-parent check. Every nested Guardian link requires a signed-in, active 
 Custom collection `cv_has_access` overrides receive `None`. Queryset-only Guardian compositions without the
 parent helper check their declared immediate-parent policy and known higher ancestors; their delegated
 own access and row filtering remain unchanged.
-`LinkChildColumn` in tables still renders without this permission check.
+
+For the same registered child destination, user and row, [`LinkChildColumn`](list_view.md#column-types)
+now follows the child action by default. State receives the row as parent and the target chooses
+whether to hide or disable a refused link. The destination still authorizes each request.
+
+If a child URL reverses but its view key is unregistered, direct calls to `ChildContextButton.get_context`
+and `cv_get_card_action_data` raise `ViewSetKeyFoundError`. The toolbar catches the lookup error and
+omits the button. A checked column also raises. Setting `check_access=False` on that column keeps
+the rc1 link.
 
 Ordinary denial follows [Hide or disable inaccessible actions](inaccessible_actions.md): disabled actions have
 no usable URL. Read the [Guardian collection-link limits and configuration failures](guardian.md#parent-to-child-collection-links)

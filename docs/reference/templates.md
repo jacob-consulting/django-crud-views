@@ -492,8 +492,27 @@ Two related templates have their own context:
 - A context button's own `label_template[_code]` gets the button data (the `cv_*` keys, such as `cv_key`), rather
   than the snippet variables above; see [Context buttons](context_buttons.md).
 - A `LinkChildColumn` template gets the child ViewSet's variables on top of the hosting list page's context.
-  When rendered with `{% render_table table %}`, `view` is the hosting list view. The column does not add
-  `parent_object`, but can inherit it if the hosting page supplies it.
+  With `{% render_table table %}`, `view` is the hosting list view, `object` is `None` on the list and
+  `parent_object` is inherited only if the page supplies it. The row is `record`. The child supplies
+  `viewset` and its metadata, including `verbose_name_plural`.
+
+By default a denied child cell skips the normal template, including custom `template_code` or
+`template_name`. The child destination's `hide` mode renders no template. In `disable` mode you can
+override `crud_views/columns/child_disabled.html` through the usual project or theme loader order.
+The disabled override receives `url=""` to mask any ambient destination, the same child and row
+context, and `cv_disabled_reason` set to `permission` or `state`. This override and its context are
+provisional. The stock template autoescapes the label.
+
+```html
+<span data-cv-disabled="{{ cv_disabled_reason }}">{{ verbose_name_plural }}</span>
+```
+
+Existing `[data-cv-disabled]` selectors also match these spans. Scope
+[button-specific styles](inaccessible_actions.md) to buttons if needed.
+Pass a mapping for `extra_context`. Callable extras are unsupported. On versions that provide
+`get_context_data`, a project override can reintroduce a URL and owns any links it adds.
+Use [`check_access=False` on the column](list_view.md#column-types) to keep rendering the normal
+template for every row.
 
 `view` exposes the same attributes and argument-less methods as in a page template, where Django already provides
 it. Snippet texts are developer-set class attributes, and variable output stays autoescaped.

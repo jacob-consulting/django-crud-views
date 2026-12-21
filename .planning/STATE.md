@@ -1,20 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "07.5"
-current_phase_name: "Report concurrent workflow transitions as refusals (#483)"
-current_plan: 4
+current_phase: "06.69"
+current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_plan: 5
 status: verifying
-stopped_at: Phase 07.5 awaits human verification, starting at UAT item 1
-last_updated: "2026-12-20T22:29:26.855Z"
-last_activity: 2026-12-20
-last_activity_desc: Phase 07.5 verified 21/21 technical checks and saved four pending UAT items
-state_head: c77afefc45be2949d6ea7ccc421a822f4c0abe22
+stopped_at: Phase 07.5 complete, ready to verify Phase 06.69
+last_updated: "2026-12-21T07:15:15.757Z"
+last_activity: 2026-12-21
+last_activity_desc: Phase 07.5 complete, transitioned to Phase 06.69
+state_head: 49f00382a2cf942cb6e01e752465218a07aeab9c
 progress:
   total_phases: 85
-  completed_phases: 81
+  completed_phases: 82
   total_plans: 443
   completed_plans: 441
+  percent: 96
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -22,50 +23,50 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md) (updated 2026-12-07), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2026-12-21), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 07.5 — Report concurrent workflow transitions as refusals (#483)
+**Current focus:** Phase 06.69 — Verify hosted CI for the tutorial checkpoints (#445)
 
 ## Current Position
 
-Phase: 07.5 (Report concurrent workflow transitions as refusals (#483)) — VERIFYING
-Current Plan: 4
-Total Plans in Phase: 4
-Status: Verifying phase 07.5
-Last activity: 2026-12-20 — Phase 07.5 verified 21/21 technical checks and saved four pending UAT items
-Next: $gsd-verify-work 07.5
-Next unfinished phase: $gsd-verify-work 07.5
+Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Current Plan: 5
+Total Plans in Phase: 5
+Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
+Last activity: 2026-12-21 — Phase 07.5 complete, transitioned to Phase 06.69
+Next: $gsd-ship 07.5
+Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 85
-Completed Phases: 81
-Progress: [█████████░] 95%
+Completed Phases: 82
+Progress: [█████████░] 96%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
-- Phase 07.5 has four pending [maintainer checks](phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-UAT.md)
-  covering the German message, terminal forms, adoption guide and release notes. All four plans ran.
-  The verifier confirmed 21/21 technical checks, and all three review findings are fixed.
-  The concurrency tests used stale SQLite instances. Live contention and screen-reader behavior remain untested.
-
-- Phase 08 resumes at 08-03 in its existing worktree after wave 1. Its release gates are unchanged.
-
-- Wave 2: 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 shipped as PR #461, awaiting review/CI and merge.
-- Wave 3: Phase 07 merged as PR #464; 07.1 check IDs preparing to ship; 06.69 tutorial and 07.2 dependency floors remain.
-- Wave 4: 8 rc1 release and ecosystem launch.
-- STAB-01, STAB-02, STAB-03, STAB-04 and STAB-06 are complete. STAB-05 remains pending under 07.2.
+- Phase 07.5 is ready for a pull request. At the next release cut, move the #481 and #483 changelog
+  checks together and keep #339 scoped to 1.0.0rc1.
+- Phase 06.69 merged in PR #462. Its acceptance record still needs hosted CI evidence.
+- The separate Phase 08 worktree records the 08-04 maintainer launch checkpoint. Consult that
+  worktree before resuming release work. Its release gates are unchanged.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 07.5 (#483) passed 21/21 technical checks and all four [maintainer checks](phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-UAT.md).
+  All three review findings were fixed. Security review closed all ten threats. The verification
+  session reran 45 targeted tests successfully. The concurrency tests used stale SQLite instances.
+  Live contention, keyboard focus and screen-reader announcements were outside these checks.
+  The nine acceptance criteria belong to #483 and leave global requirement assignments unchanged.
 
 - Phase 08 wave 1: plans 08-01 and 08-02 are complete on gsd/phase-08 in
   /home/alex/projects/workspaces/cv-phase-08/django-crud-views. Combined integration:
   565 Python tests and 584 JavaScript tests passed; wheel/sdist build and archive checks passed.
   The manual crawl completed 3,389 visits with zero 5xx/JavaScript errors; retained diagnostics
   and source limits are in 08-02-SUMMARY.md. Schema/UI gates passed; codebase-map drift is
-  advisory and remains for the next main refresh per CLAUDE.md. No version cut or release tag yet.
+  advisory and remains for the next main refresh per CLAUDE.md. This evidence covers wave 1 only.
 
 - Phase 07.4: 3/3 plans complete; canonical verification passed after all 3 human UAT checks passed.
   The initial verifier established 21/24 truths; maintainer acceptance resolves the remaining capture
@@ -222,9 +223,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-20T22:29:08.031Z
-Stopped at: Phase 07.5 awaits human verification, starting at UAT item 1
-Resume file: .planning/phases/07.5-report-concurrent-workflow-transitions-as-refusals-483/07.5-UAT.md
+Last session: 2026-12-21T07:15:15.757Z
+Stopped at: Phase 07.5 complete, ready to verify Phase 06.69
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

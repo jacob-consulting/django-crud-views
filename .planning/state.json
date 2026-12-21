@@ -416,7 +416,7 @@
     {
       "number": "07.5",
       "name": "Report concurrent workflow transitions as refusals (#483)",
-      "status": "in_progress"
+      "status": "complete"
     },
     {
       "number": "8",
@@ -427,7 +427,7 @@
   "next": {
     "command": "$gsd-progress --next",
     "label": "Advance to the next step (verify)",
-    "reason": "Phase 84 of 85 · ready to verify"
+    "reason": "Phase 78 of 85 · 96% · ready to verify"
   },
-  "updated_at": "2026-12-20T21:31:17.947Z"
+  "updated_at": "2026-12-21T07:15:15.787Z"
 }

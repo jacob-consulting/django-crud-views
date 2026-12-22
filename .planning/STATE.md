@@ -5,11 +5,11 @@ current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: 5
 status: verifying
-stopped_at: Phase 08.1 complete, ready to verify Phase 06.69
-last_updated: "2026-12-21T17:58:13.672Z"
+stopped_at: Phase 08.2 context gathered
+last_updated: "2026-12-22T07:36:26.029Z"
 last_activity: 2026-12-21
 last_activity_desc: "Phase 08.1 shipped as PR #497"
-state_head: 7eeafef6857d2239fd2766547cf3c320c356bc16
+state_head: 2107cb39c294bf395f4d71328a8b9120e06b7134
 progress:
   total_phases: 86
   completed_phases: 83
@@ -238,9 +238,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-21T17:47:52.529Z
-Stopped at: Phase 08.1 complete, ready to verify Phase 06.69
-Resume file: None
+Last session: 2026-12-22T07:36:08.169Z
+Stopped at: Phase 08.2 context gathered
+Resume file: .planning/phases/08.2-let-nested-collections-decide-link-permission-by-parent-488/08.2-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

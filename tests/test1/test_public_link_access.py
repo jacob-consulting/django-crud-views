@@ -64,6 +64,45 @@ def test_public_signature_and_enum():
 
 
 @pytest.mark.django_db
+def test_parent_link_permission_replacement(core_targets, data, monkeypatch):
+    target = core_targets.List
+    actor = _user("parent_link", (Publisher, "view"))
+    legacy = Mock(return_value=False)
+    state = Mock(return_value=True)
+    monkeypatch.setattr(target, "cv_has_access", legacy)
+    monkeypatch.setattr(target, "cv_action_enabled", state)
+    for row in (data.penguin, data.other):
+        assert (
+            link_access.check_link_access(target, actor, known_ancestors=[row])
+            is link_access.LinkAccess.DENIED_PERMISSION
+        )
+        legacy.assert_called_once_with(actor, None)
+        legacy.reset_mock()
+    state.assert_not_called()
+
+    permission = Mock(side_effect=lambda user, parent: parent.pk == data.penguin.pk)
+    monkeypatch.setattr(target, "cv_has_access_for_parent", permission, raising=False)
+    for row, enabled, expected in (
+        (data.penguin, True, link_access.LinkAccess.ALLOWED),
+        (data.other, True, link_access.LinkAccess.DENIED_PERMISSION),
+        (data.penguin, False, link_access.LinkAccess.DENIED_STATE),
+    ):
+        state.return_value = enabled
+        assert link_access.check_link_access(target, actor, known_ancestors=[row]) is expected
+        permission.assert_called_once_with(actor, row)
+        assert permission.call_args.args[0] is actor
+        assert permission.call_args.args[1] is row
+        legacy.assert_not_called()
+        if expected is link_access.LinkAccess.DENIED_PERMISSION:
+            state.assert_not_called()
+        else:
+            state.assert_called_once_with(actor, row)
+            assert state.call_args.args[1] is row
+        permission.reset_mock()
+        state.reset_mock()
+
+
+@pytest.mark.django_db
 def test_public_object_tracer(core_targets, data):
     assert hasattr(link_access, "check_link_access"), "the documented public callable must exist"
     actor = _user("public_object_tracer", (Publisher, "view"))

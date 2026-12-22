@@ -1,20 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "08.2"
-current_phase_name: "Let nested collections decide link permission by parent (#488)"
-current_plan: 3
+current_phase: "06.69"
+current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_plan: 5
 status: verifying
-stopped_at: Completed 08.2-03-PLAN.md
-last_updated: "2026-12-22T12:52:41.857Z"
+stopped_at: Phase 08.2 complete, ready to verify Phase 06.69
+last_updated: "2026-12-22T20:39:45.407Z"
 last_activity: 2026-12-22
-last_activity_desc: Phase 08.2 plan 03 completed
-state_head: 5102b07801b4744fbc216242ba35dea773379e87
+last_activity_desc: Phase 08.2 complete, transitioned to Phase 06.69
+state_head: f32642a530e377a4ef49c47838d096cee1c6ddcb
 progress:
   total_phases: 87
-  completed_phases: 83
+  completed_phases: 84
   total_plans: 449
   completed_plans: 447
+  percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -22,25 +23,25 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md) (updated 2026-12-21), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2026-12-22), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 08.2 — Let nested collections decide link permission by parent (#488)
+**Current focus:** Phase 06.69 — Verify hosted CI for the tutorial checkpoints (#445)
 
 ## Current Position
 
-Phase: 08.2 (Let nested collections decide link permission by parent (#488)) — READY FOR VERIFICATION
-Current Plan: 3
-Total Plans in Phase: 3
-Status: All three plans executed — phase verification pending
-Last activity: 2026-12-22 — Phase 08.2 plan 03 completed
-Next: Review and verify Phase 08.2 against the five acceptance criteria in #488.
+Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Current Plan: 5
+Total Plans in Phase: 5
+Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
+Last activity: 2026-12-22 — Phase 08.2 complete, transitioned to Phase 06.69
+Next: $gsd-ship 08.2
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 87 (86 active)
-Completed Phases: 83
-Progress: [█████████░] 97% (83 of 86 active phases)
+Completed Phases: 84
+Progress: [█████████░] 98% (84 of 86 active phases, 447 of 449 plans)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -55,6 +56,16 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   worktree before resuming release work. Its release gates are unchanged.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 08.2 (#488) passed all [14 technical checks](phases/08.2-let-nested-collections-decide-link-permission-by-parent-488/08.2-VERIFICATION.md)
+  and both [maintainer checks](phases/08.2-let-nested-collections-decide-link-permission-by-parent-488/08.2-UAT.md) on 2026-12-22.
+  The maintainer confirmed that the application controls project roles, that each row gets a fresh
+  decision and that the example requires independent request checks. All six review findings and
+  six security threats are closed. Core passed 22,374 tests with 29 skips. The Bootstrap checkout
+  passed 930 tests and 360 subtests. The final targeted run passed 1,018 tests after the review edits.
+  The installed-package tutorial checkpoint and full Nox matrix were outside this run.
+  Both test paths flagged by GSD exist under `examples/bootstrap5/`. All five criteria belong to
+  #488, so global requirement assignments remain unchanged.
 
 - Phase 08.1 (#487) passed all [19 technical checks](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-VERIFICATION.md)
   and all [three maintainer checks](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-UAT.md) on 2026-12-21.
@@ -185,9 +196,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.1] Isolate checked template values during rendering and mask disabled child URLs.
 - [Phase 08.1] Keep `check_access` stable and the disabled child template override and context provisional.
 - [Phase 08.1] Measure table rendering separately from metadata and queryset filtering.
-- [Phase 08.2]: For nested collection links, check the supplied immediate parent after admission and delegate to cv_has_access(user, None) by default. Keep request authorization and Guardian exceptions separate.
-- [Phase 08.2]: Keep one runnable DocumentList link example and require the application to enforce its project rule on every destination request.
-- [Phase 08.2]: Document each control's immediate parent and keep the link decision separate from destination and per-record authorization.
+- [Phase 08.2] Pass the supplied immediate parent after admission and delegate to `cv_has_access(user, None)` by default. Preserve the Guardian exceptions.
+- [Phase 08.2] Keep one runnable `DocumentList` example and require the application to enforce its project rule on every destination request.
+- [Phase 08.2] Document each control's immediate parent and keep the link decision separate from per-record authorization.
 
 ### Pending Todos and Concerns
 
@@ -243,8 +254,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-22T12:52:22.591Z
-Stopped at: Completed 08.2-03-PLAN.md
+Last session: 2026-12-22T20:39:45.407Z
+Stopped at: Phase 08.2 complete, ready to verify Phase 06.69
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

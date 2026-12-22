@@ -107,6 +107,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 07.5: Report concurrent workflow transitions as refusals (#483) (INSERTED)** - Handle django-fsm save conflicts, document the opt-in mixin and remove `state_increment()` before 1.0.0 final. (completed 2026-12-21)
 - [ ] **Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)** - rc1 wave 4, alone: release PR, readiness evidence and ordered maintainer launch.
 - [x] **Phase 08.1: Check access on built-in table links by default (#487) (INSERTED)** - For 1.0.0rc2, make child and detail links match their actions and keep denied detail values readable. (completed 2026-12-21)
+- [ ] **Phase 08.2: Let nested collections decide link permission by parent (#488) (INSERTED)** - For 1.0.0rc2, let the destination decide whether to offer a link for each parent row.
 
 ## Backlog decisions
 
@@ -3527,6 +3528,40 @@ Plans:
 **Wave 3** *(blocked on Wave 2 completion)*
 - [x] 08.1-03-PLAN.md — Measure rendered query costs and publish tested reference and migration guidance (wave 3)
 
+### Phase 08.2: Let nested collections decide link permission by parent (#488) (INSERTED)
+
+**Goal:** On the same project list, show a user the Documents link for a project they edit and withhold it for a project where they are a guest. The destination can decide from the row even when the page has no current project.
+**Source:** [Issue #488 — approved GSD handover](https://github.com/jacob-consulting/django-crud-views/issues/488#gsd-handover), 2026-12-21. Carry D-01–D-10 into planning. Reopen a decision only if a concrete conflict appears.
+**Requirements:** All five [acceptance criteria in #488](https://github.com/jacob-consulting/django-crud-views/issues/488#acceptance-criteria).
+**Depends on:** Phase 8
+**Release:** Ship in 1.0.0rc2 alongside the separate table link checks from Phase 08.1 (#487).
+
+**Fixed scope**
+
+- **D-01–D-03** Add the public classmethod `CrudView.cv_has_access_for_parent(cls, user, parent_obj) -> bool`. For `cls.cv_viewset.has_parent and not cls.cv_object`, its answer replaces the destination's own permission check. The default calls `cls.cv_has_access(user, None)` once. Overrides can call `super()` to combine rules. Cover nested lists, card lists, creates, forms and bulk views with any key. Preserve #407, including the `cv_has_access` signature and its use for object targets and top-level collections.
+- **D-04–D-06** Dispatch once in `CrudView._cv_link_permission` in `src/crud_views/lib/view/base.py` after existing actor and ancestor checks. Pass the supplied immediate parent directly, including with provider `"none"`. Keep permission before state and avoid new lookups, caches, context variables and consumer-specific branches.
+- **D-07–D-08** Guardian lists that delegate to core inherit the hook after actor admission. Nested Guardian creates still use only `cv_create_has_access(user, rendering_view, parent_obj)` for their own permission. Preserve the parent-only Guardian Cancel bypass for non-create views. Leave request authorization, #489, URL generation, ancestor providers and presentation policy unchanged.
+
+**Success Criteria** (D-09–D-10 and issue #488):
+
+1. Without an override, link decisions and query counts stay unchanged, including existing `cv_has_access` overrides, object and top-level targets and the Guardian exceptions.
+2. With one user and two parent rows, `check_link_access()`, buttons, card actions, the permission filter and the checked `LinkChildColumn` agree on permission. Verify parent identity, the column opt-out, nested create, a custom-key collection and an override that allows a link when `cv_has_access(user, None)` would deny it.
+3. A missing parent or failed gate denies access before the hook runs. An override cannot bypass a gate.
+4. A refusal returns `LinkAccess.DENIED_PERMISSION` and skips state. On success, full checks pass the same parent to `cv_action_enabled(user, parent_obj)` and return `LinkAccess.DENIED_STATE` if it refuses. Permission-only checks always skip state.
+5. Record the additive hook in the changelog and public API inventory. Document the default, replacement semantics, Guardian exception, project example and migration from #407 in the link-access and nested-view references. Explain that the hook governs links only and the destination must enforce the same rule on requests.
+
+**Plans:** 3 plans
+
+Plans:
+**Wave 1**
+- [ ] 08.2-01-PLAN.md — Let nested collections decide link permission per parent and verify shared controls, Guardian exceptions and query counts.
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 08.2-02-PLAN.md — Publish the tested Documents example, request boundary, #407 migration and additive API entry.
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 08.2-03-PLAN.md — Link five control and theme references to the example and verify the full phase.
+
 ## Progress
 
 **Current rc1 execution order:** Respect the dependencies in each phase section; phases within a wave can run in parallel.
@@ -3653,5 +3688,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 07.5. Report concurrent workflow transitions as refusals (#483) | 4/4 | Complete    | 2026-12-21 |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 2/4 | In Progress | - |
 | 08.1. Check access on built-in table links by default (#487) | 3/3 | Complete    | 2026-12-21 |
+| 08.2. Let nested collections decide link permission by parent (#488) | 0/3 | Planned | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

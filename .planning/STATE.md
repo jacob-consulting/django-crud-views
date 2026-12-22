@@ -1,21 +1,20 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.69"
-current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
-current_plan: 5
-status: verifying
-stopped_at: Phase 08.2 context gathered
-last_updated: "2026-12-22T07:36:26.029Z"
-last_activity: 2026-12-21
-last_activity_desc: "Phase 08.1 shipped as PR #497"
-state_head: 2107cb39c294bf395f4d71328a8b9120e06b7134
+current_phase: "08.2"
+current_phase_name: "Let nested collections decide link permission by parent (#488)"
+current_plan: "Not started"
+status: planning
+stopped_at: Phase 08.2 plans drafted for cross-AI review
+last_updated: "2026-12-22T08:15:12.309Z"
+last_activity: 2026-12-22
+last_activity_desc: "Phase 08.2 has three plans ready for review"
+state_head: d995d9dc9e3772b438cabdf01a6134fbdcb3daab
 progress:
-  total_phases: 86
+  total_phases: 87
   completed_phases: 83
-  total_plans: 446
+  total_plans: 449
   completed_plans: 444
-  percent: 97
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,27 +25,28 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-21), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.69 — Verify hosted CI for the tutorial checkpoints (#445)
+**Current focus:** Phase 08.2 — Let nested collections decide link permission by parent (#488)
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
-Current Plan: 5
-Total Plans in Phase: 5
-Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
-Last activity: 2026-12-21 -- Phase 08.1 shipped as PR #497
-Next: $gsd-ship 08.1
+Phase: 08.2 (Let nested collections decide link permission by parent (#488)) — READY TO EXECUTE
+Current Plan: Not started
+Total Plans in Phase: 3
+Status: Ready to execute
+Last activity: 2026-12-22 — Phase 08.2 has three plans ready for review
+Next: $gsd-plan-review-convergence 08.2 --max-cycles 5
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 86 (85 active)
+Total Phases: 87 (86 active)
 Completed Phases: 83
-Progress: [█████████░] 97% (83 of 85 active phases)
+Progress: [█████████░] 97% (83 of 86 active phases)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
+- Phase 08.2 depends on Phase 8. Keep execution pending until the prerequisite is satisfied.
 - Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483 and #487
   changelog checks to the dated release together. Keep #339 scoped to 1.0.0rc1.
 - Phase 06.69 merged in PR #462. Its acceptance record still needs hosted CI evidence.
@@ -235,12 +235,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 07.4 inserted after Phase 07.3: Showcase CoreUI and Tabler in the docs and public Theming page (#470); approved GSD handover includes the same four Orders/Order detail screenshots in both locations. Phase 06.69 remains the active verification task.
 - Phase 07.5 inserted after Phase 07: Report concurrent workflow transitions as refusals (#483) (URGENT)
 - Phase 08.1 inserted after Phase 8: Check access on built-in table links by default (#487) (URGENT)
+- Phase 08.2 inserted after Phase 8: Let nested collections decide link permission by parent (#488) (URGENT)
 
 ## Session Continuity
 
 Last session: 2026-12-22T07:36:08.169Z
-Stopped at: Phase 08.2 context gathered
-Resume file: .planning/phases/08.2-let-nested-collections-decide-link-permission-by-parent-488/08.2-CONTEXT.md
+Stopped at: Phase 08.2 plans drafted for cross-AI review
+Resume file: .planning/phases/08.2-let-nested-collections-decide-link-permission-by-parent-488/08.2-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

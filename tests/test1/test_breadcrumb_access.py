@@ -510,6 +510,27 @@ def test_guarded_ancestor_destination_tracer(breadcrumb_world, monkeypatch):
 
 
 @pytest.mark.django_db
+def test_parent_link_permission_container(breadcrumb_world, monkeypatch):
+    world = breadcrumb_world
+    with isolated_routes(nested_breadcrumb_routes) as ns:
+        permission = Mock(return_value=False)
+        state = Mock(return_value=True)
+        monkeypatch.setattr(ns.BookList, "cv_has_access_for_parent", permission)
+        monkeypatch.setattr(ns.BookList, "cv_action_enabled", state)
+        view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+        trail = view.cv_breadcrumb()
+        index = 2
+        item = trail.items[index]
+        assert item.title == "Books"
+        assert item.url_name is None
+        resolved = trail.resolve_items()
+        assert resolved[index] == {"title": item.title, "url": None}
+        assert all(row["url"] for i, row in enumerate(resolved) if i != index)
+        permission.assert_called_once_with(world.actor, world.pub)
+        state.assert_not_called()
+
+
+@pytest.mark.django_db
 @pytest.mark.parametrize("location", ["current", "ancestor"])
 @pytest.mark.parametrize("shape", ["object", "container"])
 @pytest.mark.parametrize("denial", ["permission", "state"])

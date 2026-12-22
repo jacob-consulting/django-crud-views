@@ -355,6 +355,38 @@ def test_consumer_repeated_target_rechecks_public_decisions(surface, key, change
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize(
+    "composition,surface,key",
+    [
+        (composition, surface, key)
+        for composition in ("core", "guardian")
+        for surface, key in CONSUMER_SHAPES
+        if key in ("list", "mark")
+    ]
+    + [("core", "child", "create")],
+)
+@pytest.mark.parametrize("changed", ["permission", "state"])
+def test_parent_link_permission_grid(composition, surface, key, changed, monkeypatch):
+    with isolated_routes(lambda suffix: grid_routes(suffix, composition)) as ns:
+        world = consumer_world()
+        actor = consumer_actor(ns, world)
+        _page, target, _, nearest, _, render = grid_consumer(ns, world, actor, surface, key)
+        permission, state = Mock(return_value=True), Mock(return_value=True)
+        changing = permission if changed == "permission" else state
+        changing.side_effect = [True, False]
+        monkeypatch.setattr(target, "cv_has_access", Mock(side_effect=AssertionError("unexpected legacy permission")))
+        monkeypatch.setattr(target, "cv_has_access_for_parent", permission)
+        monkeypatch.setattr(target, "cv_action_enabled", state)
+
+        assert render() is True
+        assert render() is (surface == "filter" and changed == "state")
+        assert permission.call_count == 2
+        assert state.call_count == (0 if surface == "filter" else 1 if changed == "permission" else 2)
+        for hook in (permission, state):
+            assert all(call.args[0] is actor and call.args[1] is nearest for call in hook.call_args_list)
+
+
+@pytest.mark.django_db
 @pytest.mark.parametrize("surface,key", [("parent", "update"), ("parent", "list"), ("sibling", "list")])
 @pytest.mark.parametrize("missing", ["nearest", "higher"])
 def test_guardian_cross_viewset_buttons_keep_unknown_level_positions(surface, key, missing, monkeypatch):

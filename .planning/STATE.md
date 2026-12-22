@@ -3,13 +3,13 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.2"
 current_phase_name: "Let nested collections decide link permission by parent (#488)"
-current_plan: Not started
+current_plan: 1
 status: executing
-stopped_at: Phase 08.2 plans converged after five reviews. Execution awaits Phase 8.
-last_updated: "2026-12-22T10:21:11.344Z"
+stopped_at: Phase 08.2 execution started with the maintainer's approval.
+last_updated: "2026-12-22T11:53:43.095Z"
 last_activity: 2026-12-22
-last_activity_desc: Phase 08.2 plan review converged in five cycles with three plans and seven tasks
-state_head: 755bfc441578fb8b61d10a932ca89c1147a70f05
+last_activity_desc: Phase 08.2 execution started
+state_head: 7528f19df676e51d7dd08949c78feff34dac7632
 progress:
   total_phases: 87
   completed_phases: 83
@@ -29,12 +29,12 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-21), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.2 (Let nested collections decide link permission by parent (#488)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 08.2 (Let nested collections decide link permission by parent (#488)) — EXECUTING
+Current Plan: 1
 Total Plans in Phase: 3
-Status: Ready to execute
-Last activity: 2026-12-22 — Phase 08.2 plan review converged in five cycles with three plans and seven tasks
-Next: $gsd-execute-phase 08.2 (after Phase 8)
+Status: Executing Phase 08.2
+Last activity: 2026-12-22 — Phase 08.2 execution started
+Next: Execute the three plans for Phase 08.2 in order.
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -46,7 +46,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Remaining Work
 
-- Phase 08.2 depends on Phase 8. Keep execution pending until the prerequisite is satisfied.
+- On 2026-12-22 the maintainer lifted the Phase 8 execution hold for 08.2 only. Core rc1 is published.
+  The Phase 8 launch checkpoint and the planned rc2 release of #488 remain unchanged.
 - Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483 and #487
   changelog checks to the dated release together. Keep #339 scoped to 1.0.0rc1.
 - Phase 06.69 merged in PR #462. Its acceptance record still needs hosted CI evidence.
@@ -239,8 +240,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-22T10:20:51.037Z
-Stopped at: Phase 08.2 plans converged after five reviews. Execution awaits Phase 8.
+Last session: 2026-12-22T11:53:43.095Z
+Stopped at: Phase 08.2 execution started with the maintainer's approval.
 Resume file: .planning/phases/08.2-let-nested-collections-decide-link-permission-by-parent-488/08.2-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

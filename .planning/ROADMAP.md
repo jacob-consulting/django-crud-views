@@ -3533,7 +3533,7 @@ Plans:
 **Goal:** On the same project list, show a user the Documents link for a project they edit and withhold it for a project where they are a guest. The destination can decide from the row even when the page has no current project.
 **Source:** [Issue #488 — approved GSD handover](https://github.com/jacob-consulting/django-crud-views/issues/488#gsd-handover), 2026-12-21. Carry D-01–D-10 into planning. Reopen a decision only if a concrete conflict appears.
 **Requirements:** All five [acceptance criteria in #488](https://github.com/jacob-consulting/django-crud-views/issues/488#acceptance-criteria).
-**Depends on:** Phase 8
+**Depends on:** Phase 8 core publication (`v1.0.0rc1`). On 2026-12-22 the maintainer approved executing 08.2 while the separate Phase 8 launch checkpoint remains open.
 **Release:** Ship in 1.0.0rc2 alongside the separate table link checks from Phase 08.1 (#487).
 
 **Fixed scope**

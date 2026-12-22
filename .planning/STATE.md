@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "08.2"
 current_phase_name: "Let nested collections decide link permission by parent (#488)"
 current_plan: 3
-status: executing
-stopped_at: Completed 08.2-02-PLAN.md
-last_updated: "2026-12-22T12:17:57.086Z"
+status: verifying
+stopped_at: Completed 08.2-03-PLAN.md
+last_updated: "2026-12-22T12:52:41.857Z"
 last_activity: 2026-12-22
-last_activity_desc: Phase 08.2 plan 02 completed
-state_head: 0c4a7e4b7c7fdec071d21d87a0fc05b97ddf88fa
+last_activity_desc: Phase 08.2 plan 03 completed
+state_head: 5102b07801b4744fbc216242ba35dea773379e87
 progress:
   total_phases: 87
   completed_phases: 83
   total_plans: 449
-  completed_plans: 446
+  completed_plans: 447
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -29,12 +29,12 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-21), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.2 (Let nested collections decide link permission by parent (#488)) — EXECUTING
+Phase: 08.2 (Let nested collections decide link permission by parent (#488)) — READY FOR VERIFICATION
 Current Plan: 3
 Total Plans in Phase: 3
-Status: Executing Phase 08.2
-Last activity: 2026-12-22 — Phase 08.2 plan 02 completed
-Next: Execute 08.2-03 to link the remaining references and FAQ to the example and verify the phase.
+Status: All three plans executed — phase verification pending
+Last activity: 2026-12-22 — Phase 08.2 plan 03 completed
+Next: Review and verify Phase 08.2 against the five acceptance criteria in #488.
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -187,6 +187,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.1] Measure table rendering separately from metadata and queryset filtering.
 - [Phase 08.2]: For nested collection links, check the supplied immediate parent after admission and delegate to cv_has_access(user, None) by default. Keep request authorization and Guardian exceptions separate.
 - [Phase 08.2]: Keep one runnable DocumentList link example and require the application to enforce its project rule on every destination request.
+- [Phase 08.2]: Document each control's immediate parent and keep the link decision separate from destination and per-record authorization.
 
 ### Pending Todos and Concerns
 
@@ -242,8 +243,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-22T12:17:37.759Z
-Stopped at: Completed 08.2-02-PLAN.md
+Last session: 2026-12-22T12:52:22.591Z
+Stopped at: Completed 08.2-03-PLAN.md
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -273,6 +274,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.1 P03 | 23min | 3 tasks | 9 files |
 | Phase 08.2 P01 | 10min | 3 tasks | 6 files |
 | Phase 08.2 P02 | 8min | 2 tasks | 9 files |
+| Phase 08.2 P03 | 32min | 2 tasks | 7 files |
 
 ### Quick Tasks Completed
 

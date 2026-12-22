@@ -3550,7 +3550,7 @@ Plans:
 4. A refusal returns `LinkAccess.DENIED_PERMISSION` and skips state. On success, full checks pass the same parent to `cv_action_enabled(user, parent_obj)` and return `LinkAccess.DENIED_STATE` if it refuses. Permission-only checks always skip state.
 5. Record the additive hook in the changelog and public API inventory. Document the default, replacement semantics, Guardian exception, project example and migration from #407 in the link-access and nested-view references. Explain that the hook governs links only and the destination must enforce the same rule on requests.
 
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans executed
 
 Plans:
 **Wave 1**
@@ -3560,7 +3560,7 @@ Plans:
 - [x] 08.2-02-PLAN.md — Publish the tested Documents example, request boundary, #407 migration and additive API entry.
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 08.2-03-PLAN.md — Link five control and theme references to the example and verify the full phase.
+- [x] 08.2-03-PLAN.md — Link five control and theme references to the example and verify the full phase.
 
 ## Progress
 
@@ -3688,6 +3688,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 07.5. Report concurrent workflow transitions as refusals (#483) | 4/4 | Complete    | 2026-12-21 |
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 2/4 | In Progress | - |
 | 08.1. Check access on built-in table links by default (#487) | 3/3 | Complete    | 2026-12-21 |
-| 08.2. Let nested collections decide link permission by parent (#488) | 2/3 | In Progress | - |
+| 08.2. Let nested collections decide link permission by parent (#488) | 3/3 | In Progress | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

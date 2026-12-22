@@ -436,8 +436,8 @@
   ],
   "next": {
     "command": "$gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 87 of 87 · executing"
+    "label": "Advance to the next step (verify)",
+    "reason": "Phase 87 of 87 · ready to verify"
   },
-  "updated_at": "2026-12-22T12:16:58.784Z"
+  "updated_at": "2026-12-22T12:51:43.159Z"
 }

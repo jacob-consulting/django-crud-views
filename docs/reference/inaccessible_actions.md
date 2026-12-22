@@ -1,9 +1,12 @@
 # Hide or disable inaccessible actions
 
-An action is **inaccessible** for a user when they lack the permission for its target view (`cv_has_access`) or
+An action is **inaccessible** for a user when they lack permission for its target view or
 the action is not applicable right now (`cv_action_enabled` returns `False`). By default such actions are
 **hidden**. Set the mode to `"disable"` to render them **disabled** (greyed out, not clickable) instead, so users can
 see that the action exists.
+
+For nested collections, [Permission by parent](link_access.md#permission-by-parent) shows how to
+replace the default `cv_has_access(user, None)` check with a rule for each parent row.
 
 The mode applies to every place an action is rendered: the context-button toolbar, the manual placement tags
 (`cv_context_button`, `cv_get_context_buttons`), list row actions and card actions, including child card actions.

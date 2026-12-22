@@ -2,15 +2,16 @@
 
 import ast
 import re
+from unittest.mock import Mock
 
 import pytest
 
-from crud_views.lib.link_access import LinkAccess
-from crud_views.lib.viewset import AncestorPolicy
+from crud_views.lib.link_access import LinkAccess, check_link_access
+from crud_views.lib.viewset import AncestorPolicy, ParentViewSet, ViewSet
 from tests.test1 import test_link_access as private_link_tests
-from tests.test1.app.models import Publisher
+from tests.test1.app.models import Book, Publisher
 from tests.test1.changelog import current_release_section
-from tests.test1.test_ancestor_authorization import _user
+from tests.test1.test_ancestor_authorization import _user, isolated_routes
 from tests.test1.test_ancestor_docs import _fence
 from tests.test1.test_ancestor_helpers import _grant
 from tests.test1.test_label_mode_docs import DOCS, MIGRATING_MD, _anchors, _bullets, _flat, _section
@@ -146,6 +147,86 @@ def test_public_documented_examples(core_targets, helpers, data, monkeypatch, ex
     result = _run_public_example(heading, namespace)
     assert result["result"] is LinkAccess.ALLOWED
     assert result["show_link"] is True
+
+
+@pytest.mark.django_db
+def test_parent_link_permission_example(data, monkeypatch):
+    actor = _user("docs_editor", (Publisher, "view"))
+    calls = []
+
+    def can_open_documents(user, parent_obj):
+        calls.append((user, parent_obj))
+        return parent_obj is data.penguin
+
+    def build(suffix):
+        projects = ViewSet(model=Publisher, name=f"projects{suffix}")
+        documents = ViewSet(
+            model=Book,
+            name=f"documents{suffix}",
+            parent=ParentViewSet(name=projects.name, attribute="publisher"),
+        )
+        namespace = {"cv_document": documents, "can_open_documents": can_open_documents}
+        source = _fence(LINK_ACCESS_MD, "## Permission by parent")
+        exec(compile(source, str(LINK_ACCESS_MD), "exec"), namespace)
+        return namespace["DocumentList"], [projects, documents]
+
+    with isolated_routes(build) as DocumentList:
+        legacy = Mock(return_value=False)
+        monkeypatch.setattr(DocumentList, "cv_has_access", legacy)
+        assert super(DocumentList, DocumentList).cv_has_access_for_parent(actor, data.penguin) is False
+        legacy.assert_called_once_with(actor, None)
+        legacy.reset_mock()
+
+        for project, expected in ((data.penguin, LinkAccess.ALLOWED), (data.other, LinkAccess.DENIED_PERMISSION)):
+            assert check_link_access(DocumentList, actor, known_ancestors=[project]) is expected
+            legacy.assert_not_called()
+            assert len(calls) == 1
+            user, parent = calls.pop()
+            assert user is actor
+            assert parent is project
+
+
+def test_parent_link_permission_guidance():
+    page = LINK_ACCESS_MD.read_text()
+    example = _flat(_section(page, "## Permission by parent"))
+    nested = _flat(_section((DOCS / "reference/nested.md").read_text(), "### Visible links and buttons"))
+    for passage in (example, nested):
+        assert (
+            "For #407 overrides, move parent-based permission for nested collections from cv_has_access "
+            "to cv_has_access_for_parent." in passage
+        )
+        assert "hook decides links only" in passage
+        assert "must enforce the same project rule on every request, including direct URLs" in passage
+        assert "cv_create_has_access(user, rendering_view, parent_obj)" in passage
+    assert "(link_access.md#permission-by-parent)" in nested
+    assert "Parent-only non-create Cancel omits cv_has_access" in nested
+    assert "It also skips cv_has_access_for_parent" in nested
+    assert "[Permission by parent](#permission-by-parent)" in _section(page, "### Built-in table links")
+
+    for phrase in (
+        "actor and known ancestor checks pass",
+        "replaces that entire own permission check",
+        'provider="none"',
+        "both plain and permission-required core collections can pass anonymous or inactive users",
+        "In get() after ancestor admission, check can_open_documents(request.user, self.cv_get_parent_object())",
+        "before super().get()",
+        "POST for create, form and bulk writes, after ancestor admission",
+        "in dispatch() before super().dispatch()",
+        "cv_get_parent_object() can fall back to a model lookup by PK",
+        "super().has_permission() in has_permission() to retain model permission and action state",
+        "403 for a signed-in user who lacks model permission",
+        "skips both cv_has_access_for_parent and cv_has_access",
+    ):
+        assert phrase in example, phrase
+
+    guardian = (DOCS / "reference/guardian.md").read_text()
+    limitation = _flat(_section(guardian, "### Parent-only non-create limitation"))
+    collections = _flat(_section(guardian, "### Parent-to-child collection links"))
+    for passage in (limitation, collections):
+        assert re.search(r"By default, [^.]*call cv_has_access\(user, None\)", passage)
+        assert "Override cv_has_access_for_parent(user, parent_obj)" in passage
+    assert "It also skips cv_has_access_for_parent" in limitation
+    assert "(link_access.md#permission-by-parent)" in collections
 
 
 def test_link_access_breaking_entry_names_both_hooks_and_links_the_migration_anchor():

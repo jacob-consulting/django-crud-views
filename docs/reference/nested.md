@@ -570,14 +570,33 @@ Context/parent/sibling buttons, view-key actions and table rows, card own/child 
 the permission filter, core/Guardian Cancel and bulk toolbar use the shared private link check, with the bounded
 parent-only Guardian Cancel own-hook omission below. Nested targets check
 the immediate parent and known higher ancestors under the destination's policy, then own permission, then state.
-Permission denial skips state; the permission-only filter never calls it. Object targets pass their own object
-to `cv_has_access`; list/create targets pass `None`. State receives the own object, immediate parent for a nested
-list/create, or `None` for a top-level collection. The parent owns the provider and `accept_global_perms` policy: core
+Permission denial skips state. The permission-only filter never calls it. Object targets pass their own object
+to `cv_has_access` and state. Top-level collections pass `None` to both.
+
+For example, show **Documents** on projects the user edits and withhold the link on projects where
+the same user is a guest. See [Permission by parent](link_access.md#permission-by-parent) for the
+`DocumentList` example. The hook decides links only. The destination must enforce the same project rule
+on every request, including direct URLs.
+
+For a nested collection (`cv_object=False`, any key), `cv_has_access_for_parent(user, parent_obj)`
+receives the immediate parent after actor and known ancestor checks pass. A missing parent denies the
+link before the hook runs. By default it calls `cv_has_access(user, None)` once. An override replaces
+that entire own permission check unless you call `super()` to keep it. On success a full check calls
+`cv_action_enabled(user, parent_obj)` with the same parent. A checked `LinkChildColumn` supplies its
+row as the parent. Setting `check_access=False` skips the check for that column.
+
+For #407 overrides, move parent-based permission for nested collections from `cv_has_access` to
+`cv_has_access_for_parent`. Keep own-object permission in `cv_has_access` and action state in
+`cv_action_enabled`.
+
+The parent owns the provider and `accept_global_perms` policy: core
 parents use model permissions; Guardian parents use object/group grants with model fallback only when that
 parent's `AncestorPolicy(accept_global_perms=True)` allows it. `provider="none"` bypasses only this parent gate.
 Guardian collections, including standalone queryset-only compositions, check their declared immediate-parent
-policy and known higher ancestors. Guardian create runs these gates before `cv_create_has_access`; the default
-hook deliberately repeats its bounded immediate-parent check. All nested Guardian links require a signed-in,
+policy and known higher ancestors. Guardian lists that delegate to core use `cv_has_access_for_parent`.
+Nested Guardian create runs these gates before its sole own permission hook,
+`cv_create_has_access(user, rendering_view, parent_obj)`. The default hook deliberately repeats its bounded
+immediate-parent check. All nested Guardian links require a signed-in,
 active actor even under unprotected ancestry, before any create override. See
 [Guardian collection links](guardian.md#parent-to-child-collection-links).
 
@@ -585,7 +604,7 @@ A user with Book `view` and Publisher `change`, but without Publisher `view`, ca
 the default Books list GET returns 403. Both child renderers hide or disable that Books control according
 to the destination's setting, with no usable disabled URL. Grant Publisher `view` and the same parent's empty
 Books collection is accessible. Custom own denials and action-state policy still apply; state is asked only
-after permission passes. Nested Guardian create links use `cv_create_has_access` for their parent permission.
+after permission passes.
 
 With default policies, parent `view` without `change` also removes child update/delete/create links and the bulk
 toolbar; their destination requests already return 403. For a child control its URL's object/row supplies the
@@ -616,9 +635,10 @@ and custom hooks affect actual SQL and timing. Normal requests receive fresh Pyt
 
 Request enforcement remains authoritative for unknown levels and membership. Guardian object/list/create
 Cancel checks known higher ancestors with its actor rule and composition validation intact. Parent-only
-non-create Cancel omits `cv_has_access`, including custom overrides, but checks actor, higher/immediate gates
-and state. Ordinary links still ask that own hook: a `PermissionRequired` base can hide a link whose request
-allows because it asks child model permission; a plain base follows its ordinary own hook. See the
+non-create Cancel omits `cv_has_access`, including custom overrides. It also skips `cv_has_access_for_parent`
+but checks actor, higher/immediate gates and state. By default ordinary links still ask `cv_has_access`.
+A `PermissionRequired` base can hide a link whose request allows because it asks child model permission.
+A plain base follows its ordinary own hook. See the
 [bounded parent-only limitation](guardian.md#parent-only-non-create-limitation).
 Navbar child items use aligned ancestors on every page; page create controls apply the same
 known higher gates. Each button follows its actual target without a key rewrite. See

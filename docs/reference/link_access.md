@@ -86,8 +86,8 @@ The state hook `cv_action_enabled(user, obj)` receives:
 | Nested collection (list or create) | Its supplied immediate parent |
 | Top-level collection | `None` |
 
-Every nested Guardian target requires a signed-in, active user, including under a parent with provider
-`none`; grants or a permissive create override cannot bypass that admission. The anonymous top-level
+Guardian permission mixins require a signed-in, active user for nested links, including under a parent
+with provider `none`. Grants or a permissive create override cannot bypass that admission. The anonymous top-level
 Guardian list remains allowed by its default permission behavior (a custom state hook can still deny).
 
 Actor admission and declared parent gates precede a nested Guardian create's `cv_create_has_access`.
@@ -129,7 +129,9 @@ precede all configuration errors.
 
 A [parent permission override](#permission-by-parent) replaces the destination's own check. On core
 collections and delegated Guardian lists, it skips any permission mapping and nested authorization
-database checks inside the previous hook. On nested Manage it replaces the link's group check.
+database checks inside the previous hook. Both `ManageView` and `GuardianManageView` use the core
+link path. A nested Manage override replaces the link's own actor, enabled-mode and group checks.
+With `provider="none"` it can even offer a Manage link to an anonymous user.
 Call `super()` to retain those checks. Earlier actor and ancestor gates, their database checks and
 request restrictions still apply. Account for the cost of any queries your override makes.
 
@@ -205,7 +207,7 @@ creates, forms and bulk views regardless of key. Object targets still pass their
 * A false result gives `LinkAccess.DENIED_PERMISSION` and skips state. On success a full check calls
   `cv_action_enabled(user, parent_obj)` with the same parent. The permission-only filter
   `cv_context_has_permission` skips state.
-* Nested Guardian links require an active signed-in user. Guardian lists that delegate to core use
+* Guardian permission mixins require an active signed-in user for nested links. Guardian lists that delegate to core use
   this hook. Nested Guardian creates use only `cv_create_has_access(user, rendering_view, parent_obj)`
   for own permission. [Parent-only non-create Guardian Cancel](guardian.md#parent-only-non-create-limitation)
   skips both `cv_has_access_for_parent` and `cv_has_access`.

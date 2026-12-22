@@ -645,11 +645,14 @@ The former sibling, create-page, child-list filter and `ManyToMany` page denials
 parent is known. Every consumer gates the known higher ancestors and immediate parent before the create hook.
 Unknown higher levels remain unchecked; no relation is followed or ancestor loaded solely to decide a link.
 
-Every nested Guardian link requires a signed-in, active actor, including under `provider="none"` ancestry.
+Guardian permission mixins require a signed-in, active actor for nested links, including under `provider="none"` ancestry.
 Anonymous backend grants, Guardian anonymous-user object grants and inactive superusers cannot admit it.
 Actor admission and declared parent gates run before `cv_create_has_access`, even for an override returning
 `True` without `super()`. A denied gate skips the override; a false override still denies after the gates pass.
 The default hook deliberately repeats its bounded immediate-parent check; there is no bypass flag.
+
+`GuardianManageView` inherits the core Manage checks. On a nested Manage view, call
+`super().cv_has_access_for_parent(user, parent_obj)` to retain the link's actor, enabled-mode and group checks.
 
 A direct call to the default hook also checks the actor, but checks only the immediate parent's provider,
 fallback and nearest Write key. It does not discover or check higher ancestors and never evaluates state.

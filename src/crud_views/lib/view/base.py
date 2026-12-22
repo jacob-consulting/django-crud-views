@@ -8,9 +8,11 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import urlencode
 
 if TYPE_CHECKING:
-    from django.contrib.auth.models import AbstractUser as User
+    from django.contrib.auth.models import AbstractUser, AnonymousUser
 
     from crud_views.lib.viewset import ViewSet
+
+    User = AbstractUser | AnonymousUser
 
 from typing import Self
 
@@ -554,6 +556,7 @@ class CrudView(metaclass=CrudViewMetaClass):
     def cv_has_access_for_parent(cls, user: User, parent_obj: Model) -> bool:
         """Decide this nested collection's link permission for the supplied immediate parent.
 
+        With an unprotected parent (provider="none"), core views can receive an anonymous or inactive user.
         Override to replace the default own permission, or call super() to require it too.
         The destination must enforce its policy independently on requests.
         """
@@ -584,17 +587,16 @@ class CrudView(metaclass=CrudViewMetaClass):
     def cv_action_enabled(cls, user: User, obj: Model | None = None) -> bool:
         """Whether the action is applicable to its current object, independently of permission.
 
-        cv_has_access answers "may you do this in principle?" (permission).
-        cv_action_enabled answers "is this action currently applicable to THIS
-        object?" (state) — e.g. an open/locked parent disables child create/delete.
-        Both must be true for the action button to render and the request to be
-        allowed. Default: always enabled.
+        A full link check evaluates state only after the destination's effective permission check
+        passes. For example, a locked parent can disable child creation. The default allows every
+        state. Permission-required views also check state on requests. A plain ListView must
+        enforce its request policy separately.
 
         The request's cv_get_action_object defines obj: the view's own object, the immediate parent for a
         nested view without an own object (list or create), otherwise None. Package links pass that same
         object. A nested target with no known immediate parent is denied without calling state.
 
-        Requests and migrated link consumers call this only after permission passes. This includes context,
+        Migrated link consumers call this only after permission passes. This includes context,
         parent, sibling and child buttons, actions by view key in context and table rows, and card actions.
         Direct calls to this public hook do not check permission, so overrides must not assume that every
         caller has authorized the action.

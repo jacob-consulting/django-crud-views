@@ -193,10 +193,12 @@ started with `task run`, which migrates and seeds) — a Guardian list or card r
 (detail, update, delete, action) raise `ImproperlyConfigured` naming the ViewSet, the view key and the permission
 key, and telling you to run `manage.py migrate` and restart a server started before the migration. No Guardian
 shortcut or checker ever receives the missing name, and no row or object is returned. `cv_has_access` on object,
-list and card views returns `False` for every actor, superusers included, so the hosting page renders without the
-control, matching the core behavior for
-[missing core permission declarations](inaccessible_actions.md#missing-core-permission-declarations); opening the
-target then raises the named error. The strict `ViewSet` helpers keep their `ValueError` for invalid caller keys.
+list and card views returns `False` for every actor, superusers included. By default the host withholds the
+link, as for [missing core permission declarations](inaccessible_actions.md#missing-core-permission-declarations).
+A nested list or card can replace that check with `cv_has_access_for_parent`. Even if the override offers
+the link, the request still needs a valid key and raises `ImproperlyConfigured` without it.
+Require `super().cv_has_access_for_parent(user, parent_obj)` to retain the default denial.
+The strict `ViewSet` helpers keep their `ValueError` for invalid caller keys.
 
 ### Inactive users
 
@@ -298,7 +300,7 @@ otherwise `rendering_view` is `None`. This includes own ViewSet object pages and
 the list page. Cancel uses its existing request-bound owner copy. The filter asks permission only;
 the rendered controls also check state after permission passes.
 
-Every nested Guardian link requires a signed-in, active actor, even under `provider="none"`. Anonymous backend
+Guardian permission mixins require a signed-in, active actor for nested links, even under `provider="none"`. Anonymous backend
 grants, Guardian anonymous-user object grants and inactive superusers cannot admit it. Actor admission and
 declared parent gates run before `cv_create_has_access` at every consumer. A denied gate skips even a true
 override without `super()`; a false override still denies after the gates pass.
@@ -579,7 +581,8 @@ and compatible queryset compositions. A legal `GuardianQuerysetMixin` compositio
 `GuardianParentPermissionMixin` checks its declared immediate-parent policy and known higher ancestors,
 including at Cancel to its nested list. By default, delegated lists call `cv_has_access(user, None)`,
 so even an override of `cv_has_access` receives `None`. Override `cv_has_access_for_parent(user, parent_obj)`
-to replace that check. Queryset filtering stays independent. See
+to replace that check. Queryset filtering still requires a valid permission key, even if the override allows
+the link. See
 [Permission by parent](link_access.md#permission-by-parent).
 
 For a `GuardianViewSet` parent, object/group grants count, and model-level parent permissions count only with
@@ -877,8 +880,10 @@ Guardian-enabled ViewSets provide an enhanced manage page at `/<prefix>/manage/`
 requires an active, authenticated member of `CRUD_VIEWS_MANAGE_GROUP` (default `CRUD_VIEWS_MANAGE`), including
 for staff and superusers. `CRUD_VIEWS_MANAGE_VIEWS_ENABLED="yes"` is the default and permits those members
 regardless of `DEBUG`; `"no"` denies everyone, while `"debug_only"` additionally requires `DEBUG=True`.
-Denied users see no manage action, including under the ordinary disabled-action presentation, and cannot open
-the direct URL. See [Manage diagnostics](settings.md#manage-diagnostics) for the full policy and explicit
+By default, denied users see no manage action, even under the disabled-action presentation.
+`GuardianManageView` inherits the core Manage link check. A nested `cv_has_access_for_parent` override
+can replace its actor, enabled-mode and group checks. Call `super()` to keep them.
+The direct URL still enforces the full policy. See [Manage diagnostics](settings.md#manage-diagnostics) for the explicit
 `migrate` then `cv_manage_group` setup. The group-only command preserves grants and memberships; use Django admin
 or application setup to assign memberships.
 

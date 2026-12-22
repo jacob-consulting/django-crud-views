@@ -219,9 +219,10 @@ and the permission check. It returns an empty context when there is no object. A
 uses its table record as the parent.
 
 Both `ChildContextButton` and child `CardAction` use the package's link check once. For plain nested targets,
-it first checks the supplied URL parent with the destination operation's **nearest** permission key, using
-the existing [ancestor policy](nested.md#ancestor-authorization). It also checks known higher ancestors
-from guard state. By default, the child collection then calls `cv_has_access(user, None)`, including custom
+it denies a missing immediate parent first. It checks the selected known higher ancestors from guard
+state outermost first, then the supplied URL parent with the destination operation's **nearest** permission
+key under the [ancestor policy](nested.md#ancestor-authorization).
+By default, the child collection then calls `cv_has_access(user, None)`, including custom
 overrides. Override `cv_has_access_for_parent(user, parent_obj)` on the child to replace that check.
 Only if permission passes does `cv_action_enabled` receive the same parent.
 See [Permission by parent](link_access.md#permission-by-parent) for the Documents link and its request check.
@@ -241,7 +242,7 @@ their declared immediate-parent policy. Guardian lists that delegate to core use
 Row filtering remains unchanged. A nested Guardian
 create runs its declared gates before `cv_create_has_access(user, None, parent_obj)` at this cross-ViewSet child
 button; the default hook deliberately repeats the bounded immediate-parent check, then state runs if allowed.
-All nested Guardian links require a signed-in, active actor, even under `provider="none"`, before any create
+Guardian permission mixins require a signed-in, active actor for nested links, even under `provider="none"`, before any create
 override. These Guardian rules add no new actor rule on plain custom views.
 See [Guardian collection-link scope](guardian.md#parent-to-child-collection-links).
 

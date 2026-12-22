@@ -596,8 +596,9 @@ Guardian collections, including standalone queryset-only compositions, check the
 policy and known higher ancestors. Guardian lists that delegate to core use `cv_has_access_for_parent`.
 Nested Guardian create runs these gates before its sole own permission hook,
 `cv_create_has_access(user, rendering_view, parent_obj)`. The default hook deliberately repeats its bounded
-immediate-parent check. All nested Guardian links require a signed-in,
-active actor even under unprotected ancestry, before any create override. See
+immediate-parent check. Guardian permission mixins require a signed-in,
+active actor for nested links even under unprotected ancestry, before any create override.
+`GuardianManageView` uses the [core Manage checks](link_access.md#database-checks-at-reached-gates). See
 [Guardian collection links](guardian.md#parent-to-child-collection-links).
 
 A user with Book `view` and Publisher `change`, but without Publisher `view`, can open Publisher update while

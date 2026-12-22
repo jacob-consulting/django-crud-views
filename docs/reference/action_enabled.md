@@ -45,8 +45,9 @@ When `cv_action_enabled` returns `False`:
 - The action's button is **hidden** in list actions, context actions and card actions — or rendered
   **disabled** when the target view resolves to `"disable"` (see
   [Hide or disable inaccessible actions](inaccessible_actions.md)).
-- A direct GET or POST to the action's URL returns **403** for an authenticated user
-  (anonymous users receive a login redirect, as usual).
+- On views that enforce state on requests, such as `ListViewPermissionRequired`, a state denial
+  returns **403** for an authenticated user. A plain `ListView` can still serve the URL.
+  Enforce the rule in the handler as shown in [Permission by parent](link_access.md#permission-by-parent).
 
 ## The `obj` Parameter
 
@@ -105,7 +106,7 @@ class PersonCreateView(CrispyViewMixin, MessageMixin, CreateViewParentMixin, Cre
 
 ## Enforcement Points
 
-`cv_action_enabled` is enforced at two layers — button rendering and request dispatch:
+Link rendering and request dispatch check state independently.
 
 **Button hiding** — all action templates (`list_action.html`, `context_action.html`,
 `card_action.html`) guard their output with `{% if cv_action_enabled is not False %}`.
@@ -127,9 +128,9 @@ Ordinary links keep their own permission check and its
 a page object: ordinary consumers use supplied ancestry, while Cancel retains the parent hook above.
 See [Link consumer migration](../migrating-1.0.md#link-access-hooks).
 
-**Request enforcement (plain views)** — `CrudViewPermissionRequiredMixin.has_permission()`
+**Request enforcement (core permission-required views)** — `CrudViewPermissionRequiredMixin.has_permission()`
 calls `cv_get_action_object()` then `cv_action_enabled()`. Returning `False` causes
-`PermissionDenied` (HTTP 403) for the authenticated user.
+`PermissionDenied` (HTTP 403) for the authenticated user. Plain `ListView` lacks this mixin.
 
 **Request enforcement (guardian views)** — two mixins handle the guardian path:
 

@@ -213,9 +213,9 @@ def test_parent_link_permission_guidance():
         'provider="none"',
         "both plain and permission-required core collections can pass anonymous or inactive users",
         "In get() after ancestor admission, check can_open_documents(request.user, self.cv_get_parent_object())",
-        "before super().get()",
+        "deny access on failure before super().get()",
         "POST for create, form and bulk writes, after ancestor admission",
-        "in dispatch() before super().dispatch()",
+        "Avoid reading the parent in dispatch() before super().dispatch()",
         "cv_get_parent_object() can fall back to a model lookup by PK",
         "super().has_permission() in has_permission() to retain model permission and action state",
         "403 for a signed-in user who lacks model permission",
@@ -231,6 +231,8 @@ def test_parent_link_permission_guidance():
         assert "Override cv_has_access_for_parent(user, parent_obj)" in passage
     assert "It also skips cv_has_access_for_parent" in limitation
     assert "(link_access.md#permission-by-parent)" in collections
+    assert "Queryset filtering still requires a valid permission key" in collections
+    assert "GuardianManageView inherits the core Manage link check" in _flat(guardian)
 
     state = (DOCS / "reference/action_enabled.md").read_text()
     parameter = _flat(_section(state, "## The `obj` Parameter"))
@@ -239,6 +241,7 @@ def test_parent_link_permission_guidance():
     assert "cv_action_enabled(user, parent_obj)" in parameter
     assert "(link_access.md#permission-by-parent)" in parameter
     enforcement = _flat(_section(state, "## Enforcement Points"))
+    assert "Plain ListView lacks this mixin" in enforcement
     assert (
         "Parent-only non-create Guardian Cancel omits cv_has_access, including overrides. "
         "It also skips cv_has_access_for_parent" in enforcement
@@ -982,7 +985,8 @@ def test_link_access_direct_call_actor_guidance_does_not_imply_request_fallback(
 def test_link_access_migration_bounds_create_overrides_and_parent_only_cancel():
     section = _flat(_section(MIGRATING_MD.read_text(), "## Link access hooks"))
     for phrase in (
-        "Every nested Guardian link requires a signed-in, active actor",
+        "Guardian permission mixins require a signed-in, active actor for nested links",
+        "GuardianManageView inherits the core Manage checks",
         "Actor admission and declared parent gates run before cv_create_has_access",
         "A denied gate skips the override",
         "a false override still denies after the gates pass",

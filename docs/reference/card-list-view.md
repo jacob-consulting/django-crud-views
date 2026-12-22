@@ -308,13 +308,13 @@ it restores a usable action and a 200 response, even for an empty authorized Boo
 The parent's provider and `AncestorPolicy(accept_global_perms=True)` own parent fallback; the target's
 `cv_guardian_accept_global_perms` does not. Core parents use model permission, Guardian parents object/group
 grants with model fallback only when the parent allows it. `provider="none"` skips only that level's gate.
-Nested Guardian collection links deny anonymous/inactive actors; this adds no actor rule to plain custom views.
+Guardian permission mixins deny anonymous and inactive actors on nested collection links.
 The parent gate runs even for an actor whose own access is denied; state runs only after permission passes.
 A child create action to a nested Guardian create is decided by `cv_create_has_access`. The real rendering
 view is supplied only when it belongs to the target's own ViewSet; otherwise `rendering_view` is `None`.
 This same rule covers own card actions, object pages, row actions and navbar items.
 Guardian create runs declared parent gates before the hook; the default hook deliberately repeats its bounded
-immediate-parent check. Every nested Guardian link requires a signed-in, active actor before any create override.
+immediate-parent check. Nested Guardian creates require a signed-in, active actor before any create override.
 Queryset-only Guardian compositions without the parent helper check their declared immediate-parent policy
 and known higher ancestors. Guardian lists that delegate to core use the same parent hook and its default.
 Row filtering remains unchanged.

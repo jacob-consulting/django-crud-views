@@ -188,13 +188,17 @@ def test_parent_link_permission_example(data, monkeypatch):
 
 def test_parent_link_permission_guidance():
     page = LINK_ACCESS_MD.read_text()
+    assert "permission-by-parent" in _anchors(LINK_ACCESS_MD)
     example = _flat(_section(page, "## Permission by parent"))
     nested = _flat(_section((DOCS / "reference/nested.md").read_text(), "### Visible links and buttons"))
-    for passage in (example, nested):
+    migration = _flat(_section(MIGRATING_MD.read_text(), "## Link access hooks"))
+    for passage in (example, nested, migration):
         assert (
             "For #407 overrides, move parent-based permission for nested collections from cv_has_access "
             "to cv_has_access_for_parent." in passage
         )
+    assert "(reference/link_access.md#permission-by-parent)" in migration
+    for passage in (example, nested):
         assert "hook decides links only" in passage
         assert "must enforce the same project rule on every request, including direct URLs" in passage
         assert "cv_create_has_access(user, rendering_view, parent_obj)" in passage
@@ -227,6 +231,33 @@ def test_parent_link_permission_guidance():
         assert "Override cv_has_access_for_parent(user, parent_obj)" in passage
     assert "It also skips cv_has_access_for_parent" in limitation
     assert "(link_access.md#permission-by-parent)" in collections
+
+    state = (DOCS / "reference/action_enabled.md").read_text()
+    parameter = _flat(_section(state, "## The `obj` Parameter"))
+    assert "By default, collections pass None to cv_has_access" in parameter
+    assert "cv_has_access_for_parent(user, parent_obj)" in parameter
+    assert "cv_action_enabled(user, parent_obj)" in parameter
+    assert "(link_access.md#permission-by-parent)" in parameter
+    enforcement = _flat(_section(state, "## Enforcement Points"))
+    assert (
+        "Parent-only non-create Guardian Cancel omits cv_has_access, including overrides. "
+        "It also skips cv_has_access_for_parent" in enforcement
+    )
+
+    stability = (DOCS / "development/stability.md").read_text()
+    hooks = [part for part in stability.split("\n\n") if "**Declared attributes and hooks**" in part]
+    assert len(hooks) == 1
+    assert "cv_has_access_for_parent(cls, user, parent_obj)" in hooks[0]
+    assert "BulkFormViewPermissionRequired" in hooks[0]
+    inventory = stability.split("**Link access**", 1)[1].split("\n\n**", 1)[0]
+    assert "(../reference/link_access.md#permission-by-parent)" in inventory
+
+    release = current_release_section()
+    assert release.count("(#488)") == 1
+    entries = [item for item in _bullets(_section(release, "### Added")) if "(#488)" in item]
+    assert len(entries) == 1
+    assert "cv_has_access_for_parent" in entries[0]
+    assert "(docs/reference/link_access.md#permission-by-parent)" in entries[0]
 
 
 def test_link_access_breaking_entry_names_both_hooks_and_links_the_migration_anchor():

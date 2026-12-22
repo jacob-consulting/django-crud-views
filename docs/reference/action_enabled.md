@@ -60,8 +60,14 @@ When `cv_action_enabled` returns `False`:
 
 The request's `cv_get_action_object()` returns `self.get_object()` for object views and the immediate parent
 for nested views without an own object; otherwise it returns `None`. A permitted link passes the same action
-object, separately from the own object supplied to `cv_has_access`. For non-object targets own permission
-receives `None`, while state receives the URL parent (for example, the Book of a nested list of notes).
+object, separately from the own object supplied to `cv_has_access`.
+
+By default, collections pass `None` to `cv_has_access`. On a nested collection,
+`cv_has_access_for_parent(user, parent_obj)` can replace that permission check using the immediate parent.
+Nested Guardian creates use `cv_create_has_access` instead. After permission succeeds, a full check
+calls `cv_action_enabled(user, parent_obj)` with the same parent (for example, the Book of a nested list
+of notes). See [Permission by parent](link_access.md#permission-by-parent).
+
 Child links use the row their URL is built from;
 own-ViewSet links use the resolved guard state. The immediate and known higher ancestors are aligned to the
 target's declared ancestry; unknown levels stay unknown and are not fetched. A missing immediate parent denies
@@ -114,8 +120,9 @@ return true for an action that state would disable. All known-parent Guardian cr
 Cancel check declared immediate and known higher gates; queryset-only Guardian links and Cancel now check
 the declared immediate policy too. Nested Guardian actor admission and parent gates run before any create
 override. The default create hook deliberately repeats its bounded immediate-parent check and never evaluates
-state itself. Parent-only non-create Guardian Cancel omits `cv_has_access`, including overrides, but keeps
-actor, ancestor and state checks; ordinary links keep their own hook and its
+state itself. Parent-only non-create Guardian Cancel omits `cv_has_access`, including overrides.
+It also skips `cv_has_access_for_parent` but keeps actor, ancestor and state checks.
+Ordinary links keep their own permission check and its
 [documented limitation](guardian.md#parent-only-non-create-limitation). No state adapter resolves a parent from
 a page object: ordinary consumers use supplied ancestry, while Cancel retains the parent hook above.
 See [Link consumer migration](../migrating-1.0.md#link-access-hooks).

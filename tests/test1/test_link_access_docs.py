@@ -276,6 +276,31 @@ def test_parent_link_permission_guidance():
             id="filter",
         ),
         pytest.param("faq.md", "### Gate surrounding markup by permission", "None for a collection", id="faq"),
+        pytest.param(
+            "reference/card-list-view.md", "## Child ViewSet Actions", "cv_has_access(user, None)", id="child-card"
+        ),
+        pytest.param(
+            "reference/card-list-view.md",
+            "## Child ViewSet Actions",
+            "non-object targets receive None for own permission and the URL parent for state",
+            id="own-card",
+        ),
+        pytest.param("reference/navbar.md", "## Labels, access and empty output", "None in cv_has_access", id="navbar"),
+        pytest.param(
+            "reference/theme.md",
+            "## Authorized data in overridden templates",
+            "own permission (cv_has_access)",
+            id="theme",
+        ),
+        pytest.param(
+            "reference/bulk_actions.md", "### Which actions a user sees", "cv_has_access(user, None)", id="bulk-order"
+        ),
+        pytest.param(
+            "reference/bulk_actions.md", "## Scope and permissions", "toolbar uses cv_has_access", id="bulk-toolbar"
+        ),
+        pytest.param(
+            "reference/bulk_actions.md", "## Result message and return", "None for a collection", id="bulk-return"
+        ),
     ],
 )
 def test_parent_link_permission_reference_defaults(path, heading, legacy_phrase):
@@ -288,6 +313,10 @@ def test_parent_link_permission_reference_defaults(path, heading, legacy_phrase)
         assert "(reference/link_access.md#permission-by-parent)" in section
     if heading.startswith("### `cv_context_has_permission`"):
         assert "(link_access.md#permission-by-parent)" in section
+    if heading == "## Scope and permissions":
+        assert re.search(
+            r"has_permission admits more users[^.]*cv_has_access_for_parent for nested collections", section
+        )
 
 
 def test_link_access_breaking_entry_names_both_hooks_and_links_the_migration_anchor():

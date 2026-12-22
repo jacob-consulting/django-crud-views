@@ -1195,9 +1195,13 @@ longer carry a branch of their own. See [Hide or disable inaccessible actions](i
 ## Authorized data in overridden templates
 
 For permission-filtered action/menu leaves, the library decides which actions a user may see before the leaf
-renders. Render that supplied context rather than fetching or recomputing it. The bulk toolbar is filtered too: it
+renders. Render the supplied context. By default, the bulk toolbar
 checks known immediate and higher ancestor gates before own permission (`cv_has_access`) and state
-(`cv_action_enabled`); an earlier denial skips later hooks. Admission is evaluated once per configured action
+(`cv_action_enabled`); an earlier denial skips later hooks. A nested collection can replace its own permission
+check with `cv_has_access_for_parent(user, parent_obj)`. See [Permission by parent](link_access.md#permission-by-parent)
+for the Documents example and the rule the destination must enforce on every request.
+
+Admission is evaluated once per configured action
 and request, with no record checks during source rendering (see
 [Which actions a user sees](bulk_actions.md#which-actions-a-user-sees)). A copied card template guards its selection
 cell with `view.cv_bulk_buttons`, as the stock one does. The destination POST enforces permissions and admission.

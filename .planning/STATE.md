@@ -3,13 +3,13 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.2"
 current_phase_name: "Let nested collections decide link permission by parent (#488)"
-current_plan: "Not started"
+current_plan: Not started
 status: planning
 stopped_at: Phase 08.2 plans drafted for cross-AI review
-last_updated: "2026-12-22T08:15:12.309Z"
+last_updated: "2026-12-22T08:50:31.355Z"
 last_activity: 2026-12-22
-last_activity_desc: "Phase 08.2 has three plans ready for review"
-state_head: d995d9dc9e3772b438cabdf01a6134fbdcb3daab
+last_activity_desc: Phase 08.2 has three plans ready for review
+state_head: f79a74a08784308d51d5b7fda8eb489dbb5938c8
 progress:
   total_phases: 87
   completed_phases: 83

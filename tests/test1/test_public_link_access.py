@@ -16,6 +16,7 @@ from django.urls import resolve, reverse
 
 from crud_views.lib import link_access
 from crud_views.lib.resource import ResourceViewMixin
+from crud_views.lib.view import CrudView
 from crud_views.lib.views import CardListView, DetailView, ListView
 from crud_views.lib.viewset import AncestorPermissions, AncestorPolicy, ParentViewSet, ViewSet
 from tests.test1 import test_ancestor_actors as actor_tests
@@ -62,6 +63,14 @@ def test_public_signature_and_enum():
         assert not isinstance(member, str)
         assert member != member.value
 
+    hook = vars(CrudView)["cv_has_access_for_parent"]
+    assert isinstance(hook, classmethod)
+    assert [(p.name, p.kind, p.default) for p in signature(hook.__func__).parameters.values()] == [
+        (name, Parameter.POSITIONAL_OR_KEYWORD, Parameter.empty) for name in ("cls", "user", "parent_obj")
+    ]
+    assert list(signature(CrudView.cv_has_access_for_parent).parameters) == ["user", "parent_obj"]
+    assert CrudView.cv_has_access_for_parent(user=AnonymousUser(), parent_obj=Publisher()) is True
+
 
 @pytest.mark.django_db
 def test_parent_link_permission_replacement(core_targets, data, monkeypatch):
@@ -81,7 +90,7 @@ def test_parent_link_permission_replacement(core_targets, data, monkeypatch):
     state.assert_not_called()
 
     permission = Mock(side_effect=lambda user, parent: parent.pk == data.penguin.pk)
-    monkeypatch.setattr(target, "cv_has_access_for_parent", permission, raising=False)
+    monkeypatch.setattr(target, "cv_has_access_for_parent", permission)
     for row, enabled, expected in (
         (data.penguin, True, link_access.LinkAccess.ALLOWED),
         (data.other, True, link_access.LinkAccess.DENIED_PERMISSION),
@@ -123,7 +132,13 @@ def _watch_authorization(monkeypatch, target):
     """Invalid inputs must stop before either delegation or an authorization/state hook."""
     calls = [Mock(return_value=link_access._LINK_ALLOWED)]
     monkeypatch.setattr(link_access, "_link_access", calls[0])
-    for name in ("_cv_link_permission", "cv_has_access", "cv_create_has_access", "cv_action_enabled"):
+    for name in (
+        "_cv_link_permission",
+        "cv_has_access",
+        "cv_has_access_for_parent",
+        "cv_create_has_access",
+        "cv_action_enabled",
+    ):
         if hasattr(target, name):
             hook = Mock(return_value=True)
             monkeypatch.setattr(target, name, hook)

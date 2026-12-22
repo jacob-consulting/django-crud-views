@@ -551,6 +551,15 @@ class CrudView(metaclass=CrudViewMetaClass):
         return True
 
     @classmethod
+    def cv_has_access_for_parent(cls, user: User, parent_obj: Model) -> bool:
+        """Decide this nested collection's link permission for the supplied immediate parent.
+
+        Override to replace the default own permission, or call super() to require it too.
+        The destination must enforce its policy independently on requests.
+        """
+        return cls.cv_has_access(user, None)
+
+    @classmethod
     def _cv_link_permission(cls, user, obj, parent_obj, *, rendering_view=None) -> bool:
         """Private seam, not an extension point: parent gate followed by own permission.
 
@@ -567,6 +576,8 @@ class CrudView(metaclass=CrudViewMetaClass):
                 or _effective_provider(cls.cv_viewset.parent.viewset) == "none"
             ):
                 return False
+            if not cls.cv_object:
+                return cls.cv_has_access_for_parent(user, parent_obj)
         return cls.cv_has_access(user, obj)
 
     @classmethod

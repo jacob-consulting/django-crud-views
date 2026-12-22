@@ -16,11 +16,14 @@ from django.urls import resolve, reverse
 
 from crud_views.lib import link_access
 from crud_views.lib.resource import ResourceViewMixin
+from crud_views.lib.settings import crud_views_settings
 from crud_views.lib.view import CrudView
 from crud_views.lib.views import CardListView, DetailView, ListView
+from crud_views.lib.views.form import CustomFormNoObjectViewPermissionRequired
 from crud_views.lib.viewset import AncestorPermissions, AncestorPolicy, ParentViewSet, ViewSet
 from tests.test1 import test_ancestor_actors as actor_tests
 from tests.test1 import test_ancestor_auth_databases as auth_database_tests
+from tests.test1 import test_ancestor_ordering as ordering_tests
 from tests.test1 import test_ancestor_resources as resource_tests
 from tests.test1 import test_link_access as private_link_tests
 from tests.test1.app.models import Author, Book, BookNote, Car, Publisher, PublisherProxy, Truck, Vehicle
@@ -28,6 +31,7 @@ from tests.test1.test_ancestor_authorization import _user, isolated_routes
 from tests.test1.test_ancestor_docs import _fence
 from tests.test1.test_ancestor_helpers import _grant
 from tests.test1.test_ancestor_resources import NoteChainFile, PublisherChainFile, TopFile, _ChainFile
+from tests.test1.test_link_consumer_costs import consumer_actor, consumer_routes, consumer_world
 
 core_targets = private_link_tests.core_targets
 data = private_link_tests.data
@@ -72,6 +76,12 @@ def test_public_signature_and_enum():
     assert CrudView.cv_has_access_for_parent(user=AnonymousUser(), parent_obj=Publisher()) is True
 
 
+def _assert_parent_call(hook, actor, parent):
+    hook.assert_called_once_with(actor, parent)
+    assert hook.call_args.args[0] is actor
+    assert hook.call_args.args[1] is parent
+
+
 @pytest.mark.django_db
 def test_parent_link_permission_replacement(core_targets, data, monkeypatch):
     target = core_targets.List
@@ -98,17 +108,218 @@ def test_parent_link_permission_replacement(core_targets, data, monkeypatch):
     ):
         state.return_value = enabled
         assert link_access.check_link_access(target, actor, known_ancestors=[row]) is expected
-        permission.assert_called_once_with(actor, row)
-        assert permission.call_args.args[0] is actor
-        assert permission.call_args.args[1] is row
+        _assert_parent_call(permission, actor, row)
         legacy.assert_not_called()
         if expected is link_access.LinkAccess.DENIED_PERMISSION:
             state.assert_not_called()
         else:
-            state.assert_called_once_with(actor, row)
-            assert state.call_args.args[1] is row
+            _assert_parent_call(state, actor, row)
         permission.reset_mock()
         state.reset_mock()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("key", ["create", "card", "mark"], ids=["create", "card-list", "bulk-mark"])
+def test_parent_link_permission_shapes(monkeypatch, key):
+    with isolated_routes(consumer_routes) as ns:
+        world = consumer_world()
+        actor = consumer_actor(ns, world, allowed=True)
+        target = ns.book.vs.get_view_class(key)
+        legacy = Mock(return_value=False)
+        monkeypatch.setattr(target, "cv_has_access", legacy)
+        assert (
+            link_access.check_link_access(target, actor, known_ancestors=[world.pub])
+            is link_access.LinkAccess.DENIED_PERMISSION
+        )
+        legacy.assert_called_once_with(actor, None)
+
+        legacy.reset_mock()
+        permission = Mock(return_value=True)
+        monkeypatch.setattr(target, "cv_has_access_for_parent", permission)
+        assert (
+            link_access.check_link_access(target, actor, known_ancestors=[world.pub]) is link_access.LinkAccess.ALLOWED
+        )
+        _assert_parent_call(permission, actor, world.pub)
+        legacy.assert_not_called()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("book_view", [False, True], ids=["no-book-view", "book-view"])
+@pytest.mark.parametrize("role", ["guest", "editor"])
+def test_parent_link_permission_composition(data, monkeypatch, book_view, role):
+    def build(suffix):
+        ns, viewsets = consumer_routes(suffix)
+        ns.book.vs.ancestor_policy = AncestorPolicy(
+            cascade=True, actions={"compose": AncestorPermissions(nearest="change", higher="view")}
+        )
+
+        class ComposedForm(CustomFormNoObjectViewPermissionRequired):
+            cv_viewset = ns.book.vs
+            cv_key = "compose"
+            cv_path = "compose"
+
+            @classmethod
+            def cv_has_access_for_parent(cls, user, parent_obj):
+                return (
+                    super().cv_has_access_for_parent(user, parent_obj=parent_obj) and parent_obj.pk == data.penguin.pk
+                )
+
+        return ComposedForm, viewsets
+
+    with isolated_routes(build) as target:
+        grants = [(Publisher, "change")]
+        if book_view:
+            grants.append((Book, "view"))
+        actor = _user("compose", *grants)
+        parent = data.penguin if role == "editor" else data.other
+        legacy = Mock(wraps=target.cv_has_access)
+        monkeypatch.setattr(target, "cv_has_access", legacy)
+        allowed = book_view and role == "editor"
+        expected = link_access.LinkAccess.ALLOWED if allowed else link_access.LinkAccess.DENIED_PERMISSION
+        assert link_access.check_link_access(target, actor, known_ancestors=[parent]) is expected
+        legacy.assert_called_once_with(actor, None)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("key", ["manage", "poly-create-select"])
+def test_parent_link_permission_defaults(data, monkeypatch, settings, key):
+    monkeypatch.setattr(crud_views_settings, "manage_views_enabled", "yes")
+    settings.DEBUG = False
+    actor = _user("default_access", (Publisher, "view"), (Publisher, "change"), (Book, "view"), (Book, "change"))
+    with ordering_tests._chain() as chain:
+        target = chain.views[key]
+        permission = Mock(wraps=target.cv_has_access_for_parent)
+        legacy = Mock(wraps=target.cv_has_access)
+        monkeypatch.setattr(target, "cv_has_access_for_parent", permission)
+        monkeypatch.setattr(target, "cv_has_access", legacy)
+        assert (
+            link_access.check_link_access(target, actor, known_ancestors=[data.book, data.penguin])
+            is link_access.LinkAccess.DENIED_PERMISSION
+        )
+        _assert_parent_call(permission, actor, data.book)
+        legacy.assert_called_once_with(actor, None)
+
+
+@pytest.mark.django_db(transaction=True, databases=["default", "shard"])
+@pytest.mark.parametrize(
+    ("family", "case"),
+    [
+        ("core", "unmapped-key"),
+        ("guardian", "unmapped-key"),
+        ("core", "own-database"),
+        ("guardian", "own-database"),
+        ("core", "anonymous"),
+        ("core", "inactive"),
+        ("protected", "ancestor-database"),
+    ],
+)
+def test_parent_link_permission_own_checks(adb, auth_world, routes, monkeypatch, family, case):
+    target = {"core": adb.CList, "guardian": adb.GList, "protected": adb.child["model"].List}[family]
+    parent = auth_world.publisher
+    if case == "anonymous":
+        actor = AnonymousUser()
+    else:
+        actor = auth_database_tests._actor("parent_rule", superuser=True, active=case != "inactive")
+    legacy = Mock(wraps=target.cv_has_access)
+    permission = Mock(return_value=True)
+    state = Mock(return_value=True)
+    monkeypatch.setattr(target, "cv_has_access", legacy)
+    monkeypatch.setattr(target, "cv_action_enabled", state)
+
+    if case.endswith("-database"):
+        routes.read[auth_database_tests.TABLES["permission"]] = "shard"
+        if case == "ancestor-database":
+            monkeypatch.setattr(target, "cv_has_access_for_parent", permission)
+        with (
+            auth_database_tests.captured() as sql,
+            pytest.raises(ImproperlyConfigured, match=auth_database_tests.REFUSED) as error,
+        ):
+            link_access.check_link_access(target, actor, known_ancestors=[parent])
+        assert "authorization records" in str(error.value)
+        auth_database_tests._assert_refused_without_auth_reads(sql)
+        if case == "ancestor-database":
+            permission.assert_not_called()
+            legacy.assert_not_called()
+            state.assert_not_called()
+            return
+    else:
+        if case == "unmapped-key":
+            monkeypatch.setattr(target, "cv_permission", "missing")
+        assert (
+            link_access.check_link_access(target, actor, known_ancestors=[parent])
+            is link_access.LinkAccess.DENIED_PERMISSION
+        )
+    legacy.assert_called_once_with(actor, None)
+    state.assert_not_called()
+
+    legacy.reset_mock()
+    monkeypatch.setattr(target, "cv_has_access_for_parent", permission)
+    assert link_access.check_link_access(target, actor, known_ancestors=[parent]) is link_access.LinkAccess.ALLOWED
+    legacy.assert_not_called()
+    _assert_parent_call(permission, actor, parent)
+    _assert_parent_call(state, actor, parent)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "case", ["omitted", "unknown", "unknown-with-higher", "higher-denied", "immediate-denied", "anonymous", "inactive"]
+)
+def test_parent_link_permission_gates(helpers, core_targets, data, provider_calls, monkeypatch, case):
+    actor_case = case in ("anonymous", "inactive")
+    target = core_targets.Create if actor_case else helpers.note.List
+    permission, state = Mock(return_value=True), Mock(return_value=True)
+    monkeypatch.setattr(target, "cv_has_access_for_parent", permission)
+    monkeypatch.setattr(target, "cv_has_access", Mock(side_effect=AssertionError("unexpected legacy permission")))
+    monkeypatch.setattr(target, "cv_action_enabled", state)
+    if actor_case:
+        actor = AnonymousUser() if case == "anonymous" else _user("inactive")
+        if case == "inactive":
+            actor.is_active = False
+        granting = [
+            *private_link_tests.BACKENDS,
+            "tests.test1.test_link_access.InactiveAncestorBackend",
+            private_link_tests.ANONYMOUS_EDITOR,
+        ]
+        with override_settings(AUTHENTICATION_BACKENDS=granting):
+            assert actor.has_perm("app.change_publisher") is True
+            assert (
+                link_access.check_link_access(target, actor, known_ancestors=[data.penguin])
+                is link_access.LinkAccess.DENIED_PERMISSION
+            )
+            permission.assert_not_called()
+            state.assert_not_called()
+            assert provider_calls == [(core_targets.parent.name, "app.change_publisher", data.penguin)]
+            provider_calls.clear()
+            monkeypatch.setattr(core_targets.parent, "ancestor_policy", AncestorPolicy(provider="none"))
+            assert (
+                link_access.check_link_access(target, actor, known_ancestors=[data.penguin])
+                is link_access.LinkAccess.ALLOWED
+            )
+            _assert_parent_call(permission, actor, data.penguin)
+            _assert_parent_call(state, actor, data.penguin)
+            assert provider_calls == []
+        return
+
+    actor = _user("ancestor_gates")
+    monkeypatch.setattr(helpers.note.vs, "ancestor_policy", AncestorPolicy(cascade=True))
+    if case == "immediate-denied":
+        _grant(actor, helpers.pub, "view", data.penguin)
+    known = {
+        "unknown": [None],
+        "unknown-with-higher": [None, data.penguin],
+        "higher-denied": [data.book, data.penguin],
+        "immediate-denied": [data.book, data.penguin],
+    }
+    kwargs = {} if case == "omitted" else {"known_ancestors": known[case]}
+    assert link_access.check_link_access(target, actor, **kwargs) is link_access.LinkAccess.DENIED_PERMISSION
+    expected = []
+    if case in ("higher-denied", "immediate-denied"):
+        expected.append((helpers.pub.vs.name, "app.view_publisher", data.penguin))
+    if case == "immediate-denied":
+        expected.append((helpers.book.vs.name, "app.view_book", data.book))
+    assert provider_calls == expected
+    permission.assert_not_called()
+    state.assert_not_called()
 
 
 @pytest.mark.django_db
@@ -609,12 +820,18 @@ def test_public_state_object_and_order(core_targets, helpers, data, monkeypatch,
         return False if denial == "own" else own_hook(*args)
 
     own = Mock(side_effect=check_own)
+    collection = Mock(wraps=target.cv_has_access_for_parent)
     state = Mock(side_effect=lambda *args: events.append("state") or True)
+    monkeypatch.setattr(target, "cv_has_access_for_parent", collection)
     monkeypatch.setattr(target, own_name, own)
     monkeypatch.setattr(target, "cv_action_enabled", state)
     denied = denial == "own" or (denial == "parent" and nested)
     expected = link_access.LinkAccess.DENIED_PERMISSION if denied else link_access.LinkAccess.ALLOWED
     assert link_access.check_link_access(target, actor, obj=obj, known_ancestors=known) is expected
+    if nested and obj is None and denial != "parent" and own_name == "cv_has_access":
+        _assert_parent_call(collection, actor, data.penguin)
+    else:
+        collection.assert_not_called()
     if nested and denial == "parent":
         assert events == ["parent"]
         own.assert_not_called()
@@ -645,11 +862,16 @@ def test_public_guardian_create_admission(helpers, data, monkeypatch, case):
     if case != "immediate-denied":
         _grant(actor, helpers.book, "change", data.book)
     create = Mock(return_value=case != "override-false")
+    collection, legacy = Mock(return_value=True), Mock(return_value=True)
     state = Mock(return_value=True)
     monkeypatch.setattr(target, "cv_create_has_access", create)
+    monkeypatch.setattr(target, "cv_has_access_for_parent", collection)
+    monkeypatch.setattr(target, "cv_has_access", legacy)
     monkeypatch.setattr(target, "cv_action_enabled", state)
     expected = link_access.LinkAccess.ALLOWED if case == "allowed" else link_access.LinkAccess.DENIED_PERMISSION
     assert link_access.check_link_access(target, actor, known_ancestors=[data.book, data.penguin]) is expected
+    collection.assert_not_called()
+    legacy.assert_not_called()
     if case.endswith("denied"):
         create.assert_not_called()
     else:
@@ -679,6 +901,8 @@ def test_public_guardian_nested_actor_rule(helpers, data, monkeypatch, provider,
     target = getattr(helpers.core_book, shape.title())
     hook_name = "cv_create_has_access" if shape == "create" else "cv_has_access"
     hook, state = Mock(return_value=True), Mock(return_value=True)
+    collection = Mock(wraps=target.cv_has_access_for_parent)
+    monkeypatch.setattr(target, "cv_has_access_for_parent", collection)
     monkeypatch.setattr(target, hook_name, hook)
     monkeypatch.setattr(target, "cv_action_enabled", state)
     obj = data.book if shape == "detail" else None
@@ -693,6 +917,21 @@ def test_public_guardian_nested_actor_rule(helpers, data, monkeypatch, provider,
     else:
         hook.assert_not_called()
         state.assert_not_called()
+    if shape == "list" and kind == "active":
+        _assert_parent_call(collection, actor, data.penguin)
+        collection.reset_mock()
+        hook.reset_mock()
+        state.reset_mock()
+        collection.return_value = False
+        assert (
+            link_access.check_link_access(target, actor, known_ancestors=[data.penguin])
+            is link_access.LinkAccess.DENIED_PERMISSION
+        )
+        _assert_parent_call(collection, actor, data.penguin)
+        hook.assert_not_called()
+        state.assert_not_called()
+    else:
+        collection.assert_not_called()
 
 
 @pytest.mark.django_db

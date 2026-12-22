@@ -132,15 +132,17 @@ See [Link consumer migration](../migrating-1.0.md#link-access-hooks).
 calls `cv_get_action_object()` then `cv_action_enabled()`. Returning `False` causes
 `PermissionDenied` (HTTP 403) for the authenticated user. Plain `ListView` lacks this mixin.
 
-**Request enforcement (guardian views)** — two mixins handle the guardian path:
+**Request enforcement (Guardian views)** depends on the mixins the view uses.
 
 - `GuardianObjectPermissionMixin.get_object()` — for object actions (detail, update, delete,
   action views). After the per-object guardian check, it calls `cv_action_enabled()` and raises
   `PermissionDenied` if it returns `False`.
-- `GuardianParentPermissionMixin.dispatch()` — for every nested view without an own object, including list
-  and create. After checking the parent
-  permission, it calls `cv_action_enabled()` with the resolved parent and raises `PermissionDenied`
-  if it returns `False`.
+- `GuardianParentPermissionMixin.dispatch()` checks state for nested views without an own object,
+  including list and create. After parent permission passes, it calls `cv_action_enabled()` with the
+  resolved parent and raises `PermissionDenied` if it returns `False`.
+
+`GuardianQuerysetMixin` alone does not check state on requests. A top-level Guardian list or a nested
+list using only the queryset mixin can still serve a URL whose link was disabled by state.
 
 ## See Also
 

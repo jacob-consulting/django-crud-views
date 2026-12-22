@@ -589,8 +589,8 @@ class CrudView(metaclass=CrudViewMetaClass):
 
         A full link check evaluates state only after the destination's effective permission check
         passes. For example, a locked parent can disable child creation. The default allows every
-        state. Permission-required views also check state on requests. A plain ListView must
-        enforce its request policy separately.
+        state. CrudViewPermissionRequiredMixin.has_permission() also checks state on requests.
+        A plain ListView must enforce its request policy separately.
 
         The request's cv_get_action_object defines obj: the view's own object, the immediate parent for a
         nested view without an own object (list or create), otherwise None. Package links pass that same

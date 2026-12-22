@@ -654,7 +654,7 @@ The default hook deliberately repeats its bounded immediate-parent check; there 
 `GuardianManageView` inherits the core Manage checks. On a nested Manage view, call
 `super().cv_has_access_for_parent(user, parent_obj)` to retain the link's actor, enabled-mode and group checks.
 
-A direct call to the default hook also checks the actor, but checks only the immediate parent's provider,
+A direct call to the default `cv_create_has_access` also checks the actor, but checks only the immediate parent's provider,
 fallback and nearest Write key. It does not discover or check higher ancestors and never evaluates state.
 The concrete-compatible supplied parent takes priority. An own child of a single-FK nesting remains accepted
 only when it fits the create view's declared model solely as a child; its resolved parent must fit the same

@@ -260,6 +260,36 @@ def test_parent_link_permission_guidance():
     assert "(docs/reference/link_access.md#permission-by-parent)" in entries[0]
 
 
+@pytest.mark.parametrize(
+    "path, heading, legacy_phrase",
+    [
+        pytest.param("reference/context_buttons.md", "## ContextButton", "None for a collection", id="ordinary"),
+        pytest.param("reference/context_buttons.md", "## ParentContextButton", "None for a collection", id="parent"),
+        pytest.param("reference/context_buttons.md", "## ChildContextButton", "cv_has_access(user, None)", id="child"),
+        pytest.param(
+            "reference/context_buttons.md", "## SiblingContextButton", "cv_has_access(user, None)", id="sibling"
+        ),
+        pytest.param(
+            "reference/context_buttons.md",
+            "### `cv_context_has_permission` — gate surrounding markup",
+            "None for a collection",
+            id="filter",
+        ),
+        pytest.param("faq.md", "### Gate surrounding markup by permission", "None for a collection", id="faq"),
+    ],
+)
+def test_parent_link_permission_reference_defaults(path, heading, legacy_phrase):
+    section = _flat(_section((DOCS / path).read_text(), heading))
+    claims = [sentence for sentence in section.split(". ") if legacy_phrase in sentence]
+    assert len(claims) == 1
+    assert "by default" in claims[0].lower()
+    assert "cv_has_access_for_parent" in section
+    if path == "faq.md":
+        assert "(reference/link_access.md#permission-by-parent)" in section
+    if heading.startswith("### `cv_context_has_permission`"):
+        assert "(link_access.md#permission-by-parent)" in section
+
+
 def test_link_access_breaking_entry_names_both_hooks_and_links_the_migration_anchor():
     breaking = _section(current_release_section(version="1.0.0rc1"), "### Breaking")
     heading = "- **Link access hooks**"

@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.2"
 current_phase_name: "Let nested collections decide link permission by parent (#488)"
-current_plan: 1
+current_plan: 2
 status: executing
-stopped_at: Phase 08.2 execution started with the maintainer's approval.
-last_updated: "2026-12-22T11:53:43.095Z"
+stopped_at: Completed 08.2-01-PLAN.md
+last_updated: "2026-12-22T12:06:25.250Z"
 last_activity: 2026-12-22
-last_activity_desc: Phase 08.2 execution started
-state_head: 7528f19df676e51d7dd08949c78feff34dac7632
+last_activity_desc: Phase 08.2 plan 01 completed
+state_head: 2f44ea22f0a3020418df87e5e8cb6eb89cee030d
 progress:
   total_phases: 87
   completed_phases: 83
   total_plans: 449
-  completed_plans: 444
+  completed_plans: 445
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -30,11 +30,11 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-21), [ROADMAP.md](ROADMAP.md) and 
 ## Current Position
 
 Phase: 08.2 (Let nested collections decide link permission by parent (#488)) — EXECUTING
-Current Plan: 1
+Current Plan: 2
 Total Plans in Phase: 3
 Status: Executing Phase 08.2
-Last activity: 2026-12-22 — Phase 08.2 execution started
-Next: Execute the three plans for Phase 08.2 in order.
+Last activity: 2026-12-22 — Phase 08.2 plan 01 completed
+Next: Execute 08.2-02 for the Documents example, request boundary and public API guidance.
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -185,6 +185,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.1] Isolate checked template values during rendering and mask disabled child URLs.
 - [Phase 08.1] Keep `check_access` stable and the disabled child template override and context provisional.
 - [Phase 08.1] Measure table rendering separately from metadata and queryset filtering.
+- [Phase 08.2]: For nested collection links, check the supplied immediate parent after admission and delegate to cv_has_access(user, None) by default. Keep request authorization and Guardian exceptions separate.
 
 ### Pending Todos and Concerns
 
@@ -240,9 +241,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-22T11:53:43.095Z
-Stopped at: Phase 08.2 execution started with the maintainer's approval.
-Resume file: .planning/phases/08.2-let-nested-collections-decide-link-permission-by-parent-488/08.2-01-PLAN.md
+Last session: 2026-12-22T12:06:06.291Z
+Stopped at: Completed 08.2-01-PLAN.md
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.
@@ -269,6 +270,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.1 P01 | 20min | 2 tasks | 2 files |
 | Phase 08.1 P02 | 21min | 3 tasks | 6 files |
 | Phase 08.1 P03 | 23min | 3 tasks | 9 files |
+| Phase 08.2 P01 | 10min | 3 tasks | 6 files |
 
 ### Quick Tasks Completed
 

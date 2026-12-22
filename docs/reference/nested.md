@@ -566,17 +566,17 @@ this URL path, not every parent an object belongs to.
 
 ### Visible links and buttons
 
-Context/parent/sibling buttons, view-key actions and table rows, card own/child actions, navbar items,
-the permission filter, core/Guardian Cancel and bulk toolbar use the shared private link check, with the bounded
-parent-only Guardian Cancel own-hook omission below. Nested targets check
-the immediate parent and known higher ancestors under the destination's policy, then own permission, then state.
-Permission denial skips state. The permission-only filter never calls it. Object targets pass their own object
-to `cv_has_access` and state. Top-level collections pass `None` to both.
-
-For example, show **Documents** on projects the user edits and withhold the link on projects where
+Show **Documents** on projects the user edits and withhold the link on projects where
 the same user is a guest. See [Permission by parent](link_access.md#permission-by-parent) for the
 `DocumentList` example. The hook decides links only. The destination must enforce the same project rule
 on every request, including direct URLs.
+
+Context, parent and sibling buttons, view-key actions, table rows, card actions, navbar items,
+the permission filter, Cancel and the bulk toolbar use the shared private link check.
+Nested targets check the immediate parent and known higher ancestors under the destination's policy,
+then own permission, then state. See the Guardian Cancel exception below.
+Permission denial skips state. The permission-only filter never calls it. Object targets pass their own object
+to `cv_has_access` and state. Top-level collections pass `None` to both.
 
 For a nested collection (`cv_object=False`, any key), `cv_has_access_for_parent(user, parent_obj)`
 receives the immediate parent after actor and known ancestor checks pass. A missing parent denies the

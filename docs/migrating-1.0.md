@@ -419,9 +419,9 @@ including card lists. For example, an editor can open a draft and then lose the 
 when another user publishes it.
 
 The new state check runs on supported action methods, including GET and POST where available.
-Earlier denials, redirects and 404s keep their precedence. The project hook can still stop a request
-before `OPTIONS` or a 405. If it continues, those methods skip the new state check and keep the usual
-`Allow` header.
+Earlier denials, redirects and 404s keep their precedence. The project hook can still stop `OPTIONS`
+and unsupported methods. If it continues, both skip the new state check and keep the usual `Allow`
+header. An unsupported method returns 405.
 
 1. **Review state overrides**, including inherited ones. Move presentation-only choices to the
    controls that render the action. Keep rules that should block the request in `cv_action_enabled`.

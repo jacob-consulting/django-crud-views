@@ -45,8 +45,9 @@ When `cv_action_enabled` returns `False`:
 - The action's button is **hidden** in list actions, context actions and card actions — or rendered
   **disabled** when the target view resolves to `"disable"` (see
   [Hide or disable inaccessible actions](inaccessible_actions.md)).
-- A direct GET or POST to the action's URL returns **403** for an authenticated user
-  (anonymous users receive a login redirect, as usual).
+- On views that enforce state on requests, such as `ListViewPermissionRequired`, a state denial
+  returns **403** for an authenticated user. A plain `ListView` can still serve the URL.
+  Enforce the rule in the handler as shown in [Permission by parent](link_access.md#permission-by-parent).
 
 ## The `obj` Parameter
 
@@ -60,8 +61,14 @@ When `cv_action_enabled` returns `False`:
 
 The request's `cv_get_action_object()` returns `self.get_object()` for object views and the immediate parent
 for nested views without an own object; otherwise it returns `None`. A permitted link passes the same action
-object, separately from the own object supplied to `cv_has_access`. For non-object targets own permission
-receives `None`, while state receives the URL parent (for example, the Book of a nested list of notes).
+object, separately from the own object supplied to `cv_has_access`.
+
+By default, collections pass `None` to `cv_has_access`. On a nested collection,
+`cv_has_access_for_parent(user, parent_obj)` can replace that permission check using the immediate parent.
+Nested Guardian creates use `cv_create_has_access` instead. After permission succeeds, a full check
+calls `cv_action_enabled(user, parent_obj)` with the same parent (for example, the Book of a nested list
+of notes). See [Permission by parent](link_access.md#permission-by-parent).
+
 Child links use the row their URL is built from;
 own-ViewSet links use the resolved guard state. The immediate and known higher ancestors are aligned to the
 target's declared ancestry; unknown levels stay unknown and are not fetched. A missing immediate parent denies
@@ -99,7 +106,7 @@ class PersonCreateView(CrispyViewMixin, MessageMixin, CreateViewParentMixin, Cre
 
 ## Enforcement Points
 
-`cv_action_enabled` is enforced at two layers — button rendering and request dispatch:
+Link rendering and request dispatch check state independently.
 
 **Button hiding** — all action templates (`list_action.html`, `context_action.html`,
 `card_action.html`) guard their output with `{% if cv_action_enabled is not False %}`.
@@ -114,25 +121,28 @@ return true for an action that state would disable. All known-parent Guardian cr
 Cancel check declared immediate and known higher gates; queryset-only Guardian links and Cancel now check
 the declared immediate policy too. Nested Guardian actor admission and parent gates run before any create
 override. The default create hook deliberately repeats its bounded immediate-parent check and never evaluates
-state itself. Parent-only non-create Guardian Cancel omits `cv_has_access`, including overrides, but keeps
-actor, ancestor and state checks; ordinary links keep their own hook and its
+state itself. Parent-only non-create Guardian Cancel omits `cv_has_access`, including overrides.
+It also skips `cv_has_access_for_parent` but keeps actor, ancestor and state checks.
+Ordinary links keep their own permission check and its
 [documented limitation](guardian.md#parent-only-non-create-limitation). No state adapter resolves a parent from
 a page object: ordinary consumers use supplied ancestry, while Cancel retains the parent hook above.
 See [Link consumer migration](../migrating-1.0.md#link-access-hooks).
 
-**Request enforcement (plain views)** — `CrudViewPermissionRequiredMixin.has_permission()`
+**Request enforcement (core permission-required views)** — `CrudViewPermissionRequiredMixin.has_permission()`
 calls `cv_get_action_object()` then `cv_action_enabled()`. Returning `False` causes
-`PermissionDenied` (HTTP 403) for the authenticated user.
+`PermissionDenied` (HTTP 403) for the authenticated user. Plain `ListView` lacks this mixin.
 
-**Request enforcement (guardian views)** — two mixins handle the guardian path:
+**Request enforcement (Guardian views)** depends on the mixins the view uses.
 
 - `GuardianObjectPermissionMixin.get_object()` — for object actions (detail, update, delete,
   action views). After the per-object guardian check, it calls `cv_action_enabled()` and raises
   `PermissionDenied` if it returns `False`.
-- `GuardianParentPermissionMixin.dispatch()` — for every nested view without an own object, including list
-  and create. After checking the parent
-  permission, it calls `cv_action_enabled()` with the resolved parent and raises `PermissionDenied`
-  if it returns `False`.
+- `GuardianParentPermissionMixin.dispatch()` checks state for nested views without an own object,
+  including list and create. After parent permission passes, it calls `cv_action_enabled()` with the
+  resolved parent and raises `PermissionDenied` if it returns `False`.
+
+`GuardianQuerysetMixin` alone does not check state on requests. A top-level Guardian list or a nested
+list using only the queryset mixin can still serve a URL whose link was disabled by state.
 
 ## See Also
 

@@ -13,7 +13,7 @@ import pytest
 from django.contrib.auth.models import AnonymousUser
 from django.contrib.contenttypes.models import ContentType
 from django.db import connection
-from django.template import RequestContext, Template
+from django.template import Context, RequestContext, Template
 from django.test import RequestFactory
 from django.test.utils import CaptureQueriesContext
 from django.urls import NoReverseMatch, resolve, reverse
@@ -21,6 +21,7 @@ from django.utils import translation
 from lxml import html
 
 from crud_views.lib.exceptions import ViewSetKeyFoundError, ViewSetNotFoundError
+from crud_views.lib.link_access import LinkAccess, check_link_access
 from crud_views.lib.table import (
     LinkChildColumn,
     LinkDetailColumn,
@@ -32,6 +33,7 @@ from crud_views.lib.table import (
 from crud_views.lib.view import CardAction, ChildContextButton
 from crud_views.lib.view.visibility import cv_resolve_action
 from crud_views.lib.viewset import AncestorPermissions, AncestorPolicy
+from crud_views.templatetags.crud_views import cv_context_has_permission
 from crud_views_guardian.lib.views import GuardianCardListViewPermissionRequired
 from tests.lib.helper.guardian import user_guardian_object_perm
 from tests.test1 import test_ancestor_helpers as ancestor_helpers
@@ -40,6 +42,7 @@ from tests.test1.app.models import Author, Book, Publisher
 from tests.test1.app.views import AuthorListView, PublisherBcNodetailListView, PublisherListView
 from tests.test1.test_ancestor_authorization import _user
 from tests.test1.test_guardian_checker_costs import list_sql_category
+from tests.test1.test_link_access import _page_view
 
 pytestmark = pytest.mark.django_db
 links = child_links.links
@@ -387,6 +390,63 @@ def _assert_child_cell(cell, label, url, mode, reason):
 @pytest.fixture
 def publishers(publisher_penguin, publisher_harpercollins):
     return [publisher_penguin, publisher_harpercollins]
+
+
+def test_parent_link_permission_rows(plain_links, user_publisher_view, publishers, client, monkeypatch):
+    actor = user_publisher_view
+    target = plain_links.list
+    editor, guest = publishers
+    host = _list_host(PublisherListView, actor)
+    assert check_link_access(target, actor, known_ancestors=[editor]) is LinkAccess.DENIED_PERMISSION
+    permission = Mock(side_effect=lambda user, parent: parent.pk == editor.pk)
+    state = Mock(return_value=True)
+    monkeypatch.setattr(target, "cv_inaccessible_actions", "disable")
+    monkeypatch.setattr(target, "cv_has_access", _unexpected_call)
+    monkeypatch.setattr(target, "cv_has_access_for_parent", permission)
+    monkeypatch.setattr(target, "cv_action_enabled", state)
+
+    def assert_calls(parents, enabled):
+        for hook, expected in ((permission, parents), (state, enabled)):
+            for call, parent in zip(hook.call_args_list, expected, strict=True):
+                assert call.args[0] is actor
+                assert call.args[1] is parent
+            hook.reset_mock()
+
+    assert check_link_access(target, actor, known_ancestors=[editor]) is LinkAccess.ALLOWED
+    assert check_link_access(target, actor, known_ancestors=[guest]) is LinkAccess.DENIED_PERMISSION
+    assert_calls(publishers, [editor])
+
+    cells = _render_cells(_child_table(host, publishers, plain_links.child.name))
+    assert_calls(publishers, [editor])
+    card = Template("{% load crud_views %}{% cv_render_card_action data %}")
+    for row, (cell,) in zip(publishers, cells, strict=True):
+        url = child_links.child_url(plain_links, "list", row)
+        reason = None if row is editor else "permission"
+        _assert_child_cell(cell, "Books", url, "disable", reason)
+        for renderer in ("context", "card"):
+            action = child_links.rendered_data(plain_links, renderer, actor, row)
+            _assert_action(action, url, "disable", reason)
+            assert_calls([row], [row] if row is editor else [])
+            if renderer == "card":
+                document = html.fragment_fromstring(card.render(Context({"data": action})), create_parent="div")
+                _assert_link(document, url if row is editor else None)
+                if row is guest:
+                    assert document.xpath(".//button[@disabled and @data-cv-disabled='permission' and not(@href)]")
+
+        page = _page_view(target, actor, row)
+        parent = page._cv_ancestor_state.parent
+        assert parent.pk == row.pk
+        assert cv_context_has_permission(page, "list") is (row is editor)
+        assert_calls([parent], [])
+
+    unchecked = _render_cells(_child_table(host, publishers, plain_links.child.name, check_access=False))
+    for row, (cell,) in zip(publishers, unchecked, strict=True):
+        _assert_link(cell, child_links.child_url(plain_links, "list", row))
+    assert_calls([], [])
+
+    client.force_login(actor)
+    assert client.get(child_links.child_url(plain_links, "list", editor)).status_code == 403
+    permission.assert_not_called()
 
 
 @pytest.mark.parametrize("reason", ["permission", "state"])

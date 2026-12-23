@@ -296,6 +296,7 @@ and the order parent gates, own permission, state are stable at 1.0. The
 [link access reference](../reference/link_access.md) also describes current behavior that is not part of
 this promise: which reached gate checks which database, the order of a denial against a configuration
 error, and the wording of error messages beyond their `check_link_access` prefix.
+See [Permission by parent](../reference/link_access.md#permission-by-parent) for a nested collection example.
 
 **Settings**: all `CRUD_VIEWS_*` settings documented in the
 [settings reference](../reference/settings.md).
@@ -321,6 +322,8 @@ above, and the documented overridable hooks — e.g. `cv_form_valid` (framework 
 `cv_form_valid_redirect`, and the transaction API: `cv_atomic`, `cv_get_atomic`,
 `cv_get_db_alias`, `cv_on_commit`, `cv_form_valid_process`, `cv_action_process`
 (see [Request lifecycle, transactions & hooks](../reference/request_lifecycle.md)).
+On `CrudView`, override `cv_has_access_for_parent(cls, user, parent_obj)` to decide link permission
+for a nested collection.
 A bulk destination (`BulkFormViewPermissionRequired`) does not call `cv_form_valid_process`, because it runs
 `cv_form_valid` and `cv_form_valid_hook` itself inside `cv_get_atomic()` after its eligibility check.
 An override of `cv_form_valid_process` has no effect on a bulk destination; applications override

@@ -86,8 +86,8 @@ The state hook `cv_action_enabled(user, obj)` receives:
 | Nested collection (list or create) | Its supplied immediate parent |
 | Top-level collection | `None` |
 
-Every nested Guardian target requires a signed-in, active user, including under a parent with provider
-`none`; grants or a permissive create override cannot bypass that admission. The anonymous top-level
+Guardian permission mixins require a signed-in, active user for nested links, including under a parent
+with provider `none`. Grants or a permissive create override cannot bypass that admission. The anonymous top-level
 Guardian list remains allowed by its default permission behavior (a custom state hook can still deny).
 
 Actor admission and declared parent gates precede a nested Guardian create's `cv_create_has_access`.
@@ -100,7 +100,8 @@ Errors are not converted to denial results:
 - A broken declared ancestry can fail during validation with its own message, rather than the public
   caller-input prefix.
 - A reached gate can raise `ImproperlyConfigured` for a missing ancestor permission key or a view without
-  operation requirements. A missing own permission key denies instead of raising.
+  operation requirements. In the default permission-enforcing checks, a missing own permission key denies
+  instead of raising.
 - Reached nested gates can raise the database configuration error described below.
 - Arbitrary project hook exceptions propagate, including exceptions for otherwise type-compatible
   unsaved inputs.
@@ -125,6 +126,91 @@ a denied actor or earlier gate can stop evaluation before a later check. Unknown
 gates do not perform these checks, and a provider-`none` ancestor has no such database check.
 The public wrapper preserves each gate's existing order; it does not promise that all actor denials
 precede all configuration errors.
+
+A [parent permission override](#permission-by-parent) replaces the destination's own check. On core
+collections and delegated Guardian lists, it skips any permission mapping and nested authorization
+database checks inside the previous hook. Both `ManageView` and `GuardianManageView` use the core
+link path. A nested Manage override replaces the link's own actor, enabled-mode and group checks.
+With `provider="none"` it can even offer a Manage link to an anonymous user.
+Call `super()` to retain those checks. Earlier actor and ancestor gates, their database checks and
+request restrictions still apply. Account for the cost of any queries your override makes.
+
+## Permission by parent
+
+On a project list, one user edits project A and is a guest in project B. Show **Documents** for A
+and [hide or disable](inaccessible_actions.md) the action for B. Each row supplies the project,
+so you need no current project.
+
+**This hook decides links only.** The destination must enforce the same project rule on every request,
+including direct URLs.
+
+Your application supplies the nested Document ViewSet `cv_document` and the role check
+`can_open_documents(user, parent_obj)`.
+
+```python
+from crud_views.lib.views import (
+    ListView,
+)
+
+
+class DocumentList(ListView):
+    cv_viewset = cv_document
+
+    @classmethod
+    def cv_has_access_for_parent(
+        cls,
+        user,
+        parent_obj,
+    ):
+        return can_open_documents(
+            user,
+            parent_obj,
+        )
+```
+
+On plain `ListView`, a guest who passes the ancestor checks can still open the hidden URL.
+In `get()` after ancestor admission, check
+`can_open_documents(request.user, self.cv_get_parent_object())` and deny access on failure before
+`super().get()`.
+
+Guard every handler, including POST for create, form and bulk writes, after ancestor
+admission and before doing any work. Avoid reading the parent in `dispatch()` before
+`super().dispatch()`. Before the guard runs, `cv_get_parent_object()` can fall back to a model lookup by PK.
+
+### Replace or combine rules
+
+By default, `cv_has_access_for_parent` calls `cv_has_access(user, None)` once. The example replaces
+that entire own permission check. Plain `ListView` always allows its own check and supplies no model
+permission gate. To retain the model check of `ListViewPermissionRequired` or a custom base rule,
+require both `super().cv_has_access_for_parent(user, parent_obj)` and
+`can_open_documents(user, parent_obj)` to pass.
+
+On `ListViewPermissionRequired`, combine the project rule with `super().has_permission()` in
+`has_permission()` to retain model permission and action state on requests. An override that allows
+the link can still lead to 403 for a signed-in user who lacks model permission.
+
+For #407 overrides, move parent-based permission for nested collections from `cv_has_access` to
+`cv_has_access_for_parent`. Keep own-object permission in `cv_has_access` and action state in
+`cv_action_enabled`.
+
+### When the hook runs
+
+The destination needs a parent ViewSet and `cv_object=False`. This includes nested lists, card lists,
+creates, forms and bulk views regardless of key. Object targets still pass their own object to
+`cv_has_access` and top-level collections pass `None`.
+
+* After actor and known ancestor checks pass, the hook receives the supplied immediate parent.
+  A missing parent denies the link before the hook runs. With `provider="none"` and a supplied parent,
+  both plain and permission-required core collections can pass anonymous or inactive users to the hook.
+  Handle them in your replacement. Calling `super()` retains a permission-required base's backend check,
+  which can deny them.
+* A false result gives `LinkAccess.DENIED_PERMISSION` and skips state. On success a full check calls
+  `cv_action_enabled(user, parent_obj)` with the same parent. The permission-only filter
+  `cv_context_has_permission` skips state.
+* Guardian permission mixins require an active signed-in user for nested links. Guardian lists that delegate to core use
+  this hook. Nested Guardian creates use only `cv_create_has_access(user, rendering_view, parent_obj)`
+  for own permission. [Parent-only non-create Guardian Cancel](guardian.md#parent-only-non-create-limitation)
+  skips both `cv_has_access_for_parent` and `cv_has_access`.
 
 ## Limits and custom callers
 
@@ -163,7 +249,8 @@ no rendering-view argument. Independent consumers listed above remain opt-in.
 Permission denial skips state. A child collection receives the row as its immediate parent and state
 input, and `None` as its own object. Detail uses the row as its own object and for state. Both use
 the hosting view's guard for any remaining ancestors. A missing immediate parent denies a nested
-detail link without a lookup.
+detail link without a lookup. For a checked `LinkChildColumn` targeting a nested list,
+`cv_has_access_for_parent` receives the row. See [Permission by parent](#permission-by-parent).
 
 The child target controls whether a refused cell is empty or shows a disabled label. Refused detail
 values stay readable. Inheriting `LinkDetailColumnMixin.get_url` includes the check.

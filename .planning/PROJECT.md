@@ -20,6 +20,10 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Phase 08.2 (#488) lets a nested collection decide whether to offer a link for each parent row.
+  The application supplies the role rule and enforces it independently on requests. All five issue
+  criteria, 14 technical checks and both [maintainer checks](phases/08.2-let-nested-collections-decide-link-permission-by-parent-488/08.2-UAT.md) passed.
+
 - ✓ Phase 08.1 (#487) aligns built-in child and detail links with row actions. Refused IDs remain
   readable, and each column can opt into rc1 rendering. All six issue criteria, 19 technical checks
   and three [maintainer checks](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-UAT.md) passed.
@@ -240,6 +244,7 @@ Phase 06.66 merged in PR #459 and 06.68 in PR #458; 06.67 is complete and being 
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Pass the immediate parent to `cv_has_access_for_parent` after the existing actor and ancestor checks | A single page can show projects with different roles for one user. The destination can replace its own link check or call `super()` to retain it. | Phase 08.2 verified independent row decisions, unchanged defaults and separate request authorization |
 | Check built-in table links through the same destination hooks as actions | Keep links consistent for each row and reuse known ancestors and grants. Destination views still authorize requests. | Phase 08.1 verified both supported table versions with the stable per-column `check_access=False` opt-out |
 | Isolate template values for each checked child or UUID cell | A repeated render can otherwise reuse an earlier anchor after denial | Phase 08.1 verified both bound column lookups and restoration after exceptions |
 | Catch `ConcurrentTransition` only at the workflow engine save | Reuse rollback and form validation while preserving unrelated exceptions and unguarded query counts | Validated in Phase 07.5 with stale SQLite instances |
@@ -372,4 +377,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-21 — Phase 08.1 complete after technical verification and maintainer acceptance*
+*Last updated 2026-12-22 — Phase 08.2 complete after technical verification and maintainer acceptance*

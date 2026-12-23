@@ -37,6 +37,9 @@
 - **Workflow guidance** (#483) — [Concurrent transitions](docs/reference/workflow_view.md#concurrent-transitions)
   explains how to opt into `ConcurrentTransitionMixin`, what the state comparison covers and how to recover
   a full-page edit after a conflict.
+- **[Permission by parent](docs/reference/link_access.md#permission-by-parent)** (#488) — Nested collections
+  can override `cv_has_access_for_parent` to offer a link on some parent rows and withhold it on others.
+  The default preserves existing link decisions. Destinations still authorize each request.
 
 ## 1.0.0rc1 — 2026-12-07
 

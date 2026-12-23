@@ -417,11 +417,20 @@ queryset-only and higher-ancestor Cancel exceptions described below. Issue [#414
 [check_link_access](reference/link_access.md) for a complete direct link decision with validated caller inputs.
 Issue [#419](https://github.com/jacob-consulting/django-crud-views/issues/419) checks generated breadcrumb destinations as described below.
 There is no public accessor for resolved ancestors; callers supply the objects they have.
-`cv_has_access(user, obj)` receives only the target view's own object, or `None` for a list or create.
+
+For #407 overrides, move parent-based permission for nested collections from `cv_has_access` to
+`cv_has_access_for_parent`. Nested Guardian creates keep their separate `cv_create_has_access` hook.
+See [Permission by parent](reference/link_access.md#permission-by-parent) for a project example.
+The destination must enforce the same rule independently on every request.
+
+`cv_has_access(user, obj)` still receives only the target view's own object or `None` for a collection.
 `cv_action_enabled(user, obj)` receives the object the destination request uses: its own object for an object
 view, its immediate parent for a nested list or create, and `None` for a top-level list or create.
 
-In this table, **own** means the target's own object, **parent** its immediate parent, and **page/row** the
+The table shows the default behavior after #407. For nested collections, the default
+`cv_has_access_for_parent(user, parent_obj)` calls `cv_has_access(user, None)` once. An override replaces
+that check unless you call `super()` to retain it. **Own** means the target's own object, **parent**
+its immediate parent, and **page/row** the
 object on the page hosting the control. **Request object** means own, parent or `None` by the rule above.
 The Guardian create hook, parent-only limitation and case without a resolved parent are explained below.
 
@@ -556,7 +565,8 @@ See [Guardian table costs](reference/guardian.md#built-in-table-links) and
    Keep Cancel-specific hook overrides only for Cancel's retained hook path.
 
 Malformed ancestor policy raises `ImproperlyConfigured` on the hosting page, including when own access would
-deny. A missing own permission key still denies. Gate counts and SQL can both change; see the attributed
+deny. A missing own permission key still denies in the default permission-enforcing checks.
+Gate counts and SQL can both change. See the attributed
 [link-consumer measurements](reference/context_buttons.md#permission-cost-and-configuration-failures). Earlier
 measurements from before the shared link checks remain historical evidence, not a guarantee of unchanged cost.
 
@@ -575,8 +585,9 @@ rendering already supplies the actor. Do not bypass a gate to preserve an old di
 
 ### Overrides that read another object
 
-**An override that read the parent from `obj`:** move a nested Guardian create's parent permission rule to
-`cv_create_has_access(user, rendering_view, parent_obj)`. For a state rule on any nested list or create, use
+**An override that read the parent from `obj`** can now decide a nested collection link in
+`cv_has_access_for_parent(user, parent_obj)` after actor and ancestor checks. For a nested Guardian create,
+use only `cv_create_has_access(user, rendering_view, parent_obj)`. For a state rule on any nested list or create, use
 `cv_action_enabled`, which receives the immediate parent. For example, a nested Books list can refuse a locked
 Publisher in its state hook:
 
@@ -589,10 +600,9 @@ def cv_action_enabled(cls, user, obj=None):
 The package checks known ancestors through the destination's ancestor policy. A queryset-only Guardian
 composition, built from `GuardianQuerysetMixin` without `GuardianParentPermissionMixin`, now checks its
 declared immediate-parent policy as well as known higher ancestors, for links and Cancel to its list.
-Own permission and row filtering are unchanged. Its `cv_has_access` override receives
-`None` now at the child context button, card child action and object navbar child item, where it previously
-received the parent. Move a parent state rule to `cv_action_enabled`; declare parent permissions through
-the destination's ancestor policy.
+By default, its `cv_has_access` override receives `None` at the child context button, card child action and
+object navbar child item, where it previously received the parent. Delegated Guardian lists can override
+`cv_has_access_for_parent` for a per-parent link decision. Row filtering remains independent.
 
 **An override that read the page object from `obj`:** a list or create target now receives `None` in
 `cv_has_access`. Put a parent state rule in `cv_action_enabled`; a rule needing another object belongs on the
@@ -635,13 +645,16 @@ The former sibling, create-page, child-list filter and `ManyToMany` page denials
 parent is known. Every consumer gates the known higher ancestors and immediate parent before the create hook.
 Unknown higher levels remain unchecked; no relation is followed or ancestor loaded solely to decide a link.
 
-Every nested Guardian link requires a signed-in, active actor, including under `provider="none"` ancestry.
+Guardian permission mixins require a signed-in, active actor for nested links, including under `provider="none"` ancestry.
 Anonymous backend grants, Guardian anonymous-user object grants and inactive superusers cannot admit it.
 Actor admission and declared parent gates run before `cv_create_has_access`, even for an override returning
 `True` without `super()`. A denied gate skips the override; a false override still denies after the gates pass.
 The default hook deliberately repeats its bounded immediate-parent check; there is no bypass flag.
 
-A direct call to the default hook also checks the actor, but checks only the immediate parent's provider,
+`GuardianManageView` inherits the core Manage checks. On a nested Manage view, call
+`super().cv_has_access_for_parent(user, parent_obj)` to retain the link's actor, enabled-mode and group checks.
+
+A direct call to the default `cv_create_has_access` also checks the actor, but checks only the immediate parent's provider,
 fallback and nearest Write key. It does not discover or check higher ancestors and never evaluates state.
 The concrete-compatible supplied parent takes priority. An own child of a single-FK nesting remains accepted
 only when it fits the create view's declared model solely as a child; its resolved parent must fit the same
@@ -667,7 +680,9 @@ authorize a request or establish child-parent membership.
 
 Review your overrides:
 
-1. If an override read the parent from `obj`, move its rule to the parent-aware create hook or the state hook.
+1. If an override read the parent from `obj`, move nested collection link permission to
+   `cv_has_access_for_parent`, nested Guardian create permission to `cv_create_has_access` and state
+   to `cv_action_enabled`.
 2. If it read the page object from `obj`, use the parent in the state hook or move the rule to the action's own page.
 3. If a queryset-only Guardian composition overrides `cv_has_access`, handle `None` and review its now-enforced
    declared immediate-parent policy.
@@ -690,12 +705,13 @@ and composition validation intact; its parent source remains the Cancel hook des
 
 ### Parent-only Guardian limitation
 
-For a nested parent-only non-create view, ordinary links still ask `cv_has_access`. On a `PermissionRequired`
-base that asks the child model permission the request does not require: the link can be hidden when the request
-allows. A plain base follows its ordinary own hook instead; it has no inherited child-model permission gate.
-Cancel does not ask `cv_has_access` for this shape, whether inherited or overridden. It still checks actor,
-known higher ancestors, immediate parent and state; omitting the own hook is its only difference from the
-shared check. No explicit-versus-inherited override distinction is supported. Unknown higher ancestors can
+For a nested parent-only non-create view, ordinary links ask `cv_has_access` by default. On a
+`PermissionRequired` base this checks a child model permission the request does not require, so the
+link can be hidden when the request allows. A plain base follows its ordinary own hook and has no
+inherited child-model permission gate. A nested collection can override `cv_has_access_for_parent`.
+Cancel does not ask `cv_has_access` for this shape, whether inherited or overridden.
+It also skips `cv_has_access_for_parent`. Cancel still checks actor, known higher ancestors, immediate
+parent and state. No explicit-versus-inherited override distinction is supported. Unknown higher ancestors can
 still leave a visible link whose request denies; the destination request remains authoritative.
 See [action state](reference/action_enabled.md), [context buttons](reference/context_buttons.md) and
 [the create access helpers](reference/guardian.md#what-the-create-access-helpers-accept).

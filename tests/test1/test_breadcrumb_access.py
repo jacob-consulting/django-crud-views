@@ -12,6 +12,7 @@ from django.test import Client
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from guardian.conf import settings as guardian_settings
+from guardian.core import ObjectPermissionChecker
 from guardian.shortcuts import assign_perm
 from lxml import html
 
@@ -510,6 +511,27 @@ def test_guarded_ancestor_destination_tracer(breadcrumb_world, monkeypatch):
 
 
 @pytest.mark.django_db
+def test_parent_link_permission_container(breadcrumb_world, monkeypatch):
+    world = breadcrumb_world
+    with isolated_routes(nested_breadcrumb_routes) as ns:
+        permission = Mock(return_value=False)
+        state = Mock(return_value=True)
+        monkeypatch.setattr(ns.BookList, "cv_has_access_for_parent", permission)
+        monkeypatch.setattr(ns.BookList, "cv_action_enabled", state)
+        view = make_view(ns.NoteUpdate, "/note/edit/", world.note, user=world.actor, **note_kwargs(ns, world))
+        trail = view.cv_breadcrumb()
+        index = 2
+        item = trail.items[index]
+        assert item.title == "Books"
+        assert item.url_name is None
+        resolved = trail.resolve_items()
+        assert resolved[index] == {"title": item.title, "url": None}
+        assert all(row["url"] for i, row in enumerate(resolved) if i != index)
+        permission.assert_called_once_with(world.actor, world.pub)
+        state.assert_not_called()
+
+
+@pytest.mark.django_db
 @pytest.mark.parametrize("location", ["current", "ancestor"])
 @pytest.mark.parametrize("shape", ["object", "container"])
 @pytest.mark.parametrize("denial", ["permission", "state"])
@@ -922,13 +944,25 @@ def test_authenticated_guardian_object_check_ignores_disabled_anonymous_identity
 
 
 @pytest.mark.django_db
-def test_anonymous_public_host_propagates_missing_configured_guardian_identity(breadcrumb_world, monkeypatch):
+def test_anonymous_public_host_follows_guardian_for_missing_configured_identity(breadcrumb_world, monkeypatch):
     world = breadcrumb_world
     monkeypatch.setattr(guardian_settings, "ANONYMOUS_USER_NAME", "missing-breadcrumb-anonymous")
     with isolated_routes(public_child_guardian_breadcrumb_routes) as ns:
         url = reverse(ns.book.get_router_name("list"), kwargs={ns.book.parent.get_pk_name(): world.pub.pk})
-        with pytest.raises(User.DoesNotExist):
-            Client().get(url)
+        # Guardian 3.5.4 changed a missing anonymous user from an error to a denial.
+        try:
+            checker = ObjectPermissionChecker(AnonymousUser())
+        except User.DoesNotExist:
+            with pytest.raises(User.DoesNotExist):
+                Client().get(url)
+        else:
+            assert checker.has_perm("view_publisher", world.pub) is False
+            assert ns.PublisherDetail.cv_has_access(AnonymousUser(), world.pub) is False
+            response = Client().get(url)
+            assert response.status_code == 200
+            trail = response.context["cv_breadcrumb"]
+            assert trail.items[1].title == "Penguin"
+            assert trail.resolve_items()[1]["url"] is None
 
 
 @pytest.mark.django_db

@@ -90,7 +90,7 @@ Support one bulk source per page.
 
 ### Which actions a user sees
 
-The toolbar offers an action only to a user who can enter its destination. In the example project, archiving
+The toolbar offers an action only when the destination's link check passes. In the example project, archiving
 needs the `change` permission and deleting needs `delete`. A user who may change documents but not delete them
 sees the archive button and no delete button. A user who may only view documents sees no toolbar, no selection column
 and no card checkboxes: the page looks like a list without bulk actions.
@@ -98,15 +98,17 @@ and no card checkboxes: the page looks like a list without bulk actions.
 For each key in `cv_bulk_actions`, in the configured order, the source calls the shared link check directly:
 
 1. Check the known immediate and higher ancestors, aligned with the destination's declared ancestry.
-2. Ask `cv_has_access(user, None)` for the destination's own permission.
+2. By default, ask `cv_has_access(user, None)` for the destination's own permission. A nested collection
+   can override `cv_has_access_for_parent(user, parent_obj)` to replace that check using the URL parent.
 3. Ask `cv_action_enabled(user, obj)` only after permission passes. `obj` is `None` for a top-level
    destination, or its URL parent for a nested destination.
 
-An earlier denial skips later hooks. The toolbar uses the source's guard state; it does not call
-`cv_get_parent_object` or the Cancel helper. A missing immediate parent makes a nested destination unavailable,
-including on a source without guard state. Known higher ancestors keep their declared levels; an unknown level
-is not fetched or replaced with a farther object. The real source view is supplied to a create hook only when
-it belongs to the target's own ViewSet; otherwise the hook receives `None`.
+An earlier denial skips later hooks. See [Permission by parent](link_access.md#permission-by-parent)
+for the Documents example and its independent request check. The toolbar uses the source's guard state.
+It does not call `cv_get_parent_object` or the Cancel helper. A missing immediate parent makes a nested
+destination unavailable, including on a source without guard state. Known higher ancestors keep their declared levels.
+An unknown level is not fetched or replaced with a farther object. The create hook receives the real source
+view only when it belongs to the target's own ViewSet. Otherwise the hook receives `None`.
 
 An action that fails admission leaves no markup, not a disabled button. This decides what is displayed;
 it does not authorize anything. The destination checks the user again on every submission, see
@@ -251,10 +253,11 @@ A filter that exists only on the source list is no authorization gate; shared re
 or an application queryset function used by both source and destination. A destination may narrow its
 `get_queryset()` further, but cannot widen the ViewSet and parent scope.
 
-The toolbar decides what to show from `cv_has_access`, not from `has_permission`. A destination that overrides
-`has_permission` to admit more users than its model permission must override `cv_has_access` the same way;
-otherwise those users can submit the action but never see its button. Context and list buttons follow the same
-rule. There is no setting that turns the toolbar check off.
+By default, the toolbar uses `cv_has_access` to check links. The destination checks `has_permission`
+separately on requests. If a custom `has_permission` admits more users than the model permission, mirror
+that policy in `cv_has_access_for_parent` for nested collections with a replacement rule. Use `cv_has_access`
+for the inherited default and top-level links. Otherwise eligible users can submit the action but never see
+its button. Context and list buttons follow the same rule. There is no setting that turns the toolbar check off.
 
 A visible button does not promise that the submission succeeds. The destination independently enforces:
 
@@ -325,13 +328,15 @@ For nested object and collection targets,
 it obtains the URL parent through `cv_get_parent_object`: a guarded request reuses its resolved parent without
 a query; without guard state the existing lookup can fetch it once. A missing row in the built-in lookup means
 unavailable; exceptions from project overrides propagate. Own permission still receives the target's own
-object, or `None` for a collection; state receives that own object or the URL parent respectively.
+object, or `None` for a collection by default. A nested collection can replace that permission check with
+`cv_has_access_for_parent(user, parent_obj)`. On success, state receives that own object or the URL parent respectively.
 Higher ancestors come only from guard state. Guardian Cancel keeps its actor rule and composition validation;
 queryset-only Guardian Cancel now checks the declared immediate-parent policy as well as known higher ancestors.
 Create targets run actor admission and declared parent gates before `cv_create_has_access`, so a true override
 cannot restore a denied return; a false override still denies. The default hook repeats its bounded immediate check.
 The parent-only non-create branch of `GuardianParentPermissionMixin` omits `cv_has_access`, including custom
-overrides, but checks actor, known higher ancestors, immediate parent and state. Ordinary links to that shape
+overrides, but checks actor, known higher ancestors, immediate parent and state. This Cancel branch also
+skips `cv_has_access_for_parent`. Ordinary links to that shape
 still ask the own hook: on a `PermissionRequired` base they can be hidden when the request allows, because the
 hook asks child model permission; a plain base follows its ordinary own hook. See
 [Link consumer migration](../migrating-1.0.md#link-access-hooks) and the

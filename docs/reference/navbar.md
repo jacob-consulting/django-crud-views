@@ -123,8 +123,12 @@ Private normalization helpers are not public API.
 
 For each owner item, the link check uses the owner object and that target's aligned known ancestors.
 Each child item uses the navbar owner as its immediate parent plus aligned known higher ancestors, in the order
-parent gate, own access, state hook (all applicable ancestor gates precede own access). Child own access receives
-`None` in `cv_has_access`; a nested Guardian create is asked through `cv_create_has_access`. That hook receives
+parent gate, own access, state hook (all applicable ancestor gates precede own access). By default, child
+collections receive `None` in `cv_has_access`. A child destination can override
+`cv_has_access_for_parent(user, parent_obj)` to replace that check using the navbar owner.
+See [Permission by parent](link_access.md#permission-by-parent) for the Documents example and its request check.
+
+A nested Guardian create uses `cv_create_has_access` for its own permission. That hook receives
 the real rendering view only when `rendering_view.cv_viewset is target.cv_viewset`, and `None` across ViewSets.
 Only after permission passes does the state hook receive the navbar owner.
 Denied or state-disabled items are

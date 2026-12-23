@@ -8,9 +8,11 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import urlencode
 
 if TYPE_CHECKING:
-    from django.contrib.auth.models import AbstractUser as User
+    from django.contrib.auth.models import AbstractUser, AnonymousUser
 
     from crud_views.lib.viewset import ViewSet
+
+    User = AbstractUser | AnonymousUser
 
 from typing import Self
 
@@ -551,6 +553,16 @@ class CrudView(metaclass=CrudViewMetaClass):
         return True
 
     @classmethod
+    def cv_has_access_for_parent(cls, user: User, parent_obj: Model) -> bool:
+        """Decide this nested collection's link permission for the supplied immediate parent.
+
+        With an unprotected parent (provider="none"), core views can receive an anonymous or inactive user.
+        Override to replace the default own permission, or call super() to require it too.
+        The destination must enforce its policy independently on requests.
+        """
+        return cls.cv_has_access(user, None)
+
+    @classmethod
     def _cv_link_permission(cls, user, obj, parent_obj, *, rendering_view=None) -> bool:
         """Private seam, not an extension point: parent gate followed by own permission.
 
@@ -567,23 +579,24 @@ class CrudView(metaclass=CrudViewMetaClass):
                 or _effective_provider(cls.cv_viewset.parent.viewset) == "none"
             ):
                 return False
+            if not cls.cv_object:
+                return cls.cv_has_access_for_parent(user, parent_obj)
         return cls.cv_has_access(user, obj)
 
     @classmethod
     def cv_action_enabled(cls, user: User, obj: Model | None = None) -> bool:
         """Whether the action is applicable to its current object, independently of permission.
 
-        cv_has_access answers "may you do this in principle?" (permission).
-        cv_action_enabled answers "is this action currently applicable to THIS
-        object?" (state) — e.g. an open/locked parent disables child create/delete.
-        Both must be true for the action button to render and the request to be
-        allowed. Default: always enabled.
+        A full link check evaluates state only after the destination's effective permission check
+        passes. For example, a locked parent can disable child creation. The default allows every
+        state. CrudViewPermissionRequiredMixin.has_permission() also checks state on requests.
+        A plain ListView must enforce its request policy separately.
 
         The request's cv_get_action_object defines obj: the view's own object, the immediate parent for a
         nested view without an own object (list or create), otherwise None. Package links pass that same
         object. A nested target with no known immediate parent is denied without calling state.
 
-        Requests and migrated link consumers call this only after permission passes. This includes context,
+        Migrated link consumers call this only after permission passes. This includes context,
         parent, sibling and child buttons, actions by view key in context and table rows, and card actions.
         Direct calls to this public hook do not check permission, so overrides must not assume that every
         caller has authorized the action.

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 from django import forms
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.auth.models import Group
 from django.core.exceptions import PermissionDenied
 from django.db import connection
@@ -12,6 +13,7 @@ from django.http import Http404, HttpResponse
 from django.test import RequestFactory, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.views.generic import View
+from guardian.shortcuts import assign_perm
 
 from crud_views.lib import views
 from crud_views.lib.ancestors import _resolved_parent
@@ -20,11 +22,14 @@ from crud_views.lib.view import CrudView
 from crud_views.lib.view.cancel import navigation_params
 from crud_views.lib.views import ActionView, ListViewPermissionRequired
 from crud_views.lib.viewset import AncestorPermissions, AncestorPolicy, ParentViewSet, ViewSet
+from crud_views_guardian.lib import views as guardian
 from crud_views_guardian.lib.mixins import GuardianParentPermissionMixin, GuardianQuerysetMixin
 from crud_views_guardian.lib.views import GuardianListViewPermissionRequired
 from crud_views_guardian.lib.viewset import GuardianViewSet
 from tests.test1.app.models import Book, Publisher
 from tests.test1.test_ancestor_authorization import _client, _url, _user, isolated_routes
+from tests.test1.test_bulk_flow import review_data
+from tests.test1.test_bulk_scope import post_selection
 
 pytestmark = pytest.mark.django_db
 
@@ -198,6 +203,7 @@ def exercise_destination(monkeypatch, book, actor, base, operation, nested, verb
     """Exercise inherited handlers and writes, excluding template link checks."""
     bases = (views.CreateViewParentMixin, base) if nested and operation == "create" else (base,)
     targets = []
+    modal = operation == "form" and nested
 
     class Page(*bases):
         if operation in ("form", "batch", "act"):
@@ -207,6 +213,7 @@ def exercise_destination(monkeypatch, book, actor, base, operation, nested, verb
         if operation in ("create", "update"):
             fields = ["title", "publisher"] if operation == "create" and not nested else ["title"]
         cv_action_messages = False
+        cv_modal = modal
 
         def action(self, context):
             self.object.title = "Saved"
@@ -226,19 +233,24 @@ def exercise_destination(monkeypatch, book, actor, base, operation, nested, verb
         def cv_check_request(self):
             events.append("hook")
             assert _resolved_parent(self) == (book.publisher if nested else None)
+            if targets and nested and not self.cv_object:
+                assert targets[0] is _resolved_parent(self)
             if operation == "list":
                 assert self.request._cv_cancel_restored
                 assert self.request.GET.dict() == {"page": "1"}
             return super().cv_check_request()
 
-    with book_route(Page, book, nested=nested) as (view, url):
+    guardian_create = base is guardian.GuardianCreateViewPermissionRequired
+    with book_route(Page, book, nested=nested, guardian=guardian_create) as (view, url):
         observe(monkeypatch, view, verb, events, "handler")
         observe(monkeypatch, view, "cv_get_atomic", events, "transaction")
         client = _client(actor)
         if verb == "post":
             observe(monkeypatch, view, "action" if operation == "act" else "cv_form_valid", events, "write")
-            response = client.post(url, {"title": "Saved", "publisher": book.publisher_id})
-            assert response.status_code == 302 and response.url == "/done/"
+            headers = {"X-CV-Modal": "true"} if modal else {}
+            response = client.post(url, {"title": "Saved", "publisher": book.publisher_id}, headers=headers)
+            assert response.status_code == (204 if modal else 302)
+            assert response["X-CV-Redirect" if modal else "Location"] == "/done/"
         else:
             data = {navigation_params()[2]: "1", "page": "1"} if operation == "list" else {}
             assert client.get(url, data).status_code == 200
@@ -670,6 +682,431 @@ def test_manage_dispatch_order(monkeypatch, member, enabled):
         response = _client(actor).get(_url(books, "manage"))
     assert response.status_code == (200 if member and enabled else 403)
     assert events == ["group"] + (["hook", "state"] if member else []) + (["handler"] if member and enabled else [])
+
+
+CORE = {
+    "list": views.ListViewPermissionRequired,
+    "card": views.CardListViewPermissionRequired,
+    "detail": views.DetailViewPermissionRequired,
+    "act": views.ActionViewPermissionRequired,
+    "create": views.CreateViewPermissionRequired,
+    "update": views.UpdateViewPermissionRequired,
+    "delete": views.DeleteViewPermissionRequired,
+    "form": views.CustomFormViewPermissionRequired,
+    "batch": views.CustomFormNoObjectViewPermissionRequired,
+}
+
+
+@pytest.mark.parametrize("base, operation, nested, verb", list(matrix_cases("core", CORE)))
+def test_core_dispatch_order(monkeypatch, book, base, operation, nested, verb):
+    actor = _user("editor", (Publisher, "view"), (Publisher, "change"), (Book, base.cv_permission))
+    events = []
+    observe(monkeypatch, PermissionRequiredMixin, "has_permission", events, "model")
+    exercise_destination(monkeypatch, book, actor, base, operation, nested, verb, events)
+    assert events == ["model", "state", "hook", "handler"] + (["transaction", "write"] if verb == "post" else [])
+
+
+@pytest.mark.parametrize("base", [views.UpdateViewPermissionRequired, guardian.GuardianCreateViewPermissionRequired])
+@pytest.mark.parametrize("case", ["login", "model", "state", "project"])
+def test_model_gate_stops(monkeypatch, book, base, case):
+    events = []
+    grants = [(Book, base.cv_permission)] if case in ("state", "project") else []
+    actor = None if case == "login" else _user("editor", *grants)
+
+    class Edit(base):
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            events.append("state")
+            return case != "state"
+
+        def cv_check_request(self):
+            events.append("hook")
+            raise PermissionDenied
+
+    observe(monkeypatch, PermissionRequiredMixin, "has_permission", events, "model")
+    with book_route(Edit, book, guardian=not base.cv_object) as (view, url):
+        observe(monkeypatch, view, "post", events, "handler")
+        response = _client(actor).post(url, {"title": "Changed"})
+    assert response.status_code == (302 if case == "login" else 403)
+    if case == "login":
+        assert response.url.startswith("/accounts/login/?next=")
+    if case == "login" and base is guardian.GuardianCreateViewPermissionRequired:
+        assert events == []  # Guardian redirects anonymous actors before checking add permission.
+    else:
+        assert events == ["model"] + (["state"] if grants else []) + (["hook"] if case == "project" else [])
+    assert list(Book.objects.values_list("title", flat=True)) == ["Original"]
+
+
+@pytest.mark.parametrize(
+    "base, operation, nested, verb",
+    list(matrix_cases("guardian", {"create": guardian.GuardianCreateViewPermissionRequired})),
+)
+def test_guardian_create_order(monkeypatch, book, base, operation, nested, verb):
+    actor = _user("writer", (Publisher, "change") if nested else (Book, "add"))
+    assert actor.has_perm("app.add_book") is not nested
+    events = []
+    observe(monkeypatch, PermissionRequiredMixin, "has_permission", events, "model")
+    exercise_destination(monkeypatch, book, actor, base, operation, nested, verb, events)
+    assert events == ([] if nested else ["model"]) + ["state", "hook", "handler"] + (
+        ["transaction", "write"] if verb == "post" else []
+    )
+
+
+@pytest.mark.parametrize(
+    "nested, stage",
+    [
+        pytest.param(depth == "nested", stage, id=f"bulk-{depth}-{stage}")
+        for depth in ("top", "nested")
+        for stage in ("get", "post-review", "post-execute")
+    ],
+)
+def test_bulk_dispatch_order(request, monkeypatch, nested, stage):
+    from tests.test1.app.views_bulk import BulkBookMarkView, BulkPublisherArchiveView
+
+    if nested:
+        view = BulkBookMarkView
+        client = request.getfixturevalue("client_user_bulk_book_change")
+        eligible = request.getfixturevalue("book")
+        blocked = Book.objects.create(publisher=Publisher.objects.create(name="Other"), title="Foreign")
+        coords = {"bulk_publisher_pk": eligible.publisher_id}
+    else:
+        view = BulkPublisherArchiveView
+        client = request.getfixturevalue("client_user_bulk_publisher_change")
+        eligible, _, blocked = request.getfixturevalue("bulk_publishers")
+        coords = {}
+    url = _url(view.cv_viewset, view.cv_key, **coords)
+    sibling = _url(view.cv_viewset, "list", **coords)
+    events, targets, rows = [], [], []
+
+    def state(cls, user, obj):
+        events.append("state")
+        targets.append(obj)
+        return True
+
+    def hook(self):
+        events.append("hook")
+        assert targets[-1] is _resolved_parent(self)
+        assert targets[-1] == (eligible.publisher if nested else None)
+
+    row_permission, check = view.cv_bulk_has_permission, view.cv_bulk_check
+
+    def has_permission(self, obj):
+        rows.append(("permission", obj))
+        return row_permission(self, obj)
+
+    def check_row(self, obj):
+        rows.append(("check", obj))
+        return check(self, obj)
+
+    observe(monkeypatch, PermissionRequiredMixin, "has_permission", events, "model")
+    monkeypatch.setattr(view, "cv_action_enabled", classmethod(state))
+    monkeypatch.setattr(view, "cv_check_request", hook)
+    observe(monkeypatch, view, "get", events, "get")
+    observe(monkeypatch, view, "post", events, "post")
+    monkeypatch.setattr(view, "cv_bulk_has_permission", has_permission)
+    monkeypatch.setattr(view, "cv_bulk_check", check_row)
+    observe(monkeypatch, view, "cv_form_valid", events, "write")
+    admission = ["model", "state", "hook"]
+    expected_rows = [("permission", eligible), ("check", eligible)]
+    if not nested:
+        expected_rows.extend([("permission", blocked), ("check", blocked)])
+    if stage == "get":
+        response = client.get(url)
+        assert response.status_code == 302 and response.url == sibling
+        assert events == [*admission, "get"] and rows == []
+    else:
+        response = post_selection(client, url, [eligible, blocked])
+        assert response.status_code == 200
+        assert events == [*admission, "post"] and rows == expected_rows
+        assert response.context["bulk_review"].objects == (eligible,)
+        data = review_data(response)
+        assert data["cv_bulk_blocked_ids"] == [str(blocked.pk)]
+        if stage == "post-execute":
+            first = rows[0][1]
+            events.clear()
+            rows.clear()
+            response = client.post(url, data)
+            assert response.status_code == 302 and response.url == sibling
+            assert events == [*admission, "post", "write"] and rows == expected_rows
+            assert rows[0][1] is not first
+    eligible.refresh_from_db()
+    blocked.refresh_from_db()
+    if nested:
+        assert eligible.title == ("Original (marked)" if stage == "post-execute" else "Original")
+        assert blocked.title == "Foreign"
+    else:
+        assert eligible.name == ("Alpha (archived)" if stage == "post-execute" else "Alpha")
+        assert blocked.name == "Locked Gamma"
+
+
+@pytest.mark.parametrize("case", ["ancestor", "state", "project", "row"])
+def test_bulk_stop(monkeypatch, book, case):
+    from tests.test1.app.views_bulk import BulkBookMarkView
+
+    grants = [(Book, "change"), (Publisher, "view")]
+    if case != "ancestor":
+        grants.append((Publisher, "change"))
+    actor = _user("writer", *grants)
+    events = []
+    view = BulkBookMarkView
+
+    def state(cls, user, obj):
+        events.append("state")
+        return case != "state"
+
+    def hook(self):
+        events.append("hook")
+        if case == "project":
+            raise PermissionDenied
+
+    def permission(self, obj):
+        events.append("row")
+        return False
+
+    observe(monkeypatch, PermissionRequiredMixin, "has_permission", events, "model")
+    monkeypatch.setattr(view, "cv_action_enabled", classmethod(state))
+    monkeypatch.setattr(view, "cv_check_request", hook)
+    monkeypatch.setattr(view, "cv_bulk_has_permission", permission)
+    for method in ("post", "cv_bulk_check", "cv_form_valid"):
+        observe(monkeypatch, view, method, events, method)
+    url = _url(view.cv_viewset, "mark", bulk_publisher_pk=book.publisher_id)
+    response = post_selection(_client(actor), url, [book], stage="execute")
+    assert response.status_code == (200 if case == "row" else 403)
+    assert (
+        events
+        == {
+            "ancestor": [],
+            "state": ["model", "state"],
+            "project": ["model", "state", "hook"],
+            "row": ["model", "state", "hook", "post", "row"],
+        }[case]
+    )
+    book.refresh_from_db()
+    assert book.title == "Original"
+
+
+def guardian_list_request(book, composition, operation, case):
+    nested = composition != "top"
+    parent_owned = composition in ("parent-first", "queryset-first")
+    core = CORE[operation]
+    stock = (
+        guardian.GuardianListViewPermissionRequired
+        if operation == "list"
+        else guardian.GuardianCardListViewPermissionRequired
+    )
+    bases = {
+        "top": (stock,),
+        "queryset": (GuardianQuerysetMixin, core),
+        "parent-first": (stock,),
+        "queryset-first": (GuardianQuerysetMixin, GuardianParentPermissionMixin, core),
+    }[composition]
+    grants = [] if case in ("ancestor", "unprotected") else [(Publisher, "view")]
+    actor = _user("reader", *grants)
+    if case == "inactive":
+        actor.is_active = False
+        actor.save()
+    Book.objects.create(publisher=book.publisher, title="Private")
+    if case != "empty":
+        assign_perm("app.view_book", actor, book)
+    if nested:
+        foreign = Book.objects.create(publisher=Publisher.objects.create(name="Other"), title="Foreign")
+        assign_perm("app.view_book", actor, foreign)
+
+    events, targets, helpers, visible = [], [], [], []
+
+    class Rule:
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            events.append("state")
+            assert user == actor
+            targets.append(obj)
+            return case != "disabled"
+
+    class Books(Rule, *bases):
+        def _guardian_check_parent_state(self, user):
+            parent = _resolved_parent(self)
+            try:
+                return super()._guardian_check_parent_state(user)
+            finally:
+                assert targets == [book.publisher] and targets[0] is parent
+
+        def cv_get_parent_object(self):
+            assert composition == "queryset", "Only the queryset-only child should use this helper"
+            obj = super().cv_get_parent_object()
+            assert obj is _resolved_parent(self)
+            helpers.append(obj)
+            return obj
+
+        def cv_check_request(self):
+            events.append("hook")
+            if case == "project":
+                raise PermissionDenied
+
+        def get(self, *args, **kwargs):
+            events.append("handler")
+            return super().get(*args, **kwargs)
+
+        def get_queryset(self):
+            events.append("filter")
+            return super().get_queryset()
+
+        def render_to_response(self, context, **kwargs):
+            visible.extend(context["object_list"])
+            return HttpResponse()
+
+    provider = "none" if case == "unprotected" else None
+    with (
+        book_route(Books, book, nested=nested, guardian=True, provider=provider) as (_, url),
+        override_settings(
+            AUTHENTICATION_BACKENDS=[
+                "django.contrib.auth.backends.AllowAllUsersModelBackend",
+                "guardian.backends.ObjectPermissionBackend",
+            ]
+        ),
+    ):
+        response = _client(None if case == "anonymous" else actor).get(url)
+    if case in ("ancestor", "inactive", "anonymous"):
+        assert response.status_code == (302 if case == "anonymous" else 403)
+        assert events == targets == helpers == []
+        return
+    order = ["state", "hook"] if parent_owned else ["hook", "state"]
+    if case in ("project", "disabled"):
+        stop = "hook" if case == "project" else "state"
+        assert response.status_code == 403
+        assert events == order[: order.index(stop) + 1]
+    else:
+        assert response.status_code == 200 and events == [*order, "handler", "filter"]
+        assert visible == ([] if case == "empty" else [book])
+    assert targets == ([book.publisher if nested else None] if "state" in events else [])
+    if composition == "queryset" and targets:
+        assert len(helpers) == 1 and targets[0] is helpers[0]
+    else:
+        assert helpers == []
+
+
+LIST_COMPOSITIONS = ("top", "queryset", "parent-first", "queryset-first")
+
+
+@pytest.mark.parametrize(
+    "composition, operation",
+    [
+        pytest.param(composition, operation, id=f"guardian-{composition}-{operation}-get")
+        for composition in LIST_COMPOSITIONS
+        for operation in ("list", "card")
+    ],
+)
+def test_guardian_list_order(book, composition, operation):
+    guardian_list_request(book, composition, operation, "one")
+
+
+@pytest.mark.parametrize("composition", LIST_COMPOSITIONS)
+@pytest.mark.parametrize("case", ["empty", "disabled", "project", "inactive", "anonymous"])
+def test_guardian_list_admission(book, composition, case):
+    guardian_list_request(book, composition, "card", case)
+
+
+@pytest.mark.parametrize("composition", ["queryset", "parent-first", "queryset-first"])
+@pytest.mark.parametrize("case", ["unprotected", "ancestor"])
+def test_guardian_list_parent_policy(book, composition, case):
+    guardian_list_request(book, composition, "list", case)
+
+
+GUARDIAN_OBJECT = {
+    "detail": guardian.GuardianDetailViewPermissionRequired,
+    "update": guardian.GuardianUpdateViewPermissionRequired,
+    "delete": guardian.GuardianDeleteViewPermissionRequired,
+    "act": guardian.GuardianActionViewPermissionRequired,
+}
+
+
+def guardian_object_request(monkeypatch, book, base, operation, nested, verb, stop=None):
+    actor = _user("reader", (Publisher, "view"), (Publisher, "change"))
+    if stop != "first-permission":
+        assign_perm(f"app.{base.cv_permission}_book", actor, book)
+    events, checks, states, returned = [], [], [], []
+
+    class Page(base):
+        if operation == "act":
+            cv_key = cv_path = "act"
+            cv_action_messages = False
+        if operation == "update":
+            fields = ["title"]
+
+        def cv_check_request(self):
+            events.append("hook")
+            assert self.cv_get_action_object() == book
+
+        def _check_object_perm(self, user, perm, obj):
+            events.append("permission")
+            assert obj == book and user == actor
+            checks.append(obj)
+            allowed = super()._check_object_perm(user, perm, obj)
+            # A second lookup may face an additional project restriction.
+            return allowed and not (stop == "second-permission" and len(checks) == 2)
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            events.append("state")
+            assert user == actor and checks[-1] is obj
+            states.append(obj)
+            return not (stop == "first-state" or (stop == "second-state" and len(states) == 2))
+
+        def get_object(self, queryset=None):
+            obj = super().get_object(queryset)
+            assert states[-1] is obj
+            returned.append(obj)
+            return obj
+
+        def render_to_response(self, context, **kwargs):
+            return HttpResponse()
+
+        def action(self, context):
+            self.object.title = "Saved"
+            self.object.save()
+            return True
+
+    with book_route(Page, book, nested=nested, guardian=True) as (view, url):
+        observe(monkeypatch, view, verb, events, "handler")
+        if stop == "wrong-parent":
+            Book.objects.filter(pk=book.pk).update(publisher=Publisher.objects.create(name="Other"))
+        response = getattr(_client(actor), verb)(url, {"title": "Saved"})
+    assert (
+        events
+        == {
+            "wrong-parent": ["hook"],
+            "first-permission": ["hook", "permission"],
+            "first-state": ["hook", "permission", "state"],
+            "second-permission": ["hook", "permission", "state", "handler", "permission"],
+            "second-state": ["hook", "permission", "state", "handler", "permission", "state"],
+            None: ["hook", "permission", "state", "handler", "permission", "state"],
+        }[stop]
+    )
+    if len(checks) == 2:
+        assert checks[0] is not checks[1]
+    if stop:
+        assert response.status_code == (404 if stop == "wrong-parent" else 403)
+        assert len(returned) == (1 if stop.startswith("second") else 0)
+        book.refresh_from_db()
+        assert book.title == "Original"
+    else:
+        assert response.status_code == (200 if verb == "get" else 302)
+        assert len(returned) == 2
+        if verb == "post":
+            assert Book.objects.filter(pk=book.pk, title="Saved").exists() == (operation != "delete")
+            if operation == "delete":
+                assert not Book.objects.filter(pk=book.pk).exists()
+
+
+@pytest.mark.parametrize("base, operation, nested, verb", list(matrix_cases("guardian", GUARDIAN_OBJECT)))
+def test_guardian_object_order(monkeypatch, book, base, operation, nested, verb):
+    guardian_object_request(monkeypatch, book, base, operation, nested, verb)
+
+
+@pytest.mark.parametrize(
+    "stop", ["first-permission", "first-state", "second-permission", "second-state", "wrong-parent"]
+)
+def test_guardian_object_refusal(monkeypatch, book, stop):
+    guardian_object_request(monkeypatch, book, GUARDIAN_OBJECT["update"], "update", True, "post", stop)
 
 
 def test_dispatch_inventory(request):

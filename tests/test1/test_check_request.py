@@ -1,11 +1,22 @@
 """Destination checks observed through real routes, independently of access-trace deduplication."""
 
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 
 import pytest
-from django.http import HttpResponse
+from django import forms
+from django.contrib.auth.models import Group
+from django.core.exceptions import PermissionDenied
+from django.db import connection
+from django.http import Http404, HttpResponse
+from django.test import RequestFactory, override_settings
+from django.test.utils import CaptureQueriesContext
+from django.views.generic import View
 
+from crud_views.lib import views
 from crud_views.lib.ancestors import _resolved_parent
+from crud_views.lib.settings import crud_views_settings
+from crud_views.lib.view import CrudView
+from crud_views.lib.view.cancel import navigation_params
 from crud_views.lib.views import ActionView, ListViewPermissionRequired
 from crud_views.lib.viewset import AncestorPermissions, AncestorPolicy, ParentViewSet, ViewSet
 from crud_views_guardian.lib.mixins import GuardianParentPermissionMixin, GuardianQuerysetMixin
@@ -155,3 +166,506 @@ def test_guardian_state_ownership(book, nested, enabled, expected):
     assert targets == [book.publisher if nested else None]
     if nested:
         assert targets[0] is parents[0]
+
+
+def observe(monkeypatch, owner, name, events, label):
+    """Observe entry while keeping the original instance method, including its return value."""
+    original = getattr(owner, name)
+
+    def spy(self, *args, **kwargs):
+        events.append(label)
+        return original(self, *args, **kwargs)
+
+    monkeypatch.setattr(owner, name, spy)
+
+
+class TitleForm(forms.Form):
+    title = forms.CharField()
+
+
+def matrix_cases(family, bases):
+    for operation, base in bases.items():
+        for depth in ("top", "nested"):
+            for verb in ("get", "post"):
+                if hasattr(base, verb):
+                    yield pytest.param(
+                        base, operation, depth == "nested", verb, id=f"{family}-{depth}-{operation}-{verb}"
+                    )
+
+
+def exercise_destination(monkeypatch, book, actor, base, operation, nested, verb, events):
+    """Exercise inherited handlers and writes, excluding template link checks."""
+    bases = (views.CreateViewParentMixin, base) if nested and operation == "create" else (base,)
+    targets = []
+
+    class Page(*bases):
+        if operation in ("form", "batch", "act"):
+            cv_key = cv_path = operation
+        if operation in ("form", "batch"):
+            form_class = TitleForm
+        if operation in ("create", "update"):
+            fields = ["title", "publisher"] if operation == "create" and not nested else ["title"]
+        cv_action_messages = False
+
+        def action(self, context):
+            self.object.title = "Saved"
+            self.object.save(update_fields=["title"])
+            return True
+
+        def render_to_response(self, context, **kwargs):
+            return HttpResponse()
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            assert user == actor
+            events.append("state")
+            targets.append(obj)
+            return True
+
+        def cv_check_request(self):
+            events.append("hook")
+            assert _resolved_parent(self) == (book.publisher if nested else None)
+            if operation == "list":
+                assert self.request._cv_cancel_restored
+                assert self.request.GET.dict() == {"page": "1"}
+            return super().cv_check_request()
+
+    with book_route(Page, book, nested=nested) as (view, url):
+        observe(monkeypatch, view, verb, events, "handler")
+        observe(monkeypatch, view, "cv_get_atomic", events, "transaction")
+        client = _client(actor)
+        if verb == "post":
+            observe(monkeypatch, view, "action" if operation == "act" else "cv_form_valid", events, "write")
+            response = client.post(url, {"title": "Saved", "publisher": book.publisher_id})
+            assert response.status_code == 302 and response.url == "/done/"
+        else:
+            data = {navigation_params()[2]: "1", "page": "1"} if operation == "list" else {}
+            assert client.get(url, data).status_code == 200
+    assert targets == [book if base.cv_object else book.publisher if nested else None]
+    if verb == "post":
+        if operation == "delete":
+            assert not Book.objects.filter(pk=book.pk).exists()
+        elif operation in ("create", "update", "act"):
+            saved = Book.objects.get(title="Saved", publisher=book.publisher)
+            assert (saved.pk != book.pk) == (operation == "create")
+
+
+PLAIN = {
+    "list": views.ListView,
+    "card": views.CardListView,
+    "detail": views.DetailView,
+    "act": ActionView,
+    "create": views.CreateView,
+    "update": views.UpdateView,
+    "delete": views.DeleteView,
+    "form": views.CustomFormView,
+    "batch": views.CustomFormNoObjectView,
+}
+
+
+@pytest.mark.parametrize("base, operation, nested, verb", list(matrix_cases("plain", PLAIN)))
+def test_plain_dispatch_matrix(monkeypatch, book, base, operation, nested, verb):
+    actor = _user("editor", (Publisher, "view"), (Publisher, "change"))
+    events = []
+    exercise_destination(monkeypatch, book, actor, base, operation, nested, verb, events)
+    assert events == ["hook", "state", "handler"] + (["transaction", "write"] if verb == "post" else [])
+
+
+def unregistered_collection(actor):
+    events = []
+
+    class Collection(CrudView, View):
+        cv_object = False
+        cv_viewset = None
+
+        def cv_check_request(self):
+            events.append("hook")
+
+        def cv_get_parent_object(self):
+            pytest.fail("No parent on this view")
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            assert user is actor and obj is None
+            events.append("state")
+            return False
+
+        def get(self, request):
+            pytest.fail("Disabled collection reached GET")
+
+    request = RequestFactory().get("/")
+    request.user = actor
+    with pytest.raises(PermissionDenied):
+        Collection.as_view()(request)
+    assert events == ["hook", "state"]
+
+
+@pytest.mark.parametrize(
+    "case, status",
+    [
+        ("unregistered", None),
+        ("response", 409),
+        ("cooperative", 409),
+        ("denied", 403),
+        ("hidden", 404),
+        ("error", None),
+        ("login", 302),
+        ("inactive", 403),
+        ("ancestor", 403),
+        ("missing-parent", 404),
+        ("missing-child", 404),
+        ("wrong-parent", 404),
+    ],
+)
+def test_plain_dispatch_stop(monkeypatch, book, case, status):
+    if case == "unregistered":
+        return unregistered_collection(_user("reader"))
+    actor = _user("editor", (Publisher, "change"))
+    events = []
+    if case == "ancestor":
+        actor.user_permissions.clear()
+    if case == "inactive":
+        actor.is_active = False
+        actor.save()
+
+    class SecondCheck:
+        def cv_check_request(self):
+            events.append("second")
+            return HttpResponse("Stop", status=409, headers={"X-Reason": "policy"})
+
+    class Edit(SecondCheck, views.UpdateView):
+        fields = ["title"]
+
+        def cv_check_request(self):
+            events.append("hook")
+            if case == "cooperative":
+                return super().cv_check_request()
+            if case == "response":
+                return HttpResponse("Stop", status=409, headers={"X-Reason": "policy"})
+            if case == "denied":
+                raise PermissionDenied
+            if case == "hidden":
+                raise Http404
+            if case == "error":
+                raise RuntimeError("application error")
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            events.append("state")
+            return True
+
+    with book_route(Edit, book, nested=True) as (view, url):
+        for method in ("post", "cv_get_atomic", "cv_form_valid"):
+            observe(monkeypatch, view, method, events, method)
+        if case == "missing-parent":
+            url = _url(view.cv_viewset, "update", **{view.cv_viewset.parent.name + "_pk": 99999}, pk=book.pk)
+        if case == "missing-child":
+            url = _url(view.cv_viewset, "update", **{view.cv_viewset.parent.name + "_pk": book.publisher_id}, pk=99999)
+        if case == "wrong-parent":
+            Book.objects.filter(pk=book.pk).update(publisher=Publisher.objects.create(name="Other"))
+        with override_settings(AUTHENTICATION_BACKENDS=["django.contrib.auth.backends.AllowAllUsersModelBackend"]):
+            client = _client(None if case == "login" else actor)
+            if case == "error":
+                with pytest.raises(RuntimeError, match="application error"):
+                    client.post(url, {"title": "Changed"})
+            else:
+                response = client.post(url, {"title": "Changed"})
+                assert response.status_code == status
+                if status == 409:
+                    assert response.content == b"Stop" and response["X-Reason"] == "policy"
+                if case == "login":
+                    assert response.url.startswith("/accounts/login/?next=")
+                if case in ("login", "inactive", "ancestor", "missing-parent"):
+                    assert client.delete(url).status_code == status
+    early = case in ("login", "inactive", "ancestor", "missing-parent")
+    assert events == ([] if early else ["hook", "second"] if case == "cooperative" else ["hook"])
+    book.refresh_from_db()
+    assert book.title == "Original"
+
+
+@pytest.mark.parametrize("modal", [False, True])
+@pytest.mark.parametrize("invalid", [False, True, 0, ""])
+def test_invalid_return_stops_dispatch(book, modal, invalid, monkeypatch):
+    events = []
+
+    class Edit(views.UpdateView):
+        cv_modal = modal
+        fields = ["title"]
+
+        def cv_check_request(self):
+            events.append("hook")
+            return invalid
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            events.append("state")
+            return True
+
+    with book_route(Edit, book) as (view, url):
+        for method in ("post", "cv_get_atomic", "cv_form_valid"):
+            observe(monkeypatch, view, method, events, method)
+        request = RequestFactory().post(url, {"title": "Changed"})
+        request.user = _user("editor")
+        # Invalid values have no response contract. Modal header patching may reject them.
+        with suppress(AttributeError, TypeError, ValueError):
+            view.as_view()(request, pk=book.pk)
+    assert events == ["hook"]
+    book.refresh_from_db()
+    assert book.title == "Original"
+
+
+def selects(captured, model):
+    table = connection.ops.quote_name(model._meta.db_table)
+    return sum(query["sql"].startswith("SELECT") and f"FROM {table}" in query["sql"] for query in captured)
+
+
+@pytest.mark.parametrize("operation", ["update", "act", "post-only", "delete", "restored-delete"])
+def test_plain_methods(book, operation):
+    actor = _user("editor")
+    client = _client(actor)
+    events = []
+
+    class Disabled:
+        def cv_check_request(self):
+            events.append("hook")
+            if operation == "update":
+                assert "PUT" in self._allowed_methods()
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            events.append("state")
+            assert obj == book
+            return False
+
+    class Edit(Disabled, views.UpdateView):
+        fields = ["title"]
+
+    class Act(Disabled, ActionView):
+        cv_key = cv_path = "act"
+        if operation == "post-only":
+            http_method_names = ["post", "options"]
+
+    class Delete(Disabled, views.DeleteView):
+        cv_modal = True
+        if operation == "restored-delete":
+            http_method_names = list(View.http_method_names)
+
+    if operation == "update":
+        base, denied, unsupported = Edit, ["get", "head", "put", "post"], "delete"
+    elif operation in ("act", "post-only"):
+        base, denied, unsupported = Act, ["post"], "get"
+    else:
+        base, denied, unsupported = Delete, ["post"], "delete"
+
+    with book_route(base, book) as (view, url):
+        for verb in denied:
+            events.clear()
+            response = getattr(client, verb)(url, {"title": "Changed"})
+            assert response.status_code == 403
+            assert events == ["hook", "state"]
+
+        if base is Act:
+            events.clear()
+            request = RequestFactory().post(url)
+            request.user = actor
+            request.method = "post"
+            with pytest.raises(PermissionDenied):
+                view.as_view()(request, pk=book.pk)
+            assert events == ["hook", "state"]
+
+        for verb, status in (("options", 200), (unsupported, 405)):
+            events.clear()
+            with CaptureQueriesContext(connection) as captured:
+                response = getattr(client, verb)(url)
+            assert response.status_code == status
+            assert events == ["hook"]
+            assert selects(captured, Book) == 0
+            allowed = {method.strip() for method in response["Allow"].split(",")}
+            assert "DELETE" not in allowed
+            if base is Act:
+                assert allowed == {"POST", "OPTIONS"}
+            else:
+                assert {"GET", "POST", "OPTIONS"} <= allowed
+            if base is Delete:
+                assert "X-CV-Modal" in response["Vary"]
+    book.refresh_from_db()
+    assert book.title == "Original"
+
+
+@pytest.mark.parametrize(
+    "case, reads, expected",
+    [
+        ("default", 1, ["hook", "handler"]),
+        ("patched", 1, ["hook", "handler"]),
+        ("allow", 2, ["hook", "state", "handler"]),
+        ("lookup", 3, ["hook", "state", "handler"]),
+        ("disabled", 1, ["hook", "state"]),
+        ("refuse", 0, ["hook"]),
+        ("parent", 0, ["hook", "parent", "state", "handler"]),
+    ],
+)
+def test_plain_cost(book, case, reads, expected, monkeypatch):
+    actor = _user("reader", (Publisher, "view"))
+    events, targets = [], []
+    client = _client(actor)
+
+    class Detail(views.DetailView):
+        def get(self, request, **kwargs):
+            events.append("handler")
+            assert self.get_object() == book
+            return HttpResponse()
+
+    class Rule:
+        def cv_check_request(self):
+            events.append("hook")
+            if case == "refuse":
+                raise PermissionDenied
+            if case == "lookup":
+                assert self.cv_get_action_object() == book
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            events.append("state")
+            targets.append(obj)
+            return case != "disabled"
+
+    class CheckedDetail(Rule, Detail):
+        pass
+
+    class Collection(Rule, views.ListView):
+        def cv_get_parent_object(self):
+            events.append("parent")
+            parent = super().cv_get_parent_object()
+            assert parent is _resolved_parent(self)
+            return parent
+
+        def get(self, request, **kwargs):
+            events.append("handler")
+            assert targets[0] is _resolved_parent(self)
+            return HttpResponse()
+
+    if case in ("default", "patched"):
+        observe(monkeypatch, Detail, "cv_check_request", events, "hook")
+    if case == "patched":
+        monkeypatch.setattr(CrudView, "cv_action_enabled", classmethod(Rule.cv_action_enabled.__func__))
+    base = Detail if case in ("default", "patched") else Collection if case == "parent" else CheckedDetail
+    with book_route(base, book, nested=True) as (_, url), CaptureQueriesContext(connection) as captured:
+        response = client.get(url)
+    assert response.status_code == (403 if case in ("disabled", "refuse") else 200)
+    assert events == expected
+    assert selects(captured, Book) == reads
+    assert selects(captured, Publisher) == 1
+    if "state" in expected:
+        assert targets == [book.publisher if case == "parent" else book]
+
+
+def test_fresh_state_after_edit_form_opens(book):
+    actor = _user("editor", (Publisher, "change"))
+    client = _client(actor)
+    events = []
+
+    class Edit(views.UpdateView):
+        fields = ["title"]
+
+        def cv_check_request(self):
+            events.append(("hook", self.cv_get_action_object().title))
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            events.append(("state", obj.title))
+            return obj.title != "Locked"
+
+        def render_to_response(self, context, **kwargs):
+            return HttpResponse()
+
+    with book_route(Edit, book, nested=True) as (_, url):
+        assert client.get(url).status_code == 200
+        Book.objects.filter(pk=book.pk).update(title="Locked")
+        assert client.post(url, {"title": "Change"}).status_code == 403
+    assert events == [("hook", "Original"), ("state", "Original"), ("hook", "Locked"), ("state", "Locked")]
+    book.refresh_from_db()
+    assert book.title == "Locked"
+
+
+@pytest.mark.parametrize("modal", [False, True])
+@pytest.mark.parametrize("case", ["valid", "invalid", "response", "login"])
+def test_modal_dispatch(book, modal, case):
+    actor = _user("editor", (Publisher, "change"))
+    events = []
+
+    class Form(views.CustomFormView):
+        cv_key = cv_path = "form"
+        cv_modal = True
+        form_class = TitleForm
+
+        def cv_check_request(self):
+            events.append("hook")
+            if case == "response":
+                return HttpResponse("Stop", status=409, headers={"X-Reason": "policy"})
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            events.append("state")
+            return True
+
+        def cv_form_valid(self, context):
+            events.append("write")
+            self.object.title = context["form"].cleaned_data["title"]
+            self.object.save()
+
+        def render_to_response(self, context, **kwargs):
+            assert "title" in context["form"].errors
+            return HttpResponse()
+
+    with book_route(Form, book, nested=True) as (_, url):
+        headers = {"X-CV-Modal": "true"} if modal else {}
+        client = _client(None if case == "login" else actor)
+        response = client.post(url, {"title": "" if case == "invalid" else "Saved"}, headers=headers)
+    assert "X-CV-Modal" in response["Vary"]
+    if case == "login":
+        assert response.status_code == 302 and response.url.startswith("/accounts/login/?next=")
+        assert events == []
+    elif case == "response":
+        assert (response.status_code, response.content, response["X-Reason"]) == (409, b"Stop", "policy")
+        assert events == ["hook"]
+    elif case == "invalid":
+        assert response.status_code == (422 if modal else 200)
+        assert events == ["hook", "state"]
+    else:
+        assert response.status_code == (204 if modal else 302)
+        assert response["X-CV-Redirect" if modal else "Location"] == "/done/"
+        assert events == ["hook", "state", "write"]
+    book.refresh_from_db()
+    assert book.title == ("Saved" if case == "valid" else "Original")
+
+
+@pytest.mark.parametrize("member, enabled", [(False, True), (True, False), (True, True)])
+def test_manage_dispatch_order(monkeypatch, member, enabled):
+    monkeypatch.setattr(crud_views_settings, "manage_views_enabled", "yes")
+    actor = _user("developer")
+    if member:
+        actor.groups.add(Group.objects.get_or_create(name=crud_views_settings.manage_group)[0])
+    events = []
+
+    def build(sfx):
+        books = ViewSet(name=f"managebooks{sfx}", model=Book)
+        return books, [books]
+
+    def state(cls, user, obj):
+        events.append("state")
+        assert user == actor and obj is None
+        return enabled
+
+    def get(self, request):
+        events.append("handler")
+        return HttpResponse()
+
+    with isolated_routes(build) as books:
+        view = books.get_view_class("manage")
+        observe(monkeypatch, view, "has_permission", events, "group")
+        observe(monkeypatch, view, "cv_check_request", events, "hook")
+        monkeypatch.setattr(view, "cv_action_enabled", classmethod(state))
+        monkeypatch.setattr(view, "get", get)
+        response = _client(actor).get(_url(books, "manage"))
+    assert response.status_code == (200 if member and enabled else 403)
+    assert events == ["group"] + (["hook", "state"] if member else []) + (["handler"] if member and enabled else [])

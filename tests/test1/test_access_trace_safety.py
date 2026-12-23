@@ -13,11 +13,20 @@ from django.http import Http404, HttpResponse, HttpResponseRedirect
 from django.template.loader import render_to_string
 from django.test import RequestFactory
 from django.utils import translation
+from django.views.generic import View
 from lxml import html
 
 from crud_views.lib.access_trace import AccessRecorder, get_recorder, recording
-from crud_views.lib.views import DetailView, DetailViewPermissionRequired, ListView
+from crud_views.lib.view import CrudView
+from crud_views.lib.views import (
+    ActionView,
+    ActionViewPermissionRequired,
+    DetailView,
+    DetailViewPermissionRequired,
+    ListView,
+)
 from crud_views.lib.viewset import ParentViewSet, ViewSet
+from crud_views.management.commands import cv_access
 from crud_views_guardian.lib.mixins import GuardianObjectPermissionMixin
 from crud_views_guardian.lib.views import GuardianDetailViewPermissionRequired
 from crud_views_guardian.lib.viewset import GuardianViewSet
@@ -375,6 +384,107 @@ def test_check_request_state(enabled):
         assert state.result == ("passed" if enabled else "denied")
         assert result.outcome == ("allowed" if enabled else "denied")
         assert result.decided_by == (None if enabled else state.n)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "shape", ["action", "post-options", "excluded-get", "custom-post", "put-only", "detail", "required"]
+)
+def test_check_request_method_limits(shape, client):
+    calls = []
+
+    class Collection(CrudView, View):
+        cv_object = False
+
+    class PostOnly(Collection):
+        post = explode
+
+    class PutOnly(Collection):
+        put = explode
+
+    base = {
+        "custom-post": PostOnly,
+        "put-only": PutOnly,
+        "detail": DetailView,
+        "required": ActionViewPermissionRequired,
+    }.get(shape, ActionView)
+
+    class Project(base):
+        action = explode
+        if shape in {"post-options", "excluded-get"}:
+            http_method_names = ["post", "options"]
+        if shape in {"excluded-get", "detail"}:
+            get = explode
+
+        def cv_check_request(self):
+            calls.append(self.request.method)
+
+        def get_queryset(self):
+            calls.append("lookup")
+            return super().get_queryset()
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            calls.append(("state", obj))
+            return False
+
+    def build(sfx):
+        vs = ViewSet(model=Publisher, name="checkmethod" + sfx)
+        view = register(Project, vs)
+        return (vs, view), [vs]
+
+    with isolated_routes(build) as (vs, view):
+        obj = Publisher.objects.create(name="existing")
+        user = _user("disabled")
+        if shape == "required":
+            grant(user, vs, "change")
+        url = _url(vs, "tested", **({"pk": obj.pk} if view.cv_object else {}))
+        names = view.http_method_names
+        methods = list(names)
+        original_get = getattr(view, "get", None)
+        result = trace(url, user)
+        assert view.http_method_names is names and names == methods
+        assert getattr(view, "get", None) is original_get
+        states = [s for s in result.steps if s.kind == "action_state"]
+        if shape not in {"required", "detail"}:
+            assert states == []
+            assert result.outcome == "allowed" and result.decided_by is None
+        notes = [s for s in result.steps if s.kind == "limitation" and s.key == "method"]
+        if shape in {"detail", "put-only"}:
+            assert notes == []
+        else:
+            (note,) = notes
+            assert note.result == "not_evaluated"
+            assert note.how == "dispatch_action_state"
+            data = json.loads(cv_access._format_json(result))
+            assert data["steps"][note.n - 1]["how"] == note.how
+            assert note.how in cv_access._format_text(result)
+            row = render_to_string("crud_views/includes/access_trace.html", {"step": note})
+            assert note.how in row and note.message in row
+
+        if shape in {"required", "detail"}:
+            (state,) = states
+            assert result.outcome == state.result == "denied"
+            assert result.decided_by == state.n
+            assert state.object == {"model": "app.publisher", "pk": str(obj.pk)}
+            if shape == "required":
+                assert calls == ["lookup", ("state", obj)]
+                assert state.source == "CrudViewPermissionRequiredMixin.has_permission"
+            else:
+                assert calls == ["GET", "lookup", ("state", obj)]
+                assert state.source == "CrudView._cv_check_dispatch_state"
+            return
+
+        lookups = ["lookup"] if view.cv_object else []
+        assert calls == ["GET", *lookups]
+        calls.clear()
+        client.force_login(user)
+        assert client.get(url).status_code == 405
+        assert calls == ["GET"]
+        if shape != "put-only":
+            calls.clear()
+            assert client.post(url).status_code == 403
+            assert calls == ["POST", *lookups, ("state", obj if view.cv_object else None)]
 
 
 @pytest.mark.django_db

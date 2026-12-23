@@ -285,3 +285,124 @@ Shared dispatch skips its new state work for those methods. If the hook continue
 its `Allow` header, GET on a POST-only `ActionView` returns 405 and `DeleteView` rejects HTTP DELETE
 with 405. A delete requires a validated POST. Earlier model and state checks, redirects, 403s and 404s
 keep their precedence. An unsupported method can reach project code and grants no right to write.
+
+## Practical recipes
+
+Choose one alternative at a time. Replace the indicated class or method in `views.py` and keep the
+imports from the example. Register only one view per operation on the ViewSet.
+
+### Keep Django permissions and add a project rule
+
+Replace `DocumentUpdate` with this permission-required version. A user needs both Django's
+`change_document` permission and an editor or manager role. The inherited link check comes from
+`super()`. On a request Django's permission check and the publication check run before the project
+rule. Returning the result of `super().cv_check_request()` preserves other project checks.
+
+```python
+from crud_views.lib.views import UpdateViewPermissionRequired
+
+
+class DocumentUpdate(UpdateViewPermissionRequired):
+    cv_viewset = cv_document
+    form_class = DocumentForm
+
+    @classmethod
+    def cv_has_access(cls, user, obj=None):
+        return obj is not None and super().cv_has_access(user, obj) and can_edit_document(user, obj)
+
+    def cv_check_request(self):
+        if not can_edit_document(self.request.user, self.cv_get_action_object()):
+            raise PermissionDenied
+        return super().cv_check_request()
+
+    @classmethod
+    def cv_action_enabled(cls, user, obj=None):
+        return obj is not None and not obj.published
+```
+
+### Share identical link and request permission rules
+
+If your plain object views use identical rules for links and requests, you can define this mixin
+in your application. Put it before `UpdateView` so its method runs. Replace the original `DocumentUpdate`
+with the class below.
+
+```python
+class ObjectPermissionMixin:
+    def cv_check_request(self):
+        obj = self.cv_get_action_object()
+        if not self.cv_has_access(self.request.user, obj):
+            raise PermissionDenied
+        return super().cv_check_request()
+
+
+class DocumentUpdate(ObjectPermissionMixin, UpdateView):
+    cv_viewset = cv_document
+    form_class = DocumentForm
+
+    @classmethod
+    def cv_has_access(cls, user, obj=None):
+        return obj is not None and can_edit_document(user, obj)
+
+    @classmethod
+    def cv_action_enabled(cls, user, obj=None):
+        return obj is not None and not obj.published
+```
+
+This mixin explicitly calls `cv_has_access`. The framework still handles state.
+Keep collection checks explicit. A nested collection can have a parent as its action object
+while `cv_has_access` expects `None`.
+
+### Return 404 for a project refusal
+
+To conceal a document from someone outside the editing roles, replace `cv_check_request` on the plain
+`DocumentUpdate`. Add the import at module level and put the method inside the class. Keep the link
+and publication rules.
+
+```python
+from django.http import Http404
+
+
+def cv_check_request(self):
+    if not can_edit_document(self.request.user, self.cv_get_action_object()):
+        raise Http404
+    return super().cv_check_request()
+```
+
+This changes only the project's refusal. Earlier framework responses keep their status.
+An editor who passes the project check still receives 403 for a published document.
+
+### Return a custom response
+
+To send guests back to the project list, replace `cv_check_request` on `DocumentList`. Keep its link
+rule. Add the import at module level and put the method inside the class. The application supplies
+the URL name `project-list`.
+
+```python
+from django.shortcuts import redirect
+
+
+def cv_check_request(self):
+    if not can_open_documents(self.request.user, self.cv_get_parent_object()):
+        return redirect("project-list")
+    return super().cv_check_request()
+```
+
+The client receives the redirect. The `cv_access` diagnostic reports `error` with
+`UnsupportedTraceResponse` for this unrecognized redirect. See [Diagnostic limits](manage.md#diagnostic-limits).
+
+## Where does a new rule belong?
+
+| What changes? | Where to put the rule |
+| --- | --- |
+| A member becomes an editor | Share the permission function between the link and request hooks. |
+| A draft becomes published | Use `cv_action_enabled` for state on both paths. |
+| A request needs a redirect or another specific response | Return it from `cv_check_request`. |
+
+## Further reading
+
+* [Link access](link_access.md) describes the checks on supplied objects.
+* [Conditionally disabling an action](action_enabled.md) covers state rules.
+* [Nested ViewSets](nested.md) explains ancestor authorization and child membership.
+* [Guardian](guardian.md) covers individual grants and list filtering.
+* [Request lifecycle](request_lifecycle.md) explains validation, transactions and callbacks.
+* [Access check](manage.md#access-check) shows how to trace a decision.

@@ -508,12 +508,29 @@ def test_guide_stale_form(guide_app):
         assert draft.published and draft.title == "Original"
 
 
-def _guide_link(page, text, target):
+def _doc_link(page, text, target, destination=GUIDE):
     assert f"]({target})" in text
     path, _, fragment = target.partition("#")
-    assert (page.parent / path).resolve() == GUIDE.resolve()
+    assert (page.parent / path).resolve() == destination.resolve()
+    assert destination.is_file()
     if fragment:
-        assert fragment in _anchors(GUIDE)
+        assert fragment in _anchors(destination)
+
+
+def _discovery_links():
+    faq = DOCS / "faq.md"
+    for heading in (
+        "### Gate surrounding markup by permission",
+        "## Where does each hook run, and which one should I override?",
+    ):
+        answer = _section(faq.read_text(), heading)
+        assert "cv_check_request" in answer and "direct URL" in answer
+        _doc_link(faq, answer, "reference/permissions_and_access.md")
+
+    stability = DOCS / "development/stability.md"
+    (inventory,) = (p for p in stability.read_text().split("\n\n") if "**Declared attributes and hooks**" in p)
+    _doc_link(stability, inventory, "../reference/permissions_and_access.md#request-authorization")
+    return _flat(inventory)
 
 
 def test_guide_discovery():
@@ -526,19 +543,9 @@ def test_guide_discovery():
         for word in ("POST validation", "write transaction", "cv_on_commit"):
             assert word in text
         if heading == "## Overview":
-            _guide_link(lifecycle, body, "permissions_and_access.md#order-by-view-family")
+            _doc_link(lifecycle, body, "permissions_and_access.md#order-by-view-family")
 
-    faq = DOCS / "faq.md"
-    for heading in (
-        "### Gate surrounding markup by permission",
-        "## Where does each hook run, and which one should I override?",
-    ):
-        answer = _section(faq.read_text(), heading)
-        assert "cv_check_request" in answer and "direct URL" in answer
-        _guide_link(faq, answer, "reference/permissions_and_access.md")
-
-    stability = DOCS / "development/stability.md"
-    (inventory,) = (p for p in stability.read_text().split("\n\n") if "**Declared attributes and hooks**" in p)
+    inventory = _discovery_links()
     for phrase in (
         "CrudView.cv_check_request(self) -> HttpResponse | None",
         "once when reached",
@@ -551,8 +558,98 @@ def test_guide_discovery():
         "cv_has_access_for_parent",
         "BulkFormViewPermissionRequired",
     ):
-        assert phrase in _flat(inventory)
-    _guide_link(stability, inventory, "../reference/permissions_and_access.md#request-authorization")
+        assert phrase in inventory
+
+
+def test_request_specialist_links():
+    inventory = _discovery_links()
+    further = _section(GUIDE.read_text(), "## Further reading")
+    for name, heading, anchor in (
+        ("link_access", "## Permission by parent", "protect-the-nested-collection"),
+        ("action_enabled", "## Enforcement Points", "order-by-view-family"),
+        ("nested", "### Request order and responses", "order-by-view-family"),
+        ("guardian", "## Request checks and row filtering", "order-by-view-family"),
+        ("request_lifecycle", "## Overview", "order-by-view-family"),
+        ("manage", "### Step fields", "request-authorization"),
+    ):
+        page = REFERENCE / f"{name}.md"
+        _doc_link(page, _section(page.read_text(), heading), f"permissions_and_access.md#{anchor}")
+        _doc_link(GUIDE, further, page.name + ("#access-check" if name == "manage" else ""), page)
+
+    lifecycle = (REFERENCE / "request_lifecycle.md").read_text()
+    manage = (REFERENCE / "manage.md").read_text()
+    fields = _flat(_section(manage, "### Step fields"))
+    timing = "after ancestor admission and before the handler"
+    assert timing in inventory and timing in fields
+    for heading in ("## Overview", "## Hook reference"):
+        introduction = _flat(_section(lifecycle, heading).strip().split("\n\n")[0])
+        assert "cv_check_request()" in introduction and timing in introduction
+        for later in ("POST validation", "write transaction", "cv_on_commit"):
+            assert introduction.index(timing) < introduction.index(later)
+    assert _row(_section(lifecycle, "## Hook reference"), "`cv_check_request()`")[2] == "before the handler"
+
+    examples = fields.split("Observed how values include", 1)[1].split("and Guardian's", 1)[0]
+    assert "cv_check_request" in examples and "dispatch_action_state" in examples
+    for phrase in (
+        'custom_gate with how="cv_check_request"',
+        "source names the outer bound hook",
+        "result records",
+        "decided_by points to its step number",
+        "separate action_state",
+    ):
+        assert phrase in fields, phrase
+
+    boundaries = _flat(_section(manage, "### Custom method boundaries"))
+    for phrase in (
+        "Returning None adds no hook step",
+        "forwards to super().cv_check_request()",
+        "self.cv_get_action_object() reaches the wrapped self.get_object()",
+        "same PermissionDenied escapes, decided_by points to own_permission",
+        "super().get_object() still runs Guardian but bypasses the instance wrapper",
+        "keeps the denied own_permission row and decided_by points to cv_check_request",
+        "cannot distinguish a bare re-raise from a fresh PermissionDenied",
+        "where the trace observed the escaping exception",
+        "replaces the denial",
+        "returning HTTP 404 or raising Http404 gives not_found",
+        "unsupported response gives error on the hook",
+        "captured handle_no_permission() response",
+        "login_redirect",
+        "redirect_to_login",
+        "early 200",
+        "project-list redirect",
+        "UnsupportedTraceResponse",
+        "cv_get_requirement()",
+        'kind="none"',
+        "no planned action_state",
+    ):
+        assert phrase in boundaries, phrase
+
+    limits = _flat(_section(manage, "### Diagnostic limits"))
+    for phrase in (
+        "actor and ancestor admission before filtering",
+        "empty list",
+        "unchanged default adds no live action_state",
+        "after cv_check_request()",
+        "None for a top-level list",
+        "immediate parent for a nested queryset-only list",
+        "GuardianParentPermissionMixin checks state earlier",
+        "get in http_method_names and a callable get handler before the stub",
+        "POST-only ActionView",
+        "inherited method names",
+        "post and options only",
+        "can load an object",
+        "skips dispatch state",
+        "earlier state checks and cv_check_request()",
+        "custom POST-only view",
+        "listed and callable post handler",
+        "PUT-only view",
+        "no POST limitation",
+        'key="method"',
+        'result="not_evaluated"',
+        'how="dispatch_action_state"',
+        "neither real GET success nor a POST decision",
+    ):
+        assert phrase in limits, phrase
 
 
 def _combined_grants(app):

@@ -12,6 +12,7 @@ from django.test import Client
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from guardian.conf import settings as guardian_settings
+from guardian.core import ObjectPermissionChecker
 from guardian.shortcuts import assign_perm
 from lxml import html
 
@@ -943,13 +944,25 @@ def test_authenticated_guardian_object_check_ignores_disabled_anonymous_identity
 
 
 @pytest.mark.django_db
-def test_anonymous_public_host_propagates_missing_configured_guardian_identity(breadcrumb_world, monkeypatch):
+def test_anonymous_public_host_follows_guardian_for_missing_configured_identity(breadcrumb_world, monkeypatch):
     world = breadcrumb_world
     monkeypatch.setattr(guardian_settings, "ANONYMOUS_USER_NAME", "missing-breadcrumb-anonymous")
     with isolated_routes(public_child_guardian_breadcrumb_routes) as ns:
         url = reverse(ns.book.get_router_name("list"), kwargs={ns.book.parent.get_pk_name(): world.pub.pk})
-        with pytest.raises(User.DoesNotExist):
-            Client().get(url)
+        # Guardian 3.5.4 changed a missing anonymous user from an error to a denial.
+        try:
+            checker = ObjectPermissionChecker(AnonymousUser())
+        except User.DoesNotExist:
+            with pytest.raises(User.DoesNotExist):
+                Client().get(url)
+        else:
+            assert checker.has_perm("view_publisher", world.pub) is False
+            assert ns.PublisherDetail.cv_has_access(AnonymousUser(), world.pub) is False
+            response = Client().get(url)
+            assert response.status_code == 200
+            trail = response.context["cv_breadcrumb"]
+            assert trail.items[1].title == "Penguin"
+            assert trail.resolve_items()[1]["url"] is None
 
 
 @pytest.mark.django_db

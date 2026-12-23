@@ -241,9 +241,10 @@ Protected request and ancestor gates deny anonymous actors before constructing a
 `cv_has_access(AnonymousUser(), obj)` hook first checks the optional global-permission fallback. If that does
 not grant access and `ANONYMOUS_USER_NAME = None`, it returns `False` without constructing a checker. Generated
 breadcrumbs can therefore retain a denied Guardian destination's label on an otherwise public page without
-failing that page. A configured anonymous backing user still supplies object grants; a configured but missing
-identity or an exception from a project hook still propagates. Top-level list hooks and protected request
-responses keep their existing anonymous behavior.
+failing that page. A configured anonymous backing user still supplies object grants. If the configured user
+is missing, django-guardian 3.5.4 and later deny object permissions, leaving the breadcrumb label unlinked.
+Earlier versions raise `User.DoesNotExist`, which propagates to the caller. Exceptions from project hooks
+also propagate. Top-level list hooks and protected request responses keep their existing anonymous behavior.
 
 ### List-row grant reuse
 

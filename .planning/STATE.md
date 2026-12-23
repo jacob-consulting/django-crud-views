@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "08.3"
 current_phase_name: "Plain views: a public request check after the ancestor guard (#489)"
 current_plan: 4
-status: executing
-stopped_at: Completed 08.3-03-PLAN.md
-last_updated: "2026-12-23T18:56:50.387Z"
+status: verifying
+stopped_at: Completed 08.3-04-PLAN.md
+last_updated: "2026-12-23T19:38:15.902Z"
 last_activity: 2026-12-23
-last_activity_desc: Completed 08.3-03 permissions guide and executable examples
-state_head: 92ac78ab4bd6ceeb9c962c57c4c22f0aa4ee3803
+last_activity_desc: Completed 08.3-04 specialist references and rc2 migration guidance
+state_head: e959ed0edd8a831cc153c45ab384536ba7c53b51
 progress:
   total_phases: 88
   completed_phases: 84
   total_plans: 453
-  completed_plans: 450
+  completed_plans: 451
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -29,18 +29,18 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-22), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.3 (Plain views: a public request check after the ancestor guard (#489)) — EXECUTING
+Phase: 08.3 (Plain views: a public request check after the ancestor guard (#489)) — VERIFYING
 Current Plan: 4
 Total Plans in Phase: 4
-Status: Executing Phase 08.3
-Last activity: 2026-12-23 — Completed 08.3-03 permissions guide and executable examples
-Next: Finish the Wave 2 checks, then run 08.3-04 for specialist references, migration and release notes.
+Status: All four plans executed, awaiting Phase 08.3 verification
+Last activity: 2026-12-23 — Completed 08.3-04 specialist references and rc2 migration guidance
+Next: Finish Wave 3 and project checks, verify #489 and review the rendered guide and migration steps.
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 88 (87 active)
 Completed Phases: 84
-Progress: [█████████░] 97% (84 of 87 active phases, 450 of 453 plans)
+Progress: [█████████░] 97% (84 of 87 active phases, 451 of 453 plans)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -51,8 +51,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   while the separate Phase 8 launch checkpoint remains open. This approval covers 08.3 only.
 - On 2026-12-22 the maintainer lifted the Phase 8 execution hold for 08.2 only. Core rc1 is published.
   The Phase 8 launch checkpoint and the planned rc2 release of #488 remain unchanged.
-- Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483, #487 and #488
-  changelog checks to the dated release together. Keep #339 scoped to 1.0.0rc1.
+- Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move both #489 entries and retarget
+  the #481, #483, #487, #488 and #489 changelog checks together. Keep #339 scoped to 1.0.0rc1.
 - Phase 06.69 merged in PR #462. Its acceptance record still needs hosted CI evidence.
 - The separate Phase 08 worktree records the 08-04 maintainer launch checkpoint. Consult that
   worktree before resuming release work. Its release gates are unchanged.
@@ -207,6 +207,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.3] Check GET support before binding the stub. An adapted GET leaves dispatch state unevaluated and preserves earlier state gates.
 - [Phase 08.3] Run the published examples in isolated applications with explicit parent grants. Count membership reads at the shared helper and observe request checks separately from rendered controls.
 - [Phase 08.3] Keep the plain link and request rules explicit in the main example. Compile each alternative before registration so only one view owns each operation.
+- [Phase 08.3] Compare the two published DocumentList classes with one role rule and fresh registrations. Keep the full guide import check in Plan 03.
+- [Phase 08.3] Keep both #489 entries under Unreleased until the dated rc2 cut and link the breaking entry to the migration checklist.
 
 ### Pending Todos and Concerns
 
@@ -263,8 +265,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-23T18:56:30.340Z
-Stopped at: Completed 08.3-03-PLAN.md
+Last session: 2026-12-23T19:37:55.728Z
+Stopped at: Completed 08.3-04-PLAN.md
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -298,6 +300,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.3 P01 | 50min | 3 tasks | 6 files |
 | Phase 08.3 P02 | 10min | 2 tasks | 2 files |
 | Phase 08.3 P03 | 14min | 3 tasks | 7 files |
+| Phase 08.3 P04 | 10min | 3 tasks | 9 files |
 
 ### Quick Tasks Completed
 

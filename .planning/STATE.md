@@ -1,20 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "08.3"
-current_phase_name: "Plain views: a public request check after the ancestor guard (#489)"
-current_plan: 4
+current_phase: "06.69"
+current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_plan: 5
 status: verifying
-stopped_at: Phase 08.3 awaiting five maintainer checks
-last_updated: "2026-12-23T21:07:46.302Z"
+stopped_at: Phase 08.3 complete, ready to verify Phase 06.69
+last_updated: "2026-12-23T22:38:07.483Z"
 last_activity: 2026-12-23
-last_activity_desc: Verified 20 technical checks for issue 489 and saved five maintainer checks
-state_head: 54f3b8ddb780e9074440bce9a419d5f4e1f777f2
+last_activity_desc: Phase 08.3 complete, transitioned to Phase 06.69
+state_head: 6628ea808605d0b12d5f1806703f32161cb131a8
 progress:
   total_phases: 88
-  completed_phases: 84
+  completed_phases: 85
   total_plans: 453
   completed_plans: 451
+  percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -22,42 +23,31 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md) (updated 2026-12-22), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2026-12-23), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 08.3 — Plain views: a public request check after the ancestor guard (#489)
+**Current focus:** Phase 06.69 — Verify hosted CI for the tutorial checkpoints (#445)
 
 ## Current Position
 
-Phase: 08.3 (Plain views: a public request check after the ancestor guard (#489)) — VERIFYING
-Current Plan: 4
-Total Plans in Phase: 4
-Status: All four plans executed, awaiting five Phase 08.3 maintainer checks
-Last activity: 2026-12-23 — Verified 20 technical checks for issue 489 and saved five maintainer checks
-Next: $gsd-verify-work 08.3
-Next unfinished phase: $gsd-verify-work 06.69
+Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Current Plan: 5
+Total Plans in Phase: 5
+Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
+Last activity: 2026-12-23 — Phase 08.3 complete, transitioned to Phase 06.69
+Next: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 88 (87 active)
-Completed Phases: 84
-Progress: [█████████░] 97% (84 of 87 active phases, 451 of 453 plans)
+Completed Phases: 85
+Progress: [█████████░] 98% (85 of 87 active phases, 451 of 453 plans)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
-- Phase 08.3 passed [20 technical checks](phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-VERIFICATION.md).
-  The [five pending maintainer checks](phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-UAT.md)
-  cover guide clarity, migration, link and endpoint permission, trace limits and hidden controls.
-  All three review findings are fixed. Both recording modes passed 22,611 tests with 29 skips
-  and six warnings each. All 584 JavaScript and 14 navigation tests passed. Three comparison tables
-  still scroll locally on phones. The installed-package tutorial and full Nox matrix remain unverified.
-  AC-01 through AC-05 belong to #489. Global requirements are unchanged.
-- Phase 08.3 has four plans across three waves. The [five review cycles](phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-PLAN-REVIEW-FINDINGS.md)
-  closed with no outstanding concerns. On 2026-12-23 the maintainer explicitly approved executing 08.3
-  while the separate Phase 8 launch checkpoint remains open. This approval covers 08.3 only.
-- On 2026-12-22 the maintainer lifted the Phase 8 execution hold for 08.2 only. Core rc1 is published.
-  The Phase 8 launch checkpoint and the planned rc2 release of #488 remain unchanged.
+- Core 1.0.0rc1 is published. The approval for Phase 08.3 covered #489 only.
+  The separate Phase 8 launch checkpoint and the rc2 release remain open.
 - Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move both #489 entries and retarget
   the #481, #483, #487, #488 and #489 changelog checks together. Keep #339 scoped to 1.0.0rc1.
 - Phase 06.69 merged in PR #462. Its acceptance record still needs hosted CI evidence.
@@ -65,6 +55,16 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   worktree before resuming release work. Its release gates are unchanged.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 08.3 (#489) completed four plans across three waves on 2026-12-23. All
+  [20 technical checks](phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-VERIFICATION.md)
+  and [five maintainer checks](phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-UAT.md) passed.
+  The maintainer confirmed the boundaries between link visibility, direct requests and synthetic traces.
+  All three review findings are fixed. Both recording modes passed 22,611 tests with 29 skips
+  and six warnings each. All 584 JavaScript and 14 navigation tests passed. Three comparison tables
+  scroll locally on phones. The installed-package tutorial and full Nox matrix were outside this run.
+  Both test modules in the brace-expanded command in plan 04 exist. AC-01 through AC-05 belong to
+  #489, so global requirement assignments remain unchanged.
 
 - Phase 08.2 (#488) passed all [14 technical checks](phases/08.2-let-nested-collections-decide-link-permission-by-parent-488/08.2-VERIFICATION.md)
   and both [maintainer checks](phases/08.2-let-nested-collections-decide-link-permission-by-parent-488/08.2-UAT.md) on 2026-12-22.
@@ -208,14 +208,10 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.2] Pass the supplied immediate parent after admission and delegate to `cv_has_access(user, None)` by default. Preserve the Guardian exceptions.
 - [Phase 08.2] Keep one runnable `DocumentList` example and require the application to enforce its project rule on every destination request.
 - [Phase 08.2] Document each control's immediate parent and keep the link decision separate from per-record authorization.
-- [Phase 08.3] Run `cv_check_request` once after ancestor admission. Only `None` continues to independent action state and handler dispatch.
-- [Phase 08.3] Keep model, bulk, Guardian parent and object checks in place. Shared dispatch checks overridden state on plain views and uncovered Guardian lists using fresh targets.
-- [Phase 08.3] Keep the inner decision only when the instance wrapper observed the same step, result and escaping response or exception. Preserve the inner row when the project check decides.
-- [Phase 08.3] Check GET support before binding the stub. An adapted GET leaves dispatch state unevaluated and preserves earlier state gates.
-- [Phase 08.3] Run the published examples in isolated applications with explicit parent grants. Count membership reads at the shared helper and observe request checks separately from rendered controls.
-- [Phase 08.3] Keep the plain link and request rules explicit in the main example. Compile each alternative before registration so only one view owns each operation.
-- [Phase 08.3] Compare the two published DocumentList classes with one role rule and fresh registrations. Keep the full guide import check in Plan 03.
-- [Phase 08.3] Keep both #489 entries under Unreleased until the dated rc2 cut and link the breaking entry to the migration checklist.
+- [Phase 08.3] Run `cv_check_request()` once after ancestor admission. Only `None` continues. Link permission stays separate.
+- [Phase 08.3] Keep existing model, bulk and Guardian checks. Shared dispatch checks overridden state on plain views and the remaining Guardian lists.
+- [Phase 08.3] Attribute a refusal to the observed decision. A synthetic GET cannot establish POST success or a write.
+- [Phase 08.3] Execute the published examples with explicit grants and test stale submissions against the saved data.
 
 ### Pending Todos and Concerns
 
@@ -272,9 +268,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-23T21:07:25.613Z
-Stopped at: Phase 08.3 awaiting five maintainer checks
-Resume file: .planning/phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-UAT.md
+Last session: 2026-12-23T22:39:16.775Z
+Stopped at: Phase 08.3 complete, ready to verify Phase 06.69
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

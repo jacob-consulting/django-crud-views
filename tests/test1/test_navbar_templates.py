@@ -17,6 +17,7 @@ from lxml import html
 
 from crud_views.lib import button_classes as bc
 from crud_views.lib import navbar
+from crud_views.lib.view import CrudView
 from tests.test1.app.models import Publisher
 from tests.test1.test_navbar import (
     get_owner,
@@ -442,7 +443,8 @@ def test_real_response_omits_all_navbar_work_without_consumers_or_in_custom_moda
         ns.view.cv_modal = modal
         ns.view.cv_extends_template = "navbar/without.html"
         monkeypatch.setattr(ns.view, "cv_has_access", forbidden)
-        monkeypatch.setattr(ns.view, "cv_action_enabled", forbidden)
+        # Keep the plain destination on its inherited request default while spying on link state.
+        monkeypatch.setattr(CrudView, "cv_action_enabled", forbidden)
         custom_modal = (
             IDENTITY + ITEMS + "".join('{% include "crud_views/tags/' + name + '.html" %}' for name in TEMPLATES)
         )

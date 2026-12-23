@@ -3589,10 +3589,10 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 08.3-02-PLAN.md — Identify the stopping hook in access traces and preserve earlier decisions and synthetic GET limits.
-- [ ] 08.3-03-PLAN.md — Publish and test the permissions guide, recipes, FAQ links and stable request hook inventory.
+- [ ] 08.3-03-PLAN.md — Publish and test the permissions guide, recipes, request lifecycle, FAQ links and stable hook inventory.
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 08.3-04-PLAN.md — Update six specialist references, verify guide links and pair the rc2 release notes with migration guidance.
+- [ ] 08.3-04-PLAN.md — Update five specialist references, verify all six links to the guide and pair the rc2 release notes with migration guidance.
 
 ## Progress
 

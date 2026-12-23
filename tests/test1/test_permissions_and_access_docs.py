@@ -33,9 +33,21 @@ from crud_views.lib.views import (
 )
 from crud_views.lib.viewset import ParentViewSet, ViewSet
 from tests.test1 import test_ancestor_authorization as routes
+from tests.test1.changelog import current_release_section
 from tests.test1.test_ancestor_docs import _fence
 from tests.test1.test_check_request import selects
-from tests.test1.test_label_mode_docs import DOCS, FENCE, _anchors, _flat, _headings, _row, _section
+from tests.test1.test_label_mode_docs import (
+    CHANGELOG_MD,
+    DOCS,
+    FENCE,
+    MIGRATING_MD,
+    _anchors,
+    _bullets,
+    _flat,
+    _headings,
+    _row,
+    _section,
+)
 
 REFERENCE = DOCS / "reference"
 GUIDE = REFERENCE / "permissions_and_access.md"
@@ -650,6 +662,69 @@ def test_request_specialist_links():
         "neither real GET success nor a POST decision",
     ):
         assert phrase in limits, phrase
+
+
+def test_request_release_and_migration():
+    release = current_release_section(version="Unreleased")
+    assert release == current_release_section()
+    assert release.count("(#489)") == 2
+    (added,) = [item for item in _bullets(_section(release, "### Added")) if "(#489)" in item]
+    assert "cv_check_request" in added
+    (target,) = re.findall(r"\]\((docs/reference/permissions_and_access\.md(?:#[\w-]+)?)\)", added)
+    _doc_link(CHANGELOG_MD, added, target)
+
+    anchor = "#request-checks-and-action-state"
+    (breaking,) = [item for item in _bullets(_section(release, "### Breaking")) if "(#489)" in item]
+    _doc_link(CHANGELOG_MD, breaking, f"docs/migrating-1.0.md{anchor}", MIGRATING_MD)
+    migration = MIGRATING_MD.read_text()
+    toc = migration.split("\n## ", 1)[0].split("**Views and Python code**", 1)[1]
+    link = f"[Request checks and action state]({anchor})"
+    assert toc.strip().startswith(f"- {link}\n- [Link access hooks](#link-access-hooks)")
+    headings = [m.group() for m in _headings(migration) if m.group(1) == "##"]
+    heading = "## Request checks and action state"
+    assert headings[headings.index("## Link access hooks") - 1] == heading
+    (check,) = [item for item in _bullets(_section(migration, "## Silent breaks")) if link in item]
+    assert check.startswith("- [ ]") and "cv_action_enabled" in check and "403" in check
+
+    advice = _section(migration, heading)
+    _doc_link(MIGRATING_MD, advice, "reference/permissions_and_access.md#request-authorization")
+    _doc_link(MIGRATING_MD, advice, "reference/manage.md#diagnostic-limits", REFERENCE / "manage.md")
+    assert "](#request-authorization-and-guardian-configuration)" in advice
+    assert "request-authorization-and-guardian-configuration" in _anchors(MIGRATING_MD)
+    for passage in (breaking, advice):
+        for phrase in (
+            "plain views",
+            "top-level Guardian lists",
+            "nested queryset-only Guardian lists",
+            "card lists",
+            "cv_action_enabled",
+            "403",
+        ):
+            assert phrase in _flat(passage), phrase
+    for phrase in (
+        "supported action methods",
+        "OPTIONS",
+        "405",
+        "Earlier denials",
+        "presentation-only",
+        "rename",
+        "cv_check_request(self) -> HttpResponse | None",
+        "None to continue",
+        "Boolean",
+        "private guard calls",
+        "repeated handler checks",
+        "same rule on links and direct requests",
+        "redundant manual state checks",
+        "has_permission() without delegating to super() skips its model permission and state checks",
+        "Bypassing Guardian get_object() skips its object permission and state checks",
+        "plain Resource",
+        "remote loader",
+        "ManageView",
+        "group gate",
+        "static policy descriptions",
+        "opaque redirects",
+    ):
+        assert phrase in _flat(advice), phrase
 
 
 def _combined_grants(app):

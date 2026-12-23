@@ -5,11 +5,11 @@ current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: 5
 status: verifying
-stopped_at: Phase 08.2 complete, ready to verify Phase 06.69
-last_updated: "2026-12-22T20:53:54.714Z"
+stopped_at: Phase 08.3 context gathered. Resume hosted CI verification with $gsd-verify-work 06.69.
+last_updated: "2026-12-23T11:44:26.434Z"
 last_activity: 2026-12-22
 last_activity_desc: "Phase 08.2 shipped as PR #499"
-state_head: b574b6a99a3dd3ce25b6e9d0a692d526ada620d5
+state_head: 2aafda58e064975df3f777ecd96021e46a8e1f5a
 progress:
   total_phases: 87
   completed_phases: 84
@@ -254,9 +254,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-22T20:39:45.407Z
-Stopped at: Phase 08.2 complete, ready to verify Phase 06.69
-Resume file: None
+Last session: 2026-12-23T11:44:08.317Z
+Stopped at: Phase 08.3 context gathered. Resume hosted CI verification with $gsd-verify-work 06.69.
+Resume file: .planning/phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

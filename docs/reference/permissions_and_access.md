@@ -5,6 +5,9 @@
 #permissions-and-access ~ .wy-table-responsive :is(th, td, code) {
     white-space: normal;
 }
+#permissions-and-access ~ .wy-table-responsive td:has(code) {
+    min-width: 9.5rem;
+}
 #permissions-and-access ~ .wy-table-responsive code {
     overflow-wrap: anywhere;
     font-size: 12px;

@@ -34,6 +34,94 @@ def custom_decision(result, owner, method, outcome):
     return step
 
 
+def check_request_decision(result, owner, outcome):
+    assert result.outcome == outcome
+    (step,) = [s for s in result.steps if s.kind == "custom_gate"]
+    assert step.source == f"{owner.__module__}.{owner.__qualname__}.cv_check_request"
+    assert step.how == "cv_check_request"
+    assert step.message is None
+    assert step.result == ("denied" if outcome == "login_redirect" else outcome)
+    assert result.decided_by == step.n
+    return step
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "stop, outcome",
+    [
+        (403, "denied"),
+        (404, "not_found"),
+        (PermissionDenied, "denied"),
+        (Http404, "not_found"),
+        (RuntimeError, "error"),
+        ("cooperative", "denied"),
+    ],
+)
+def test_check_request_stop(stop, outcome):
+    calls = []
+
+    class Project(DetailView):
+        def cv_check_request(self):
+            calls.append("project")
+            if stop == "cooperative":
+                return HttpResponse(status=403)
+            if isinstance(stop, int):
+                return HttpResponse(status=stop)
+            raise stop("project refusal")
+
+        cv_action_enabled = classmethod(explode)
+
+    class Outer(Project):
+        def cv_check_request(self):
+            calls.append("outer")
+            return super().cv_check_request()
+
+    owner = Outer if stop == "cooperative" else Project
+
+    def build(sfx):
+        vs = ViewSet(model=Publisher, name="checkstop" + sfx)
+        register(owner, vs, get=explode, get_object=explode)
+        return vs, [vs]
+
+    with isolated_routes(build) as vs:
+        result = trace(_url(vs, "tested", pk=1), _user("refused"))
+        assert calls == (["outer", "project"] if owner is Outer else ["project"])
+        step = check_request_decision(result, owner, outcome)
+        assert [s.kind for s in result.steps] == ["route", "custom_gate"]
+        assert not any(row["kind"] == "action_state" for row in result.plan)
+        if isinstance(stop, type):
+            assert step.exception == {"class": stop.__name__, "message": "project refusal"}
+        else:
+            assert step.exception is None
+
+
+@pytest.mark.django_db
+def test_check_request_continuation():
+    calls = []
+
+    class Project(DetailView):
+        def cv_check_request(self):
+            calls.append("check")
+            return super().cv_check_request()
+
+        def get_object(self, queryset=None):
+            calls.append("lookup")
+            return super().get_object(queryset)
+
+    def build(sfx):
+        vs = ViewSet(model=Publisher, name="checkpass" + sfx)
+        register(Project, vs, get=explode)
+        return vs, [vs]
+
+    with isolated_routes(build) as vs:
+        obj = Publisher.objects.create(name="allowed")
+        result = trace(_url(vs, "tested", pk=obj.pk), _user("admitted"))
+        assert result.outcome == "allowed"
+        assert result.decided_by is None
+        assert [s.kind for s in result.steps] == ["route", "object_lookup"]
+        assert calls == ["check", "lookup"]
+
+
 @pytest.mark.django_db
 @pytest.mark.parametrize("mode", ["false", "denied", "missing", "403", "404", "super-deny"])
 def test_custom_refusal_has_one_observed_boundary(mode):

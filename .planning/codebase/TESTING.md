@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 029b368864e50278c434dca43c12572290164b1d
-last_mapped_at: 2026-12-21
+last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
+last_mapped_at: 2026-12-23
 ---
 # Testing Patterns
 
-**Analysis Date:** 2026-12-21
+**Analysis Date:** 2026-12-23
 
 ## Test Framework
 
@@ -194,6 +194,7 @@ pytest tests -n auto --cov --cov-report=html
 - `examples/bootstrap5/project/tests.py::test_public_theming_root_link_and_gallery_are_stable` checks the root Theming navigation link, active selection and gallery images for public and authenticated requests.
 - `tests/docs_navigation.py::ThemeGalleryDocsTests` builds MkDocs strictly into a temporary directory, parses the published HTML, checks the four local full-size image targets against canonical bytes, preserves reference heading inventories and rejects missing/external/outside targets. Run with `python -m unittest tests.docs_navigation`; these checks do not contact downstream demos or certify visual parity.
 - Real request and permission tests cover CRUD, parent relationships, Guardian, polymorphism, workflow, bulk actions, delete boundaries, and access tracing in `tests/test1/`.
+- For a missing configured anonymous Guardian identity, `tests/test1/test_breadcrumb_access.py::test_anonymous_public_host_follows_guardian_for_missing_configured_identity` uses the installed checker as its reference. The request propagates the lookup error or leaves the breadcrumb unlinked when the checker denies access.
 - `tests/test1/test_default_managers.py` asserts ordered result rows for renamed and filtered default managers, with and without a parent scope. Guardian cases cover omitted, `None`, filtered, unfiltered, and empty querysets.
 - `tests/test1/test_workflow_concurrency.py` uses `django_db(transaction=True)` to exercise stale-instance saves and real rollback, including a helper call within an outer transaction. Its request cases check page and modal responses, same-alias scoped reloads, preserved bound data, refreshed choices, and skipped success hooks. Cases without the FSM mixin retain the warm-cache four-query helper path.
 - `tests/test1/test_theme_action_groups.py` covers terminal radio layout and verifies that helper access does not trigger validation. `tests/test1/test_theme_adoption_docs.py` executes the terminal template recipes. `tests/test1/test_i18n.py` checks the German conflict string in both shipped catalogs.
@@ -206,6 +207,7 @@ pytest tests -n auto --cov --cov-report=html
 - The tutorial harness rejects `crud_views.W111` even on exit 0, verifies migration data survival, and mutates a copied Part 2 project to introduce an unregistered detail link, then rechecks the clean original in `examples/bootstrap5/test_tutorial_checkpoints.py`.
 
 **Table link and migration regressions:**
+- Test one actor against two parent rows. `tests/test1/test_public_link_access.py` covers replacement, composition, missing parents and gate order. `tests/test1/test_table_link_access.py::test_parent_link_permission_rows` compares rendered controls. `tests/test1/test_link_access_docs.py::test_parent_link_permission_example` runs the published `DocumentList` class with isolated routes and checks the exact parent received on each call.
 - In `tests/test1/test_table_link_access.py`, mix allowed and denied rows and cover both permission and state refusal in both display modes. Detail and UUID columns preserve their text formatting without a link. Child columns render an empty cell or the disabled leaf. Compare each destination with the corresponding context/card action. Nested cases verify the exact actor, row, resolved ancestor objects and gate order, including a URL-kwargs-only negative control.
 - Exercise a project's custom `get_url`, independent `linkify`, inherited constructors, UUID templates and child `template_code`/`template_name`. In `tests/test1/test_table_link_access.py`, reverse row order, interleave checked and unchecked instances, rerender after a state change, and check bound-column restoration after a template failure. Empty tables and `as_values()` get separate controls.
 - Use both strict settings to distinguish missing detail registration, missing child keys and unexpected hook/reversal errors. `tests/test1/test_table_link_access.py` also checks the explicit `check_access=False` compatibility path with requestless rendering and zero extra queries on prepared rows.
@@ -261,4 +263,4 @@ with pytest.raises(ValueError, match=rf"missing required stages \\[{missing}\\]"
 
 ---
 
-*Testing analysis: 2026-12-21*
+*Testing analysis: 2026-12-23*

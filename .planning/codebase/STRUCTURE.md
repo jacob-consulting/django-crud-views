@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 029b368864e50278c434dca43c12572290164b1d
-last_mapped_at: 2026-12-21
+last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
+last_mapped_at: 2026-12-23
 ---
 # Codebase Structure
 
-**Analysis Date:** 2026-12-21
+**Analysis Date:** 2026-12-23
 
 ## Directory Layout
 
@@ -82,6 +82,7 @@ django-crud-views/
 
 - `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/ancestor_policy.py` and `src/crud_views/lib/ancestor_db.py` enforce ancestry, relationship and database rules. `src/crud_views/lib/resource.py` provides application-supplied data loading.
 - `src/crud_views/lib/link_access.py` owns link decisions; `src/crud_views/lib/view/base.py` and `src/crud_views/lib/view/buttons.py` build action projections. `src/crud_views/lib/table/columns.py` applies link decisions to built-in table columns.
+- The public `cv_has_access_for_parent` class method lives on `CrudView` in `src/crud_views/lib/view/base.py`. The Permission by parent section in `docs/reference/link_access.md` and its executable example in `tests/test1/test_link_access_docs.py` explain how to override it.
 - `src/crud_views/templates/crud_views/columns/actions.html`, `src/crud_views/templates/crud_views/columns/child.html`, `src/crud_views/templates/crud_views/columns/child_disabled.html` and `src/crud_views/templates/crud_views/columns/uuid.html` own the stock cell markup.
 - `src/crud_views/lib/assets.py`, `src/crud_views/lib/pipeline.py`, `src/crud_views/lib/icons.py` and `src/crud_views/lib/button_classes.py` own asset inventory and theme registrations. `src/crud_views/lib/js_config.py` owns browser config projection.
 - `src/crud_views/lib/manage_report.py` owns structured diagnostics; `docs/reference/cv_manage_view.schema.json` describes the export. Access observation starts in `src/crud_views/lib/access_trace.py` with CLI orchestration in `src/crud_views/lib/access_trace_runner.py`.
@@ -135,4 +136,4 @@ django-crud-views/
 
 ---
 
-*Structure analysis: 2026-12-21*
+*Structure analysis: 2026-12-23*

@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 029b368864e50278c434dca43c12572290164b1d
-last_mapped_at: 2026-12-21
+last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
+last_mapped_at: 2026-12-23
 ---
-<!-- refreshed: 2026-12-21 -->
+<!-- refreshed: 2026-12-23 -->
 # Architecture
 
-**Analysis Date:** 2026-12-21
+**Analysis Date:** 2026-12-23
 
 ## System Overview
 
@@ -62,13 +62,13 @@ src/crud_views/templates/crud_views/ → src/crud_views/static/crud_views/js/
 ### Primary Request Path
 
 1. Import application declarations before reading cached `ViewSet.urlpatterns`. This builds `re_path()` routes from ancestor prefixes and PKs, the target prefix, the target's optional PK and its path contribution, and binds `view_class.as_view()` (`examples/bootstrap5/library/urls.py`, `src/crud_views/lib/viewset/__init__.py:447`).
-2. Resolve and authorize nested ancestors through a request-local guard. Permission-required views run the ancestor guard before Django's local permission and action-state checks (`src/crud_views/lib/view/base.py:343`, `src/crud_views/lib/view/base.py:1263`, `src/crud_views/lib/ancestors.py:536`).
-3. Use the model's `_default_manager`, filter nested reads by declared ancestor PKs and apply ViewSet ordering. Ancestor resolution uses each ancestor's own ViewSet queryset. Core object lookup checks membership against the resolved parent and list context reapplies relationship scope to the collection it paginates (`src/crud_views/lib/viewset/__init__.py:335`, `src/crud_views/lib/ancestors.py:447`, `src/crud_views/lib/view/base.py:293`).
-4. Build presentation context, including `cv_extends`, and render the operation's full page or modal content. Tables receive `view=self`; `TableWithViewContext` binds it to the table instance (`src/crud_views/lib/view/base.py:319`, `src/crud_views/lib/views/mixins.py:302`, `src/crud_views/lib/table/table.py`).
+2. Resolve and authorize nested ancestors through a request-local guard. Permission-required views run the ancestor guard before Django's local permission and action-state checks (`src/crud_views/lib/view/base.py:345`, `src/crud_views/lib/view/base.py:1276`, `src/crud_views/lib/ancestors.py:536`).
+3. Use the model's `_default_manager`, filter nested reads by declared ancestor PKs and apply ViewSet ordering. Ancestor resolution uses each ancestor's own ViewSet queryset. Core object lookup checks membership against the resolved parent and list context reapplies relationship scope to the collection it paginates (`src/crud_views/lib/viewset/__init__.py:335`, `src/crud_views/lib/ancestors.py:447`, `src/crud_views/lib/view/base.py:298`).
+4. Build presentation context, including `cv_extends`, and render the operation's full page or modal content. Tables receive `view=self`; `TableWithViewContext` binds it to the table instance (`src/crud_views/lib/view/base.py:321`, `src/crud_views/lib/views/mixins.py:302`, `src/crud_views/lib/table/table.py`).
 
 ### Table Links and Row Actions
 
-1. The `ActionColumn` template renders the action group from `cv_list_actions`. Registered targets and declared context buttons resolve through the action context, then visibility and inline/menu projection (`src/crud_views/templates/crud_views/columns/actions.html`, `src/crud_views/lib/view/base.py:847`, `src/crud_views/lib/view/action_menu.py`).
+1. The `ActionColumn` template renders the action group from `cv_list_actions`. Registered targets and declared context buttons resolve through the action context, then visibility and inline/menu projection (`src/crud_views/templates/crud_views/columns/actions.html`, `src/crud_views/lib/view/base.py:860`, `src/crud_views/lib/view/action_menu.py`).
 2. `LinkChildColumn`, `LinkDetailColumn` and `UUIDLinkDetailColumn` run the full link check by default, even with no actions column. Detail resolves the registered `detail` view directly and uses the row for its own object and state. A child collection uses the row as immediate parent and state input and supplies no own object. Other ancestor coordinates come from the rendering view's resolved guard state (`src/crud_views/lib/table/columns.py`, `src/crud_views/lib/link_access.py`).
 3. The shared decision checks known ancestor gates and destination permission before state. A missing immediate parent denies a nested detail link without loading it. Guardian's permission paths reuse the `ObjectPermissionChecker` cached on the actor, including grants already loaded by row actions. The columns share the corresponding actions' permission and state rules while choosing their own cell output (`src/crud_views/lib/link_access.py`, `src/crud_views_guardian/lib/permissions.py`, `tests/test1/test_table_link_access.py`).
 4. Denied detail values stay readable as plain IDs or short UUIDs with the full UUID in the title. A child refusal uses the child target's `hide` or `disable` policy. Hide returns an empty cell. Disable uses `child_disabled.html`, with `url=""` and `cv_disabled_reason` set to `permission` or `state`, and skips the normal named or inline template (`src/crud_views/lib/table/columns.py`, `src/crud_views/templates/crud_views/columns/child_disabled.html`, `src/crud_views/templates/crud_views/columns/uuid.html`).
@@ -88,6 +88,7 @@ src/crud_views/templates/crud_views/ → src/crud_views/static/crud_views/js/
 - `ViewSet` accepts a Django model or a Pydantic `Resource`. Put `ResourceViewMixin` first in a Resource view so its loaders own list and object reads. For a nested Resource leaf, enforce parent membership in the loader using URL kwargs. Django transactions do not roll back external writes (`src/crud_views/lib/resource.py`, `docs/reference/resources.md`).
 - `ParentViewSet` declares the edge; `AncestorPolicy` selects the operation requirements, cascade and provider. Keep model relationship validation and scope in the ancestry engine (`src/crud_views/lib/viewset/parentviewset.py`, `src/crud_views/lib/ancestor_policy.py`, `src/crud_views/lib/ancestors.py`).
 - `check_link_access` accepts the registered destination class, actor, optional own object and known ancestors nearest first. It returns `LinkAccess` and neither fetches ancestors nor establishes membership. Use it in custom navigation; core components use internal helpers with rendering context where appropriate (`src/crud_views/lib/link_access.py`, `docs/reference/link_access.md`).
+- For nested targets without an object, `CrudView._cv_link_permission` checks the parent gate before calling `cv_has_access_for_parent(user, parent_obj)`. The default delegates to `cv_has_access(user, None)`. A full check passes the same parent to `cv_action_enabled` only if permission succeeds. The permission-only path stops before state (`src/crud_views/lib/view/base.py`, `src/crud_views/lib/link_access.py`).
 - Action context exposes access and state through `cv_access`, `cv_action_enabled` and the visibility policy. Templates and adapters render the projected data. Keep variant semantics independent of visual classes, which resolve by location and slot (`src/crud_views/lib/view/visibility.py`, `src/crud_views/lib/view/button_data.py`, `src/crud_views/lib/button_classes.py`, `docs/reference/buttons.md`).
 
 ### Extension Apps
@@ -138,4 +139,4 @@ Visible actions and columns use already-known rows and hook decisions. Keep endp
 
 ---
 
-*Architecture analysis: 2026-12-21*
+*Architecture analysis: 2026-12-23*

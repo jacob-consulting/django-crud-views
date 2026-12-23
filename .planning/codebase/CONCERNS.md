@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 029b368864e50278c434dca43c12572290164b1d
-last_mapped_at: 2026-12-21
+last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
+last_mapped_at: 2026-12-23
 ---
-<!-- refreshed: 2026-12-21 -->
+<!-- refreshed: 2026-12-23 -->
 # Codebase Concerns
 
-**Analysis Date:** 2026-12-21
+**Analysis Date:** 2026-12-23
 
 ## Tech Debt
 
@@ -47,6 +47,7 @@ last_mapped_at: 2026-12-21
 ### Link eligibility and destination authorization
 
 - Risk. Treating a visible link as permission to read or mutate a row can drop request-time checks or parent scoping. The link helper uses the supplied ancestry and leaves additional unresolved ancestors to the destination. See `src/crud_views/lib/link_access.py` and `docs/reference/link_access.md`.
+- A per-parent link rule can hide a collection while its direct URL remains reachable. Plain views rely on the project to enforce its own rule after ancestor admission. A membership query inside `cv_has_access_for_parent` can also repeat for each rendered control. See `src/crud_views/lib/view/base.py` and `docs/reference/link_access.md`.
 - Current mitigation. Stock table links check access by default in `src/crud_views/lib/table/columns.py`. The detail variants use the row as the target object and preserve its readable value on refusal. Child collections use the row as immediate parent and render an empty cell or disabled label according to the target policy. The helpers use guard-resolved ancestry without loading parents in the renderer. The destination still enforces admission and scoped lookup in `src/crud_views/lib/view/base.py` and `src/crud_views_guardian/lib/mixins.py`.
 - Recommendations. Keep direct-request checks in place when changing rendered controls. Independent `linkify` callbacks and application-added URLs need their own eligibility logic. Use the documentation for direct composition and opt-out behavior in `docs/reference/list_view.md` and `docs/reference/link_access.md`.
 
@@ -126,4 +127,4 @@ Not detected in the source inspection. The implemented release contracts are ind
 
 ---
 
-*Concerns audit: 2026-12-21*
+*Concerns audit: 2026-12-23*

@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 029b368864e50278c434dca43c12572290164b1d
-last_mapped_at: 2026-12-21
+last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
+last_mapped_at: 2026-12-23
 ---
 # Coding Conventions
 
-**Analysis Date:** 2026-12-21
+**Analysis Date:** 2026-12-23
 
 ## Naming Patterns
 
@@ -54,6 +54,7 @@ last_mapped_at: 2026-12-21
 **Table cell rendering:**
 - Compose detail columns with `LinkDetailColumnMixin` before the django-tables2 base. Let `super().get_url(...)` determine the destination and preserve `None` in wrapper hooks. Independent `linkify` callables own their URL and access decisions. Follow `src/crud_views/lib/table/columns.py` and the example in `docs/reference/list_view.md`.
 - Bind the table to a host view with `request.user` for checked rendering. Use the private shared link-access path in `src/crud_views/lib/link_access.py` to check ancestors, own permission, then state. Pass the original row and already-resolved ancestors where appropriate. Preserve the target's separate request-side authorization.
+- For a per-parent link rule, override `cv_has_access_for_parent(cls, user, parent_obj)` on the nested collection. An override replaces the destination's own permission check. Call `super()` to retain the inherited requirement as well. Keep object-specific checks in `cv_has_access` and state in `cv_action_enabled` (`docs/reference/link_access.md`).
 - Keep checked child template state local to the rendered cell. Copy the column and merge fresh `extra_context`, and restore the bound column's fields in `finally`. See `_render_child_cell` and `_bind_template_cell` in `src/crud_views/lib/table/columns.py`.
 - Keep refused detail content readable as an unlinked ID or short UUID with the full UUID in its title. For refused child cells, use the target's hide/disable policy and the escaped `src/crud_views/templates/crud_views/columns/child_disabled.html` leaf. `docs/development/stability.md` classifies `check_access` as a stable constructor option and the disabled-child override and its context as provisional.
 
@@ -138,4 +139,4 @@ last_mapped_at: 2026-12-21
 
 ---
 
-*Convention analysis: 2026-12-21*
+*Convention analysis: 2026-12-23*

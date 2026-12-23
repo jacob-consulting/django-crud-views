@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 029b368864e50278c434dca43c12572290164b1d
-last_mapped_at: 2026-12-21
+last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
+last_mapped_at: 2026-12-23
 ---
 # External Integrations
 
-**Analysis Date:** 2026-12-21
+**Analysis Date:** 2026-12-23
 
 ## APIs & External Services
 
@@ -46,6 +46,7 @@ last_mapped_at: 2026-12-21
 ## Authentication & Identity
 
 - Django auth supplies `request.user`, model permissions, and permission mixins. Nested ViewSets apply their configured ancestor policy (`src/crud_views/lib/view/base.py`, `src/crud_views/lib/ancestor_policy.py`, `src/crud_views/lib/ancestors.py`).
+- Core and Guardian collection links can use an application role on the supplied parent. Guardian lists delegate to `cv_has_access_for_parent` after admission. Nested Guardian creates use `cv_create_has_access` instead. Neither hook authorizes a request or filters rows (`src/crud_views_guardian/lib/mixins.py`, `src/crud_views_guardian/lib/views.py`, `docs/reference/guardian.md`).
 - The `guardian` extra adds django-guardian object checks and filtered querysets. Test and sample settings install `guardian.backends.ObjectPermissionBackend` alongside Django's model backend. Guardian policies cover global permission fallbacks and anonymous behavior (`pyproject.toml`, `src/crud_views_guardian/lib/viewset.py`, `src/crud_views_guardian/lib/views.py`, `tests/test1/conftest.py`, `examples/bootstrap5/project/settings.py`, `docs/reference/guardian.md`).
 
 ## Monitoring & Observability
@@ -89,4 +90,4 @@ last_mapped_at: 2026-12-21
 
 ---
 
-*Integration audit: 2026-12-21*
+*Integration audit: 2026-12-23*

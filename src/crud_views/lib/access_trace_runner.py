@@ -29,6 +29,8 @@ def _plan_gates(view):
 
     plan = []
     vs = view.cv_viewset
+    if vs is None:
+        return plan
     try:
         if vs.parent is not None:
             chain = _validate_ancestor_structure(vs)
@@ -206,7 +208,7 @@ def _handler_stub(self, request, *args, **kwargs):
         count = self.object_list.count() if isinstance(self.object_list, QuerySet) else len(self.object_list)
         recorder = get_recorder()
         captured = recorder._filters.get(id(self))
-        total = None if self.cv_viewset.is_resource else count
+        total = None if self.cv_viewset is not None and self.cv_viewset.is_resource else count
         if captured is not None:
             before, _after = captured
             total = before.count() if isinstance(before, QuerySet) else len(before)
@@ -401,11 +403,17 @@ def _add_limitations(cls, recorder):
     from .views.mixins import CrudViewProcessFormMixin
 
     vs = cls.cv_viewset
-    nested = vs.parent is not None and not vs.is_resource
+    nested = vs is not None and vs.parent is not None and not vs.is_resource
 
     def note(key, message, *, how=None):
         recorder.record(
-            recorder, "limitation", viewset=vs.name, key=key, result="not_evaluated", message=message, how=how
+            recorder,
+            "limitation",
+            viewset=getattr(vs, "name", None),
+            key=key,
+            result="not_evaluated",
+            message=message,
+            how=how,
         )
 
     native_get = _supports_native_get(cls)
@@ -491,23 +499,26 @@ def _run_trace(path, user):
                         "active": bool(actor.is_active),
                         "anonymous": bool(actor.is_anonymous),
                     }
-                    match = resolve(trace.path)
-                    cls = getattr(match.func, "view_class", None)
+                    try:
+                        match = resolve(trace.path)
+                    except Resolver404:
+                        cls = None
+                    else:
+                        cls = getattr(match.func, "view_class", None)
                     if cls is None or not issubclass(cls, CrudView):
-                        raise Resolver404(trace.path)
-                    traced_class = cls
-                    trace.route = match.view_name
-                    trace.view = f"{cls.__module__}.{cls.__qualname__}"
-                    recorder.record(recorder, "route", result="passed")
-                    request = _TraceRequest(trace.path, actor)
-                    request.resolver_match = match
-                    response, view = _dispatch_trace(cls, match, request, trace, recorder)
-                    trace.outcome = _classify_response(response, view, recorder)
+                        trace.outcome = "no_such_route"
+                        recorder.record(recorder, "route", result="not_found")
+                    else:
+                        traced_class = cls
+                        trace.route = match.view_name
+                        trace.view = f"{cls.__module__}.{cls.__qualname__}"
+                        recorder.record(recorder, "route", result="passed")
+                        request = _TraceRequest(trace.path, actor)
+                        request.resolver_match = match
+                        response, view = _dispatch_trace(cls, match, request, trace, recorder)
+                        trace.outcome = _classify_response(response, view, recorder)
                 finally:
                     transaction.set_rollback(True, using="default")
-        except Resolver404:
-            trace.outcome = "no_such_route"
-            recorder.record(recorder, "route", result="not_found")
         except Exception as exc:
             # Normalize only after atomic has restored a usable outer transaction.
             trace.outcome = _exception_outcome(exc)

@@ -12,8 +12,10 @@ from django.db import IntegrityError, transaction
 from django.http import Http404, HttpResponse, HttpResponseRedirect
 from django.template.loader import render_to_string
 from django.test import RequestFactory
+from django.urls import path, resolve
 from django.utils import translation
 from django.views.generic import View
+from django.views.generic.list import MultipleObjectMixin
 from lxml import html
 
 from crud_views.lib.access_trace import AccessRecorder, get_recorder, recording
@@ -111,6 +113,77 @@ def test_check_request_stop(stop, outcome):
             assert step.exception == {"class": stop.__name__, "message": "project refusal"}
         else:
             assert step.exception is None
+
+
+@pytest.mark.django_db
+def test_check_request_resolver404_is_a_hook_refusal():
+    missing = "/unrecognized-project-url/"
+
+    class Project(DetailView):
+        def cv_check_request(self):
+            resolve(missing)
+
+    def build(sfx):
+        vs = ViewSet(model=Publisher, name="checkresolve" + sfx)
+        register(Project, vs, get=explode)
+        return vs, [vs]
+
+    with isolated_routes(build) as vs:
+        url = _url(vs, "tested", pk=1)
+        user = _user("resolver")
+        result = trace(url, user)
+        step = check_request_decision(result, Project, "not_found")
+        assert step.exception["class"] == "Resolver404"
+        assert [(s.kind, s.result) for s in result.steps] == [("route", "passed"), ("custom_gate", "not_found")]
+        code, stdout, stderr = invoke(url, user.username, "--as-json", "--no-color")
+        assert code == 1 and not stderr
+        assert json.loads(stdout) == result.to_dict()
+        code, stdout, _ = invoke(missing, user.username, "--as-json", "--no-color")
+        assert code == 2 and json.loads(stdout)["outcome"] == "no_such_route"
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("decision", ["hook", "state", "allowed", "post_only"])
+def test_check_request_standalone_collection(decision, settings):
+    class Collection(CrudView, MultipleObjectMixin, View):
+        cv_object = False
+        cv_viewset = None
+        get = explode
+        post = explode
+
+        def cv_check_request(self):
+            if decision == "hook":
+                return HttpResponse(status=403)
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            assert obj is None and decision not in ("hook", "post_only")
+            return decision != "state"
+
+        def get_queryset(self):
+            return [1, 2]
+
+    if decision == "post_only":
+        Collection.http_method_names = ["post"]
+    settings.ROOT_URLCONF = (path("collection/", Collection.as_view(), name="collection"),)
+    user = _user("standalone")
+    result = trace("/collection/", user)
+    assert not result.plan
+    assert all(step.viewset is None for step in result.steps)
+    if decision == "hook":
+        check_request_decision(result, Collection, "denied")
+    elif decision == "state":
+        assert result.outcome == "denied"
+        assert result.steps[result.decided_by - 1].kind == "action_state"
+    else:
+        assert result.outcome == "allowed"
+        assert [s.counts for s in result.steps if s.kind == "list_filter"] == [{"visible": 2, "total": 2}]
+        if decision == "post_only":
+            assert any(s.kind == "limitation" and s.key == "method" for s in result.steps)
+
+    code, stdout, stderr = invoke("/collection/", user.username, "--as-json", "--no-color")
+    assert code == (1 if decision in ("hook", "state") else 0) and not stderr
+    assert json.loads(stdout) == result.to_dict()
 
 
 @pytest.mark.django_db

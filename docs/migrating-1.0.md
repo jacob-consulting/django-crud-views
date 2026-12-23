@@ -21,6 +21,7 @@ ordered by release and issue.
 
 **Views and Python code**
 
+- [Request checks and action state](#request-checks-and-action-state)
 - [Link access hooks](#link-access-hooks)
     - [Generated breadcrumb links](#generated-breadcrumb-links)
     - [Built-in table links](#built-in-table-links)
@@ -148,8 +149,7 @@ System checks also miss old [workflow conflict handlers](#concurrent-workflow-sa
 - [ ] Short action titles replace full context/list icon titles, and context-menu native titles are removed;
   migrate copied button/menu leaves and title assertions immediately ([Action tooltips](#action-tooltips)).
 
-Everything that renders differently and raises nothing, as one checklist. A clean `manage.py check` says nothing
-about these.
+Review these changes to rendering and request behavior even when `manage.py check` reports no issues.
 
 **In your project:**
 
@@ -175,6 +175,8 @@ about these.
   ([Values are literal text](#values-are-literal-text)).
 - [ ] `helper.inputs = []` on a filter helper no longer hides Apply and Reset and drops the hidden sort inputs
   ([Filter helpers](#filter-helpers)).
+- [ ] Check whether a `cv_action_enabled` override now causes a 403 on a direct URL or form submission.
+  Review any existing `cv_check_request` methods ([Request checks and action state](#request-checks-and-action-state)).
 - [ ] Review overrides that read the parent or page object from `obj`, `cv_has_access` overrides on a nested
   Guardian create or queryset-only Guardian composition, and `cv_get_parent_object()` overrides on a nested
   Guardian child list view ([Link access hooks](#link-access-hooks)).
@@ -408,6 +410,46 @@ Update `SILENCED_SYSTEM_CHECKS` according to the condition you intended to silen
 For example, silencing both now uses `SILENCED_SYSTEM_CHECKS = ["crud_views.W352", "crud_views.W357"]`.
 To fix an alias, give the entry a concrete `prefix:name` value or raw CSS class; to fix an unknown prefix,
 correct the prefix or register its library. See [icon values and checks](reference/icons.md).
+
+## Request checks and action state
+
+After rc1, a request that used to succeed can return **403** when `cv_action_enabled(user, obj)`
+returns `False`. This affects plain views, top-level Guardian lists and nested queryset-only Guardian lists,
+including card lists. For example, an editor can open a draft and then lose the right to submit it
+when another user publishes it.
+
+The new state check runs on supported action methods, including GET and POST where available.
+Earlier denials, redirects and 404s keep their precedence. The project hook can still stop a request
+before `OPTIONS` or a 405. If it continues, those methods skip the new state check and keep the usual
+`Allow` header.
+
+1. **Review state overrides**, including inherited ones. Move presentation-only choices to the
+   controls that render the action. Keep rules that should block the request in `cv_action_enabled`.
+   Test the direct URL and resubmit a form after changing the object's state.
+2. **Check for name collisions.** If a view or mixin already defines `cv_check_request`, rename
+   unrelated methods or adapt the signature and return value to the new
+   [request hook](reference/permissions_and_access.md#request-authorization).
+   `cv_check_request(self) -> HttpResponse | None` runs once when reached, after ancestor admission and
+   before the handler. Return `None` to continue or an HTTP response to stop. A Boolean is invalid.
+   Raise `PermissionDenied` for 403 or `Http404` for 404. In a cooperative mixin return
+   `super().cv_check_request()` on success.
+3. **Move project authorization into the hook.** Replace private guard calls and repeated handler checks.
+   Use `self.cv_get_parent_object()` for the admitted parent or `self.cv_get_action_object()` for the
+   action target. Apply the same rule on links and direct requests. Keep the link check in
+   `cv_has_access` or `cv_has_access_for_parent` as appropriate. The request never calls them automatically.
+4. **Preserve existing permission checks.** Overriding core `has_permission()` without delegating to
+   `super()` skips its model permission and state checks. Bypassing Guardian `get_object()` skips its
+   object permission and state checks. Keep those paths intact and remove redundant manual state checks
+   where the framework already enforces the rule.
+
+On a plain Resource object view, an overridden state check can add a remote loader read before the
+handler loads the item again. On `ManageView`, project checks and overridden state follow the existing
+settings and group gate.
+
+Review static policy descriptions if you add a project check. A plain view can still report
+`kind="none"`, and opaque redirects can produce a trace error. See the
+[diagnostic limits](reference/manage.md#diagnostic-limits) and the earlier
+[request authorization and Guardian configuration changes](#request-authorization-and-guardian-configuration).
 
 ## Link access hooks
 

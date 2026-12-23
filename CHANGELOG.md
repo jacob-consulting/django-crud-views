@@ -12,6 +12,9 @@
   Refused detail values stay readable. Refused child cells hide the link or show a disabled label.
   Set `check_access=False` on an individual column to restore rc1 rendering. See
   [Built-in table links](docs/migrating-1.0.md#built-in-table-links).
+- **Action state on direct requests** (#489) — A false `cv_action_enabled` result now returns 403
+  for supported requests on plain views, top-level Guardian lists and nested queryset-only Guardian lists,
+  including card lists. Review [Request checks and action state](docs/migrating-1.0.md#request-checks-and-action-state).
 
 ### Removed
 
@@ -40,6 +43,9 @@
 - **[Permission by parent](docs/reference/link_access.md#permission-by-parent)** (#488) — Nested collections
   can override `cv_has_access_for_parent` to offer a link on some parent rows and withhold it on others.
   The default preserves existing link decisions. Destinations still authorize each request.
+- **[Permissions and access](docs/reference/permissions_and_access.md)** (#489) — Use the new
+  `CrudView.cv_check_request()` hook to authorize requests after ancestor admission and before the handler.
+  The default returns `None` and lets dispatch continue.
 
 ## 1.0.0rc1 — 2026-12-07
 

@@ -141,40 +141,37 @@ On a project list, one user edits project A and is a guest in project B. Show **
 and [hide or disable](inaccessible_actions.md) the action for B. Each row supplies the project,
 so you need no current project.
 
-**This hook decides links only.** The destination must enforce the same project rule on every request,
-including direct URLs.
+**The `cv_has_access_for_parent` hook decides links only.** The destination must enforce the same
+project rule on every request, including direct URLs.
 
 Your application supplies the nested Document ViewSet `cv_document` and the role check
 `can_open_documents(user, parent_obj)`.
 
 ```python
-from crud_views.lib.views import (
-    ListView,
-)
+from django.core.exceptions import PermissionDenied
+
+from crud_views.lib.views import ListView
 
 
 class DocumentList(ListView):
     cv_viewset = cv_document
 
     @classmethod
-    def cv_has_access_for_parent(
-        cls,
-        user,
-        parent_obj,
-    ):
-        return can_open_documents(
-            user,
-            parent_obj,
-        )
+    def cv_has_access_for_parent(cls, user, parent_obj):
+        return can_open_documents(user, parent_obj)
+
+    def cv_check_request(self):
+        if not can_open_documents(self.request.user, self.cv_get_parent_object()):
+            raise PermissionDenied
 ```
 
-On plain `ListView`, a guest who passes the ancestor checks can still open the hidden URL.
-In `get()` after ancestor admission, check
-`can_open_documents(request.user, self.cv_get_parent_object())` and deny access on failure before
-`super().get()`.
+After ancestor admission, `cv_check_request()` applies `can_open_documents` to the resolved parent.
+The editor can open A's list. Entering B's URL directly returns 403. See the
+[complete example](permissions_and_access.md#protect-the-nested-collection) for the application rule
+and how to protect individual documents.
 
-Guard every handler, including POST for create, form and bulk writes, after ancestor
-admission and before doing any work. Avoid reading the parent in `dispatch()` before
+Use the request hook on each destination that needs this rule, including create, form and bulk views.
+Avoid reading the parent in `dispatch()` before
 `super().dispatch()`. Before the guard runs, `cv_get_parent_object()` can fall back to a model lookup by PK.
 
 ### Replace or combine rules
@@ -185,8 +182,8 @@ permission gate. To retain the model check of `ListViewPermissionRequired` or a 
 require both `super().cv_has_access_for_parent(user, parent_obj)` and
 `can_open_documents(user, parent_obj)` to pass.
 
-On `ListViewPermissionRequired`, combine the project rule with `super().has_permission()` in
-`has_permission()` to retain model permission and action state on requests. An override that allows
+On `ListViewPermissionRequired`, model permission and action state run before `cv_check_request()`.
+Keep those checks and add your project rule in the request hook. An override that allows
 the link can still lead to 403 for a signed-in user who lacks model permission.
 
 For #407 overrides, move parent-based permission for nested collections from `cv_has_access` to

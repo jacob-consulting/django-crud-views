@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.3"
 current_phase_name: "Plain views: a public request check after the ancestor guard (#489)"
-current_plan: 3
+current_plan: 4
 status: executing
-stopped_at: Completed 08.3-02-PLAN.md
-last_updated: "2026-12-23T18:38:33.811Z"
+stopped_at: Completed 08.3-03-PLAN.md
+last_updated: "2026-12-23T18:56:50.387Z"
 last_activity: 2026-12-23
-last_activity_desc: Completed 08.3-02 access trace attribution and method limits
-state_head: 2e30bf7c366d888794c740e231c0bb7e6dc6fd80
+last_activity_desc: Completed 08.3-03 permissions guide and executable examples
+state_head: 92ac78ab4bd6ceeb9c962c57c4c22f0aa4ee3803
 progress:
   total_phases: 88
   completed_phases: 84
   total_plans: 453
-  completed_plans: 449
+  completed_plans: 450
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -30,17 +30,17 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-22), [ROADMAP.md](ROADMAP.md) and 
 ## Current Position
 
 Phase: 08.3 (Plain views: a public request check after the ancestor guard (#489)) — EXECUTING
-Current Plan: 3
+Current Plan: 4
 Total Plans in Phase: 4
 Status: Executing Phase 08.3
-Last activity: 2026-12-23 — Completed 08.3-02 access trace attribution and method limits
-Next: Run 08.3-03 for the permissions guide and finish the Wave 2 checks.
+Last activity: 2026-12-23 — Completed 08.3-03 permissions guide and executable examples
+Next: Finish the Wave 2 checks, then run 08.3-04 for specialist references, migration and release notes.
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 88 (87 active)
 Completed Phases: 84
-Progress: [█████████░] 97% (84 of 87 active phases, 449 of 453 plans)
+Progress: [█████████░] 97% (84 of 87 active phases, 450 of 453 plans)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -205,6 +205,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.3] Keep model, bulk, Guardian parent and object checks in place. Shared dispatch checks overridden state on plain views and uncovered Guardian lists using fresh targets.
 - [Phase 08.3] Keep the inner decision only when the instance wrapper observed the same step, result and escaping response or exception. Preserve the inner row when the project check decides.
 - [Phase 08.3] Check GET support before binding the stub. An adapted GET leaves dispatch state unevaluated and preserves earlier state gates.
+- [Phase 08.3] Run the published examples in isolated applications with explicit parent grants. Count membership reads at the shared helper and observe request checks separately from rendered controls.
+- [Phase 08.3] Keep the plain link and request rules explicit in the main example. Compile each alternative before registration so only one view owns each operation.
 
 ### Pending Todos and Concerns
 
@@ -261,8 +263,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-23T18:38:14.130Z
-Stopped at: Completed 08.3-02-PLAN.md
+Last session: 2026-12-23T18:56:30.340Z
+Stopped at: Completed 08.3-03-PLAN.md
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -295,6 +297,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.2 P03 | 32min | 2 tasks | 7 files |
 | Phase 08.3 P01 | 50min | 3 tasks | 6 files |
 | Phase 08.3 P02 | 10min | 2 tasks | 2 files |
+| Phase 08.3 P03 | 14min | 3 tasks | 7 files |
 
 ### Quick Tasks Completed
 

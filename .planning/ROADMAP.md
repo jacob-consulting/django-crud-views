@@ -3581,7 +3581,7 @@ independently. Ship both changes together in 1.0.0rc2 with a breaking change ent
 4. When the hook returns a response or raises an exception, the access trace identifies the hook and its source in a named step.
 5. The stability inventory includes the hook. `action_enabled.md`, `nested.md` and the migration guide explain its use.
 
-**Plans:** 2/4 plans executed across 3 waves
+**Plans:** 3/4 plans executed across 3 waves
 
 Plans:
 **Wave 1**
@@ -3589,7 +3589,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [x] 08.3-02-PLAN.md — Identify the stopping hook in access traces and preserve earlier decisions and synthetic GET limits.
-- [ ] 08.3-03-PLAN.md — Publish and test the permissions guide, recipes, request lifecycle, FAQ links and stable hook inventory.
+- [x] 08.3-03-PLAN.md — Publish and test the permissions guide, recipes, request lifecycle, FAQ links and stable hook inventory.
 
 **Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 08.3-04-PLAN.md — Update five specialist references, verify all six links to the guide and pair the rc2 release notes with migration guidance.
@@ -3728,6 +3728,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 2/4 | In Progress | - |
 | 08.1. Check access on built-in table links by default (#487) | 3/3 | Complete    | 2026-12-21 |
 | 08.2. Let nested collections decide link permission by parent (#488) | 3/3 | Complete    | 2026-12-22 |
-| 08.3. Plain views: a public request check after the ancestor guard (#489) | 2/4 | In Progress | - |
+| 08.3. Plain views: a public request check after the ancestor guard (#489) | 3/4 | In Progress | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

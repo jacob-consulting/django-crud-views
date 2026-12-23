@@ -2,9 +2,9 @@
 schema_version: 1
 open_count: 4
 waived_count: 14
-fixed_count: 61
-total_count: 79
-last_updated: 2026-12-06T19:49:45.858Z
+fixed_count: 62
+total_count: 80
+last_updated: 2026-12-23T18:06:09.256Z
 ---
 
 # Broken Windows Ledger
@@ -94,6 +94,7 @@ last_updated: 2026-12-06T19:49:45.858Z
 | 77 | 07.3 | skipped-test | tests/test1/test_i18n_guard.py | 24 | Phase 07.3 ordinary full-suite run retains 28 opt-in real-checkout/gettext skips requiring CV_I18N_REAL=1; no gettext verification or new skip directive is claimed. | open |  | 2026-12-06T19:43:36.597Z |  |
 | 78 | 07.3 | skipped-test | tests/test1/test_access_trace_user_fields.py | 51 | Phase 07.3 retains the existing inapplicable UUID username/integer-PK collision skip; no new skip directive is introduced. | open |  | 2026-12-06T19:43:36.687Z |  |
 | 79 | 07.3 | deviation | tests/test1/test_action_menus_card.py |  | Plan 07.3-01 omitted six existing modules with stale card-class expectations; eight literal-only corrections preserve assertions and pass the final 22040-test full suite. | fixed |  | 2026-12-06T19:49:45.746Z | 2026-12-06T19:49:45.858Z |
+| 80 | 08.3 | deviation | tests/test1/test_navbar_costs.py |  | Seven navbar requests used raising destination state overrides. Three spies in test_navbar_costs.py and test_navbar_templates.py now observe the inherited default. All 615 navbar checks passed. | fixed |  | 2026-12-23T18:04:08.613Z | 2026-12-23T18:06:09.256Z |
 
 ````json
 [
@@ -1083,6 +1084,19 @@ last_updated: 2026-12-06T19:49:45.858Z
     "reason": "",
     "recorded_at": "2026-12-06T19:49:45.746Z",
     "resolved_at": "2026-12-06T19:49:45.858Z",
+    "milestone": "v1.0"
+  },
+  {
+    "id": 80,
+    "kind": "deviation",
+    "phase": "08.3",
+    "file": "tests/test1/test_navbar_costs.py",
+    "line": null,
+    "description": "Seven navbar requests used raising destination state overrides. Three spies in test_navbar_costs.py and test_navbar_templates.py now observe the inherited default. All 615 navbar checks passed.",
+    "status": "fixed",
+    "reason": "",
+    "recorded_at": "2026-12-23T18:04:08.613Z",
+    "resolved_at": "2026-12-23T18:06:09.256Z",
     "milestone": "v1.0"
   }
 ]

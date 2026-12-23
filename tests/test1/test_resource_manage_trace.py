@@ -190,6 +190,22 @@ def test_resource_manage_trace_inputs_enabled_idle(client, trace_host, monkeypat
     assert data["rows"] == []
 
 
+def test_plain_resource_dispatch(client, trace_host, monkeypatch):
+    env = trace_host
+    reads = []
+    load = env.resource.cv_get_item
+
+    def get_item(cls, request, pk, **kwargs):
+        reads.append((request.user.pk, pk))
+        return load(request, pk, **kwargs)
+
+    monkeypatch.setattr(env.resource, "cv_get_item", classmethod(get_item))
+    client.force_login(env.actor)
+    response = client.get(_url(env.vs, "public", pk="disabled"))
+    assert response.status_code == 403
+    assert reads == [(env.actor.pk, "disabled")]
+
+
 @pytest.mark.parametrize("trace_host", ["standalone", "core", "guardian"], indirect=True)
 @pytest.mark.parametrize("pk", ["", "one", "missing", "disabled"])
 def test_resource_manage_trace_inputs(client, trace_host, pk):
@@ -208,10 +224,16 @@ def test_resource_manage_trace_inputs(client, trace_host, pk):
             assert rows[key]["trace"] is None
         else:
             assert rows[key]["path"] == _url(env.vs, key, **env.coords, pk=pk)
-            expected = (
-                "not_found" if pk == "missing" else "denied" if pk == "disabled" and key != "public" else "allowed"
-            )
-            assert rows[key]["trace"]["outcome"] == expected, rows[key]["trace"]
+            expected = "not_found" if pk == "missing" else "denied" if pk == "disabled" else "allowed"
+            trace = rows[key]["trace"]
+            assert trace["outcome"] == expected, trace
+            if key == "public" and pk != "missing":
+                (state,) = [step for step in trace["steps"] if step["kind"] == "action_state"]
+                assert state["object"] == {"model": "resources.traceitem", "pk": pk}
+                assert state["source"] == "CrudView._cv_check_dispatch_state"
+                assert state["result"] == ("denied" if pk == "disabled" else "passed")
+                if pk == "disabled":
+                    assert trace["decided_by"] == state["n"]
     assert rows["extra"]["instruction"] == ("use the path field" if pk else "needs an object pk")
     assert rows["extra"]["trace"] is None
     assert env.state.reads
@@ -431,7 +453,7 @@ def test_resource_manage_trace_parity(client, trace_host, language, mode, case):
                 "list": "denied" if case == "denied" else "error" if case == "error" else "allowed",
                 "detail": outcome,
                 "action": outcome,
-                "public": "not_found" if case == "missing" else "error" if case == "error" else "allowed",
+                "public": "allowed" if case == "denied" else outcome,
             }
         )
         assert_parity(env, response, expected=expected)

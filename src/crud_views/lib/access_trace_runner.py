@@ -267,7 +267,11 @@ def _observe_custom_methods(view, recorder):
             return value
 
         def report(cursor, result):
-            if not _terminal_since(recorder, cursor):
+            if _terminal_since(recorder, cursor):
+                return
+            if name == "cv_check_request":
+                recorder.record(view, "custom_gate", result=result, source=source, how=name)
+            else:
                 recorder.record(
                     view,
                     "custom_gate",
@@ -281,7 +285,7 @@ def _observe_custom_methods(view, recorder):
 
         return observe
 
-    for name in ("has_permission", "get_object", "dispatch"):
+    for name in ("has_permission", "get_object", "cv_check_request", "dispatch"):
         bound = getattr(view, name, None)
         if callable(bound):
             setattr(view, name, wrap(name, bound))

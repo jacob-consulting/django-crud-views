@@ -160,7 +160,7 @@ def guide_app(transactional_db, monkeypatch):
             )
 
             def build(suffix):
-                projects = ViewSet(name="project", model=Project, ordering="pk")
+                projects = ViewSet(name="project", model=Project, ordering="pk", icon_header="fa-solid fa-folder")
                 app.documents = ViewSet(
                     name=f"documents{suffix}", model=Document, parent=ParentViewSet(name="project", attribute="project")
                 )
@@ -213,7 +213,7 @@ def _url(app, key, project, document=None):
 
 
 @contextmanager
-def _observe(target, project):
+def _observe(target, project, *, collection_rule=None):
     """Only log successful ancestor resolution and the real project decision."""
     events = []
     guard = target._cv_ancestor_guard
@@ -228,11 +228,17 @@ def _observe(target, project):
         return response
 
     def checked(self):
+        if collection_rule is not None:
+            collection_rule.reset_mock()
         try:
             response = check(self)
         except PermissionDenied:
             events.append("denied")
             raise
+        finally:
+            # The response can render fresh links using the very same rule.
+            if collection_rule is not None:
+                collection_rule.assert_called_once_with(self.request.user, project)
         events.append("allowed" if response is None else "response")
         return response
 
@@ -243,7 +249,7 @@ def _observe(target, project):
 
 
 def _assert_roles(app):
-    draft = app.Document.objects.create(title="Draft", project=app.a)
+    draft = app.Document(title="Draft", project=app.a)
     rules = app.rules
     for role, actor in app.actors.items():
         assert actor.has_perms([f"{LABEL}.view_project", f"{LABEL}.change_project"])
@@ -282,9 +288,7 @@ def test_guide_collection(guide_app):
             assert not rows[1].xpath(".//a")
             assert [call.args for call in rule.call_args_list] == [(app.alice, app.a), (app.alice, app.b)]
             for project, status in ((app.a, 200), (app.b, 403)):
-                rule.reset_mock()
-                with _observe(app.views.DocumentList, project) as events:
+                with _observe(app.views.DocumentList, project, collection_rule=rule) as events:
                     assert client.get(_url(app, "list", project)).status_code == status
                 assert events == ["ancestor", "allowed" if status == 200 else "denied"]
-                rule.assert_called_once_with(app.alice, project)
     assert _baseline() == before

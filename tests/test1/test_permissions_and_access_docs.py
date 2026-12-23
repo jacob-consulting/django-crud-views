@@ -3,6 +3,7 @@
 import re
 import sys
 from contextlib import ExitStack, contextmanager
+from textwrap import indent
 from types import ModuleType, SimpleNamespace
 from unittest.mock import Mock
 
@@ -19,8 +20,16 @@ from django.test.utils import CaptureQueriesContext, isolate_apps
 from django.urls import NoReverseMatch, resolve, reverse
 from lxml import html
 
+from crud_views.lib.link_access import LinkAccess, check_link_access
 from crud_views.lib.table import LinkChildColumn, TableWithViewContext
-from crud_views.lib.views import ListViewPermissionRequired, ListViewTableMixin
+from crud_views.lib.views import (
+    CreateView,
+    CreateViewParentMixin,
+    DeleteView,
+    DetailView,
+    ListViewPermissionRequired,
+    ListViewTableMixin,
+)
 from crud_views.lib.viewset import ParentViewSet, ViewSet
 from tests.test1 import test_ancestor_authorization as routes
 from tests.test1.test_ancestor_docs import _fence
@@ -31,6 +40,8 @@ REFERENCE = DOCS / "reference"
 GUIDE = REFERENCE / "permissions_and_access.md"
 RULES = "### Define the business rules"
 COLLECTION = "### Protect the nested collection"
+UPDATE = "### Protect an individual document"
+STATE = "### Disable editing after publication"
 LABEL = "permissions_guide"
 User = get_user_model()
 
@@ -131,7 +142,51 @@ def _guide_modules(patch, app):
     rules.has_project_role = counted_role
     rules.can_open_documents = Mock(wraps=rules.can_open_documents)
     exec(compile(_fence(GUIDE, COLLECTION), str(GUIDE), "exec"), vars(package.views))
+    update = _fence(GUIDE, UPDATE) + "\n" + indent(_fence(GUIDE, STATE), "    ")
+    exec(compile(update, str(GUIDE), "exec"), vars(package.views))
     return package
+
+
+def _other_destinations(app):
+    """Supply the three policies described in prose beside the executable update."""
+
+    class DocumentDetail(DetailView):
+        cv_viewset = app.documents
+
+        @classmethod
+        def cv_has_access(cls, user, obj=None):
+            return obj is not None and app.rules.can_open_documents(user, obj.project)
+
+        def cv_check_request(self):
+            if not app.rules.can_open_documents(self.request.user, self.cv_get_parent_object()):
+                raise PermissionDenied
+
+    class DocumentCreate(CreateViewParentMixin, CreateView):
+        cv_viewset = app.documents
+        form_class = app.views.DocumentForm
+
+        @classmethod
+        def cv_has_access_for_parent(cls, user, parent_obj):
+            return app.rules.can_create_document(user, parent_obj)
+
+        def cv_check_request(self):
+            if not app.rules.can_create_document(self.request.user, self.cv_get_parent_object()):
+                raise PermissionDenied
+
+    class DocumentDelete(DeleteView):
+        cv_viewset = app.documents
+
+        @classmethod
+        def cv_has_access(cls, user, obj=None):
+            return obj is not None and app.rules.can_delete_document(user, obj)
+
+        def cv_check_request(self):
+            if not app.rules.can_delete_document(self.request.user, self.cv_get_action_object()):
+                raise PermissionDenied
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj=None):
+            return app.views.DocumentUpdate.cv_action_enabled(user, obj)
 
 
 @pytest.fixture
@@ -179,6 +234,7 @@ def guide_app(transactional_db, monkeypatch):
                 package = _guide_modules(patch, app)
                 app.views = package.views
                 app.rules = package.permissions
+                _other_destinations(app)
                 return app, [projects, app.documents]
 
             with routes.isolated_routes(build):
@@ -214,7 +270,7 @@ def _url(app, key, project, document=None):
 
 @contextmanager
 def _observe(target, project, *, collection_rule=None):
-    """Only log successful ancestor resolution and the real project decision."""
+    """Observe the destination checks separately from links in the rendered response."""
     events = []
     guard = target._cv_ancestor_guard
     check = target.cv_check_request
@@ -245,6 +301,22 @@ def _observe(target, project, *, collection_rule=None):
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(target, "_cv_ancestor_guard", admitted)
         patch.setattr(target, "cv_check_request", checked)
+        if target.cv_key in ("update", "delete"):
+            rule = target.cv_action_enabled
+            gate_name = "has_permission" if hasattr(target, "has_permission") else "_cv_check_dispatch_state"
+            gate = getattr(target, gate_name)
+
+            def state(user, obj):
+                result = rule(user, obj)
+                events.append("enabled" if result else "disabled")
+                return result
+
+            def observe_gate(self, *args, **kwargs):
+                with patch.context() as checks:
+                    checks.setattr(target, "cv_action_enabled", staticmethod(state))
+                    return gate(self, *args, **kwargs)
+
+            patch.setattr(target, gate_name, observe_gate)
         yield events
 
 
@@ -292,3 +364,116 @@ def test_guide_collection(guide_app):
                     assert client.get(_url(app, "list", project)).status_code == status
                 assert events == ["ancestor", "allowed" if status == 200 else "denied"]
     assert _baseline() == before
+
+
+def _request(app, actor, key, project, document, status, decisions, *, post=None):
+    target = app.documents.get_view_class(key)
+    url = _url(app, key, project, document)
+    client = routes._client(actor)
+    with _observe(target, project) as events:
+        response = client.get(url) if post is None else client.post(url, post)
+    assert response.status_code == status
+    assert events == ["ancestor", *decisions]
+    return response
+
+
+def _control(app, actor, key, document, expected):
+    target = app.documents.get_view_class(key)
+    assert check_link_access(target, actor, obj=document, known_ancestors=[app.a]) is expected
+    client = routes._client(actor)
+    url = _url(app, key, app.a, document)
+    for mode in ("hide", "disable"):
+        with pytest.MonkeyPatch.context() as patch:
+            if mode == "disable":
+                patch.setattr(target, "cv_inaccessible_actions", mode)
+            response = client.get(_url(app, "list", app.a))
+            assert response.status_code == 200
+            (row,) = html.fromstring(response.content).xpath("//tr[td]")
+            controls = row.xpath(".//*[@cv-key=$key]", key=key)
+            if expected is LinkAccess.ALLOWED:
+                assert len(controls) == 1 and controls[0].get("href") == url
+            elif mode == "hide":
+                assert controls == []
+            else:
+                (button,) = controls
+                reason = "permission" if expected is LinkAccess.DENIED_PERMISSION else "state"
+                assert button.tag == "button" and "disabled" in button.attrib
+                assert button.get("data-cv-disabled") == reason
+                assert {"href", "data-cv-action", "data-cv-modal"}.isdisjoint(button.attrib)
+                assert url not in html.tostring(row, encoding="unicode")
+
+
+def _edit_matrix(app):
+    document = app.Document.objects.create(title="Draft", project=app.a)
+    for role, published, expected, order in (
+        ("member", False, LinkAccess.DENIED_PERMISSION, ["denied"]),
+        ("editor", False, LinkAccess.ALLOWED, ["allowed", "enabled"]),
+        ("editor", True, LinkAccess.DENIED_STATE, ["allowed", "disabled"]),
+        ("manager", True, LinkAccess.DENIED_STATE, ["allowed", "disabled"]),
+    ):
+        actor = app.actors[role]
+        document.published = published
+        document.save(update_fields=["published"])
+        _control(app, actor, "update", document, expected)
+        response = _request(app, actor, "update", app.a, document, 200 if expected else 403, order)
+        if expected:
+            assert list(response.context["form"].fields) == ["title"]
+            assert html.fromstring(response.content).xpath("//form//input[@name='title']/@value") == [document.title]
+        previous = document.title
+        payload = {"title": f"Edit by {role} on {previous}", "project": app.b.pk, "published": "on"}
+        _request(app, actor, "update", app.a, document, 302 if expected else 403, order, post=payload)
+        document.refresh_from_db()
+        assert document.title == (payload["title"] if expected else previous)
+        assert document.project_id == app.a.pk and document.published is published
+    return document
+
+
+def test_guide_document_roles(guide_app):
+    assert UPDATE in GUIDE.read_text() and STATE in GUIDE.read_text()
+    with guide_app() as app:
+        published = _edit_matrix(app)
+        manager = app.actors["manager"]
+        member = app.actors["member"]
+        _control(app, manager, "delete", published, LinkAccess.DENIED_STATE)
+        for payload in (None, {}):
+            _request(app, manager, "delete", app.a, published, 403, ["allowed", "disabled"], post=payload)
+        published.refresh_from_db()
+        assert published.published
+
+        other = app.Document.objects.create(project=app.b, title="Other project")
+        for key in ("detail", "create", "update", "delete"):
+            obj = None if key == "create" else other
+            target = app.documents.get_view_class(key)
+            assert (
+                check_link_access(target, app.alice, obj=obj, known_ancestors=[app.b]) is LinkAccess.DENIED_PERMISSION
+            )
+            _request(app, app.alice, key, app.b, obj, 403, ["denied"])
+            if key != "detail":
+                _request(app, app.alice, key, app.b, obj, 403, ["denied"], post={"title": "Changed"})
+        assert list(app.Document.objects.filter(project=app.b).values_list("title", flat=True)) == ["Other project"]
+
+        _request(app, member, "detail", app.a, published, 200, ["allowed"])
+        data = {"title": "Created", "project": app.b.pk, "published": "on"}
+        _request(app, member, "create", app.a, None, 403, ["denied"], post=data)
+        assert not app.Document.objects.filter(title="Created").exists()
+        _request(app, app.alice, "create", app.a, None, 302, ["allowed"], post=data)
+        draft = app.Document.objects.get(title="Created")
+        assert draft.project_id == app.a.pk and not draft.published
+        for actor, status, decisions in ((app.alice, 403, ["denied"]), (manager, 302, ["allowed", "enabled"])):
+            _request(app, actor, "delete", app.a, draft, status, decisions, post={})
+            assert app.Document.objects.filter(pk=draft.pk, title="Created").exists() is (status == 403)
+
+
+def test_guide_stale_form(guide_app):
+    with guide_app() as app:
+        draft = app.Document.objects.create(title="Original", project=app.a)
+        form = _request(app, app.alice, "update", app.a, draft, 200, ["allowed", "enabled"])
+        assert form.context["form"].initial["title"] == "Original"
+
+        # Bob publishes in the database while Alice still has the old form open.
+        assert app.Document.objects.filter(pk=draft.pk).update(published=True) == 1
+        data = {"title": "Alice's edit"}
+        assert app.views.DocumentForm(data, instance=draft).is_valid()
+        _request(app, app.alice, "update", app.a, draft, 403, ["allowed", "disabled"], post=data)
+        draft.refresh_from_db()
+        assert draft.published and draft.title == "Original"

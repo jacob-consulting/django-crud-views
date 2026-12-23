@@ -1,21 +1,20 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.69"
-current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
-current_plan: 5
-status: verifying
-stopped_at: Phase 08.3 context gathered. Resume hosted CI verification with $gsd-verify-work 06.69.
-last_updated: "2026-12-23T11:44:26.434Z"
-last_activity: 2026-12-22
-last_activity_desc: "Phase 08.2 shipped as PR #499"
-state_head: 2aafda58e064975df3f777ecd96021e46a8e1f5a
+current_phase: "08.3"
+current_phase_name: "Plain views: a public request check after the ancestor guard (#489)"
+current_plan: 0
+status: executing
+stopped_at: Phase 08.3 planned. External review pending. Resume hosted CI verification with $gsd-verify-work 06.69.
+last_updated: "2026-12-23T12:51:08.284Z"
+last_activity: 2026-12-23
+last_activity_desc: "Planned Phase 08.3 across three waves for issue #489"
+state_head: fc9006c1be500bd20005a21962e402318aae4824
 progress:
-  total_phases: 87
+  total_phases: 88
   completed_phases: 84
-  total_plans: 449
+  total_plans: 453
   completed_plans: 447
-  percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,27 +25,28 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-22), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.69 — Verify hosted CI for the tutorial checkpoints (#445)
+**Current focus:** Phase 08.3 — Plain views: a public request check after the ancestor guard (#489)
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
-Current Plan: 5
-Total Plans in Phase: 5
-Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
-Last activity: 2026-12-22 -- Phase 08.2 shipped as PR #499
-Next: $gsd-ship 08.2
+Phase: 08.3 (Plain views: a public request check after the ancestor guard (#489)) — READY TO EXECUTE
+Current Plan: 0
+Total Plans in Phase: 4
+Status: Ready to execute
+Last activity: 2026-12-23 -- Planned Phase 08.3 across three waves for issue #489
+Next: $gsd-plan-review-convergence 08.3 --max-cycles 8
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 87 (86 active)
+Total Phases: 88 (87 active)
 Completed Phases: 84
-Progress: [█████████░] 98% (84 of 86 active phases, 447 of 449 plans)
+Progress: [█████████░] 97% (84 of 87 active phases, 447 of 453 plans)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
+- Phase 08.3 has four plans. The Phase 8 launch checkpoint still governs execution of 08.3.
 - On 2026-12-22 the maintainer lifted the Phase 8 execution hold for 08.2 only. Core rc1 is published.
   The Phase 8 launch checkpoint and the planned rc2 release of #488 remain unchanged.
 - Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483, #487 and #488
@@ -251,11 +251,12 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 07.5 inserted after Phase 07: Report concurrent workflow transitions as refusals (#483) (URGENT)
 - Phase 08.1 inserted after Phase 8: Check access on built-in table links by default (#487) (URGENT)
 - Phase 08.2 inserted after Phase 8: Let nested collections decide link permission by parent (#488) (URGENT)
+- Phase 08.3 inserted after Phase 8: Plain views: a public request check after the ancestor guard (#489) (URGENT)
 
 ## Session Continuity
 
 Last session: 2026-12-23T11:44:08.317Z
-Stopped at: Phase 08.3 context gathered. Resume hosted CI verification with $gsd-verify-work 06.69.
+Stopped at: Phase 08.3 planned. External review pending. Resume hosted CI verification with $gsd-verify-work 06.69.
 Resume file: .planning/phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

@@ -653,7 +653,7 @@ class CrudView(metaclass=CrudViewMetaClass):
         """
         if self.cv_object:
             return self.get_object()
-        if self.cv_viewset.has_parent:
+        if self.cv_viewset is not None and self.cv_viewset.has_parent:
             return self.cv_get_parent_object()
         return None
 

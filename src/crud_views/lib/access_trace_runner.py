@@ -240,7 +240,16 @@ def _method_source(view, name, bound):
     return f"{function.__module__}.{function.__qualname__}"
 
 
-def _observed_result(name, value):
+def _observed_result(name, value, view, recorder):
+    if name == "cv_check_request" and value is not None:
+        try:
+            outcome = _classify_response(value, view, recorder)
+        except UnsupportedTraceResponse:
+            # Return the original value to dispatch. The modal tail or final classification supplies the exception.
+            return "error"
+        if outcome == "allowed":
+            return None
+        return "denied" if outcome == "login_redirect" else outcome
     if name == "has_permission" and value is False:
         return "denied"
     if isinstance(value, HttpResponseBase):
@@ -250,29 +259,45 @@ def _observed_result(name, value):
 
 def _observe_custom_methods(view, recorder):
     """Observe calls through the instance; super() continues along its original MRO."""
+    inner_stop = None
 
     def wrap(name, bound):
         source = _method_source(view, name, bound)
+        is_check = name == "cv_check_request"
 
         def observe(*args, **kwargs):
+            nonlocal inner_stop
             cursor = len(recorder.steps)
+            if is_check:
+                # Retain only the last wrapped stop, and only for the lifetime of this hook.
+                inner_stop = (None, None)
             try:
                 value = bound(*args, **kwargs)
             except Exception as exc:
-                report(cursor, _exception_outcome(exc))
+                report(cursor, _exception_outcome(exc), exc)
                 raise
-            result = _observed_result(name, value)
-            if result is not None:
-                report(cursor, result)
-            return value
-
-        def report(cursor, result):
-            if _terminal_since(recorder, cursor):
-                return
-            if name == "cv_check_request":
-                recorder.record(view, "custom_gate", result=result, source=source, how=name)
             else:
-                recorder.record(
+                result = _observed_result(name, value, view, recorder)
+                if result is not None:
+                    report(cursor, result, value)
+                return value
+            finally:
+                if is_check:
+                    inner_stop = None
+
+        def report(cursor, result, stop):
+            nonlocal inner_stop
+            terminal = _terminal_since(recorder, cursor)
+            step = terminal[-1] if terminal else None
+            if is_check:
+                # Direct super() calls bypass the instance wrappers. A matching outcome alone proves no identity.
+                observed_step, observed_stop = inner_stop
+                if step is not None and step is observed_step and step.result == result and stop is observed_stop:
+                    return
+                recorder.record(view, "custom_gate", result=result, source=source, how=name)
+                return
+            if step is None:
+                step = recorder.record(
                     view,
                     "custom_gate",
                     result=result,
@@ -282,6 +307,8 @@ def _observe_custom_methods(view, recorder):
                         "This observed method boundary refused access; the inner denying implementation is unknown."
                     ),
                 )
+            if inner_stop is not None:
+                inner_stop = (step, stop)
 
         return observe
 
@@ -294,22 +321,16 @@ def _observe_custom_methods(view, recorder):
 def _observe_denial_response(view, recorder):
     bound = getattr(view, "handle_no_permission", None)
     if getattr(bound, "__func__", None) is not AccessMixin.handle_no_permission:
-        return
+        return None
+    source = _method_source(view, "handle_no_permission", bound)
 
     def observe(*args, **kwargs):
         response = bound(*args, **kwargs)
         recorder.capture_login_response(view, response)
-        if not _terminal_since(recorder):
-            recorder.record(
-                view,
-                "actor_admission",
-                result="denied",
-                source=_method_source(view, "handle_no_permission", bound),
-                message=_("Django's inherited access handler returned a login response."),
-            )
         return response
 
     view.handle_no_permission = observe
+    return source
 
 
 def _classify_response(response, view, recorder):
@@ -413,9 +434,24 @@ def _dispatch_trace(cls, match, request, trace, recorder):
             view.http_method_names = [*view.http_method_names, "get"]
         view._cv_trace_stub_completed = False
         _observe_custom_methods(view, recorder)
-        _observe_denial_response(view, recorder)
+        denial_source = _observe_denial_response(view, recorder)
         trace.plan = _plan_gates(view)
         response = view.dispatch(request, *match.args, **match.kwargs)
+        # A project check can return or discard the inherited login response. Let it report first.
+        if (
+            denial_source is not None
+            and isinstance(response, HttpResponseBase)
+            and 300 <= response.status_code < 400
+            and response is recorder._login_responses.get(id(view))
+            and not _terminal_since(recorder)
+        ):
+            recorder.record(
+                view,
+                "actor_admission",
+                result="denied",
+                source=denial_source,
+                message=_("Django's inherited access handler returned a login response."),
+            )
     return response, view
 
 

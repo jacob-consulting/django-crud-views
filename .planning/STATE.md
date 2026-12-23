@@ -5,11 +5,11 @@ current_phase: "08.3"
 current_phase_name: "Plain views: a public request check after the ancestor guard (#489)"
 current_plan: 4
 status: verifying
-stopped_at: Completed 08.3-04-PLAN.md
-last_updated: "2026-12-23T19:38:15.902Z"
+stopped_at: Phase 08.3 awaiting five maintainer checks
+last_updated: "2026-12-23T21:07:46.302Z"
 last_activity: 2026-12-23
-last_activity_desc: Completed 08.3-04 specialist references and rc2 migration guidance
-state_head: e959ed0edd8a831cc153c45ab384536ba7c53b51
+last_activity_desc: Verified 20 technical checks for issue 489 and saved five maintainer checks
+state_head: 54f3b8ddb780e9074440bce9a419d5f4e1f777f2
 progress:
   total_phases: 88
   completed_phases: 84
@@ -32,9 +32,9 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-22), [ROADMAP.md](ROADMAP.md) and 
 Phase: 08.3 (Plain views: a public request check after the ancestor guard (#489)) — VERIFYING
 Current Plan: 4
 Total Plans in Phase: 4
-Status: All four plans executed, awaiting Phase 08.3 verification
-Last activity: 2026-12-23 — Completed 08.3-04 specialist references and rc2 migration guidance
-Next: Finish Wave 3 and project checks, verify #489 and review the rendered guide and migration steps.
+Status: All four plans executed, awaiting five Phase 08.3 maintainer checks
+Last activity: 2026-12-23 — Verified 20 technical checks for issue 489 and saved five maintainer checks
+Next: $gsd-verify-work 08.3
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -46,6 +46,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Remaining Work
 
+- Phase 08.3 passed [20 technical checks](phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-VERIFICATION.md).
+  The [five pending maintainer checks](phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-UAT.md)
+  cover guide clarity, migration, link and endpoint permission, trace limits and hidden controls.
+  All three review findings are fixed. Both recording modes passed 22,611 tests with 29 skips
+  and six warnings each. All 584 JavaScript and 14 navigation tests passed. Three comparison tables
+  still scroll locally on phones. The installed-package tutorial and full Nox matrix remain unverified.
+  AC-01 through AC-05 belong to #489. Global requirements are unchanged.
 - Phase 08.3 has four plans across three waves. The [five review cycles](phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-PLAN-REVIEW-FINDINGS.md)
   closed with no outstanding concerns. On 2026-12-23 the maintainer explicitly approved executing 08.3
   while the separate Phase 8 launch checkpoint remains open. This approval covers 08.3 only.
@@ -265,9 +272,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-23T19:37:55.728Z
-Stopped at: Completed 08.3-04-PLAN.md
-Resume file: None
+Last session: 2026-12-23T21:07:25.613Z
+Stopped at: Phase 08.3 awaiting five maintainer checks
+Resume file: .planning/phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-UAT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

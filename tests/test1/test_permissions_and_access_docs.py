@@ -16,12 +16,14 @@ from django.contrib.auth.models import AnonymousUser, Permission
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import PermissionDenied
 from django.db import connection, models
+from django.http import Http404, HttpResponse
 from django.test.utils import CaptureQueriesContext, isolate_apps
 from django.urls import NoReverseMatch, resolve, reverse
 from lxml import html
 
 from crud_views.lib.link_access import LinkAccess, check_link_access
 from crud_views.lib.table import LinkChildColumn, TableWithViewContext
+from crud_views.lib.view import CrudView
 from crud_views.lib.views import (
     CreateView,
     CreateViewParentMixin,
@@ -34,7 +36,7 @@ from crud_views.lib.viewset import ParentViewSet, ViewSet
 from tests.test1 import test_ancestor_authorization as routes
 from tests.test1.test_ancestor_docs import _fence
 from tests.test1.test_check_request import selects
-from tests.test1.test_label_mode_docs import DOCS, _anchors, _flat, _section
+from tests.test1.test_label_mode_docs import DOCS, FENCE, _anchors, _flat, _headings, _row, _section
 
 REFERENCE = DOCS / "reference"
 GUIDE = REFERENCE / "permissions_and_access.md"
@@ -42,6 +44,12 @@ RULES = "### Define the business rules"
 COLLECTION = "### Protect the nested collection"
 UPDATE = "### Protect an individual document"
 STATE = "### Disable editing after publication"
+DEFAULT = "## Request authorization"
+DJANGO = "### Keep Django permissions and add a project rule"
+MIXIN = "### Share identical link and request permission rules"
+CONCEAL = "### Return 404 for a project refusal"
+REDIRECT = "### Return a custom response"
+RECIPES = (DJANGO, MIXIN, CONCEAL, REDIRECT)
 LABEL = "permissions_guide"
 User = get_user_model()
 
@@ -109,7 +117,15 @@ def _permissions(stack, *model_classes):
     return grants
 
 
-def _guide_modules(patch, app):
+def _replace_check(source, recipe):
+    """Replace the final method before registration so zero-argument super() keeps its class scope."""
+    imports, signature, body = _fence(GUIDE, recipe).partition("def cv_check_request(self):")
+    original, found, _ = source.partition("    def cv_check_request(self):")
+    assert signature and found
+    return imports + original + indent(signature + body, "    ")
+
+
+def _guide_modules(patch, app, recipe):
     """Give the printed relative imports real module boundaries."""
     package = ModuleType(LABEL)
     package.__package__ = LABEL
@@ -141,8 +157,17 @@ def _guide_modules(patch, app):
 
     rules.has_project_role = counted_role
     rules.can_open_documents = Mock(wraps=rules.can_open_documents)
-    exec(compile(_fence(GUIDE, COLLECTION), str(GUIDE), "exec"), vars(package.views))
-    update = _fence(GUIDE, UPDATE) + "\n" + indent(_fence(GUIDE, STATE), "    ")
+    collection = _fence(GUIDE, COLLECTION)
+    if recipe == REDIRECT:
+        collection = _replace_check(collection, recipe)
+    exec(compile(collection, str(GUIDE), "exec"), vars(package.views))
+    if recipe in (DJANGO, MIXIN):
+        update = _fence(GUIDE, recipe)
+    else:
+        update = _fence(GUIDE, UPDATE)
+        if recipe == CONCEAL:
+            update = _replace_check(update, recipe)
+        update += "\n" + indent(_fence(GUIDE, STATE), "    ")
     exec(compile(update, str(GUIDE), "exec"), vars(package.views))
     return package
 
@@ -192,7 +217,7 @@ def _other_destinations(app):
 @pytest.fixture
 def guide_app(transactional_db, monkeypatch):
     @contextmanager
-    def open_app(*, interrupt=False):
+    def open_app(*, interrupt=False, recipe=None):
         with isolate_apps(), monkeypatch.context() as patch, ExitStack() as stack:
             # Drop dependent tables before deleting users, including on partial setup.
             actor_ids = set()
@@ -231,7 +256,7 @@ def guide_app(transactional_db, monkeypatch):
                     cv_viewset = projects
                     table_class = ProjectTable
 
-                package = _guide_modules(patch, app)
+                package = _guide_modules(patch, app, recipe)
                 app.views = package.views
                 app.rules = package.permissions
                 _other_destinations(app)
@@ -290,6 +315,9 @@ def _observe(target, project, *, collection_rule=None):
             response = check(self)
         except PermissionDenied:
             events.append("denied")
+            raise
+        except Http404:
+            events.append("concealed")
             raise
         finally:
             # The response can render fresh links using the very same rule.
@@ -414,8 +442,9 @@ def _edit_matrix(app):
         actor = app.actors[role]
         document.published = published
         document.save(update_fields=["published"])
-        _control(app, actor, "update", document, expected)
-        response = _request(app, actor, "update", app.a, document, 200 if expected else 403, order)
+        for _ in range(2):
+            _control(app, actor, "update", document, expected)
+            response = _request(app, actor, "update", app.a, document, 200 if expected else 403, order)
         if expected:
             assert list(response.context["form"].fields) == ["title"]
             assert html.fromstring(response.content).xpath("//form//input[@name='title']/@value") == [document.title]
@@ -524,3 +553,132 @@ def test_guide_discovery():
     ):
         assert phrase in _flat(inventory)
     _guide_link(stability, inventory, "../reference/permissions_and_access.md#request-authorization")
+
+
+def _combined_grants(app):
+    draft = app.Document.objects.create(title="Draft", project=app.a)
+    assert not app.alice.has_perm(f"{LABEL}.change_document")
+    _control(app, app.alice, "update", draft, LinkAccess.DENIED_PERMISSION)
+    _request(app, app.alice, "update", app.a, draft, 403, [])
+
+    def grant_change(actor):
+        actor.user_permissions.add(app.grants["change_document"])
+        actor = User.objects.get(pk=actor.pk)
+        assert actor.has_perm(f"{LABEL}.change_document")
+        return actor
+
+    member = grant_change(app.actors["member"])
+    _control(app, member, "update", draft, LinkAccess.DENIED_PERMISSION)
+    _request(app, member, "update", app.a, draft, 403, ["enabled", "denied"])
+
+    editor = grant_change(app.alice)
+    _control(app, editor, "update", draft, LinkAccess.ALLOWED)
+    _request(app, editor, "update", app.a, draft, 200, ["enabled", "allowed"])
+
+    draft.published = True
+    draft.save(update_fields=["published"])
+    _control(app, editor, "update", draft, LinkAccess.DENIED_STATE)
+    _request(app, editor, "update", app.a, draft, 403, ["disabled"])
+
+
+def _project_refusal(app, recipe):
+    draft = app.Document.objects.create(title="Draft", project=app.a)
+    actor = app.actors["member"]
+    if recipe == CONCEAL:
+        _control(app, actor, "update", draft, LinkAccess.DENIED_PERMISSION)
+        _request(app, actor, "update", app.a, draft, 404, ["concealed"])
+        _request(app, app.alice, "update", app.a, draft, 200, ["allowed", "enabled"])
+        draft.published = True
+        draft.save(update_fields=["published"])
+        _request(app, app.alice, "update", app.a, draft, 403, ["allowed", "disabled"])
+        target, project, obj = app.views.DocumentUpdate, app.a, draft
+    else:
+        actor = app.alice
+        target, project, obj = app.views.DocumentList, app.b, None
+        assert check_link_access(target, actor, known_ancestors=[app.b]) is LinkAccess.DENIED_PERMISSION
+        _request(app, actor, "list", app.a, None, 200, ["allowed"])
+        response = _request(app, actor, "list", app.b, None, 302, ["response"])
+        assert response.url == reverse("project-list")
+
+    # The project recipe cannot replace an earlier ancestor denial.
+    actor.user_permissions.clear()
+    client = routes._client(User.objects.get(pk=actor.pk))
+    with _observe(target, project) as events:
+        assert client.get(_url(app, target.cv_key, project, obj)).status_code == 403
+    assert events == []
+
+
+@pytest.mark.parametrize("recipe", RECIPES, ids=["django", "mixin", "404", "redirect"])
+def test_guide_recipes(guide_app, recipe):
+    with guide_app(recipe=recipe) as app:
+        if recipe == DJANGO:
+            _combined_grants(app)
+        elif recipe == MIXIN:
+            _edit_matrix(app)
+        else:
+            _project_refusal(app, recipe)
+
+
+def test_guide_contract():
+    text = GUIDE.read_text()
+    headings = [m.group() for m in _headings(text) if m.group(1) == "##"]
+    assert "## Practical recipes" in headings
+    assert headings[headings.index(DEFAULT) + 1] == "## Order by view family"
+    recipes = _section(text, "## Practical recipes")
+    assert [m.group() for m in _headings(recipes) if m.group(1) == "###"] == list(RECIPES)
+    inventory = (RULES, COLLECTION, UPDATE, STATE, DEFAULT, *RECIPES)
+    assert FENCE.findall(text) == [_fence(GUIDE, heading) for heading in inventory]
+    assert text.count("```python") == len(inventory) == 9
+    namespace = {"HttpResponse": HttpResponse}
+    exec(compile(_fence(GUIDE, DEFAULT), str(GUIDE), "exec"), namespace)
+    assert namespace["cv_check_request"](CrudView()) is None
+
+    orders = _section(text, "## Order by view family")
+    for family, sequence in (
+        ("Plain view", "Project check → state → handler"),
+        (
+            "Core `PermissionRequired`, including the built-in bulk destination",
+            "model permission then state → project check → handler",
+        ),
+        ("Guardian object view", "Each `get_object()` checks object permission then state"),
+        (
+            "Nested Guardian collection using the parent mixin, including nested create",
+            "state on the resolved parent → project check → handler",
+        ),
+        (
+            "Top-level Guardian list or nested queryset-only Guardian list",
+            "Project check → state on `None` or the resolved immediate parent",
+        ),
+        (
+            "Top-level Guardian create using core permission checks",
+            "Model permission and state → project check → handler",
+        ),
+    ):
+        assert sequence in _row(orders, family)[1]
+    contract = _flat(orders)
+    for phrase in (
+        "skips its model permission and state checks",
+        "skips that lookup's object permission and state checks",
+        "Dispatch adds no replacement",
+        "can disclose whether a document exists before object authorization",
+        "unguarded lookup by primary key",
+        "calls the overridable cv_get_parent_object()",
+        "takes the resolved parent directly",
+        "runs once before OPTIONS or a 405",
+        "GET on a POST-only ActionView returns 405",
+        "rejects HTTP DELETE with 405",
+        "grants no right to write",
+    ):
+        assert phrase in contract
+    assert 'kind="none" from cv_get_requirement()' in _flat(_section(text, DEFAULT))
+    assert "three document reads" in _flat(_section(text, STATE))
+    redirect = _section(recipes, REDIRECT)
+    for phrase in ("cv_access", "error", "UnsupportedTraceResponse", "(manage.md#diagnostic-limits)"):
+        assert phrase in redirect
+
+    further = _section(text, "## Further reading")
+    for page in ("link_access", "action_enabled", "nested", "guardian", "request_lifecycle", "manage"):
+        fragment = "#access-check" if page == "manage" else ""
+        assert f"]({page}.md{fragment})" in further
+        assert (REFERENCE / f"{page}.md").is_file()
+    assert {"access-check", "diagnostic-limits"} <= _anchors(REFERENCE / "manage.md")

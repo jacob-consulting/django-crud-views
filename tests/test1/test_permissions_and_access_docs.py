@@ -836,7 +836,7 @@ def test_guide_contract():
         "unguarded lookup by primary key",
         "calls the overridable cv_get_parent_object()",
         "takes the resolved parent directly",
-        "runs once before OPTIONS or a 405",
+        "runs once for OPTIONS and unsupported methods",
         "GET on a POST-only ActionView returns 405",
         "rejects HTTP DELETE with 405",
         "grants no right to write",

@@ -1,7 +1,21 @@
 # Permissions and access
 
+<style>
+/* Let readers compare each request sequence with its view family in the Read the Docs theme. */
+#permissions-and-access ~ .wy-table-responsive :is(th, td, code) {
+    white-space: normal;
+}
+#permissions-and-access ~ .wy-table-responsive code {
+    overflow-wrap: anywhere;
+    font-size: 12px;
+}
+</style>
+
 Alice can edit documents in one project and has guest access to another. How do you show her
 the right links and protect the documents when she follows a bookmark or submits an old form?
+
+Follow the [Projects and Documents example](#projects-and-documents) or see
+[what happens when the form is already open](#when-the-form-is-already-open).
 
 ## Choose a view base
 
@@ -280,8 +294,8 @@ takes the resolved parent directly for its earlier state check, bypassing helper
 
 ### Which HTTP methods reach the check?
 
-With earlier checks satisfied, `cv_check_request()` still runs once before `OPTIONS` or a 405.
-Shared dispatch skips its new state work for those methods. If the hook continues, `OPTIONS` keeps
+With earlier checks satisfied, `cv_check_request()` still runs once for `OPTIONS` and unsupported methods.
+Shared dispatch skips its new state check in both cases. If the hook continues, `OPTIONS` keeps
 its `Allow` header, GET on a POST-only `ActionView` returns 405 and `DeleteView` rejects HTTP DELETE
 with 405. A delete requires a validated POST. Earlier model and state checks, redirects, 403s and 404s
 keep their precedence. An unsupported method can reach project code and grants no right to write.
@@ -308,7 +322,9 @@ class DocumentUpdate(UpdateViewPermissionRequired):
 
     @classmethod
     def cv_has_access(cls, user, obj=None):
-        return obj is not None and super().cv_has_access(user, obj) and can_edit_document(user, obj)
+        if obj is None or not super().cv_has_access(user, obj):
+            return False
+        return can_edit_document(user, obj)
 
     def cv_check_request(self):
         if not can_edit_document(self.request.user, self.cv_get_action_object()):

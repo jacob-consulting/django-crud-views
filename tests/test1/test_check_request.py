@@ -1,6 +1,7 @@
 """Destination checks observed through real routes, independently of access-trace deduplication."""
 
 from contextlib import contextmanager, suppress
+from pathlib import Path
 
 import pytest
 from django import forms
@@ -669,3 +670,34 @@ def test_manage_dispatch_order(monkeypatch, member, enabled):
         response = _client(actor).get(_url(books, "manage"))
     assert response.status_code == (200 if member and enabled else 403)
     assert events == ["group"] + (["hook", "state"] if member else []) + (["handler"] if member and enabled else [])
+
+
+def test_dispatch_inventory(request):
+    """Keep the required route and verb pairs independent of the parametrization above."""
+    expected = set()
+    for depth in ("top", "nested"):
+        for family in ("plain", "core", "guardian"):
+            prefix = f"{family}-{depth}-"
+            expected.update({prefix + "detail-get", prefix + "act-post"})
+            forms = ["create", "update", "delete"]
+            if family != "guardian":
+                expected.update({prefix + "list-get", prefix + "card-get"})
+                forms.extend(["form", "batch"])
+            expected.update(f"{prefix}{op}-{verb}" for op in forms for verb in ("get", "post"))
+        expected.update(f"bulk-{depth}-{stage}" for stage in ("get", "post-review", "post-execute"))
+    for composition in ("top", "queryset", "parent-first", "queryset-first"):
+        expected.update(f"guardian-{composition}-{op}-get" for op in ("list", "card"))
+
+    matrices = {
+        "test_plain_dispatch_matrix",
+        "test_core_dispatch_order",
+        "test_bulk_dispatch_order",
+        "test_guardian_list_order",
+        "test_guardian_create_order",
+        "test_guardian_object_order",
+    }
+    cells = [item for item in request.session.items if item.path == Path(__file__) and item.originalname in matrices]
+    ids = [item.callspec.id for item in cells]
+    assert set(ids) == expected
+    assert len(ids) == len(expected)
+    assert all(not any(item.iter_markers(mark)) for item in cells for mark in ("skip", "skipif", "xfail"))

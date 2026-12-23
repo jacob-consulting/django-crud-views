@@ -170,6 +170,9 @@ accepts an explicit parent instance.
 
 See [What the create access helpers accept](reference/guardian.md#what-the-create-access-helpers-accept).
 
+For custom permissions, use the same application rule for the link and in `cv_check_request()`
+to protect the direct URL. See [Permissions and access](reference/permissions_and_access.md).
+
 ### Render a custom loop of buttons
 
 `view.cv_get_context_buttons` returns the resolved, **access-filtered** button contexts (so
@@ -377,6 +380,9 @@ Set `cv_atomic = False` on the view. To change the boundary instead (another dat
 [Durable services](reference/request_lifecycle.md#durable-services).
 
 ## Where does each hook run, and which one should I override?
+
+To protect a direct URL, use `cv_check_request()` after ancestor admission and before the handler.
+[Permissions and access](reference/permissions_and_access.md) shows how this works for both GET and POST.
 
 The [hook reference](reference/request_lifecycle.md#hook-reference) lists every overridable method
 with its phase (outside, in the transaction, after the commit) and what it is meant for.

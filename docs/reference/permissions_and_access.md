@@ -204,3 +204,84 @@ member and `state` for the editor of a published document. Direct requests still
 Alice opens a draft for editing. Bob publishes it before she submits her new title.
 The POST checks the current state again, returns 403 and leaves the published title intact.
 The check takes no row lock. It cannot prevent another change between the check and the write.
+
+## Request authorization
+
+`CrudView` supplies this default instance method. It adds no permission requirement.
+
+```python
+def cv_check_request(self) -> HttpResponse | None:
+    return None
+```
+
+* Return `None` to continue. Return an HTTP response to stop and send it to the client.
+  A Boolean is invalid.
+* Raise `PermissionDenied` for 403 or `Http404` for 404. Other exceptions propagate.
+* In a cooperative override, `return super().cv_check_request()` on success to preserve the next check
+  and any response it returns.
+
+The hook runs once when reached, even on a modal request. Earlier denials and login redirects can skip it.
+Use `self.request` and keep checks free of writes and other side effects. An access trace can execute the
+hook through real dispatch with a stub handler.
+
+A plain view protected only by this method still reports `kind="none"` from `cv_get_requirement()`.
+Manage and configuration reports need an explicit description of a custom gate. A static description
+cannot decide whether a particular request will pass.
+
+## Order by view family
+
+Read the table after applicable actor and ancestor checks. A refusal stops the chain.
+**Project check** means `cv_check_request()` and **state** means `cv_action_enabled()`.
+The order applies to supported requests, including card lists, forms, actions and modal views.
+
+| View family | Order on an admitted, supported request |
+| --- | --- |
+| Plain view | Project check → state → handler |
+| Core `PermissionRequired`, including the built-in bulk destination | `has_permission()` checks model permission then state → project check → handler. Bulk row eligibility checks still apply separately. |
+| Guardian object view | Project check → handler. Each `get_object()` checks object permission then state, including a lookup inside the project check. |
+| Nested Guardian collection using the parent mixin, including nested create | Parent admission and state on the resolved parent → project check → handler |
+| Top-level Guardian list or nested queryset-only Guardian list | Project check → state on `None` or the resolved immediate parent respectively → handler with existing row filtering |
+| Top-level Guardian create using core permission checks | Model permission and state → project check → handler |
+
+On a plain view, returning `None` without calling `super()` still leaves the framework state check in place.
+A state refusal on a plain view or queryset-only Guardian list raises `PermissionDenied` (403).
+The same applies to a top-level Guardian list. Request authorization never calls the link permission
+hooks automatically.
+
+Keep the existing checks when customizing core or Guardian views. Replacing core `has_permission()` without
+delegating to `super()` skips its model permission and state checks. Bypassing Guardian `get_object()` skips
+that lookup's object permission and state checks. Dispatch adds no replacement in either case.
+
+On a Guardian object view, ancestor admission grants no right to see the child. An early project response
+can disclose whether a document exists before object authorization. Avoid responses that distinguish objects
+until an authorized lookup has run. If the project check calls `cv_get_action_object()` and the handler later
+calls `get_object()`, Guardian checks each lookup independently.
+
+### Which object does the check receive?
+
+| Destination | `cv_get_action_object()` and the usual state argument |
+| --- | --- |
+| Object view, such as update or delete | The scoped object from `get_object()` |
+| Nested collection, such as list or create | The immediate parent |
+| Top-level collection | `None` |
+
+Use `cv_get_action_object()` because the handler may not have set `self.object` yet. A missing object or
+one outside the requested parent can produce 404 before state. The project check, state and handler may
+each read the object afresh. Plain views and Guardian lists that check state in shared dispatch skip the
+unchanged always-true default and any lookup solely for it. Inherited overrides still run.
+
+Use `cv_get_parent_object()` in `cv_check_request()` when you need the parent specifically.
+Before `super().dispatch()` the helper can fall back to an unguarded lookup by primary key.
+Wait until the guard admits the request.
+
+For nested collection state in shared dispatch, `cv_get_action_object()` calls the overridable
+`cv_get_parent_object()`. The default reuses the admitted parent. `GuardianParentPermissionMixin`
+takes the resolved parent directly for its earlier state check, bypassing helper overrides.
+
+### Which HTTP methods reach the check?
+
+With earlier checks satisfied, `cv_check_request()` still runs once before `OPTIONS` or a 405.
+Shared dispatch skips its new state work for those methods. If the hook continues, `OPTIONS` keeps
+its `Allow` header, GET on a POST-only `ActionView` returns 405 and `DeleteView` rejects HTTP DELETE
+with 405. A delete requires a validated POST. Earlier model and state checks, redirects, 403s and 404s
+keep their precedence. An unsupported method can reach project code and grants no right to write.

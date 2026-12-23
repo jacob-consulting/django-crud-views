@@ -329,6 +329,10 @@ A bulk destination (`BulkFormViewPermissionRequired`) does not call `cv_form_val
 An override of `cv_form_valid_process` has no effect on a bulk destination; applications override
 `cv_form_valid` or `cv_form_valid_hook` there, as described in
 [How a submission is handled](../reference/bulk_actions.md#how-a-submission-is-handled).
+The public method `CrudView.cv_check_request(self) -> HttpResponse | None` runs once when reached,
+after ancestor admission and before the handler. Return `None` to continue or an HTTP response to stop.
+Raise `PermissionDenied` for 403 or `Http404` for 404. Other exceptions propagate.
+See [Request authorization](../reference/permissions_and_access.md#request-authorization).
 
 ### `crud_views_workflow`
 

@@ -432,12 +432,17 @@
       "number": "08.2",
       "name": "Let nested collections decide link permission by parent (#488)",
       "status": "complete"
+    },
+    {
+      "number": "08.3",
+      "name": "Plain views: a public request check after the ancestor guard (#489)",
+      "status": "in_progress"
     }
   ],
   "next": {
     "command": "$gsd-progress --next",
-    "label": "Advance to the next step (verify)",
-    "reason": "Phase 78 of 87 · 98% · ready to verify"
+    "label": "Advance to the next step",
+    "reason": "Phase 88 of 88 · executing"
   },
-  "updated_at": "2026-12-22T20:39:45.435Z"
+  "updated_at": "2026-12-23T16:07:27.843Z"
 }

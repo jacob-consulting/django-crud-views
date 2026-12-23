@@ -5,18 +5,25 @@ from types import MethodType
 
 import pytest
 from django.contrib import messages
+from django.contrib.auth.mixins import AccessMixin, LoginRequiredMixin
 from django.contrib.auth.models import AnonymousUser, Group
 from django.core.exceptions import PermissionDenied
 from django.db import IntegrityError, transaction
 from django.http import Http404, HttpResponse, HttpResponseRedirect
+from django.template.loader import render_to_string
 from django.test import RequestFactory
+from django.utils import translation
+from lxml import html
 
 from crud_views.lib.access_trace import AccessRecorder, get_recorder, recording
 from crud_views.lib.views import DetailView, DetailViewPermissionRequired, ListView
 from crud_views.lib.viewset import ParentViewSet, ViewSet
 from crud_views_guardian.lib.mixins import GuardianObjectPermissionMixin
+from crud_views_guardian.lib.views import GuardianDetailViewPermissionRequired
+from crud_views_guardian.lib.viewset import GuardianViewSet
 from tests.test1.app.models import Book, Publisher
-from tests.test1.test_access_trace import explode, trace
+from tests.test1.test_access_trace import assert_export_contract, explode, trace
+from tests.test1.test_access_trace_command import invoke
 from tests.test1.test_ancestor_authorization import _url, _user, isolated_routes
 from tests.test1.test_manage_requirements import grant, register
 
@@ -36,9 +43,11 @@ def custom_decision(result, owner, method, outcome):
 
 def check_request_decision(result, owner, outcome):
     assert result.outcome == outcome
-    (step,) = [s for s in result.steps if s.kind == "custom_gate"]
+    named = [s for s in result.steps if s.how == "cv_check_request"]
+    assert len(named) == 1
+    step = named[0]
+    assert step.kind == "custom_gate"
     assert step.source == f"{owner.__module__}.{owner.__qualname__}.cv_check_request"
-    assert step.how == "cv_check_request"
     assert step.message is None
     assert step.result == ("denied" if outcome == "login_redirect" else outcome)
     assert result.decided_by == step.n
@@ -120,6 +129,292 @@ def test_check_request_continuation():
         assert result.decided_by is None
         assert [s.kind for s in result.steps] == ["route", "object_lookup"]
         assert calls == ["check", "lookup"]
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("mode", ["login", "copied", "redirect", "early200", "modal-false", "modal-true", "stub"])
+def test_check_request_response_limits(mode, settings):
+    settings.MIDDLEWARE = []
+    calls = []
+    returned = []
+
+    class Project(AccessMixin, DetailView):
+        cv_modal = mode.startswith("modal")
+        cv_action_enabled = classmethod(explode)
+
+        def cv_check_request(self):
+            calls.append("check")
+            if mode in {"login", "copied"}:
+                response = self.handle_no_permission()
+                if mode == "copied":
+                    response = HttpResponseRedirect(response["Location"])
+            elif mode == "redirect":
+                response = HttpResponseRedirect("/elsewhere/")
+            elif mode == "early200":
+                response = HttpResponse()
+            elif mode == "stub":
+                response = self.get(self.request, **self.kwargs)
+            else:
+                response = mode == "modal-true"
+            returned.append(response)
+            return response
+
+        def dispatch(self, *args, **kwargs):
+            response = super().dispatch(*args, **kwargs)
+            assert response is returned[0]
+            return response
+
+        def get_object(self, queryset=None):
+            calls.append("stub lookup")
+            return super().get_object(queryset)
+
+    def build(sfx):
+        vs = ViewSet(model=Publisher, name="checkresponse" + sfx)
+        register(Project, vs, get=explode)
+        return vs, [vs]
+
+    with isolated_routes(build) as vs:
+        obj = Publisher.objects.create(name="existing")
+        result = trace(_url(vs, "tested", pk=obj.pk), AnonymousUser())
+        assert calls == (["check", "stub lookup"] if mode == "stub" else ["check"])
+        assert not any(s.kind in {"actor_admission", "action_state"} for s in result.steps)
+        if mode == "stub":
+            assert result.outcome == "allowed"
+            assert result.decided_by is None
+            assert [s.kind for s in result.steps] == ["route", "object_lookup"]
+            return
+        step = check_request_decision(result, Project, "login_redirect" if mode == "login" else "error")
+        assert [s.kind for s in result.steps] == ["route", "custom_gate"]
+        if mode == "login":
+            assert step.exception is None
+        elif mode.startswith("modal"):
+            assert step.exception["class"] in {"AttributeError", "TypeError", "ValueError"}
+        else:
+            assert step.exception["class"] == "UnsupportedTraceResponse"
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "mode,outcome,exception",
+    [
+        pytest.param("propagate", "denied", "PermissionDenied", id="propagate"),
+        pytest.param("return-404", "not_found", None, id="return-404"),
+        pytest.param("raise-404", "not_found", "Http404", id="raise-404"),
+        pytest.param("redirect", "error", "UnsupportedTraceResponse", id="redirect"),
+        pytest.param("return-403", "denied", None, id="return-403"),
+        pytest.param("raise-403", "denied", "PermissionDenied", id="raise-403"),
+        pytest.param("super-reraise", "denied", "PermissionDenied", id="super-reraise"),
+        pytest.param("super-new-denial", "denied", "PermissionDenied", id="super-new-denial"),
+    ],
+)
+def test_check_request_inner_decision(mode, outcome, exception):
+    calls = []
+
+    class Project(GuardianDetailViewPermissionRequired):
+        cv_action_enabled = classmethod(explode)
+
+        def cv_check_request(self):
+            calls.append("check")
+            try:
+                if mode.startswith("super-"):
+                    super().get_object()
+                else:
+                    self.cv_get_action_object()
+            except PermissionDenied as exc:
+                if mode in {"propagate", "super-reraise"}:
+                    raise
+                if mode == "super-new-denial":
+                    raise PermissionDenied(str(exc)) from exc
+                if mode == "raise-403":
+                    raise PermissionDenied("project refusal") from exc
+                if mode == "raise-404":
+                    raise Http404("hidden") from exc
+                if mode == "redirect":
+                    return HttpResponseRedirect("/elsewhere/")
+                return HttpResponse(status=404 if mode == "return-404" else 403)
+
+        def get_queryset(self):
+            calls.append("lookup")
+            return super().get_queryset()
+
+        def _check_object_perm(self, user, perm, obj):
+            calls.append("permission")
+            return super()._check_object_perm(user, perm, obj)
+
+    def build(sfx):
+        vs = GuardianViewSet(model=Publisher, name="checkinner" + sfx)
+        register(Project, vs, get=explode)
+        return vs, [vs]
+
+    with isolated_routes(build) as vs:
+        obj = Publisher.objects.create(name="private")
+        result = trace(_url(vs, "tested", pk=obj.pk), _user("unprivileged"))
+        assert calls == ["check", "lookup", "permission"]
+        assert {(s.result, s.provider) for s in result.steps if s.kind == "actor_admission"} == {("passed", "guardian")}
+        (inner,) = [s for s in result.steps if s.kind == "own_permission"]
+        assert inner.source == "GuardianObjectPermissionMixin._check_object_perm"
+        assert inner.result == "denied"
+        assert inner.object == {"model": "app.publisher", "pk": str(obj.pk)}
+        if mode == "propagate":
+            assert not any(s.kind == "custom_gate" for s in result.steps)
+            decision = inner
+        else:
+            decision = check_request_decision(result, Project, outcome)
+            assert decision.n == inner.n + 1
+            assert inner.exception is None
+            assert [s for s in result.steps if s.kind == "custom_gate"] == [decision]
+        data = result.to_dict()
+        assert data["outcome"] == outcome
+        assert data["decided_by"] == decision.n
+        if exception is None:
+            assert decision.exception is None
+        else:
+            assert decision.exception["class"] == exception
+            if exception != "UnsupportedTraceResponse":
+                assert decision.exception["message"] == {"raise-403": "project refusal", "raise-404": "hidden"}.get(
+                    mode, ""
+                )
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("replace", [False, True])
+def test_check_request_inner_response(replace):
+    class Project(DetailView):
+        def cv_check_request(self):
+            response = self.get_object()
+            return HttpResponse(status=403) if replace else response
+
+        def get_object(self, queryset=None):
+            return HttpResponse(status=403)
+
+    def build(sfx):
+        vs = ViewSet(model=Publisher, name="checkreplace" + sfx)
+        register(Project, vs, get=explode)
+        return vs, [vs]
+
+    with isolated_routes(build) as vs:
+        result = trace(_url(vs, "tested", pk=1), _user("inner"))
+        if replace:
+            step = check_request_decision(result, Project, "denied")
+            assert result.steps[step.n - 2].how == "observed_boundary"
+        else:
+            custom_decision(result, Project, "get_object", "denied")
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("ancestor_passes", [True, False])
+def test_check_request_scoped_lookup(ancestor_passes):
+    calls = []
+
+    class Project(DetailView):
+        def cv_check_request(self):
+            calls.append("check")
+            self.cv_get_action_object()
+
+        def get_queryset(self):
+            calls.append("lookup")
+            return super().get_queryset()
+
+    def build(sfx):
+        parent = ViewSet(model=Publisher, name="checkparent" + sfx)
+        child = ViewSet(
+            model=Book, name="checkchild" + sfx, parent=ParentViewSet(name=parent.name, attribute="publisher")
+        )
+        register(ListView, parent)
+        register(Project, child, key="detail", get=explode)
+        return (parent, child), [parent, child]
+
+    with isolated_routes(build) as (parent, child):
+        obj = Publisher.objects.create(name="existing")
+        user = _user("scoped")
+        if ancestor_passes:
+            grant(user, parent, "view")
+        url = _url(child, "detail", **{parent.name + "_pk": obj.pk, "pk": 999})
+        result = trace(url, user)
+        assert calls == (["check", "lookup"] if ancestor_passes else [])
+        assert not any(s.kind == "custom_gate" for s in result.steps)
+        step = result.steps[result.decided_by - 1]
+        if ancestor_passes:
+            assert (step.kind, step.result, step.source) == ("object_lookup", "not_found", "CrudView.get_object")
+            assert step.exception["class"] == "Http404"
+        else:
+            assert (step.kind, step.result) == ("ancestor_gate", "denied")
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("enabled", [True, False])
+def test_check_request_state(enabled):
+    calls = []
+
+    class Project(DetailView):
+        def cv_check_request(self):
+            calls.append("check")
+
+        @classmethod
+        def cv_action_enabled(cls, user, obj):
+            calls.append(("state", obj.pk))
+            return enabled
+
+        def get_object(self, queryset=None):
+            calls.append("lookup")
+            return super().get_object(queryset)
+
+    def build(sfx):
+        vs = ViewSet(model=Publisher, name="checkstate" + sfx)
+        register(Project, vs, get=explode)
+        return vs, [vs]
+
+    with isolated_routes(build) as vs:
+        obj = Publisher.objects.create(name="existing")
+        result = trace(_url(vs, "tested", pk=obj.pk), _user("reader"))
+        assert calls == ["check", "lookup", ("state", obj.pk)] + (["lookup"] if enabled else [])
+        assert not any(s.kind == "custom_gate" for s in result.steps)
+        (state,) = [s for s in result.steps if s.kind == "action_state"]
+        assert state.object == {"model": "app.publisher", "pk": str(obj.pk)}
+        assert state.source == "CrudView._cv_check_dispatch_state"
+        assert state.result == ("passed" if enabled else "denied")
+        assert result.outcome == ("allowed" if enabled else "denied")
+        assert result.decided_by == (None if enabled else state.n)
+
+
+@pytest.mark.django_db
+def test_check_request_consumers():
+    calls = []
+
+    class Project(DetailView):
+        def cv_check_request(self):
+            calls.append("check")
+            return HttpResponse(status=403)
+
+    def build(sfx):
+        vs = ViewSet(model=Publisher, name="checkconsumers" + sfx)
+        register(Project, vs, get=explode)
+        return vs, [vs]
+
+    with isolated_routes(build) as vs, translation.override("en"):
+        url = _url(vs, "tested", pk=1)
+        user = _user("diagnostics")
+        result = trace(url, user)
+        step = check_request_decision(result, Project, "denied")
+        assert calls == ["check"]
+        code, stdout, stderr = invoke(url, user.username, "--as-json", "--no-color")
+        assert code == 1 and not stderr
+        data = json.loads(stdout)
+        assert_export_contract(data)
+        assert data["version"] == 1
+        assert data == result.to_dict()
+        assert calls == ["check"] * 2
+        code, text, stderr = invoke(url, user.username, "--no-color")
+        assert code == 1 and not stderr
+        assert f"Denied at step {step.n}." in text
+        assert f"Source: {step.source}" in text and "How: cv_check_request" in text
+        assert calls == ["check"] * 3
+        panel = html.fromstring(render_to_string("crud_views/includes/access_trace.html", {"trace": data}))
+        assert "cv_check_request" in panel.cssselect("[data-cv-trace-summary]")[0].text_content()
+        row = panel.cssselect(f'ol li[value="{step.n}"]')[0]
+        assert step.source in row.text_content() and "How: cv_check_request" in row.text_content()
+        assert row.cssselect('[data-cv-trace-result="denied"]')
+        assert calls == ["check"] * 3
 
 
 @pytest.mark.django_db
@@ -263,6 +558,8 @@ def test_unsupported_responses_never_claim_success_or_login(mode):
         step = result.steps[result.decided_by - 1]
         assert step.exception["class"] == "UnsupportedTraceResponse"
         assert "status" in step.exception["message"]
+        if mode == "discard-login":
+            assert not any(s.kind == "actor_admission" for s in result.steps)
 
 
 @pytest.mark.django_db
@@ -277,11 +574,13 @@ def test_custom_handle_no_permission_redirect_is_opaque():
 
 
 @pytest.mark.django_db
-def test_inherited_django_login_mixin_has_deciding_evidence():
-    from django.contrib.auth.mixins import LoginRequiredMixin
+def test_inherited_django_login_mixin_has_deciding_evidence(settings):
+    settings.MIDDLEWARE = []
+    calls = []
 
     class LoginOnly(LoginRequiredMixin, DetailView):
-        pass
+        def cv_check_request(self):
+            calls.append("check")
 
     def build(sfx):
         vs = ViewSet(model=Publisher, name="loginonly" + sfx)
@@ -296,6 +595,7 @@ def test_inherited_django_login_mixin_has_deciding_evidence():
         assert step.kind == "actor_admission"
         assert step.source == "django.contrib.auth.mixins.AccessMixin.handle_no_permission"
         assert step.result == "denied"
+        assert calls == []
 
 
 @pytest.mark.django_db

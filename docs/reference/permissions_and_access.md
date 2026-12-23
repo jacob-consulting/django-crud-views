@@ -143,3 +143,64 @@ A checked `LinkChildColumn` on the project list now offers **Documents** for A. 
 She sees no link for B. If she enters B's list URL directly, `cv_check_request()` denies access with 403.
 The request uses the parent the guard already resolved. You can enforce this rule once without overriding
 `dispatch()` or repeating it in every handler.
+
+### Protect an individual document
+
+The list has a parent but no document of its own. An update acts on a specific document. Continue in
+`views.py` and use the document in both methods. Alice's editor role in A gives her no rights in B.
+
+```python
+class DocumentUpdate(UpdateView):
+    cv_viewset = cv_document
+    form_class = DocumentForm
+
+    @classmethod
+    def cv_has_access(cls, user, obj=None):
+        return obj is not None and can_edit_document(user, obj)
+
+    def cv_check_request(self):
+        document = self.cv_get_action_object()
+        if not can_edit_document(self.request.user, document):
+            raise PermissionDenied
+```
+
+Protect each destination you expose. On detail, require `can_open_documents` for the document's project.
+On create, use `can_create_document` with the supplied parent for the link and the resolved parent for the
+request. Put `CreateViewParentMixin` before `CreateView` to assign that parent on save. On delete, require
+`can_delete_document` for the document on both paths. Only a manager can delete a draft.
+
+### Disable editing after publication
+
+Add this class method inside `DocumentUpdate`. Use the same state rule on delete alongside its
+manager-only permission check.
+
+```python
+@classmethod
+def cv_action_enabled(cls, user, obj=None):
+    return obj is not None and not obj.published
+```
+
+The framework checks state independently of `cv_check_request()`. It checks the Edit control when
+rendering the list and checks the current document on a direct GET or POST. With the default hide
+policy and a valid form, the outcomes are as follows.
+
+| User and document | Edit control | Direct GET | Direct POST |
+| --- | --- | --- | --- |
+| Member, draft | Hidden | 403 | 403 |
+| Editor, draft | Visible | Opens the form | Saves the edit |
+| Editor, published | Hidden | 403 | 403 |
+| Project manager, published | Hidden | 403 | 403 |
+
+An editor opening the draft can incur three document reads. The project check loads the document,
+the state check loads it again and the handler fetches it for the form. The role check adds one
+membership query. These counts exclude ancestor checks and rendering.
+
+With [`cv_inaccessible_actions="disable"`](inaccessible_actions.md) on the destination, the unavailable
+control appears as a disabled button without a URL. Its `data-cv-disabled` value is `permission` for the
+member and `state` for the editor of a published document. Direct requests still receive 403.
+
+### When the form is already open
+
+Alice opens a draft for editing. Bob publishes it before she submits her new title.
+The POST checks the current state again, returns 403 and leaves the published title intact.
+The check takes no row lock. It cannot prevent another change between the check and the write.

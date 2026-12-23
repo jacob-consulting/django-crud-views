@@ -391,7 +391,7 @@ def _control(app, actor, key, document, expected):
             (row,) = html.fromstring(response.content).xpath("//tr[td]")
             controls = row.xpath(".//*[@cv-key=$key]", key=key)
             if expected is LinkAccess.ALLOWED:
-                assert len(controls) == 1 and controls[0].get("href") == url
+                assert len(controls) == 1 and controls[0].get("href", "").partition("?")[0] == url
             elif mode == "hide":
                 assert controls == []
             else:

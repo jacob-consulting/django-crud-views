@@ -3,13 +3,13 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.3"
 current_phase_name: "Plain views: a public request check after the ancestor guard (#489)"
-current_plan: 0
+current_plan: 1
 status: executing
-stopped_at: Phase 08.3 plans converged in five cycles. Phase 8 launch checkpoint remains open. Resume hosted CI verification with $gsd-verify-work 06.69.
-last_updated: "2026-12-23T16:07:27.808Z"
+stopped_at: The maintainer authorized Phase 08.3 while the Phase 8 launch checkpoint remains open.
+last_updated: "2026-12-23T17:28:53.364Z"
 last_activity: 2026-12-23
-last_activity_desc: "Completed Phase 08.3 plan review for #489 in five cycles"
-state_head: 5168c8a728bd3c72f9358a1cac5d43bf1a8efb9b
+last_activity_desc: Phase 08.3 execution started
+state_head: 0f511c9a8129b1355d0bb7af4e789986f02da8e8
 progress:
   total_phases: 88
   completed_phases: 84
@@ -29,12 +29,12 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-22), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.3 (Plain views: a public request check after the ancestor guard (#489)) — READY TO EXECUTE
-Current Plan: 0
+Phase: 08.3 (Plain views: a public request check after the ancestor guard (#489)) — EXECUTING
+Current Plan: 1
 Total Plans in Phase: 4
-Status: Ready to execute
-Last activity: 2026-12-23 -- Completed Phase 08.3 plan review for #489 in five cycles
-Next: $gsd-execute-phase 08.3 after Phase 8 launch completion or explicit 08.3 authorization
+Status: Executing Phase 08.3
+Last activity: 2026-12-23 — Phase 08.3 execution started
+Next: Run the four plans for #489 in dependency order.
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -47,7 +47,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Remaining Work
 
 - Phase 08.3 has four plans across three waves. The [five review cycles](phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-PLAN-REVIEW-FINDINGS.md)
-  closed with no outstanding concerns. Execution still requires Phase 8 launch completion or explicit 08.3 authorization.
+  closed with no outstanding concerns. On 2026-12-23 the maintainer explicitly approved executing 08.3
+  while the separate Phase 8 launch checkpoint remains open. This approval covers 08.3 only.
 - On 2026-12-22 the maintainer lifted the Phase 8 execution hold for 08.2 only. Core rc1 is published.
   The Phase 8 launch checkpoint and the planned rc2 release of #488 remain unchanged.
 - Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483, #487 and #488
@@ -256,9 +257,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-23T16:07:27.808Z
-Stopped at: Phase 08.3 plans converged in five cycles. Phase 8 launch checkpoint remains open. Resume hosted CI verification with $gsd-verify-work 06.69.
-Resume file: .planning/phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-REVIEWS.md
+Last session: 2026-12-23T17:28:53.364Z
+Stopped at: The maintainer authorized Phase 08.3 while the Phase 8 launch checkpoint remains open.
+Resume file: .planning/phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

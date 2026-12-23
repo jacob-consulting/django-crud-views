@@ -390,6 +390,10 @@ def _run_login_middleware(request, match, recorder):
     return None
 
 
+def _supports_native_get(view):
+    return "get" in view.http_method_names and callable(getattr(view, "get", None))
+
+
 def _add_limitations(cls, recorder):
     """Describe handler families using declarations only, even when dispatch denied."""
     from .views.action import ActionView
@@ -399,16 +403,22 @@ def _add_limitations(cls, recorder):
     vs = cls.cv_viewset
     nested = vs.parent is not None and not vs.is_resource
 
-    def note(key, message):
-        recorder.record(recorder, "limitation", viewset=vs.name, key=key, result="not_evaluated", message=message)
+    def note(key, message, *, how=None):
+        recorder.record(
+            recorder, "limitation", viewset=vs.name, key=key, result="not_evaluated", message=message, how=how
+        )
 
-    if issubclass(cls, ActionView) or ("post" in cls.http_method_names and "get" not in cls.http_method_names):
+    native_get = _supports_native_get(cls)
+    if issubclass(cls, ActionView) or (
+        not native_get and "post" in cls.http_method_names and callable(getattr(cls, "post", None))
+    ):
         note(
             "method",
             _(
                 "Authorization uses a synthetic GET stub; "
                 "the POST handler and method-sensitive behavior are not evaluated."
             ),
+            how=None if native_get else "dispatch_action_state",
         )
     if any(
         base.__module__ == "crud_views_workflow.lib.views" and base.__name__ == "WorkflowView" for base in cls.__mro__
@@ -427,9 +437,13 @@ def _dispatch_trace(cls, match, request, trace, recorder):
     response = _run_login_middleware(request, match, recorder)
     if response is None:
         view = cls(**match.func.view_initkwargs)
+        native_get = _supports_native_get(view)
         view.get = MethodType(_handler_stub, view)
         view.setup(request, *match.args, **match.kwargs)
         view.get = MethodType(_handler_stub, view)
+        if not native_get:
+            # The stub can load an object, but supplying GET cannot make it eligible for dispatch state.
+            view._cv_dispatch_checks_state = lambda: False
         if "post" in view.http_method_names and "get" not in view.http_method_names:
             view.http_method_names = [*view.http_method_names, "get"]
         view._cv_trace_stub_completed = False

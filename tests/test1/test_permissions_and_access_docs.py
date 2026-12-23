@@ -34,7 +34,7 @@ from crud_views.lib.viewset import ParentViewSet, ViewSet
 from tests.test1 import test_ancestor_authorization as routes
 from tests.test1.test_ancestor_docs import _fence
 from tests.test1.test_check_request import selects
-from tests.test1.test_label_mode_docs import DOCS, _section
+from tests.test1.test_label_mode_docs import DOCS, _anchors, _flat, _section
 
 REFERENCE = DOCS / "reference"
 GUIDE = REFERENCE / "permissions_and_access.md"
@@ -477,3 +477,50 @@ def test_guide_stale_form(guide_app):
         _request(app, app.alice, "update", app.a, draft, 403, ["allowed", "disabled"], post=data)
         draft.refresh_from_db()
         assert draft.published and draft.title == "Original"
+
+
+def _guide_link(page, text, target):
+    assert f"]({target})" in text
+    path, _, fragment = target.partition("#")
+    assert (page.parent / path).resolve() == GUIDE.resolve()
+    if fragment:
+        assert fragment in _anchors(GUIDE)
+
+
+def test_guide_discovery():
+    lifecycle = REFERENCE / "request_lifecycle.md"
+    for heading in ("## Overview", "## Hook reference"):
+        body = _section(lifecycle.read_text(), heading)
+        text = _flat(body)
+        assert "cv_check_request()" in text
+        assert "after ancestor admission and before the handler" in text
+        for word in ("POST validation", "write transaction", "cv_on_commit"):
+            assert word in text
+        if heading == "## Overview":
+            _guide_link(lifecycle, body, "permissions_and_access.md#order-by-view-family")
+
+    faq = DOCS / "faq.md"
+    for heading in (
+        "### Gate surrounding markup by permission",
+        "## Where does each hook run, and which one should I override?",
+    ):
+        answer = _section(faq.read_text(), heading)
+        assert "cv_check_request" in answer and "direct URL" in answer
+        _guide_link(faq, answer, "reference/permissions_and_access.md")
+
+    stability = DOCS / "development/stability.md"
+    (inventory,) = (p for p in stability.read_text().split("\n\n") if "**Declared attributes and hooks**" in p)
+    for phrase in (
+        "CrudView.cv_check_request(self) -> HttpResponse | None",
+        "once when reached",
+        "after ancestor admission and before the handler",
+        "None to continue",
+        "response to stop",
+        "PermissionDenied",
+        "Http404",
+        "Other exceptions propagate",
+        "cv_has_access_for_parent",
+        "BulkFormViewPermissionRequired",
+    ):
+        assert phrase in _flat(inventory)
+    _guide_link(stability, inventory, "../reference/permissions_and_access.md#request-authorization")

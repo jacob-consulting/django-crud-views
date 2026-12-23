@@ -251,6 +251,7 @@ def test_request_reference_order():
     state = (DOCS / "reference/action_enabled.md").read_text()
     behavior = _flat(_section(state, "## Behavior When `False`"))
     assert "supported direct request" in behavior and "403" in behavior
+    assert "anonymous user" in behavior and "redirects the user to login by default" in behavior
     enforcement = _flat(_section(state, "## Enforcement Points"))
     for phrase in (
         "(permissions_and_access.md#order-by-view-family)",

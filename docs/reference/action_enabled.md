@@ -45,9 +45,12 @@ When `cv_action_enabled` returns `False`:
 - The action's button is **hidden** in list actions, context actions and card actions — or rendered
   **disabled** when the target view resolves to `"disable"` (see
   [Hide or disable inaccessible actions](inaccessible_actions.md)).
-- A supported direct request that reaches a disabled action returns **403**, including on plain
-  views and Guardian lists. This also protects a POST if the action became unavailable after the
-  user opened a form. Earlier denials, redirects and missing-object responses keep their precedence.
+- On plain views and Guardian lists, a supported direct request that reaches a disabled action
+  returns **403**. This also protects a POST if the action became unavailable after the user opened
+  a form. Earlier denials, redirects and missing-object responses keep their precedence.
+- Core `PermissionRequired` views use Django's denial handling. By default a signed-in user gets
+  **403**. If a backend grants an anonymous user model permission and state then denies the action,
+  Django redirects the user to login by default.
 
 ## The `obj` Parameter
 

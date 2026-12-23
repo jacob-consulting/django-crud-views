@@ -8,7 +8,6 @@ from types import ModuleType, SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
-import yaml
 from django import forms
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -56,7 +55,8 @@ User = get_user_model()
 
 def test_guide_navigation():
     pages = (REFERENCE / ".pages").read_text()
-    nav = next(group["Core views"] for group in yaml.safe_load(pages)["nav"] if "Core views" in group)
+    core = pages.split("- Core views:", 1)[1].split("- Object detail:", 1)[0]
+    nav = re.findall(r"^        - (.+)$", core, re.MULTILINE)
     index = (REFERENCE / "index.md").read_text()
     links = re.findall(r"^- \[.*?\]\(([^)]+)\)", _section(index, "## Core views"), re.MULTILINE)
     for entries in (nav, links):

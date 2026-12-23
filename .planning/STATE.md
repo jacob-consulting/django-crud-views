@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.3"
 current_phase_name: "Plain views: a public request check after the ancestor guard (#489)"
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: Completed 08.3-01-PLAN.md
-last_updated: "2026-12-23T18:22:24.818Z"
+stopped_at: Completed 08.3-02-PLAN.md
+last_updated: "2026-12-23T18:38:33.811Z"
 last_activity: 2026-12-23
-last_activity_desc: Completed 08.3-01 request admission and state enforcement
-state_head: f27cc7ce3b973cedb3b57bbc281c434dca6cba1f
+last_activity_desc: Completed 08.3-02 access trace attribution and method limits
+state_head: 2e30bf7c366d888794c740e231c0bb7e6dc6fd80
 progress:
   total_phases: 88
   completed_phases: 84
   total_plans: 453
-  completed_plans: 448
+  completed_plans: 449
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -30,17 +30,17 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-22), [ROADMAP.md](ROADMAP.md) and 
 ## Current Position
 
 Phase: 08.3 (Plain views: a public request check after the ancestor guard (#489)) — EXECUTING
-Current Plan: 2
+Current Plan: 3
 Total Plans in Phase: 4
 Status: Executing Phase 08.3
-Last activity: 2026-12-23 — Completed 08.3-01 request admission and state enforcement
-Next: Run 08.3-02 for access traces and 08.3-03 for the permissions guide in Wave 2.
+Last activity: 2026-12-23 — Completed 08.3-02 access trace attribution and method limits
+Next: Run 08.3-03 for the permissions guide and finish the Wave 2 checks.
 Next unfinished phase: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 88 (87 active)
 Completed Phases: 84
-Progress: [█████████░] 97% (84 of 87 active phases, 448 of 453 plans)
+Progress: [█████████░] 97% (84 of 87 active phases, 449 of 453 plans)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -203,6 +203,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.2] Document each control's immediate parent and keep the link decision separate from per-record authorization.
 - [Phase 08.3] Run `cv_check_request` once after ancestor admission. Only `None` continues to independent action state and handler dispatch.
 - [Phase 08.3] Keep model, bulk, Guardian parent and object checks in place. Shared dispatch checks overridden state on plain views and uncovered Guardian lists using fresh targets.
+- [Phase 08.3] Keep the inner decision only when the instance wrapper observed the same step, result and escaping response or exception. Preserve the inner row when the project check decides.
+- [Phase 08.3] Check GET support before binding the stub. An adapted GET leaves dispatch state unevaluated and preserves earlier state gates.
 
 ### Pending Todos and Concerns
 
@@ -259,8 +261,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-23T18:22:05.240Z
-Stopped at: Completed 08.3-01-PLAN.md
+Last session: 2026-12-23T18:38:14.130Z
+Stopped at: Completed 08.3-02-PLAN.md
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -292,6 +294,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.2 P02 | 8min | 2 tasks | 9 files |
 | Phase 08.2 P03 | 32min | 2 tasks | 7 files |
 | Phase 08.3 P01 | 50min | 3 tasks | 6 files |
+| Phase 08.3 P02 | 10min | 2 tasks | 2 files |
 
 ### Quick Tasks Completed
 

@@ -478,12 +478,14 @@ A nested request runs these steps, in this order, before the endpoint's own work
 3. **Ancestors, outermost first.** Each ancestor is loaded through its ViewSet queryset, restricted to its URL
    primary key and to the ancestor already resolved above it. A missing, filtered-out or mismatched ancestor is
    404. A checked ancestor's gate runs right after its lookup, before the next deeper lookup; a denial is 403.
-4. **The endpoint itself**: its own permission, the child object or list, action state, Resource loading,
-   forms, formset fragments, hooks and writes.
+4. **The endpoint itself** runs `cv_check_request()` after ancestor admission and before the handler.
+   The [order by view family](permissions_and_access.md#order-by-view-family) shows where endpoint
+   permission and action state apply. An earlier refusal skips the project check.
 
-An outer denial therefore hides everything below it: a missing deeper ancestor is never probed after a denied
-gate. Authorization does not guarantee success: a missing child, a disabled action or an invalid form still
-answers as before.
+An outer denial stops the request before any deeper lookup. A missing child or one outside the URL
+parent still gives 404 when looked up. When a supported direct request reaches action state, a disabled
+action now returns 403 on plain views and nested queryset-only Guardian lists. If the handler runs,
+an invalid form still follows normal form validation.
 
 ### Ancestor querysets and the resolved parent
 
@@ -523,7 +525,8 @@ view's crud-views base that loads the child object or list in `dispatch()` befor
 gets `ImproperlyConfigured` instead of an unscoped object or list. For example, `UserPassesTestMixin` with a
 `test_func` that calls `get_object()`. Calling `cv_get_parent_object()` that early does not authorize
 ancestry: it looks the parent up by its URL primary key, without the ancestor ViewSet's `get_queryset` and
-without a gate. Do this kind of work after `super().dispatch()`, or in the view's own methods.
+without a gate. Use `cv_get_parent_object()` in `cv_check_request()` to reuse the admitted parent before
+the handler runs. For a child object, use `cv_get_action_object()` to check membership in that parent.
 
 ### Databases
 
@@ -568,8 +571,9 @@ this URL path, not every parent an object belongs to.
 
 Show **Documents** on projects the user edits and withhold the link on projects where
 the same user is a guest. See [Permission by parent](link_access.md#permission-by-parent) for the
-`DocumentList` example. The hook decides links only. The destination must enforce the same project rule
-on every request, including direct URLs.
+`DocumentList` example. The `cv_has_access_for_parent` hook decides links only. The destination must
+enforce the same project rule on every request, including direct URLs. Its `cv_check_request()` uses
+the parent resolved from the URL. A guest who can view the project still gets 403 for its Documents list.
 
 Context, parent and sibling buttons, view-key actions, table rows, card actions, navbar items,
 the permission filter, Cancel and the bulk toolbar use the shared private link check.
@@ -644,8 +648,10 @@ A plain base follows its ordinary own hook. See the
 Navbar child items use aligned ancestors on every page; page create controls apply the same
 known higher gates. Each button follows its actual target without a key rewrite. See
 [known ancestry and Cancel](guardian.md#known-ancestry-and-cancel).
-A visible link can still lead to 403 or a queryset-based 404; URL construction proves no authorization.
-No request response or login redirect changes are introduced. The opt-in [check_link_access](link_access.md) function
+A visible link can still lead to 403 or a queryset-based 404. URL construction proves no authorization.
+
+This guarantee applies only to link evaluation. No request response or login redirect changes are introduced.
+The opt-in [check_link_access](link_access.md) function
 decides a complete link from supplied objects; there is no public accessor for resolved ancestors.
 The manage page shows declared policy, not whether a user can pass it.
 

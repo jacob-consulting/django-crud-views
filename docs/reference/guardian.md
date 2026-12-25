@@ -211,6 +211,23 @@ views, which return no rows, and an HTTP DELETE, which gets 403 rather than 405.
 filter. Anonymous users keep their configured `cv_guardian_anonymous_behavior`. Deactivating a user or revoking a
 grant takes effect on that user's next request.
 
+## Request checks and row filtering
+
+All lists, including card lists, require actor and ancestor admission before filtering. The project check and
+action state also control entry. Once admitted, the user sees the rows allowed by
+`GuardianQuerysetMixin`. An empty list is a valid result.
+
+- Shared dispatch checks overridden state after `cv_check_request()` with `None` on a top-level list
+  or the immediate parent on a nested queryset-only list.
+- A nested list with `GuardianParentPermissionMixin` checks state once on the resolved parent
+  before `cv_check_request()`. A nested create follows the same order. A top-level create checks
+  model permission and state before the project check.
+
+On an object view, `GuardianObjectPermissionMixin.get_object()` checks object permission then state.
+If `cv_check_request()` calls `cv_get_action_object()` and the handler fetches the object again,
+Guardian authorizes each lookup independently. See the
+[order by view family](permissions_and_access.md#order-by-view-family).
+
 ## Object grant lifetime
 
 The package's own-object and ancestor permission paths share one `ObjectPermissionChecker` on the supplied
@@ -634,8 +651,11 @@ These read budgets exclude permission SQL and project hook/label work.
 With default policies, parent `view` without `change` hides child write links whose requests deny. Unknown
 higher levels can still leave visible links whose requests deny. The
 [parent-only non-create limitation](#parent-only-non-create-limitation) can instead hide an ordinary link whose
-request allows; Cancel omits its own hook while retaining actor, ancestor and state checks. Request authorization
-responses and login redirects remain unchanged.
+request allows. Cancel omits its own hook while retaining actor, ancestor and state checks.
+For link evaluation only, request authorization responses and login redirects remain unchanged.
+
+On supported direct requests, disabled top-level and nested queryset-only lists now return 403
+when the request reaches state. This includes card lists.
 
 A configuration error in the parent check — a required key missing from the parent's permission map, or
 authorization records on another database than `default` — raises `ImproperlyConfigured` while the **hosting page renders its child action**, because this collection

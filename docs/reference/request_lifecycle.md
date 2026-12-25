@@ -13,6 +13,11 @@ effects such as e-mails or Celery tasks.
 
 ## Overview
 
+Use `cv_check_request()` for application authorization after ancestor admission and before the handler.
+An earlier refusal can stop the request before this check. On a POST it precedes POST validation,
+the write transaction and the `cv_on_commit` callback. See the [order by view family](permissions_and_access.md#order-by-view-family)
+for the position of model permission, object permission and action state.
+
 Package GET handlers do not intentionally mutate storage. Delete inspection reads metadata/ORM rows without
 executing deletion callbacks; application loaders, preview providers and filters remain trusted code whose purity
 cannot be guaranteed. POST requests are handled by these methods:
@@ -133,8 +138,13 @@ See [How a bulk submission is handled](bulk_actions.md#how-a-submission-is-handl
 
 ## Hook reference
 
+`cv_check_request()` runs once when reached, after ancestor admission and before the handler.
+Return `None` to continue. A refusal here skips the handler, including POST validation, the write transaction
+and registration of `cv_on_commit`. Keep this check free of side effects.
+
 | Hook | Views | Phase | Use it for | DB writes | Side effects | Call `super()`? |
 |---|---|---|---|---|---|---|
+| `cv_check_request()` | all CRUD views | before the handler | application authorization | no | no | return its result to cooperate |
 | `cv_post_hook(context)` | form, delete | outside | preparing the context | not atomic | no | optional (base is empty) |
 | `cv_form_is_valid(context) -> bool` | form, delete | outside | extra validation | no | no | yes (formsets extend it) |
 | `cv_form_valid(context)` | form, delete | in transaction | the write itself | yes | no, use `cv_on_commit` | yes, unless you replace the save |

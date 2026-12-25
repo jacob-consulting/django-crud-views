@@ -45,9 +45,12 @@ When `cv_action_enabled` returns `False`:
 - The action's button is **hidden** in list actions, context actions and card actions — or rendered
   **disabled** when the target view resolves to `"disable"` (see
   [Hide or disable inaccessible actions](inaccessible_actions.md)).
-- On views that enforce state on requests, such as `ListViewPermissionRequired`, a state denial
-  returns **403** for an authenticated user. A plain `ListView` can still serve the URL.
-  Enforce the rule in the handler as shown in [Permission by parent](link_access.md#permission-by-parent).
+- On plain views and Guardian lists, a supported direct request that reaches a disabled action
+  returns **403**. This also protects a POST if the action became unavailable after the user opened
+  a form. Earlier denials, redirects and missing-object responses keep their precedence.
+- Core `PermissionRequired` views use Django's denial handling. By default a signed-in user gets
+  **403**. If a backend grants an anonymous user model permission and state then denies the action,
+  Django redirects the user to login by default.
 
 ## The `obj` Parameter
 
@@ -128,21 +131,24 @@ Ordinary links keep their own permission check and its
 a page object: ordinary consumers use supplied ancestry, while Cancel retains the parent hook above.
 See [Link consumer migration](../migrating-1.0.md#link-access-hooks).
 
-**Request enforcement (core permission-required views)** — `CrudViewPermissionRequiredMixin.has_permission()`
-calls `cv_get_action_object()` then `cv_action_enabled()`. Returning `False` causes
-`PermissionDenied` (HTTP 403) for the authenticated user. Plain `ListView` lacks this mixin.
+**Request enforcement** follows the [order by view family](permissions_and_access.md#order-by-view-family).
+Use `cv_check_request()` for project permission. The framework checks state separately.
 
-**Request enforcement (Guardian views)** depends on the mixins the view uses.
+- Plain `ListView` and other plain views run `cv_check_request()` before state. A project refusal
+  stops the request. Returning `None` lets the framework check state even if the override omits `super()`.
+- Core `has_permission()` checks model permission then state before `cv_check_request()`.
+- `GuardianObjectPermissionMixin.get_object()` checks object permission then state on every lookup.
+- For a nested collection with `GuardianParentPermissionMixin`, the resolved parent supplies state
+  before the project check. Top-level Guardian lists and nested queryset-only lists check state
+  after the project check. The same rules apply to cards.
 
-- `GuardianObjectPermissionMixin.get_object()` — for object actions (detail, update, delete,
-  action views). After the per-object guardian check, it calls `cv_action_enabled()` and raises
-  `PermissionDenied` if it returns `False`.
-- `GuardianParentPermissionMixin.dispatch()` checks state for nested views without an own object,
-  including list and create. After parent permission passes, it calls `cv_action_enabled()` with the
-  resolved parent and raises `PermissionDenied` if it returns `False`.
+On plain views and the two list paths that check state after the project check, dispatch skips the
+unchanged always-true default and any lookup solely for it. Inherited overrides still run. The usual
+argument is the scoped object, the immediate parent for a nested collection or `None` for a top-level collection.
 
-`GuardianQuerysetMixin` alone does not check state on requests. A top-level Guardian list or a nested
-list using only the queryset mixin can still serve a URL whose link was disabled by state.
+This dispatch check runs only for supported action methods. The project hook still runs when reached.
+If it continues, `OPTIONS` keeps its `Allow` header. GET on a POST-only `ActionView` and HTTP DELETE
+on a `DeleteView` return 405 without a new state lookup. Earlier permission and state checks still apply.
 
 ## See Also
 

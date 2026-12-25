@@ -108,6 +108,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [ ] **Phase 8: Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)** - rc1 wave 4, alone: release PR, readiness evidence and ordered maintainer launch.
 - [x] **Phase 08.1: Check access on built-in table links by default (#487) (INSERTED)** - For 1.0.0rc2, make child and detail links match their actions and keep denied detail values readable. (completed 2026-12-21)
 - [x] **Phase 08.2: Let nested collections decide link permission by parent (#488) (INSERTED)** - For 1.0.0rc2, let the destination decide whether to offer a link for each parent row. (completed 2026-12-22)
+- [x] **Phase 08.3: Plain views: a public request check after the ancestor guard (#489) (INSERTED)** - Let projects check a request once ancestors are authorized and before the handler runs. (completed 2026-12-23)
 
 ## Backlog decisions
 
@@ -3562,6 +3563,37 @@ Plans:
 **Wave 3** *(blocked on Wave 2 completion)*
 - [x] 08.2-03-PLAN.md — Link five control and theme references to the example and verify the full phase.
 
+### Phase 08.3: Plain views: a public request check after the ancestor guard (#489) (INSERTED)
+
+**Goal:** Give projects a public hook on `CrudView` to authorize a request after the ancestor guard passes and before the handler runs. Projects can then check the parent or action object without calling private methods.
+**Requirements:** [Issue #489 and its five acceptance criteria](https://github.com/jacob-consulting/django-crud-views/issues/489#acceptance-criteria).
+**Depends on:** Phase 8
+
+The [approved handover](https://github.com/jacob-consulting/django-crud-views/issues/489#gsd-handover)
+names the hook `cv_check_request()`. It defaults to `None`. The framework enforces action state
+independently. Ship both changes together in 1.0.0rc2 with a breaking change entry and migration guidance.
+
+**Success Criteria** (issue #489):
+
+1. On plain list, detail, create, update, delete, action, bulk and modal requests, the hook runs exactly once after the ancestor guard passes and before the handler runs.
+2. The documented order of the hook, `has_permission()` and Guardian checks prevents duplicate state checks.
+3. On plain views and newly covered Guardian lists, a false `cv_action_enabled` result returns 403 on supported GET and POST requests without avoidable object reloads.
+4. When the hook returns a response or raises an exception, the access trace identifies the hook and its source in a named step.
+5. The stability inventory includes the hook. `action_enabled.md`, `nested.md` and the migration guide explain its use.
+
+**Plans:** 4/4 plans complete across 3 waves
+
+Plans:
+**Wave 1**
+- [x] 08.3-01-PLAN.md — Add the request hook and independent state enforcement. Test call order, supported methods and query costs.
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 08.3-02-PLAN.md — Identify the stopping hook in access traces and preserve earlier decisions and synthetic GET limits.
+- [x] 08.3-03-PLAN.md — Publish and test the permissions guide, recipes, request lifecycle, FAQ links and stable hook inventory.
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [x] 08.3-04-PLAN.md — Update five specialist references, verify all six links to the guide and pair the rc2 release notes with migration guidance.
+
 ## Progress
 
 **Current rc1 execution order:** Respect the dependencies in each phase section; phases within a wave can run in parallel.
@@ -3572,6 +3604,13 @@ Plans:
 | 2 | 06.66, 06.67, 06.68 | 06.66 and 06.68 merged; 06.67 complete and being shipped |
 | 3 | 06.69, 7, 07.1, 07.2 | 07.2 complete (draft PR #463); 06.69/7/07.1 remain |
 | 4 | 8 | Planned: four plans across three execution waves; release after all prerequisites |
+
+**Phase 8 and follow-ups**
+
+Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3
+
+Core rc1 is published. The separate Phase 8 launch checkpoint remains open. The approval to
+execute 08.2 while that checkpoint was open applied only to 08.2.
 
 **Original execution waves (historical):** These record the earlier concept-review ordering; the current rc1 sequence above supersedes its final Phase 7 scheduling.
 
@@ -3689,5 +3728,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 8. Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449) | 2/4 | In Progress | - |
 | 08.1. Check access on built-in table links by default (#487) | 3/3 | Complete    | 2026-12-21 |
 | 08.2. Let nested collections decide link permission by parent (#488) | 3/3 | Complete    | 2026-12-22 |
+| 08.3. Plain views: a public request check after the ancestor guard (#489) | 4/4 | Complete    | 2026-12-23 |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

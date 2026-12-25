@@ -5,16 +5,19 @@ import re
 from unittest.mock import Mock
 
 import pytest
+from django.core.exceptions import PermissionDenied
 
 from crud_views.lib.link_access import LinkAccess, check_link_access
+from crud_views.lib.views import ListView
 from crud_views.lib.viewset import AncestorPolicy, ParentViewSet, ViewSet
 from tests.test1 import test_link_access as private_link_tests
 from tests.test1.app.models import Book, Publisher
 from tests.test1.changelog import current_release_section
-from tests.test1.test_ancestor_authorization import _user, isolated_routes
+from tests.test1.test_ancestor_authorization import _client, _url, _user, isolated_routes
 from tests.test1.test_ancestor_docs import _fence
 from tests.test1.test_ancestor_helpers import _grant
 from tests.test1.test_label_mode_docs import DOCS, MIGRATING_MD, _anchors, _bullets, _flat, _section
+from tests.test1.test_permissions_and_access_docs import COLLECTION, GUIDE, _observe
 
 core_targets = private_link_tests.core_targets
 data = private_link_tests.data
@@ -149,6 +152,16 @@ def test_public_documented_examples(core_targets, helpers, data, monkeypatch, ex
     assert result["show_link"] is True
 
 
+def _document_viewsets(suffix):
+    projects = ViewSet(model=Publisher, name=f"projects{suffix}")
+    documents = ViewSet(
+        model=Book,
+        name=f"documents{suffix}",
+        parent=ParentViewSet(name=projects.name, attribute="publisher"),
+    )
+    return projects, documents
+
+
 @pytest.mark.django_db
 def test_parent_link_permission_example(data, monkeypatch):
     actor = _user("docs_editor", (Publisher, "view"))
@@ -159,12 +172,7 @@ def test_parent_link_permission_example(data, monkeypatch):
         return parent_obj is data.penguin
 
     def build(suffix):
-        projects = ViewSet(model=Publisher, name=f"projects{suffix}")
-        documents = ViewSet(
-            model=Book,
-            name=f"documents{suffix}",
-            parent=ParentViewSet(name=projects.name, attribute="publisher"),
-        )
+        projects, documents = _document_viewsets(suffix)
         namespace = {"cv_document": documents, "can_open_documents": can_open_documents}
         source = _fence(LINK_ACCESS_MD, "## Permission by parent")
         exec(compile(source, str(LINK_ACCESS_MD), "exec"), namespace)
@@ -184,6 +192,109 @@ def test_parent_link_permission_example(data, monkeypatch):
             user, parent = calls.pop()
             assert user is actor
             assert parent is project
+
+
+@pytest.mark.django_db
+def test_request_rule_example(data):
+    actor = _user("docs_alice", (Publisher, "view"))
+    client = _client(actor)
+    roles = {data.penguin.pk: "editor", data.other.pk: "guest"}
+    rule = Mock(side_effect=lambda user, project: user.pk == actor.pk and roles[project.pk] == "editor")
+
+    # Keep the guide's relative imports from replacing the shared policy and fresh registration.
+    module = ast.parse(_fence(GUIDE, COLLECTION))
+    (view,) = [node for node in module.body if isinstance(node, ast.ClassDef) and node.name == "DocumentList"]
+    for page, source in (
+        (LINK_ACCESS_MD, _fence(LINK_ACCESS_MD, "## Permission by parent")),
+        (GUIDE, ast.Module(body=[view], type_ignores=[])),
+    ):
+
+        def build(suffix, page=page, source=source):
+            projects, documents = _document_viewsets(suffix)
+            namespace = {"__name__": __name__, "cv_document": documents, "can_open_documents": rule}
+            if page == GUIDE:
+                namespace.update(ListView=ListView, PermissionDenied=PermissionDenied)
+            exec(compile(source, str(page), "exec"), namespace)
+            return namespace["DocumentList"], [projects, documents]
+
+        with isolated_routes(build) as target:
+            documents = target.cv_viewset
+            for project, link, status in (
+                (data.penguin, LinkAccess.ALLOWED, 200),
+                (data.other, LinkAccess.DENIED_PERMISSION, 403),
+            ):
+                assert check_link_access(target, actor, known_ancestors=[project]) is link
+                url = _url(documents, "list", **{f"{documents.parent.name}_pk": project.pk})
+                with _observe(target, project, collection_rule=rule) as events:
+                    assert client.get(url).status_code == status
+                assert events == ["ancestor", "allowed" if status == 200 else "denied"]
+
+
+def test_request_reference_order():
+    nested = (DOCS / "reference/nested.md").read_text()
+    visible = _flat(_section(nested, "### Visible links and buttons"))
+    assert "This guarantee applies only to link evaluation. No request response or login redirect changes" in visible
+    order = _section(nested, "### Request order and responses")
+    steps, responses = order.strip().split("\n\n")[1:3]
+    assert "cv_check_request() after ancestor admission and before the handler" in _flat(steps)
+    assert "(permissions_and_access.md#order-by-view-family)" in steps
+    assert (
+        "When a supported direct request reaches action state, a disabled action now returns 403 on plain views "
+        "and nested queryset-only Guardian lists." in _flat(responses)
+    )
+    assert "answers as before" not in responses
+    assert "missing child" in responses and "404" in responses and "invalid form" in responses
+    parent = _flat(_section(nested, "### Ancestor querysets and the resolved parent"))
+    assert "cv_get_parent_object() in cv_check_request()" in parent
+    assert "unless it belongs to the URL parent" in parent
+
+    state = (DOCS / "reference/action_enabled.md").read_text()
+    behavior = _flat(_section(state, "## Behavior When `False`"))
+    assert "supported direct request" in behavior and "403" in behavior
+    assert "anonymous user" in behavior and "redirects the user to login by default" in behavior
+    enforcement = _flat(_section(state, "## Enforcement Points"))
+    for phrase in (
+        "(permissions_and_access.md#order-by-view-family)",
+        "cv_check_request() before state",
+        "model permission then state before cv_check_request()",
+        "unchanged always-true default",
+        "Inherited overrides",
+        "supported action methods",
+        "OPTIONS",
+        "Allow",
+        "405",
+        "POST-only ActionView",
+        "HTTP DELETE",
+        "scoped object",
+        "immediate parent",
+        "None for a top-level collection",
+    ):
+        assert phrase in enforcement, phrase
+
+    guardian = (DOCS / "reference/guardian.md").read_text()
+    limits = _section(guardian, "#### Limits and configuration failures")
+    assert "\n\nGeneral direct" in limits and "\n\nOrdinary generated" in limits
+    assert "For link evaluation only, request authorization responses and login redirects remain unchanged." in _flat(
+        limits
+    )
+    assert "disabled top-level and nested queryset-only lists now return 403" in _flat(limits)
+    admission = _flat(_section(guardian, "## Request checks and row filtering"))
+    for phrase in (
+        "(permissions_and_access.md#order-by-view-family)",
+        "actor and ancestor admission",
+        "card lists",
+        "after cv_check_request()",
+        "None on a top-level list",
+        "immediate parent on a nested queryset-only list",
+        "GuardianParentPermissionMixin",
+        "before cv_check_request()",
+        "nested create",
+        "top-level create",
+        "empty list",
+        "object permission then state",
+        "each lookup independently",
+    ):
+        assert phrase in admission, phrase
 
 
 def test_parent_link_permission_guidance():
@@ -212,12 +323,10 @@ def test_parent_link_permission_guidance():
         "replaces that entire own permission check",
         'provider="none"',
         "both plain and permission-required core collections can pass anonymous or inactive users",
-        "In get() after ancestor admission, check can_open_documents(request.user, self.cv_get_parent_object())",
-        "deny access on failure before super().get()",
-        "POST for create, form and bulk writes, after ancestor admission",
+        "After ancestor admission, cv_check_request() applies can_open_documents to the resolved parent.",
+        "On ListViewPermissionRequired, model permission and action state run before cv_check_request().",
         "Avoid reading the parent in dispatch() before super().dispatch()",
         "cv_get_parent_object() can fall back to a model lookup by PK",
-        "super().has_permission() in has_permission() to retain model permission and action state",
         "403 for a signed-in user who lacks model permission",
         "skips both cv_has_access_for_parent and cv_has_access",
     ):
@@ -241,7 +350,7 @@ def test_parent_link_permission_guidance():
     assert "cv_action_enabled(user, parent_obj)" in parameter
     assert "(link_access.md#permission-by-parent)" in parameter
     enforcement = _flat(_section(state, "## Enforcement Points"))
-    assert "Plain ListView lacks this mixin" in enforcement
+    assert "Plain ListView" in enforcement and "cv_check_request()" in enforcement
     assert (
         "Parent-only non-create Guardian Cancel omits cv_has_access, including overrides. "
         "It also skips cv_has_access_for_parent" in enforcement

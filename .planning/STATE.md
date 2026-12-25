@@ -4,16 +4,16 @@ milestone: v1.0
 current_phase: "08.4"
 current_phase_name: "Discover registered ViewSets for project checks (#492)"
 current_plan: Not started
-status: planning
-stopped_at: Phase 08.4 context gathered
-last_updated: "2026-12-25T14:51:39.422Z"
+status: executing
+stopped_at: Phase 08.4 planned, external review pending
+last_updated: "2026-12-25T15:24:57.882Z"
 last_activity: 2026-12-25
-last_activity_desc: "Captured the approved #492 handover for Phase 08.4"
-state_head: c984dba72f736a286e63def2b2fe2ffaf537e8c3
+last_activity_desc: "Planned two waves for Phase 08.4 (#492) and checked all nine decisions"
+state_head: c138624a425cc9db249783aee420e6821c47d6f3
 progress:
   total_phases: 89
   completed_phases: 85
-  total_plans: 453
+  total_plans: 455
   completed_plans: 451
   percent: 96
 milestone_name: 1.0.0rc1 readiness
@@ -30,17 +30,17 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-23), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.4 — Discover registered ViewSets for project checks (#492)
+Phase: 08.4 (Discover registered ViewSets for project checks (#492)) — READY TO EXECUTE
 Current Plan: Not started
-Total Plans in Phase: 0
-Status: Ready to plan
-Last activity: 2026-12-25 -- Captured the approved #492 handover for Phase 08.4
-Next: $gsd-plan-phase 08.4
+Total Plans in Phase: 2
+Status: Ready to execute
+Last activity: 2026-12-25 -- Planned two waves for Phase 08.4 (#492) and checked all nine decisions
+Next: $gsd-plan-review-convergence 08.4 --max-cycles 8
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 89 (88 active)
 Completed Phases: 85
-Progress: [█████████░] 96% (85 of 88 active phases, 451 of 453 plans)
+Progress: [█████████░] 96% (85 of 88 active phases, 451 of 455 plans)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -270,7 +270,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Session Continuity
 
 Last session: 2026-12-25T14:50:51.701Z
-Stopped at: Phase 08.4 context gathered
+Stopped at: Phase 08.4 planned, external review pending
 Resume file: .planning/phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

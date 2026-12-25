@@ -1,21 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "08.4"
-current_phase_name: "Discover registered ViewSets for project checks (#492)"
-current_plan: 2
+current_phase: "06.69"
+current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
+current_plan: 5
 status: verifying
-stopped_at: Phase 08.4 technical verification passed, five maintainer checks pending
-last_updated: "2026-12-25T20:27:58.188Z"
+stopped_at: Phase 08.4 complete, ready to verify Phase 06.69
+last_updated: "2026-12-25T22:03:14.965Z"
 last_activity: 2026-12-25
-last_activity_desc: Phase 08.4 verified 13/13 technical criteria with five maintainer checks pending
-state_head: bfa6a389b932a8ac774a9b3dc67c678e15c568d4
+last_activity_desc: Phase 08.4 complete, transitioned to Phase 06.69
+state_head: 70f95e9bdfe9450a90a27aa1a41fa97e03a8f84f
 progress:
   total_phases: 89
-  completed_phases: 85
+  completed_phases: 86
   total_plans: 455
   completed_plans: 453
-  percent: 96
+  percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -23,37 +23,30 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md) (updated 2026-12-23), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2026-12-25), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 08.4 — Discover registered ViewSets for project checks (#492)
+**Current focus:** Phase 06.69 — Verify hosted CI for the tutorial checkpoints (#445)
 
 ## Current Position
 
-Phase: 08.4 (Discover registered ViewSets for project checks (#492)) — VERIFYING
-Current Plan: 2
-Total Plans in Phase: 2
-Status: Both plans executed, awaiting five maintainer checks
-Last activity: 2026-12-25 — Phase 08.4 verified 13/13 technical criteria with five maintainer checks pending
-Next: $gsd-verify-work 08.4
+Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
+Current Plan: 5
+Total Plans in Phase: 5
+Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
+Last activity: 2026-12-25 — Phase 08.4 complete, transitioned to Phase 06.69
+Next: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 89 (88 active)
-Completed Phases: 85
-Progress: [█████████░] 96% (85 of 88 active phases, 453 of 455 plans)
+Completed Phases: 86
+Progress: [█████████░] 98% (86 of 88 active phases, 453 of 455 plans)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
-- Phase 08.4 (#492) completed both plans. All [13 technical criteria](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-VERIFICATION.md)
-  passed. The [five maintainer checks](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-UAT.md)
-  cover the companion guidance, private registry controls, Guardian policy, discovery limits and project ownership.
-  All three code review findings are fixed. The final core source is `80739950` and the separate skills revision is
-  `5ab3c60`. Both recording modes passed 22,630 tests with 29 skips and six warnings each. The installed wheel
-  passed 931 Bootstrap tests and 360 subtests. See [validation](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-VALIDATION.md)
-  for the other checks. The codebase map refresh stays on main.
-- Core 1.0.0rc1 is published. The approval for Phase 08.3 covered #489 only.
+- Core 1.0.0rc1 is published. Acceptance of Phase 08.4 covers #492 only.
   The separate Phase 8 launch checkpoint and the rc2 release remain open.
 - Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #489 and #492 entries and retarget
   the #481, #483, #487, #488, #489 and #492 changelog checks together. Keep #339 scoped to 1.0.0rc1.
@@ -62,6 +55,17 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   worktree before resuming release work. Its release gates are unchanged.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 08.4 (#492) completed both plans across two waves on 2026-12-25. All
+  [13 technical checks](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-VERIFICATION.md)
+  and [five maintainer checks](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-UAT.md) passed.
+  The maintainer confirmed the public API boundaries, Guardian behavior, discovery limits and project ownership
+  of access checks. All three review findings are fixed and all seven security threats are closed.
+  At core `80739950` and companion `5ab3c60`, both recording modes passed 22,630 tests with 29 skips
+  and six warnings each. The installed wheel passed 931 Bootstrap tests and 360 subtests. See
+  [validation](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-VALIDATION.md) for the other checks.
+  The full Nox matrix was outside this run. D-01 through D-09 and AC-01 through AC-05 belong to #492.
+  Global requirement assignments remain unchanged.
 
 - Phase 08.3 (#489) completed four plans across three waves on 2026-12-23. All
   [20 technical checks](phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-VERIFICATION.md)
@@ -284,9 +288,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-25T20:27:39.281Z
-Stopped at: Phase 08.4 technical verification passed, five maintainer checks pending
-Resume file: .planning/phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-UAT.md
+Last session: 2026-12-25T22:03:14.965Z
+Stopped at: Phase 08.4 complete, ready to verify Phase 06.69
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

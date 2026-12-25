@@ -109,7 +109,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 08.1: Check access on built-in table links by default (#487) (INSERTED)** - For 1.0.0rc2, make child and detail links match their actions and keep denied detail values readable. (completed 2026-12-21)
 - [x] **Phase 08.2: Let nested collections decide link permission by parent (#488) (INSERTED)** - For 1.0.0rc2, let the destination decide whether to offer a link for each parent row. (completed 2026-12-22)
 - [x] **Phase 08.3: Plain views: a public request check after the ancestor guard (#489) (INSERTED)** - Let projects check a request once ancestors are authorized and before the handler runs. (completed 2026-12-23)
-- [ ] **Phase 08.4: Discover registered ViewSets for project checks (#492) (INSERTED)** - Let project checks find views registered through the URLconf and make Guardian checks independent of run order.
+- [x] **Phase 08.4: Discover registered ViewSets for project checks (#492) (INSERTED)** - Let project checks find views registered through the URLconf and make Guardian checks independent of run order. (completed 2026-12-25)
 
 ## Backlog decisions
 
@@ -3613,7 +3613,7 @@ Keep passive URL inspection and registry mutation private. Defer the test helper
 4. Guardian composition and bulk checks each call the public URL helper before taking a public snapshot. Each reports its existing diagnostic (`E001` or `W002`) when run first, preserving the message, hint and object.
 5. The stability inventory lists both APIs as stable. The reference example, changelog and skill references agree on the signatures, discovery order and scope.
 
-**Plans:** 2/2 plans executed across 2 waves
+**Plans:** 2/2 plans complete across 2 waves
 
 Plans:
 **Wave 1**
@@ -3757,6 +3757,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.1. Check access on built-in table links by default (#487) | 3/3 | Complete    | 2026-12-21 |
 | 08.2. Let nested collections decide link permission by parent (#488) | 3/3 | Complete    | 2026-12-22 |
 | 08.3. Plain views: a public request check after the ancestor guard (#489) | 4/4 | Complete    | 2026-12-23 |
-| 08.4. Discover registered ViewSets for project checks (#492) | 2/2 | In Progress | - |
+| 08.4. Discover registered ViewSets for project checks (#492) | 2/2 | Complete    | 2026-12-25 |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

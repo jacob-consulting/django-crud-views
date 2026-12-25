@@ -151,6 +151,9 @@ don't know the names of all your ViewSets. Put this example in your app's `check
 provide your own `ProjectAccessMixin` in `access.py`. Import the checks module with
 `from . import checks` inside your `AppConfig.ready()` so Django registers the check.
 
+This check inspects class declarations. **Enforce access on each request** in your mixin,
+for example with `cv_check_request()`. See [Request authorization](permissions_and_access.md#request-authorization).
+
 <!-- Keep the approved #492 example verbatim. -->
 <!-- fmt: off -->
 
@@ -183,8 +186,9 @@ def check_project_access(app_configs=None, **kwargs):
 
 Call `url_configuration_loaded()` first, with no arguments. Importing a URLconf can register
 a new ViewSet or add a view to an existing one. If `ROOT_URLCONF` is missing or traversal fails
-(for example, an included module fails to import), the check reports `myproject.E002` and stops
-to avoid auditing a partial registry.
+(for example, an included module fails to import), the project check returns `myproject.E002`
+and stops to avoid auditing a partial registry. Django's own URL checks can raise the import
+error before `manage.py check` displays `myproject.E002`.
 
 `True` means Django could traverse the root and included URL patterns. During a reentrant import,
 a module can already expose an empty `urlpatterns` and register more views later. Successful
@@ -198,6 +202,4 @@ The example reports `myproject.E001` for each view missing the mixin. It skips t
 registered `manage` view because the stock view checks its own settings and group membership.
 Review this exemption if you replace the view. The example skips every class with that key.
 
-Your project owns both `myproject` IDs, the rule and its exemptions. This check inspects class
-declarations. Enforce access on each request in your mixin, for example with `cv_check_request()`.
-See [Request authorization](permissions_and_access.md#request-authorization).
+Your project owns both `myproject` IDs, the rule and its exemptions.

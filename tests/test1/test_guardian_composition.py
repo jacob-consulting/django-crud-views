@@ -7,6 +7,7 @@ from django.core.exceptions import ImproperlyConfigured
 from django.http import HttpResponse
 from django.test import RequestFactory
 
+import tests.test1.project.urls  # noqa: F401 - register shared views before replacing the registry
 from crud_views.lib.views import ListViewPermissionRequired, UpdateViewPermissionRequired
 from crud_views_guardian.lib.mixins import (
     GuardianObjectPermissionMixin,

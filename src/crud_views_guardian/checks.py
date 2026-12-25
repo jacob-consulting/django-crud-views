@@ -3,7 +3,6 @@ from django.core.checks import Warning as DjangoWarning
 from django.utils.translation import gettext
 
 from crud_views.checks import url_configuration_loaded
-from crud_views.lib import viewset as registry
 from crud_views.lib.viewset import ViewSet
 from crud_views_guardian.lib.mixins import GuardianParentPermissionMixin
 
@@ -39,12 +38,8 @@ def collect_guardian_composition_checks(viewsets) -> list:
 @register("crud_views", "crud_views_guardian")
 def check_guardian_bulk(app_configs=None, **kwargs):
     """Load URL-registered actions before collecting the startup-only bulk warning."""
-    from crud_views.checks import _url_configuration_loaded
-
-    _url_configuration_loaded()
-    with registry._REGISTRY_LOCK:
-        viewsets = list(registry._REGISTRY.values())
-    return collect_guardian_bulk_checks(viewsets)
+    url_configuration_loaded()
+    return collect_guardian_bulk_checks(ViewSet.registered())
 
 
 def collect_guardian_bulk_checks(viewsets) -> list:

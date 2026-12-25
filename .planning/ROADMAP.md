@@ -3613,14 +3613,14 @@ Keep passive URL inspection and registry mutation private. Defer the test helper
 4. Guardian composition and bulk checks each call the public URL helper before taking a public snapshot. Each reports its existing diagnostic (`E001` or `W002`) when run first, preserving the message, hint and object.
 5. The stability inventory lists both APIs as stable. The reference example, changelog and skill references agree on the signatures, discovery order and scope.
 
-**Plans:** 1/2 plans executed across 2 waves
+**Plans:** 2/2 plans executed across 2 waves
 
 Plans:
 **Wave 1**
 - [x] 08.4-01-PLAN.md — Add public URL discovery and registry snapshots. Test both Guardian checks independently on their first call.
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 08.4-02-PLAN.md — Run the documented project check and verify the stable rc2 signatures, changelog and companion skill references.
+- [x] 08.4-02-PLAN.md — Run the documented project check and verify the stable rc2 signatures, changelog and companion skill references.
 
 ## Progress
 
@@ -3757,6 +3757,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.1. Check access on built-in table links by default (#487) | 3/3 | Complete    | 2026-12-21 |
 | 08.2. Let nested collections decide link permission by parent (#488) | 3/3 | Complete    | 2026-12-22 |
 | 08.3. Plain views: a public request check after the ancestor guard (#489) | 4/4 | Complete    | 2026-12-23 |
-| 08.4. Discover registered ViewSets for project checks (#492) | 1/2 | In Progress | - |
+| 08.4. Discover registered ViewSets for project checks (#492) | 2/2 | In Progress | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "08.4"
 current_phase_name: "Discover registered ViewSets for project checks (#492)"
 current_plan: 2
-status: executing
-stopped_at: Completed 08.4-01-PLAN.md
-last_updated: "2026-12-25T19:00:46.638Z"
+status: verifying
+stopped_at: Completed 08.4-02-PLAN.md
+last_updated: "2026-12-25T19:36:48.185Z"
 last_activity: 2026-12-25
-last_activity_desc: "Phase 08.4 plan 01 completed with 614 passing tests in the wave selection"
-state_head: a721549ca7d3350f5b5c977fefb54291ba56b31e
+last_activity_desc: "Phase 08.4 plan 02 completed with 22,629 tests passing in each request recording mode"
+state_head: cf6df6b2b0dd06fd6f88fa2a61773800310083b9
 progress:
   total_phases: 89
   completed_phases: 85
   total_plans: 455
-  completed_plans: 452
+  completed_plans: 453
   percent: 96
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -30,17 +30,17 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-23), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.4 (Discover registered ViewSets for project checks (#492)) — EXECUTING
+Phase: 08.4 (Discover registered ViewSets for project checks (#492)) — VERIFYING
 Current Plan: 2
 Total Plans in Phase: 2
-Status: Ready to execute
-Last activity: 2026-12-25 — Phase 08.4 plan 01 completed with 614 passing tests in the wave selection
-Next: $gsd-execute-phase 08.4
+Status: Both plans executed, ready for phase verification
+Last activity: 2026-12-25 — Phase 08.4 plan 02 completed with 22,629 tests passing in each request recording mode
+Next: Verify Phase 08.4
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 89 (88 active)
 Completed Phases: 85
-Progress: [█████████░] 96% (85 of 88 active phases, 452 of 455 plans)
+Progress: [█████████░] 96% (85 of 88 active phases, 453 of 455 plans)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -50,7 +50,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   [round 6](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-REVIEWS.md#consensus-summary).
   No HIGH or actionable lower-severity findings or plan conflicts remain. Claude's login expired.
   Plan 01 added both public APIs and verified the independent Guardian checks.
-  Plan 02 covers the project example, stable signatures, release notes and companion references.
+  Plan 02 verified the published example, stable signatures, release notes and companion references.
+  Both plans await phase verification. The local companion commit is `83f4808` in the skills repository.
 - Core 1.0.0rc1 is published. The approval for Phase 08.3 covered #489 only.
   The separate Phase 8 launch checkpoint and the rc2 release remain open.
 - Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move both #489 entries and retarget
@@ -221,6 +222,10 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   Membership is fixed and the original ViewSets remain live.
 - [Phase 08.4] Both Guardian checks load URLs before taking a snapshot and still inspect known declarations
   when traversal fails.
+- [Phase 08.4] Run the published project check unchanged. Stop its audit on failed discovery and
+  enforce access on each request.
+- [Phase 08.4] Verify the two stable rc2 signatures against the separate skill checkout
+  without adding a core CI dependency.
 
 ### Pending Todos and Concerns
 
@@ -278,8 +283,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-25T19:00:27.493Z
-Stopped at: Completed 08.4-01-PLAN.md
+Last session: 2026-12-25T19:36:28.906Z
+Stopped at: Completed 08.4-02-PLAN.md
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -315,6 +320,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.3 P03 | 14min | 3 tasks | 7 files |
 | Phase 08.3 P04 | 10min | 3 tasks | 9 files |
 | Phase 08.4 P01 | 8min | 3 tasks | 6 files |
+| Phase 08.4 P02 | 32min | 3 tasks | 7 files |
 
 ### Quick Tasks Completed
 

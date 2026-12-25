@@ -174,6 +174,21 @@ def test_discovery_failed_child(project_urls):
     assert urls.root in sys.modules and urls.child not in sys.modules
 
 
+def test_discovery_after_failed_reentrant_import(project_urls):
+    child = """
+from crud_views.checks import url_configuration_loaded
+
+urlpatterns = []
+assert url_configuration_loaded() is True
+"""
+    urls = project_urls(child + BROKEN)
+    assert not urls.marker.exists()
+    assert url_configuration_loaded() is False
+    assert urls.marker.exists() and urls.child not in sys.modules
+    # A later check must not mistake the cached, partially imported child for a successful import.
+    assert url_configuration_loaded() is False
+
+
 def test_discovery_reentrant(project_urls):
     urls = project_urls("""
 from crud_views.checks import url_configuration_loaded
@@ -321,6 +336,9 @@ def test_guardian_failure(project_urls, monkeypatch, check, collector, source, o
     assert urls.marker.exists()
     assert [message.id for message in messages] == [code]
     assert messages[0].obj is getattr(existing, offender)
+    # An unhashable root fails while constructing the resolver, before traversal starts.
+    with override_settings(ROOT_URLCONF=["invalid"]):
+        assert _guardian_result(monkeypatch, check, collector, loaded=False) == messages
 
 
 def _example_urls(project_urls, child):

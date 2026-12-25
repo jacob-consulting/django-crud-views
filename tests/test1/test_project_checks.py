@@ -2,14 +2,17 @@
 
 import inspect
 import sys
+from importlib import import_module
 from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
 from django.core.checks import Error
+from django.core.checks import Warning as DjangoWarning
 from django.test import override_settings
 from django.urls import clear_url_caches, get_resolver
 from django.urls.resolvers import RoutePattern, URLResolver
+from django.utils.translation import override
 
 from crud_views import checks
 from crud_views.lib.viewset import ViewSet
@@ -30,6 +33,27 @@ class UnsafeChild(GuardianParentPermissionMixin, ListViewPermissionRequired):
     cv_viewset = book_vs
 
 urlpatterns = book_vs.urlpatterns
+"""
+
+BULK = """
+from crud_views.lib.bulk import BulkFormViewPermissionRequired
+from crud_views_guardian.lib.viewset import GuardianViewSet
+from tests.test1.app.models import Publisher
+
+bulk_vs = GuardianViewSet(model=Publisher, name="bulk_publisher")
+
+class BulkAction(BulkFormViewPermissionRequired):
+    cv_viewset = bulk_vs
+    cv_key = "bulk"
+    cv_path = "bulk"
+    cv_permission = "change"
+    cv_action_label_template_code = "Process records"
+    cv_action_short_label_template_code = "Process"
+
+    def cv_form_valid(self, form):
+        raise AssertionError("Checks must not execute a bulk action")
+
+urlpatterns = bulk_vs.urlpatterns
 """
 
 BROKEN = """
@@ -191,19 +215,20 @@ def _guardian_result(monkeypatch, check, collector, *, loaded):
         patch.setattr(guardian, collector.__name__, collect)
         messages = check()
 
-    assert [name for name, value in calls] == ["discover", "snapshot", "collect"]
-    assert calls[0][1] is loaded
-    assert calls[1][1] is calls[2][1]
-    assert messages == collector(calls[1][1])
+    assert [name for name, _ in calls] == ["discover", "snapshot", "collect"]
+    discovered, captured, supplied = (value for _, value in calls)
+    assert discovered is loaded
+    assert captured is supplied
+    assert messages == collector(captured)
     return messages
 
 
 def test_guardian_composition_first(project_urls, monkeypatch):
     ViewSet(model=Publisher, name="project_publisher")
     urls = project_urls(COMPOSITION)
-    messages = _guardian_result(
-        monkeypatch, guardian.check_guardian_composition, guardian.collect_guardian_composition_checks, loaded=True
-    )
+    check = guardian.check_guardian_composition
+    collector = guardian.collect_guardian_composition_checks
+    messages = _guardian_result(monkeypatch, check, collector, loaded=True)
     assert [message.id for message in messages] == ["crud_views_guardian.E001"]
     assert urls.root in sys.modules
     unsafe = sys.modules[urls.child].UnsafeChild
@@ -217,3 +242,72 @@ def test_guardian_composition_first(project_urls, monkeypatch):
             id="crud_views_guardian.E001",
         )
     ]
+    assert _guardian_result(monkeypatch, check, collector, loaded=True) == messages
+
+
+@override("en")
+def test_guardian_bulk_first(project_urls, monkeypatch):
+    urls = project_urls(BULK)
+    check = guardian.check_guardian_bulk
+    collector = guardian.collect_guardian_bulk_checks
+    messages = _guardian_result(monkeypatch, check, collector, loaded=True)
+    assert [message.id for message in messages] == ["crud_views_guardian.W002"]
+    assert urls.root in sys.modules
+    action = sys.modules[urls.child].BulkAction
+    assert messages[0].obj is action
+    assert messages == [
+        DjangoWarning(
+            "Bulk action in a GuardianViewSet does not override cv_bulk_has_permission: "
+            "every record its queryset shows is treated as permitted.",
+            hint="Implement cv_bulk_has_permission with the object permission check, "
+            "or narrow get_queryset() and silence crud_views_guardian.W002.",
+            obj=action,
+            id="crud_views_guardian.W002",
+        )
+    ]
+    assert _guardian_result(monkeypatch, check, collector, loaded=True) == messages
+
+
+@pytest.mark.parametrize(
+    ("check", "collector"),
+    [
+        (guardian.check_guardian_composition, guardian.collect_guardian_composition_checks),
+        (guardian.check_guardian_bulk, guardian.collect_guardian_bulk_checks),
+    ],
+)
+def test_guardian_public_order(project_urls, monkeypatch, check, collector):
+    project_urls("urlpatterns = []")
+    assert ViewSet.registered() == ()
+    assert _guardian_result(monkeypatch, check, collector, loaded=True) == []
+
+
+@pytest.mark.parametrize(
+    ("check", "collector", "source", "offender", "code"),
+    [
+        (
+            guardian.check_guardian_composition,
+            guardian.collect_guardian_composition_checks,
+            COMPOSITION,
+            "UnsafeChild",
+            "crud_views_guardian.E001",
+        ),
+        (
+            guardian.check_guardian_bulk,
+            guardian.collect_guardian_bulk_checks,
+            BULK,
+            "BulkAction",
+            "crud_views_guardian.W002",
+        ),
+    ],
+    ids=["composition", "bulk"],
+)
+@override("en")
+def test_guardian_failure(project_urls, monkeypatch, check, collector, source, offender, code):
+    ViewSet(model=Publisher, name="project_publisher")
+    urls = project_urls(BROKEN, existing=source)
+    existing = import_module(f"{urls.package}.existing")
+    assert not urls.marker.exists()
+    messages = _guardian_result(monkeypatch, check, collector, loaded=False)
+    assert urls.marker.exists()
+    assert [message.id for message in messages] == [code]
+    assert messages[0].obj is getattr(existing, offender)

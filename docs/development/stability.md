@@ -152,6 +152,14 @@ The experimental markers retain their experimental tier. These eight undocumente
 **ViewSets** — `crud_views.lib.viewset`:
 `ViewSet`, `ParentViewSet`
 
+**Project checks (stable)** — `crud_views.checks`:
+`url_configuration_loaded`
+
+Both APIs are stable since 1.0.0rc2. Call `crud_views.checks.url_configuration_loaded() -> bool`
+first to discover views imported through URL configurations. The static method
+`crud_views.lib.viewset.ViewSet.registered() -> tuple["ViewSet", ...]` returns the original ViewSets
+in registration order without loading URLs.
+
 **Context button defaults (stable)** — `crud_views.lib.viewset`:
 `context_buttons_default`
 

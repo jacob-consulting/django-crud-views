@@ -7,18 +7,25 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
-from django.core.checks import Error
+from django.core.checks import Error, run_checks
 from django.core.checks import Warning as DjangoWarning
+from django.core.checks.registry import registry
 from django.test import override_settings
+from django.test.utils import override_system_checks
 from django.urls import clear_url_caches, get_resolver
 from django.urls.resolvers import RoutePattern, URLResolver
 from django.utils.translation import override
 
 from crud_views import checks
+from crud_views.lib.views import ListView, ManageView
 from crud_views.lib.viewset import ViewSet
 from crud_views_guardian import checks as guardian
 from tests.test1.app.models import Publisher
+from tests.test1.test_ancestor_docs import _fence
+from tests.test1.test_label_mode_docs import DOCS
 from tests.test1.test_viewset_registry import isolated_registry as isolated_registry
+
+REFERENCE = DOCS / "reference"
 
 COMPOSITION = """
 from crud_views.lib.views import ListViewPermissionRequired
@@ -311,3 +318,72 @@ def test_guardian_failure(project_urls, monkeypatch, check, collector, source, o
     assert urls.marker.exists()
     assert [message.id for message in messages] == [code]
     assert messages[0].obj is getattr(existing, offender)
+
+
+def _example_urls(project_urls, child):
+    source = _fence(REFERENCE / "check_ids.md", "## Writing a project check")
+    return project_urls(child, checks=source, access="class ProjectAccessMixin:\n    pass\n")
+
+
+def _run_example(urls, django_assert_num_queries):
+    original = set(registry.get_checks())
+    with override_system_checks([]):
+        project = import_module(f"{urls.package}.checks")
+        assert set(registry.get_checks()) == {project.check_project_access}
+        assert urls.root not in sys.modules and urls.child not in sys.modules
+        with django_assert_num_queries(0):
+            messages = run_checks()
+    assert set(registry.get_checks()) == original
+    return messages
+
+
+@pytest.mark.django_db
+def test_example_access(project_urls, django_assert_num_queries):
+    publisher = ViewSet(model=Publisher, name="project_publisher")
+    before = ViewSet.registered()
+    assert len(before) == 1 and before[0] is publisher
+    assert "list" not in before[0].get_all_views()
+    urls = _example_urls(
+        project_urls,
+        """
+from crud_views.lib.views import ListView
+from crud_views.lib.viewset import ViewSet
+from tests.test1.app.models import Publisher
+from .access import ProjectAccessMixin
+
+class ProtectedList(ProjectAccessMixin, ListView):
+    cv_viewset = ViewSet.get_viewset("project_publisher")
+
+unlisted = ViewSet(model=Publisher, name="unlisted")
+
+class PlainList(ListView):
+    cv_viewset = unlisted
+
+urlpatterns = ProtectedList.cv_viewset.urlpatterns + unlisted.urlpatterns
+""",
+    )
+    messages = _run_example(urls, django_assert_num_queries)
+    child = sys.modules[urls.child]
+    assert len(before) == 1 and before[0].get_all_views()["list"] is child.ProtectedList
+    first, second = ViewSet.registered()
+    assert first is publisher and second is child.unlisted
+    assert second.get_all_views()["list"] is child.PlainList
+    for viewset in (first, second):
+        assert issubclass(viewset.get_all_views()["manage"], ManageView)
+    assert messages == [Error("unlisted.list is missing ProjectAccessMixin.", obj=child.PlainList, id="myproject.E001")]
+    assert messages[0].obj is child.PlainList
+
+
+@pytest.mark.django_db
+def test_example_failure(project_urls, django_assert_num_queries):
+    publisher = ViewSet(model=Publisher, name="project_publisher")
+
+    class ExistingList(ListView):
+        cv_viewset = publisher
+
+    assert publisher.get_all_views()["list"] is ExistingList
+    urls = _example_urls(project_urls, BROKEN)
+    assert not urls.marker.exists()
+    messages = _run_example(urls, django_assert_num_queries)
+    assert urls.marker.exists()
+    assert messages == [Error("Could not load the URL configuration to check view access.", id="myproject.E002")]

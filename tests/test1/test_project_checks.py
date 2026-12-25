@@ -4,6 +4,7 @@ import inspect
 import sys
 from importlib import import_module
 from types import SimpleNamespace
+from typing import get_type_hints
 from uuid import uuid4
 
 import pytest
@@ -17,12 +18,14 @@ from django.urls.resolvers import RoutePattern, URLResolver
 from django.utils.translation import override
 
 from crud_views import checks
+from crud_views.checks import url_configuration_loaded
 from crud_views.lib.views import ListView, ManageView
 from crud_views.lib.viewset import ViewSet
 from crud_views_guardian import checks as guardian
 from tests.test1.app.models import Publisher
+from tests.test1.changelog import current_release_section
 from tests.test1.test_ancestor_docs import _fence
-from tests.test1.test_label_mode_docs import DOCS
+from tests.test1.test_label_mode_docs import DOCS, _bullets, _section
 from tests.test1.test_viewset_registry import isolated_registry as isolated_registry
 
 REFERENCE = DOCS / "reference"
@@ -387,3 +390,31 @@ def test_example_failure(project_urls, django_assert_num_queries):
     messages = _run_example(urls, django_assert_num_queries)
     assert urls.marker.exists()
     assert messages == [Error("Could not load the URL configuration to check view access.", id="myproject.E002")]
+
+
+def test_published_contract():
+    assert isinstance(inspect.getattr_static(ViewSet, "registered"), staticmethod)
+    assert not inspect.signature(ViewSet.registered).parameters
+    assert not inspect.signature(url_configuration_loaded).parameters
+    assert get_type_hints(ViewSet.registered)["return"] == tuple[ViewSet, ...]
+    assert get_type_hints(url_configuration_loaded)["return"] is bool
+
+    policy = (DOCS / "development" / "stability.md").read_text()
+    core = _section(policy, "### `crud_views` (core)")
+    assert "stable since 1.0.0rc2" in core
+    assert '`crud_views.lib.viewset.ViewSet.registered() -> tuple["ViewSet", ...]`' in core
+    assert "`crud_views.checks.url_configuration_loaded() -> bool`" in core
+
+    target = "check_ids.md#writing-a-project-check"
+    assert f"[Writing a project check]({target})" in (REFERENCE / "index.md").read_text()
+    example = _section((REFERENCE / "check_ids.md").read_text(), "## Writing a project check")
+    assert "](permissions_and_access.md#request-authorization)" in example
+
+    release = current_release_section()
+    added = [item for item in _bullets(_section(release, "### Added")) if "(#492)" in item]
+    fixed = [item for item in _bullets(_section(release, "### Fixed")) if "(#492)" in item]
+    assert len(added) == len(fixed) == 1
+    assert f"](docs/reference/{target})" in added[0]
+    assert added[0].index("url_configuration_loaded()") < added[0].index("ViewSet.registered()")
+    assert "crud_views_guardian.E001" in fixed[0]
+    assert "crud_views_guardian.W002" in fixed[0]

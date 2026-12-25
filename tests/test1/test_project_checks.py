@@ -1,5 +1,6 @@
 """Check declarations imported only through a lazy included URLconf."""
 
+import inspect
 import sys
 from types import SimpleNamespace
 from uuid import uuid4
@@ -7,13 +8,14 @@ from uuid import uuid4
 import pytest
 from django.core.checks import Error
 from django.test import override_settings
-from django.urls import clear_url_caches
+from django.urls import clear_url_caches, get_resolver
+from django.urls.resolvers import RoutePattern, URLResolver
 
-from crud_views.lib import check as check_module
-from crud_views.lib import viewset as registry
+from crud_views import checks
 from crud_views.lib.viewset import ViewSet
 from crud_views_guardian import checks as guardian
 from tests.test1.app.models import Publisher
+from tests.test1.test_viewset_registry import isolated_registry as isolated_registry
 
 COMPOSITION = """
 from crud_views.lib.views import ListViewPermissionRequired
@@ -39,7 +41,7 @@ raise ImportError("intentional child URLconf failure")
 
 
 @pytest.fixture
-def project_urls(tmp_path, monkeypatch):
+def project_urls(tmp_path, monkeypatch, isolated_registry):
     """Install a fresh URL package without importing it or modifying shared ViewSets."""
     package = f"project_{uuid4().hex}"
     directory = tmp_path / package
@@ -61,11 +63,6 @@ def project_urls(tmp_path, monkeypatch):
         assert root not in sys.modules and child not in sys.modules
         return SimpleNamespace(package=package, root=root, child=child, marker=directory / "child.failed")
 
-    vocabulary = check_module._VOCAB_CACHE.copy()
-    check_module._VOCAB_CACHE.clear()
-    with registry._REGISTRY_LOCK:
-        saved = registry._REGISTRY.copy()
-        registry._REGISTRY.clear()
     try:
         with override_settings(ROOT_URLCONF=root):
             clear_url_caches()
@@ -75,11 +72,97 @@ def project_urls(tmp_path, monkeypatch):
             if name == package or name.startswith(f"{package}."):
                 del sys.modules[name]
         clear_url_caches()
-        with registry._REGISTRY_LOCK:
-            registry._REGISTRY.clear()
-            registry._REGISTRY.update(saved)
-        check_module._VOCAB_CACHE.clear()
-        check_module._VOCAB_CACHE.update(vocabulary)
+
+
+def test_discovery(project_urls):
+    assert hasattr(checks, "url_configuration_loaded")
+    assert not inspect.signature(checks.url_configuration_loaded).parameters
+    with pytest.raises(TypeError):
+        checks.url_configuration_loaded(load=False)
+
+    publisher = ViewSet(model=Publisher, name="project_publisher")
+    urls = project_urls(COMPOSITION)
+    (before,) = ViewSet.registered()
+    assert before is publisher
+    assert checks._url_configuration_loaded(load=False) is False
+    assert urls.root not in sys.modules and urls.child not in sys.modules
+
+    assert checks.url_configuration_loaded() is True
+    root = sys.modules[urls.root]
+    child = sys.modules[urls.child]
+    assert checks._url_configuration_loaded(load=False) is True
+    assert checks.url_configuration_loaded() is True
+    assert sys.modules[urls.root] is root and sys.modules[urls.child] is child
+    first, second = ViewSet.registered()
+    assert first is publisher and second is child.book_vs
+    assert second.get_all_views()["list"] is child.UnsafeChild
+
+
+def test_discovery_passive_child(project_urls):
+    urls = project_urls("urlpatterns = []")
+    (included,) = get_resolver().url_patterns
+    assert urls.root in sys.modules and urls.child not in sys.modules
+    assert checks._url_configuration_loaded(load=False) is False
+    assert "url_patterns" not in included.__dict__ and urls.child not in sys.modules
+    assert checks.url_configuration_loaded() is True
+    assert urls.child in sys.modules
+    assert checks._url_configuration_loaded(load=False) is True
+
+
+def test_discovery_shared_resolver(project_urls):
+    project_urls("urlpatterns = []")
+    visits = []
+
+    class SharedResolver(URLResolver):
+        @property
+        def url_patterns(self):
+            visits.append(self)
+            return []
+
+    shared = SharedResolver(RoutePattern("shared/"), [])
+    get_resolver().url_patterns.extend([shared, shared])
+    assert checks.url_configuration_loaded() is True
+    assert visits == [shared]
+    assert checks.url_configuration_loaded() is True
+    assert visits == [shared, shared]
+
+
+def test_discovery_missing_root(settings):
+    del settings.ROOT_URLCONF
+    assert checks.url_configuration_loaded() is False
+
+
+def test_discovery_failed_child(project_urls):
+    urls = project_urls(BROKEN)
+    assert not urls.marker.exists()
+    assert checks.url_configuration_loaded() is False
+    assert urls.marker.exists()
+    assert urls.root in sys.modules and urls.child not in sys.modules
+
+
+def test_discovery_reentrant(project_urls):
+    urls = project_urls("""
+from crud_views.checks import url_configuration_loaded
+from crud_views.lib.views import ListView
+from crud_views.lib.viewset import ViewSet
+from tests.test1.app.models import Publisher
+
+urlpatterns = []
+loaded = url_configuration_loaded()
+before = ViewSet.registered()
+publisher_vs = ViewSet(model=Publisher, name="late")
+
+class LateList(ListView):
+    cv_viewset = publisher_vs
+
+urlpatterns.extend(publisher_vs.urlpatterns)
+""")
+    assert checks.url_configuration_loaded() is True
+    child = sys.modules[urls.child]
+    assert child.loaded is True and child.before == ()
+    (publisher,) = ViewSet.registered()
+    assert publisher is child.publisher_vs
+    assert publisher.get_all_views()["list"] is child.LateList
 
 
 def _guardian_result(monkeypatch, check, collector, *, loaded):

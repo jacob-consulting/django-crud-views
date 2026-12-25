@@ -437,12 +437,17 @@
       "number": "08.3",
       "name": "Plain views: a public request check after the ancestor guard (#489)",
       "status": "complete"
+    },
+    {
+      "number": "08.4",
+      "name": "Discover registered ViewSets for project checks (#492)",
+      "status": "in_progress"
     }
   ],
   "next": {
     "command": "$gsd-progress --next",
-    "label": "Advance to the next step (verify)",
-    "reason": "Phase 78 of 88 · 98% · ready to verify"
+    "label": "Advance to the next step",
+    "reason": "Phase 89 of 89 · executing"
   },
-  "updated_at": "2026-12-23T22:39:29.206Z"
+  "updated_at": "2026-12-25T17:23:24.536Z"
 }

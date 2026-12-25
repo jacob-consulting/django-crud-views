@@ -1,4 +1,5 @@
 import dataclasses
+import sys
 from contextlib import suppress
 
 from django.core.checks import Error, register
@@ -202,16 +203,22 @@ def _url_configuration_loaded(*, load: bool = True) -> bool:
     from django.conf import settings
     from django.urls import URLResolver, get_resolver
 
-    if not getattr(settings, "ROOT_URLCONF", None):
-        return False
-    pending, seen = [get_resolver()], set()
     try:
+        if not getattr(settings, "ROOT_URLCONF", None):
+            return False
+        pending, seen = [get_resolver()], set()
         while pending:
             resolver = pending.pop()
             if id(resolver) in seen:
                 continue
             seen.add(id(resolver))
             if load:
+                # Reentry can cache a URLconf before its import fails. Python then removes
+                # the module from sys.modules, but Django still holds its partial patterns.
+                name = resolver.urlconf_name
+                cached = resolver.__dict__.get("urlconf_module")
+                if isinstance(name, str) and cached is not None and sys.modules.get(name) is not cached:
+                    return False
                 patterns = resolver.url_patterns
             elif "url_patterns" in resolver.__dict__:
                 patterns = resolver.__dict__["url_patterns"]

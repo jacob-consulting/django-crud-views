@@ -5,11 +5,11 @@ current_phase: "08.4"
 current_phase_name: "Discover registered ViewSets for project checks (#492)"
 current_plan: 2
 status: verifying
-stopped_at: Completed 08.4-02-PLAN.md
-last_updated: "2026-12-25T19:36:48.185Z"
+stopped_at: Phase 08.4 technical verification passed, five maintainer checks pending
+last_updated: "2026-12-25T20:27:58.188Z"
 last_activity: 2026-12-25
-last_activity_desc: "Phase 08.4 plan 02 completed with 22,629 tests passing in each request recording mode"
-state_head: cf6df6b2b0dd06fd6f88fa2a61773800310083b9
+last_activity_desc: Phase 08.4 verified 13/13 technical criteria with five maintainer checks pending
+state_head: bfa6a389b932a8ac774a9b3dc67c678e15c568d4
 progress:
   total_phases: 89
   completed_phases: 85
@@ -33,9 +33,9 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-23), [ROADMAP.md](ROADMAP.md) and 
 Phase: 08.4 (Discover registered ViewSets for project checks (#492)) — VERIFYING
 Current Plan: 2
 Total Plans in Phase: 2
-Status: Both plans executed, ready for phase verification
-Last activity: 2026-12-25 — Phase 08.4 plan 02 completed with 22,629 tests passing in each request recording mode
-Next: Verify Phase 08.4
+Status: Both plans executed, awaiting five maintainer checks
+Last activity: 2026-12-25 — Phase 08.4 verified 13/13 technical criteria with five maintainer checks pending
+Next: $gsd-verify-work 08.4
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 89 (88 active)
@@ -46,16 +46,17 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Remaining Work
 
-- Phase 08.4 (#492) has two plans in two waves. Grok and Gemini approved both in
-  [round 6](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-REVIEWS.md#consensus-summary).
-  No HIGH or actionable lower-severity findings or plan conflicts remain. Claude's login expired.
-  Plan 01 added both public APIs and verified the independent Guardian checks.
-  Plan 02 verified the published example, stable signatures, release notes and companion references.
-  Both plans await phase verification. The local companion commit is `83f4808` in the skills repository.
+- Phase 08.4 (#492) completed both plans. All [13 technical criteria](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-VERIFICATION.md)
+  passed. The [five maintainer checks](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-UAT.md)
+  cover the companion guidance, private registry controls, Guardian policy, discovery limits and project ownership.
+  All three code review findings are fixed. The final core source is `80739950` and the separate skills revision is
+  `5ab3c60`. Both recording modes passed 22,630 tests with 29 skips and six warnings each. The installed wheel
+  passed 931 Bootstrap tests and 360 subtests. See [validation](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-VALIDATION.md)
+  for the other checks. The codebase map refresh stays on main.
 - Core 1.0.0rc1 is published. The approval for Phase 08.3 covered #489 only.
   The separate Phase 8 launch checkpoint and the rc2 release remain open.
-- Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move both #489 entries and retarget
-  the #481, #483, #487, #488 and #489 changelog checks together. Keep #339 scoped to 1.0.0rc1.
+- Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #489 and #492 entries and retarget
+  the #481, #483, #487, #488, #489 and #492 changelog checks together. Keep #339 scoped to 1.0.0rc1.
 - Phase 06.69 merged in PR #462. Its acceptance record still needs hosted CI evidence.
 - The separate Phase 08 worktree records the 08-04 maintainer launch checkpoint. Consult that
   worktree before resuming release work. Its release gates are unchanged.
@@ -283,9 +284,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-25T19:36:28.906Z
-Stopped at: Completed 08.4-02-PLAN.md
-Resume file: None
+Last session: 2026-12-25T20:27:39.281Z
+Stopped at: Phase 08.4 technical verification passed, five maintainer checks pending
+Resume file: .planning/phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-UAT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

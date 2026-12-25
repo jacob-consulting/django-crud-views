@@ -82,10 +82,45 @@ def project_urls(tmp_path, monkeypatch):
         check_module._VOCAB_CACHE.update(vocabulary)
 
 
-def test_guardian_composition_first(project_urls):
+def _guardian_result(monkeypatch, check, collector, *, loaded):
+    """Forward each call and check the exact snapshot passed to the collector."""
+    discover = guardian.url_configuration_loaded
+    registered = ViewSet.registered
+    calls = []
+
+    def discover_urls():
+        result = discover()
+        calls.append(("discover", result))
+        return result
+
+    def snapshot():
+        viewsets = registered()
+        calls.append(("snapshot", viewsets))
+        return viewsets
+
+    def collect(viewsets):
+        calls.append(("collect", viewsets))
+        return collector(viewsets)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(guardian, "url_configuration_loaded", discover_urls)
+        patch.setattr(ViewSet, "registered", staticmethod(snapshot))
+        patch.setattr(guardian, collector.__name__, collect)
+        messages = check()
+
+    assert [name for name, value in calls] == ["discover", "snapshot", "collect"]
+    assert calls[0][1] is loaded
+    assert calls[1][1] is calls[2][1]
+    assert messages == collector(calls[1][1])
+    return messages
+
+
+def test_guardian_composition_first(project_urls, monkeypatch):
     ViewSet(model=Publisher, name="project_publisher")
     urls = project_urls(COMPOSITION)
-    messages = guardian.check_guardian_composition()
+    messages = _guardian_result(
+        monkeypatch, guardian.check_guardian_composition, guardian.collect_guardian_composition_checks, loaded=True
+    )
     assert [message.id for message in messages] == ["crud_views_guardian.E001"]
     assert urls.root in sys.modules
     unsafe = sys.modules[urls.child].UnsafeChild

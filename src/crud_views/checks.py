@@ -184,14 +184,20 @@ def _ancestor_chain_pair_messages(viewset, chain) -> list:
     return messages
 
 
-def _url_configuration_loaded(*, load: bool = True) -> bool:
-    """The readiness barrier of the completion-dependent ancestor checks.
+def url_configuration_loaded() -> bool:
+    """Load the configured root and included URLconfs before taking a ViewSet snapshot.
 
-    Import the configured ROOT_URLCONF and every included URLconf through Django's own resolver (visiting each
-    resolver once), so view modules that only the URLconf imports have registered their views. True when that
-    completed; False without ROOT_URLCONF, or when the import failed or is still in progress (a check run
-    during URLconf import) — Django's own URL checks report such failures. Nothing is remembered between calls.
-    With load=False, inspect only cached url_patterns; this cannot import during a live registry iteration.
+    Return False if ROOT_URLCONF is missing or traversal fails. During import, traversal
+    can succeed before all views have registered.
+    """
+    return _url_configuration_loaded()
+
+
+def _url_configuration_loaded(*, load: bool = True) -> bool:
+    """Visit each resolver once, inspecting only cached patterns when load=False.
+
+    The passive mode avoids imports during live registry iteration. A reentrant call
+    can already traverse an empty urlpatterns list while its module is still importing.
     """
     from django.conf import settings
     from django.urls import URLResolver, get_resolver

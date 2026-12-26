@@ -110,6 +110,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 08.2: Let nested collections decide link permission by parent (#488) (INSERTED)** - For 1.0.0rc2, let the destination decide whether to offer a link for each parent row. (completed 2026-12-22)
 - [x] **Phase 08.3: Plain views: a public request check after the ancestor guard (#489) (INSERTED)** - Let projects check a request once ancestors are authorized and before the handler runs. (completed 2026-12-23)
 - [x] **Phase 08.4: Discover registered ViewSets for project checks (#492) (INSERTED)** - Let project checks find views registered through the URLconf and make Guardian checks independent of run order. (completed 2026-12-25)
+- [ ] **Phase 08.5: Reserve E332 and E333 for the datetimepicker extension (#476) (INSERTED)** - Keep core checks from reusing the extension's IDs so each silencing entry still targets one condition.
 
 ## Backlog decisions
 
@@ -3622,6 +3623,28 @@ Plans:
 **Wave 2** *(blocked on Wave 1 completion)*
 - [x] 08.4-02-PLAN.md — Run the documented project check and verify the stable rc2 signatures, changelog and companion skill references.
 
+### Phase 08.5: Reserve E332 and E333 for the datetimepicker extension (#476) (INSERTED)
+
+**Goal:** Reserve `crud_views.E332` and `crud_views.E333` for `crud_views_widget_datetimepicker` so projects can keep their existing `SILENCED_SYSTEM_CHECKS` entries.
+**Requirements:** [Issue #476, GSD handover D-01–D-06](https://github.com/jacob-consulting/django-crud-views/issues/476#gsd-handover)
+**Depends on:** Phase 8
+**Release:** 1.0.0rc2
+
+Start from [12643b02](https://github.com/jacob-consulting/django-crud-views/commit/12643b02e35bc8380b57fbe00f292d3956250494).
+Keep the change to documentation, inventory tests and the changelog. Leave runtime code, core warnings and the extension unchanged.
+
+**Success Criteria** ([four acceptance checks](https://github.com/jacob-consulting/django-crud-views/issues/476#acceptance-checks)):
+
+1. List each reservation once with its owner and condition between “Workflow dependencies” and “Writing a project check”. Keep the Phase 08.4 example executable. The core inventory skips the reservations and still reads subsequent core rows.
+2. Detect a reserved ID in core source and in a core reference row independently. Report both collisions when the same ID appears in both places.
+3. Reject missing, duplicate or malformed reservations and blank cells. Verify that “The rule” in the stability policy forbids assigning reserved IDs to core checks.
+4. Add the handover's Maintenance entry under Unreleased. Preserve the rc1 alias migration and its release-specific test. Run the focused tests, full pytest suite, strict MkDocs build and Ruff.
+
+**Plans:** 0/1 plans executed in 1 wave
+
+Plans:
+- [ ] 08.5-01-PLAN.md — Document the two datetimepicker reservations, reject core reuse and verify the Unreleased entry alongside the rc1 migration.
+
 ## Progress
 
 **Current rc1 execution order:** Respect the dependencies in each phase section; phases within a wave can run in parallel.
@@ -3635,7 +3658,7 @@ Plans:
 
 **Phase 8 and follow-ups**
 
-Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3 → 08.4
+Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3 → 08.4 → 08.5
 
 Core rc1 is published. The separate Phase 8 launch checkpoint remains open. The approval to
 execute 08.2 while that checkpoint was open applied only to 08.2.
@@ -3758,5 +3781,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.2. Let nested collections decide link permission by parent (#488) | 3/3 | Complete    | 2026-12-22 |
 | 08.3. Plain views: a public request check after the ancestor guard (#489) | 4/4 | Complete    | 2026-12-23 |
 | 08.4. Discover registered ViewSets for project checks (#492) | 2/2 | Complete    | 2026-12-25 |
+| 08.5. Reserve E332 and E333 for the datetimepicker extension (#476) | 0/1 | Planned     | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

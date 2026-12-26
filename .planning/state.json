@@ -446,7 +446,7 @@
     {
       "number": "08.5",
       "name": "Reserve E332 and E333 for the datetimepicker extension (#476)",
-      "status": "pending"
+      "status": "in_progress"
     }
   ],
   "next": {
@@ -454,5 +454,5 @@
     "label": "Advance to the next step",
     "reason": "Phase 90 of 90 · executing"
   },
-  "updated_at": "2026-12-26T15:29:06.588Z"
+  "updated_at": "2026-12-26T15:48:57.037Z"
 }

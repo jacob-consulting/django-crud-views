@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
-last_mapped_at: 2026-12-23
+last_mapped_commit: d90536802061b2b110b4dbca22f40759b9253cd9
+last_mapped_at: 2026-12-26
 ---
 # Codebase Structure
 
-**Analysis Date:** 2026-12-23
+**Analysis Date:** 2026-12-26
 
 ## Directory Layout
 
@@ -77,10 +77,12 @@ django-crud-views/
 - `src/crud_views/lib/settings.py` maps Django's `CRUD_VIEWS_*` settings to the settings model. `docs/reference/settings.md` records user-facing defaults.
 - `taskfile.yaml` and `noxfile.py` define maintainer commands and compatibility sessions. `vitest.config.js`, `vitest.integration.config.js` and `package.json` define JavaScript tasks.
 - `mkdocs.yml` defines site navigation; `docs/reference/check_ids.md` is the published check-ID inventory. `src/crud_views/checks.py` and `src/crud_views/lib/check.py` own core check registration and shared check primitives.
+- `src/crud_views/checks.py` exposes `url_configuration_loaded()` for Django checks. `ViewSet.registered()` in `src/crud_views/lib/viewset/__init__.py` snapshots registry membership. See `src/crud_views_guardian/checks.py` for consumers and `docs/reference/check_ids.md` for a project check that requires successful URL discovery.
 
 **Core Logic**
 
 - `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/ancestor_policy.py` and `src/crud_views/lib/ancestor_db.py` enforce ancestry, relationship and database rules. `src/crud_views/lib/resource.py` provides application-supplied data loading.
+- `src/crud_views/lib/view/base.py` defines `cv_check_request()` and shared action-state checks. `src/crud_views_guardian/lib/mixins.py` handles Guardian object, parent and list behavior. `docs/reference/permissions_and_access.md` gives the order for each view family.
 - `src/crud_views/lib/link_access.py` owns link decisions; `src/crud_views/lib/view/base.py` and `src/crud_views/lib/view/buttons.py` build action projections. `src/crud_views/lib/table/columns.py` applies link decisions to built-in table columns.
 - The public `cv_has_access_for_parent` class method lives on `CrudView` in `src/crud_views/lib/view/base.py`. The Permission by parent section in `docs/reference/link_access.md` and its executable example in `tests/test1/test_link_access_docs.py` explain how to override it.
 - `src/crud_views/templates/crud_views/columns/actions.html`, `src/crud_views/templates/crud_views/columns/child.html`, `src/crud_views/templates/crud_views/columns/child_disabled.html` and `src/crud_views/templates/crud_views/columns/uuid.html` own the stock cell markup.
@@ -90,6 +92,8 @@ django-crud-views/
 **Testing**
 
 - `tests/test1/conftest.py` configures Django and fixtures. Model declarations, views and routing live in `tests/test1/app/models.py`, `tests/test1/app/views.py` and `tests/test1/project/urls.py`. Reusable test helpers live in `tests/lib/helper/`.
+- `tests/test1/test_project_checks.py` exercises URL discovery, Guardian check order and the published project check. `tests/test1/test_viewset_registry.py` covers snapshots and live view mappings.
+- `tests/test1/test_check_request.py` covers project hooks and state ordering. `tests/test1/test_access_trace_safety.py` covers synthetic dispatch and reported refusals. `tests/test1/test_permissions_and_access_docs.py` exercises the permission guide's examples.
 - `tests/test1/test_table_link_access.py` covers table/action parity, Guardian permission reuse, custom column inheritance, template isolation and opt-outs. `tests/test1/test_link_access.py`, `tests/test1/test_nested_viewset.py` and `tests/test1/test_guardian.py` cover underlying decisions and request gates.
 - `tests/test1/test_default_managers.py` covers shared row scoping. `tests/test1/test_workflow_concurrency.py` covers workflow refusal, rollback and refreshed presentation. `tests/test1/test_fragment_authorization.py` covers formset fragment access.
 - `tests/js/` covers browser modules; `tests/js-integration/formset.test.js` and `tests/js-integration/js-config.test.js` exercise rendered markup. `tests/browser/` holds browser scenarios and Django fixture servers.
@@ -113,6 +117,7 @@ django-crud-views/
 **New Component or Module**
 
 - Put concrete CBVs under `src/crud_views/lib/views/`, export intended public classes in `src/crud_views/lib/views/__init__.py`, and use `src/crud_views/lib/view/` for shared hooks and action projections.
+- For a consuming project's access rule, place `cv_check_request()` in the view or a cooperative mixin before the view base. Register declaration checks through the host app's `ready()` and follow `docs/reference/check_ids.md` for discovery. See `docs/reference/permissions_and_access.md` for sharing predicates with links.
 - Keep link verification in `src/crud_views/lib/link_access.py`, table column hooks in `src/crud_views/lib/table/columns.py`, and request authorization changes in `src/crud_views/lib/view/base.py`, `src/crud_views/lib/ancestors.py` or the owning provider. Put the mixin before the tables2 column when inheriting `LinkDetailColumnMixin.get_url`; prefer the documented `check_access` option for compatibility on an individual column (`docs/reference/list_view.md`).
 - Override `get_queryset` on a view for local row scope or in a ViewSet subclass for shared visibility. Keep core manager use in `src/crud_views/lib/viewset/__init__.py` and Guardian filtering in `src/crud_views_guardian/lib/mixins.py`; consult `docs/reference/querysets.md` for nested and bulk reads.
 - Keep transition execution and audit writes in `src/crud_views_workflow/lib/execution.py`, with form redisplay in `src/crud_views_workflow/lib/views.py`, `src/crud_views_workflow/lib/forms.py` and the workflow templates.
@@ -136,4 +141,4 @@ django-crud-views/
 
 ---
 
-*Structure analysis: 2026-12-23*
+*Structure analysis: 2026-12-26*

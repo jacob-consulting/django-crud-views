@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
-last_mapped_at: 2026-12-23
+last_mapped_commit: d90536802061b2b110b4dbca22f40759b9253cd9
+last_mapped_at: 2026-12-26
 ---
 # Technology Stack
 
-**Analysis Date:** 2026-12-23
+**Analysis Date:** 2026-12-26
 
 ## Languages
 
@@ -31,6 +31,7 @@ last_mapped_at: 2026-12-23
 
 - Django provides class-based views, ORM, auth, sessions, messages, templates, checks, and staticfiles (`src/crud_views/lib/views/`, `src/crud_views/checks.py`). Pydantic >=2.9.0 provides ViewSet, settings, and management report models (`pyproject.toml`, `src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/settings.py`, `src/crud_views/lib/manage_report.py`).
 - The wheel includes six Django apps. Consumer app registration is via `INSTALLED_APPS` (`pyproject.toml`, `examples/bootstrap5/project/settings.py`).
+- Project system checks can use Django's URL resolver through `crud_views.checks.url_configuration_loaded()` and inspect the in-process registry with `ViewSet.registered()` (`src/crud_views/checks.py`, `src/crud_views/lib/viewset/__init__.py`, `docs/reference/check_ids.md`).
 
 | App | Responsibility | Location |
 | --- | --- | --- |
@@ -103,4 +104,4 @@ last_mapped_at: 2026-12-23
 
 ---
 
-*Stack analysis: 2026-12-23*
+*Stack analysis: 2026-12-26*

@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
-last_mapped_at: 2026-12-23
+last_mapped_commit: d90536802061b2b110b4dbca22f40759b9253cd9
+last_mapped_at: 2026-12-26
 ---
 # Testing Patterns
 
-**Analysis Date:** 2026-12-23
+**Analysis Date:** 2026-12-26
 
 ## Test Framework
 
@@ -26,6 +26,8 @@ pytest tests/test1/test_crud.py                   # Tiny focused selection
 pytest tests/test1/test_crud.py::test_create_author -v
 pytest tests/test1/test_workflow_concurrency.py -n 4
 pytest tests/test1/test_table_link_access.py tests/test1/test_link_access_docs.py -n 4
+pytest tests/test1/test_check_request.py tests/test1/test_access_trace_safety.py tests/test1/test_permissions_and_access_docs.py -n 4
+pytest tests/test1/test_project_checks.py tests/test1/test_viewset_registry.py tests/test1/test_guardian_composition.py -n 4
 pytest tests -n auto --cov --cov-report=term-missing
 nox -s "tests-3.12(django='5.2')"                  # Installed package; recorder off and on
 nox -s dependency_floors                         # Complete suites at runtime minima
@@ -206,6 +208,17 @@ pytest tests -n auto --cov --cov-report=html
 - Tutorial Django work runs in child processes with cleared `PYTHONPATH`/`DJANGO_SETTINGS_MODULE`, installed-package provenance assertions, migrations, clean system checks, permission/page/CRUD assertions, and stage-specific diagnostics in `examples/bootstrap5/test_tutorial_checkpoints.py`.
 - The tutorial harness rejects `crud_views.W111` even on exit 0, verifies migration data survival, and mutates a copied Part 2 project to introduce an unregistered detail link, then rechecks the clean original in `examples/bootstrap5/test_tutorial_checkpoints.py`.
 
+**Request checks and access traces**
+- Run all of `tests/test1/test_check_request.py` when including `test_dispatch_inventory`. It reads `request.session.items` and independently checks the exact set of case IDs for six parametrized tests. A partial selection can drop required cases. Keep each route and verb unique and free of skip or xfail marks.
+- In `tests/test1/test_check_request.py`, use an ordered event list to distinguish ancestor, project, state and handler calls. Cover plain, permission-required and Guardian routes, both Guardian list mixin orders and both bulk POST stages. Assert where execution stops and check the stored row after refused writes.
+- Use `tests/test1/test_permissions_and_access_docs.py::guide_app` to exercise the published examples in `docs/reference/permissions_and_access.md`. The fixture combines `transactional_db`, `isolate_apps()`, scoped patches and `ExitStack` cleanup. Compare controls and direct requests for the same actor across projects. In `test_guide_stale_form`, publish the row between GET and a valid POST, then verify the 403 and unchanged title.
+- In `tests/test1/test_access_trace_safety.py`, compare a propagated inner denial with a replacement response or exception. Check the deciding step and outcome, including a hook raising `Resolver404`. For views without native GET support, assert the trace limitation separately from real request behavior. See `tests/test1/test_resource_manage_trace.py` for resource routes.
+
+**Project checks and registry isolation**
+- Reuse `tests/test1/test_viewset_registry.py::isolated_registry` for registrations. Verify that `ViewSet.registered()` copies membership under the lock, preserves registration order and object identity, and reflects new views on existing members. Check that `checks_all()` takes one snapshot and releases the lock before running individual checks.
+- Use `tests/test1/test_project_checks.py::project_urls` for lazy imports. It writes a unique temporary package, passes a child module name to `URLResolver`, overrides `ROOT_URLCONF`, and clears module and resolver caches on teardown. Check passive discovery before loading, shared resolvers, missing roots, import failures and reentry.
+- Exercise each Guardian check first so a different check cannot mask an import dependency. In `tests/test1/test_project_checks.py`, test failed discovery with known registrations and run the project example from `docs/reference/check_ids.md` under a zero-query assertion.
+
 **Table link and migration regressions:**
 - Test one actor against two parent rows. `tests/test1/test_public_link_access.py` covers replacement, composition, missing parents and gate order. `tests/test1/test_table_link_access.py::test_parent_link_permission_rows` compares rendered controls. `tests/test1/test_link_access_docs.py::test_parent_link_permission_example` runs the published `DocumentList` class with isolated routes and checks the exact parent received on each call.
 - In `tests/test1/test_table_link_access.py`, mix allowed and denied rows and cover both permission and state refusal in both display modes. Detail and UUID columns preserve their text formatting without a link. Child columns render an empty cell or the disabled leaf. Compare each destination with the corresponding context/card action. Nested cases verify the exact actor, row, resolved ancestor objects and gate order, including a URL-kwargs-only negative control.
@@ -244,6 +257,7 @@ with pytest.raises(ValueError, match=rf"missing required stages \\[{missing}\\]"
 - Use negative controls that prove the guard detects malformed input, unsupported expressions, missing documentation, and deliberate broken projects, following `tests/test1/test_check_ids.py` and `examples/bootstrap5/test_tutorial_checkpoints.py`.
 
 **Query Testing:**
+- Count Book reads separately from other request SQL in `tests/test1/test_check_request.py::test_plain_cost`. The detail handler reads once, an overridden state check adds one read, and a project hook that also loads the object adds another. Early project refusal reads no Book rows. The nested collection reuses the resolved parent.
 - `tests/test1/test_ancestor_costs.py` uses `CaptureQueriesContext` and wrapping spies to isolate dispatch guard, ancestor and rendering work across provider, depth, operation, mode, and cold/warm permission metadata. Its top-level control verifies zero ancestor traversal or queries.
 - `tests/test1/test_table_link_access.py::test_rendered_table_queries` prepares two Publisher rows and warms discovery separately. Measure template rendering with child or detail alone and both column orders, then repeat against the same actor and rows. Assert rendered decisions and classify SQL alongside hook-call assertions.
 - In that table fixture, warm core and action-primed Guardian add zero queries. Cold Guardian adds two user and two group grant queries across the two distinct rows, including the refused row. Both columns reuse those reads in either order. The opt-out and repeated render add zero queries. The fixture rejects list-filter SQL and unexpected calls, and records the backend versions and SQL categories through `record_property`.
@@ -263,4 +277,4 @@ with pytest.raises(ValueError, match=rf"missing required stages \\[{missing}\\]"
 
 ---
 
-*Testing analysis: 2026-12-23*
+*Testing analysis: 2026-12-26*

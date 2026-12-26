@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
-last_mapped_at: 2026-12-23
+last_mapped_commit: d90536802061b2b110b4dbca22f40759b9253cd9
+last_mapped_at: 2026-12-26
 ---
-<!-- refreshed: 2026-12-23 -->
+<!-- refreshed: 2026-12-26 -->
 # Architecture
 
-**Analysis Date:** 2026-12-23
+**Analysis Date:** 2026-12-26
 
 ## System Overview
 
@@ -39,6 +39,7 @@ src/crud_views/templates/crud_views/ → src/crud_views/static/crud_views/js/
 | Table integration | Pass through the rendering view, resolve row destinations and render cells | `src/crud_views/lib/views/mixins.py`, `src/crud_views/lib/table/table.py`, `src/crud_views/lib/table/columns.py` |
 | Form pipeline | Validate inputs, run transactional hooks, schedule commit callbacks and choose the response | `src/crud_views/lib/views/mixins.py` |
 | Diagnostics | Export config provenance, requirements and observed access decisions | `src/crud_views/lib/views/manage.py`, `src/crud_views/lib/manage_report.py`, `src/crud_views/lib/access_trace.py` |
+| Project checks | Load URL declarations and inspect registered ViewSets and their views | `src/crud_views/checks.py`, `src/crud_views/lib/viewset/__init__.py`, `src/crud_views_guardian/checks.py` |
 
 ## Pattern Overview
 
@@ -59,16 +60,30 @@ src/crud_views/templates/crud_views/ → src/crud_views/static/crud_views/js/
 
 ## Data Flow
 
+### Discovering ViewSets for Django checks
+
+1. Register the check from the host app's `ready()`. Inside the check, call `url_configuration_loaded()` before taking a snapshot so Django imports views declared through the root and included URLconfs. A check requiring full coverage should report failure and stop on `False`. During a reentrant import, even successful traversal can see incomplete declarations (`src/crud_views/checks.py`, `docs/reference/check_ids.md`).
+2. Iterate `ViewSet.registered()` and each member's `get_all_views().items()`. The registry lock protects the tuple snapshot in registration order. Membership is fixed, while the original ViewSets and their view mappings remain live. Taking a snapshot alone never loads URLs (`src/crud_views/lib/viewset/__init__.py`, `tests/test1/test_viewset_registry.py`).
+3. Guardian's composition and bulk checks inspect available declarations even if URL traversal fails. Keep this behavior separate from project checks requiring complete discovery (`src/crud_views_guardian/checks.py`, `tests/test1/test_project_checks.py`).
+
 ### Primary Request Path
 
-1. Import application declarations before reading cached `ViewSet.urlpatterns`. This builds `re_path()` routes from ancestor prefixes and PKs, the target prefix, the target's optional PK and its path contribution, and binds `view_class.as_view()` (`examples/bootstrap5/library/urls.py`, `src/crud_views/lib/viewset/__init__.py:447`).
-2. Resolve and authorize nested ancestors through a request-local guard. Permission-required views run the ancestor guard before Django's local permission and action-state checks (`src/crud_views/lib/view/base.py:345`, `src/crud_views/lib/view/base.py:1276`, `src/crud_views/lib/ancestors.py:536`).
-3. Use the model's `_default_manager`, filter nested reads by declared ancestor PKs and apply ViewSet ordering. Ancestor resolution uses each ancestor's own ViewSet queryset. Core object lookup checks membership against the resolved parent and list context reapplies relationship scope to the collection it paginates (`src/crud_views/lib/viewset/__init__.py:335`, `src/crud_views/lib/ancestors.py:447`, `src/crud_views/lib/view/base.py:298`).
-4. Build presentation context, including `cv_extends`, and render the operation's full page or modal content. Tables receive `view=self`; `TableWithViewContext` binds it to the table instance (`src/crud_views/lib/view/base.py:321`, `src/crud_views/lib/views/mixins.py:302`, `src/crud_views/lib/table/table.py`).
+1. Import application declarations before reading cached `ViewSet.urlpatterns`. This builds `re_path()` routes from ancestor prefixes and PKs, the target prefix, the target's optional PK and its path contribution, and binds `view_class.as_view()` (`examples/bootstrap5/library/urls.py`, `src/crud_views/lib/viewset/__init__.py:452`).
+2. Resolve and authorize nested ancestors through a request-local guard. Permission-required views run the ancestor guard before Django's local permission and action-state checks (`src/crud_views/lib/view/base.py:345`, `src/crud_views/lib/view/base.py:1325`, `src/crud_views/lib/ancestors.py:536`).
+3. Once earlier gates pass, shared dispatch calls `cv_check_request()` once before the handler. Return `super().cv_check_request()` to continue cooperatively, return a response to stop, or raise `PermissionDenied` or `Http404`. Boolean returns are invalid. Use `cv_get_action_object()` when needed because the handler may not have set `self.object` (`src/crud_views/lib/view/base.py:357`, `docs/reference/permissions_and_access.md`).
+4. Use the model's `_default_manager`, filter nested reads by declared ancestor PKs and apply ViewSet ordering. Ancestor resolution uses each ancestor's own ViewSet queryset. Core object lookup checks membership against the resolved parent and list context reapplies relationship scope to the collection it paginates (`src/crud_views/lib/viewset/__init__.py:340`, `src/crud_views/lib/ancestors.py:447`, `src/crud_views/lib/view/base.py:298`).
+5. Build presentation context, including `cv_extends`, and render the operation's full page or modal content. Tables receive `view=self`; `TableWithViewContext` binds it to the table instance (`src/crud_views/lib/view/base.py:321`, `src/crud_views/lib/views/mixins.py:302`, `src/crud_views/lib/table/table.py`).
+
+### Request permission and action state
+
+- Plain views rely on the project for endpoint permission. Shared dispatch checks overridden `cv_action_enabled()` after the project hook on supported action methods. It skips this state check for `OPTIONS` and unsupported methods, which still reach the hook. The default state implementation costs no extra object lookup (`src/crud_views/lib/view/base.py`, `tests/test1/test_check_request.py`).
+- Core permission-required views check model permission and state in `has_permission()` before the project hook. Preserve the cooperative call when overriding it (`src/crud_views/lib/view/base.py:1386`).
+- Guardian object views check permission and state on every `get_object()`, including calls in the project hook. Nested collections with the parent mixin check parent state before that hook. Top-level and nested queryset-only lists check state after the hook and filter rows separately (`src/crud_views_guardian/lib/mixins.py`, `docs/reference/permissions_and_access.md`).
+- The `cv_access` command observes project refusals as custom gates during synthetic GET dispatch. Its handler stub skips shared dispatch state for views without a native GET. The trace cannot establish POST handler behavior (`src/crud_views/lib/access_trace_runner.py`, `tests/test1/test_access_trace_safety.py`).
 
 ### Table Links and Row Actions
 
-1. The `ActionColumn` template renders the action group from `cv_list_actions`. Registered targets and declared context buttons resolve through the action context, then visibility and inline/menu projection (`src/crud_views/templates/crud_views/columns/actions.html`, `src/crud_views/lib/view/base.py:860`, `src/crud_views/lib/view/action_menu.py`).
+1. The `ActionColumn` template renders the action group from `cv_list_actions`. Registered targets and declared context buttons resolve through the action context, then visibility and inline/menu projection (`src/crud_views/templates/crud_views/columns/actions.html`, `src/crud_views/lib/view/base.py:931`, `src/crud_views/lib/view/action_menu.py`).
 2. `LinkChildColumn`, `LinkDetailColumn` and `UUIDLinkDetailColumn` run the full link check by default, even with no actions column. Detail resolves the registered `detail` view directly and uses the row for its own object and state. A child collection uses the row as immediate parent and state input and supplies no own object. Other ancestor coordinates come from the rendering view's resolved guard state (`src/crud_views/lib/table/columns.py`, `src/crud_views/lib/link_access.py`).
 3. The shared decision checks known ancestor gates and destination permission before state. A missing immediate parent denies a nested detail link without loading it. Guardian's permission paths reuse the `ObjectPermissionChecker` cached on the actor, including grants already loaded by row actions. The columns share the corresponding actions' permission and state rules while choosing their own cell output (`src/crud_views/lib/link_access.py`, `src/crud_views_guardian/lib/permissions.py`, `tests/test1/test_table_link_access.py`).
 4. Denied detail values stay readable as plain IDs or short UUIDs with the full UUID in the title. A child refusal uses the child target's `hide` or `disable` policy. Hide returns an empty cell. Disable uses `child_disabled.html`, with `url=""` and `cv_disabled_reason` set to `permission` or `state`, and skips the normal named or inline template (`src/crud_views/lib/table/columns.py`, `src/crud_views/templates/crud_views/columns/child_disabled.html`, `src/crud_views/templates/crud_views/columns/uuid.html`).
@@ -119,7 +134,7 @@ src/crud_views/templates/crud_views/ → src/crud_views/static/crud_views/js/
 
 ### Treating link visibility as a request gate
 
-Visible actions and columns use already-known rows and hook decisions. Keep endpoint permission mixins, scoped lookups and nested guards in place for every request. For example, a checked column can offer a link without proving that the destination will find a row inside its own scoped queryset (`src/crud_views/lib/link_access.py`, `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/view/base.py`).
+Visible actions and columns use already-known rows and hook decisions. Use `cv_check_request()` for project rules on direct requests. Share the underlying predicate with link hooks when both need the same rule (`docs/reference/permissions_and_access.md`). For example, a checked column can offer a link without proving that the destination will find a row inside its own scoped queryset (`src/crud_views/lib/link_access.py`, `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/view/base.py`).
 
 ### Placing a cooperative mixin after a terminating method
 
@@ -139,4 +154,4 @@ Visible actions and columns use already-known rows and hook decisions. Keep endp
 
 ---
 
-*Architecture analysis: 2026-12-23*
+*Architecture analysis: 2026-12-26*

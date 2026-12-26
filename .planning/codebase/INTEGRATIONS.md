@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
-last_mapped_at: 2026-12-23
+last_mapped_commit: d90536802061b2b110b4dbca22f40759b9253cd9
+last_mapped_at: 2026-12-26
 ---
 # External Integrations
 
-**Analysis Date:** 2026-12-23
+**Analysis Date:** 2026-12-26
 
 ## APIs & External Services
 
@@ -46,13 +46,18 @@ last_mapped_at: 2026-12-23
 ## Authentication & Identity
 
 - Django auth supplies `request.user`, model permissions, and permission mixins. Nested ViewSets apply their configured ancestor policy (`src/crud_views/lib/view/base.py`, `src/crud_views/lib/ancestor_policy.py`, `src/crud_views/lib/ancestors.py`).
+- Use `cv_check_request(self)` for project permission rules. Dispatch calls it once when reached, after ancestor admission and before the handler, including on OPTIONS and unsupported methods. Return `super().cv_check_request()` on success, return an HTTP response to stop, or raise `PermissionDenied` or `Http404`. Boolean returns are invalid. Link checks run separately (`src/crud_views/lib/view/base.py`, `docs/reference/permissions_and_access.md`, `tests/test1/test_check_request.py`).
+- Plain views and Guardian lists without a nested parent gate check overridden `cv_action_enabled()` after the project check on supported methods except OPTIONS. Core permission-required views and nested Guardian collections with the parent mixin check state before the project check. Guardian object views check permission and state on every `get_object()`, including lookups inside the project check (`src/crud_views/lib/view/base.py`, `src/crud_views_guardian/lib/mixins.py`, `docs/reference/permissions_and_access.md`).
 - Core and Guardian collection links can use an application role on the supplied parent. Guardian lists delegate to `cv_has_access_for_parent` after admission. Nested Guardian creates use `cv_create_has_access` instead. Neither hook authorizes a request or filters rows (`src/crud_views_guardian/lib/mixins.py`, `src/crud_views_guardian/lib/views.py`, `docs/reference/guardian.md`).
 - The `guardian` extra adds django-guardian object checks and filtered querysets. Test and sample settings install `guardian.backends.ObjectPermissionBackend` alongside Django's model backend. Guardian policies cover global permission fallbacks and anonymous behavior (`pyproject.toml`, `src/crud_views_guardian/lib/viewset.py`, `src/crud_views_guardian/lib/views.py`, `tests/test1/conftest.py`, `examples/bootstrap5/project/settings.py`, `docs/reference/guardian.md`).
 
 ## Monitoring & Observability
 
 - Django system checks validate settings, ViewSets, assets, templates, and Guardian configuration. Python logging follows host configuration (`src/crud_views/checks.py`, `src/crud_views_guardian/checks.py`, `src/crud_views/lib/exceptions.py`, `examples/bootstrap5/project/settings.py`).
+- For project checks that require all registrations, call `crud_views.checks.url_configuration_loaded()` before `ViewSet.registered()`. Stop the check if the root URLconf is missing or traversal fails. During URLconf import, traversal can succeed while registration is incomplete. Guardian composition and bulk checks inspect available registrations even when traversal fails (`src/crud_views/checks.py`, `src/crud_views_guardian/checks.py`, `docs/reference/check_ids.md`).
+- `ViewSet.registered()` loads no URLs. Its tuple preserves registration order and fixes membership, including subclasses. Each ViewSet retains its live `get_all_views()` mapping (`src/crud_views/lib/viewset/__init__.py`, `tests/test1/test_project_checks.py`, `tests/test1/test_viewset_registry.py`).
 - Experimental navigation exposes call-time diagnostics through `crud_views.experimental.navigation`. Manage views and access traces provide application-level developer diagnostics (`src/crud_views_experimental/navigation/_diagnostics.py`, `src/crud_views/lib/views/manage.py`, `src/crud_views/lib/access_trace.py`).
+- In `cv_access` traces, a decisive project check appears as `custom_gate` with `how="cv_check_request"`. A return of `None` adds no hook step. Framework state checks produce separate `action_state` steps (`src/crud_views/lib/access_trace_runner.py`, `docs/reference/manage.md`).
 - Codecov receives matrix XML coverage from CI and release tests. Application-level error tracking is host-owned (`.github/workflows/tests.yml`, `.github/workflows/publish.yml`, `codecov.yml`, `pyproject.toml`).
 
 ## CI/CD & Deployment
@@ -90,4 +95,4 @@ last_mapped_at: 2026-12-23
 
 ---
 
-*Integration audit: 2026-12-23*
+*Integration audit: 2026-12-26*

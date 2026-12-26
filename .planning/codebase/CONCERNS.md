@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
-last_mapped_at: 2026-12-23
+last_mapped_commit: d90536802061b2b110b4dbca22f40759b9253cd9
+last_mapped_at: 2026-12-26
 ---
-<!-- refreshed: 2026-12-23 -->
+<!-- refreshed: 2026-12-26 -->
 # Codebase Concerns
 
-**Analysis Date:** 2026-12-23
+**Analysis Date:** 2026-12-26
 
 ## Tech Debt
 
@@ -47,7 +47,7 @@ last_mapped_at: 2026-12-23
 ### Link eligibility and destination authorization
 
 - Risk. Treating a visible link as permission to read or mutate a row can drop request-time checks or parent scoping. The link helper uses the supplied ancestry and leaves additional unresolved ancestors to the destination. See `src/crud_views/lib/link_access.py` and `docs/reference/link_access.md`.
-- A per-parent link rule can hide a collection while its direct URL remains reachable. Plain views rely on the project to enforce its own rule after ancestor admission. A membership query inside `cv_has_access_for_parent` can also repeat for each rendered control. See `src/crud_views/lib/view/base.py` and `docs/reference/link_access.md`.
+- A per-parent link rule can hide a collection while its direct URL remains reachable. Enforce the project rule in `cv_check_request()` after ancestor admission. Plain views check overridden `cv_action_enabled()` independently on supported action methods. The project hook also runs for OPTIONS and unsupported methods when reached. See `src/crud_views/lib/view/base.py` and `docs/reference/permissions_and_access.md`.
 - Current mitigation. Stock table links check access by default in `src/crud_views/lib/table/columns.py`. The detail variants use the row as the target object and preserve its readable value on refusal. Child collections use the row as immediate parent and render an empty cell or disabled label according to the target policy. The helpers use guard-resolved ancestry without loading parents in the renderer. The destination still enforces admission and scoped lookup in `src/crud_views/lib/view/base.py` and `src/crud_views_guardian/lib/mixins.py`.
 - Recommendations. Keep direct-request checks in place when changing rendered controls. Independent `linkify` callbacks and application-added URLs need their own eligibility logic. Use the documentation for direct composition and opt-out behavior in `docs/reference/list_view.md` and `docs/reference/link_access.md`.
 
@@ -69,6 +69,11 @@ last_mapped_at: 2026-12-23
 
 ## Performance Bottlenecks
 
+### Repeated permission and object lookups
+
+- Problem and cause. A membership query in `cv_has_access_for_parent` can repeat for each control. On direct requests, the project check, state check and handler can each load the same row. The edit example in `docs/reference/permissions_and_access.md` incurs up to three document reads plus a membership query before counting ancestor checks or rendering.
+- Improvement path. Measure rendering and direct requests separately. Reuse the resolved parent for nested collections. Keep scoped object lookups independent in `src/crud_views/lib/view/base.py` and preserve Guardian checks on each lookup in `src/crud_views_guardian/lib/mixins.py`.
+
 ### Cold grants and per-row table hooks
 
 - Problem and cause. Checked columns run the reached destination and state hooks on each row. Guardian queryset filtering leaves the Python user's checker cold. Grants can be reused across columns and actions while state is evaluated again. See `src/crud_views/lib/table/columns.py` and `docs/reference/guardian.md`.
@@ -88,6 +93,8 @@ last_mapped_at: 2026-12-23
 
 | Area | Constraint and safe modification | Coverage |
 |---|---|---|
+| Project check discovery | Call `url_configuration_loaded()` in `src/crud_views/checks.py` before `ViewSet.registered()` in `src/crud_views/lib/viewset/__init__.py`. The tuple fixes membership while each ViewSet's views remain live. Traversal can succeed during an unfinished import. Checks requiring complete discovery should report failed traversal and stop as in `docs/reference/check_ids.md`. Guardian checks in `src/crud_views_guardian/checks.py` still inspect available registrations on failure. | `tests/test1/test_project_checks.py` and `tests/test1/test_viewset_registry.py`. |
+| Request check ordering | Keep cooperative overrides in `src/crud_views/lib/view/base.py` and `src/crud_views_guardian/lib/mixins.py`. Core permission checks and nested Guardian parent checks can enforce state before the project hook. Guardian object views enforce permission and state in each `get_object()`. The synthetic GET in `src/crud_views/lib/access_trace_runner.py` skips shared dispatch state without native GET support. Exercise POST directly. | `tests/test1/test_check_request.py`, `tests/test1/test_access_trace_safety.py` and `tests/test1/test_permissions_and_access_docs.py`. |
 | Table subclass and template integrations | Checked columns expect a request-bound `table.view`. Inherited detail URL decorators must preserve a refused `None`. Child refusal skips the custom allowed template and may substitute the disabled template. Preserve cell-local context and restore the django-tables2 bound cell on exceptional exits. Use the per-column `check_access=False` compatibility option where appropriate. See `src/crud_views/lib/table/columns.py`, `src/crud_views/templates/crud_views/columns/child_disabled.html` and `docs/migrating-1.0.md`. | `tests/test1/test_table_link_access.py` covers checked and opt-out links, requestless compatibility, custom templates, cell binding, nested links, reversal errors and propagation of exceptions from reached hooks. Check custom exports against `docs/reference/list_view.md`. |
 | Registration and ancestor composition | Maintain exact target registration, own object versus parent identity, and gate ordering. Keep Cancel's distinct rules. See `src/crud_views/lib/view/base.py`, `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/ancestor_db.py` and `src/crud_views_guardian/lib/mixins.py`. | `tests/test1/test_authorization_matrix.py`, `tests/test1/test_public_link_access.py` and `tests/test1/test_link_cancel.py`. |
 | Model manager scope | Ordinary ViewSet and implicit Guardian queries start from `_default_manager`. Review named or filtered model managers when debugging missing rows. Preserve explicit Guardian querysets, nested filters and ordering, and Django base-manager semantics for related deletion. See `src/crud_views/lib/viewset/__init__.py`, `src/crud_views_guardian/lib/viewset.py` and `src/crud_views/lib/deletion.py`. | `tests/test1/test_default_managers.py`. |
@@ -127,4 +134,4 @@ Not detected in the source inspection. The implemented release contracts are ind
 
 ---
 
-*Concerns audit: 2026-12-23*
+*Concerns audit: 2026-12-26*

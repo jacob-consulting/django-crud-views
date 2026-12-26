@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
-last_mapped_at: 2026-12-23
+last_mapped_commit: d90536802061b2b110b4dbca22f40759b9253cd9
+last_mapped_at: 2026-12-26
 ---
 # Coding Conventions
 
-**Analysis Date:** 2026-12-23
+**Analysis Date:** 2026-12-26
 
 ## Naming Patterns
 
@@ -58,6 +58,11 @@ last_mapped_at: 2026-12-23
 - Keep checked child template state local to the rendered cell. Copy the column and merge fresh `extra_context`, and restore the bound column's fields in `finally`. See `_render_child_cell` and `_bind_template_cell` in `src/crud_views/lib/table/columns.py`.
 - Keep refused detail content readable as an unlinked ID or short UUID with the full UUID in its title. For refused child cells, use the target's hide/disable policy and the escaped `src/crud_views/templates/crud_views/columns/child_disabled.html` leaf. `docs/development/stability.md` classifies `check_access` as a stable constructor option and the disabled-child override and its context as provisional.
 
+**Request permissions and action state**
+- Keep link decisions separate from request authorization. On plain views, enforce project rules in `cv_check_request(self)` after ancestor admission. Read `self.request`, `cv_get_parent_object()` or `cv_get_action_object()` because the handler may still need to set `self.object`. See `src/crud_views/lib/view/base.py` and `docs/reference/permissions_and_access.md`.
+- Return `super().cv_check_request()` on success to preserve cooperative checks. Only `None` continues dispatch. Return an HTTP response to stop or raise `PermissionDenied` or `Http404`. Boolean returns are invalid. Keep modal response handling in shared dispatch in `src/crud_views/lib/view/base.py`.
+- Keep state rules in `cv_action_enabled`. Plain dispatch evaluates overrides on allowed methods except OPTIONS. The default adds no lookup. Core permission checks and Guardian object or parent checks can own state earlier or on each lookup. Preserve those paths in `src/crud_views/lib/view/base.py` and `src/crud_views_guardian/lib/mixins.py`.
+
 ## Import Organization
 
 **Order:**
@@ -81,7 +86,9 @@ last_mapped_at: 2026-12-23
 - `ignore_exception` catches its declared exception, re-raises in strict mode, and otherwise logs a traceback before returning its declared default in `src/crud_views/lib/exceptions.py`.
 - Validate Pydantic configuration through `field_validator`/`model_validator`, raising clear `ValueError` messages, following `src/crud_views/lib/viewset/__init__.py`.
 - Validate registration input before publishing a copied state snapshot under a lock, following `register_label_mode_defaults` in `src/crud_views/lib/view/label_mode.py`.
-- Keep startup diagnostics in `src/crud_views/checks.py` and document IDs in `docs/reference/check_ids.md`. The policy in `docs/development/stability.md` forbids renumbering or reusing stable IDs; wording is outside that promise.
+- Keep startup diagnostics in `src/crud_views/checks.py` and document IDs in `docs/reference/check_ids.md`. The policy in `docs/development/stability.md` forbids renumbering or reusing stable IDs. Wording is outside that promise.
+- For a project check that requires all routes, call `crud_views.checks.url_configuration_loaded()` before `ViewSet.registered()`. Follow `docs/reference/check_ids.md` and report a project-owned error if traversal fails. Successful traversal during a reentrant import can still see incomplete registrations. Guardian checks in `src/crud_views_guardian/checks.py` continue with available registrations on failure.
+- Use `ViewSet.registered()` in `src/crud_views/lib/viewset/__init__.py` for a registration-order tuple without URL imports. Membership is fixed under the registry lock. Each member's `get_all_views()` mapping stays live.
 - Extend feature tests and `docs/reference/check_ids.md` for a new check. `tests/test1/test_check_ids.py` compares exact source/reference inventories, rejects duplicate documentation rows, and fails unsupported source expressions through a bounded, nonexecuting AST reader.
 - Keep unknown icon prefixes (`crud_views.W352`) and unsupported aliases (`crud_views.W357`) independently diagnosable and silenciable, following `tests/test1/test_icons_checks.py`.
 - In `src/crud_views_workflow/lib/execution.py`, handle `ConcurrentTransition` at the engine's object save. The public `run_transition` helper raises Django `ValidationError` with code `concurrent_transition`. In the view, attach the error to the transition field, reload through the scoped queryset on the selected database alias after the write boundaries unwind, and refresh choices on the bound form (`src/crud_views_workflow/lib/views.py`). Let unexpected errors from transition bodies, history writes, and hooks propagate.
@@ -139,4 +146,4 @@ last_mapped_at: 2026-12-23
 
 ---
 
-*Convention analysis: 2026-12-23*
+*Convention analysis: 2026-12-26*

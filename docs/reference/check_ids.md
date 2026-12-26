@@ -143,3 +143,63 @@ For the pre-1.0 icon alias split, see the [silencing migration](../migrating-1.0
 |---|---|
 | `crud_views_workflow.E001` | The django-fsm module is unavailable. |
 | `crud_views_workflow.E002` | The django-fsm admin module is unavailable. |
+
+## Writing a project check
+
+Use `python manage.py check` to find views that lack your project's access mixin, even if you
+don't know the names of all your ViewSets. Put this example in your app's `checks.py` and
+provide your own `ProjectAccessMixin` in `access.py`. Import the checks module with
+`from . import checks` inside your `AppConfig.ready()` so Django registers the check.
+
+This check inspects class declarations. **Enforce access on each request** in your mixin,
+for example with `cv_check_request()`. See [Request authorization](permissions_and_access.md#request-authorization).
+
+<!-- Keep the approved #492 example verbatim. -->
+<!-- fmt: off -->
+
+```python
+from django.core.checks import Error, register
+
+from crud_views.checks import url_configuration_loaded
+from crud_views.lib.viewset import ViewSet
+
+from .access import ProjectAccessMixin
+
+
+@register()
+def check_project_access(app_configs=None, **kwargs):
+    if not url_configuration_loaded():
+        return [Error("Could not load the URL configuration to check view access.", id="myproject.E002")]
+
+    errors = []
+    for viewset in ViewSet.registered():
+        for key, view in viewset.get_all_views().items():
+            if key == "manage" or issubclass(view, ProjectAccessMixin):
+                continue
+            errors.append(
+                Error(f"{viewset.name}.{key} is missing ProjectAccessMixin.", obj=view, id="myproject.E001")
+            )
+    return errors
+```
+
+<!-- fmt: on -->
+
+Call `url_configuration_loaded()` first, with no arguments. Importing a URLconf can register
+a new ViewSet or add a view to an existing one. If `ROOT_URLCONF` is missing or traversal fails
+(for example, an included module fails to import), the project check returns `myproject.E002`
+and stops to avoid auditing a partial registry. Django's own URL checks can raise the import
+error before `manage.py check` displays `myproject.E002`.
+
+`True` means Django could traverse the root and included URL patterns. During a reentrant import,
+a module can already expose an empty `urlpatterns` and register more views later. Successful
+traversal does not guarantee that registration has finished.
+
+`ViewSet.registered()` never loads URLs. It returns a tuple of the original ViewSets, including
+subclasses, in registration order. A new ViewSet appears only in the next snapshot. A view added
+to an existing member is visible through that member's live `get_all_views()` mapping.
+
+The example reports `myproject.E001` for each view missing the mixin. It skips the automatically
+registered `manage` view because the stock view checks its own settings and group membership.
+Review this exemption if you replace the view. The example skips every class with that key.
+
+Your project owns both `myproject` IDs, the rule and its exemptions.

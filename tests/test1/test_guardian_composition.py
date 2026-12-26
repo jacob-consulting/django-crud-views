@@ -7,6 +7,7 @@ from django.core.exceptions import ImproperlyConfigured
 from django.http import HttpResponse
 from django.test import RequestFactory
 
+import tests.test1.project.urls  # noqa: F401 - register shared views before replacing the registry
 from crud_views.lib.views import ListViewPermissionRequired, UpdateViewPermissionRequired
 from crud_views_guardian.lib.mixins import (
     GuardianObjectPermissionMixin,
@@ -122,6 +123,10 @@ def test_system_check_names_missing_child_gate(monkeypatch, child_viewset, view_
 def test_system_check_accepts_shipped_compositions():
     from django.core.checks import run_checks
 
+    from crud_views.lib.viewset import ViewSet
+
+    book = ViewSet.get_viewset("guardian_book")
+    assert issubclass(book.get_all_views()["list"], GuardianListViewPermissionRequired)
     assert run_checks(tags=["crud_views_guardian"]) == []
 
 

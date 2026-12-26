@@ -109,6 +109,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 08.1: Check access on built-in table links by default (#487) (INSERTED)** - For 1.0.0rc2, make child and detail links match their actions and keep denied detail values readable. (completed 2026-12-21)
 - [x] **Phase 08.2: Let nested collections decide link permission by parent (#488) (INSERTED)** - For 1.0.0rc2, let the destination decide whether to offer a link for each parent row. (completed 2026-12-22)
 - [x] **Phase 08.3: Plain views: a public request check after the ancestor guard (#489) (INSERTED)** - Let projects check a request once ancestors are authorized and before the handler runs. (completed 2026-12-23)
+- [x] **Phase 08.4: Discover registered ViewSets for project checks (#492) (INSERTED)** - Let project checks find views registered through the URLconf and make Guardian checks independent of run order. (completed 2026-12-25)
 
 ## Backlog decisions
 
@@ -3594,6 +3595,33 @@ Plans:
 **Wave 3** *(blocked on Wave 2 completion)*
 - [x] 08.3-04-PLAN.md — Update five specialist references, verify all six links to the guide and pair the rc2 release notes with migration guidance.
 
+### Phase 08.4: Discover registered ViewSets for project checks (#492) (INSERTED)
+
+**Goal:** Let a Django system check find every registered view missing a project access mixin, including views imported only by an included URLconf, without listing ViewSets by name.
+**Requirements:** [Issue #492, approved handover D-01–D-09](https://github.com/jacob-consulting/django-crud-views/issues/492#gsd-handover)
+**Depends on:** Phase 8
+**Release:** 1.0.0rc2
+
+Keep URL discovery separate from the registry snapshot. Projects own their access rules and exemptions.
+Keep passive URL inspection and registry mutation private. Defer the test helper and leave request handling unchanged.
+
+**Success Criteria** ([five acceptance checks](https://github.com/jacob-consulting/django-crud-views/issues/492#release-and-acceptance-checks)):
+
+1. `ViewSet.registered()` returns the original ViewSets, including subclasses, in a tuple ordered by registration. It takes the snapshot under the registry lock without loading URLs. Later registrations appear only in subsequent snapshots. `checks_all()` reuses it and duplicate names still fail.
+2. `crud_views.checks.url_configuration_loaded()` takes no arguments and reports whether Django could traverse the root and included URL patterns. Missing configuration or a failed import returns `False`. The private `load=False` mode avoids imports.
+3. The executable project check finds a view missing its mixin on an unlisted ViewSet through an included URLconf. It accepts a protected view added to an existing ViewSet, exempts stock manage views, reports discovery failure separately and runs without queries in the test fixture.
+4. Guardian composition and bulk checks each call the public URL helper before taking a public snapshot. Each reports its existing diagnostic (`E001` or `W002`) when run first, preserving the message, hint and object.
+5. The stability inventory lists both APIs as stable. The reference example, changelog and skill references agree on the signatures, discovery order and scope.
+
+**Plans:** 2/2 plans complete across 2 waves
+
+Plans:
+**Wave 1**
+- [x] 08.4-01-PLAN.md — Add public URL discovery and registry snapshots. Test both Guardian checks independently on their first call.
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 08.4-02-PLAN.md — Run the documented project check and verify the stable rc2 signatures, changelog and companion skill references.
+
 ## Progress
 
 **Current rc1 execution order:** Respect the dependencies in each phase section; phases within a wave can run in parallel.
@@ -3607,7 +3635,7 @@ Plans:
 
 **Phase 8 and follow-ups**
 
-Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3
+Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3 → 08.4
 
 Core rc1 is published. The separate Phase 8 launch checkpoint remains open. The approval to
 execute 08.2 while that checkpoint was open applied only to 08.2.
@@ -3729,5 +3757,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.1. Check access on built-in table links by default (#487) | 3/3 | Complete    | 2026-12-21 |
 | 08.2. Let nested collections decide link permission by parent (#488) | 3/3 | Complete    | 2026-12-22 |
 | 08.3. Plain views: a public request check after the ancestor guard (#489) | 4/4 | Complete    | 2026-12-23 |
+| 08.4. Discover registered ViewSets for project checks (#492) | 2/2 | Complete    | 2026-12-25 |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

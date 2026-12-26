@@ -57,3 +57,4 @@
 - [Buttons](buttons.md) — button variants, the class table, logic templates and leaves
 - [Settings](settings.md) — all available settings for django-crud-views
 - [Manage diagnostics](manage.md) — permission matrices, configuration cards and developer diagnostics
+- [Writing a project check](check_ids.md#writing-a-project-check) — find registered views missing your access mixin

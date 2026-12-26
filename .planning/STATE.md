@@ -1,21 +1,20 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.69"
-current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
-current_plan: 5
-status: verifying
-stopped_at: Phase 08.4 complete, ready to verify Phase 06.69
-last_updated: "2026-12-25T22:08:34.086Z"
-last_activity: 2026-12-25
-last_activity_desc: "Phase 08.4 shipped as PR #501"
-state_head: 802245ea77035662d4d39b2530f640357772672a
+current_phase: "08.5"
+current_phase_name: "Reserve E332 and E333 for the datetimepicker extension (#476)"
+current_plan: Not started
+status: planning
+stopped_at: Phase 08.5 context gathered
+last_updated: "2026-12-26T10:17:23.923Z"
+last_activity: 2026-12-26
+last_activity_desc: "Captured the #476 handover and the visible-row rule for Phase 08.5"
+state_head: e08de004a7b9785849505886f60ea85a4f3f20d0
 progress:
-  total_phases: 89
+  total_phases: 90
   completed_phases: 86
   total_plans: 455
   completed_plans: 453
-  percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,21 +25,21 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-25), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.69 — Verify hosted CI for the tutorial checkpoints (#445)
+**Current focus:** Phase 08.5 — Reserve E332 and E333 for the datetimepicker extension (#476)
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
-Current Plan: 5
-Total Plans in Phase: 5
-Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
-Last activity: 2026-12-25 -- Phase 08.4 shipped as PR #501
-Next: $gsd-verify-work 06.69
+Phase: 08.5 — Reserve E332 and E333 for the datetimepicker extension (#476)
+Current Plan: Not started
+Total Plans in Phase: 0
+Status: Ready to plan
+Last activity: 2026-12-26 -- Captured the #476 handover and the visible-row rule for Phase 08.5
+Next: $gsd-plan-phase 08.5
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 89 (88 active)
+Total Phases: 90 (89 active)
 Completed Phases: 86
-Progress: [█████████░] 98% (86 of 88 active phases, 453 of 455 plans)
+Progress: [█████████░] 97% (86 of 89 active phases, 453 of 455 plans)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -285,12 +284,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 08.2 inserted after Phase 8: Let nested collections decide link permission by parent (#488) (URGENT)
 - Phase 08.3 inserted after Phase 8: Plain views: a public request check after the ancestor guard (#489) (URGENT)
 - Phase 08.4 inserted after Phase 8: Discover registered ViewSets for project checks (#492) (URGENT)
+- Phase 08.5 inserted after Phase 8: Reserve E332 and E333 for the datetimepicker extension (#476) (URGENT)
 
 ## Session Continuity
 
-Last session: 2026-12-25T22:03:14.965Z
-Stopped at: Phase 08.4 complete, ready to verify Phase 06.69
-Resume file: None
+Last session: 2026-12-26T10:17:05.366Z
+Stopped at: Phase 08.5 context gathered
+Resume file: .planning/phases/08.5-reserve-e332-and-e333-for-the-datetimepicker-extension-476/08.5-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

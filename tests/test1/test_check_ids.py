@@ -276,7 +276,7 @@ def _visible_reference_lines(text):
         if marker:
             if fence is None:
                 fence = marker[1]
-            elif stripped.startswith(fence):
+            elif stripped == fence:
                 fence = None
             continue
         if fence:
@@ -358,9 +358,11 @@ def _has_reservation_links(text):
     for _, line, reserved in _visible_reference_lines(text):
         if line.startswith("## "):
             introduction = False
-        if introduction and RESERVATION_LINK in line:
+        # Ignore single-line code spans when looking for links in prose.
+        prose = re.sub(r"(`+).*?\1", " ", line)
+        if introduction and RESERVATION_LINK in prose:
             local = True
-        if reserved and EXTENSION_LINK in line:
+        if reserved and EXTENSION_LINK in prose:
             external = True
     return local and external
 
@@ -813,8 +815,15 @@ RESERVATIONS = {
 }
 RESERVED_HEADER = "| ID | Extension | Meaning |"
 RESERVED_SEPARATOR = "|---|---|---|"
-ROW_332 = "| `crud_views.E332` | `ext` | First condition. |"
-ROW_333 = "| `crud_views.E333` | `ext` | Second condition. |"
+
+
+def _reserved_row(code):
+    owner, meaning = RESERVATIONS[code]
+    return f"| `{code}` | {owner} | {meaning} |"
+
+
+ROW_332 = _reserved_row("crud_views.E332")
+ROW_333 = _reserved_row("crud_views.E333")
 RESERVED_TABLE = "\n".join([RESERVED_HEADING, RESERVED_HEADER, RESERVED_SEPARATOR, ROW_332, ROW_333])
 
 
@@ -826,6 +835,8 @@ def test_extension_reservations_are_listed():
     start = headings.index("## Workflow dependencies")
     assert headings[start + 1 : start + 3] == [RESERVED_HEADING, "## Writing a project check"]
     assert _has_reservation_links(text)
+    for link in (RESERVATION_LINK, EXTENSION_LINK):
+        assert not _has_reservation_links(text.replace(link, f"`{link}`"))
     moved_local = text.replace(RESERVATION_LINK, "").replace(
         RESERVED_HEADING, f"{RESERVED_HEADING}\n{RESERVATION_LINK}"
     )
@@ -859,18 +870,20 @@ def test_reserved_section_boundaries():
             assert _reserved_ids(text.replace(row, hidden.format(row))) == {remaining}
             check_inventories(text.replace(row, row + "\n" + hidden.format(row)))
 
+    fenced = RESERVED_TABLE.replace(ROW_333, f"~~~text\n~~~ Example ~~~\n{ROW_333}\n~~~ End ~~~\n~~~")
+    assert _reserved_ids(fenced) == {"crud_views.E332"}
+
     unclosed = RESERVED_TABLE.replace(ROW_333, "<!--\n" + ROW_333)
     assert _reserved_ids(unclosed) == {"crud_views.E332"}
 
 
 def test_reservation_visibility():
-    text = REFERENCE.read_text()
     code = "crud_views.E332"
-    row = next(line for line in text.splitlines() if line.startswith(f"| `{code}`"))
     owner, meaning = RESERVATIONS[code]
+    assert _reserved_rows(RESERVED_TABLE) == RESERVATIONS
     for extension, condition in (("`other`", meaning), (owner, "Wrong condition.")):
-        changed = f"| `{code}` | {extension} | {condition} |"
-        page = text.replace(row, f"{changed}\n<!--\n{row}\n-->")
+        changed = f"|  `{code}`  | {extension} | {condition} |"
+        page = RESERVED_TABLE.replace(ROW_332, f"<!--\n{ROW_332}\n-->\n{changed}")
         assert _reserved_ids(page) == set(RESERVATIONS)
         rows = _reserved_rows(page)
         assert rows[code] == (extension, condition)

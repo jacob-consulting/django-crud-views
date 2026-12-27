@@ -260,6 +260,8 @@ EXTENSION_LINK = (
     "[django-crud-views-extensions]"
     "(https://django-crud-views-extensions.readthedocs.io/en/stable/reference/datetimepicker/checks/)"
 )
+# Single-line code spans open and close with whole runs of the same number of backticks.
+INLINE_CODE = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
 
 
 def _visible_reference_lines(text):
@@ -358,8 +360,7 @@ def _has_reservation_links(text):
     for _, line, reserved in _visible_reference_lines(text):
         if line.startswith("## "):
             introduction = False
-        # Ignore single-line code spans when looking for links in prose.
-        prose = re.sub(r"(`+).*?\1", " ", line)
+        prose = INLINE_CODE.sub(" ", line)
         if introduction and RESERVATION_LINK in prose:
             local = True
         if reserved and EXTENSION_LINK in prose:
@@ -837,6 +838,8 @@ def test_extension_reservations_are_listed():
     assert _has_reservation_links(text)
     for link in (RESERVATION_LINK, EXTENSION_LINK):
         assert not _has_reservation_links(text.replace(link, f"`{link}`"))
+        assert not _has_reservation_links(text.replace(link, f"`example ``` {link}`"))
+        assert _has_reservation_links(text.replace(link, f"`example ``` text` {link} `other`"))
     moved_local = text.replace(RESERVATION_LINK, "").replace(
         RESERVED_HEADING, f"{RESERVED_HEADING}\n{RESERVATION_LINK}"
     )

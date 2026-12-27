@@ -3640,10 +3640,10 @@ Keep the change to documentation, inventory tests and the changelog. Leave runti
 3. Reject missing, duplicate or malformed reservations and blank cells. Verify that “The rule” in the stability policy forbids assigning reserved IDs to core checks.
 4. Add the handover's Maintenance entry under Unreleased. Preserve the rc1 alias migration and its release-specific test. Run the focused tests, full pytest suite, strict MkDocs build and Ruff.
 
-**Plans:** 0/1 plans executed in 1 wave
+**Plans:** 1/1 plans executed in 1 wave
 
 Plans:
-- [ ] 08.5-01-PLAN.md — Document the two datetimepicker reservations, reject core reuse and verify the Unreleased entry alongside the rc1 migration.
+- [x] 08.5-01-PLAN.md — Document the two datetimepicker reservations, reject core reuse and verify the Unreleased entry alongside the rc1 migration.
 
 ## Progress
 
@@ -3781,6 +3781,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.2. Let nested collections decide link permission by parent (#488) | 3/3 | Complete    | 2026-12-22 |
 | 08.3. Plain views: a public request check after the ancestor guard (#489) | 4/4 | Complete    | 2026-12-23 |
 | 08.4. Discover registered ViewSets for project checks (#492) | 2/2 | Complete    | 2026-12-25 |
-| 08.5. Reserve E332 and E333 for the datetimepicker extension (#476) | 0/1 | Planned     | - |
+| 08.5. Reserve E332 and E333 for the datetimepicker extension (#476) | 1/1 | In Progress | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

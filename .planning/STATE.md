@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.5"
 current_phase_name: "Reserve E332 and E333 for the datetimepicker extension (#476)"
-current_plan: Not started
-status: executing
-stopped_at: Phase 08.5 planning complete after five external rounds and a final internal check. Execution has not started.
-last_updated: "2026-12-26T21:28:26.848Z"
-last_activity: 2026-12-26
-last_activity_desc: "Phase 08.5 addressed all 18 findings from five review rounds for #476. The internal plan checker passed the final revision."
-state_head: 1ab0a69fe53dce4f8a506f914664d98b7b95556d
+current_plan: 1
+status: verifying
+stopped_at: Completed 08.5-01-PLAN.md
+last_updated: "2026-12-27T11:17:27.924Z"
+last_activity: 2026-12-27
+last_activity_desc: "Plan 08.5-01 passed the integrated checks for #476 and is ready for phase verification."
+state_head: 5df07bec511ce293fbfbf41cdcc8ffcc83a7a9c2
 progress:
   total_phases: 90
   completed_phases: 86
   total_plans: 456
-  completed_plans: 453
+  completed_plans: 454
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -29,17 +29,17 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-25), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.5 (Reserve E332 and E333 for the datetimepicker extension (#476)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 08.5 (Reserve E332 and E333 for the datetimepicker extension (#476)) — READY FOR VERIFICATION
+Current Plan: 1
 Total Plans in Phase: 1
-Status: Ready to execute
-Last activity: 2026-12-26 -- Phase 08.5 addressed all 18 findings from five review rounds for #476. The internal plan checker passed the final revision.
-Next: $gsd-execute-phase 08.5
+Status: Plan complete — ready for phase verification
+Last activity: 2026-12-27 — Plan 08.5-01 passed the integrated checks for #476 and is ready for phase verification.
+Next: $gsd-verify-work 08.5
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 90 (89 active)
 Completed Phases: 86
-Progress: [█████████░] 97% (86 of 89 active phases, 453 of 456 plans)
+Progress: [█████████░] 97% (86 of 89 active phases, 454 of 456 plans)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -47,8 +47,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 - Core 1.0.0rc1 is published. Acceptance of Phase 08.4 covers #492 only.
   The separate Phase 8 launch checkpoint and the rc2 release remain open.
-- Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #489 and #492 entries and retarget
-  the #481, #483, #487, #488, #489 and #492 changelog checks together. Keep #339 scoped to 1.0.0rc1.
+- Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #476, #489 and #492 entries and retarget
+  the #476, #481, #483, #487, #488, #489 and #492 changelog checks together. Keep #339 scoped to 1.0.0rc1.
 - Phase 06.69 merged in PR #462. Its acceptance record still needs hosted CI evidence.
 - The separate Phase 08 worktree records the 08-04 maintainer launch checkpoint. Consult that
   worktree before resuming release work. Its release gates are unchanged.
@@ -230,6 +230,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   enforce access on each request.
 - [Phase 08.4] Verify the two stable rc2 signatures against the separate skill checkout
   without adding a core CI dependency.
+- [Phase 08.5] Keep the full datetimepicker error IDs separate from the 114 core IDs, including crud_views.W332.
+- [Phase 08.5] Compare reservations with both core inventories independently so matching claims cannot hide a collision.
 
 ### Pending Todos and Concerns
 
@@ -288,9 +290,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-26T21:28:07.000Z
-Stopped at: Phase 08.5 planning complete after five external rounds and a final internal check. Execution has not started.
-Resume file: .planning/phases/08.5-reserve-e332-and-e333-for-the-datetimepicker-extension-476/08.5-01-PLAN.md
+Last session: 2026-12-27T11:17:08.418Z
+Stopped at: Completed 08.5-01-PLAN.md
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.
@@ -326,6 +328,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.3 P04 | 10min | 3 tasks | 9 files |
 | Phase 08.4 P01 | 8min | 3 tasks | 6 files |
 | Phase 08.4 P02 | 32min | 3 tasks | 7 files |
+| Phase 08.5 P01 | 13 min | 3 tasks | 4 files |
 
 ### Quick Tasks Completed
 

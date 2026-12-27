@@ -19,6 +19,11 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Phase 08.5 (#476) reserves `crud_views.E332` and `crud_views.E333` for the datetimepicker extension.
+  Existing `SILENCED_SYSTEM_CHECKS` entries keep their meanings. All four issue criteria,
+  [seven technical checks](phases/08.5-reserve-e332-and-e333-for-the-datetimepicker-extension-476/08.5-VERIFICATION.md)
+  and the [maintainer compatibility review](phases/08.5-reserve-e332-and-e333-for-the-datetimepicker-extension-476/08.5-UAT.md) passed.
+
 - ✓ Phase 08.4 (#492) lets a project check views registered by included URL configurations.
   Guardian composition and bulk checks each discover views on their first call and still check known views
   if discovery fails. All five issue criteria, [13 technical checks](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-VERIFICATION.md)
@@ -251,6 +256,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Check full reserved IDs against core source and reference rows independently | A matching error in both inventories can pass the usual comparison. | Phase 08.5 detects either claim or both together and preserves the distinct core warning `crud_views.W332`. |
 | Separate URL discovery from the registry snapshot | Importing a URLconf can register views. Callers need control over when imports occur. | Phase 08.4 verified that `url_configuration_loaded()` traverses includes and `ViewSet.registered()` returns the original ViewSets in order without loading URLs |
 | Let each check decide how to handle incomplete discovery | The example avoids a partial audit. Guardian can still diagnose known declarations. | Phase 08.4 verified the example stops on failure and Guardian retains its diagnostics. Projects remain responsible for request authorization. |
 | Keep link permission, request permission and action state separate | Hiding a link leaves a direct URL reachable. An open form can outlive the state that allowed it. | Phase 08.3 verified the public request hook and a disabled POST returning 403 without a write |
@@ -388,4 +394,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated 2026-12-25 — Phase 08.4 complete after technical verification and maintainer acceptance*
+*Last updated 2026-12-27 — Phase 08.5 complete after technical verification and maintainer acceptance*

@@ -446,13 +446,13 @@
     {
       "number": "08.5",
       "name": "Reserve E332 and E333 for the datetimepicker extension (#476)",
-      "status": "in_progress"
+      "status": "complete"
     }
   ],
   "next": {
     "command": "$gsd-progress --next",
     "label": "Advance to the next step (verify)",
-    "reason": "Phase 90 of 90 · ready to verify"
+    "reason": "Phase 78 of 90 · 98% · ready to verify"
   },
-  "updated_at": "2026-12-27T11:16:09.016Z"
+  "updated_at": "2026-12-27T13:00:02.423Z"
 }

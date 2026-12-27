@@ -5,16 +5,16 @@ current_phase: "06.69"
 current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
 current_plan: 5
 status: verifying
-stopped_at: Phase 08.4 complete, ready to verify Phase 06.69
-last_updated: "2026-12-25T22:08:34.086Z"
-last_activity: 2026-12-25
-last_activity_desc: "Phase 08.4 shipped as PR #501"
-state_head: 802245ea77035662d4d39b2530f640357772672a
+stopped_at: Phase 08.5 complete, ready to verify Phase 06.69
+last_updated: "2026-12-27T13:11:09.153Z"
+last_activity: 2026-12-27
+last_activity_desc: "Phase 08.5 shipped as PR #502"
+state_head: 55ec58643d72f64ce49c9bb3054ab62bf3b85fcb
 progress:
-  total_phases: 89
-  completed_phases: 86
-  total_plans: 455
-  completed_plans: 453
+  total_phases: 90
+  completed_phases: 87
+  total_plans: 456
+  completed_plans: 454
   percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -23,7 +23,7 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md) (updated 2026-12-25), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2026-12-27), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
 **Current focus:** Phase 06.69 — Verify hosted CI for the tutorial checkpoints (#445)
@@ -34,27 +34,37 @@ Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test
 Current Plan: 5
 Total Plans in Phase: 5
 Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
-Last activity: 2026-12-25 -- Phase 08.4 shipped as PR #501
+Last activity: 2026-12-27 -- Phase 08.5 shipped as PR #502
 Next: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 89 (88 active)
-Completed Phases: 86
-Progress: [█████████░] 98% (86 of 88 active phases, 453 of 455 plans)
+Total Phases: 90 (89 active)
+Completed Phases: 87
+Progress: [█████████░] 98% (87 of 89 active phases, 454 of 456 plans)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
-- Core 1.0.0rc1 is published. Acceptance of Phase 08.4 covers #492 only.
+- Core 1.0.0rc1 is published. Acceptance of Phase 08.5 covers #476 only.
   The separate Phase 8 launch checkpoint and the rc2 release remain open.
-- Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #489 and #492 entries and retarget
-  the #481, #483, #487, #488, #489 and #492 changelog checks together. Keep #339 scoped to 1.0.0rc1.
+- Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #476, #489 and #492 entries and retarget
+  the #476, #481, #483, #487, #488, #489 and #492 changelog checks together. Keep #339 scoped to 1.0.0rc1.
 - Phase 06.69 merged in PR #462. Its acceptance record still needs hosted CI evidence.
 - The separate Phase 08 worktree records the 08-04 maintainer launch checkpoint. Consult that
   worktree before resuming release work. Its release gates are unchanged.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 08.5 (#476) completed its one plan on 2026-12-27. All
+  [seven technical checks](phases/08.5-reserve-e332-and-e333-for-the-datetimepicker-extension-476/08.5-VERIFICATION.md)
+  and the [maintainer compatibility review](phases/08.5-reserve-e332-and-e333-for-the-datetimepicker-extension-476/08.5-UAT.md) passed.
+  The two datetimepicker reservations preserve existing silences without settings or installation changes.
+  All three review findings are fixed and all three security items are closed. At `e9be2ee7`, core passed
+  22,643 tests with 29 skips and six warnings. All 584 JavaScript and 14 navigation tests passed.
+  Strict MkDocs and Ruff passed. The reference table scrolls horizontally on phones.
+  The full Nox matrix was outside this run. D-01 through D-06 and AC-01 through AC-04 belong to #476.
+  Global requirement assignments remain unchanged.
 
 - Phase 08.4 (#492) completed both plans across two waves on 2026-12-25. All
   [13 technical checks](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-VERIFICATION.md)
@@ -231,6 +241,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   enforce access on each request.
 - [Phase 08.4] Verify the two stable rc2 signatures against the separate skill checkout
   without adding a core CI dependency.
+- [Phase 08.5] Keep the full datetimepicker error IDs separate from the 114 core IDs, including crud_views.W332.
+- [Phase 08.5] Compare reservations with both core inventories independently so matching claims cannot hide a collision.
 
 ### Pending Todos and Concerns
 
@@ -285,11 +297,12 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 08.2 inserted after Phase 8: Let nested collections decide link permission by parent (#488) (URGENT)
 - Phase 08.3 inserted after Phase 8: Plain views: a public request check after the ancestor guard (#489) (URGENT)
 - Phase 08.4 inserted after Phase 8: Discover registered ViewSets for project checks (#492) (URGENT)
+- Phase 08.5 inserted after Phase 8: Reserve E332 and E333 for the datetimepicker extension (#476) (URGENT)
 
 ## Session Continuity
 
-Last session: 2026-12-25T22:03:14.965Z
-Stopped at: Phase 08.4 complete, ready to verify Phase 06.69
+Last session: 2026-12-27T13:00:02.370Z
+Stopped at: Phase 08.5 complete, ready to verify Phase 06.69
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -326,6 +339,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.3 P04 | 10min | 3 tasks | 9 files |
 | Phase 08.4 P01 | 8min | 3 tasks | 6 files |
 | Phase 08.4 P02 | 32min | 3 tasks | 7 files |
+| Phase 08.5 P01 | 13 min | 3 tasks | 4 files |
 
 ### Quick Tasks Completed
 

@@ -442,12 +442,17 @@
       "number": "08.4",
       "name": "Discover registered ViewSets for project checks (#492)",
       "status": "complete"
+    },
+    {
+      "number": "08.5",
+      "name": "Reserve E332 and E333 for the datetimepicker extension (#476)",
+      "status": "complete"
     }
   ],
   "next": {
     "command": "$gsd-progress --next",
     "label": "Advance to the next step (verify)",
-    "reason": "Phase 78 of 89 · 98% · ready to verify"
+    "reason": "Phase 78 of 90 · 98% · ready to verify"
   },
-  "updated_at": "2026-12-25T22:03:14.965Z"
+  "updated_at": "2026-12-27T13:00:02.423Z"
 }

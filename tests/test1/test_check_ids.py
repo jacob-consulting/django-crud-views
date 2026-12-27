@@ -376,6 +376,12 @@ def _inventory_problems(source_ids, documented_ids):
     return problems
 
 
+def _reservation_problems(source_ids, documented_ids, reserved_ids):
+    return [f"Reserved ID emitted by core: {code}" for code in sorted(reserved_ids & source_ids)] + [
+        f"Reserved ID documented as core: {code}" for code in sorted(reserved_ids & documented_ids)
+    ]
+
+
 def _section(text, heading, level=2):
     marker = "#" * level + " "
     match = re.search(rf"^{re.escape(marker + heading)}\n(.*?)(?=^#{{1,{level}}} |\Z)", text, re.M | re.S)
@@ -422,6 +428,7 @@ def _policy_problems(text):
             "never renumbered",
             "or reused",
             "message wording is not part of this promise",
+            "IDs listed in the check-ID reference as reserved for extensions are never assigned to core checks.",
         )
         if clause not in rule
     ]
@@ -440,6 +447,7 @@ def test_stable_check_id_policy_is_explicit_and_linked():
         "never renumbered",
         "or reused",
         "message wording is not part of this promise",
+        "IDs listed in the check-ID reference as reserved for extensions are never assigned to core checks.",
     ],
 )
 def test_stable_check_id_policy_rejects_missing_clause(clause):
@@ -743,6 +751,9 @@ def test_document_rows_are_explicit_and_order_independent():
         ("| `viewset.E001` | Meaning | Extra |", "Malformed row"),
         ("| `viewset.E001` | Meaning", "Malformed row"),
         ("| `experimental_navigation.E001` | Separate |", "Malformed row"),
+        ("| `viewset.E001` | Meaning |\n| ID | Meaning | Extra", "Malformed row at line 2:"),
+        ("| `viewset.E001` | Meaning |\n|---|---|Extra", "Malformed row at line 2:"),
+        ("| `viewset.E001` | Meaning |\n|---|---|---|", "Malformed row at line 2:"),
     ],
 )
 def test_malformed_reference_rows_fail(text, diagnostic):
@@ -818,3 +829,107 @@ def test_reservation_visibility():
         rows = _reserved_rows(page)
         assert rows[code] == (extension, condition)
         assert rows != RESERVATIONS
+
+
+def test_current_source_respects_reservations():
+    text = REFERENCE.read_text()
+    assert _reservation_problems(_source_ids(), _documented_ids(text), _reserved_ids(text)) == []
+
+
+def test_reservation_collisions(tmp_path):
+    reserved = _reserved_ids(REFERENCE.read_text())
+    assert reserved == {"crud_views.E332", "crud_views.E333"}
+    _fixture_source(tmp_path, 'from django.core.checks import Error\nError("bad", id="crud_views.E332")\n')
+    source = _source_ids(tmp_path)
+    documented = _documented_ids("| `crud_views.E332` | Hijacked by core. |")
+    emitted = "Reserved ID emitted by core: crud_views.E332"
+    claimed = "Reserved ID documented as core: crud_views.E332"
+    assert _reservation_problems(source, set(), reserved) == [emitted]
+    assert _reservation_problems(set(), documented, reserved) == [claimed]
+    assert _reservation_problems(set(), set(), reserved) == []
+    assert _inventory_problems(source, documented) == []
+    assert _reservation_problems(source, documented, reserved) == [emitted, claimed]
+    assert _reservation_problems({"crud_views.W332"}, {"crud_views.W332"}, reserved) == []
+
+
+def test_reservation_order(tmp_path):
+    calls = ['Error("bad", id="crud_views.E332")', 'Error("bad", id="crud_views.E333")']
+    core = ["| `crud_views.E332` | First. |", "| `crud_views.E333` | Second. |"]
+    reserved = [ROW_332, ROW_333]
+    for order in (1, -1):
+        source = "\n".join(["from django.core.checks import Error", *calls[::order]])
+        _fixture_source(tmp_path, source)
+        text = "\n".join(
+            [
+                "## Core",
+                "| ID | Meaning |",
+                "|---|---|",
+                *core[::order],
+                RESERVED_HEADING,
+                RESERVED_HEADER,
+                RESERVED_SEPARATOR,
+                *reserved[::order],
+            ]
+        )
+        assert _reservation_problems(_source_ids(tmp_path), _documented_ids(text), _reserved_ids(text)) == [
+            "Reserved ID emitted by core: crud_views.E332",
+            "Reserved ID emitted by core: crud_views.E333",
+            "Reserved ID documented as core: crud_views.E332",
+            "Reserved ID documented as core: crud_views.E333",
+        ]
+
+
+def test_malformed_reserved_rows_fail():
+    for row in (ROW_332, ROW_333):
+        assert _reserved_ids(RESERVED_TABLE.replace(row, "")) != set(RESERVATIONS)
+    for replacement in ("viewset.E332", "crud_views.W332"):
+        assert _reserved_ids(RESERVED_TABLE.replace("crud_views.E332", replacement)) == {replacement, "crud_views.E333"}
+
+    for row, diagnostic in (
+        ("|   | `ext` | Meaning |", "Blank reserved ID at line 4"),
+        ("| `   ` | `ext` | Meaning |", "Invalid reserved ID at line 4"),
+        ("| `crud_views.E332 ` | `ext` | Meaning |", "Invalid reserved ID at line 4"),
+        ("| crud_views.E332 | `ext` | Meaning |", "Invalid reserved ID at line 4"),
+        ("| `crud_views.E33` | `ext` | Meaning |", "Invalid reserved ID at line 4"),
+        ("| `crud_views.X332` | `ext` | Meaning |", "Invalid reserved ID at line 4"),
+        ("| `experimental_navigation.E001` | `ext` | Meaning |", "Invalid reserved ID at line 4"),
+    ):
+        with pytest.raises(AssertionError, match=f"^{diagnostic}$"):
+            _reserved_ids(RESERVED_TABLE.replace(ROW_332, row))
+
+    # Keep both valid rows so an accidental skip of the extra line cannot pass.
+    for row, diagnostic in (
+        (ROW_332, "Duplicate reserved ID: crud_views.E332 at line 5"),
+        ("| `crud_views.E334` |    | Meaning |", "Blank extension for crud_views.E334 at line 5"),
+        ("| `crud_views.E334` | `ext` |    |", "Blank meaning for crud_views.E334 at line 5"),
+        (RESERVED_HEADER, "Repeated reserved header at line 5"),
+        (RESERVED_SEPARATOR, "Repeated reserved separator at line 5"),
+        ("| `crud_views.E334` | `ext` | Meaning", "Malformed reserved row at line 5:"),
+        ("| `crud_views.E334` | Meaning |", "Malformed reserved row at line 5:"),
+        ("| `crud_views.E334` | `ext` | Meaning | Extra |", "Malformed reserved row at line 5:"),
+        ("| ID | Extension | Meaning | Extra", "Malformed reserved row at line 5:"),
+        ("|---|---|---|Extra", "Malformed reserved row at line 5:"),
+        ("|---|---|", "Malformed reserved row at line 5:"),
+        ("|---|---|---|---|", "Malformed reserved row at line 5:"),
+    ):
+        with pytest.raises(AssertionError, match=re.escape(diagnostic)):
+            _reserved_ids(RESERVED_TABLE.replace(ROW_333, row + "\n" + ROW_333))
+
+
+def test_reserved_table_requires_adjacent_header_and_separator():
+    header, separator = RESERVED_HEADER, RESERVED_SEPARATOR
+    missing_header = "Expected reserved header at line 2"
+    missing_separator = "Expected reserved separator at line 3"
+    for lines, diagnostic in (
+        ([separator, ROW_332, ROW_333], missing_header),
+        ([header, ROW_332, ROW_333], missing_separator),
+        ([ROW_332, ROW_333], missing_header),
+        ([separator, header, ROW_332, ROW_333], missing_header),
+        ([ROW_332, header, separator, ROW_333], missing_header),
+        ([header, "", separator, ROW_332, ROW_333], missing_separator),
+        ([header, "|---|---|bad|", ROW_332, ROW_333], missing_separator),
+        ([header], missing_separator),
+        (["## Next"], "Expected reserved header after heading at line 1"),
+    ):
+        with pytest.raises(AssertionError, match=diagnostic):
+            _reserved_ids("\n".join([RESERVED_HEADING, *lines]))

@@ -74,6 +74,7 @@ A patch release preserves compatibility. Provisional APIs become stable only thr
 explicit promotion by the maintainer.
 
 The system-check IDs in the [check-ID reference](../reference/check_ids.md) are stable: they are never renumbered or reused; message wording is not part of this promise.
+IDs listed in the check-ID reference as reserved for extensions are never assigned to core checks.
 
 ## Theme and extension API
 

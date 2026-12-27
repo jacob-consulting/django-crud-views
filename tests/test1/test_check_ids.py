@@ -254,12 +254,20 @@ def _source_ids(root=ROOT):
     return found
 
 
-def _documented_ids(text):
-    # This page uses top-level pipe tables. Ignore HTML comments (including an
-    # unclosed one) without changing source line numbers, and ignore indented code.
+RESERVED_HEADING = "## Reserved for extensions"
+RESERVATION_LINK = "[reserved](#reserved-for-extensions)"
+EXTENSION_LINK = (
+    "[django-crud-views-extensions]"
+    "(https://django-crud-views-extensions.readthedocs.io/en/stable/reference/datetimepicker/checks/)"
+)
+
+
+def _visible_reference_lines(text):
+    # Both readers split top-level tables on every pipe. Pipes inside cells are unsupported,
+    # including escaped pipes and pipes in code spans. Keep source line numbers across comments.
     text = re.sub(r"<!--.*?(?:-->|$)", lambda match: "\n" * match[0].count("\n"), text, flags=re.S)
-    found = set()
     fence = None
+    reserved = seen_reserved = False
     for line_number, line in enumerate(text.splitlines(), 1):
         if line.expandtabs(4).startswith("    "):
             continue
@@ -271,12 +279,25 @@ def _documented_ids(text):
             elif stripped.startswith(fence):
                 fence = None
             continue
-        if fence or not stripped.startswith("|"):
+        if fence:
             continue
-        cells = [cell.strip() for cell in stripped.split("|")[1:-1]]
-        if cells == ["ID", "Meaning"] or (cells and all(re.fullmatch(r":?-+:?", cell) for cell in cells)):
+        if stripped.startswith(("# ", "## ")):
+            reserved = stripped == RESERVED_HEADING
+            if reserved:
+                assert not seen_reserved, f"Repeated reservation heading at line {line_number}"
+                seen_reserved = True
+        yield line_number, stripped, reserved
+
+
+def _documented_ids(text):
+    found = set()
+    for line_number, line, reserved in _visible_reference_lines(text):
+        if reserved or not line.startswith("|"):
             continue
-        assert stripped.endswith("|") and len(cells) == 2, f"Malformed row at line {line_number}: {line}"
+        assert line.endswith("|") and line.count("|") == 3, f"Malformed row at line {line_number}: {line}"
+        cells = [cell.strip() for cell in line.split("|")[1:-1]]
+        if cells == ["ID", "Meaning"] or all(re.fullmatch(r":?-+:?", cell) for cell in cells):
+            continue
         match = re.fullmatch(r"`([^`]+)`", cells[0])
         assert match and FULL_ID.fullmatch(match[1]), f"Malformed row at line {line_number}: {line}"
         check_id = match[1]
@@ -285,6 +306,63 @@ def _documented_ids(text):
         found.add(check_id)
     assert found, "Empty documented inventory"
     return found
+
+
+def _reserved_rows(text):
+    rows = {}
+    heading_line = header_line = None
+    has_separator = False
+    for number, line, reserved in _visible_reference_lines(text):
+        if line == RESERVED_HEADING:
+            heading_line = number
+        if not reserved or not line.startswith("|"):
+            continue
+        assert line.endswith("|") and line.count("|") == 4, f"Malformed reserved row at line {number}: {line}"
+        cells = [cell.strip() for cell in line.split("|")[1:-1]]
+        header = cells == ["ID", "Extension", "Meaning"]
+        separator = all(re.fullmatch(r":?-+:?", cell) for cell in cells)
+        if header_line is None:
+            assert header, f"Expected reserved header at line {number}"
+            header_line = number
+            continue
+        if not has_separator:
+            assert number == header_line + 1 and separator, f"Expected reserved separator at line {header_line + 1}"
+            has_separator = True
+            continue
+        assert not header, f"Repeated reserved header at line {number}"
+        assert not separator, f"Repeated reserved separator at line {number}"
+        identifier, extension, meaning = cells
+        if not identifier:
+            raise AssertionError(f"Blank reserved ID at line {number}")
+        match = re.fullmatch(r"`([^`]+)`", identifier)
+        if not match or not FULL_ID.fullmatch(match[1]):
+            raise AssertionError(f"Invalid reserved ID at line {number}")
+        code = match[1]
+        assert extension, f"Blank extension for {code} at line {number}"
+        assert meaning, f"Blank meaning for {code} at line {number}"
+        assert code not in rows, f"Duplicate reserved ID: {code} at line {number}"
+        rows[code] = extension, meaning
+    if heading_line is not None:
+        assert header_line is not None, f"Expected reserved header after heading at line {heading_line}"
+        assert has_separator, f"Expected reserved separator at line {header_line + 1}"
+    return rows
+
+
+def _reserved_ids(text):
+    return set(_reserved_rows(text))
+
+
+def _has_reservation_links(text):
+    introduction = True
+    local = external = False
+    for _, line, reserved in _visible_reference_lines(text):
+        if line.startswith("## "):
+            introduction = False
+        if introduction and RESERVATION_LINK in line:
+            local = True
+        if reserved and EXTENSION_LINK in line:
+            external = True
+    return local and external
 
 
 def _inventory_problems(source_ids, documented_ids):
@@ -670,3 +748,73 @@ def test_document_rows_are_explicit_and_order_independent():
 def test_malformed_reference_rows_fail(text, diagnostic):
     with pytest.raises(AssertionError, match=diagnostic):
         _documented_ids(text)
+
+
+RESERVATIONS = {
+    "crud_views.E332": ("`crud_views_widget_datetimepicker`", '`SOURCE` is `"vendored"` but `VENDOR_DIR` is not set.'),
+    "crud_views.E333": ("`crud_views_widget_datetimepicker`", '`SOURCE` is neither `"cdn"` nor `"vendored"`.'),
+}
+RESERVED_HEADER = "| ID | Extension | Meaning |"
+RESERVED_SEPARATOR = "|---|---|---|"
+ROW_332 = "| `crud_views.E332` | `ext` | First condition. |"
+ROW_333 = "| `crud_views.E333` | `ext` | Second condition. |"
+RESERVED_TABLE = "\n".join([RESERVED_HEADING, RESERVED_HEADER, RESERVED_SEPARATOR, ROW_332, ROW_333])
+
+
+def test_extension_reservations_are_listed():
+    text = REFERENCE.read_text()
+    assert _reserved_rows(text) == RESERVATIONS
+    assert _reserved_ids(text) == {"crud_views.E332", "crud_views.E333"}
+    headings = [line for _, line, _ in _visible_reference_lines(text) if line.startswith("## ")]
+    start = headings.index("## Workflow dependencies")
+    assert headings[start + 1 : start + 3] == [RESERVED_HEADING, "## Writing a project check"]
+    assert _has_reservation_links(text)
+    moved_local = text.replace(RESERVATION_LINK, "").replace(
+        RESERVED_HEADING, f"{RESERVED_HEADING}\n{RESERVATION_LINK}"
+    )
+    moved_external = text.replace(EXTENSION_LINK, "").replace(RESERVATION_LINK, f"{RESERVATION_LINK}\n{EXTENSION_LINK}")
+    for changed in (moved_local, moved_external):
+        visible = [line for _, line, _ in _visible_reference_lines(changed)]
+        assert [line for line in visible if line.startswith("## ")] == headings
+        assert RESERVATION_LINK in "\n".join(visible) and EXTENSION_LINK in "\n".join(visible)
+        assert not _has_reservation_links(changed)
+
+
+def test_reserved_section_boundaries():
+    before = "| `viewset.E001` | First core condition. |"
+    after = "| `crud_views.W332` | Core warning. |"
+    text = "\n".join(["## Core", before, RESERVED_TABLE, "## Next", after])
+
+    def check_inventories(page):
+        assert _documented_ids(page) == {"viewset.E001", "crud_views.W332"}
+        assert _reserved_ids(page) == {"crud_views.E332", "crud_views.E333"}
+
+    check_inventories(text)
+    check_inventories(text.replace(ROW_333, "### Nested\n" + ROW_333).replace("## Next", "# Next"))
+    split = text.replace(ROW_333, f"## Peer\n{RESERVED_HEADING}\n{RESERVED_HEADER}\n{RESERVED_SEPARATOR}\n{ROW_333}")
+    with pytest.raises(AssertionError, match="Repeated reservation heading at line 8"):
+        _reserved_ids(split)
+
+    for hidden in ("<!--\n{}\n-->", "```markdown\n{}\n```", "~~~\n{}\n~~~", "    {}", "\t{}"):
+        check_inventories(text.replace(before, hidden.format(RESERVED_HEADING) + "\n" + before))
+        check_inventories(text.replace(ROW_333, hidden.format("## Hidden peer") + "\n" + ROW_333))
+        for row, remaining in ((ROW_332, "crud_views.E333"), (ROW_333, "crud_views.E332")):
+            assert _reserved_ids(text.replace(row, hidden.format(row))) == {remaining}
+            check_inventories(text.replace(row, row + "\n" + hidden.format(row)))
+
+    unclosed = RESERVED_TABLE.replace(ROW_333, "<!--\n" + ROW_333)
+    assert _reserved_ids(unclosed) == {"crud_views.E332"}
+
+
+def test_reservation_visibility():
+    text = REFERENCE.read_text()
+    code = "crud_views.E332"
+    row = next(line for line in text.splitlines() if line.startswith(f"| `{code}`"))
+    owner, meaning = RESERVATIONS[code]
+    for extension, condition in (("`other`", meaning), (owner, "Wrong condition.")):
+        changed = f"| `{code}` | {extension} | {condition} |"
+        page = text.replace(row, f"{changed}\n<!--\n{row}\n-->")
+        assert _reserved_ids(page) == set(RESERVATIONS)
+        rows = _reserved_rows(page)
+        assert rows[code] == (extension, condition)
+        assert rows != RESERVATIONS

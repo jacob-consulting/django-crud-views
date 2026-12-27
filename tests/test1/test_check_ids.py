@@ -388,6 +388,52 @@ def _section(text, heading, level=2):
     return match[1] if match else ""
 
 
+RESERVATION_NOTE = """\
+- **[Reserved check IDs](docs/reference/check_ids.md#reserved-for-extensions)** (#476) — Core reserves
+  `crud_views.E332` and `crud_views.E333` for `crud_views_widget_datetimepicker`. Core never assigns IDs
+  listed as reserved for extensions to its own checks."""
+
+
+def _has_reservation_note(changelog):
+    release = current_release_section(changelog, version="Unreleased")
+    if len(re.findall(r"#476\b", release)) != 1 or release.splitlines().count("### Maintenance") != 1:
+        return False
+    maintenance = _section(release, "Maintenance", 3)
+    for bullet in re.split(r"(?=^- )", maintenance, flags=re.MULTILINE):
+        lines = bullet.splitlines()
+        while lines and not lines[-1].strip():
+            lines.pop()
+        if lines == RESERVATION_NOTE.splitlines():
+            return True
+    return False
+
+
+def test_unreleased_reservation_note():
+    changelog = (ROOT / "CHANGELOG.md").read_text()
+    assert _has_reservation_note(changelog)
+    note = RESERVATION_NOTE
+    rc1 = current_release_section(changelog, version="1.0.0rc1")
+    moved = changelog.replace(note, "").replace(rc1, rc1.replace("### Maintenance", f"### Maintenance\n\n{note}", 1))
+    assert note in _section(current_release_section(moved, version="1.0.0rc1"), "Maintenance", 3)
+    for changed in (
+        moved,
+        changelog.replace(note, note + " Extra text."),
+        changelog.replace(note, note + "\n  Extra line."),
+        changelog.replace(note, note + "\n- Another entry (#476)."),
+        changelog.replace(note, note + "\n\n### Maintenance"),
+        changelog.replace("### Added", "### Added\n\n- See #476.", 1),
+        changelog.replace("### Added", "### Added\n\n- Related (#476, #500).", 1),
+    ):
+        assert changed != changelog
+        assert not _has_reservation_note(changed)
+    for changed in (
+        changelog.replace(note, f"- Earlier entry.\n{note}\n- Later entry."),
+        changelog.replace("### Added", "### Added\n\n- See #4760.", 1),
+    ):
+        assert changed != changelog
+        assert _has_reservation_note(changed)
+
+
 def _migration_problems(guide, changelog):
     problems = []
     section = _section(guide, "System check identifiers")

@@ -53,6 +53,12 @@
   declarations against your project's rules. Call `url_configuration_loaded()` to discover views imported
   through URLconfs before taking a snapshot of registered ViewSets with `ViewSet.registered()`.
 
+### Maintenance
+
+- **[Reserved check IDs](docs/reference/check_ids.md#reserved-for-extensions)** (#476) — Core reserves
+  `crud_views.E332` and `crud_views.E333` for `crud_views_widget_datetimepicker`. Core never assigns IDs
+  listed as reserved for extensions to its own checks.
+
 ## 1.0.0rc1 — 2026-12-07
 
 Upgrading from 0.29.x? See [Migrating to 1.0.0](docs/migrating-1.0.md).

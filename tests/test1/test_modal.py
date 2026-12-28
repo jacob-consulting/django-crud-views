@@ -1,6 +1,5 @@
 """
 Tests for cv_modal: Bootstrap 5 modal rendering via X-CV-Modal content negotiation.
-Spec: superpowers/specs/2026-07-14-bootstrap-modals-design.md
 """
 
 import pytest

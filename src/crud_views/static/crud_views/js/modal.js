@@ -1,7 +1,7 @@
 /**
  * CrudViews modal: fetch-based modal rendering for views with cv_modal = True.
  *
- * Protocol (see the modals design spec, 2026-07-14, under superpowers/specs):
+ * Protocol:
  *   GET  url  + X-CV-Modal: true  -> 200 modal partial (modal-header + modal-body)
  *   POST form + X-CV-Modal: true  -> 204 + X-CV-Redirect header (success: navigate)
  *                                 -> 422 + re-rendered partial   (validation errors: swap)

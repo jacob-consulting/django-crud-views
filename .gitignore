@@ -23,6 +23,7 @@ coverage-js
 examples/bootstrap5/staticfiles/
 
 .superpowers/
+/superpowers/
 .playwright-mcp/
 
 # local GSD install (opencode agents with pinned models)

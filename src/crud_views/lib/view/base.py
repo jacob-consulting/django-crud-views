@@ -165,7 +165,7 @@ class CrudView(metaclass=CrudViewMetaClass):
     # defaults map (CRUD_VIEWS_LABEL_MODE_DEFAULTS, package default label)
     cv_form_actions_label_mode: dict[str, str] | None = None
 
-    # modal rendering (Bootstrap 5 theme; see superpowers/specs/2026-07-14-bootstrap-modals-design.md)
+    # modal rendering (Bootstrap 5 theme)
     cv_modal: bool = False  # opt-in: action buttons open this view in a modal
     cv_modal_size: str = ""  # "" | "sm" | "lg" | "xl" (semantic; the modal adapter maps them)
     cv_modal_supported: bool = False  # phase gate: which view types may set cv_modal

@@ -51,6 +51,8 @@ urlpatterns = cv_author.urlpatterns + cv_book.urlpatterns + cv_contract.urlpatte
 That's the real, runnable code of the [tutorial](getting_started/index.md) — a CI check
 keeps this page and the tutorial in sync with the example project.
 
+See [AI assistants](ai.md) for the Claude Code skill and ready-made prompts for Claude and ChatGPT.
+
 ## Why developers use it
 
 - **Skip the CRUD boilerplate** — one ViewSet replaces a pile of near-identical

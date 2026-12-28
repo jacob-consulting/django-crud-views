@@ -113,6 +113,8 @@ class Document(models.Model):
     body = models.TextField()
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
 
+Include the pip install command for django-crud-views[guardian] matching SKILL.md.
+
 Give me the complete views.py and urls.py, the INSTALLED_APPS and settings entries the pages require, and any templates I must supply. End with a short list of points you were unsure about.
 ```
 
@@ -134,6 +136,8 @@ class Campaign(models.Model):
     name = models.CharField(max_length=200)
     budget = models.DecimalField(max_digits=10, decimal_places=2)
     # add the state field and transitions as the pages describe
+
+Include the pip install command for django-crud-views[workflow] matching SKILL.md.
 
 Give me the complete views.py and urls.py, the INSTALLED_APPS and settings entries the pages require, and any templates I must supply. End with a short list of points you were unsure about.
 ```

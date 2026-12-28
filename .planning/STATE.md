@@ -6,10 +6,10 @@ current_phase_name: "Make the tutorial runnable part by part, with a checkpoint 
 current_plan: 5
 status: verifying
 stopped_at: Phase 08.5 complete, ready to verify Phase 06.69
-last_updated: "2026-12-27T13:11:09.153Z"
-last_activity: 2026-12-27
-last_activity_desc: "Phase 08.5 shipped as PR #502"
-state_head: 55ec58643d72f64ce49c9bb3054ab62bf3b85fcb
+last_updated: "2026-12-28T19:37:33.096Z"
+last_activity: 2026-12-28
+last_activity_desc: "Completed quick task 261228-qtp — Add the AI assistants guide and ready-made prompts (#477)"
+state_head: 0325fd9d54f3b6da30c9bfd753c7c26b4d900e1b
 progress:
   total_phases: 90
   completed_phases: 87
@@ -34,7 +34,7 @@ Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test
 Current Plan: 5
 Total Plans in Phase: 5
 Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
-Last activity: 2026-12-27 -- Phase 08.5 shipped as PR #502
+Last activity: 2026-12-28 - Completed quick task 261228-qtp — Add the AI assistants guide and ready-made prompts (#477)
 Next: $gsd-verify-work 06.69
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -348,3 +348,4 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | 261207-k35 | Refresh README and landing page features and scope (#472) | 2026-12-07 | 7429fe8e | — | [261207-k35-update-readme-and-landing-page-scope-and](./quick/261207-k35-update-readme-and-landing-page-scope-and/) |
 | 261215-iuw | Honor default model managers in core and Guardian ViewSets (#481) | 2026-12-15 | aa45cd33 | Verified | [261215-iuw-fix-issue-481-default-model-managers](./quick/261215-iuw-fix-issue-481-default-model-managers/) |
 | 261220-d4p | Document the default model manager fix (issue 481) | 2026-12-20 | c63b3120 | — | [261220-d4p-document-the-default-model-manager-fix-i](./quick/261220-d4p-document-the-default-model-manager-fix-i/) |
+| 261228-qtp | Add the AI assistants guide and ready-made prompts (#477) | 2026-12-28 | 0325fd9d | Needs Review | [261228-qtp-issue-477](./quick/261228-qtp-issue-477/) |

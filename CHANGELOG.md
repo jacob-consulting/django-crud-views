@@ -52,6 +52,8 @@
 - **[Writing a project check](docs/reference/check_ids.md#writing-a-project-check)** (#492) — Check view
   declarations against your project's rules. Call `url_configuration_loaded()` to discover views imported
   through URLconfs before taking a snapshot of registered ViewSets with `ViewSet.registered()`.
+- **[AI assistants](docs/ai.md)** (#477) — Install the Claude Code skill or try four ready-made prompts
+  for CRUD views, nested ViewSets, per-object permissions and workflows in Claude or ChatGPT.
 
 ### Maintenance
 

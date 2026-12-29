@@ -1,93 +1,93 @@
 ---
-last_mapped_commit: 0683da56be4534fd1422141562d0f9c2fbf4ac73
-last_mapped_at: 2026-12-23
+last_mapped_commit: 5486e925deebe55fe5d2b41f5225382596ededb5
+last_mapped_at: 2026-12-29
 ---
 # External Integrations
 
-**Analysis Date:** 2026-12-23
+**Analysis Date:** 2026-12-29
 
 ## APIs & External Services
 
-**Django and extension libraries**
+**Django package integrations**
 
-- Consumer Django projects supply ORM models, URLs, request users, templates, messages, and settings. A ViewSet registers Django class-based views and generates their routes (`src/crud_views/lib/view/base.py`, `src/crud_views/lib/viewset/__init__.py`, `src/crud_views/lib/settings.py`).
-- django-tables2 (`django_tables2`) provides table rendering, ordering, and pagination. `ListViewTableMixin` passes the hosting view, defaults to ten rows per page, and the stock header uses effective ordering for the sorting icon and `aria-sort` (`src/crud_views/lib/views/mixins.py`, `src/crud_views/lib/table/table.py`, `src/crud_views/templates/crud_views/table/bootstrap5.html`, `docs/reference/list_view.md`). django-filter (`django_filters`) supplies list filtering and integrates with crispy filter forms and optional session persistence (`src/crud_views/lib/views/mixins.py`).
-- `LinkChildColumn`, `LinkDetailColumn`, and `UUIDLinkDetailColumn` check the destination by default using `table.view.request.user`. They evaluate known ancestors, destination permission, and state. A refused detail link leaves the ID readable. A refused child link renders an empty cell or a disabled label according to the target. For a nested detail link, the immediate parent comes from the existing request guard. A caller-owned `linkify` callback can explicitly call `check_link_access`; a built-in column can use `check_access=False` while the destination retains its request authorization (`src/crud_views/lib/table/columns.py`, `src/crud_views/lib/link_access.py`, `src/crud_views/templates/crud_views/columns/child_disabled.html`, `docs/reference/list_view.md`, `docs/reference/link_access.md`).
-- Checked child cells isolate the template and context for each render. The stock `as_values()` behavior documented for django-tables2 2.5.3 and 3.0.1 keeps the child label on allow and disable and exports an empty cell on hide. Validate application-specific overrides against the desired export output (`src/crud_views/lib/table/columns.py`, `tests/test1/test_table_link_access.py`, `docs/reference/list_view.md`).
-- django-crispy-forms (`crispy_forms`) and crispy-bootstrap5 render form layouts, formsets, workflow forms, and filter controls with the host's configured template pack (`src/crud_views/lib/crispy/`, `src/crud_views/lib/formsets/`, `src/crud_views_workflow/lib/views.py`, `examples/bootstrap5/project/settings.py`).
-- The `workflow` extra supplies django-fsm-2 (`django_fsm`) and its admin integration. Consumer models may opt into `ConcurrentTransitionMixin`; a concurrent-save refusal becomes a `ValidationError` with code `concurrent_transition`, which the workflow view displays after a scoped reload (`pyproject.toml`, `src/crud_views_workflow/lib/execution.py`, `src/crud_views_workflow/lib/views.py`, `docs/reference/workflow_view.md`).
-- The `polymorphic` extra uses `polymorphic` and Django content types for the create type picker and subclass forms. The `ordered` extra uses `ordered_model` for up/down actions (`pyproject.toml`, `src/crud_views_polymorphic/lib/`, `src/crud_views/lib/views/action_ordered.py`).
+- Install `crud_views` and configure the Bootstrap 5 crispy template pack as in `examples/bootstrap5/project/settings.py`. The table and filter mixins combine django-tables2 and django-filter in `src/crud_views/lib/views/mixins.py`.
+- Enable `crud_views_object_detail` for property grids through `src/crud_views_object_detail/lib/views.py`. Add `crud_views_experimental` to `INSTALLED_APPS` to register navigation checks in `src/crud_views_experimental/apps.py`.
+- Install the `workflow` extra for django-fsm transitions. `src/crud_views_workflow/lib/execution.py` executes transitions through Django transactions. `src/crud_views_workflow/checks.py` checks the FSM and admin modules.
+- Install the `polymorphic` extra for the content type picker in `src/crud_views_polymorphic/lib/create_select.py` and type-specific forms in `src/crud_views_polymorphic/lib/create.py`.
+- Install the `ordered` extra to enable ordering actions. `src/crud_views/lib/ordered.py` resolves the optional model class for `src/crud_views/lib/views/action_ordered.py`.
 
-**Themes and browser assets**
+**Add-ons and developer tools**
 
-- The Bootstrap example loads Bootstrap 5.3.3 via jsDelivr, Font Awesome 6.7.2 via cdnjs, and jQuery 3.7.1 via code.jquery.com for formsets. Hosts own these framework and icon assets (`examples/bootstrap5/project/templates/project/base.html`, `src/crud_views/lib/icons.py`).
-- Theme apps precede core in `INSTALLED_APPS` and replace same-name templates. Register browser namespace, tooltip placements, and data prefix at startup via `register_js_namespace`, `register_tooltip_placements`, and `register_data_prefix`. Theme styling can use the icon and button-class registries, label-mode defaults, and CSS tokens (`docs/reference/theme.md`, `src/crud_views/lib/__init__.py`, `src/crud_views/lib/js_config.py`, `src/crud_views/lib/button_classes.py`, `src/crud_views/lib/view/label_mode.py`).
-- Asset registration supports local staticfiles paths and external URLs with integrity and crossorigin metadata. Optional `django-pipeline` integration exposes lazy local source lists via `cv_sources('js')` and `cv_sources('css')`. `CRUD_VIEWS_ASSETS_BUNDLED` controls direct local emission (`src/crud_views/lib/assets.py`, `src/crud_views/lib/pipeline.py`, `src/crud_views/lib/settings.py`). The vendoring helper downloads declared files to project-owned static directories and records their version (`src/crud_views/lib/vendor.py`).
-- The docs and README link the Bootstrap, CoreUI, and Tabler demos. The Bootstrap example's `/theming/` gallery serves the captures from `docs/assets/theming/` through Django staticfiles; provenance lives in `examples/bootstrap5/theming/CAPTURES.md` (`README.md`, `docs/index.md`, `docs/getting_started/demo.md`, `examples/bootstrap5/project/settings.py`, `examples/bootstrap5/theming/templates/theming/index.html`).
-- MkDocs uses the Read the Docs theme and awesome-pages navigation. Diagrams load Mermaid 11.4.1 via jsDelivr (`mkdocs.yml`, `docs/.pages`, `docs/js/mermaid-init.js`).
+- Reserve `crud_views.E332` and `crud_views.E333` for the external `crud_views_widget_datetimepicker` app. `docs/reference/check_ids.md` assigns these IDs to the vendored directory and source selection checks respectively. Use `tests/test1/test_check_ids.py` when adding checks.
+- `docs/ai.md` documents the Claude Code skills from `jacob-consulting/skills`. The optional `django-crud-views-extensions` plugin covers widget apps. The plugin version `1.0.0-rc.1` corresponds to package version `1.0.0rc1`.
+- `.github/workflows/downstream.yml` runs advisory compatibility suites for the Tabler and CoreUI themes against the installed core revision.
 
 ## Data Storage
 
 **Databases**
 
-- Consumers choose the database through `DATABASES`; the library uses Django's ORM. Core and Guardian ViewSets use the model's `_default_manager` when constructing their default scope. Guardian preserves an explicitly supplied queryset. The model's manager order or `Meta.default_manager_name` selects the default (`pyproject.toml`, `src/crud_views/lib/viewset/__init__.py`, `src/crud_views_guardian/lib/viewset.py`, `docs/reference/querysets.md`).
-- `WorkflowInfo` stores actor, transition, states, timestamp, comment, JSON data, and a generic object reference. The engine saves the target and adds its history in one transaction on the selected write alias. A refused save rolls back that transaction (`src/crud_views_workflow/models.py`, `src/crud_views_workflow/migrations/`, `src/crud_views_workflow/lib/execution.py`).
-- Guardian persists grants in its own Django models (`src/crud_views_guardian/lib/viewset.py`, `src/crud_views_guardian/lib/permissions.py`). Nested ancestor authorization has an explicit default-database boundary (`src/crud_views/lib/ancestor_db.py`). The examples use SQLite, and tests configure in-memory default and shard databases (`examples/bootstrap5/project/settings.py`, `tests/test1/conftest.py`).
+- The host configures Django ORM connections through `DATABASES`. `tests/test1/conftest.py` defines two SQLite connections. The demo uses SQLite and migrates and seeds its database at startup in `render.yaml`.
+- Apply the workflow migrations in `src/crud_views_workflow/migrations/` when enabling the app. `src/crud_views_workflow/models.py` records transition history in `WorkflowInfo` with a generic object reference, actor, timestamp, comment and JSON data.
 
 **File storage**
 
-- The host supplies Django file and staticfiles storage. Package-local templates and assets ship inside the wheel; the demo collects production static assets with WhiteNoise's `CompressedManifestStaticFilesStorage` and uses local `FileSystemStorage` for files (`pyproject.toml`, `src/crud_views/static/`, `render.yaml`, `examples/bootstrap5/project/settings_demo.py`).
+- `src/crud_views/lib/assets.py` registers local static paths and external URLs. Django resolves local assets through staticfiles. In bundled mode, configure the bundler to deliver local assets and let the template tags emit external entries.
+- `src/crud_views/checks.py` checks bundle membership and mixed local and remote sources. The demo collects static files in `render.yaml` and serves them through WhiteNoise in `examples/bootstrap5/project/settings_demo.py`.
 
-**Caching**
+**Caching and sessions**
 
-- Django sessions store ViewSet UI and filter state. The demo uses `LocMemCache` for rate limits and runs one Gunicorn worker (`src/crud_views/lib/session.py`, `src/crud_views/lib/views/mixins.py`, `examples/bootstrap5/project/settings_demo.py`, `render.yaml`).
-- Guardian's `ObjectPermissionChecker` lives on the supplied Python user instance. Built-in links, row actions, and ancestor checks reuse direct and group grants for each object as those grants load. Per-destination permission and state still run separately, and a new normal request receives a fresh checker. Guardian queryset filtering remains independent of this checker (`src/crud_views_guardian/lib/permissions.py`, `src/crud_views_guardian/lib/ancestors.py`, `src/crud_views_guardian/lib/viewset.py`, `tests/test1/test_table_link_access.py`, `docs/reference/guardian.md`).
+- `src/crud_views/lib/session.py` serializes ViewSet and view state into `request.session` under `CRUD_VIEWS_SESSION_DATA_KEY`, which defaults to `viewset` in `src/crud_views/lib/settings.py`.
+- The single-worker demo uses Django's local memory cache for rate limiting in `examples/bootstrap5/project/settings_demo.py`.
 
 ## Authentication & Identity
 
-- Django auth supplies `request.user`, model permissions, and permission mixins. Nested ViewSets apply their configured ancestor policy (`src/crud_views/lib/view/base.py`, `src/crud_views/lib/ancestor_policy.py`, `src/crud_views/lib/ancestors.py`).
-- Core and Guardian collection links can use an application role on the supplied parent. Guardian lists delegate to `cv_has_access_for_parent` after admission. Nested Guardian creates use `cv_create_has_access` instead. Neither hook authorizes a request or filters rows (`src/crud_views_guardian/lib/mixins.py`, `src/crud_views_guardian/lib/views.py`, `docs/reference/guardian.md`).
-- The `guardian` extra adds django-guardian object checks and filtered querysets. Test and sample settings install `guardian.backends.ObjectPermissionBackend` alongside Django's model backend. Guardian policies cover global permission fallbacks and anonymous behavior (`pyproject.toml`, `src/crud_views_guardian/lib/viewset.py`, `src/crud_views_guardian/lib/views.py`, `tests/test1/conftest.py`, `examples/bootstrap5/project/settings.py`, `docs/reference/guardian.md`).
+**Django authentication**
+
+- `src/crud_views/lib/view/base.py` implements permission checks for protected views. Configure the manage group through `CRUD_VIEWS_MANAGE_GROUP` in `src/crud_views/lib/settings.py`.
+- For object permissions install the `guardian` extra and configure `guardian.backends.ObjectPermissionBackend` alongside Django's model backend as in `tests/test1/conftest.py`. Use `GuardianViewSet` from `src/crud_views_guardian/lib/viewset.py` and its matching views in `src/crud_views_guardian/lib/views.py`.
 
 ## Monitoring & Observability
 
-- Django system checks validate settings, ViewSets, assets, templates, and Guardian configuration. Python logging follows host configuration (`src/crud_views/checks.py`, `src/crud_views_guardian/checks.py`, `src/crud_views/lib/exceptions.py`, `examples/bootstrap5/project/settings.py`).
-- Experimental navigation exposes call-time diagnostics through `crud_views.experimental.navigation`. Manage views and access traces provide application-level developer diagnostics (`src/crud_views_experimental/navigation/_diagnostics.py`, `src/crud_views/lib/views/manage.py`, `src/crud_views/lib/access_trace.py`).
-- Codecov receives matrix XML coverage from CI and release tests. Application-level error tracking is host-owned (`.github/workflows/tests.yml`, `.github/workflows/publish.yml`, `codecov.yml`, `pyproject.toml`).
+**Error tracking**
+
+- Django system checks report configuration problems through `src/crud_views/checks.py` and app-specific checks such as `src/crud_views_guardian/checks.py`. Use `python manage.py check` and look up IDs in `docs/reference/check_ids.md`.
+
+**Logs and reports**
+
+- The host handles Django request logging. CI uploads coverage to Codecov through `.github/workflows/tests.yml` using `codecov.yml`. Demo smoke checks run in `.github/workflows/demo.yml`.
 
 ## CI/CD & Deployment
 
 **Hosting**
 
-- GitHub Actions publishes version tags to PyPI with trusted publishing and the `pypi` environment. The publish job depends on the release Python matrix, docs build, and lint, then builds and validates both archives (`.github/workflows/publish.yml`, `scripts/check_dist.py`).
-- Read the Docs builds from the MkDocs configuration and docs requirements. A separate CI check builds docs in strict mode and validates navigation (`.readthedocs.yaml`, `mkdocs.yml`, `docs/requirements.txt`, `.github/workflows/docs.yml`).
-- The Render Blueprint controls the public Bootstrap example deployment. GitHub Actions requests release-tag deploys and scheduled demo resets through the Render API and smoke-checks login and admin (`render.yaml`, `.github/workflows/demo.yml`).
+- `.github/workflows/publish.yml` builds and publishes the Python distribution to PyPI using GitHub OIDC. Read the Docs builds the documentation using `.readthedocs.yaml` and `mkdocs.yml`.
+- The Render demo uses Gunicorn on a free service with ephemeral storage in `render.yaml`. `.github/workflows/demo.yml` calls the Render API for deployment and reset jobs.
 
 **CI pipeline**
 
-- Main push and PR checks run library and example matrices, a dedicated installed-package runtime-floor job, JS unit tests, Ruff, distribution and navigation checks, and gettext checks. README setup is tested on Linux, macOS, and Windows (`.github/workflows/tests.yml`, `.github/workflows/js.yml`, `.github/workflows/lint.yml`, `.github/workflows/readme-examples.yml`, `noxfile.py`).
-- The advisory downstream workflow tests CoreUI and Tabler with Python 3.13 and Django 6.1 against the selected local core checkout and verifies installed core provenance. It runs on matching PR paths, weekly, and by manual dispatch (`.github/workflows/downstream.yml`).
-- Tools and docs workflows install with `--require-hashes --only-binary :all:`. Update each `.in` source and regenerate its `.txt` requirements (`.github/requirements/ci.in`, `.github/requirements/ci.txt`, `docs/requirements.in`, `docs/requirements.txt`).
+- GitHub Actions runs the Nox matrix and dependency floors in `.github/workflows/tests.yml`, JavaScript checks in `.github/workflows/js.yml`, lint in `.github/workflows/lint.yml` and strict documentation builds in `.github/workflows/docs.yml`.
+- `.github/workflows/readme-examples.yml` checks the README examples independently of the development tools.
 
 ## Environment Configuration
 
-**Settings and environment variables**
+**Required environment variables**
 
-- Reusable package configuration is through host Django settings (`src/crud_views/lib/settings.py`). Render selects `DJANGO_SETTINGS_MODULE`, generates `SECRET_KEY`, and supplies `RENDER_EXTERNAL_HOSTNAME` and `PORT` (`render.yaml`, `examples/bootstrap5/project/settings_demo.py`).
-- CI uses secrets `CODECOV_TOKEN`, `RENDER_API_KEY`, and `RENDER_SERVICE_ID`; deployment smoke checks use the repository variable `DEMO_URL`. PyPI authentication uses the GitHub OIDC identity (`.github/workflows/tests.yml`, `.github/workflows/demo.yml`, `.github/workflows/publish.yml`).
-- Test controls include `CV_ACCESS_RECORD_REQUESTS`, `CV_I18N_REAL`, and `CV_MANAGE_SCHEMA_EXPORT_DIR` (`noxfile.py`). Downstream provenance uses `CRUD_VIEWS_SPEC`, `CORE_CHECKOUT`, `CORE_SHA`, `PR_HEAD_SHA`, and `NOX_ENVDIR` (`.github/workflows/downstream.yml`).
+- The host supplies Django settings. For the demo, `render.yaml` sets `DJANGO_SETTINGS_MODULE` to `project.settings_demo` and generates `SECRET_KEY`. `examples/bootstrap5/project/settings_demo.py` reads the Render hostname from `RENDER_EXTERNAL_HOSTNAME`.
+
+**Secrets location**
+
+- `.github/workflows/demo.yml` reads `RENDER_API_KEY` and `RENDER_SERVICE_ID` from GitHub Actions secrets and `DEMO_URL` from Actions variables.
 
 ## Webhooks & Callbacks
 
 **Incoming**
 
-- GitHub events drive testing, release, and demo automation (`.github/workflows/tests.yml`, `.github/workflows/publish.yml`, `.github/workflows/demo.yml`). Browser modals and formsets call host Django endpoints. Invalid modal forms return 422 and successful submissions return 204 with `X-CV-Redirect` (`src/crud_views/lib/views/mixins.py`, `src/crud_views/lib/formsets/mixins.py`).
+- No webhook handlers detected in the six apps listed in `pyproject.toml`. Host URL configuration mounts the ViewSet routes supplied by `src/crud_views/lib/viewset/__init__.py`.
 
 **Outgoing**
 
-- The deployment workflow calls Render and polls the configured demo URL. The vendoring helper downloads declared assets, and the browser loads CDN assets selected by the host (`.github/workflows/demo.yml`, `src/crud_views/lib/vendor.py`, `examples/bootstrap5/project/templates/project/base.html`).
-- Consumers can schedule external side effects in `cv_on_commit()`. Workflow views pass `context['workflow_info']` to the hook on the selected database alias after commit, and expose `on_transition()` for database follow-ups inside the transaction (`src/crud_views/lib/view/base.py`, `src/crud_views_workflow/lib/views.py`).
+- No outgoing application webhooks detected in `src/`. The Render API calls belong to `.github/workflows/demo.yml`.
 
 ---
 
-*Integration audit: 2026-12-23*
+*Integration audit: 2026-12-29*

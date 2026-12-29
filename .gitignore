@@ -23,6 +23,7 @@ coverage-js
 examples/bootstrap5/staticfiles/
 
 .superpowers/
+/superpowers/
 .playwright-mcp/
 
 # local GSD install (opencode agents with pinned models)
@@ -30,12 +31,7 @@ examples/bootstrap5/staticfiles/
 
 # gsd-cli project configuration
 !/.gitignore
-!/gsd-cli.config.json
-!/.planning/config.default.json
 /.planning/config.json
-/.planning/.gsd-cli-*
-/.planning/.gsd-cli.lock
-/.gsd-cli-tmp-*
 # BEGIN gsd-cli generated Claude agents
 /.claude/agents/gsd-advisor-researcher.md
 /.claude/agents/gsd-ai-researcher.md
@@ -74,3 +70,9 @@ examples/bootstrap5/staticfiles/
 /.claude/agents/gsd-user-profiler.md
 /.claude/agents/gsd-verifier.md
 # END gsd-cli generated Claude agents
+
+# gsd-cli project configuration
+!/.gsd-cli/policy.json
+!/.gsd-cli/config.default.json
+/.gsd-cli/local/
+.gsd-cli-tmp-*

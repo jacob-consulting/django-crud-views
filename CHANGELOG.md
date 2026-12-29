@@ -34,6 +34,9 @@
 
 - **Default model managers** (#481): core and Guardian ViewSets use the configured default manager,
   supporting renamed managers and respecting filtered defaults while preserving explicitly supplied Guardian querysets.
+- **Guardian check order** (#492) — The composition check now loads included URLconfs itself, so it can report
+  `crud_views_guardian.E001` on the first pass. The bulk check independently discovers views before checking
+  for `crud_views_guardian.W002`. Both checks still inspect registered views if discovery fails.
 
 ### Added
 
@@ -46,6 +49,17 @@
 - **[Permissions and access](docs/reference/permissions_and_access.md)** (#489) — Use the new
   `CrudView.cv_check_request()` hook to authorize requests after ancestor admission and before the handler.
   The default returns `None` and lets dispatch continue.
+- **[Writing a project check](docs/reference/check_ids.md#writing-a-project-check)** (#492) — Check view
+  declarations against your project's rules. Call `url_configuration_loaded()` to discover views imported
+  through URLconfs before taking a snapshot of registered ViewSets with `ViewSet.registered()`.
+- **[AI assistants](docs/ai.md)** (#477) — Install the Claude Code skill or try four ready-made prompts
+  for CRUD views, nested ViewSets, per-object permissions and workflows in Claude or ChatGPT.
+
+### Maintenance
+
+- **[Reserved check IDs](docs/reference/check_ids.md#reserved-for-extensions)** (#476) — Core reserves
+  `crud_views.E332` and `crud_views.E333` for `crud_views_widget_datetimepicker`. Core never assigns IDs
+  listed as reserved for extensions to its own checks.
 
 ## 1.0.0rc1 — 2026-12-07
 

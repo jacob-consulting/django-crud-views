@@ -123,8 +123,6 @@ To rehearse the demo settings locally: `DJANGO_SETTINGS_MODULE=project.settings_
 RENDER_EXTERNAL_HOSTNAME=localhost python manage.py collectstatic --noinput`, then start gunicorn as in
 `render.yaml`.
 
-## Claude Code skill
+## AI assistants
 
-A [Claude Code](https://docs.claude.com/en/docs/claude-code) skill for building with `django-crud-views`
-is maintained in a separate repository: [jacob-consulting/skills](https://github.com/jacob-consulting/skills).
-It is no longer bundled inside this repository.
+See [AI assistants](../ai.md) to install the Claude Code skill or try a prompt in Claude or ChatGPT.

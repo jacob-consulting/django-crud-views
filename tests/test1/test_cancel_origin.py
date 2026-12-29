@@ -1,7 +1,6 @@
 """
 Dynamic cancel button target: the origin view key travels in the link's query string,
 the target view resolves it through cv_cancel_keys.
-Spec: superpowers/specs/2026-09-08-cancel-button-origin-design.md
 """
 
 import re

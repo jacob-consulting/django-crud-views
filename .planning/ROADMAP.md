@@ -110,6 +110,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 08.3: Plain views: a public request check after the ancestor guard (#489) (INSERTED)** - Let projects check a request once ancestors are authorized and before the handler runs. (completed 2026-12-23)
 - [x] **Phase 08.4: Discover registered ViewSets for project checks (#492) (INSERTED)** - Let project checks find views registered through the URLconf and make Guardian checks independent of run order. (completed 2026-12-25)
 - [x] **Phase 08.5: Reserve E332 and E333 for the datetimepicker extension (#476) (INSERTED)** - Keep core checks from reusing the extension's IDs so each silencing entry still targets one condition. (completed 2026-12-27)
+- [ ] **Phase 08.6: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (INSERTED)** - For 1.0.0rc2, let one declaration hide a control the user may not use and disable one that only the state refuses.
 
 ## Backlog decisions
 
@@ -3645,6 +3646,31 @@ Keep the change to documentation, inventory tests and the changelog. Leave runti
 Plans:
 - [x] 08.5-01-PLAN.md — Document the two datetimepicker reservations, reject core reuse and verify the Unreleased entry alongside the rc1 migration.
 
+### Phase 08.6: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (INSERTED)
+
+**Goal:** Let a project declare once, per ViewSet or per view that a control is hidden when the user lacks the permission and shown disabled when only the state refuses, wherever the package renders a link to the target.
+**Requirements:** [Issue #494, GSD handover D-01–D-14](https://github.com/jacob-consulting/django-crud-views/issues/494#gsd-handover)
+**Depends on:** Phase 8
+**Release:** 1.0.0rc2
+
+Line numbers in the handover refer to [5198b879](https://github.com/jacob-consulting/django-crud-views/commit/5198b879c654f84abe8b9d038cd57751f748f56b).
+Accept a mapping with the keys `permission` and `state` next to `"hide"` and `"disable"` on the view, the ViewSet and the setting. Change no default and nothing for a declared string.
+Leave request checks, detail-link columns, `check_access=False`, the bulk toolbar, the access trace and the leaf template contract unchanged. Update the companion skill in `jacob-consulting/skills` as its own change (D-13).
+
+**Success Criteria** ([six acceptance checks](https://github.com/jacob-consulting/django-crud-views/issues/494#acceptance-checks)):
+
+1. Resolution: for the four mappings and both strings, `cv_resolve_action` and `cv_get_inaccessible_action_mode()` agree for both reasons. A usable action is unchanged, the result is idempotent and nothing is mutated. An override of `cv_get_inaccessible_actions()` decides both.
+2. Layers and validation: a mapping takes effect on the view, the ViewSet and the setting, and a higher layer replaces a lower one whole. A missing key, an extra key, a wrong value and an empty mapping each fail `viewset.E207`, the ViewSet's validation and `crud_views.E104`, with the key or value in the message.
+3. Rendering parity: with `{"permission": "hide", "state": "disable"}` a user without the permission gets no control and a user whose state is refused gets a disabled one with `data-cv-disabled="state"`; the reverse mapping does the reverse. Cover the context toolbar, list rows, action menus, own and child card actions and child table links.
+4. Strings unchanged: every existing test passes without an edited expectation. `ManageView`'s action stays hidden when the project setting is `"disable"` or a mapping.
+5. Manage page: a mapping is shown as its two entries with the correct provenance on the ViewSet and on a view, and the export carries it as a value.
+6. Documentation, example and skill: the reference shows the mapping on all three layers and the new method, with published code fences covered by tests. Update the stability inventory, the `### Added` entry under Unreleased, the `disabled_actions` example with its tests, and the skill.
+
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 08.6 to break down)
+
 ## Progress
 
 **Current rc1 execution order:** Respect the dependencies in each phase section; phases within a wave can run in parallel.
@@ -3658,7 +3684,7 @@ Plans:
 
 **Phase 8 and follow-ups**
 
-Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3 → 08.4 → 08.5
+Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3 → 08.4 → 08.5 → 08.6
 
 Core rc1 is published. The separate Phase 8 launch checkpoint remains open. The approval to
 execute 08.2 while that checkpoint was open applied only to 08.2.
@@ -3782,5 +3808,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.3. Plain views: a public request check after the ancestor guard (#489) | 4/4 | Complete    | 2026-12-23 |
 | 08.4. Discover registered ViewSets for project checks (#492) | 2/2 | Complete    | 2026-12-25 |
 | 08.5. Reserve E332 and E333 for the datetimepicker extension (#476) | 1/1 | Complete    | 2026-12-27 |
+| 08.6. Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) | 0/0 | Not started | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

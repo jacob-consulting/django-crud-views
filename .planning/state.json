@@ -447,12 +447,17 @@
       "number": "08.5",
       "name": "Reserve E332 and E333 for the datetimepicker extension (#476)",
       "status": "complete"
+    },
+    {
+      "number": "08.6",
+      "name": "Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)",
+      "status": "pending"
     }
   ],
   "next": {
-    "command": "$gsd-progress --next",
+    "command": "/gsd-progress --next",
     "label": "Advance to the next step",
-    "reason": "Phase 85 of 90 · 98% · executing"
+    "reason": "Phase 85 of 91 · 98% · executing"
   },
-  "updated_at": "2026-12-29T08:55:13.196Z"
+  "updated_at": "2026-12-29T14:31:54.513Z"
 }

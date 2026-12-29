@@ -4,16 +4,16 @@ milestone: v1.0
 current_phase: "08.6"
 current_phase_name: "Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)"
 current_plan: Not started
-status: planning
+status: planned
 stopped_at: Phase 08.6 context gathered
-last_updated: "2026-12-29T14:58:23.712Z"
+last_updated: "2026-12-29T16:59:53.658Z"
 last_activity: 2026-12-29
 last_activity_desc: "Phase 08.6 inserted for #494"
-state_head: 6384b3d9e9f4357945d5b1d22041c36ca01c6c09
+state_head: bef58d45c62c4a48718b04fc4a9b2802ba8f0257
 progress:
   total_phases: 91
   completed_phases: 88
-  total_plans: 456
+  total_plans: 462
   completed_plans: 454
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -29,10 +29,10 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-29), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.6 — Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)
+Phase: 08.6 (Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)) — READY TO EXECUTE
 Current Plan: Not started
-Total Plans in Phase: 0
-Status: Ready to plan
+Total Plans in Phase: 6
+Status: Ready to execute
 Last activity: 2026-12-29 — Phase 08.6 inserted for #494
 Next: /gsd-plan-phase 08.6. The Phase 08 launch checkpoint stays open at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.

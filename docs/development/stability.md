@@ -74,6 +74,7 @@ A patch release preserves compatibility. Provisional APIs become stable only thr
 explicit promotion by the maintainer.
 
 The system-check IDs in the [check-ID reference](../reference/check_ids.md) are stable: they are never renumbered or reused; message wording is not part of this promise.
+IDs listed in the check-ID reference as reserved for extensions are never assigned to core checks.
 
 ## Theme and extension API
 
@@ -151,6 +152,15 @@ The experimental markers retain their experimental tier. These eight undocumente
 
 **ViewSets** — `crud_views.lib.viewset`:
 `ViewSet`, `ParentViewSet`
+
+**Project checks (stable)** — `crud_views.checks`:
+`url_configuration_loaded`
+
+Both APIs are stable since 1.0.0rc2. Call `crud_views.checks.url_configuration_loaded() -> bool`
+first to discover views imported through URL configurations. The static method
+`crud_views.lib.viewset.ViewSet.registered() -> tuple["ViewSet", ...]` returns the original ViewSets
+in registration order without loading URLs.
+See [Writing a project check](../reference/check_ids.md#writing-a-project-check).
 
 **Context button defaults (stable)** — `crud_views.lib.viewset`:
 `context_buttons_default`

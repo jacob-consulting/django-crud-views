@@ -109,7 +109,7 @@ packages = [
     "src/crud_views_object_detail",
 ]
 
-# The sdist ships only what is listed here; everything else in the repository (.planning/, superpowers/,
+# The sdist ships only what is listed here; everything else in the repository (.planning/,
 # .codegraph/, ...) stays out. docs/, examples/, noxfile.py and CHANGELOG.md are included because tests read them.
 # scripts/check_dist.py enforces this list on every built distribution.
 [tool.hatch.build.targets.sdist]
@@ -127,7 +127,7 @@ only-include = [
 
 [tool.ruff]
 line-length = 120
-extend-exclude = ["superpowers/**", ".planning/**"]
+extend-exclude = [".planning/**"]
 
 [tool.ruff.format]
 quote-style = "double"

@@ -222,13 +222,18 @@ class ViewSet(BaseModel):
         return _REGISTRY[name]
 
     @staticmethod
-    def checks_all() -> Iterable[Check]:
-        """
-        Iterator over all checks of all viewsets
+    def registered() -> tuple["ViewSet", ...]:
+        """Return the registered ViewSets in registration order without loading URLs.
+
+        The tuple fixes membership. Each original ViewSet still reflects views added later.
         """
         with _REGISTRY_LOCK:
-            viewsets = list(_REGISTRY.values())
-        for cv in viewsets:
+            return tuple(_REGISTRY.values())
+
+    @staticmethod
+    def checks_all() -> Iterable[Check]:
+        """Yield checks for one snapshot of the registered ViewSets."""
+        for cv in ViewSet.registered():
             yield from cv.checks()
 
     def has_view(self, name) -> bool:

@@ -5,9 +5,10 @@
 `django-crud-views` is a reusable Django package: CRUD class-based views grouped into ViewSets, Bootstrap 5 theme,
 plus five extension apps (object detail, workflow, polymorphic, guardian, and opt-in experimental navigation).
 The icon, button and theming work is complete, along with the stability policies for theme names and check IDs.
+A Django system check can discover ViewSets through the URL configuration and audit registered views.
 Projects can use `CrudView.cv_check_request()` to authorize direct requests after ancestor admission.
 The framework enforces action state independently. Core 1.0.0rc1 is published. The [roadmap](ROADMAP.md)
-tracks the remaining tutorial evidence, the ecosystem launch and the changes planned for rc2.
+tracks the ecosystem launch and the changes planned for rc2.
 
 ## Core Value
 
@@ -17,6 +18,21 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 ## Requirements
 
 ### Validated
+
+- ✓ Phase 06.69 (#445) gives readers a working project at the end of each of the six tutorial parts.
+  Hosted CI passed all 14 supported combinations and caught the deliberately broken Part 2 detail link.
+  All [30 verification checks](phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-VERIFICATION.md)
+  and [five acceptance checks](phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-UAT.md) passed.
+
+- ✓ Phase 08.5 (#476) reserves `crud_views.E332` and `crud_views.E333` for the datetimepicker extension.
+  Existing `SILENCED_SYSTEM_CHECKS` entries keep their meanings. All four issue criteria,
+  [seven technical checks](phases/08.5-reserve-e332-and-e333-for-the-datetimepicker-extension-476/08.5-VERIFICATION.md)
+  and the [maintainer compatibility review](phases/08.5-reserve-e332-and-e333-for-the-datetimepicker-extension-476/08.5-UAT.md) passed.
+
+- ✓ Phase 08.4 (#492) lets a project check views registered by included URL configurations.
+  Guardian composition and bulk checks each discover views on their first call and still check known views
+  if discovery fails. All five issue criteria, [13 technical checks](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-VERIFICATION.md)
+  and [five maintainer checks](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-UAT.md) passed.
 
 - ✓ Phase 08.3 (#489) adds a request check after ancestor admission and enforces disabled actions
   on plain views, top-level Guardian lists and nested queryset-only Guardian lists. The trace identifies
@@ -198,7 +214,6 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Active
 
-- [ ] Phase 06.69 still needs hosted CI evidence for the tutorial checkpoints (#445).
 - [ ] Phase 8 still needs maintainer approval for the ecosystem launch (#449).
 
 ### Out of Scope
@@ -211,7 +226,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ## Context
 
-- Both #489 changelog entries remain under Unreleased until the 1.0.0rc2 cut.
+- The #489 and #492 changelog entries remain under Unreleased until the 1.0.0rc2 cut.
 - [ROADMAP.md](ROADMAP.md) owns the current phase scope, dependencies and issue-local acceptance criteria;
   [REQUIREMENTS.md](REQUIREMENTS.md) retains the original named requirements and their phase assignments.
 - Rc1 wave 1 implementation PRs #450, #452, #454, #455, #456 and #457 are merged. Phase 06.64's final
@@ -245,6 +260,10 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Test each tutorial part in a separate Django project | The finished example can hide missing imports, URLs or views in earlier lessons. | Phase 06.69 verifies all six checkpoints against an installed package and checks that a premature detail link fails on a populated list. |
+| Check full reserved IDs against core source and reference rows independently | A matching error in both inventories can pass the usual comparison. | Phase 08.5 detects either claim or both together and preserves the distinct core warning `crud_views.W332`. |
+| Separate URL discovery from the registry snapshot | Importing a URLconf can register views. Callers need control over when imports occur. | Phase 08.4 verified that `url_configuration_loaded()` traverses includes and `ViewSet.registered()` returns the original ViewSets in order without loading URLs |
+| Let each check decide how to handle incomplete discovery | The example avoids a partial audit. Guardian can still diagnose known declarations. | Phase 08.4 verified the example stops on failure and Guardian retains its diagnostics. Projects remain responsible for request authorization. |
 | Keep link permission, request permission and action state separate | Hiding a link leaves a direct URL reachable. An open form can outlive the state that allowed it. | Phase 08.3 verified the public request hook and a disabled POST returning 403 without a write |
 | Keep state checks with the view family that already performs them | Shared dispatch can cover plain views and remaining Guardian lists without duplicating permission checks or loading an object for the default rule. | Phase 08.3 verified request order, query counts and trace attribution |
 | Pass the immediate parent to `cv_has_access_for_parent` after the existing actor and ancestor checks | A single page can show projects with different roles for one user. The destination can replace its own link check or call `super()` to retain it. | Phase 08.2 verified independent row decisions, unchanged defaults and separate request authorization |
@@ -380,4 +399,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated 2026-12-23 — Phase 08.3 complete after technical verification and maintainer acceptance*
+*Last updated 2026-12-29 — Phase 06.69 complete after hosted CI verification and maintainer acceptance*

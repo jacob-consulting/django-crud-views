@@ -3,9 +3,8 @@
 ## Overview
 
 This milestone covers the icons/buttons/theming concept-review follow-ups and the approved 1.0.0rc1 readiness
-and release sequence. The implementation follow-ups and rc1 wave 1 are delivered. The remaining eight phases
-complete public API/theme compatibility contracts, documentation, check IDs and dependency-floor coverage,
-then launch the release and companion ecosystem.
+and release sequence. Waves 1–3 are complete, including the six runnable tutorial checkpoints.
+Core 1.0.0rc1 is published. Phase 8 remains open for the maintainer's ecosystem launch checkpoint.
 
 The original design is retained in `superpowers/plans/2026-10-24-concept-review-followups.md`. Current phase
 sections and the rc1 waves in Progress govern the remaining work. The core aim remains unchanged: settle each
@@ -98,7 +97,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 06.66: Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) (INSERTED)** - rc1 wave 2: explicit API tiers, template-tag catalogue and export/docs guard. (completed 2026-12-05)
 - [x] **Phase 06.67: Restructure the 1.0 migration guide so upgraders start with the checklist (#443) (INSERTED)** - rc1 wave 2: checklist-first guide, grouped TOC and preserved links/tests. (completed 2026-12-05)
 - [x] **Phase 06.68: Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) (INSERTED)** - rc1 wave 2: copy-paste template docs and layout-chain warning. (completed 2026-12-05)
-- [ ] **Phase 06.69: Make the tutorial runnable part by part, with a checkpoint test (#445) (INSERTED)** - rc1 wave 3: self-contained tutorial checkpoints, subprocess verification and current screenshots.
+- [x] **Phase 06.69: Make the tutorial runnable part by part, with a checkpoint test (#445) (INSERTED)** - rc1 wave 3: self-contained tutorial checkpoints, subprocess verification and current screenshots. (completed 2026-12-29)
 - [x] **Phase 7: Theme-surface stability policy (#446)** - rc1 wave 3: theme/extension tiers, public icon renderer and registry guards; check IDs/floors split to 07.1/07.2. (completed 2026-12-06)
 - [x] **Phase 07.1: Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) (INSERTED)** - rc1 wave 3: condition-unique check IDs, reference inventory and stable-ID policy. (completed 2026-12-05)
 - [x] **Phase 07.2: Test the declared dependency floors in CI and document them (STAB-05) (#448) (INSERTED)** - rc1 wave 3: CI-tested direct-dependency floors and documented Bootstrap target. (completed 2026-12-06)
@@ -109,6 +108,8 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 08.1: Check access on built-in table links by default (#487) (INSERTED)** - For 1.0.0rc2, make child and detail links match their actions and keep denied detail values readable. (completed 2026-12-21)
 - [x] **Phase 08.2: Let nested collections decide link permission by parent (#488) (INSERTED)** - For 1.0.0rc2, let the destination decide whether to offer a link for each parent row. (completed 2026-12-22)
 - [x] **Phase 08.3: Plain views: a public request check after the ancestor guard (#489) (INSERTED)** - Let projects check a request once ancestors are authorized and before the handler runs. (completed 2026-12-23)
+- [x] **Phase 08.4: Discover registered ViewSets for project checks (#492) (INSERTED)** - Let project checks find views registered through the URLconf and make Guardian checks independent of run order. (completed 2026-12-25)
+- [x] **Phase 08.5: Reserve E332 and E333 for the datetimepicker extension (#476) (INSERTED)** - Keep core checks from reusing the extension's IDs so each silencing entry still targets one condition. (completed 2026-12-27)
 
 ## Backlog decisions
 
@@ -3173,6 +3174,7 @@ Plans:
 **Goal:** A new user following Parts 1–6 in order has a working project at the end of each part, proved by checkpoint tests and a recorded manual walkthrough.
 **Source:** [Issue #445](https://github.com/jacob-consulting/django-crud-views/issues/445) — authoritative decisions and acceptance criteria; [rc1 wave plan](../superpowers/notes/2026-12-03-1.0.0rc1-wave-plan.md), AC–AE.
 **Requirements**: All four acceptance criteria in #445, preserved below.
+**Verification:** [30/30 checks](phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-VERIFICATION.md) and [5/5 acceptance tests](phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-UAT.md) passed on 2026-12-29.
 **Depends on:** Phase 06.68's documented base/layout templates, 06.66's `ListViewFilterFormHelper` re-export and 06.62's ordered-view class rename. Runs in rc1 wave 3 after wave 2, alongside 07, 07.1 and 07.2; numeric placement does not make it a prerequisite for Phase 07.
 **Settled scope:**
 - Introduce the project's `BreadcrumbMixin` adoption point in Part 1, using a `cv-sync` block linked to `project/views.py`. Part 1 also shows project URLs including `library.urls`, the home view, both templates from 06.68, admin login with `LOGIN_URL = "admin:login"` and `createsuperuser`; it must pass checks without W111.
@@ -3192,7 +3194,7 @@ Plans:
 **Fallback:** If wave 3 timing requires deferral, the issue permits moving this work to 1.0.0 final. Rc1 then keeps 06.68's templates/W111 and adds a tutorial-index note that it shows the finished example and a step-by-step version is coming. No deferral is selected by this insertion.
 **Out of scope:** Restructuring the example app.
 **Wave coordination:** Runs alongside 07/07.1/07.2. Own the tutorial, its screenshots, the one library import/cv-sync update, checkpoint test and 06.66 guard-exemption removal; preserve shared changelog additions.
-**Plans:** 5/5 plans executed
+**Plans:** 5/5 plans complete
 
 Plans:
 **Wave 1**
@@ -3594,6 +3596,55 @@ Plans:
 **Wave 3** *(blocked on Wave 2 completion)*
 - [x] 08.3-04-PLAN.md — Update five specialist references, verify all six links to the guide and pair the rc2 release notes with migration guidance.
 
+### Phase 08.4: Discover registered ViewSets for project checks (#492) (INSERTED)
+
+**Goal:** Let a Django system check find every registered view missing a project access mixin, including views imported only by an included URLconf, without listing ViewSets by name.
+**Requirements:** [Issue #492, approved handover D-01–D-09](https://github.com/jacob-consulting/django-crud-views/issues/492#gsd-handover)
+**Depends on:** Phase 8
+**Release:** 1.0.0rc2
+
+Keep URL discovery separate from the registry snapshot. Projects own their access rules and exemptions.
+Keep passive URL inspection and registry mutation private. Defer the test helper and leave request handling unchanged.
+
+**Success Criteria** ([five acceptance checks](https://github.com/jacob-consulting/django-crud-views/issues/492#release-and-acceptance-checks)):
+
+1. `ViewSet.registered()` returns the original ViewSets, including subclasses, in a tuple ordered by registration. It takes the snapshot under the registry lock without loading URLs. Later registrations appear only in subsequent snapshots. `checks_all()` reuses it and duplicate names still fail.
+2. `crud_views.checks.url_configuration_loaded()` takes no arguments and reports whether Django could traverse the root and included URL patterns. Missing configuration or a failed import returns `False`. The private `load=False` mode avoids imports.
+3. The executable project check finds a view missing its mixin on an unlisted ViewSet through an included URLconf. It accepts a protected view added to an existing ViewSet, exempts stock manage views, reports discovery failure separately and runs without queries in the test fixture.
+4. Guardian composition and bulk checks each call the public URL helper before taking a public snapshot. Each reports its existing diagnostic (`E001` or `W002`) when run first, preserving the message, hint and object.
+5. The stability inventory lists both APIs as stable. The reference example, changelog and skill references agree on the signatures, discovery order and scope.
+
+**Plans:** 2/2 plans complete across 2 waves
+
+Plans:
+**Wave 1**
+- [x] 08.4-01-PLAN.md — Add public URL discovery and registry snapshots. Test both Guardian checks independently on their first call.
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [x] 08.4-02-PLAN.md — Run the documented project check and verify the stable rc2 signatures, changelog and companion skill references.
+
+### Phase 08.5: Reserve E332 and E333 for the datetimepicker extension (#476) (INSERTED)
+
+**Goal:** Reserve `crud_views.E332` and `crud_views.E333` for `crud_views_widget_datetimepicker` so projects can keep their existing `SILENCED_SYSTEM_CHECKS` entries.
+**Requirements:** [Issue #476, GSD handover D-01–D-06](https://github.com/jacob-consulting/django-crud-views/issues/476#gsd-handover)
+**Depends on:** Phase 8
+**Release:** 1.0.0rc2
+
+Start from [12643b02](https://github.com/jacob-consulting/django-crud-views/commit/12643b02e35bc8380b57fbe00f292d3956250494).
+Keep the change to documentation, inventory tests and the changelog. Leave runtime code, core warnings and the extension unchanged.
+
+**Success Criteria** ([four acceptance checks](https://github.com/jacob-consulting/django-crud-views/issues/476#acceptance-checks)):
+
+1. List each reservation once with its owner and condition between “Workflow dependencies” and “Writing a project check”. Keep the Phase 08.4 example executable. The core inventory skips the reservations and still reads subsequent core rows.
+2. Detect a reserved ID in core source and in a core reference row independently. Report both collisions when the same ID appears in both places.
+3. Reject missing, duplicate or malformed reservations and blank cells. Verify that “The rule” in the stability policy forbids assigning reserved IDs to core checks.
+4. Add the handover's Maintenance entry under Unreleased. Preserve the rc1 alias migration and its release-specific test. Run the focused tests, full pytest suite, strict MkDocs build and Ruff.
+
+**Plans:** 1/1 plans complete in 1 wave
+
+Plans:
+- [x] 08.5-01-PLAN.md — Document the two datetimepicker reservations, reject core reuse and verify the Unreleased entry alongside the rc1 migration.
+
 ## Progress
 
 **Current rc1 execution order:** Respect the dependencies in each phase section; phases within a wave can run in parallel.
@@ -3601,13 +3652,13 @@ Plans:
 | Rc1 wave | Phases | Status |
 |----------|--------|--------|
 | 1 | 06.60–06.65 | Complete; all six implementation PRs merged |
-| 2 | 06.66, 06.67, 06.68 | 06.66 and 06.68 merged; 06.67 complete and being shipped |
-| 3 | 06.69, 7, 07.1, 07.2 | 07.2 complete (draft PR #463); 06.69/7/07.1 remain |
-| 4 | 8 | Planned: four plans across three execution waves; release after all prerequisites |
+| 2 | 06.66, 06.67, 06.68 | Complete |
+| 3 | 06.69, 7, 07.1, 07.2 | Complete. Phase 06.69 passed hosted CI and acceptance. |
+| 4 | 8 | Core rc1 published. The Phase 08 worktree records the maintainer checkpoint at 08-04-02. |
 
 **Phase 8 and follow-ups**
 
-Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3
+Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3 → 08.4 → 08.5
 
 Core rc1 is published. The separate Phase 8 launch checkpoint remains open. The approval to
 execute 08.2 while that checkpoint was open applied only to 08.2.
@@ -3718,7 +3769,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 06.66. Classify the documented app-developer API in stability.md and guard it in three directions (#442, #89) | 6/6 | Complete    | 2026-12-05 |
 | 06.67. Restructure the 1.0 migration guide so upgraders start with the checklist (#443) | 1/1 | Complete    | 2026-12-05 |
 | 06.68. Document the base template and layout contract, and warn on layouts without cv_content (W111) (#444) | 1/1 | Complete    | 2026-12-05 |
-| 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 5/5 | In Progress | - |
+| 06.69. Make the tutorial runnable part by part, with a checkpoint test (#445) | 5/5 | Complete    | 2026-12-29 |
 | 7. Theme-surface stability policy (#446) | 4/4 | Complete    | 2026-12-06 |
 | 07.1. Make system check IDs unique, document them on a check-ID page, and declare them stable (#447) | 1/1 | Complete    | 2026-12-05 |
 | 07.2. Test the declared dependency floors in CI and document them (STAB-05) (#448) | 4/4 | Complete    | 2026-12-06 |
@@ -3729,5 +3780,7 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.1. Check access on built-in table links by default (#487) | 3/3 | Complete    | 2026-12-21 |
 | 08.2. Let nested collections decide link permission by parent (#488) | 3/3 | Complete    | 2026-12-22 |
 | 08.3. Plain views: a public request check after the ancestor guard (#489) | 4/4 | Complete    | 2026-12-23 |
+| 08.4. Discover registered ViewSets for project checks (#492) | 2/2 | Complete    | 2026-12-25 |
+| 08.5. Reserve E332 and E333 for the datetimepicker extension (#476) | 1/1 | Complete    | 2026-12-27 |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

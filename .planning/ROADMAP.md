@@ -3666,10 +3666,22 @@ Leave request checks, detail-link columns, `check_access=False`, the bulk toolba
 5. Manage page: a mapping is shown as its two entries with the correct provenance on the ViewSet and on a view, and the export carries it as a value.
 6. Documentation, example and skill: the reference shows the mapping on all three layers and the new method, with published code fences covered by tests. Update the stability inventory, the `### Added` entry under Unreleased, the `disabled_actions` example with its tests, and the skill.
 
-**Plans:** 0 plans
+**Plans:** 6 plans
 
 Plans:
-- [ ] TBD (run /gsd-plan-phase 08.6 to break down)
+**Wave 1**
+- [ ] 08.6-01-PLAN.md — Resolution by reason on the view: shared helper, `viewset.E207`, getter and `cv_get_inaccessible_action_mode()` (AC-1)
+
+**Wave 2** *(blocked on Wave 1 completion; plans run in parallel)*
+- [ ] 08.6-02-PLAN.md — ViewSet and setting layers with validation messages, manage page and export tests (AC-2, AC-5)
+- [ ] 08.6-03-PLAN.md — Rendering parity: child table links ask by reason; toolbar, list rows, menus and card actions (AC-3)
+- [ ] 08.6-04-PLAN.md — `disabled_actions` example: `TicketDuplicateView`, charlie, tests, feature entry, German catalog (AC-6)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 08.6-05-PLAN.md — Reference page with tested fences, secondary pages, stability inventory and changelog (AC-6)
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 08.6-06-PLAN.md — Companion skill as its own change, phase gate, dependency floors and theme evidence (AC-4, AC-6, D-13, D-14)
 
 ## Progress
 

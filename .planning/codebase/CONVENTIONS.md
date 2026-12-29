@@ -1,141 +1,120 @@
 ---
-last_mapped_commit: 029b368864e50278c434dca43c12572290164b1d
-last_mapped_at: 2026-12-21
+last_mapped_commit: 5486e925deebe55fe5d2b41f5225382596ededb5
+last_mapped_at: 2026-12-29
 ---
 # Coding Conventions
 
-**Analysis Date:** 2026-12-21
+**Analysis Date:** 2026-12-29
 
 ## Naming Patterns
 
-**Files:**
-- Use snake_case Python modules under `src/`; concrete view modules follow their operation, such as `src/crud_views/lib/views/create.py`.
-- Name Python behavioral tests `test_<subject>.py`, following `tests/test1/test_crud.py`; JavaScript tests use `<subject>.test.js` under `tests/js/`.
-- Template names expose override boundaries: `src/crud_views/templates/crud_views/view_create.html`, `src/crud_views/templates/crud_views/view_create.content.html`, and `src/crud_views/templates/crud_views/snippets/`.
+**Files**
 
-**Functions:**
-- Use snake_case; public view configuration/hooks use `cv_`, such as `cv_form_valid` in `src/crud_views/lib/views/create.py`. Private helpers use a leading underscore.
-- Workflow transitions use `wf_`, documented in `CLAUDE.md` and demonstrated in `tests/test1/app/models.py`.
-- Name tests for observable behavior, following `test_create_author` in `tests/test1/test_crud.py`.
+- Use snake_case modules named for the operation or concern. Follow `src/crud_views/lib/views/action_ordered.py` and `src/crud_views/lib/view/button_data.py`.
+- Pair feature tests with `test_<feature>.py` under `tests/test1/`. For a check and its rendering contract see `tests/test1/test_button_classes_checks.py` and `tests/test1/test_button_classes_templates.py`.
 
-**Variables:**
-- Use snake_case locals and UPPER_SNAKE_CASE module constants, following `src/crud_views/lib/view/label_mode.py`.
-- Prefix CrudView-specific attributes with `cv_`; retain Django names such as `template_name` and `object` in `src/crud_views/lib/views/create.py`.
-- Fixtures identify their role: `cv_author`, `user_author_view`, and `client_user_author_view` in `tests/test1/conftest.py`.
+**Functions**
 
-**Types:**
-- Use PascalCase classes, `Mixin` suffixes, and `PermissionRequired` variants; see `CreateViewParentMixin` and `CreateViewPermissionRequired` in `src/crud_views/lib/views/create.py`.
-- Use Python 3.12-compatible built-in generics and union syntax, such as `dict[str, str]` and `str | None`, following `src/crud_views/lib/view/label_mode.py` and `src/crud_views/lib/views/create.py`.
-- Distinguish shared constants from Pydantic fields with `ClassVar`, following `ViewSet.PK` in `src/crud_views/lib/viewset/__init__.py` and constants in `src/crud_views/lib/settings.py`.
-- Annotations are selective; preserve readable Django hook signatures following `src/crud_views/lib/views/create.py`.
+- Use snake_case for functions and leading underscores for private helpers. Keep Django hooks such as `get_queryset` and `dispatch` under their framework names. Use `cv_` for public CRUD hooks and `_cv_` for internal methods in `src/crud_views/lib/view/base.py`.
+- Prefix workflow transition methods with `wf_` in models such as `tests/test1/app/models.py`.
+
+**Variables**
+
+- Name view configuration with `cv_` and preserve Django attributes such as `template_name`. Match operation keys to the registered sibling views. For example, `src/crud_views/lib/views/create.py` sets
+
+```python
+cv_key = "create"
+cv_object = False
+cv_path = "create"
+cv_success_key = "list"
+```
+
+- Use uppercase constants for fixed identifiers such as `CORE_KEY` in `src/crud_views/lib/assets.py`. Use `CRUD_VIEWS_` for Django settings consumed by `src/crud_views/lib/settings.py`.
+
+**Types**
+
+- Use PascalCase. Name a reusable behavior with the `Mixin` suffix and a protected concrete view with `PermissionRequired`. See `CreateViewParentMixin` and `CreateViewPermissionRequired` in `src/crud_views/lib/views/create.py`.
+- Retain the permission mapping in `AGENTS.md`. List and detail require view, create requires add, update requires change and delete requires delete.
 
 ## Code Style
 
-**Formatting:**
-- Use Ruff `>=0.17,<0.18`, declared in `pyproject.toml`, with 120-character lines, double quotes, and space indentation.
-- Run `task format` for `uv run ruff format .`, defined in `taskfile.yaml`.
-- `.pre-commit-config.yaml` pins Ruff hooks to `v0.17.1` and runs both `ruff-check` and `ruff-format`.
-- `.github/workflows/lint.yml` runs `ruff format --check .` and `ruff check .`.
-- JavaScript uses modern syntax and neighboring formatting; `package.json` declares tests but no JavaScript formatter/linter command.
+**Formatting**
 
-**Linting:**
-- Preserve Ruff's explicit selection `E`, `F`, `I`, `UP`, `B`, `C4`, `SIM`, and `RUF` in `pyproject.toml`.
-- Ruff excludes `superpowers/**` and `.planning/**` in `pyproject.toml`.
-- `RUF012` is ignored for `tests/**`, `examples/**`, and `**/migrations/*`; production mutable class attributes still require deliberate ownership under `pyproject.toml`.
-- Use narrow, explained suppressions, such as the registry-triggering `# noqa: F401` import in `tests/test1/test_bulk_checks.py`.
-- `task check` applies Ruff fixes in `taskfile.yaml`; CI's lint commands are read-only in `.github/workflows/lint.yml`.
+- Follow Ruff's 120-character limit, space indentation and double quotes in `pyproject.toml`. Run `task format` from the root using `taskfile.yaml`.
+- The hooks in `.pre-commit-config.yaml` run `ruff-check` then `ruff-format` at v0.17.1. CI runs `ruff format --check .` and `ruff check .` in `.github/workflows/lint.yml`.
 
-**Presentation and semantic variants:**
-- Keep action variants semantic and resolve appearance through `src/crud_views/lib/button_classes.py`; use theme registrations or `CRUD_VIEWS_BUTTON_CLASSES` for class overrides, following `docs/reference/buttons.md` and `docs/reference/theme.md`.
-- Keep repeated stock list/card actions unfilled at rest. In `src/crud_views/lib/button_classes.py`, `card:primary` uses `btn btn-outline-primary btn-sm`; secondary, tertiary, danger, and menu-toggle use `btn btn-outline-secondary btn-sm`. Preserve the lead action's primary variant, as documented in `docs/reference/buttons.md`.
-- Follow `docs/reference/buttons.md` when declaring emphasis: a container declares at most one primary action and may declare none; no system check enforces this presentation guidance. Form submits and the stock bulk toolbar retain their filled defaults in `src/crud_views/lib/button_classes.py`.
-- Treat core/workflow class key names and structural semantics as the stable theme API; default CSS strings belong to the presentation tier, following `docs/reference/buttons.md`.
+**Linting**
 
-**Table cell rendering:**
-- Compose detail columns with `LinkDetailColumnMixin` before the django-tables2 base. Let `super().get_url(...)` determine the destination and preserve `None` in wrapper hooks. Independent `linkify` callables own their URL and access decisions. Follow `src/crud_views/lib/table/columns.py` and the example in `docs/reference/list_view.md`.
-- Bind the table to a host view with `request.user` for checked rendering. Use the private shared link-access path in `src/crud_views/lib/link_access.py` to check ancestors, own permission, then state. Pass the original row and already-resolved ancestors where appropriate. Preserve the target's separate request-side authorization.
-- Keep checked child template state local to the rendered cell. Copy the column and merge fresh `extra_context`, and restore the bound column's fields in `finally`. See `_render_child_cell` and `_bind_template_cell` in `src/crud_views/lib/table/columns.py`.
-- Keep refused detail content readable as an unlinked ID or short UUID with the full UUID in its title. For refused child cells, use the target's hide/disable policy and the escaped `src/crud_views/templates/crud_views/columns/child_disabled.html` leaf. `docs/development/stability.md` classifies `check_access` as a stable constructor option and the disabled-child override and its context as provisional.
+- Run `task check` for Ruff autofixes. The selected families in `pyproject.toml` are E, F, I, UP, B, C4, SIM and RUF.
+- Keep mutable class defaults explicit in package code. RUF012 exceptions cover tests, examples and migrations. The breadcrumb separator `›` is allowed. Ruff excludes `.planning/**` in `pyproject.toml`.
 
 ## Import Organization
 
-**Order:**
-1. Standard library imports.
-2. Django and other third-party dependencies.
-3. Package/project imports, followed by relative sibling imports.
+**Order**
 
-- Follow `src/crud_views/lib/views/create.py` and Ruff's `I` rules in `pyproject.toml`.
-- Use local imports when Django setup timing or dependency cycles require them; fixtures in `tests/test1/conftest.py` defer model imports, and registration helpers in `src/crud_views/lib/view/label_mode.py` defer shared constants.
-- Import `tests.test1.project.urls` before registry snapshots when startup registration matters, following `tests/test1/test_bulk_checks.py`.
+1. Place standard library imports first, followed by third-party imports such as Django.
+2. Group absolute project imports and then relative sibling imports with blank lines between groups. See `src/crud_views/lib/views/create.py`.
+3. Defer Django model imports in test fixtures until configuration is ready, as in `tests/test1/conftest.py`.
 
-**Path Aliases:**
-- No custom Python import alias mapping is declared in `pyproject.toml`; use installed packages from `src/` and repository test imports such as `tests.lib.helper.user`.
-- Static JavaScript tests resolve package scripts through `tests/js/helpers/load.js`; reuse that loader.
+**Path Aliases**
+
+- Import installed packages by their Django app names. Use `from crud_views.lib.view import CrudView` as in `src/crud_views/lib/views/create.py`. The distribution uses a `src/` layout in `pyproject.toml`.
 
 ## Error Handling
 
-**Patterns:**
-- Use domain exceptions from `src/crud_views/lib/exceptions.py` for view/ViewSet failures and Django exceptions for request/configuration boundaries; `src/crud_views/lib/view/base.py` uses `ImproperlyConfigured` for invalid cancel destinations.
-- Preserve strict mode: `is_strict()` reads `CRUD_VIEWS_STRICT`, falling back to `DEBUG`, in `src/crud_views/lib/exceptions.py`.
-- `ignore_exception` catches its declared exception, re-raises in strict mode, and otherwise logs a traceback before returning its declared default in `src/crud_views/lib/exceptions.py`.
-- Validate Pydantic configuration through `field_validator`/`model_validator`, raising clear `ValueError` messages, following `src/crud_views/lib/viewset/__init__.py`.
-- Validate registration input before publishing a copied state snapshot under a lock, following `register_label_mode_defaults` in `src/crud_views/lib/view/label_mode.py`.
-- Keep startup diagnostics in `src/crud_views/checks.py` and document IDs in `docs/reference/check_ids.md`. The policy in `docs/development/stability.md` forbids renumbering or reusing stable IDs; wording is outside that promise.
-- Extend feature tests and `docs/reference/check_ids.md` for a new check. `tests/test1/test_check_ids.py` compares exact source/reference inventories, rejects duplicate documentation rows, and fails unsupported source expressions through a bounded, nonexecuting AST reader.
-- Keep unknown icon prefixes (`crud_views.W352`) and unsupported aliases (`crud_views.W357`) independently diagnosable and silenciable, following `tests/test1/test_icons_checks.py`.
-- In `src/crud_views_workflow/lib/execution.py`, handle `ConcurrentTransition` at the engine's object save. The public `run_transition` helper raises Django `ValidationError` with code `concurrent_transition`. In the view, attach the error to the transition field, reload through the scoped queryset on the selected database alias after the write boundaries unwind, and refresh choices on the bound form (`src/crud_views_workflow/lib/views.py`). Let unexpected errors from transition bodies, history writes, and hooks propagate.
-- Render the terminal conflict message even when no transition choices remain. Follow `src/crud_views_workflow/lib/forms.py` for radio layouts and `src/crud_views_workflow/templates/crud_views_workflow/view_workflow.action.html` for button layouts. Reuse the escaped alert in `src/crud_views_workflow/templates/crud_views_workflow/transition_conflict.html` and keep the translated message in sync with `src/crud_views_workflow/locale/de/LC_MESSAGES/django.po` and `src/crud_views_workflow/locale/de/LC_MESSAGES/django.mo`.
-- Keep detail lookup fallback scoped to `_detail_destination` in `src/crud_views/lib/table/columns.py`. A missing detail registration follows strict mode. `NoReverseMatch` and failures inside permission or state hooks propagate. A checked child with a reversible URL and missing view key raises `ViewSetKeyFoundError` in either strict setting.
+**Patterns**
+
+- Validate declarative fields at the model boundary with Pydantic validators in `src/crud_views/lib/viewset/__init__.py`. Report discoverable configuration problems through Django checks in `src/crud_views/checks.py` and `src/crud_views/lib/view/base.py`.
+- Raise `ImproperlyConfigured` for invalid runtime configuration and `PermissionDenied` for denied access. See the distinct paths in `src/crud_views/lib/ancestors.py`. Include the offending key or declaration in configuration messages as in `src/crud_views/lib/assets.py`.
+- Keep check IDs stable and document them in `docs/reference/check_ids.md`. The inventory in `tests/test1/test_check_ids.py` reserves `crud_views.E332` and `crud_views.E333` for `crud_views_widget_datetimepicker`.
 
 ## Logging
 
-**Framework:** Standard-library `logging`, using module-level `logging.getLogger(__name__)` in `src/crud_views/lib/exceptions.py` and `src/crud_views/lib/view/label_mode.py`.
+**Framework**
 
-**Patterns:**
-- Use parameterized logging calls; `ignore_exception` logs the function name and `exc_info=True` in `src/crud_views/lib/exceptions.py`.
-- Preserve fallback deduplication: `src/crud_views/lib/view/label_mode.py` logs once per `(location, repr(value))` using a lock-protected warning set.
-- Assert warnings with `caplog` and strict-mode exceptions, following `tests/test1/test_form_button_checks.py`; reset warning state through `tests/test1/conftest.py`.
+- Use Python logging with `logging.getLogger(__name__)` as in `src/crud_views/lib/view/button_data.py`. Experimental navigation uses the named logger in `src/crud_views_experimental/navigation/_diagnostics.py`.
+
+**Patterns**
+
+- Pass values as logging arguments. Describe the affected control and fallback when rendering can continue. See `src/crud_views/lib/view/label_mode.py`.
+- Preserve traceback context with `exc_info=True` when deliberately ignoring a recoverable exception in `src/crud_views/lib/exceptions.py`.
 
 ## Comments
 
-**When to Comment:**
-- Explain compatibility constraints, state lifetime, and ownership boundaries, following `src/crud_views/lib/view/label_mode.py` and installed-package provenance comments in `noxfile.py`.
-- Explain non-obvious isolation, such as restoring both settings singleton references in `tests/test1/od/conftest.py`.
-- Synchronize behavioral documentation: `tests/test1/test_theme_adoption_docs.py` executes theme/migration recipes, and `examples/bootstrap5/test_tutorial_checkpoints.py` executes marked tutorial code.
-- Keep feature summaries aligned between `README.md` and `docs/index.md`. Declare views, tables, and forms explicitly. The host owns layout and navigation, and the package renders HTML on the server. Link to the downstream CoreUI and Tabler companion themes.
-- Keep showcase copy translatable with `translate`/`blocktranslate`, descriptive image alt text, captions and full-size links, following `examples/bootstrap5/theming/templates/theming/index.html`. Reuse canonical images for both docs and example rendering, and keep capture receipts outside the image directory (`examples/bootstrap5/theming/CAPTURES.md`, `examples/bootstrap5/project/settings.py`).
-- Until 1.0, pair a new `### Breaking` entry in `CHANGELOG.md` with `docs/migrating-1.0.md`, as required by `CLAUDE.md`. Follow the built-in table link entry for an actionable compatibility option, a linked migration subsection, a checklist item, and examples of changed output. `tests/test1/test_link_access_docs.py` verifies these references.
-- Keep pending changes in the first level-two release section of `CHANGELOG.md`. Use `tests/test1/changelog.py::current_release_section` for documentation assertions. Select a published release by exact `version=` when the assertion belongs to it, following `tests/test1/test_check_ids.py`.
+**When to Comment**
 
-**JSDoc/TSDoc:**
-- Python uses ordinary triple-quoted docstrings, including state contracts and unsupported cases in `src/crud_views/lib/view/label_mode.py`.
-- No TypeScript documentation convention applies to the JavaScript harness; `tests/js/helpers/load.js` explains browser-emulation limits with line comments.
+- Explain constraints that affect maintenance. For example, `src/crud_views/lib/viewset/__init__.py` explains why caller input is saved before validators fill defaults. Document version-specific test selections beside their definitions in `noxfile.py`.
+
+**JSDoc/TSDoc**
+
+- Use Python docstrings for public hooks and session contracts. See `src/crud_views/lib/views/create.py` and `noxfile.py`.
 
 ## Function Design
 
-**Size:** No numeric function-length gate is configured in `pyproject.toml`. Prefer bounded, explainable changes under the maintainability rule in `CLAUDE.md`; follow operation hooks in `src/crud_views/lib/views/create.py`.
+**Size**
 
-**Parameters:**
-- Preserve Django CBV signatures and cooperative `super()` composition; `CreateViewParentMixin.cv_form_valid` in `src/crud_views/lib/views/create.py` attaches parents around saving according to relationship type.
-- Extend ViewSet query scope through `super().get_queryset(view)` so the model's `_default_manager`, ancestor filters, and ViewSet ordering carry through. Extend one view through `super().get_queryset()`. `src/crud_views_guardian/lib/viewset.py` preserves a supplied `qs` and uses `_default_manager` for the default scope. See `src/crud_views/lib/viewset/__init__.py` and `docs/reference/querysets.md`.
-- Use explicit keyword configuration for check/settings helpers, following `label_mode_check` in `src/crud_views/lib/view/label_mode.py`.
-- Keep form ownership explicit; `tests/test1/test_theme_form_ownership.py` checks helper hooks, copying, hidden fields, and owner precedence.
+- Keep each hook focused on its operation. Extract named helpers for separate checks as in `src/crud_views/checks.py`. Favor bounded opt-in behavior and inspect extra queries or hidden state under the maintainability rule in `AGENTS.md`.
 
-**Return Values:**
-- Return simple typed data from pure helpers where practical, following `is_label_mode` in `src/crud_views/lib/view/label_mode.py`.
-- Mutating hooks can update `self.object` and context; retain the `cv_form_valid` contract in `src/crud_views/lib/views/create.py`.
+**Parameters**
+
+- Preserve Django signatures and cooperative mixin calls. Use keyword-only switches for optional behavior as in `_cv_ancestor_actor_response(self, *, protected: bool)` in `src/crud_views/lib/view/base.py`.
+
+**Return Values**
+
+- Follow the hook contract. For example, `cv_check_request` returns `HttpResponse | None` and `checks` returns `Iterable[Check]` in `src/crud_views/lib/view/base.py`.
 
 ## Module Design
 
-**Exports:**
-- Keep core behavior in `src/crud_views/lib/` and optional integrations in their own packages, as declared in `pyproject.toml`.
-- Keep experimental navigation opt-in through `INSTALLED_APPS`, following `CLAUDE.md`; `tests/test1/test_theme_adoption_docs.py` guards experimental settings/defaults documentation.
-- Use declarative class attributes and cooperative mixins, following `src/crud_views/lib/views/create.py`.
-- Protect registries during mutation and restore them in tests. Follow `_REGISTRY_LOCK` in `src/crud_views/lib/viewset/__init__.py` and `bulk_registry` in `tests/test1/test_bulk_checks.py`.
+**Exports**
 
-**Barrel Files:**
-- Supported convenience imports live in `src/crud_views/lib/view/__init__.py`, `src/crud_views/lib/views/__init__.py`, and `src/crud_views/lib/crispy/__init__.py`; extend the appropriate public surface when exposing a supported feature.
+- Keep public names explicit. Coordinate changes to deletion exports with the documented API and identity tests in `tests/test1/test_public_api_surface.py` and `src/crud_views/lib/deletion.py`.
+- When adding a breaking changelog entry before 1.0.0, update `docs/migrating-1.0.md` alongside `CHANGELOG.md` per `AGENTS.md`.
+
+**Barrel Files**
+
+- Re-export supported names through the relevant package initializer with `__all__` as in `src/crud_views/lib/view/__init__.py`. Keep the distribution version in `src/crud_views/__init__.py` aligned with `pyproject.toml`.
+- Set `cv_viewset` on a concrete class to register it through `src/crud_views/lib/view/meta.py`. Follow the declarations in `tests/test1/app/views.py`.
 
 ---
 
-*Convention analysis: 2026-12-21*
+*Convention analysis: 2026-12-29*

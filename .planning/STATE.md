@@ -1,21 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "06.69"
-current_phase_name: "Make the tutorial runnable part by part, with a checkpoint test (#445)"
-current_plan: 5
-status: verifying
-stopped_at: Phase 08.1 complete, ready to verify Phase 06.69
-last_updated: "2026-12-21T17:58:13.672Z"
-last_activity: 2026-12-21
-last_activity_desc: "Phase 08.1 shipped as PR #497"
-state_head: 7eeafef6857d2239fd2766547cf3c320c356bc16
+current_phase: 08
+current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
+current_plan: 4
+status: executing
+stopped_at: Phase 06.69 complete, awaiting the Phase 08 maintainer launch checkpoint at 08-04-02
+last_updated: "2026-12-29T08:52:33.057Z"
+last_activity: 2026-12-29
+last_activity_desc: Phase 06.69 complete, transitioned to Phase 08
+state_head: 7daca9481baa14a882a8ca177bf40166a69f8e72
 progress:
-  total_phases: 86
-  completed_phases: 83
-  total_plans: 446
-  completed_plans: 444
-  percent: 97
+  total_phases: 90
+  completed_phases: 88
+  total_plans: 456
+  completed_plans: 454
+  percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -23,37 +23,85 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md) (updated 2026-12-21), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2026-12-29), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 06.69 — Verify hosted CI for the tutorial checkpoints (#445)
+**Current focus:** Phase 08 — Ecosystem launch checkpoint (#449)
 
 ## Current Position
 
-Phase: 06.69 — Make the tutorial runnable part by part, with a checkpoint test (#445)
-Current Plan: 5
-Total Plans in Phase: 5
-Status: All five plans executed. Hosted CI evidence remains open in the 06.69 acceptance record.
-Last activity: 2026-12-21 -- Phase 08.1 shipped as PR #497
-Next: $gsd-ship 08.1
-Next unfinished phase: $gsd-verify-work 06.69
+Phase: 08 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
+Current Plan: 4
+Total Plans in Phase: 4
+Status: In progress. The Phase 08 worktree is waiting for maintainer approval at 08-04-02.
+Last activity: 2026-12-29 — Phase 06.69 complete, transitioned to Phase 08
+Next: Resume at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views` when the maintainer is ready.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 86 (85 active)
-Completed Phases: 83
-Progress: [█████████░] 97% (83 of 85 active phases)
+Total Phases: 90 (89 active)
+Completed Phases: 88
+Progress: [█████████░] 98% (88 of 90 phases, 89 active, 454 of 456 plans on main)
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
 ## Remaining Work
 
-- Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #481, #483 and #487
-  changelog checks to the dated release together. Keep #339 scoped to 1.0.0rc1.
-- Phase 06.69 merged in PR #462. Its acceptance record still needs hosted CI evidence.
-- The separate Phase 08 worktree records the 08-04 maintainer launch checkpoint. Consult that
-  worktree before resuming release work. Its release gates are unchanged.
+- Core 1.0.0rc1 is published. Acceptance of Phase 08.5 covers #476 only.
+  The separate Phase 8 launch checkpoint and the rc2 release remain open.
+- Phase 07.5 merged in PR #496. At the 1.0.0rc2 release cut, move the #476, #489 and #492 entries and retarget
+  the #476, #481, #483, #487, #488, #489 and #492 changelog checks together. Keep #339 scoped to 1.0.0rc1.
+- Main has summaries for 08-01 and 08-02. The Phase 08 worktree also records 08-03 and the
+  completion of 08-04-01. Use that worktree's launch record to avoid repeating the core release.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 06.69 (#445, PR #462) completed on 2026-12-29. All five plans, 30 verification checks
+  and five acceptance tests passed. The [hosted runs](phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-UAT.md#evidence-notes)
+  passed 34 checkpoint tests in each of 14 supported combinations. The accepted walkthrough
+  used a local wheel. The existing UI review stands at 20/24.
+  [WR-02](phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-REVIEW.md#warnings)
+  remains an advisory about detecting changes to UUID rendering and table styling in Parts 2–3.
+
+- Phase 08.5 (#476) completed its one plan on 2026-12-27. All
+  [seven technical checks](phases/08.5-reserve-e332-and-e333-for-the-datetimepicker-extension-476/08.5-VERIFICATION.md)
+  and the [maintainer compatibility review](phases/08.5-reserve-e332-and-e333-for-the-datetimepicker-extension-476/08.5-UAT.md) passed.
+  The two datetimepicker reservations preserve existing silences without settings or installation changes.
+  All three review findings are fixed and all three security items are closed. At `e9be2ee7`, core passed
+  22,643 tests with 29 skips and six warnings. All 584 JavaScript and 14 navigation tests passed.
+  Strict MkDocs and Ruff passed. The reference table scrolls horizontally on phones.
+  The full Nox matrix was outside this run. D-01 through D-06 and AC-01 through AC-04 belong to #476.
+  Global requirement assignments remain unchanged.
+
+- Phase 08.4 (#492) completed both plans across two waves on 2026-12-25. All
+  [13 technical checks](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-VERIFICATION.md)
+  and [five maintainer checks](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-UAT.md) passed.
+  The maintainer confirmed the public API boundaries, Guardian behavior, discovery limits and project ownership
+  of access checks. All three review findings are fixed and all seven security threats are closed.
+  At core `80739950` and companion `5ab3c60`, both recording modes passed 22,630 tests with 29 skips
+  and six warnings each. The installed wheel passed 931 Bootstrap tests and 360 subtests. See
+  [validation](phases/08.4-discover-registered-viewsets-for-project-checks-492/08.4-VALIDATION.md) for the other checks.
+  The full Nox matrix was outside this run. D-01 through D-09 and AC-01 through AC-05 belong to #492.
+  Global requirement assignments remain unchanged.
+
+- Phase 08.3 (#489) completed four plans across three waves on 2026-12-23. All
+  [20 technical checks](phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-VERIFICATION.md)
+  and [five maintainer checks](phases/08.3-plain-views-a-public-request-check-after-the-ancestor-guard/08.3-UAT.md) passed.
+  The maintainer confirmed the boundaries between link visibility, direct requests and synthetic traces.
+  All three review findings are fixed. Both recording modes passed 22,611 tests with 29 skips
+  and six warnings each. All 584 JavaScript and 14 navigation tests passed. Three comparison tables
+  scroll locally on phones. The installed-package tutorial and full Nox matrix were outside this run.
+  Both test modules in the brace-expanded command in plan 04 exist. AC-01 through AC-05 belong to
+  #489, so global requirement assignments remain unchanged.
+
+- Phase 08.2 (#488) passed all [14 technical checks](phases/08.2-let-nested-collections-decide-link-permission-by-parent-488/08.2-VERIFICATION.md)
+  and both [maintainer checks](phases/08.2-let-nested-collections-decide-link-permission-by-parent-488/08.2-UAT.md) on 2026-12-22.
+  The maintainer confirmed that the application controls project roles, that each row gets a fresh
+  decision and that the example requires independent request checks. All six review findings and
+  six security threats are closed. Core passed 22,374 tests with 29 skips. The Bootstrap checkout
+  passed 930 tests and 360 subtests. The final targeted run passed 1,018 tests after the review edits.
+  The installed-package tutorial checkpoint and full Nox matrix were outside this run.
+  Both test paths flagged by GSD exist under `examples/bootstrap5/`. All five criteria belong to
+  #488, so global requirement assignments remain unchanged.
 
 - Phase 08.1 (#487) passed all [19 technical checks](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-VERIFICATION.md)
   and all [three maintainer checks](phases/08.1-check-access-on-built-in-table-links-by-default-487/08.1-UAT.md) on 2026-12-21.
@@ -136,6 +184,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ### Decisions
 
+- [Phase 06.69] Build all six tutorial projects in isolation and exercise the premature detail link on a populated Part 2 list.
 - [Phase 07]: Keep exact names in canonical references and compare real registries in both directions; preserve stable, presentation, provisional and internal boundaries.
 - [Phase 07]: Add only the public icon lookup; use public parsing downstream and preserve all existing rendering/cache behavior.
 
@@ -184,8 +233,29 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.1] Isolate checked template values during rendering and mask disabled child URLs.
 - [Phase 08.1] Keep `check_access` stable and the disabled child template override and context provisional.
 - [Phase 08.1] Measure table rendering separately from metadata and queryset filtering.
+- [Phase 08.2] Pass the supplied immediate parent after admission and delegate to `cv_has_access(user, None)` by default. Preserve the Guardian exceptions.
+- [Phase 08.2] Keep one runnable `DocumentList` example and require the application to enforce its project rule on every destination request.
+- [Phase 08.2] Document each control's immediate parent and keep the link decision separate from per-record authorization.
+- [Phase 08.3] Run `cv_check_request()` once after ancestor admission. Only `None` continues. Link permission stays separate.
+- [Phase 08.3] Keep existing model, bulk and Guardian checks. Shared dispatch checks overridden state on plain views and the remaining Guardian lists.
+- [Phase 08.3] Attribute a refusal to the observed decision. A synthetic GET cannot establish POST success or a write.
+- [Phase 08.3] Execute the published examples with explicit grants and test stale submissions against the saved data.
+- [Phase 08.4] Keep URL discovery separate from the locked registry snapshot.
+  Membership is fixed and the original ViewSets remain live.
+- [Phase 08.4] Both Guardian checks load URLs before taking a snapshot and still inspect known declarations
+  when traversal fails.
+- [Phase 08.4] Run the published project check unchanged. Stop its audit on failed discovery and
+  enforce access on each request.
+- [Phase 08.4] Verify the two stable rc2 signatures against the separate skill checkout
+  without adding a core CI dependency.
+- [Phase 08.5] Keep the full datetimepicker error IDs separate from the 114 core IDs, including crud_views.W332.
+- [Phase 08.5] Compare reservations with both core inventories independently so matching claims cannot hide a collision.
 
 ### Pending Todos and Concerns
+
+- Phase 06.69 completion reported historical paths to the walkthrough wheel and installed package.
+  The [walkthrough record](phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-05-SUMMARY.md#independent-walkthrough-and-artifact-provenance) covers all six parts.
+  AC-01–AC-04 belong to #445. Completion left global requirements unchanged.
 
 - Phase 07.4 acceptance is complete with no UAT issues. Existing example-wide gettext extraction
   drift (103 unrelated untranslated/fuzzy messages) remains outside scope; see deferred-items.md.
@@ -232,14 +302,18 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ### Roadmap Evolution
 
 - Phase 07.3 inserted after Phase 7: Render stock card actions without filled buttons and document the emphasis rule (#466) (URGENT)
-- Phase 07.4 inserted after Phase 07.3: Showcase CoreUI and Tabler in the docs and public Theming page (#470); approved GSD handover includes the same four Orders/Order detail screenshots in both locations. Phase 06.69 remains the active verification task.
+- Phase 07.4 inserted after Phase 07.3: Showcase CoreUI and Tabler in the docs and public Theming page (#470); approved GSD handover includes the same four Orders/Order detail screenshots in both locations.
 - Phase 07.5 inserted after Phase 07: Report concurrent workflow transitions as refusals (#483) (URGENT)
 - Phase 08.1 inserted after Phase 8: Check access on built-in table links by default (#487) (URGENT)
+- Phase 08.2 inserted after Phase 8: Let nested collections decide link permission by parent (#488) (URGENT)
+- Phase 08.3 inserted after Phase 8: Plain views: a public request check after the ancestor guard (#489) (URGENT)
+- Phase 08.4 inserted after Phase 8: Discover registered ViewSets for project checks (#492) (URGENT)
+- Phase 08.5 inserted after Phase 8: Reserve E332 and E333 for the datetimepicker extension (#476) (URGENT)
 
 ## Session Continuity
 
-Last session: 2026-12-21T17:47:52.529Z
-Stopped at: Phase 08.1 complete, ready to verify Phase 06.69
+Last session: 2026-12-29T08:52:33.057Z
+Stopped at: Phase 06.69 complete, awaiting the Phase 08 maintainer launch checkpoint at 08-04-02
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -267,6 +341,16 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.1 P01 | 20min | 2 tasks | 2 files |
 | Phase 08.1 P02 | 21min | 3 tasks | 6 files |
 | Phase 08.1 P03 | 23min | 3 tasks | 9 files |
+| Phase 08.2 P01 | 10min | 3 tasks | 6 files |
+| Phase 08.2 P02 | 8min | 2 tasks | 9 files |
+| Phase 08.2 P03 | 32min | 2 tasks | 7 files |
+| Phase 08.3 P01 | 50min | 3 tasks | 6 files |
+| Phase 08.3 P02 | 10min | 2 tasks | 2 files |
+| Phase 08.3 P03 | 14min | 3 tasks | 7 files |
+| Phase 08.3 P04 | 10min | 3 tasks | 9 files |
+| Phase 08.4 P01 | 8min | 3 tasks | 6 files |
+| Phase 08.4 P02 | 32min | 3 tasks | 7 files |
+| Phase 08.5 P01 | 13 min | 3 tasks | 4 files |
 
 ### Quick Tasks Completed
 
@@ -275,3 +359,4 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | 261207-k35 | Refresh README and landing page features and scope (#472) | 2026-12-07 | 7429fe8e | — | [261207-k35-update-readme-and-landing-page-scope-and](./quick/261207-k35-update-readme-and-landing-page-scope-and/) |
 | 261215-iuw | Honor default model managers in core and Guardian ViewSets (#481) | 2026-12-15 | aa45cd33 | Verified | [261215-iuw-fix-issue-481-default-model-managers](./quick/261215-iuw-fix-issue-481-default-model-managers/) |
 | 261220-d4p | Document the default model manager fix (issue 481) | 2026-12-20 | c63b3120 | — | [261220-d4p-document-the-default-model-manager-fix-i](./quick/261220-d4p-document-the-default-model-manager-fix-i/) |
+| 261228-qtp | Add the AI assistants guide and ready-made prompts (#477) | 2026-12-28 | 0325fd9d | Needs Review | [261228-qtp-issue-477](./quick/261228-qtp-issue-477/) |

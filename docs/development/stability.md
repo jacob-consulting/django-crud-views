@@ -74,6 +74,7 @@ A patch release preserves compatibility. Provisional APIs become stable only thr
 explicit promotion by the maintainer.
 
 The system-check IDs in the [check-ID reference](../reference/check_ids.md) are stable: they are never renumbered or reused; message wording is not part of this promise.
+IDs listed in the check-ID reference as reserved for extensions are never assigned to core checks.
 
 ## Theme and extension API
 
@@ -151,6 +152,15 @@ The experimental markers retain their experimental tier. These eight undocumente
 
 **ViewSets** — `crud_views.lib.viewset`:
 `ViewSet`, `ParentViewSet`
+
+**Project checks (stable)** — `crud_views.checks`:
+`url_configuration_loaded`
+
+Both APIs are stable since 1.0.0rc2. Call `crud_views.checks.url_configuration_loaded() -> bool`
+first to discover views imported through URL configurations. The static method
+`crud_views.lib.viewset.ViewSet.registered() -> tuple["ViewSet", ...]` returns the original ViewSets
+in registration order without loading URLs.
+See [Writing a project check](../reference/check_ids.md#writing-a-project-check).
 
 **Context button defaults (stable)** — `crud_views.lib.viewset`:
 `context_buttons_default`
@@ -296,6 +306,7 @@ and the order parent gates, own permission, state are stable at 1.0. The
 [link access reference](../reference/link_access.md) also describes current behavior that is not part of
 this promise: which reached gate checks which database, the order of a denial against a configuration
 error, and the wording of error messages beyond their `check_link_access` prefix.
+See [Permission by parent](../reference/link_access.md#permission-by-parent) for a nested collection example.
 
 **Settings**: all `CRUD_VIEWS_*` settings documented in the
 [settings reference](../reference/settings.md).
@@ -321,11 +332,17 @@ above, and the documented overridable hooks — e.g. `cv_form_valid` (framework 
 `cv_form_valid_redirect`, and the transaction API: `cv_atomic`, `cv_get_atomic`,
 `cv_get_db_alias`, `cv_on_commit`, `cv_form_valid_process`, `cv_action_process`
 (see [Request lifecycle, transactions & hooks](../reference/request_lifecycle.md)).
+On `CrudView`, override `cv_has_access_for_parent(cls, user, parent_obj)` to decide link permission
+for a nested collection.
 A bulk destination (`BulkFormViewPermissionRequired`) does not call `cv_form_valid_process`, because it runs
 `cv_form_valid` and `cv_form_valid_hook` itself inside `cv_get_atomic()` after its eligibility check.
 An override of `cv_form_valid_process` has no effect on a bulk destination; applications override
 `cv_form_valid` or `cv_form_valid_hook` there, as described in
 [How a submission is handled](../reference/bulk_actions.md#how-a-submission-is-handled).
+The public method `CrudView.cv_check_request(self) -> HttpResponse | None` runs once when reached,
+after ancestor admission and before the handler. Return `None` to continue or an HTTP response to stop.
+Raise `PermissionDenied` for 403 or `Http404` for 404. Other exceptions propagate.
+See [Request authorization](../reference/permissions_and_access.md#request-authorization).
 
 ### `crud_views_workflow`
 

@@ -2,7 +2,7 @@
 
 Usage: python scripts/check_dist.py dist/
 
-The repository carries planning and tooling folders (.planning/, superpowers/, .codegraph/, .gsd/, ...) that must
+The repository carries planning and tooling folders (.planning/, .codegraph/, .gsd/, ...) that must
 never reach PyPI. Rather than list what to keep out, this checks every archive member against what may go in, so a
 new folder at the repository root fails the build until someone decides where it belongs.
 """

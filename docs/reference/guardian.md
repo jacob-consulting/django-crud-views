@@ -193,10 +193,12 @@ started with `task run`, which migrates and seeds) — a Guardian list or card r
 (detail, update, delete, action) raise `ImproperlyConfigured` naming the ViewSet, the view key and the permission
 key, and telling you to run `manage.py migrate` and restart a server started before the migration. No Guardian
 shortcut or checker ever receives the missing name, and no row or object is returned. `cv_has_access` on object,
-list and card views returns `False` for every actor, superusers included, so the hosting page renders without the
-control, matching the core behavior for
-[missing core permission declarations](inaccessible_actions.md#missing-core-permission-declarations); opening the
-target then raises the named error. The strict `ViewSet` helpers keep their `ValueError` for invalid caller keys.
+list and card views returns `False` for every actor, superusers included. By default the host withholds the
+link, as for [missing core permission declarations](inaccessible_actions.md#missing-core-permission-declarations).
+A nested list or card can replace that check with `cv_has_access_for_parent`. Even if the override offers
+the link, the request still needs a valid key and raises `ImproperlyConfigured` without it.
+Require `super().cv_has_access_for_parent(user, parent_obj)` to retain the default denial.
+The strict `ViewSet` helpers keep their `ValueError` for invalid caller keys.
 
 ### Inactive users
 
@@ -208,6 +210,23 @@ views, which return no rows, and an HTTP DELETE, which gets 403 rather than 405.
 `cv_has_access`, `cv_create_has_access`, `get_objects_for_user` (an empty queryset) and the delete-preview label
 filter. Anonymous users keep their configured `cv_guardian_anonymous_behavior`. Deactivating a user or revoking a
 grant takes effect on that user's next request.
+
+## Request checks and row filtering
+
+All lists, including card lists, require actor and ancestor admission before filtering. The project check and
+action state also control entry. Once admitted, the user sees the rows allowed by
+`GuardianQuerysetMixin`. An empty list is a valid result.
+
+- Shared dispatch checks overridden state after `cv_check_request()` with `None` on a top-level list
+  or the immediate parent on a nested queryset-only list.
+- A nested list with `GuardianParentPermissionMixin` checks state once on the resolved parent
+  before `cv_check_request()`. A nested create follows the same order. A top-level create checks
+  model permission and state before the project check.
+
+On an object view, `GuardianObjectPermissionMixin.get_object()` checks object permission then state.
+If `cv_check_request()` calls `cv_get_action_object()` and the handler fetches the object again,
+Guardian authorizes each lookup independently. See the
+[order by view family](permissions_and_access.md#order-by-view-family).
 
 ## Object grant lifetime
 
@@ -239,9 +258,10 @@ Protected request and ancestor gates deny anonymous actors before constructing a
 `cv_has_access(AnonymousUser(), obj)` hook first checks the optional global-permission fallback. If that does
 not grant access and `ANONYMOUS_USER_NAME = None`, it returns `False` without constructing a checker. Generated
 breadcrumbs can therefore retain a denied Guardian destination's label on an otherwise public page without
-failing that page. A configured anonymous backing user still supplies object grants; a configured but missing
-identity or an exception from a project hook still propagates. Top-level list hooks and protected request
-responses keep their existing anonymous behavior.
+failing that page. A configured anonymous backing user still supplies object grants. If the configured user
+is missing, django-guardian 3.5.4 and later deny object permissions, leaving the breadcrumb label unlinked.
+Earlier versions raise `User.DoesNotExist`, which propagates to the caller. Exceptions from project hooks
+also propagate. Top-level list hooks and protected request responses keep their existing anonymous behavior.
 
 ### List-row grant reuse
 
@@ -298,7 +318,7 @@ otherwise `rendering_view` is `None`. This includes own ViewSet object pages and
 the list page. Cancel uses its existing request-bound owner copy. The filter asks permission only;
 the rendered controls also check state after permission passes.
 
-Every nested Guardian link requires a signed-in, active actor, even under `provider="none"`. Anonymous backend
+Guardian permission mixins require a signed-in, active actor for nested links, even under `provider="none"`. Anonymous backend
 grants, Guardian anonymous-user object grants and inactive superusers cannot admit it. Actor admission and
 declared parent gates run before `cv_create_has_access` at every consumer. A denied gate skips even a true
 override without `super()`; a false override still denies after the gates pass.
@@ -367,14 +387,16 @@ fallback, success URL priority; authorization responses and login redirects are 
 
 ### Parent-only non-create limitation
 
-Ordinary links to a nested parent-only non-create view still ask `cv_has_access`. On a `PermissionRequired`
-base it asks child model permission that the request does not require, so a link can be hidden when the request
-allows. A plain base follows its ordinary own hook; it has no inherited child-model permission requirement.
+By default, ordinary collection links to a nested parent-only non-create view call `cv_has_access(user, None)`.
+On a `PermissionRequired` base this asks child model permission that the request does not require, so a link
+can be hidden when the request allows. A plain base follows its ordinary own hook and has no inherited
+child-model permission requirement. Override `cv_has_access_for_parent(user, parent_obj)` to decide from
+the parent instead.
 
-Cancel omits `cv_has_access` entirely for this shape, including both inherited and custom overrides. It checks
-actor admission, known higher ancestors, the immediate parent and state; omitting the own hook is its only
-difference from the shared check. No explicit-versus-inherited override distinction is supported. This ordinary
-link limitation remains bounded; it does not change request authorization.
+Cancel omits `cv_has_access` entirely for this shape, including both inherited and custom overrides.
+It also skips `cv_has_access_for_parent`. Cancel still checks actor admission, known higher ancestors,
+the immediate parent and state. No explicit-versus-inherited override distinction is supported.
+Request authorization stays the same.
 
 ### What the create access helpers accept
 
@@ -575,8 +597,11 @@ ancestry. Unknown levels stay `None`, are not fetched, and cannot be filled by a
 This applies to the shipped `GuardianListViewPermissionRequired` and `GuardianCardListViewPermissionRequired`
 and compatible queryset compositions. A legal `GuardianQuerysetMixin` composition without
 `GuardianParentPermissionMixin` checks its declared immediate-parent policy and known higher ancestors,
-including at Cancel to its nested list. Its delegated `cv_has_access(user, None)` result and row filtering
-remain unchanged.
+including at Cancel to its nested list. By default, delegated lists call `cv_has_access(user, None)`,
+so even an override of `cv_has_access` receives `None`. Override `cv_has_access_for_parent(user, parent_obj)`
+to replace that check. Queryset filtering still requires a valid permission key, even if the override allows
+the link. See
+[Permission by parent](link_access.md#permission-by-parent).
 
 For a `GuardianViewSet` parent, object/group grants count, and model-level parent permissions count only with
 the parent's `AncestorPolicy(accept_global_perms=True)`; the target view's `cv_guardian_accept_global_perms`
@@ -584,8 +609,8 @@ does not apply to the parent. A core `ViewSet` parent is checked with its model 
 retain the existing parent permission behavior. Anonymous and inactive actors are denied for these nested
 collection links. A parent with `provider="none"` skips only the parent permission check; actor handling, custom
 access denials and the `cv_action_enabled` state check still apply. The parent gate runs first, then
-`cv_has_access(user, None)`, then state with the supplied parent, only if permission passed. Custom own-access
-overrides receive `None`. A child create link runs declared parent gates before `cv_create_has_access`, followed
+own permission, then state with the supplied parent only if permission passed.
+A child create link runs declared parent gates before its sole own permission hook, `cv_create_has_access`, followed
 by state if allowed. The default hook deliberately repeats its bounded immediate-parent check. Its rendering
 view is supplied only on the target's own ViewSet; cross-ViewSet calls supply `None`.
 
@@ -626,8 +651,11 @@ These read budgets exclude permission SQL and project hook/label work.
 With default policies, parent `view` without `change` hides child write links whose requests deny. Unknown
 higher levels can still leave visible links whose requests deny. The
 [parent-only non-create limitation](#parent-only-non-create-limitation) can instead hide an ordinary link whose
-request allows; Cancel omits its own hook while retaining actor, ancestor and state checks. Request authorization
-responses and login redirects remain unchanged.
+request allows. Cancel omits its own hook while retaining actor, ancestor and state checks.
+For link evaluation only, request authorization responses and login redirects remain unchanged.
+
+On supported direct requests, disabled top-level and nested queryset-only lists now return 403
+when the request reaches state. This includes card lists.
 
 A configuration error in the parent check — a required key missing from the parent's permission map, or
 authorization records on another database than `default` — raises `ImproperlyConfigured` while the **hosting page renders its child action**, because this collection
@@ -873,8 +901,10 @@ Guardian-enabled ViewSets provide an enhanced manage page at `/<prefix>/manage/`
 requires an active, authenticated member of `CRUD_VIEWS_MANAGE_GROUP` (default `CRUD_VIEWS_MANAGE`), including
 for staff and superusers. `CRUD_VIEWS_MANAGE_VIEWS_ENABLED="yes"` is the default and permits those members
 regardless of `DEBUG`; `"no"` denies everyone, while `"debug_only"` additionally requires `DEBUG=True`.
-Denied users see no manage action, including under the ordinary disabled-action presentation, and cannot open
-the direct URL. See [Manage diagnostics](settings.md#manage-diagnostics) for the full policy and explicit
+By default, denied users see no manage action, even under the disabled-action presentation.
+`GuardianManageView` inherits the core Manage link check. A nested `cv_has_access_for_parent` override
+can replace its actor, enabled-mode and group checks. Call `super()` to keep them.
+The direct URL still enforces the full policy. See [Manage diagnostics](settings.md#manage-diagnostics) for the explicit
 `migrate` then `cv_manage_group` setup. The group-only command preserves grants and memberships; use Django admin
 or application setup to assign memberships.
 

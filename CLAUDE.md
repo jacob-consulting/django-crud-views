@@ -27,8 +27,7 @@ with confidence. Maintainability by the developer is a hard design constraint al
 - When a proposal becomes too complex for the developer to explain and own, simplify or narrow its scope. Passing
   tests and covering more cases do not by themselves justify that complexity.
 
-This rule applies project-wide. Its motivating decision is recorded in
-[the opt-in URL helper discussion](superpowers/notes/2026-11-04-opt-in-url-helper-decision.md).
+This rule applies project-wide.
 
 ## Development Commands
 

@@ -376,13 +376,23 @@ def test_guardian_parent_only_cancel_higher_gates(base, far_allowed, monkeypatch
         )
         state = Mock(return_value=True)
         own = Mock(wraps=target.cv_has_access)
+        collection = Mock(wraps=target.cv_has_access_for_parent)
+        monkeypatch.setattr(target, "cv_has_access_for_parent", collection)
         monkeypatch.setattr(target, "cv_action_enabled", state)
         monkeypatch.setattr(target, "cv_has_access", own)
         destination = page.cv_get_url(key)
         assert cv_context_has_permission(page, key) is (far_allowed and base == "PlainParent")
         state.assert_not_called()
+        if far_allowed:
+            collection.assert_called_once_with(actor, page._cv_ancestor_state.parent)
+            own.assert_called_once_with(actor, None)
+        else:
+            collection.assert_not_called()
+            own.assert_not_called()
+        collection.reset_mock()
         own.reset_mock()
         assert page.cv_get_cancel_url() == (destination if far_allowed else None)
+        collection.assert_not_called()
         own.assert_not_called()
         if far_allowed:
             state.assert_called_once_with(actor, page._cv_ancestor_state.parent)
@@ -392,6 +402,7 @@ def test_guardian_parent_only_cancel_higher_gates(base, far_allowed, monkeypatch
         state.reset_mock()
         # The parent-only omission is based on target shape, even for a custom own denial.
         own.side_effect = AssertionError("Cancel must not ask parent-only own access")
+        collection.side_effect = AssertionError("Cancel must not ask for collection permission")
         assert page.cv_get_cancel_url() == (destination if far_allowed else None)
         own.assert_not_called()
         state.reset_mock()
@@ -404,6 +415,8 @@ def test_guardian_parent_only_cancel_higher_gates(base, far_allowed, monkeypatch
         state.reset_mock()
         state.return_value = False
         assert page.cv_get_cancel_url() is None
+        collection.assert_not_called()
+        own.assert_not_called()
         if far_allowed:
             state.assert_called_once_with(actor, page._cv_ancestor_state.parent)
         else:

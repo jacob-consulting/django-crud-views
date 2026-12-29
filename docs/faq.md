@@ -139,10 +139,14 @@ when the user may access a key:
 {% endif %}
 ```
 
-The filter checks the immediate parent and known higher ancestors, then passes the target view's own object
-to own permission for an object target and `None` for a target without one, including create. It returns
-`False` for unknown keys. Missing immediate-parent state denies nested targets; unknown higher levels are
-unchecked and are not loaded just to decide a link.
+The filter returns `False` for unknown keys. It checks the immediate parent and known higher ancestors.
+A missing immediate parent denies nested targets. The filter leaves unknown higher levels unchecked
+without loading them.
+
+By default, `cv_has_access` receives the target's own object for an object target and `None` for a collection,
+including create. After actor and ancestor checks pass, a nested collection can replace that permission
+check with `cv_has_access_for_parent(user, parent_obj)`. See [Permission by parent](reference/link_access.md#permission-by-parent)
+for the Documents example and the rule the destination must enforce on every request.
 
 It is a permission check only and never calls the state hook. A key can be permitted while its action is
 disabled by state, in which case `cv_context_button` renders nothing (or a disabled button), so the wrapper
@@ -165,6 +169,9 @@ parent permission only, not higher ancestors or state.
 accepts an explicit parent instance.
 
 See [What the create access helpers accept](reference/guardian.md#what-the-create-access-helpers-accept).
+
+For custom permissions, use the same application rule for the link and in `cv_check_request()`
+to protect the direct URL. See [Permissions and access](reference/permissions_and_access.md).
 
 ### Render a custom loop of buttons
 
@@ -373,6 +380,9 @@ Set `cv_atomic = False` on the view. To change the boundary instead (another dat
 [Durable services](reference/request_lifecycle.md#durable-services).
 
 ## Where does each hook run, and which one should I override?
+
+To protect a direct URL, use `cv_check_request()` after ancestor admission and before the handler.
+[Permissions and access](reference/permissions_and_access.md) shows how this works for both GET and POST.
 
 The [hook reference](reference/request_lifecycle.md#hook-reference) lists every overridable method
 with its phase (outside, in the transaction, after the commit) and what it is meant for.

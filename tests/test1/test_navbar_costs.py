@@ -19,6 +19,7 @@ from crud_views.lib import check as check_module
 from crud_views.lib import navbar
 from crud_views.lib.ancestors import _resolved_ancestor
 from crud_views.lib.navbar import CrudViewNavBarMixin
+from crud_views.lib.view import CrudView
 from crud_views.lib.views import DetailView
 from crud_views.lib.viewset import ParentViewSet, ViewSet
 from crud_views_guardian.lib.viewset import GuardianViewSet
@@ -204,7 +205,8 @@ def test_nonparticipant_complete_response_bytes_and_queries(options, monkeypatch
         monkeypatch.setattr(navbar, "_build", build)
         forbidden = Mock(side_effect=AssertionError("nonparticipant admission"))
         monkeypatch.setattr(ns.view, "cv_has_access", forbidden)
-        monkeypatch.setattr(ns.view, "cv_action_enabled", forbidden)
+        # Spy on the inherited default. A destination override would add a request state check.
+        monkeypatch.setattr(CrudView, "cv_action_enabled", forbidden)
         results = []
         for base in ("navbar/without.html", "navbar/base.html"):
             ns.view.cv_extends_template = base
@@ -227,7 +229,7 @@ def test_unconsumed_or_modal_has_zero_incremental_cost(mode, monkeypatch):
         forbidden = Mock(side_effect=AssertionError("unexpected navbar work"))
         monkeypatch.setattr(navbar, "_build", forbidden)
         monkeypatch.setattr(ns.view, "cv_has_access", forbidden)
-        monkeypatch.setattr(ns.view, "cv_action_enabled", forbidden)
+        monkeypatch.setattr(CrudView, "cv_action_enabled", forbidden)
         ns.view.cv_extends_template = "navbar/without.html"
         ns.view.cv_modal = mode == "modal"
         with navbar_templates({"crud_views/modal/content.html": SPLIT}):

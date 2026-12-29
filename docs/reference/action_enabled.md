@@ -45,8 +45,12 @@ When `cv_action_enabled` returns `False`:
 - The action's button is **hidden** in list actions, context actions and card actions — or rendered
   **disabled** when the target view resolves to `"disable"` (see
   [Hide or disable inaccessible actions](inaccessible_actions.md)).
-- A direct GET or POST to the action's URL returns **403** for an authenticated user
-  (anonymous users receive a login redirect, as usual).
+- On plain views and Guardian lists, a supported direct request that reaches a disabled action
+  returns **403**. This also protects a POST if the action became unavailable after the user opened
+  a form. Earlier denials, redirects and missing-object responses keep their precedence.
+- Core `PermissionRequired` views use Django's denial handling. By default a signed-in user gets
+  **403**. If a backend grants an anonymous user model permission and state then denies the action,
+  Django redirects the user to login by default.
 
 ## The `obj` Parameter
 
@@ -60,8 +64,14 @@ When `cv_action_enabled` returns `False`:
 
 The request's `cv_get_action_object()` returns `self.get_object()` for object views and the immediate parent
 for nested views without an own object; otherwise it returns `None`. A permitted link passes the same action
-object, separately from the own object supplied to `cv_has_access`. For non-object targets own permission
-receives `None`, while state receives the URL parent (for example, the Book of a nested list of notes).
+object, separately from the own object supplied to `cv_has_access`.
+
+By default, collections pass `None` to `cv_has_access`. On a nested collection,
+`cv_has_access_for_parent(user, parent_obj)` can replace that permission check using the immediate parent.
+Nested Guardian creates use `cv_create_has_access` instead. After permission succeeds, a full check
+calls `cv_action_enabled(user, parent_obj)` with the same parent (for example, the Book of a nested list
+of notes). See [Permission by parent](link_access.md#permission-by-parent).
+
 Child links use the row their URL is built from;
 own-ViewSet links use the resolved guard state. The immediate and known higher ancestors are aligned to the
 target's declared ancestry; unknown levels stay unknown and are not fetched. A missing immediate parent denies
@@ -99,7 +109,7 @@ class PersonCreateView(CrispyViewMixin, MessageMixin, CreateViewParentMixin, Cre
 
 ## Enforcement Points
 
-`cv_action_enabled` is enforced at two layers — button rendering and request dispatch:
+Link rendering and request dispatch check state independently.
 
 **Button hiding** — all action templates (`list_action.html`, `context_action.html`,
 `card_action.html`) guard their output with `{% if cv_action_enabled is not False %}`.
@@ -114,25 +124,31 @@ return true for an action that state would disable. All known-parent Guardian cr
 Cancel check declared immediate and known higher gates; queryset-only Guardian links and Cancel now check
 the declared immediate policy too. Nested Guardian actor admission and parent gates run before any create
 override. The default create hook deliberately repeats its bounded immediate-parent check and never evaluates
-state itself. Parent-only non-create Guardian Cancel omits `cv_has_access`, including overrides, but keeps
-actor, ancestor and state checks; ordinary links keep their own hook and its
+state itself. Parent-only non-create Guardian Cancel omits `cv_has_access`, including overrides.
+It also skips `cv_has_access_for_parent` but keeps actor, ancestor and state checks.
+Ordinary links keep their own permission check and its
 [documented limitation](guardian.md#parent-only-non-create-limitation). No state adapter resolves a parent from
 a page object: ordinary consumers use supplied ancestry, while Cancel retains the parent hook above.
 See [Link consumer migration](../migrating-1.0.md#link-access-hooks).
 
-**Request enforcement (plain views)** — `CrudViewPermissionRequiredMixin.has_permission()`
-calls `cv_get_action_object()` then `cv_action_enabled()`. Returning `False` causes
-`PermissionDenied` (HTTP 403) for the authenticated user.
+**Request enforcement** follows the [order by view family](permissions_and_access.md#order-by-view-family).
+Use `cv_check_request()` for project permission. The framework checks state separately.
 
-**Request enforcement (guardian views)** — two mixins handle the guardian path:
+- Plain `ListView` and other plain views run `cv_check_request()` before state. A project refusal
+  stops the request. Returning `None` lets the framework check state even if the override omits `super()`.
+- Core `has_permission()` checks model permission then state before `cv_check_request()`.
+- `GuardianObjectPermissionMixin.get_object()` checks object permission then state on every lookup.
+- For a nested collection with `GuardianParentPermissionMixin`, the resolved parent supplies state
+  before the project check. Top-level Guardian lists and nested queryset-only lists check state
+  after the project check. The same rules apply to cards.
 
-- `GuardianObjectPermissionMixin.get_object()` — for object actions (detail, update, delete,
-  action views). After the per-object guardian check, it calls `cv_action_enabled()` and raises
-  `PermissionDenied` if it returns `False`.
-- `GuardianParentPermissionMixin.dispatch()` — for every nested view without an own object, including list
-  and create. After checking the parent
-  permission, it calls `cv_action_enabled()` with the resolved parent and raises `PermissionDenied`
-  if it returns `False`.
+On plain views and the two list paths that check state after the project check, dispatch skips the
+unchanged always-true default and any lookup solely for it. Inherited overrides still run. The usual
+argument is the scoped object, the immediate parent for a nested collection or `None` for a top-level collection.
+
+This dispatch check runs only for supported action methods. The project hook still runs when reached.
+If it continues, `OPTIONS` keeps its `Allow` header. GET on a POST-only `ActionView` and HTTP DELETE
+on a `DeleteView` return 405 without a new state lookup. Earlier permission and state checks still apply.
 
 ## See Also
 

@@ -8,17 +8,19 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import urlencode
 
 if TYPE_CHECKING:
-    from django.contrib.auth.models import AbstractUser as User
+    from django.contrib.auth.models import AbstractUser, AnonymousUser
 
     from crud_views.lib.viewset import ViewSet
+
+    User = AbstractUser | AnonymousUser
 
 from typing import Self
 
 from django.contrib.auth.mixins import PermissionRequiredMixin
-from django.core.exceptions import ImproperlyConfigured
+from django.core.exceptions import ImproperlyConfigured, PermissionDenied
 from django.db import router, transaction
 from django.db.models import Model
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.template import Context as TemplateContext
 from django.template import Template
@@ -163,7 +165,7 @@ class CrudView(metaclass=CrudViewMetaClass):
     # defaults map (CRUD_VIEWS_LABEL_MODE_DEFAULTS, package default label)
     cv_form_actions_label_mode: dict[str, str] | None = None
 
-    # modal rendering (Bootstrap 5 theme; see superpowers/specs/2026-07-14-bootstrap-modals-design.md)
+    # modal rendering (Bootstrap 5 theme)
     cv_modal: bool = False  # opt-in: action buttons open this view in a modal
     cv_modal_size: str = ""  # "" | "sm" | "lg" | "xl" (semantic; the modal adapter maps them)
     cv_modal_supported: bool = False  # phase gate: which view types may set cv_modal
@@ -344,10 +346,53 @@ class CrudView(metaclass=CrudViewMetaClass):
         self._cv_consume_cancel_restore(request)
         response = self._cv_ancestor_guard()
         if response is None:
+            response = self.cv_check_request()
+        if response is None:
+            self._cv_check_dispatch_state(request)
             response = super().dispatch(request, *args, **kwargs)
         if self.cv_modal:
             patch_vary_headers(response, ["X-CV-Modal"])
         return response
+
+    def cv_check_request(self) -> HttpResponse | None:
+        """Check project permission once after ancestor admission and before the handler.
+
+        Return None to continue (the default), return an HTTP response to stop, or raise
+        an exception such as PermissionDenied or Http404. Boolean returns are invalid.
+        A cooperative override should return super().cv_check_request() on success.
+
+        Use self.request, cv_get_parent_object() on nested views, or cv_get_action_object().
+        The handler may not have set self.object yet. The framework checks action state
+        independently of this hook.
+        """
+        return None
+
+    def _cv_dispatch_checks_state(self) -> bool:
+        """Does shared dispatch own state for this view family?"""
+        return True
+
+    def _cv_check_dispatch_state(self, request):
+        if not self._cv_dispatch_checks_state():
+            return
+        # Compare the live descriptors so inherited overrides count and the default costs no lookup.
+        if getattr_static(type(self), "cv_action_enabled") is getattr_static(CrudView, "cv_action_enabled"):
+            return
+        method = request.method.upper()
+        if method == "OPTIONS" or method not in self._allowed_methods():
+            return
+
+        obj = self.cv_get_action_object()
+        enabled = self.cv_action_enabled(request.user, obj)
+        if (recorder := get_recorder()) is not None:
+            recorder.record(
+                self,
+                "action_state",
+                object=_object_identity(obj),
+                result="passed" if enabled else "denied",
+                source="CrudView._cv_check_dispatch_state",
+            )
+        if not enabled:
+            raise PermissionDenied
 
     def _cv_ancestor_guard(self):
         """Authorize this nested request's ancestors once (crud_views.lib.ancestors); None to continue,
@@ -551,6 +596,16 @@ class CrudView(metaclass=CrudViewMetaClass):
         return True
 
     @classmethod
+    def cv_has_access_for_parent(cls, user: User, parent_obj: Model) -> bool:
+        """Decide this nested collection's link permission for the supplied immediate parent.
+
+        With an unprotected parent (provider="none"), core views can receive an anonymous or inactive user.
+        Override to replace the default own permission, or call super() to require it too.
+        The destination must enforce its policy independently on requests.
+        """
+        return cls.cv_has_access(user, None)
+
+    @classmethod
     def _cv_link_permission(cls, user, obj, parent_obj, *, rendering_view=None) -> bool:
         """Private seam, not an extension point: parent gate followed by own permission.
 
@@ -567,23 +622,25 @@ class CrudView(metaclass=CrudViewMetaClass):
                 or _effective_provider(cls.cv_viewset.parent.viewset) == "none"
             ):
                 return False
+            if not cls.cv_object:
+                return cls.cv_has_access_for_parent(user, parent_obj)
         return cls.cv_has_access(user, obj)
 
     @classmethod
     def cv_action_enabled(cls, user: User, obj: Model | None = None) -> bool:
         """Whether the action is applicable to its current object, independently of permission.
 
-        cv_has_access answers "may you do this in principle?" (permission).
-        cv_action_enabled answers "is this action currently applicable to THIS
-        object?" (state) — e.g. an open/locked parent disables child create/delete.
-        Both must be true for the action button to render and the request to be
-        allowed. Default: always enabled.
+        A full link check evaluates state only after the destination's effective permission check
+        passes. For example, a locked parent can disable child creation. The default allows every
+        state. Plain views check overridden state after cv_check_request() on supported
+        action methods. Permission-required views and Guardian views may check state
+        earlier or on each object lookup. Projects still supply plain endpoint permission.
 
         The request's cv_get_action_object defines obj: the view's own object, the immediate parent for a
         nested view without an own object (list or create), otherwise None. Package links pass that same
         object. A nested target with no known immediate parent is denied without calling state.
 
-        Requests and migrated link consumers call this only after permission passes. This includes context,
+        Migrated link consumers call this only after permission passes. This includes context,
         parent, sibling and child buttons, actions by view key in context and table rows, and card actions.
         Direct calls to this public hook do not check permission, so overrides must not assume that every
         caller has authorized the action.
@@ -591,11 +648,12 @@ class CrudView(metaclass=CrudViewMetaClass):
         return True
 
     def cv_get_action_object(self) -> Model | None:
-        """The object an action concerns: the instance for object-views, the
-        parent for child create-views, else None. Used by request enforcement."""
+        """Fetch the scoped object, reuse the immediate parent for a nested collection,
+        or return None for a top-level collection. Each object lookup is independent.
+        """
         if self.cv_object:
             return self.get_object()
-        if self.cv_viewset.has_parent:
+        if self.cv_viewset is not None and self.cv_viewset.has_parent:
             return self.cv_get_parent_object()
         return None
 
@@ -1231,6 +1289,10 @@ ViewContext.model_rebuild()
 
 class CrudViewPermissionRequiredMixin(PermissionRequiredMixin):
     cv_permission: str | None = None  # permission required for the view
+
+    def _cv_dispatch_checks_state(self) -> bool:
+        # has_permission() checks state after model permission.
+        return False
 
     @classmethod
     def cv_get_requirement(cls) -> dict:

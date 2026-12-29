@@ -88,6 +88,8 @@ urlpatterns = cv_author.urlpatterns
 You get list, detail, create, update and delete pages, every URL wired up, the views
 cross-linked, and access gated by Django's permission system.
 
+See [AI assistants](https://django-crud-views.readthedocs.io/en/latest/ai/) for the Claude Code skill and ready-made prompts for Claude and ChatGPT.
+
 ## Why developers use it
 
 - **Skip the CRUD boilerplate** — one ViewSet replaces a pile of near-identical class-based views and `urls.py` entries.

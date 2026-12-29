@@ -525,8 +525,15 @@ Outcomes, kinds, step results and providers are closed sets in version 1; adding
 Use codes for scripts and message text for people. Sources retain requirements such as `ancestor_policy.read` or
 configured action/global defaults.
 Observed `how` values include `anonymous`, `inactive`, `active`, `no_rule`, `disabled`, `group_member`,
-`not_member`, `observed_boundary`, and Guardian's `object grant`, `model fallback`, `active superuser`.
+`not_member`, `observed_boundary`, `cv_check_request`, `dispatch_action_state`, and Guardian's
+`object grant`, `model fallback`, `active superuser`.
 The last three describe the real successful grant branch, including direct/group grants, not another permission probe.
+
+The [request check](permissions_and_access.md#request-authorization) runs once when reached,
+after ancestor admission and before the handler. When it decides the outcome, look for a
+`custom_gate` with `how="cv_check_request"`. Its `source` names the outer bound hook,
+`result` records the observed outcome of that step and `decided_by` points to its step number.
+The framework records a separate `action_state` step when it checks state.
 
 ### Schema and compatibility
 
@@ -566,11 +573,32 @@ The Pydantic models behind the schema are internal and not a public Python API. 
 
 ### Custom method boundaries
 
-A `custom_gate` source identifies the class/method of the actual observed bound callable, with
-`how=observed_boundary`. Its message says the inner denying implementation is unknown. Inner `super()` calls
-and multiple project overrides are opaque: the named class is not proof of the inner culprit. Even an inherited
-library method may be the observed boundary above an uninstrumented refusal. If an instrumented gate reports
-the deciding refusal, its evidence is retained instead. This diagnostic does not inspect arbitrary project code.
+A generic `custom_gate` with `how=observed_boundary` identifies the actual observed bound callable.
+Its message says the inner denying implementation is unknown. An inherited library method can call
+project code, and `super()` can pass through several overrides.
+
+The named `cv_check_request` step identifies the outer hook even when it forwards to
+`super().cv_check_request()`. Returning `None` adds no hook step. A static `cv_get_requirement()`
+description of `kind="none"` can still hide a project check. If that check stops a plain request,
+there is no planned `action_state` row.
+
+For example, suppose Guardian denies an object lookup inside the hook.
+
+- If `self.cv_get_action_object()` reaches the wrapped `self.get_object()` and the same
+  `PermissionDenied` escapes, `decided_by` points to `own_permission`.
+- Calling `super().get_object()` still runs Guardian but bypasses the instance wrapper.
+  The trace keeps the denied `own_permission` row and `decided_by` points to `cv_check_request`.
+  It cannot distinguish a bare re-raise from a fresh `PermissionDenied` on this path. The hook
+  is where the trace observed the escaping exception. Its source cannot establish where the
+  exception originated.
+- If the hook replaces the denial with a response or a new exception, the denial stays visible
+  and `decided_by` points to the hook. For example, returning HTTP 404 or raising `Http404`
+  gives `not_found`. An unsupported response gives `error` on the hook.
+
+A hook on a view using Django's `AccessMixin` can return the exact captured `handle_no_permission()`
+response for an anonymous user. The hook step records `denied` and the outcome is `login_redirect`.
+An uncaptured `redirect_to_login` on a plain view, an early 200 or an opaque project-list redirect
+produces `UnsupportedTraceResponse` even if the client can use the response.
 
 ### List count boundary
 
@@ -587,9 +615,14 @@ two rendered rows. Counts describe this boundary, not the rendered page. Resourc
 Tracing calls real authorization gates with a synthetic GET and a stub handler. It does not render the page,
 submit a form or execute an action. Ordered ancestor failures stop deeper lookups; a missing deeper object is
 not probed after an earlier denial. Protected core/Guardian gates enforce their own active-user rules; a plain
-unprotected view can admit an inactive user. Guardian list admission still includes actor, ancestor and state
-checks: an admitted list can be allowed with zero visible objects. A nested Guardian create checks its parents
-and parent action state, without inventing a child-object or child-model add permission.
+unprotected view can admit an inactive user.
+
+Guardian lists require actor and ancestor admission before filtering. An admitted user can see an
+empty list. Shared dispatch checks overridden state after `cv_check_request()` with `None` for a
+top-level list or the immediate parent for a nested queryset-only list. On these paths the unchanged
+default adds no live `action_state` step. On a nested collection, `GuardianParentPermissionMixin`
+checks state earlier, before the project check. A nested Guardian create checks its parents and
+parent action state without requiring a child-object or child-model add permission.
 
 The trace always rolls back its **default-database transaction**, using a savepoint inside an existing transaction.
 It leaves no saved session and no delivered messages. This is not a cross-database or external-service sandbox:
@@ -602,8 +635,20 @@ or project middleware context. Full-URL input does not recreate its host or orig
 query-, body- or method-dependent project rules may therefore differ. Custom methods are opaque at the
 [observed boundary](#custom-method-boundaries); arbitrary returned responses (including an early 200 or an
 unrecognized redirect) yield `error` with `UnsupportedTraceResponse`, not a fabricated allowed/login result.
-POST-only and action endpoints use an authorization-only GET-stub adaptation: their real POST handler and
-method-sensitive behavior are not evaluated, and this is not a claim that a real GET would avoid 405.
+
+Native GET support requires `get` in `http_method_names` and a callable `get` handler before the stub
+is bound. Without native GET support the trace skips dispatch state. This affects only the state
+check in shared dispatch. Both earlier state checks and `cv_check_request()` still run when reached.
+
+- For a POST-only `ActionView`, the stub can load an object with inherited method names or with
+  `post` and `options` only. Even a callable `get` cannot enable a method excluded from the list.
+- A custom POST-only view outside `ActionView` can inherit Django's method names and implement
+  only `post`. For such views the POST limitation requires a listed and callable `post` handler.
+  A PUT-only view inheriting the same names gets no POST limitation.
+
+For these POST-only cases the limitation has `key="method"`, `result="not_evaluated"` and
+`how="dispatch_action_state"`. An allowed trace establishes neither real GET success nor a POST decision.
+For example, a disabled action can return 405 for GET and 403 for POST.
 
 Steps with `result=not_evaluated` identify applicable handler-phase checks:
 
@@ -612,8 +657,8 @@ Steps with `result=not_evaluated` identify applicable handler-phase checks:
 - The **delete-preview** configuration/database check happens when the page is built.
 - Database configuration for nested **form/action/workflow writes** is checked on submit.
 
-These limits are distinct from [pre-context list counts](#list-count-boundary); changing a count does not execute
-the later database check. Allowed means **may open the page**, not permission to perform every submit operation.
+These limits are distinct from [pre-context list counts](#list-count-boundary). Changing a count does not execute
+the later database check.
 Real Resource `cv_get_item()` / `cv_get_items()` loaders run under the fresh traced user, including external reads,
 missing-item and action-state behavior; Resource lists report row counts. Resource manage pages are registered
 automatically; only explicitly submitted checks run these loaders, not ordinary page inspection.

@@ -153,6 +153,10 @@ class GuardianObjectPermissionMixin:
         # Shared guard keyword; Guardian's explicit actor rules apply in both protected/all-none modes.
         return _guardian_actor_response(self)
 
+    def _cv_dispatch_checks_state(self) -> bool:
+        # Each get_object() checks permission and state on the same row.
+        return False
+
     def _check_object_perm(self, user, perm: str, obj) -> bool:
         how = None
         if _guardian_inactive_actor(user):
@@ -239,15 +243,14 @@ class GuardianQuerysetMixin:
     with an explicit per-object grant are returned.
     Set to True to also include objects accessible via model-level permission.
 
-    Overrides has_permission() to always return True — queryset filtering is
-    the sole access control mechanism for list views.
+    Requests must pass actor and ancestor admission, the project check and action state.
+    Nested lists with GuardianParentPermissionMixin check parent state before the project
+    check. Other lists check state afterwards. Filtering then determines which rows an
+    admitted actor can see, and an empty list is allowed.
 
-    Overrides cv_has_access() to return True, without a model permission, for every
-    actor that is not an inactive authenticated user (anonymous actors included;
-    their configured anonymous behavior applies at request time) when the
-    permission key is present — the list page is always accessible; queryset
-    filtering is the sole gate. This ensures "list" and "parent" context action
-    buttons are visible regardless of whether an object is provided.
+    The separate cv_has_access() link check requires a known permission key and rejects
+    inactive authenticated actors. It allows anonymous actors subject to the configured
+    anonymous behavior at request time.
 
     A cv_permission key missing from the ViewSet's permission map (e.g. an unapplied migration) makes
     get_queryset() raise ImproperlyConfigured instead of returning any rows, and cv_has_access() return False
@@ -292,6 +295,11 @@ class GuardianQuerysetMixin:
             raise PermissionDenied
         _record_guardian_actor(self, "passed", _QUERYSET_PERMISSION_SOURCE)
         return True
+
+    def _cv_dispatch_checks_state(self) -> bool:
+        # The parent mixin can follow this mixin in the MRO.
+        nested = self.cv_viewset is not None and self.cv_viewset.parent is not None
+        return not (nested and isinstance(self, GuardianParentPermissionMixin))
 
     def _cv_ancestor_actor_response(self, *, protected: bool):
         # Shared guard keyword; Guardian's explicit actor rules apply in both protected/all-none modes.
@@ -473,6 +481,11 @@ class GuardianParentPermissionMixin:
         if self.cv_viewset.parent is not None:
             return True
         return super().has_permission()
+
+    def _cv_dispatch_checks_state(self) -> bool:
+        if self.cv_viewset is not None and self.cv_viewset.parent is not None:
+            return False
+        return super()._cv_dispatch_checks_state()
 
     def _guardian_check_parent_state(self, user):
         """Apply the no-object endpoint's state gate to the guard-resolved immediate parent."""

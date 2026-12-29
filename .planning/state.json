@@ -386,7 +386,7 @@
     {
       "number": "06.69",
       "name": "Make the tutorial runnable part by part, with a checkpoint test (#445)",
-      "status": "in_progress"
+      "status": "complete"
     },
     {
       "number": "7",
@@ -451,8 +451,8 @@
   ],
   "next": {
     "command": "$gsd-progress --next",
-    "label": "Advance to the next step (verify)",
-    "reason": "Phase 78 of 90 · 98% · ready to verify"
+    "label": "Advance to the next step",
+    "reason": "Phase 85 of 90 · 98% · executing"
   },
-  "updated_at": "2026-12-27T13:00:02.423Z"
+  "updated_at": "2026-12-29T08:55:13.196Z"
 }

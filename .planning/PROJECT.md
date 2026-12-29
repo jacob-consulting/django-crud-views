@@ -8,7 +8,7 @@ The icon, button and theming work is complete, along with the stability policies
 A Django system check can discover ViewSets through the URL configuration and audit registered views.
 Projects can use `CrudView.cv_check_request()` to authorize direct requests after ancestor admission.
 The framework enforces action state independently. Core 1.0.0rc1 is published. The [roadmap](ROADMAP.md)
-tracks the remaining tutorial evidence, the ecosystem launch and the changes planned for rc2.
+tracks the ecosystem launch and the changes planned for rc2.
 
 ## Core Value
 
@@ -18,6 +18,11 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 ## Requirements
 
 ### Validated
+
+- ✓ Phase 06.69 (#445) gives readers a working project at the end of each of the six tutorial parts.
+  Hosted CI passed all 14 supported combinations and caught the deliberately broken Part 2 detail link.
+  All [30 verification checks](phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-VERIFICATION.md)
+  and [five acceptance checks](phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-UAT.md) passed.
 
 - ✓ Phase 08.5 (#476) reserves `crud_views.E332` and `crud_views.E333` for the datetimepicker extension.
   Existing `SILENCED_SYSTEM_CHECKS` entries keep their meanings. All four issue criteria,
@@ -209,7 +214,6 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Active
 
-- [ ] Phase 06.69 still needs hosted CI evidence for the tutorial checkpoints (#445).
 - [ ] Phase 8 still needs maintainer approval for the ecosystem launch (#449).
 
 ### Out of Scope
@@ -256,6 +260,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Test each tutorial part in a separate Django project | The finished example can hide missing imports, URLs or views in earlier lessons. | Phase 06.69 verifies all six checkpoints against an installed package and checks that a premature detail link fails on a populated list. |
 | Check full reserved IDs against core source and reference rows independently | A matching error in both inventories can pass the usual comparison. | Phase 08.5 detects either claim or both together and preserves the distinct core warning `crud_views.W332`. |
 | Separate URL discovery from the registry snapshot | Importing a URLconf can register views. Callers need control over when imports occur. | Phase 08.4 verified that `url_configuration_loaded()` traverses includes and `ViewSet.registered()` returns the original ViewSets in order without loading URLs |
 | Let each check decide how to handle incomplete discovery | The example avoids a partial audit. Guardian can still diagnose known declarations. | Phase 08.4 verified the example stops on failure and Guardian retains its diagnostics. Projects remain responsible for request authorization. |
@@ -394,4 +399,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated 2026-12-27 — Phase 08.5 complete after technical verification and maintainer acceptance*
+*Last updated 2026-12-29 — Phase 06.69 complete after hosted CI verification and maintainer acceptance*

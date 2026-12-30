@@ -68,7 +68,7 @@ from .context import ViewContext
 from .label_mode import default_label_mode, form_label_mode, label_mode_check
 from .meta import CrudViewMetaClass
 from .variant import variant_check
-from .visibility import cv_resolve_action
+from .visibility import _inaccessible_actions_problem, cv_resolve_action
 
 
 def cv_is_modal_request(request) -> bool:
@@ -143,7 +143,9 @@ class CrudView(metaclass=CrudViewMetaClass):
     cv_atomic: bool = True  # run the POST write phase in transaction.atomic(); see request_lifecycle.md
 
     cv_extends_template: str | None = None  # template to extend
-    cv_inaccessible_actions: str | None = None  # "hide" | "disable"; None: ViewSet, then setting
+    # "hide" | "disable" | {"permission": mode, "state": mode}, a mode per refusal reason (#494).
+    # None: ViewSet, then setting. The first layer that declares a value supplies the whole value.
+    cv_inaccessible_actions: str | dict[str, str] | None = None
     cv_list_actions_inline: list[str] | None = None  # list row keys kept as buttons; None: ViewSet, then setting
     cv_context_actions_inline: list[str] | None = None  # toolbar keys kept as buttons; None: ViewSet, then setting
     # label mode per row action key (#216): "label" / "icon" / "both". None inherits the whole map: the ViewSet's,
@@ -263,11 +265,13 @@ class CrudView(metaclass=CrudViewMetaClass):
                 or (cancel_keys_valid and any(cls._cv_cancel_key_usable(key) for key in effective_cancel_keys(cls))),
                 msg=cls._cv_cancel_configuration_message(),
             )
+        declared = cls.cv_inaccessible_actions
+        problem = None if declared is None else _inaccessible_actions_problem(declared)
         yield CheckExpression(
             context=cls,
             id="E207",
-            expression=cls.cv_inaccessible_actions in (None, "hide", "disable"),
-            msg=f"cv_inaccessible_actions must be None, 'hide' or 'disable', got {cls.cv_inaccessible_actions!r}",
+            expression=problem is None,
+            msg=f"cv_inaccessible_actions: {problem}; got {declared!r}",
         )
         yield variant_check(cls, "cv_action_variant", cls.cv_action_variant)
         if cls.cv_context_action_label_mode is not None:

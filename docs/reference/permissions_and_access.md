@@ -215,6 +215,8 @@ membership query. These counts exclude ancestor checks and rendering.
 With [`cv_inaccessible_actions="disable"`](inaccessible_actions.md) on the destination, the unavailable
 control appears as a disabled button without a URL. Its `data-cv-disabled` value is `permission` for the
 member and `state` for the editor of a published document. Direct requests still receive 403.
+The destination may also declare a mapping that gives a mode for each refusal reason, see
+[A mode for each reason](inaccessible_actions.md#a-mode-for-each-reason).
 
 ### When the form is already open
 

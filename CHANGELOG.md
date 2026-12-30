@@ -54,6 +54,14 @@
   through URLconfs before taking a snapshot of registered ViewSets with `ViewSet.registered()`.
 - **[AI assistants](docs/ai.md)** (#477) — Install the Claude Code skill or try four ready-made prompts
   for CRUD views, nested ViewSets, per-object permissions and workflows in Claude or ChatGPT.
+- **[A mode for each reason](docs/reference/inaccessible_actions.md#a-mode-for-each-reason)** (#494) —
+  `CRUD_VIEWS_INACCESSIBLE_ACTIONS`, `ViewSet.inaccessible_actions` and `CrudView.cv_inaccessible_actions` accept
+  a mapping with the keys `"permission"` and `"state"`, so a control can be hidden when the user lacks the
+  permission and disabled when only the state refuses. `CrudView.cv_get_inaccessible_action_mode(reason)` returns
+  the mode for a refusal reason. The modes `"hide"` and `"disable"` and the defaults are unchanged. An invalid
+  declaration, including an invalid value returned by an override of `cv_get_inaccessible_actions()`, now raises
+  `ImproperlyConfigured` when a refused control is resolved, and an empty declaration no longer falls through to a
+  lower layer.
 
 ### Maintenance
 

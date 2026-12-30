@@ -11,8 +11,9 @@ from crud_views.lib.settings import CrudViewsSettings
 from crud_views.lib.views import DeleteViewPermissionRequired, ListView
 from crud_views.lib.viewset import _REGISTRY, _REGISTRY_LOCK, ViewSet
 from tests.test1.app.models import Publisher
+from tests.test1.changelog import current_release_section
 from tests.test1.test_ancestor_docs import _fence
-from tests.test1.test_label_mode_docs import DOCS, _anchors, _flat, _row, _section
+from tests.test1.test_label_mode_docs import DOCS, _anchors, _bullets, _flat, _row, _section
 
 REFERENCE = DOCS / "reference"
 PAGE = REFERENCE / "inaccessible_actions.md"
@@ -214,3 +215,54 @@ def test_templates_and_manage_pages_describe_the_mapping():
     columns = _section((REFERENCE / "list_view.md").read_text(), "### Column Types")
     assert "With a mapping on the child target, the entry for the refusal reason decides" in _flat(columns)
     assert BY_REASON_LINK in columns
+
+
+def test_access_pages_point_to_the_mapping():
+    guide = (REFERENCE / "permissions_and_access.md").read_text()
+    links = (REFERENCE / "link_access.md").read_text()
+    for passage in (
+        _section(guide, "### Disable editing after publication"),
+        # the part before the subsections: the link of a later subsection must not stand in for it
+        _section(links, "## Permission by parent").split("\n### ", 1)[0],
+    ):
+        assert "may also declare a mapping that gives a mode for each refusal reason" in _flat(passage)
+        assert BY_REASON_LINK in passage
+
+    child_cell = _section(links, "### Built-in table links")
+    assert "With a mapping on the child target, the entry for the refusal reason decides" in _flat(child_cell)
+    assert BY_REASON_LINK in child_cell
+
+
+def test_stability_inventory_names_the_method():
+    stability = (DOCS / "development" / "stability.md").read_text()
+    (inventory,) = (part for part in stability.split("\n\n") if "**Declared attributes and hooks**" in part)
+    assert inventory.startswith("**Declared attributes and hooks**")
+    promise = _flat(inventory)
+    assert "CrudView.cv_get_inaccessible_action_mode(cls, reason: str) -> str" in promise
+    for name in (
+        "attribute cv_inaccessible_actions",
+        "ViewSet argument inaccessible_actions",
+        "setting CRUD_VIEWS_INACCESSIBLE_ACTIONS",
+        '"hide", "disable" or a mapping with the keys "permission" and "state"',
+    ):
+        assert name in promise, name
+    assert "](../reference/inaccessible_actions.md#asking-for-the-mode)" in inventory
+    assert "asking-for-the-mode" in _anchors(PAGE)
+
+
+def test_changelog_added_entry():
+    release = current_release_section()
+    assert release.count("#494") == 1
+    (entry,) = [item for item in _bullets(_section(release, "### Added")) if "(#494)" in item]
+    assert "](docs/reference/inaccessible_actions.md#a-mode-for-each-reason)" in entry
+    assert "a-mode-for-each-reason" in _anchors(PAGE)
+    text = _flat(entry)
+    for phrase in (
+        'a mapping with the keys "permission" and "state"',
+        "CrudView.cv_get_inaccessible_action_mode(reason)",
+        'The modes "hide" and "disable" and the defaults are unchanged',
+        "ImproperlyConfigured when a refused control is resolved",
+        "no longer falls through to a lower layer",
+    ):
+        assert phrase in text, phrase
+    assert "#494" not in _section(release, "### Breaking")

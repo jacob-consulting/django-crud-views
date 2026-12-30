@@ -167,3 +167,40 @@ def test_empty_or_single_item_menu_keeps_toggle_behavior(client_full, author_dou
         assert toggles[0].get("aria-label") == "More actions"
         assert toggles[0].get("title") is None
         assert toggles[0].get("data-cv-tooltip") is None
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("reason", ["permission", "state"])
+@pytest.mark.parametrize(
+    "mapping",
+    [
+        pytest.param({"permission": "hide", "state": "disable"}, id="permission-hide-state-disable"),
+        pytest.param({"permission": "disable", "state": "hide"}, id="permission-disable-state-hide"),
+    ],
+)
+def test_menu_item_mapping_by_reason(db, author_douglas_adams, mapping, reason, monkeypatch):
+    """#494: the Delete item of the toolbar menu follows the mapping on its target by refusal reason."""
+    monkeypatch.setattr(AuthorDetailView, "cv_context_actions", ["home", "detail", "delete"])
+    monkeypatch.setattr(AuthorDetailView, "cv_context_actions_inline", ["home"])
+    monkeypatch.setattr(AuthorDeleteView, "cv_inaccessible_actions", mapping)
+    user = User.objects.create_user(username="toolbar_mapping_494", password="pw")
+    user_viewset_permission(user, cv_author, "view")
+    if reason == "state":
+        user_viewset_permission(user, cv_author, "delete")
+        monkeypatch.setattr(AuthorDeleteView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: False))
+    client = Client()
+    client.force_login(user)
+    toolbar = _toolbar(client, _detail_url(author_douglas_adams))
+
+    controls = toolbar.cssselect('[cv-key="delete"]')
+    if mapping[reason] == "hide":
+        # neither inline nor in the menu
+        assert controls == []
+        return
+    (delete,) = controls
+    assert "dropdown-item" in delete.get("class").split()
+    assert delete.tag == "button"
+    assert delete.get("disabled") is not None
+    assert delete.get("data-cv-disabled") == reason
+    for attribute in ("href", "data-cv-action", "data-cv-modal"):
+        assert delete.get(attribute) is None

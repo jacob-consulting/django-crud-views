@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.6"
 current_phase_name: "Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)"
-current_plan: 5
+current_plan: 6
 status: executing
-stopped_at: Completed 08.6-04-PLAN.md
-last_updated: "2026-12-30T21:03:23.292Z"
+stopped_at: Completed 08.6-05-PLAN.md
+last_updated: "2026-12-30T21:38:49.673Z"
 last_activity: 2026-12-30
 last_activity_desc: Phase 08.6 execution started
-state_head: c4eff0045013052f56f29758385dfe4f08b90ad2
+state_head: f376b40410892e9653b79453593f4a810da7d3c5
 progress:
   total_phases: 91
   completed_phases: 88
   total_plans: 462
-  completed_plans: 458
+  completed_plans: 459
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -30,7 +30,7 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-29), [ROADMAP.md](ROADMAP.md) and 
 ## Current Position
 
 Phase: 08.6 (Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)) — EXECUTING
-Current Plan: 5
+Current Plan: 6
 Total Plans in Phase: 6
 Status: In progress
 Last activity: 2026-12-30 — Phase 08.6 execution started
@@ -261,6 +261,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.6]: TicketDuplicateView sits at the end of disabled_actions/views.py and the docstring of ticket_is_open stays on line 62, so the line references of the German catalog are still exact.
 - [Phase 08.6]: The example tests read the German texts of Duplicate from the view class under translation.override, and a usable POST control is proven by the one form its data-cv-target names.
 - [Phase 08.6]: A red record for a module that uses subtests holds a rerun of targets without subtests: pytest-subtests counts subtests in the JUnit suite header and the classifier refuses that report as incomplete.
+- [Phase 08.6]: The fences under A mode for each reason and Asking for the mode use the names PublisherDeleteView, cv_publisher, permission_mode and state_mode; the docs test reads these names.
+- [Phase 08.6]: docs/reference/check_ids.md is unchanged: its rows for viewset.E207 and crud_views.E104 are generic and do not contradict the shipped messages.
+- [Phase 08.6]: The reference names the places a mode applies to as a list of six entries; view.cv_get_context_buttons is named as a view method, cv_context_button as the placement tag.
 
 ### Pending Todos and Concerns
 
@@ -324,8 +327,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-30T21:03:03.302Z
-Stopped at: Completed 08.6-04-PLAN.md
+Last session: 2026-12-30T21:38:29.601Z
+Stopped at: Completed 08.6-05-PLAN.md
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -367,6 +370,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.6 P02 | 17 min | 3 tasks | 7 files |
 | Phase 08.6 P03 | 18 min | 2 tasks | 8 files |
 | Phase 08.6 P04 | 17 min | 2 tasks | 7 files |
+| Phase 08.6 P05 | 18 min | 3 tasks | 9 files |
 
 ### Quick Tasks Completed
 

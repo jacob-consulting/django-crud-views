@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.6"
 current_phase_name: "Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)"
-current_plan: 4
+current_plan: 5
 status: executing
-stopped_at: Completed 08.6-03-PLAN.md
-last_updated: "2026-12-30T20:41:22.508Z"
+stopped_at: Completed 08.6-04-PLAN.md
+last_updated: "2026-12-30T21:03:23.292Z"
 last_activity: 2026-12-30
 last_activity_desc: Phase 08.6 execution started
-state_head: eae7f6e03157853344ef88abd47c03953795d29b
+state_head: c4eff0045013052f56f29758385dfe4f08b90ad2
 progress:
   total_phases: 91
   completed_phases: 88
   total_plans: 462
-  completed_plans: 457
+  completed_plans: 458
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -30,7 +30,7 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-29), [ROADMAP.md](ROADMAP.md) and 
 ## Current Position
 
 Phase: 08.6 (Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)) — EXECUTING
-Current Plan: 4
+Current Plan: 5
 Total Plans in Phase: 6
 Status: In progress
 Last activity: 2026-12-30 — Phase 08.6 execution started
@@ -258,6 +258,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.6]: LinkChildColumn.render() asks target.cv_get_inaccessible_action_mode(outcome); no place in src/ compares the result of cv_get_inaccessible_actions() with a mode string.
 - [Phase 08.6]: test_child_parity_denial_mapping is a sibling test; test_child_parity_denial keeps its lines and test IDs. The plan chose this over the handover wording, which says to extend the existing test.
 - [Phase 08.6]: The mapping tests assert a hidden action by its cv-key in the whole card, cell or toolbar; for the card overflow menu this covers the round 7 finding the plan left deferred.
+- [Phase 08.6]: TicketDuplicateView sits at the end of disabled_actions/views.py and the docstring of ticket_is_open stays on line 62, so the line references of the German catalog are still exact.
+- [Phase 08.6]: The example tests read the German texts of Duplicate from the view class under translation.override, and a usable POST control is proven by the one form its data-cv-target names.
+- [Phase 08.6]: A red record for a module that uses subtests holds a rerun of targets without subtests: pytest-subtests counts subtests in the JUnit suite header and the classifier refuses that report as incomplete.
 
 ### Pending Todos and Concerns
 
@@ -321,8 +324,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-30T20:41:02.620Z
-Stopped at: Completed 08.6-03-PLAN.md
+Last session: 2026-12-30T21:03:03.302Z
+Stopped at: Completed 08.6-04-PLAN.md
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -363,6 +366,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.6 P01 | 16 min | 2 tasks | 5 files |
 | Phase 08.6 P02 | 17 min | 3 tasks | 7 files |
 | Phase 08.6 P03 | 18 min | 2 tasks | 8 files |
+| Phase 08.6 P04 | 17 min | 2 tasks | 7 files |
 
 ### Quick Tasks Completed
 

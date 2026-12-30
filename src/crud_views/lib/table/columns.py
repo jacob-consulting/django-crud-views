@@ -79,7 +79,7 @@ class LinkChildColumn(tables.TemplateColumn):
             known_ancestors=known,
             rendering_view=host if host.cv_viewset is target.cv_viewset else None,
         )
-        if outcome != _LINK_ALLOWED and target.cv_get_inaccessible_actions() != "disable":
+        if outcome != _LINK_ALLOWED and target.cv_get_inaccessible_action_mode(outcome) != "disable":
             return ""
         return self._render_child_cell(table, record, data, outcome, **kwargs)
 

@@ -344,3 +344,105 @@ def test_higher_layer_replaces_lower_whole(monkeypatch):
     assert "viewset.E207" in _check_ids(PublisherDeleteView)
     with pytest.raises(ImproperlyConfigured, match="missing key 'state'"):
         PublisherDeleteView.cv_get_inaccessible_action_mode("state")
+
+
+# #494: the mapping on the setting
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        {"permission": "hide", "state": "hide"},
+        {"permission": "hide", "state": "disable"},
+        {"permission": "disable", "state": "hide"},
+        {"permission": "disable", "state": "disable"},
+    ],
+    ids=["hide-hide", "hide-disable", "disable-hide", "disable-disable"],
+)
+def test_mapping_setting_has_no_messages(value):
+    assert CrudViewsSettings(inaccessible_actions=value).check_messages == []
+
+
+@pytest.mark.parametrize(
+    "value, fragments",
+    [
+        pytest.param({}, ["missing key 'permission'"], id="empty-dict"),
+        pytest.param({"permission": "hide"}, ["missing key 'state'"], id="only-permission"),
+        pytest.param(
+            {"permission": "hide", "state": "disable", "other": "hide"}, ["unexpected key 'other'"], id="extra-key"
+        ),
+        pytest.param(
+            {"permission": "Hide", "state": "disable"}, ["value for 'permission'", "got 'Hide'"], id="wrong-value"
+        ),
+        pytest.param(
+            MappingProxyType({"permission": "hide", "state": "disable"}), [_NOT_A_MODE_OR_DICT], id="mappingproxy"
+        ),
+        pytest.param(None, [_NOT_A_MODE_OR_DICT], id="none"),
+    ],
+)
+def test_unreadable_mapping_setting_reported_e104(value, fragments):
+    # the message also holds the repr of the whole setting, so a bare key or value is not asserted
+    messages = CrudViewsSettings(inaccessible_actions=value).check_messages
+    assert [m.id for m in messages] == ["crud_views.E104"]
+    assert "CRUD_VIEWS_INACCESSIBLE_ACTIONS" in messages[0].msg
+    for fragment in fragments:
+        assert fragment in messages[0].msg
+
+
+def test_mapping_setting_resolves_by_reason(monkeypatch):
+    mapping = {"permission": "disable", "state": "hide"}
+    _declare(monkeypatch, setting=mapping)
+    assert PublisherDeleteView.cv_get_inaccessible_actions() is mapping
+    assert _modes(PublisherDeleteView) == {"permission": "disable", "state": "hide"}
+
+
+def test_setting_default_path_keeps_the_declared_object(settings):
+    # no constructor argument: the field default reads the Django setting when the settings object is built
+    assert CrudViewsSettings().inaccessible_actions == "hide"
+
+    mapping = {"permission": "hide", "state": "disable"}
+    settings.CRUD_VIEWS_INACCESSIBLE_ACTIONS = mapping
+    built = CrudViewsSettings()
+    assert built.inaccessible_actions is mapping
+    assert built.check_messages == []
+
+    proxy = MappingProxyType({"permission": "hide", "state": "disable"})
+    settings.CRUD_VIEWS_INACCESSIBLE_ACTIONS = proxy
+    built = CrudViewsSettings()
+    assert built.inaccessible_actions is proxy
+    messages = built.check_messages
+    assert [m.id for m in messages] == ["crud_views.E104"]
+    assert "CRUD_VIEWS_INACCESSIBLE_ACTIONS" in messages[0].msg
+
+    settings.CRUD_VIEWS_INACCESSIBLE_ACTIONS = {"permission": "hide"}
+    assert [m.id for m in CrudViewsSettings().check_messages] == ["crud_views.E104"]
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        pytest.param('{"permission": "hide", "state": "disable"}', id="dict"),
+        pytest.param('types.MappingProxyType({"permission": "hide", "state": "disable"})', id="proxy"),
+    ],
+)
+def test_mapping_setting_survives_first_import(source):
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    env = os.environ.copy()
+    env.pop("DJANGO_SETTINGS_MODULE", None)
+    env["PYTHONPATH"] = str(Path(__file__).resolve().parents[2] / "src")
+    # the child builds the value itself from source text; it does not call check_messages, which needs the app registry
+    code = f"""
+import types
+from django.conf import settings
+value = {source}
+settings.configure(SECRET_KEY="isolated-inaccessible-actions", CRUD_VIEWS_INACCESSIBLE_ACTIONS=value)
+assert settings.CRUD_VIEWS_INACCESSIBLE_ACTIONS is value
+from crud_views.lib.settings import crud_views_settings
+assert crud_views_settings.inaccessible_actions is settings.CRUD_VIEWS_INACCESSIBLE_ACTIONS
+"""
+    result = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr

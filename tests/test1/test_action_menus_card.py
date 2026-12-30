@@ -105,3 +105,35 @@ def test_child_card_action_folds_by_child_name(db, publisher_penguin, monkeypatc
     monkeypatch.setattr(PublisherCardListView, "cv_card_actions_inline", ["detail", "book"])
     card = _card(client, reverse(cv_publisher.get_router_name("card")))
     assert card.cssselect(".cv-menu-toggle") == []
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("reason", ["permission", "state"])
+@pytest.mark.parametrize(
+    "mapping",
+    [
+        pytest.param({"permission": "hide", "state": "disable"}, id="permission-hide-state-disable"),
+        pytest.param({"permission": "disable", "state": "hide"}, id="permission-disable-state-hide"),
+    ],
+)
+def test_card_menu_item_mapping_by_reason(db, author_douglas_adams, author_card_actions, mapping, reason, monkeypatch):
+    """#494: the Edit item of the overflow menu follows the mapping on its target by refusal reason."""
+    monkeypatch.setattr(AuthorUpdateView, "cv_inaccessible_actions", mapping)
+    perms = ("view",)
+    if reason == "state":
+        perms = ("view", "change")
+        monkeypatch.setattr(AuthorUpdateView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: False))
+    # one _client call per case: the helper names its user by the number of grants
+    card = _card(_client([(cv_author, perms)]), reverse(cv_author.get_router_name("card")))
+    items = [i for i in card.cssselect(".dropdown-item") if i.text_content().strip() == "Edit"]
+    if mapping[reason] == "hide":
+        assert items == []
+        assert card.cssselect('[cv-key="update"]') == []
+        return
+    (edit,) = items
+    assert edit.get("cv-key") == "update"
+    assert edit.tag == "button"
+    assert edit.get("disabled") is not None
+    assert edit.get("data-cv-disabled") == reason
+    for attribute in ("href", "data-cv-action", "data-cv-modal"):
+        assert edit.get(attribute) is None

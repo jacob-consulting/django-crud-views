@@ -12,6 +12,7 @@ import guardian
 import pytest
 from django.contrib.auth.models import AnonymousUser
 from django.contrib.contenttypes.models import ContentType
+from django.core.exceptions import ImproperlyConfigured
 from django.db import connection
 from django.template import Context, RequestContext, Template
 from django.test import RequestFactory
@@ -500,6 +501,97 @@ def test_child_parity_denial(links, publishers, user_a, reason, mode, monkeypatc
         for renderer in ("context", "card"):
             action = child_links.rendered_data(links, renderer, user_a, row, key="card")
             _assert_action(action, url, mode, refusal)
+
+
+@pytest.mark.parametrize("reason", ["permission", "state"])
+@pytest.mark.parametrize(
+    "mapping",
+    [
+        pytest.param({"permission": "hide", "state": "disable"}, id="permission-hide-state-disable"),
+        pytest.param({"permission": "disable", "state": "hide"}, id="permission-disable-state-hide"),
+    ],
+)
+def test_child_parity_denial_mapping(links, publishers, user_a, reason, mapping, monkeypatch):
+    """#494: the mapping on the target decides by refusal reason; both hosts declare the opposite string."""
+    effective = mapping[reason]
+    opposite = "hide" if effective == "disable" else "disable"
+    allowed, denied = publishers
+    for row in publishers:
+        user_guardian_object_perm(user_a, links.parent, "view", row)
+        if row is allowed or reason == "state":
+            user_guardian_object_perm(user_a, links.parent, "change", row)
+
+    host = child_links.bound(links.card, user_a)
+    target = links.target_card
+    # the table and the card renderer bind links.card, the context renderer binds links.detail
+    monkeypatch.setattr(links.card, "cv_inaccessible_actions", opposite)
+    monkeypatch.setattr(links.detail, "cv_inaccessible_actions", opposite)
+    monkeypatch.setattr(target, "cv_inaccessible_actions", mapping)
+    calls = []
+    permission = target._cv_link_permission
+    own = target.cv_has_access
+
+    def parent_gate(user, obj, parent_obj, *, rendering_view):
+        assert user is user_a and obj is None and rendering_view is None
+        assert parent_obj is allowed or parent_obj is denied
+        calls.append(("parent", parent_obj))
+        return permission(user, obj, parent_obj, rendering_view=rendering_view)
+
+    def own_gate(user, obj):
+        assert user is user_a and obj is None
+        calls.append(("own", obj))
+        return own(user, obj)
+
+    def enabled(user, obj):
+        assert user is user_a and (obj is allowed or obj is denied)
+        calls.append(("state", obj))
+        return obj is allowed
+
+    monkeypatch.setattr(target, "_cv_link_permission", parent_gate)
+    monkeypatch.setattr(target, "cv_has_access", own_gate)
+    monkeypatch.setattr(target, "cv_action_enabled", enabled)
+    columns = [("id", LinkDetailColumn()), ("books", LinkChildColumn(links.child.name, "card"))]
+    cells = _render_cells(TableWithViewContext(publishers, view=host, extra_columns=columns))
+    expected = [("parent", allowed), ("own", None), ("state", allowed), ("parent", denied)]
+    if reason == "state":
+        expected.extend([("own", None), ("state", denied)])
+    assert calls == expected
+
+    for row, (detail_cell, child_cell) in zip(publishers, cells, strict=True):
+        refusal = None if row is allowed else reason
+        url = child_links.child_url(links, "card", row)
+        _assert_detail_cell(detail_cell, row, host.cv_get_url("detail", obj=row))
+        _assert_child_cell(child_cell, "Books", url, effective, refusal)
+        for renderer in ("context", "card"):
+            action = child_links.rendered_data(links, renderer, user_a, row, key="card")
+            _assert_action(action, url, effective, refusal)
+
+    # the context and the card renderer ran after the assertion on the calls above
+    if reason == "permission":
+        assert not [obj for stage, obj in calls if stage == "state" and obj is denied]
+
+
+def test_child_link_unreadable_value_raises_only_when_refused(links, publishers, user_a, monkeypatch):
+    """#494 (D-15, D-26): the column reads the declared value of its target only for a refused row."""
+    allowed = publishers[0]
+    for row in publishers:
+        user_guardian_object_perm(user_a, links.parent, "view", row)
+    user_guardian_object_perm(user_a, links.parent, "change", allowed)
+
+    host = child_links.bound(links.card, user_a)
+    monkeypatch.setattr(links.target_card, "cv_inaccessible_actions", "grey")
+
+    def table(rows):
+        columns = [("id", LinkDetailColumn()), ("books", LinkChildColumn(links.child.name, "card"))]
+        return TableWithViewContext(rows, view=host, extra_columns=columns)
+
+    ((detail_cell, child_cell),) = _render_cells(table([allowed]))
+    _assert_detail_cell(detail_cell, allowed, host.cv_get_url("detail", obj=allowed))
+    _assert_child_cell(child_cell, "Books", child_links.child_url(links, "card", allowed), "hide", None)
+
+    with pytest.raises(ImproperlyConfigured) as error:
+        _render_cells(table(publishers))
+    assert repr("grey") in str(error.value)
 
 
 @pytest.fixture

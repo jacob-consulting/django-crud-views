@@ -3,11 +3,13 @@ from django.contrib.contenttypes.models import ContentType
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import translation
 from lxml import html as lxml_html
 from project.seeding import grant_model_perms
 
 from disabled_actions.models import Ticket
 from disabled_actions.seed import TICKETS
+from disabled_actions.views import TicketDuplicateView
 
 
 class DisabledActionsTestCase(TestCase):
@@ -277,8 +279,6 @@ class DuplicatePermissionTest(DisabledActionsTestCase):
         grant_model_perms(cls.adder, Ticket, actions=("view", "add"))
 
     def test_duplicate_asks_for_the_add_permission(self):
-        from disabled_actions.views import TicketDuplicateView
-
         self.assertEqual(TicketDuplicateView.cv_permission, "add")
 
     def test_view_and_change_without_add_is_refused(self):
@@ -294,3 +294,23 @@ class DuplicatePermissionTest(DisabledActionsTestCase):
         count = Ticket.objects.count()
         self.assertEqual(self.client.post(self.url("duplicate", self.open)).status_code, 302)
         self.assertEqual(Ticket.objects.count(), count + 1)
+
+
+class DuplicateCatalogTest(TestCase):
+    """The German texts of Duplicate, read from the view class and not from literals written here: a msgid in
+    views.py that differs from the catalog entry by one quotation mark stays untranslated and fails."""
+
+    @staticmethod
+    def text(name, language):
+        with translation.override(language):
+            return str(getattr(TicketDuplicateView, name))
+
+    def test_labels_are_german(self):
+        for name in ("cv_action_label_template_code", "cv_action_short_label_template_code"):
+            self.assertEqual(self.text(name, "de"), "Duplizieren", name)
+
+    def test_messages_are_german_and_keep_the_object(self):
+        for name in ("cv_message_template_code", "cv_message_template_error_code"):
+            msgid, german = self.text(name, "en"), self.text(name, "de")
+            self.assertIn("{{ object }}", german, name)
+            self.assertNotEqual(german, msgid, name)

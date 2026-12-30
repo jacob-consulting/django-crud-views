@@ -68,7 +68,7 @@ from .context import ViewContext
 from .label_mode import default_label_mode, form_label_mode, label_mode_check
 from .meta import CrudViewMetaClass
 from .variant import variant_check
-from .visibility import _inaccessible_actions_problem, cv_resolve_action
+from .visibility import _REASONS, _inaccessible_action_mode, _inaccessible_actions_problem, cv_resolve_action
 
 
 def cv_is_modal_request(request) -> bool:
@@ -497,13 +497,32 @@ class CrudView(metaclass=CrudViewMetaClass):
         return crud_views_settings.extends
 
     @classmethod
-    def cv_get_inaccessible_actions(cls) -> str:
-        """Hide or disable this action's button for users who may not use it: view, then ViewSet, then setting."""
-        if cls.cv_inaccessible_actions:
+    def cv_get_inaccessible_actions(cls) -> str | dict[str, str]:
+        """What happens to this action's button for users who may not use it: view, then ViewSet, then setting.
+
+        The value is "hide", "disable" or a dict with a mode for each refusal reason, "permission" and "state"
+        (#494). The first layer that declares a value (is not None) supplies the whole value; a dict is never
+        completed from another layer. The returned object is the declared one, not a copy: treat it as
+        read-only. cv_get_inaccessible_action_mode() gives the mode for one reason.
+        """
+        if cls.cv_inaccessible_actions is not None:
             return cls.cv_inaccessible_actions
-        if cls.cv_viewset is not None and cls.cv_viewset.inaccessible_actions:
+        if cls.cv_viewset is not None and cls.cv_viewset.inaccessible_actions is not None:
             return cls.cv_viewset.inaccessible_actions
         return crud_views_settings.inaccessible_actions
+
+    @classmethod
+    def cv_get_inaccessible_action_mode(cls, reason: str) -> str:
+        """The mode, "hide" or "disable", of this action's button for a refusal reason, "permission" or "state" (#494).
+
+        Looks the reason up in cls.cv_get_inaccessible_actions(), so an override of that method decides.
+        Raises ValueError for any other reason, before the declared value is looked at. Raises
+        ImproperlyConfigured when the declared value is neither "hide", "disable" nor a dict with exactly the
+        keys "permission" and "state", each mapped to "hide" or "disable".
+        """
+        if not (isinstance(reason, str) and reason in _REASONS):
+            raise ValueError(f"reason must be 'permission' or 'state', got {reason!r}")
+        return _inaccessible_action_mode(cls.cv_get_inaccessible_actions(), reason)
 
     @classmethod
     def cv_first_inline_keys(cls, view_value, viewset_field: str):
@@ -873,7 +892,8 @@ class CrudView(metaclass=CrudViewMetaClass):
     def cv_get_context_buttons(self, keys: list[str] | None = None, obj=None) -> list[dict]:
         """
         Resolved context-button data for a custom template loop: hidden buttons are left out, disabled
-        ones (cv_inaccessible_actions = "disable") are included with cv_disabled=True.
+        ones are included with cv_disabled=True. For a refused button the declaration of its target view
+        (cv_inaccessible_actions) and the refusal reason decide between the two.
         keys defaults to this view's cv_context_actions; obj defaults to the view's object.
         """
         keys = keys if keys is not None else (self.cv_context_actions or [])

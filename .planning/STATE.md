@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: "08.6"
 current_phase_name: "Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)"
 current_plan: 6
-status: executing
-stopped_at: Completed 08.6-05-PLAN.md
-last_updated: "2026-12-30T21:38:49.673Z"
+status: verifying
+stopped_at: Completed 08.6-06-PLAN.md
+last_updated: "2026-12-30T22:22:23.245Z"
 last_activity: 2026-12-30
 last_activity_desc: Phase 08.6 execution started
-state_head: f376b40410892e9653b79453593f4a810da7d3c5
+state_head: f0c505f6ade4e765d42cb3429ca3c880c90b72f8
 progress:
   total_phases: 91
   completed_phases: 88
   total_plans: 462
-  completed_plans: 459
+  completed_plans: 460
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -32,7 +32,7 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-29), [ROADMAP.md](ROADMAP.md) and 
 Phase: 08.6 (Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)) — EXECUTING
 Current Plan: 6
 Total Plans in Phase: 6
-Status: In progress
+Status: Phase complete — ready for verification
 Last activity: 2026-12-30 — Phase 08.6 execution started
 Next: /gsd-plan-phase 08.6. The Phase 08 launch checkpoint stays open at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
@@ -264,6 +264,10 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.6]: The fences under A mode for each reason and Asking for the mode use the names PublisherDeleteView, cv_publisher, permission_mode and state_mode; the docs test reads these names.
 - [Phase 08.6]: docs/reference/check_ids.md is unchanged: its rows for viewset.E207 and crud_views.E104 are generic and do not contradict the shipped messages.
 - [Phase 08.6]: The reference names the places a mode applies to as a list of six entries; view.cv_get_context_buttons is named as a view method, cv_context_button as the placement tag.
+- [Phase 08.6]: 08.6-06: The companion skill change is one unpushed commit (c1fc268) on branch gsd/phase-08.6-inaccessible-actions-mapping of the skills repository; pushing it and opening its pull request is left to the developer.
+- [Phase 08.6]: 08.6-06: The three stale skill passages lists-and-cards.md:52, lists-and-cards.md:243 and guardian.md:435 (lines at a143185) stay unchanged in this phase (D-27) and are recorded on the line skill_follow_up of 08.6-VALIDATION.md.
+- [Phase 08.6]: 08.6-06: The themes need no change (D-14): tabler f23851b and coreui b714840 pass tests-3.13(django='6.1') on a clone of main with the core installed from this checkout; the hosted downstream jobs are a post-ship check.
+- [Phase 08.6]: 08.6-06: The example gate deselects only test_tutorial_checkpoints.py::test_checkpoint_projects; its failure in a source-tree run is the import-origin assertion and is recorded on the line example_baseline.
 
 ### Pending Todos and Concerns
 
@@ -327,8 +331,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-30T21:38:29.601Z
-Stopped at: Completed 08.6-05-PLAN.md
+Last session: 2026-12-30T22:22:02.912Z
+Stopped at: Completed 08.6-06-PLAN.md
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -371,6 +375,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.6 P03 | 18 min | 2 tasks | 8 files |
 | Phase 08.6 P04 | 17 min | 2 tasks | 7 files |
 | Phase 08.6 P05 | 18 min | 3 tasks | 9 files |
+| Phase 08.6 P06 | 36min | 3 tasks | 6 files |
 
 ### Quick Tasks Completed
 

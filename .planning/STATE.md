@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.6"
 current_phase_name: "Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)"
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: Completed 08.6-01-PLAN.md
-last_updated: "2026-12-30T19:43:17.835Z"
+stopped_at: Completed 08.6-02-PLAN.md
+last_updated: "2026-12-30T20:16:45.874Z"
 last_activity: 2026-12-30
 last_activity_desc: Phase 08.6 execution started
-state_head: 4a8284d09b8ccb2656509abd19a53302cb5018ca
+state_head: f184579cc58ec090d709af5a5217df6e2f6abe34
 progress:
   total_phases: 91
   completed_phases: 88
   total_plans: 462
-  completed_plans: 455
+  completed_plans: 456
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -30,7 +30,7 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-29), [ROADMAP.md](ROADMAP.md) and 
 ## Current Position
 
 Phase: 08.6 (Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)) — EXECUTING
-Current Plan: 2
+Current Plan: 3
 Total Plans in Phase: 6
 Status: In progress
 Last activity: 2026-12-30 — Phase 08.6 execution started
@@ -252,6 +252,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.6]: viewset.E207 and ImproperlyConfigured share one message form: cv_inaccessible_actions: <problem>; got <repr of the declared value>.
 - [Phase 08.6]: The comment that names the mapping sits above cv_inaccessible_actions, because a trailing comment does not fit in 120 columns.
 - [Phase 08.6]: Plans 08.6-02 and 08.6-03 import _inaccessible_actions_problem, _inaccessible_action_mode, _MODES and _REASONS from crud_views.lib.view.visibility.
+- [Phase 08.6]: The ViewSet validation reads inaccessible_actions: <problem>; got <repr>, and crud_views.E104 reads setting CRUD_VIEWS_INACCESSIBLE_ACTIONS: <problem>; got <repr>; the old E104 wording (must be one of) is gone.
+- [Phase 08.6]: CrudViewsSettings.inaccessible_actions is typed Any with a default factory, so a dict from the Django settings arrives uncopied and a MappingProxyType is reported by crud_views.E104 instead of stopping the import.
+- [Phase 08.6]: The manage page and its export needed no source change for a mapping; tests pin the rows, the export and the toolbar request, and docs/reference/manage.md gained two sentences on new lines.
 
 ### Pending Todos and Concerns
 
@@ -315,8 +318,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-30T19:42:58.134Z
-Stopped at: Completed 08.6-01-PLAN.md
+Last session: 2026-12-30T20:16:26.070Z
+Stopped at: Completed 08.6-02-PLAN.md
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -355,6 +358,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.4 P02 | 32min | 3 tasks | 7 files |
 | Phase 08.5 P01 | 13 min | 3 tasks | 4 files |
 | Phase 08.6 P01 | 16 min | 2 tasks | 5 files |
+| Phase 08.6 P02 | 17 min | 3 tasks | 7 files |
 
 ### Quick Tasks Completed
 

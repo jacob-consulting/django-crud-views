@@ -175,3 +175,42 @@ def test_reference_names_places_and_dict_only_rule():
     copied = _flat(_section(text, "### Overridden tag templates"))
     assert "for a state refusal cv_access is True and cv_action_enabled is False" in copied
     assert "In disable mode cv_access stays False" not in copied
+
+
+BY_REASON_LINK = "](inaccessible_actions.md#a-mode-for-each-reason)"
+
+
+def test_settings_row_names_the_mapping():
+    cells = _row((REFERENCE / "settings.md").read_text(), "CRUD_VIEWS_INACCESSIBLE_ACTIONS")
+    # _row splits on pipes, so a raw pipe in the type cell would give a fifth cell
+    assert len(cells) == 4
+    description = _flat(cells[1])
+    for word in ('"hide"', '"disable"', "mapping", '"permission"', '"state"'):
+        assert word in description, word
+    assert "](inaccessible_actions.md)" in cells[1]
+    assert BY_REASON_LINK in cells[1]
+    assert "a-mode-for-each-reason" in _anchors(PAGE)
+    assert cells[2] == "`str` or `dict`"
+    assert cells[3] == "`hide`"
+
+
+def test_templates_and_manage_pages_describe_the_mapping():
+    # written by task 08.6-02-03; this page is pinned here and not edited by this plan
+    manage = _flat(_section((REFERENCE / "manage.md").read_text(), "## Templates and actions"))
+    for phrase in (
+        "{'permission': 'hide', 'state': 'disable'}",
+        "one source label",
+        "plain dict with plain string keys and values",
+        "toolbar",
+        "raises ImproperlyConfigured",
+    ):
+        assert phrase in manage, phrase
+
+    snippets = _section((REFERENCE / "templates.md").read_text(), "## Snippet variables")
+    child = snippets.split("- A `LinkChildColumn` template", 1)[1]
+    assert "With a mapping, the cell follows the entry for the refusal reason" in _flat(child)
+    assert BY_REASON_LINK in child
+
+    columns = _section((REFERENCE / "list_view.md").read_text(), "### Column Types")
+    assert "With a mapping on the child target, the entry for the refusal reason decides" in _flat(columns)
+    assert BY_REASON_LINK in columns

@@ -85,9 +85,15 @@ class CrudViewsSettings(BaseModel):
     # asset bundling (django-pipeline): tags emit only external entries, a bundler delivers the rest
     assets_bundled: bool = from_settings("CRUD_VIEWS_ASSETS_BUNDLED", default=False)
 
-    # actions the user may not use: "hide" (default) or "disable" (rendered greyed out); see ViewSet /
-    # CrudView overrides (cv_get_inaccessible_actions)
-    inaccessible_actions: str = from_settings("CRUD_VIEWS_INACCESSIBLE_ACTIONS", default="hide")
+    # actions the user may not use: "hide" (default), "disable" (rendered greyed out) or a dict with a mode for each
+    # refusal reason, "permission" and "state" (#494); see ViewSet / CrudView overrides (cv_get_inaccessible_actions).
+    # Typed Any so check_messages sees the raw value. This one field has a default factory: pydantic deep-copies a
+    # plain default that is not a primitive, so a dict from the Django settings would arrive as a copy, and a
+    # MappingProxyType cannot be copied, which would stop the import before crud_views.E104 runs. The factory reads
+    # the Django setting each time a CrudViewsSettings is built; the singleton is still built once, at import
+    inaccessible_actions: Any = Field(
+        default_factory=lambda: from_settings("CRUD_VIEWS_INACCESSIBLE_ACTIONS", default="hide")
+    )
 
     # level of the host's {% cv_header %} (#251): 1-5; the package's headings render one below and keep their look.
     # None = every template keeps its own level. Typed Any so check_messages sees the raw value
@@ -303,14 +309,16 @@ class CrudViewsSettings(BaseModel):
                 )
             )
 
-        if self.inaccessible_actions not in self.INACCESSIBLE_ACTIONS_VALUES:
+        # deferred import: settings.py must not import the view package at module level
+        from crud_views.lib.view.visibility import _inaccessible_actions_problem
+
+        # None is a problem on this layer: the setting is the last one and has to name a value
+        problem = _inaccessible_actions_problem(self.inaccessible_actions)
+        if problem is not None:
             messages.append(
                 Error(
                     id="crud_views.E104",
-                    msg=(
-                        f"setting CRUD_VIEWS_INACCESSIBLE_ACTIONS must be one of "
-                        f"{self.INACCESSIBLE_ACTIONS_VALUES}, got {self.inaccessible_actions!r}"
-                    ),
+                    msg=f"setting CRUD_VIEWS_INACCESSIBLE_ACTIONS: {problem}; got {self.inaccessible_actions!r}",
                 )
             )
 

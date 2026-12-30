@@ -287,3 +287,19 @@ def test_scroll_regions_and_defaults_switch_keep_native_accessibility(
     assert "hidden" in label.attrib
     for target in control.get("aria-controls").split():
         assert document.get_element_by_id(target) is not None
+
+
+def test_viewset_mapping_row(monkeypatch):
+    # #494: a mapping is one row, printed as the dict, with one source for the whole value
+    mapping = {"permission": "hide", "state": "disable"}
+    row = entries(presentation(make(inaccessible_actions=mapping)))["inaccessible_actions"]
+    assert row["value"] == repr(mapping) == "{'permission': 'hide', 'state': 'disable'}"
+    assert row["source"] == "set"
+    assert row["is_default"] is False
+
+    setting = {"permission": "disable", "state": "hide"}
+    monkeypatch.setattr(crud_views_settings, "inaccessible_actions", setting)
+    row = entries(presentation(make()))["inaccessible_actions"]
+    assert row["value"] == repr(setting) == "{'permission': 'disable', 'state': 'hide'}"
+    assert row["source"] == "CRUD_VIEWS_INACCESSIBLE_ACTIONS"
+    assert row["is_default"] is True

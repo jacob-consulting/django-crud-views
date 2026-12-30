@@ -4,6 +4,8 @@ import inspect
 from uuid import uuid4
 
 import pytest
+from django.contrib.auth.models import Group
+from django.core.exceptions import ImproperlyConfigured
 from pydantic import model_validator
 
 from crud_views.lib import check
@@ -13,6 +15,7 @@ from crud_views.lib.views.manage import ManageView
 from crud_views.lib.viewset import _REGISTRY, _REGISTRY_LOCK, ViewSet
 from crud_views_guardian.lib.viewset import GuardianViewSet
 from tests.test1.app.models import Author
+from tests.test1.app.views import cv_author
 
 
 @pytest.fixture(autouse=True)
@@ -267,3 +270,105 @@ def test_annotation_discovery_is_class_local(read_first):
 
     assert check._own_cv_annotations(Base) == {"cv_annotation"}
     assert check._own_cv_annotations(Child) == set()
+
+
+# #494: a mapping as the inaccessible_actions value
+
+
+def test_manage_mapping_rows_and_sources(monkeypatch):
+    mapping = {"permission": "hide", "state": "disable"}
+    shown = "{'permission': 'hide', 'state': 'disable'}"
+    assert repr(mapping) == shown
+
+    # declared on the view itself: one row for the whole value
+    viewset = make_viewset()
+    register(viewset, cv_inaccessible_actions=mapping)
+    entry = rows(viewset)["inaccessible_actions"]
+    assert (entry["value"], entry["source"], entry["is_default"]) == (shown, "set", False)
+
+    # declared on a base class of the view
+    class ProjectMixin:
+        cv_inaccessible_actions = mapping
+
+    viewset = make_viewset()
+    register(viewset, base=type("Combined", (ProjectMixin, ListView), {"__module__": __name__}))
+    entry = rows(viewset)["inaccessible_actions"]
+    assert (entry["value"], entry["source"], entry["is_default"]) == (shown, "inherited", False)
+
+    # declared on the ViewSet, nothing on the view
+    viewset = make_viewset(inaccessible_actions=mapping)
+    register(viewset)
+    entry = rows(viewset)["inaccessible_actions"]
+    assert (entry["value"], entry["source"]) == (shown, "from ViewSet")
+
+    # declared on the setting, nothing on the ViewSet and the view
+    setting = {"permission": "disable", "state": "hide"}
+    monkeypatch.setattr(crud_views_settings, "inaccessible_actions", setting)
+    viewset = make_viewset()
+    register(viewset)
+    entry = rows(viewset)["inaccessible_actions"]
+    assert (entry["value"], entry["source"]) == ("{'permission': 'disable', 'state': 'hide'}", "global setting")
+
+
+@pytest.mark.parametrize("viewset_class", [ViewSet, GuardianViewSet])
+@pytest.mark.parametrize("layer", ["setting", "viewset"])
+def test_manage_fixed_hide_policy_under_mapping(viewset_class, layer, monkeypatch):
+    mapping = {"permission": "disable", "state": "disable"}
+    monkeypatch.setattr(crud_views_settings, "inaccessible_actions", mapping)
+    vs = make_viewset(viewset_class, **({"inaccessible_actions": mapping} if layer == "viewset" else {}))
+    view = vs.get_all_views()["manage"]
+    entry = rows(vs, "manage")["inaccessible_actions"]
+    assert entry["value"] == repr(view.cv_get_inaccessible_actions()) == "'hide'"
+    assert entry["source"] == "ManageView.cv_get_inaccessible_actions"
+    assert [view.cv_get_inaccessible_action_mode(reason) for reason in ("permission", "state")] == ["hide", "hide"]
+
+
+def test_manage_shows_unreadable_declared_value():
+    # the configuration rows read the declared value and never the helper that raises for it
+    partial = {"permission": "hide"}
+    viewset = make_viewset()
+    view = register(viewset, cv_inaccessible_actions=partial)
+    assert ManageView()._manage_view_sections(view)
+    entry = rows(viewset)["inaccessible_actions"]
+    assert (entry["value"], entry["source"]) == ("{'permission': 'hide'}", "set")
+
+
+def test_manage_does_not_execute_override_under_mapping(monkeypatch):
+    monkeypatch.setattr(crud_views_settings, "inaccessible_actions", {"permission": "hide", "state": "disable"})
+
+    class ProjectManage(ManageView):
+        @classmethod
+        def cv_get_inaccessible_actions(cls):
+            pytest.fail("Static configuration must not execute project hooks")
+
+    vs = make_viewset()
+    view = register(vs, base=ProjectManage, key="custom-manage")
+    assert ManageView()._manage_view_sections(view)
+    entry = rows(vs, "custom-manage")["inaccessible_actions"]
+    assert (entry["value"], entry["source"]) == ("{'permission': 'hide', 'state': 'disable'}", "global setting")
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "actor, declared, status",
+    [
+        # refused on Home, and the list view declares a value the resolver cannot read
+        pytest.param("change", {"permission": "hide"}, None, id="refused-unreadable"),
+        pytest.param("change", {"permission": "hide", "state": "disable"}, 200, id="refused-complete"),
+        # a usable control is returned before the declared value is looked at
+        pytest.param("view", {"permission": "hide"}, 200, id="usable-unreadable"),
+    ],
+)
+def test_manage_request_resolves_toolbar_like_every_page(
+    client, monkeypatch, user_author_change, user_author_view, actor, declared, status
+):
+    # the toolbar of the manage page holds Home, which links to the list view of cv_author
+    user = {"change": user_author_change, "view": user_author_view}[actor]
+    user.groups.add(Group.objects.get_or_create(name=crud_views_settings.manage_group)[0])
+    client.force_login(user)
+    monkeypatch.setattr(cv_author.get_view_class("list"), "cv_inaccessible_actions", declared)
+    if status is None:
+        with pytest.raises(ImproperlyConfigured, match="missing key 'state'"):
+            client.get("/author/manage/")
+    else:
+        assert client.get("/author/manage/").status_code == status

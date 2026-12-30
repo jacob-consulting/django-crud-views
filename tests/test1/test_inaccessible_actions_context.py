@@ -131,3 +131,22 @@ def test_custom_template_code_receives_disabled_data(
         _render(resp, '{% cv_context_button "del_custom" %}')
         == '<i data-d="True" data-r="permission" data-u="None"></i>'
     )
+
+
+@pytest.mark.django_db
+def test_toolbar_mapping_by_reason(client_author_view_change, cv_author, author_douglas_adams, monkeypatch):
+    """#494: one mapping hides the control the user has no permission for and disables the one the state refuses."""
+    mapping = {"permission": "hide", "state": "disable"}
+    monkeypatch.setattr(AuthorDeleteView, "cv_inaccessible_actions", mapping)
+    monkeypatch.setattr(AuthorUpdateView, "cv_inaccessible_actions", mapping)
+    monkeypatch.setattr(AuthorUpdateView, "cv_action_enabled", classmethod(lambda cls, user, obj=None: False))
+    doc = lxml_html.fromstring(_detail(client_author_view_change, cv_author, author_douglas_adams).content)
+    # delete: the user has view and change only, so the permission refuses and the mapping hides
+    assert doc.cssselect('[cv-context-container] [cv-key="delete"]') == []
+    # update: the user has the permission and the state refuses, so the mapping disables
+    buttons = doc.cssselect('[cv-context-container] [cv-key="update"]')
+    assert len(buttons) == 1
+    (btn,) = buttons
+    assert btn.get("disabled") is not None
+    assert btn.get("data-cv-disabled") == "state"
+    assert btn.get("href") is None

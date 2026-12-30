@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.6"
 current_phase_name: "Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)"
-current_plan: Not started
-status: planned
-stopped_at: Phase 08.6 context gathered
-last_updated: "2026-12-29T16:59:53.658Z"
-last_activity: 2026-12-29
-last_activity_desc: "Phase 08.6 inserted for #494"
-state_head: bef58d45c62c4a48718b04fc4a9b2802ba8f0257
+current_plan: 2
+status: executing
+stopped_at: Completed 08.6-01-PLAN.md
+last_updated: "2026-12-30T19:43:17.835Z"
+last_activity: 2026-12-30
+last_activity_desc: Phase 08.6 execution started
+state_head: 4a8284d09b8ccb2656509abd19a53302cb5018ca
 progress:
   total_phases: 91
   completed_phases: 88
   total_plans: 462
-  completed_plans: 454
+  completed_plans: 455
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -25,15 +25,15 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-29), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 08.6 — Inaccessible actions by reason (#494)
+**Current focus:** Phase 08.6 — Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)
 
 ## Current Position
 
-Phase: 08.6 (Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 08.6 (Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)) — EXECUTING
+Current Plan: 2
 Total Plans in Phase: 6
-Status: Ready to execute
-Last activity: 2026-12-29 — Phase 08.6 inserted for #494
+Status: In progress
+Last activity: 2026-12-30 — Phase 08.6 execution started
 Next: /gsd-plan-phase 08.6. The Phase 08 launch checkpoint stays open at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -249,6 +249,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   without adding a core CI dependency.
 - [Phase 08.5] Keep the full datetimepicker error IDs separate from the 114 core IDs, including crud_views.W332.
 - [Phase 08.5] Compare reservations with both core inventories independently so matching claims cannot hide a collision.
+- [Phase 08.6]: viewset.E207 and ImproperlyConfigured share one message form: cv_inaccessible_actions: <problem>; got <repr of the declared value>.
+- [Phase 08.6]: The comment that names the mapping sits above cv_inaccessible_actions, because a trailing comment does not fit in 120 columns.
+- [Phase 08.6]: Plans 08.6-02 and 08.6-03 import _inaccessible_actions_problem, _inaccessible_action_mode, _MODES and _REASONS from crud_views.lib.view.visibility.
 
 ### Pending Todos and Concerns
 
@@ -312,9 +315,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-29T14:58:05.872Z
-Stopped at: Phase 08.6 context gathered
-Resume file: .planning/phases/08.6-inaccessible-actions-hide-for-a-permission-refusal-disable-f/08.6-CONTEXT.md
+Last session: 2026-12-30T19:42:58.134Z
+Stopped at: Completed 08.6-01-PLAN.md
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.
@@ -351,6 +354,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.4 P01 | 8min | 3 tasks | 6 files |
 | Phase 08.4 P02 | 32min | 3 tasks | 7 files |
 | Phase 08.5 P01 | 13 min | 3 tasks | 4 files |
+| Phase 08.6 P01 | 16 min | 2 tasks | 5 files |
 
 ### Quick Tasks Completed
 

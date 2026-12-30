@@ -3666,11 +3666,11 @@ Leave request checks, detail-link columns, `check_access=False`, the bulk toolba
 5. Manage page: a mapping is shown as its two entries with the correct provenance on the ViewSet and on a view, and the export carries it as a value.
 6. Documentation, example and skill: the reference shows the mapping on all three layers and the new method, with published code fences covered by tests. Update the stability inventory, the `### Added` entry under Unreleased, the `disabled_actions` example with its tests, and the skill.
 
-**Plans:** 6 plans
+**Plans:** 1/6 plans executed
 
 Plans:
 **Wave 1**
-- [ ] 08.6-01-PLAN.md — Resolution by reason on the view: shared helper, `viewset.E207`, getter and `cv_get_inaccessible_action_mode()` (AC-1)
+- [x] 08.6-01-PLAN.md — Resolution by reason on the view: shared helper, `viewset.E207`, getter and `cv_get_inaccessible_action_mode()` (AC-1)
 
 **Wave 2** *(blocked on Wave 1 completion; plans run in parallel)*
 - [ ] 08.6-02-PLAN.md — ViewSet and setting layers with validation messages, manage page and export tests (AC-2, AC-5)
@@ -3820,6 +3820,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.3. Plain views: a public request check after the ancestor guard (#489) | 4/4 | Complete    | 2026-12-23 |
 | 08.4. Discover registered ViewSets for project checks (#492) | 2/2 | Complete    | 2026-12-25 |
 | 08.5. Reserve E332 and E333 for the datetimepicker extension (#476) | 1/1 | Complete    | 2026-12-27 |
-| 08.6. Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) | 0/0 | Not started | - |
+| 08.6. Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) | 1/6 | In Progress | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

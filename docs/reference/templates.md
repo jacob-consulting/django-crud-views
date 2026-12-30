@@ -502,6 +502,9 @@ override `crud_views/columns/child_disabled.html` through the usual project or t
 The disabled override receives `url=""` to mask any ambient destination, the same child and row
 context, and `cv_disabled_reason` set to `permission` or `state`. This override and its context are
 provisional. The stock template autoescapes the label.
+With a mapping, the cell follows the entry for the refusal reason: it is empty when that entry is `hide`
+and disabled when it is `disable`. See
+[A mode for each reason](inaccessible_actions.md#a-mode-for-each-reason).
 
 ```html
 <span data-cv-disabled="{{ cv_disabled_reason }}">{{ verbose_name_plural }}</span>

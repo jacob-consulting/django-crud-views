@@ -226,7 +226,7 @@ Default list actions for list view.
 
 | Key | Description | Type | Default |
 |-----|-------------|------|---------|
-| CRUD_VIEWS_INACCESSIBLE_ACTIONS | `"hide"` or `"disable"`: how actions the user may not use are rendered. Overridable per ViewSet (`inaccessible_actions`) and per view (`cv_inaccessible_actions`). See [Hide or disable inaccessible actions](inaccessible_actions.md). Invalid values raise `crud_views.E104`. | `str` | `hide` |
+| CRUD_VIEWS_INACCESSIBLE_ACTIONS | `"hide"`, `"disable"` or a mapping with the keys `"permission"` and `"state"`, each `"hide"` or `"disable"`: how actions the user may not use are rendered. Overridable per ViewSet (`inaccessible_actions`) and per view (`cv_inaccessible_actions`). See [Hide or disable inaccessible actions](inaccessible_actions.md) and [A mode for each reason](inaccessible_actions.md#a-mode-for-each-reason). Invalid values raise `crud_views.E104`. | `str` or `dict` | `hide` |
 
 ## Action menus
 

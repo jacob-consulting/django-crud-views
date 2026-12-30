@@ -125,6 +125,8 @@ then state for each row, even without an actions column. Permission denial skips
   default key is `"list"`, with the usual card fallback. On refusal the child target chooses an
   empty cell (`hide`) or a disabled plural label (`disable`). See the
   [disabled template override](templates.md#snippet-variables).
+  With a mapping on the child target, the entry for the refusal reason decides, see
+  [A mode for each reason](inaccessible_actions.md#a-mode-for-each-reason).
 
 `check_access` is a stable constructor option. Set `check_access=False` on an individual column to
 restore rc1 rendering, for example `LinkChildColumn("book", check_access=False)`. Reversal errors

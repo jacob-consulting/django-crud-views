@@ -37,6 +37,9 @@
 - **Guardian check order** (#492) — The composition check now loads included URLconfs itself, so it can report
   `crud_views_guardian.E001` on the first pass. The bulk check independently discovers views before checking
   for `crud_views_guardian.W002`. Both checks still inspect registered views if discovery fails.
+- **Inaccessible actions** (#507) — Runtime warnings and strict-mode errors for invalid `cv_inaccessible_actions`
+  values now name the action key when available. For child links and direct queries they give the qualified
+  view name. Warnings say `using mode 'hide'`, including when you call `cv_get_inaccessible_action_mode()` directly.
 
 ### Added
 

@@ -3698,10 +3698,10 @@ Plans:
 3. Tests cover each caller in both strict modes and the action key fallbacks. Validation, rendering, exception behaviour and warning counts stay unchanged.
 4. `CHANGELOG.md` records the change under `[Unreleased]`.
 
-**Plans:** 1 plan
+**Plans:** 1/1 plans executed
 
 Plans:
-- [ ] 08.6.1-01-PLAN.md — Name actions and views in runtime diagnostics, test both strict modes and record the fix (#507).
+- [x] 08.6.1-01-PLAN.md — Name actions and views in runtime diagnostics, test both strict modes and record the fix (#507).
 
 ## Progress
 
@@ -3841,6 +3841,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.4. Discover registered ViewSets for project checks (#492) | 2/2 | Complete    | 2026-12-25 |
 | 08.5. Reserve E332 and E333 for the datetimepicker extension (#476) | 1/1 | Complete    | 2026-12-27 |
 | 08.6. Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) | 6/6 | Complete    | 2026-12-31 |
-| 08.6.1. issue 507 | 0/1 | Not started | - |
+| 08.6.1. issue 507 | 1/1 | In Progress | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

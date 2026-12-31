@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: 08.6.1
 current_phase_name: issue 507
-current_plan: 0
-status: planned
-stopped_at: Phase 08.6.1 planned and verified
-last_updated: "2026-12-31T13:53:42.623Z"
+current_plan: 1
+status: verifying
+stopped_at: Completed 08.6.1-01-PLAN.md
+last_updated: "2026-12-31T14:03:38.222Z"
 last_activity: 2026-12-31
-last_activity_desc: "Planned and verified Phase 08.6.1 for #507"
-state_head: b291de97333a8adcf9248bf152ecd96d4eb933cc
+last_activity_desc: "Completed plan 08.6.1-01 for #507, ready for verification"
+state_head: 44b5848eb73ed0bbf4b99e17582142da151d64a6
 progress:
   total_phases: 92
   completed_phases: 89
   total_plans: 463
-  completed_plans: 460
+  completed_plans: 461
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -29,11 +29,11 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.6.1 (issue 507) — READY TO EXECUTE
-Current Plan: 0
+Phase: 08.6.1 (issue 507) — READY FOR VERIFICATION
+Current Plan: 1
 Total Plans in Phase: 1
-Status: Ready to execute
-Last activity: 2026-12-31 -- Planned and verified Phase 08.6.1 for #507
+Status: Phase complete — ready for verification
+Last activity: 2026-12-31 — Completed plan 08.6.1-01 for #507, ready for verification
 Next: $gsd-execute-phase 08.6.1
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
@@ -268,6 +268,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.6]: 08.6-06: The three stale skill passages lists-and-cards.md:52, lists-and-cards.md:243 and guardian.md:435 (lines at a143185) stay unchanged in this phase (D-27) and are recorded on the line skill_follow_up of 08.6-VALIDATION.md.
 - [Phase 08.6]: 08.6-06: The themes need no change (D-14): tabler f23851b and coreui b714840 pass tests-3.13(django='6.1') on a clone of main with the core installed from this checkout; the hosted downstream jobs are a post-ship check.
 - [Phase 08.6]: 08.6-06: The example gate deselects only test_tutorial_checkpoints.py::test_checkpoint_projects; its failure in a source-tree run is the import-origin assertion and is recorded on the line example_baseline.
+- [Phase 08.6.1]: The resolver uses cv_action_key, then cv_key, and omits the label for keyless actions. Child links and direct queries supply the qualified view name to the private helper.
+- [Phase 08.6.1]: Only warnings include the fallback wording using mode 'hide'. Every unreadable resolution still logs once with strict mode off.
 
 ### Pending Todos and Concerns
 
@@ -332,9 +334,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-31T13:53:24.000Z
-Stopped at: Phase 08.6.1 planned and verified
-Resume file: .planning/phases/08.6.1-issue-507/08.6.1-01-PLAN.md
+Last session: 2026-12-31T14:03:20.538Z
+Stopped at: Completed 08.6.1-01-PLAN.md
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.
@@ -377,6 +379,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.6 P04 | 17 min | 2 tasks | 7 files |
 | Phase 08.6 P05 | 18 min | 3 tasks | 9 files |
 | Phase 08.6 P06 | 36min | 3 tasks | 6 files |
+| Phase 08.6.1 P01 | 4 min | 3 tasks | 6 files |
 
 ### Quick Tasks Completed
 

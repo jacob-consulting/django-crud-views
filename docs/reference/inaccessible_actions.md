@@ -19,7 +19,8 @@ The mode applies to every place an action is rendered:
 - actions inside an [action menu](action_menus.md)
 - child table links (`LinkChildColumn`), for which the target view of the link decides
 
-A detail-link column is different: when its link is refused, it shows the text without a link, whatever the mode is.
+Two places are different, whatever the mode is. A detail-link column shows the text without a link when its link is
+refused. The [bulk toolbar](bulk_actions.md#which-actions-a-user-sees) leaves a refused bulk action out.
 
 !!! example "Try it live"
     The [Disabled Actions example](https://django-crud-views-demo.onrender.com/disabled-actions/lockable_ticket/) in the

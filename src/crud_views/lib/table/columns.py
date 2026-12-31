@@ -82,8 +82,10 @@ class LinkChildColumn(tables.TemplateColumn):
         )
         # the same lookup as every button: the value the target declares, by the refusal reason
         refused = outcome != _LINK_ALLOWED
-        if refused and _inaccessible_action_mode(target.cv_get_inaccessible_actions(), outcome) != "disable":
-            return ""
+        if refused:
+            owner = f"view {target.__qualname__}"
+            if _inaccessible_action_mode(target.cv_get_inaccessible_actions(), outcome, owner) != "disable":
+                return ""
         return self._render_child_cell(table, record, data, outcome, **kwargs)
 
     def _render_child_cell(self, table, record, data, outcome, **kwargs):

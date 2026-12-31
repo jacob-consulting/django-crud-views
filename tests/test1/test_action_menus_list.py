@@ -165,3 +165,56 @@ def test_caret_rule_shipped():
 
     css = (Path(crud_views.__file__).parent / "static/crud_views/css/table.css").read_text()
     assert ".cv-menu-toggle.dropdown-toggle::after" in css
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("reason", ["permission", "state"])
+@pytest.mark.parametrize(
+    "mapping",
+    [
+        pytest.param({"permission": "hide", "state": "disable"}, id="permission-hide-state-disable"),
+        pytest.param({"permission": "disable", "state": "hide"}, id="permission-disable-state-hide"),
+    ],
+)
+def test_menu_item_mapping_by_reason(db, author_douglas_adams, menu_list, mapping, reason, monkeypatch):
+    """#494: the GET item update and the POST item ping follow the mapping on their targets by refusal reason."""
+    from tests.test1.app.views import AuthorPingView
+
+    user = User.objects.create_user(username="menu_mapping_494", password="pw")
+    user_viewset_permission(user, cv_author, "view")
+    for target in (AuthorUpdateView, AuthorPingView):
+        monkeypatch.setattr(target, "cv_inaccessible_actions", mapping)
+        if reason == "state":
+            monkeypatch.setattr(target, "cv_action_enabled", classmethod(lambda cls, user, obj=None: False))
+    if reason == "state":
+        # update, ping and up need change; up declares nothing, keeps its state and stays usable
+        user_viewset_permission(user, cv_author, "change")
+    client = Client()
+    client.force_login(user)
+    (td,) = _rows(client)
+
+    for key in ("update", "ping"):
+        controls = td.cssselect(f'[cv-key="{key}"]')
+        if mapping[reason] == "hide":
+            # neither inline nor in the menu
+            assert controls == []
+            continue
+        (item,) = controls
+        assert "dropdown-item" in item.get("class").split()
+        assert item.tag == "button"
+        assert item.get("disabled") is not None
+        assert item.get("data-cv-disabled") == reason
+        for attribute in ("href", "data-cv-action", "data-cv-modal"):
+            assert item.get(attribute) is None
+
+    # hidden or disabled, ping has no form in the row; the form of a usable sibling stays
+    ping_url = reverse(cv_author.get_router_name("ping"), kwargs={"pk": author_douglas_adams.pk})
+    forms = td.xpath(".//form")
+    assert not [form for form in forms if ping_url in (form.get("action") or "")]
+    assert not [form for form in forms if "_ping_" in (form.get("id") or "")]
+    if reason == "state":
+        (up,) = td.cssselect('.dropdown-item[cv-key="up"]')
+        assert up.tag == "button"
+        assert up.get("disabled") is None
+        assert up.get("data-cv-action") == "submit-form"
+        assert len(td.xpath(f'.//form[@id="{up.get("data-cv-target")}"]')) == 1

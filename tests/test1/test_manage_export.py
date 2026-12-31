@@ -1,5 +1,7 @@
 """Export is opt-in; shared builders and legacy static helpers retain their contracts."""
 
+from enum import StrEnum
+
 import pytest
 from django.core.checks import Error
 
@@ -834,3 +836,99 @@ def test_export_does_not_change_subsequent_page_dictionaries(catalogue):
             builder(vs, None)
     assert before == [builder(vs, None) for builder in builders]
     assert "_manage_export_enabled" not in manage.__dict__
+
+
+# #494: a mapping as the inaccessible_actions value
+
+
+def make_mapping_view(name, viewset_value=None, **attrs):
+    # the ViewSet value goes through the constructor: a field assigned later is reported with the source default
+    declared = {} if viewset_value is None else {"inaccessible_actions": viewset_value}
+    vs = ViewSet(model=Publisher, name=f"export_{name}_494", context_buttons=[], **declared)
+    view = type("ExportMappingList", (ListView,), {"__module__": __name__, "cv_viewset": vs, **attrs})
+    return vs, view
+
+
+def presentation_export_entry(vs):
+    with ManageView().manage_export() as manage:
+        rows = {e["key"]: e for s in manage.get_manage_presentation(vs, None)["sections"] for e in s["entries"]}
+    return rows["inaccessible_actions"]
+
+
+def test_export_mapping_is_native_value(catalogue):
+    class Mode(StrEnum):
+        DISABLE = "disable"
+
+    class Mapping(dict):
+        pass
+
+    mapping = {"permission": "hide", "state": "disable"}
+
+    # the entry of a view
+    _vs, view = make_mapping_view("view", cv_inaccessible_actions=mapping)
+    record = export_entries(ManageView(), view)["inaccessible_actions"]["_export"]["value"]
+    assert (record.kind, record.value) == ("native", mapping)
+    _vs, view = make_mapping_view("view_subclass", cv_inaccessible_actions=Mapping(mapping))
+    assert export_entries(ManageView(), view)["inaccessible_actions"]["_export"]["value"].kind == "unsupported"
+
+    # the entry of the ViewSet presentation
+    vs, _view = make_mapping_view("viewset", mapping)
+    assert vs.inaccessible_actions is mapping
+    entry = presentation_export_entry(vs)
+    assert (entry["_export"]["value"].kind, entry["_export"]["value"].value) == ("native", mapping)
+    assert entry["_export"]["source"].code == "set"
+    assert entry["is_default"] is False
+
+    # a subclass of dict passes validation and stays that object; the export projects exact dicts only
+    subclass = Mapping(mapping)
+    vs, _view = make_mapping_view("viewset_subclass", subclass)
+    assert vs.inaccessible_actions is subclass
+    entry = presentation_export_entry(vs)
+    assert entry["_export"]["value"].kind == "unsupported"
+    assert entry["_export"]["source"].code == "set"
+
+    # a str subclass inside a plain dict passes validation too; the export projects exact str only
+    vs, _view = make_mapping_view("viewset_member_inside", {"permission": "hide", "state": Mode.DISABLE})
+    entry = presentation_export_entry(vs)
+    assert entry["_export"]["value"].kind == "unsupported"
+    assert entry["_export"]["source"].code == "set"
+
+    # the same member declared as the string itself is held as a plain str, so it is exported as one
+    vs, _view = make_mapping_view("viewset_member", Mode.DISABLE)
+    entry = presentation_export_entry(vs)
+    assert (entry["_export"]["value"].kind, entry["_export"]["value"].value) == ("native", "disable")
+    assert type(entry["_export"]["value"].value) is str
+    assert entry["_export"]["source"].code == "set"
+
+
+@pytest.mark.django_db
+def test_export_mapping_reaches_json(catalogue):
+    import json
+
+    from tests.test1.test_manage_command import invoke
+
+    # two different mappings: each entry carries its own declared value
+    viewset_mapping = {"permission": "hide", "state": "disable"}
+    view_mapping = {"permission": "disable", "state": "hide"}
+    vs, _view = make_mapping_view("json", viewset_mapping, cv_inaccessible_actions=view_mapping)
+    code, output = invoke(vs.name, "--as-json")
+    report = json.loads(output)
+    assert code == 0, report["errors"]
+
+    # an entry nests its value: entry["value"] is the record, entry["value"]["value"] the mapping
+    views = {
+        e["key"]: e
+        for r in report["data"]["views"]["data"]["entries"]
+        if r["key"] == "list"
+        for s in r["sections"]
+        for e in s["entries"]
+    }
+    entry = views["inaccessible_actions"]
+    assert (entry["value"]["kind"], entry["value"]["value"]) == ("native", view_mapping)
+    assert entry["source"]["code"] == "set"
+
+    presentation = {e["key"]: e for s in report["data"]["presentation"]["data"]["sections"] for e in s["entries"]}
+    entry = presentation["inaccessible_actions"]
+    assert (entry["value"]["kind"], entry["value"]["value"]) == ("native", viewset_mapping)
+    assert entry["source"]["code"] == "set"
+    assert entry["is_default"] is False

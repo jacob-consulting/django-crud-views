@@ -1,20 +1,20 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 08
+current_phase: 8
 current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
-current_plan: 4
+current_plan: 3
 status: executing
-stopped_at: Phase 06.69 complete, awaiting the Phase 08 maintainer launch checkpoint at 08-04-02
-last_updated: "2026-12-29T08:52:33.057Z"
-last_activity: 2026-12-29
-last_activity_desc: Phase 06.69 complete, transitioned to Phase 08
-state_head: 7daca9481baa14a882a8ca177bf40166a69f8e72
+stopped_at: Phase 08.6 complete, ready to execute Phase 8
+last_updated: "2026-12-31T11:46:21.501Z"
+last_activity: 2026-12-31
+last_activity_desc: "Phase 08.6 shipped as PR #508"
+state_head: 3c76c6302f431b7048f4aac56d13b44c734f29e1
 progress:
-  total_phases: 90
-  completed_phases: 88
-  total_plans: 456
-  completed_plans: 454
+  total_phases: 91
+  completed_phases: 89
+  total_plans: 462
+  completed_plans: 460
   percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -23,24 +23,24 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md) (updated 2026-12-29), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 08 — Ecosystem launch checkpoint (#449)
+**Current focus:** Phase 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449); #494 awaits its PRs
 
 ## Current Position
 
-Phase: 08 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
-Current Plan: 4
-Total Plans in Phase: 4
-Status: In progress. The Phase 08 worktree is waiting for maintainer approval at 08-04-02.
-Last activity: 2026-12-29 — Phase 06.69 complete, transitioned to Phase 08
-Next: Resume at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views` when the maintainer is ready.
+Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
+Current Plan: 3
+Total Plans in Phase: 6
+Status: In progress
+Last activity: 2026-12-31 -- Phase 08.6 shipped as PR #508
+Next: open the #494 PRs (core and skills branch). The Phase 08 launch checkpoint stays open at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 90 (89 active)
-Completed Phases: 88
-Progress: [█████████░] 98% (88 of 90 phases, 89 active, 454 of 456 plans on main)
+Total Phases: 91 (90 active)
+Completed Phases: 89
+Progress: [█████████░] 98%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -250,6 +250,25 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   without adding a core CI dependency.
 - [Phase 08.5] Keep the full datetimepicker error IDs separate from the 114 core IDs, including crud_views.W332.
 - [Phase 08.5] Compare reservations with both core inventories independently so matching claims cannot hide a collision.
+- [Phase 08.6]: viewset.E207 and ImproperlyConfigured share one message form: cv_inaccessible_actions: <problem>; got <repr of the declared value>.
+- [Phase 08.6]: The comment that names the mapping sits above cv_inaccessible_actions, because a trailing comment does not fit in 120 columns.
+- [Phase 08.6]: Plans 08.6-02 and 08.6-03 import _inaccessible_actions_problem, _inaccessible_action_mode, _MODES and _REASONS from crud_views.lib.view.visibility.
+- [Phase 08.6]: The ViewSet validation reads inaccessible_actions: <problem>; got <repr>, and crud_views.E104 reads setting CRUD_VIEWS_INACCESSIBLE_ACTIONS: <problem>; got <repr>; the old E104 wording (must be one of) is gone.
+- [Phase 08.6]: CrudViewsSettings.inaccessible_actions is typed Any with a default factory, so a dict from the Django settings arrives uncopied and a MappingProxyType is reported by crud_views.E104 instead of stopping the import.
+- [Phase 08.6]: The manage page and its export needed no source change for a mapping; tests pin the rows, the export and the toolbar request, and docs/reference/manage.md gained two sentences on new lines.
+- [Phase 08.6]: LinkChildColumn.render() asks target.cv_get_inaccessible_action_mode(outcome); no place in src/ compares the result of cv_get_inaccessible_actions() with a mode string.
+- [Phase 08.6]: test_child_parity_denial_mapping is a sibling test; test_child_parity_denial keeps its lines and test IDs. The plan chose this over the handover wording, which says to extend the existing test.
+- [Phase 08.6]: The mapping tests assert a hidden action by its cv-key in the whole card, cell or toolbar; for the card overflow menu this covers the round 7 finding the plan left deferred.
+- [Phase 08.6]: TicketDuplicateView sits at the end of disabled_actions/views.py and the docstring of ticket_is_open stays on line 62, so the line references of the German catalog are still exact.
+- [Phase 08.6]: The example tests read the German texts of Duplicate from the view class under translation.override, and a usable POST control is proven by the one form its data-cv-target names.
+- [Phase 08.6]: A red record for a module that uses subtests holds a rerun of targets without subtests: pytest-subtests counts subtests in the JUnit suite header and the classifier refuses that report as incomplete.
+- [Phase 08.6]: The fences under A mode for each reason and Asking for the mode use the names PublisherDeleteView, cv_publisher, permission_mode and state_mode; the docs test reads these names.
+- [Phase 08.6]: docs/reference/check_ids.md is unchanged: its rows for viewset.E207 and crud_views.E104 are generic and do not contradict the shipped messages.
+- [Phase 08.6]: The reference names the places a mode applies to as a list of six entries; view.cv_get_context_buttons is named as a view method, cv_context_button as the placement tag.
+- [Phase 08.6]: 08.6-06: The companion skill change is one unpushed commit (c1fc268) on branch gsd/phase-08.6-inaccessible-actions-mapping of the skills repository; pushing it and opening its pull request is left to the developer.
+- [Phase 08.6]: 08.6-06: The three stale skill passages lists-and-cards.md:52, lists-and-cards.md:243 and guardian.md:435 (lines at a143185) stay unchanged in this phase (D-27) and are recorded on the line skill_follow_up of 08.6-VALIDATION.md.
+- [Phase 08.6]: 08.6-06: The themes need no change (D-14): tabler f23851b and coreui b714840 pass tests-3.13(django='6.1') on a clone of main with the core installed from this checkout; the hosted downstream jobs are a post-ship check.
+- [Phase 08.6]: 08.6-06: The example gate deselects only test_tutorial_checkpoints.py::test_checkpoint_projects; its failure in a source-tree run is the import-origin assertion and is recorded on the line example_baseline.
 
 ### Pending Todos and Concerns
 
@@ -309,11 +328,12 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 08.3 inserted after Phase 8: Plain views: a public request check after the ancestor guard (#489) (URGENT)
 - Phase 08.4 inserted after Phase 8: Discover registered ViewSets for project checks (#492) (URGENT)
 - Phase 08.5 inserted after Phase 8: Reserve E332 and E333 for the datetimepicker extension (#476) (URGENT)
+- Phase 08.6 inserted after Phase 8: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (URGENT)
 
 ## Session Continuity
 
-Last session: 2026-12-29T08:52:33.057Z
-Stopped at: Phase 06.69 complete, awaiting the Phase 08 maintainer launch checkpoint at 08-04-02
+Last session: 2026-12-31
+Stopped at: Phase 08.6 complete, ready to execute Phase 8
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -351,6 +371,12 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.4 P01 | 8min | 3 tasks | 6 files |
 | Phase 08.4 P02 | 32min | 3 tasks | 7 files |
 | Phase 08.5 P01 | 13 min | 3 tasks | 4 files |
+| Phase 08.6 P01 | 16 min | 2 tasks | 5 files |
+| Phase 08.6 P02 | 17 min | 3 tasks | 7 files |
+| Phase 08.6 P03 | 18 min | 2 tasks | 8 files |
+| Phase 08.6 P04 | 17 min | 2 tasks | 7 files |
+| Phase 08.6 P05 | 18 min | 3 tasks | 9 files |
+| Phase 08.6 P06 | 36min | 3 tasks | 6 files |
 
 ### Quick Tasks Completed
 

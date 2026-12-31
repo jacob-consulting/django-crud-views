@@ -179,6 +179,13 @@ Presentation shows effective `extends`, `inaccessible_actions`, and context/list
 An explicit empty `extends` still uses the runtime setting fallback; its row preserves the explicit empty
 `declared_value` separately from that effective value/source. See [Base template](templates.md) and
 [inaccessible actions](inaccessible_actions.md).
+A mapping is shown as its dict, for example `{'permission': 'hide', 'state': 'disable'}`, with one source label
+for the whole value, and the export carries it as a value when it is a plain dict with plain string keys and values.
+The rows also show a declared value that the checks reject, while the toolbar of the page is resolved as on every
+other page. In strict mode ([`CRUD_VIEWS_STRICT`](settings.md#basic-settings)) a request raises
+`ImproperlyConfigured` when the user is refused on the target of a toolbar button (by default Home, which links to
+the list view) and that target declares such a value. With strict mode off, that button is hidden and a warning is
+logged. `viewset.E207` reports the value at startup when it is declared on the view attribute.
 
 ## Label modes
 

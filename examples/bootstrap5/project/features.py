@@ -735,16 +735,22 @@ FEATURES: list[Feature] = [
         title="Disabled Actions",
         description="Disable an action by object state — and hide or grey it out, side by side.",
         about=(
-            "A locked ticket can be neither edited nor deleted, although you have the permission: "
-            "cv_action_enabled says no for its state. Update renders the action disabled (greyed out, "
-            'data-cv-disabled="state"), delete hides it — the same gate, the two inaccessible-action modes. '
-            "Opening the update or delete URL of a locked ticket directly answers 403. Lock / unlock is always "
-            "enabled, so you can flip the state and watch both buttons change. For actions disabled by "
-            "permission, see Action Menus."
+            "alice and bob hold all four permissions on tickets. For them a locked ticket can still be neither "
+            "edited nor deleted: cv_action_enabled says no for its state. Update renders the action disabled "
+            '(greyed out, data-cv-disabled="state"), delete hides it — the same gate, the two inaccessible-action '
+            "modes. Opening the update or delete URL of a locked ticket directly answers 403. alice and bob can "
+            "lock and unlock a ticket in either state, so they can flip it and watch the buttons change. "
+            "Duplicate declares one mode per reason. It needs the add permission and an open ticket: on a locked "
+            'ticket alice and bob see it greyed out with data-cv-disabled="state". charlie has only the view '
+            'permission and can only look: Update shows greyed out with data-cv-disabled="permission", and there '
+            "is no Duplicate at all, because its mapping hides a permission refusal. Opening the duplicate URL "
+            "directly answers 403 in both cases."
         ),
         look_at=(
-            "cv_action_enabled on TicketUpdateView and TicketDeleteView in views.py, and "
-            'TicketUpdateView.cv_inaccessible_actions = "disable" next to the delete view\'s default "hide".'
+            "cv_action_enabled on TicketUpdateView, TicketDeleteView and TicketDuplicateView in views.py; "
+            'TicketUpdateView.cv_inaccessible_actions = "disable" next to the delete view\'s default "hide"; and '
+            'TicketDuplicateView.cv_inaccessible_actions with its two entries, "permission": "hide" and '
+            '"state": "disable", next to cv_permission = "add".'
         ),
         url_name="lockable_ticket-list",
         navigation_viewset="lockable_ticket",

@@ -343,6 +343,11 @@ The public method `CrudView.cv_check_request(self) -> HttpResponse | None` runs 
 after ancestor admission and before the handler. Return `None` to continue or an HTTP response to stop.
 Raise `PermissionDenied` for 403 or `Http404` for 404. Other exceptions propagate.
 See [Request authorization](../reference/permissions_and_access.md#request-authorization).
+The attribute `cv_inaccessible_actions`, the ViewSet argument `inaccessible_actions` and the setting
+`CRUD_VIEWS_INACCESSIBLE_ACTIONS` accept `"hide"`, `"disable"` or a mapping with the keys `"permission"` and
+`"state"`. The public classmethod `CrudView.cv_get_inaccessible_action_mode(cls, reason: str) -> str` returns
+the mode for a refusal reason.
+See [Asking for the mode](../reference/inaccessible_actions.md#asking-for-the-mode).
 
 ### `crud_views_workflow`
 

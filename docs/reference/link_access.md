@@ -140,6 +140,8 @@ request restrictions still apply. Account for the cost of any queries your overr
 On a project list, one user edits project A and is a guest in project B. Show **Documents** for A
 and [hide or disable](inaccessible_actions.md) the action for B. Each row supplies the project,
 so you need no current project.
+The destination may also declare a mapping that gives a mode for each refusal reason, see
+[A mode for each reason](inaccessible_actions.md#a-mode-for-each-reason).
 
 **The `cv_has_access_for_parent` hook decides links only.** The destination must enforce the same
 project rule on every request, including direct URLs.
@@ -249,7 +251,9 @@ the hosting view's guard for any remaining ancestors. A missing immediate parent
 detail link without a lookup. For a checked `LinkChildColumn` targeting a nested list,
 `cv_has_access_for_parent` receives the row. See [Permission by parent](#permission-by-parent).
 
-The child target controls whether a refused cell is empty or shows a disabled label. Refused detail
+The child target controls whether a refused cell is empty or shows a disabled label.
+With a mapping on the child target, the entry for the refusal reason decides, see
+[A mode for each reason](inaccessible_actions.md#a-mode-for-each-reason). Refused detail
 values stay readable. Inheriting `LinkDetailColumnMixin.get_url` includes the check.
 Set [`check_access=False` on one column](list_view.md#column-types) to skip it. The destination
 still authorizes each request regardless of link visibility. The framework checks parent membership

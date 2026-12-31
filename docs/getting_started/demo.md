@@ -28,6 +28,8 @@ differences:
   gets Contract add/change/delete permissions.
 - **Context Buttons** and **Action Menus**, where bob may only view, to show what a restricted user sees: actions he
   may not use disappear, or, in Action Menus, show disabled ("Archive").
+- **Disabled Actions**, where charlie may only view: Update shows disabled and Duplicate is hidden. alice and bob
+  see Duplicate disabled on a locked ticket.
 - **Guardian**, which uses per-object permissions: each user sees their own documents plus the ones the other shared
   with them.
 - **Delete**, which also uses per-object permissions: each user sees their own projects and tasks. One of alice's
@@ -39,8 +41,9 @@ differences:
   remains reachable. See the [ViewSet Navigation reference](../reference/navbar.md).
 
 All three ViewSet Navigation credentials (`alice` / `alice`, `bob` / `bob`, `charlie` / `charlie`) are also listed
-in that scenario's introduction. Charlie is specific to this scenario; the unchanged shared translated
-login/home/banner notices do not enumerate all three accounts. Other examples keep their own authorization rules.
+in that scenario's introduction. Charlie has grants in two examples only, ViewSet Navigation and Disabled Actions;
+the unchanged shared translated login/home/banner notices do not enumerate all three accounts. Other examples keep
+their own authorization rules.
 
 Delete previews default to **50** displayed objects shared across protected labels and cascade entries.
 An explicit `cv_delete_preview_limit = None` shows all visible entries, which can produce long pages and

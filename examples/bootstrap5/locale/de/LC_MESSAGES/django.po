@@ -575,6 +575,18 @@ msgstr "Sperre für „{{ object }}“ umgeschaltet"
 msgid "Could not toggle lock for “{{ object }}”"
 msgstr "Sperre für „{{ object }}“ konnte nicht umgeschaltet werden"
 
+#: disabled_actions/views.py:121 disabled_actions/views.py:122
+msgid "Duplicate"
+msgstr "Duplizieren"
+
+#: disabled_actions/views.py:123
+msgid "Duplicated ticket “{{ object }}”"
+msgstr "Ticket „{{ object }}“ dupliziert"
+
+#: disabled_actions/views.py:124
+msgid "Could not duplicate ticket “{{ object }}”"
+msgstr "Ticket „{{ object }}“ konnte nicht dupliziert werden"
+
 #: flash_messages/models.py:11
 msgid "notice"
 msgstr "Hinweis"

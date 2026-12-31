@@ -2,7 +2,7 @@ import threading
 from collections import OrderedDict
 from collections.abc import Iterable
 from functools import cached_property
-from typing import ClassVar, Literal, Self
+from typing import ClassVar, Self
 
 from django.contrib.auth.models import Permission
 from django.contrib.contenttypes.models import ContentType
@@ -35,6 +35,7 @@ from ..view import (
 from ..view.action_menu import cv_is_form_label_mode_map
 from ..view.buttons import context_button_checks, context_buttons_default
 from ..view.label_mode import LABEL_MODES, is_label_mode_map
+from ..view.visibility import _MODES, _inaccessible_actions_problem
 from ..views.manage import ManageView
 from .parentviewset import ParentViewSet
 from .path_regs import PrimaryKeys
@@ -86,7 +87,8 @@ class ViewSet(BaseModel):
     verbose_name_plural: LazyStr | None = None
     manage_view_class: str | None = None
     extends: str | None = None  # base template all views in this viewset extend
-    inaccessible_actions: Literal["hide", "disable"] | None = None  # None: CRUD_VIEWS_INACCESSIBLE_ACTIONS
+    # "hide", "disable" or a dict with a mode for each refusal reason, "permission" and "state" (#494)
+    inaccessible_actions: str | dict[str, str] | None = None  # None: CRUD_VIEWS_INACCESSIBLE_ACTIONS
     # overflow menu (#174): keys that stay inline buttons; None: CRUD_VIEWS_*_ACTIONS_INLINE
     list_actions_inline: list[str] | tuple[str, ...] | None = None
     context_actions_inline: list[str] | tuple[str, ...] | None = None
@@ -125,6 +127,24 @@ class ViewSet(BaseModel):
     @property
     def is_resource(self) -> bool:
         return issubclass(self.model, Resource)
+
+    @field_validator("inaccessible_actions", mode="plain")
+    @classmethod
+    def check_inaccessible_actions(cls, value):
+        """A mode or a dict with a mode for each refusal reason (#494).
+
+        Plain mode: a typed dict field would copy the dict, turn a subclass into a plain dict and accept any
+        Mapping. A dict is held as the declared object; cv_get_inaccessible_actions() returns it.
+        """
+        if value is None:
+            return value
+        problem = _inaccessible_actions_problem(value)
+        if problem is not None:
+            raise ValueError(f"inaccessible_actions: {problem}; got {value!r}")
+        if isinstance(value, str):
+            # the package's own string, not the declared one: a str subclass such as a StrEnum member stays a plain str
+            return _MODES[_MODES.index(value)]
+        return value
 
     @field_validator("context_actions_label_mode", "list_actions_label_mode")
     @classmethod

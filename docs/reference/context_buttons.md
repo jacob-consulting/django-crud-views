@@ -586,10 +586,12 @@ and then state, just as the toolbar does. The filter checks permission only.
 
 | Tag / filter | Returns |
 |---|---|
-| `{% cv_context_button "key" %}` | A usable button, a disabled button or no markup, as in the toolbar |
+| `{% cv_context_button "key" %}` | A usable or disabled button, or no markup |
 | `{% cv_context_url "key" as url %}` | The URL for a usable action, otherwise `None` |
 | <code>view&#124;cv_context_has_permission:"key"</code> | `True` if permitted, even when state blocks the action |
-| `{% cv_context_action_form "key" %}` | A hidden form for a usable POST-only action, otherwise no markup |
+| `{% cv_context_action_form "key" %}` | A hidden form for a usable [POST-only action](#post-actions) |
+
+If a POST action is refused, the form tag renders nothing, even when the button remains visible.
 
 The tags use the view's current object by default. Pass a second argument to target a different object.
 For an unknown key the button and form tags render nothing, the URL tag returns `None` and the filter returns `False`.

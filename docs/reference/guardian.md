@@ -611,6 +611,8 @@ A child create link runs declared parent gates before its sole own permission ho
 by state if allowed. The default hook deliberately repeats its bounded immediate-parent check. Its rendering
 view is supplied only on the target's own ViewSet; cross-ViewSet calls supply `None`.
 
+#### Hidden or disabled?
+
 If the parent check fails, the target's [mode for `"permission"`](inaccessible_actions.md#a-mode-for-each-reason)
 determines whether to hide or disable the action. If permission passes but `cv_action_enabled` returns `False`,
 the mode for `"state"` applies. A disabled action carries the corresponding reason and has no usable URL.

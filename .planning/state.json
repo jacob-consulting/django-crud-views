@@ -451,13 +451,13 @@
     {
       "number": "08.6",
       "name": "Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)",
-      "status": "in_progress"
+      "status": "complete"
     }
   ],
   "next": {
     "command": "/gsd-progress --next",
-    "label": "Advance to the next step (verify)",
-    "reason": "Phase 91 of 91 · ready to verify"
+    "label": "Advance to the next step",
+    "reason": "Phase 85 of 91 · 98% · executing"
   },
-  "updated_at": "2026-12-30T22:20:11.730Z"
+  "updated_at": "2026-12-31T11:42:12.554Z"
 }

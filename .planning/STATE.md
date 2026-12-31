@@ -1,20 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: "08.6"
-current_phase_name: "Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)"
-current_plan: 6
-status: verifying
-stopped_at: Completed 08.6-06-PLAN.md
-last_updated: "2026-12-30T22:22:23.245Z"
-last_activity: 2026-12-30
-last_activity_desc: Phase 08.6 execution started
-state_head: f0c505f6ade4e765d42cb3429ca3c880c90b72f8
+current_phase: 8
+current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
+current_plan: 3
+status: executing
+stopped_at: Phase 08.6 complete, ready to execute Phase 8
+last_updated: "2026-12-31T11:42:12.519Z"
+last_activity: 2026-12-31
+last_activity_desc: Phase 08.6 complete, transitioned to Phase 8
+state_head: 19f569a99942f524f81b4f6780311faafc91f845
 progress:
   total_phases: 91
-  completed_phases: 88
+  completed_phases: 89
   total_plans: 462
   completed_plans: 460
+  percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -22,24 +23,24 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md) (updated 2026-12-29), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 08.6 — Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)
+**Current focus:** Phase 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449); #494 awaits its PRs
 
 ## Current Position
 
-Phase: 08.6 (Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)) — EXECUTING
-Current Plan: 6
+Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
+Current Plan: 3
 Total Plans in Phase: 6
-Status: Phase complete — ready for verification
-Last activity: 2026-12-30 — Phase 08.6 execution started
-Next: /gsd-plan-phase 08.6. The Phase 08 launch checkpoint stays open at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
+Status: In progress
+Last activity: 2026-12-31 — Phase 08.6 complete, transitioned to Phase 8
+Next: open the #494 PRs (core and skills branch). The Phase 08 launch checkpoint stays open at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 91 (90 active)
-Completed Phases: 88
-Progress: [█████████░] 98% (88 of 91 phases, 90 active, 454 of 456 plans on main)
+Completed Phases: 89
+Progress: [█████████░] 98%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -331,8 +332,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-30T22:22:02.912Z
-Stopped at: Completed 08.6-06-PLAN.md
+Last session: 2026-12-31
+Stopped at: Phase 08.6 complete, ready to execute Phase 8
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

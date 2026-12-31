@@ -617,9 +617,10 @@ If the parent check fails, the target's [mode for `"permission"`](inaccessible_a
 determines whether to hide or disable the action. If permission passes but `cv_action_enabled` returns `False`,
 the mode for `"state"` applies. A disabled action carries the corresponding reason and has no usable URL.
 
-The check reuses the parent without another parent-row fetch. The first check loads its grants on the
-Python user. Links and cards for the same parent reuse those grants, while distinct parents have separate
-loads. Each destination still checks permission before state without another ancestry lookup.
+The check reuses the parent without another parent-row fetch. When Guardian needs object grants, it caches
+them on the Python user at the first lookup. Links and cards for the same parent can reuse those grants.
+Different parents have separate cache entries. Each destination still checks permission before state
+without another ancestry lookup.
 See [Object grant lifetime](#object-grant-lifetime) for retained-user behavior, fresh normal requests
 and independent filtering. The destination still authorizes each request.
 

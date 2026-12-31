@@ -5,11 +5,11 @@ current_phase: 08.6.2
 current_phase_name: issue 506
 current_plan: 1
 status: verifying
-stopped_at: Completed 08.6.2-01-PLAN.md
-last_updated: "2026-12-31T18:32:40.936Z"
+stopped_at: "Phase 08.6.2 — awaiting the two #506 wording checks"
+last_updated: "2026-12-31T19:05:21.020Z"
 last_activity: 2026-12-31
-last_activity_desc: "Executed plan 08.6.2-01 for #506 and verified both local documentation revisions."
-state_head: e7e2e16fa70c974995a8ef46db8e6fd24ec5e9bd
+last_activity_desc: Phase 08.6.2 passed all six technical checks. Two maintainer judgments remain.
+state_head: 4355aa131f05a4eadceaadb904675a26434a3b3b
 progress:
   total_phases: 93
   completed_phases: 90
@@ -29,12 +29,12 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.6.2 (issue 506) — READY FOR VERIFICATION
+Phase: 08.6.2 (issue 506) — AWAITING HUMAN VERIFICATION
 Current Plan: 1
 Total Plans in Phase: 1
-Status: Ready for verification
-Last activity: 2026-12-31 — Executed plan 08.6.2-01 for #506 and verified both local documentation revisions.
-Next: Verify Phase 08.6.2 against the [plan results](phases/08.6.2-issue-506/08.6.2-01-SUMMARY.md). Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
+Status: Verifying
+Last activity: 2026-12-31 — Phase 08.6.2 passed all six technical checks. Two maintainer judgments remain.
+Next: Run `$gsd-verify-work 08.6.2` for the [two wording checks](phases/08.6.2-issue-506/08.6.2-UAT.md). Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 93 (92 active)
@@ -276,7 +276,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.6]: 08.6-06: The example gate deselects only test_tutorial_checkpoints.py::test_checkpoint_projects; its failure in a source-tree run is the import-origin assertion and is recorded on the line example_baseline.
 - [Phase 08.6.1]: The resolver uses cv_action_key, then cv_key, and omits the label for keyless actions. Child links and direct queries supply the qualified view name to the private helper.
 - [Phase 08.6.1]: Only warnings include the fallback wording using mode 'hide'. Every unreadable resolution still logs once with strict mode off.
-- [Phase 08.6.2]: Keep the five core files identical to ea0d7f85 and retain separate skills commit 2279c311. Add both links to #506 together after publication under #505.
+- [Phase 08.6.2]: The initial five-file patch matched ea0d7f85. Review brought the core docs to 93a00dee. Keep skills 2279c311 separate and add both links to #506 after publication under #505.
 - [Phase 08.6.2]: The target decides visibility for each refusal. A disabled button has no usable URL or POST form, and the permission filter skips state.
 
 ### Pending Todos and Concerns
@@ -343,9 +343,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-31T18:32:22.368Z
-Stopped at: Completed 08.6.2-01-PLAN.md
-Resume file: None
+Last session: 2026-12-31T19:05:01.238Z
+Stopped at: Phase 08.6.2 — awaiting the two #506 wording checks
+Resume file: .planning/phases/08.6.2-issue-506/08.6.2-UAT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

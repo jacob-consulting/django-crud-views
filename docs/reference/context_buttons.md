@@ -582,7 +582,7 @@ Not checked:
 ## Manual Placement (Template Tags)
 
 Use these tags to place a button or link outside the `cv_context_actions` toolbar. They check permission
-and then state, just as the toolbar does. The filter checks permission only.
+and then state, just as the toolbar does. The table shows the results with the stock templates.
 
 | Tag / filter | Returns |
 |---|---|
@@ -592,6 +592,9 @@ and then state, just as the toolbar does. The filter checks permission only.
 | `{% cv_context_action_form "key" %}` | A hidden form for a usable [POST-only action](#post-actions) |
 
 If a POST action is refused, the form tag renders nothing, even when the button remains visible.
+The tags accept button keys. The filter checks permission only and needs a registered view key on the
+current ViewSet. For a button named `edit_detail` that targets `update`, use
+`view|cv_context_has_permission:"update"`.
 
 The tags use the view's current object by default. Pass a second argument to target a different object.
 For an unknown key the button and form tags render nothing, the URL tag returns `None` and the filter returns `False`.
@@ -619,14 +622,15 @@ Target a different object by passing it as the second argument:
 !!! note "When the URL is missing"
     The `{% if edit_url %}` guard above omits the link whenever the action is refused. To show a disabled
     button when the [mode for that reason](inaccessible_actions.md#a-mode-for-each-reason) is `"disable"`,
-    use `cv_context_button` or the `{% cv_context_actions %}` toolbar.
+    use `{% cv_context_button "update" %}` or the `{% cv_context_actions object %}` toolbar.
 
 ### `cv_context_button` — render the full button
 
 Use `cv_context_button` to render the full button. On refusal, the target's mode for that reason decides
-what appears. The tag renders nothing for `"hide"` (the default) and a disabled button without a URL for
-`"disable"`. The target can declare a single mode or a mapping, or inherit either from its ViewSet or the
-project setting.
+what appears. The tag renders nothing for `"hide"` (the default). For `"disable"`, the stock template renders
+a disabled button without a URL. [Custom button templates](inaccessible_actions.md#custom-button-templates)
+must handle `cv_disabled` themselves. The target can declare a single mode or a mapping, or inherit either
+from its ViewSet or the project setting.
 
 ```django
 {% load crud_views %}
@@ -657,7 +661,7 @@ parent denies the link. See [Permission by parent](link_access.md#permission-by-
 example and the separate check on every request.
 
 The filter never calls the state hook, so it can return `True` even when `cv_action_enabled` returns `False`.
-In that case `cv_context_button` renders a disabled button if the
+In that case the stock template renders a disabled button if the
 [mode for `"state"`](inaccessible_actions.md#a-mode-for-each-reason) is `"disable"`. With `"hide"` the wrapper
 is empty. To avoid empty wrappers, use the [resolved button loop](../faq.md#render-a-custom-loop-of-buttons).
 

@@ -89,7 +89,7 @@ referenced by its key:
 {% load crud_views %}
 
 <div class="my-toolbar">
-    {% cv_context_button "edit_detail" %}
+    {% cv_context_button "update" %}
     {% cv_context_button "delete" %}
 </div>
 ```
@@ -98,14 +98,18 @@ The object defaults to the view's current object, so you don't normally pass it.
 a different object explicitly:
 
 ```django
-{% cv_context_button "edit_detail" some_object %}
+{% cv_context_button "update" some_object %}
 ```
 
 !!! note "Hidden or disabled?"
-    `cv_context_button` follows the same rule as the toolbar. For example, with
-    `{"permission": "hide", "state": "disable"}` on the target, a user without permission sees
-    no button. A user with permission sees a disabled button when `cv_action_enabled` returns `False`.
+    The stock `update` button follows the same rule as the toolbar. With
+    `{"permission": "hide", "state": "disable"}` on the target, a user without permission sees no
+    button. A user with permission sees a disabled button when `cv_action_enabled` returns `False`.
     See [A mode for each reason](reference/inaccessible_actions.md#a-mode-for-each-reason).
+
+    The earlier `edit_detail` template assumes both refusals hide the button. If either can disable it,
+    [handle `cv_disabled`](reference/inaccessible_actions.md#custom-button-templates) and render an
+    anchor only in the enabled branch.
 
 ### Get the target URL only (no markup)
 
@@ -115,7 +119,7 @@ even when the toolbar shows a disabled button. The `if` below skips the link in 
 ```django
 {% load crud_views %}
 
-{% cv_context_url "edit_detail" as edit_url %}
+{% cv_context_url "update" as edit_url %}
 {% if edit_url %}
     <a href="{{ edit_url }}" class="my-tile">Edit</a>
 {% endif %}
@@ -132,9 +136,9 @@ when the user may access a key:
 ```django
 {% load crud_views %}
 
-{% if view|cv_context_has_permission:"edit_detail" %}
+{% if view|cv_context_has_permission:"update" %}
     <h3>Edit</h3>
-    {% cv_context_button "edit_detail" %}
+    {% cv_context_button "update" %}
 {% endif %}
 ```
 

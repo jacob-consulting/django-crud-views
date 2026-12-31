@@ -525,7 +525,7 @@ class CrudView(metaclass=CrudViewMetaClass):
         """
         if not (isinstance(reason, str) and reason in _REASONS):
             raise ValueError(f"reason must be 'permission' or 'state', got {reason!r}")
-        return _inaccessible_action_mode(cls.cv_get_inaccessible_actions(), reason)
+        return _inaccessible_action_mode(cls.cv_get_inaccessible_actions(), reason, f"view {cls.__qualname__}")
 
     @classmethod
     def cv_first_inline_keys(cls, view_value, viewset_field: str):

@@ -35,7 +35,7 @@ def _inaccessible_actions_problem(value) -> str | None:
     return None
 
 
-def _inaccessible_action_mode(declared, reason: str) -> str:
+def _inaccessible_action_mode(declared, reason: str, owner: str = "") -> str:
     """The mode, "hide" or "disable", a declared value gives for a refusal reason, "permission" or "state" (#494).
 
     None, nothing declared, hides. A string is the mode for both reasons; a dict names the mode per reason.
@@ -47,10 +47,11 @@ def _inaccessible_action_mode(declared, reason: str) -> str:
         return "hide"
     problem = _inaccessible_actions_problem(declared)
     if problem is not None:
-        message = f"cv_inaccessible_actions: {problem}; got {declared!r}"
+        where = f" of {owner}" if owner else ""
+        message = f"cv_inaccessible_actions{where}: {problem}; got {declared!r}"
         if is_strict():
             raise ImproperlyConfigured(message)
-        logger.warning("%s; the control is hidden", message)
+        logger.warning("%s; using mode 'hide'", message)
         return "hide"
     return declared if isinstance(declared, str) else declared[reason]
 
@@ -79,6 +80,8 @@ def cv_resolve_action(ctx: dict | None) -> dict | None:
     if usable:
         return {**ctx, "cv_disabled": False}
     reason = "permission" if ctx.get("cv_access") is not True else "state"
-    if _inaccessible_action_mode(ctx.get("cv_inaccessible_actions"), reason) != "disable":
+    key = ctx.get("cv_action_key") or ctx.get("cv_key")
+    owner = f"action {key!r}" if key else ""
+    if _inaccessible_action_mode(ctx.get("cv_inaccessible_actions"), reason, owner) != "disable":
         return None
     return {**ctx, "cv_disabled": True, "cv_url": None, "cv_disabled_reason": reason}

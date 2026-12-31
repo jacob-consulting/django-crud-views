@@ -5,16 +5,16 @@ current_phase: 8
 current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
 current_plan: 3
 status: executing
-stopped_at: Phase 08.6 complete, ready to execute Phase 8
-last_updated: "2026-12-31T11:46:21.501Z"
+stopped_at: "Phase 08.6.1 verified for #507. Phase 8 awaits maintainer action at 08-04-02 in its launch worktree."
+last_updated: "2026-12-31T14:37:47.358Z"
 last_activity: 2026-12-31
-last_activity_desc: "Phase 08.6 shipped as PR #508"
-state_head: 3c76c6302f431b7048f4aac56d13b44c734f29e1
+last_activity_desc: "Phase 08.6.1 shipped as PR #509"
+state_head: 387bb776d572240f2364ba371bf0ba59ccef6a51
 progress:
-  total_phases: 91
-  completed_phases: 89
-  total_plans: 462
-  completed_plans: 460
+  total_phases: 92
+  completed_phases: 90
+  total_plans: 463
+  completed_plans: 461
   percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -26,20 +26,20 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449); #494 awaits its PRs
+**Current focus:** Phase 8 — Maintainer launch checkpoint (#449). Phase 08.6.1 is ready for its #507 PR.
 
 ## Current Position
 
 Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
 Current Plan: 3
-Total Plans in Phase: 6
+Total Plans in Phase: 4
 Status: In progress
-Last activity: 2026-12-31 -- Phase 08.6 shipped as PR #508
-Next: open the #494 PRs (core and skills branch). The Phase 08 launch checkpoint stays open at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
+Last activity: 2026-12-31 -- Phase 08.6.1 shipped as PR #509
+Next: Prepare the #507 PR. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 91 (90 active)
-Completed Phases: 89
+Total Phases: 92 (91 active)
+Completed Phases: 90
 Progress: [█████████░] 98%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
@@ -54,6 +54,12 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   completion of 08-04-01. Use that worktree's launch record to avoid repeating the core release.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 08.6.1 (#507) passed [all seven verification checks](phases/08.6.1-issue-507/08.6.1-VERIFICATION.md).
+  The [review follow-up](phases/08.6.1-issue-507/08.6.1-REVIEW-FIX.md) covers nested view names in both modes.
+  The [regression results](phases/08.6.1-issue-507/08.6.1-VALIDATION.md) cover Python 3.12.3 with Django 6.1.2,
+  Bootstrap examples against the installed package wheel and JavaScript. The four decisions and four acceptance checks are local to #507.
+  The separate Phase 8 launch checkpoint remains open.
 
 - Phase 06.69 (#445, PR #462) completed on 2026-12-29. All five plans, 30 verification checks
   and five acceptance tests passed. The [hosted runs](phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-UAT.md#evidence-notes)
@@ -269,6 +275,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.6]: 08.6-06: The three stale skill passages lists-and-cards.md:52, lists-and-cards.md:243 and guardian.md:435 (lines at a143185) stay unchanged in this phase (D-27) and are recorded on the line skill_follow_up of 08.6-VALIDATION.md.
 - [Phase 08.6]: 08.6-06: The themes need no change (D-14): tabler f23851b and coreui b714840 pass tests-3.13(django='6.1') on a clone of main with the core installed from this checkout; the hosted downstream jobs are a post-ship check.
 - [Phase 08.6]: 08.6-06: The example gate deselects only test_tutorial_checkpoints.py::test_checkpoint_projects; its failure in a source-tree run is the import-origin assertion and is recorded on the line example_baseline.
+- [Phase 08.6.1]: The resolver uses cv_action_key, then cv_key, and omits the label for keyless actions. Child links and direct queries supply the qualified view name to the private helper.
+- [Phase 08.6.1]: Only warnings include the fallback wording using mode 'hide'. Every unreadable resolution still logs once with strict mode off.
 
 ### Pending Todos and Concerns
 
@@ -329,11 +337,12 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 08.4 inserted after Phase 8: Discover registered ViewSets for project checks (#492) (URGENT)
 - Phase 08.5 inserted after Phase 8: Reserve E332 and E333 for the datetimepicker extension (#476) (URGENT)
 - Phase 08.6 inserted after Phase 8: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (URGENT)
+- Phase 08.6.1 inserted after Phase 08.6: issue 507 (URGENT)
 
 ## Session Continuity
 
-Last session: 2026-12-31
-Stopped at: Phase 08.6 complete, ready to execute Phase 8
+Last session: 2026-12-31T14:29:24.000Z
+Stopped at: Phase 08.6.1 verified for #507. Phase 8 awaits maintainer action at 08-04-02 in its launch worktree.
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -377,6 +386,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.6 P04 | 17 min | 2 tasks | 7 files |
 | Phase 08.6 P05 | 18 min | 3 tasks | 9 files |
 | Phase 08.6 P06 | 36min | 3 tasks | 6 files |
+| Phase 08.6.1 P01 | 4 min | 3 tasks | 6 files |
 
 ### Quick Tasks Completed
 

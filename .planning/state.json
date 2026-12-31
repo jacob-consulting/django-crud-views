@@ -452,12 +452,17 @@
       "number": "08.6",
       "name": "Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494)",
       "status": "complete"
+    },
+    {
+      "number": "08.6.1",
+      "name": "issue 507",
+      "status": "complete"
     }
   ],
   "next": {
-    "command": "/gsd-progress --next",
+    "command": "$gsd-progress --next",
     "label": "Advance to the next step",
-    "reason": "Phase 85 of 91 · 98% · executing"
+    "reason": "Phase 85 of 92 · 98% · executing"
   },
-  "updated_at": "2026-12-31T11:42:12.554Z"
+  "updated_at": "2026-12-31T14:28:27.346Z"
 }

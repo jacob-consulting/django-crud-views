@@ -19,11 +19,14 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Phase 08.6.1 (#507) identifies the action key or qualified view name in warnings and strict-mode errors
+  for unreadable `cv_inaccessible_actions` values. Keyless actions omit the label. Only warnings mention
+  `using mode 'hide'`. All [seven checks](phases/08.6.1-issue-507/08.6.1-VERIFICATION.md) passed.
+
 - ✓ Phase 08.6 (#494) lets a view hide an action refused by permission and disable one refused by state.
   `cv_inaccessible_actions` accepts `{"permission": mode, "state": mode}` on the setting, the ViewSet and the view;
   buttons, menus, card actions and table link columns read the mode by reason. All
   [61 technical checks](phases/08.6-inaccessible-actions-hide-for-a-permission-refusal-disable-f/08.6-VERIFICATION.md) and [six maintainer checks](phases/08.6-inaccessible-actions-hide-for-a-permission-refusal-disable-f/08.6-UAT.md) passed.
-  #507 (phase 08.6.1) names the owner in the strict-off warning.
 
 - ✓ Phase 06.69 (#445) gives readers a working project at the end of each of the six tutorial parts.
   Hosted CI passed all 14 supported combinations and caught the deliberately broken Part 2 detail link.
@@ -232,7 +235,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ## Context
 
-- The #489, #492 and #494 changelog entries remain under Unreleased until the 1.0.0rc2 cut.
+- The #489, #492, #494 and #507 changelog entries remain under Unreleased until the 1.0.0rc2 cut.
 - [ROADMAP.md](ROADMAP.md) owns the current phase scope, dependencies and issue-local acceptance criteria;
   [REQUIREMENTS.md](REQUIREMENTS.md) retains the original named requirements and their phase assignments.
 - Rc1 wave 1 implementation PRs #450, #452, #454, #455, #456 and #457 are merged. Phase 06.64's final
@@ -267,6 +270,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Test each tutorial part in a separate Django project | The finished example can hide missing imports, URLs or views in earlier lessons. | Phase 06.69 verifies all six checkpoints against an installed package and checks that a premature detail link fails on a populated list. |
+| Identify the caller in the shared runtime diagnostic | Each caller knows the action or view. Direct queries can run without rendering a control. | Phase 08.6.1 verified the same owner in both modes and one warning per unreadable resolution. |
 | Choose hide or disable by the reason of the refusal | A permission refusal should not reveal the action; a state refusal can show that it exists but is unavailable now. | Phase 08.6 verified the mapping declared once on the setting or the ViewSet decides by reason, and that an unreadable value raises only in strict mode. |
 | Check full reserved IDs against core source and reference rows independently | A matching error in both inventories can pass the usual comparison. | Phase 08.5 detects either claim or both together and preserves the distinct core warning `crud_views.W332`. |
 | Separate URL discovery from the registry snapshot | Importing a URLconf can register views. Callers need control over when imports occur. | Phase 08.4 verified that `url_configuration_loaded()` traverses includes and `ViewSet.registered()` returns the original ViewSets in order without loading URLs |
@@ -406,4 +410,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated 2026-12-31 — Phase 08.6 complete after re-verification and maintainer acceptance*
+*Last updated 2026-12-31 — Phase 08.6.1 verified for #507*

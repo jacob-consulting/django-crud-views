@@ -111,6 +111,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 08.4: Discover registered ViewSets for project checks (#492) (INSERTED)** - Let project checks find views registered through the URLconf and make Guardian checks independent of run order. (completed 2026-12-25)
 - [x] **Phase 08.5: Reserve E332 and E333 for the datetimepicker extension (#476) (INSERTED)** - Keep core checks from reusing the extension's IDs so each silencing entry still targets one condition. (completed 2026-12-27)
 - [x] **Phase 08.6: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (INSERTED)** - For 1.0.0rc2, let one declaration hide a control the user may not use and disable one that only the state refuses. (completed 2026-12-31)
+- [x] **Phase 08.6.1: issue 507 (INSERTED)** - Identify the action or view in warnings and errors for invalid `cv_inaccessible_actions` values. (completed 2026-12-31)
 
 ## Backlog decisions
 
@@ -3683,6 +3684,25 @@ Plans:
 **Wave 4** *(blocked on Wave 3 completion)*
 - [x] 08.6-06-PLAN.md — Companion skill as its own change, phase gate, dependency floors and theme evidence (AC-4, AC-6, D-13, D-14)
 
+### Phase 08.6.1: issue 507 (INSERTED)
+
+**Goal:** Help developers locate an unreadable `cv_inaccessible_actions` value by naming the action or view in the warning and the strict-mode error.
+**Requirements:** [Issue #507, GSD handover D-01–D-04](https://github.com/jacob-consulting/django-crud-views/issues/507#gsd-handover)
+**Depends on:** Phase 08.6
+**Release:** 1.0.0rc2
+
+**Success Criteria** ([issue acceptance checks](https://github.com/jacob-consulting/django-crud-views/issues/507#acceptance)):
+
+1. Both diagnostics use `cv_action_key` then `cv_key` for actions, omitting the label if neither is available. Child table links and direct mode queries name the target view class.
+2. All three callers warn with `using mode 'hide'` when strict mode is off. A direct query makes no claim about hiding a control.
+3. Tests cover each caller in both strict modes and the action key fallbacks. Validation, rendering, exception behaviour and warning counts stay unchanged.
+4. `CHANGELOG.md` records the change under `[Unreleased]`.
+
+**Plans:** 1/1 plans complete
+
+Plans:
+- [x] 08.6.1-01-PLAN.md — Name actions and views in runtime diagnostics, test both strict modes and record the fix (#507).
+
 ## Progress
 
 **Current rc1 execution order:** Respect the dependencies in each phase section; phases within a wave can run in parallel.
@@ -3696,7 +3716,7 @@ Plans:
 
 **Phase 8 and follow-ups**
 
-Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3 → 08.4 → 08.5 → 08.6
+Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3 → 08.4 → 08.5 → 08.6 → 08.6.1
 
 Core rc1 is published. The separate Phase 8 launch checkpoint remains open. The approval to
 execute 08.2 while that checkpoint was open applied only to 08.2.
@@ -3821,5 +3841,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.4. Discover registered ViewSets for project checks (#492) | 2/2 | Complete    | 2026-12-25 |
 | 08.5. Reserve E332 and E333 for the datetimepicker extension (#476) | 1/1 | Complete    | 2026-12-27 |
 | 08.6. Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) | 6/6 | Complete    | 2026-12-31 |
+| 08.6.1. issue 507 | 1/1 | Complete    | 2026-12-31 |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

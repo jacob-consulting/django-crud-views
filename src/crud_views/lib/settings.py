@@ -56,6 +56,8 @@ def _layout_definitely_lacks_content(template) -> bool:
 
 class CrudViewsSettings(BaseModel):
     MANAGE_VIEWS_ENABLED_VALUES: ClassVar[tuple[str, ...]] = ("no", "yes", "debug_only")
+    # kept for compatibility and no longer read by the package: the two modes, not every accepted value. The
+    # setting also accepts a mapping with a mode for each refusal reason (#494), which this tuple does not list
     INACCESSIBLE_ACTIONS_VALUES: ClassVar[tuple[str, ...]] = ("hide", "disable")
     # the package's headings render one below the header, and h6 is the deepest
     HEADER_LEVEL_MAX: ClassVar[int] = 5

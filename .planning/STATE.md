@@ -1,21 +1,20 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 8
-current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
-current_plan: 3
-status: executing
-stopped_at: "Phase 08.6.1 verified for #507. Phase 8 awaits maintainer action at 08-04-02 in its launch worktree."
-last_updated: "2026-12-31T14:37:47.358Z"
+current_phase: 08.6.2
+current_phase_name: issue 506
+current_plan: Not started
+status: planning
+stopped_at: Phase 08.6.2 context gathered
+last_updated: "2026-12-31T17:54:53.317Z"
 last_activity: 2026-12-31
-last_activity_desc: "Phase 08.6.1 shipped as PR #509"
-state_head: 387bb776d572240f2364ba371bf0ba59ccef6a51
+last_activity_desc: "Inserted Phase 08.6.2 for #506 after PR #509 merged."
+state_head: 77f6c0dcd4cdb7974bd44c78c8475e0d07113310
 progress:
-  total_phases: 92
+  total_phases: 93
   completed_phases: 90
   total_plans: 463
   completed_plans: 461
-  percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,21 +25,21 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 8 — Maintainer launch checkpoint (#449). Phase 08.6.1 is ready for its #507 PR.
+**Current focus:** Phase 08.6.2 — Documentation for inaccessible actions (#506). The separate Phase 8 launch checkpoint (#449) remains open.
 
 ## Current Position
 
-Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
-Current Plan: 3
-Total Plans in Phase: 4
-Status: In progress
-Last activity: 2026-12-31 -- Phase 08.6.1 shipped as PR #509
-Next: Prepare the #507 PR. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
+Phase: 08.6.2 — issue 506
+Current Plan: Not started
+Total Plans in Phase: 0
+Status: Ready to plan
+Last activity: 2026-12-31 -- Inserted Phase 08.6.2 for #506 after PR #509 merged.
+Next: Run `$gsd-plan-phase 08.6.2` using the [approved #506 handover](https://github.com/jacob-consulting/django-crud-views/issues/506#gsd-handover). Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 92 (91 active)
+Total Phases: 93 (92 active)
 Completed Phases: 90
-Progress: [█████████░] 98%
+Progress: [█████████░] 97%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -338,12 +337,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 08.5 inserted after Phase 8: Reserve E332 and E333 for the datetimepicker extension (#476) (URGENT)
 - Phase 08.6 inserted after Phase 8: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (URGENT)
 - Phase 08.6.1 inserted after Phase 08.6: issue 507 (URGENT)
+- Phase 08.6.2 inserted after Phase 08.6.1: issue 506 (URGENT)
 
 ## Session Continuity
 
-Last session: 2026-12-31T14:29:24.000Z
-Stopped at: Phase 08.6.1 verified for #507. Phase 8 awaits maintainer action at 08-04-02 in its launch worktree.
-Resume file: None
+Last session: 2026-12-31T17:54:34.915Z
+Stopped at: Phase 08.6.2 context gathered
+Resume file: .planning/phases/08.6.2-issue-506/08.6.2-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

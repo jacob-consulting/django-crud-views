@@ -4,16 +4,16 @@ milestone: v1.0
 current_phase: 08.6.2
 current_phase_name: issue 506
 current_plan: Not started
-status: planning
-stopped_at: Phase 08.6.2 context gathered
-last_updated: "2026-12-31T17:54:53.317Z"
+status: planned
+stopped_at: Phase 08.6.2 plan verified
+last_updated: "2026-12-31T18:23:33.000Z"
 last_activity: 2026-12-31
-last_activity_desc: "Inserted Phase 08.6.2 for #506 after PR #509 merged."
-state_head: 77f6c0dcd4cdb7974bd44c78c8475e0d07113310
+last_activity_desc: "Verified the three-task documentation plan for issue #506."
+state_head: 7c9460c3871f25530861e8e80e94627660cf3a2d
 progress:
   total_phases: 93
   completed_phases: 90
-  total_plans: 463
+  total_plans: 464
   completed_plans: 461
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -29,12 +29,12 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.6.2 — issue 506
+Phase: 08.6.2 (issue 506) — READY TO EXECUTE
 Current Plan: Not started
-Total Plans in Phase: 0
-Status: Ready to plan
-Last activity: 2026-12-31 -- Inserted Phase 08.6.2 for #506 after PR #509 merged.
-Next: Run `$gsd-plan-phase 08.6.2` using the [approved #506 handover](https://github.com/jacob-consulting/django-crud-views/issues/506#gsd-handover). Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
+Total Plans in Phase: 1
+Status: Ready to execute
+Last activity: 2026-12-31 -- Verified the three-task documentation plan for issue #506.
+Next: Run `$gsd-execute-phase 08.6.2` using the [approved #506 handover](https://github.com/jacob-consulting/django-crud-views/issues/506#gsd-handover). Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 93 (92 active)
@@ -342,8 +342,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Session Continuity
 
 Last session: 2026-12-31T17:54:34.915Z
-Stopped at: Phase 08.6.2 context gathered
-Resume file: .planning/phases/08.6.2-issue-506/08.6.2-CONTEXT.md
+Stopped at: Phase 08.6.2 plan verified
+Resume file: .planning/phases/08.6.2-issue-506/08.6.2-01-PLAN.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

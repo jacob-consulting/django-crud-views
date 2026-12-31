@@ -11,6 +11,7 @@ from django.urls import reverse
 
 from crud_views.lib.link_access import LinkAccess
 from crud_views.lib.settings import crud_views_settings
+from crud_views.lib.view import visibility
 from crud_views.lib.view.visibility import cv_resolve_action
 from crud_views.lib.views.manage import ManageView
 from tests.test1.app.views import PublisherDeleteView, cv_publisher
@@ -168,6 +169,20 @@ def test_unreadable_value_raises_only_when_refused(monkeypatch, declared, access
     assert out["cv_disabled_reason"] == reason
     monkeypatch.setattr(PublisherDeleteView, "cv_get_inaccessible_actions", classmethod(lambda cls: subclass))
     assert PublisherDeleteView.cv_get_inaccessible_action_mode(reason) == "disable"
+
+
+@pytest.mark.parametrize("access, enabled, reason", _REFUSALS)
+def test_unreadable_value_hides_and_warns_without_strict_mode(settings, monkeypatch, caplog, access, enabled, reason):
+    # CRUD_VIEWS_STRICT off: no exception, the refused control is hidden and the value is logged once
+    settings.CRUD_VIEWS_STRICT = False
+    monkeypatch.setattr(visibility, "_warned", set())  # production keeps the register for the process lifetime
+    for _ in range(2):
+        assert cv_resolve_action(_ctx(access=access, enabled=enabled, mode="grey")) is None
+    monkeypatch.setattr(PublisherDeleteView, "cv_get_inaccessible_actions", classmethod(lambda cls: "grey"))
+    assert PublisherDeleteView.cv_get_inaccessible_action_mode(reason) == "hide"
+    (record,) = [record for record in caplog.records if record.name == visibility.logger.name]
+    assert record.levelname == "WARNING"
+    assert repr("grey") in record.getMessage()
 
 
 @pytest.mark.parametrize("access, enabled, reason", _REFUSALS)

@@ -58,10 +58,11 @@
   `CRUD_VIEWS_INACCESSIBLE_ACTIONS`, `ViewSet.inaccessible_actions` and `CrudView.cv_inaccessible_actions` accept
   a mapping with the keys `"permission"` and `"state"`, so a control can be hidden when the user lacks the
   permission and disabled when only the state refuses. `CrudView.cv_get_inaccessible_action_mode(reason)` returns
-  the mode for a refusal reason. The modes `"hide"` and `"disable"` and the defaults are unchanged. An invalid
-  declaration, including an invalid value returned by an override of `cv_get_inaccessible_actions()`, now raises
-  `ImproperlyConfigured` when a refused control is resolved, and an empty declaration no longer falls through to a
-  lower layer.
+  the mode for a refusal reason. The modes `"hide"` and `"disable"` and the defaults are unchanged. In strict mode
+  (`CRUD_VIEWS_STRICT`), an invalid declaration, including an invalid value returned by an override of
+  `cv_get_inaccessible_actions()`, now raises `ImproperlyConfigured` when a refused control is resolved. With strict
+  mode off, the control is hidden and a warning is logged. An empty declaration no longer falls through to a lower
+  layer.
 
 ### Maintenance
 

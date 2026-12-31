@@ -518,9 +518,10 @@ class CrudView(metaclass=CrudViewMetaClass):
         Looks the reason up in cls.cv_get_inaccessible_actions(), so an override of that method decides.
         This method is a query for project code. The package's renderers do not call it: they read
         cv_get_inaccessible_actions() themselves, so override that method and not this one.
-        Raises ValueError for any other reason, before the declared value is looked at. Raises
-        ImproperlyConfigured when the declared value is neither "hide", "disable" nor a dict with exactly the
-        keys "permission" and "state", each mapped to "hide" or "disable".
+        Raises ValueError for any other reason, before the declared value is looked at. In strict mode
+        (CRUD_VIEWS_STRICT) raises ImproperlyConfigured when the declared value is neither "hide", "disable" nor
+        a dict with exactly the keys "permission" and "state", each mapped to "hide" or "disable". With strict
+        mode off such a value is logged and the result is "hide".
         """
         if not (isinstance(reason, str) and reason in _REASONS):
             raise ValueError(f"reason must be 'permission' or 'state', got {reason!r}")

@@ -1,7 +1,18 @@
+import logging
+import threading
+
 from django.core.exceptions import ImproperlyConfigured
+
+from ..exceptions import is_strict
+
+logger = logging.getLogger(__name__)
 
 _MODES = ("hide", "disable")
 _REASONS = ("permission", "state")
+
+# messages of unreadable values already warned about: once per process, renders are hot paths (as label_mode does)
+_warned: set[str] = set()
+_warned_lock = threading.Lock()
 
 
 def _inaccessible_actions_problem(value) -> str | None:
@@ -39,13 +50,24 @@ def _inaccessible_action_mode(declared, reason: str) -> str:
     """The mode, "hide" or "disable", a declared value gives for a refusal reason, "permission" or "state" (#494).
 
     None, nothing declared, hides. A string is the mode for both reasons; a dict names the mode per reason.
-    Raises ImproperlyConfigured for any other value and names it. Never copies or mutates the declared value.
+    Any other value raises ImproperlyConfigured in strict mode and names it. With strict mode off it hides and
+    is logged once per value, like a malformed label mode (label_mode._invalid_label_mode). Never copies or
+    mutates the declared value.
     """
     if declared is None:
         return "hide"
     problem = _inaccessible_actions_problem(declared)
     if problem is not None:
-        raise ImproperlyConfigured(f"cv_inaccessible_actions: {problem}; got {declared!r}")
+        message = f"cv_inaccessible_actions: {problem}; got {declared!r}"
+        if is_strict():
+            raise ImproperlyConfigured(message)
+        with _warned_lock:
+            first = message not in _warned
+            if first:
+                _warned.add(message)
+        if first:
+            logger.warning("%s; the control is hidden", message)
+        return "hide"
     return declared if isinstance(declared, str) else declared[reason]
 
 
@@ -63,8 +85,9 @@ def cv_resolve_action(ctx: dict | None) -> dict | None:
     "permission" | "state") to render disabled, or a copy flagged cv_disabled=False to render
     normally. Never mutates ctx; resolving resolved data again gives the same result.
 
-    Raises ImproperlyConfigured when the action is refused and the declared value is present but is neither
-    "hide", "disable" nor such a dict. A usable action is returned before the value is looked at.
+    In strict mode (CRUD_VIEWS_STRICT) raises ImproperlyConfigured when the action is refused and the declared
+    value is present but is neither "hide", "disable" nor such a dict. With strict mode off such a value hides
+    the action and is logged. A usable action is returned before the value is looked at.
     """
     if not ctx:
         return None

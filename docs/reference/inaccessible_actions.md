@@ -123,11 +123,14 @@ state_mode = PublisherDeleteView.cv_get_inaccessible_action_mode("state")  # "di
 - The method is a query for your own code. The package's renderers do not call it: buttons and child table links
   read `cv_get_inaccessible_actions()` themselves. Override that method, because an override of
   `cv_get_inaccessible_action_mode()` changes nothing that is rendered.
-- A value that is neither a mode nor a complete mapping raises `ImproperlyConfigured` when a refused control is
-  resolved. That includes a value an override of `cv_get_inaccessible_actions()` returns. A usable action never
-  raises, because its value is not looked at.
-- A call of `cv_get_inaccessible_action_mode()` raises `ImproperlyConfigured` for such a value as well: the method
-  looks the mode up without any control.
+- In strict mode ([`CRUD_VIEWS_STRICT`](settings.md#basic-settings), default `DEBUG`), a value that is neither a
+  mode nor a complete mapping raises `ImproperlyConfigured` when a refused control is resolved. That includes a
+  value an override of `cv_get_inaccessible_actions()` returns. A usable action never raises, because its value is
+  not looked at.
+- With strict mode off, such a value hides the refused control and logs one warning per value.
+- A call of `cv_get_inaccessible_action_mode()` treats such a value the same way: it raises `ImproperlyConfigured`
+  in strict mode, and otherwise logs the warning and returns `"hide"`. The method looks the mode up without any
+  control.
 
 ## Missing core permission declarations
 
@@ -204,8 +207,9 @@ message. The ViewSet rejects such a value for `inaccessible_actions` when it is 
 The ViewSet validates the value that is passed to its constructor. A project subclass of `ViewSet` that redeclares
 the field `inaccessible_actions` with a default of its own is outside that validation, because pydantic does not
 validate a field default: such a ViewSet is constructed without an error, and no system check reports the default.
-A default there that is neither a mode nor a complete mapping raises `ImproperlyConfigured` when a refused control is
-resolved.
+In strict mode, a default there that is neither a mode nor a complete mapping raises `ImproperlyConfigured` when a
+refused control is resolved. With strict mode off, the control is hidden and a warning is logged, see
+[Asking for the mode](#asking-for-the-mode).
 
 ## Inside action menus
 

@@ -120,6 +120,9 @@ state_mode = PublisherDeleteView.cv_get_inaccessible_action_mode("state")  # "di
   Treat it as read-only.
 - The method reads the value from `cv_get_inaccessible_actions()`, so overriding `cv_get_inaccessible_actions()`
   decides the mode.
+- The method is a query for your own code. The package's renderers do not call it: buttons and child table links
+  read `cv_get_inaccessible_actions()` themselves. Override that method, because an override of
+  `cv_get_inaccessible_action_mode()` changes nothing that is rendered.
 - A value that is neither a mode nor a complete mapping raises `ImproperlyConfigured` when a refused control is
   resolved. That includes a value an override of `cv_get_inaccessible_actions()` returns. A usable action never
   raises, because its value is not looked at.

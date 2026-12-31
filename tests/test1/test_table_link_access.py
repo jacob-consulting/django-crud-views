@@ -594,6 +594,34 @@ def test_child_link_unreadable_value_raises_only_when_refused(links, publishers,
     assert repr("grey") in str(error.value)
 
 
+@pytest.mark.parametrize("reason", ["permission", "state"])
+def test_child_link_getter_override_decides(plain_links, publishers, user_book_view, reason, monkeypatch):
+    """#494: the column reads cv_get_inaccessible_actions() of its target, as the buttons do."""
+    mapping = {"permission": "hide", "state": "disable"}
+    allowed = publishers[0]
+    host = _list_host(PublisherListView, user_book_view)
+    target = plain_links.list
+    # the attribute declares the opposite for both reasons: the override of the getter decides
+    monkeypatch.setattr(target, "cv_inaccessible_actions", {"permission": "disable", "state": "hide"})
+    monkeypatch.setattr(target, "cv_get_inaccessible_actions", classmethod(lambda cls: mapping))
+    # the mode method is a query: no renderer calls it, so an override that answers the opposite changes nothing
+    opposite = classmethod(lambda cls, asked: "hide" if mapping[asked] == "disable" else "disable")
+    monkeypatch.setattr(target, "cv_get_inaccessible_action_mode", opposite)
+    monkeypatch.setattr(
+        target, "_cv_link_permission", lambda user, obj, parent, **kw: parent is allowed or reason == "state"
+    )
+    monkeypatch.setattr(target, "cv_action_enabled", lambda user, obj: obj is allowed)
+
+    cells = _render_cells(_child_table(host, publishers, plain_links.child.name))
+    for row, (cell,) in zip(publishers, cells, strict=True):
+        url = child_links.child_url(plain_links, "list", row)
+        refusal = None if row is allowed else reason
+        _assert_child_cell(cell, "Books", url, mapping[reason], refusal)
+        for renderer in ("context", "card"):
+            action = child_links.rendered_data(plain_links, renderer, user_book_view, row)
+            _assert_action(action, url, mapping[reason], refusal)
+
+
 @pytest.fixture
 def child_templates(settings):
     context = (

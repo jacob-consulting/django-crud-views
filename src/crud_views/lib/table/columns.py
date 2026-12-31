@@ -7,6 +7,7 @@ from django_tables2 import Column
 from crud_views.lib.exceptions import ViewSetKeyFoundError, ignore_exception
 from crud_views.lib.link_access import _LINK_ALLOWED, _known_link_ancestors, _link_access
 from crud_views.lib.table.attrs import ColAttr
+from crud_views.lib.view.visibility import _inaccessible_action_mode
 from crud_views.lib.viewset import ViewSet
 
 
@@ -79,7 +80,9 @@ class LinkChildColumn(tables.TemplateColumn):
             known_ancestors=known,
             rendering_view=host if host.cv_viewset is target.cv_viewset else None,
         )
-        if outcome != _LINK_ALLOWED and target.cv_get_inaccessible_action_mode(outcome) != "disable":
+        # the same lookup as every button: the value the target declares, by the refusal reason
+        refused = outcome != _LINK_ALLOWED
+        if refused and _inaccessible_action_mode(target.cv_get_inaccessible_actions(), outcome) != "disable":
             return ""
         return self._render_child_cell(table, record, data, outcome, **kwargs)
 

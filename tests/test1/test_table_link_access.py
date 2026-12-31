@@ -31,7 +31,7 @@ from crud_views.lib.table import (
     UUIDLinkDetailColumn,
     columns,
 )
-from crud_views.lib.view import CardAction, ChildContextButton
+from crud_views.lib.view import CardAction, ChildContextButton, visibility
 from crud_views.lib.view.visibility import cv_resolve_action
 from crud_views.lib.viewset import AncestorPermissions, AncestorPolicy
 from crud_views.templatetags.crud_views import cv_context_has_permission
@@ -592,6 +592,35 @@ def test_child_link_unreadable_value_raises_only_when_refused(links, publishers,
     with pytest.raises(ImproperlyConfigured) as error:
         _render_cells(table(publishers))
     assert repr("grey") in str(error.value)
+
+
+def test_child_link_unreadable_value_hides_and_warns_without_strict_mode(
+    links, publishers, user_a, settings, caplog, monkeypatch
+):
+    """#494: with CRUD_VIEWS_STRICT off the refused cell is empty, and every refused render logs the value."""
+    allowed = publishers[0]
+    for row in publishers:
+        user_guardian_object_perm(user_a, links.parent, "view", row)
+    user_guardian_object_perm(user_a, links.parent, "change", allowed)
+
+    host = child_links.bound(links.card, user_a)
+    monkeypatch.setattr(links.target_card, "cv_inaccessible_actions", "grey")
+    settings.CRUD_VIEWS_STRICT = False
+
+    def table(rows):
+        columns = [("id", LinkDetailColumn()), ("books", LinkChildColumn(links.child.name, "card"))]
+        return TableWithViewContext(rows, view=host, extra_columns=columns)
+
+    for renders in (1, 2):
+        (_, allowed_cell), (_, denied_cell) = _render_cells(table(publishers))
+        _assert_child_cell(allowed_cell, "Books", child_links.child_url(links, "card", allowed), "hide", None)
+        _assert_child_cell(denied_cell, "Books", None, "hide", "permission")
+        records = [record for record in caplog.records if record.name == visibility.logger.name]
+        # one refused row in each render, and nothing is remembered from the render before
+        assert len(records) == renders
+        for record in records:
+            assert record.levelname == "WARNING"
+            assert repr("grey") in record.getMessage()
 
 
 @pytest.mark.parametrize("reason", ["permission", "state"])

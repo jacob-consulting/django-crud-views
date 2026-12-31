@@ -266,3 +266,60 @@ def test_changelog_added_entry():
     ):
         assert phrase in text, phrase
     assert "#494" not in _section(release, "### Breaking")
+
+
+STRICT_LINK = "[CRUD_VIEWS_STRICT](settings.md#basic-settings)"
+
+
+def test_pages_limit_the_raise_to_strict_mode():
+    # every passage that names the raise also names its condition, and says what happens with strict mode off
+    text = PAGE.read_text()
+    (entry,) = [item for item in _bullets(_section(current_release_section(), "### Added")) if "(#494)" in item]
+    passages = (
+        (
+            "asking for the mode",
+            _section(text, ASKING),
+            (
+                f"In strict mode ({STRICT_LINK}, default DEBUG), a value that is neither a mode nor a complete"
+                " mapping raises ImproperlyConfigured when a refused control is resolved",
+                "With strict mode off, such a value hides the refused control and logs a warning",
+                'it raises ImproperlyConfigured in strict mode, and otherwise logs the warning and returns "hide"',
+            ),
+        ),
+        (
+            "system checks",
+            _section(text, "## System checks"),
+            (
+                "In strict mode, a default there that is neither a mode nor a complete mapping raises"
+                " ImproperlyConfigured when a refused control is resolved",
+                "With strict mode off, the control is hidden and a warning is logged",
+            ),
+        ),
+        (
+            "manage page",
+            _section((REFERENCE / "manage.md").read_text(), "## Templates and actions"),
+            (
+                f"In strict mode ({STRICT_LINK}) a request raises ImproperlyConfigured",
+                "With strict mode off, that button is hidden and a warning is logged",
+            ),
+        ),
+        (
+            "changelog",
+            entry,
+            (
+                "In strict mode (CRUD_VIEWS_STRICT), an invalid declaration",
+                "now raises ImproperlyConfigured when a refused control is resolved. With strict mode off, the"
+                " control is hidden and a warning is logged",
+            ),
+        ),
+    )
+    for name, passage, phrases in passages:
+        for phrase in phrases:
+            assert phrase in _flat(passage), (name, phrase)
+    assert "basic-settings" in _anchors(REFERENCE / "settings.md")
+
+    # the row of the setting names the refused control as one of the cases strict mode raises for
+    strict = _row((REFERENCE / "settings.md").read_text(), "CRUD_VIEWS_STRICT")[1]
+    assert "that are otherwise logged and skipped raise instead" in strict
+    assert "an invalid [cv_inaccessible_actions](inaccessible_actions.md#asking-for-the-mode) value" in _flat(strict)
+    assert "on a refused control" in strict

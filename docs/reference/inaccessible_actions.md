@@ -127,7 +127,7 @@ state_mode = PublisherDeleteView.cv_get_inaccessible_action_mode("state")  # "di
   mode nor a complete mapping raises `ImproperlyConfigured` when a refused control is resolved. That includes a
   value an override of `cv_get_inaccessible_actions()` returns. A usable action never raises, because its value is
   not looked at.
-- With strict mode off, such a value hides the refused control and logs one warning per value.
+- With strict mode off, such a value hides the refused control and logs a warning each time the control is resolved.
 - A call of `cv_get_inaccessible_action_mode()` treats such a value the same way: it raises `ImproperlyConfigured`
   in strict mode, and otherwise logs the warning and returns `"hide"`. The method looks the mode up without any
   control.

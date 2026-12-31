@@ -1,5 +1,4 @@
 import logging
-import threading
 
 from django.core.exceptions import ImproperlyConfigured
 
@@ -9,10 +8,6 @@ logger = logging.getLogger(__name__)
 
 _MODES = ("hide", "disable")
 _REASONS = ("permission", "state")
-
-# messages of unreadable values already warned about: once per process, renders are hot paths (as label_mode does)
-_warned: set[str] = set()
-_warned_lock = threading.Lock()
 
 
 def _inaccessible_actions_problem(value) -> str | None:
@@ -51,7 +46,7 @@ def _inaccessible_action_mode(declared, reason: str) -> str:
 
     None, nothing declared, hides. A string is the mode for both reasons; a dict names the mode per reason.
     Any other value raises ImproperlyConfigured in strict mode and names it. With strict mode off it hides and
-    is logged once per value, like a malformed label mode (label_mode._invalid_label_mode). Never copies or
+    logs a warning on every call, as button_data does for an icon-only button without an icon. Never copies or
     mutates the declared value.
     """
     if declared is None:
@@ -61,12 +56,7 @@ def _inaccessible_action_mode(declared, reason: str) -> str:
         message = f"cv_inaccessible_actions: {problem}; got {declared!r}"
         if is_strict():
             raise ImproperlyConfigured(message)
-        with _warned_lock:
-            first = message not in _warned
-            if first:
-                _warned.add(message)
-        if first:
-            logger.warning("%s; the control is hidden", message)
+        logger.warning("%s; the control is hidden", message)
         return "hide"
     return declared if isinstance(declared, str) else declared[reason]
 

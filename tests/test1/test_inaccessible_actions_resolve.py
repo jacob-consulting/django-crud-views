@@ -103,12 +103,12 @@ _VALID_IDS = ["hide", "disable", "map-hide-hide", "map-hide-disable", "map-disab
 
 _INVALID_MODE = "not 'hide', 'disable' or a dict with the keys 'permission' and 'state'"
 _UNREADABLE = [
-    "grey",
-    {},
-    {"permission": "hide"},
-    {"permission": "hide", "state": "disable", "other": "hide"},
-    {"permission": "Hide", "state": "disable"},
-    42,
+    ("grey", _INVALID_MODE),
+    ({}, "missing key 'permission'"),
+    ({"permission": "hide"}, "missing key 'state'"),
+    ({"permission": "hide", "state": "disable", "other": "hide"}, "unexpected key 'other'"),
+    ({"permission": "Hide", "state": "disable"}, "value for 'permission' must be 'hide' or 'disable', got 'Hide'"),
+    (42, _INVALID_MODE),
 ]
 _UNREADABLE_IDS = ["unknown-string", "empty-dict", "only-permission", "extra-key", "wrong-value", "integer"]
 
@@ -136,7 +136,9 @@ def test_mode_truth_table(monkeypatch, declared, permission_mode, state_mode, ac
 
 
 @pytest.mark.parametrize(
-    "declared", [*(value for value, _, _ in _VALID), *_UNREADABLE], ids=[*_VALID_IDS, *_UNREADABLE_IDS]
+    "declared",
+    [*(value for value, _, _ in _VALID), *(value for value, _ in _UNREADABLE)],
+    ids=[*_VALID_IDS, *_UNREADABLE_IDS],
 )
 def test_usable_action_unchanged_for_any_declared_value(declared):
     # D-26: the declared value is looked at only when the action is refused, so a usable action cannot raise
@@ -171,21 +173,24 @@ def test_unreadable_action_owner(settings, caplog, strict, keys, prefix):
 
 
 @pytest.mark.parametrize(
-    "declared",
-    [*_UNREADABLE, MappingProxyType({"permission": "hide", "state": "disable"})],
+    "declared, problem",
+    [*_UNREADABLE, (MappingProxyType({"permission": "hide", "state": "disable"}), _INVALID_MODE)],
     ids=[*_UNREADABLE_IDS, "mappingproxy"],
 )
 @pytest.mark.parametrize("access, enabled, reason", _REFUSALS)
-def test_unreadable_value_raises_only_when_refused(monkeypatch, declared, access, enabled, reason):
+def test_unreadable_value_raises_only_when_refused(monkeypatch, declared, problem, access, enabled, reason):
+    detail = f"{problem}; got {declared!r}"
     assert cv_resolve_action(_ctx(mode=declared))["cv_disabled"] is False
     with pytest.raises(ImproperlyConfigured) as resolved:
         cv_resolve_action(_ctx(access=access, enabled=enabled, mode=declared))
     assert repr(declared) in str(resolved.value)
+    assert str(resolved.value) == f"cv_inaccessible_actions of action 'delete': {detail}"
     # the checks cannot see what an override of the getter returns: the classmethod fails the same way
     monkeypatch.setattr(PublisherDeleteView, "cv_get_inaccessible_actions", classmethod(lambda cls: declared))
     with pytest.raises(ImproperlyConfigured) as asked:
         PublisherDeleteView.cv_get_inaccessible_action_mode(reason)
     assert repr(declared) in str(asked.value)
+    assert str(asked.value) == f"cv_inaccessible_actions of view {PublisherDeleteView.__qualname__}: {detail}"
     # a dict subclass with both keys is a dict (D-19) and resolves like one
     subclass = _DictSubclass(permission="disable", state="disable")
     out = cv_resolve_action(_ctx(access=access, enabled=enabled, mode=subclass))
@@ -207,6 +212,13 @@ def test_unreadable_value_hides_and_warns_without_strict_mode(settings, monkeypa
     for record in records:
         assert record.levelname == "WARNING"
         assert repr("grey") in record.getMessage()
+    detail = f"{_INVALID_MODE}; got 'grey'; using mode 'hide'"
+    action_warning = f"cv_inaccessible_actions of action 'delete': {detail}"
+    assert [record.getMessage() for record in records] == [
+        action_warning,
+        action_warning,
+        f"cv_inaccessible_actions of view {PublisherDeleteView.__qualname__}: {detail}",
+    ]
 
 
 @pytest.mark.parametrize("access, enabled, reason", _REFUSALS)

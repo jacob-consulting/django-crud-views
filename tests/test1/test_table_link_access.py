@@ -571,6 +571,9 @@ def test_child_parity_denial_mapping(links, publishers, user_a, reason, mapping,
         assert not [obj for stage, obj in calls if stage == "state" and obj is denied]
 
 
+_GREY_DETAIL = "not 'hide', 'disable' or a dict with the keys 'permission' and 'state'; got 'grey'"
+
+
 def test_child_link_unreadable_value_raises_only_when_refused(links, publishers, user_a, monkeypatch):
     """#494 (D-15, D-26): the column reads the declared value of its target only for a refused row."""
     allowed = publishers[0]
@@ -592,6 +595,7 @@ def test_child_link_unreadable_value_raises_only_when_refused(links, publishers,
     with pytest.raises(ImproperlyConfigured) as error:
         _render_cells(table(publishers))
     assert repr("grey") in str(error.value)
+    assert str(error.value) == f"cv_inaccessible_actions of view {links.target_card.__qualname__}: {_GREY_DETAIL}"
 
 
 def test_child_link_unreadable_value_hides_and_warns_without_strict_mode(
@@ -611,6 +615,7 @@ def test_child_link_unreadable_value_hides_and_warns_without_strict_mode(
         columns = [("id", LinkDetailColumn()), ("books", LinkChildColumn(links.child.name, "card"))]
         return TableWithViewContext(rows, view=host, extra_columns=columns)
 
+    message = f"cv_inaccessible_actions of view {links.target_card.__qualname__}: {_GREY_DETAIL}"
     for renders in (1, 2):
         (_, allowed_cell), (_, denied_cell) = _render_cells(table(publishers))
         _assert_child_cell(allowed_cell, "Books", child_links.child_url(links, "card", allowed), "hide", None)
@@ -621,6 +626,7 @@ def test_child_link_unreadable_value_hides_and_warns_without_strict_mode(
         for record in records:
             assert record.levelname == "WARNING"
             assert repr("grey") in record.getMessage()
+            assert record.getMessage() == f"{message}; using mode 'hide'"
 
 
 @pytest.mark.parametrize("reason", ["permission", "state"])

@@ -1,20 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 08.6.1
-current_phase_name: issue 507
-current_plan: 1
-status: verifying
-stopped_at: Completed 08.6.1-01-PLAN.md
-last_updated: "2026-12-31T14:03:38.222Z"
+current_phase: 8
+current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
+current_plan: 3
+status: executing
+stopped_at: Phase 08.6.1 complete, ready to execute Phase 8
+last_updated: "2026-12-31T14:28:27.311Z"
 last_activity: 2026-12-31
-last_activity_desc: "Completed plan 08.6.1-01 for #507, ready for verification"
-state_head: 44b5848eb73ed0bbf4b99e17582142da151d64a6
+last_activity_desc: Phase 08.6.1 complete, transitioned to Phase 8
+state_head: 4cde0c0c8b56367b7972f1e7a915cab391e3c912
 progress:
   total_phases: 92
-  completed_phases: 89
+  completed_phases: 90
   total_plans: 463
   completed_plans: 461
+  percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -29,16 +30,16 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.6.1 (issue 507) — READY FOR VERIFICATION
-Current Plan: 1
+Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
+Current Plan: 3
 Total Plans in Phase: 1
-Status: Phase complete — ready for verification
-Last activity: 2026-12-31 — Completed plan 08.6.1-01 for #507, ready for verification
+Status: In progress
+Last activity: 2026-12-31 — Phase 08.6.1 complete, transitioned to Phase 8
 Next: $gsd-execute-phase 08.6.1
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 92 (91 active)
-Completed Phases: 89
+Completed Phases: 90
 Progress: [█████████░] 98%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
@@ -335,7 +336,7 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 ## Session Continuity
 
 Last session: 2026-12-31T14:03:20.538Z
-Stopped at: Completed 08.6.1-01-PLAN.md
+Stopped at: Phase 08.6.1 complete, ready to execute Phase 8
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

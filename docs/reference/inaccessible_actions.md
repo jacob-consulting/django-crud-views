@@ -116,6 +116,9 @@ state_mode = PublisherDeleteView.cv_get_inaccessible_action_mode("state")  # "di
 
 - The reason is `"permission"` or `"state"`, and the result is `"hide"` or `"disable"`. Any other reason raises
   `ValueError`.
+- A [`LinkAccess`](link_access.md#results) member is not a reason and raises `ValueError` as well. After a call of
+  `check_link_access()`, ask with `"permission"` for `LinkAccess.DENIED_PERMISSION` and with `"state"` for
+  `LinkAccess.DENIED_STATE`. Do not ask for `LinkAccess.ALLOWED`: an allowed link has no refusal reason.
 - `cv_get_inaccessible_actions()` returns the declared value: a string, or the mapping itself and not a copy.
   Treat it as read-only.
 - The method reads the value from `cv_get_inaccessible_actions()`, so overriding `cv_get_inaccessible_actions()`

@@ -6,10 +6,10 @@ current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and 
 current_plan: 3
 status: executing
 stopped_at: Phase 08.6 complete, ready to execute Phase 8
-last_updated: "2026-12-31T11:42:12.519Z"
+last_updated: "2026-12-31T11:46:21.501Z"
 last_activity: 2026-12-31
-last_activity_desc: Phase 08.6 complete, transitioned to Phase 8
-state_head: 19f569a99942f524f81b4f6780311faafc91f845
+last_activity_desc: "Phase 08.6 shipped as PR #508"
+state_head: 3c76c6302f431b7048f4aac56d13b44c734f29e1
 progress:
   total_phases: 91
   completed_phases: 89
@@ -34,7 +34,7 @@ Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skil
 Current Plan: 3
 Total Plans in Phase: 6
 Status: In progress
-Last activity: 2026-12-31 — Phase 08.6 complete, transitioned to Phase 8
+Last activity: 2026-12-31 -- Phase 08.6 shipped as PR #508
 Next: open the #494 PRs (core and skills branch). The Phase 08 launch checkpoint stays open at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 

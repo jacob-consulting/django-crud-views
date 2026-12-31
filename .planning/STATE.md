@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: 08.6.2
 current_phase_name: issue 506
-current_plan: Not started
-status: planned
-stopped_at: Phase 08.6.2 plan verified
-last_updated: "2026-12-31T18:23:33.000Z"
+current_plan: 1
+status: verifying
+stopped_at: Completed 08.6.2-01-PLAN.md
+last_updated: "2026-12-31T18:32:40.936Z"
 last_activity: 2026-12-31
-last_activity_desc: "Verified the three-task documentation plan for issue #506."
-state_head: 7c9460c3871f25530861e8e80e94627660cf3a2d
+last_activity_desc: "Executed plan 08.6.2-01 for #506 and verified both local documentation revisions."
+state_head: e7e2e16fa70c974995a8ef46db8e6fd24ec5e9bd
 progress:
   total_phases: 93
   completed_phases: 90
   total_plans: 464
-  completed_plans: 461
+  completed_plans: 462
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -29,12 +29,12 @@ See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.6.2 (issue 506) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 08.6.2 (issue 506) — READY FOR VERIFICATION
+Current Plan: 1
 Total Plans in Phase: 1
-Status: Ready to execute
-Last activity: 2026-12-31 -- Verified the three-task documentation plan for issue #506.
-Next: Run `$gsd-execute-phase 08.6.2` using the [approved #506 handover](https://github.com/jacob-consulting/django-crud-views/issues/506#gsd-handover). Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
+Status: Ready for verification
+Last activity: 2026-12-31 — Executed plan 08.6.2-01 for #506 and verified both local documentation revisions.
+Next: Verify Phase 08.6.2 against the [plan results](phases/08.6.2-issue-506/08.6.2-01-SUMMARY.md). Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 93 (92 active)
@@ -276,6 +276,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.6]: 08.6-06: The example gate deselects only test_tutorial_checkpoints.py::test_checkpoint_projects; its failure in a source-tree run is the import-origin assertion and is recorded on the line example_baseline.
 - [Phase 08.6.1]: The resolver uses cv_action_key, then cv_key, and omits the label for keyless actions. Child links and direct queries supply the qualified view name to the private helper.
 - [Phase 08.6.1]: Only warnings include the fallback wording using mode 'hide'. Every unreadable resolution still logs once with strict mode off.
+- [Phase 08.6.2]: Keep the five core files identical to ea0d7f85 and retain separate skills commit 2279c311. Add both links to #506 together after publication under #505.
+- [Phase 08.6.2]: The target decides visibility for each refusal. A disabled button has no usable URL or POST form, and the permission filter skips state.
 
 ### Pending Todos and Concerns
 
@@ -341,9 +343,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-31T17:54:34.915Z
-Stopped at: Phase 08.6.2 plan verified
-Resume file: .planning/phases/08.6.2-issue-506/08.6.2-01-PLAN.md
+Last session: 2026-12-31T18:32:22.368Z
+Stopped at: Completed 08.6.2-01-PLAN.md
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.
@@ -387,6 +389,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.6 P05 | 18 min | 3 tasks | 9 files |
 | Phase 08.6 P06 | 36min | 3 tasks | 6 files |
 | Phase 08.6.1 P01 | 4 min | 3 tasks | 6 files |
+| Phase 08.6.2 P01 | 3 min | 3 tasks | 5 files |
 
 ### Quick Tasks Completed
 

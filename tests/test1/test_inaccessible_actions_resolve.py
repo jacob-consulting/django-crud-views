@@ -1,5 +1,6 @@
 """#149: cv_resolve_action decides show / disable / hide from an action's button data."""
 
+import logging
 from copy import deepcopy
 from types import MappingProxyType
 
@@ -100,6 +101,7 @@ _VALID = [  # declared value, its mode for "permission", its mode for "state"
 ]
 _VALID_IDS = ["hide", "disable", "map-hide-hide", "map-hide-disable", "map-disable-hide", "map-disable-disable"]
 
+_INVALID_MODE = "not 'hide', 'disable' or a dict with the keys 'permission' and 'state'"
 _UNREADABLE = [
     "grey",
     {},
@@ -142,6 +144,32 @@ def test_usable_action_unchanged_for_any_declared_value(declared):
     assert cv_resolve_action(ctx) == {**ctx, "cv_disabled": False}
 
 
+@pytest.mark.parametrize("strict", [True, False])
+@pytest.mark.parametrize(
+    "keys, prefix",
+    [
+        ({"cv_action_key": "ArchiveCopy", "cv_key": "delete"}, "cv_inaccessible_actions of action 'ArchiveCopy'"),
+        ({"cv_key": "delete"}, "cv_inaccessible_actions of action 'delete'"),
+        ({}, "cv_inaccessible_actions"),
+    ],
+    ids=["configured", "target", "keyless"],
+)
+def test_unreadable_action_owner(settings, caplog, strict, keys, prefix):
+    settings.CRUD_VIEWS_STRICT = strict
+    ctx = _ctx(access=False, mode="grey")
+    del ctx["cv_key"]
+    ctx.update(keys)
+    message = f"{prefix}: {_INVALID_MODE}; got 'grey'"
+    if strict:
+        with pytest.raises(ImproperlyConfigured) as raised:
+            cv_resolve_action(ctx)
+        assert str(raised.value) == message
+        assert not caplog.records
+    else:
+        assert cv_resolve_action(ctx) is None
+        assert caplog.record_tuples == [(visibility.logger.name, logging.WARNING, f"{message}; using mode 'hide'")]
+
+
 @pytest.mark.parametrize(
     "declared",
     [*_UNREADABLE, MappingProxyType({"permission": "hide", "state": "disable"})],
@@ -182,13 +210,14 @@ def test_unreadable_value_hides_and_warns_without_strict_mode(settings, monkeypa
 
 
 @pytest.mark.parametrize("access, enabled, reason", _REFUSALS)
-def test_nothing_declared_hides(access, enabled, reason):
+def test_nothing_declared_hides(caplog, access, enabled, reason):
     missing = _ctx(access=access, enabled=enabled)
     del missing["cv_inaccessible_actions"]
     assert cv_resolve_action(missing) is None
     assert cv_resolve_action(_ctx(access=access, enabled=enabled, mode=None)) is None
     # nothing declared on the view or its ViewSet: the setting's default decides
     assert PublisherDeleteView.cv_get_inaccessible_action_mode(reason) == "hide"
+    assert not caplog.records
 
 
 @pytest.mark.parametrize(

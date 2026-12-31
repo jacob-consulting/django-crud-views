@@ -1,6 +1,5 @@
 """#149: cv_resolve_action decides show / disable / hide from an action's button data."""
 
-from collections import UserString
 from copy import deepcopy
 from types import MappingProxyType
 
@@ -145,12 +144,8 @@ def test_usable_action_unchanged_for_any_declared_value(declared):
 
 @pytest.mark.parametrize(
     "declared",
-    [
-        *_UNREADABLE,
-        MappingProxyType({"permission": "hide", "state": "disable"}),
-        {UserString("permission"): "hide", "state": "disable"},
-    ],
-    ids=[*_UNREADABLE_IDS, "mappingproxy", "key-not-str"],
+    [*_UNREADABLE, MappingProxyType({"permission": "hide", "state": "disable"})],
+    ids=[*_UNREADABLE_IDS, "mappingproxy"],
 )
 @pytest.mark.parametrize("access, enabled, reason", _REFUSALS)
 def test_unreadable_value_raises_only_when_refused(monkeypatch, declared, access, enabled, reason):

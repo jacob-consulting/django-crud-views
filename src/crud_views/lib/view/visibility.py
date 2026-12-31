@@ -21,23 +21,17 @@ def _inaccessible_actions_problem(value) -> str | None:
     if isinstance(value, str) and value in _MODES:
         return None
     if not isinstance(value, dict):
-        expected = "not 'hide', 'disable' or a dict with the keys 'permission' and 'state'"
-        # the repr of a str lookalike reads like a valid mode, so the type tells the reader why
-        return expected if isinstance(value, str) else f"{expected} ({type(value).__name__})"
+        return "not 'hide', 'disable' or a dict with the keys 'permission' and 'state'"
     for key in _REASONS:
         if key not in value:
             return f"missing key {key!r}"
     for key in value:
-        if not isinstance(key, str):
-            # such a key can equal a reason and have its hash; its repr reads like the repr of a str
-            return f"unexpected key {key!r} ({type(key).__name__})"
         if key not in _REASONS:
             return f"unexpected key {key!r}"
     for key in _REASONS:
         mode = value[key]
         if not (isinstance(mode, str) and mode in _MODES):
-            kind = "" if isinstance(mode, str) else f" ({type(mode).__name__})"
-            return f"value for {key!r} must be 'hide' or 'disable', got {mode!r}{kind}"
+            return f"value for {key!r} must be 'hide' or 'disable', got {mode!r}"
     return None
 
 

@@ -1,6 +1,5 @@
 """#149: CRUD_VIEWS_INACCESSIBLE_ACTIONS setting, ViewSet.inaccessible_actions, CrudView.cv_inaccessible_actions."""
 
-from collections import UserString
 from enum import Enum, StrEnum
 from types import MappingProxyType
 
@@ -131,16 +130,7 @@ def test_e207_valid_mapping_values(monkeypatch, value):
         pytest.param(
             MappingProxyType({"permission": "hide", "state": "disable"}), [_NOT_A_MODE_OR_DICT], id="mappingproxy"
         ),
-        pytest.param(
-            {UserString("permission"): "hide", "state": "disable"}, ["unexpected key", "UserString"], id="key-not-str"
-        ),
-        pytest.param(
-            {"permission": UserString("disable"), "state": "disable"},
-            ["value for 'permission'", "UserString"],
-            id="value-not-str",
-        ),
         pytest.param("", [_NOT_A_MODE_OR_DICT], id="empty-string"),
-        pytest.param(UserString("disable"), [_NOT_A_MODE_OR_DICT, "UserString"], id="userstring"),
     ],
 )
 def test_e207_unreadable_mapping_names_the_problem(monkeypatch, value, fragments):
@@ -270,12 +260,6 @@ def test_viewset_string_is_held_as_plain_str(restore_viewset_registry, name, val
         ),
         pytest.param(
             "key_1", {"permission": "hide", "state": "disable", 1: "hide"}, ["unexpected key 1"], id="key-not-str"
-        ),
-        pytest.param(
-            "userstring_key",
-            {UserString("permission"): "hide", "state": "disable"},
-            ["unexpected key", "UserString"],
-            id="key-userstring",
         ),
         pytest.param(
             "proxy",

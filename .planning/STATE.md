@@ -1,21 +1,20 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 8
-current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
-current_plan: 3
-status: executing
-stopped_at: Phase 08.6 complete, ready to execute Phase 8
-last_updated: "2026-12-31T11:46:21.501Z"
+current_phase: 08.6.1
+current_phase_name: issue 507
+current_plan: 0
+status: planning
+stopped_at: Phase 08.6.1 context gathered
+last_updated: "2026-12-31T13:37:52.782Z"
 last_activity: 2026-12-31
-last_activity_desc: "Phase 08.6 shipped as PR #508"
-state_head: 3c76c6302f431b7048f4aac56d13b44c734f29e1
+last_activity_desc: "Inserted Phase 08.6.1 for #507 after #494 merged in PR #508"
+state_head: 7a60f3fc8ad48ba614a602999a0b937eefee8741
 progress:
-  total_phases: 91
+  total_phases: 92
   completed_phases: 89
   total_plans: 462
   completed_plans: 460
-  percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,19 +25,19 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449); #494 awaits its PRs
+**Current focus:** Phase 08.6.1 — Identify the action or view in inaccessible action diagnostics (#507)
 
 ## Current Position
 
-Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
-Current Plan: 3
-Total Plans in Phase: 6
-Status: In progress
-Last activity: 2026-12-31 -- Phase 08.6 shipped as PR #508
-Next: open the #494 PRs (core and skills branch). The Phase 08 launch checkpoint stays open at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
+Phase: 08.6.1 — issue 507
+Current Plan: 0
+Total Plans in Phase: 0
+Status: Ready to plan
+Last activity: 2026-12-31 -- Inserted Phase 08.6.1 for #507 after #494 merged in PR #508
+Next: $gsd-plan-phase 08.6.1
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 91 (90 active)
+Total Phases: 92 (91 active)
 Completed Phases: 89
 Progress: [█████████░] 98%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
@@ -329,12 +328,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 08.4 inserted after Phase 8: Discover registered ViewSets for project checks (#492) (URGENT)
 - Phase 08.5 inserted after Phase 8: Reserve E332 and E333 for the datetimepicker extension (#476) (URGENT)
 - Phase 08.6 inserted after Phase 8: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (URGENT)
+- Phase 08.6.1 inserted after Phase 08.6: issue 507 (URGENT)
 
 ## Session Continuity
 
-Last session: 2026-12-31
-Stopped at: Phase 08.6 complete, ready to execute Phase 8
-Resume file: None
+Last session: 2026-12-31T13:37:35.592Z
+Stopped at: Phase 08.6.1 context gathered
+Resume file: .planning/phases/08.6.1-issue-507/08.6.1-CONTEXT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

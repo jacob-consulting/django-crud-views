@@ -172,13 +172,23 @@ def test_unreadable_action_owner(settings, caplog, strict, keys, prefix):
         assert caplog.record_tuples == [(visibility.logger.name, logging.WARNING, f"{message}; using mode 'hide'")]
 
 
+def _queried_view(declared):
+    # Nest the class so a diagnostic using only __name__ would lose part of the view name.
+    class NestedDeleteView(PublisherDeleteView):
+        @classmethod
+        def cv_get_inaccessible_actions(cls):
+            return declared
+
+    return NestedDeleteView
+
+
 @pytest.mark.parametrize(
     "declared, problem",
     [*_UNREADABLE, (MappingProxyType({"permission": "hide", "state": "disable"}), _INVALID_MODE)],
     ids=[*_UNREADABLE_IDS, "mappingproxy"],
 )
 @pytest.mark.parametrize("access, enabled, reason", _REFUSALS)
-def test_unreadable_value_raises_only_when_refused(monkeypatch, declared, problem, access, enabled, reason):
+def test_unreadable_value_raises_only_when_refused(declared, problem, access, enabled, reason):
     detail = f"{problem}; got {declared!r}"
     assert cv_resolve_action(_ctx(mode=declared))["cv_disabled"] is False
     with pytest.raises(ImproperlyConfigured) as resolved:
@@ -186,27 +196,26 @@ def test_unreadable_value_raises_only_when_refused(monkeypatch, declared, proble
     assert repr(declared) in str(resolved.value)
     assert str(resolved.value) == f"cv_inaccessible_actions of action 'delete': {detail}"
     # the checks cannot see what an override of the getter returns: the classmethod fails the same way
-    monkeypatch.setattr(PublisherDeleteView, "cv_get_inaccessible_actions", classmethod(lambda cls: declared))
+    view = _queried_view(declared)
     with pytest.raises(ImproperlyConfigured) as asked:
-        PublisherDeleteView.cv_get_inaccessible_action_mode(reason)
+        view.cv_get_inaccessible_action_mode(reason)
     assert repr(declared) in str(asked.value)
-    assert str(asked.value) == f"cv_inaccessible_actions of view {PublisherDeleteView.__qualname__}: {detail}"
+    assert str(asked.value) == f"cv_inaccessible_actions of view {view.__qualname__}: {detail}"
     # a dict subclass with both keys is a dict (D-19) and resolves like one
     subclass = _DictSubclass(permission="disable", state="disable")
     out = cv_resolve_action(_ctx(access=access, enabled=enabled, mode=subclass))
     assert out["cv_disabled_reason"] == reason
-    monkeypatch.setattr(PublisherDeleteView, "cv_get_inaccessible_actions", classmethod(lambda cls: subclass))
-    assert PublisherDeleteView.cv_get_inaccessible_action_mode(reason) == "disable"
+    assert _queried_view(subclass).cv_get_inaccessible_action_mode(reason) == "disable"
 
 
 @pytest.mark.parametrize("access, enabled, reason", _REFUSALS)
-def test_unreadable_value_hides_and_warns_without_strict_mode(settings, monkeypatch, caplog, access, enabled, reason):
+def test_unreadable_value_hides_and_warns_without_strict_mode(settings, caplog, access, enabled, reason):
     # CRUD_VIEWS_STRICT off: no exception, the refused control is hidden and every refusal logs the value
     settings.CRUD_VIEWS_STRICT = False
     for _ in range(2):
         assert cv_resolve_action(_ctx(access=access, enabled=enabled, mode="grey")) is None
-    monkeypatch.setattr(PublisherDeleteView, "cv_get_inaccessible_actions", classmethod(lambda cls: "grey"))
-    assert PublisherDeleteView.cv_get_inaccessible_action_mode(reason) == "hide"
+    view = _queried_view("grey")
+    assert view.cv_get_inaccessible_action_mode(reason) == "hide"
     records = [record for record in caplog.records if record.name == visibility.logger.name]
     assert len(records) == 3  # two resolved controls and one call of the method: nothing is remembered
     for record in records:
@@ -217,7 +226,7 @@ def test_unreadable_value_hides_and_warns_without_strict_mode(settings, monkeypa
     assert [record.getMessage() for record in records] == [
         action_warning,
         action_warning,
-        f"cv_inaccessible_actions of view {PublisherDeleteView.__qualname__}: {detail}",
+        f"cv_inaccessible_actions of view {view.__qualname__}: {detail}",
     ]
 
 

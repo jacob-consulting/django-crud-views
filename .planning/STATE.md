@@ -5,11 +5,11 @@ current_phase: 8
 current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
 current_plan: 3
 status: executing
-stopped_at: Phase 08.6.1 complete, ready to execute Phase 8
-last_updated: "2026-12-31T14:28:27.311Z"
+stopped_at: "Phase 08.6.1 verified for #507. Phase 8 awaits maintainer action at 08-04-02 in its launch worktree."
+last_updated: "2026-12-31T14:29:42.387Z"
 last_activity: 2026-12-31
 last_activity_desc: Phase 08.6.1 complete, transitioned to Phase 8
-state_head: 4cde0c0c8b56367b7972f1e7a915cab391e3c912
+state_head: 7647e4c75ab594a4652724f2f15300d304be8675
 progress:
   total_phases: 92
   completed_phases: 90
@@ -26,16 +26,16 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 08.6.1 — Identify the action or view in inaccessible action diagnostics (#507)
+**Current focus:** Phase 8 — Maintainer launch checkpoint (#449). Phase 08.6.1 is ready for its #507 PR.
 
 ## Current Position
 
 Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
 Current Plan: 3
-Total Plans in Phase: 1
+Total Plans in Phase: 4
 Status: In progress
 Last activity: 2026-12-31 — Phase 08.6.1 complete, transitioned to Phase 8
-Next: $gsd-execute-phase 08.6.1
+Next: Prepare the #507 PR. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 92 (91 active)
@@ -54,6 +54,12 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   completion of 08-04-01. Use that worktree's launch record to avoid repeating the core release.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 08.6.1 (#507) passed [all seven verification checks](phases/08.6.1-issue-507/08.6.1-VERIFICATION.md).
+  The [review follow-up](phases/08.6.1-issue-507/08.6.1-REVIEW-FIX.md) covers nested view names in both modes.
+  The [regression results](phases/08.6.1-issue-507/08.6.1-VALIDATION.md) cover Python 3.12.3 with Django 6.1.2,
+  Bootstrap examples against the installed package wheel and JavaScript. The four decisions and four acceptance checks are local to #507.
+  The separate Phase 8 launch checkpoint remains open.
 
 - Phase 06.69 (#445, PR #462) completed on 2026-12-29. All five plans, 30 verification checks
   and five acceptance tests passed. The [hosted runs](phases/06.69-make-the-tutorial-runnable-part-by-part-with-a-checkpoint-te/06.69-UAT.md#evidence-notes)
@@ -335,8 +341,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-31T14:03:20.538Z
-Stopped at: Phase 08.6.1 complete, ready to execute Phase 8
+Last session: 2026-12-31T14:29:24.000Z
+Stopped at: Phase 08.6.1 verified for #507. Phase 8 awaits maintainer action at 08-04-02 in its launch worktree.
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

@@ -101,17 +101,16 @@ a different object explicitly:
 {% cv_context_button "edit_detail" some_object %}
 ```
 
-!!! note "Hidden when there is no access"
-    `cv_context_button` renders **nothing** when the user lacks access to the target or the
-    action is disabled — the same rule as the `{% cv_context_actions %}` header container, so a
-    button never shows up in one place and not the other.
+!!! note "Hidden or disabled?"
+    `cv_context_button` follows the same rule as the toolbar. For example, with
+    `{"permission": "hide", "state": "disable"}` on the target, a user without permission sees
+    no button. A user with permission sees a disabled button when `cv_action_enabled` returns `False`.
+    See [A mode for each reason](reference/inaccessible_actions.md#a-mode-for-each-reason).
 
 ### Get the target URL only (no markup)
 
-When you build your own link/tile markup but still want the permission-gated target
-URL, use `cv_context_url`. It resolves the same context as `cv_context_button` but
-returns just the URL string — or `None` when the user lacks access or the action is
-disabled (the same visibility rule as `cv_context_button`):
+Use `cv_context_url` to build your own link. It returns `None` if permission or state prevents the action,
+even when the toolbar shows a disabled button. The `if` below skips the link in either case.
 
 ```django
 {% load crud_views %}

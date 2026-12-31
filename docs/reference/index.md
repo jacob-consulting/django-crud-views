@@ -39,7 +39,7 @@
 - [Experimental navigation](../experimental/navigation.md) — named dynamic menus and complete entity trees, with reusable HTML/data results
 - [Modals](modals.md) — open supported views in a Bootstrap modal instead of a full page
 - [Conditionally disabling an action](action_enabled.md) — disable an action a user is otherwise permitted to perform, based on object state
-- [Hide or disable inaccessible actions](inaccessible_actions.md) — render actions the user may not use greyed out instead of hidden
+- [Hide or disable inaccessible actions](inaccessible_actions.md) — choose separately for permission and state refusals
 
 ## Extensions
 

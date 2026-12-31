@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 5486e925deebe55fe5d2b41f5225382596ededb5
-last_mapped_at: 2026-12-29
+last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
+last_mapped_at: 2026-12-31
 ---
 # Testing Patterns
 
-**Analysis Date:** 2026-12-29
+**Analysis Date:** 2026-12-31
 
 ## Test Framework
 
@@ -12,7 +12,7 @@ last_mapped_at: 2026-12-29
 
 - Use pytest with pytest-django and pytest-xdist. The unpinned test extra in `pyproject.toml` also includes pytest-cov, pytest-mock and pytest-random-order. The root configuration enforces strict markers.
 - Run the package suite from the repository root. Use `-n auto` or a bounded worker count on shared machines as directed by `AGENTS.md`. A single test can run directly to avoid worker startup.
-- Use `noxfile.py` for installed-package verification. The tests session clears `PYTHONPATH`, checks the import origin and runs the suite twice with `CV_ACCESS_RECORD_REQUESTS` set to 0 and 1. The second pass disables coverage.
+- Use `noxfile.py` for installed-package verification. The tests session clears `PYTHONPATH`, checks the import origin and runs the suite twice with `-n auto` with `CV_ACCESS_RECORD_REQUESTS` set to 0 and 1. The second pass disables coverage.
 
 **Assertion Library**
 
@@ -25,6 +25,8 @@ task dev
 pytest tests -n auto
 pytest tests/test1/test_crud.py::test_create_author -v
 pytest tests/test1/test_check_ids.py -n auto
+pytest tests/test1/test_inaccessible_actions_*.py tests/test1/test_action_menus_*.py tests/test1/test_table_link_access.py -n auto
+pytest tests/test1/test_manage_{provenance,presentation,export}.py -n auto
 task test
 nox -s "tests-3.13(django='5.2')"
 nox -s dependency_floors
@@ -96,6 +98,7 @@ def test_create_author(client_user_author_add: Client, cv_author):
 - Let `tests/test1/conftest.py` configure Django in `pytest_configure` with in-memory SQLite aliases `default` and `shard`. Use `database_routes` for routing scenarios.
 - Isolate registry and theme state with the fixtures in `tests/test1/conftest.py`. The autouse recorder in `tests/conftest.py` imports the tracing code after Django setup and clears observations in a finally block.
 - Use `pytest.mark.parametrize` to exercise related cases and malformed inputs, following `tests/test1/test_check_ids.py`.
+- Exercise the declaration matrix in `tests/test1/test_inaccessible_actions_config.py`. Check E104, E207, ViewSet validation, whole-value precedence and dict identity. Use a fresh subprocess for first-import behavior with a dict or mapping proxy. The subprocess explicitly loads `src/` even during installed-package runs.
 
 ## Mocking
 
@@ -154,7 +157,7 @@ pytest tests -n auto --cov --cov-report=term-missing --cov-report=xml
 
 **Unit Tests**
 
-- Test isolated behavior and error messages in `tests/test1/test_assets.py`. Use Vitest with shared DOM and loading helpers in `tests/js/helpers/` for JavaScript behavior. CI runs `npm test` in `.github/workflows/js.yml`.
+- Test isolated behavior and error messages in `tests/test1/test_assets.py`. Use Vitest 5.1.2 or compatible releases per `package.json` with shared DOM and loading helpers in `tests/js/helpers/` for JavaScript behavior. CI runs `npm test` in `.github/workflows/js.yml`.
 
 **Integration Tests**
 
@@ -162,6 +165,9 @@ pytest tests -n auto --cov --cov-report=term-missing --cov-report=xml
 - The separate `dependency_floors` session checks exact declared runtime minima on Python 3.12, then runs both recorder modes with four workers. `noxfile.py` also defines focused `crispy_floor` sessions and a manual `manage_report_floor` session requiring a fresh `CV_MANAGE_SCHEMA_EXPORT_DIR`.
 - `.github/workflows/lint.yml` runs `nox -s package` to build wheel and sdist and validate them with `scripts/check_dist.py` and `scripts/check_navigation_dist.py`. The i18n session uses GNU gettext, `scripts/check_i18n.py` and `tests/test1/test_i18n_guard.py`.
 - `.github/workflows/docs.yml` runs `tests/docs_navigation.py` through unittest and builds MkDocs in strict mode. Keep documentation contracts aligned with feature tests such as `tests/test1/test_bulk_docs.py` and `tests/test1/test_changelog.py`.
+- Run the published Python examples from `docs/reference/inaccessible_actions.md` with `tests/test1/test_inaccessible_actions_docs.py`. Execute dependent fences in one namespace, give independent examples fresh ViewSets and restore the registry and vocabulary cache. Check the reference tables, cross-links, stability inventory and changelog in the same suite.
+- Check both mixed mappings in `tests/test1/test_inaccessible_actions_context.py`, `tests/test1/test_inaccessible_actions_list.py` and `tests/test1/test_inaccessible_actions_card.py`. Verify hidden controls disappear and disabled controls carry the refusal reason without a trigger. Cover overflow menus in `tests/test1/test_action_menus_context.py`, `tests/test1/test_action_menus_list.py` and `tests/test1/test_action_menus_card.py`.
+- Exercise child-link parity with the target view's policy in `tests/test1/test_table_link_access.py`. Check the single provenance row and source in `tests/test1/test_manage_provenance.py`, its display in `tests/test1/test_manage_presentation.py` and native JSON values in `tests/test1/test_manage_export.py`.
 
 **E2E Tests**
 
@@ -173,6 +179,10 @@ pytest tests -n auto --cov --cov-report=term-missing --cov-report=xml
 
 - Use synchronous client requests for the CRUD path in `tests/test1/test_crud.py`. For transaction behavior inspect the write and commit hooks in `src/crud_views/lib/view/base.py` and exercise the relevant database alias with `tests/test1/conftest.py`.
 
+**Action resolution**
+
+- In `tests/test1/test_inaccessible_actions_resolve.py`, parametrize both strings and all four mappings. Check permission priority when both conditions fail, idempotence, input preservation and the usable-action fast path. Exercise getter overrides and invalid reason arguments separately.
+
 **Error Testing**
 
 - Assert the exception type and a stable message fragment as in `tests/test1/test_assets.py`.
@@ -182,9 +192,10 @@ with pytest.raises(ImproperlyConfigured, match="already registered"):
     ...
 ```
 
+- In `tests/test1/test_inaccessible_actions_resolve.py`, assert exact messages for configured action keys, target keys and keyless data. Check qualified names for nested views and child links in `tests/test1/test_table_link_access.py`. Use `settings.CRUD_VIEWS_STRICT` and `caplog.record_tuples` to verify strict exceptions without warnings and non-strict warnings with a hidden result.
 - For system checks, run `tests/test1/test_check_ids.py` after changing check declarations or `docs/reference/check_ids.md`. The test compares source IDs with the reference, verifies stable-ID policy and checks the reservation note in `CHANGELOG.md`.
 - Keep `crud_views.E332` and `crud_views.E333` reserved for `crud_views_widget_datetimepicker`. The negative cases in `tests/test1/test_check_ids.py` detect core emissions, core documentation claims, duplicate rows and malformed reservations.
 
 ---
 
-*Testing analysis: 2026-12-29*
+*Testing analysis: 2026-12-31*

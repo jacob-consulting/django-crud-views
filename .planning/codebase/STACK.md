@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 5486e925deebe55fe5d2b41f5225382596ededb5
-last_mapped_at: 2026-12-29
+last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
+last_mapped_at: 2026-12-31
 ---
 # Technology Stack
 
-**Analysis Date:** 2026-12-29
+**Analysis Date:** 2026-12-31
 
 ## Languages
 
@@ -41,13 +41,14 @@ last_mapped_at: 2026-12-29
 
 - `pyproject.toml` defines the `test` extra with pytest, pytest-django, pytest-xdist, pytest-cov, pytest-mock and pytest-random-order. Run `pytest tests -n auto` for the local suite or `task test` for Nox sessions.
 - `noxfile.py` installs the distribution into isolated uv environments, checks import provenance and runs library and example suites. The dependency floor sessions exercise minimum runtime versions and targeted crispy and manage behavior.
-- `package.json` declares Vitest ^5.1.0, jsdom ^31.0.0 and jQuery ~3.7.1. Run `npm test` and `npm run test:integration` using `vitest.config.js` and `vitest.integration.config.js` respectively.
+- `package.json` declares Vitest ^5.1.2, jsdom ^31.3.0 and jQuery ~3.7.1. Run `npm test` and `npm run test:integration` using `vitest.config.js` and `vitest.integration.config.js` respectively.
 
 **Build and development**
 
 - Hatchling builds the wheel and source distribution from `pyproject.toml`. Use `task build` to run `uv build` followed by `scripts/check_dist.py`. The distribution checks in `noxfile.py` also run `scripts/check_navigation_dist.py`.
 - Ruff >=0.17,<0.18 uses 120 columns, double quotes and space indentation. `pyproject.toml` selects E, F, I, UP, B, C4, SIM and RUF rules. `.pre-commit-config.yaml` runs formatting.
-- MkDocs >=1.6.1 uses `mkdocs.yml`. Run `task docs` for the local site on port 8001. Version updates use bump-my-version via `taskfile.yaml`.
+- CI installs hash-pinned Nox 2026.10.20, uv 0.14.0, Ruff 0.17.8 and build 1.6.1 from `.github/requirements/ci.txt`. Edit `.github/requirements/ci.in` to change the input ranges.
+- MkDocs >=1.6.1 uses `mkdocs.yml`. Run `task docs` for the local site on port 8001. CI and Read the Docs use `docs/requirements.txt`, which pins MkDocs 1.6.1 and pymdown-extensions 14.0 from `docs/requirements.in`. Version updates use bump-my-version via `taskfile.yaml`.
 
 ## Key Dependencies
 
@@ -69,7 +70,8 @@ last_mapped_at: 2026-12-29
 **Environment**
 
 - Configure apps and middleware in the host Django settings. See `examples/bootstrap5/project/settings.py` for the Bootstrap 5 template pack and installed apps.
-- `src/crud_views/lib/settings.py` reads `CRUD_VIEWS_*` settings including `CRUD_VIEWS_EXTENDS`, `CRUD_VIEWS_THEME`, `CRUD_VIEWS_MANAGE_VIEWS_ENABLED` and `CRUD_VIEWS_ASSETS_BUNDLED`. Use `src/crud_views/checks.py` to trace check failures.
+- `src/crud_views/lib/settings.py` reads `CRUD_VIEWS_*` settings including `CRUD_VIEWS_EXTENDS`, `CRUD_VIEWS_MANAGE_VIEWS_ENABLED` and `CRUD_VIEWS_ASSETS_BUNDLED`. Use `src/crud_views/checks.py` to trace check failures.
+- Set `CRUD_VIEWS_INACCESSIBLE_ACTIONS` to `hide` (default), `disable` or a `dict` mapping both `permission` and `state` to those modes. `src/crud_views/lib/settings.py` reports `crud_views.E104` for invalid values.
 
 **Build**
 
@@ -88,4 +90,4 @@ last_mapped_at: 2026-12-29
 
 ---
 
-*Stack analysis: 2026-12-29*
+*Stack analysis: 2026-12-31*

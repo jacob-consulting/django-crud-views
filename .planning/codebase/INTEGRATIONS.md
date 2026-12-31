@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 5486e925deebe55fe5d2b41f5225382596ededb5
-last_mapped_at: 2026-12-29
+last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
+last_mapped_at: 2026-12-31
 ---
 # External Integrations
 
-**Analysis Date:** 2026-12-29
+**Analysis Date:** 2026-12-31
 
 ## APIs & External Services
 
@@ -32,6 +32,7 @@ last_mapped_at: 2026-12-29
 **File storage**
 
 - `src/crud_views/lib/assets.py` registers local static paths and external URLs. Django resolves local assets through staticfiles. In bundled mode, configure the bundler to deliver local assets and let the template tags emit external entries.
+- Use `src/crud_views/management/commands/cv_assets.py` with `--external` to list CDN assets. The `vendor()` helper in `src/crud_views/lib/vendor.py` downloads files from the configured base URL via `urllib.request`.
 - `src/crud_views/checks.py` checks bundle membership and mixed local and remote sources. The demo collects static files in `render.yaml` and serves them through WhiteNoise in `examples/bootstrap5/project/settings_demo.py`.
 
 **Caching and sessions**
@@ -44,6 +45,7 @@ last_mapped_at: 2026-12-29
 **Django authentication**
 
 - `src/crud_views/lib/view/base.py` implements permission checks for protected views. Configure the manage group through `CRUD_VIEWS_MANAGE_GROUP` in `src/crud_views/lib/settings.py`.
+- For refused application actions, `src/crud_views/lib/view/visibility.py` prioritizes permission denial over disabled state. `src/crud_views/lib/view/base.py` resolves the display policy from `cv_inaccessible_actions`, then ViewSet `inaccessible_actions`, then `CRUD_VIEWS_INACCESSIBLE_ACTIONS`. Denied manage actions stay hidden as documented in `docs/reference/settings.md`.
 - For object permissions install the `guardian` extra and configure `guardian.backends.ObjectPermissionBackend` alongside Django's model backend as in `tests/test1/conftest.py`. Use `GuardianViewSet` from `src/crud_views_guardian/lib/viewset.py` and its matching views in `src/crud_views_guardian/lib/views.py`.
 
 ## Monitoring & Observability
@@ -76,6 +78,7 @@ last_mapped_at: 2026-12-29
 
 **Secrets location**
 
+- `.github/workflows/tests.yml` reads `CODECOV_TOKEN` from GitHub Actions secrets.
 - `.github/workflows/demo.yml` reads `RENDER_API_KEY` and `RENDER_SERVICE_ID` from GitHub Actions secrets and `DEMO_URL` from Actions variables.
 
 ## Webhooks & Callbacks
@@ -86,8 +89,8 @@ last_mapped_at: 2026-12-29
 
 **Outgoing**
 
-- No outgoing application webhooks detected in `src/`. The Render API calls belong to `.github/workflows/demo.yml`.
+- No outgoing application webhooks detected in `src/`. Host projects can implement post-commit callbacks through `cv_on_commit` in `src/crud_views/lib/view/base.py`. The Render API calls belong to `.github/workflows/demo.yml`.
 
 ---
 
-*Integration audit: 2026-12-29*
+*Integration audit: 2026-12-31*

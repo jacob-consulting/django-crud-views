@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 5486e925deebe55fe5d2b41f5225382596ededb5
-last_mapped_at: 2026-12-29
+last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
+last_mapped_at: 2026-12-31
 ---
 # Coding Conventions
 
-**Analysis Date:** 2026-12-29
+**Analysis Date:** 2026-12-31
 
 ## Naming Patterns
 
@@ -67,6 +67,8 @@ cv_success_key = "list"
 - Validate declarative fields at the model boundary with Pydantic validators in `src/crud_views/lib/viewset/__init__.py`. Report discoverable configuration problems through Django checks in `src/crud_views/checks.py` and `src/crud_views/lib/view/base.py`.
 - Raise `ImproperlyConfigured` for invalid runtime configuration and `PermissionDenied` for denied access. See the distinct paths in `src/crud_views/lib/ancestors.py`. Include the offending key or declaration in configuration messages as in `src/crud_views/lib/assets.py`.
 - Keep check IDs stable and document them in `docs/reference/check_ids.md`. The inventory in `tests/test1/test_check_ids.py` reserves `crud_views.E332` and `crud_views.E333` for `crud_views_widget_datetimepicker`.
+- Share declaration checks through `_inaccessible_actions_problem` in `src/crud_views/lib/view/visibility.py`. Require both `permission` and `state` in a dict, each with `hide` or `disable`. Report the first missing key, unexpected key or invalid mode. Preserve the raw setting for `crud_views.E104` in `src/crud_views/lib/settings.py` and use `viewset.E207` for view declarations in `src/crud_views/lib/view/base.py`.
+- Use a plain Pydantic field validator in `src/crud_views/lib/viewset/__init__.py` to preserve dict identity and reject other mappings. Treat the first non-None declaration from view, ViewSet or setting as a complete read-only value in `src/crud_views/lib/view/base.py`.
 
 ## Logging
 
@@ -77,6 +79,7 @@ cv_success_key = "list"
 **Patterns**
 
 - Pass values as logging arguments. Describe the affected control and fallback when rendering can continue. See `src/crud_views/lib/view/label_mode.py`.
+- Resolve refused actions through `_inaccessible_action_mode` in `src/crud_views/lib/view/visibility.py`. Name the action using `cv_action_key` then `cv_key` when available. Use the view's `__qualname__` for direct mode queries in `src/crud_views/lib/view/base.py` and child links in `src/crud_views/lib/table/columns.py`. Raise `ImproperlyConfigured` in strict mode for an invalid declaration. Otherwise warn on each call and hide the action.
 - Preserve traceback context with `exc_info=True` when deliberately ignoring a recoverable exception in `src/crud_views/lib/exceptions.py`.
 
 ## Comments
@@ -103,6 +106,8 @@ cv_success_key = "list"
 
 - Follow the hook contract. For example, `cv_check_request` returns `HttpResponse | None` and `checks` returns `Iterable[Check]` in `src/crud_views/lib/view/base.py`.
 
+- Return a copy of usable button data before inspecting the configured mode. In `src/crud_views/lib/view/visibility.py`, `cv_resolve_action` gives permission refusal priority over state refusal. Return `None` for a hidden action and clear `cv_url` for a disabled action.
+
 ## Module Design
 
 **Exports**
@@ -117,4 +122,4 @@ cv_success_key = "list"
 
 ---
 
-*Convention analysis: 2026-12-29*
+*Convention analysis: 2026-12-31*

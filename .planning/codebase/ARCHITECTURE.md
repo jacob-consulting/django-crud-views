@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 5486e925deebe55fe5d2b41f5225382596ededb5
-last_mapped_at: 2026-12-29
+last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
+last_mapped_at: 2026-12-31
 ---
-<!-- refreshed: 2026-12-29 -->
+<!-- refreshed: 2026-12-31 -->
 # Architecture
 
-**Analysis Date:** 2026-12-29
+**Analysis Date:** 2026-12-31
 
 ## System Overview
 
@@ -37,6 +37,7 @@ The host owns models, forms and URL inclusion. Follow the complete example from 
 | CrudViewPermissionRequiredMixin | Integrate Django permission checks and action state | `src/crud_views/lib/view/base.py` |
 | Ancestor policy | Declare per-operation requirements and resolve the authorized parent chain | `src/crud_views/lib/ancestor_policy.py`, `src/crud_views/lib/ancestors.py` |
 | Link access | Evaluate a registered target with known objects and ancestors | `src/crud_views/lib/link_access.py` |
+| Action visibility | Validate the target policy and resolve each refusal to hide or disable | `src/crud_views/lib/view/visibility.py` |
 | Form processing | Coordinate validation, transaction, hooks and redirect | `src/crud_views/lib/views/mixins.py` |
 | Manage view | Inspect declarations and export configuration | `src/crud_views/lib/views/manage.py`, `src/crud_views/lib/manage_report.py` |
 
@@ -82,16 +83,24 @@ The host owns models, forms and URL inclusion. Follow the complete example from 
 
 ### Declaration to URL
 
-1. Construct the ViewSet. The after-validator checks policy, infers the PK, registers the name under a lock and creates the manage class (`src/crud_views/lib/viewset/__init__.py:183`).
-2. Declare `cv_viewset` on each concrete class. The metaclass reads `cv_key`, registers the class and fills an omitted model (`src/crud_views/lib/view/meta.py:14`).
-3. Include each `urlpatterns` list in the host URLconf (`tests/test1/app/urls.py`). Each route combines ancestor path, prefix, optional object PK, operation path and class contribution before calling `as_view()` (`src/crud_views/lib/viewset/__init__.py:452`).
+1. Construct the ViewSet. The model validator checks the ancestor policy, infers the PK, registers the name under a lock and creates the manage class (`src/crud_views/lib/viewset/__init__.py:203`).
+2. Declare `cv_viewset` on each concrete class. The metaclass reads `cv_key`, registers the class and fills an omitted model (`src/crud_views/lib/view/meta.py:15`).
+3. Include each `urlpatterns` list in the host URLconf (`tests/test1/app/urls.py`). Each route combines ancestor path, prefix, optional object PK, operation path and class contribution before calling `as_view()` (`src/crud_views/lib/viewset/__init__.py:472`).
 
 ### Primary Request Path
 
-1. Protected views authorize ancestors before Django evaluates local permissions (`src/crud_views/lib/view/base.py:1325`). The ancestor guard resolves the chain from outermost to innermost and retains request state (`src/crud_views/lib/ancestors.py`).
-2. CrudView dispatch processes cancel restoration, ancestor admission, `cv_check_request()` and applicable action state before delegating to the handler (`src/crud_views/lib/view/base.py:345`).
-3. The ORM path filters by the parent chain and applies configured ordering (`src/crud_views/lib/viewset/__init__.py:340`). Object lookup and list context enforce child scope (`src/crud_views/lib/view/base.py:298`).
-4. Build actions and reverse sibling routes through `cv_get_url()` and `cv_resolved_actions()` (`src/crud_views/lib/view/base.py:835`). Modal requests select a fragment and vary responses on `X-CV-Modal` (`src/crud_views/lib/view/base.py:340`).
+1. Protected views authorize ancestors before Django evaluates local permissions (`src/crud_views/lib/view/base.py:1352`). The ancestor guard resolves the chain from outermost to innermost and retains request state (`src/crud_views/lib/ancestors.py`).
+2. CrudView dispatch processes cancel restoration, ancestor admission, `cv_check_request()` and applicable action state before delegating to the handler (`src/crud_views/lib/view/base.py:349`).
+3. The ORM path filters by the parent chain and applies configured ordering (`src/crud_views/lib/viewset/__init__.py:360`). Object lookup and list context enforce child scope (`src/crud_views/lib/view/base.py:302`).
+4. Build actions and reverse sibling routes through `cv_get_url()` and `cv_resolved_actions()` (`src/crud_views/lib/view/base.py:861`). Modal requests select a fragment and vary responses on `X-CV-Modal` (`src/crud_views/lib/view/base.py:344`).
+
+### Action visibility
+
+1. Check permission before evaluating action state. `_link_access()` returns `permission` on denial and `state` when an authorized action is disabled. `_link_ctx()` translates the outcome into `cv_access` and `cv_action_enabled` (`src/crud_views/lib/link_access.py:144`).
+2. Read the target's `cv_get_inaccessible_actions()` in `src/crud_views/lib/view/base.py:500`. The first non-None declaration wins in view, ViewSet, setting order. Treat the whole value as read-only. A single mode covers both reasons. A dict must supply exactly `permission` and `state`, each set to `hide` or `disable`.
+3. Sibling and context buttons use the target's `cv_get_dict()` (`src/crud_views/lib/view/base.py:755`, `src/crud_views/lib/view/buttons.py`). Card actions use the sibling or child class in `src/crud_views/lib/views/card.py:47`. Resolve visibility before splitting inline and overflow actions in `src/crud_views/lib/view/action_menu.py`.
+4. `cv_resolve_action()` returns a copy for usable actions before checking the policy. For refusals, permission takes precedence. The shared private `_inaccessible_action_mode()` selects the mode. Hidden actions return None. Disabled data carries `cv_disabled=True`, `cv_disabled_reason` and `cv_url=None` (`src/crud_views/lib/view/visibility.py`).
+5. Checked `LinkChildColumn` uses the row as immediate parent and passes the child target's declaration and refusal outcome directly to the same helper. Hide returns an empty cell. Disable renders `src/crud_views/templates/crud_views/columns/child_disabled.html` with an empty URL on a per-cell copy (`src/crud_views/lib/table/columns.py:65`).
 
 ### Form and action writes
 
@@ -108,6 +117,7 @@ The host owns models, forms and URL inclusion. Follow the complete example from 
 - **Resource** supplies non-ORM rows through `cv_get_items()` and `cv_get_item()`. Put ResourceViewMixin first in the base list to select those methods. See `src/crud_views/lib/resource.py` and `tests/test1/app/resources.py`.
 - **ViewContext** carries rendering data and router identity. Use its conversion methods in `src/crud_views/lib/view/context.py` when building template data.
 - **LinkAccess** represents the result of checking a target with available context. Use `check_link_access()` in `src/crud_views/lib/link_access.py` for navigation decisions.
+- **Visibility hooks** Override `cv_get_inaccessible_actions()` to affect rendering. Project code can query one reason through `cv_get_inaccessible_action_mode(reason)`, which raises ValueError for unknown reasons. Renderers call the declaration getter directly (`src/crud_views/lib/view/base.py:500`).
 
 ## Entry Points
 
@@ -126,7 +136,7 @@ The host owns models, forms and URL inclusion. Follow the complete example from 
 
 ### Shared mutable action defaults
 
-Mutating a class list in place can change sibling menus. Follow the copy-on-write pattern in `src/crud_views/lib/viewset/__init__.py:369`.
+Mutating a class list in place can change sibling menus. Follow the copy-on-write pattern in `src/crud_views/lib/viewset/__init__.py:389`.
 
 ### Replacing the POST pipeline
 
@@ -134,16 +144,19 @@ A direct save in a custom POST handler can skip transaction and commit hooks. Ex
 
 ## Error Handling
 
+- `_inaccessible_actions_problem()` validates the complete declaration in `src/crud_views/lib/view/visibility.py`. Invalid ViewSet input fails Pydantic validation (`src/crud_views/lib/viewset/__init__.py:131`). Django checks report `crud_views.E104` for settings (`src/crud_views/lib/settings.py:315`) and `viewset.E207` for views (`src/crud_views/lib/view/base.py:268`).
+- A missing policy defaults to `hide`. For a malformed value, `_inaccessible_action_mode()` raises `ImproperlyConfigured` under `CRUD_VIEWS_STRICT`. Otherwise it warns on each lookup and returns `hide`. Diagnostics name the action by `cv_action_key` or `cv_key` when available. Child links and direct mode queries name the target view (`src/crud_views/lib/view/visibility.py`).
 - Declaration errors use Pydantic validation and `cv_raise()` from `src/crud_views/lib/exceptions.py`. Invalid ancestor structure can raise ImproperlyConfigured during URL construction (`src/crud_views/lib/ancestors.py`).
-- Return a response to stop `cv_check_request()`, raise PermissionDenied or Http404 for denial, and delegate to super on success (`src/crud_views/lib/view/base.py:357`).
+- Return a response to stop `cv_check_request()`, raise PermissionDenied or Http404 for denial, and delegate to super on success (`src/crud_views/lib/view/base.py:361`).
 - Route invalid form data through `cv_form_invalid()` in `src/crud_views/lib/views/mixins.py:92`.
 
 ## Cross-Cutting Concerns
 
 - **Diagnostics** Inspect access decisions with `src/crud_views/lib/access_trace.py` and `src/crud_views/lib/access_trace_runner.py`. User-facing messages use `src/crud_views/lib/messages.py`.
+- **Presentation diagnostics** Manage reports show the declared policy and one effective source for the whole value. Static inspection avoids executing project getter overrides and records the built-in ManageView policy as fixed `hide` (`src/crud_views/lib/views/manage.py:804`). Export preserves plain string dictionaries (`tests/test1/test_manage_export.py`).
 - **Validation** Checks cover registered views, ancestor declarations, conditional forms, ordering, assets, icons and button classes in `src/crud_views/checks.py`.
-- **Authentication and authorization** Django supplies the actor. Default permission keys map list and detail to view, create to add, update to change and delete to delete (`src/crud_views/lib/viewset/__init__.py:491`). Keep dispatch checks in place even when menus hide actions.
+- **Authentication and authorization** Django supplies the actor. Default permission keys map list and detail to view, create to add, update to change and delete to delete (`src/crud_views/lib/views/`). Keep dispatch checks in place even when menus hide actions.
 
 ---
 
-*Architecture analysis: 2026-12-29*
+*Architecture analysis: 2026-12-31*

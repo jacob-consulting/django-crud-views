@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 5486e925deebe55fe5d2b41f5225382596ededb5
-last_mapped_at: 2026-12-29
+last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
+last_mapped_at: 2026-12-31
 ---
-<!-- refreshed: 2026-12-29 -->
+<!-- refreshed: 2026-12-31 -->
 # Codebase Structure
 
-**Analysis Date:** 2026-12-29
+**Analysis Date:** 2026-12-31
 
 ## Directory Layout
 
@@ -41,7 +41,7 @@ django-crud-views/
 | Location | Ownership |
 |---|---|
 | `src/crud_views/lib/viewset/` | Registry and router in `src/crud_views/lib/viewset/__init__.py`, parent declarations in `src/crud_views/lib/viewset/parentviewset.py` |
-| `src/crud_views/lib/view/` | Base mixin, metaclass, context, cancel behavior and action presentation |
+| `src/crud_views/lib/view/` | Base mixin, metaclass, context, cancel behavior, buttons and visibility |
 | `src/crud_views/lib/views/` | Concrete operations and shared handler mixins |
 | `src/crud_views/lib/table/` | Table definitions, columns and attributes |
 | `src/crud_views/lib/crispy/` | Form helpers, buttons, actions and table layout |
@@ -83,6 +83,8 @@ django-crud-views/
 - Start at `src/crud_views/lib/view/base.py` for dispatch, links and context. Follow `src/crud_views/lib/view/meta.py` for class registration.
 - Inspect `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/ancestor_policy.py` and `src/crud_views/lib/ancestor_db.py` together for nested access.
 - Follow `src/crud_views/lib/link_access.py` for target availability and `src/crud_views/lib/view/action_menu.py` for placement.
+- Use `src/crud_views/lib/view/visibility.py` for declaration validation, refusal modes and resolved button data. Follow `src/crud_views/lib/view/buttons.py` for context targets and `src/crud_views/lib/views/card.py` for card targets.
+- Trace checked child cells from `src/crud_views/lib/table/columns.py` to `src/crud_views/templates/crud_views/columns/child_disabled.html`. Inspect presentation provenance in `src/crud_views/lib/views/manage.py` and the public contract in `docs/reference/inaccessible_actions.md`.
 - Use `src/crud_views/lib/views/mixins.py` for shared form processing and `src/crud_views/lib/resource.py` for non-ORM views.
 
 **Testing**
@@ -90,6 +92,8 @@ django-crud-views/
 - `tests/conftest.py` and `tests/test1/conftest.py` provide pytest setup. `tests/test1/test_crud.py` exercises CRUD behavior.
 - `tests/test1/app/models.py`, `tests/test1/app/views.py` and `tests/test1/app/urls.py` connect the fixtures to HTTP requests.
 - `tests/test1/app/views_bulk.py`, `tests/test1/app/views_formset.py` and `tests/test1/app/resources.py` isolate specialized declarations.
+- Cover declaration checks and resolution in `tests/test1/test_inaccessible_actions_config.py` and `tests/test1/test_inaccessible_actions_resolve.py`. Exercise rendering in `tests/test1/test_inaccessible_actions_context.py`, `tests/test1/test_inaccessible_actions_list.py` and `tests/test1/test_inaccessible_actions_card.py`.
+- Check child link parity in `tests/test1/test_table_link_access.py` and policy sources in `tests/test1/test_manage_provenance.py` and `tests/test1/test_manage_export.py`.
 - `tests/docs_navigation.py` and `tests/check_manage_schema.py` cover documentation navigation and manage schema checks.
 
 ## Naming Conventions
@@ -111,6 +115,7 @@ django-crud-views/
 **New component or extension**
 
 - Put reusable context and button logic in `src/crud_views/lib/view/`. Pair a template tag with its fragment under `src/crud_views/templates/crud_views/tags/`.
+- For new action renderers, carry the target's policy into `cv_resolve_action()` in `src/crud_views/lib/view/visibility.py`. Follow `LinkChildColumn` in `src/crud_views/lib/table/columns.py` for cells that consume a raw refusal reason through `_inaccessible_action_mode()`.
 - Keep optional dependencies inside their app. For example, pair Guardian behavior in `src/crud_views_guardian/lib/` with `src/crud_views_guardian/checks.py` and `tests/test1/test_ancestor_guardian.py`.
 - For navigation, follow `src/crud_views_experimental/navigation/_integration.py` for registration and `src/crud_views_experimental/navigation/_render.py` for presentation. Check `tests/test1/test_experimental_navigation_checks.py` and `tests/test1/test_experimental_navigation_rendering.py`.
 - Pair browser behavior with the nearest test layer. Examples include `tests/js/experimental-navigation.test.js`, `tests/js-integration/formset.test.js` and `tests/browser/experimental-navigation.test.cjs`.
@@ -128,4 +133,4 @@ django-crud-views/
 
 ---
 
-*Structure analysis: 2026-12-29*
+*Structure analysis: 2026-12-31*

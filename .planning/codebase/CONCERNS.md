@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 5486e925deebe55fe5d2b41f5225382596ededb5
-last_mapped_at: 2026-12-29
+last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
+last_mapped_at: 2026-12-31
 ---
-<!-- refreshed: 2026-12-29 -->
+<!-- refreshed: 2026-12-31 -->
 # Codebase Concerns
 
-**Analysis Date:** 2026-12-29
+**Analysis Date:** 2026-12-31
 
 The distribution declares `1.0.0rc1` in `pyproject.toml`. Review the Unreleased entries in `CHANGELOG.md` and the corresponding migration guidance in `docs/migrating-1.0.md` when assessing application impact.
 
@@ -27,6 +27,11 @@ The distribution declares `1.0.0rc1` in `pyproject.toml`. Review the Unreleased 
 - Fix approach. When touching these configuration paths, use an explicit validation error or system check for invalid caller input.
 - Integration caveat. Core settings use an import-time singleton in `src/crud_views/lib/settings.py`. Theme prefix and placement registries in `src/crud_views/lib/data_prefix.py` and `src/crud_views/lib/js_config.py` are process-wide. Experimental settings are read during operations in `src/crud_views_experimental/navigation/_integration.py` and `src/crud_views_experimental/navigation/_diagnostics.py`. Register themes at startup and preserve the test isolation pattern in `tests/test1/conftest.py`.
 
+### Visibility validation boundaries
+
+- Issue and impact. `src/crud_views/lib/settings.py` reports `crud_views.E104` for invalid settings and `src/crud_views/lib/view/base.py` reports `viewset.E207` for invalid view attributes. The constructor validator in `src/crud_views/lib/viewset/__init__.py` skips subclass field defaults. A bad default or getter override can go unnoticed until a control is refused or code queries a mode directly.
+- Fix approach. Test refused controls with the project's defaults and overrides. For an invalid value, `src/crud_views/lib/view/visibility.py` raises `ImproperlyConfigured` in strict mode. With strict mode off it falls back to `hide` and logs a warning on each lookup, potentially once per row. See `docs/reference/inaccessible_actions.md` and `tests/test1/test_inaccessible_actions_config.py`.
+
 ### Documentation job duration
 
 - Issue and impact. `.github/workflows/docs.yml` has no explicit job timeout. A stalled installation or build can run until the platform default.
@@ -38,6 +43,11 @@ The distribution declares `1.0.0rc1` in `pyproject.toml`. Review the Unreleased 
 
 - Symptoms and trigger. With the stock icon renderer, true and false render as decorative icons with `aria-hidden="true"` and no value text. The null branch renders a dash. See `src/crud_views_object_detail/templates/crud_views_object_detail/types/default/boolean.html` and `src/crud_views/lib/icons.py`.
 - Workaround. Override the boolean type template with translated visible or visually hidden values. Exercise true, false and null when changing the stock template alongside the layout semantics in `tests/test1/od/test_layout_a11y.py`.
+
+### Disabled icon-only buttons lose hover help
+
+- Symptoms and trigger. Bootstrap applies `pointer-events: none` to disabled buttons. An icon-only action retains its title and tooltip data but hovering the button shows neither. See `docs/reference/inaccessible_actions.md`.
+- Workaround. Use a focusable wrapper in a theme override for the affected button and preserve its disabled behavior. Check the rendered actions against `tests/test1/test_inaccessible_actions_context.py`.
 
 ### Shared modal title lacks a dialog association
 
@@ -52,6 +62,11 @@ The distribution declares `1.0.0rc1` in `pyproject.toml`. Review the Unreleased 
 - A per-parent link rule can hide a collection while its direct URL remains reachable. Enforce the project rule in `cv_check_request()` after ancestor admission. Plain views check overridden `cv_action_enabled()` after the project hook on supported action methods. A false result gives 403 on those views and queryset-only Guardian lists. The project hook also runs for OPTIONS and unsupported methods when reached. See `src/crud_views/lib/view/base.py` and `docs/reference/permissions_and_access.md`.
 - Current mitigation. Stock table links check access by default in `src/crud_views/lib/table/columns.py`. The detail variants use the row as the target object and preserve its readable value on refusal. Child collections use the row as immediate parent and render an empty cell or disabled label according to the target policy. The helpers use guard-resolved ancestry without loading parents in the renderer. The destination still enforces admission and scoped lookup in `src/crud_views/lib/view/base.py` and `src/crud_views_guardian/lib/mixins.py`.
 - Recommendations. Keep direct-request checks in place when changing rendered controls. Independent `linkify` callbacks and application-added URLs need their own eligibility logic. Use the documentation for direct composition and opt-out behavior in `docs/reference/list_view.md` and `docs/reference/link_access.md`.
+
+### Disclosure through disabled controls
+
+- Risk. A disabled control reveals the action and its refusal reason through `data-cv-disabled`. The stock templates omit the URL and activation hooks. See `docs/reference/inaccessible_actions.md` and `src/crud_views/templates/crud_views/columns/child_disabled.html`.
+- Recommendations. Where action names are sensitive, set the target's `cv_inaccessible_actions` to `{"permission": "hide", "state": "disable"}`. Permission takes precedence over state in `src/crud_views/lib/view/visibility.py` and `src/crud_views/lib/link_access.py`. Preserve destination checks and the readable detail value on refusal in `src/crud_views/lib/table/columns.py`.
 
 ### Source scoping for Resources and experimental navigation
 
@@ -97,6 +112,8 @@ The distribution declares `1.0.0rc1` in `pyproject.toml`. Review the Unreleased 
 |---|---|---|
 | Project check discovery | Call `url_configuration_loaded()` in `src/crud_views/checks.py` before `ViewSet.registered()` in `src/crud_views/lib/viewset/__init__.py`. The tuple fixes membership while each ViewSet's views remain live. Traversal can succeed during an unfinished import. Checks requiring complete discovery should report failed traversal and stop as in `docs/reference/check_ids.md`. Guardian checks in `src/crud_views_guardian/checks.py` still inspect available registrations on failure. | `tests/test1/test_project_checks.py` and `tests/test1/test_viewset_registry.py`. |
 | Request check ordering | Call `super()` in cooperative overrides in `src/crud_views/lib/view/base.py` and `src/crud_views_guardian/lib/mixins.py`. Core permission checks and nested Guardian parent checks can enforce state before the project hook. Guardian object views enforce permission and state in each `get_object()`. The synthetic GET in `src/crud_views/lib/access_trace_runner.py` skips shared dispatch state without native GET support. Exercise POST directly. | `tests/test1/test_check_request.py`, `tests/test1/test_access_trace_safety.py` and `tests/test1/test_permissions_and_access_docs.py`. |
+| Target visibility | Use `cv_get_inaccessible_actions()` on the target in `src/crud_views/lib/view/base.py`. The view, ViewSet and setting supply the first declared value as a whole. Treat the returned dict as read-only. Buttons and checked child links use the shared lookup in `src/crud_views/lib/view/visibility.py` and `src/crud_views/lib/table/columns.py`. Overriding the query method `cv_get_inaccessible_action_mode()` affects callers of that method alone. | `tests/test1/test_inaccessible_actions_resolve.py`, `tests/test1/test_inaccessible_actions_context.py`, `tests/test1/test_inaccessible_actions_card.py`, `tests/test1/test_inaccessible_actions_list.py` and `tests/test1/test_table_link_access.py`. |
+| Manage presentation and export | Preserve the fixed hide policy for Manage itself and the single source label for each mapping in `src/crud_views/lib/views/manage.py`. Static rows can show an invalid declaration without invoking a custom getter. The toolbar resolves its targets normally, so a refused Home button can raise in strict mode. Export supports plain dicts with plain string keys and values. Runtime accepts dict subclasses that export marks unsupported. See `docs/reference/manage.md` and `docs/reference/inaccessible_actions.md`. | `tests/test1/test_manage_provenance.py`, `tests/test1/test_manage_presentation.py` and `tests/test1/test_manage_export.py`. |
 | Table subclass and template integrations | Checked columns expect a request-bound `table.view`. Inherited detail URL decorators must preserve a refused `None`. Child refusal skips the custom allowed template and may substitute the disabled template. Preserve cell-local context and restore the django-tables2 bound cell on exceptional exits. Use the per-column `check_access=False` compatibility option where appropriate. See `src/crud_views/lib/table/columns.py`, `src/crud_views/templates/crud_views/columns/child_disabled.html` and `docs/migrating-1.0.md`. | `tests/test1/test_table_link_access.py` covers checked and opt-out links, requestless compatibility, custom templates, cell binding, nested links, reversal errors and propagation of exceptions from reached hooks. Check custom exports against `docs/reference/list_view.md`. |
 | Registration and ancestor composition | Maintain exact target registration, own object versus parent identity, and gate ordering. Keep Cancel's distinct rules. See `src/crud_views/lib/view/base.py`, `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/ancestor_db.py` and `src/crud_views_guardian/lib/mixins.py`. | `tests/test1/test_authorization_matrix.py`, `tests/test1/test_public_link_access.py` and `tests/test1/test_link_cancel.py`. |
 | Model manager scope | Ordinary ViewSet and implicit Guardian queries start from `_default_manager`. A filtered `objects` manager can hide rows that the default manager exposes at list and detail URLs. Audit this Unreleased change against `docs/migrating-1.0.md`. Preserve explicit Guardian querysets, nested filters and ordering, and Django base-manager semantics for related deletion. See `src/crud_views/lib/viewset/__init__.py`, `src/crud_views_guardian/lib/viewset.py` and `src/crud_views/lib/deletion.py`. | `tests/test1/test_default_managers.py`. |
@@ -136,11 +153,10 @@ No critical feature gap surfaced in the source inspection. The implemented relea
 ## Test Coverage Gaps
 
 - **Accessible names.** Prioritize checks for true and false detail values and the dialog name after fragment replacement. `tests/test1/od/test_layout_a11y.py` covers layout semantics and `tests/js/modal.test.js` exercises focus and dismissal. The affected templates are `src/crud_views_object_detail/templates/crud_views_object_detail/types/default/boolean.html` and `src/crud_views/templates/crud_views/modal/shell.html`.
-
 - **Database-specific concurrency.** Both test aliases in `tests/test1/conftest.py` use SQLite. `tests/test1/test_workflow_concurrency.py` exercises stale state and controlled interleaving. Production isolation and row locking need backend-specific evidence when changing either guarantee. The opt-in workflow comparison checks stored FSM state and can miss intervening same-state writes or a return to the original state. See `docs/reference/workflow_view.md` and `docs/reference/bulk_actions.md`.
 - **Browser and downstream behavior.** The example crawler follows links and observes runtime errors on visited pages. Edits and delayed interactions need targeted tests. Downstream theme jobs are advisory and native focus and event behavior depends on the provider. See `scripts/crawl_example.py`, `tests/test1/test_crawl_example.py`, `tests/js/adapters.test.js` and `.github/workflows/downstream.yml`.
 - **Custom table integrations.** The core suite exercises stock template binding, custom templates and representative Guardian grant behavior. Application-defined callbacks, provider hooks and export formatting need application coverage when their contracts change. Use `tests/test1/test_table_link_access.py` and the export and callback notes in `docs/reference/list_view.md` as starting points.
 
 ---
 
-*Concerns audit: 2026-12-29*
+*Concerns audit: 2026-12-31*

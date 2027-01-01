@@ -56,3 +56,78 @@ what puts it there. **Styling** names the template or the key to set in
     sibling views, the list can offer actions such as Create and Update to users with access.
     The layout includes `{% cv_navbar %}`, but the Library views have no ViewSet navbar configured,
     so the tag displays no bar.
+
+## List view
+
+!!! crud-anatomy "Documents"
+
+    **Which documents will Delete affect?** The toolbar targets the two checked documents on this page,
+    Document 01 and Document 02. The trash can in the first row targets only Document 01,
+    even while both rows are checked.
+
+    <span class="shot">
+    [![Documents table with Document 01 and Document 02 selected for Delete, Archive or Assign owner](../assets/anatomy/documents.png)](../assets/anatomy/documents.png)
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="46" y1="27" x2="39" y2="27"/>
+    <line x1="52" y1="36" x2="45" y2="36"/>
+    <line x1="9.8" y1="43.5" x2="5.1" y2="43.5"/>
+    <line x1="86" y1="44.4" x2="92.4" y2="44.4"/>
+    <line x1="70" y1="91" x2="64" y2="91"/>
+    </svg>
+    <span class="pin" style="--x:46%;--y:27%">1</span>
+    <span class="pin" style="--x:52%;--y:36%">2</span>
+    <span class="pin" style="--x:9.8%;--y:43.5%">3</span>
+    <span class="pin" style="--x:86%;--y:44.4%">4</span>
+    <span class="pin" style="--x:70%;--y:91%">5</span>
+    </span>
+
+    **Filters on the Authors list** · Separate example
+
+    <span class="shot">
+    [![Authors filter panel with Guin entered under Last name contains](../assets/anatomy/authors.png)](../assets/anatomy/authors.png)
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="23" y1="9.5" x2="15" y2="9.5"/>
+    </svg>
+    <span class="pin" style="--x:23%;--y:9.5%">6</span>
+    </span>
+
+    | # | Component | Purpose | Container | Configuration | Styling |
+    |---|---|---|---|---|---|
+    | ① | [Bulk toolbar](bulk_actions.md#selection-on-tables-and-cards) | Start an operation on the current selection. | The selection form above the table. | `DocumentListView` sets `cv_bulk_actions = ("bulk_delete", "archive", "assign_owner")` in display order. | Use `bulk:toolbar` for the form, `bulk:controls` for the count and page selector, and `bulk:actions` for the buttons. |
+    | ② | [Table](list_view.md#table-with-django-tables2) | Compare the documents’ titles, status, locks and owners. | The `table` inside `.table-container`. | `ListViewTableMixin` uses `table_class = DocumentTable` to choose the columns. | Set table attributes on `DocumentTable`. The Bootstrap 5 table template supplies the wrapper. |
+    | ③ | [Row selection](bulk_actions.md#selection-on-tables-and-cards) | Check documents to include them in a bulk operation. | The first cell of each row. | `BulkSelectionMixin` adds the `cv_bulk_select` column. | `bulk:checkbox` styles both the row and page checkboxes. |
+    | ④ | [Row action](list_view.md#customizing-list-actions) | Delete just this document. | The group in the row’s Actions cell. | `DocumentListView` sets `cv_list_actions = ["delete"]`. | Use `list:container` for the group and `list:danger` for Delete. |
+    | ⑤ | [Pagination](list_view.md#pagination) | Browse another page. Selection belongs to the current page. | A `nav` below the table. | The screenshot shows five rows. The view inherits `paginate_by = 10` from `ListViewTableMixin`. | The Bootstrap 5 table template owns the `pagination` block. |
+    | ⑥ | [Filter panel](list_view.md#filtering-with-django-filter) | Narrow the Authors list to surnames containing “Guin”. | The GET form `filter-form` in `cv_filter`. | `ListViewTableFilterMixin` uses `filterset_class = AuthorFilter` for matching and `formhelper_class = AuthorFilterFormHelper` for layout. | Use `form:filter-submit` for Apply Filter and `form:filter-reset` for Reset Filter. |
+
+    **Filtering or selecting?** Filtering changes which records you see, as in the
+    [full Authors example](../getting_started/assets/tutorial-author-list.png).
+    Selecting rows chooses which records to send to a bulk action.
+
+## Card list
+
+!!! crud-anatomy "Chores"
+
+    **Where did Edit go?** Look in the menu beside Details. Edit, Done, Archive, Steps and Delete
+    all belong to **Take out the trash**, even where the open menu covers part of the next card.
+
+    <span class="shot">
+    [![Chores grid with Details visible and the menu open for Take out the trash](../assets/anatomy/chores.png)](../assets/anatomy/chores.png)
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="91" y1="18" x2="91" y2="23.5"/>
+    <line x1="28" y1="30.1" x2="21.8" y2="30.1"/>
+    <line x1="12" y1="47" x2="12" y2="42"/>
+    <line x1="52" y1="45" x2="47" y2="45"/>
+    </svg>
+    <span class="pin" style="--x:91%;--y:18%">1</span>
+    <span class="pin" style="--x:28%;--y:30.1%">2</span>
+    <span class="pin" style="--x:12%;--y:47%">3</span>
+    <span class="pin" style="--x:52%;--y:45%">4</span>
+    </span>
+
+    | # | Component | Purpose | Container | Configuration | Styling |
+    |---|---|---|---|---|---|
+    | ① | [Grid](card-list-view.md#card-container-class) | Arrange two chores per row at medium widths and up. | One column `div` per card inside a Bootstrap row. | `cv_card_container_class` defaults to `col-md-6`. | The grid template `view_card.content.html` puts that class on the wrapper around each card. |
+    | ② | [Body and title](card-list-view.md) | Identify the chore above its actions. | A heading inside the card body. | `cv_card_template` selects the template. The standard `card_title` block displays the object. | Use `card:root` for the outer card, `card:body` for its contents and `card:title` for the heading. |
+    | ③ | [Inline action](card-list-view.md) | Open Details directly for this chore. | The action group in the body’s `card_actions` block. | `ChoreCardListView` declares `cv_card_actions`. Setting `cv_card_actions_inline = ["detail"]` keeps Details visible. | `card:container` styles the group within the body. `card:primary` styles Details. |
+    | ④ | [Overflow menu](action_menus.md#configuration) | Find the other actions for this chore. | The dropdown beside Details. | Available actions outside `cv_card_actions_inline` go into the menu. Add `"update"` to that list to keep Edit beside Details. | Use `card:menu-toggle` for the three-dot button and `menu:item` for each entry. |

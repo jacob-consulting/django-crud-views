@@ -466,13 +466,13 @@
     {
       "number": "08.7",
       "name": "Anatomy of a CRUD page — interactive documentation guide (#511)",
-      "status": "pending"
+      "status": "in_progress"
     }
   ],
   "next": {
     "command": "$gsd-progress --next",
     "label": "Advance to the next step",
-    "reason": "Phase 94 of 94 · 97% · planned"
+    "reason": "Phase 94 of 94 · 97% · executing"
   },
-  "updated_at": "2027-01-01T15:14:06.018Z"
+  "updated_at": "2027-01-01T15:34:47.395Z"
 }

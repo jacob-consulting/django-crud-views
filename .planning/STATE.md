@@ -3,18 +3,18 @@ gsd_state_version: "1.0"
 milestone: v1.0
 current_phase: "08.7"
 current_phase_name: "Anatomy of a CRUD page — interactive documentation guide (#511)"
-current_plan: Not started
-status: planned
-stopped_at: "Phase 08.7 plans verified for #511. Phase 8 remains paused at 08-04-02 in its launch worktree."
-last_updated: "2027-01-01T15:14:05.964Z"
+current_plan: 2
+status: executing
+stopped_at: Completed 08.7-01-PLAN.md. Phase 8 remains paused at 08-04-02 in its launch worktree.
+last_updated: "2027-01-01T15:34:47.395Z"
 last_activity: 2027-01-01
-last_activity_desc: "Planned and verified two waves for Phase 08.7 (#511)."
-state_head: c34f50491e78ed51599fca8d3b704a17c5c1f4f8
+last_activity_desc: Completed the script-free guide and built-site tests for 08.7-01.
+state_head: 0dcc5cd4a660083d417548bd52fffbb9ab4f963d
 progress:
   total_phases: 94
   completed_phases: 91
   total_plans: 466
-  completed_plans: 462
+  completed_plans: 463
   percent: 97
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -30,12 +30,12 @@ See [PROJECT.md](PROJECT.md) (updated 2027-01-01), [ROADMAP.md](ROADMAP.md) and 
 
 ## Current Position
 
-Phase: 08.7 (Anatomy of a CRUD page — interactive documentation guide (#511)) — READY TO EXECUTE
-Current Plan: Not started
+Phase: 08.7 (Anatomy of a CRUD page — interactive documentation guide (#511)) — EXECUTING
+Current Plan: 2
 Total Plans in Phase: 2
-Status: Ready to execute
-Last activity: 2027-01-01 -- Planned and verified two waves for Phase 08.7 (#511).
-Next: Run `$gsd-execute-phase 08.7`. Add the two links to #506 after publication under #505. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
+Status: In progress
+Last activity: 2027-01-01 — Completed the script-free guide and built-site tests for 08.7-01.
+Next: Continue with 08.7-02 for tutorial entrances and interactive controls. Add the two links to #506 after publication under #505. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 94 (93 active)
@@ -286,6 +286,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.6.1]: Only warnings include the fallback wording using mode 'hide'. Every unreadable resolution still logs once with strict mode off.
 - [Phase 08.6.2]: The initial five-file patch matched ea0d7f85. Review brought the core docs to 93a00dee. Keep skills 2279c311 separate and add both links to #506 after publication under #505.
 - [Phase 08.6.2]: The target decides visibility for each refusal. A disabled button has no usable URL or POST form, and the permission filter skips state.
+- [Phase 08.7]: Keep the five Markdown tables as the source for both script-free reading and interactive explanations.
+- [Phase 08.7]: Offset the narrow Orders, Documents and SKU markers while keeping all 28 revision 3 leader tips fixed.
 
 ### Pending Todos and Concerns
 
@@ -352,8 +354,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2027-01-01T10:17:37.037Z
-Stopped at: Phase 08.7 plans verified for #511. Phase 8 remains paused at 08-04-02 in its launch worktree.
+Last session: 2027-01-01T15:34:28.683Z
+Stopped at: Completed 08.7-01-PLAN.md. Phase 8 remains paused at 08-04-02 in its launch worktree.
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -399,6 +401,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.6 P06 | 36min | 3 tasks | 6 files |
 | Phase 08.6.1 P01 | 4 min | 3 tasks | 6 files |
 | Phase 08.6.2 P01 | 3 min | 3 tasks | 5 files |
+| Phase 08.7 P01 | 10min | 3 tasks | 12 files |
 
 ### Quick Tasks Completed
 

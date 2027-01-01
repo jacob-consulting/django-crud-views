@@ -79,12 +79,14 @@
             numbers.textContent = hidden ? "Show numbers" : "Hide numbers";
         }
 
+        const centerInScene = {block: "center", inline: "center", container: "nearest"};
+
         function toggleEnlargement() {
             const enlarged = layout.classList.toggle("enlarged");
             enlarge.textContent = enlarged ? "Restore size" : "Enlarge screenshot";
             enlarge.setAttribute("aria-expanded", enlarged);
             const selected = scene.querySelector('[aria-pressed="true"]');
-            selected.scrollIntoView({block: "center", inline: "center", container: "nearest"});
+            selected.scrollIntoView(centerInScene);
             if (!enlarged) enlarge.focus();
         }
 
@@ -128,10 +130,12 @@
                 control.addEventListener("click", () => {
                     selectComponent(i);
                     const scrolls = scene.scrollWidth > scene.clientWidth || scene.scrollHeight > scene.clientHeight;
-                    if (control === choice && scrolls) {
-                        pin.scrollIntoView({block: "nearest", inline: "nearest", container: "nearest"});
-                    }
+                    if (control === choice && scrolls) pin.scrollIntoView(centerInScene);
                     note.firstElementChild.scrollIntoView({block: "nearest"});
+                    // On short screens the note and the focused marker may not fit together.
+                    if (control.matches(":focus-visible")) {
+                        control.scrollIntoView({block: "nearest", inline: "nearest"});
+                    }
                 });
             }
             return {pin, choice, note};

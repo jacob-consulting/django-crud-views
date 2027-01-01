@@ -279,7 +279,8 @@
 }
 
 .anatomy-scene.without-numbers :is(.pin, svg) {
-    display: none;
+    /* Keep the selected marker in the layout so enlargement can still center it. */
+    visibility: hidden;
 }
 
 /* The closest pair of narrow markers is 8% of a crop apart. Keep at least 24px per button. */

@@ -289,18 +289,15 @@ yet. Two cases:
 `add_<model>` permission is checked. Grant this globally to users who should
 be able to create objects.
 
-**Child creates** (with parent viewset): The parent object exists. The request's ancestors are authorized like
-every nested request (see [Parent Viewsets](#parent-viewsets)): create is a Write, so the immediate parent needs
-`change` by default, checked by the parent ViewSet's own provider — an object grant for a `GuardianViewSet`
-parent, a model permission for a core `ViewSet` parent. No model-level `add_<model>` check is made on the child
-model, and none is added when the parent is unprotected or cascade is off. The parent's `cv_action_enabled` state
-check still runs with the resolved parent.
+**Child creates** use `GuardianCreateViewPermissionRequired` for parent-based access. The ancestor guard
+treats create as a Write (see [Parent Viewsets](#parent-viewsets)). By default, the user needs `change` on
+the immediate parent. A `GuardianViewSet` parent checks an object grant and a core `ViewSet` parent checks
+a model permission. There is no model-level `add_<model>` check on the child, even when the parent is
+unprotected or cascade is off. The create view calls `cv_action_enabled(user, parent)` with the resolved parent.
 
-Child create views **must** use `GuardianCreateViewPermissionRequired` (not
-plain `CreateViewPermissionRequired`). Using the plain variant causes the
-create button to always be hidden (falls back to a model-level `add_<model>`
-check that guardian users typically don't have) and prevents the form page
-from loading.
+The core `CreateViewPermissionRequired` also requires the child's model-level `add_<model>` permission.
+If the user lacks it, the target's [mode for `"permission"`](inaccessible_actions.md#a-mode-for-each-reason)
+determines whether to hide or disable the create button. The user still cannot open the form.
 
 ### Create button visibility for child viewsets
 
@@ -614,13 +611,18 @@ A child create link runs declared parent gates before its sole own permission ho
 by state if allowed. The default hook deliberately repeats its bounded immediate-parent check. Its rendering
 view is supplied only on the target's own ViewSet; cross-ViewSet calls supply `None`.
 
-Denied actions use the target's [hide/disable mode](inaccessible_actions.md); disabled actions have the
-permission reason and no usable URL. State denial remains separate. The parent is reused without another
-parent-row fetch. The first check of a parent loads its grants on the Python user; repeated links and cards for
-that same parent reuse them, while distinct parents have separate loads. Each destination's permission/state
-checks still run, with no additional ancestry lookup. See [Object grant lifetime](#object-grant-lifetime) for
-retained-user behavior, fresh normal requests and independent filtering. Destination request authorization
-remains authoritative.
+#### Hidden or disabled?
+
+If the parent check fails, the target's [mode for `"permission"`](inaccessible_actions.md#a-mode-for-each-reason)
+determines whether to hide or disable the action. If permission passes but `cv_action_enabled` returns `False`,
+the mode for `"state"` applies. A disabled action carries the corresponding reason and has no usable URL.
+
+The check reuses the parent without another parent-row fetch. When Guardian needs object grants, it caches
+them on the Python user at the first lookup. Links and cards for the same parent can reuse those grants.
+Different parents have separate cache entries. Each destination still checks permission before state
+without another ancestry lookup.
+See [Object grant lifetime](#object-grant-lifetime) for retained-user behavior, fresh normal requests
+and independent filtering. The destination still authorizes each request.
 
 #### Limits and configuration failures
 

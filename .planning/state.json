@@ -457,12 +457,17 @@
       "number": "08.6.1",
       "name": "issue 507",
       "status": "complete"
+    },
+    {
+      "number": "08.6.2",
+      "name": "issue 506",
+      "status": "complete"
     }
   ],
   "next": {
     "command": "$gsd-progress --next",
     "label": "Advance to the next step",
-    "reason": "Phase 85 of 92 · 98% · executing"
+    "reason": "Phase 85 of 93 · 98% · executing"
   },
-  "updated_at": "2026-12-31T14:28:27.346Z"
+  "updated_at": "2027-01-01T10:16:45.635Z"
 }

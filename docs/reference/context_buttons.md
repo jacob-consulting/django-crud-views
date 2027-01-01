@@ -228,10 +228,10 @@ Only if permission passes does `cv_action_enabled` receive the same parent.
 See [Permission by parent](link_access.md#permission-by-parent) for the Documents link and its request check.
 
 For example, a user with Book `view` and Publisher `change`, but no Publisher `view`, can open a Publisher's
-update page. Its default Books list requires Publisher `view`: the Books GET returns 403, and the child button
-or card action hides or disables. Granting Publisher `view` makes the same parent's link usable and its
-collection GET return 200, even when it contains no Books. The target's
-[hide/disable mode](inaccessible_actions.md) controls denial; a disabled control has no usable URL.
+update page. Its default Books list requires Publisher `view`, so the Books GET returns 403. The target's
+[mode for `"permission"`](inaccessible_actions.md#a-mode-for-each-reason) decides whether to hide or disable
+the child button or card action. A disabled control has no usable URL. Granting Publisher `view` makes the
+same parent's link usable and its collection GET return 200, even when it contains no Books.
 
 The parent's provider owns this check: a core parent uses model permission; a Guardian parent uses object/group
 grants, admitting model grants only with that parent's `AncestorPolicy(accept_global_perms=True)`.
@@ -581,27 +581,28 @@ Not checked:
 
 ## Manual Placement (Template Tags)
 
-The `cv_context_actions` attribute renders the configured buttons automatically in the view
-header. When you build a custom layout — a detail template, a dashboard tile, a card — you can
-place a single button (or just its URL) anywhere using template tags. All of them resolve the
-same context as the configured buttons, so access and the `cv_action_enabled` state are honored.
+Use these tags to place a button or link outside the `cv_context_actions` toolbar. They check permission
+and then state, just as the toolbar does. The table shows the results with the stock templates.
 
-| Tag / filter                              | Returns                                              |
-|-------------------------------------------|------------------------------------------------------|
-| `{% cv_context_button "key" %}`           | Rendered button markup, or **nothing** when no access |
-| `{% cv_context_url "key" as url %}`       | The target URL string, or `None` when no access      |
-| `view\|cv_context_has_permission:"key"`   | `True`/`False` — may the user access the key? (permission only, see below) |
-| `{% cv_context_action_form "key" %}`      | Hidden POST form for a POST-only key, else nothing   |
+| Tag / filter | Returns |
+|---|---|
+| `{% cv_context_button "key" %}` | A usable or disabled button, or no markup |
+| `{% cv_context_url "key" as url %}` | The URL for a usable action, otherwise `None` |
+| <code>view&#124;cv_context_has_permission:"key"</code> | `True` if permitted, even when state blocks the action |
+| `{% cv_context_action_form "key" %}` | A hidden form for a usable [POST-only action](#post-actions) |
 
-In every case the object defaults to the view's current object; pass a second argument to
-target a different object, and unknown keys resolve to nothing/`None` rather than raising.
+If a POST action is refused, the form tag renders nothing, even when the button remains visible.
+The tags accept button keys. The filter checks permission only and needs a registered view key on the
+current ViewSet. For a button named `edit_detail` that targets `update`, use
+`view|cv_context_has_permission:"update"`.
+
+The tags use the view's current object by default. Pass a second argument to target a different object.
+For an unknown key the button and form tags render nothing, the URL tag returns `None` and the filter returns `False`.
 
 ### `cv_context_url` — get the target URL only
 
-Use `cv_context_url` when you write your own link/tile markup but still want the
-permission-gated target URL. It returns the URL string, or `None` when the user lacks access
-to the target **or** the action is disabled (`cv_action_enabled` is `False`) — the same
-visibility rule as `cv_context_button`:
+Use `cv_context_url` to build your own link or tile. It returns `None` when the user lacks permission
+or `cv_action_enabled` returns `False`, even if the toolbar shows a disabled button.
 
 ```django
 {% load crud_views %}
@@ -618,17 +619,18 @@ Target a different object by passing it as the second argument:
 {% cv_context_url "detail" book as book_url %}
 ```
 
-!!! note "`None` means hidden"
-    Because `cv_context_url` returns `None` for both "no access" and "action disabled" — also when the target view
-    renders inaccessible actions disabled — gating your markup with `{% if url %}` makes the link disappear
-    entirely. `cv_context_button` and the `{% cv_context_actions %}` container hide inaccessible buttons, or render
-    them disabled in disable mode (see [Hide or disable inaccessible actions](inaccessible_actions.md)).
+!!! note "When the URL is missing"
+    The `{% if edit_url %}` guard above omits the link whenever the action is refused. To show a disabled
+    button when the [mode for that reason](inaccessible_actions.md#a-mode-for-each-reason) is `"disable"`,
+    use `{% cv_context_button "update" %}` or the `{% cv_context_actions object %}` toolbar.
 
 ### `cv_context_button` — render the full button
 
-When you want the library to render the complete button markup (not just the URL), use
-`cv_context_button`. It renders **nothing** when the user lacks access or the action is
-disabled — or a disabled button when the target view uses `cv_inaccessible_actions = "disable"`:
+Use `cv_context_button` to render the full button. On refusal, the target's mode for that reason decides
+what appears. The tag renders nothing for `"hide"` (the default). For `"disable"`, the stock template renders
+a disabled button without a URL. [Custom button templates](inaccessible_actions.md#custom-button-templates)
+must handle `cv_disabled` themselves. The target can declare a single mode or a mapping, or inherit either
+from its ViewSet or the project setting.
 
 ```django
 {% load crud_views %}
@@ -658,10 +660,10 @@ collection can replace that check with `cv_has_access_for_parent(user, parent_ob
 parent denies the link. See [Permission by parent](link_access.md#permission-by-parent) for the Documents
 example and the separate check on every request.
 
-The filter never calls the state hook, so it can be `True` while
-`cv_action_enabled` is `False` and `cv_context_button` renders nothing for the same key (or a disabled button under
-[disable mode](inaccessible_actions.md)). Gate the wrapper on the filter only when an empty wrapper is acceptable, or
-use the [resolved button loop](../faq.md#render-a-custom-loop-of-buttons), which yields only buttons that render.
+The filter never calls the state hook, so it can return `True` even when `cv_action_enabled` returns `False`.
+In that case the stock template renders a disabled button if the
+[mode for `"state"`](inaccessible_actions.md#a-mode-for-each-reason) is `"disable"`. With `"hide"` the wrapper
+is empty. To avoid empty wrappers, use the [resolved button loop](../faq.md#render-a-custom-loop-of-buttons).
 
 For a complete direct permission-and-state decision in custom Python code, use
 [check_link_access](link_access.md) with the target and objects you already have. Its input and ancestry limits

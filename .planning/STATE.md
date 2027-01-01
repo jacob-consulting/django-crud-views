@@ -5,16 +5,16 @@ current_phase: 8
 current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
 current_plan: 3
 status: executing
-stopped_at: "Phase 08.6.1 verified for #507. Phase 8 awaits maintainer action at 08-04-02 in its launch worktree."
-last_updated: "2026-12-31T14:37:47.358Z"
-last_activity: 2026-12-31
-last_activity_desc: "Phase 08.6.1 shipped as PR #509"
-state_head: 387bb776d572240f2364ba371bf0ba59ccef6a51
+stopped_at: "Phase 08.6.2 complete for #506. Phase 8 remains paused at 08-04-02 in its launch worktree."
+last_updated: "2027-01-01T10:30:42.820Z"
+last_activity: 2027-01-01
+last_activity_desc: "Phase 08.6.2 shipped as PR #510 with jacob-consulting/skills#9 for #506."
+state_head: c1709a9d7be6f8f809e3a0745f30636a9d445833
 progress:
-  total_phases: 92
-  completed_phases: 90
-  total_plans: 463
-  completed_plans: 461
+  total_phases: 93
+  completed_phases: 91
+  total_plans: 464
+  completed_plans: 462
   percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -23,10 +23,10 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2027-01-01), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 8 — Maintainer launch checkpoint (#449). Phase 08.6.1 is ready for its #507 PR.
+**Current focus:** Phase 8 remains paused at the maintainer launch checkpoint (#449). Phase 08.6.2 (#506) is complete.
 
 ## Current Position
 
@@ -34,12 +34,12 @@ Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skil
 Current Plan: 3
 Total Plans in Phase: 4
 Status: In progress
-Last activity: 2026-12-31 -- Phase 08.6.1 shipped as PR #509
-Next: Prepare the #507 PR. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
+Last activity: 2027-01-01 -- Phase 08.6.2 shipped as PR #510 with jacob-consulting/skills#9 for #506.
+Next: Add the two links to #506 after publication under #505. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 92 (91 active)
-Completed Phases: 90
+Total Phases: 93 (92 active)
+Completed Phases: 91
 Progress: [█████████░] 98%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
@@ -54,6 +54,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   completion of 08-04-01. Use that worktree's launch record to avoid repeating the core release.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 08.6.2 (#506) passed [six technical checks](phases/08.6.2-issue-506/08.6.2-VERIFICATION.md)
+  and [two maintainer checks](phases/08.6.2-issue-506/08.6.2-UAT.md). The [execution record](phases/08.6.2-issue-506/08.6.2-01-SUMMARY.md#review-follow-up)
+  separates the full suite at `8c7d2fc4` from the final documentation checks at core `93a00dee` and skills `2279c311`.
+  The skills repository contains `scripts/validate.py` and `plugins/django-crud-views/CHANGELOG.md`.
+  The [four decisions and four acceptance checks](phases/08.6.2-issue-506/08.6.2-VERIFICATION.md#requirements-coverage)
+  belong to #506. Publication and both links remain with #505.
 
 - Phase 08.6.1 (#507) passed [all seven verification checks](phases/08.6.1-issue-507/08.6.1-VERIFICATION.md).
   The [review follow-up](phases/08.6.1-issue-507/08.6.1-REVIEW-FIX.md) covers nested view names in both modes.
@@ -277,6 +284,8 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.6]: 08.6-06: The example gate deselects only test_tutorial_checkpoints.py::test_checkpoint_projects; its failure in a source-tree run is the import-origin assertion and is recorded on the line example_baseline.
 - [Phase 08.6.1]: The resolver uses cv_action_key, then cv_key, and omits the label for keyless actions. Child links and direct queries supply the qualified view name to the private helper.
 - [Phase 08.6.1]: Only warnings include the fallback wording using mode 'hide'. Every unreadable resolution still logs once with strict mode off.
+- [Phase 08.6.2]: The initial five-file patch matched ea0d7f85. Review brought the core docs to 93a00dee. Keep skills 2279c311 separate and add both links to #506 after publication under #505.
+- [Phase 08.6.2]: The target decides visibility for each refusal. A disabled button has no usable URL or POST form, and the permission filter skips state.
 
 ### Pending Todos and Concerns
 
@@ -338,11 +347,12 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 08.5 inserted after Phase 8: Reserve E332 and E333 for the datetimepicker extension (#476) (URGENT)
 - Phase 08.6 inserted after Phase 8: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (URGENT)
 - Phase 08.6.1 inserted after Phase 08.6: issue 507 (URGENT)
+- Phase 08.6.2 inserted after Phase 08.6.1: issue 506 (URGENT)
 
 ## Session Continuity
 
-Last session: 2026-12-31T14:29:24.000Z
-Stopped at: Phase 08.6.1 verified for #507. Phase 8 awaits maintainer action at 08-04-02 in its launch worktree.
+Last session: 2027-01-01T10:17:37.037Z
+Stopped at: Phase 08.6.2 complete for #506. Phase 8 remains paused at 08-04-02 in its launch worktree.
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -387,6 +397,7 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.6 P05 | 18 min | 3 tasks | 9 files |
 | Phase 08.6 P06 | 36min | 3 tasks | 6 files |
 | Phase 08.6.1 P01 | 4 min | 3 tasks | 6 files |
+| Phase 08.6.2 P01 | 3 min | 3 tasks | 5 files |
 
 ### Quick Tasks Completed
 

@@ -262,12 +262,12 @@ menu item carries `data-cv-action="submit-form"` and `data-cv-target` to submit 
 
 ## Hide and disable
 
-[Inaccessible actions](inaccessible_actions.md) are resolved first, for every action:
+For each refused action, the target's [mode for that reason](inaccessible_actions.md#a-mode-for-each-reason)
+determines whether the menu hides or disables the item.
 
 - Hidden actions appear nowhere. If every menu action is hidden, no toggle is rendered.
 - Disabled actions inside the menu render as `<button type="button" class="dropdown-item" disabled>` with
-  `data-cv-disabled="permission|state"` and no URL or JS hooks. If every menu action is disabled, the toggle is still
-  rendered — showing them is the point of disable mode.
+  `data-cv-disabled="permission|state"` and no URL or JS hooks. If every menu action is disabled, the toggle remains.
 
 ## Labels, icons and the active action
 

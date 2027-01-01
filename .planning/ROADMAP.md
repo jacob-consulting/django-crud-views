@@ -3747,14 +3747,14 @@ Plans:
 8. AC-8. Reference, Getting started above the six parts and Part 1 under Settings lead to one guide. It explains why the first Library Author list has fewer controls.
 9. AC-9. A strict MkDocs build passes. Both tutorial links work and all five figures and numbered tables are legible in the rendered site.
 
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans executed
 
 Plans:
 **Wave 1**
 - [x] 08.7-01-PLAN.md — Publish five annotated Reference examples with 28 linked rows, local images and checks for search and script-free reading.
 
-**Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 08.7-02-PLAN.md — Connect the tutorial, add interactive exploration and verify navigation, keyboard, touch and resizing in the built docs.
+**Wave 2**
+- [x] 08.7-02-PLAN.md — Connect the tutorial, add interactive exploration and verify navigation, keyboard, touch and resizing in the built docs.
 
 ## Progress
 
@@ -3896,6 +3896,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.6. Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) | 6/6 | Complete    | 2026-12-31 |
 | 08.6.1. issue 507 | 1/1 | Complete    | 2026-12-31 |
 | 08.6.2. issue 506 | 1/1 | Complete    | 2027-01-01 |
-| 08.7. Anatomy of a CRUD page — interactive documentation guide (#511) | 1/2 | In Progress | - |
+| 08.7. Anatomy of a CRUD page — interactive documentation guide (#511) | 2/2 | In Progress | - |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

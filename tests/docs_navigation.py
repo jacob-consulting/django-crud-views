@@ -522,6 +522,7 @@ class AnatomyDocsTests(_BuiltDocsTests):
         self.assertIn("is_active", "".join(product[3].itertext()))
         self.assertIn('x("supplier", link="supplier-detail")', "".join(product[4].itertext()))
         self.assertIn('Column4("sku")', "".join(form[1].itertext()))
+        self.assertIn("form:column-4", "".join(form[1][5].itertext()))
         self.assertIn("trail-runner", "".join(form[2].itertext()))
         self.assertIn("form:submit", "".join(form[3].itertext()))
         self.assertIn("form:cancel-tag", "".join(form[4].itertext()))

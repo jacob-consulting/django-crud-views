@@ -261,12 +261,18 @@ class _AnatomyPage(HTMLParser):
         self.region = region
         self.depth = 0
         self.tree = TreeBuilder()
+        self.styles = []
+        self.scripts = []
         self.feed(source)
         self.close()
         self.root = self.tree.close()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "link" and attrs.get("rel") == "stylesheet":
+            self.styles.append(attrs["href"])
+        if tag == "script" and "src" in attrs:
+            self.scripts.append(attrs["src"])
         key, value = self.region
         if self.depth or attrs.get(key) == value:
             self.depth += 1
@@ -349,7 +355,21 @@ class AnatomyDocsTests(_BuiltDocsTests):
     def setUpClass(cls):
         super().setUpClass()
         cls.guide = cls.site / "reference/anatomy/index.html"
-        cls.article = _AnatomyPage(cls.guide.read_text(encoding="utf-8")).root
+        cls.page = _AnatomyPage(cls.guide.read_text(encoding="utf-8"))
+        cls.article = cls.page.root
+
+    def test_assets(self):
+        def asset(urls, name):
+            matches = [url for url in urls if urlsplit(url).path.endswith(name)]
+            self.assertEqual(len(matches), 1, name)
+            published = self.local_file(self.guide, matches[0])
+            self.assertEqual(published, self.site / name)
+            self.assertEqual(published.read_bytes(), (ROOT / "docs" / name).read_bytes())
+            return urls.index(matches[0])
+
+        asset(self.page.styles, "css/anatomy.css")
+        prompts = asset(self.page.scripts, "js/ai-prompts.js")
+        self.assertGreater(asset(self.page.scripts, "js/anatomy.js"), prompts)
 
     def test_entrances(self):
         home = self.site / "index.html"

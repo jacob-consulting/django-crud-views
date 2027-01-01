@@ -319,6 +319,28 @@ class AnatomyDocsTests(_BuiltDocsTests):
                 "Overflow menu": "action_menus#configuration",
             },
         ),
+        "Object detail": (
+            "Trail Runner Backpack",
+            [("product", "Trail Runner Backpack", "12345")],
+            {
+                "Property group": "object_detail_configuration#groups",
+                "Label": "object_detail_configuration#the-x-helper",
+                "Value": "object_detail_field_types",
+                "Badge": "object_detail_badges",
+                "Related link": "object_detail_links",
+            },
+        ),
+        "Form view": (
+            "Create product",
+            [("form", "invalid SKU", "123"), ("footer", "Save and Cancel", "45")],
+            {
+                "Field group": "create_view#form-classes",
+                "Field": "create_view#form-classes",
+                "Validation message": "create_view#form-processing-hooks",
+                "Save": "buttons#forms",
+                "Cancel": "buttons#cancel-links",
+            },
+        ),
     }
 
     @classmethod
@@ -326,6 +348,53 @@ class AnatomyDocsTests(_BuiltDocsTests):
         super().setUpClass()
         cls.guide = cls.site / "reference/anatomy/index.html"
         cls.article = _AnatomyPage(cls.guide.read_text(encoding="utf-8")).article
+
+    def assert_crops(self, section, crops):
+        shots = [el for el in section.iter("span") if "shot" in el.get("class", "").split()]
+        self.assertEqual(len(section.findall(".//img")), len(crops))
+        self.assertEqual(len(shots), len(crops))
+        numbers = []
+        for shot, (name, subject, pins) in zip(shots, crops, strict=True):
+            self.assertEqual(len(shot.findall("a")), 1, name)
+            link = shot.find("a")
+            image = link.find("img")
+            self.assertIsNotNone(image, name)
+            self.assertIn(subject, image.get("alt", ""))
+            self.assertIsNone(link.find(".//span[@class='pin']"))
+            expected = Path(f"assets/anatomy/{name}.png")
+            self.assertEqual(image.get("src"), link.get("href"))
+            for url in (image.get("src"), link.get("href")):
+                published = self.local_file(self.guide, url)
+                self.assertEqual(published, self.site / expected)
+                self.assertEqual(published.read_bytes(), (ROOT / "docs" / expected).read_bytes())
+            actual = [el.text for el in shot.findall("span[@class='pin']")]
+            self.assertEqual(actual, list(pins), name)
+            numbers.extend(actual)
+        self.assertEqual([el.text for el in section.findall(".//span[@class='pin']")], numbers)
+        return numbers
+
+    def assert_table(self, section, components, numbers):
+        (table,) = section.findall("table")
+        self.assertEqual(
+            [cell.text for cell in table.findall("thead/tr/th")],
+            ["#", "Component", "Purpose", "Container", "Configuration", "Styling"],
+        )
+        rows = table.findall("tbody/tr")
+        self.assertEqual(len(rows), len(components))
+        self.assertEqual([unicodedata.normalize("NFKC", row[0].text) for row in rows], numbers)
+        for row, (name, target) in zip(rows, components.items(), strict=True):
+            self.assertEqual(len(row.findall("td")), 6, name)
+            self.assertTrue(all("".join(cell.itertext()).strip() for cell in row), name)
+            self.assertEqual(len(row[1].findall("a")), 1, name)
+            link = row[1].find("a")
+            self.assertEqual(link.text, name)
+            page, _, fragment = target.partition("#")
+            url = link.get("href")
+            published = self.local_file(self.guide, url)
+            self.assertEqual(published, self.site / f"reference/{page}/index.html")
+            self.assertEqual(urlsplit(url).fragment, fragment)
+            if fragment:
+                self.assertIn(f'id="{fragment}"', published.read_text(encoding="utf-8"))
 
     def test_figures(self):
         body = list(self.article)
@@ -338,48 +407,8 @@ class AnatomyDocsTests(_BuiltDocsTests):
                 caption, crops, components = self.figures[heading.text]
                 self.assertIs(body[body.index(heading) + 1], section)
                 self.assertEqual(section.findtext("p[@class='admonition-title']"), caption)
-                shots = [el for el in section.iter("span") if "shot" in el.get("class", "").split()]
-                self.assertEqual(len(section.findall(".//img")), len(crops))
-                self.assertEqual(len(shots), len(crops))
-                numbers = []
-                for shot, (name, subject, pins) in zip(shots, crops, strict=True):
-                    self.assertEqual(len(shot.findall("a")), 1, name)
-                    (link,) = shot.findall("a")
-                    (image,) = link.findall("img")
-                    self.assertIn(subject, image.get("alt", ""))
-                    self.assertIsNone(link.find(".//span[@class='pin']"))
-                    expected = Path(f"assets/anatomy/{name}.png")
-                    self.assertEqual(image.get("src"), link.get("href"))
-                    for url in (image.get("src"), link.get("href")):
-                        published = self.local_file(self.guide, url)
-                        self.assertEqual(published, self.site / expected)
-                        self.assertEqual(published.read_bytes(), (ROOT / "docs" / expected).read_bytes())
-                    actual = [el.text for el in shot.findall("span[@class='pin']")]
-                    self.assertEqual(actual, list(pins), name)
-                    numbers.extend(actual)
-                self.assertEqual([el.text for el in section.findall(".//span[@class='pin']")], numbers)
-
-                (table,) = section.findall("table")
-                self.assertEqual(
-                    [cell.text for cell in table.findall("thead/tr/th")],
-                    ["#", "Component", "Purpose", "Container", "Configuration", "Styling"],
-                )
-                rows = table.findall("tbody/tr")
-                self.assertEqual(len(rows), len(components))
-                self.assertEqual([unicodedata.normalize("NFKC", row[0].text) for row in rows], numbers)
-                for row, (name, target) in zip(rows, components.items(), strict=True):
-                    self.assertEqual(len(row.findall("td")), 6, name)
-                    self.assertTrue(all("".join(cell.itertext()).strip() for cell in row), name)
-                    self.assertEqual(len(row[1].findall("a")), 1, name)
-                    link = row[1].find("a")
-                    self.assertEqual(link.text, name)
-                    page, _, fragment = target.partition("#")
-                    url = link.get("href")
-                    published = self.local_file(self.guide, url)
-                    self.assertEqual(published, self.site / f"reference/{page}/index.html")
-                    self.assertEqual(urlsplit(url).fragment, fragment)
-                    if fragment:
-                        self.assertIn(f'id="{fragment}"', published.read_text(encoding="utf-8"))
+                numbers = self.assert_crops(section, crops)
+                self.assert_table(section, components, numbers)
 
         orders = sections[0].findall("table/tbody/tr")
         code = [[el.text for el in row.iter("code")] for row in orders]
@@ -392,12 +421,30 @@ class AnatomyDocsTests(_BuiltDocsTests):
             "{% cv_paragraph %}",
         ):
             self.assertIn(text, code[5])
-        self.assertIn("List of all Orders", "".join(orders[5][2].itertext()))
+        purpose = "".join(orders[5][2].itertext())
+        self.assertIn("List of all Orders", purpose)
+        self.assertIn("“Orders”", purpose)
         self.assertIn("Orders for Acme Coffee", "".join(orders[5][4].itertext()))
         self.assertIn("Update", "".join(orders[7][2].itertext()))
         for text in ("{% cv_list_action_group record as group %}", "cv_list_actions", "list:container"):
             self.assertIn(text, code[7])
-        self.assertIn("Filters on the Authors list", list(sections[1].itertext()))
+        for section, label in (
+            (sections[1], "Filters on the Authors list"),
+            (sections[4], "Form footer · Intermediate fields omitted"),
+        ):
+            paragraphs = section.findall("p")
+            first, second = [i for i, p in enumerate(paragraphs) if p.find(".//img") is not None]
+            self.assertEqual(second, first + 2)
+            self.assertIn(label, "".join(paragraphs[first + 1].itertext()))
+
+        product = sections[3].findall("table/tbody/tr")
+        form = sections[4].findall("table/tbody/tr")
+        self.assertIn("is_active", "".join(product[3].itertext()))
+        self.assertIn('x("supplier", link="supplier-detail")', "".join(product[4].itertext()))
+        self.assertIn('Column4("sku")', "".join(form[1].itertext()))
+        self.assertIn("trail-runner", "".join(form[2].itertext()))
+        self.assertIn("form:submit", "".join(form[3].itertext()))
+        self.assertIn("form:cancel-tag", "".join(form[4].itertext()))
 
     def test_search(self):
         index = json.loads((self.site / "search/search_index.json").read_text(encoding="utf-8"))

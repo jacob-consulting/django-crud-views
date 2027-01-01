@@ -21,7 +21,8 @@ what puts it there. **Styling** names the template or the key to set in
     <line x1="52" y1="24.5" x2="46" y2="24.5"/>
     <line x1="21" y1="43" x2="15" y2="43"/>
     <line x1="73" y1="43" x2="79.7" y2="43"/>
-    <line x1="27.5" y1="55" x2="15" y2="55"/>
+    <line class="wide-only" x1="27.5" y1="55" x2="15" y2="55"/>
+    <line class="narrow-only" x1="29" y1="55" x2="15" y2="55"/>
     <line x1="37" y1="62.8" x2="37" y2="69"/>
     <line x1="77" y1="83" x2="83" y2="83"/>
     </svg>
@@ -30,7 +31,7 @@ what puts it there. **Styling** names the template or the key to set in
     <span class="pin" style="--x:52%;--y:24.5%">3</span>
     <span class="pin" style="--x:21%;--y:43%">4</span>
     <span class="pin" style="--x:73%;--y:43%">5</span>
-    <span class="pin" style="--x:27.5%;--y:55%">6</span>
+    <span class="pin" style="--x:27.5%;--narrow-x:29%;--y:55%">6</span>
     <span class="pin" style="--x:37%;--y:62.8%">7</span>
     <span class="pin" style="--x:77%;--y:83%">8</span>
     </span>
@@ -68,13 +69,14 @@ what puts it there. **Styling** names the template or the key to set in
     <span class="shot">
     [![Documents table with Document 01 and Document 02 selected for Delete, Archive or Assign owner](../assets/anatomy/documents.png)](../assets/anatomy/documents.png)
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <line x1="46" y1="27" x2="39" y2="27"/>
+    <line class="wide-only" x1="46" y1="27" x2="39" y2="27"/>
+    <line class="narrow-only" x1="44" y1="27" x2="39" y2="27"/>
     <line x1="52" y1="36" x2="45" y2="36"/>
     <line x1="9.8" y1="43.5" x2="5.1" y2="43.5"/>
     <line x1="86" y1="44.4" x2="92.4" y2="44.4"/>
     <line x1="70" y1="91" x2="64" y2="91"/>
     </svg>
-    <span class="pin" style="--x:46%;--y:27%">1</span>
+    <span class="pin" style="--x:46%;--narrow-x:44%;--y:27%">1</span>
     <span class="pin" style="--x:52%;--y:36%">2</span>
     <span class="pin" style="--x:9.8%;--y:43.5%">3</span>
     <span class="pin" style="--x:86%;--y:44.4%">4</span>
@@ -131,3 +133,80 @@ what puts it there. **Styling** names the template or the key to set in
     | ② | [Body and title](card-list-view.md) | Identify the chore above its actions. | A heading inside the card body. | `cv_card_template` selects the template. The standard `card_title` block displays the object. | Use `card:root` for the outer card, `card:body` for its contents and `card:title` for the heading. |
     | ③ | [Inline action](card-list-view.md) | Open Details directly for this chore. | The action group in the body’s `card_actions` block. | `ChoreCardListView` declares `cv_card_actions`. Setting `cv_card_actions_inline = ["detail"]` keeps Details visible. | `card:container` styles the group within the body. `card:primary` styles Details. |
     | ④ | [Overflow menu](action_menus.md#configuration) | Find the other actions for this chore. | The dropdown beside Details. | Available actions outside `cv_card_actions_inline` go into the menu. Add `"update"` to that list to keep Edit beside Details. | Use `card:menu-toggle` for the three-dot button and `menu:item` for each entry. |
+
+## Object detail
+
+!!! crud-anatomy "Trail Runner Backpack"
+
+    **How is a product displayed?** Follow the Name label across the Basics card to the saved value,
+    Trail Runner Backpack. The green Active pill shows the product’s status. In the next card,
+    the Acme Corp link opens the supplier’s record.
+
+    <span class="shot">
+    [![Trail Runner Backpack detail with stock 42, an Active badge and a link to supplier Acme Corp](../assets/anatomy/product.png)](../assets/anatomy/product.png)
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="19" y1="19.5" x2="13" y2="19.5"/>
+    <line x1="28.6" y1="19.5" x2="36.4" y2="19.5"/>
+    <line x1="82" y1="19.5" x2="75.2" y2="19.5"/>
+    <line x1="70" y1="50" x2="63.4" y2="50"/>
+    <line x1="73.5" y1="77.4" x2="66.7" y2="77.4"/>
+    </svg>
+    <span class="pin" style="--x:19%;--y:19.5%">1</span>
+    <span class="pin" style="--x:28.6%;--y:19.5%">2</span>
+    <span class="pin" style="--x:82%;--y:19.5%">3</span>
+    <span class="pin" style="--x:70%;--y:50%">4</span>
+    <span class="pin" style="--x:73.5%;--y:77.4%">5</span>
+    </span>
+
+    | # | Component | Purpose | Container | Configuration | Styling |
+    |---|---|---|---|---|---|
+    | ① | [Property group](object_detail_configuration.md#groups) | Group related product facts under Basics. | A card with the group heading on the left and properties on the right. | The view sets `cv_property_display` to `PRODUCT_DISPLAY`, a list of groups with titles and properties. | `cv_object_detail_layout` selects the [split-card layout](object_detail_layout_packs.md#split-card-default). Its `group.html` sets the columns. |
+    | ② | [Label](object_detail_configuration.md#the-x-helper) | Identify the property as Name. | The label column of a property row. | The field supplies the label. Use `x("name", title="Product name")` to override it. | The layout’s `property.html` places `{{ prop.label }}` beside the value. |
+    | ③ | [Value](object_detail_field_types.md) | Read the saved name, Trail Runner Backpack. | The value column opposite Name. | The `name` path in `PRODUCT_DISPLAY` selects the product’s name. | In `property.html`, `{% render_property_value prop %}` uses the renderer for the property type. |
+    | ④ | [Badge](object_detail_badges.md) | Show whether the product is active. | The value in the Active row. | On `is_active`, `BadgeConfig` maps true to “Active” with `label_map` and to `"success"` with `color_map`. | `pill=True` rounds the badge. The separate Price tier badge gets its color from a `color_fn` on `price`. |
+    | ⑤ | [Related link](object_detail_links.md) | Open the Acme Corp supplier record. | The first value in the Supplier group. | `x("supplier", link="supplier-detail")` builds the destination with the supplier’s primary key. | `property.html` wraps the value in an anchor using `prop.link_url`. |
+
+## Form view
+
+!!! crud-anatomy "Create product"
+
+    **Where does a validation error appear?** Check the red message below SKU. The rest of the form
+    keeps the values you entered, so you can correct the SKU and try Save again.
+
+    <span class="shot form-shot">
+    [![Create product form showing Basics, an invalid SKU of trail runner and editable stock under Stock & status](../assets/anatomy/form.png)](../assets/anatomy/form.png)
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="14" y1="3.5" x2="8" y2="3.5"/>
+    <line class="wide-only" x1="90" y1="20" x2="83.5" y2="20"/>
+    <line class="narrow-only" x1="96" y1="20" x2="83.5" y2="20"/>
+    <line class="wide-only" x1="90" y1="31" x2="79" y2="31"/>
+    <line class="narrow-only" x1="85" y1="31" x2="79" y2="31"/>
+    </svg>
+    <span class="pin" style="--x:14%;--y:3.5%">1</span>
+    <span class="pin" style="--x:90%;--narrow-x:96%;--y:20%">2</span>
+    <span class="pin" style="--x:90%;--narrow-x:85%;--y:31%">3</span>
+    </span>
+
+    **Form footer · Intermediate fields omitted**
+
+    <span class="shot footer-shot" style="--gutter:40px">
+    [![Create product footer with Save and Cancel](../assets/anatomy/footer.png)](../assets/anatomy/footer.png)
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="clip-path:inset(0 0 0 -24px)">
+    <line x1="-10" y1="50" x2="0" y2="50"/>
+    <line x1="26" y1="50" x2="20" y2="50"/>
+    </svg>
+    <span class="pin" style="--x:-24px;--y:50%">4</span>
+    <span class="pin" style="--x:26%;--y:50%">5</span>
+    </span>
+
+    | # | Component | Purpose | Container | Configuration | Styling |
+    |---|---|---|---|---|---|
+    | ① | [Field group](create_view.md#form-classes) | Group related inputs under Basics and Stock & status. | A crispy forms `Fieldset` for each group. | `ProductCreateView` uses `ProductForm`. Its `get_layout_fields()` returns the fieldsets in `_LAYOUT_FIELDS`. | The crispy Bootstrap 5 template pack renders each fieldset and legend. |
+    | ② | [Field](create_view.md#form-classes) | Enter a stock keeping unit (SKU). | A column in the Basics row beside Name. | `ProductForm.Meta.fields` includes `sku`. The layout places it with `Column4("sku")`. | The field’s widget supplies the input and the crispy column controls its width. |
+    | ③ | [Validation message](create_view.md#form-processing-hooks) | Explain why the SKU failed. | Below the input, above its help text. | The `SlugField` rejects the space in `trail runner`. The view handles the invalid form through `cv_form_invalid`. Try `trail-runner`. | The crispy Bootstrap 5 field template wraps errors in `.invalid-feedback`. |
+    | ④ | [Save](buttons.md#forms) | Submit the form to create a product. | The form’s action group below the fields. | `get_form_actions()` includes the submit button from `get_submit_button()`. | Use `form:submit` for Save. |
+    | ⑤ | [Cancel](buttons.md#cancel-links) | Leave without saving. | The same action group beside Save. | `get_form_actions()` includes Cancel when the view resolves a destination the user can access, such as the product list. | Use `form:cancel` for its appearance. The demo sets `form:cancel-tag` to `"a"` so Cancel is a link. |
+
+    **Compare the two product pages.** The detail page shows 42 as the saved Stock value.
+    In the form, 42 is an editable input. Change which facts appear with `cv_property_display`
+    and arrange the inputs with `ProductForm.get_layout_fields()`.

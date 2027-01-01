@@ -113,6 +113,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 08.6: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (INSERTED)** - For 1.0.0rc2, let one declaration hide a control the user may not use and disable one that only the state refuses. (completed 2026-12-31)
 - [x] **Phase 08.6.1: issue 507 (INSERTED)** - Identify the action or view in warnings and errors for invalid `cv_inaccessible_actions` values. (completed 2026-12-31)
 - [x] **Phase 08.6.2: issue 506 (INSERTED)** - Align the reference, FAQ and companion skill with how targets handle permission and state refusals (#506). (completed 2027-01-01)
+- [x] **Phase 08.7: Anatomy of a CRUD page — interactive documentation guide (#511) (INSERTED)** - Find the setting, template or class key for a visible part of a CRUD page. (completed 2027-01-01)
 
 ## Backlog decisions
 
@@ -3726,6 +3727,35 @@ Plans:
 Plans:
 - [x] 08.6.2-01-PLAN.md — Integrate the core reference and FAQ corrections, verify the companion skill commit and check all 18 passages against the rendering rules (#506).
 
+### Phase 08.7: Anatomy of a CRUD page — interactive documentation guide (#511) (INSERTED)
+
+**Goal:** A developer can pick a region on a real CRUD page, learn what it does and follow a link to the setting, template or class key that controls it.
+**Requirements:** Issue #511, D-01, D-02, D-03, D-04, D-05, D-06, D-07, D-08, D-09, D-10, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8, AC-9
+**Source:** [Issue #511, approved handover](https://github.com/jacob-consulting/django-crud-views/issues/511#gsd-handover) and [prototype 1, revision 3](https://github.com/jacob-consulting/django-crud-views/issues/511/artifacts/1)
+**Depends on:** Phase 08.6
+**Scope:** Documentation for 1.0.0. Keep the application, examples, runtime templates, public APIs and dependencies unchanged. The separate Phase 8 launch remains paused at 08-04-02.
+
+**Success Criteria** ([nine issue-local checks](https://github.com/jacob-consulting/django-crud-views/issues/511#acceptance-checks))
+
+1. AC-1. Five annotated figures open with eight Acme Coffee → Orders regions. Readers can change the paragraph while keeping the heading “Orders”.
+2. AC-2. In each view, a number opens its explanation and a name highlights its marker. Readers can hide and restore numbers, enlarge and close the image and open the full table.
+3. AC-3. Markers stay aligned across desktop and phone widths. Explanations move from beside to below the image. Keyboard and touch work, focus is visible and closing returns focus to Enlarge.
+4. AC-4. With scripts unavailable, all five examples, their numbers, explanations and links remain readable in sequence. Docs search finds components by name.
+5. AC-5. The 28 rows give the component name, purpose, container, configuration, styling and a working reference link. Tables and interactive explanations share the same Markdown.
+6. AC-6. Readers can distinguish page, row, bulk and card actions, locate the Authors filter inset and identify the record or selection each action affects.
+7. AC-7. The product detail shows the Active badge and supplier link. The form shows editable fields, a validation message, Save and Cancel.
+8. AC-8. Reference, Getting started above the six parts and Part 1 under Settings lead to one guide. It explains why the first Library Author list has fewer controls.
+9. AC-9. A strict MkDocs build passes. Both tutorial links work and all five figures and numbered tables are legible in the rendered site.
+
+**Plans:** 2/2 plans complete
+
+Plans:
+**Wave 1**
+- [x] 08.7-01-PLAN.md — Publish five annotated Reference examples with 28 linked rows, local images and checks for search and script-free reading.
+
+**Wave 2**
+- [x] 08.7-02-PLAN.md — Connect the tutorial, add interactive exploration and verify navigation, keyboard, touch and resizing in the built docs.
+
 ## Progress
 
 **Current rc1 execution order:** Respect the dependencies in each phase section; phases within a wave can run in parallel.
@@ -3739,7 +3769,7 @@ Plans:
 
 **Phase 8 and follow-ups**
 
-Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3 → 08.4 → 08.5 → 08.6 → 08.6.1 → 08.6.2
+Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3 → 08.4 → 08.5 → 08.6 → 08.6.1 → 08.6.2 → 08.7
 
 Core rc1 is published. The separate Phase 8 launch checkpoint remains open. The approval to
 execute 08.2 while that checkpoint was open applied only to 08.2.
@@ -3866,5 +3896,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.6. Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) | 6/6 | Complete    | 2026-12-31 |
 | 08.6.1. issue 507 | 1/1 | Complete    | 2026-12-31 |
 | 08.6.2. issue 506 | 1/1 | Complete    | 2027-01-01 |
+| 08.7. Anatomy of a CRUD page — interactive documentation guide (#511) | 2/2 | Complete    | 2027-01-01 |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

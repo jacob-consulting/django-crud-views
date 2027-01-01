@@ -52,6 +52,12 @@ supplies `cv_content` for the actual list or form. Keeping that block avoids
 `crud_views.W111` and empty pages. The `{% cv_messages %}` tag displays
 [flash messages](../reference/messages.md) emitted by the views added later.
 
+In [Anatomy of a CRUD page](../reference/anatomy.md), find the `cv_context` toolbar beside
+the Orders heading and the `cv_content` table below it. Your first Author list is simpler.
+As you register sibling views, users with permission can see actions such as Create and Update.
+The Library layout calls `{% cv_navbar %}`, but its views have no ViewSet navbar configured,
+so you won’t see the customer name or section links.
+
 ## The model
 
 Replace `library/models.py` with the complete version in the checkpoint.

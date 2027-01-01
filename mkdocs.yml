@@ -20,6 +20,10 @@ extra_javascript:
     - https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js
     - js/mermaid-init.js
     - js/ai-prompts.js
+    - js/anatomy.js
+
+extra_css:
+    - css/anatomy.css
 
 validation:
     anchors: warn

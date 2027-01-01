@@ -1,0 +1,436 @@
+.wy-nav-content:has(.crud-anatomy) {
+    max-width: 1360px;
+}
+
+@media (max-width: 480px) {
+    .wy-nav-content:has(.crud-anatomy) {
+        padding-inline: 12px;
+    }
+}
+
+.rst-content .crud-anatomy {
+    --marker: #b23e19;
+    --line: #d6e0e2;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+}
+
+.rst-content .crud-anatomy > p,
+.rst-content .crud-anatomy .admonition-title,
+.rst-content .anatomy-scene > p,
+.rst-content .anatomy-key > .anatomy-label {
+    margin: 0;
+    padding: 1rem clamp(12px, 2vw, 28px);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.rst-content .crud-anatomy .admonition-title,
+.rst-content .anatomy-key > .anatomy-label {
+    border-bottom: 1px solid var(--line);
+    border-radius: 10px 10px 0 0;
+    background: #f2f6f7;
+    color: #223a44;
+}
+
+.rst-content .crud-anatomy .admonition-title::before {
+    content: none;
+}
+
+/* Percentages are relative to the image, excluding any gutter for an outside marker. */
+.crud-anatomy .shot {
+    display: block;
+    position: relative;
+    container-type: inline-size;
+    margin-left: var(--gutter, 0);
+}
+
+.crud-anatomy .shot a,
+.crud-anatomy .shot img {
+    display: block;
+    width: 100%;
+}
+
+.crud-anatomy .shot svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.crud-anatomy .shot line {
+    stroke: var(--marker);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.crud-anatomy .pin {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 26px;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: var(--marker);
+    color: white;
+    box-shadow: 0 1px 5px #42210e40;
+    font: bold 14px/1 sans-serif;
+}
+
+.crud-anatomy span.pin {
+    pointer-events: none;
+}
+
+.crud-anatomy .shot .narrow-only {
+    display: none;
+}
+
+@container (max-width: 500px) {
+    .crud-anatomy .pin {
+        width: 18px;
+        border-width: 1px;
+        font-size: 11px;
+    }
+}
+
+/* Shift the marker and line start together before short lines disappear under the ring. */
+@container (max-width: 900px) {
+    .crud-anatomy .pin {
+        left: var(--narrow-x, var(--x));
+    }
+
+    .crud-anatomy .shot .wide-only {
+        display: none;
+    }
+
+    .crud-anatomy .shot .narrow-only {
+        display: inline;
+    }
+}
+
+/* The theme wraps tables only when its script runs. Keep scrolling local in either case. */
+.rst-content .crud-anatomy > table,
+.rst-content .crud-anatomy details > table,
+.rst-content .crud-anatomy .wy-table-responsive {
+    display: block;
+    overflow-x: auto;
+    margin: 0;
+}
+
+.rst-content .crud-anatomy .wy-table-responsive table {
+    display: table;
+}
+
+.rst-content .crud-anatomy table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+.rst-content .crud-anatomy table tr > :is(th, td) {
+    padding: 0.75rem;
+    border: 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    white-space: normal;
+    line-height: 1.5;
+    font-size: 0.94rem;
+}
+
+.rst-content .crud-anatomy table thead tr th {
+    background: #f2f6f7;
+    color: #223a44;
+}
+
+.rst-content .crud-anatomy table td:first-child {
+    color: var(--marker);
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.crud-anatomy td:nth-child(2) {
+    min-width: 8rem;
+    font-weight: bold;
+}
+
+.crud-anatomy td:nth-child(n+3) {
+    min-width: 10rem;
+}
+
+.crud-anatomy td:nth-child(5) {
+    min-width: 16rem;
+}
+
+.crud-anatomy td:last-child {
+    min-width: 12rem;
+}
+
+.rst-content .crud-anatomy code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.9em;
+}
+
+/* The five examples share the same heading links with the sidebar and search. */
+.anatomy-nav,
+.anatomy-pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(16px, 2vw, 36px);
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid #becbce;
+}
+
+.anatomy-nav a,
+.anatomy-pager a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    gap: 0.5rem;
+    border-bottom: 3px solid transparent;
+    color: #435c66;
+    font-weight: bold;
+    font-size: 0.94rem;
+}
+
+.anatomy-nav span {
+    font-size: 0.8rem;
+}
+
+.anatomy-nav a:is([aria-current="location"], :hover),
+.anatomy-pager a:hover {
+    color: #026955;
+    border-color: currentColor;
+}
+
+.anatomy-pager a[rel="next"] {
+    margin-left: auto;
+}
+
+.crud-anatomy:has(.anatomy-layout) {
+    container-type: inline-size;
+}
+
+.anatomy-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 850px) {
+    .anatomy-layout:not(.enlarged) {
+        grid-template-columns: minmax(0, 1.9fr) minmax(345px, 1fr);
+    }
+
+    .anatomy-layout:not(.enlarged) .anatomy-key {
+        border-left: 1px solid var(--line);
+    }
+}
+
+.anatomy-visual,
+.anatomy-key {
+    min-width: 0;
+}
+
+.rst-content .anatomy-visual .admonition-title,
+.anatomy-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+}
+
+.rst-content .anatomy-visual .admonition-title {
+    padding-block: 0.4rem;
+    min-height: 3.6rem;
+}
+
+.anatomy-tools button {
+    border: 0;
+    padding: 0;
+    min-height: 44px;
+    background: transparent;
+    color: #026955;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.anatomy-scene {
+    overflow-x: auto;
+}
+
+.rst-content .anatomy-scene > p:not(:has(.shot)) {
+    position: sticky;
+    left: 0;
+}
+
+.anatomy-scene.without-numbers :is(.pin, svg) {
+    /* Keep the selected marker in the layout so enlargement can still center it. */
+    visibility: hidden;
+}
+
+/* The closest pair of narrow markers is 8% of a crop apart. Keep at least 24px per button. */
+.anatomy-scene .shot {
+    min-width: 306px;
+}
+
+.anatomy-scene button.pin {
+    width: clamp(24px, 7.75cqw, 30px);
+    font-size: 13px;
+    scroll-margin: 6px;
+}
+
+/* Leave room for keyboard focus on the marker and the start of its explanation below. */
+.enlarged .anatomy-scene {
+    max-height: clamp(16rem, 100dvh - 28rem, 70dvh);
+}
+
+.enlarged .anatomy-scene .shot {
+    min-width: 1050px;
+}
+
+/* Include the pictured toolbar, menu or error in the area scrolled into view. */
+.enlarged .anatomy-scene button.pin {
+    scroll-margin-left: min(var(--reveal-left, 6px), 100vw - 80px);
+    scroll-margin-right: min(var(--reveal-right, 6px), 100vw - 80px);
+}
+
+.rst-content .anatomy-key > .anatomy-label {
+    border-radius: 0 10px 0 0;
+    font-weight: bold;
+}
+
+.anatomy-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+}
+
+.crud-anatomy button,
+.crud-anatomy summary {
+    cursor: pointer;
+}
+
+.anatomy-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.65rem;
+    min-height: 48px;
+    text-align: left;
+    border: 0;
+    background: white;
+    color: #223a44;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.anatomy-choice::before {
+    content: attr(data-number);
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 23px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--marker);
+    color: white;
+    font-size: 0.8rem;
+}
+
+.anatomy-choice:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.anatomy-choice:hover {
+    background: #eff7f5;
+}
+
+.anatomy-choice[aria-expanded="true"] {
+    color: #026955;
+    background: #e7f5ef;
+    box-shadow: inset 0 -3px #026955;
+}
+
+.crud-anatomy .pin:hover {
+    background: #802600;
+}
+
+.crud-anatomy .pin[aria-pressed="true"] {
+    z-index: 1;
+    background: #802600;
+    box-shadow: 0 0 0 4px #cd643d;
+}
+
+.anatomy-note {
+    overflow-wrap: anywhere;
+    border-top: 1px solid var(--line);
+    padding: 1rem;
+    background: #f1faf6;
+}
+
+.anatomy-note a,
+.crud-anatomy summary {
+    color: #026955;
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.anatomy-note > a {
+    display: inline-block;
+    scroll-margin-bottom: 7rem;
+}
+
+.rst-content .anatomy-note p {
+    margin: 0.55rem 0 0;
+    font-size: 0.94rem;
+    line-height: 1.5;
+}
+
+.anatomy-note strong {
+    margin-right: 0.3rem;
+    color: #284f49;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.rst-content .anatomy-note code {
+    color: #035348;
+    background: #e6eeed;
+    border: none;
+    box-decoration-break: clone;
+}
+
+.crud-anatomy summary {
+    padding: 1rem;
+    border-block: 1px solid var(--line);
+}
+
+:is(.anatomy-nav, .anatomy-pager, .crud-anatomy) :focus-visible,
+.anatomy-nav ~ h2:focus-visible {
+    outline: 3px solid #1264ab;
+    outline-offset: 2px;
+}
+
+.crud-anatomy .anatomy-choice:focus-visible {
+    outline-offset: -3px;
+}

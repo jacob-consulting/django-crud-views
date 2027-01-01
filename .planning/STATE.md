@@ -6,10 +6,10 @@ current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and 
 current_plan: 3
 status: executing
 stopped_at: "Phase 08.6.2 complete for #506. Phase 8 remains paused at 08-04-02 in its launch worktree."
-last_updated: "2027-01-01T10:17:56.000Z"
+last_updated: "2027-01-01T10:30:42.820Z"
 last_activity: 2027-01-01
-last_activity_desc: "Completed Phase 08.6.2 for #506 after six technical checks and two maintainer checks passed."
-state_head: 2ae2eb0ddcfac1ef553016e63f4b9d25f073cd76
+last_activity_desc: "Phase 08.6.2 shipped as PR #510 with jacob-consulting/skills#9 for #506."
+state_head: c1709a9d7be6f8f809e3a0745f30636a9d445833
 progress:
   total_phases: 93
   completed_phases: 91
@@ -34,7 +34,7 @@ Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skil
 Current Plan: 3
 Total Plans in Phase: 4
 Status: In progress
-Last activity: 2027-01-01 — Completed Phase 08.6.2 for #506 after six technical checks and two maintainer checks passed.
+Last activity: 2027-01-01 -- Phase 08.6.2 shipped as PR #510 with jacob-consulting/skills#9 for #506.
 Next: Add the two links to #506 after publication under #505. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 

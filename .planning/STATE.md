@@ -4,17 +4,17 @@ milestone: v1.0
 current_phase: 8
 current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
 current_plan: 3
-status: executing
-stopped_at: "Phase 08.6.2 complete for #506. Phase 8 remains paused at 08-04-02 in its launch worktree."
-last_updated: "2027-01-01T10:30:42.820Z"
+status: paused
+stopped_at: "Phase 08.7 complete for #511. Phase 8 remains paused at 08-04-02 in its launch worktree."
+last_updated: "2027-01-01T17:02:41.620Z"
 last_activity: 2027-01-01
-last_activity_desc: "Phase 08.6.2 shipped as PR #510 with jacob-consulting/skills#9 for #506."
-state_head: c1709a9d7be6f8f809e3a0745f30636a9d445833
+last_activity_desc: "Phase 08.7 shipped as PR #512"
+state_head: 4020f0da0144a4b4e2344aa888d963cedb9cd3fb
 progress:
-  total_phases: 93
-  completed_phases: 91
-  total_plans: 464
-  completed_plans: 462
+  total_phases: 94
+  completed_phases: 92
+  total_plans: 466
+  completed_plans: 464
   percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
@@ -26,20 +26,20 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2027-01-01), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 8 remains paused at the maintainer launch checkpoint (#449). Phase 08.6.2 (#506) is complete.
+**Current focus:** Phase 8 remains paused at the maintainer launch checkpoint (#449). Phase 08.7 (#511) is complete.
 
 ## Current Position
 
 Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
 Current Plan: 3
 Total Plans in Phase: 4
-Status: In progress
-Last activity: 2027-01-01 -- Phase 08.6.2 shipped as PR #510 with jacob-consulting/skills#9 for #506.
+Status: Paused at the maintainer launch checkpoint in the Phase 8 worktree.
+Last activity: 2027-01-01 -- Phase 08.7 shipped as PR #512
 Next: Add the two links to #506 after publication under #505. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 93 (92 active)
-Completed Phases: 91
+Total Phases: 94 (93 active)
+Completed Phases: 92
 Progress: [█████████░] 98%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
@@ -54,6 +54,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   completion of 08-04-01. Use that worktree's launch record to avoid repeating the core release.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 08.7 (#511) passed [technical verification](phases/08.7-anatomy-of-a-crud-page-interactive-documentation-guide-511/08.7-VERIFICATION.md)
+  and [both maintainer checks](phases/08.7-anatomy-of-a-crud-page-interactive-documentation-guide-511/08.7-UAT.md).
+  The maintainer confirmed the explanations with scripts disabled and checked focus, placement and legibility
+  at desktop and phone widths. D-01–D-10 and AC-1–AC-9 belong to #511. MkDocs serves
+  `docs/js/anatomy.js` at `js/anatomy.js`. The [validation record](phases/08.7-anatomy-of-a-crud-page-interactive-documentation-guide-511/08.7-VALIDATION.md)
+  covers the local build with the documentation job's pinned packages.
 
 - Phase 08.6.2 (#506) passed [six technical checks](phases/08.6.2-issue-506/08.6.2-VERIFICATION.md)
   and [two maintainer checks](phases/08.6.2-issue-506/08.6.2-UAT.md). The [execution record](phases/08.6.2-issue-506/08.6.2-01-SUMMARY.md#review-follow-up)
@@ -286,6 +293,10 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - [Phase 08.6.1]: Only warnings include the fallback wording using mode 'hide'. Every unreadable resolution still logs once with strict mode off.
 - [Phase 08.6.2]: The initial five-file patch matched ea0d7f85. Review brought the core docs to 93a00dee. Keep skills 2279c311 separate and add both links to #506 after publication under #505.
 - [Phase 08.6.2]: The target decides visibility for each refusal. A disabled button has no usable URL or POST form, and the permission filter skips state.
+- [Phase 08.7]: Keep the five Markdown tables as the source for both script-free reading and interactive explanations.
+- [Phase 08.7]: Offset the narrow Orders, Documents and SKU markers while keeping all 28 revision 3 leader tips fixed.
+- [Phase 08.7]: Prepare the guide off the page and keep the original article if any section fails validation.
+- [Phase 08.7]: Keep names in a fixed grid above the selected explanation so switching by name preserves their positions.
 
 ### Pending Todos and Concerns
 
@@ -348,11 +359,12 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 08.6 inserted after Phase 8: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (URGENT)
 - Phase 08.6.1 inserted after Phase 08.6: issue 507 (URGENT)
 - Phase 08.6.2 inserted after Phase 08.6.1: issue 506 (URGENT)
+- Phase 08.7 inserted after Phase 08.6: Anatomy of a CRUD page — interactive documentation guide (#511) (URGENT)
 
 ## Session Continuity
 
-Last session: 2027-01-01T10:17:37.037Z
-Stopped at: Phase 08.6.2 complete for #506. Phase 8 remains paused at 08-04-02 in its launch worktree.
+Last session: 2027-01-01T16:57:41.262Z
+Stopped at: Phase 08.7 complete for #511. Phase 8 remains paused at 08-04-02 in its launch worktree.
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
@@ -398,6 +410,8 @@ Full prior state, decisions, quick-task ledger and checkpoints are preserved ver
 | Phase 08.6 P06 | 36min | 3 tasks | 6 files |
 | Phase 08.6.1 P01 | 4 min | 3 tasks | 6 files |
 | Phase 08.6.2 P01 | 3 min | 3 tasks | 5 files |
+| Phase 08.7 P01 | 10min | 3 tasks | 12 files |
+| Phase 08.7 P02 | 12min | 3 tasks | 7 files |
 
 ### Quick Tasks Completed
 

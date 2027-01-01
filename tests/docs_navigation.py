@@ -1,11 +1,14 @@
 """Docs-only navigation coverage; run with ``python -m unittest tests.docs_navigation``."""
 
+import json
 import re
+import unicodedata
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
+from xml.etree.ElementTree import TreeBuilder
 
 from markdown import Markdown
 from mkdocs.commands.build import build
@@ -56,7 +59,7 @@ class _ThemeReferencePage(HTMLParser):
             self.paragraph.append(data)
 
 
-class ThemeGalleryDocsTests(unittest.TestCase):
+class _BuiltDocsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.output = TemporaryDirectory()
@@ -64,21 +67,28 @@ class ThemeGalleryDocsTests(unittest.TestCase):
         cls.site = Path(cls.output.name)
         config = load_config(config_file=str(ROOT / "mkdocs.yml"), site_dir=str(cls.site), strict=True)
         build(config)
-        cls.theme_path = cls.site / "reference/theme/index.html"
-        cls.templates_path = cls.site / "reference/templates/index.html"
-        cls.theme = _ThemeReferencePage(cls.theme_path.read_text(encoding="utf-8"))
-        cls.templates = _ThemeReferencePage(cls.templates_path.read_text(encoding="utf-8"))
 
     def local_file(self, page, url):
+        self.assertTrue(url and url.strip(), url)
         parsed = urlsplit(url)
         self.assertFalse(parsed.scheme or parsed.netloc or parsed.query, url)
-        self.assertTrue(parsed.path, url)
+        self.assertTrue(parsed.path and not parsed.path.startswith("/"), url)
         path = (page.parent / unquote(parsed.path)).resolve()
         self.assertTrue(path.is_relative_to(self.site), url)
         if path.is_dir():
             path /= "index.html"
         self.assertTrue(path.is_file(), url)
         return path
+
+
+class ThemeGalleryDocsTests(_BuiltDocsTests):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.theme_path = cls.site / "reference/theme/index.html"
+        cls.templates_path = cls.site / "reference/templates/index.html"
+        cls.theme = _ThemeReferencePage(cls.theme_path.read_text(encoding="utf-8"))
+        cls.templates = _ThemeReferencePage(cls.templates_path.read_text(encoding="utf-8"))
 
     def test_built_gallery(self):
         gallery = self.theme
@@ -241,6 +251,290 @@ class ThemeGalleryDocsTests(unittest.TestCase):
         for url in ("../../assets/theming/missing.png", "https://example.com/image.png", "../../../outside.png"):
             with self.subTest(url=url), self.assertRaises(AssertionError):
                 self.local_file(self.theme_path, url)
+
+
+class _AnatomyPage(HTMLParser):
+    """Keep the rendered article or sidebar separate from the rest of the theme."""
+
+    def __init__(self, source, *, region=("itemprop", "articleBody")):
+        super().__init__()
+        self.region = region
+        self.depth = 0
+        self.tree = TreeBuilder()
+        self.styles = []
+        self.scripts = []
+        self.feed(source)
+        self.close()
+        self.root = self.tree.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "link" and attrs.get("rel") == "stylesheet":
+            self.styles.append(attrs["href"])
+        if tag == "script" and "src" in attrs:
+            self.scripts.append(attrs["src"])
+        key, value = self.region
+        if self.depth or attrs.get(key) == value:
+            self.depth += 1
+            self.tree.start(tag, attrs)
+
+    def handle_data(self, data):
+        if self.depth:
+            self.tree.data(data)
+
+    def handle_endtag(self, tag):
+        if self.depth:
+            self.tree.end(tag)
+            self.depth -= 1
+
+
+class AnatomyDocsTests(_BuiltDocsTests):
+    # Each crop has its own subject and pins. Each component has a single reference destination.
+    figures = {
+        "Page anatomy": (
+            "Acme Coffee · Orders",
+            [("orders", "Acme Coffee", "12345678")],
+            {
+                "Breadcrumb": "breadcrumb",
+                "Customer identity": "navbar",
+                "Section links": "navbar",
+                "Heading": "templates#crud-layout-template",
+                "Context buttons": "context_buttons",
+                "Page paragraph": "templates#snippet-variables",
+                "Main content": "templates#crud-layout-template",
+                "Row actions": "list_view#customizing-list-actions",
+            },
+        ),
+        "List view": (
+            "Documents",
+            [("documents", "Document 01", "12345"), ("authors", "Authors", "6")],
+            {
+                "Bulk toolbar": "bulk_actions#selection-on-tables-and-cards",
+                "Table": "list_view#table-with-django-tables2",
+                "Row selection": "bulk_actions#selection-on-tables-and-cards",
+                "Row action": "list_view#customizing-list-actions",
+                "Pagination": "list_view#pagination",
+                "Filter panel": "list_view#filtering-with-django-filter",
+            },
+        ),
+        "Card list": (
+            "Chores",
+            [("chores", "Take out the trash", "1234")],
+            {
+                "Grid": "card-list-view#card-container-class",
+                "Body and title": "card-list-view",
+                "Inline action": "card-list-view",
+                "Overflow menu": "action_menus#configuration",
+            },
+        ),
+        "Object detail": (
+            "Trail Runner Backpack",
+            [("product", "Trail Runner Backpack", "12345")],
+            {
+                "Property group": "object_detail_configuration#groups",
+                "Label": "object_detail_configuration#the-x-helper",
+                "Value": "object_detail_field_types",
+                "Badge": "object_detail_badges",
+                "Related link": "object_detail_links",
+            },
+        ),
+        "Form view": (
+            "Create product",
+            [("form", "invalid SKU", "123"), ("footer", "Save and Cancel", "45")],
+            {
+                "Field group": "create_view#form-classes",
+                "Field": "create_view#form-classes",
+                "Validation message": "create_view#form-processing-hooks",
+                "Save": "buttons#forms",
+                "Cancel": "buttons#cancel-links",
+            },
+        ),
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.guide = cls.site / "reference/anatomy/index.html"
+        cls.page = _AnatomyPage(cls.guide.read_text(encoding="utf-8"))
+        cls.article = cls.page.root
+
+    def test_assets(self):
+        def asset(urls, name):
+            matches = [url for url in urls if urlsplit(url).path.endswith(name)]
+            self.assertEqual(len(matches), 1, name)
+            published = self.local_file(self.guide, matches[0])
+            self.assertEqual(published, self.site / name)
+            self.assertEqual(published.read_bytes(), (ROOT / "docs" / name).read_bytes())
+            return urls.index(matches[0])
+
+        asset(self.page.styles, "css/anatomy.css")
+        prompts = asset(self.page.scripts, "js/ai-prompts.js")
+        self.assertGreater(asset(self.page.scripts, "js/anatomy.js"), prompts)
+
+    def test_entrances(self):
+        home = self.site / "index.html"
+        sidebar = _AnatomyPage(home.read_text(encoding="utf-8"), region=("aria-label", "Navigation menu")).root
+        links = [a.get("href") for a in sidebar.iter("a")]
+        self.assertEqual(links.count("reference/anatomy/"), 1)
+        destination = links[links.index("reference/") + 1]
+        self.assertEqual(destination, "reference/anatomy/")
+        self.assertEqual(self.local_file(home, destination), self.guide)
+
+        for source, preceding, heading in (
+            ("reference", "Reference", "core-views"),
+            ("getting_started", "Try it live", "follow-the-tutorial"),
+            ("getting_started/tutorial-1-setup", "flash messages", "the-model"),
+        ):
+            with self.subTest(article=source):
+                page = self.site / source / "index.html"
+                article = _AnatomyPage(page.read_text(encoding="utf-8")).root
+                links = [a for a in article.iter("a") if urlsplit(a.get("href", "")).path.endswith("anatomy/")]
+                self.assertEqual(len(links), 1)
+                self.assertEqual(links[0].text, "Anatomy of a CRUD page")
+                self.assertFalse(urlsplit(links[0].get("href")).fragment)
+                self.assertEqual(self.local_file(page, links[0].get("href")), self.guide)
+                position = list(article).index(article.find(f"h2[@id='{heading}']"))
+                self.assertIn(links[0], article[position - 1].findall("a"))
+                context = "".join(article[position - 2].itertext())
+                self.assertIn(preceding, context)
+                if heading == "the-model":
+                    self.assertLess(list(article).index(article.find("h2[@id='settings']")), position - 2)
+                    self.assertIn("project/crud_views.html", context)
+                    self.assertIn("cv_content", context)
+                if heading == "follow-the-tutorial":
+                    self.assertEqual(article[position + 1].tag, "ol")
+                    self.assertEqual(article[position + 2].tag, "h2")
+                    parts = [self.local_file(page, a.get("href")) for a in article[position + 1].iter("a")]
+                    expected = [
+                        "tutorial-1-setup",
+                        "tutorial-2-list",
+                        "tutorial-3-forms",
+                        "tutorial-4-detail",
+                        "tutorial-5-filters-permissions",
+                        "tutorial-6-books",
+                    ]
+                    self.assertEqual(parts, [page.parent / part / "index.html" for part in expected])
+
+        self.assertEqual(
+            self.local_file(self.guide, self.article.find(".//img").get("src")), self.site / "assets/anatomy/orders.png"
+        )
+        orders = " ".join("".join(self.article.find("div").itertext()).split())
+        for text in (
+            "Library tutorial",
+            "first Author list",
+            "sibling views",
+            "users with access",
+            "{% cv_navbar %}",
+            "no ViewSet navbar configured",
+        ):
+            self.assertIn(text, orders)
+
+    def assert_crops(self, section, crops):
+        shots = [el for el in section.iter("span") if "shot" in el.get("class", "").split()]
+        self.assertEqual(len(section.findall(".//img")), len(crops))
+        self.assertEqual(len(shots), len(crops))
+        numbers = []
+        for shot, (name, subject, pins) in zip(shots, crops, strict=True):
+            self.assertEqual(len(shot.findall("a")), 1, name)
+            link = shot.find("a")
+            image = link.find("img")
+            self.assertIsNotNone(image, name)
+            self.assertIn(subject, image.get("alt", ""))
+            self.assertIsNone(link.find(".//span[@class='pin']"))
+            expected = Path(f"assets/anatomy/{name}.png")
+            self.assertEqual(image.get("src"), link.get("href"))
+            for url in (image.get("src"), link.get("href")):
+                published = self.local_file(self.guide, url)
+                self.assertEqual(published, self.site / expected)
+                self.assertEqual(published.read_bytes(), (ROOT / "docs" / expected).read_bytes())
+            actual = [el.text for el in shot.findall("span[@class='pin']")]
+            self.assertEqual(actual, list(pins), name)
+            numbers.extend(actual)
+        self.assertEqual([el.text for el in section.findall(".//span[@class='pin']")], numbers)
+        return numbers
+
+    def assert_table(self, section, components, numbers):
+        (table,) = section.findall("table")
+        self.assertEqual(
+            [cell.text for cell in table.findall("thead/tr/th")],
+            ["#", "Component", "Purpose", "Container", "Configuration", "Styling"],
+        )
+        rows = table.findall("tbody/tr")
+        self.assertEqual(len(rows), len(components))
+        self.assertEqual([unicodedata.normalize("NFKC", row[0].text) for row in rows], numbers)
+        for row, (name, target) in zip(rows, components.items(), strict=True):
+            self.assertEqual(len(row.findall("td")), 6, name)
+            self.assertTrue(all("".join(cell.itertext()).strip() for cell in row), name)
+            self.assertEqual(len(row[1].findall("a")), 1, name)
+            link = row[1].find("a")
+            self.assertEqual(link.text, name)
+            page, _, fragment = target.partition("#")
+            url = link.get("href")
+            published = self.local_file(self.guide, url)
+            self.assertEqual(published, self.site / f"reference/{page}/index.html")
+            self.assertEqual(urlsplit(url).fragment, fragment)
+            if fragment:
+                self.assertIn(f'id="{fragment}"', published.read_text(encoding="utf-8"))
+
+    def test_figures(self):
+        body = list(self.article)
+        headings = self.article.findall("h2")
+        self.assertEqual([heading.text for heading in headings], list(self.figures))
+        sections = [el for el in body if "crud-anatomy" in el.get("class", "").split()]
+        self.assertEqual(len(sections), len(headings))
+        for heading, section in zip(headings, sections, strict=True):
+            with self.subTest(section=heading.text):
+                caption, crops, components = self.figures[heading.text]
+                self.assertIs(body[body.index(heading) + 1], section)
+                self.assertEqual(section.findtext("p[@class='admonition-title']"), caption)
+                numbers = self.assert_crops(section, crops)
+                self.assert_table(section, components, numbers)
+
+        orders = sections[0].findall("table/tbody/tr")
+        code = [[el.text for el in row.iter("code")] for row in orders]
+        self.assertIn("Create", "".join(orders[4][2].itertext()))
+        for text in ("{% cv_context_actions object %}", "cv_context_actions", "context:container"):
+            self.assertIn(text, code[4])
+        for text in (
+            'cv_paragraph_template_code = "Orders for {{ parent_object }}"',
+            "cv_paragraph_template",
+            "{% cv_paragraph %}",
+        ):
+            self.assertIn(text, code[5])
+        purpose = "".join(orders[5][2].itertext())
+        self.assertIn("List of all Orders", purpose)
+        self.assertIn("“Orders”", purpose)
+        self.assertIn("Orders for Acme Coffee", "".join(orders[5][4].itertext()))
+        self.assertIn("Update", "".join(orders[7][2].itertext()))
+        for text in ("{% cv_list_action_group record as group %}", "cv_list_actions", "list:container"):
+            self.assertIn(text, code[7])
+        for section, label in (
+            (sections[1], "Filters on the Authors list"),
+            (sections[4], "Form footer · Intermediate fields omitted"),
+        ):
+            paragraphs = section.findall("p")
+            first, second = [i for i, p in enumerate(paragraphs) if p.find(".//img") is not None]
+            self.assertEqual(second, first + 2)
+            self.assertIn(label, "".join(paragraphs[first + 1].itertext()))
+
+        product = sections[3].findall("table/tbody/tr")
+        form = sections[4].findall("table/tbody/tr")
+        self.assertIn("is_active", "".join(product[3].itertext()))
+        self.assertIn('x("supplier", link="supplier-detail")', "".join(product[4].itertext()))
+        self.assertIn('Column4("sku")', "".join(form[1].itertext()))
+        self.assertIn("form:column-4", "".join(form[1][5].itertext()))
+        self.assertIn("trail-runner", "".join(form[2].itertext()))
+        self.assertIn("form:submit", "".join(form[3].itertext()))
+        self.assertIn("form:cancel-tag", "".join(form[4].itertext()))
+
+    def test_search(self):
+        index = json.loads((self.site / "search/search_index.json").read_text(encoding="utf-8"))
+        entries = {entry["location"]: entry["text"] for entry in index["docs"]}
+        for heading, (_, _, components) in self.figures.items():
+            location = "reference/anatomy/#" + heading.lower().replace(" ", "-")
+            text = " ".join(unicodedata.normalize("NFKC", entries[location]).split())
+            for number, name in enumerate(components, 1):
+                self.assertIn(f"{number} {name}", text, location)
 
 
 def _migration_inventory(source, config):

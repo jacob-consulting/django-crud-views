@@ -462,12 +462,17 @@
       "number": "08.6.2",
       "name": "issue 506",
       "status": "complete"
+    },
+    {
+      "number": "08.7",
+      "name": "Anatomy of a CRUD page — interactive documentation guide (#511)",
+      "status": "complete"
     }
   ],
   "next": {
-    "command": "$gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 85 of 93 · 98% · executing"
+    "command": "$gsd-progress",
+    "label": "Review the paused Phase 8 launch",
+    "reason": "Phase 08.7 is complete. Phase 8 awaits maintainer approval at 08-04-02 in its launch worktree."
   },
-  "updated_at": "2027-01-01T10:16:45.635Z"
+  "updated_at": "2027-01-01T16:57:41.262Z"
 }

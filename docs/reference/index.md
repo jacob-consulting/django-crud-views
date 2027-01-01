@@ -1,5 +1,8 @@
 # Reference
 
+Start with [Anatomy of a CRUD page](anatomy.md) to find the setting, template or class key
+behind a button, field or other part of the page.
+
 ## Core views
 
 - [ListView](list_view.md) — display a list of model instances with tables and filters

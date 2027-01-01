@@ -19,6 +19,11 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Phase 08.7 (#511) links 28 parts of five illustrated CRUD examples to their configuration and styling.
+  Readers can select a number or a name, or use the same linked tables with JavaScript disabled.
+  The [technical checks](phases/08.7-anatomy-of-a-crud-page-interactive-documentation-guide-511/08.7-VERIFICATION.md) and
+  [both maintainer checks](phases/08.7-anatomy-of-a-crud-page-interactive-documentation-guide-511/08.7-UAT.md) passed.
+
 - ✓ Phase 08.6.2 (#506) aligns 12 reference and FAQ passages with six companion skill passages.
   The guides explain when child links check access and why a disabled button has no usable URL or POST form.
   All [six technical checks](phases/08.6.2-issue-506/08.6.2-VERIFICATION.md) and
@@ -274,6 +279,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Build the interactive explanations from the Markdown tables | Maintaining each description and reference link in one place keeps the guide searchable and readable without scripts. | Phase 08.7 verified all 28 entries in both modes. |
 | Explain display rules and request authorization separately | A permission filter can pass while state blocks the action. Skipping a column's display check affects only that column. | Phase 08.6.2 verified both refusal mappings and the destination's independent request check. |
 | Test each tutorial part in a separate Django project | The finished example can hide missing imports, URLs or views in earlier lessons. | Phase 06.69 verifies all six checkpoints against an installed package and checks that a premature detail link fails on a populated list. |
 | Identify the caller in the shared runtime diagnostic | Each caller knows the action or view. Direct queries can run without rendering a control. | Phase 08.6.1 verified the same owner in both modes and one warning per unreadable resolution. |
@@ -416,4 +422,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated 2027-01-01 — Phase 08.6.2 verified for #506*
+*Last updated 2027-01-01 — Phase 08.7 verified for #511*

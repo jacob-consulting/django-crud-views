@@ -466,13 +466,13 @@
     {
       "number": "08.7",
       "name": "Anatomy of a CRUD page — interactive documentation guide (#511)",
-      "status": "in_progress"
+      "status": "complete"
     }
   ],
   "next": {
-    "command": "$gsd-verify-work 08.7",
-    "label": "Review the rendered guide",
-    "reason": "Phase 08.7 awaits two maintainer checks for issue #511"
+    "command": "$gsd-progress",
+    "label": "Review the paused Phase 8 launch",
+    "reason": "Phase 08.7 is complete. Phase 8 awaits maintainer approval at 08-04-02 in its launch worktree."
   },
-  "updated_at": "2027-01-01T16:32:28.226Z"
+  "updated_at": "2027-01-01T16:57:41.262Z"
 }

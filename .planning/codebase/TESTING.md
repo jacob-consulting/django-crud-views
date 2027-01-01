@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
-last_mapped_at: 2026-12-31
+last_mapped_commit: f5fdd1db925cd6eabf6e3cb49dc181a6777d9705
+last_mapped_at: 2027-01-01
 ---
 # Testing Patterns
 
-**Analysis Date:** 2026-12-31
+**Analysis Date:** 2027-01-01
 
 ## Test Framework
 
@@ -48,7 +48,7 @@ npm run test:integration
 **Location**
 
 - Put package tests under `tests/test1/` and Django declarations in `tests/test1/app/`. Use the local fixtures in `tests/test1/od/conftest.py` for object detail cases.
-- Keep demo-specific tests with the example app, such as `examples/bootstrap5/library/tests.py`. Use `tests/js/` for JavaScript units and `tests/js-integration/` for Python and JavaScript integration.
+- Keep demo-specific tests with the example app, such as `examples/bootstrap5/library/tests.py`. Use `tests/js/` for JavaScript units and `tests/js-integration/` for integration cases. Run the latter with `npm run test:integration` using `vitest.integration.config.js`.
 
 **Naming**
 
@@ -165,6 +165,7 @@ pytest tests -n auto --cov --cov-report=term-missing --cov-report=xml
 - The separate `dependency_floors` session checks exact declared runtime minima on Python 3.12, then runs both recorder modes with four workers. `noxfile.py` also defines focused `crispy_floor` sessions and a manual `manage_report_floor` session requiring a fresh `CV_MANAGE_SCHEMA_EXPORT_DIR`.
 - `.github/workflows/lint.yml` runs `nox -s package` to build wheel and sdist and validate them with `scripts/check_dist.py` and `scripts/check_navigation_dist.py`. The i18n session uses GNU gettext, `scripts/check_i18n.py` and `tests/test1/test_i18n_guard.py`.
 - `.github/workflows/docs.yml` runs `tests/docs_navigation.py` through unittest and builds MkDocs in strict mode. Keep documentation contracts aligned with feature tests such as `tests/test1/test_bulk_docs.py` and `tests/test1/test_changelog.py`.
+- Check reference links and label-mode anchors in `docs/reference/action_menus.md` and `docs/reference/context_buttons.md` with `tests/test1/test_label_mode_docs.py`. For bulk action text and index entries in `docs/reference/guardian.md` and `docs/reference/index.md`, use `tests/test1/test_bulk_docs.py`.
 - Run the published Python examples from `docs/reference/inaccessible_actions.md` with `tests/test1/test_inaccessible_actions_docs.py`. Execute dependent fences in one namespace, give independent examples fresh ViewSets and restore the registry and vocabulary cache. Check the reference tables, cross-links, stability inventory and changelog in the same suite.
 - Check both mixed mappings in `tests/test1/test_inaccessible_actions_context.py`, `tests/test1/test_inaccessible_actions_list.py` and `tests/test1/test_inaccessible_actions_card.py`. Verify hidden controls disappear and disabled controls carry the refusal reason without a trigger. Cover overflow menus in `tests/test1/test_action_menus_context.py`, `tests/test1/test_action_menus_list.py` and `tests/test1/test_action_menus_card.py`.
 - Exercise child-link parity with the target view's policy in `tests/test1/test_table_link_access.py`. Check the single provenance row and source in `tests/test1/test_manage_provenance.py`, its display in `tests/test1/test_manage_presentation.py` and native JSON values in `tests/test1/test_manage_export.py`.
@@ -198,4 +199,4 @@ with pytest.raises(ImproperlyConfigured, match="already registered"):
 
 ---
 
-*Testing analysis: 2026-12-31*
+*Testing analysis: 2027-01-01*

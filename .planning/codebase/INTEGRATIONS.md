@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
-last_mapped_at: 2026-12-31
+last_mapped_commit: f5fdd1db925cd6eabf6e3cb49dc181a6777d9705
+last_mapped_at: 2027-01-01
 ---
 # External Integrations
 
-**Analysis Date:** 2026-12-31
+**Analysis Date:** 2027-01-01
 
 ## APIs & External Services
 
@@ -47,6 +47,7 @@ last_mapped_at: 2026-12-31
 - `src/crud_views/lib/view/base.py` implements permission checks for protected views. Configure the manage group through `CRUD_VIEWS_MANAGE_GROUP` in `src/crud_views/lib/settings.py`.
 - For refused application actions, `src/crud_views/lib/view/visibility.py` prioritizes permission denial over disabled state. `src/crud_views/lib/view/base.py` resolves the display policy from `cv_inaccessible_actions`, then ViewSet `inaccessible_actions`, then `CRUD_VIEWS_INACCESSIBLE_ACTIONS`. Denied manage actions stay hidden as documented in `docs/reference/settings.md`.
 - For object permissions install the `guardian` extra and configure `guardian.backends.ObjectPermissionBackend` alongside Django's model backend as in `tests/test1/conftest.py`. Use `GuardianViewSet` from `src/crud_views_guardian/lib/viewset.py` and its matching views in `src/crud_views_guardian/lib/views.py`.
+- `GuardianViewSet.default_permissions` in `src/crud_views_guardian/lib/viewset.py` uses Guardian’s configured content type to discover permissions. Follow `docs/reference/guardian.md` when setting `GUARDIAN_GET_CONTENT_TYPE` for proxies or polymorphic models.
 
 ## Monitoring & Observability
 
@@ -93,4 +94,4 @@ last_mapped_at: 2026-12-31
 
 ---
 
-*Integration audit: 2026-12-31*
+*Integration audit: 2027-01-01*

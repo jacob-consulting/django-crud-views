@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
-last_mapped_at: 2026-12-31
+last_mapped_commit: f5fdd1db925cd6eabf6e3cb49dc181a6777d9705
+last_mapped_at: 2027-01-01
 ---
-<!-- refreshed: 2026-12-31 -->
+<!-- refreshed: 2027-01-01 -->
 # Codebase Structure
 
-**Analysis Date:** 2026-12-31
+**Analysis Date:** 2027-01-01
 
 ## Directory Layout
 
@@ -83,6 +83,7 @@ django-crud-views/
 - Start at `src/crud_views/lib/view/base.py` for dispatch, links and context. Follow `src/crud_views/lib/view/meta.py` for class registration.
 - Inspect `src/crud_views/lib/ancestors.py`, `src/crud_views/lib/ancestor_policy.py` and `src/crud_views/lib/ancestor_db.py` together for nested access.
 - Follow `src/crud_views/lib/link_access.py` for target availability and `src/crud_views/lib/view/action_menu.py` for placement.
+- Trace toolbar rendering through `src/crud_views/lib/view/button_data.py` and `src/crud_views/templates/crud_views/tags/button/action.html`. See `docs/reference/context_buttons.md` for context lookup and `docs/reference/action_menus.md` for label modes and placement.
 - Use `src/crud_views/lib/view/visibility.py` for declaration validation, refusal modes and resolved button data. Follow `src/crud_views/lib/view/buttons.py` for context targets and `src/crud_views/lib/views/card.py` for card targets.
 - Trace checked child cells from `src/crud_views/lib/table/columns.py` to `src/crud_views/templates/crud_views/columns/child_disabled.html`. Inspect presentation provenance in `src/crud_views/lib/views/manage.py` and the public contract in `docs/reference/inaccessible_actions.md`.
 - Use `src/crud_views/lib/views/mixins.py` for shared form processing and `src/crud_views/lib/resource.py` for non-ORM views.
@@ -133,4 +134,4 @@ django-crud-views/
 
 ---
 
-*Structure analysis: 2026-12-31*
+*Structure analysis: 2027-01-01*

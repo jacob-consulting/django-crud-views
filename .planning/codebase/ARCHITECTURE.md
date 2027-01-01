@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
-last_mapped_at: 2026-12-31
+last_mapped_commit: f5fdd1db925cd6eabf6e3cb49dc181a6777d9705
+last_mapped_at: 2027-01-01
 ---
-<!-- refreshed: 2026-12-31 -->
+<!-- refreshed: 2027-01-01 -->
 # Architecture
 
-**Analysis Date:** 2026-12-31
+**Analysis Date:** 2027-01-01
 
 ## System Overview
 
@@ -98,9 +98,11 @@ The host owns models, forms and URL inclusion. Follow the complete example from 
 
 1. Check permission before evaluating action state. `_link_access()` returns `permission` on denial and `state` when an authorized action is disabled. `_link_ctx()` translates the outcome into `cv_access` and `cv_action_enabled` (`src/crud_views/lib/link_access.py:144`).
 2. Read the target's `cv_get_inaccessible_actions()` in `src/crud_views/lib/view/base.py:500`. The first non-None declaration wins in view, ViewSet, setting order. Treat the whole value as read-only. A single mode covers both reasons. A dict must supply exactly `permission` and `state`, each set to `hide` or `disable`.
-3. Sibling and context buttons use the target's `cv_get_dict()` (`src/crud_views/lib/view/base.py:755`, `src/crud_views/lib/view/buttons.py`). Card actions use the sibling or child class in `src/crud_views/lib/views/card.py:47`. Resolve visibility before splitting inline and overflow actions in `src/crud_views/lib/view/action_menu.py`.
+3. Plain view keys use the target's `cv_get_dict()` (`src/crud_views/lib/view/base.py:755`). Named context buttons use `get_context()` in `src/crud_views/lib/view/buttons.py`. Card actions use the sibling or child class in `src/crud_views/lib/views/card.py:47`. Resolve visibility before splitting inline and overflow actions in `src/crud_views/lib/view/action_menu.py`.
 4. `cv_resolve_action()` returns a copy for usable actions before checking the policy. For refusals, permission takes precedence. The shared private `_inaccessible_action_mode()` selects the mode. Hidden actions return None. Disabled data carries `cv_disabled=True`, `cv_disabled_reason` and `cv_url=None` (`src/crud_views/lib/view/visibility.py`).
 5. Checked `LinkChildColumn` uses the row as immediate parent and passes the child target's declaration and refusal outcome directly to the same helper. Hide returns an empty cell. Disable renders `src/crud_views/templates/crud_views/columns/child_disabled.html` with an empty URL on a per-cell copy (`src/crud_views/lib/table/columns.py:65`).
+
+For custom toolbar loops, use `cv_get_context_buttons()` for resolved dictionaries. The list and context group methods use `cv_resolved_actions()` to retain each configured key for placement (`src/crud_views/lib/view/base.py:895`). The rendering tag passes resolved data through `cv_button_data()` to the leaf template (`src/crud_views/templatetags/crud_views.py`, `src/crud_views/lib/view/button_data.py`).
 
 ### Form and action writes
 
@@ -159,4 +161,4 @@ A direct save in a custom POST handler can skip transaction and commit hooks. Ex
 
 ---
 
-*Architecture analysis: 2026-12-31*
+*Architecture analysis: 2027-01-01*

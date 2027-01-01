@@ -1,11 +1,11 @@
 ---
-last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
-last_mapped_at: 2026-12-31
+last_mapped_commit: f5fdd1db925cd6eabf6e3cb49dc181a6777d9705
+last_mapped_at: 2027-01-01
 ---
-<!-- refreshed: 2026-12-31 -->
+<!-- refreshed: 2027-01-01 -->
 # Codebase Concerns
 
-**Analysis Date:** 2026-12-31
+**Analysis Date:** 2027-01-01
 
 The distribution declares `1.0.0rc1` in `pyproject.toml`. Review the Unreleased entries in `CHANGELOG.md` and the corresponding migration guidance in `docs/migrating-1.0.md` when assessing application impact.
 
@@ -74,6 +74,11 @@ The distribution declares `1.0.0rc1` in `pyproject.toml`. Review the Unreleased 
 - Current mitigation. The Resource loader receives the URL kwargs. Experimental navigation checks registered CRUD destinations and validates literal URLs. The provider owns authorization for ordinary destinations and source selection. See `docs/reference/resources.md` and `docs/experimental/navigation.md`.
 - Recommendations. Scope Resource reads to the URL parent and authorize navigation data before building nodes. Re-resolve navigation when permissions need to be current. Design compensation for external Resource writes where required. The Resource mixin defaults to `cv_atomic=False` in `src/crud_views/lib/resource.py`.
 
+### Guardian child creation
+
+- Risk. Choosing the create view variant changes the grants required for a nested form. `GuardianCreateViewPermissionRequired` bypasses the child model's add permission. The default ancestor policy requires change on the immediate parent, and the create state hook receives that parent. An unprotected parent or disabled cascade can remove the parent permission requirement. See `src/crud_views_guardian/lib/mixins.py`, `src/crud_views/lib/ancestors.py` and `docs/reference/guardian.md`.
+- Recommendations. Use core `CreateViewPermissionRequired` when the child model's add permission is also required. Exercise the button and direct request together with `tests/test1/test_ancestor_guardian.py` and `tests/test1/test_action_enabled.py`.
+
 ### Guardian grant lifetime
 
 - Risk and mitigation. The Guardian checker is attached to the supplied Python user in `src/crud_views_guardian/lib/permissions.py`. Grants and denials are reused for that object's lifetime. Destination checks and state hooks still run independently.
@@ -110,6 +115,7 @@ The distribution declares `1.0.0rc1` in `pyproject.toml`. Review the Unreleased 
 
 | Area | Constraint and safe modification | Coverage |
 |---|---|---|
+| Manual context buttons | In `src/crud_views/templatetags/crud_views.py`, `cv_context_has_permission` takes a registered view key and checks permission alone. The button, URL and form tags take button keys. A refused action can render a disabled button while its URL is `None` and its POST form is absent. Preserve these distinctions in custom layouts and handle `cv_disabled` in custom templates. See `docs/reference/context_buttons.md`. | `tests/test1/test_context_button_permission_filter.py`, `tests/test1/test_context_actions_post.py` and `tests/test1/test_inaccessible_actions_context.py`. |
 | Project check discovery | Call `url_configuration_loaded()` in `src/crud_views/checks.py` before `ViewSet.registered()` in `src/crud_views/lib/viewset/__init__.py`. The tuple fixes membership while each ViewSet's views remain live. Traversal can succeed during an unfinished import. Checks requiring complete discovery should report failed traversal and stop as in `docs/reference/check_ids.md`. Guardian checks in `src/crud_views_guardian/checks.py` still inspect available registrations on failure. | `tests/test1/test_project_checks.py` and `tests/test1/test_viewset_registry.py`. |
 | Request check ordering | Call `super()` in cooperative overrides in `src/crud_views/lib/view/base.py` and `src/crud_views_guardian/lib/mixins.py`. Core permission checks and nested Guardian parent checks can enforce state before the project hook. Guardian object views enforce permission and state in each `get_object()`. The synthetic GET in `src/crud_views/lib/access_trace_runner.py` skips shared dispatch state without native GET support. Exercise POST directly. | `tests/test1/test_check_request.py`, `tests/test1/test_access_trace_safety.py` and `tests/test1/test_permissions_and_access_docs.py`. |
 | Target visibility | Use `cv_get_inaccessible_actions()` on the target in `src/crud_views/lib/view/base.py`. The view, ViewSet and setting supply the first declared value as a whole. Treat the returned dict as read-only. Buttons and checked child links use the shared lookup in `src/crud_views/lib/view/visibility.py` and `src/crud_views/lib/table/columns.py`. Overriding the query method `cv_get_inaccessible_action_mode()` affects callers of that method alone. | `tests/test1/test_inaccessible_actions_resolve.py`, `tests/test1/test_inaccessible_actions_context.py`, `tests/test1/test_inaccessible_actions_card.py`, `tests/test1/test_inaccessible_actions_list.py` and `tests/test1/test_table_link_access.py`. |
@@ -159,4 +165,4 @@ No critical feature gap surfaced in the source inspection. The implemented relea
 
 ---
 
-*Concerns audit: 2026-12-31*
+*Concerns audit: 2027-01-01*

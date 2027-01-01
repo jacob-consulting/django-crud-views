@@ -1,10 +1,10 @@
 ---
-last_mapped_commit: 2137e75f90fb7ac711f1ff7175005f28393f240c
-last_mapped_at: 2026-12-31
+last_mapped_commit: f5fdd1db925cd6eabf6e3cb49dc181a6777d9705
+last_mapped_at: 2027-01-01
 ---
 # Coding Conventions
 
-**Analysis Date:** 2026-12-31
+**Analysis Date:** 2027-01-01
 
 ## Naming Patterns
 
@@ -88,7 +88,7 @@ cv_success_key = "list"
 
 - Explain constraints that affect maintenance. For example, `src/crud_views/lib/viewset/__init__.py` explains why caller input is saved before validators fill defaults. Document version-specific test selections beside their definitions in `noxfile.py`.
 
-**JSDoc/TSDoc**
+**Docstrings**
 
 - Use Python docstrings for public hooks and session contracts. See `src/crud_views/lib/views/create.py` and `noxfile.py`.
 
@@ -122,4 +122,4 @@ cv_success_key = "list"
 
 ---
 
-*Convention analysis: 2026-12-31*
+*Convention analysis: 2027-01-01*

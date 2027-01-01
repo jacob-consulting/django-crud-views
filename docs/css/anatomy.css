@@ -11,14 +11,18 @@
     background: white;
 }
 
-.rst-content .crud-anatomy > p {
+.rst-content .crud-anatomy > p,
+.rst-content .crud-anatomy .admonition-title,
+.rst-content .anatomy-scene > p,
+.rst-content .anatomy-key > .anatomy-label {
     margin: 0;
     padding: 1rem clamp(12px, 2vw, 28px);
     line-height: 1.55;
     overflow-wrap: anywhere;
 }
 
-.rst-content .crud-anatomy .admonition-title {
+.rst-content .crud-anatomy .admonition-title,
+.rst-content .anatomy-key > .anatomy-label {
     border-bottom: 1px solid var(--line);
     border-radius: 10px 10px 0 0;
     background: #f2f6f7;
@@ -105,6 +109,7 @@
 
 /* The theme wraps tables only when its script runs. Keep scrolling local in either case. */
 .rst-content .crud-anatomy > table,
+.rst-content .crud-anatomy details > table,
 .rst-content .crud-anatomy .wy-table-responsive {
     display: block;
     overflow-x: auto;
@@ -164,4 +169,179 @@
     white-space: normal;
     overflow-wrap: anywhere;
     font-size: 0.9em;
+}
+
+/* The five examples share the same heading links with the sidebar and search. */
+.anatomy-nav,
+.anatomy-pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(16px, 2vw, 36px);
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid #becbce;
+}
+
+.anatomy-nav a,
+.anatomy-pager a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    gap: 0.5rem;
+    border-bottom: 3px solid transparent;
+    color: #435c66;
+    font-weight: bold;
+    font-size: 0.94rem;
+}
+
+.anatomy-nav span {
+    font-size: 0.8rem;
+}
+
+.anatomy-nav a:is([aria-current="location"], :hover),
+.anatomy-pager a:hover {
+    color: #026955;
+    border-color: currentColor;
+}
+
+.anatomy-pager a[rel="next"] {
+    margin-left: auto;
+}
+
+.crud-anatomy:has(.anatomy-layout) {
+    container-type: inline-size;
+}
+
+.anatomy-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 850px) {
+    .anatomy-layout {
+        grid-template-columns: minmax(0, 1.9fr) minmax(345px, 1fr);
+    }
+
+    .anatomy-key {
+        border-left: 1px solid var(--line);
+    }
+}
+
+.anatomy-visual,
+.anatomy-key {
+    min-width: 0;
+}
+
+.rst-content .anatomy-key > .anatomy-label {
+    border-radius: 0 10px 0 0;
+    font-weight: bold;
+}
+
+.anatomy-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+}
+
+.crud-anatomy button,
+.crud-anatomy summary {
+    cursor: pointer;
+}
+
+.anatomy-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.65rem;
+    min-height: 48px;
+    text-align: left;
+    border: 0;
+    background: white;
+    color: #223a44;
+    font-family: inherit;
+    font-size: 0.93rem;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.anatomy-choice::before {
+    content: attr(data-number);
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 23px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--marker);
+    color: white;
+    font-size: 0.8rem;
+}
+
+.anatomy-choice:hover,
+.anatomy-choice[aria-expanded="true"] {
+    color: #026955;
+    background: #e7f5ef;
+    box-shadow: inset 0 -3px #026955;
+}
+
+.crud-anatomy .pin:is([aria-pressed="true"], :hover) {
+    z-index: 1;
+    background: #802600;
+    box-shadow: 0 0 0 4px #f4b196;
+}
+
+.anatomy-note {
+    overflow-wrap: anywhere;
+    border-top: 1px solid var(--line);
+    padding: 1rem;
+    background: #f1faf6;
+}
+
+.anatomy-note a,
+.crud-anatomy summary {
+    color: #026955;
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.anatomy-note > a {
+    display: inline-block;
+    scroll-margin-bottom: 7rem;
+}
+
+.rst-content .anatomy-note p {
+    margin: 0.55rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.anatomy-note strong {
+    margin-right: 0.3rem;
+    color: #284f49;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.rst-content .anatomy-note code {
+    color: #035348;
+    background: #e6eeed;
+    border: none;
+    box-decoration-break: clone;
+}
+
+.crud-anatomy summary {
+    padding: 1rem;
+    border-block: 1px solid var(--line);
+}
+
+:is(.anatomy-nav, .anatomy-pager, .crud-anatomy) :focus-visible,
+.anatomy-nav ~ h2:focus-visible {
+    outline: 3px solid #1264ab;
+    outline-offset: 2px;
+}
+
+.crud-anatomy .anatomy-choice:focus-visible {
+    outline-offset: -3px;
 }

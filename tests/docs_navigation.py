@@ -254,19 +254,21 @@ class ThemeGalleryDocsTests(_BuiltDocsTests):
 
 
 class _AnatomyPage(HTMLParser):
-    """Keep the rendered Markdown tree, excluding the theme's navigation and footer."""
+    """Keep the rendered article or sidebar separate from the rest of the theme."""
 
-    def __init__(self, source):
+    def __init__(self, source, *, region=("itemprop", "articleBody")):
         super().__init__()
+        self.region = region
         self.depth = 0
         self.tree = TreeBuilder()
         self.feed(source)
         self.close()
-        self.article = self.tree.close()
+        self.root = self.tree.close()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if self.depth or attrs.get("itemprop") == "articleBody":
+        key, value = self.region
+        if self.depth or attrs.get(key) == value:
             self.depth += 1
             self.tree.start(tag, attrs)
 
@@ -347,7 +349,65 @@ class AnatomyDocsTests(_BuiltDocsTests):
     def setUpClass(cls):
         super().setUpClass()
         cls.guide = cls.site / "reference/anatomy/index.html"
-        cls.article = _AnatomyPage(cls.guide.read_text(encoding="utf-8")).article
+        cls.article = _AnatomyPage(cls.guide.read_text(encoding="utf-8")).root
+
+    def test_entrances(self):
+        home = self.site / "index.html"
+        sidebar = _AnatomyPage(home.read_text(encoding="utf-8"), region=("aria-label", "Navigation menu")).root
+        links = [a.get("href") for a in sidebar.iter("a")]
+        self.assertEqual(links.count("reference/anatomy/"), 1)
+        destination = links[links.index("reference/") + 1]
+        self.assertEqual(destination, "reference/anatomy/")
+        self.assertEqual(self.local_file(home, destination), self.guide)
+
+        for source, preceding, heading in (
+            ("reference", "Reference", "core-views"),
+            ("getting_started", "Try it live", "follow-the-tutorial"),
+            ("getting_started/tutorial-1-setup", "flash messages", "the-model"),
+        ):
+            with self.subTest(article=source):
+                page = self.site / source / "index.html"
+                article = _AnatomyPage(page.read_text(encoding="utf-8")).root
+                links = [a for a in article.iter("a") if urlsplit(a.get("href", "")).path.endswith("anatomy/")]
+                self.assertEqual(len(links), 1)
+                self.assertEqual(links[0].text, "Anatomy of a CRUD page")
+                self.assertFalse(urlsplit(links[0].get("href")).fragment)
+                self.assertEqual(self.local_file(page, links[0].get("href")), self.guide)
+                position = list(article).index(article.find(f"h2[@id='{heading}']"))
+                self.assertIn(links[0], article[position - 1].findall("a"))
+                context = "".join(article[position - 2].itertext())
+                self.assertIn(preceding, context)
+                if heading == "the-model":
+                    self.assertLess(list(article).index(article.find("h2[@id='settings']")), position - 2)
+                    self.assertIn("project/crud_views.html", context)
+                    self.assertIn("cv_content", context)
+                if heading == "follow-the-tutorial":
+                    self.assertEqual(article[position + 1].tag, "ol")
+                    self.assertEqual(article[position + 2].tag, "h2")
+                    parts = [self.local_file(page, a.get("href")) for a in article[position + 1].iter("a")]
+                    expected = [
+                        "tutorial-1-setup",
+                        "tutorial-2-list",
+                        "tutorial-3-forms",
+                        "tutorial-4-detail",
+                        "tutorial-5-filters-permissions",
+                        "tutorial-6-books",
+                    ]
+                    self.assertEqual(parts, [page.parent / part / "index.html" for part in expected])
+
+        self.assertEqual(
+            self.local_file(self.guide, self.article.find(".//img").get("src")), self.site / "assets/anatomy/orders.png"
+        )
+        orders = " ".join("".join(self.article.find("div").itertext()).split())
+        for text in (
+            "Library tutorial",
+            "first Author list",
+            "sibling views",
+            "users with access",
+            "{% cv_navbar %}",
+            "no ViewSet navbar configured",
+        ):
+            self.assertIn(text, orders)
 
     def assert_crops(self, section, crops):
         shots = [el for el in section.iter("span") if "shot" in el.get("class", "").split()]

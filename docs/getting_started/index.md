@@ -10,6 +10,10 @@ code can therefore work before all the finished example's features have been int
     The [Library example](https://django-crud-views-demo.onrender.com/library/author/) in the live demo shows this in
     action — log in as `alice` / `alice`. See [Live demo](demo.md) for data resets and wake-up time.
 
+Curious about a button on the page? Open [Anatomy of a CRUD page](../reference/anatomy.md)
+and select a numbered marker on **Acme Coffee → Orders** to see what the component does
+and where to customize it.
+
 ## Follow the tutorial
 
 1. [Part 1 — Setup & first ViewSet](tutorial-1-setup.md)

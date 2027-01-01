@@ -5,11 +5,11 @@ current_phase: "08.7"
 current_phase_name: "Anatomy of a CRUD page — interactive documentation guide (#511)"
 current_plan: 2
 status: verifying
-stopped_at: Completed 08.7-02-PLAN.md. Phase 8 remains paused at 08-04-02 in its launch worktree.
-last_updated: "2027-01-01T15:52:10.792Z"
+stopped_at: Phase 08.7 awaits two maintainer checks. Phase 8 remains paused at 08-04-02 in its launch worktree.
+last_updated: "2027-01-01T16:32:28.226Z"
 last_activity: 2027-01-01
-last_activity_desc: Added tutorial links and verified the interactive guide for 08.7-02 in Chromium.
-state_head: cea72639d90b24128c4811237f6cad7f43744f06
+last_activity_desc: Verified the 08.7 guide and saved two maintainer checks for #511.
+state_head: 7bc1b333fbee4292b98984be01c1615b5ab77967
 progress:
   total_phases: 94
   completed_phases: 91
@@ -33,9 +33,9 @@ See [PROJECT.md](PROJECT.md) (updated 2027-01-01), [ROADMAP.md](ROADMAP.md) and 
 Phase: 08.7 (Anatomy of a CRUD page — interactive documentation guide (#511)) — VERIFYING
 Current Plan: 2
 Total Plans in Phase: 2
-Status: Both plans executed. Phase verification and human acceptance are pending.
-Last activity: 2027-01-01 — Added tutorial links and verified the interactive guide for 08.7-02 in Chromium.
-Next: Verify Phase 08.7 and review the rendered examples. Add the two links to #506 after publication under #505. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
+Status: Both plans executed. Automated checks passed. The two maintainer checks remain pending.
+Last activity: 2027-01-01 — Verified the 08.7 guide and saved two maintainer checks for #511.
+Next: Run `$gsd-verify-work 08.7` to review the explanations and the desktop and phone layouts. Add the two links to #506 after publication under #505. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 94 (93 active)
@@ -356,9 +356,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2027-01-01T15:51:51.943Z
-Stopped at: Completed 08.7-02-PLAN.md. Phase 8 remains paused at 08-04-02 in its launch worktree.
-Resume file: None
+Last session: 2027-01-01T16:32:28.226Z
+Stopped at: Phase 08.7 awaits two maintainer checks. Phase 8 remains paused at 08-04-02 in its launch worktree.
+Resume file: .planning/phases/08.7-anatomy-of-a-crud-page-interactive-documentation-guide-511/08.7-UAT.md
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

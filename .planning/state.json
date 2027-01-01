@@ -470,9 +470,9 @@
     }
   ],
   "next": {
-    "command": "$gsd-progress --next",
-    "label": "Advance to the next step (verify)",
-    "reason": "Phase 94 of 94 · ready to verify"
+    "command": "$gsd-verify-work 08.7",
+    "label": "Review the rendered guide",
+    "reason": "Phase 08.7 awaits two maintainer checks for issue #511"
   },
-  "updated_at": "2027-01-01T15:50:54.126Z"
+  "updated_at": "2027-01-01T16:32:28.226Z"
 }

@@ -1,7 +1,7 @@
 # Anatomy of a CRUD page
 
-Find the part of the page you want to change in Alice’s Bootstrap 5 demo. Match its number to a row
-below the screenshot, or open the image at full size to see the details. **Configuration** tells you
+Find the part of the page you want to change in Alice’s Bootstrap 5 demo. Choose a number or a name
+to see its explanation, or look up the number in the full table. **Configuration** tells you
 what puts it there. **Styling** names the template or the key to set in
 [`CRUD_VIEWS_BUTTON_CLASSES`](buttons.md#the-class-table).
 
@@ -17,22 +17,24 @@ what puts it there. **Styling** names the template or the key to set in
     [![Acme Coffee’s Orders page with a Create button beside the heading and actions for First order](../assets/anatomy/orders.png)](../assets/anatomy/orders.png)
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <line x1="62" y1="3.3" x2="55" y2="3.3"/>
-    <line x1="18" y1="13.7" x2="12.6" y2="13.7"/>
+    <line class="wide-only" x1="18" y1="13.7" x2="12.6" y2="13.7"/>
+    <line class="narrow-only" x1="20" y1="13.7" x2="12.6" y2="13.7"/>
     <line x1="52" y1="24.5" x2="46" y2="24.5"/>
     <line x1="21" y1="43" x2="15" y2="43"/>
     <line x1="73" y1="43" x2="79.7" y2="43"/>
     <line class="wide-only" x1="27.5" y1="55" x2="15" y2="55"/>
     <line class="narrow-only" x1="29" y1="55" x2="15" y2="55"/>
-    <line x1="37" y1="62.8" x2="37" y2="69"/>
+    <line class="wide-only" x1="37" y1="62.8" x2="37" y2="69"/>
+    <line class="narrow-only" x1="45" y1="62.8" x2="37" y2="69"/>
     <line x1="77" y1="83" x2="83" y2="83"/>
     </svg>
     <span class="pin" style="--x:62%;--y:3.3%">1</span>
-    <span class="pin" style="--x:18%;--y:13.7%">2</span>
+    <span class="pin" style="--x:18%;--narrow-x:20%;--y:13.7%">2</span>
     <span class="pin" style="--x:52%;--y:24.5%">3</span>
     <span class="pin" style="--x:21%;--y:43%">4</span>
-    <span class="pin" style="--x:73%;--y:43%">5</span>
+    <span class="pin" style="--x:73%;--y:43%;--reveal-right:250px">5</span>
     <span class="pin" style="--x:27.5%;--narrow-x:29%;--y:55%">6</span>
-    <span class="pin" style="--x:37%;--y:62.8%">7</span>
+    <span class="pin" style="--x:37%;--narrow-x:45%;--y:62.8%">7</span>
     <span class="pin" style="--x:77%;--y:83%">8</span>
     </span>
 
@@ -69,16 +71,17 @@ what puts it there. **Styling** names the template or the key to set in
     <span class="shot">
     [![Documents table with Document 01 and Document 02 selected for Delete, Archive or Assign owner](../assets/anatomy/documents.png)](../assets/anatomy/documents.png)
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <line class="wide-only" x1="46" y1="27" x2="39" y2="27"/>
-    <line class="narrow-only" x1="44" y1="27" x2="39" y2="27"/>
-    <line x1="52" y1="36" x2="45" y2="36"/>
-    <line x1="9.8" y1="43.5" x2="5.1" y2="43.5"/>
+    <line x1="46" y1="27" x2="39" y2="27"/>
+    <line class="wide-only" x1="52" y1="36" x2="45" y2="36"/>
+    <line class="narrow-only" x1="55" y1="36" x2="45" y2="36"/>
+    <line class="wide-only" x1="9.8" y1="43.5" x2="5.1" y2="43.5"/>
+    <line class="narrow-only" x1="12" y1="43.5" x2="5.1" y2="43.5"/>
     <line x1="86" y1="44.4" x2="92.4" y2="44.4"/>
     <line x1="70" y1="91" x2="64" y2="91"/>
     </svg>
-    <span class="pin" style="--x:46%;--narrow-x:44%;--y:27%">1</span>
-    <span class="pin" style="--x:52%;--y:36%">2</span>
-    <span class="pin" style="--x:9.8%;--y:43.5%">3</span>
+    <span class="pin" style="--x:46%;--y:27%">1</span>
+    <span class="pin" style="--x:52%;--narrow-x:55%;--y:36%">2</span>
+    <span class="pin" style="--x:9.8%;--narrow-x:12%;--y:43.5%">3</span>
     <span class="pin" style="--x:86%;--y:44.4%">4</span>
     <span class="pin" style="--x:70%;--y:91%">5</span>
     </span>
@@ -116,15 +119,18 @@ what puts it there. **Styling** names the template or the key to set in
     <span class="shot">
     [![Chores grid with Details visible and the menu open for Take out the trash](../assets/anatomy/chores.png)](../assets/anatomy/chores.png)
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <line x1="91" y1="18" x2="91" y2="23.5"/>
+    <line class="wide-only" x1="91" y1="18" x2="91" y2="23.5"/>
+    <line class="narrow-only" x1="83" y1="18" x2="91" y2="23.5"/>
     <line x1="28" y1="30.1" x2="21.8" y2="30.1"/>
-    <line x1="12" y1="47" x2="12" y2="42"/>
-    <line x1="52" y1="45" x2="47" y2="45"/>
+    <line class="wide-only" x1="12" y1="47" x2="12" y2="42"/>
+    <line class="narrow-only" x1="20" y1="47" x2="12" y2="42"/>
+    <line class="wide-only" x1="52" y1="45" x2="47" y2="45"/>
+    <line class="narrow-only" x1="54.5" y1="45" x2="47" y2="45"/>
     </svg>
-    <span class="pin" style="--x:91%;--y:18%">1</span>
+    <span class="pin" style="--x:91%;--narrow-x:83%;--y:18%">1</span>
     <span class="pin" style="--x:28%;--y:30.1%">2</span>
-    <span class="pin" style="--x:12%;--y:47%">3</span>
-    <span class="pin" style="--x:52%;--y:45%">4</span>
+    <span class="pin" style="--x:12%;--narrow-x:20%;--y:47%">3</span>
+    <span class="pin" style="--x:52%;--narrow-x:54.5%;--y:45%;--reveal-left:175px">4</span>
     </span>
 
     | # | Component | Purpose | Container | Configuration | Styling |
@@ -179,12 +185,12 @@ what puts it there. **Styling** names the template or the key to set in
     <line x1="14" y1="3.5" x2="8" y2="3.5"/>
     <line class="wide-only" x1="90" y1="20" x2="83.5" y2="20"/>
     <line class="narrow-only" x1="96" y1="20" x2="83.5" y2="20"/>
-    <line class="wide-only" x1="90" y1="31" x2="79" y2="31"/>
+    <line class="wide-only" x1="82" y1="31" x2="79" y2="31"/>
     <line class="narrow-only" x1="85" y1="31" x2="79" y2="31"/>
     </svg>
     <span class="pin" style="--x:14%;--y:3.5%">1</span>
     <span class="pin" style="--x:90%;--narrow-x:96%;--y:20%">2</span>
-    <span class="pin" style="--x:90%;--narrow-x:85%;--y:31%">3</span>
+    <span class="pin" style="--x:82%;--narrow-x:85%;--y:31%;--reveal-left:310px">3</span>
     </span>
 
     **Form footer · Intermediate fields omitted**

@@ -95,13 +95,18 @@
     display: none;
 }
 
-/* A shifted marker needs a different start point for its leader. Keep the same tip. */
 @container (max-width: 500px) {
     .crud-anatomy .pin {
-        left: var(--narrow-x, var(--x));
         width: 18px;
         border-width: 1px;
         font-size: 11px;
+    }
+}
+
+/* Shift the marker and line start together before short lines disappear under the ring. */
+@container (max-width: 900px) {
+    .crud-anatomy .pin {
+        left: var(--narrow-x, var(--x));
     }
 
     .crud-anatomy .shot .wide-only {
@@ -297,6 +302,12 @@
     min-width: 1050px;
 }
 
+/* Include the pictured toolbar, menu or error in the area scrolled into view. */
+.enlarged .anatomy-scene button.pin {
+    scroll-margin-left: min(var(--reveal-left, 6px), 100vw - 80px);
+    scroll-margin-right: min(var(--reveal-right, 6px), 100vw - 80px);
+}
+
 .rst-content .anatomy-key > .anatomy-label {
     border-radius: 0 10px 0 0;
     font-weight: bold;
@@ -325,7 +336,7 @@
     background: white;
     color: #223a44;
     font-family: inherit;
-    font-size: 0.93rem;
+    font-size: 0.94rem;
     font-weight: bold;
     line-height: 1.3;
 }
@@ -364,7 +375,7 @@
 .crud-anatomy .pin[aria-pressed="true"] {
     z-index: 1;
     background: #802600;
-    box-shadow: 0 0 0 4px #f4b196;
+    box-shadow: 0 0 0 4px #cd643d;
 }
 
 .anatomy-note {
@@ -389,7 +400,7 @@
 
 .rst-content .anatomy-note p {
     margin: 0.55rem 0 0;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     line-height: 1.5;
 }
 

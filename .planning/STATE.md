@@ -1,20 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 08.6.2
-current_phase_name: issue 506
-current_plan: 1
-status: verifying
-stopped_at: "Phase 08.6.2 — awaiting the two #506 wording checks"
-last_updated: "2026-12-31T19:05:21.020Z"
-last_activity: 2026-12-31
-last_activity_desc: Phase 08.6.2 passed all six technical checks. Two maintainer judgments remain.
-state_head: 4355aa131f05a4eadceaadb904675a26434a3b3b
+current_phase: 8
+current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
+current_plan: 3
+status: executing
+stopped_at: "Phase 08.6.2 complete for #506. Phase 8 remains paused at 08-04-02 in its launch worktree."
+last_updated: "2027-01-01T10:17:56.000Z"
+last_activity: 2027-01-01
+last_activity_desc: "Completed Phase 08.6.2 for #506 after six technical checks and two maintainer checks passed."
+state_head: 2ae2eb0ddcfac1ef553016e63f4b9d25f073cd76
 progress:
   total_phases: 93
-  completed_phases: 90
+  completed_phases: 91
   total_plans: 464
   completed_plans: 462
+  percent: 98
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -22,24 +23,24 @@ milestone_name: 1.0.0rc1 readiness
 
 ## Project Reference
 
-See [PROJECT.md](PROJECT.md) (updated 2026-12-31), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
+See [PROJECT.md](PROJECT.md) (updated 2027-01-01), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 08.6.2 — Documentation for inaccessible actions (#506). The separate Phase 8 launch checkpoint (#449) remains open.
+**Current focus:** Phase 8 remains paused at the maintainer launch checkpoint (#449). Phase 08.6.2 (#506) is complete.
 
 ## Current Position
 
-Phase: 08.6.2 (issue 506) — AWAITING HUMAN VERIFICATION
-Current Plan: 1
-Total Plans in Phase: 1
-Status: Verifying
-Last activity: 2026-12-31 — Phase 08.6.2 passed all six technical checks. Two maintainer judgments remain.
-Next: Run `$gsd-verify-work 08.6.2` for the [two wording checks](phases/08.6.2-issue-506/08.6.2-UAT.md). Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
+Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
+Current Plan: 3
+Total Plans in Phase: 4
+Status: In progress
+Last activity: 2027-01-01 — Completed Phase 08.6.2 for #506 after six technical checks and two maintainer checks passed.
+Next: Add the two links to #506 after publication under #505. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
 Total Phases: 93 (92 active)
-Completed Phases: 90
-Progress: [█████████░] 97%
+Completed Phases: 91
+Progress: [█████████░] 98%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -53,6 +54,13 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
   completion of 08-04-01. Use that worktree's launch record to avoid repeating the core release.
 
 ## Accepted Work and Evidence Limits
+
+- Phase 08.6.2 (#506) passed [six technical checks](phases/08.6.2-issue-506/08.6.2-VERIFICATION.md)
+  and [two maintainer checks](phases/08.6.2-issue-506/08.6.2-UAT.md). The [execution record](phases/08.6.2-issue-506/08.6.2-01-SUMMARY.md#review-follow-up)
+  separates the full suite at `8c7d2fc4` from the final documentation checks at core `93a00dee` and skills `2279c311`.
+  The skills repository contains `scripts/validate.py` and `plugins/django-crud-views/CHANGELOG.md`.
+  The [four decisions and four acceptance checks](phases/08.6.2-issue-506/08.6.2-VERIFICATION.md#requirements-coverage)
+  belong to #506. Publication and both links remain with #505.
 
 - Phase 08.6.1 (#507) passed [all seven verification checks](phases/08.6.1-issue-507/08.6.1-VERIFICATION.md).
   The [review follow-up](phases/08.6.1-issue-507/08.6.1-REVIEW-FIX.md) covers nested view names in both modes.
@@ -343,9 +351,9 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 
 ## Session Continuity
 
-Last session: 2026-12-31T19:05:01.238Z
-Stopped at: Phase 08.6.2 — awaiting the two #506 wording checks
-Resume file: .planning/phases/08.6.2-issue-506/08.6.2-UAT.md
+Last session: 2027-01-01T10:17:37.037Z
+Stopped at: Phase 08.6.2 complete for #506. Phase 8 remains paused at 08-04-02 in its launch worktree.
+Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in
 [STATE history](history/STATE-2026-12-05.md). Historical pending statements there are snapshots, not current status.

@@ -112,7 +112,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 08.5: Reserve E332 and E333 for the datetimepicker extension (#476) (INSERTED)** - Keep core checks from reusing the extension's IDs so each silencing entry still targets one condition. (completed 2026-12-27)
 - [x] **Phase 08.6: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (INSERTED)** - For 1.0.0rc2, let one declaration hide a control the user may not use and disable one that only the state refuses. (completed 2026-12-31)
 - [x] **Phase 08.6.1: issue 507 (INSERTED)** - Identify the action or view in warnings and errors for invalid `cv_inaccessible_actions` values. (completed 2026-12-31)
-- [ ] **Phase 08.6.2: issue 506 (INSERTED)** - Align the reference, FAQ and companion skill with how targets handle permission and state refusals (#506).
+- [x] **Phase 08.6.2: issue 506 (INSERTED)** - Align the reference, FAQ and companion skill with how targets handle permission and state refusals (#506). (completed 2027-01-01)
 
 ## Backlog decisions
 
@@ -3721,7 +3721,7 @@ Plans:
 
 **Prepared work:** Review core `ea0d7f85` and skills `2279c311` on each repository’s local `docs/issue-506-inaccessible-actions` branch against its current `main`. Keep the documentation changes separate and leave versioning and publication to #505.
 
-**Plans:** 1/1 plans executed
+**Plans:** 1/1 plans complete
 
 Plans:
 - [x] 08.6.2-01-PLAN.md — Integrate the core reference and FAQ corrections, verify the companion skill commit and check all 18 passages against the rendering rules (#506).
@@ -3865,6 +3865,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.5. Reserve E332 and E333 for the datetimepicker extension (#476) | 1/1 | Complete    | 2026-12-27 |
 | 08.6. Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) | 6/6 | Complete    | 2026-12-31 |
 | 08.6.1. issue 507 | 1/1 | Complete    | 2026-12-31 |
-| 08.6.2. issue 506 | 1/1 | In Progress | - |
+| 08.6.2. issue 506 | 1/1 | Complete    | 2027-01-01 |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.

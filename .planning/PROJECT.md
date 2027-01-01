@@ -19,6 +19,11 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 ### Validated
 
+- ✓ Phase 08.6.2 (#506) aligns 12 reference and FAQ passages with six companion skill passages.
+  The guides explain when child links check access and why a disabled button has no usable URL or POST form.
+  All [six technical checks](phases/08.6.2-issue-506/08.6.2-VERIFICATION.md) and
+  [both maintainer checks](phases/08.6.2-issue-506/08.6.2-UAT.md) passed.
+
 - ✓ Phase 08.6.1 (#507) identifies the action key or qualified view name in warnings and strict-mode errors
   for unreadable `cv_inaccessible_actions` values. Keyless actions omit the label. Only warnings mention
   `using mode 'hide'`. All [seven checks](phases/08.6.1-issue-507/08.6.1-VERIFICATION.md) passed.
@@ -269,6 +274,7 @@ consistently, before 1.0.0 freezes it — no public name changes twice.
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
+| Explain display rules and request authorization separately | A permission filter can pass while state blocks the action. Skipping a column's display check affects only that column. | Phase 08.6.2 verified both refusal mappings and the destination's independent request check. |
 | Test each tutorial part in a separate Django project | The finished example can hide missing imports, URLs or views in earlier lessons. | Phase 06.69 verifies all six checkpoints against an installed package and checks that a premature detail link fails on a populated list. |
 | Identify the caller in the shared runtime diagnostic | Each caller knows the action or view. Direct queries can run without rendering a control. | Phase 08.6.1 verified the same owner in both modes and one warning per unreadable resolution. |
 | Choose hide or disable by the reason of the refusal | A permission refusal should not reveal the action; a state refusal can show that it exists but is unavailable now. | Phase 08.6 verified the mapping declared once on the setting or the ViewSet decides by reason, and that an unreadable value raises only in strict mode. |
@@ -410,4 +416,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated 2026-12-31 — Phase 08.6.1 verified for #507*
+*Last updated 2027-01-01 — Phase 08.6.2 verified for #506*

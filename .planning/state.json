@@ -461,13 +461,13 @@
     {
       "number": "08.6.2",
       "name": "issue 506",
-      "status": "in_progress"
+      "status": "complete"
     }
   ],
   "next": {
     "command": "$gsd-progress --next",
-    "label": "Advance to the next step (verify)",
-    "reason": "Phase 93 of 93 · ready to verify"
+    "label": "Advance to the next step",
+    "reason": "Phase 85 of 93 · 98% · executing"
   },
-  "updated_at": "2026-12-31T18:31:25.789Z"
+  "updated_at": "2027-01-01T10:16:45.635Z"
 }

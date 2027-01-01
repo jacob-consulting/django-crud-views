@@ -3750,7 +3750,10 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
+**Wave 1**
 - [ ] 08.7-01-PLAN.md — Publish five annotated Reference examples with 28 linked rows, local images and checks for search and script-free reading.
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 08.7-02-PLAN.md — Connect the tutorial, add interactive exploration and verify navigation, keyboard, touch and resizing in the built docs.
 
 ## Progress

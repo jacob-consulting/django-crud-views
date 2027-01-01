@@ -1,21 +1,21 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-current_phase: 8
-current_phase_name: "Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)"
-current_plan: 3
-status: executing
-stopped_at: "Phase 08.6.2 complete for #506. Phase 8 remains paused at 08-04-02 in its launch worktree."
-last_updated: "2027-01-01T10:30:42.820Z"
+current_phase: "08.7"
+current_phase_name: "Anatomy of a CRUD page — interactive documentation guide (#511)"
+current_plan: Not started
+status: planned
+stopped_at: "Phase 08.7 plans verified for #511. Phase 8 remains paused at 08-04-02 in its launch worktree."
+last_updated: "2027-01-01T15:14:05.964Z"
 last_activity: 2027-01-01
-last_activity_desc: "Phase 08.6.2 shipped as PR #510 with jacob-consulting/skills#9 for #506."
-state_head: c1709a9d7be6f8f809e3a0745f30636a9d445833
+last_activity_desc: "Planned and verified two waves for Phase 08.7 (#511)."
+state_head: c34f50491e78ed51599fca8d3b704a17c5c1f4f8
 progress:
-  total_phases: 93
+  total_phases: 94
   completed_phases: 91
-  total_plans: 464
+  total_plans: 466
   completed_plans: 462
-  percent: 98
+  percent: 97
 milestone_name: 1.0.0rc1 readiness
 ---
 
@@ -26,21 +26,21 @@ milestone_name: 1.0.0rc1 readiness
 See [PROJECT.md](PROJECT.md) (updated 2027-01-01), [ROADMAP.md](ROADMAP.md) and [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Core value:** Every public theme name settles once, consistently, before 1.0.0 freezes it.
-**Current focus:** Phase 8 remains paused at the maintainer launch checkpoint (#449). Phase 08.6.2 (#506) is complete.
+**Current focus:** Phase 08.7 — Anatomy of a CRUD page — interactive documentation guide (#511). Phase 8 remains paused at the maintainer launch checkpoint (#449).
 
 ## Current Position
 
-Phase: 8 — Cut 1.0.0rc1 and launch it with the themes, Extensions and the skill (#449)
-Current Plan: 3
-Total Plans in Phase: 4
-Status: In progress
-Last activity: 2027-01-01 -- Phase 08.6.2 shipped as PR #510 with jacob-consulting/skills#9 for #506.
-Next: Add the two links to #506 after publication under #505. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
+Phase: 08.7 (Anatomy of a CRUD page — interactive documentation guide (#511)) — READY TO EXECUTE
+Current Plan: Not started
+Total Plans in Phase: 2
+Status: Ready to execute
+Last activity: 2027-01-01 -- Planned and verified two waves for Phase 08.7 (#511).
+Next: Run `$gsd-execute-phase 08.7`. Add the two links to #506 after publication under #505. Resume Phase 8 only from the launch record at 08-04-02 in `/home/alex/projects/workspaces/cv-phase-08/django-crud-views`.
 Before creating a new phase worktree, refresh codebase maps on main if a PR has merged since the last refresh, per CLAUDE.md.
 
-Total Phases: 93 (92 active)
+Total Phases: 94 (93 active)
 Completed Phases: 91
-Progress: [█████████░] 98%
+Progress: [█████████░] 97%
 Phases 06.11/06.12 are complete via merged PRs #321/#323; local plan counts are unavailable.
 The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summaries remain preserved.
 
@@ -348,11 +348,12 @@ The superseded 06.38 placeholder is excluded. Two extra historical 06.34 summari
 - Phase 08.6 inserted after Phase 8: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (URGENT)
 - Phase 08.6.1 inserted after Phase 08.6: issue 507 (URGENT)
 - Phase 08.6.2 inserted after Phase 08.6.1: issue 506 (URGENT)
+- Phase 08.7 inserted after Phase 08.6: Anatomy of a CRUD page — interactive documentation guide (#511) (URGENT)
 
 ## Session Continuity
 
 Last session: 2027-01-01T10:17:37.037Z
-Stopped at: Phase 08.6.2 complete for #506. Phase 8 remains paused at 08-04-02 in its launch worktree.
+Stopped at: Phase 08.7 plans verified for #511. Phase 8 remains paused at 08-04-02 in its launch worktree.
 Resume file: None
 
 Full prior state, decisions, quick-task ledger and checkpoints are preserved verbatim in

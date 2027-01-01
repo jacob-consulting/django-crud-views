@@ -2,6 +2,12 @@
     max-width: 1360px;
 }
 
+@media (max-width: 480px) {
+    .wy-nav-content:has(.crud-anatomy) {
+        padding-inline: 12px;
+    }
+}
+
 .rst-content .crud-anatomy {
     --marker: #b23e19;
     --line: #d6e0e2;
@@ -217,11 +223,11 @@
 }
 
 @container (min-width: 850px) {
-    .anatomy-layout {
+    .anatomy-layout:not(.enlarged) {
         grid-template-columns: minmax(0, 1.9fr) minmax(345px, 1fr);
     }
 
-    .anatomy-key {
+    .anatomy-layout:not(.enlarged) .anatomy-key {
         border-left: 1px solid var(--line);
     }
 }
@@ -229,6 +235,66 @@
 .anatomy-visual,
 .anatomy-key {
     min-width: 0;
+}
+
+.rst-content .anatomy-visual .admonition-title,
+.anatomy-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+}
+
+.rst-content .anatomy-visual .admonition-title {
+    padding-block: 0.4rem;
+    min-height: 3.6rem;
+}
+
+.anatomy-tools button {
+    border: 0;
+    padding: 0;
+    min-height: 44px;
+    background: transparent;
+    color: #026955;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.anatomy-scene {
+    overflow-x: auto;
+}
+
+.rst-content .anatomy-scene > p:not(:has(.shot)) {
+    position: sticky;
+    left: 0;
+}
+
+.anatomy-scene.without-numbers :is(.pin, svg) {
+    display: none;
+}
+
+/* The closest pair of narrow markers is 8% of a crop apart. Keep at least 24px per button. */
+.anatomy-scene .shot {
+    min-width: 306px;
+}
+
+.anatomy-scene button.pin {
+    width: clamp(24px, 7.75cqw, 30px);
+    font-size: 13px;
+    scroll-margin: 6px;
+}
+
+/* Leave room for keyboard focus on the marker and the start of its explanation below. */
+.enlarged .anatomy-scene {
+    max-height: clamp(16rem, 100dvh - 28rem, 70dvh);
+}
+
+.enlarged .anatomy-scene .shot {
+    min-width: 1050px;
 }
 
 .rst-content .anatomy-key > .anatomy-label {
@@ -277,14 +343,25 @@
     font-size: 0.8rem;
 }
 
-.anatomy-choice:hover,
+.anatomy-choice:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.anatomy-choice:hover {
+    background: #eff7f5;
+}
+
 .anatomy-choice[aria-expanded="true"] {
     color: #026955;
     background: #e7f5ef;
     box-shadow: inset 0 -3px #026955;
 }
 
-.crud-anatomy .pin:is([aria-pressed="true"], :hover) {
+.crud-anatomy .pin:hover {
+    background: #802600;
+}
+
+.crud-anatomy .pin[aria-pressed="true"] {
     z-index: 1;
     background: #802600;
     box-shadow: 0 0 0 4px #f4b196;

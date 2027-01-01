@@ -61,7 +61,38 @@
         visual.append(title, scene);
         while (layout.nextElementSibling !== details) scene.append(layout.nextElementSibling);
 
+        scene.tabIndex = 0;
+        scene.id = id + "-screenshots";
+        scene.setAttribute("role", "region");
+        scene.setAttribute("aria-label", title.textContent);
+        const tools = element("span", "anatomy-tools");
+        const numbers = button("anatomy-numbers", "Hide numbers");
+        const enlarge = button("anatomy-enlarge", "Enlarge screenshot");
+        numbers.setAttribute("aria-controls", scene.id);
+        enlarge.setAttribute("aria-controls", scene.id);
+        enlarge.setAttribute("aria-expanded", "false");
+        tools.append(numbers, enlarge);
+        title.append(tools);
+
+        function toggleNumbers() {
+            const hidden = scene.classList.toggle("without-numbers");
+            numbers.textContent = hidden ? "Show numbers" : "Hide numbers";
+        }
+
+        function toggleEnlargement() {
+            const enlarged = layout.classList.toggle("enlarged");
+            enlarge.textContent = enlarged ? "Restore size" : "Enlarge screenshot";
+            enlarge.setAttribute("aria-expanded", enlarged);
+            const selected = scene.querySelector('[aria-pressed="true"]');
+            selected.scrollIntoView({block: "center", inline: "center", container: "nearest"});
+            if (!enlarged) enlarge.focus();
+        }
+
+        numbers.addEventListener("click", toggleNumbers);
+        enlarge.addEventListener("click", toggleEnlargement);
+
         function selectComponent(index) {
+            if (scene.classList.contains("without-numbers")) toggleNumbers();
             components.forEach(({pin, choice, note}, i) => {
                 pin.setAttribute("aria-pressed", i === index);
                 choice.setAttribute("aria-expanded", i === index);
@@ -74,6 +105,9 @@
             const pin = button("pin", pins[i].textContent);
             pin.style.cssText = pins[i].style.cssText;
             pin.setAttribute("aria-label", `${pin.textContent} · ${link.textContent}`);
+            pin.addEventListener("focus", () => {
+                if (pin.matches(":focus-visible")) pin.scrollIntoView({block: "nearest", inline: "nearest"});
+            });
             pins[i].replaceWith(pin);
 
             const choice = button("anatomy-choice", link.textContent);
@@ -93,6 +127,10 @@
                 control.setAttribute("aria-controls", note.id);
                 control.addEventListener("click", () => {
                     selectComponent(i);
+                    const scrolls = scene.scrollWidth > scene.clientWidth || scene.scrollHeight > scene.clientHeight;
+                    if (control === choice && scrolls) {
+                        pin.scrollIntoView({block: "nearest", inline: "nearest", container: "nearest"});
+                    }
                     note.firstElementChild.scrollIntoView({block: "nearest"});
                 });
             }
@@ -119,8 +157,8 @@
     pager.setAttribute("aria-label", "Adjacent examples");
     guide.append(pager);
 
-    function showView() {
-        const current = Math.max(0, headings.findIndex(heading => location.hash === "#" + heading.id));
+    function showView(hash) {
+        const current = Math.max(0, headings.findIndex(heading => hash === "#" + heading.id));
         headings.forEach((heading, i) => {
             heading.hidden = sections[i].hidden = i !== current;
             nav.children[i].setAttribute("aria-current", i === current ? "location" : "false");
@@ -134,13 +172,19 @@
             link.href = "#" + target.id;
             pager.append(link);
         }
-        if (guide.isConnected) {
+        // A fast keyboard user may already be inside the newly revealed example on hashchange.
+        if (guide.isConnected && !sections[current].contains(document.activeElement)) {
             headings[current].focus({preventScroll: true});
             nav.scrollIntoView({block: "start"});
         }
     }
 
-    showView();
+    // Reveal the target before the browser follows the fragment. Leave modified clicks alone.
+    nav.addEventListener("click", event => {
+        const link = event.target.closest("a");
+        if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) showView(link.hash);
+    });
+    showView(location.hash);
     article.replaceWith(guide);
-    window.addEventListener("hashchange", showView);
+    window.addEventListener("hashchange", () => showView(location.hash));
 })();

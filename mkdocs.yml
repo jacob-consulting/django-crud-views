@@ -21,5 +21,8 @@ extra_javascript:
     - js/mermaid-init.js
     - js/ai-prompts.js
 
+extra_css:
+    - css/anatomy.css
+
 validation:
     anchors: warn

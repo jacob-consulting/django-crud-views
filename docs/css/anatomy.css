@@ -1,0 +1,167 @@
+.wy-nav-content:has(.crud-anatomy) {
+    max-width: 1360px;
+}
+
+.rst-content .crud-anatomy {
+    --marker: #b23e19;
+    --line: #d6e0e2;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+}
+
+.rst-content .crud-anatomy > p {
+    margin: 0;
+    padding: 1rem clamp(12px, 2vw, 28px);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.rst-content .crud-anatomy .admonition-title {
+    border-bottom: 1px solid var(--line);
+    border-radius: 10px 10px 0 0;
+    background: #f2f6f7;
+    color: #223a44;
+}
+
+.rst-content .crud-anatomy .admonition-title::before {
+    content: none;
+}
+
+/* Percentages are relative to the image, excluding any gutter for an outside marker. */
+.crud-anatomy .shot {
+    display: block;
+    position: relative;
+    container-type: inline-size;
+    margin-left: var(--gutter, 0);
+}
+
+.crud-anatomy .shot a,
+.crud-anatomy .shot img {
+    display: block;
+    width: 100%;
+}
+
+.crud-anatomy .shot svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.crud-anatomy .shot line {
+    stroke: var(--marker);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.crud-anatomy .pin {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 26px;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: var(--marker);
+    color: white;
+    box-shadow: 0 1px 5px #42210e40;
+    font: bold 14px/1 sans-serif;
+}
+
+.crud-anatomy span.pin {
+    pointer-events: none;
+}
+
+.crud-anatomy .shot .narrow-only {
+    display: none;
+}
+
+/* A shifted marker needs a different start point for its leader. Keep the same tip. */
+@container (max-width: 500px) {
+    .crud-anatomy .pin {
+        left: var(--narrow-x, var(--x));
+        width: 18px;
+        border-width: 1px;
+        font-size: 11px;
+    }
+
+    .crud-anatomy .shot .wide-only {
+        display: none;
+    }
+
+    .crud-anatomy .shot .narrow-only {
+        display: inline;
+    }
+}
+
+/* The theme wraps tables only when its script runs. Keep scrolling local in either case. */
+.rst-content .crud-anatomy > table,
+.rst-content .crud-anatomy .wy-table-responsive {
+    display: block;
+    overflow-x: auto;
+    margin: 0;
+}
+
+.rst-content .crud-anatomy .wy-table-responsive table {
+    display: table;
+}
+
+.rst-content .crud-anatomy table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+.rst-content .crud-anatomy table tr > :is(th, td) {
+    padding: 0.75rem;
+    border: 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    white-space: normal;
+    line-height: 1.5;
+    font-size: 0.94rem;
+}
+
+.rst-content .crud-anatomy table thead tr th {
+    background: #f2f6f7;
+    color: #223a44;
+}
+
+.rst-content .crud-anatomy table td:first-child {
+    color: var(--marker);
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.crud-anatomy td:nth-child(2) {
+    min-width: 8rem;
+    font-weight: bold;
+}
+
+.crud-anatomy td:nth-child(n+3) {
+    min-width: 10rem;
+}
+
+.crud-anatomy td:nth-child(5) {
+    min-width: 16rem;
+}
+
+.crud-anatomy td:last-child {
+    min-width: 12rem;
+}
+
+.rst-content .crud-anatomy code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.9em;
+}

@@ -112,6 +112,7 @@ Numeric order is a valid execution order. The dependency graph also allows paral
 - [x] **Phase 08.5: Reserve E332 and E333 for the datetimepicker extension (#476) (INSERTED)** - Keep core checks from reusing the extension's IDs so each silencing entry still targets one condition. (completed 2026-12-27)
 - [x] **Phase 08.6: Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) (INSERTED)** - For 1.0.0rc2, let one declaration hide a control the user may not use and disable one that only the state refuses. (completed 2026-12-31)
 - [x] **Phase 08.6.1: issue 507 (INSERTED)** - Identify the action or view in warnings and errors for invalid `cv_inaccessible_actions` values. (completed 2026-12-31)
+- [x] **Phase 08.6.2: issue 506 (INSERTED)** - Align the reference, FAQ and companion skill with how targets handle permission and state refusals (#506). (completed 2027-01-01)
 
 ## Backlog decisions
 
@@ -3703,6 +3704,28 @@ Plans:
 Plans:
 - [x] 08.6.1-01-PLAN.md — Name actions and views in runtime diagnostics, test both strict modes and record the fix (#507).
 
+### Phase 08.6.2: issue 506 (INSERTED)
+
+**Goal:** Make the reference, FAQ and companion skill describe how the target view handles permission and state refusals for child links and manually placed actions.
+**Requirements:** Issue #506, D-01, D-02, D-03, D-04, AC-1, AC-2, AC-3, AC-4
+**Source:** [Issue #506, approved GSD handover D-01–D-04](https://github.com/jacob-consulting/django-crud-views/issues/506#gsd-handover)
+**Depends on:** Phase 08.6.1
+**Release:** 1.0.0rc2
+
+**Success Criteria** ([four acceptance checks](https://github.com/jacob-consulting/django-crud-views/issues/506#acceptance-checks)):
+
+1. The three skill passages describe how `LinkChildColumn` checks permission before state by default, just like a child `CardAction`. A permission refusal skips state. `check_access=False` affects only that column. The destination still authorizes each request.
+2. The other 15 passages cover the target’s default `hide`, a single mode and both mixed mappings. A hidden child link leaves an empty cell and a disabled one shows a label without a link. A manual `cv_context_button` follows the toolbar. On refusal `cv_context_url` returns `None` and no POST form renders. The `cv_context_has_permission` filter checks permission alone.
+3. Review the search terms in #506 across both repositories. Preserve accurate string examples, demo output and the separate rules for detail columns and bulk actions.
+4. Check the wording against the existing rendering tests. Run `mkdocs build --strict` in core and `python3 scripts/validate.py` in skills. Verify the plugin’s `[Unreleased]` entry and link both changes in #506 when published.
+
+**Prepared work:** Review core `ea0d7f85` and skills `2279c311` on each repository’s local `docs/issue-506-inaccessible-actions` branch against its current `main`. Keep the documentation changes separate and leave versioning and publication to #505.
+
+**Plans:** 1/1 plans complete
+
+Plans:
+- [x] 08.6.2-01-PLAN.md — Integrate the core reference and FAQ corrections, verify the companion skill commit and check all 18 passages against the rendering rules (#506).
+
 ## Progress
 
 **Current rc1 execution order:** Respect the dependencies in each phase section; phases within a wave can run in parallel.
@@ -3716,7 +3739,7 @@ Plans:
 
 **Phase 8 and follow-ups**
 
-Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3 → 08.4 → 08.5 → 08.6 → 08.6.1
+Phases execute in numeric order: 8 → 08.1 → 08.2 → 08.3 → 08.4 → 08.5 → 08.6 → 08.6.1 → 08.6.2
 
 Core rc1 is published. The separate Phase 8 launch checkpoint remains open. The approval to
 execute 08.2 while that checkpoint was open applied only to 08.2.
@@ -3842,5 +3865,6 @@ Phases 4 and 5 were delivered; the earlier option to drop them no longer applies
 | 08.5. Reserve E332 and E333 for the datetimepicker extension (#476) | 1/1 | Complete    | 2026-12-27 |
 | 08.6. Inaccessible actions: hide for a permission refusal, disable for a state refusal (#494) | 6/6 | Complete    | 2026-12-31 |
 | 08.6.1. issue 507 | 1/1 | Complete    | 2026-12-31 |
+| 08.6.2. issue 506 | 1/1 | Complete    | 2027-01-01 |
 
 **Tracking reconciliation (2026-12-05):** 73 of 81 active roadmap phases are complete; eight future phases remain unplanned. Phase 06.38 is superseded and excluded. All 409 retained PLAN files have matching SUMMARY files; the two additional summaries in 06.34 are preserved historical artifacts. Phases 06.11/06.12 have merged-PR acceptance but no retained local plan records, so their plan counts are unavailable. Completion dates record acceptance, which can differ from PR merge dates. This reconciliation does not refresh phase verification against current main.
